@@ -187,14 +187,14 @@ char* hkbBlendingTransitionEffect::ctor_1b630(hkbBlendingTransitionEffect* bte /
 }
 
 // sub_140b1b6b0  name: hkbBlendingTransitionEffect::hkbBlendingTransitionEffect  // src: EXE (RTTI hkbBlendingTransitionEffect; stores its vtable into this last (constructor), in no vtable slot)
-char* hkbBlendingTransitionEffect::ctor_1b6b0(float value /* src: GUESS (low) */, short a3, char a4) {
+char* hkbBlendingTransitionEffect::ctor_1b6b0(float value /* src: GUESS (low) */, short flagBits /* src: GUESS (medium) */, char endKind /* src: GUESS (medium) */) {
     SKD_FN(140b1b6b0);
     hkbTransitionEffect_ctor_00150(this);
     this->duration = value;
     *(void**)this = (void*)hkbBlendingTransitionEffect_vftable;
     *(unsigned int*)&this->toGeneratorStartTimeFraction = 0;
-    this->flags = a3;
-    this->endMode = a4;
+    this->flags = flagBits;
+    this->endMode = endKind;
     this->blendCurve = 0;
     this->fromGenerator = 0;
     this->toGenerator = 0;
@@ -207,14 +207,15 @@ char* hkbBlendingTransitionEffect::ctor_1b6b0(float value /* src: GUESS (low) */
 }
 
 // sub_140b1b750  name: hkbBlendingTransitionEffect::Activate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of hkbNode; the name our header has for it from CommonLib; LE: activate)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b1b750: refresh cached float at +0x80 when below epsilon, then copy byte from *(*a2+0x60)+0x28 into +0x4a
 __int64 hkbBlendingTransitionEffect::Activate_1b750(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SKD_FN(140b1b750);
     if (kFloat_1p192093em7 > this->timeRemaining) {
-        unsigned long long v4 = *(unsigned long long*)&this->toGenerator;
+        unsigned long long toGen = *(unsigned long long*)&this->toGenerator;
         *(unsigned int*)&this->timeRemaining = *(unsigned int*)&this->duration;
         *(unsigned int*)&this->timeInTransition = 0;
-        *(unsigned char*)&this->applySelfTransition = hkbTransitionEffect_needSelfTransition(this, context, v4);
+        *(unsigned char*)&this->applySelfTransition = hkbTransitionEffect_needSelfTransition(this, context, toGen);
     }
     hkbCharacter* obj = context->character;
     hkbProjectData* sub = obj->projectData;
@@ -224,56 +225,57 @@ __int64 hkbBlendingTransitionEffect::Activate_1b750(hkbContext* context /* src: 
 }
 
 // sub_140b1b7f0  name: hkbBlendingTransitionEffect::getChildren  // src: LE_MAP (?getChildren@hkbBlendingTransitionEffect@@UAEXHAAUChildrenInfo@hkbNode@@@Z, matched by vtable slot 0x9 of hkbBlendingTransitionEffect)
-// sub_140b1b7f0: conditional update of a 0x10-element array record and per-object state flags (a2 bit 0 gated).
-void hkbBlendingTransitionEffect::getChildren_1b7f0(char a2, char* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140b1b7f0: conditional update of a 0x10-element array record and per-object state flags (updateFlags bit 0 gated).
+void hkbBlendingTransitionEffect::getChildren_1b7f0(char updateFlags /* src: GUESS (medium) */, char* childInfo /* src: GUESS (medium) */) {
     SKD_FN(140b1b7f0);
-    if (a2 & 1) {
+    if (updateFlags & 1) {
         if ((char)this->applySelfTransition && (char)this->selfTransitionMode == 2) {
-            a3[9] = 1;
+            childInfo[9] = 1;
             this->applySelfTransition = 0;
         }
-        Struct_140b1b7f0_v5* v5 = (Struct_140b1b7f0_v5*)*(char**)a3;
-        int n = v5->unk0C & 0x3fffffff;
+        Struct_140b1b7f0_v5* primaryRec = (Struct_140b1b7f0_v5*)*(char**)childInfo;
+        int n = primaryRec->unk0C & 0x3fffffff;
         if (n < 1) {
             int c = 1;
             int t = n + n;
             if (t > c) c = t;
-            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)v5, c, 0x10);
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)primaryRec, c, 0x10);
         }
-        v5->unk08 = 1;
-        *(char**)(v5->unk00) = (char*)this->toGenerator;
+        primaryRec->unk08 = 1;
+        *(char**)(primaryRec->unk00) = (char*)this->toGenerator;
         if ((char*)this->fromGenerator == (char*)this->toGenerator) {
-            (*(char**)(*(char**)a3))[9] = a3[9];
+            (*(char**)(*(char**)childInfo))[9] = childInfo[9];
         } else {
-            Struct_140b1b7f0_v5* v6 = (Struct_140b1b7f0_v5*)*(char**)a3;
-            int m = v6->unk0C & 0x3fffffff;
+            Struct_140b1b7f0_v5* secondRec = (Struct_140b1b7f0_v5*)*(char**)childInfo;
+            int m = secondRec->unk0C & 0x3fffffff;
             if (m < 2) {
                 int c = 2;
                 int t = m + m;
                 if (t > c) c = t;
-                hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)*(char**)a3, c, 0x10);
+                hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)*(char**)childInfo, c, 0x10);
             }
-            v6->unk08 = 2;
-            ((Struct_140b1b7f0_a3*)(*(char**)(*(char**)a3)))->unk10 = (char*)this->fromGenerator;
-            (*(char**)(*(char**)a3))[9] = a3[9];
-            (*(char**)(*(char**)a3))[0x19] = 0;
+            secondRec->unk08 = 2;
+            ((Struct_140b1b7f0_a3*)(*(char**)(*(char**)childInfo)))->unk10 = (char*)this->fromGenerator;
+            (*(char**)(*(char**)childInfo))[9] = childInfo[9];
+            (*(char**)(*(char**)childInfo))[0x19] = 0;
             if (*(char*)&this->flags & 2) {
-                (*(char**)(*(char**)a3))[0xA] = 1;
-                (*(char**)(*(char**)a3))[0x1A] = 1;
-                a3[0xA] = 1;
+                (*(char**)(*(char**)childInfo))[0xA] = 1;
+                (*(char**)(*(char**)childInfo))[0x1A] = 1;
+                childInfo[0xA] = 1;
             }
         }
-        int v8 = hkbTransitionEffect_getEventMode(this);
-        bool r8 = (v8 == 2);
-        bool dl = (v8 == 3);
+        int eventMode = hkbTransitionEffect_getEventMode(this);
+        bool r8 = (eventMode == 2);
+        bool dl = (eventMode == 3);
         if (r8 || dl) {
-            a3[8] = 1;
-            char* v9 = *(char**)(*(char**)a3);
+            childInfo[8] = 1;
+            char* slotRec = *(char**)(*(char**)childInfo);
             if ((char*)this->fromGenerator == (char*)this->toGenerator) {
-                v9[8] = 0;
+                slotRec[8] = 0;
             } else {
-                v9[8] = dl;
-                (*(char**)(*(char**)a3))[0x18] = r8;
+                slotRec[8] = dl;
+                (*(char**)(*(char**)childInfo))[0x18] = r8;
             }
         }
     }
@@ -337,18 +339,19 @@ unsigned int hkbBlendingTransitionEffect::isSyncable_1c200(hkbBehaviorGraph* beh
 }
 
 // sub_140b1c330  name: hkbBlendingTransitionEffect::getFromGeneratorSyncInfo  // src: LE_MAP (?getFromGeneratorSyncInfo@hkbBlendingTransitionEffect@@MAEAAVhkbGeneratorSyncInfo@@AAVhkbBehaviorGraph@@@Z, matched by vtable slot 0x24 of hkbBlendingTransitionEffect)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Resolves a record pointer: optional remap of a1->+0x60, index lookup, then 0x90-stride table access with +0x68 redirect when flag +0x89 is set.
 char* hkbBlendingTransitionEffect::getFromGeneratorSyncInfo_1c330(hkbBehaviorGraph* behaviorGraph /* name src: FO4_PDB */) {
     SKD_FN(140b1c330);
-    Struct_140b1c330_v2* v2 = (Struct_140b1c330_v2*)this->fromGenerator;
-    if (v2->unk42 == 2)
-        v2 = (Struct_140b1c330_v2*)hkbBehaviorGraph_getNodeClone_ce660((char*)behaviorGraph, (char*)this->fromGenerator);
-    int v4 = ((int (*)(char* a, char* b, int c))hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault)((char*)behaviorGraph->activeNodeTemplateToIndexMap.unk00, (char*)v2, 0);
-    char* v5 = **(char***)&behaviorGraph->activeNodes;
-    Struct_140b1c330_v6* v6 = (Struct_140b1c330_v6*)&((Struct_140acbb50_unk00_el*)v5)[v4];
-    if (v6->unk89)
-        return (char*)&((Struct_140acbb50_unk00_el*)v5)[v6->unk68];
-    return (char*)&((Struct_140acbb50_unk00_el*)v5)[v4];
+    Struct_140b1c330_v2* fromRec = (Struct_140b1c330_v2*)this->fromGenerator;
+    if (fromRec->unk42 == 2)
+        fromRec = (Struct_140b1c330_v2*)hkbBehaviorGraph_getNodeClone_ce660((char*)behaviorGraph, (char*)this->fromGenerator);
+    int nodeIdx = ((int (*)(char* a, char* b, int c))hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault)((char*)behaviorGraph->activeNodeTemplateToIndexMap.unk00, (char*)fromRec, 0);
+    char* activeTable = **(char***)&behaviorGraph->activeNodes;
+    Struct_140b1c330_v6* nodeEntry = (Struct_140b1c330_v6*)&((Struct_140acbb50_unk00_el*)activeTable)[nodeIdx];
+    if (nodeEntry->unk89)
+        return (char*)&((Struct_140acbb50_unk00_el*)activeTable)[nodeEntry->unk68];
+    return (char*)&((Struct_140acbb50_unk00_el*)activeTable)[nodeIdx];
 }
 
 // sub_140b1c4e0  name: hkbBlendingTransitionEffect::getInternalState  // src: LE_MAP (?getInternalState@hkbBlendingTransitionEffect@@UBEXAAVhkReferencedObject@@@Z, matched by vtable slot 0xe of hkbBlendingTransitionEffect)

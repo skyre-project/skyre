@@ -248,19 +248,19 @@ void BSNavmesh::QueryTrianglesForObject(float** objectRef /* src: GUESS (medium)
     }
 
     Corners cr;  // src: GUESS (medium)
-    float a3x = halfExtents[0];  // src: GUESS (medium)
-    float a3y = halfExtents[1];  // src: GUESS (medium)
-    cr.c[0] = object[0x19] - a3x;
-    cr.c[1] = object[0x1A] - a3y;
+    float extentX = halfExtents[0];  // src: GUESS (medium)
+    float extentY = halfExtents[1];  // src: GUESS (medium)
+    cr.c[0] = object[0x19] - extentX;
+    cr.c[1] = object[0x1A] - extentY;
     cr.c[2] = object[0x1B];
-    cr.c[3] = object[0x19] - a3x;
-    cr.c[4] = a3y + object[0x1D];
+    cr.c[3] = object[0x19] - extentX;
+    cr.c[4] = extentY + object[0x1D];
     cr.c[5] = object[0x1B];
-    cr.c[6] = a3x + object[0x1C];
-    cr.c[7] = a3y + object[0x1D];
+    cr.c[6] = extentX + object[0x1C];
+    cr.c[7] = extentY + object[0x1D];
     cr.c[8] = object[0x1B];
-    cr.c[9] = a3x + object[0x1C];
-    cr.c[10] = object[0x1A] - a3y;
+    cr.c[9] = extentX + object[0x1C];
+    cr.c[10] = object[0x1A] - extentY;
     cr.c[11] = object[0x1B];
 
     float padAbove = *(float*)fMaxHeightFromNavmeshToObstacleBoxBottom_Pathfinding;  // src: GUESS (low)

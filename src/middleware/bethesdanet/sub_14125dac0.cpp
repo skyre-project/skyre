@@ -40,9 +40,9 @@ extern "C" char DAT_1417e1408[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
 
-extern "C" void sub_14125dac0(Struct_14125dac0_a1* a1, const char* a2) {
-    if (!a2 || !*a2) return;
-    Struct_14125dac0_arr* arr = (Struct_14125dac0_arr*)&a1->unk1F8;
+extern "C" void sub_14125dac0(Struct_14125dac0_a1* self /* src: GUESS (medium) */, const char* entryName /* src: GUESS (medium) */) {
+    if (!entryName || !*entryName) return;
+    Struct_14125dac0_arr* arr = (Struct_14125dac0_arr*)&self->unk1F8;
     Struct_14125dac0_it* it = (Struct_14125dac0_it*)((arr->unk10) ? arr->unk00 : 0);
     for (;;) {
         unsigned n = arr->unk10;
@@ -50,7 +50,7 @@ extern "C" void sub_14125dac0(Struct_14125dac0_a1* a1, const char* a2) {
         if ((char*)it == end) break;
         const char* nm = it->unk18;
         if (!nm) nm = str_Empty_19;
-        if (_stricmp(nm, a2) == 0) return;
+        if (_stricmp(nm, entryName) == 0) return;
         ++it;
     }
     void* f[4];
@@ -59,5 +59,5 @@ extern "C" void sub_14125dac0(Struct_14125dac0_a1* a1, const char* a2) {
     unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, f, arr->unk08, 0x28);
     f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFFu)
-        BSPlatform_ContentId_ContentId_FromPath(arr->unk00 + 0x28 * (size_t)idx, (void*)a2);
+        BSPlatform_ContentId_ContentId_FromPath(arr->unk00 + 0x28 * (size_t)idx, (void*)entryName);
 }

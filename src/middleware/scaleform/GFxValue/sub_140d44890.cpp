@@ -21,12 +21,12 @@ static_assert(sizeof(Struct_140d44890_cur) == 0xF0, "Struct_140d44890_cur layout
 
 extern "C" void GFxASCharacter_AddToOptimizedPlayList(char* node, GFxMovieRoot* owner);  // 140d310b0
 
-extern "C" void sub_140d44890(GFxMovieRoot* a1, bool a2, float a3) {
-    unsigned int flags = a1->Flags;
+extern "C" void sub_140d44890(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, bool forceUpdate /* src: GUESS (medium) */, float frameFraction /* src: GUESS (medium) */) {
+    unsigned int flags = movieRoot->Flags;
     if ((flags >> 19) & 1) {
-        Struct_140d44890_cur* cur = (Struct_140d44890_cur*)a1->pPlayListHead;
-        a1->pPlayListOptHead = 0;
-        a1->Flags = flags & ~0x80000u;
+        Struct_140d44890_cur* cur = (Struct_140d44890_cur*)movieRoot->pPlayListHead;
+        movieRoot->pPlayListOptHead = 0;
+        movieRoot->Flags = flags & ~0x80000u;
         while (cur) {
             unsigned char b96 = cur->unk96;
             cur->unkE8 &= ~0x80000u;
@@ -34,20 +34,20 @@ extern "C" void sub_140d44890(GFxMovieRoot* a1, bool a2, float a3) {
             cur->unkC0 = 0;
             if ((~(b96 >> 6)) & 1) {
                 if ((*(int (**)(char*, int))(*(char**)cur + 0x248))((char*)cur, 0) == 1)
-                    GFxASCharacter_AddToOptimizedPlayList((char*)cur, a1);
-                if (a2 || ((cur->unkE8 >> 18) & 1))
-                    (*(void (**)(char*, bool, float))(*(char**)cur + 0xf8))((char*)cur, a2, a3);
+                    GFxASCharacter_AddToOptimizedPlayList((char*)cur, movieRoot);
+                if (forceUpdate || ((cur->unkE8 >> 18) & 1))
+                    (*(void (**)(char*, bool, float))(*(char**)cur + 0xf8))((char*)cur, forceUpdate, frameFraction);
             }
             cur = (Struct_140d44890_cur*)next;
         }
     } else {
-        Struct_140d44890_cur* cur = (Struct_140d44890_cur*)a1->pPlayListOptHead;
+        Struct_140d44890_cur* cur = (Struct_140d44890_cur*)movieRoot->pPlayListOptHead;
         while (cur) {
             unsigned char b96 = cur->unk96;
             char* next = (char*)cur->unkC0;
             if ((~(b96 >> 6)) & 1) {
-                if (a2 || ((cur->unkE8 >> 18) & 1))
-                    (*(void (**)(char*, bool, float))(*(char**)cur + 0xf8))((char*)cur, a2, a3);
+                if (forceUpdate || ((cur->unkE8 >> 18) & 1))
+                    (*(void (**)(char*, bool, float))(*(char**)cur + 0xf8))((char*)cur, forceUpdate, frameFraction);
             }
             cur = (Struct_140d44890_cur*)next;
         }

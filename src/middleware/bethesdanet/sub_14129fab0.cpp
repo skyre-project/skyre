@@ -93,8 +93,8 @@ struct Vec96 {
 
 }  // namespace
 
-extern "C" void sub_14129fab0(void* a1, void*** a2, void* key /* src: GUESS (medium) */, Struct_14129fab0_a4* a4) {
-    if (!a4->unk38)
+extern "C" void sub_14129fab0(void* sourceName /* src: GUESS (low) */, void*** listRef /* src: GUESS (low) */, void* key /* src: GUESS (medium) */, Struct_14129fab0_a4* callback /* src: GUESS (low) */) {
+    if (!callback->unk38)
         return;
 
     Vec96 vec;
@@ -105,16 +105,16 @@ extern "C" void sub_14129fab0(void* a1, void*** a2, void* key /* src: GUESS (med
 
     if (err) {
         p_str = str_Empty_19;
-        span.m128i_i64[0] = (int64_t)a1;
+        span.m128i_i64[0] = (int64_t)sourceName;
         status = err;
-        void* fn = a4->unk38;
+        void* fn = callback->unk38;
         if (!fn) {
             std_Xbad_function_call();
         }
         (*(void(__fastcall**)(void*, int*, __m128i*, void**, Vec96*))(*(uintptr_t*)fn + 0x10))(
             fn, &status, &span, &p_str, &vec);
     } else {
-        uintptr_t* arr = (uintptr_t*)**a2;
+        uintptr_t* arr = (uintptr_t*)**listRef;
         if (arr) {
             uintptr_t data = arr[0];
             uintptr_t count = arr[3];
@@ -149,15 +149,15 @@ extern "C" void sub_14129fab0(void* a1, void*** a2, void* key /* src: GUESS (med
             }
         }
 
-        uintptr_t* rec = (uintptr_t*)*a2;
+        uintptr_t* rec = (uintptr_t*)*listRef;
         uintptr_t str_ptr = rec[2];
         if (rec[4] == str_ptr)
             str_ptr = (uintptr_t)(rec + 6);
         span.m128i_u64[0] = str_ptr;
-        p_str = a1;
+        p_str = sourceName;
         status = 0;
 
-        void* fn = a4->unk38;
+        void* fn = callback->unk38;
         if (!fn) {
             std_Xbad_function_call();
         }

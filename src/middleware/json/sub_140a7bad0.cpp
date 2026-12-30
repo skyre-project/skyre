@@ -65,21 +65,22 @@ struct CommentInfo {
 
 }  // namespace
 
-extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* a1, Struct_140a7bad0_other* other /* name src: FO4_PDB */) {
-    *(unsigned char*)&a1->valueType = *(unsigned char*)&other->unk08;
-    unsigned int v4 = a1->valueType & 0xFFFFFEFFu;
-    a1->valueType = v4;
-    a1->child = 0;
-    a1->sibling = other->unk18;
-    a1->parent = other->unk20;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* valueOut /* src: GUESS (medium) */, Struct_140a7bad0_other* other /* name src: FO4_PDB */) {
+    *(unsigned char*)&valueOut->valueType = *(unsigned char*)&other->unk08;
+    unsigned int flagsWord = valueOut->valueType & 0xFFFFFEFFu;
+    valueOut->valueType = flagsWord;
+    valueOut->child = 0;
+    valueOut->sibling = other->unk18;
+    valueOut->parent = other->unk20;
 
-    switch ((char)v4) {
+    switch ((char)flagsWord) {
     case 0:
     case 1:
     case 2:
     case 3:
     case 5:
-        *(long long*)&a1->unk00 = other->unk00;
+        *(long long*)&valueOut->unk00 = other->unk00;
         break;
     case 4: {
         char* s = (char*)other->unk00;
@@ -94,18 +95,18 @@ extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* a1, Struct_140a7bad0_othe
                     ++len;
                 } while (s[len] != 0);
             }
-            a1->unk00 = Json_Value_duplicateAndPrefixStringValue(s, (unsigned int)len);
-            a1->valueType |= 0x100u;
+            valueOut->unk00 = Json_Value_duplicateAndPrefixStringValue(s, (unsigned int)len);
+            valueOut->valueType |= 0x100u;
         } else {
-            a1->unk00 = s;
-            a1->valueType = v4 & 0xFFFFFEFFu;
+            valueOut->unk00 = s;
+            valueOut->valueType = flagsWord & 0xFFFFFEFFu;
         }
         break;
     }
     case 6:
     case 7: {
         void* dummy;
-        a1->unk00 = new MapNode(other->unk00, &dummy);
+        valueOut->unk00 = new MapNode(other->unk00, &dummy);
         break;
     }
     default:
@@ -124,7 +125,7 @@ extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* a1, Struct_140a7bad0_othe
         } else {
             arr = nullptr;
         }
-        a1->child = (__int64)arr;
+        valueOut->child = (__int64)arr;
         __int64 off = 0;
         __int64 idx = 0;
         do {
@@ -134,12 +135,12 @@ extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* a1, Struct_140a7bad0_othe
                 do {
                     ++len;
                 } while (src[len] != 0);
-                Json_Value_CommentInfo_setComment((void*)((long long)a1->child + off), src, len);
+                Json_Value_CommentInfo_setComment((void*)((long long)valueOut->child + off), src, len);
             }
             off += 8;
             idx += 8;
             --cnt;
         } while (cnt);
     }
-    return a1;
+    return valueOut;
 }

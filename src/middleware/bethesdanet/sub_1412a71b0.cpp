@@ -21,10 +21,10 @@ struct Array64 {
 };
 }
 
-extern "C" void sub_1412a71b0(void* a1, void* cmp /* src: GUESS (medium) */, unsigned lo, unsigned hi) {
+extern "C" void sub_1412a71b0(void* sortArray /* src: GUESS (medium) */, void* cmp /* src: GUESS (medium) */, unsigned lo, unsigned hi) {
     char tmp1[64];
     char tmp2[64];
-    Array64* arr = static_cast<Array64*>(a1);
+    Array64* arr = static_cast<Array64*>(sortArray);
 
     if (lo < hi) {
         do {

@@ -36,13 +36,13 @@ extern "C" __int64 sub_1405b32e0(Struct_140571400* object /* src: GUESS (low) */
     pval.p = 0;
     pval.f = 0;
     if (!GFxValue_ObjectInterface_GetMember(object->unk00, (VObj*)object->unk10, "installed", (char*)&pval, (object->unk08 & 0x8f) == 8) || (pval.f & 0x8f) != 2 || !(char)pval.q) {
-        Rec v7;
-        v7.p = 0;
-        v7.f = 2;
-        *(char*)&v7.q = 1;
-        GFxValue_ObjectInterface_SetMember(object->unk00, object->unk10, "update_wasDisabled", &v7, (object->unk08 & 0x8f) == 8);
-        if ((v7.f & 0x40) != 0)
-            GFxValue_ObjectInterface_ObjectRelease((void*)v7.p, (char*)&v7, (int*)v7.q);
+        Rec wasDisabled;
+        wasDisabled.p = 0;
+        wasDisabled.f = 2;
+        *(char*)&wasDisabled.q = 1;
+        GFxValue_ObjectInterface_SetMember(object->unk00, object->unk10, "update_wasDisabled", &wasDisabled, (object->unk08 & 0x8f) == 8);
+        if ((wasDisabled.f & 0x40) != 0)
+            GFxValue_ObjectInterface_ObjectRelease((void*)wasDisabled.p, (char*)&wasDisabled, (int*)wasDisabled.q);
     }
     long long listPath = 0;
     ModManager_GetDownloadPath(object, g_pszMods, &listPath);

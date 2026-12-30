@@ -6,11 +6,11 @@
 #include <intrin.h>
 
 extern "C" void sub_140b696e0(__m128* self, float deltaTime, const __m128* force) {
-    __m128 v0 = _mm_set_ss(deltaTime);
-    v0 = _mm_shuffle_ps(v0, v0, 0x00);
+    __m128 scaled = _mm_set_ss(deltaTime);
+    scaled = _mm_shuffle_ps(scaled, scaled, 0x00);
     __m128 inverseMass = self[13];
-    v0 = _mm_mul_ps(v0, *force);
+    scaled = _mm_mul_ps(scaled, *force);
     inverseMass = _mm_shuffle_ps(inverseMass, inverseMass, 0xFF);
-    v0 = _mm_mul_ps(v0, inverseMass);
-    self[14] = _mm_add_ps(v0, self[14]);
+    scaled = _mm_mul_ps(scaled, inverseMass);
+    self[14] = _mm_add_ps(scaled, self[14]);
 }

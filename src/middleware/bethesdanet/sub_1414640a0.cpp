@@ -29,19 +29,19 @@ extern "C" char DAT_141acd328[];
 extern "C" char str_141acd350[];
 extern "C" char DAT_141acd380[];
 
-extern "C" void sub_1414640a0(Struct_1414640a0_self* self /* src: GUESS (medium) */, const unsigned short* from /* src: GUESS (medium) */, unsigned long long a3) {
+extern "C" void sub_1414640a0(Struct_1414640a0_self* self /* src: GUESS (medium) */, const unsigned short* from /* src: GUESS (medium) */, unsigned long long charCount /* src: GUESS (medium) */) {
     if (from) {
-        if (a3) {
+        if (charCount) {
             long long wideCount = (self->unk10 - self->unk00) >> 1;
             unsigned long long unk18 = self->unk18;
-            unsigned long long newLength = unk18 + a3;
+            unsigned long long newLength = unk18 + charCount;
             if (wideCount != 0 || newLength > 0x3B) {
                 std_vector_wchar_t_resize(self, newLength + 1, self);
                 if (wideCount == 0) {
                     crt_memcpy_s_6e6c0((void*)self->unk00, 2 * ((unsigned long long)((self->unk10 - self->unk00) >> 1)), &self->unk20, 2 * unk18);
                     self->unk20 = 0;
                 }
-                crt_memcpy_s_6e6c0(&((unsigned short*)self->unk00)[unk18], 2 * ((unsigned long long)((self->unk10 - self->unk00) >> 1) - unk18), from, 2 * a3);
+                crt_memcpy_s_6e6c0(&((unsigned short*)self->unk00)[unk18], 2 * ((unsigned long long)((self->unk10 - self->unk00) >> 1) - unk18), from, 2 * charCount);
                 ((unsigned short*)self->unk00)[newLength] = 0;
                 self->unk18 = newLength;
             } else {
@@ -52,14 +52,14 @@ extern "C" void sub_1414640a0(Struct_1414640a0_self* self /* src: GUESS (medium)
                     maxLength = 0x3B;
                 unsigned long long oldLength = self->unk18;
                 unsigned long long copy = maxLength - oldLength;
-                if (a3 < copy)
-                    copy = a3;
+                if (charCount < copy)
+                    copy = charCount;
                 crt_memcpy_s_6e6c0((char*)&self->unk20 + 2 * oldLength, 2 * copy, from, 2 * copy);
                 self->unk18 += copy;
                 *(unsigned short*)((char*)&self->unk20 + 2 * self->unk18) = 0;
             }
         }
-    } else if (a3 && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+    } else if (charCount && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
         if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))

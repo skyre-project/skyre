@@ -55,7 +55,7 @@ extern "C" char str_141a995e0[];
 extern "C" char desc_1419c09c0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long* sub_14115a9b0(__m128* a1, unsigned long long box /* src: GUESS (medium) */, unsigned long long hitArray /* src: GUESS (medium) */) {
+extern "C" unsigned long long* sub_14115a9b0(__m128* queryArgs /* src: GUESS (medium) */, unsigned long long box /* src: GUESS (medium) */, unsigned long long hitArray /* src: GUESS (medium) */) {
     Struct_14115a9b0_v* v = (Struct_14115a9b0_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14115a9b0_cur* cur = (Struct_14115a9b0_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
@@ -65,22 +65,22 @@ extern "C" unsigned long long* sub_14115a9b0(__m128* a1, unsigned long long box 
         v->unk08 = (unsigned long long)&cur->unk10;
     }
     int n = 0x80;
-    unsigned long long primitives = a1[2].m128_u64[0];
-    __m128 d = _mm_sub_ps(a1[4], a1[3]);
-    unsigned long long root = a1->m128_u64[0];
-    if (a1[1].m128_i32[0] > 0)
-        n = a1[1].m128_i32[0];
-    __m128 v16 = a1[3];
-    __m128 v17 = d;
-    hkKdTreeAabbQueryUtils_queryAabbInternal((void*)root, (void*)primitives, &v17, &v16, (void*)box, n, hitArray, 0, 0, 0);
+    unsigned long long primitives = queryArgs[2].m128_u64[0];
+    __m128 d = _mm_sub_ps(queryArgs[4], queryArgs[3]);
+    unsigned long long root = queryArgs->m128_u64[0];
+    if (queryArgs[1].m128_i32[0] > 0)
+        n = queryArgs[1].m128_i32[0];
+    __m128 boxLo = queryArgs[3];
+    __m128 boxExt = d;
+    hkKdTreeAabbQueryUtils_queryAabbInternal((void*)root, (void*)primitives, &boxExt, &boxLo, (void*)box, n, hitArray, 0, 0, 0);
     Struct_14115a9b0_res* res = (Struct_14115a9b0_res*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14115a9b0_res* v14 = res;
+    Struct_14115a9b0_res* resultRef = res;
     Struct_14115a9b0_c3* c3 = (Struct_14115a9b0_c3*)res->unk08;
     if ((unsigned long long)c3 < res->unk18) {
         c3->unk00 = desc_1419c09c0;
         res = (Struct_14115a9b0_res*)__rdtsc();
         c3->unk08 = (unsigned int)(unsigned long long)res;
-        v14->unk08 = (unsigned long long)&c3->unk10;
+        resultRef->unk08 = (unsigned long long)&c3->unk10;
     }
     return (unsigned long long*)res;
 }

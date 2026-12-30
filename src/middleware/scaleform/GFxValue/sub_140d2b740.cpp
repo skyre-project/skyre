@@ -13,8 +13,8 @@ struct Struct_140d2b740_r {
 };
 static_assert(sizeof(Struct_140d2b740_r) == 0x25E8, "Struct_140d2b740_r layout");
 }
-extern "C" unsigned int sub_140d2b740(GASEnvironment* a1) {
-    char* p = (char*)(*(void**)&a1->Target);
+extern "C" unsigned int sub_140d2b740(GASEnvironment* environment /* src: GUESS (high) */) {
+    char* p = (char*)(*(void**)&environment->Target);
     Struct_140d2b740_r* r = (Struct_140d2b740_r*)(*(char* (**)(void*))(*(char**)p + 0xa8))(p);
     return (unsigned int)(bool)(((r->unk25E0 & 0x40) == 0));
 }

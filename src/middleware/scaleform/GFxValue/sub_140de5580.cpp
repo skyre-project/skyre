@@ -10,8 +10,8 @@ extern "C" char GASPrototypeBase_DoesImplement(char* prototypePart /* src: SCALE
 extern "C" char sub_140de5580(char* self /* src: GUESS (high) */,
                               void* environment /* src: GUESS (high) */,
                               void* object /* src: GUESS (high) */,
-                              void* arg4 /* src: GUESS (high) */) {
+                              void* implementsKey /* src: GUESS (high) */) {
     if (self == object)
         return 1;
-    return GASPrototypeBase_DoesImplement(self + 0x108, environment, object, arg4);
+    return GASPrototypeBase_DoesImplement(self + 0x108, environment, object, implementsKey);
 }

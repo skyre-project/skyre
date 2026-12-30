@@ -4,6 +4,6 @@
 extern "C" char DAT_141b17028[];
 extern "C" long long bnet_Entitlements_Converter_ConvertData(const char*, unsigned*, const char*, char*, long long);  // 14143a690
 
-extern "C" long long sub_14143a500(long long a1, long long a2, long long a3, long long a4) {
-    return bnet_Entitlements_Converter_ConvertData((const char*)a1, (unsigned*)a2, str_categoryID, (char*)a3, a4);
+extern "C" long long sub_14143a500(long long json /* src: GUESS (medium) */, long long outId /* src: GUESS (medium) */, long long result /* src: GUESS (medium) */, long long error /* src: GUESS (medium) */) {
+    return bnet_Entitlements_Converter_ConvertData((const char*)json, (unsigned*)outId, str_categoryID, (char*)result, error);
 }

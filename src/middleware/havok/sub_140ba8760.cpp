@@ -8,11 +8,11 @@ extern "C" char DAT_1419fb400[];
 extern "C" char DAT_1418664b0[];
 extern "C" char DAT_141820b98[];
 
-extern "C" void** sub_140ba8760(hkpGunProjectile* a1) {
-    *(void**)a1 = hkpGunProjectile_vftable;
-    *(void**)&static_cast<hkpContactListener&>(*a1) = hkpGunProjectile_vftable_10;
-    hkpGunProjectile_destroyBody(a1);
-    *(void**)&static_cast<hkpContactListener&>(*a1) = hkpContactListener_vftable;
-    *(void**)a1 = hkBaseObject_vftable;
+extern "C" void** sub_140ba8760(hkpGunProjectile* self /* src: GUESS (high) */) {
+    *(void**)self = hkpGunProjectile_vftable;
+    *(void**)&static_cast<hkpContactListener&>(*self) = hkpGunProjectile_vftable_10;
+    hkpGunProjectile_destroyBody(self);
+    *(void**)&static_cast<hkpContactListener&>(*self) = hkpContactListener_vftable;
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

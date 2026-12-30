@@ -11,9 +11,9 @@ static_assert(sizeof(Struct_140c47160_a1) == 0x10, "Struct_140c47160_a1 layout")
 }
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 
-extern "C" char* sub_140c47160(Struct_140c47160_a1* a1, unsigned edx) {
+extern "C" char* sub_140c47160(Struct_140c47160_a1* pair /* src: GUESS (medium) */, unsigned edx) {
     typedef char* (*F2)(char*, unsigned);
-    if (!a1) return 0;
-    ((F2)hkStringPtr_ctor_a77c0)((char*)a1, edx);
-    return ((F2)hkStringPtr_ctor_a77c0)((char*)&a1->unk08, edx);
+    if (!pair) return 0;
+    ((F2)hkStringPtr_ctor_a77c0)((char*)pair, edx);
+    return ((F2)hkStringPtr_ctor_a77c0)((char*)&pair->unk08, edx);
 }

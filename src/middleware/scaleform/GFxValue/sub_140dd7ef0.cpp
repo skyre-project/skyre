@@ -33,24 +33,25 @@ extern "C" void* GRefCountWeakSupportImpl_CreateWeakProxy(char* self);  // 140cf
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140dd7ef0(GFxButtonCharacter* self) {
     GVClass_141a38d00* result = self->unk148;
     if (result)
         return result;
-    int v17 = 0x143;
+    int statId = 0x143;
     char propertyFlags;
     unsigned char buffer[32];
-    GVClass_141a38d00* object = (GVClass_141a38d00*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x70, &v17);
+    GVClass_141a38d00* object = (GVClass_141a38d00*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x70, &statId);
     if (object) {
         void* collector = ((void* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetGC)((char*)self);
-        void* v5 = GASGlobalContext_GetGC(collector);
-        GASObject_ctor_10ed0(object, v5);
+        void* gcContext = GASGlobalContext_GetGC(collector);
+        GASObject_ctor_10ed0(object, gcContext);
         *(char**)object = DAT_141a38d00;
         object->unk20 = DAT_141a38d48;
         object->unk68 = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);
-        Struct_140dd7ef0_v6* v6 = (Struct_140dd7ef0_v6*)((void* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
+        Struct_140dd7ef0_v6* environment = (Struct_140dd7ef0_v6*)((void* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
         GFxValueStorage* unkA8 = (GFxValueStorage*)self->unkA8;
-        char* unkF0 = (char*)&v6->unkF0;
+        char* unkF0 = (char*)&environment->unkF0;
         if (!object->unk30) {
             char* unk20 = (char*)object->unk20;
             long long constructorName = *(long long*)unkF0 + 0x280;

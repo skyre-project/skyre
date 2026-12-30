@@ -34,16 +34,16 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140b27c40(hkbClosestLocalFrameCollector* a1, char a2) {
-    hkbClosestLocalFrameCollector* p = a1;
+extern "C" void* sub_140b27c40(hkbClosestLocalFrameCollector* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    hkbClosestLocalFrameCollector* p = self;
     (((Struct_140b27c40_p_2*)p)->unk48) = hkBaseObject_vftable;
     (((Struct_140b27c40_p_2*)p)->unk10) = hkBaseObject_vftable;
     (*(void**)p) = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x90);
-        return a1;
+    if ((flags & 1) == 0)
+        return self;
+    if ((flags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x90);
+        return self;
     }
     unsigned short w = p->memSizeAndFlags;
     unsigned int v;
@@ -53,6 +53,6 @@ extern "C" void* sub_140b27c40(hkbClosestLocalFrameCollector* a1, char a2) {
         v = w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(a1, v);
-    return a1;
+    obj->blockFree(self, v);
+    return self;
 }

@@ -49,21 +49,22 @@ extern "C" char DAT_141afd3e0[];
 extern "C" char DAT_141b20b78[];
 extern "C" char DAT_141b20bb0[];
 
-extern "C" void* sub_14147fb60(void* a1, void* a2, void* a3, void* a4, void* bufferPtr /* src: GUESS (medium) */,
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_14147fb60(void* socket /* src: GUESS (low) */, void* session /* src: GUESS (low) */, void* scope /* src: GUESS (low) */, void* flags /* src: GUESS (low) */, void* bufferPtr /* src: GUESS (medium) */,
                                unsigned long long* timeoutPtr /* src: GUESS (medium) */, void* onDone /* src: GUESS (medium) */) {
     Struct_14147fb60_v* v = (Struct_14147fb60_v*)g_bnet_ModDetails_dtor_pItem(0x10D8);
-    __m128i v12 = _mm_loadu_si128((const __m128i*)bufferPtr);
+    __m128i bufferCopy = _mm_loadu_si128((const __m128i*)bufferPtr);
     v->unk00 = bnet_Job_vftable;
     v->unk08 = 0;
     v->unk10 = 0;
     bnet_Subscription_ctor(&v->unk18);
     v->unk00 = bnet_SecureSocket_SendOp_vftable;
     v->unk18 = bnet_SecureSocket_SendOp_vftable_for_Observable;
-    v->unk40 = a1;
-    v->unk48 = a2;
-    v->unk50 = a3;
-    v->unk58 = a4;
-    _mm_storeu_si128((__m128i*)&v->unk60, v12);
+    v->unk40 = socket;
+    v->unk48 = session;
+    v->unk50 = scope;
+    v->unk58 = flags;
+    _mm_storeu_si128((__m128i*)&v->unk60, bufferCopy);
     v->unk70 = 0;
     v->unk78 = 0;
     v->unk80 = 0;

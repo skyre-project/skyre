@@ -3,7 +3,7 @@
 #include "types/hkCpuWorldRayCastCollector.h"
 #include "skd_derived.h"
 
-extern "C" void* hkCpuWorldRayCastCollector_dtor(hkCpuWorldRayCastCollector* a1, char a2);  // 141127450
+extern "C" void* hkCpuWorldRayCastCollector_dtor(hkCpuWorldRayCastCollector* collector, char deleteFlags);  // 141127450
 
 extern "C" void* sub_14112742c(hkKdTreeCastCollector* self, char flags) {
     return hkCpuWorldRayCastCollector_dtor(SKD_DERIVED(hkCpuWorldRayCastCollector, self), flags);

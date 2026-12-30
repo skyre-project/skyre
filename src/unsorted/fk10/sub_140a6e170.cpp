@@ -75,7 +75,7 @@ struct Rec {
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count);  // 140114530
-extern "C" __int64 Json_Value_ctor_7bad0(__int64 a1, __int64 other);  // 140a7bad0
+extern "C" __int64 Json_Value_ctor_7bad0(__int64 valueOut, __int64 other);  // 140a7bad0
 extern "C" void* Json_Value_ctor_7bcb0(char* self, char* text);  // 140a7bcb0
 extern "C" void* Json_Value_ctor_7be00(void* self, const char* s);  // 140a7be00
 extern "C" void* Json_Value_ctor_7be50(void* self, int type);  // 140a7be50
@@ -84,7 +84,7 @@ extern "C" char* Json_Value_ctor_7bfa0(char* a, char* b);  // 140a7bfa0
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" void* Json_Value_assign(char* dst, char* other);  // 140a7cd50
 extern "C" Value* Json_Value_at_7d610(Value** dst, unsigned a2);  // 140a7d610
-extern "C" void* Json_Value_at_7d8b0(void** dst, const char* a2);  // 140a7d8b0
+extern "C" void* Json_Value_at_7d8b0(void** dst, const char* keyCStr);  // 140a7d8b0
 extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c

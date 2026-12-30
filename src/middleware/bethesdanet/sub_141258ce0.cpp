@@ -133,7 +133,7 @@ static_assert(sizeof(Struct_141258ce0_opt2) == 0x10, "Struct_141258ce0_opt2 layo
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" void* FixedString_FixedString_CopyBounded(void* a1, void* src);  // 141258a30
+extern "C" void* FixedString_FixedString_CopyBounded(void* dest, void* src);  // 141258a30
 extern "C" void FixedString_Append_59dd0(char* self, const char* text, unsigned long long length);  // 141259dd0
 extern "C" void FixedString_WarnUnless_5a220(void* a1, char condition, const char* message);  // 14125a220
 extern "C" void FixedString_WarnUnless_5a3a0(void* a1, char a2, const char* a3);  // 14125a3a0
@@ -170,31 +170,31 @@ __forceinline void LogFixedStringNullWarning() {
 
 }  // namespace
 
-extern "C" void* sub_141258ce0(Struct_141258ce0_a1* a1, const Struct_141258ce0_a2* other /* src: GUESS (medium) */) {
+extern "C" void* sub_141258ce0(Struct_141258ce0_a1* dest /* src: GUESS (medium) */, const Struct_141258ce0_a2* other /* src: GUESS (medium) */) {
     Guard g;
 
-    a1->unk08 = other->unk08;
+    dest->unk08 = other->unk08;
     if (other->unk08) {
-        a1->unk00 = other->unk00;
+        dest->unk00 = other->unk00;
     }
 
-    Struct_141258ce0_opt2* opt2 = (Struct_141258ce0_opt2*)&a1->unk10;
+    Struct_141258ce0_opt2* opt2 = (Struct_141258ce0_opt2*)&dest->unk10;
     opt2->unk08 = other->unk18;
     if (other->unk18) {
         opt2->unk00 = other->unk10;
     }
 
-    a1->unk20 = other->unk20;
-    a1->unk24 = other->unk24;
-    a1->unk28 = other->unk28;
+    dest->unk20 = other->unk20;
+    dest->unk24 = other->unk24;
+    dest->unk28 = other->unk28;
 
     const uint64_t* srcArr = (const uint64_t*)&other->unk30;
-    a1->unk30 = 0;
+    dest->unk30 = 0;
     uint64_t idx = 0;
     uint64_t count = *srcArr;
     if (count) {
         const uint64_t* p = srcArr + 1;
-        ptrdiff_t diff = (char*)&a1->unk30 - (const char*)srcArr;
+        ptrdiff_t diff = (char*)&dest->unk30 - (const char*)srcArr;
         do {
             *(uint64_t*)((char*)p + diff) = *p;
             ++idx;
@@ -202,14 +202,14 @@ extern "C" void* sub_141258ce0(Struct_141258ce0_a1* a1, const Struct_141258ce0_a
             count = *srcArr;
         } while (idx < count);
     }
-    a1->unk30 = count;
+    dest->unk30 = count;
 
-    a1->unk138 = other->unk138;
-    a1->unk140 = other->unk140;
-    a1->unk148 = other->unk148;
-    a1->unk150 = other->unk150;
+    dest->unk138 = other->unk138;
+    dest->unk140 = other->unk140;
+    dest->unk148 = other->unk148;
+    dest->unk150 = other->unk150;
 
-    Struct_141258ce0_fs1* fs1 = (Struct_141258ce0_fs1*)&a1->unk158;
+    Struct_141258ce0_fs1* fs1 = (Struct_141258ce0_fs1*)&dest->unk158;
     fs1->unk08 = 0;
     fs1->unk10 = 0;
     uint64_t len1 = other->unk160;
@@ -230,10 +230,10 @@ extern "C" void* sub_141258ce0(Struct_141258ce0_a1* a1, const Struct_141258ce0_a
         }
     }
 
-    FixedString_FixedString_CopyBounded(&a1->unk268, (void*)&other->unk268);
-    FixedString_FixedString_CopyBounded(&a1->unkA78, (void*)&other->unkA78);
+    FixedString_FixedString_CopyBounded(&dest->unk268, (void*)&other->unk268);
+    FixedString_FixedString_CopyBounded(&dest->unkA78, (void*)&other->unkA78);
 
-    Struct_141258ce0_fs2* fs2 = (Struct_141258ce0_fs2*)&a1->unk1288;
+    Struct_141258ce0_fs2* fs2 = (Struct_141258ce0_fs2*)&dest->unk1288;
     fs2->unk08 = 0;
     fs2->unk10 = 0;
     uint64_t len2 = other->unk1290;
@@ -255,16 +255,16 @@ extern "C" void* sub_141258ce0(Struct_141258ce0_a1* a1, const Struct_141258ce0_a
         }
     }
 
-    a1->unk1318 = other->unk1318;
+    dest->unk1318 = other->unk1318;
 
-    Struct_141258ce0_fs3* fs3 = (Struct_141258ce0_fs3*)&a1->unk1320;
+    Struct_141258ce0_fs3* fs3 = (Struct_141258ce0_fs3*)&dest->unk1320;
     fs3->unk08 = 0;
     fs3->unk10 = 0;
     FixedString_Append_59dd0((char*)fs3, (const char*)&other->unk1330, other->unk1328);
 
-    _mm_storeu_ps((float*)&a1->unk1430, _mm_loadu_ps((const float*)&other->unk1430));
-    _mm_storeu_ps((float*)&a1->unk1440, _mm_loadu_ps((const float*)&other->unk1440));
-    _mm_storeu_ps((float*)&a1->unk1450, _mm_loadu_ps((const float*)&other->unk1450));
+    _mm_storeu_ps((float*)&dest->unk1430, _mm_loadu_ps((const float*)&other->unk1430));
+    _mm_storeu_ps((float*)&dest->unk1440, _mm_loadu_ps((const float*)&other->unk1440));
+    _mm_storeu_ps((float*)&dest->unk1450, _mm_loadu_ps((const float*)&other->unk1450));
 
-    return a1;
+    return dest;
 }

@@ -26,14 +26,14 @@ extern "C" double GMatrix2D_GetXScale(char* p);  // 140d03910
 extern "C" double GMatrix2D_GetYScale(char* p);  // 140d03940
 extern "C" long long GFxDisplayContext_EndFilters(GFxDisplayContext*, char*, long long, long long, bool, int, int, char*, char*);  // 140df00a0
 
-extern "C" long long sub_140deffa0(GFxDisplayContext* object /* src: GUESS (low) */, long long mask /* src: GUESS (medium) */, long long a3, Struct_140deffa0_a4* a4, float* transform /* src: GUESS (medium) */, int a6, int a7, char* parentMatrix /* src: GUESS (medium) */, char* imageAdjust /* src: GUESS (medium) */) {
+extern "C" long long sub_140deffa0(GFxDisplayContext* object /* src: GUESS (low) */, long long mask /* src: GUESS (medium) */, long long blendArg /* src: GUESS (low) */, Struct_140deffa0_a4* filterHandle /* src: GUESS (low) */, float* transform /* src: GUESS (medium) */, int widthArg /* src: GUESS (low) */, int heightArg /* src: GUESS (low) */, char* parentMatrix /* src: GUESS (medium) */, char* imageAdjust /* src: GUESS (medium) */) {
     *(void**)&object->pRealParentCxform = (void*)object->pParentCxform;
-    if (a4)
-        _InterlockedExchangeAdd((volatile long*)&a4->unk08, 1);
+    if (filterHandle)
+        _InterlockedExchangeAdd((volatile long*)&filterHandle->unk08, 1);
     Struct_140deffa0_v* v = (Struct_140deffa0_v*)object->pFilterRTT;
     if (v && _InterlockedExchangeAdd((volatile long*)&v->unk08, -1) == 1)
         (*(void (**)(void*, int))(v->unk00))(v, 1);
-    object->pFilterRTT = a4;
+    object->pFilterRTT = filterHandle;
     float x3 = transform[3];
     float x2 = transform[2];
     float x1 = transform[1];
@@ -42,9 +42,9 @@ extern "C" long long sub_140deffa0(GFxDisplayContext* object /* src: GUESS (low)
     object->mcRect_Top = x1;
     object->mcRect_Right = x2;
     object->mcRect_Bottom = x3;
-    object->mcWidth = a6;
-    object->mcHeight = a7;
+    object->mcWidth = widthArg;
+    object->mcHeight = heightArg;
     object->scrXScale = GMatrix2D_GetXScale((char*)&object->ViewportMatrix_M_);
     object->scrYScale = GMatrix2D_GetYScale((char*)&object->ViewportMatrix_M_);
-    return GFxDisplayContext_EndFilters(object, (char*)&object->IsInPrePass, mask, a3, true, a6, a7, parentMatrix, imageAdjust);
+    return GFxDisplayContext_EndFilters(object, (char*)&object->IsInPrePass, mask, blendArg, true, widthArg, heightArg, parentMatrix, imageAdjust);
 }

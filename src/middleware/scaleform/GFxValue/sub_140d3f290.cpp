@@ -38,6 +38,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GFxMovieRoot_InvokeAliasInfo_dtor(void* p);  // 140d40430
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d3f290(long long* self) {
     Struct_140d3f290_result* result = (Struct_140d3f290_result*)(*self);
     if (result) {
@@ -47,9 +48,9 @@ extern "C" long long sub_140d3f290(long long* self) {
             char* entries = (char*)(*self);
             if (((Struct_140d3f290_entries*)((char*)entries + offset))->unk10 != -2LL) {
                 GFxMovieRoot_InvokeAliasInfo_dtor((char*)entries + offset + 0x20);
-                Struct_140d3f290_v6* v6 = (Struct_140d3f290_v6*)(((Struct_140d3f290_entries*)((char*)entries + offset))->unk18);
-                if ((v6->unk10)-- == 1)
-                    GASStringNode_ReleaseNode((Obj*)v6);
+                Struct_140d3f290_v6* dropNode = (Struct_140d3f290_v6*)(((Struct_140d3f290_entries*)((char*)entries + offset))->unk18);
+                if ((dropNode->unk10)-- == 1)
+                    GASStringNode_ReleaseNode((Obj*)dropNode);
                 ((Struct_140d3f290_entries*)((char*)entries + offset))->unk10 = -2LL;
             }
             offset += 0x38;

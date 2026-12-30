@@ -24,26 +24,27 @@ extern "C" char GASFnCall_ThisPtrError(char* a, const char* b, long long c, long
 extern "C" void* GASFnCall_Arg(char* self, int i);  // 140d0c7f0
 extern "C" long long GASArrayObject_PushBack_6cd40(char* self, char* value);  // 140d6cd40
 
-extern "C" char sub_140d67d70(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 7))
-        return GASFnCall_ThisPtrError((char*)a1, "Array", 0, 0);
-    long long rax = (long long)a1->ThisPtr;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140d67d70(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 7))
+        return GASFnCall_ThisPtrError((char*)fnCall, "Array", 0, 0);
+    long long rax = (long long)fnCall->ThisPtr;
     char r = rax;
     int ebx = 0;
     Struct_140d67d70_rsi* rsi = (Struct_140d67d70_rsi*)(rax ? (char*)(rax - 0x20) : (char*)0);
-    if (a1->NArgs > 0) {
+    if (fnCall->NArgs > 0) {
         do {
-            void* v5 = GASFnCall_Arg((char*)a1, ebx);
-            r = GASArrayObject_PushBack_6cd40((char*)rsi, (char*)v5);
+            void* pushedItem = GASFnCall_Arg((char*)fnCall, ebx);
+            r = GASArrayObject_PushBack_6cd40((char*)rsi, (char*)pushedItem);
             ++ebx;
-        } while (ebx < a1->NArgs);
+        } while (ebx < fnCall->NArgs);
     }
     rsi->unk94 = 0;
-    GASValue* rbx = a1->Result;
-    unsigned long long v7 = rsi->unk78;
+    GASValue* rbx = fnCall->Result;
+    unsigned long long arrayLength = rsi->unk78;
     if (rbx->T >= 5u)
         GASValue_DropRefs((unsigned char*)rbx);
-    *(unsigned int*)&rbx->unk08 = v7;
+    *(unsigned int*)&rbx->unk08 = arrayLength;
     rbx->T = 4;
     return r;
 }

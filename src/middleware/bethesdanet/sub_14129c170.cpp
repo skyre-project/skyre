@@ -98,21 +98,22 @@ struct CallbackObj {
 
 }  // namespace
 
-extern "C" uint64_t sub_14129c170(char** a1, uint64_t a2, StdFunc* a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" uint64_t sub_14129c170(char** owner /* src: GUESS (low) */, uint64_t requestId /* src: GUESS (low) */, StdFunc* callback /* src: GUESS (low) */) {
 StdFuncGuard:
-    uint64_t v5 = 0xFFFFFFFFFFFFFFFFULL;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(*a1)) {
+    uint64_t resultId = 0xFFFFFFFFFFFFFFFFULL;
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(*owner)) {
         ReqParams req;
         req.v20 = nullptr;
         req.v21_lo = 0;
         req.v21_hi = 0;
         req.v22 = 0;
-        req.a2 = a2;
+        req.a2 = requestId;
 
         RetObj ret;
         {
             CallbackObj cb;
-            cb.v26_1 = a2;
+            cb.v26_1 = requestId;
             cb.v26_0 = vtbl_141ad5838;
             cb.v24 = (void***)&cb.v26_0;
             cb.v25 = DestroyObject_9f270;
@@ -133,45 +134,45 @@ StdFuncGuard:
             sub_1412e2ad0(&ret, *client, &req, &cb);
         }
 
-        v5 = ret.v17;
-        if (v5 != 0xFFFFFFFFFFFFFFFFULL) {
+        resultId = ret.v17;
+        if (resultId != 0xFFFFFFFFFFFFFFFFULL) {
             if (MemoryManager_Instance_uiinitFence != 2) {
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             }
-            void** v10 = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
-            if (v10) {
-                BSAsyncRequestBase_ctor(v10, &ret);
-                *v10 = vtbl_141ad1848;
-                void** fn_dst = v10 + 9;
+            void** reqBlock = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
+            if (reqBlock) {
+                BSAsyncRequestBase_ctor(reqBlock, &ret);
+                *reqBlock = vtbl_141ad1848;
+                void** fn_dst = reqBlock + 9;
                 fn_dst[7] = nullptr;
-                void* impl = a3->impl;
+                void* impl = callback->impl;
                 if (impl) {
-                    if (impl != (void*)a3) {
+                    if (impl != (void*)callback) {
                         fn_dst[7] = impl;
-                        a3->impl = nullptr;
+                        callback->impl = nullptr;
                     } else {
                         fn_dst[7] = (*(void* (**)(void*, void**))(*(uintptr_t*)impl + 0x8))(impl, fn_dst);
-                        void* impl2 = a3->impl;
+                        void* impl2 = callback->impl;
                         if (impl2) {
-                            bool not_local = (impl2 != (void*)a3);
+                            bool not_local = (impl2 != (void*)callback);
                             (*(void (**)(void*, bool))(*(uintptr_t*)impl2 + 0x20))(impl2, not_local);
-                            a3->impl = nullptr;
+                            callback->impl = nullptr;
                         }
                     }
                 }
             } else {
-                v10 = nullptr;
+                reqBlock = nullptr;
             }
-            BSPlatform_BSAsyncRequestMap_Add(v5, (unsigned long long)v10);
-            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)v5, "bnet::Mods::GetCuratedList", 0, 0);
+            BSPlatform_BSAsyncRequestMap_Add(resultId, (unsigned long long)reqBlock);
+            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)resultId, "bnet::Mods::GetCuratedList", 0, 0);
         }
     }
 
-    void* impl = a3->impl;
+    void* impl = callback->impl;
     if (impl) {
-        bool not_local = (impl != (void*)a3);
+        bool not_local = (impl != (void*)callback);
         (*(void (**)(void*, bool))(*(uintptr_t*)impl + 0x20))(impl, not_local);
-        a3->impl = nullptr;
+        callback->impl = nullptr;
     }
-    return v5;
+    return resultId;
 }

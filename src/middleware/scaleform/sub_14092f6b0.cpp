@@ -63,15 +63,15 @@ struct CallbackProcessor {
 
 }  // namespace
 
-extern "C" void sub_14092f6b0(GiftMenu* self, CallbackProcessor* a2) {
-    a2->Process(GStr(str_PlaySound), (void*)PlayMenuAcceptSound);
-    a2->Process(GStr(str_UpdateItem3D), (void*)GiftMenu_UpdateItem3D);
-    a2->Process(GStr(str_RequestItemCardInfo), (void*)GiftMenu_RequestItemCardInfo);
-    a2->Process(GStr(str_CloseMenu), (void*)UIMessageQueue_AddMessage_On_2fb00);
-    a2->Process(GStr(str_ItemSelect), (void*)GiftMenu_ItemSelect);
-    a2->Process(GStr(str_DisabledItemSelect), (void*)sub_14092fd70);
-    a2->Process(GStr(str_StartMouseRotation), (void*)MenuConfirm_SetTrue);
-    a2->Process(GStr(str_StopMouseRotation), (void*)MenuConfirm_SetFalse);
-    a2->Process(GStr(str_ZoomItemModel), (void*)GiftMenu_ZoomItemModel);
-    a2->Process(GStr(str_QuantitySliderOpen), (void*)GiftMenu_QuantitySliderOpen);
+extern "C" void sub_14092f6b0(GiftMenu* self, CallbackProcessor* processor /* src: GUESS (medium) */) {
+    processor->Process(GStr(str_PlaySound), (void*)PlayMenuAcceptSound);
+    processor->Process(GStr(str_UpdateItem3D), (void*)GiftMenu_UpdateItem3D);
+    processor->Process(GStr(str_RequestItemCardInfo), (void*)GiftMenu_RequestItemCardInfo);
+    processor->Process(GStr(str_CloseMenu), (void*)UIMessageQueue_AddMessage_On_2fb00);
+    processor->Process(GStr(str_ItemSelect), (void*)GiftMenu_ItemSelect);
+    processor->Process(GStr(str_DisabledItemSelect), (void*)sub_14092fd70);
+    processor->Process(GStr(str_StartMouseRotation), (void*)MenuConfirm_SetTrue);
+    processor->Process(GStr(str_StopMouseRotation), (void*)MenuConfirm_SetFalse);
+    processor->Process(GStr(str_ZoomItemModel), (void*)GiftMenu_ZoomItemModel);
+    processor->Process(GStr(str_QuantitySliderOpen), (void*)GiftMenu_QuantitySliderOpen);
 }

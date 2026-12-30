@@ -4,14 +4,15 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" float getVolumeFromAxes(void* vertices, unsigned count, unsigned stride, const __m128* a4);  // 141114f30
+extern "C" float getVolumeFromAxes(void* vertices, unsigned count, unsigned stride, const __m128* seedAxes);  // 141114f30
 extern "C" void getVolumeGradient(void* vertices, unsigned count, unsigned stride, void* axes, float step, void* buf);  // 141115100
-extern "C" float lineMinimize(void* vertices, unsigned a2, unsigned stride, void* start, float step, void* buf, int a6);  // 141115390
+extern "C" float lineMinimize(void* vertices, unsigned vertCount, unsigned stride, void* start, float step, void* buf, int iterLimit);  // 141115390
 extern "C" void hkGeometryUtils_MakeAxes(void* p, void* buf, float f, void* q);  // 141116490
 
 struct Opaque_141113b80_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_141113b80(Opaque_141113b80_a1* vertices /* src: GUESS (medium) */, unsigned numVertices /* src: GUESS (medium) */, unsigned stride /* src: GUESS (medium) */, __m128* startRotation /* src: GUESS (medium) */, __m128* bestRotation /* src: GUESS (medium) */, int maxIterations /* src: GUESS (medium) */) {
-    float v9 = 0.001f;
+    float stepSize = 0.001f;
     float volumeForAngle = getVolumeFromAxes(vertices, numVertices, stride, startRotation);
     bestRotation[0] = startRotation[0];
     bestRotation[1] = startRotation[1];
@@ -27,8 +28,8 @@ extern "C" float sub_141113b80(Opaque_141113b80_a1* vertices /* src: GUESS (medi
         unsigned sb = 0x38D1B717u;
         float stepc = *(float*)&sb;
         getVolumeGradient(vertices, numVertices, stride, bestRotation, stepc, buffer);
-        float newStep = lineMinimize(vertices, numVertices, stride, bestRotation, v9, buffer, maxIterations);
-        v9 = newStep;
+        float newStep = lineMinimize(vertices, numVertices, stride, bestRotation, stepSize, buffer, maxIterations);
+        stepSize = newStep;
         if (newStep < 0.0f)
             return volumeForAngle;
         hkGeometryUtils_MakeAxes(bestRotation, buffer, newStep, bestRotation);
@@ -41,7 +42,7 @@ extern "C" float sub_141113b80(Opaque_141113b80_a1* vertices /* src: GUESS (medi
             bestRotation[2] = savedRowC;
             return result;
         }
-        if (v9 >= 0.0000011920929f && ++iteration < maxIterations)
+        if (stepSize >= 0.0000011920929f && ++iteration < maxIterations)
             continue;
         return r;
     }

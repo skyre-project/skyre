@@ -6,9 +6,9 @@
 extern "C" unsigned int hkMultiThreadCheck_disableChecks(char* a);  // 140aa9690
 extern "C" unsigned int hkMultiThreadCheck_enableChecks(char* a);  // 140aa96a0
 
-extern "C" unsigned int sub_140b58c40(hkpWorld* self, int a2) {
+extern "C" unsigned int sub_140b58c40(hkpWorld* self, int enable /* src: GUESS (high) */) {
     char* p = (char*)&self->multiThreadCheck;
-    if (a2) {
+    if (enable) {
         hkMultiThreadCheck_disableChecks(p);
         return hkMultiThreadCheck_disableChecks((char*)&self->broadPhase->multiThreadCheck.threadId);
     } else {

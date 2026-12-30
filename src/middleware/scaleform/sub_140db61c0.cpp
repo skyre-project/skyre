@@ -7,8 +7,8 @@ extern "C" char GASPrototypeBase_DoesImplement(char* prototypePart /* src: GUESS
                                                char* object /* src: GUESS (high) */, void* arg4 /* src: GUESS (high) */);
 
 extern "C" char sub_140db61c0(char* self /* src: GUESS (high) */, void* environment /* src: GUESS (high) */,
-                              char* object /* src: GUESS (high) */, void* arg4 /* src: GUESS (high) */) {
+                              char* object /* src: GUESS (high) */, void* probeArg /* src: GUESS (high) */) {
     if (self == object)
         return 1;
-    return GASPrototypeBase_DoesImplement(self + 0x70, environment, object, arg4);
+    return GASPrototypeBase_DoesImplement(self + 0x70, environment, object, probeArg);
 }

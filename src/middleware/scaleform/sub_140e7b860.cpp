@@ -121,12 +121,13 @@ extern "C" unsigned int crt_libpadResetAccl(char* a);  // 140ea4bb0
 extern "C" unsigned int sub_140ea4bc0(char* a);
 extern "C" unsigned int sub_140ea4bd0(char* a);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140e7b860(unsigned int idx /* src: GUESS (low) */, Struct_140e7b860_a2* object /* src: GUESS (low) */) {
     union {
-        char v15;
+        char motionFilter;
         char v15_room[0x10];
     };  // stackobj: retail rsp0+0x18 next 0x8 room 0x10; sub_140ea4b80 touches 0x4 through it
-    Struct_140e7b860_v16* v16;
+    Struct_140e7b860_v16* padRecord;
     if (!g_bScePadInitialized)
         return 0x80920005;
     if (!object)
@@ -135,11 +136,11 @@ extern "C" unsigned int sub_140e7b860(unsigned int idx /* src: GUESS (low) */, S
         return 0x809200FF;
     if (crt_libpadCheckValidHandle(idx) >= 0) {
         sub_140e7b090((char*)object);
-        if (!scePad_FindHandle(idx, (char**)&v16, true)) {
-            crt_libpadGetMotionFilter(idx, &v15);
-            if (v16->unk148) {
+        if (!scePad_FindHandle(idx, (char**)&padRecord, true)) {
+            crt_libpadGetMotionFilter(idx, &motionFilter);
+            if (padRecord->unk148) {
                 char isConnected = GetGlobal_a5f30();
-                Struct_140e7b860_v7* copy = (Struct_140e7b860_v7*)v16;
+                Struct_140e7b860_v7* copy = (Struct_140e7b860_v7*)padRecord;
                 unsigned int unk0C = copy->unk148->unk0C;
                 if (!isConnected)
                     unk0C &= 0xFFFEFFFE;
@@ -150,7 +151,7 @@ extern "C" unsigned int sub_140e7b860(unsigned int idx /* src: GUESS (low) */, S
                 object->unk07 = *((char*)((Struct_140e7b860_unk148*)copy->unk148)->unk13);
                 object->unk09 = *(char*)&copy->unk148->unk15;
                 object->unk08 = *((char*)((Struct_140e7b860_unk148*)copy->unk148)->unk14);
-                if (copy->unk4C == 1 && (v15 & 8) != 0) {
+                if (copy->unk4C == 1 && (motionFilter & 8) != 0) {
                     Struct_140e7b860_s* s = (Struct_140e7b860_s*)copy->unk148;
                     object->unk0C = s->unk70;
                     object->unk10 = s->unk74;
@@ -167,7 +168,7 @@ extern "C" unsigned int sub_140e7b860(unsigned int idx /* src: GUESS (low) */, S
                     crt_libpadResetAccl((char*)&object->unk1C);
                     sub_140ea4bc0((char*)&object->unk28);
                 }
-                copy = (Struct_140e7b860_v7*)v16;
+                copy = (Struct_140e7b860_v7*)padRecord;
                 object->unk4C = 1;
                 object->unk68 = copy->unk01;
                 object->unk50 = *(unsigned long long*)copy->unk148;

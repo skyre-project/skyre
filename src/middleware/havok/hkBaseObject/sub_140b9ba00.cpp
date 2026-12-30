@@ -8,26 +8,26 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
 
-extern "C" void** sub_140b9ba00(hkpDisplayBindingData__PhysicsSystem* a1) {
-    RefObj* p = (RefObj*)a1->system;
+extern "C" void** sub_140b9ba00(hkpDisplayBindingData__PhysicsSystem* self /* src: GUESS (high) */) {
+    RefObj* p = (RefObj*)self->system;
     if (p)
         hkReferencedObject_RemoveReference(p);
-    a1->system = 0;
-    void** arr = (void**)a1->bindings.data;
-    int n = a1->bindings.size - 1;
+    self->system = 0;
+    void** arr = (void**)self->bindings.data;
+    int n = self->bindings.size - 1;
     for (long long i = n; i >= 0; i--) {
         RefObj* v = (RefObj*)arr[i];
         if (v)
             hkReferencedObject_RemoveReference(v);
         arr[i] = 0;
     }
-    int cap = a1->bindings.capacityAndFlags;
-    a1->bindings.size = 0;
+    int cap = self->bindings.capacityAndFlags;
+    self->bindings.size = 0;
     if (cap >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->bindings.data, (unsigned)((cap & 0x3fffffff) << 3));
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->bindings.data, (unsigned)((cap & 0x3fffffff) << 3));
     }
-    a1->bindings.data = 0;
-    a1->bindings.capacityAndFlags = 0x80000000;
-    *(void**)a1 = hkBaseObject_vftable;
+    self->bindings.data = 0;
+    self->bindings.capacityAndFlags = 0x80000000;
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

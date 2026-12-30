@@ -30,7 +30,7 @@ struct Slot {
 };
 }
 
-extern "C" __int64* sub_1412ae520(__int64* a1, __int64* out /* src: GUESS (medium) */) {
+extern "C" __int64* sub_1412ae520(__int64* source /* src: GUESS (medium) */, __int64* out /* src: GUESS (medium) */) {
     Slot s1;
     Slot s2;
     unsigned char cleanupFlags;
@@ -39,7 +39,7 @@ extern "C" __int64* sub_1412ae520(__int64* a1, __int64* out /* src: GUESS (mediu
 
     Struct_1412ae520_v4* newCallback = (Struct_1412ae520_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     ((unsigned long long*)newCallback)[0] = (unsigned long long)bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_Document_5_1_1_bnet_impl_StdAllocat;
-    __int64 callable = a1[1];
+    __int64 callable = source[1];
     if (callable) {
         slot = (Slot*)(*(void* (**)(void*, void*, void*, unsigned, int, unsigned long long))(*(char**)callable + 0x10))(
             (void*)callable, &s2, &newCallback->unk18, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
@@ -74,8 +74,8 @@ extern "C" __int64* sub_1412ae520(__int64* a1, __int64* out /* src: GUESS (mediu
     *(unsigned char*)&newCallback->unk2C0 = 0;
     ((unsigned long long*)newCallback)[0x98] = 0;
     *(unsigned char*)&newCallback->unk4C8 = 0;
-    ((unsigned long long*)newCallback)[0xF] = a1[0xF];
-    ((unsigned long long*)newCallback)[0x98] = a1[0x98];
+    ((unsigned long long*)newCallback)[0xF] = source[0xF];
+    ((unsigned long long*)newCallback)[0x98] = source[0x98];
     ((unsigned long long*)newCallback)[0] = (unsigned long long)bnet_Callback_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_Document_5_1_1_bnet_impl_StdAllocator_bnet_Legal;
 
     out[0] = (__int64)newCallback;

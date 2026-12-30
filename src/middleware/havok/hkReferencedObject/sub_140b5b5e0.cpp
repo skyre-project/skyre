@@ -51,7 +51,7 @@ extern "C" void* DAT_1420bce08;
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" long long hkpWorld_removeAll(hkpWorld* self);  // 140b5be80
 extern "C" void sub_140b61f30(char* a, char* b);
 extern "C" void hkpWorldCallbackUtil_fireWorldDeleted(hkpWorld* self);  // 140b6c290
@@ -79,167 +79,168 @@ __forceinline void hkContainerHeapFree(char* base, int off) {
 }
 }
 
-extern "C" void sub_140b5b5e0(hkpWorld* a1) {
-    Struct_140b531c0* v1 = (Struct_140b531c0*)a1->multithreadedSimulationJobData;
-    *(void**)a1 = vtbl_1419f4f58;
-    if (v1) {
-        if (v1->unk128) {
-            hkTlsChunkFree(v1->unk128, 0x200);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140b5b5e0(hkpWorld* self /* src: GUESS (high) */) {
+    Struct_140b531c0* jobData = (Struct_140b531c0*)self->multithreadedSimulationJobData;
+    *(void**)self = vtbl_1419f4f58;
+    if (jobData) {
+        if (jobData->unk128) {
+            hkTlsChunkFree(jobData->unk128, 0x200);
         }
-        hkTlsChunkFree(v1, 0x170);
+        hkTlsChunkFree(jobData, 0x170);
     }
 
-    hkReferencedObject_RemoveReference((RefObj*)a1->maintenanceMgr);
-    LPCRITICAL_SECTION cs1 = (LPCRITICAL_SECTION)a1->modifyConstraintCriticalSection;
-    a1->maintenanceMgr = nullptr;
+    hkReferencedObject_RemoveReference((RefObj*)self->maintenanceMgr);
+    LPCRITICAL_SECTION cs1 = (LPCRITICAL_SECTION)self->modifyConstraintCriticalSection;
+    self->maintenanceMgr = nullptr;
     if (cs1) {
         DeleteCriticalSection(cs1);
         hkTlsChunkFree(cs1, 0x28);
-        a1->modifyConstraintCriticalSection = nullptr;
+        self->modifyConstraintCriticalSection = nullptr;
     }
 
-    LPCRITICAL_SECTION cs2 = (LPCRITICAL_SECTION)a1->propertyMasterLock;
+    LPCRITICAL_SECTION cs2 = (LPCRITICAL_SECTION)self->propertyMasterLock;
     if (cs2) {
         DeleteCriticalSection(cs2);
         hkTlsChunkFree(cs2, 0x28);
-        a1->propertyMasterLock = nullptr;
+        self->propertyMasterLock = nullptr;
     }
 
-    LPCRITICAL_SECTION cs3 = (LPCRITICAL_SECTION)a1->islandDirtyListCriticalSection;
+    LPCRITICAL_SECTION cs3 = (LPCRITICAL_SECTION)self->islandDirtyListCriticalSection;
     if (cs3) {
         DeleteCriticalSection(cs3);
         hkTlsChunkFree(cs3, 0x28);
-        a1->islandDirtyListCriticalSection = nullptr;
+        self->islandDirtyListCriticalSection = nullptr;
     }
 
-    RefObj* v11 = (RefObj*)a1->memoryWatchDog;
-    if (v11) {
-        hkReferencedObject_RemoveReference(v11);
+    RefObj* watchDog = (RefObj*)self->memoryWatchDog;
+    if (watchDog) {
+        hkReferencedObject_RemoveReference(watchDog);
     }
-    a1->memoryWatchDog = nullptr;
+    self->memoryWatchDog = nullptr;
 
-    hkpWorld_removeAll(a1);
+    hkpWorld_removeAll(self);
 
     unsigned char dummyOut;
-    a1->RemoveEntity(&dummyOut, (char*)a1->fixedRigidBody);
+    self->RemoveEntity(&dummyOut, (char*)self->fixedRigidBody);
 
-    char* v12 = (char*)a1->fixedIsland;
-    a1->fixedRigidBody = nullptr;
-    sub_140b61f30((char*)a1, v12);
+    char* fixedIslandPtr = (char*)self->fixedIsland;
+    self->fixedRigidBody = nullptr;
+    sub_140b61f30((char*)self, fixedIslandPtr);
 
-    hkpSimulationIsland* v13 = a1->fixedIsland;
-    if (v13) {
-        ((void (*)(void*, unsigned int))(*(hkpSimulationIsland_vtbl**)v13)->__vecDelDtor)(v13, 1);
+    hkpSimulationIsland* islandToFree = self->fixedIsland;
+    if (islandToFree) {
+        ((void (*)(void*, unsigned int))(*(hkpSimulationIsland_vtbl**)islandToFree)->__vecDelDtor)(islandToFree, 1);
     }
 
-    intptr_t count = a1->worldExtensions.size;
+    intptr_t count = self->worldExtensions.size;
     intptr_t i = 0;
-    a1->fixedIsland = nullptr;
+    self->fixedIsland = nullptr;
     if (count > 0) {
         do {
-            char** arr = (char**)a1->worldExtensions.data;
+            char** arr = (char**)self->worldExtensions.data;
             Struct_140b5b5e0_elem* elem = (Struct_140b5b5e0_elem*)arr[i];
-            (*(void (**)(void*, char*))(elem->unk00)->unk20)(elem, (char*)a1);
+            (*(void (**)(void*, char*))(elem->unk00)->unk20)(elem, (char*)self);
             elem->unk10 = nullptr;
             hkReferencedObject_RemoveReference((RefObj*)elem);
             ++i;
         } while (i < count);
     }
 
-    hkpWorldCallbackUtil_fireWorldDeleted(a1);
+    hkpWorldCallbackUtil_fireWorldDeleted(self);
 
-    hkReferencedObject_RemoveReference((RefObj*)a1->broadPhase);
-    RefObj* v17 = (RefObj*)a1->collisionDispatcher;
-    a1->broadPhase = nullptr;
-    hkReferencedObject_RemoveReference(v17);
+    hkReferencedObject_RemoveReference((RefObj*)self->broadPhase);
+    RefObj* dispatcherRef = (RefObj*)self->collisionDispatcher;
+    self->broadPhase = nullptr;
+    hkReferencedObject_RemoveReference(dispatcherRef);
 
-    char* v18 = (char*)a1->broadPhaseDispatcher;
-    a1->collisionDispatcher = nullptr;
-    if (v18) {
-        hkpBroadPhaseListener_dtor_03d60(v18);
-        hkTlsChunkFree(v18, 0x218);
+    char* phaseDispatch = (char*)self->broadPhaseDispatcher;
+    self->collisionDispatcher = nullptr;
+    if (phaseDispatch) {
+        hkpBroadPhaseListener_dtor_03d60(phaseDispatch);
+        hkTlsChunkFree(phaseDispatch, 0x218);
     }
 
-    RefObj* v20 = (RefObj*)a1->broadPhaseBorder;
-    if (v20) {
-        hkReferencedObject_RemoveReference(v20);
+    RefObj* borderRef = (RefObj*)self->broadPhaseBorder;
+    if (borderRef) {
+        hkReferencedObject_RemoveReference(borderRef);
     }
 
-    hkpPhantomBroadPhaseListener* v21 = a1->phantomBroadPhaseListener;
-    if (v21) {
-        ((void (*)(void*, unsigned int))(*(hkpPhantomBroadPhaseListener_vtbl**)v21)->__vecDelDtor)(v21, 1);
+    hkpPhantomBroadPhaseListener* phantomListener = self->phantomBroadPhaseListener;
+    if (phantomListener) {
+        ((void (*)(void*, unsigned int))(*(hkpPhantomBroadPhaseListener_vtbl**)phantomListener)->__vecDelDtor)(phantomListener, 1);
     }
 
-    hkpEntityEntityBroadPhaseListener* v22 = a1->entityEntityBroadPhaseListener;
-    if (v22) {
-        ((void (*)(void*, unsigned int))(*(hkpEntityEntityBroadPhaseListener_vtbl**)v22)->__vecDelDtor)(v22, 1);
+    hkpEntityEntityBroadPhaseListener* entityListener = self->entityEntityBroadPhaseListener;
+    if (entityListener) {
+        ((void (*)(void*, unsigned int))(*(hkpEntityEntityBroadPhaseListener_vtbl**)entityListener)->__vecDelDtor)(entityListener, 1);
     }
 
-    hkpBroadPhaseBorderListener* v23 = a1->broadPhaseBorderListener;
-    if (v23) {
-        ((void (*)(void*, unsigned int))(*(hkpBroadPhaseBorderListener_vtbl**)v23)->__vecDelDtor)(v23, 1);
+    hkpBroadPhaseBorderListener* borderListener = self->broadPhaseBorderListener;
+    if (borderListener) {
+        ((void (*)(void*, unsigned int))(*(hkpBroadPhaseBorderListener_vtbl**)borderListener)->__vecDelDtor)(borderListener, 1);
     }
 
-    hkReferencedObject_RemoveReference((RefObj*)a1->collisionFilter);
-    hkReferencedObject_RemoveReference((RefObj*)a1->convexListFilter);
+    hkReferencedObject_RemoveReference((RefObj*)self->collisionFilter);
+    hkReferencedObject_RemoveReference((RefObj*)self->convexListFilter);
 
-    hkpProcessCollisionInput* v26_pre = a1->collisionInput;
-    hkpCollisionAgentConfig* v24 = v26_pre->config;
-    if (v24) {
-        hkTlsChunkFree(v24, 0x10);
+    hkpProcessCollisionInput* v26_pre = self->collisionInput;
+    hkpCollisionAgentConfig* agentConfig = v26_pre->config;
+    if (agentConfig) {
+        hkTlsChunkFree(agentConfig, 0x10);
     }
 
-    hkpProcessCollisionInput* v26 = a1->collisionInput;
-    if (v26) {
-        if (v26->spareAgentSector) {
-            hkTlsChunkFree(v26->spareAgentSector, 0x200);
+    hkpProcessCollisionInput* procInput = self->collisionInput;
+    if (procInput) {
+        if (procInput->spareAgentSector) {
+            hkTlsChunkFree(procInput->spareAgentSector, 0x200);
         }
-        hkTlsChunkFree(v26, 0xA0);
+        hkTlsChunkFree(procInput, 0xA0);
     }
 
-    hkReferencedObject_RemoveReference((RefObj*)a1->simulation);
+    hkReferencedObject_RemoveReference((RefObj*)self->simulation);
 
-    char* v29 = (char*)a1->pendingOperations;
-    if (v29) {
-        hkpWorldOperationQueue_dtor(v29);
-        hkTlsChunkFree(v29, 0x38);
+    char* pendingQueue = (char*)self->pendingOperations;
+    if (pendingQueue) {
+        hkpWorldOperationQueue_dtor(pendingQueue);
+        hkTlsChunkFree(pendingQueue, 0x38);
     }
 
-    RefObj* v31 = (RefObj*)a1->kdTreeManager;
-    if (v31) {
-        hkReferencedObject_RemoveReference(v31);
+    RefObj* kdTreeRef = (RefObj*)self->kdTreeManager;
+    if (kdTreeRef) {
+        hkReferencedObject_RemoveReference(kdTreeRef);
     }
 
-    hkpViolatedConstraintArray* v32 = a1->violatedConstraintArray;
-    if (v32) {
-        hkTlsChunkFree(v32, 0x408);
+    hkpViolatedConstraintArray* violatedArray = self->violatedConstraintArray;
+    if (violatedArray) {
+        hkTlsChunkFree(violatedArray, 0x408);
     }
 
-    hkContainerHeapFree((char*)a1, 0x278);
-    hkContainerHeapFree((char*)a1, 0x268);
-    hkContainerHeapFree((char*)a1, 0x258);
-    hkContainerHeapFree((char*)a1, 0x248);
-    hkContainerHeapFree((char*)a1, 0x238);
-    hkContainerHeapFree((char*)a1, 0x228);
-    hkContainerHeapFree((char*)a1, 0x218);
-    hkContainerHeapFree((char*)a1, 0x208);
-    hkContainerHeapFree((char*)a1, 0x1F8);
-    hkContainerHeapFree((char*)a1, 0x1E8);
-    hkContainerHeapFree((char*)a1, 0x1D8);
-    hkContainerHeapFree((char*)a1, 0x1C8);
-    hkContainerHeapFree((char*)a1, 0x1B8);
-    hkContainerHeapFree((char*)a1, 0x1A8);
-    hkContainerHeapFree((char*)a1, 0x198);
+    hkContainerHeapFree((char*)self, 0x278);
+    hkContainerHeapFree((char*)self, 0x268);
+    hkContainerHeapFree((char*)self, 0x258);
+    hkContainerHeapFree((char*)self, 0x248);
+    hkContainerHeapFree((char*)self, 0x238);
+    hkContainerHeapFree((char*)self, 0x228);
+    hkContainerHeapFree((char*)self, 0x218);
+    hkContainerHeapFree((char*)self, 0x208);
+    hkContainerHeapFree((char*)self, 0x1F8);
+    hkContainerHeapFree((char*)self, 0x1E8);
+    hkContainerHeapFree((char*)self, 0x1D8);
+    hkContainerHeapFree((char*)self, 0x1C8);
+    hkContainerHeapFree((char*)self, 0x1B8);
+    hkContainerHeapFree((char*)self, 0x1A8);
+    hkContainerHeapFree((char*)self, 0x198);
 
-    RefObj* v49 = (RefObj*)a1->memoryWatchDog;
-    if (v49) {
-        hkReferencedObject_RemoveReference(v49);
+    RefObj* lateWatchDog = (RefObj*)self->memoryWatchDog;
+    if (lateWatchDog) {
+        hkReferencedObject_RemoveReference(lateWatchDog);
     }
-    a1->memoryWatchDog = nullptr;
+    self->memoryWatchDog = nullptr;
 
-    hkContainerHeapFree((char*)a1, 0x60);
-    hkContainerHeapFree((char*)a1, 0x50);
-    hkContainerHeapFree((char*)a1, 0x40);
+    hkContainerHeapFree((char*)self, 0x60);
+    hkContainerHeapFree((char*)self, 0x50);
+    hkContainerHeapFree((char*)self, 0x40);
 
-    *(void**)a1 = vtbl_141820b98;
+    *(void**)self = vtbl_141820b98;
 }

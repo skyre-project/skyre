@@ -34,18 +34,18 @@ struct ArrData {
 };
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" long long sub_1411380b0(ArrData* a1, int size /* src: GUESS (low) */, char** rootNode /* src: GUESS (low) */, int* rootIndex /* src: GUESS (low) */) {
-    int oldCount = a1->count;
-    int cap = a1->cap & 0x3fffffff;
+extern "C" long long sub_1411380b0(ArrData* nodeArr /* src: GUESS (medium) */, int size /* src: GUESS (low) */, char** rootNode /* src: GUESS (low) */, int* rootIndex /* src: GUESS (low) */) {
+    int oldCount = nodeArr->count;
+    int cap = nodeArr->cap & 0x3fffffff;
     if (cap < size) {
         int t = 2 * cap;
         int n = size;
         if (size < t) n = t;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, a1, n, 0x30);
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, nodeArr, n, 0x30);
     }
-    long long c = a1->count;
+    long long c = nodeArr->count;
     int diff = size - (int)c;
-    Struct_1411380b0_p* p = (Struct_1411380b0_p*)&((Struct_1411380b0_data_el*)a1->data)[c];
+    Struct_1411380b0_p* p = (Struct_1411380b0_p*)&((Struct_1411380b0_data_el*)nodeArr->data)[c];
     if (diff > 0) {
         long long n = diff;
         do {
@@ -54,8 +54,8 @@ extern "C" long long sub_1411380b0(ArrData* a1, int size /* src: GUESS (low) */,
             --n;
         } while (n);
     }
-    a1->count = size;
-    ArrData* b = (ArrData*)((Struct_1411380b0_a1*)a1)->unk10;
+    nodeArr->count = size;
+    ArrData* b = (ArrData*)((Struct_1411380b0_a1*)nodeArr)->unk10;
     int cap2 = b->cap & 0x3fffffff;
     if (cap2 < size) {
         int t = 2 * cap2;
@@ -67,6 +67,6 @@ extern "C" long long sub_1411380b0(ArrData* a1, int size /* src: GUESS (low) */,
         ((int*)b->data)[(long long)b->count] = i--;
     long long result = *rootIndex;
     if ((int)result != 0x7FFFFFFF)
-        *rootNode = (char*)&((Struct_1411380b0_data_el*)a1->data)[result];
+        *rootNode = (char*)&((Struct_1411380b0_data_el*)nodeArr->data)[result];
     return result;
 }

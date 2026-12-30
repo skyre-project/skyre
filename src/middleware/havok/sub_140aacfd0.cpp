@@ -10,6 +10,7 @@ extern "C" void hkStdioStreamReader_dtor_ace50(void* self);  // 140aace50
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" DWORD DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkStdioStreamReader* sub_140aacfd0(hkStdioStreamReader* self, char flags) {
     hkStdioStreamReader_dtor_ace50(self);
     if (!(flags & 1))
@@ -19,9 +20,9 @@ extern "C" hkStdioStreamReader* sub_140aacfd0(hkStdioStreamReader* self, char fl
         return self;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v5 = (w == 0xFFFF) ? 0x28u : (unsigned int)w;
+    unsigned int allocSize = (w == 0xFFFF) ? 0x28u : (unsigned int)w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, allocSize);
     return self;
 }

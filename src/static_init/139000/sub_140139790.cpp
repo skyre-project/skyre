@@ -3,18 +3,19 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
-extern "C" long long sub_140139790(unsigned long long* a1) {
-    unsigned long long* self = a1;
-    unsigned long long v2 = self[5];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140139790(unsigned long long* vecFields /* src: GUESS (medium) */) {
+    unsigned long long* self = vecFields;
+    unsigned long long buffer = self[5];
     long long result;
-    if (v2) {
-        if (((self[7] - v2) & 0xFFFFFFFFFFFFFFF8ULL) >= 0x1000) {
-            unsigned long long hdr = *(unsigned long long*)(v2 - 8);
-            if (v2 - hdr - 8 > 0x1F)
+    if (buffer) {
+        if (((self[7] - buffer) & 0xFFFFFFFFFFFFFFF8ULL) >= 0x1000) {
+            unsigned long long hdr = *(unsigned long long*)(buffer - 8);
+            if (buffer - hdr - 8 > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
-            v2 = hdr;
+            buffer = hdr;
         }
-        ((void (*)(unsigned long long))operator_delete_sized)(v2);
+        ((void (*)(unsigned long long))operator_delete_sized)(buffer);
         result = 0;
         self[5] = 0;
         self[6] = 0;

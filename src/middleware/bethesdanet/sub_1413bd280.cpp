@@ -37,33 +37,34 @@ extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void sub_1413d4070();
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
 
-extern "C" void* sub_1413bd280(void* object /* src: GUESS (low) */, void** a2, void** a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413bd280(void* object /* src: GUESS (low) */, void** sessionPair /* src: GUESS (medium) */, void** ownedSlot /* src: GUESS (medium) */) {
     Struct_14134dc00* self = (Struct_14134dc00*)object;
     bnet_Request_ctor_d39a0(object, 1, DAT_1420d6110, 0, 0, 0);
     self->unk00 = bnet_Account_QueryByEmailRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = a3[0];
-    self->unk23030 = a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    self->unk23028 = ownedSlot[0];
+    self->unk23030 = ownedSlot[1];
+    ownedSlot[0] = 0;
+    ownedSlot[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_bd880(object);
-    const wchar_t* v11 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&v11);
+    const wchar_t* contentType = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&contentType);
     self->unk00 = DAT_141b07360;
     bnet_Request_AddMaskedResponseField(object, "email_address");
     bnet_Request_AddStandardHeaders(object);
     ((void (*)(void*))sub_1413d4070)(object);
-    SP v10 = {0, 0};
-    Struct_1413bd280_r6* r6 = (Struct_1413bd280_r6*)a2[1];
+    SP sessionCopy = {0, 0};
+    Struct_1413bd280_r6* r6 = (Struct_1413bd280_r6*)sessionPair[1];
     if (r6) {
         _InterlockedIncrement((volatile long*)&r6->unk08);
-        r6 = (Struct_1413bd280_r6*)a2[1];
+        r6 = (Struct_1413bd280_r6*)sessionPair[1];
     }
-    v10.p = a2[0];
-    v10.c = (volatile long*)r6;
-    bnet_Request_AddSessionToken((Client*)object, v10, false);
-    volatile long* controlBlock = (volatile long*)a2[1];
+    sessionCopy.p = sessionPair[0];
+    sessionCopy.c = (volatile long*)r6;
+    bnet_Request_AddSessionToken((Client*)object, sessionCopy, false);
+    volatile long* controlBlock = (volatile long*)sessionPair[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
             (*(void (**)(void*))(*(char**)controlBlock))((void*)controlBlock);

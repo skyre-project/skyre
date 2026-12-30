@@ -55,20 +55,21 @@ extern "C" void sub_1412b71c0();
 extern "C" void DestroyObject_bd550(void*** a);  // 1412bd550
 extern "C" void bnet_Telemetry_SendCollectionEnabled(void* out, void* a, void* args, void* cbp);  // 141329900
 
-extern "C" long long sub_1412ba360(unsigned long long* a1, Struct_1412ba360_a2* object /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412ba360(unsigned long long* inputs /* src: GUESS (medium) */, Struct_1412ba360_a2* object /* src: GUESS (low) */) {
     long long result = -1;
     unsigned long long args[3];
     unsigned long long res[3];
     unsigned long long callbackHolder[3];
     char cbuf[0x4b0];
-    void** v15;
+    void** callbackVtable;
     void** curCbuf;
     void (*function)(void***);
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable((*(char**)g_pBSPlatform_BSBethesdaPlatform))) {
         args[0] = 0;
-        args[1] = a1[0];
-        args[2] = a1[1];
+        args[1] = inputs[0];
+        args[2] = inputs[1];
         ((Struct_1412ba360_cbuf*)cbuf)->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_9;
         curCbuf = (void**)cbuf;
         function = DestroyObject_bd550;
@@ -81,9 +82,9 @@ extern "C" long long sub_1412ba360(unsigned long long* a1, Struct_1412ba360_a2* 
         ((Struct_1412ba360_cbuf*)cbuf)->unk2A0 = 0;
         ((Struct_1412ba360_cbuf*)cbuf)->unk4A0 = 0;
         ((Struct_1412ba360_cbuf*)cbuf)->unk4A8 = 0;
-        v15 = (void**)bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
+        callbackVtable = (void**)bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
         long long* globalContext = ((long long* (*)())sub_1412b71c0)();
-        bnet_Telemetry_SendCollectionEnabled(res, (void*)*globalContext, args, &v15);
+        bnet_Telemetry_SendCollectionEnabled(res, (void*)*globalContext, args, &callbackVtable);
         if (function)
             function((void***)curCbuf);
         curCbuf = nullptr;

@@ -14,8 +14,8 @@ struct Tree;
 struct Node;
 extern "C" char* std_Tree_Buynode_29370(void* a, void* b, long long** c);  // 140129370
 extern "C" Node** std_Tree_Emplace_hint(Tree* t, Node** out, Node* where, unsigned long long* key, Node* nn);  // 1401293a0
-extern "C" Node** sub_1401292e0(Tree* object /* src: GUESS (low) */, Node** a2, Node* a3, void* unusedArg /* src: GUESS (low) */, long long** keyArgs /* src: GUESS (medium) */) {
-  Struct_1401292e0_v8* mapNode = (Struct_1401292e0_v8*)std_Tree_Buynode_29370(object, a2, keyArgs);
-  std_Tree_Emplace_hint(object, a2, a3, (unsigned long long*)&mapNode->unk20, (Node*)mapNode);
-  return a2;
+extern "C" Node** sub_1401292e0(Tree* object /* src: GUESS (low) */, Node** insertOut /* src: GUESS (medium) */, Node* hintNode /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, long long** keyArgs /* src: GUESS (medium) */) {
+  Struct_1401292e0_v8* mapNode = (Struct_1401292e0_v8*)std_Tree_Buynode_29370(object, insertOut, keyArgs);
+  std_Tree_Emplace_hint(object, insertOut, hintNode, (unsigned long long*)&mapNode->unk20, (Node*)mapNode);
+  return insertOut;
 }

@@ -23,15 +23,15 @@ struct LockRelease {
 };
 }
 
-extern "C" unsigned char sub_1413084b0(Struct_1413084b0_a1* a1) {
-    PSRWLOCK l = (PSRWLOCK)&a1->unk18;
+extern "C" unsigned char sub_1413084b0(Struct_1413084b0_a1* self /* src: GUESS (medium) */) {
+    PSRWLOCK l = (PSRWLOCK)&self->unk18;
     if (l) ((void (*)(PSRWLOCK))bnet_SharedMutex_lock)(l);
     LockRelease g{l};
     unsigned char r;
-    if (((char*)a1)[0xB0]) {
+    if (((char*)self)[0xB0]) {
         r = 0;
     } else {
-        ((char*)a1)[0xB0] = 1;
+        ((char*)self)[0xB0] = 1;
         r = 1;
     }
     return r;

@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_140e78210_self) == 0x38, "Struct_140e78210_self layo
 }
 extern "C" void GArrayData_Resize_7a950(void* rcx, unsigned long long newCapacity);  // 140e7a950
 
-extern "C" __int64 sub_140e78210(GFxMorphCharacterDef__Path* a1) {
-    GFxMorphCharacterDef__Path* self = a1;
+extern "C" __int64 sub_140e78210(GFxMorphCharacterDef__Path* path /* src: GUESS (medium) */) {
+    GFxMorphCharacterDef__Path* self = path;
     (*(unsigned long long*)&self->Edges) = 0;
     (((Struct_140e78210_self_3*)self)->unk20) = 0;
     (((Struct_140e78210_self_3*)self)->unk28) = 0;
@@ -38,5 +38,5 @@ extern "C" __int64 sub_140e78210(GFxMorphCharacterDef__Path* a1) {
     (*(unsigned long long*)self) = 0;
     self->Line = 0;
     GArrayData_Resize_7a950(&(*(unsigned long long*)&self->Edges), 0);
-    return (__int64)a1;
+    return (__int64)path;
 }

@@ -25,30 +25,30 @@ inline float heightAt(char* shape, unsigned int x, unsigned int y) {
 }
 }
 
-extern "C" unsigned long long sub_140b49e00(hkpTriSampledHeightFieldBvTreeShape* a1, __m128* a2, int* a3, int a4) {
-    hkpTriSampledHeightFieldCollection* shape0 = (hkpTriSampledHeightFieldCollection*)a1->childContainer.childShape;
-    long long limit = a4;
+extern "C" unsigned long long sub_140b49e00(hkpTriSampledHeightFieldBvTreeShape* bvShape /* src: GUESS (medium) */, __m128* queryAabb /* src: GUESS (medium) */, int* outIdx /* src: GUESS (medium) */, int maxEntries /* src: GUESS (medium) */) {
+    hkpTriSampledHeightFieldCollection* shape0 = (hkpTriSampledHeightFieldCollection*)bvShape->childContainer.childShape;
+    long long limit = maxEntries;
     __m128 box[2];
     unsigned int xmin, xmax, ymin, ymax;
     unsigned int flag;
-    box[1] = _mm_max_ps(_mm_sub_ps(a2[1], *(__m128*)&shape0->triangleExtrusion), a2[1]);
-    box[0] = _mm_min_ps(_mm_sub_ps(a2[0], *(__m128*)&shape0->triangleExtrusion), a2[0]);
+    box[1] = _mm_max_ps(_mm_sub_ps(queryAabb[1], *(__m128*)&shape0->triangleExtrusion), queryAabb[1]);
+    box[0] = _mm_min_ps(_mm_sub_ps(queryAabb[0], *(__m128*)&shape0->triangleExtrusion), queryAabb[0]);
     hkpTriSampledHeightFieldBvTreeShape_getExtentsForQueryAabb((unsigned char*)&flag, box, (char*)shape0, &xmin, &xmax, &ymin, &ymax);
     if (!(unsigned char)flag) return 0;
     unsigned int count = 0;
     long long n = 0;
     char* shape = (char*)hkpTriSampledHeightFieldCollection_GetHeightfield((char*)shape0);
-    if ((char)a1->wantAabbRejectionTest == 0) {
+    if ((char)bvShape->wantAabbRejectionTest == 0) {
         for (unsigned int x = xmin; x <= xmax; ++x) {
             if (ymin <= ymax) {
                 int idx = 2 * (int)(x + (ymin << 15));
                 for (unsigned int k = ymax - ymin + 1; k; --k) {
                     if (n < limit) {
-                        a3[n] = idx;
+                        outIdx[n] = idx;
                         ++count;
                         if (++n < limit) {
                             ++count;
-                            a3[n++] = idx | 1;
+                            outIdx[n++] = idx | 1;
                         }
                     }
                     idx += 0x10000;
@@ -65,11 +65,11 @@ extern "C" unsigned long long sub_140b49e00(hkpTriSampledHeightFieldBvTreeShape*
             int idx = 2 * (int)(x + (ymin << 15));
             for (unsigned int y = ymin; y <= ymax; ++y) {
                 if (n < limit) {
-                    a3[n] = idx;
+                    outIdx[n] = idx;
                     ++count;
                     if (++n < limit) {
                         ++count;
-                        a3[n++] = idx | 1;
+                        outIdx[n++] = idx | 1;
                     }
                 }
                 if (okA || okB) {

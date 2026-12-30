@@ -61,14 +61,15 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" void hkbFootIkDriver_computeGroundNormalByRaycasts(Struct_140ad4da0* self, void* a2, int numLegs, void* a4, void* hipPosition, void* pelvisTransform, __m128* groundNormalOut);  // 140ad5030
-extern "C" void sub_140ad5ac0(void* a1, void* a2, void* a3, __m128* a4);
+extern "C" void hkbFootIkDriver_computeGroundNormalByRaycasts(Struct_140ad4da0* self, void* legPoints, int numLegs, void* owner, void* hipPosition, void* pelvisTransform, __m128* groundNormalOut);  // 140ad5030
+extern "C" void sub_140ad5ac0(void* a1, void* owner, void* pelvisXf, __m128* normal);
 extern "C" bool hkCharacter_FitPlaneToPoints(void* character, void* points, int count, void* refNormal, __m128* outNormal);  // 140ad6220
 
 struct Opaque_140ad4da0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140ad4da0(Struct_140ad4da0* character /* src: GUESS (medium) */, void* a2, Struct_140ad4da0_a3* hipPosition /* src: GUESS (medium) */, Opaque_140ad4da0_a4* a4, __m128* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ad4da0(Struct_140ad4da0* character /* src: GUESS (medium) */, void* owner /* src: GUESS (medium) */, Struct_140ad4da0_a3* hipPosition /* src: GUESS (medium) */, Opaque_140ad4da0_a4* refNormal /* src: GUESS (medium) */, __m128* normalOut /* src: GUESS (medium) */) {
     intptr_t count = character->unk18;
-    char* v10 = ((Struct_140ad4da0_x40*)(((Struct_140ad4da0_x50*)(*(char**)(*(char**)a2 + 0x50)))->unk40))->unk88;
+    char* legSetup = ((Struct_140ad4da0_x40*)(((Struct_140ad4da0_x50*)(*(char**)(*(char**)owner + 0x50)))->unk40))->unk88;
 
     if ((int)count == 2) {
         Struct_140ad4da0_p* p = (Struct_140ad4da0_p*)character->unk10;
@@ -87,8 +88,8 @@ extern "C" void sub_140ad4da0(Struct_140ad4da0* character /* src: GUESS (medium)
         __m128 t0 = _mm_mul_ss(_mm_mul_ss(lenSq, rsqrt), rsqrt);
         __m128 invLen = _mm_mul_ss(_mm_mul_ss(half, rsqrt), _mm_sub_ss(three, t0));
         __m128 masked = _mm_andnot_ps(cmp, invLen);
-        *a5 = _mm_mul_ps(_mm_shuffle_ps(masked, masked, 0x00), sum);
-        sub_140ad5ac0(character, a2, hipPosition, a5);
+        *normalOut = _mm_mul_ps(_mm_shuffle_ps(masked, masked, 0x00), sum);
+        sub_140ad5ac0(character, owner, hipPosition, normalOut);
         return;
     }
 
@@ -117,14 +118,14 @@ extern "C" void sub_140ad4da0(Struct_140ad4da0* character /* src: GUESS (medium)
         } while (rem != 0);
     }
 
-    if (v10[0x42] != 0) {
-        hkbFootIkDriver_computeGroundNormalByRaycasts(character, buf, count, a2, hipPosition, a4, a5);
-    } else if (hkCharacter_FitPlaneToPoints(character, buf, count, a4, a5)) {
-        sub_140ad5ac0(character, a2, hipPosition, a5);
+    if (legSetup[0x42] != 0) {
+        hkbFootIkDriver_computeGroundNormalByRaycasts(character, buf, count, owner, hipPosition, refNormal, normalOut);
+    } else if (hkCharacter_FitPlaneToPoints(character, buf, count, refNormal, normalOut)) {
+        sub_140ad5ac0(character, owner, hipPosition, normalOut);
     } else {
         __m128 q = *(__m128*)&hipPosition->unk10;
         __m128 qw = _mm_shuffle_ps(q, q, 0xFF);
-        __m128 v = *(__m128*)&((Struct_140ad4da0_x40*)(((Struct_140ad4da0_x50*)(*(char**)(*(char**)a2 + 0x50)))->unk40))->unk30[0];
+        __m128 v = *(__m128*)&((Struct_140ad4da0_x40*)(((Struct_140ad4da0_x50*)(*(char**)(*(char**)owner + 0x50)))->unk40))->unk30[0];
         __m128 prod = _mm_mul_ps(q, v);
         __m128 py = _mm_shuffle_ps(prod, prod, 0x55);
         __m128 pxy = _mm_add_ss(py, prod);
@@ -139,7 +140,7 @@ extern "C" void sub_140ad4da0(Struct_140ad4da0* character /* src: GUESS (medium)
         __m128 w2 = _mm_add_ps(_mm_mul_ps(qw, qw), kVec4_Neg0p5);
         __m128 term = _mm_add_ps(_mm_mul_ps(w2, v), _mm_mul_ps(dot, q));
         __m128 res = _mm_add_ps(cross, term);
-        *a5 = _mm_add_ps(res, res);
+        *normalOut = _mm_add_ps(res, res);
     }
 
     hkMemoryRouter* lifoFree = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

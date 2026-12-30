@@ -19,13 +19,13 @@ static_assert(sizeof(Struct_140af9b90_p) == 0x28, "Struct_140af9b90_p layout");
 
 extern "C" char vtbl_1419e3f78[];
 
-extern "C" void* sub_140af9b90(void* a1) {
-    Struct_140af9b90_p* p = (Struct_140af9b90_p*)a1;
+extern "C" void* sub_140af9b90(void* self /* src: GUESS (high) */) {
+    Struct_140af9b90_p* p = (Struct_140af9b90_p*)self;
     p->unk08 = 0x1FFFF;
     *(void**)p = vtbl_1419e3f78;
     p->unk10 = 0;
     p->unk18 = 0;
     p->unk1C = 0x80000000u;
     p->unk20 = 0;
-    return a1;
+    return self;
 }

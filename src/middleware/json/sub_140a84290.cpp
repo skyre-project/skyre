@@ -41,6 +41,7 @@ extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(dllimport) void free(void* p);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char** sub_140a84290(char* object /* src: GUESS (low) */, char** out /* src: GUESS (medium) */, Struct_140a84290_a3* erased /* src: GUESS (medium) */) {
     Struct_140a84290_i* i = (Struct_140a84290_i*)erased->unk10;
     char* copy = (char*)erased;
@@ -54,12 +55,12 @@ extern "C" char** sub_140a84290(char* object /* src: GUESS (low) */, char** out 
         for (char* j = (char*)i->unk00; !j[0x19]; j = *(char**)j)
             i = (Struct_140a84290_i*)j;
     }
-    Struct_140a84290_v8* v8 = (Struct_140a84290_v8*)std_Tree_Json_Value_CZString_Json_Value_Extract(object, (char**)erased);
-    Json_Value_dtor((char*)&v8->unk30);
-    void* unk20 = v8->unk20;
-    if (unk20 && (v8->unk28 & 3) == 1)
+    Struct_140a84290_v8* victim = (Struct_140a84290_v8*)std_Tree_Json_Value_CZString_Json_Value_Extract(object, (char**)erased);
+    Json_Value_dtor((char*)&victim->unk30);
+    void* unk20 = victim->unk20;
+    if (unk20 && (victim->unk28 & 3) == 1)
         free(unk20);
-    ((void (*)(char*, unsigned))operator_delete_sized)((char*)v8, 0x58);
+    ((void (*)(char*, unsigned))operator_delete_sized)((char*)victim, 0x58);
     *out = (char*)i;
     return out;
 }

@@ -92,30 +92,30 @@ __forceinline float RoundHalfUp(float v) {
 
 }  // namespace
 
-extern "C" void sub_140941680(char* a1, void** a2, float* a3, int* a4, bool a5, bool a6) {
-    if (!a2)
+extern "C" void sub_140941680(char* slotTable /* src: GUESS (medium) */, void** entryRef /* src: GUESS (medium) */, float* a3, int* valueOut /* src: GUESS (medium) */, bool withSlots /* src: GUESS (medium) */, bool skipWorn /* src: GUESS (medium) */) {
+    if (!entryRef)
         return;
-    Struct_140941680_form* form = (Struct_140941680_form*)*a2;
+    Struct_140941680_form* form = (Struct_140941680_form*)*entryRef;
     unsigned char type = form->unk1A;
 
     if (type == 0x1a) {
         unsigned mask = form->unk1B8;
         bool worn;
         float r;
-        if (!a6 && ItemChange_GetWorn((char*)a2)) {
+        if (!skipWorn && ItemChange_GetWorn((char*)entryRef)) {
             worn = true;
-            if (a5) {
+            if (withSlots) {
                 r = 0.0f;
                 goto have_rating;
             }
         } else {
             worn = false;
         }
-        r = RoundHalfUp(((PlayerCharacter*)g_pPlayer)->GetArmorValue((InventoryEntryData*)a2));
+        r = RoundHalfUp(((PlayerCharacter*)g_pPlayer)->GetArmorValue((InventoryEntryData*)entryRef));
     have_rating:
         *a3 = r;
-        *a4 = InventoryEntryData_GetValue(a2);
-        if (!a5)
+        *valueOut = InventoryEntryData_GetValue(entryRef);
+        if (!withSlots)
             return;
 
         ScrapPtrArray seen;
@@ -123,7 +123,7 @@ extern "C" void sub_140941680(char* a1, void** a2, float* a3, int* a4, bool a5, 
             for (unsigned i = 0; i < 0x20; ++i) {
                 if (!((mask >> i) & 1))
                     continue;
-                SlotEntry* slots = *(SlotEntry**)a1;
+                SlotEntry* slots = *(SlotEntry**)slotTable;
                 unsigned found = 0xFFFFFFFF;
                 unsigned n = seen.size;
                 if (n) {
@@ -147,20 +147,20 @@ extern "C" void sub_140941680(char* a1, void** a2, float* a3, int* a4, bool a5, 
                 f.vtbl = vtbl_1417e1408;
                 if (idx != 0xFFFFFFFF)
                     seen.data[idx] = slots[i].form;
-                *a4 -= ((int*)((Struct_140941680_a1_h*)a1)->unk30)[(unsigned long long)i];
+                *valueOut -= ((int*)((Struct_140941680_a1_h*)slotTable)->unk30)[(unsigned long long)i];
             }
         }
         return;
     }
 
     if (type == 0x29) {
-        *a3 = RoundHalfUp(((PlayerCharacter*)g_pPlayer)->GetDamage(a2));
-        *a4 = InventoryEntryData_GetValue(a2);
-        if (!a5)
+        *a3 = RoundHalfUp(((PlayerCharacter*)g_pPlayer)->GetDamage(entryRef));
+        *valueOut = InventoryEntryData_GetValue(entryRef);
+        if (!withSlots)
             return;
         *a3 = *a3 - (g_AIProcess_float_2 + g_AIProcess_float);
-        *a4 -= g_AIProcess_data + g_AIProcess_data_2;
-        TESObjectWEAP* weap = (TESObjectWEAP*)*a2;
+        *valueOut -= g_AIProcess_data + g_AIProcess_data_2;
+        TESObjectWEAP* weap = (TESObjectWEAP*)*entryRef;
         TESObjectWEAP* equipped = ((PlayerCharacter*)g_pPlayer)->GetCurrentWeapon(0);
         if (!equipped)
             return;
@@ -194,12 +194,12 @@ extern "C" void sub_140941680(char* a1, void** a2, float* a3, int* a4, bool a5, 
     }
 
     if (type == 0x2a) {
-        float base = a5 ? g_ItemCard_GetEquipValueAndWeightChange_float : 0.0f;
-        *a3 = RoundHalfUp(((PlayerCharacter*)g_pPlayer)->GetDamage(a2)) - base;
-        int v = InventoryEntryData_GetValue(a2);
+        float base = withSlots ? g_ItemCard_GetEquipValueAndWeightChange_float : 0.0f;
+        *a3 = RoundHalfUp(((PlayerCharacter*)g_pPlayer)->GetDamage(entryRef)) - base;
+        int v = InventoryEntryData_GetValue(entryRef);
         int eq = 0;
-        if (a5)
+        if (withSlots)
             eq = g_AIProcess_SetCurrentAmmo_data;
-        *a4 = v - eq;
+        *valueOut = v - eq;
     }
 }

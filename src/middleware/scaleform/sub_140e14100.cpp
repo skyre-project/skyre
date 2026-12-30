@@ -20,12 +20,13 @@ extern "C" void GWaitable_HandlerArray_CallWaitHandlers(char* self);  // 140d759
 extern "C" __int64 GWaitable_HandlerArray_Release(char* a1);  // 140d762c0
 extern "C" __int64 RefCountImpl_Release(char* self);  // 140cf3250
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e14100(Struct_140e14100_a1* self) {
-    volatile __int64 v6 = 0;
+    volatile __int64 handlerArray = 0;
     volatile long* unk10 = (volatile long*)self->unk10;
     if (unk10) {
         _InterlockedExchangeAdd(unk10, 1);
-        v6 = (__int64)unk10;
+        handlerArray = (__int64)unk10;
     }
     _m_prefetchw(&self->ThreadFlags);
     long unk30;
@@ -38,9 +39,9 @@ extern "C" __int64 sub_140e14100(Struct_140e14100_a1* self) {
         oldFlags = self->ThreadFlags;
     } while (oldFlags != _InterlockedCompareExchange((volatile long*)&self->ThreadFlags, oldFlags | 2, oldFlags));
     __int64 result = RefCountImpl_Release((char*)self);
-    if (v6) {
-        GWaitable_HandlerArray_CallWaitHandlers((char*)v6);
-        return GWaitable_HandlerArray_Release((char*)v6);
+    if (handlerArray) {
+        GWaitable_HandlerArray_CallWaitHandlers((char*)handlerArray);
+        return GWaitable_HandlerArray_Release((char*)handlerArray);
     }
     return result;
 }

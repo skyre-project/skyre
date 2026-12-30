@@ -283,9 +283,9 @@ __forceinline bool bit(unsigned v, int n) { return ((unsigned char)(v >> n) & 1)
 struct MemoryManager;
 using u64 = uint64_t;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" char* hkpRigidBodyCinfo_ctor(char* a1);  // 140b69bd0
+extern "C" char* hkpRigidBodyCinfo_ctor(char* self);  // 140b69bd0
 extern "C" void bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, char* out);  // 1410484b0
-extern "C" int hkpRigidBody_getCinfo(char* a1, char* a2);  // 140b4cbd0
+extern "C" int hkpRigidBody_getCinfo(char* body, char* snapshot);  // 140b4cbd0
 extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(void* self);  // 140b4d460
 extern "C" float bhkRigidBody_GetInverseMass(char* self);  // 140b4f4b0
 extern "C" float bhkRigidBody_GethkMaxLinearVelocity(bhkRefObject* self);  // 14105ca70

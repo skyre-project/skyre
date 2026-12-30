@@ -115,57 +115,58 @@ struct alignas(16) Contact {
 };
 }
 
-extern "C" void sub_140c86da0(Struct_140c86da0_a1* a1, Struct_140c86da0_a2* a2, Struct_140c86da0_a3* a3, char** a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140c86da0(Struct_140c86da0_a1* sphereBody /* src: GUESS (low) */, Struct_140c86da0_a2* boxBody /* src: GUESS (low) */, Struct_140c86da0_a3* input /* src: GUESS (low) */, char** collector /* src: GUESS (low) */) {
     timerMark(str_TtSphereBox);
-    Struct_140c86da0_v11* v11 = (Struct_140c86da0_v11*)a1->unk10;
-    Struct_140c86da0_boxData* boxData = (Struct_140c86da0_boxData*)a2->unk00;
-    Struct_140c86da0_sphData* sphData = (Struct_140c86da0_sphData*)a1->unk00;
-    char* mat = (char*)a2->unk10;
-    __m128 v43;
-    hkVector4_setTransformedInversePos(&v43, (const __m128*)mat, (const __m128*)&v11->unk30);
+    Struct_140c86da0_v11* sphereMotion = (Struct_140c86da0_v11*)sphereBody->unk10;
+    Struct_140c86da0_boxData* boxData = (Struct_140c86da0_boxData*)boxBody->unk00;
+    Struct_140c86da0_sphData* sphData = (Struct_140c86da0_sphData*)sphereBody->unk00;
+    char* mat = (char*)boxBody->unk10;
+    __m128 localPos;
+    hkVector4_setTransformedInversePos(&localPos, (const __m128*)mat, (const __m128*)&sphereMotion->unk30);
 
     const __m128 absMask = *(const __m128*)kMask_AllA_copy2;
-    __m128 v39 = _mm_and_ps(v43, absMask);
+    __m128 localCenter = _mm_and_ps(localPos, absMask);
     __m128 ext = *(const __m128*)&boxData->unk30;
-    __m128 v14 = _mm_sub_ps(_mm_min_ps(v39, ext), v39);
-    __m128 v41 = _mm_undefined_ps();
-    __m128 v42;
-    __m128 v28;
-    float v26;
-    float v24;
+    __m128 clampDelta = _mm_sub_ps(_mm_min_ps(localCenter, ext), localCenter);
+    __m128 zeroVec = _mm_undefined_ps();
+    __m128 contactN;
+    __m128 contactDir;
+    float depth;
+    float sphRadius;
 
-    if ((_mm_movemask_ps(_mm_cmplt_ps(v14, _mm_setzero_ps())) & 7) == 0) {
-        float x = v39.m128_f32[0] - ext.m128_f32[0];
-        float y = v39.m128_f32[1] - ext.m128_f32[1];
-        float z = v39.m128_f32[2] - ext.m128_f32[2];
+    if ((_mm_movemask_ps(_mm_cmplt_ps(clampDelta, _mm_setzero_ps())) & 7) == 0) {
+        float x = localCenter.m128_f32[0] - ext.m128_f32[0];
+        float y = localCenter.m128_f32[1] - ext.m128_f32[1];
+        float z = localCenter.m128_f32[2] - ext.m128_f32[2];
         __m128 row;
         int idx;
         if (x <= y) {
             if (y > z) {
                 row = ((__m128*)mat)[1];
                 idx = 1;
-                v26 = y;
+                depth = y;
             } else {
                 row = ((__m128*)mat)[2];
                 idx = 2;
-                v26 = z;
+                depth = z;
             }
         } else if (x > z) {
             row = ((__m128*)mat)[0];
             idx = 0;
-            v26 = x;
+            depth = x;
         } else {
             row = ((__m128*)mat)[2];
             idx = 2;
-            v26 = z;
+            depth = z;
         }
-        v28 = _mm_shuffle_ps(row, _mm_unpackhi_ps(row, v41), 0xc4);
-        if (v43.m128_f32[idx] < 0.0f) v28 = _mm_xor_ps(v28, *(const __m128*)kMask_AllS);
-        v42 = v28;
-        v24 = sphData->unk20;
-        v26 = (v26 - boxData->unk20) - v24;
+        contactDir = _mm_shuffle_ps(row, _mm_unpackhi_ps(row, zeroVec), 0xc4);
+        if (localPos.m128_f32[idx] < 0.0f) contactDir = _mm_xor_ps(contactDir, *(const __m128*)kMask_AllS);
+        contactN = contactDir;
+        sphRadius = sphData->unk20;
+        depth = (depth - boxData->unk20) - sphRadius;
     } else {
-        __m128 sq = _mm_mul_ps(v14, v14);
+        __m128 sq = _mm_mul_ps(clampDelta, clampDelta);
         float sum = sq.m128_f32[2] + (sq.m128_f32[1] + sq.m128_f32[0]);
         __m128 x4 = _mm_set1_ps(sum);
         __m128 r = _mm_rsqrt_ss(x4);
@@ -177,34 +178,34 @@ extern "C" void sub_140c86da0(Struct_140c86da0_a1* a1, Struct_140c86da0_a2* a2, 
         t2 = _mm_sub_ss(t2, t4);
         t1 = _mm_mul_ss(t1, t2);
         __m128 inv = _mm_andnot_ps(m8, t1);
-        v24 = sphData->unk20;
+        sphRadius = sphData->unk20;
         inv = _mm_shuffle_ps(inv, inv, 0);
-        float rsum = v24 + boxData->unk20;
+        float rsum = sphRadius + boxData->unk20;
         float len = sum * inv.m128_f32[0];
-        v26 = len - rsum;
-        if (v26 > a3->unk10) goto done;
-        __m128 v27 = _mm_xor_ps(_mm_xor_ps(_mm_and_ps(v43, *(const __m128*)kMask_AllS_copy4), _mm_mul_ps(inv, v14)),
+        depth = len - rsum;
+        if (depth > input->unk10) goto done;
+        __m128 localNormal = _mm_xor_ps(_mm_xor_ps(_mm_and_ps(localPos, *(const __m128*)kMask_AllS_copy4), _mm_mul_ps(inv, clampDelta)),
                                 *(const __m128*)kMask_AllS);
         __m128* m = (__m128*)mat;
-        v28 = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v27, v27, 0x55), m[1]),
-                                    _mm_mul_ps(_mm_shuffle_ps(v27, v27, 0), m[0])),
-                         _mm_mul_ps(_mm_shuffle_ps(v27, v27, 0xaa), m[2]));
-        v42 = v28;
+        contactDir = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(localNormal, localNormal, 0x55), m[1]),
+                                    _mm_mul_ps(_mm_shuffle_ps(localNormal, localNormal, 0), m[0])),
+                         _mm_mul_ps(_mm_shuffle_ps(localNormal, localNormal, 0xaa), m[2]));
+        contactN = contactDir;
     }
     {
-        v42.m128_f32[3] = v26;
-        __m128 v35 = _mm_xor_ps(_mm_set_ss(v26), *(const __m128*)kMask_AllS_copy3);
-        v35 = _mm_sub_ss(v35, _mm_set_ss(v24));
-        __m128 pos = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v35, v35, 0), v28), *(__m128*)&v11->unk30);
+        contactN.m128_f32[3] = depth;
+        __m128 contactOff = _mm_xor_ps(_mm_set_ss(depth), *(const __m128*)kMask_AllS_copy3);
+        contactOff = _mm_sub_ss(contactOff, _mm_set_ss(sphRadius));
+        __m128 pos = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(contactOff, contactOff, 0), contactDir), *(__m128*)&sphereMotion->unk30);
         pos.m128_f32[3] = *(float*)kFloat_1_copy10;
         Contact c;
         c.pos = pos;
-        c.n0 = v42;
-        c.n1 = v42;
-        c.a1 = a1;
-        c.a2 = a2;
+        c.n0 = contactN;
+        c.n1 = contactN;
+        c.a1 = sphereBody;
+        c.a2 = boxBody;
         typedef void (*Fn)(char**, Contact*);
-        (*(Fn*)((char*)*a4 + 8))(a4, &c);
+        (*(Fn*)((char*)*collector + 8))(collector, &c);
     }
 done:
     timerMark(str_Et);

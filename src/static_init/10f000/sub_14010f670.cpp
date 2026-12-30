@@ -16,6 +16,7 @@ extern "C" bool BSScrapArrayAllocator_Reallocate(ScrapArr* a, unsigned minCap, u
 extern "C" void sub_14010fe20(ScrapArr* a, unsigned from, unsigned count);
 extern "C" void ReleaseTableEntryRange(ScrapArr* a, unsigned n, unsigned count);  // 14010f850
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" bool sub_14010f670(ScrapArr* a, unsigned n) {
     bool r = true;
     if (n == 0) {
@@ -40,28 +41,28 @@ extern "C" bool sub_14010f670(ScrapArr* a, unsigned n) {
         a->count = n;
         return r;
     }
-    unsigned v9 = a->count;
-    if (n == v9) {
+    unsigned oldCount = a->count;
+    if (n == oldCount) {
         r = true;
         a->count = n;
         return r;
     }
     if (n <= a->cap) {
-        if (n < v9) {
-            ReleaseTableEntryRange(a, n, v9 - n);
+        if (n < oldCount) {
+            ReleaseTableEntryRange(a, n, oldCount - n);
             a->count = n;
             return r;
         }
     } else {
         if (a->cap)
-            r = BSScrapArrayAllocator_Reallocate(a, n, v9, 0, 0, 0x10);
+            r = BSScrapArrayAllocator_Reallocate(a, n, oldCount, 0, 0, 0x10);
         else
             r = BSScrapArrayAllocator_Allocate(a, (int)n, 0x10);
         if (!r)
             return r;
-        v9 = a->count;
+        oldCount = a->count;
     }
-    sub_14010fe20(a, v9, n - v9);
+    sub_14010fe20(a, oldCount, n - oldCount);
     a->count = n;
     return r;
 }

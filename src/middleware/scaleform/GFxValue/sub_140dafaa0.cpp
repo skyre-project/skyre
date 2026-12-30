@@ -45,15 +45,16 @@ extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b
 extern "C" void* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 extern "C" void* GASFnCall_Arg(GASFnCall* self, long long z);
-extern "C" void GASPointObject_SetProperties_af960(char* a1, char* env, double* a3);  // 140daf960
+extern "C" void GASPointObject_SetProperties_af960(char* pointObject, char* env, double* a3);  // 140daf960
 extern "C" char DAT_1420cce50[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dafaa0(GASFnCall* object /* src: GUESS (low) */) {
     Struct_140d192f0* unk30 = (Struct_140d192f0*)object->Env;
     if ((*(int*)(uint32_t*)&object->NArgs) >= 0) {
-        alignas(8) unsigned char v18_ff[0x20];  // frame_fix: retail frame object v18 (v18,v19), class 20
+        alignas(8) unsigned char v18_ff[0x20];  // frame_fix: retail frame object xValue (xValue,v19), class 20
         typedef char v18_ff_t[8];
-        v18_ff_t& v18 = *reinterpret_cast<v18_ff_t*>(v18_ff + 0x0);
+        v18_ff_t& xValue = *reinterpret_cast<v18_ff_t*>(v18_ff + 0x0);
         typedef int v19_ff_t;
         v19_ff_t& memberX = *reinterpret_cast<v19_ff_t*>(v18_ff + 0x8);
         alignas(8) unsigned char v16_ff[0x20];  // frame_fix: retail frame object v16 (v16,v17), class 20
@@ -65,21 +66,21 @@ extern "C" void sub_140dafaa0(GASFnCall* object /* src: GUESS (low) */) {
         float destination[6];
         double screenCoordinates[2];
         float fl[4];
-        v18[0] = 4;
+        xValue[0] = 4;
         memberX = 0;
         memberYExtra = 0;
         memberY[0] = 4;
-        void* v3 = GASFnCall_Arg(object, 0);
-        GASValue_ctor_0b700(buffer, (char*)v3);
+        void* argValue = GASFnCall_Arg(object, 0);
+        GASValue_ctor_0b700(buffer, (char*)argValue);
         Struct_140dafaa0_v4* sourcePoint = (Struct_140dafaa0_v4*)GASValue_ToObject(buffer, (long long*)unk30);
         if (sourcePoint) {
             char* unk20 = (char*)&sourcePoint->unk20;
             (*(void (**)(void*, void*, long long, void*))(*(char**)unk20 + 0x20))(
-                unk20, unk30, (long long)unk30->unkF0 + 0x418, v18);
+                unk20, unk30, (long long)unk30->unkF0 + 0x418, xValue);
             (*(void (**)(void*, void*, long long, void*))(*(char**)unk20 + 0x20))(
                 unk20, unk30, (long long)unk30->unkF0 + 0x420, memberY);
             float pointY = GASValue_ToNumber((Val*)memberY, (char*)unk30);
-            double pointX = GASValue_ToNumber((Val*)v18, (char*)unk30);
+            double pointX = GASValue_ToNumber((Val*)xValue, (char*)unk30);
             fl[1] = pointY;
             fl[0] = pointX;
             void* movieRoot = GASEnvironment_GetMovieRoot((char*)(Struct_140d192f0*)object->Env);
@@ -88,25 +89,25 @@ extern "C" void sub_140dafaa0(GASFnCall* object /* src: GUESS (low) */) {
             destination[5] = ((Struct_140dafaa0_DAT_1420cce50*)g_MapMenu_GetVisibleRect_vector)->unk14;
             (*(void (**)(void*, float*, float*, void*))(*(char**)movieRoot + 0x200))(
                 movieRoot, &fl[2], &fl[0], destination);
-            GASObject* v11 = GASEnvironment_OperatorNew_2c5e0(
+            GASObject* pointObjectNode = GASEnvironment_OperatorNew_2c5e0(
                 (Struct_140d192f0*)object->Env,
                 ((Struct_140dafaa0_unkF0*)unk30->unkF0)->unk528,
                 (char*)((Struct_140d192f0*)object->Env)->unkF0 + 0x80,
                 0, 0xFFFFFFFF);
             *(double*)screenCoordinates = fl[2];
             screenCoordinates[1] = fl[3];
-            GASPointObject_SetProperties_af960((char*)v11, (char*)unk30, screenCoordinates);
-            GASValue_SetAsObject(((char*)(uint64_t)object->Result), (char*)v11);
-            if (v11) {
-                unsigned refCount = (unsigned int)(int32_t)v11->RefCount;
+            GASPointObject_SetProperties_af960((char*)pointObjectNode, (char*)unk30, screenCoordinates);
+            GASValue_SetAsObject(((char*)(uint64_t)object->Result), (char*)pointObjectNode);
+            if (pointObjectNode) {
+                unsigned refCount = (unsigned int)(int32_t)pointObjectNode->RefCount;
                 if ((refCount & 0x3ffffff) != 0) {
-                    v11->RefCount = refCount - 1;
-                    GRefCountBaseGC_323_ReleaseInternal((char*)v11);
+                    pointObjectNode->RefCount = refCount - 1;
+                    GRefCountBaseGC_323_ReleaseInternal((char*)pointObjectNode);
                 }
             }
         }
         GASValue_dtor(buffer);
         GASValue_dtor(memberY);
-        GASValue_dtor(v18);
+        GASValue_dtor(xValue);
     }
 }

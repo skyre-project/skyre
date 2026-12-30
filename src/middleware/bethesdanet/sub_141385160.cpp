@@ -14,8 +14,8 @@ extern "C" long long bnet_Endpoint_Set(long long address, unsigned short port, u
 extern "C" unsigned long long bnet_StringLength(long long str);  // 14128eb90
 extern "C" void FixedStringW_Assign_84e20(void* dst, long long text, unsigned long long n);  // 141384e20
 
-extern "C" long long sub_141385160(long long address /* src: GUESS (medium) */, long long a2, unsigned short port /* src: GUESS (medium) */, unsigned int kind /* src: GUESS (medium) */, Struct_141385160_a5* a5) {
-    unsigned long long stringLength = bnet_StringLength(a2);
-    FixedStringW_Assign_84e20(&a5->unk220, a2, stringLength + 1);
-    return bnet_Endpoint_Set(address, port, kind, (long long)a5);
+extern "C" long long sub_141385160(long long address /* src: GUESS (medium) */, long long hostText /* src: GUESS (medium) */, unsigned short port /* src: GUESS (medium) */, unsigned int kind /* src: GUESS (medium) */, Struct_141385160_a5* endpoint /* src: GUESS (medium) */) {
+    unsigned long long stringLength = bnet_StringLength(hostText);
+    FixedStringW_Assign_84e20(&endpoint->unk220, hostText, stringLength + 1);
+    return bnet_Endpoint_Set(address, port, kind, (long long)endpoint);
 }

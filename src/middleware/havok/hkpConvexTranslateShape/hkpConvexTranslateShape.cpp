@@ -108,7 +108,7 @@ static_assert(sizeof(Struct_140b42370_tv2) == 0x20, "Struct_140b42370_tv2 layout
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419eb1e0[];
 extern "C" char DAT_1419c09c0[];
-extern "C" void hkTransform_setMul(void* dst, void* a2, void* a3);  // 140aa43a0
+extern "C" void hkTransform_setMul(void* dst, void* rotation, void* transform);  // 140aa43a0
 namespace {
 struct RayInput {
     __m128 m_from;
@@ -134,26 +134,27 @@ struct TempCdBody {
 extern "C" char DAT_143262090[];
 
 // sub_140b42280  name: hkpConvexTranslateShape::getCollisionSpheresImpl  // src: HAVOK_SDK (vtable slot 0xc of hkpConvexTranslateShape, declared by hkpSphereRepShape: hkSphere* getCollisionSpheresImpl(hkSphere* sphereBuffer))
-// Calls obj->vt[0x60]() for a __m128 array and obj->vt[0x58]() for its count, adds this+0x40 to each element into a2, returns a2.
-void* hkpConvexTranslateShape::getCollisionSpheresImpl_140b42280(char* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Calls obj->vt[0x60]() for a __m128 array and obj->vt[0x58]() for its count, adds this+0x40 to each element into outSpheres, returns outSpheres.
+void* hkpConvexTranslateShape::getCollisionSpheresImpl_140b42280(char* outSpheres /* src: GUESS (medium) */) {
     SKD_FN(140b42280);
-    __m128* v4 = (__m128*)(*(void* (**)(void*))(*(char**)this->childShape.childShape + 0x60))(this->childShape.childShape);
+    __m128* childSpheres = (__m128*)(*(void* (**)(void*))(*(char**)this->childShape.childShape + 0x60))(this->childShape.childShape);
     int n = (*(int (**)(void*))(*(char**)this->childShape.childShape + 0x58))(this->childShape.childShape);
     if (n > 0) {
         unsigned cnt = n;
-        ptrdiff_t d = a2 - (char*)v4;
+        ptrdiff_t d = outSpheres - (char*)childSpheres;
         do {
-            *(__m128*)((char*)v4 + d) = _mm_add_ps(*v4, (*(__m128*)&this->translation.x));
-            ++v4;
+            *(__m128*)((char*)childSpheres + d) = _mm_add_ps(*childSpheres, (*(__m128*)&this->translation.x));
+            ++childSpheres;
             --cnt;
         } while (cnt);
     }
-    return a2;
+    return outSpheres;
 }
 
 // sub_140b42370  name: hkpConvexTranslateShape::castRayImpl  // src: HAVOK_SDK (vtable slot 0x8 of hkpConvexTranslateShape, declared by hkpShape)
 // locals: src: GUESS (confidence: medium) (named from their use)
-char* hkpConvexTranslateShape::castRayImpl_140b42370(char* a2, char* object /* src: GUESS (low) */, char* a4) {
+char* hkpConvexTranslateShape::castRayImpl_140b42370(char* hitFlag /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, char* castState /* src: GUESS (medium) */) {
     SKD_FN(140b42370);
     hkpConvexTranslateShape* convexTranslateShape = this;
     Struct_140b42370_tv* tv = (Struct_140b42370_tv*)TlsGetValue(hkMonitorStream_m_instance);
@@ -167,14 +168,14 @@ char* hkpConvexTranslateShape::castRayImpl_140b42370(char* a2, char* object /* s
     __m128 localInput[3];
     localInput[2] = *(__m128*)((Struct_140b42370_a3*)object)->unk20;
     __m128 localTo = _mm_sub_ps(*(__m128*)((Struct_140b42370_a3*)object)->unk10, *(__m128*)&convexTranslateShape->translation);
-    ++((Struct_140b42370_a4*)a4)->unk40;
+    ++((Struct_140b42370_a4*)castState)->unk40;
     hkpShape* obj = (hkpShape*)convexTranslateShape->childShape.childShape;
     localInput[0] = localFrom;
     localInput[1] = localTo;
-    (*(void (**)(void*, char*, void*, void*))(*(char**)obj + 0x40))(obj, a2, localInput, a4);
-    --((Struct_140b42370_a4*)a4)->unk40;
-    if (*a2)
-        ((int*)&((Struct_140b42370_a4*)a4)->unk20[0])[((Struct_140b42370_a4*)a4)->unk40] = 0;
+    (*(void (**)(void*, char*, void*, void*))(*(char**)obj + 0x40))(obj, hitFlag, localInput, castState);
+    --((Struct_140b42370_a4*)castState)->unk40;
+    if (*hitFlag)
+        ((int*)&((Struct_140b42370_a4*)castState)->unk20[0])[((Struct_140b42370_a4*)castState)->unk40] = 0;
     Struct_140b42370_tv2* tv2 = (Struct_140b42370_tv2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b42370_q* q = (Struct_140b42370_q*)tv2->unk08;
     if ((unsigned long long)q < tv2->unk18) {
@@ -182,22 +183,23 @@ char* hkpConvexTranslateShape::castRayImpl_140b42370(char* a2, char* object /* s
         q->unk08 = __rdtsc();
         tv2->unk08 = (unsigned long long)&q->unk10;
     }
-    return a2;
+    return hitFlag;
 }
 
 // sub_140b42470  name: hkpConvexTranslateShape::castRayWithCollectorImpl  // src: HAVOK_SDK (vtable slot 0x9 of hkpConvexTranslateShape, declared by hkpShape: void castRayWithCollectorImpl(hkpShapeRayCastInput* input, hkpCdBody* cdBody, hkpRayHitCollector* collector))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // hkpConvexTranslateShape::castRayWithCollector implementation.
-int64_t hkpConvexTranslateShape::castRayWithCollectorImpl_140b42470(void* a2__p, uintptr_t a3, uintptr_t a4) {
+int64_t hkpConvexTranslateShape::castRayWithCollectorImpl_140b42470(void* a2__p, uintptr_t bodyCtx /* src: GUESS (medium) */, uintptr_t collector /* src: GUESS (medium) */) {
     SKD_FN(140b42470);
-    __m128* a1 = (__m128*)this;
-    const RayInput* a2 = (const RayInput*)a2__p;
-    __m128 trans = a1[4];
+    __m128* shape = (__m128*)this;
+    const RayInput* rayIn = (const RayInput*)a2__p;
+    __m128 trans = shape[4];
     RayInput localRay;
-    __m128 extra = a2->m_extra;
-    __m128 from = _mm_sub_ps(a2->m_from, trans);
+    __m128 extra = rayIn->m_extra;
+    __m128 from = _mm_sub_ps(rayIn->m_from, trans);
     localRay.m_extra = extra;
-    __m128 to = _mm_sub_ps(a2->m_to, trans);
-    void* motion = ((Struct_140b42470_a3*)a3)->unk10;
+    __m128 to = _mm_sub_ps(rayIn->m_to, trans);
+    void* motion = ((Struct_140b42470_a3*)bodyCtx)->unk10;
     localRay.m_from = from;
 
     hkTransform t;
@@ -214,57 +216,59 @@ int64_t hkpConvexTranslateShape::castRayWithCollectorImpl_140b42470(void* a2__p,
     __m128 outTransform[4];
     hkTransform_setMul(outTransform, motion, &t);
 
-    uint64_t childShape = a1[3].m128_u64[0];
+    uint64_t childShape = shape[3].m128_u64[0];
     TempCdBody tempBody;
-    tempBody.m_parent = a3;
+    tempBody.m_parent = bodyCtx;
     tempBody.m_motion = outTransform;
     tempBody.m_shape = childShape;
     tempBody.m_shapeKey = 0;
 
     typedef int64_t (*CastRayFn)(uint64_t, RayInput*, TempCdBody*, uintptr_t);
-    return (*(CastRayFn*)(*(uintptr_t*)childShape + 0x48))(childShape, &localRay, &tempBody, a4);
+    return (*(CastRayFn*)(*(uintptr_t*)childShape + 0x48))(childShape, &localRay, &tempBody, collector);
 }
 
 // sub_140b42540  name: hkpConvexTranslateShape::getFirstVertex  // src: HAVOK_SDK (vtable slot 0xd of hkpConvexTranslateShape, declared by hkpConvexShape: void getFirstVertex(void* v))
-// sub_140b42540: virtual call on a1->+0x30, then *a2 = a1->+0x40 (ps) + *a2; returns call result
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_140b42540: virtual call on a1->+0x30, then *vertexOut = a1->+0x40 (ps) + *vertexOut; returns call result
 long long hkpConvexTranslateShape::getFirstVertex_140b42540(void* a2__p) {
     SKD_FN(140b42540);
-    __m128* a2 = (__m128*)a2__p;
+    __m128* vertexOut = (__m128*)a2__p;
     hkpShape* obj = this->childShape.childShape;
     long long result = (*(long long (**)(void*))(*(char**)obj + 0x68))(obj);
-    *a2 = _mm_add_ps((*(__m128*)&this->translation.x), *a2);
+    *vertexOut = _mm_add_ps((*(__m128*)&this->translation.x), *vertexOut);
     return result;
 }
 
 // sub_140b42580  name: hkpConvexTranslateShape::getMaximumProjection  // src: HAVOK_SDK (vtable slot 0x3 of hkpConvexTranslateShape, declared by hkpShape: float getMaximumProjection(void* direction))
-// sub_140b42580: calls this->obj->vfunc[+0x18]() and returns dot4(this+0x40, *a2) + that result (float).
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_140b42580: calls this->obj->vfunc[+0x18]() and returns dot4(this+0x40, *direction) + that result (float).
 float hkpConvexTranslateShape::getMaximumProjection(void* a2__p) {
     SKD_FN(140b42580);
-    __m128* a2 = (__m128*)a2__p;
+    __m128* direction = (__m128*)a2__p;
     hkpShape* obj = this->childShape.childShape;
     float r = obj->getMaximumProjection(a2__p);
-    __m128 v = _mm_mul_ps((*(__m128*)&this->translation.x), *a2);
+    __m128 v = _mm_mul_ps((*(__m128*)&this->translation.x), *direction);
     float t = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0x55)) + _mm_cvtss_f32(v);
     volatile float s = _mm_cvtss_f32(_mm_shuffle_ps(v, v, 0xAA)) + t;
     return s + r;
 }
 
 // sub_140b425e0  name: hkpConvexTranslateShape::calcContentStatistics  // src: HAVOK_SDK (vtable slot 0x2 of hkpConvexTranslateShape, declared by hkReferencedObject: void calcContentStatistics(hkStatisticsCollector* collector, hkClass* cls))
-// sub_140b425e0: calls a2->vt[0x18]("Child", *(a1+0x30), 0), then tail-calls sub_140aa2c40(a1, a2, &DAT_143262090).
-void hkpConvexTranslateShape::calcContentStatistics_140b425e0(void* a2) {
+// sub_140b425e0: calls collector->vt[0x18]("Child", *(a1+0x30), 0), then tail-calls sub_140aa2c40(a1, collector, &DAT_143262090).
+void hkpConvexTranslateShape::calcContentStatistics_140b425e0(void* collector /* src: GUESS (high) */) {
     SKD_FN(140b425e0);
-    (*(void (**)(void*, const char*, unsigned long long, int))(*(char**)a2 + 0x18))(
-        a2, "Child", (unsigned long long)this->childShape.childShape, 0);
-    this->hkReferencedObject::calcContentStatistics(a2, hkpConvexShapeClass);
+    (*(void (**)(void*, const char*, unsigned long long, int))(*(char**)collector + 0x18))(
+        collector, "Child", (unsigned long long)this->childShape.childShape, 0);
+    this->hkReferencedObject::calcContentStatistics(collector, hkpConvexShapeClass);
 }
 
 // sub_140b42640  name: hkpConvexTranslateShape::calcSizeForSpu  // src: HAVOK_SDK (vtable slot 0x6 of hkpConvexTranslateShape, declared by hkpShape: std::int32_t calcSizeForSpu(hkpShape__CalcSizeForSpuInput* input, std::int32_t spuBufferSizeLeft))
 // locals: src: GUESS (confidence: medium) (named from their use)
-long long hkpConvexTranslateShape::calcSizeForSpu_140b42640(long long a2, int a3) {
+long long hkpConvexTranslateShape::calcSizeForSpu_140b42640(long long sizeInput /* src: GUESS (medium) */, int spuBudget /* src: GUESS (medium) */) {
     SKD_FN(140b42640);
-    int remainingSize = a3 - 0x50;
+    int remainingSize = spuBudget - 0x50;
     hkpShape* obj = this->childShape.childShape;
-    int childShapeSize = obj->calcSizeForSpu((void*)a2, remainingSize);
+    int childShapeSize = obj->calcSizeForSpu((void*)sizeInput, remainingSize);
     if (childShapeSize < 0 || childShapeSize > remainingSize)
         return 0xFFFFFFFFu;
     if ((char*)this->childShape.childShape == (char*)((Struct_140b42640_this*)this)->unk50) {

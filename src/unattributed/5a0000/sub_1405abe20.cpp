@@ -15,7 +15,7 @@ struct BSStr {
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void SetFlag_At49(void* a);  // 14057f9f0
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
-extern "C" void* SetMarketplaceContentEnabled(void* a1, unsigned char enable);  // 140589070
+extern "C" void* SetMarketplaceContentEnabled(void* contentRef, unsigned char enable);  // 140589070
 extern "C" unsigned char sub_140589680(void* self);
 extern "C" unsigned int sub_140608210(void* self_, void* out);
 extern "C" int sub_140a690f0(void* self, void* rec, unsigned char flag);

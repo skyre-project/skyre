@@ -85,12 +85,12 @@ __forceinline void Grow(void* d, int es) {
 }
 }
 
-extern "C" long long sub_141110e40(Struct_141110e40_a1* a1, int a2, Struct_141110e40_a3* triangle /* src: GUESS (medium) */, int triangleIndex /* src: GUESS (medium) */, bool a5) {
+extern "C" long long sub_141110e40(Struct_141110e40_a1* node /* src: GUESS (medium) */, int edgeKey /* src: GUESS (medium) */, Struct_141110e40_a3* triangle /* src: GUESS (medium) */, int triangleIndex /* src: GUESS (medium) */, bool isPrimary /* src: GUESS (medium) */) {
     Tmp t;
-    Struct_141110e40_p* p = (Struct_141110e40_p*)hkGeometryUtils_Node_findEdge(a1, a2);
+    Struct_141110e40_p* p = (Struct_141110e40_p*)hkGeometryUtils_Node_findEdge(node, edgeKey);
     if (p) {
         Struct_141110e40_d* result;
-        if (a5)
+        if (isPrimary)
             ++p->unk28;
         else
             ++p->unk2C;
@@ -119,19 +119,19 @@ extern "C" long long sub_141110e40(Struct_141110e40_a1* a1, int a2, Struct_14111
         return (long long)result;
     }
 
-    hkGeometryUtils_Node_Edge_ctor_10890(&t, a2, triangle, triangleIndex);
-    if (a5)
+    hkGeometryUtils_Node_Edge_ctor_10890(&t, edgeKey, triangle, triangleIndex);
+    if (isPrimary)
         ++t.n21;
     else
         ++t.n22;
-    if (a1->unk10 == (a1->unk14 & 0x3fffffff))
-        Grow(&a1->unk08, 0x38);
+    if (node->unk10 == (node->unk14 & 0x3fffffff))
+        Grow(&node->unk08, 0x38);
     {
-        char* c = a1->unk08 + 0x38LL * a1->unk10;
+        char* c = node->unk08 + 0x38LL * node->unk10;
         if (c)
             hkGeometryUtils_Node_Edge_ctor_10b30(c, &t);
     }
-    ++a1->unk10;
+    ++node->unk10;
     t.cnt2 = 0;
     if (t.cap2 >= 0)
         FreeMem(t.arr2, 4u * (unsigned int)(t.cap2 & 0x3fffffff));

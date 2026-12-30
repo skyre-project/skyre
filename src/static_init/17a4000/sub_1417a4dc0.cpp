@@ -11,18 +11,19 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void* DAT_143256038;
 extern "C" int DAT_143256048;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1417a4dc0() {
   try {
-    char* v0 = (char*)ConsoleMacroArray;
-    if (v0) {
-      unsigned int v1 = (unsigned int)g_anonymous_namespace_BSTArrayBase;
-      if (v1) {
+    char* macroBase = (char*)ConsoleMacroArray;
+    if (macroBase) {
+      unsigned int macroCount = (unsigned int)g_anonymous_namespace_BSTArrayBase;
+      if (macroCount) {
         do {
-          FreeBlockAndNull((void**)(v0 + 0x10));
-          FreeBlockAndNull((void**)v0);
-          v0 += 0x30;
-          --v1;
-        } while (v1);
+          FreeBlockAndNull((void**)(macroBase + 0x10));
+          FreeBlockAndNull((void**)macroBase);
+          macroBase += 0x30;
+          --macroCount;
+        } while (macroCount);
       }
       BSTArrayHeapAllocator_Deallocate(&ConsoleMacroArray);
       g_anonymous_namespace_BSTArrayBase = 0;

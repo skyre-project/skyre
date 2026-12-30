@@ -333,41 +333,42 @@ __forceinline void* tls_alloc(char* tls, unsigned n) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
     int unk28 = self->unk28;
     long long offset = 0;
-    // retail: ONE hkArray {data, size, capacityAndFlags} at rsp0-0x68 (sub_140aa3780 reads size / capacity through &v72)
+    // retail: ONE hkArray {data, size, capacityAndFlags} at rsp0-0x68 (sub_140aa3780 reads size / capacity through &charList)
     struct {
         long long data;
         int size;
         int cap;
     } arr72;
-    long long& v72 = arr72.data;
+    long long& charList = arr72.data;
     int& reloadedSize = arr72.size;
     int& capacity = arr72.cap;
     reloadedSize = 0;
-    v72 = 0;
+    charList = 0;
     capacity = 0x80000000u;
     int totalCharacters = unk28;
     int curReloadedSize;
 
     if (unk28) {
         hkMemoryRouter* val = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v7 = (8 * unk28 + 0x7F) & 0xFFFFFF80;
+        int charBytes = (8 * unk28 + 0x7F) & 0xFFFFFF80;
         long long current = (long long)val->stack.cur;
-        unsigned long long newCurrent = (unsigned long long)current + (unsigned)v7;
-        if (v7 > val->stack.slabSize || newCurrent > (unsigned long long)val->stack.end) {
-            v72 = (long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)val, v7);
+        unsigned long long newCurrent = (unsigned long long)current + (unsigned)charBytes;
+        if (charBytes > val->stack.slabSize || newCurrent > (unsigned long long)val->stack.end) {
+            charList = (long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)val, charBytes);
         } else {
             *(long long*)&val->stack.cur = newCurrent;
-            v72 = current;
+            charList = current;
         }
     } else {
-        v72 = 0;
+        charList = 0;
     }
 
     unsigned curCapacity = (unsigned)unk28 | 0x80000000u;
-    long long copy = v72;
+    long long copy = charList;
     char unk15B = self->unk15B;
     capacity = curCapacity;
 
@@ -398,9 +399,9 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                 }
                 if (take) {
                     if (reloadedSize == (int)(curCapacity & 0x3FFFFFFF)) {
-                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&v72, 8);
+                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&charList, 8);
                     }
-                    ((long long*)v72)[reloadedSize] = *(long long*)(unk20 + scanOffset);
+                    ((long long*)charList)[reloadedSize] = *(long long*)(unk20 + scanOffset);
                     curCapacity = capacity;
                     ++reloadedSize;
                 }
@@ -431,32 +432,32 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
         long long contexts = (long long)tls_alloc((char*)t3, 0x50 * savedReloadedSize);
         int contextIndex = 0;
         *(long long*)self->unk140 = contexts;
-        int v31 = reloadedSize;
+        int liveCount = reloadedSize;
         if (reloadedSize > 0) {
             long long contextOffset = 0;
             long long characterOffset = 0;
             do {
                 char* contextMemory = (char*)&((hkbContext*)(*(char**)(self->unk140)))[contextIndex];
                 if (contextMemory)
-                    hkbContext_ctor(contextMemory, (char*)*(long long*)(characterOffset + v72),
+                    hkbContext_ctor(contextMemory, (char*)*(long long*)(characterOffset + charList),
                                     (char*)self->unk138,
                                     (char*)self->unk130, 0);
                 ++contextIndex;
                 characterOffset += 8;
                 ((Struct_140ada580_unk140_b*)((char*)(*(char**)(self->unk140)) + contextOffset))->unk20 = (long long)self->unk150;
                 contextOffset += 0x50;
-                v31 = reloadedSize;
+                liveCount = reloadedSize;
             } while (contextIndex < reloadedSize);
         }
 
         hkMemoryRouter* t4 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int outputIndex = 0;
-        ((Struct_140ada580_unk140*)self->unk140)->unk08 = (long long)tls_alloc((char*)t4, 0x10 * v31);
+        ((Struct_140ada580_unk140*)self->unk140)->unk08 = (long long)tls_alloc((char*)t4, 0x10 * liveCount);
         int activeCount = reloadedSize;
         if (reloadedSize > 0) {
             long long outputOffset = 0;
             do {
-                Struct_140ada580_v39* activeCharacter = (Struct_140ada580_v39*)*(long long*)(v72 + outputOffset);
+                Struct_140ada580_v39* activeCharacter = (Struct_140ada580_v39*)*(long long*)(charList + outputOffset);
                 short unk20 = activeCharacter->unk20;
                 Struct_140ada580_v41* unk50 = (Struct_140ada580_v41*)activeCharacter->unk50;
                 int unk30;
@@ -501,9 +502,9 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                 Struct_140ada580* unk140 = (Struct_140ada580*)self->unk140;
                 Struct_140ada580_v53* jobData = (Struct_140ada580_v53*)(jobOffset + (long long)unk140->unk10);
                 if (jobData) {
-                    Struct_140ada580_v54* unk40 = (Struct_140ada580_v54*)((Struct_140ada580_offset*)(*(long long*)(v72 + offset)))->unk58;
+                    Struct_140ada580_v54* unk40 = (Struct_140ada580_v54*)((Struct_140ada580_offset*)(*(long long*)(charList + offset)))->unk58;
                     char* unk00 = (char*)((Struct_140ada580_unk08_el*)unk140->unk08)[jobIndex].unk00;
-                    char* v77 = (char*)((Struct_140ada580_unk00_el*)unk140->unk00)[jobIndex].unk00;
+                    char* jobTable = (char*)((Struct_140ada580_unk00_el*)unk140->unk00)[jobIndex].unk00;
                     jobData->unk00 = 0;
                     jobData->unk08 = 0;
                     char* unk50 = unk00;
@@ -527,11 +528,11 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                     long long unk20;
                     if (unk08) {
                         hkMemoryRouter* t6 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                        int v61 = (8 * unk08 + 0x7F) & 0xFFFFFF80;
+                        int allocBytes = (8 * unk08 + 0x7F) & 0xFFFFFF80;
                         long long reloadedCurrent = (long long)t6->stack.cur;
-                        unsigned long long newBlockCurrent = (unsigned long long)reloadedCurrent + (unsigned)v61;
-                        if (v61 > t6->stack.slabSize || newBlockCurrent > (unsigned long long)t6->stack.end) {
-                            unk20 = (long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)t6, v61);
+                        unsigned long long newBlockCurrent = (unsigned long long)reloadedCurrent + (unsigned)allocBytes;
+                        if (allocBytes > t6->stack.slabSize || newBlockCurrent > (unsigned long long)t6->stack.end) {
+                            unk20 = (long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)t6, allocBytes);
                         } else {
                             *(long long*)&t6->stack.cur = newBlockCurrent;
                             unk20 = reloadedCurrent;
@@ -543,7 +544,7 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                     jobData->unk20 = unk20;
                     *(long long*)&jobData->unk30 = unk20;
                     int unk38 = jobData->unk38;
-                    jobData->unk48 = v77;
+                    jobData->unk48 = jobTable;
                     jobData->unk50 = unk50;
                     jobData->unk78 = -1;
                     jobData->unk40 = unk40;
@@ -555,9 +556,9 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
                     int eventCapacity = jobData->unk2C & 0x3FFFFFFF;
                     if (eventCapacity < unk38) {
                         int doubledCapacity = 2 * eventCapacity;
-                        int v67 = unk38;
-                        if (unk38 < doubledCapacity) v67 = doubledCapacity;
-                        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&jobData->unk20, v67, 8);
+                        int jobCap = unk38;
+                        if (unk38 < doubledCapacity) jobCap = doubledCapacity;
+                        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&jobData->unk20, jobCap, 8);
                     }
                     jobData->unk28 = unk38;
                     unsigned n8 = (unsigned)(unk40->unk98)->unk08 << 3;
@@ -574,19 +575,19 @@ extern "C" long long sub_140ada580(Struct_140ad9980* self, float deltaTime) {
         curReloadedSize = reloadedSize;
     }
 
-    long long v68 = copy;
-    if (copy == v72) curReloadedSize = 0;
+    long long copyBase = copy;
+    if (copy == charList) curReloadedSize = 0;
     reloadedSize = curReloadedSize;
     int maskedBits = (8 * totalCharacters + 0x7F) & 0xFFFFFF80;
     hkMemoryRouter* rp = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v71 = (maskedBits + 0xF) & 0xFFFFFFF0;
+    int trimBytes = (maskedBits + 0xF) & 0xFFFFFFF0;
     long long result = (long long)rp;
-    if (maskedBits > rp->stack.slabSize || v68 + v71 != (long long)rp->stack.cur || (long long)rp->stack.firstNonLifoEnd == v68)
-        result = hkLifoAllocator_slowBlockFree((char*)rp, v68, v71);
+    if (maskedBits > rp->stack.slabSize || copyBase + trimBytes != (long long)rp->stack.cur || (long long)rp->stack.firstNonLifoEnd == copyBase)
+        result = hkLifoAllocator_slowBlockFree((char*)rp, copyBase, trimBytes);
     else
-        *(long long*)&rp->stack.cur = v68;
+        *(long long*)&rp->stack.cur = copyBase;
     reloadedSize = 0;
     if (capacity >= 0)
-        return ((long long (*)(hkMemoryAllocator*, long long, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, v72, 8 * capacity);
+        return ((long long (*)(hkMemoryAllocator*, long long, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, charList, 8 * capacity);
     return result;
 }

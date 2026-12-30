@@ -11,9 +11,9 @@ struct Struct_140e87270_out {
 };
 static_assert(sizeof(Struct_140e87270_out) == 0xC, "Struct_140e87270_out layout");
 }
-extern "C" void sub_140e87270(void* unusedArg /* src: GUESS (low) */, Struct_140e87270_out* out, float x /* src: GUESS (medium) */, float value1 /* src: GUESS (low) */, unsigned a5) {
+extern "C" void sub_140e87270(void* unusedArg /* src: GUESS (low) */, Struct_140e87270_out* out, float x /* src: GUESS (medium) */, float value1 /* src: GUESS (low) */, unsigned packedValue /* src: GUESS (medium) */) {
     out->unk08 = 0;
     *(short*)out = (short)(int)x;
     out->unk02 = (short)(int)value1;
-    out->unk04 = a5;
+    out->unk04 = packedValue;
 }

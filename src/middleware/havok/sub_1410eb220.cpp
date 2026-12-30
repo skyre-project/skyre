@@ -55,35 +55,35 @@ struct TargetObj {
 
 }  // namespace
 
-extern "C" TargetObj* sub_1410eb220(TargetObj* a1, const TargetObj* a2) {
-    a1->arr0.capacityAndFlags = 0x80000000;
-    a1->arr0.data = nullptr;
-    a1->arr0.size = 0;
+extern "C" TargetObj* sub_1410eb220(TargetObj* copyDst /* src: GUESS (high) */, const TargetObj* copySrc /* src: GUESS (high) */) {
+    copyDst->arr0.capacityAndFlags = 0x80000000;
+    copyDst->arr0.data = nullptr;
+    copyDst->arr0.size = 0;
 
-    a1->arr1.data = nullptr;
-    a1->arr1.size = 0;
-    a1->arr1.capacityAndFlags = 0x80000000;
+    copyDst->arr1.data = nullptr;
+    copyDst->arr1.size = 0;
+    copyDst->arr1.capacityAndFlags = 0x80000000;
 
-    a1->arr2.data = nullptr;
-    a1->arr2.size = 0;
-    a1->arr2.capacityAndFlags = 0x80000000;
+    copyDst->arr2.data = nullptr;
+    copyDst->arr2.size = 0;
+    copyDst->arr2.capacityAndFlags = 0x80000000;
 
-    a1->arr3.data = nullptr;
-    a1->arr3.size = 0;
-    a1->arr3.capacityAndFlags = 0x80000000;
+    copyDst->arr3.data = nullptr;
+    copyDst->arr3.size = 0;
+    copyDst->arr3.capacityAndFlags = 0x80000000;
 
     _ReadWriteBarrier();
 
-    a1->vec = a2->vec;
+    copyDst->vec = copySrc->vec;
 
-    a1->arr0.copyFrom(a2->arr0);
-    a1->arr1.copyFrom(a2->arr1);
-    a1->arr2.copyFrom(a2->arr2);
-    a1->arr3.copyFrom(a2->arr3);
+    copyDst->arr0.copyFrom(copySrc->arr0);
+    copyDst->arr1.copyFrom(copySrc->arr1);
+    copyDst->arr2.copyFrom(copySrc->arr2);
+    copyDst->arr3.copyFrom(copySrc->arr3);
 
-    a1->f50 = a2->f50;
-    a1->f54 = a2->f54;
-    a1->f56 = a2->f56;
+    copyDst->f50 = copySrc->f50;
+    copyDst->f54 = copySrc->f54;
+    copyDst->f56 = copySrc->f56;
 
-    return a1;
+    return copyDst;
 }

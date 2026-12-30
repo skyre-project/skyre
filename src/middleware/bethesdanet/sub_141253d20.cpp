@@ -21,6 +21,7 @@ static_assert(sizeof(Struct_141253d20_a2) == 0x40, "Struct_141253d20_a2 layout")
 }
 extern "C" __int64 bnet_Legal_ListUnacceptedLegalDocuments(void* a, void* b);  // 1412a5760
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_141253d20(Struct_141253d20_a1* self /* src: GUESS (medium) */, Struct_141253d20_a2* object /* src: GUESS (low) */) {
     __int64 result = -1;
     alignas(8) unsigned char v9_ff[0x40];  // frame_fix: retail frame object v9 (v9,v10), class 25
@@ -40,9 +41,9 @@ extern "C" __int64 sub_141253d20(Struct_141253d20_a1* self /* src: GUESS (medium
             result = bnet_Legal_ListUnacceptedLegalDocuments(unk38, buffer);
         }
     }
-    void* v7 = object->unk38;
-    if (v7) {
-        (*(void (**)(void*, bool))(*(char**)v7 + 0x20))(v7, v7 != (void*)object);
+    void* pendingCallback = object->unk38;
+    if (pendingCallback) {
+        (*(void (**)(void*, bool))(*(char**)pendingCallback + 0x20))(pendingCallback, pendingCallback != (void*)object);
         object->unk38 = 0;
     }
     return result;

@@ -54,7 +54,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkMapBase_dtor(void* self);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" void* hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
@@ -62,9 +62,9 @@ extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsign
 extern "C" hkpConstraintInstance* hkpConstraintInstance_clone(char* self, void* newEntityA, void* newEntityB, int mode);  // 140b63840
 extern "C" hkaRagdollInstance* hkaRagdollInstance_ctor_f35c0(hkaRagdollInstance* self, void* a, void* b, void* c, long long* src);  // 140bf35c0
 
-extern "C" hkaRagdollInstance* /* src: LE_MAP */ sub_140bf3820(hkaRagdollInstance* a1, int a2) {
-    intptr_t numBodies = a1->rigidBodies.size;
-    intptr_t numConstraints = a1->constraints.size;
+extern "C" hkaRagdollInstance* /* src: LE_MAP */ sub_140bf3820(hkaRagdollInstance* source /* src: GUESS (medium) */, int cloneMode /* src: GUESS (medium) */) {
+    intptr_t numBodies = source->rigidBodies.size;
+    intptr_t numConstraints = source->constraints.size;
 
     ArrData bodies;
     bodies.data = nullptr;
@@ -140,29 +140,29 @@ extern "C" hkaRagdollInstance* /* src: LE_MAP */ sub_140bf3820(hkaRagdollInstanc
     bodyMap.hashMod = 0xFFFFFFFF;
 
     for (intptr_t i = 0; i < numBodies; ++i) {
-        void* srcBody = ((void**)a1->rigidBodies.data)[i];
+        void* srcBody = ((void**)source->rigidBodies.data)[i];
         void** dstSlot = &bodies.data[i];
         *dstSlot = (*(void* (**)(void*))(*(uintptr_t*)srcBody + 0x38))(srcBody);
         hkMapBase_insert_a6a60(
             &bodyMap,
             hkContainerHeapAllocator_s_alloc,
-            (unsigned long long)((void**)a1->rigidBodies.data)[i],
+            (unsigned long long)((void**)source->rigidBodies.data)[i],
             (unsigned long long)bodies.data[i]);
     }
 
     for (intptr_t j = 0; j < numConstraints; ++j) {
-        Struct_140bf3820_srcConstraint* srcConstraint = (Struct_140bf3820_srcConstraint*)((char**)a1->constraints.data)[j];
+        Struct_140bf3820_srcConstraint* srcConstraint = (Struct_140bf3820_srcConstraint*)((char**)source->constraints.data)[j];
         unsigned long long b1 = srcConstraint->unk30;
         void* mapped0 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&bodyMap, srcConstraint->unk28, 0);
         void* mapped1 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&bodyMap, b1, 0);
         void** dstSlot = &constraints.data[j];
-        *dstSlot = hkpConstraintInstance_clone(((char**)a1->constraints.data)[j], mapped0, mapped1, a2);
+        *dstSlot = hkpConstraintInstance_clone(((char**)source->constraints.data)[j], mapped0, mapped1, cloneMode);
     }
 
     hkMemoryRouter* lifoAlloc = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkaRagdollInstance* newObj = (hkaRagdollInstance*)(char*)lifoAlloc->heap->blockAlloc(0x48);
     newObj->memSizeAndFlags = 0x48;
-    hkaRagdollInstance* result = hkaRagdollInstance_ctor_f35c0(newObj, &bodies, &constraints, a1->skeleton, (long long*)&a1->boneToRigidBodyMap);
+    hkaRagdollInstance* result = hkaRagdollInstance_ctor_f35c0(newObj, &bodies, &constraints, source->skeleton, (long long*)&source->boneToRigidBodyMap);
 
     for (intptr_t i = 0; i < numBodies; ++i) {
         hkReferencedObject_RemoveReference((RefObj*)bodies.data[i]);

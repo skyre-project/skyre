@@ -59,7 +59,7 @@ struct Slot {
 };
 }
 
-extern "C" long long* sub_1412ba9b0(long long* a1, Struct_1412ba9b0_p2* p2) {
+extern "C" long long* sub_1412ba9b0(long long* out /* src: GUESS (medium) */, Struct_1412ba9b0_p2* source /* src: GUESS (medium) */) {
     Struct_1412ba9b0_v4* newCallback = (Struct_1412ba9b0_v4*)g_bnet_ModDetails_dtor_pItem(0x4C8);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
 
@@ -69,7 +69,7 @@ extern "C" long long* sub_1412ba9b0(long long* a1, Struct_1412ba9b0_p2* p2) {
     unsigned int cleanupFlags;
     long long copy;
 
-    void* unk08 = p2->unk08;
+    void* unk08 = source->unk08;
     if (unk08) {
         movedPair = (long long*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)unk08 + 0x10))(
             unk08, &s12, &newCallback->unk18, 0x60, 0);
@@ -103,11 +103,11 @@ extern "C" long long* sub_1412ba9b0(long long* a1, Struct_1412ba9b0_p2* p2) {
     newCallback->unk2B8 = 0;
     newCallback->unk4B8 = 0;
     newCallback->unk4C0 = 0;
-    newCallback->unk78 = p2->unk78;
-    newCallback->unk4B8 = p2->unk4B8;
+    newCallback->unk78 = source->unk78;
+    newCallback->unk4B8 = source->unk4B8;
     newCallback->unk00 = bnet_Callback_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
 
-    *(char**)a1 = (char*)newCallback;
-    ((void**)a1)[1] = (void*)bnet_DeleteObject_baca0;
-    return a1;
+    *(char**)out = (char*)newCallback;
+    ((void**)out)[1] = (void*)bnet_DeleteObject_baca0;
+    return out;
 }

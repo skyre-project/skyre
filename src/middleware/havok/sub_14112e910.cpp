@@ -6,26 +6,27 @@
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
 
-extern "C" void** hkpMoppDefaultAssembler_dtor_2b650(char* a1);  // 14112b650
+extern "C" void** hkpMoppDefaultAssembler_dtor_2b650(char* self);  // 14112b650
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkpMoppDefaultAssembler* sub_14112e910(hkpMoppDefaultAssembler* a1, char a2) {
-    hkpMoppDefaultAssembler_dtor_2b650((char*)a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(long long, unsigned int))crt_global_delete)((long long)a1, 0xA0);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpMoppDefaultAssembler* sub_14112e910(hkpMoppDefaultAssembler* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkpMoppDefaultAssembler_dtor_2b650((char*)self);
+    if ((deleteFlags & 1) == 0)
+        return self;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(long long, unsigned int))crt_global_delete)((long long)self, 0xA0);
+        return self;
     }
-    unsigned short v4 = a1->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0xA0;
+    unsigned short shapeSize = self->memSizeAndFlags;
+    unsigned int blockSize;
+    if (shapeSize == 0xFFFF)
+        blockSize = 0xA0;
     else
-        v5 = v4;
+        blockSize = shapeSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree((void*)((long long)a1), v5);
-    return a1;
+    obj->blockFree((void*)((long long)self), blockSize);
+    return self;
 }

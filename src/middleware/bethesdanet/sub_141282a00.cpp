@@ -11,8 +11,8 @@ static_assert(sizeof(Struct_141282a00_self) == 0x58, "Struct_141282a00_self layo
 }
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" void* sub_141282a00(void* a1, unsigned int flags) {
-    Struct_141282a00_self* self = (Struct_141282a00_self*)a1;
+extern "C" void* sub_141282a00(void* holder /* src: GUESS (medium) */, unsigned int flags) {
+    Struct_141282a00_self* self = (Struct_141282a00_self*)holder;
     char* unk18 = (char*)&self->unk18;
     void* unk50 = self->unk50;
     if (unk50) {
@@ -20,6 +20,6 @@ extern "C" void* sub_141282a00(void* a1, unsigned int flags) {
         self->unk50 = 0;
     }
     if (flags & 1)
-        operator_delete_sized(a1, 0x58);
-    return a1;
+        operator_delete_sized(holder, 0x58);
+    return holder;
 }

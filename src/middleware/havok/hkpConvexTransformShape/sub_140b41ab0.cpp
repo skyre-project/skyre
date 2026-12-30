@@ -14,10 +14,10 @@ struct Struct_140b41ab0_self {
 static_assert(sizeof(Struct_140b41ab0_self) == 0x78, "Struct_140b41ab0_self layout");
 }
 
-extern "C" long long sub_140b41ab0(hkpConvexTransformShape* self, void* a2) {
+extern "C" long long sub_140b41ab0(hkpConvexTransformShape* self, void* vertex /* src: GUESS (medium) */) {
     char* o = (char*)self->childShape.childShape;
     long long result = (*(long long (**)(void*))(*(char**)o + 0x88))(o);
-    __m128 p = *(__m128*)a2;
+    __m128 p = *(__m128*)vertex;
     __m128 r = _mm_add_ps(
         _mm_add_ps(
             _mm_mul_ps(_mm_shuffle_ps(p, p, 0x55), *(__m128*)((Struct_140b41ab0_self*)self)->unk50),
@@ -25,6 +25,6 @@ extern "C" long long sub_140b41ab0(hkpConvexTransformShape* self, void* a2) {
         _mm_add_ps(
             _mm_mul_ps(_mm_shuffle_ps(p, p, 0xAA), *(__m128*)((Struct_140b41ab0_self*)self)->unk60),
             *(__m128*)((Struct_140b41ab0_self*)self)->unk70));
-    *(__m128*)a2 = r;
+    *(__m128*)vertex = r;
     return result;
 }

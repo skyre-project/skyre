@@ -64,6 +64,7 @@ struct Buf {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140e28460(Struct_140e28460_self* shapeIterator /* src: GUESS (medium) */, Struct_140e28460_out* pathOut /* src: GUESS (medium) */) {
     Struct_140e28460_self* self = shapeIterator;
     Struct_140e28460_out* out = pathOut;
@@ -83,10 +84,10 @@ extern "C" bool sub_140e28460(Struct_140e28460_self* shapeIterator /* src: GUESS
     LABEL_4:
         if (self->unk98->unk34 < 0) {
             GFxSwfPathData_PathsIterator_EdgesIterator_GetEdge(&self->unk98, &buffer, 0);
-            __m128i v6 = _mm_loadu_si128(&buffer.v);
+            __m128i savedState = _mm_loadu_si128(&buffer.v);
             ((Struct_140e28460_self_2*)self)->unkBC = buffer.b;
             self->unkA8 = 3;
-            _mm_storeu_si128((__m128i*)&self->unkAC, v6);
+            _mm_storeu_si128((__m128i*)&self->unkAC, savedState);
             return out->unk00 != 4;
         }
         self->unkA8 = 2;

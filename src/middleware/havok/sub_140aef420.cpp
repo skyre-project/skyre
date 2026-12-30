@@ -21,12 +21,12 @@ struct Struct_140aef420_a3 {
 };
 static_assert(sizeof(Struct_140aef420_a3) == 0x90, "Struct_140aef420_a3 layout");
 }
-extern "C" char sub_140aef420(void* object /* src: GUESS (low) */, hkbNode* node, Struct_140aef420_a3* a3) {
-    if (!a3->unk88)
+extern "C" char sub_140aef420(void* object /* src: GUESS (low) */, hkbNode* node, Struct_140aef420_a3* stateRec /* src: GUESS (high) */) {
+    if (!stateRec->unk88)
         return 0;
     node->Deactivate(object);
-    a3->unk88 = 0;
-    char g = a3->unk70 > 0;
+    stateRec->unk88 = 0;
+    char g = stateRec->unk70 > 0;
     char* p = ((Struct_140aef420_object*)(*(char**)object))->unk58;
     p[0x12e] = (p[0x12e] != 0) | g;
     return 1;

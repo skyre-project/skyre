@@ -199,52 +199,52 @@ struct LocalPairArr {
 };
 }  // namespace
 
-extern "C" void sub_140b5e070(hkpWorld* a1, hkpRigidBody* a2) {
-    if (a1->criticalOperationsLockCount != 0) {
+extern "C" void sub_140b5e070(hkpWorld* world /* src: GUESS (high) */, hkpRigidBody* rigid /* src: GUESS (high) */) {
+    if (world->criticalOperationsLockCount != 0) {
         QueuedCmd cmd;
         cmd.type = 3;
-        cmd.entity = (char*)a2;
-        hkpWorld_queueOperation((char*)a1, &cmd);
+        cmd.entity = (char*)rigid;
+        hkpWorld_queueOperation((char*)world, &cmd);
         return;
     }
 
-    a1->criticalOperationsLockCount = 1;
-    if (a2->collidable.shape != nullptr) {
-        LocalPairArr added(a1->broadPhaseQuerySize);
-        LocalPairArr removed(a1->broadPhaseQuerySize);
+    world->criticalOperationsLockCount = 1;
+    if (rigid->collidable.shape != nullptr) {
+        LocalPairArr added(world->broadPhaseQuerySize);
+        LocalPairArr removed(world->broadPhaseQuerySize);
 
-        if (a2->collidable.boundingVolumeData.min[0] > a2->collidable.boundingVolumeData.max[0]) {
-            hkpEntityAabbUtil_entityBatchRecalcAabb(a1->collisionInput, &a2, 1);
+        if (rigid->collidable.boundingVolumeData.min[0] > rigid->collidable.boundingVolumeData.max[0]) {
+            hkpEntityAabbUtil_entityBatchRecalcAabb(world->collisionInput, &rigid, 1);
         }
 
-        unsigned char shift = a2->collidable.boundingVolumeData.expansionShift;
+        unsigned char shift = rigid->collidable.boundingVolumeData.expansionShift;
         int aabb[8];
-        aabb[0] = (int)a2->collidable.boundingVolumeData.min[0] - ((int)a2->collidable.boundingVolumeData.expansionMin[0] << shift);
-        aabb[1] = (int)a2->collidable.boundingVolumeData.min[1] - ((int)a2->collidable.boundingVolumeData.expansionMin[1] << shift);
-        aabb[2] = (int)a2->collidable.boundingVolumeData.min[2] - ((int)a2->collidable.boundingVolumeData.expansionMin[2] << shift);
-        aabb[4] = (int)a2->collidable.boundingVolumeData.max[0] + ((int)a2->collidable.boundingVolumeData.expansionMax[0] << shift);
-        aabb[5] = (int)a2->collidable.boundingVolumeData.max[1] + ((int)a2->collidable.boundingVolumeData.expansionMax[1] << shift);
-        aabb[6] = (int)a2->collidable.boundingVolumeData.max[2] + ((int)a2->collidable.boundingVolumeData.expansionMax[2] << shift);
+        aabb[0] = (int)rigid->collidable.boundingVolumeData.min[0] - ((int)rigid->collidable.boundingVolumeData.expansionMin[0] << shift);
+        aabb[1] = (int)rigid->collidable.boundingVolumeData.min[1] - ((int)rigid->collidable.boundingVolumeData.expansionMin[1] << shift);
+        aabb[2] = (int)rigid->collidable.boundingVolumeData.min[2] - ((int)rigid->collidable.boundingVolumeData.expansionMin[2] << shift);
+        aabb[4] = (int)rigid->collidable.boundingVolumeData.max[0] + ((int)rigid->collidable.boundingVolumeData.expansionMax[0] << shift);
+        aabb[5] = (int)rigid->collidable.boundingVolumeData.max[1] + ((int)rigid->collidable.boundingVolumeData.expansionMax[1] << shift);
+        aabb[6] = (int)rigid->collidable.boundingVolumeData.max[2] + ((int)rigid->collidable.boundingVolumeData.expansionMax[2] << shift);
 
-        hkpBroadPhase* bp = a1->broadPhase;
-        char* handlePtr = (char*)&a2->collidable.broadPhaseHandle.id;
+        hkpBroadPhase* bp = world->broadPhase;
+        char* handlePtr = (char*)&rigid->collidable.broadPhaseHandle.id;
         bp->updateAabbsUint32(&handlePtr, aabb, 1, &added, &removed);
 
         if (added.size + removed.size > 0) {
             hkpTypedBroadPhaseDispatcher_removeDuplicates((PairArr*)&added, (PairArr*)&removed);
-            hkpTypedBroadPhaseDispatcher_removePairs((char*)a1->broadPhaseDispatcher, removed.data, removed.size);
-            Struct_140b5e070_d0* d0 = (Struct_140b5e070_d0*)a1->collisionFilter;
+            hkpTypedBroadPhaseDispatcher_removePairs((char*)world->broadPhaseDispatcher, removed.data, removed.size);
+            Struct_140b5e070_d0* d0 = (Struct_140b5e070_d0*)world->collisionFilter;
             char** cmp = d0 ? (char**)&d0->unk10 : nullptr;
-            hkpTypedBroadPhaseDispatcher_addPairs((char*)a1->broadPhaseDispatcher, added.data, added.size, cmp);
+            hkpTypedBroadPhaseDispatcher_addPairs((char*)world->broadPhaseDispatcher, added.data, added.size, cmp);
         }
     }
 
-    if (--(a1->criticalOperationsLockCount) == 0 && (unsigned char)a1->blockExecutingPendingOperations == 0) {
-        if (a1->pendingOperationsCount != 0) {
-            hkpWorld_executePendingOperations((char*)a1);
+    if (--(world->criticalOperationsLockCount) == 0 && (unsigned char)world->blockExecutingPendingOperations == 0) {
+        if (world->pendingOperationsCount != 0) {
+            hkpWorld_executePendingOperations((char*)world);
         }
-        if (a1->pendingOperationQueueCount == 1 && a1->pendingBodyOperationsCount != 0) {
-            hkpWorld_executePendingBodyOperations((char*)a1);
+        if (world->pendingOperationQueueCount == 1 && world->pendingBodyOperationsCount != 0) {
+            hkpWorld_executePendingBodyOperations((char*)world);
         }
     }
 }

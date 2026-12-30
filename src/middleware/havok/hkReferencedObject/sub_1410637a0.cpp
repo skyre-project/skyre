@@ -12,11 +12,11 @@ struct RefObj;
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
-extern "C" void sub_1410637a0(Struct_1410637a0_a1* object /* src: GUESS (low) */, char* a2) {
-    if (a2)
-        hkReferencedObject_AddReference(a2);
+extern "C" void sub_1410637a0(Struct_1410637a0_a1* object /* src: GUESS (low) */, char* newRef /* src: GUESS (high) */) {
+    if (newRef)
+        hkReferencedObject_AddReference(newRef);
     char* unk48 = object->unk48;
     if (unk48)
         hkReferencedObject_RemoveReference((RefObj*)unk48);
-    object->unk48 = a2;
+    object->unk48 = newRef;
 }

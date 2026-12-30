@@ -59,24 +59,25 @@ struct Result {
 };
 }
 
-extern "C" Result* sub_14143c3f0(Result* a1) {
-    *(uint16_t*)&a1->b0 = 0;
-    a1->time = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" Result* sub_14143c3f0(Result* result /* src: GUESS (medium) */) {
+    *(uint16_t*)&result->b0 = 0;
+    result->time = 0;
 
-    Struct_14143c3f0_p1* p1 = (Struct_14143c3f0_p1*)*(uint64_t*)(bnet_GetGlobalContext() + 0x1A70);
-    if (p1->unkB659 != 0) {
-        Struct_14143c3f0_p2* p2 = (Struct_14143c3f0_p2*)*(uint64_t*)(bnet_GetGlobalContext() + 0x1A70);
-        bool r0 = IsInPercentage(p2->unkB660);
-        a1->b0 = r0;
+    Struct_14143c3f0_p1* settings = (Struct_14143c3f0_p1*)*(uint64_t*)(bnet_GetGlobalContext() + 0x1A70);
+    if (settings->unkB659 != 0) {
+        Struct_14143c3f0_p2* chance = (Struct_14143c3f0_p2*)*(uint64_t*)(bnet_GetGlobalContext() + 0x1A70);
+        bool r0 = IsInPercentage(chance->unkB660);
+        result->b0 = r0;
         if (!r0) {
-            Struct_14143c3f0_p3* p3 = (Struct_14143c3f0_p3*)*(uint64_t*)(bnet_GetGlobalContext() + 0x1A70);
-            bool r1 = IsInPercentage(p3->unkB668);
-            a1->b1 = r1;
+            Struct_14143c3f0_p3* fallbackChance = (Struct_14143c3f0_p3*)*(uint64_t*)(bnet_GetGlobalContext() + 0x1A70);
+            bool r1 = IsInPercentage(fallbackChance->unkB668);
+            result->b1 = r1;
             if (r1) {
-                Struct_14143c3f0_p4* p4 = (Struct_14143c3f0_p4*)*(uint64_t*)(bnet_GetGlobalContext() + 0x1A70);
+                Struct_14143c3f0_p4* range = (Struct_14143c3f0_p4*)*(uint64_t*)(bnet_GetGlobalContext() + 0x1A70);
                 double base = kDouble_4294967296;
-                double min_val = p4->unkB670;
-                double max_val = p4->unkB678;
+                double min_val = range->unkB670;
+                double max_val = range->unkB678;
 
                 double l2 = log2(base);
                 int k = ceil(DAT_141b17470 / l2);
@@ -105,9 +106,9 @@ extern "C" Result* sub_14143c3f0(Result* a1) {
                 long long whole = (counter / freq) * 1000000000LL;
                 long long rem = ((counter % freq) * 1000000000LL) / freq;
 
-                a1->time = whole + rem + (long long)us;
+                result->time = whole + rem + (long long)us;
             }
         }
     }
-    return a1;
+    return result;
 }

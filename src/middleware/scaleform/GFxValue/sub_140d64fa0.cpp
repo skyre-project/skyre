@@ -52,7 +52,7 @@ extern "C" void* GArray_GFxFilterDesc_ctor(void* out, void* src);  // 140d301c0
 extern "C" void GArrayData_Resize_36ed0(void* self, long long idx);  // 140d36ed0
 extern "C" void GFxMovieRoot_DoActions(void* p);  // 140d46b60
 extern "C" void GFxASCharacter_MoveNameHandle(Struct_140d31c00* a, void* b);  // 140d361d0
-extern "C" void GFxDisplayList_ReplaceDisplayObjectAtIndex(void* self, unsigned long long idx, Struct_140d31c00* a3);  // 140d3b6c0
+extern "C" void GFxDisplayList_ReplaceDisplayObjectAtIndex(void* self, unsigned long long idx, Struct_140d31c00* newChild);  // 140d3b6c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -93,8 +93,8 @@ extern "C" char sub_140d64fa0(GFxSprite* self, GFxSprite* poldChar, Struct_140d3
     }
     ((void (*)(void*))poldChar->vtbl->vf23)(poldChar);
     poldChar->Flags |= 0x100;
-    void* v15 = ((void* (*)(void*))self->vtbl->vf15)(self);
-    GFxMovieRoot_DoActions(v15);
+    void* movieRoot = ((void* (*)(void*))self->vtbl->vf15)(self);
+    GFxMovieRoot_DoActions(movieRoot);
     GFxASCharacter_MoveNameHandle(pnewChar, poldChar);
     unsigned long long displayIndex = GFxDisplayList_FindDisplayIndex(&self->DisplayList_DisplayObjectArray, poldChar->Depth);
     if (displayIndex == 0xFFFFFFFFFFFFFFFFull)

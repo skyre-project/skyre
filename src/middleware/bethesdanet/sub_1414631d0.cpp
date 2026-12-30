@@ -12,7 +12,7 @@ struct Struct_1414631d0_p {
 static_assert(sizeof(Struct_1414631d0_p) == 0x18, "Struct_1414631d0_p layout");
 }
 
-extern "C" void* bnet_OwnedPointer_dtor_81d80(void** a1);  // 141481d80
+extern "C" void* bnet_OwnedPointer_dtor_81d80(void** self);  // 141481d80
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141b1c918[];
 extern "C" char DAT_141b1c828[];

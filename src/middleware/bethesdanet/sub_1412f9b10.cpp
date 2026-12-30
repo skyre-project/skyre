@@ -2,9 +2,9 @@
 // sub_1412f9b10: if (*a1) ReleaseSRWLockExclusive(*a1)
 extern "C" void bnet_SharedMutex_unlock();  // 141382250
 
-extern "C" void sub_1412f9b10(void** a1) {
+extern "C" void sub_1412f9b10(void** guard /* src: GUESS (medium) */) {
     try {
-        void* v = *a1;
+        void* v = *guard;
         if (v)
             ((void (*)(void*))bnet_SharedMutex_unlock)(v);
     } catch (...) {

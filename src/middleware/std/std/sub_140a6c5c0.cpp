@@ -30,13 +30,14 @@ extern "C" char DAT_1419b3668[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSTHashMap_CopyFrom_84950(void* dst, void* src);  // 140584950
 
-extern "C" void* sub_140a6c5c0(Struct_140a6c5c0_a1* a1) {
-    Struct_140a6c5c0_v2* v2;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_140a6c5c0(Struct_140a6c5c0_a1* source /* src: GUESS (low) */) {
+    Struct_140a6c5c0_v2* closure;
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    v2 = (Struct_140a6c5c0_v2*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x28, 0, false);
-    v2->unk00 = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable_3;
-    v2->unk08 = a1->unk08;
-    BSTHashMap_CopyFrom_84950((void**)v2 + 2, &a1->unk10);
-    return v2;
+    closure = (Struct_140a6c5c0_v2*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x28, 0, false);
+    closure->unk00 = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable_3;
+    closure->unk08 = source->unk08;
+    BSTHashMap_CopyFrom_84950((void**)closure + 2, &source->unk10);
+    return closure;
 }

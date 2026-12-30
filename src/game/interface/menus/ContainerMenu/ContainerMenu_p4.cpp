@@ -79,7 +79,7 @@ extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" char TESDescription_GetDescription(char* self, BSStr* outStr, char* form, int subRecordType);  // 1401e1380
 extern "C" void ActorEquipManager_ToggleEquipItem(char* self, long long a2, long long* ev, long long a4, bool a5);  // 1406dd100
-extern "C" __int64 ItemList_GetSelectedItem(ItemList* a1);  // 140905290
+extern "C" __int64 ItemList_GetSelectedItem(ItemList* itemList);  // 140905290
 extern "C" void BookMenu_OpenBookMenu(BSStr* a1, BaseExtraList* a2, void* form, char* a4, void* a5, void* a6, float a7, bool a8);  // 140907290
 extern "C" void* Inventory3DManager_GetModelTranslate(Inventory3DManager* self, void* out);  // 14093e360
 extern "C" void* Inventory3DManager_GetModelRotation(void* self, void* a2);  // 14093e3d0

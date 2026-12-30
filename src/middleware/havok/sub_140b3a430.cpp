@@ -52,14 +52,15 @@ __forceinline void trace_rec(char* name) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140b3a430(__m128* self, Struct_140b3a430_a2* out /* src: GUESS (medium) */, __m128* input, __m128* results) {
     trace_rec("TtrcPlane");
 
-    __m128 v11 = self[2];
+    __m128 planeEq = self[2];
     __m128 rayEnd = input[1];
-    __m128 startProduct = _mm_mul_ps(*input, v11);
-    float dist = (_mm_cvtss_f32(_mm_shuffle_ps(startProduct, startProduct, 0xAA)) + _mm_cvtss_f32(_mm_shuffle_ps(v11, v11, 0xFF))) + (_mm_cvtss_f32(_mm_shuffle_ps(startProduct, startProduct, 0x55)) + _mm_cvtss_f32(startProduct));
-    __m128 planeEquation = v11;
+    __m128 startProduct = _mm_mul_ps(*input, planeEq);
+    float dist = (_mm_cvtss_f32(_mm_shuffle_ps(startProduct, startProduct, 0xAA)) + _mm_cvtss_f32(_mm_shuffle_ps(planeEq, planeEq, 0xFF))) + (_mm_cvtss_f32(_mm_shuffle_ps(startProduct, startProduct, 0x55)) + _mm_cvtss_f32(startProduct));
+    __m128 planeEquation = planeEq;
     __m128 endProduct = _mm_mul_ps(planeEquation, rayEnd);
     float d2 = (_mm_cvtss_f32(_mm_shuffle_ps(endProduct, endProduct, 0xAA)) + _mm_cvtss_f32(_mm_shuffle_ps(planeEquation, planeEquation, 0xFF))) + (_mm_cvtss_f32(_mm_shuffle_ps(endProduct, endProduct, 0x55)) + _mm_cvtss_f32(endProduct));
 

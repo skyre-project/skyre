@@ -188,7 +188,7 @@ struct HkPtrArray {
     int capFlags;
 };
 }
-extern "C" void* hkpWorld_castRay(void* a1, void* input, void* collector);  // 140b599e0
+extern "C" void* hkpWorld_castRay(void* world, void* input, void* collector);  // 140b599e0
 extern "C" void* hkpWorldRayCaster_castRay(char* self, void* broadphase, __m128i* input, char* filter, void* cache, void* collector);  // 140c04b10
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510

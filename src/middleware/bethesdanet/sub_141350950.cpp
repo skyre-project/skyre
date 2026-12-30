@@ -22,7 +22,7 @@ struct FStr {
 };
 }
 
-extern "C" void* sub_141350950(unsigned long long* a1, HttpResponse* response /* src: GUESS (medium) */) {
+extern "C" void* sub_141350950(unsigned long long* self /* src: GUESS (medium) */, HttpResponse* response /* src: GUESS (medium) */) {
     char tmp[24];
     char uOut[8];
     char esc;
@@ -80,7 +80,7 @@ extern "C" void* sub_141350950(unsigned long long* a1, HttpResponse* response /*
     FixedString_Append_8baf0(&text, out, len);
     FStr empty;
 
-    Struct_14134ee40* target = (Struct_14134ee40*)a1[0x4605];
+    Struct_14134ee40* target = (Struct_14134ee40*)self[0x4605];
     target->unk98 = posA;
     target->unk9C = posB;
     target->unkA8 = 0;
@@ -92,7 +92,7 @@ extern "C" void* sub_141350950(unsigned long long* a1, HttpResponse* response /*
     target->unk2C0 = 0;
     FixedString_Append_8baf0(&target->unk2B0, empty.buf, empty.len);
 
-    void** vt = *(void***)a1;
-    void* r = ((void* (*)(void*, unsigned, unsigned))vt[5])(a1, response->status, response->code);
-    return ((void* (*)(void*, void*))vt[6])(a1, r);
+    void** vt = *(void***)self;
+    void* r = ((void* (*)(void*, unsigned, unsigned))vt[5])(self, response->status, response->code);
+    return ((void* (*)(void*, void*))vt[6])(self, r);
 }

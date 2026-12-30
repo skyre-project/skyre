@@ -37,20 +37,20 @@ extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_1401b2be0(Struct_1401b2be0_p* a1) {
+extern "C" __int64 sub_1401b2be0(Struct_1401b2be0_p* self /* src: GUESS (medium) */) {
     try {
-        Struct_1401b2be0_p* p = a1;
-        __int64 v2 = p->unk10;
-        if (v2 == (long long)p->unk00)
+        Struct_1401b2be0_p* p = self;
+        __int64 blockStart = p->unk10;
+        if (blockStart == (long long)p->unk00)
             p->unk08 = 0;
-        int v3 = p->unk18;
+        int count = p->unk18;
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v5 = (0x30 * v3 + 0x7F) & 0xFFFFFF80;
-        int size = (v5 + 0xF) & 0xFFFFFFF0;
-        if (v5 > value->stack.slabSize || v2 + (__int64)size != (long long)value->stack.cur || (long long)value->stack.firstNonLifoEnd == v2)
-            hkLifoAllocator_slowBlockFree(value, (void*)v2, size);
+        int byteSize = (0x30 * count + 0x7F) & 0xFFFFFF80;
+        int size = (byteSize + 0xF) & 0xFFFFFFF0;
+        if (byteSize > value->stack.slabSize || blockStart + (__int64)size != (long long)value->stack.cur || (long long)value->stack.firstNonLifoEnd == blockStart)
+            hkLifoAllocator_slowBlockFree(value, (void*)blockStart, size);
         else
-            *(long long*)&value->stack.cur = v2;
+            *(long long*)&value->stack.cur = blockStart;
         p->unk08 = 0;
         unsigned int r = p->unk0C;
         __int64 result = r;

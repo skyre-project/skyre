@@ -21,6 +21,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
 }  // namespace
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140aae040(Buf* self, const char* s0 /* name src: FO4_PDB */, const char* s1 /* name src: FO4_PDB */, const char* s2 /* name src: FO4_PDB */,
                                const char* s3 /* name src: FO4_PDB */, const char* s4 /* name src: FO4_PDB */, const char* s5 /* name src: FO4_PDB */) {
     int sum = self->count - 1;
@@ -50,21 +51,21 @@ extern "C" void* sub_140aae040(Buf* self, const char* s0 /* name src: FO4_PDB */
     int capacity = self->cap & 0x3fffffff;
     if (capacity < count) {
         int doubledCapacity = 2 * capacity;
-        int v19 = count;
+        int newCap = count;
         if (count < doubledCapacity)
-            v19 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerTempAllocator_s_alloc, (ArrData*)self, v19, 1);
+            newCap = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerTempAllocator_s_alloc, (ArrData*)self, newCap, 1);
     }
     self->count = count;
     void* result = self->data;
     self->data[oldLength] = 0;
-    const char* v10 = s0;
-    while (v10) {
-        int v21 = len[index];
-        hkString_memCpy(self->data + (ptrdiff_t)sum, (char*)v10, (char*)(size_t)(unsigned)v21);
+    const char* cursor = s0;
+    while (cursor) {
+        int partLen = len[index];
+        hkString_memCpy(self->data + (ptrdiff_t)sum, (char*)cursor, (char*)(size_t)(unsigned)partLen);
         ++index;
-        sum += v21;
-        v10 = ptr[index];
+        sum += partLen;
+        cursor = ptr[index];
     }
     return result;
 }

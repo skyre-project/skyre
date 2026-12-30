@@ -11,15 +11,15 @@ struct Struct_1412a1780_a1 {
 static_assert(sizeof(Struct_1412a1780_a1) == 0x18, "Struct_1412a1780_a1 layout");
 }
 typedef void* (*Fn1412a1780)(void*);
-extern "C" void* sub_1412a1780(Struct_1412a1780_a1* a1) {
+extern "C" void* sub_1412a1780(Struct_1412a1780_a1* holder /* src: GUESS (medium) */) {
     try {
-        Fn1412a1780 f = *(Fn1412a1780*)&a1->unk10;
+        Fn1412a1780 f = *(Fn1412a1780*)&holder->unk10;
         if (f) {
-            void* r = f(a1->unk08);
-            a1->unk08 = 0;
+            void* r = f(holder->unk08);
+            holder->unk08 = 0;
             return r;
         }
-        a1->unk08 = 0;
+        holder->unk08 = 0;
         return f;
     } catch (...) {
         throw;

@@ -103,18 +103,19 @@ extern "C" void* GASStringManager_CreateStringNode_09c80(void* a, long long b); 
 extern "C" unsigned char GASEnvironment_GetVariable(GASEnvironment* self, long long* out, char* p, void*, long long ppnewTarget, long long powner, int excludeFlags);  // 140d27e80
 extern "C" void GArrayDataBase_GASString_Resize(void* p, unsigned int n);  // 140d007c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140cffee0(Struct_140cffee0_a1* self /* src: GUESS (medium) */, long long str /* src: GUESS (medium) */) {
     char* unk58 = (char*)self->unk58;
     if (!unk58)
         return 0;
-    GASEnvironment* v6 = (GASEnvironment*)(*(void* (**)(void*))(*(char**)unk58 + 0xE0))(unk58);
-    Struct_140cffee0_v7* stringNode = (Struct_140cffee0_v7*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)v6->StringContext_pContext))->StringManager, str);
+    GASEnvironment* environment = (GASEnvironment*)(*(void* (**)(void*))(*(char**)unk58 + 0xE0))(unk58);
+    Struct_140cffee0_v7* stringNode = (Struct_140cffee0_v7*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)environment->StringContext_pContext))->StringManager, str);
     long long result = 0;
     Struct_140cffee0_v22* varname = (Struct_140cffee0_v22*)stringNode;
     ++stringNode->unk10;
     char presult[0x20];
     presult[0] = 0;
-    if (GASEnvironment_GetVariable(v6, (long long*)&varname, presult, 0, 0, 0, 0)) {
+    if (GASEnvironment_GetVariable(environment, (long long*)&varname, presult, 0, 0, 0, 0)) {
         self->unk24A8->unk30 = 0;
         GArrayDataBase_GASString_Resize(&self->unk24A8->unk10, 1);
         Struct_140cffee0_v11* unk24A8 = (Struct_140cffee0_v11*)self->unk24A8;
@@ -128,7 +129,7 @@ extern "C" long long sub_140cffee0(Struct_140cffee0_a1* self /* src: GUESS (medi
             GArrayDataBase_GASString_Resize(((Struct_140cffee0_v11_3*)variableNames)->unk10, variableCount);
         }
         Struct_140cffee0_v21* object;
-        GASValue_ToStringImpl(presult, (long long*)&object, (long long)v6, -1, 0);
+        GASValue_ToStringImpl(presult, (long long*)&object, (long long)environment, -1, 0);
         unsigned long long slotOffset = 8ULL * unk30;
         long long savedObject = (long long)object;
         char* unk10 = self->unk24A8->unk10;

@@ -370,10 +370,10 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                 }
             }
             if (((Struct_140206b80*)this)->enabled && !loaded && bAllowCreateGrass_Grass) {
-                int cellX = 0, v69 = 0;
-                TESObjectCELL_GetDataXandY((char*)arCell, (char*)&cellX, (char*)&v69);
+                int cellX = 0, cellY = 0;
+                TESObjectCELL_GetDataXandY((char*)arCell, (char*)&cellX, (char*)&cellY);
                 int cx = cellX / 12;
-                int cy = v69 / 12;
+                int cy = cellY / 12;
                 int step = 2 * ((Struct_140206b80*)this)->unk70;
                 TESObjectLAND* land = arCell->GetLand();
                 CellGrassArray* grassArray = ExtraDataList_GetGrassHandleArray((char*)&arCell->extraList, 1);
@@ -385,7 +385,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                         p += 0x50;
                     }
                 }
-                BSRandom_Seed(GetSharedRandomGenerator(), v69 * cellX);
+                BSRandom_Seed(GetSharedRandomGenerator(), cellY * cellX);
                 quadrant = 0;
                 do {
                     if (abCancel->unk00)
@@ -453,7 +453,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                                                         // parameter block for sub_140209020
                                                         char sb[0x48];
                                                         *(int*)(sb + 0x00) = cellX;
-                                                        *(int*)(sb + 0x04) = v69;
+                                                        *(int*)(sb + 0x04) = cellY;
                                                         *(unsigned*)(sb + 0x08) = quadrant;
                                                         *(void**)(sb + 0x10) = land;
                                                         *(float**)(sb + 0x18) = pos;
@@ -522,7 +522,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                     if ((*(unsigned char*)&arCell->cellFlags & 1) == 0)
                         nameObj = arCell->worldSpace;
                     const char* nm = nameObj->GetFormEditorID();
-                    crt_sprintf_s_18990(Buffer, 0x104, "Grass\\%sx%04dy%04d.gid", nm, cellX, v69);
+                    crt_sprintf_s_18990(Buffer, 0x104, "Grass\\%sx%04dy%04d.gid", nm, cellX, cellY);
                     LooseLoc loc;
                     loc.b8 = 0;
                     loc.vtbl = vtbl_1417ff6e0;
@@ -585,7 +585,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                     if ((*(unsigned char*)&arCell->cellFlags & 1) == 0)
                         nameObj = arCell->worldSpace;
                     nm = nameObj->GetFormEditorID();
-                    crt_sprintf_s_18990(Buffer2, 0x104, "GrassConsole\\%sx%04dy%04d.gid", nm, cellX, v69);
+                    crt_sprintf_s_18990(Buffer2, 0x104, "GrassConsole\\%sx%04dy%04d.gid", nm, cellX, cellY);
                     LooseLoc loc2;
                     loc2.b8 = 0;
                     loc2.vtbl = vtbl_1417ff6e0;

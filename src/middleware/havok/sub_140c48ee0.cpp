@@ -13,26 +13,27 @@ extern "C" void hkBaseObject_dtor_480e0(hkxSparselyAnimatedInt* self);  // 140c4
 extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-extern "C" hkxSparselyAnimatedEnum* sub_140c48ee0(hkxSparselyAnimatedEnum* a1, char a2) {
-    hkxEnum* v4 = a1->enum_;
-    if (v4)
-        hkReferencedObject_RemoveReference(v4);
-    a1->enum_ = 0;
-    hkBaseObject_dtor_480e0(a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned))crt_global_delete)(a1, 0x38);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkxSparselyAnimatedEnum* sub_140c48ee0(hkxSparselyAnimatedEnum* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkxEnum* enumRef = self->enum_;
+    if (enumRef)
+        hkReferencedObject_RemoveReference(enumRef);
+    self->enum_ = 0;
+    hkBaseObject_dtor_480e0(self);
+    if ((deleteFlags & 1) == 0)
+        return self;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(void*, unsigned))crt_global_delete)(self, 0x38);
+        return self;
     }
-    unsigned short v5 = a1->memSizeAndFlags;
-    unsigned int v6;
-    if (v5 == 0xFFFF)
-        v6 = 0x38;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned int blockBytes;
+    if (memSize == 0xFFFF)
+        blockBytes = 0x38;
     else
-        v6 = v5;
+        blockBytes = memSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v6);
-    return a1;
+    obj->blockFree(self, blockBytes);
+    return self;
 }

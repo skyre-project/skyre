@@ -65,15 +65,15 @@ struct Entry {  // 0x38 bytes, laid over table + index * 0x38 (the first 0x10 by
 };
 }  // namespace
 
-extern "C" void sub_140d2fc20(void** a1, void* heapOwner /* src: GUESS (low) */, Struct_140d2fc20_a3* node /* src: GUESS (low) */, unsigned long long hash /* src: GUESS (low) */) {
-    void** self = a1;
+extern "C" void sub_140d2fc20(void** tableRef /* src: GUESS (high) */, void* heapOwner /* src: GUESS (low) */, Struct_140d2fc20_a3* node /* src: GUESS (low) */, unsigned long long hash /* src: GUESS (low) */) {
+    void** self = tableRef;
     Struct_140d2fc20_table* table = (Struct_140d2fc20_table*)(*self);
     if (!table) {
-        GHashSetBase_GHashNode_setRawCapacity(a1, heapOwner, 8);
+        GHashSetBase_GHashNode_setRawCapacity(tableRef, heapOwner, 8);
     } else {
         unsigned long long mask = table->unk08;
         if (table->unk00 * 5 > mask * 4 + 4)
-            GHashSetBase_GHashNode_setRawCapacity(a1, heapOwner, mask * 2 + 2);
+            GHashSetBase_GHashNode_setRawCapacity(tableRef, heapOwner, mask * 2 + 2);
     }
     table = (Struct_140d2fc20_table*)(*self);
     unsigned long long home = hash & table->unk08;

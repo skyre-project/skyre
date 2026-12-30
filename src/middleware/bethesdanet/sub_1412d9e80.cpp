@@ -15,17 +15,17 @@ static_assert(sizeof(Struct_1412d9e80_v7) == 0xC, "Struct_1412d9e80_v7 layout");
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_Mods_SetContentStatusRequest_ctor(void* self, void* pair, long long contentId, long long callback);  // 14136e750
 
-extern "C" long long sub_1412d9e80(long long* a1, long long contentId /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+extern "C" long long sub_1412d9e80(long long* sharedRef /* src: GUESS (medium) */, long long contentId /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     long long tmp[2];
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
-    Struct_1412d9e80_v7* controlBlock = (Struct_1412d9e80_v7*)a1[1];
+    Struct_1412d9e80_v7* controlBlock = (Struct_1412d9e80_v7*)sharedRef[1];
     tmp[0] = 0;
     tmp[1] = 0;
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->unk08);
-        controlBlock = (Struct_1412d9e80_v7*)a1[1];
+        controlBlock = (Struct_1412d9e80_v7*)sharedRef[1];
     }
-    long long sessionObject = *a1;
+    long long sessionObject = *sharedRef;
     tmp[1] = (long long)controlBlock;
     tmp[0] = sessionObject;
     return bnet_Mods_SetContentStatusRequest_ctor(obj, tmp, contentId, callback);

@@ -83,17 +83,17 @@ char NativeFunction4::MarshallAndDispatch_StaticFunctionTag(void* unusedArg2 /* 
     unsigned argCount = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)frame->parent, (unsigned long long)frame);  // src: GUESS (medium)
     bool isFirst = ArgBool((char*)frame, 0, argCount);  // src: GUESS (medium)
     bool isSecond = ArgBool((char*)frame, 1, argCount);  // src: GUESS (medium)
-    float firstFloat = 0, arg3 = 0;  // src: GUESS (medium)
+    float firstFloat = 0, secondFloat = 0;  // src: GUESS (medium)
     if (frame->size > 2) {
         Struct_140a2d790_variant2* variant2 = (Struct_140a2d790_variant2*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 2, argCount);  // src: GUESS (medium)
         if (VType(variant2->unk00) == 4) firstFloat = variant2->unk08;
     }
     if (frame->size > 3) {
         Struct_140a2d790_variant2* variant3 = (Struct_140a2d790_variant2*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 3, argCount);  // src: GUESS (medium)
-        if (VType(variant3->unk00) == 4) arg3 = variant3->unk08;
+        if (VType(variant3->unk00) == 4) secondFloat = variant3->unk08;
     }
     // Forward the decoded args to the native function stored at this+0x50.
-    (*(void (**)(void*, unsigned, long long, bool, bool, float, float))(&this->stub))(context, flags, 0, isFirst, isSecond, firstFloat, arg3);
+    (*(void (**)(void*, unsigned, long long, bool, bool, float, float))(&this->stub))(context, flags, 0, isFirst, isSecond, firstFloat, secondFloat);
     Epilogue(result);
     return 1;
 }

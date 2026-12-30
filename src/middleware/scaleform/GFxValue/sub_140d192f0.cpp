@@ -69,77 +69,78 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" char* GASFnCall_Arg(long long self, int x);  // 140d0c7f0
 extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
 
-extern "C" char sub_140d192f0(Struct_140d192f0_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140d192f0(Struct_140d192f0_a1* holder /* src: GUESS (medium) */) {
     unsigned long long ck = security_cookie ^ (unsigned long long)(&ck);
-    char* v1 = a1->unk08;
-    int v3 = 0;
-    GASValue_DropRefs((GASValue*)v1);
-    *v1 = 0;
-    if (a1->unk38 == 1) {
-        long long v4 = a1->unk30;
-        char* v5 = GASFnCall_Arg((long long)a1, 0);
-        long long v23 = 0;
-        unsigned long long v22 = 0;
+    char* destSlot = holder->unk08;
+    int status = 0;
+    GASValue_DropRefs((GASValue*)destSlot);
+    *destSlot = 0;
+    if (holder->unk38 == 1) {
+        long long envHandle = holder->unk30;
+        char* argSlot = GASFnCall_Arg((long long)holder, 0);
+        long long textValue = 0;
+        unsigned long long keyString = 0;
         char buf[255];
-        GASValue_ToStringImpl(v5, &v23, v4, -1, 0);
-        GString_ctor_fc9d0(&v22);
-        Struct_140d192f0_o* o = (Struct_140d192f0_o*)v23;
+        GASValue_ToStringImpl(argSlot, &textValue, envHandle, -1, 0);
+        GString_ctor_fc9d0(&keyString);
+        Struct_140d192f0_o* o = (Struct_140d192f0_o*)textValue;
         unsigned int cnt = o->unk18;
-        unsigned char* v7 = (unsigned char*)o->unk00;
-        char* v8 = buf;
+        unsigned char* srcBytes = (unsigned char*)o->unk00;
+        char* outPos = buf;
         char* lim = buf + 255;
         if (cnt) {
             unsigned long long n = cnt;
             do {
-                unsigned int c = *v7;
-                if (v8 + 4 >= lim) {
-                    *v8 = 0;
-                    GString_AppendString_fdd30(&v22, buf, -1);
-                    v8 = buf;
+                unsigned int c = *srcBytes;
+                if (outPos + 4 >= lim) {
+                    *outPos = 0;
+                    GString_AppendString_fdd30(&keyString, buf, -1);
+                    outPos = buf;
                 }
                 if (c < 0x80 && ((DAT_141a28fa0[c >> 5] >> (c & 31)) & 1)) {
-                    *v8 = c;
+                    *outPos = c;
                 } else {
-                    *v8 = 0x25;
+                    *outPos = 0x25;
                     unsigned int hi = c >> 4;
                     char hc = 0x37;
                     if (hi <= 9) hc = 0x30;
                     unsigned int lo = c & 0xf;
-                    v8[1] = hi + hc;
-                    v8 += 2;
+                    outPos[1] = hi + hc;
+                    outPos += 2;
                     char lc = 0x37;
                     if (lo <= 9) lc = 0x30;
-                    *v8 = lo + lc;
+                    *outPos = lo + lc;
                 }
-                ++v8;
-                ++v7;
+                ++outPos;
+                ++srcBytes;
                 --n;
             } while (n);
         }
-        *v8 = 0;
-        GString_AppendString_fdd30(&v22, buf, -1);
-        Struct_140d192f0_o2* o2 = (Struct_140d192f0_o2*)a1->unk30;
-        unsigned long long k = v22 & ~3ULL;
-        long long p1 = o2->unkF0->unk4F8;
+        *outPos = 0;
+        GString_AppendString_fdd30(&keyString, buf, -1);
+        Struct_140d192f0_o2* o2 = (Struct_140d192f0_o2*)holder->unk30;
+        unsigned long long k = keyString & ~3ULL;
+        long long stringMgr = o2->unkF0->unk4F8;
         unsigned long long r8 = *(unsigned long long*)k & 0x7FFFFFFFFFFFFFFFULL;
-        GASStringNode* v16 = (GASStringNode*)GASStringManager_CreateStringNode_0a130(p1, (char*)&((GString__DataDesc*)k)->Data[0], r8);
-        ++v16->RefCount;
-        GASValue* v17 = (GASValue*)a1->unk08;
-        if (v17->T >= 5)
-            GASValue_DropRefs(v17);
-        v17->T = 5;
-        v17->unk08 = v16;
-        int t = v16->RefCount;
-        v16->RefCount = t;
+        GASStringNode* resultNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(stringMgr, (char*)&((GString__DataDesc*)k)->Data[0], r8);
+        ++resultNode->RefCount;
+        GASValue* destVal = (GASValue*)holder->unk08;
+        if (destVal->T >= 5)
+            GASValue_DropRefs(destVal);
+        destVal->T = 5;
+        destVal->unk08 = resultNode;
+        int t = resultNode->RefCount;
+        resultNode->RefCount = t;
         if (!t)
-            GASStringNode_ReleaseNode((Obj*)v16);
-        v3 = (int)_InterlockedExchangeAdd(&((GString__DataDesc*)k)->RefCount, -1) - 1;
-        if (!v3)
-            v3 = ((int (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)k);
-        Struct_140d192f0_o* v19 = (Struct_140d192f0_o*)v23;
-        if (--v19->unk10 == 0)
-            GASStringNode_ReleaseNode((Obj*)v19);
+            GASStringNode_ReleaseNode((Obj*)resultNode);
+        status = (int)_InterlockedExchangeAdd(&((GString__DataDesc*)k)->RefCount, -1) - 1;
+        if (!status)
+            status = ((int (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)k);
+        Struct_140d192f0_o* textOwner = (Struct_140d192f0_o*)textValue;
+        if (--textOwner->unk10 == 0)
+            GASStringNode_ReleaseNode((Obj*)textOwner);
     }
     crt_security_check_cookie(ck ^ (unsigned long long)(&ck));
-    return v3;
+    return status;
 }

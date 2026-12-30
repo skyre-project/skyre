@@ -16,6 +16,7 @@ __forceinline int hexd(char c) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140b2a400(char* out, void*, void*, unsigned r9) {
     *out = 0;
     r9 = 0xFFFFFFFF;
@@ -52,10 +53,10 @@ extern "C" int sub_140b2a400(char* out, void*, void*, unsigned r9) {
         if (!q2) goto fail;
         const char* s = q2 + 1;
         if (neg) {
-            int v17 = (ebx ^ 0x11EB8DB6) & 0x7FFFFFFF;
+            int expected = (ebx ^ 0x11EB8DB6) & 0x7FFFFFFF;
             long long t = sub_140b2da20() >> 8;
-            long long diff = (long long)v17 - t;
-            if ((long long)v17 < t || diff > 0x96C99) {
+            long long diff = (long long)expected - t;
+            if ((long long)expected < t || diff > 0x96C99) {
                 crt_hkErrorMessage("Product:hkb Key Code has expired or is for a different product version.\n"
                                    "Please contact Havok.com for an extension.\n"
                                    "No simulation possible.");

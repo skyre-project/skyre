@@ -10,8 +10,8 @@
 
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GLock_dtor(void* a1);  // 140d6eb90
-extern "C" char GWaitable_AddWaitHandler(char* a1, unsigned long long a2, unsigned long long a3);  // 140d758e0
-extern "C" __int64 GWaitable_SingleWaitHandler(void** a1);  // 140d75f20
+extern "C" char GWaitable_AddWaitHandler(char* waitable, unsigned long long handlerFn, unsigned long long handlerCtx);  // 140d758e0
+extern "C" __int64 GWaitable_SingleWaitHandler(void** pulseOwner);  // 140d75f20
 extern "C" char Scaleform_Waitable_RemoveWaitHandler(char* self, unsigned long long function, unsigned long long userData);  // 140d76530
 extern "C" unsigned long long GTimer_GetTicks(void);  // 140df0f70
 extern "C" GVClass_141a3dc40* GMutex_ctor(long long* self, unsigned char a, unsigned char b);  // 140e13690
@@ -110,43 +110,43 @@ struct WaitContext {
 
 }  // namespace
 
-extern "C" bool sub_140d76a70(GWaitable* a1, unsigned int a2) {
-    if (((bool (*)(GWaitable*))a1->vtbl->vf1)(a1))
+extern "C" bool sub_140d76a70(GWaitable* waitTarget /* src: GUESS (high) */, unsigned int timeoutMs /* src: GUESS (high) */) {
+    if (((bool (*)(GWaitable*))waitTarget->vtbl->vf1)(waitTarget))
         return true;
-    if (!a2)
+    if (!timeoutMs)
         return false;
 
     StackEvent ev;
     WaitContext ctx;
     ctx.pEvent = &ev;
-    ctx.pWaitable = (char*)a1;
+    ctx.pWaitable = (char*)waitTarget;
 
     bool result;
-    if (!GWaitable_AddWaitHandler((char*)a1, (unsigned long long)&GWaitable_SingleWaitHandler, (unsigned long long)&ctx)) {
+    if (!GWaitable_AddWaitHandler((char*)waitTarget, (unsigned long long)&GWaitable_SingleWaitHandler, (unsigned long long)&ctx)) {
         result = false;
-    } else if (((bool (*)(GWaitable*))a1->vtbl->vf1)(a1)) {
-        Scaleform_Waitable_RemoveWaitHandler((char*)a1, (unsigned long long)&GWaitable_SingleWaitHandler, (unsigned long long)&ctx);
+    } else if (((bool (*)(GWaitable*))waitTarget->vtbl->vf1)(waitTarget)) {
+        Scaleform_Waitable_RemoveWaitHandler((char*)waitTarget, (unsigned long long)&GWaitable_SingleWaitHandler, (unsigned long long)&ctx);
         result = true;
     } else {
         result = false;
-        unsigned int delay = a2;
+        unsigned int delay = timeoutMs;
         unsigned long long start = 0;
-        if (a2 != 0xFFFFFFFF)
+        if (timeoutMs != 0xFFFFFFFF)
             start = GTimer_GetTicks();
 
         while (ev.Wait(delay)) {
-            if (((bool (*)(GWaitable*))a1->vtbl->vf1)(a1)) {
+            if (((bool (*)(GWaitable*))waitTarget->vtbl->vf1)(waitTarget)) {
                 result = true;
                 break;
             }
-            if (a2 != 0xFFFFFFFF) {
+            if (timeoutMs != 0xFFFFFFFF) {
                 unsigned int elapsed = (unsigned int)GTimer_GetTicks() - (unsigned int)start;
-                if (elapsed >= a2)
+                if (elapsed >= timeoutMs)
                     break;
-                delay = a2 - elapsed;
+                delay = timeoutMs - elapsed;
             }
         }
-        Scaleform_Waitable_RemoveWaitHandler((char*)a1, (unsigned long long)&GWaitable_SingleWaitHandler, (unsigned long long)&ctx);
+        Scaleform_Waitable_RemoveWaitHandler((char*)waitTarget, (unsigned long long)&GWaitable_SingleWaitHandler, (unsigned long long)&ctx);
     }
 
     return result;

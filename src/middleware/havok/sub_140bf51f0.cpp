@@ -20,23 +20,23 @@ struct PtrArr {
 };
 }
 extern "C" Allocator DAT_1420bce08;
-extern "C" void sub_140bf51f0(hkaRagdollInstance* self, PtrArr* a2, PtrArr* a3, hkaSkeleton* a4) {
-    if (a4) a4->AddReference();
+extern "C" void sub_140bf51f0(hkaRagdollInstance* self, PtrArr* bodyList /* src: GUESS (medium) */, PtrArr* constraintList /* src: GUESS (medium) */, hkaSkeleton* newSkeleton /* src: GUESS (medium) */) {
+    if (newSkeleton) newSkeleton->AddReference();
     hkaSkeleton* old = self->skeleton;
     if (old) hkReferencedObject_RemoveReference(old);
-    self->skeleton = a4;
-    if ((self->rigidBodies.capacityAndFlags & 0x3FFFFFFF) < a2->size) {
+    self->skeleton = newSkeleton;
+    if ((self->rigidBodies.capacityAndFlags & 0x3FFFFFFF) < bodyList->size) {
         if (self->rigidBodies.capacityAndFlags >= 0) hkContainerHeapAllocator_s_alloc.Free(self->rigidBodies.data, 8 * (self->rigidBodies.capacityAndFlags & 0x3FFFFFFF));
-        int sz = 8 * a2->size;
+        int sz = 8 * bodyList->size;
         self->rigidBodies.data = hkContainerHeapAllocator_s_alloc.Alloc(&sz);
         self->rigidBodies.capacityAndFlags = sz / 8;
     }
     {
         void** dst = (void**)self->rigidBodies.data;
-        long long n = a2->size;
+        long long n = bodyList->size;
         self->rigidBodies.size = n;
         if ((int)n > 0) {
-            long long diff = (long long)a2->data - (long long)dst;
+            long long diff = (long long)bodyList->data - (long long)dst;
             do {
                 *dst = *(void**)((char*)dst + diff);
                 ++dst;
@@ -44,18 +44,18 @@ extern "C" void sub_140bf51f0(hkaRagdollInstance* self, PtrArr* a2, PtrArr* a3, 
             } while (n);
         }
     }
-    if ((self->constraints.capacityAndFlags & 0x3FFFFFFF) < a3->size) {
+    if ((self->constraints.capacityAndFlags & 0x3FFFFFFF) < constraintList->size) {
         if (self->constraints.capacityAndFlags >= 0) hkContainerHeapAllocator_s_alloc.Free(self->constraints.data, 8 * (self->constraints.capacityAndFlags & 0x3FFFFFFF));
-        int sz = 8 * a3->size;
+        int sz = 8 * constraintList->size;
         self->constraints.data = hkContainerHeapAllocator_s_alloc.Alloc(&sz);
         self->constraints.capacityAndFlags = sz / 8;
     }
     {
-        long long n = a3->size;
+        long long n = constraintList->size;
         void** dst = (void**)self->constraints.data;
         self->constraints.size = n;
         if ((int)n > 0) {
-            long long diff = (long long)a3->data - (long long)dst;
+            long long diff = (long long)constraintList->data - (long long)dst;
             do {
                 *dst = *(void**)((char*)dst + diff);
                 ++dst;

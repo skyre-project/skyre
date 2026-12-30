@@ -15,7 +15,7 @@ struct Visitor {
 };
 }
 
-extern "C" unsigned sub_14114e080(hkgpMesh* a1, __m128* a /* name src: FO4_PDB */, __m128* b /* name src: FO4_PDB */, __m128* c /* name src: FO4_PDB */) {
+extern "C" unsigned sub_14114e080(hkgpMesh* mesh /* src: GUESS (medium) */, __m128* a /* name src: FO4_PDB */, __m128* b /* name src: FO4_PDB */, __m128* c /* name src: FO4_PDB */) {
     __m128 aabb[2];
     Visitor v;
     __m128 tri[3];
@@ -25,6 +25,6 @@ extern "C" unsigned sub_14114e080(hkgpMesh* a1, __m128* a /* name src: FO4_PDB *
     v.vt = hkgpMeshInternals_TriangleOverlap_vftable;
     v.n = 0;
     ComputeAABBFromPoints(tri, 3, aabb);
-    hkAabbTreeQueryUtils_queryAabb(&a1->unk50, aabb, &v);
+    hkAabbTreeQueryUtils_queryAabb(&mesh->unk50, aabb, &v);
     return v.n;
 }

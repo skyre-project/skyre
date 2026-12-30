@@ -23,21 +23,22 @@ static_assert(sizeof(Struct_140aff910_a1) == 0x28, "Struct_140aff910_a1 layout")
 }
 extern "C" __int64 hkStringPtr_dtor(void* p);  // 140aa77d0
 
-extern "C" __int64 sub_140aff910(Struct_140aff910_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140aff910(Struct_140aff910_a1* self /* src: GUESS (medium) */) {
     __int64 result;
-    char* base = (char*)a1->bindings;
-    int v = a1->unk18 - 1;
+    char* base = (char*)self->bindings;
+    int v = self->unk18 - 1;
     if (v >= 0) {
         __int64 idx = v;
-        __int64 v7 = 5 * idx;
-        char* p = (char*)&((Struct_140aff910_base_el*)base)[v7];
+        __int64 slotOffset = 5 * idx;
+        char* p = (char*)&((Struct_140aff910_base_el*)base)[slotOffset];
         do {
             result = hkStringPtr_dtor(p);
             p -= 0x28;
             --v;
         } while (v >= 0);
     }
-    a1->unk18 = 0;
-    a1->indexOfBindingToEnable = -1;
+    self->unk18 = 0;
+    self->indexOfBindingToEnable = -1;
     return result;
 }

@@ -153,40 +153,40 @@ extern "C" void sub_1413ab230(Struct_1413ab230_a1* self /* src: GUESS (medium) *
     if (self->unk1B8) {
         cb->unk90 = 0x200000000000BULL;
     } else if (!(*(uint64_t (**)(void*))(*(void***)cb + 2))(cb)) {
-        Struct_1413ab230_v4* v4 = (Struct_1413ab230_v4*)self->unk198;
-        bnet_OwnedPointer_assign_a8960((long long*)&v4->unk80, (long long*)&self->unk1A8);
-        v4->unk1E18 = 1;
+        Struct_1413ab230_v4* callbackObj = (Struct_1413ab230_v4*)self->unk198;
+        bnet_OwnedPointer_assign_a8960((long long*)&callbackObj->unk80, (long long*)&self->unk1A8);
+        callbackObj->unk1E18 = 1;
     }
 
-    void* v5 = self->unk198;
+    void* pendingCallback = self->unk198;
     self->unk198 = nullptr;
 
     CallbackPair pair;
-    pair.obj = v5;
+    pair.obj = pendingCallback;
     pair.deleter = bnet_DeleteObject_09e30;
 
-    Struct_1412dd9e0* v7 = (Struct_1412dd9e0*)self->unk190;
-    if (v7) {
-        void* cs1 = &v7->unk10;
+    Struct_1412dd9e0* taskQueues = (Struct_1412dd9e0*)self->unk190;
+    if (taskQueues) {
+        void* cs1 = &taskQueues->unk10;
         LockCS(cs1);
-        void* cs2 = &v7->unk50;
+        void* cs2 = &taskQueues->unk50;
         LockCS(cs2);
-        Struct_1413ab230_v10* v10 = (Struct_1413ab230_v10*)((char*)v7 + ((int64_t)v7->unk08 << 6));
-        LockCS(&v10->unk10);
-        Struct_1413ab230_v11* place = (Struct_1413ab230_v11*)v10->unk40;
-        if (v10->unk48 == (char*)place) {
-            std_vector_Emplace_reallocate_dbc10((__int64*)&v10->unk38, (char*)place, (unsigned long long*)&pair);
+        Struct_1413ab230_v10* queueShard = (Struct_1413ab230_v10*)((char*)taskQueues + ((int64_t)taskQueues->unk08 << 6));
+        LockCS(&queueShard->unk10);
+        Struct_1413ab230_v11* place = (Struct_1413ab230_v11*)queueShard->unk40;
+        if (queueShard->unk48 == (char*)place) {
+            std_vector_Emplace_reallocate_dbc10((__int64*)&queueShard->unk38, (char*)place, (unsigned long long*)&pair);
         } else {
-            place->unk00 = v5;
+            place->unk00 = pendingCallback;
             place->unk08 = (void*)bnet_DeleteObject_09e30;
             pair.obj = nullptr;
             pair.deleter = nullptr;
-            v10->unk40 += 0x10;
+            queueShard->unk40 += 0x10;
         }
-        UnlockCS(&v10->unk10);
+        UnlockCS(&queueShard->unk10);
         UnlockCS(cs2);
         UnlockCS(cs1);
     } else {
-        (*(void (**)(void*))(*(void***)v5 + 1))(v5);
+        (*(void (**)(void*))(*(void***)pendingCallback + 1))(pendingCallback);
     }
 }

@@ -113,7 +113,8 @@ extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5be60;
 extern "C" char DAT_1419c09c0[];
 
-extern "C" unsigned char* sub_140b445a0(const __m128* a1, unsigned char* a2, const __m128* a3, __m128* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned char* sub_140b445a0(const __m128* verts /* src: GUESS (medium) */, unsigned char* hitFlag /* src: GUESS (medium) */, const __m128* rayEnds /* src: GUESS (medium) */, __m128* hitRec /* src: GUESS (medium) */) {
     Struct_140b445a0_tls* tls = (Struct_140b445a0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b445a0_cur* cur = (Struct_140b445a0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -122,19 +123,19 @@ extern "C" unsigned char* sub_140b445a0(const __m128* a1, unsigned char* a2, con
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
-    __m128 v0 = a1[3];
-    __m128 v1 = a1[4];
-    __m128 v2 = a1[5];
-    __m128 e1 = _mm_sub_ps(v1, v0);
-    __m128 r0 = a3[0];
-    __m128 r1 = a3[1];
-    __m128 e2 = _mm_sub_ps(v2, v0);
+    __m128 vertA = verts[3];
+    __m128 vertB = verts[4];
+    __m128 vertC = verts[5];
+    __m128 e1 = _mm_sub_ps(vertB, vertA);
+    __m128 r0 = rayEnds[0];
+    __m128 r1 = rayEnds[1];
+    __m128 e2 = _mm_sub_ps(vertC, vertA);
 
     __m128 n = _mm_sub_ps(
         _mm_mul_ps(_mm_shuffle_ps(e2, e2, 0xD2), _mm_shuffle_ps(e1, e1, 0xC9)),
         _mm_mul_ps(_mm_shuffle_ps(e2, e2, 0xC9), _mm_shuffle_ps(e1, e1, 0xD2)));
 
-    __m128 nv0 = _mm_mul_ps(n, v0);
+    __m128 nv0 = _mm_mul_ps(n, vertA);
     __m128 nr0 = _mm_mul_ps(n, r0);
     float d0 = _mm_cvtss_f32(_mm_add_ss(
         _mm_shuffle_ps(nv0, nv0, 0xAA),
@@ -153,7 +154,7 @@ extern "C" unsigned char* sub_140b445a0(const __m128* a1, unsigned char* a2, con
 
     if ((dr1 * dr0) < 0.0f || (dr0 == 0.0f && dr1 != 0.0f)) {
         float t = dr0 / (dr0 - dr1);
-        if (t < ((Struct_140b445a0_a4*)a4)->unk10) {
+        if (t < ((Struct_140b445a0_a4*)hitRec)->unk10) {
             __m128 n2 = _mm_mul_ps(n, n);
             float nLenSq = _mm_cvtss_f32(_mm_add_ss(
                 _mm_shuffle_ps(n2, n2, 0xAA),
@@ -162,8 +163,8 @@ extern "C" unsigned char* sub_140b445a0(const __m128* a1, unsigned char* a2, con
 
             __m128 tv = _mm_set_ps1(t);
             __m128 p = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(kVec4_1_copy2, tv), r0), _mm_mul_ps(tv, r1));
-            __m128 pv0 = _mm_sub_ps(v0, p);
-            __m128 pv1 = _mm_sub_ps(v1, p);
+            __m128 pv0 = _mm_sub_ps(vertA, p);
+            __m128 pv1 = _mm_sub_ps(vertB, p);
             __m128 pv0_d2 = _mm_shuffle_ps(pv0, pv0, 0xD2);
             __m128 pv1_c9 = _mm_shuffle_ps(pv1, pv1, 0xC9);
             __m128 pv0_c9 = _mm_shuffle_ps(pv0, pv0, 0xC9);
@@ -174,7 +175,7 @@ extern "C" unsigned char* sub_140b445a0(const __m128* a1, unsigned char* a2, con
                 _mm_shuffle_ps(c0, c0, 0xAA),
                 _mm_add_ss(_mm_shuffle_ps(c0, c0, 0x55), c0)));
             if (dot0 >= eps) {
-                __m128 pv2 = _mm_sub_ps(v2, p);
+                __m128 pv2 = _mm_sub_ps(vertC, p);
                 __m128 pv2_c9 = _mm_shuffle_ps(pv2, pv2, 0xC9);
                 __m128 pv2_d2 = _mm_shuffle_ps(pv2, pv2, 0xD2);
 
@@ -188,13 +189,13 @@ extern "C" unsigned char* sub_140b445a0(const __m128* a1, unsigned char* a2, con
                         _mm_shuffle_ps(c2, c2, 0xAA),
                         _mm_add_ss(_mm_shuffle_ps(c2, c2, 0x55), c2)));
                     if (dot2 >= eps) {
-                        ((Struct_140b445a0_a4*)a4)->unk10 = t;
+                        ((Struct_140b445a0_a4*)hitRec)->unk10 = t;
                         if (dr0 <= 0.0f) {
                             n = _mm_xor_ps(n, kMask_AllS);
                         }
-                        intptr_t idx = ((Struct_140b445a0_a4*)a4)->unk40;
+                        intptr_t idx = ((Struct_140b445a0_a4*)hitRec)->unk40;
                         __m128 nCopy = n;
-                        a4[0] = n;
+                        hitRec[0] = n;
                         __m128 nSq = _mm_mul_ps(n, n);
                         __m128 sum = _mm_add_ss(
                             _mm_shuffle_ps(nSq, nSq, 0xAA),
@@ -207,8 +208,8 @@ extern "C" unsigned char* sub_140b445a0(const __m128* a1, unsigned char* a2, con
                         __m128 three = _mm_set_ss(kFloat_3_copy2);
                         __m128 nr = _mm_mul_ss(_mm_mul_ss(half, rsq), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(lenSq, rsq), rsq)));
                         __m128 invLen = _mm_andnot_ps(mask, nr);
-                        a4[0] = _mm_mul_ps(_mm_shuffle_ps(invLen, invLen, 0), nCopy);
-                        ((uint32_t*)(((Struct_140b445a0_a4*)a4)->unk20))[idx] = 0xFFFFFFFF;
+                        hitRec[0] = _mm_mul_ps(_mm_shuffle_ps(invLen, invLen, 0), nCopy);
+                        ((uint32_t*)(((Struct_140b445a0_a4*)hitRec)->unk20))[idx] = 0xFFFFFFFF;
 
                         Struct_140b445a0_tlsEnd* tlsEnd = (Struct_140b445a0_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
                         Struct_140b445a0_curEnd* curEnd = (Struct_140b445a0_curEnd*)tlsEnd->unk08;
@@ -217,8 +218,8 @@ extern "C" unsigned char* sub_140b445a0(const __m128* a1, unsigned char* a2, con
                             curEnd->unk08 = __rdtsc();
                             tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
                         }
-                        *a2 = 1;
-                        return a2;
+                        *hitFlag = 1;
+                        return hitFlag;
                     }
                 }
             }
@@ -230,8 +231,8 @@ extern "C" unsigned char* sub_140b445a0(const __m128* a1, unsigned char* a2, con
             curMiss->unk08 = __rdtsc();
             tlsMiss->unk08 = (uint64_t)&curMiss->unk10;
         }
-        *a2 = 0;
-        return a2;
+        *hitFlag = 0;
+        return hitFlag;
     } else {
         Struct_140b445a0_tlsOut* tlsOut = (Struct_140b445a0_tlsOut*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b445a0_curOut* curOut = (Struct_140b445a0_curOut*)tlsOut->unk08;
@@ -240,7 +241,7 @@ extern "C" unsigned char* sub_140b445a0(const __m128* a1, unsigned char* a2, con
             curOut->unk08 = __rdtsc();
             tlsOut->unk08 = (uint64_t)&curOut->unk10;
         }
-        *a2 = 0;
-        return a2;
+        *hitFlag = 0;
+        return hitFlag;
     }
 }

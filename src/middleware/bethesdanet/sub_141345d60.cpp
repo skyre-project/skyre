@@ -11,10 +11,10 @@ struct Struct_141345d60_a1 {
 static_assert(sizeof(Struct_141345d60_a1) == 0x88, "Struct_141345d60_a1 layout");
 }
 extern "C" void bnet_JobLists_JobLists_Copy(void*, void*);  // 141345ec0
-extern "C" void* sub_141345d60(Struct_141345d60_a1* self, void* a2, void* a3, void* a4) {
-    self->unk00 = a2;
-    *((void**)self + 1) = a3;
-    bnet_JobLists_JobLists_Copy(&self->unk10, a4);
+extern "C" void* sub_141345d60(Struct_141345d60_a1* self, void* vtable /* src: GUESS (medium) */, void* state /* src: GUESS (medium) */, void* jobLists /* src: GUESS (medium) */) {
+    self->unk00 = vtable;
+    *((void**)self + 1) = state;
+    bnet_JobLists_JobLists_Copy(&self->unk10, jobLists);
     self->unk80 = 0;
     return self;
 }

@@ -51,74 +51,75 @@ __forceinline void heapFree(void* p, unsigned int sz) {
 }
 }
 
-extern "C" void sub_140c6ddc0(Struct_140c6ddc0_a1* a1) {
-    char* v1 = (char*)&a1->unk110;
-    bool v16;
-    char* idx = hkCachedHashMap_getIterator_b59a0(v1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c6ddc0(Struct_140c6ddc0_a1* self /* src: GUESS (medium) */) {
+    char* nameMap = (char*)&self->unk110;
+    bool hasEntry;
+    char* idx = hkCachedHashMap_getIterator_b59a0(nameMap);
     char* rdi = idx;
-    hkCachedHashMap_isValid(v1, (char*)&v16, rdi);
-    while (v16) {
-        char* rsi = hkCachedHashMap_getValue(v1, rdi);
+    hkCachedHashMap_isValid(nameMap, (char*)&hasEntry, rdi);
+    while (hasEntry) {
+        char* rsi = hkCachedHashMap_getValue(nameMap, rdi);
         if (rsi) {
             ReferenceInfo_dtor(rsi);
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = tls->heap;
             obj->blockFree(rsi, 0x28);
         }
-        rdi = hkCachedHashMap_hkStringMapOperations_getNext(v1, rdi);
-        hkCachedHashMap_isValid(v1, (char*)&v16, rdi);
+        rdi = hkCachedHashMap_hkStringMapOperations_getNext(nameMap, rdi);
+        hkCachedHashMap_isValid(nameMap, (char*)&hasEntry, rdi);
     }
 
-    int i = a1->unk130 - 1;
+    int i = self->unk130 - 1;
     if (i >= 0) {
-        char** s = (char**)a1->unk128 + i;
+        char** s = (char**)self->unk128 + i;
         do {
             hkRefPtr_Release((char*)s);
             s--;
             i--;
         } while (i >= 0);
     }
-    int cap = a1->unk134;
-    a1->unk130 = 0;
+    int cap = self->unk134;
+    self->unk130 = 0;
     if (cap >= 0)
-        heapFree(a1->unk128, (unsigned int)(cap & 0x3fffffff) << 3);
-    a1->unk128 = 0;
-    a1->unk134 = 0x80000000;
-    hkCachedHashMap_dtor_b55b0(v1);
+        heapFree(self->unk128, (unsigned int)(cap & 0x3fffffff) << 3);
+    self->unk128 = 0;
+    self->unk134 = 0x80000000;
+    hkCachedHashMap_dtor_b55b0(nameMap);
 
-    cap = a1->unk10C;
-    a1->unk108 = 0;
+    cap = self->unk10C;
+    self->unk108 = 0;
     if (cap >= 0)
-        heapFree(a1->unk100, (unsigned int)(cap & 0x3fffffff) << 3);
-    a1->unk100 = 0;
-    a1->unk10C = 0x80000000;
+        heapFree(self->unk100, (unsigned int)(cap & 0x3fffffff) << 3);
+    self->unk100 = 0;
+    self->unk10C = 0x80000000;
 
-    char* e8 = (char*)&a1->unkE8;
+    char* e8 = (char*)&self->unkE8;
     char* r = hkCachedHashMap_getIterator_b59a0(e8);
     char* idx2 = r;
-    hkCachedHashMap_isValid(e8, (char*)&v16, idx2);
-    while (v16) {
+    hkCachedHashMap_isValid(e8, (char*)&hasEntry, idx2);
+    while (hasEntry) {
         char* p = hkCachedHashMap_getKey(e8, idx2);
         hkString_strFree_a5e30(p, hkContainerHeapAllocator_s_alloc);
         idx2 = hkCachedHashMap_hkStringMapOperations_getNext(e8, idx2);
-        hkCachedHashMap_isValid(e8, (char*)&v16, idx2);
+        hkCachedHashMap_isValid(e8, (char*)&hasEntry, idx2);
     }
     hkCachedHashMap_clear(e8);
     hkCachedHashMap_dtor_b55b0(e8);
 
-    cap = a1->unkDC;
-    a1->unkD8 = 0;
+    cap = self->unkDC;
+    self->unkD8 = 0;
     if (cap >= 0)
-        heapFree(a1->unkD0, (unsigned int)(cap & 0x3fffffff) << 3);
-    a1->unkD0 = 0;
-    a1->unkDC = 0x80000000;
+        heapFree(self->unkD0, (unsigned int)(cap & 0x3fffffff) << 3);
+    self->unkD0 = 0;
+    self->unkDC = 0x80000000;
 
-    cap = a1->unkCC;
-    a1->unkC8 = 0;
+    cap = self->unkCC;
+    self->unkC8 = 0;
     if (cap >= 0)
-        heapFree(a1->unkC0, (unsigned int)(cap & 0x3fffffff) << 3);
-    a1->unkC0 = 0;
-    a1->unkCC = 0x80000000;
+        heapFree(self->unkC0, (unsigned int)(cap & 0x3fffffff) << 3);
+    self->unkC0 = 0;
+    self->unkCC = 0x80000000;
 
-    hkXmlStreamParser_dtor_6e0e0((char*)a1);
+    hkXmlStreamParser_dtor_6e0e0((char*)self);
 }

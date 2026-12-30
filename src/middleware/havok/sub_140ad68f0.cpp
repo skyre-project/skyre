@@ -19,16 +19,17 @@ inline float sum3(__m128 v) {
 
 // least-squares fit of points a2[0..a3) against axes a4 / a5 about a centroid; unit vector to a6
 struct Opaque_140ad68f0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char sub_140ad68f0(Opaque_140ad68f0_a1* character /* src: GUESS (medium) */, const __m128* a2, int sampleCount /* src: GUESS (medium) */, const __m128* a4, const __m128* a5, __m128* a6) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140ad68f0(Opaque_140ad68f0_a1* character /* src: GUESS (medium) */, const __m128* samples /* src: GUESS (medium) */, int sampleCount /* src: GUESS (medium) */, const __m128* axisU /* src: GUESS (medium) */, const __m128* axisV /* src: GUESS (medium) */, __m128* normalOut /* src: GUESS (medium) */) {
     float sxx = 0.0f, sxy = 0.0f, sy = 0.0f, sx = 0.0f, sx2 = 0.0f;
     s64 n = sampleCount;
     float fn = sampleCount;
     __m128 c;
-    hkbFootIkDriver_calcCentroid(character, a2, sampleCount, &c);
+    hkbFootIkDriver_calcCentroid(character, samples, sampleCount, &c);
     for (s64 i = n; i > 0; --i) {
-        __m128 d = _mm_sub_ps(*a2++, c);
-        __m128 t1 = _mm_mul_ps(*a4, d);
-        __m128 t2 = _mm_mul_ps(*a5, d);
+        __m128 d = _mm_sub_ps(*samples++, c);
+        __m128 t1 = _mm_mul_ps(*axisU, d);
+        __m128 t2 = _mm_mul_ps(*axisV, d);
         float x = sum3(t1);
         float y = sum3(t2);
         sx = sx + x;
@@ -49,8 +50,8 @@ extern "C" char sub_140ad68f0(Opaque_140ad68f0_a1* character /* src: GUESS (medi
     float t3 = inv * fn;
     q = _mm_xor_ps(q, *(const __m128*)kMask_AllS_copy3);
     float B = _mm_cvtss_f32(q) * sy + t3 * sxy + A;
-    __m128 v0 = _mm_mul_ps(_mm_set1_ps(A), *a5);
-    __m128 v = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(_mm_set1_ps(B), *a5), *a4), v0);
+    __m128 scaledV = _mm_mul_ps(_mm_set1_ps(A), *axisV);
+    __m128 v = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(_mm_set1_ps(B), *axisV), *axisU), scaledV);
     __m128 sq = _mm_mul_ps(v, v);
     __m128 sum = _mm_set1_ps(sum3(sq));
     __m128 r = _mm_rsqrt_ss(sum);
@@ -63,9 +64,9 @@ extern "C" char sub_140ad68f0(Opaque_140ad68f0_a1* character /* src: GUESS (medi
     __m128 f = _mm_andnot_ps(isz, h);
     f = _mm_shuffle_ps(f, f, 0x00);
     __m128 res = _mm_mul_ps(f, v);
-    *a6 = res;
-    float dot = sum3(_mm_mul_ps(res, *a4));
+    *normalOut = res;
+    float dot = sum3(_mm_mul_ps(res, *axisU));
     if (!(dot >= 0.0f))
-        *a6 = _mm_mul_ps(*(const __m128*)kVec4_Neg1, res);
+        *normalOut = _mm_mul_ps(*(const __m128*)kVec4_Neg1, res);
     return 1;
 }

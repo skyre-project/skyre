@@ -64,7 +64,7 @@ inline float* Pt(char* pages, unsigned idx) {
 }
 }
 
-extern "C" char sub_140e72e50(char* a1, Struct_140e72e50_a2* a2) {
+extern "C" char sub_140e72e50(char* a1, Struct_140e72e50_a2* shape /* src: GUESS (medium) */) {
     (void)a1;
     const float big = *(float*)kFloat_1e10;
     const float small = *(float*)DAT_141a3fe30;
@@ -72,9 +72,9 @@ extern "C" char sub_140e72e50(char* a1, Struct_140e72e50_a2* a2) {
     float minX = big, minY = big, maxX = small, maxY = small;  // running box
     float bMinX = big, bMinY = big, bMaxX = small, bMaxY = small;  // winner's box
 
-    unsigned n = a2->unk28;
+    unsigned n = shape->unk28;
     if (n != 0) {
-        char** recPages = (char**)a2->unk40;
+        char** recPages = (char**)shape->unk40;
         for (unsigned long long i = 0; i < n; ++i) {
             Struct_140e72e50_rec* rec = (Struct_140e72e50_rec*)&((Struct_140e72e50_i_el*)(recPages[i >> 6]))[(i & 0x3f)];
             unsigned cnt = rec->unk08;

@@ -113,7 +113,7 @@ struct KeyList {
 };
 }
 
-extern "C" void* sub_140c348c0(hkBvTreeAgent3* a1, Struct_140c348c0_a2* a2, KeyList* a3) {
+extern "C" void* sub_140c348c0(hkBvTreeAgent3* bvAgent /* src: GUESS (medium) */, Struct_140c348c0_a2* outCount /* src: GUESS (medium) */, KeyList* keyList /* src: GUESS (medium) */) {
     TlsTimerStream* t0 = (TlsTimerStream*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c348c0_c0* c0 = (Struct_140c348c0_c0*)t0->cur;
     if ((char*)c0 < t0->end) {
@@ -132,20 +132,20 @@ extern "C" void* sub_140c348c0(hkBvTreeAgent3* a1, Struct_140c348c0_a2* a2, KeyL
     }
 
     __m128 localMat[4];
-    hkTransform_setInverse(localMat, &a1->unk30);
+    hkTransform_setInverse(localMat, &bvAgent->unk30);
 
     int count = hkBvTreeAgent3_calcAabbAndQueryTree(
-        a1->unk00,
-        a1->unk08,
+        bvAgent->unk00,
+        bvAgent->unk08,
         localMat,
-        &a1->unk80,
-        a1->unk18,
+        &bvAgent->unk80,
+        bvAgent->unk18,
         nullptr,
         buf,
         0x800);
 
     if (count >= 0) {
-        *(int32_t*)a2 = count;
+        *(int32_t*)outCount = count;
 
         TlsTimerStream* t1 = (TlsTimerStream*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140c348c0_c1* c1 = (Struct_140c348c0_c1*)t1->cur;
@@ -155,10 +155,10 @@ extern "C" void* sub_140c348c0(hkBvTreeAgent3* a1, Struct_140c348c0_a2* a2, KeyL
             t1->cur = (char*)&c1->unk10;
         }
 
-        KeyBlock* curBlock = a3->tail;
+        KeyBlock* curBlock = keyList->tail;
         int32_t* src = (int32_t*)buf;
         while (count > 0) {
-            int avail = 0x7E - a3->countInTail;
+            int avail = 0x7E - keyList->countInTail;
             if (avail == 0) {
                 hkMemoryRouter* tlsMem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 hkMemoryAllocator* allocObj = tlsMem->heap;
@@ -167,16 +167,16 @@ extern "C" void* sub_140c348c0(hkBvTreeAgent3* a1, Struct_140c348c0_a2* a2, KeyL
                 avail = 0x7E;
                 curBlock = newBlock;
                 newBlock->next = nullptr;
-                a3->prevTail = a3->tail;
-                a3->countInTail = 0;
-                a3->tail = newBlock;
+                keyList->prevTail = keyList->tail;
+                keyList->countInTail = 0;
+                keyList->tail = newBlock;
             }
             int toCopy = (count < avail) ? count : avail;
             int64_t n = toCopy;
             for (int64_t i = 0; i < n; ++i) {
                 int32_t val = src[i];
-                curBlock->keys[a3->countInTail] = val;
-                a3->countInTail++;
+                curBlock->keys[keyList->countInTail] = val;
+                keyList->countInTail++;
             }
             count -= toCopy;
             src += n;
@@ -199,7 +199,7 @@ extern "C" void* sub_140c348c0(hkBvTreeAgent3* a1, Struct_140c348c0_a2* a2, KeyL
         t3->cur = (char*)&c3->unk10;
     }
 
-    void* ret = a2->unk20;
+    void* ret = outCount->unk20;
     hkMemoryRouter* lifoEnd = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     if (lifoEnd->stack.slabSize < 0x2000 || (char*)&buf->unk2000 != (char*)lifoEnd->stack.cur || (char*)lifoEnd->stack.firstNonLifoEnd == (char*)buf) {
         hkLifoAllocator_slowBlockFree((Lifo*)lifoEnd, buf, 0x2000);

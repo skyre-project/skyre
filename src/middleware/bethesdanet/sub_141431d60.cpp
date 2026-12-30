@@ -93,7 +93,7 @@ extern "C" char off_141B15C20[];
 extern "C" char off_141B15C30[];
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_141431d60(void* steps /* src: GUESS (medium) */, Struct_141431d60_a2* object /* src: GUESS (low) */, void* a3, void* response /* src: GUESS (low) */, int stepWeight /* src: GUESS (low) */) {
+extern "C" void* sub_141431d60(void* steps /* src: GUESS (medium) */, Struct_141431d60_a2* object /* src: GUESS (low) */, void* listener /* src: GUESS (medium) */, void* response /* src: GUESS (low) */, int stepWeight /* src: GUESS (low) */) {
     Struct_141431d60_self* self = (Struct_141431d60_self*)steps;
     // sub_1413048b0 returns a shared_ptr pair through a2 (writes a2[0] and a2[1]): 16 bytes, not one pointer --
     // the 8-byte local sat in the home area and the second store hit the saved rbx.
@@ -137,7 +137,7 @@ extern "C" void* sub_141431d60(void* steps /* src: GUESS (medium) */, Struct_141
     copy[0] = (unsigned long long)object->unk00;
     copy[1] = (unsigned long long)unk08;
     sub_141303c30(&self->unk158, copy, session);
-    self->unk180 = a3;
+    self->unk180 = listener;
     self->unk188 = response;
 
     controlBlock = (Struct_141431d60_v11*)object->unk08;

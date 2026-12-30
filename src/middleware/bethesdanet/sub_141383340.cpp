@@ -29,8 +29,8 @@ extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 extern "C" unsigned long long bnet_TaskQueues_GetCount(void* p);  // 1412fe260
 extern "C" void std_vector_Emplace_reallocate_f8870(void* vec, void* pos, void* src);  // 1412f8870
 
-extern "C" unsigned long long sub_141383340(char* a1, unsigned long long* item /* src: GUESS (medium) */) {
-    Struct_141383340_v3* priorityQueue = (Struct_141383340_v3*)(a1 + 0xC8LL * (long long)(*(int (**)(void*))(*(char**)*(void**)item + 8))(*(void**)item));
+extern "C" unsigned long long sub_141383340(char* self /* src: GUESS (medium) */, unsigned long long* item /* src: GUESS (medium) */) {
+    Struct_141383340_v3* priorityQueue = (Struct_141383340_v3*)(self + 0xC8LL * (long long)(*(int (**)(void*))(*(char**)*(void**)item + 8))(*(void**)item));
     ((void (*)(void*))bnet_CriticalSection_Lock)(&priorityQueue->unk10);
     ((void (*)(void*))bnet_CriticalSection_Lock)(&priorityQueue->unk50);
     long long laneOffset = (long long)priorityQueue->unk08 << 6;

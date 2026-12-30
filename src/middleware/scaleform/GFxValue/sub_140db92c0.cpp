@@ -18,16 +18,16 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 extern "C" char DAT_141a346c0[];
 extern "C" char DAT_141a34708[];
 
-extern "C" GVClass_141a346c0* sub_140db92c0(void* a1, GASEnvironment* a2) {
-    Struct_140d16ab0* f0 = (Struct_140d16ab0*)(*(int64_t*)&a2->StringContext_pContext);
+extern "C" GVClass_141a346c0* sub_140db92c0(void* a1, GASEnvironment* environment /* src: GUESS (high) */) {
+    Struct_140d16ab0* f0 = (Struct_140d16ab0*)(*(int64_t*)&environment->StringContext_pContext);
     char* alloc = (char*)f0->unk520;
     GVClass_141a346c0* r = (GVClass_141a346c0*)(*(void* (**)(void*, int))(*(char**)alloc + 0x50))(alloc, 0x68);
     if (!r)
         return r;
-    GASObject_ctor_10f50((void**)r, a2);
+    GASObject_ctor_10f50((void**)r, environment);
     *(void**)r = GASAsBroadcaster_vftable;
     r->unk20 = GASAsBroadcaster_vftable_GASObjectInterface;
-    unsigned long long v = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&a2->StringContext_pContext), 0x13);
-    (*(void (**)(void*, char*, unsigned long long))((Struct_140db92c0_unk20*)r->unk20)->unk68)(&r->unk20, (char*)&a2->StringContext_pContext, v);
+    unsigned long long v = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x13);
+    (*(void (**)(void*, char*, unsigned long long))((Struct_140db92c0_unk20*)r->unk20)->unk68)(&r->unk20, (char*)&environment->StringContext_pContext, v);
     return r;
 }

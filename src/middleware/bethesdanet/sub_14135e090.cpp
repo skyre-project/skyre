@@ -16,14 +16,14 @@ extern "C" void* std_vector_dtor_5e680(void*);  // 14135e680
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14135e090(Struct_14135e090_a1* a1) {
+extern "C" void* sub_14135e090(Struct_14135e090_a1* self /* src: GUESS (medium) */) {
     void* result = 0;
-    if (a1) {
-        result = std_vector_dtor_5e680(&a1->unk28);
+    if (self) {
+        result = std_vector_dtor_5e680(&self->unk28);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (result)
-                return ((void* (*)(void*))result)(a1);
+                return ((void* (*)(void*))result)(self);
         }
     }
     return result;

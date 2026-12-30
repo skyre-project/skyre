@@ -4,9 +4,10 @@
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 extern "C" char DAT_141a95838[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1410d25d0() {
-    char v1[16];
+    char nameBuf[16];
     void* volatile r = hkbTestStateChooser_vftable;
-    hkStringPtr_ctor_a77c0(v1);
+    hkStringPtr_ctor_a77c0(nameBuf);
     return (void**)r;
 }

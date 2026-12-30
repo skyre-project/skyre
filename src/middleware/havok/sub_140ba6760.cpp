@@ -20,16 +20,16 @@ static_assert(sizeof(Struct_140ba6760_a1) == 0x20, "Struct_140ba6760_a1 layout")
 }
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
-extern "C" void sub_140ba6760(Struct_140ba6760_a1* a1);
+extern "C" void sub_140ba6760(Struct_140ba6760_a1* track);
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
-extern "C" void sub_140ba6760(Struct_140ba6760_a1* a1) {
-    if (a1->unk0C >= 0) {
+extern "C" void sub_140ba6760(Struct_140ba6760_a1* track /* src: GUESS (medium) */) {
+    if (track->unk0C >= 0) {
         int i = 0;
-        if (a1->unk08 > 0) {
+        if (track->unk08 > 0) {
             size_t off = 0;
             do {
-                void* e = *(void**)((char*)a1->sectors + off);
+                void* e = *(void**)((char*)track->sectors + off);
                 if (e) {
                     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     hkMemoryAllocator* obj = tv->heap;
@@ -37,15 +37,15 @@ extern "C" void sub_140ba6760(Struct_140ba6760_a1* a1) {
                 }
                 ++i;
                 off += 8;
-            } while (i < a1->unk08);
+            } while (i < track->unk08);
         }
     }
-    if (a1->unk1C >= 0) {
+    if (track->unk1C >= 0) {
         int j = 0;
-        if (a1->unk18 > 0) {
+        if (track->unk18 > 0) {
             size_t off = 0;
             do {
-                void* e = *(void**)((char*)a1->subTracks + off);
+                void* e = *(void**)((char*)track->subTracks + off);
                 if (e) {
                     sub_140ba6760((Struct_140ba6760_a1*)e);
                     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -54,21 +54,21 @@ extern "C" void sub_140ba6760(Struct_140ba6760_a1* a1) {
                 }
                 ++j;
                 off += 8;
-            } while (j < a1->unk18);
+            } while (j < track->unk18);
         }
     }
-    a1->unk18 = 0;
-    if (a1->unk1C >= 0) {
-        unsigned int sz = ((unsigned int)a1->unk1C & 0x3fffffff) << 3;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->subTracks, sz);
+    track->unk18 = 0;
+    if (track->unk1C >= 0) {
+        unsigned int sz = ((unsigned int)track->unk1C & 0x3fffffff) << 3;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(track->subTracks, sz);
     }
-    a1->subTracks = 0;
-    a1->unk1C = 0x80000000u;
-    a1->unk08 = 0;
-    if (a1->unk0C >= 0) {
-        unsigned int sz = ((unsigned int)a1->unk0C & 0x3fffffff) << 3;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->sectors, sz);
+    track->subTracks = 0;
+    track->unk1C = 0x80000000u;
+    track->unk08 = 0;
+    if (track->unk0C >= 0) {
+        unsigned int sz = ((unsigned int)track->unk0C & 0x3fffffff) << 3;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(track->sectors, sz);
     }
-    a1->unk0C = 0x80000000u;
-    a1->sectors = 0;
+    track->unk0C = 0x80000000u;
+    track->sectors = 0;
 }

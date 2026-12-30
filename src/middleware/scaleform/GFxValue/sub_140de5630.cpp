@@ -41,7 +41,7 @@ extern "C" void GASObjectInterface_GetMember(char* a, char* b);  // 140d12890
 extern "C" char GASValue_SetNumber(unsigned char* self, double number);  // 140d2e430
 extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, GASEnvironment* environment);  // 140d6aaf0
 extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
-extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* src);  // 140d6d860
+extern "C" void GASArrayObject_SetElement(char* self, int a2, unsigned char* src);  // 140d6d860
 
 namespace {
 struct GASValue {

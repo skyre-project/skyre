@@ -18,10 +18,11 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 extern "C" unsigned DAT_14325a844;
 extern "C" long long hkbComputeRotationToTargetModifier_ctor(void* a, long long b);  // 140b06e40
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140b06f00(long long mod /* src: GUESS (medium) */) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** obj = (void**)Value->heap;
-    Struct_140b06f00_v3* v3 = (Struct_140b06f00_v3*)(char*)((hkMemoryAllocator*)obj)->blockAlloc(0xC0);
-    v3->unk08 = 0xC0;
-    return hkbComputeRotationToTargetModifier_ctor(v3, mod);
+    Struct_140b06f00_v3* clone = (Struct_140b06f00_v3*)(char*)((hkMemoryAllocator*)obj)->blockAlloc(0xC0);
+    clone->unk08 = 0xC0;
+    return hkbComputeRotationToTargetModifier_ctor(clone, mod);
 }

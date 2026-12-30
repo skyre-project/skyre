@@ -55,7 +55,7 @@ extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
 extern "C" char* std_vector_ctor_4f4c0(char* a);  // 14134f4c0
-extern "C" void* sub_14135b0f0(void* a1);
+extern "C" void* sub_14135b0f0(void* self);
 extern "C" void sub_14135bc70(void* client, void* reply);
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
@@ -87,8 +87,8 @@ struct ErrorMsgBuffer {
 
 }  // namespace
 
-extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (medium) */, void** a2, Struct_14134a900* reply /* src: GUESS (medium) */) {
-    void* jsonNode = a2;
+extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
+    void* jsonNode = out;
     sub_14135bc70(client, reply);
 
     long long status = bnet_Mods_MapError(
@@ -97,7 +97,7 @@ extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (mediu
         reply->unk1E30);
 
     if (bnet_HttpResponse_HasError((char*)reply)) {
-        (*(void (**)(void*, void**, long long))(*(char**)client + 0x20))(client, a2, status);
+        (*(void (**)(void*, void**, long long))(*(char**)client + 0x20))(client, out, status);
     } else {
         char* root = bnet_HttpResponse_GetJson((char*)reply);
         typedef int (*FindJsonNodeFn)(char*, const char*, void**);
@@ -111,7 +111,7 @@ extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (mediu
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in GetReleaseNotesRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(void*, void**, long long))(*(char**)client + 0x20))(client, a2, 0x1000000010001LL);
+            (*(void (**)(void*, void**, long long))(*(char**)client + 0x20))(client, out, 0x1000000010001LL);
         } else {
             ErrorMsgBuffer errBuf;
             errBuf.length = 0;
@@ -134,7 +134,7 @@ extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (mediu
 
             if (parseErr) {
                 (*(void (**)(void*, char*))(*(char**)client + 0x30))(client, errBuf.text);
-                (*(void (**)(void*, void**, unsigned long long))(*(char**)client + 0x20))(client, a2, parseErr);
+                (*(void (**)(void*, void**, unsigned long long))(*(char**)client + 0x20))(client, out, parseErr);
             } else {
                 Struct_14135b8c0_target* target = (Struct_14135b8c0_target*)client->unk23028;
                 void* (*oldDeleter)(void*) = *(void* (**)(void*))((Struct_14135b8c0_target_2*)target)->unk88;
@@ -154,10 +154,10 @@ extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (mediu
                 ((Struct_14135b8c0_unk23028*)client->unk23028)->unk90 = 0;
                 void* res = client->unk23028;
                 client->unk23028 = nullptr;
-                a2[0] = res;
-                a2[1] = (void*)bnet_DeleteObject_09e30;
+                out[0] = res;
+                out[1] = (void*)bnet_DeleteObject_09e30;
             }
         }
     }
-    return a2;
+    return out;
 }

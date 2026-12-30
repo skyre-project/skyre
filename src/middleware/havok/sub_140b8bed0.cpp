@@ -56,6 +56,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" float crt_sinf(float);  // 1415a98ee
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140b8bed0(Struct_140b8bed0_a1* self, unsigned char angularBasisAxisIndexTwist, unsigned char angularBasisAxisIndexPlane, float value /* src: GUESS (low) */, float X) {
     Struct_140b8bed0_v10* unk08 = (Struct_140b8bed0_v10*)self->unk08;
     if (unk08->unk28 == (unk08->unk2C & 0x3fffffff))
@@ -74,9 +75,9 @@ extern "C" unsigned int sub_140b8bed0(Struct_140b8bed0_a1* self, unsigned char a
 
     float s4 = crt_sinf(value);
     float sX = crt_sinf(X);
-    __m128 v12 = _mm_set_ss(s4);
+    __m128 sinVec = _mm_set_ss(s4);
     __m128 maximumAngle = _mm_set_ss(sX);
-    __m128 limitVector = _mm_unpacklo_ps(_mm_unpacklo_ps(v12, _mm_setzero_ps()),
+    __m128 limitVector = _mm_unpacklo_ps(_mm_unpacklo_ps(sinVec, _mm_setzero_ps()),
                                          _mm_unpacklo_ps(maximumAngle, _mm_setzero_ps()));
 
     Struct_140b8bed0_v14* commandScheme = (Struct_140b8bed0_v14*)self->unk08;

@@ -49,8 +49,8 @@ static_assert(sizeof(Struct_141384560_self) == 0x448, "Struct_141384560_self lay
 
 extern "C" void FixedString_Append_84710(void* self, void* p, unsigned long long n);  // 141384710
 
-extern "C" void* sub_141384560(void* a1, Struct_141384560_s* s) {
-    Struct_141384560_self* self = (Struct_141384560_self*)a1;
+extern "C" void* sub_141384560(void* dest /* src: GUESS (medium) */, Struct_141384560_s* s) {
+    Struct_141384560_self* self = (Struct_141384560_self*)dest;
     self->unk18 = 0;
     self->unk20 = 0;
     self->unk08 = self->unk00;
@@ -68,5 +68,5 @@ extern "C" void* sub_141384560(void* a1, Struct_141384560_s* s) {
     self->unk440 = s->unk440;
     self->unk442 = s->unk442;
     self->unk444 = s->unk444;
-    return a1;
+    return dest;
 }

@@ -28,8 +28,8 @@ extern "C" void std_Destroy_range_cbdd0(void* allocator, unsigned long long* fir
 extern "C" void* std_Uninitialized_move_0xA0(char* begin, char* end, char* dst, void* extra);  // 1413f8200
 extern "C" void sub_1414045d0(char* a, char* b);
 
-extern "C" char* sub_1413f4b50(char** extra /* src: GUESS (medium) */, char* a2) {
-    ptrdiff_t idx = (a2 - extra[0]) / 0xA0;
+extern "C" char* sub_1413f4b50(char** extra /* src: GUESS (medium) */, char* place /* src: GUESS (high) */) {
+    ptrdiff_t idx = (place - extra[0]) / 0xA0;
     ptrdiff_t old_size = (extra[1] - extra[0]) / 0xA0;
     if (old_size == 0x199999999999999LL)
         std_vector_Xlen_741a0();
@@ -63,12 +63,12 @@ extern "C" char* sub_1413f4b50(char** extra /* src: GUESS (medium) */, char* a2)
 
         char* old_end = extra[1];
         char* old_begin = extra[0];
-        if (a2 == old_end) {
+        if (place == old_end) {
             std_Uninitialized_move_0xA0(old_begin, old_end, new_vec, extra);
         } else {
-            std_Uninitialized_move_0xA0(old_begin, a2, new_vec, extra);
+            std_Uninitialized_move_0xA0(old_begin, place, new_vec, extra);
             destroy_start = new_vec;
-            std_Uninitialized_move_0xA0(a2, extra[1], after_elem, extra);
+            std_Uninitialized_move_0xA0(place, extra[1], after_elem, extra);
         }
     } catch (...) {
         std_Destroy_range_cbdd0(extra, (unsigned long long*)destroy_start, (unsigned long long*)after_elem);

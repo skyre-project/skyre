@@ -6,11 +6,11 @@ extern "C" void GASPrototype_ForEachChild_GC_c7b60(long long self, long long prc
 extern "C" void sub_140dc7aa0(long long a1, long long a2);
 extern "C" void GASPrototype_ForEachChild_GC_c7c70(long long a1, long long prcc);  // 140dc7c70
 
-extern "C" void sub_140dc8a70(s64 a1, s64 prcc, int op) {
+extern "C" void sub_140dc8a70(s64 childObj /* src: GUESS (medium) */, s64 prcc, int op) {
     switch (op) {
-    case 0: GASPrototype_ForEachChild_GC_c7b60(a1, prcc); return;
-    case 1: sub_140dc7aa0(a1, prcc); return;
-    case 2: GASPrototype_ForEachChild_GC_c7c70(a1, prcc); return;
+    case 0: GASPrototype_ForEachChild_GC_c7b60(childObj, prcc); return;
+    case 1: sub_140dc7aa0(childObj, prcc); return;
+    case 2: GASPrototype_ForEachChild_GC_c7c70(childObj, prcc); return;
     default: return;
     }
 }

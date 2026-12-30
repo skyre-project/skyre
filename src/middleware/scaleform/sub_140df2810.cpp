@@ -97,17 +97,17 @@ __forceinline void* HeapAlloc40(void* heap) {
 }
 }
 
-extern "C" void* sub_140df2810(GVClass_141a3bdf8* a1, Struct_140df2810_a2* a2) {
+extern "C" void* sub_140df2810(GVClass_141a3bdf8* a1, Struct_140df2810_a2* loadRequest /* src: GUESS (medium) */) {
     void* result = 0;
     unsigned* img = 0;
     void* heap = GMemory_pGlobalHeap;
-    if (a2->unk48)
-        heap = a2->unk48;
+    if (loadRequest->unk48)
+        heap = loadRequest->unk48;
     unsigned w, h;
-    int kind = a2->unk00;
+    int kind = loadRequest->unk00;
 
     if (kind == 1) {
-        img = (unsigned int*)a2->unk18;
+        img = (unsigned int*)loadRequest->unk18;
         if (img)
             ++img[2];
         w = img[5];
@@ -121,17 +121,17 @@ extern "C" void* sub_140df2810(GVClass_141a3bdf8* a1, Struct_140df2810_a2* a2) {
         goto done;
     }
     {
-        void* file = (*(void* (**)(void*, const char*, int, int))(*(char**)a2->unk20 + 8))(
-            a2->unk20,
-            ((GString__DataDesc*)(a2->unk18->unk20 & ~3ULL))->Data, 0x21, 0x1b6);
+        void* file = (*(void* (**)(void*, const char*, int, int))(*(char**)loadRequest->unk20 + 8))(
+            loadRequest->unk20,
+            ((GString__DataDesc*)(loadRequest->unk18->unk20 & ~3ULL))->Data, 0x21, 0x1b6);
         if (!file)
             goto done;
-        void* arg = a2->unk48;
-        Struct_140df2810_log* log = (Struct_140df2810_log*)a2->unk30;
-        void* pngState = a2->unk40;
-        void* jpgState = a2->unk38;
-        int sub = a2->unk04;
-        int fmt = a2->unk18->unk10;
+        void* arg = loadRequest->unk48;
+        Struct_140df2810_log* log = (Struct_140df2810_log*)loadRequest->unk30;
+        void* pngState = loadRequest->unk40;
+        void* jpgState = loadRequest->unk38;
+        int sub = loadRequest->unk04;
+        int fmt = loadRequest->unk18->unk10;
         const char* name = (*(const char* (**)(void*))(*(char**)file + 8))(file);
         void* loaded;
         switch (fmt) {
@@ -172,7 +172,7 @@ extern "C" void* sub_140df2810(GVClass_141a3bdf8* a1, Struct_140df2810_a2* a2) {
             goto done;
         }
         {
-            Struct_140df2810_info* info = (Struct_140df2810_info*)a2->unk18;
+            Struct_140df2810_info* info = (Struct_140df2810_info*)loadRequest->unk18;
             w = info->unk28;
             if (!w)
                 w = img[5];
@@ -192,7 +192,7 @@ create:
         goto done;
     }
     {
-        Struct_140df2810_res* res = (Struct_140df2810_res*)a2->unk28;
+        Struct_140df2810_res* res = (Struct_140df2810_res*)loadRequest->unk28;
         if (!res)
             goto done;
         char* src = (char*)res->unk18;
@@ -201,7 +201,7 @@ create:
         unsigned flags = res->unk2C;
         if (flags & 0x10000)
             goto plain;
-        if (a2->unk50 && !(flags & 0x100000)) {
+        if (loadRequest->unk50 && !(flags & 0x100000)) {
             void* mem = HeapAlloc40(heap);
             if (!mem)
                 goto done;

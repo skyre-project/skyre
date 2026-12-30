@@ -30,14 +30,14 @@ __forceinline void relArr(char* a, int d) {
 }
 }
 
-extern "C" void** sub_140c28e20(hkpStorageMeshShape__SubpartStorage* a1) {
-    *(void**)a1 = hkpStorageMeshShape_SubpartStorage_vftable;
-    relArr<2>((char*)a1, 0x60);
-    relArr<4>((char*)a1, 0x50);
-    relArr<1>((char*)a1, 0x40);
-    relArr<4>((char*)a1, 0x30);
-    relArr<2>((char*)a1, 0x20);
-    relArr<4>((char*)a1, 0x10);
-    *(void**)a1 = hkBaseObject_vftable;
+extern "C" void** sub_140c28e20(hkpStorageMeshShape__SubpartStorage* self /* src: GUESS (high) */) {
+    *(void**)self = hkpStorageMeshShape_SubpartStorage_vftable;
+    relArr<2>((char*)self, 0x60);
+    relArr<4>((char*)self, 0x50);
+    relArr<1>((char*)self, 0x40);
+    relArr<4>((char*)self, 0x30);
+    relArr<2>((char*)self, 0x20);
+    relArr<4>((char*)self, 0x10);
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

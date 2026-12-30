@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_1409401d0_a2) == 0x38, "Struct_1409401d0_a2 layout")
 
 extern "C" float TESWeightForm_GetFormWeight(char* self);  // 1401f37b0
 
-extern "C" void sub_1409401d0(char* order /* src: GUESS (low) */, Struct_1409401d0_a2* a2) {
-    Struct_1409401d0_obj* obj = (Struct_1409401d0_obj*)a2->unk08;
+extern "C" void sub_1409401d0(char* order /* src: GUESS (low) */, Struct_1409401d0_a2* weightRec /* src: GUESS (medium) */) {
+    Struct_1409401d0_obj* obj = (Struct_1409401d0_obj*)weightRec->unk08;
     float v = TESWeightForm_GetFormWeight((char*)obj->unk00);
-    a2->unk30 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(v), _mm_setzero_ps()));
+    weightRec->unk30 = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(v), _mm_setzero_ps()));
 }

@@ -15,22 +15,23 @@ static_assert(sizeof(Struct_140a86d10_obj) == 0x30, "Struct_140a86d10_obj layout
 extern "C" void* Json_duplicateStringValue(void* p, unsigned long long n);  // 140a83ff0
 extern "C" __declspec(dllimport) void free(void* p);
 
-extern "C" unsigned int sub_140a86d10(long long* a1) {
-    Struct_140a86d10_obj* obj = (Struct_140a86d10_obj*)*a1;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned int sub_140a86d10(long long* holder /* src: GUESS (low) */) {
+    Struct_140a86d10_obj* obj = (Struct_140a86d10_obj*)*holder;
     unsigned int r8 = obj->unk28;
     void* unk20;
-    void* v6;
+    void* text;
     if ((r8 & 3) != 0 && obj->unk20 != 0) {
         unk20 = Json_duplicateStringValue(obj->unk20, (unsigned long long)r8 >> 2);
         r8 = obj->unk28;
-        v6 = obj->unk20;
+        text = obj->unk20;
     } else {
         unk20 = obj->unk20;
-        v6 = unk20;
+        text = unk20;
     }
     int ecx = (int)(r8 << 0x1E) >> 0x1E;
     unsigned int curEcx;
-    if (v6)
+    if (text)
         curEcx = (ecx != 0);
     else
         curEcx = ecx;

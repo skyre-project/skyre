@@ -22,14 +22,15 @@ static_assert(sizeof(Struct_140e52010_elements) == 0xC, "Struct_140e52010_elemen
 }
 extern "C" void GFxStyledText_GetParagraphByIndex(void* obj, void* out, void* key, void* zero);  // 140e41280
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" GFxTextParagraph* sub_140e52010(GFxTextCompositionString* self) {
-    long long v2s[2];  // ONE 0x10 object {ptr, index}: sub_140e41280 writes both through rdx
-    long long& elements = v2s[0];  // src: GUESS (medium) element array pointer from v2s[0]
-    long long& index = v2s[1];  // src: GUESS (medium) index from v2s[1]
+    long long lookup[2];  // ONE 0x10 object {ptr, index}: sub_140e41280 writes both through rdx
+    long long& elements = lookup[0];  // src: GUESS (medium) element array pointer from v2s[0]
+    long long& index = lookup[1];  // src: GUESS (medium) index from v2s[1]
     // Key lookup (FindRangeForKey) fills v2s; the key is self->unk60.
     GFxStyledText_GetParagraphByIndex(
         ((Struct_140e52010_x10*)(*(char**)&self->pEditorKit->pDocView))->unk10,
-        v2s,
+        lookup,
         (self->String_StartIndex),
         nullptr);
     // Bounds check: count is the int at +8 of the array object.

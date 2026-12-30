@@ -60,11 +60,11 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" GFxASCharacter* GFxIMEManager_HandleFocus(void*, char*, void*, void*, void*);  // 140dd4cc0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d4f710(GFxMovieRoot* a1, GFxASCharacter* a2, GFxASCharacter* a3, unsigned controllerIdx /* src: GUESS (medium) */, unsigned fmt /* src: GUESS (medium) */) {
-    char* newFocus = (char*)a2;
+extern "C" void sub_140d4f710(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, GFxASCharacter* focusTarget /* src: GUESS (medium) */, GFxASCharacter* imeOwner /* src: GUESS (medium) */, unsigned controllerIdx /* src: GUESS (medium) */, unsigned fmt /* src: GUESS (medium) */) {
+    char* newFocus = (char*)focusTarget;
     Struct_140d4f710_cur* cur = 0;
-    unsigned long long group = (unsigned long long)((Struct_140d4f710_a1*)((char*)a1 + controllerIdx))->unk2B4C + 0x7b;
-    char** slot = (char**)((char*)((Struct_140d4f710_a1_el*)a1)[group].unk00);
+    unsigned long long group = (unsigned long long)((Struct_140d4f710_a1*)((char*)movieRoot + controllerIdx))->unk2B4C + 0x7b;
+    char** slot = (char**)((char*)((Struct_140d4f710_a1_el*)movieRoot)[group].unk00);
     Struct_140d4f710_proxy* proxy = (Struct_140d4f710_proxy*)*slot;
     if (proxy) {
         char* obj = (char*)proxy->unk08;
@@ -80,11 +80,11 @@ extern "C" void sub_140d4f710(GFxMovieRoot* a1, GFxASCharacter* a2, GFxASCharact
         }
     }
     if ((char*)cur != newFocus) {
-        void* states = (char*)&a1->unk10;
+        void* states = (char*)&movieRoot->unk10;
         void* state = ((void* (*)(void*, unsigned))(*(void***)states)[3])(states, 0x1b);
         bool same = false;
         if (state) {
-            newFocus = (char*)GFxIMEManager_HandleFocus(state, (char*)a1, cur, newFocus, (void*)a3);
+            newFocus = (char*)GFxIMEManager_HandleFocus(state, (char*)movieRoot, cur, newFocus, (void*)imeOwner);
             if ((char*)cur == newFocus)
                 same = true;
         }
@@ -93,10 +93,10 @@ extern "C" void sub_140d4f710(GFxMovieRoot* a1, GFxASCharacter* a2, GFxASCharact
                 ((bool (*)(void*, void*, unsigned, unsigned))((void**)cur->unk00)[0x1e0 / 8])(cur, newFocus, controllerIdx, fmt)) {
                 if (newFocus)
                     ((void (*)(void*, unsigned))(*(void***)newFocus)[0x1d8 / 8])(newFocus, controllerIdx);
-                unsigned long long count = a1->MovieLevels_Size;
+                unsigned long long count = movieRoot->MovieLevels_Size;
                 void* level0 = 0;
                 if (count) {
-                    char* levels = (char*)a1->MovieLevels;
+                    char* levels = (char*)movieRoot->MovieLevels;
                     unsigned i = 0;
                     unsigned long long idx = 0;
                     do {

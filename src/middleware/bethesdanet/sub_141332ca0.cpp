@@ -43,7 +43,7 @@ extern "C" char DAT_141aefe98[];
 extern "C" char DAT_141aefec0[];
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" long long* sub_141332ca0(long long* self, long long* a2, Struct_141332ca0_a3* object /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */) {
+extern "C" long long* sub_141332ca0(long long* self, long long* source /* src: GUESS (medium) */, Struct_141332ca0_a3* object /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */) {
     Struct_141332ca0_v4* curObject = (Struct_141332ca0_v4*)object;
     void* deleter;
     if (size < 0x20) {
@@ -55,10 +55,10 @@ extern "C" long long* sub_141332ca0(long long* self, long long* a2, Struct_14133
         }
         curObject = (Struct_141332ca0_v4*)g_bnet_ModDetails_dtor_pItem(0x20);
         curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_65;
-        curObject->unk08 = *a2;
+        curObject->unk08 = *source;
         curObject->unk10 = 0;
         curObject->unk18 = 0;
-        char* boundCallable = (char*)a2[1];
+        char* boundCallable = (char*)source[1];
         char* v8 = str_Empty_19;
         if (boundCallable)
             v8 = boundCallable;
@@ -67,10 +67,10 @@ extern "C" long long* sub_141332ca0(long long* self, long long* a2, Struct_14133
         deleter = (void*)bnet_DeleteObject_32070;
     } else {
         object->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_65;
-        object->unk08 = *a2;
+        object->unk08 = *source;
         object->unk10 = 0;
         object->unk18 = 0;
-        char* boundCallable = (char*)a2[1];
+        char* boundCallable = (char*)source[1];
         char* v8 = str_Empty_19;
         if (boundCallable)
             v8 = boundCallable;

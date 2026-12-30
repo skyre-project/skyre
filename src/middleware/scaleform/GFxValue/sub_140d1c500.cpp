@@ -42,20 +42,21 @@ extern "C" void RefCountImpl_AddRef(void*);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" char DAT_141a28cf8[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* character /* src: GUESS (low) */, const char* suffix /* src: GUESS (low) */) {
     Struct_140d1c500_o* o = self;
     o->__vftable = DAT_141a28cf8;
-    Struct_140d1c500_v6* v6 = (Struct_140d1c500_v6*)(*(void* (**)(void*))(*(char**)character + 0xa8))(character);
-    o->VerboseAction = (v6->unk25E0 >> 2) & 1;
-    unsigned f2 = v6->unk25E0 >> 6;
+    Struct_140d1c500_v6* settings = (Struct_140d1c500_v6*)(*(void* (**)(void*))(*(char**)character + 0xa8))(character);
+    o->VerboseAction = (settings->unk25E0 >> 2) & 1;
+    unsigned f2 = settings->unk25E0 >> 6;
     *(const char**)&o->LogSuffix = suffix;
     o->VerboseActionErrors = ~(unsigned char)f2 & 1;
     char r;
     if (suffix) {
-        void* t = (*(void* (**)(void*))(v6->unk00)->unk08)(v6);
+        void* t = (*(void* (**)(void*))(settings->unk00)->unk08)(settings);
         const char* base = (const char*)o->LogSuffix;
         const unsigned char* p = (const unsigned char*)(*(void* (**)(void*))(*(char**)t + 0x60))(t);
-        unsigned fl = v6->unk25E0;
+        unsigned fl = settings->unk25E0;
         long long d = (const unsigned char*)base - p;
         int c, diff;
         do {
@@ -70,18 +71,18 @@ extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* character /* src:
         r = 0;
     }
     o->UseSuffix = r;
-    if (!((v6->unk25E0 >> 1) & 1)) {
-        void* sub = &v6->unk10;
+    if (!((settings->unk25E0 >> 1) & 1)) {
+        void* sub = &settings->unk10;
         void* nw = (*(void* (**)(void*, int))(*(char**)sub + 0x18))(sub, 4);
         if (nw) RefCountImpl_AddRef(nw);
-        void* old = v6->unk148;
+        void* old = settings->unk148;
         if (old) RefCountImpl_Release(old);
-        v6->unk148 = nw;
+        settings->unk148 = nw;
         if (nw) RefCountImpl_Release(nw);
     }
     bool z = o->UseSuffix == 0;
-    o->pLog = v6->unk148;
-    if (!z && !((v6->unk25E0 >> 5) & 1)) {
+    o->pLog = settings->unk148;
+    if (!z && !((settings->unk25E0 >> 5) & 1)) {
         long long n = -1;
         do { ++n; } while (suffix[n]);
         if (n > 0) {

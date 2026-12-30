@@ -16,16 +16,16 @@ static_assert(sizeof(Struct_1409145e0_a1) == 0x58, "Struct_1409145e0_a1 layout")
 }
 extern "C" int ItemList_SetEntryEnabled(void* a, void* b);  // 14090f870
 
-extern "C" void sub_1409145e0(Struct_1409145e0_a1* a1, void* a2) {
-    if (a1->unk50)
+extern "C" void sub_1409145e0(Struct_1409145e0_a1* list /* src: GUESS (high) */, void* target /* src: GUESS (high) */) {
+    if (list->unk50)
         return;
-    unsigned int n = a1->unk48;
+    unsigned int n = list->unk48;
     if (!n)
         return;
-    void** v = (void**)a1->unk38;
+    void** v = (void**)list->unk38;
     void** end = v + n;
     for (; v != end; ++v) {
-        if (ItemList_SetEntryEnabled(a2, *v) != 1)
+        if (ItemList_SetEntryEnabled(target, *v) != 1)
             break;
     }
 }

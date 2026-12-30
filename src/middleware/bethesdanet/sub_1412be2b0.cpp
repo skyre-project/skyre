@@ -45,6 +45,7 @@ struct SharedRel {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1412be2b0(void* object /* src: GUESS (low) */, Struct_1412be2b0_self2* self2) {
     unsigned long long unk58 = 0xFFFFFFFFFFFFFFFFULL;
     char* obj = *(char**)object;
@@ -61,10 +62,10 @@ extern "C" unsigned long long sub_1412be2b0(void* object /* src: GUESS (low) */,
         struct {
             Struct_1412be2b0_v9* object;
             CtlBlk* block;
-        } v9;  // a std::shared_ptr: the callee writes both
-        BSPlatform_BNet_UserContentManager_QuerySubscribed(object, (void**)&v9, buffer);
-        unk58 = v9.object->unk58;
-        SharedRel g = {v9.block};
+        } queryResult;  // a std::shared_ptr: the callee writes both
+        BSPlatform_BNet_UserContentManager_QuerySubscribed(object, (void**)&queryResult, buffer);
+        unk58 = queryResult.object->unk58;
+        SharedRel g = {queryResult.block};
     }
     char* function = self2->unk38;
     if (function) {

@@ -60,51 +60,52 @@ struct V {
 
 extern "C" void sub_140d008a0(M* out, const void* in);
 extern "C" void MultiplyMatrix4x4(M* dst, M a, const M* b);  // 140d015b0
-extern "C" void GRenderer_Adjust3DMatrixForRT(void* a1, M* a, M* b, void* c, void* d);  // 140d6e080
+extern "C" void GRenderer_Adjust3DMatrixForRT(void* renderHost, M* a, M* b, void* c, void* d);  // 140d6e080
 extern "C" long long Matrix4x4_TransposeInPlace(M* m);  // 140d02390
 extern "C" void GMatrix2D_Prepend(float* v, const float* a2);  // 140d039e0
 
-extern "C" long long sub_1411884f0(Struct_1411884f0_a1* a1, const float* matrix /* src: GUESS (low) */) {
-    if (a1->unk618) {
-        M* m5d8 = (M*)((Struct_1411884f0_a1_2*)a1)->unk5D8;
-        M* m598 = (M*)((Struct_1411884f0_a1_2*)a1)->unk598;
-        M* m558 = (M*)((Struct_1411884f0_a1_2*)a1)->unk558;
-        if (a1->unk554) {
-            a1->unk554 = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1411884f0(Struct_1411884f0_a1* renderState /* src: GUESS (medium) */, const float* matrix /* src: GUESS (low) */) {
+    if (renderState->unk618) {
+        M* m5d8 = (M*)((Struct_1411884f0_a1_2*)renderState)->unk5D8;
+        M* m598 = (M*)((Struct_1411884f0_a1_2*)renderState)->unk598;
+        M* m558 = (M*)((Struct_1411884f0_a1_2*)renderState)->unk558;
+        if (renderState->unk554) {
+            renderState->unk554 = 0;
             M t;
-            sub_140d008a0(&t, ((Struct_1411884f0_a1_2*)a1)->unk4B8);
+            sub_140d008a0(&t, ((Struct_1411884f0_a1_2*)renderState)->unk4B8);
             *m5d8 = t;
             MultiplyMatrix4x4(m5d8, *m5d8, m558);
             MultiplyMatrix4x4(m5d8, *m5d8, m598);
-            if (a1->unk750)
-                GRenderer_Adjust3DMatrixForRT(a1, m5d8, m598, a1->unk748 + 8, &a1->unk4D0);
+            if (renderState->unk750)
+                GRenderer_Adjust3DMatrixForRT(renderState, m5d8, m598, renderState->unk748 + 8, &renderState->unk4D0);
         }
-        M v31;
-        sub_140d008a0(&v31, matrix);
-        MultiplyMatrix4x4(&v31, v31, (M*)a1->unk618);
-        MultiplyMatrix4x4(&v31, v31, m5d8);
-        long long result = Matrix4x4_TransposeInPlace(&v31);
-        *(M*)&a1->unk1C0 = v31;
+        M combined;
+        sub_140d008a0(&combined, matrix);
+        MultiplyMatrix4x4(&combined, combined, (M*)renderState->unk618);
+        MultiplyMatrix4x4(&combined, combined, m5d8);
+        long long result = Matrix4x4_TransposeInPlace(&combined);
+        *(M*)&renderState->unk1C0 = combined;
         return result;
     } else {
         V v;
-        *(__m128*)v.f = *(__m128*)a1->unk4D0;
-        v.f[4] = a1->unk4E0;
-        v.f[5] = a1->unk4E4;
+        *(__m128*)v.f = *(__m128*)renderState->unk4D0;
+        v.f[4] = renderState->unk4E0;
+        v.f[5] = renderState->unk4E4;
         GMatrix2D_Prepend(v.f, matrix);
-        a1->unk1C0 = v.f[0];
-        a1->unk1C4 = v.f[1];
-        a1->unk1CC = v.f[2];
-        a1->unk1D0 = v.f[3];
-        a1->unk1D4 = v.f[4];
-        a1->unk1DC = v.f[5];
-        a1->unk1C8 = 0;
-        a1->unk1D8 = 0;
-        a1->unk1E0 = 0;
-        a1->unk1E8 = 0x3f800000;
-        a1->unk1F0 = 0;
-        a1->unk1F8 = 0;
-        a1->unk1FC = 0x3f800000;
+        renderState->unk1C0 = v.f[0];
+        renderState->unk1C4 = v.f[1];
+        renderState->unk1CC = v.f[2];
+        renderState->unk1D0 = v.f[3];
+        renderState->unk1D4 = v.f[4];
+        renderState->unk1DC = v.f[5];
+        renderState->unk1C8 = 0;
+        renderState->unk1D8 = 0;
+        renderState->unk1E0 = 0;
+        renderState->unk1E8 = 0x3f800000;
+        renderState->unk1F0 = 0;
+        renderState->unk1F8 = 0;
+        renderState->unk1FC = 0x3f800000;
         return 0;
     }
 }

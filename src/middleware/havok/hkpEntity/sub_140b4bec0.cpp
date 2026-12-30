@@ -30,20 +30,20 @@ __forceinline bool less(long long a, long long b, long long k) {
 }
 }
 
-extern "C" long long sub_140b4bec0(long long a1, int a2, int a3, long long a4) {
-    long long* arr = (long long*)a1;
-    long long j = a3;
+extern "C" long long sub_140b4bec0(long long table /* src: GUESS (medium) */, int a2, int last /* src: GUESS (medium) */, long long lessCtx /* src: GUESS (medium) */) {
+    long long* arr = (long long*)table;
+    long long j = last;
     for (;;) {
         int lo = a2;
-        int hi = a3;
+        int hi = last;
         long long i = a2;
-        long long pivot = arr[((long long)(a2 + a3)) >> 1];
+        long long pivot = arr[((long long)(a2 + last)) >> 1];
         do {
-            while (less(arr[i], pivot, a4)) {
+            while (less(arr[i], pivot, lessCtx)) {
                 ++lo;
                 ++i;
             }
-            while (less(pivot, arr[j], a4)) {
+            while (less(pivot, arr[j], lessCtx)) {
                 --hi;
                 --j;
             }
@@ -60,11 +60,11 @@ extern "C" long long sub_140b4bec0(long long a1, int a2, int a3, long long a4) {
             ++i;
         } while (i <= j);
         if (a2 < hi)
-            j = sub_140b4bec0(a1, a2, hi, a4);
-        if (lo >= a3)
+            j = sub_140b4bec0(table, a2, hi, lessCtx);
+        if (lo >= last)
             break;
         a2 = lo;
-        j = a3;
+        j = last;
     }
     return j;
 }

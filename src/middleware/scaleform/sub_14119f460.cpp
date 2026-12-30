@@ -41,6 +41,7 @@ struct PngColor8 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14119f460(Struct_14119b590* b) {
     int color_type = b->unk256;
     uint32_t transformations = b->unk154;
@@ -213,14 +214,14 @@ extern "C" void sub_14119f460(Struct_14119b590* b) {
                             uint16_t w = (uint16_t)v * a + (uint16_t)back_1.red * (0xff - a) + 0x80;
                             palette[i].red = ((uint8_t*)b->unk2A8)[(uint8_t)((w + (w >> 8)) >> 8)];
 
-                            uint8_t a2 = ((uint8_t*)b->unk2E0)[i];
+                            uint8_t alphaGreen = ((uint8_t*)b->unk2E0)[i];
                             v = ((uint8_t*)b->unk2B0)[palette[i].green];
-                            w = (uint16_t)v * a2 + (uint16_t)back_1.green * (0xff - a2) + 0x80;
+                            w = (uint16_t)v * alphaGreen + (uint16_t)back_1.green * (0xff - alphaGreen) + 0x80;
                             palette[i].green = ((uint8_t*)b->unk2A8)[(uint8_t)((w + (w >> 8)) >> 8)];
 
-                            uint8_t a3 = ((uint8_t*)b->unk2E0)[i];
+                            uint8_t alphaBlue = ((uint8_t*)b->unk2E0)[i];
                             v = ((uint8_t*)b->unk2B0)[palette[i].blue];
-                            w = (uint16_t)v * a3 + (uint16_t)back_1.blue * (0xff - a3) + 0x80;
+                            w = (uint16_t)v * alphaBlue + (uint16_t)back_1.blue * (0xff - alphaBlue) + 0x80;
                             palette[i].blue = ((uint8_t*)b->unk2A8)[(uint8_t)((w + (w >> 8)) >> 8)];
                         }
                     } else {
@@ -304,12 +305,12 @@ extern "C" void sub_14119f460(Struct_14119b590* b) {
                 uint16_t w = (uint16_t)palette[i].red * a + (uint16_t)back.red * (0xff - a) + 0x80;
                 palette[i].red = (w + (w >> 8)) >> 8;
 
-                uint8_t a2 = ((uint8_t*)b->unk2E0)[i];
-                w = (uint16_t)palette[i].green * a2 + (uint16_t)back.green * (0xff - a2) + 0x80;
+                uint8_t alphaGreen = ((uint8_t*)b->unk2E0)[i];
+                w = (uint16_t)palette[i].green * alphaGreen + (uint16_t)back.green * (0xff - alphaGreen) + 0x80;
                 palette[i].green = (w + (w >> 8)) >> 8;
 
-                uint8_t a3 = ((uint8_t*)b->unk2E0)[i];
-                w = (uint16_t)palette[i].blue * a3 + (uint16_t)back.blue * (0xff - a3) + 0x80;
+                uint8_t alphaBlue = ((uint8_t*)b->unk2E0)[i];
+                w = (uint16_t)palette[i].blue * alphaBlue + (uint16_t)back.blue * (0xff - alphaBlue) + 0x80;
                 palette[i].blue = (w + (w >> 8)) >> 8;
             }
         }

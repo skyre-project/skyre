@@ -10,16 +10,16 @@ struct Struct_1412ac570_a1 {
 };
 static_assert(sizeof(Struct_1412ac570_a1) == 0x18, "Struct_1412ac570_a1 layout");
 }
-extern "C" void* sub_1412ac570(Struct_1412ac570_a1* a1) {
+extern "C" void* sub_1412ac570(Struct_1412ac570_a1* block /* src: GUESS (medium) */) {
     typedef void* (*Fn)(void*);
     void* r = 0;
     try {
-        Fn f = *(Fn*)&a1->unk10;
+        Fn f = *(Fn*)&block->unk10;
         if (f) {
-            r = f(a1->unk08);
-            a1->unk08 = 0;
+            r = f(block->unk08);
+            block->unk08 = 0;
         } else {
-            a1->unk08 = 0;
+            block->unk08 = 0;
         }
     } catch (...) {
         throw;

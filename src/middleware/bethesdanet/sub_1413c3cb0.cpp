@@ -23,14 +23,15 @@ struct Scratch {
 };
 }
 
-extern "C" Buf* sub_1413c3cb0(char* object /* src: GUESS (low) */, int a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" Buf* sub_1413c3cb0(char* object /* src: GUESS (low) */, int number /* src: GUESS (medium) */) {
     Scratch s;
     JsonWriter_BeginMember(object);
-    unsigned long long* formatted = FixedString_FixedString_Format_fffb0(s.d, a2);
-    unsigned long long v5 = *formatted;
+    unsigned long long* formatted = FixedString_FixedString_Format_fffb0(s.d, number);
+    unsigned long long text = *formatted;
     if (formatted[2] == *formatted)
-        v5 = (unsigned long long)(formatted + 4);
-    Buf* result = FixedString_Append_8b8d0((Buf*)object, (const char*)v5);
+        text = (unsigned long long)(formatted + 4);
+    Buf* result = FixedString_Append_8b8d0((Buf*)object, (const char*)text);
     if (s.d[0] && g_bnet_ModDetails_dtor_pItem) {
         typedef Buf* (*Fn)(unsigned long long);
         Fn f = (Fn)g_bnet_ModDetails_dtor_ptr;

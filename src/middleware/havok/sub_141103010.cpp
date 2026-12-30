@@ -29,35 +29,35 @@ struct ArrData {
 extern "C" void** DAT_1420bce08[];
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
-extern "C" void sub_141103010(Struct_141103010_a1* a1, ArrData* a2) {
-    int type = a1->unk18;
+extern "C" void sub_141103010(Struct_141103010_a1* leafNode /* src: GUESS (low) */, ArrData* outList /* src: GUESS (low) */) {
+    int type = leafNode->unk18;
     uint64_t val;
     if (type == 9) {
         int idx = 0;
-        char* container = (char*)&a1->unk20;
+        char* container = (char*)&leafNode->unk20;
         if ((*(int(__fastcall**)(char*))(*(char**)container + 8))(container) > 0) {
             int64_t offset = 0;
             do {
-                uint64_t elem = *(uint64_t*)((char*)a1->unk30 + offset);
-                if (a2->size == (a2->capacityAndFlags & 0x3FFFFFFF)) {
-                    hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, a2, 8);
+                uint64_t elem = *(uint64_t*)((char*)leafNode->unk30 + offset);
+                if (outList->size == (outList->capacityAndFlags & 0x3FFFFFFF)) {
+                    hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, outList, 8);
                 }
                 ++idx;
                 offset += 0x20;
-                a2->data[a2->size++] = elem;
+                outList->data[outList->size++] = elem;
             } while (idx < (*(int(__fastcall**)(char*))(*(char**)container + 8))(container));
         }
         return;
     } else if (type == 11 || type == 12) {
-        val = (uint64_t)a1->unk30;
+        val = (uint64_t)leafNode->unk30;
     } else if (type == 15) {
-        val = a1->unk28;
+        val = leafNode->unk28;
     } else {
         return;
     }
 
-    if (a2->size == (a2->capacityAndFlags & 0x3FFFFFFF)) {
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, a2, 8);
+    if (outList->size == (outList->capacityAndFlags & 0x3FFFFFFF)) {
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, outList, 8);
     }
-    a2->data[a2->size++] = val;
+    outList->data[outList->size++] = val;
 }

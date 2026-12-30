@@ -143,34 +143,35 @@ inline void releaseStr(unsigned long long key) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d560b0(GASFnCall* fnCall) {
-    GASValue* v1 = fnCall->Result;
-    GASValue_DropRefs((unsigned char*)v1);
-    v1->T = 0;
+    GASValue* resultValue = fnCall->Result;
+    GASValue_DropRefs((unsigned char*)resultValue);
+    resultValue->T = 0;
     long long result = GFx_SpriteGetTarget(fnCall);
-    long long* v4 = (long long*)result;
+    long long* targetChar = (long long*)result;
     if (result && fnCall->NArgs >= 3) {
-        void** v30;  // name string node (ref counted)
+        void** nameNode;  // name string node (ref counted)
         void* symbol;  // export-name FixedString (tagged)
-        long long v32;  // new-name string node
+        long long newNameNode;  // new-name string node
         Pair pdata;
         Init init;
         Params p;
 
         long long environment = (long long)fnCall->Env;
-        void* v6 = GASFnCall_Arg((char*)fnCall, 0);
-        GASValue_ToStringImpl((char*)v6, (long long*)&v30, environment, -1, 0);
+        void* exportArg = GASFnCall_Arg((char*)fnCall, 0);
+        GASValue_ToStringImpl((char*)exportArg, (long long*)&nameNode, environment, -1, 0);
         pdata.a = 0;
         pdata.b = 0;
-        GString_ctor_fc860(&symbol, (const char*)*v30);
-        void* localDef = (void*)(*(Vf10*)(*(char**)v4 + 0xB8))(v4);
-        void* v8 = (void*)(*(Vf10*)(*(char**)v4 + 0xA8))(v4);
-        bool isMissing = GFxMovieRoot_FindExportedResource(v8, localDef, &pdata, &symbol) == 0;
+        GString_ctor_fc860(&symbol, (const char*)*nameNode);
+        void* localDef = (void*)(*(Vf10*)(*(char**)targetChar + 0xB8))(targetChar);
+        void* rootHandle = (void*)(*(Vf10*)(*(char**)targetChar + 0xA8))(targetChar);
+        bool isMissing = GFxMovieRoot_FindExportedResource(rootHandle, localDef, &pdata, &symbol) == 0;
         releaseStr((unsigned long long)symbol);
         if (isMissing) {
-            const char* missingName = (const char*)*v30;
-            Struct_140d560b0_v11* missingLog = (Struct_140d560b0_v11*)logCtx(v4);
-            result = GFxLogBase_GFxCharacter_LogScriptWarning(v4 + 3, "Error: %s.attachMovie() failed - export name \"%s\" is not found.\n",
+            const char* missingName = (const char*)*nameNode;
+            Struct_140d560b0_v11* missingLog = (Struct_140d560b0_v11*)logCtx(targetChar);
+            result = GFxLogBase_GFxCharacter_LogScriptWarning(targetChar + 3, "Error: %s.attachMovie() failed - export name \"%s\" is not found.\n",
                                                               *(long long*)missingLog->unk18, missingName);
         } else if (((*(Vf10*)(*(char**)pdata.a + 0x10))((void*)pdata.a) & 0x8000) != 0) {
             init.res = pdata.a;
@@ -179,7 +180,7 @@ extern "C" long long sub_140d560b0(GASFnCall* fnCall) {
             init.flag = unk18;
             void* depthArgument = GASFnCall_Arg((char*)fnCall, 2);
             double depthNumber = GASValue_ToNumber(depthArgument, (char*)fnCall->Env);
-            long long v17 = 0;
+            long long resultChar = 0;
             p.flagsB = 0xC000000;
             p.q10 = 0;
             p.flags = unk18;
@@ -194,9 +195,9 @@ extern "C" long long sub_140d560b0(GASFnCall* fnCall) {
             p.d48 = *(unsigned*)g_MapMenu_GetVisibleRect_float;
             p.d50 = 0;
             if (id > 0x7EFFFFFDu) {
-                const char* depthName = (const char*)*v30;
-                Struct_140d560b0_v28* depthLog = (Struct_140d560b0_v28*)logCtx(v4);
-                GFxLogBase_GFxCharacter_LogScriptWarning(v4 + 3, "Error: %s.attachMovie(\"%s\") failed - depth (%d) must be >= 0\n",
+                const char* depthName = (const char*)*nameNode;
+                Struct_140d560b0_v28* depthLog = (Struct_140d560b0_v28*)logCtx(targetChar);
+                GFxLogBase_GFxCharacter_LogScriptWarning(targetChar + 3, "Error: %s.attachMovie(\"%s\") failed - depth (%d) must be >= 0\n",
                                                          *(long long*)depthLog->unk18, depthName, p.id);
             } else {
                 long long pinitSource;
@@ -208,20 +209,20 @@ extern "C" long long sub_140d560b0(GASFnCall* fnCall) {
                 }
                 long long reloadedEnvironment = (long long)fnCall->Env;
                 void* nameArgument = GASFnCall_Arg((char*)fnCall, 1);
-                GASValue_ToStringImpl((char*)nameArgument, &v32, reloadedEnvironment, -1, 0);
-                Struct_140d560b0_v23* newCharacter = (Struct_140d560b0_v23*)GFxSprite_AddDisplayObject((long long)v4, &p, &v32, 0, pinitSource, 0xFFFFFFFFLL, 1, &init.res, 0);
+                GASValue_ToStringImpl((char*)nameArgument, &newNameNode, reloadedEnvironment, -1, 0);
+                Struct_140d560b0_v23* newCharacter = (Struct_140d560b0_v23*)GFxSprite_AddDisplayObject((long long)targetChar, &p, &newNameNode, 0, pinitSource, 0xFFFFFFFFLL, 1, &init.res, 0);
                 char* heldCharacter = (char*)newCharacter;
                 if (newCharacter)
                     ++newCharacter->unk08;
-                int* rc = (int*)(v32 + 0x10);
+                int* rc = (int*)(newNameNode + 0x10);
                 if ((*rc)-- == 1)
-                    GASStringNode_ReleaseNode((void*)v32);
+                    GASStringNode_ReleaseNode((void*)newNameNode);
                 if (heldCharacter) {
                     (*(Vf40*)(*(char**)heldCharacter + 0x40))(heldCharacter, 0);
-                    if ((unsigned)(unsigned long long)GFxCharacter_GetVersion(v4) >= 6) {
+                    if ((unsigned)(unsigned long long)GFxCharacter_GetVersion(targetChar) >= 6) {
                         if ((signed char)heldCharacter[0x96] < 0)
-                            v17 = (long long)heldCharacter;
-                        GASValue_SetAsCharacter((unsigned char*)fnCall->Result, (long long*)v17);
+                            resultChar = (long long)heldCharacter;
+                        GASValue_SetAsCharacter((unsigned char*)fnCall->Result, (long long*)resultChar);
                     }
                     GRefCountNTSImpl_Release(heldCharacter);
                 }
@@ -229,16 +230,16 @@ extern "C" long long sub_140d560b0(GASFnCall* fnCall) {
             GMemoryHeap* mm = GMemory_pGlobalHeap;
             result = (*(MmFree*)(*(char**)mm + 0x60))(mm, p.scratch);
         } else {
-            const char* spriteName = (const char*)*v30;
-            Struct_140d560b0_v13* spriteLog = (Struct_140d560b0_v13*)logCtx(v4);
-            result = GFxLogBase_GFxCharacter_LogScriptWarning(v4 + 3, "Error: %s.attachMovie() failed - \"%s\" is not a movieclip.\n",
+            const char* spriteName = (const char*)*nameNode;
+            Struct_140d560b0_v13* spriteLog = (Struct_140d560b0_v13*)logCtx(targetChar);
+            result = GFxLogBase_GFxCharacter_LogScriptWarning(targetChar + 3, "Error: %s.attachMovie() failed - \"%s\" is not a movieclip.\n",
                                                               *(long long*)spriteLog->unk18, spriteName);
         }
         if (pdata.a)
             GFxResource_Release_07fb0((void**)pdata.a);
-        int* rc2 = (int*)((long long)v30 + 0x10);
+        int* rc2 = (int*)((long long)nameNode + 0x10);
         if ((*rc2)-- == 1) {
-            GASStringNode_ReleaseNode(v30);
+            GASStringNode_ReleaseNode(nameNode);
             return result;
         }
     }

@@ -14,9 +14,9 @@ struct ArrGuard {
 };
 }
 
-extern "C" char* sub_141268ba0(void* a1, char* a2, char* a3, char* object /* src: GUESS (low) */) {
-    ArrGuard g(object, object, a1);
-    for (char* i = a2; i != a3; i += 0x5a8) {
+extern "C" char* sub_141268ba0(void* owner /* src: GUESS (low) */, char* sourceFirst /* src: GUESS (low) */, char* sourceLast /* src: GUESS (low) */, char* object /* src: GUESS (low) */) {
+    ArrGuard g(object, object, owner);
+    for (char* i = sourceFirst; i != sourceLast; i += 0x5a8) {
         bnet_Mods_MediaInfo_ctor_6d710(object, i);
         object += 0x5a8;
         g.cur = object;

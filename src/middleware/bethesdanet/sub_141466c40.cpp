@@ -31,6 +31,7 @@ struct Tmp {
     ~Tmp() { std_shared_ptr_dtor_84e80(d); }
 };
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141466c40(Struct_141466c40_p* p) {
     Tmp socketHolder;
     char taskStorage[16];
@@ -38,7 +39,7 @@ extern "C" void sub_141466c40(Struct_141466c40_p* p) {
     void* unk28 = p->unk28;
     if (!((p->unk38 - (long long)unk28) >> 1))
         unk28 = &p->unk48;
-    void* v4 = (*(void* (**)(void*, void*, void*, unsigned short, void*, unsigned long long))(*(char**)unk18 + 8))(
+    void* proxyResult = (*(void* (**)(void*, void*, void*, unsigned short, void*, unsigned long long))(*(char**)unk18 + 8))(
         unk18, taskStorage, unk28, p->unk148, &p->unk150, p->unk158);
-    bnet_MoveListNode_Locked(&p->unk168, v4);
+    bnet_MoveListNode_Locked(&p->unk168, proxyResult);
 }

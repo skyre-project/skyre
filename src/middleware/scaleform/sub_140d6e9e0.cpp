@@ -17,18 +17,19 @@ static_assert(sizeof(Struct_140d6e9e0_q) == 0x18, "Struct_140d6e9e0_q layout");
 }
 // sub_140d6e9e0: copy vec4 to a1+0x20; if x==0, set x = a2[2] / sqrt(1 + 1/(a2[3]*a2[3])) * 2.54
 extern "C" double crt_sqrt(double);  // 1415a9a9e
-extern "C" void sub_140d6e9e0(GRenderer* a1, Struct_140d6e9e0_q* a2) {
-    GRenderer* p = a1;
-    Struct_140d6e9e0_q* q = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d6e9e0(GRenderer* renderer /* src: GUESS (medium) */, Struct_140d6e9e0_q* stereoParams /* src: GUESS (medium) */) {
+    GRenderer* p = renderer;
+    Struct_140d6e9e0_q* q = stereoParams;
     _mm_storeu_ps(&p->S3DParams_DisplayWidthCm, _mm_loadu_ps((float*)q));
     p->S3DParams_EyeSeparationCm = q->unk10;
     if (p->S3DParams_DisplayWidthCm == 0.0f) {
-        double v6 = q->unk08;
+        double widthRaw = q->unk08;
         float d = 1.0f / q->unk0C;
         d = d / q->unk0C;
         d = d + 1.0f;
         double r = crt_sqrt(d);
-        double v = v6 / r;
+        double v = widthRaw / r;
         v = v * 2.539999961853027;
         p->S3DParams_DisplayWidthCm = v;
     }

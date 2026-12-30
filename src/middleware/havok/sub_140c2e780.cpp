@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_140c2e780_a3) == 0x48, "Struct_140c2e780_a3 layout")
 
 extern "C" void fk01_ctor(void* p);  // 140c90140
 
-extern "C" long long sub_140c2e780(void* a1, hkpAgent3Input* a2, hkpAgentEntry* a3) {
-    if (!a3)
+extern "C" long long sub_140c2e780(void* a1, hkpAgent3Input* a2, hkpAgentEntry* agentEntry /* src: GUESS (medium) */) {
+    if (!agentEntry)
         return 0x40;
-    fk01_ctor(a3);
-    return (long long)((Struct_140c2e780_a3*)a3)->unk40;
+    fk01_ctor(agentEntry);
+    return (long long)((Struct_140c2e780_a3*)agentEntry)->unk40;
 }

@@ -85,43 +85,44 @@ extern "C" char* GASFnCall_Arg(void** self, int idx);  // 140d0c7f0
 extern "C" void GRefCountNTSImpl_Release(char* p);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d9fa00(void** a1) {
-    Struct_140d9fa00_self* self = (Struct_140d9fa00_self*)a1;
-    if (!GASFnCall_CheckThisPtr(a1, 0x15)) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d9fa00(void** fnCall /* src: GUESS (medium) */) {
+    Struct_140d9fa00_self* self = (Struct_140d9fa00_self*)fnCall;
+    if (!GASFnCall_CheckThisPtr(fnCall, 0x15)) {
         GASFnCall_ThisPtrError((char*)self, "Color", 0, 0);
         return;
     }
     char* rax = (char*)self->unk10;
-    Struct_140d9fa00_v3* v3 = 0;
-    Struct_140d9fa00_v4* v4 = (Struct_140d9fa00_v4*)(rax - 0x20);
+    Struct_140d9fa00_v3* colorTarget = 0;
+    Struct_140d9fa00_v4* colorObject = (Struct_140d9fa00_v4*)(rax - 0x20);
     if (!rax)
-        v4 = 0;
-    if (v4) {
-        Struct_140d9fa00_v5* v5 = (Struct_140d9fa00_v5*)v4->unk68;
-        if (v5) {
-            Struct_140d9fa00_r* r = v5->unk08;
+        colorObject = 0;
+    if (colorObject) {
+        Struct_140d9fa00_v5* transformSlot = (Struct_140d9fa00_v5*)colorObject->unk68;
+        if (transformSlot) {
+            Struct_140d9fa00_r* r = transformSlot->unk08;
             if (r) {
-                v3 = (Struct_140d9fa00_v3*)r;
-                v3->unk08 = r->unk08 + 1;
-                v3->unk08 = v3->unk08 + 1;
-                GRefCountNTSImpl_Release((char*)v3);
+                colorTarget = (Struct_140d9fa00_v3*)r;
+                colorTarget->unk08 = r->unk08 + 1;
+                colorTarget->unk08 = colorTarget->unk08 + 1;
+                GRefCountNTSImpl_Release((char*)colorTarget);
             } else {
-                if (--v5->unk00 == 0)
-                    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v5);
-                v4->unk68 = (char*)v3;
+                if (--transformSlot->unk00 == 0)
+                    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, transformSlot);
+                colorObject->unk68 = (char*)colorTarget;
             }
         }
         if (self->unk38 >= 1) {
-            if (!v3)
+            if (!colorTarget)
                 return;
-            char* v7 = GASFnCall_Arg(a1, 0);
-            double v8 = GASValue_ToNumber((Val*)v7, (char*)self->unk30);
-            long long c = v8;
+            char* argValue = GASFnCall_Arg(fnCall, 0);
+            double argNumber = GASValue_ToNumber((Val*)argValue, (char*)self->unk30);
+            long long c = argNumber;
             float r = (float)(unsigned char)((unsigned)c >> 16);
             float g = (float)(unsigned char)((unsigned)c >> 8);
             float b = (float)(unsigned char)c;
-            Struct_140d9fa00_vt* vt = (Struct_140d9fa00_vt*)v3->unk00;
-            float* p = (float*)&v3->unk38;
+            Struct_140d9fa00_vt* vt = (Struct_140d9fa00_vt*)colorTarget->unk00;
+            float* p = (float*)&colorTarget->unk38;
             // retail rewrites both 16-byte lanes; the alpha terms (p[6], p[7]) keep their old values
             p[0] = 0;
             p[1] = r;
@@ -129,10 +130,10 @@ extern "C" void sub_140d9fa00(void** a1) {
             p[3] = g;
             p[4] = 0;
             p[5] = b;
-            (*(void (**)(void*))vt->unk08)(v3);
-            (*(void (**)(void*, int))((Struct_140d9fa00_unk00*)v3->unk00)->unk40)(v3, 0);
+            (*(void (**)(void*))vt->unk08)(colorTarget);
+            (*(void (**)(void*, int))((Struct_140d9fa00_unk00*)colorTarget->unk00)->unk40)(colorTarget, 0);
         }
-        if (v3)
-            GRefCountNTSImpl_Release((char*)v3);
+        if (colorTarget)
+            GRefCountNTSImpl_Release((char*)colorTarget);
     }
 }

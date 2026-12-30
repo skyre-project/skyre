@@ -2,7 +2,7 @@
 // sub_141290df0: cleans up a1 via sub_1412fb810 and invokes deleters at +0x88 and +0x18
 #include <stdint.h>
 
-extern "C" unsigned int bnet_Library_Create(void* a1);  // 1412fb810
+extern "C" unsigned int bnet_Library_Create(void* source);  // 1412fb810
 
 namespace {
 struct Guard {
@@ -22,7 +22,7 @@ struct Guard {
 };
 }  // namespace
 
-extern "C" unsigned int sub_141290df0(uint64_t* a1) {
-    Guard g{a1};
-    return bnet_Library_Create(a1);
+extern "C" unsigned int sub_141290df0(uint64_t* libraryOut /* src: GUESS (medium) */) {
+    Guard g{libraryOut};
+    return bnet_Library_Create(libraryOut);
 }

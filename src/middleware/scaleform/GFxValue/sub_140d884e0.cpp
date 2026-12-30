@@ -101,7 +101,7 @@ extern "C" GASValue* GASValue_ctor_0bc20(char* self, void** str, void* owner);  
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
@@ -109,7 +109,7 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 extern "C" void LoadVars_Load(char* self);  // 140d87af0
 extern "C" void GASLoadVarsLoaderCtorFunction_GlobalCtor(char* self);  // 140d87ef0
 
-extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* src /* src: GUESS (medium) */, long long* a2) {
+extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* src /* src: GUESS (medium) */, long long* environment /* src: GUESS (medium) */) {
     EnvRef envRef;
     void* kv[4];
     unsigned char val[32];
@@ -118,10 +118,10 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* src /* src: GUESS (medi
     unsigned char propFlags;
     unsigned long long* strOnData;
 
-    envRef.env = a2;
+    envRef.env = environment;
     envRef.flags = 8;
 
-    void* heap = (void*)a2[0xA4];
+    void* heap = (void*)environment[0xA4];
     void** fnObj = (void**)(*(void* (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x70, 0);
     if (fnObj) {
         GASCFunctionObject_ctor_16080(fnObj, (void**)&envRef, (void*)GASLoadVarsLoaderCtorFunction_GlobalCtor);
@@ -135,10 +135,10 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* src /* src: GUESS (medi
     ((long long*)src)[0] = (long long)fnObj;
     ((long long*)src)[1] = 0;
 
-    heap = (void*)a2[0xA4];
+    heap = (void*)environment[0xA4];
     Struct_140d884e0_proto* proto = (Struct_140d884e0_proto*)(*(void* (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0xB8, 0);
     if (proto) {
-        Struct_140d884e0_baseProto* baseProto = (Struct_140d884e0_baseProto*)GASGlobalContext_GetPrototype((char*)a2, 1);
+        Struct_140d884e0_baseProto* baseProto = (Struct_140d884e0_baseProto*)GASGlobalContext_GetPrototype((char*)environment, 1);
         GASObject_ctor_10ff0((Obj*)proto, (void**)&envRef);
         proto->__vftable = vtbl_141a2e8f0;
         proto->objectInterfaceVtable = vtbl_141a2e938;
@@ -200,7 +200,7 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* src /* src: GUESS (medi
     kv[1] = &protoSlot;
     const unsigned char* kb = (const unsigned char*)&key;
     unsigned long long h = (((unsigned long long)kb[3] * 0x1003Full + kb[2]) * 0x1003Full + kb[1]) * 0x1003Full + 0xB8908FFCB768F005ULL + kb[0];
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)(a2 + 0xA0), a2 + 0xA0, kv, h);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)(environment + 0xA0), environment + 0xA0, kv, h);
 
     Struct_140d884e0_p* p = (Struct_140d884e0_p*)protoSlot;
     if (p) {
@@ -211,12 +211,12 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* src /* src: GUESS (medi
         }
     }
 
-    GASCFunctionObject* globalObj = (GASCFunctionObject*)a2[0xAA];
+    GASCFunctionObject* globalObj = (GASCFunctionObject*)environment[0xAA];
     *(unsigned char*)&key = 0;
     Struct_140d17a90* globalVtbl = (Struct_140d17a90*)globalObj->objectInterfaceVtable;
     unsigned char* ctorVal = GASValue_ctor_0baa0(val, (long long*)src);
     (((void (*)(char*, EnvRef*, long long*, unsigned char*, int*))globalVtbl->unk50))(
-        (char*)&globalObj->objectInterfaceVtable, &envRef, a2 + 0x21, ctorVal, &key);
+        (char*)&globalObj->objectInterfaceVtable, &envRef, environment + 0x21, ctorVal, &key);
     GASValue_dtor((char*)val);
 
     if (proto) {

@@ -3,13 +3,13 @@
 #include "global_names.h"  // global names
 extern "C" void* (*DAT_143356368)(unsigned long long);
 
-extern "C" unsigned long long* sub_1414177b0(unsigned long long* a1) {
+extern "C" unsigned long long* sub_1414177b0(unsigned long long* source /* src: GUESS (high) */) {
     unsigned long long* result = (unsigned long long*)g_bnet_ModDetails_dtor_pItem(0x10);
     result[0] = 0;
     *(volatile unsigned long long*)&result[1] = 0;
-    result[0] = a1[0];
-    result[1] = a1[1];
-    a1[0] = 0;
-    a1[1] = 0;
+    result[0] = source[0];
+    result[1] = source[1];
+    source[0] = 0;
+    source[1] = 0;
     return result;
 }

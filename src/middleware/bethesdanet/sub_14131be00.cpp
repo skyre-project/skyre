@@ -25,19 +25,20 @@ struct Pair {
 };
 }
 
-extern "C" void** sub_14131be00(void** a1, uint64_t* a2, void* account /* src: GUESS (medium) */, void** a4, char** a5, void* list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void** sub_14131be00(void** out /* src: GUESS (low) */, uint64_t* sharedSession /* src: GUESS (low) */, void* account /* src: GUESS (medium) */, void** a4, char** adjustSlot /* src: GUESS (low) */, void* list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* mem = g_bnet_ModDetails_dtor_pItem(0x1b8);
-    uint64_t ref = a2[1];
+    uint64_t ref = sharedSession[1];
     Pair pair = {0, 0};
-    Struct_14131be00_p5* p5 = (Struct_14131be00_p5*)*a5;
-    void* adj = p5 ? (char*)&p5->unk08 : nullptr;
+    Struct_14131be00_p5* extra = (Struct_14131be00_p5*)*adjustSlot;
+    void* adj = extra ? (char*)&extra->unk08 : nullptr;
     if (ref) {
         _InterlockedIncrement((volatile long*)(ref + 8));
-        ref = a2[1];
+        ref = sharedSession[1];
     }
-    pair.a = a2[0];
+    pair.a = sharedSession[0];
     pair.b = ref;
-    a1[0] = bnet_ExternalLoginOperation_ctor(mem, &pair, account, *a4, adj, list, callback);
-    a1[1] = (void*)bnet_DeleteObject_1d570;
-    return a1;
+    out[0] = bnet_ExternalLoginOperation_ctor(mem, &pair, account, *a4, adj, list, callback);
+    out[1] = (void*)bnet_DeleteObject_1d570;
+    return out;
 }

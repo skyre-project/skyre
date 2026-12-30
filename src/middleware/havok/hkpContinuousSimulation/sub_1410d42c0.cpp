@@ -17,10 +17,11 @@ static_assert(sizeof(Struct_1410d42c0_v3) == 0xA, "Struct_1410d42c0_v3 layout");
 extern "C" unsigned int DAT_14325a844;
 extern "C" __int64 hkpContinuousSimulation_ctor(void* obj, __int64 world);  // 1410d4140
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_1410d42c0(__int64 world /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    Struct_1410d42c0_v3* v3 = (Struct_1410d42c0_v3*)obj->blockAlloc(0x70);
-    v3->unk08 = 0x70;
-    return hkpContinuousSimulation_ctor(v3, world);
+    Struct_1410d42c0_v3* simulation = (Struct_1410d42c0_v3*)obj->blockAlloc(0x70);
+    simulation->unk08 = 0x70;
+    return hkpContinuousSimulation_ctor(simulation, world);
 }

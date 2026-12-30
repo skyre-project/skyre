@@ -55,6 +55,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140d87350(GVClass_141a2e8f0* self, GASEnvironment* environment /* src: GUESS (medium) */) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
     *(void**)self = GASLoadVarsObject_vftable;
@@ -71,28 +72,28 @@ extern "C" void** sub_140d87350(GVClass_141a2e8f0* self, GASEnvironment* environ
     Struct_140d87350_v7* constStringNode = (Struct_140d87350_v7*)GASStringManager_CreateConstStringNode(((Struct_140d87350_rdi*)(*rdi))->unk4F8,
                                                                                                         "application/x-www-form-urlencoded", 0x21, 0);
     ++constStringNode->unk10;
-    alignas(8) unsigned char v13_ff[0x20];  // frame_fix: retail frame object v13 (v13), class 20
+    alignas(8) unsigned char v13_ff[0x20];  // frame_fix: retail frame object contentTypeSlot (contentTypeSlot), class 20
     typedef char v13_ff_t[16];
-    v13_ff_t& v13 = *reinterpret_cast<v13_ff_t*>(v13_ff + 0x0);
-    ((Struct_140d87350_v13*)v13)->unk08 = (unsigned long long)constStringNode;
-    v13[0] = 5;
+    v13_ff_t& contentTypeSlot = *reinterpret_cast<v13_ff_t*>(v13_ff + 0x0);
+    ((Struct_140d87350_v13*)contentTypeSlot)->unk08 = (unsigned long long)constStringNode;
+    contentTypeSlot[0] = 5;
     ++constStringNode->unk10;
     Struct_140d87350_v16* object = (Struct_140d87350_v16*)GASStringManager_CreateConstStringNode(((Struct_140d87350_rdi*)(*rdi))->unk4F8, "contentType", 0xB, 0);
     ++object->unk10;
-    GASObject_SetMemberRaw((long long*)&self->unk20, (long long*)rdi, (long long*)&object, v13, &flags);
+    GASObject_SetMemberRaw((long long*)&self->unk20, (long long*)rdi, (long long*)&object, contentTypeSlot, &flags);
     if (--object->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)object);
-    GASValue_dtor(v13);
+    GASValue_dtor(contentTypeSlot);
     if (--constStringNode->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
 
     flags = 1;
-    v13[0] = 0;
+    contentTypeSlot[0] = 0;
     object = (Struct_140d87350_v16*)GASStringManager_CreateConstStringNode(((Struct_140d87350_rdi*)(*rdi))->unk4F8, "loaded", 6, 0);
     ++object->unk10;
-    GASObject_SetMemberRaw((long long*)&self->unk20, (long long*)rdi, (long long*)&object, v13, &flags);
+    GASObject_SetMemberRaw((long long*)&self->unk20, (long long*)rdi, (long long*)&object, contentTypeSlot, &flags);
     if (--object->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)object);
-    GASValue_dtor(v13);
+    GASValue_dtor(contentTypeSlot);
     return (void**)self;
 }

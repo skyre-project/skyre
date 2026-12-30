@@ -15,8 +15,9 @@ static_assert(sizeof(Struct_140d81db0_self) == 0x18, "Struct_140d81db0_self layo
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d81db0(Struct_140d81db0_self* a1, void* pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
-    Struct_140d81db0_self* self = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d81db0(Struct_140d81db0_self* arrayRec /* src: GUESS (medium) */, void* pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
+    Struct_140d81db0_self* self = arrayRec;
     void* unk00 = self->unk00;
     unsigned long long unk10;
     if (newCapacity) {
@@ -27,8 +28,8 @@ extern "C" void sub_140d81db0(Struct_140d81db0_self* a1, void* pheapAddr /* src:
             self->unk10 = unk10;
             return;
         }
-        int v6 = 2;
-        void* r = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 8 * unk10, &v6);
+        int statId = 2;
+        void* r = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 8 * unk10, &statId);
         self->unk00 = r;
     } else {
         unk10 = 0;

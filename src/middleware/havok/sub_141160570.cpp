@@ -16,17 +16,18 @@ static_assert(sizeof(Struct_141160570_a1) == 0x10, "Struct_141160570_a1 layout")
 
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void sub_141160570(Struct_141160570_a1* a1, int a2) {
-    if (a2 > 0) {
-        long long v3 = a1->unk08;
-        unsigned int v4 = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141160570(Struct_141160570_a1* bufPair /* src: GUESS (medium) */, int elemCount /* src: GUESS (medium) */) {
+    if (elemCount > 0) {
+        long long tempBufB = bufPair->unk08;
+        unsigned int freeBytes = elemCount;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        v4 <<= 5;
+        freeBytes <<= 5;
         hkMemoryAllocator* obj = tls->temp;
-        obj->blockFree((void*)v3, v4);
-        long long v6 = a1->unk00;
+        obj->blockFree((void*)tempBufB, freeBytes);
+        long long tempBufA = bufPair->unk00;
         hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj2 = tls2->temp;
-        obj2->blockFree((void*)v6, v4);
+        obj2->blockFree((void*)tempBufA, freeBytes);
     }
 }

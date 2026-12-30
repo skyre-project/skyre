@@ -26,9 +26,10 @@ extern "C" void GWaitConditionImpl_NotifyAll(char** self);  // 140e14720
 extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140d74cf0(GSemaphore* self, int n) {
     char* unk10 = 0;
-    volatile long* v5;
+    volatile long* waitHandle;
     volatile long* copy;
     volatile Struct_140d74cf0_v9* object;
     unsigned int unk24;
@@ -38,14 +39,14 @@ extern "C" unsigned int sub_140d74cf0(GSemaphore* self, int n) {
     else
         self->unk24 -= n;
     GWaitConditionImpl_NotifyAll((char**)&self->unk50);
-    v5 = (volatile long*)self->unk10;
+    waitHandle = (volatile long*)self->unk10;
     copy = 0;
     object = 0;
-    if (v5) {
+    if (waitHandle) {
         unk10 = (char*)self->unk10;
-        _InterlockedExchangeAdd(v5, 1);
-        object = (Struct_140d74cf0_v9*)v5;
-        copy = v5;
+        _InterlockedExchangeAdd(waitHandle, 1);
+        object = (Struct_140d74cf0_v9*)waitHandle;
+        copy = waitHandle;
     }
     GMutex_Unlock((char*)&self->unk28);
     if (copy)

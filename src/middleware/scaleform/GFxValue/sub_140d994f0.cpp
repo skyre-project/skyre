@@ -11,8 +11,8 @@ struct Struct_140d994f0_result {
 };
 static_assert(sizeof(Struct_140d994f0_result) == 0x25E8, "Struct_140d994f0_result layout");
 }
-extern "C" void* sub_140d994f0(GFxEditTextCharacter* a1) {
-    Struct_140d994f0_result* result = (Struct_140d994f0_result*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)a1->__vftable)->GetMovieRoot)(a1);
+extern "C" void* sub_140d994f0(GFxEditTextCharacter* textField /* src: GUESS (high) */) {
+    Struct_140d994f0_result* result = (Struct_140d994f0_result*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)(textField);
     if (result)
         result->unk25E0 |= 0x400u;
     return result;

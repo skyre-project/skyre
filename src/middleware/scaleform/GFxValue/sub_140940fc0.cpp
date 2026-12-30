@@ -10,6 +10,7 @@ extern "C" void BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" unsigned long long Actor_GetEquippedShout(char* a);  // 1406d7070
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140940fc0(Actor* actor, TESForm* form, long long rightHand /* src: GUESS (medium) */, long long leftHand /* src: GUESS (medium) */) {
     unsigned int result = 0;
     char* process;
@@ -47,8 +48,8 @@ extern "C" unsigned int sub_140940fc0(Actor* actor, TESForm* form, long long rig
             p = formAsEquipType->GetEquipSlot();
         if (!(*(char*)&p->flags & 1))
             return 3;
-        void* v10 = ((void* (*)())BGSEquipSlot_GetLeftHandSlot)();
-        if (!p->CheckForSlotConflict((BGSEquipSlot*)v10))
+        void* leftHandSlot = ((void* (*)())BGSEquipSlot_GetLeftHandSlot)();
+        if (!p->CheckForSlotConflict((BGSEquipSlot*)leftHandSlot))
             return 3;
         void* leftSlot = ((void* (*)())BGSEquipSlot_GetRightHandSlot)();
         if (!p->CheckForSlotConflict((BGSEquipSlot*)leftSlot))

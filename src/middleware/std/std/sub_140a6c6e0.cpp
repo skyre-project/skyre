@@ -3,10 +3,10 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __int64 BSTArray_Destroy_85610(void* p);  // 140585610
 
-extern "C" __int64 sub_140a6c6e0(__int64 a1, char a2) {
-    __int64 result = BSTArray_Destroy_85610((void*)(a1 + 0x10));
-    if (a2) {
-        return reinterpret_cast<__int64 (*)(void*, int)>(operator_delete_sized)((void*)a1, 0x28);
+extern "C" __int64 sub_140a6c6e0(__int64 self /* src: GUESS (medium) */, char freeSelf /* src: GUESS (medium) */) {
+    __int64 result = BSTArray_Destroy_85610((void*)(self + 0x10));
+    if (freeSelf) {
+        return reinterpret_cast<__int64 (*)(void*, int)>(operator_delete_sized)((void*)self, 0x28);
     }
     return result;
 }

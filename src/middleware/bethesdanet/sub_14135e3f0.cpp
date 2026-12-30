@@ -65,16 +65,17 @@ struct Cleanup20 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_14135e3f0(Struct_14135e3f0_a1* self, unsigned long long* session /* src: GUESS (medium) */, Struct_14135e3f0_a3* query /* src: GUESS (medium) */, unsigned long long* callback /* src: GUESS (medium) */) {
-    unsigned long long v20[506];
+    unsigned long long urlBuffer[506];
     unsigned long long tokenSession[2];
     unsigned long long releasedSession[2];
-    void* v15;
+    void* acceptType;
     volatile long* controlBlock;
     Struct_14135e3f0_v8* urlText;
     unsigned long long unk20;
 
-    urlText = (Struct_14135e3f0_v8*)sub_14135ec20(v20, query);
+    urlText = (Struct_14135e3f0_v8*)sub_14135ec20(urlBuffer, query);
     unk20 = *(unsigned long long*)urlText;
     if (((unsigned long long*)urlText)[2] == *(unsigned long long*)urlText)
         unk20 = (unsigned long long)&urlText->unk20;
@@ -87,10 +88,10 @@ extern "C" unsigned long long* sub_14135e3f0(Struct_14135e3f0_a1* self, unsigned
     callback[1] = 0;
     ((unsigned long long*)self)[0x4607] = 0;
     bnet_Request_AddAgentHeader_5e8a0(self);
-    v15 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v15);
+    acceptType = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
     {
-        Cleanup20 g = {v20};
+        Cleanup20 g = {urlBuffer};
     }
     self->unk00 = DAT_141af6068;
     bnet_Request_AddStandardHeaders(self);

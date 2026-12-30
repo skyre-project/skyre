@@ -12,7 +12,7 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void BNetAccountMenu_ShowEULA(bool a1);  // 14057b9c0
+extern "C" void BNetAccountMenu_ShowEULA(bool skipEula);  // 14057b9c0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" unsigned char GFxMovieView_CreateString(void* view, void* value, char* text);  // 14116f100
@@ -59,13 +59,13 @@ struct GFxVal {
 };
 }
 
-extern "C" void sub_14057d510(const char* a1) {
+extern "C" void sub_14057d510(const char* email /* src: GUESS (high) */) {
     if ((g_LoginMenu_ResetGlobals_int & 0x8F) < 2)
         return;
 
     const char* defStr = &str_Empty_19;
     {
-        TempBSStr tmp(a1);
+        TempBSStr tmp(email);
         const char* src = tmp.s.data ? tmp.s.data : defStr;
         BSString_Set_0d710(&g_LoginMenu_ResetGlobals_data, src, 0);
     }

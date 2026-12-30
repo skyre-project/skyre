@@ -88,7 +88,7 @@ struct MaskHitArray {
 };
 }  // namespace
 
-extern "C" bool sub_140d64200(GFxSprite* self /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */, uint8_t a3) {
+extern "C" bool sub_140d64200(GFxSprite* self /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */, uint8_t hitFlags /* src: GUESS (medium) */) {
     if ((self->unkE8 >> 11) & 1) {
         return false;
     }
@@ -110,7 +110,7 @@ extern "C" bool sub_140d64200(GFxSprite* self /* src: GUESS (medium) */, float* 
         }
     }
 
-    uint8_t testShape = a3 & 2;
+    uint8_t testShape = hitFlags & 2;
     if (testShape != 0 && !((bool (*)(char*))self->vtbl->vf4)((char*)self)) {
         return false;
     }
@@ -131,7 +131,7 @@ extern "C" bool sub_140d64200(GFxSprite* self /* src: GUESS (medium) */, float* 
             GFxCharacter_GetWorldMatrix_35960((char*)self, (unsigned*)tmpMat);
             GMatrix2D_Prepend(maskMat, tmpMat);
             GMatrix2D_Transform(maskMat, rectBuf, point);
-            if (!((bool (*)(char*, float*, unsigned int))mask->vtbl->vf11)((char*)mask, rectBuf, a3)) {
+            if (!((bool (*)(char*, float*, unsigned int))mask->vtbl->vf11)((char*)mask, rectBuf, hitFlags)) {
                 return false;
             }
         }
@@ -141,7 +141,7 @@ extern "C" bool sub_140d64200(GFxSprite* self /* src: GUESS (medium) */, float* 
     hitArr.data = nullptr;
     hitArr.size = 0;
     hitArr.capacity = 0;
-    uint8_t testBit0 = a3 & 1;
+    uint8_t testBit0 = hitFlags & 1;
     GFxSprite_CalculatePTTestMask(self, &hitArr, point);
 
     float childMat[6];
@@ -194,7 +194,7 @@ extern "C" bool sub_140d64200(GFxSprite* self /* src: GUESS (medium) */, float* 
                 pt[0] = rectBuf[0];
                 pt[1] = rectBuf[1];
             }
-            if ((*(bool(__fastcall**)(char*, float*, unsigned int))(child->__vftable)->unk88)((char*)child, pt, a3)) {
+            if ((*(bool(__fastcall**)(char*, float*, unsigned int))(child->__vftable)->unk88)((char*)child, pt, hitFlags)) {
                 result = true;
                 break;
             }

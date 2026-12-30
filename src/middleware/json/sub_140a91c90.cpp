@@ -22,9 +22,9 @@ extern "C" bool Json_StyledStreamWriter_isMultineArray_873a0(char* self, void* a
 extern "C" unsigned int Json_Value_size(void* self);  // 140a8ef90
 extern "C" void Json_StyledStreamWriter_unindent(void* self);  // 140a8f810
 extern "C" void Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(void* self, void* root);  // 140a929c0
-extern "C" void Json_StyledStreamWriter_writeCommentBeforeValue(void* a1, Struct_140a87210* a2);  // 140a93150
+extern "C" void Json_StyledStreamWriter_writeCommentBeforeValue(void* writer, Struct_140a87210* node);  // 140a93150
 extern "C" void Json_StyledStreamWriter_writeValue(void* self, void* value);  // 140a945b0
-extern "C" void* Json_StyledStreamWriter_writeWithIndent(void* a1p, void* a2p);  // 140a95590
+extern "C" void* Json_StyledStreamWriter_writeWithIndent(void* passedWriter, void* passedPiece);  // 140a95590
 extern "C" void operator_delete_sized(void* ptr);  // 1415a743c
 
 extern "C" __declspec(dllimport) void _wassert(const wchar_t*, const wchar_t*, unsigned);

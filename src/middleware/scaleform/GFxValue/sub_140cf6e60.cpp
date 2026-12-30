@@ -13,16 +13,17 @@ extern "C" void* GASObjectInterface_ToASObject_14790(void* o);  // 140d14790
 extern "C" void GFxCharacterHandle_dtor(void* o);  // 140d30920
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140cf6e60(GFxValue* self) {
-    int* v2 = (int*)(*(void**)&self->Value);
+    int* payload = (int*)(*(void**)&self->Value);
     unsigned valueType = self->Type & 0x8f;
     if (valueType == 4) {
-        if (v2[4]-- == 1)
-            GASStringNode_ReleaseNode(v2);
+        if (payload[4]-- == 1)
+            GASStringNode_ReleaseNode(payload);
         goto done;
     }
     if (valueType == 5) {
-        RefCountImpl_Release(v2 - 6);
+        RefCountImpl_Release(payload - 6);
         self->pObjectInterface = 0;
         return;
     }
@@ -41,10 +42,10 @@ extern "C" void sub_140cf6e60(GFxValue* self) {
     }
     if (valueType != 8)
         goto done;
-    if (--*v2 > 0)
+    if (--*payload > 0)
         goto done;
-    GFxCharacterHandle_dtor(v2);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v2);
+    GFxCharacterHandle_dtor(payload);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, payload);
     self->pObjectInterface = 0;
     return;
 done:

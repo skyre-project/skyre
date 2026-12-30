@@ -79,7 +79,7 @@ extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
 extern "C" void bnet_HttpTimings_ctor(void*);  // 14140bae0
 
-extern "C" void* sub_14137a4f0(void* task /* src: GUESS (medium) */, void** a2, unsigned long long a3, unsigned long long a4, unsigned long long a5, void** a6) {
+extern "C" void* sub_14137a4f0(void* task /* src: GUESS (medium) */, void** callbackRef /* src: GUESS (medium) */, unsigned long long a3, unsigned long long a4, unsigned long long a5, void** a6) {
     Struct_14137a4f0_self* self = (Struct_14137a4f0_self*)task;
     bnet_TaskList_ctor(task);
     self->unk00 = bnet_Composite_NonThreadSafe_vftable;
@@ -106,10 +106,10 @@ extern "C" void* sub_14137a4f0(void* task /* src: GUESS (medium) */, void** a2, 
     self->unk150 = 0;
     self->unk158 = 0;
     self->unk160 = 0;
-    self->unk168 = a2[0];
-    self->unk170 = a2[1];
-    a2[0] = 0;
-    a2[1] = 0;
+    self->unk168 = callbackRef[0];
+    self->unk170 = callbackRef[1];
+    callbackRef[0] = 0;
+    callbackRef[1] = 0;
     self->unk180 = a3;
     self->unk188 = a4;
     self->unk190 = a5;

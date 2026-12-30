@@ -17,15 +17,16 @@ static_assert(sizeof(Struct_1417b8f80_v0) == 0x10, "Struct_1417b8f80_v0 layout")
 }
 extern "C" void* DAT_143358fb0;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_1417b8f80() {
-    volatile Struct_1417b8f80_v0* v0 = (Struct_1417b8f80_v0*)DAT_143358fb0;
+    volatile Struct_1417b8f80_v0* stdRefAlt = (Struct_1417b8f80_v0*)DAT_143358fb0;
     __int64 result = 0;
-    if (v0) {
-        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&v0->unk08, -1);
+    if (stdRefAlt) {
+        result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&stdRefAlt->unk08, -1);
         if ((int)result == 1) {
-            result = ((long long (*)(void *))(*(StdRefCountBase_vtbl**)v0)->Destroy)((void*)v0);  // class: GUESS (confidence: low) (read, not recorded)
-            if (_InterlockedExchangeAdd((volatile long*)&v0->unk0C, -1) == 1)
-                return ((long long (*)(void *))(*(StdRefCountBase_vtbl**)v0)->DeleteThis)((void*)v0);  // class: GUESS (confidence: low) (read, not recorded)
+            result = ((long long (*)(void *))(*(StdRefCountBase_vtbl**)stdRefAlt)->Destroy)((void*)stdRefAlt);  // class: GUESS (confidence: low) (read, not recorded)
+            if (_InterlockedExchangeAdd((volatile long*)&stdRefAlt->unk0C, -1) == 1)
+                return ((long long (*)(void *))(*(StdRefCountBase_vtbl**)stdRefAlt)->DeleteThis)((void*)stdRefAlt);  // class: GUESS (confidence: low) (read, not recorded)
         }
     }
     return result;

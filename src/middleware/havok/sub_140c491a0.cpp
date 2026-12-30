@@ -11,12 +11,13 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140c491a0(hkxTriangleSelectionChannel* self, unsigned int flags) {
     hkxTriangleSelectionChannel* a = self;
-    int v2 = a->selectedTriangles.capacityAndFlags;
+    int capFlags = a->selectedTriangles.capacityAndFlags;
     a->selectedTriangles.size = 0;
-    if (v2 >= 0) {
-        unsigned int n = ((unsigned int)v2 & 0x3fffffff) << 2;
+    if (capFlags >= 0) {
+        unsigned int n = ((unsigned int)capFlags & 0x3fffffff) << 2;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a->selectedTriangles.data, n);
     }
     a->selectedTriangles.data = 0;
@@ -29,9 +30,9 @@ extern "C" void* sub_140c491a0(hkxTriangleSelectionChannel* self, unsigned int f
         return self;
     }
     unsigned short w = a->memSizeAndFlags;
-    unsigned int v6 = (w == 0xFFFF) ? 0x20u : (unsigned int)w;
+    unsigned int blockBytes = (w == 0xFFFF) ? 0x20u : (unsigned int)w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* o = value->heap;
-    o->blockFree(self, v6);
+    o->blockFree(self, blockBytes);
     return self;
 }

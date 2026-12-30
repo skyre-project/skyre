@@ -49,21 +49,22 @@ struct IterContext {
 extern "C" void* DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
-extern "C" uint64_t sub_140c8e110(hkpShapeCollectionAgent* a1, void** a2, hkpCdBody* a3 /* src: LE_MAP */, hkpCollisionInput* a4, uint64_t a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" uint64_t sub_140c8e110(hkpShapeCollectionAgent* self /* src: GUESS (medium) */, void** pairIn /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: LE_MAP */, hkpCollisionInput* collisionIn /* src: GUESS (medium) */, uint64_t collectorOut /* src: GUESS (medium) */) {
     IterContext ctx;
     uint8_t filterOut[8];
     uint8_t scratch[552];
 
-    void* v5 = a2[2];
-    void* v7 = a2[0];
-    ctx.a2_ptr = a2;
-    ctx.a2_field10 = v5;
+    void* motionIn = pairIn[2];
+    void* shapeContainer = pairIn[0];
+    ctx.a2_ptr = pairIn;
+    ctx.a2_field10 = motionIn;
 
-    unsigned long long* iter = (unsigned long long*)(*(void*(__fastcall**)(void*))(*(uint64_t*)v7 + 0x20))(v7);
+    unsigned long long* iter = (unsigned long long*)(*(void*(__fastcall**)(void*))(*(uint64_t*)shapeContainer + 0x20))(shapeContainer);
     uint64_t res = (*(uint64_t(__fastcall**)(void*))(*iter + 0x10))(iter);
 
     for (uint32_t i = res; (uint32_t)res != 0xFFFFFFFF; i = res) {
-        ArrData* arr = (ArrData*)&a1->agents.data;
+        ArrData* arr = (ArrData*)&self->agents.data;
         uint32_t idx32 = 0;
         int64_t idx64 = 0;
         int64_t count = arr->size;
@@ -82,9 +83,9 @@ extern "C" uint64_t sub_140c8e110(hkpShapeCollectionAgent* a1, void** a2, hkpCdB
             }
         }
 
-        uint64_t filterObj = (uint64_t)a4->filter + 0x18;
+        uint64_t filterObj = (uint64_t)collisionIn->filter + 0x18;
         uint8_t* allowed = (*(uint8_t*(__fastcall**)(uint64_t, uint8_t*, uint64_t*, uint64_t, void**, void*, uint32_t))(*(uint64_t*)filterObj + 0x08))(
-            filterObj, filterOut, (uint64_t*)a4, (uint64_t)a3, a2, iter, i);
+            filterObj, filterOut, (uint64_t*)collisionIn, (uint64_t)bodyB, pairIn, iter, i);
 
         if (*allowed) {
             void* item = (*(void*(__fastcall**)(void*, uint32_t, uint8_t*))(*iter + 0x28))(iter, i, scratch);
@@ -98,25 +99,25 @@ extern "C" uint64_t sub_140c8e110(hkpShapeCollectionAgent* a1, void** a2, hkpCdB
                 ArrElem* slot = &arr->data[arr->size++];
                 slot->id = i;
 
-                hkpCollisionDispatcher* tbl = a4->dispatcher;
+                hkpCollisionDispatcher* tbl = collisionIn->dispatcher;
                 int64_t rowIdx = ((Struct_140c8e110_item*)ctx.item)->unk18;
-                int64_t colIdx = *(int32_t*)&a3->shape->type;
+                int64_t colIdx = *(int32_t*)&bodyB->shape->type;
                 uint64_t baseOff = (uint64_t)&tbl->agent2TypesPred[0];
-                if ((uint32_t)a4->createPredictiveAgents == 0) {
+                if ((uint32_t)collisionIn->createPredictiveAgents == 0) {
                     baseOff = (uint64_t)&tbl->agent2Types[0];
                 }
                 uint8_t typeIdx = *(uint8_t*)(baseOff + (rowIdx << 5) + colIdx);
                 typedef void*(__fastcall * CreateFn)(IterContext*, uint64_t, uint64_t*, uint64_t);
                 CreateFn fn = *(CreateFn*)&((Struct_140c8e110_tbl_el*)&tbl->agent2Func)[(uint64_t)typeIdx].unk00[0];
-                slot->obj = fn(&ctx, (uint64_t)a3, (uint64_t*)a4, (uint64_t)a1->contactMgr);
+                slot->obj = fn(&ctx, (uint64_t)bodyB, (uint64_t*)collisionIn, (uint64_t)self->contactMgr);
             } else {
                 void* entryObj = arr->data[idx64].obj;
                 (*(void(__fastcall**)(void*, IterContext*, uint64_t, uint64_t*, uint64_t))(*(uint64_t*)entryObj + 0x40))(
-                    entryObj, &ctx, (uint64_t)a3, (uint64_t*)a4, a5);
+                    entryObj, &ctx, (uint64_t)bodyB, (uint64_t*)collisionIn, collectorOut);
             }
         } else if (idx64 != -1) {
             void* entryObj = arr->data[idx64].obj;
-            (*(void(__fastcall**)(void*, uint64_t))(*(uint64_t*)entryObj + 0x38))(entryObj, a5);
+            (*(void(__fastcall**)(void*, uint64_t))(*(uint64_t*)entryObj + 0x38))(entryObj, collectorOut);
             int64_t newLast = --arr->size;
             if ((uint32_t)newLast != idx32) {
                 uint64_t* dst = (uint64_t*)&arr->data[idx64];

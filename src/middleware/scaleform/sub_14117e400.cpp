@@ -21,10 +21,10 @@ struct Zs {
 };
 }
 
-extern "C" unsigned long long sub_14117e400(GFxZlibSupport* self, int* object /* src: GUESS (low) */, char* a3, char* a4) {
+extern "C" unsigned long long sub_14117e400(GFxZlibSupport* self, int* object /* src: GUESS (low) */, char* inputInfo /* src: GUESS (low) */, char* outputInfo /* src: GUESS (low) */) {
     Zs z;
     char pdestBuf[32];
-    unsigned int initError = sub_1411964c0((char*)&z, (char*)self, a3, a4);
+    unsigned int initError = sub_1411964c0((char*)&z, (char*)self, inputInfo, outputInfo);
     if (initError)
         return GFxLogBase_GFxStream_LogError((char*)object, (long long)"Error: GFx_InflateWrapper() inflateInit() returned %d\n", (unsigned long long)initError);
     z.p = pdestBuf;

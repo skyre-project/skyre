@@ -34,6 +34,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
 struct Opaque_140c00d10_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c00d10(Struct_140c00d10* self, Opaque_140c00d10_a2* a2, unsigned numNames /* src: GUESS (medium) */) {
     Struct_140c00d10* p = self;
     void* current = 0;
@@ -43,11 +44,11 @@ extern "C" void* sub_140c00d10(Struct_140c00d10* self, Opaque_140c00d10_a2* a2, 
     p->unk18 = numNames;
     if (numNames) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v8 = (8u * numNames + 0x7Fu) & 0xFFFFFF80u;
+        int allocBytes = (8u * numNames + 0x7Fu) & 0xFFFFFF80u;
         current = Value->stack.cur;
-        unsigned long long newCurrent = (long long)current + (long long)v8;
-        if (v8 > Value->stack.slabSize || newCurrent > (unsigned long long)Value->stack.end)
-            current = hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, v8);
+        unsigned long long newCurrent = (long long)current + (long long)allocBytes;
+        if (allocBytes > Value->stack.slabSize || newCurrent > (unsigned long long)Value->stack.end)
+            current = hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, allocBytes);
         else
             *(unsigned long long*)&Value->stack.cur = newCurrent;
     }

@@ -23,7 +23,7 @@ extern "C" long long FixedString_FixedString_Format_8d9c0(long long self, const 
 extern "C" unsigned long long GetGlobal_90e90();  // 141290e90
 extern "C" unsigned long long GetGlobal_90ea0();  // 141290ea0
 extern "C" void* GetGlobal_90fe0();  // 141290fe0
-extern "C" void* bnet_StartSessionRequest_f6510(char* a1, int event, int text, int a4, char* callback);  // 1412f6510
+extern "C" void* bnet_StartSessionRequest_f6510(char* self, int event, int text, int a4, char* callback);  // 1412f6510
 extern "C" void bnet_Log_BDK_Engine_State(void* a1, char* format, ...);  // 1412f8130
 extern "C" void bnet_ReportLog_bdk_engine_state(void* a1, const char* format, ...);  // 1412f81b0
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
@@ -125,8 +125,8 @@ struct RequestHolder {
 
 }  // namespace
 
-extern "C" void sub_1412fea40(Struct_1412fea40_a1* a1) {
-    a1->unkB960 = 1;
+extern "C" void sub_1412fea40(Struct_1412fea40_a1* self /* src: GUESS (medium) */) {
+    self->unkB960 = 1;
 
     if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, 1)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkEngineState) <= 1) {

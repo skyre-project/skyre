@@ -5,7 +5,8 @@
 extern "C" unsigned short bnet_ParseHex4(const char* p);  // 14128edf0
 extern "C" void FixedString_Append_70cc0(void* out, const void* src, unsigned long long n);  // 141270cc0
 
-extern "C" void sub_1413bf9e0(long long* text /* src: GUESS (medium) */, void* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1413bf9e0(long long* text /* src: GUESS (medium) */, void* resultSlot /* src: GUESS (medium) */) {
     const char* p = (const char*)text[0];
     const char* endp = p + text[1];
     bool esc = false;
@@ -16,11 +17,11 @@ extern "C" void sub_1413bf9e0(long long* text /* src: GUESS (medium) */, void* a
         if (esc) {
             if (ch == 'u') {
                 const char* i = p + 5;
-                const char* v8 = p - 1;
-                if (v8 != i) {
+                const char* escapeStart = p - 1;
+                if (escapeStart != i) {
                     do {
-                        if (*v8 == '\\' && (unsigned long long)(i - v8) >= 6 && v8[1] == 'u') {
-                            unsigned short u = bnet_ParseHex4(v8 + 2);
+                        if (*escapeStart == '\\' && (unsigned long long)(i - escapeStart) >= 6 && escapeStart[1] == 'u') {
+                            unsigned short u = bnet_ParseHex4(escapeStart + 2);
                             if (u >= 0x80) {
                                 if (u >= 0x800) {
                                     if ((unsigned short)(u + 0x2800) > 0x7ff) {
@@ -29,27 +30,27 @@ extern "C" void sub_1413bf9e0(long long* text /* src: GUESS (medium) */, void* a
                                         b[0] = (u >> 12) | 0xe0;
                                         b[2] = (u & 0x3f) | 0x80;
                                         b[1] = ((u >> 6) & 0x3f) | 0x80;
-                                        FixedString_Append_70cc0(a2, b, 3);
+                                        FixedString_Append_70cc0(resultSlot, b, 3);
                                     }
                                 } else {
                                     char b[3];
                                     b[2] = 0;
                                     b[1] = (u & 0x3f) | 0x80;
                                     b[0] = (u >> 6) | 0xc0;
-                                    FixedString_Append_70cc0(a2, b, 2);
+                                    FixedString_Append_70cc0(resultSlot, b, 2);
                                 }
                             } else {
                                 char b[2];
                                 b[0] = u;
                                 b[1] = 0;
-                                FixedString_Append_70cc0(a2, b, 1);
+                                FixedString_Append_70cc0(resultSlot, b, 1);
                             }
-                            v8 += 5;
+                            escapeStart += 5;
                         } else {
-                            FixedString_Append_70cc0(a2, v8, 1);
+                            FixedString_Append_70cc0(resultSlot, escapeStart, 1);
                         }
-                        ++v8;
-                    } while (v8 != i);
+                        ++escapeStart;
+                    } while (escapeStart != i);
                 }
                 p += 4;
                 esc = false;
@@ -72,6 +73,6 @@ extern "C" void sub_1413bf9e0(long long* text /* src: GUESS (medium) */, void* a
             }
             outCh = ch;
         }
-        FixedString_Append_70cc0(a2, &outCh, 1);
+        FixedString_Append_70cc0(resultSlot, &outCh, 1);
     }
 }

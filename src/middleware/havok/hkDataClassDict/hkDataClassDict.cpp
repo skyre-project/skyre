@@ -80,12 +80,13 @@ extern "C" char DAT_1420c8b40[];
 extern "C" unsigned int DAT_14325a844;
 
 // sub_140c60ed0  name: hkDataClassDict::getNumMembers  // src: LE_MAP (?getNumMembers@hkDataClassDict@@UBEHXZ, matched by vtable slot 0x9 of hkDataClassDict)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140c60ed0: sums +0x48 dword across a +0x28 linked list starting from self
 uint32_t hkDataClassDict::getNumMembers_140c60ed0() {
     SKD_FN(140c60ed0);
-    const Struct_140c60ed0_cur* a1 = (const Struct_140c60ed0_cur*)this;
-    const Struct_140c60ed0_cur* cur = (Struct_140c60ed0_cur*)a1->unk28;
-    uint32_t sum = a1->unk48;
+    const Struct_140c60ed0_cur* self = (const Struct_140c60ed0_cur*)this;
+    const Struct_140c60ed0_cur* cur = (Struct_140c60ed0_cur*)self->unk28;
+    uint32_t sum = self->unk48;
     while (cur) {
         sum += (const uint32_t)cur->unk48;
         cur = (Struct_140c60ed0_cur*)cur->unk28;

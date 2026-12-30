@@ -10,8 +10,8 @@ struct Struct_1413368a0_a1 {
 };
 static_assert(sizeof(Struct_1413368a0_a1) == 0x10, "Struct_1413368a0_a1 layout");
 }
-extern "C" void sub_1413368a0(Struct_1413368a0_a1* a1) {
-    volatile long* p = (volatile long*)a1->unk08;
+extern "C" void sub_1413368a0(Struct_1413368a0_a1* self /* src: GUESS (high) */) {
+    volatile long* p = (volatile long*)self->unk08;
     if (p) {
         if (_InterlockedExchangeAdd(p + 2, -1) == 1) {
             (*(void (**)(void*))(*(char**)p))((void*)p);

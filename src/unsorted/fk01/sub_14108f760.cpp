@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14108f760_a1) == 0x10, "Struct_14108f760_a1 layout")
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_14325a844;
-extern "C" void* hkpLimitedHingeConstraintData_ctor(void* a1);  // 140b64410
+extern "C" void* hkpLimitedHingeConstraintData_ctor(void* self);  // 140b64410
 
 namespace {
 

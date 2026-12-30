@@ -13,6 +13,7 @@ extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" void GASEnvironment_LogScriptWarning(char* a, const char* msg);  // 140d2bd90
 extern "C" char DAT_141a360b0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dc1a10(GASFnCall* fnCall) {
     GASValue* result = fnCall->Result;
     GASValue_DropRefs((unsigned char*)result);
@@ -22,14 +23,14 @@ extern "C" void sub_140dc1a10(GASFnCall* fnCall) {
     long long mouseIndex = 0;
     long long cursorType = 0;
     if (nArgs > 0) {
-        char* v8 = GASFnCall_Arg((char*)fnCall, 0);
-        double typeNumber = GASValue_ToNumber((Val*)v8, (char*)fnCall->Env);
+        char* typeArgument = GASFnCall_Arg((char*)fnCall, 0);
+        double typeNumber = GASValue_ToNumber((Val*)typeArgument, (char*)fnCall->Env);
         nArgs = fnCall->NArgs;
         cursorType = typeNumber;
     }
     if (nArgs >= 2) {
-        char* v10 = GASFnCall_Arg((char*)fnCall, 1);
-        mouseIndex = GASValue_ToNumber((Val*)v10, (char*)fnCall->Env);
+        char* mouseArgument = GASFnCall_Arg((char*)fnCall, 1);
+        mouseIndex = GASValue_ToNumber((Val*)mouseArgument, (char*)fnCall->Env);
     }
     char* eventHandler = (char*)movieRoot->pUserEventHandler;
     if (eventHandler) {

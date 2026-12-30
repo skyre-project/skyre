@@ -3,8 +3,8 @@
 #include "types/GFxSprite.h"
 extern "C" GFxSprite* GFx_SpriteGetTarget(char* self);  // 140d606c0
 
-extern "C" long long sub_140d55b80(char* a1) {  // a1 passes straight through in rcx
-    GFxSprite* p = GFx_SpriteGetTarget(a1);
+extern "C" long long sub_140d55b80(char* fnCall /* src: GUESS (medium) */) {  // fnCall passes straight through in rcx
+    GFxSprite* p = GFx_SpriteGetTarget(fnCall);
     if (p)
         return ((long long (*)(GFxSprite*, int))p->vtbl->vf52)(p, 1);
     return (long long)p;

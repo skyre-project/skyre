@@ -31,8 +31,8 @@ extern "C" long long GRefCountWeakSupportImpl_CreateWeakProxy(char* p);  // 140c
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
-extern "C" GASTextFieldObject* sub_140d8c7e0(GASTextFieldObject* self, long long a2, Struct_140d8c7e0_a3* object /* src: GUESS (low) */) {
-    long long objectPrototype = GASGlobalContext_GetGC(a2);
+extern "C" GASTextFieldObject* sub_140d8c7e0(GASTextFieldObject* self, long long envContext /* src: GUESS (medium) */, Struct_140d8c7e0_a3* object /* src: GUESS (low) */) {
+    long long objectPrototype = GASGlobalContext_GetGC(envContext);
     GASObject_ctor_10ed0((char*)self, objectPrototype);
     *(char**)self = GASTextFieldObject_vftable;
     self->unk20 = GASTextFieldObject_vftable_GASObjectInterface;

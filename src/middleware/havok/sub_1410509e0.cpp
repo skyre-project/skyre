@@ -27,6 +27,7 @@ extern "C" void HavokThread_QuitMemory(void*);  // 1410a1140
 extern "C" void HavokThread_dtor(void*);  // 1410a0ea0
 extern "C" void operator_delete_sized();  // 1415a743c
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410509e0(LPCRITICAL_SECTION cs) {
     EnterCriticalSection(cs);
     if (g_pbhkMemorySystem != 0) {
@@ -40,10 +41,10 @@ extern "C" void sub_1410509e0(LPCRITICAL_SECTION cs) {
                     goto LABEL_8;
             }
             HavokThread_QuitMemory(e->unk08);
-            void* v4 = e->unk08;
-            if (v4) {
-                HavokThread_dtor(v4);
-                ((void (*)(void*, unsigned))operator_delete_sized)(v4, 0x258);
+            void* threadMem = e->unk08;
+            if (threadMem) {
+                HavokThread_dtor(threadMem);
+                ((void (*)(void*, unsigned))operator_delete_sized)(threadMem, 0x258);
             }
         }
     }

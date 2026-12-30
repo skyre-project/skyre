@@ -4,8 +4,8 @@
 
 extern "C" void* crt_memmove(void* dst, const void* src, size_t n);  // 1415a97f2
 
-extern "C" void* sub_140115e70(void* Src, void* a2, void* dst /* src: GUESS (medium) */) {
-    long long n = (char*)a2 - (char*)Src;
+extern "C" void* sub_140115e70(void* Src, void* srcEnd /* src: GUESS (high) */, void* dst /* src: GUESS (medium) */) {
+    long long n = (char*)srcEnd - (char*)Src;
     crt_memmove(dst, Src, (size_t)n);
     return (char*)dst + n;
 }

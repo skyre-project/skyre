@@ -51,23 +51,24 @@ __forceinline void rel_ref(char* p) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d94160(GFxEditTextCharacter* self) {
     GASTextFieldObject* result = self->unk1A8;
     if (result)
         return result;
 
-    unsigned v17 = 0x143;
+    unsigned allocFlags = 0x143;
     GMemoryHeap* mgr = GMemory_pGlobalHeap;
-    GASTextFieldObject* textFieldObject = (GASTextFieldObject*)((void* (*)(void*, void*, size_t, unsigned*))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(mgr, self, 0x78, &v17);
+    GASTextFieldObject* textFieldObject = (GASTextFieldObject*)((void* (*)(void*, void*, size_t, unsigned*))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(mgr, self, 0x78, &allocFlags);
     if (textFieldObject) {
-        long long v5 = GASGlobalContext_GetGC((long long)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetGC)(self));
-        GASObject_ctor_10ed0((char*)textFieldObject, v5);
+        long long gcContext = GASGlobalContext_GetGC((long long)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetGC)(self));
+        GASObject_ctor_10ed0((char*)textFieldObject, gcContext);
         *(void**)textFieldObject = vtbl_141a2f730;
         textFieldObject->unk20 = off_141a2f778;
         *(long long*)&textFieldObject->pTextField = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);
-        Struct_140d94160_v6* v6 = (Struct_140d94160_v6*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)(self);
+        Struct_140d94160_v6* asEnvironment = (Struct_140d94160_v6*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)(self);
         GFxValueStorage* unkA8 = (GFxValueStorage*)self->unkA8;
-        long long* unkF0 = &v6->unkF0;
+        long long* unkF0 = &asEnvironment->unkF0;
         if (!textFieldObject->pProto) {
             Struct_140d94160_v9* unk20 = (Struct_140d94160_v9*)textFieldObject->unk20;
             long long constructorName = *(long long*)unkF0 + 0x280;

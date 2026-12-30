@@ -6,8 +6,9 @@
 extern "C" void hkArrayBase_hkpEntity_insertAt_ac620(char* obj, char* key, int flags, void* arg);  // 140bac620
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140bac850(hkpConstraintChainInstance* self, hkpEntity* entity) {
-    hkpEntity* v3 = entity;
-    hkArrayBase_hkpEntity_insertAt_ac620((char*)&self->chainedEntities.data, hkContainerHeapAllocator_s_alloc, 0, &v3);
+    hkpEntity* entityRef = entity;
+    hkArrayBase_hkpEntity_insertAt_ac620((char*)&self->chainedEntities.data, hkContainerHeapAllocator_s_alloc, 0, &entityRef);
     entity->AddReference();
 }

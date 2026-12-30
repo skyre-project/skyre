@@ -14,8 +14,8 @@ extern "C" const __m128 DAT_1419bb0f0;
 extern "C" const float DAT_141b5be14;
 extern "C" const float DAT_141b5be60;
 
-extern "C" void sub_140aa5150(__m128* rotation /* src: GUESS (low) */, const __m128* a2) {
-    __m128 v = *a2;
+extern "C" void sub_140aa5150(__m128* rotation /* src: GUESS (low) */, const __m128* direction /* src: GUESS (medium) */) {
+    __m128 v = *direction;
     __m128 axis0 = kVec4_1_copy3;
     __m128 v_yzx = _mm_shuffle_ps(v, v, 0xC9);
     __m128 v_zxy = _mm_shuffle_ps(v, v, 0xD2);

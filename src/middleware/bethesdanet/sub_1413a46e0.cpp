@@ -3,10 +3,10 @@
 // Move-construct: take *src into self[0], set self[1] = vtable ((char*)&sub_14138be50), return self.
 extern "C" void bnet_DeleteObject_8be50();  // a code address (was DAT_14138be50, a zero data stub)
 
-extern "C" void* sub_1413a46e0(void* self, void** a2) {
+extern "C" void* sub_1413a46e0(void* self, void** source /* src: GUESS (high) */) {
     try {
-        void* object = *a2;
-        *a2 = 0;
+        void* object = *source;
+        *source = 0;
         *(void**)self = object;
         *((void**)self + 1) = ((char*)&bnet_DeleteObject_8be50);
         return self;

@@ -35,12 +35,13 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GVClass_141a39b90* sub_140ddd930(GVClass_141a39b90* self, char flags) {
     *(char**)self = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable_20;
-    Struct_140ddd930_v4* v4 = (Struct_140ddd930_v4*)((Struct_140ddd930_self*)self)->unk108;
-    v4->unk00 = GASPrototype_GASBitmapFilterObject_vftable_108;
-    GASPrototypeBase_dtor((Rec*)v4);
+    Struct_140ddd930_v4* secondaryBase = (Struct_140ddd930_v4*)((Struct_140ddd930_self*)self)->unk108;
+    secondaryBase->unk00 = GASPrototype_GASBitmapFilterObject_vftable_108;
+    GASPrototypeBase_dtor((Rec*)secondaryBase);
     *(char**)self = GASBitmapFilterObject_vftable;
     self->unk20 = GASBitmapFilterObject_vftable_GASObjectInterface;
     GASObject_dtor((char*)self);

@@ -19,15 +19,15 @@ struct Variant {
 
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 
-extern "C" void sub_140a0c350(Struct_140a0c350_a1* a1, unsigned int a2) {
+extern "C" void sub_140a0c350(Struct_140a0c350_a1* callTarget /* src: GUESS (medium) */, unsigned int intValue /* src: GUESS (medium) */) {
     try {
         Variant v;
         volatile long long t = 0;
         *(volatile int*)&t = 3;
-        char* obj = (char*)a1->unk18;
+        char* obj = (char*)callTarget->unk18;
         v.type = t;
-        v.value = a2;
-        (*(void (**)(void*, unsigned int, Variant*))(*(char**)obj + 0x158))(obj, a1->unk10, &v);
+        v.value = intValue;
+        (*(void (**)(void*, unsigned int, Variant*))(*(char**)obj + 0x158))(obj, callTarget->unk10, &v);
         BSScript_Variable_Cleanup(&v);
     } catch (...) {
         throw;

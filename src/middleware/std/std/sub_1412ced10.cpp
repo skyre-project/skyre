@@ -11,11 +11,11 @@ static_assert(sizeof(Struct_1412ced10_a1) == 0x10, "Struct_1412ced10_a1 layout")
 }
 extern "C" char sub_1412cdbe0(void* self, int key, void** val);
 
-extern "C" void sub_1412ced10(Struct_1412ced10_a1* self /* src: GUESS (medium) */, int* a2, void** a3) {
+extern "C" void sub_1412ced10(Struct_1412ced10_a1* self /* src: GUESS (medium) */, int* keyId /* src: GUESS (low) */, void** payloadPair /* src: GUESS (low) */) {
     void* v[2];
-    v[0] = a3[0];
-    v[1] = a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
-    sub_1412cdbe0(&self->unk08, *a2, v);
+    v[0] = payloadPair[0];
+    v[1] = payloadPair[1];
+    payloadPair[0] = 0;
+    payloadPair[1] = 0;
+    sub_1412cdbe0(&self->unk08, *keyId, v);
 }

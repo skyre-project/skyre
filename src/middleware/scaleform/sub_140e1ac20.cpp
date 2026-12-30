@@ -27,6 +27,7 @@ __forceinline unsigned int rd(char** t, unsigned int i) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_140e1ac20(GFxFontDataCompactedSwf* self, unsigned int idx) {
     if (idx == 0xFFFFFFFFu || idx >= self->unk60)
         return 512.0f;
@@ -34,21 +35,21 @@ extern "C" float sub_140e1ac20(GFxFontDataCompactedSwf* self, unsigned int idx) 
     Rec r;
     r.q = (long long)self->unk58;
     char** t = (char**)((Struct_140e1ac20_q*)r.q)->unk18;
-    unsigned int v4 = self->unk64 + idx * 8;
+    unsigned int entryOffset = self->unk64 + idx * 8;
 
-    unsigned int w = rd(t, v4 + 7);
-    w = (w << 8) | rd(t, v4 + 6);
-    w = (w << 8) | rd(t, v4 + 5);
-    w = (w << 8) | rd(t, v4 + 4);
+    unsigned int w = rd(t, entryOffset + 7);
+    w = (w << 8) | rd(t, entryOffset + 6);
+    w = (w << 8) | rd(t, entryOffset + 5);
+    w = (w << 8) | rd(t, entryOffset + 4);
     GFxGlyphPathIterator_GArrayPagedLH_POD_ReadBounds(&r, w);
 
-    short v6 = r.s0;
-    short v7 = r.s2;
+    short minX = r.s0;
+    short maxX = r.s2;
     if (r.s0 >= r.s2 || r.s1 >= r.s3) {
-        v6 = 0;
-        unsigned int h = rd(t, v4 + 3);
-        h = (h << 8) | rd(t, v4 + 2);
-        v7 = h;
+        minX = 0;
+        unsigned int h = rd(t, entryOffset + 3);
+        h = (h << 8) | rd(t, entryOffset + 2);
+        maxX = h;
     }
-    return ((float)(v7 - v6) * 1024.0f) / (float)(long long)self->unk8C;
+    return ((float)(maxX - minX) * 1024.0f) / (float)(long long)self->unk8C;
 }

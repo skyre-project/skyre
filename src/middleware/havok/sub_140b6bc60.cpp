@@ -65,7 +65,7 @@ struct SmallArray {
 
 }  // namespace
 
-extern "C" void sub_140b6bc60(hkpWorld* self, hkpSimulationIsland* a2) {
+extern "C" void sub_140b6bc60(hkpWorld* self, hkpSimulationIsland* island /* src: GUESS (high) */) {
     ++self->criticalOperationsLockCount;
 
     for (int i = self->islandActivationListeners.size - 1; i >= 0; --i) {
@@ -73,7 +73,7 @@ extern "C" void sub_140b6bc60(hkpWorld* self, hkpSimulationIsland* a2) {
         if (arr[i] != nullptr) {
             LogTimer("TtislDeacCb");
             IslandListener* listener = ((IslandListener**)self->islandActivationListeners.data)[i];
-            (*(void (**)(IslandListener*, char*))(listener->vtbl + 2))(listener, (char*)a2);
+            (*(void (**)(IslandListener*, char*))(listener->vtbl + 2))(listener, (char*)island);
             LogTimer(str_Et);
         }
     }
@@ -97,16 +97,16 @@ extern "C" void sub_140b6bc60(hkpWorld* self, hkpSimulationIsland* a2) {
     }
 
     int idx = 0;
-    if (a2->entities.unk08 > 0) {
+    if (island->entities.unk08 > 0) {
         do {
-            char** entities = (char**)a2->entities.unk00;
+            char** entities = (char**)island->entities.unk00;
             SmallArray* cbArr = *(SmallArray**)&((Struct_140b6bc60_idx*)entities[idx])->unk2B8;
             if (cbArr != nullptr) {
                 for (int k = (int)cbArr->size - 1; k >= 0; --k) {
                     if (cbArr->data[k] != nullptr) {
                         LogTimer("TtentDeacCb");
                         EntityListener* listener = cbArr->data[k];
-                        char* ent = (((char**)a2->entities.unk00))[idx];
+                        char* ent = (((char**)island->entities.unk00))[idx];
                         (*(void (**)(EntityListener*, char*))(listener->vtbl + 1))(listener, ent);
                         LogTimer(str_Et);
                     }
@@ -121,7 +121,7 @@ extern "C" void sub_140b6bc60(hkpWorld* self, hkpSimulationIsland* a2) {
                 }
             }
             ++idx;
-        } while (idx < a2->entities.unk08);
+        } while (idx < island->entities.unk08);
     }
 
     if (--self->criticalOperationsLockCount == 0 && *(char*)&self->blockExecutingPendingOperations == 0) {

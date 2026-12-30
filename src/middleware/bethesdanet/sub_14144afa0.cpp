@@ -30,15 +30,15 @@ extern "C" void* FixedString_Append_702c0(void* dst, void* src, long long n);  /
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-// Move-assign container at self from a2 (inline-buffer aware), returns self.
-extern "C" void* sub_14144afa0(Struct_14144afa0_a1* self /* src: GUESS (medium) */, Struct_14144afa0_a2* a2) {
+// Move-assign container at self from source (inline-buffer aware), returns self.
+extern "C" void* sub_14144afa0(Struct_14144afa0_a1* self /* src: GUESS (medium) */, Struct_14144afa0_a2* source /* src: GUESS (medium) */) {
     self->unk18 = 0;
     self->unk20 = 0;
     self->unk08 = self->unk00;
-    if (a2->unk10 == a2->unk00) {
-        FixedString_Append_702c0(self, &a2->unk20, a2->unk18);
+    if (source->unk10 == source->unk00) {
+        FixedString_Append_702c0(self, &source->unk20, source->unk18);
     } else {
-        if ((char*)self != (char*)a2) {
+        if ((char*)self != (char*)source) {
             void* v = self->unk00;
             if (v) {
                 if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -47,17 +47,17 @@ extern "C" void* sub_14144afa0(Struct_14144afa0_a1* self /* src: GUESS (medium) 
                 self->unk08 = 0;
                 self->unk10 = 0;
             }
-            self->unk00 = a2->unk00;
-            self->unk08 = a2->unk08;
-            self->unk10 = a2->unk10;
-            a2->unk00 = 0;
-            a2->unk08 = 0;
-            a2->unk10 = 0;
+            self->unk00 = source->unk00;
+            self->unk08 = source->unk08;
+            self->unk10 = source->unk10;
+            source->unk00 = 0;
+            source->unk08 = 0;
+            source->unk10 = 0;
         }
-        self->unk18 = a2->unk18;
+        self->unk18 = source->unk18;
     }
-    a2->unk18 = 0;
-    a2->unk20 = 0;
-    a2->unk08 = a2->unk00;
+    source->unk18 = 0;
+    source->unk20 = 0;
+    source->unk08 = source->unk00;
     return self;
 }

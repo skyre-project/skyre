@@ -5,16 +5,16 @@ extern "C" void std_Destroy_range_50380(void*, void*, void*);  // 141450380
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void sub_1414562d0(void** a1) {
-    void* v = a1[0];
+extern "C" void sub_1414562d0(void** items /* src: GUESS (high) */) {
+    void* v = items[0];
     if (v) {
-        std_Destroy_range_50380(v, a1[1], a1);
+        std_Destroy_range_50380(v, items[1], items);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                g_bnet_ModDetails_dtor_ptr(a1[0]);
+                g_bnet_ModDetails_dtor_ptr(items[0]);
         }
-        a1[0] = 0;
-        a1[1] = 0;
-        a1[2] = 0;
+        items[0] = 0;
+        items[1] = 0;
+        items[2] = 0;
     }
 }

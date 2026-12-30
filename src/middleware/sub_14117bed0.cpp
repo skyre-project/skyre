@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_14117bed0_a1) == 0xD8, "Struct_14117bed0_a1 layout")
 extern "C" void Scaleform_MemoryHeap_ctor(void* self);  // 140cf8e00
 extern "C" char DAT_141a9c510[];
 
-extern "C" void* sub_14117bed0(Struct_14117bed0_a1* a1) {
-    Scaleform_MemoryHeap_ctor(a1);
-    a1->unk00 = DAT_141a9c510;
-    a1->pEngine = 0;
-    a1->unkD0 = 0;
-    return a1;
+extern "C" void* sub_14117bed0(Struct_14117bed0_a1* heap /* src: GUESS (medium) */) {
+    Scaleform_MemoryHeap_ctor(heap);
+    heap->unk00 = DAT_141a9c510;
+    heap->pEngine = 0;
+    heap->unkD0 = 0;
+    return heap;
 }

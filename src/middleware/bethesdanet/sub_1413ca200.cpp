@@ -17,19 +17,20 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
-extern "C" void sub_1413ca200(Struct_1413ca200_a1* a1);
-extern "C" void sub_1413ca200(Struct_1413ca200_a1* a1) {
-    if (a1) {
-        *(void**)a1 = bnet_HttpRequest_SessionAuthResult_vftable;
-        void (*v2)(void*) = *(void (**)(void*))a1->unk23030;
-        if (v2)
-            v2(a1->unk23028);
-        a1->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)a1->unk21FB8);
-        bnet_Request_dtor_283c0((char*)a1);
+extern "C" void sub_1413ca200(Struct_1413ca200_a1* self);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_1413ca200(Struct_1413ca200_a1* self /* src: GUESS (high) */) {
+    if (self) {
+        *(void**)self = bnet_HttpRequest_SessionAuthResult_vftable;
+        void (*destroyFn)(void*) = *(void (**)(void*))self->unk23030;
+        if (destroyFn)
+            destroyFn(self->unk23028);
+        self->unk23028 = 0;
+        bnet_TextBuffers_Clear((void**)self->unk21FB8);
+        bnet_Request_dtor_283c0((char*)self);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(a1);
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(self);
         }
     }
 }

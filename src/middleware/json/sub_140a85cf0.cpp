@@ -100,8 +100,8 @@ struct Str {
 };
 }
 
-extern "C" unsigned long long* sub_140a85cf0(Struct_140a85cf0_a1* a1, Struct_140a85cf0_a2* a2) {
-    char type = a1->unk08;
+extern "C" unsigned long long* sub_140a85cf0(Struct_140a85cf0_a1* self /* src: GUESS (high) */, Struct_140a85cf0_a2* a2) {
+    char type = self->unk08;
     if (type) {
         if (type != 7) {
             std::ostringstream oss;
@@ -110,13 +110,13 @@ extern "C" unsigned long long* sub_140a85cf0(Struct_140a85cf0_a1* a1, Struct_140
             abort();
         }
         unsigned long long vec[3] = {0, 0, 0};
-        unsigned long long n = ((unsigned long long*)a1->unk00)[1];
+        unsigned long long n = ((unsigned long long*)self->unk00)[1];
         if (n) {
             if (n > 0x7FFFFFFFFFFFFFFULL)
                 std_vector_Xlength_0ef10();
             std_vector_std_string_Reallocate(vec, n);
         }
-        char** head = *(char***)a1->unk00;
+        char** head = *(char***)self->unk00;
         Struct_140a85cf0_node* node = (Struct_140a85cf0_node*)head[0];
         while ((char**)node != head) {
             Str tmp;

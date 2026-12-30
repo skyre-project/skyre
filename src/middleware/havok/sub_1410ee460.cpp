@@ -60,11 +60,11 @@ struct TagScope {
 };
 }
 
-extern "C" void* sub_1410ee460(hkOrientHingedBodyAction* self /* src: GUESS (medium) */, Struct_1410ee460_a2* object /* src: GUESS (low) */, Struct_1410ee460_a3* a3) {
+extern "C" void* sub_1410ee460(hkOrientHingedBodyAction* self /* src: GUESS (medium) */, Struct_1410ee460_a2* object /* src: GUESS (low) */, Struct_1410ee460_a3* flagRec /* src: GUESS (medium) */) {
     char* tls = ((char**)__readgsqword(0x58))[g_tls_index];
     TagScope g((unsigned*)(tls + 0x768));
     Struct_1410ee460_v8* result = 0;
-    if (object->unk08 != 2 || a3->unk08) {
+    if (object->unk08 != 2 || flagRec->unk08) {
         result = 0;
     } else {
         hkMemoryAllocator* obj = (hkMemoryAllocator*)(*(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));

@@ -33,7 +33,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" unsigned long long hkAabbTreeNodeManager_getNode_Aabb16_35e50(char* a, char* b);  // 141135e50
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_1411351a0(Struct_1411351a0_a1* self /* src: GUESS (medium) */, int firstNode /* src: GUESS (medium) */, ArrData* object /* src: GUESS (low) */, ArrData* a4) {
+extern "C" void sub_1411351a0(Struct_1411351a0_a1* self /* src: GUESS (medium) */, int firstNode /* src: GUESS (medium) */, ArrData* object /* src: GUESS (low) */, ArrData* leafOut /* src: GUESS (medium) */) {
     if (firstNode == 0x7FFFFFFF) return;
     ArrData s;
     s.cap = 0x80000000u;
@@ -72,10 +72,10 @@ extern "C" void sub_1411351a0(Struct_1411351a0_a1* self /* src: GUESS (medium) *
                 object->data[object->size++] = innerIndex;
                 goto L17;
             }
-            if (a4) {
-                if (a4->size == (int)(a4->cap & 0x3FFFFFFFu))
-                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a4, 4);
-                a4->data[a4->size++] = innerIndex;
+            if (leafOut) {
+                if (leafOut->size == (int)(leafOut->cap & 0x3FFFFFFFu))
+                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, leafOut, 4);
+                leafOut->data[leafOut->size++] = innerIndex;
             L17:
                 size = s.size;
             }

@@ -58,13 +58,13 @@ struct SharedPtr {
 };
 }  // namespace
 
-extern "C" void** sub_141347cd0(Struct_141347cd0_a1* owner /* src: GUESS (low) */, void** a2) {
+extern "C" void** sub_141347cd0(Struct_141347cd0_a1* owner /* src: GUESS (low) */, void** out /* src: GUESS (medium) */) {
     HMODULE lib = LoadLibraryA(str_secur32Dll);
     if (!lib) {
         bnet_Client_AddEvent((char*)owner, 1, (void*)0x200000000000EULL, str_SystemSecurityDllNotFound);
-        a2[0] = nullptr;
-        a2[1] = nullptr;
-        return a2;
+        out[0] = nullptr;
+        out[1] = nullptr;
+        return out;
     }
     HMODULE* box = (HMODULE*)g_bnet_ModDetails_dtor_pItem(8);
     *box = lib;
@@ -81,9 +81,9 @@ extern "C" void** sub_141347cd0(Struct_141347cd0_a1* owner /* src: GUESS (low) *
             crt_memcpy_s_49690(&owner->unkB690, 0x100, table, 0x100);
             if (owner->unkB6A8 && owner->unkB6C0 &&
                 owner->unkB758 && owner->unkB760) {
-                a2[0] = sp.ptr;
-                a2[1] = sp.rep;
-                return a2;
+                out[0] = sp.ptr;
+                out[1] = sp.rep;
+                return out;
             }
             errMsg = str_RequiredAPINotFoundIn;
         } else {
@@ -93,7 +93,7 @@ extern "C" void** sub_141347cd0(Struct_141347cd0_a1* owner /* src: GUESS (low) *
         errMsg = str_InitSecurityInterfaceNotFoundInSecurity;
     }
     bnet_Client_AddEvent((char*)owner, 1, (void*)0x200000000000EULL, errMsg);
-    a2[0] = nullptr;
-    a2[1] = nullptr;
-    return a2;
+    out[0] = nullptr;
+    out[1] = nullptr;
+    return out;
 }

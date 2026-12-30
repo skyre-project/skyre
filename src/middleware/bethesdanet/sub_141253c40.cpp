@@ -32,7 +32,7 @@ struct Scratch56 {
 
 extern "C" __int64 BSPlatform_Legal_ListLegalDocuments(void* obj, unsigned char flag, void* out);  // 1412a5470
 
-extern "C" __int64 sub_141253c40(Struct_141253c40_a1* self /* src: GUESS (medium) */, unsigned char a2, Struct_141253c40_a3* object /* src: GUESS (low) */) {
+extern "C" __int64 sub_141253c40(Struct_141253c40_a1* self /* src: GUESS (medium) */, unsigned char includeFlag /* src: GUESS (medium) */, Struct_141253c40_a3* object /* src: GUESS (low) */) {
     __int64 result = -1;
     if (((char*)self)[9]) {
         void* obj = self->unk38;
@@ -45,7 +45,7 @@ extern "C" __int64 sub_141253c40(Struct_141253c40_a1* self /* src: GUESS (medium
                 copy = (*(__int64 (**)(void*, void*))(*(char**)src + 0))(src, &s);
                 obj = self->unk38;
             }
-            result = BSPlatform_Legal_ListLegalDocuments(obj, a2, &s);
+            result = BSPlatform_Legal_ListLegalDocuments(obj, includeFlag, &s);
         }
     }
     void* unk38 = object->unk38;

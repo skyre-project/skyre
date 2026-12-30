@@ -35,25 +35,26 @@ extern "C" __declspec(dllimport) int connect(unsigned long long, const void*, in
 extern "C" __declspec(dllimport) int WSAGetLastError(void);
 
 // sub_140abb370  name: hkIsDigit  // src: COMMUNITY (CrashLogger; the code agrees: returns whether character is between '0' and '9')
-extern "C" int sub_140abac00(hkBsdSocket* a1, const char* a2, unsigned short a3) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" int sub_140abac00(hkBsdSocket* bsdSocket /* src: GUESS (high) */, const char* host /* src: GUESS (high) */, unsigned short portNumber /* src: GUESS (high) */) {
     SockAddrX name;
-    char v11;
+    char digitBuf;
     hkString_memSet((char*)&name, 0, (char*)0x10);
     name.sa_family = 2;
-    unsigned short port = htons(a3);
+    unsigned short port = htons(portNumber);
     *(unsigned short*)name.sa_data = port;
-    if (*hkIsDigit(&v11, (char*)(intptr_t)*a2)) {
-        *(unsigned long*)&((Struct_140abac00_sa_data*)name.sa_data)->unk02 = inet_addr(a2);
+    if (*hkIsDigit(&digitBuf, (char*)(intptr_t)*host)) {
+        *(unsigned long*)&((Struct_140abac00_sa_data*)name.sa_data)->unk02 = inet_addr(host);
     } else {
-        HostEntX* h = gethostbyname(a2);
+        HostEntX* h = gethostbyname(host);
         if (!h)
             return 1;
         hkString_memCpy(&name.sa_data[2], *h->h_addr_list, (char*)(size_t)(unsigned)(int)h->h_length);
     }
-    if (a1->socket != 0xFFFFFFFFFFFFFFFFull || !a1->createSocket()) {
-        if (connect(a1->socket, &name, 0x10) >= 0 || WSAGetLastError() == 0x2733)
+    if (bsdSocket->socket != 0xFFFFFFFFFFFFFFFFull || !bsdSocket->createSocket()) {
+        if (connect(bsdSocket->socket, &name, 0x10) >= 0 || WSAGetLastError() == 0x2733)
             return 0;
-        a1->close();
+        bsdSocket->close();
     }
     return 1;
 }

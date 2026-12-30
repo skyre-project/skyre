@@ -10,7 +10,7 @@ struct Opaque_1405f57c0_queryArg;
 extern "C" void BNETRequester_QueueRequestResponse(void* p1, unsigned int requestCode, void* srcName, unsigned int p4);  // 1405f6f50
 extern "C" void BNETRequestList_AddWithValue(void* a1, unsigned int a2, void* a3, void* a4, int value);  // 1405f7250
 extern "C" void BNETRequester_OnRequestDone_fa6f0(int id, void* key, void* context);  // 1405fa6f0
-extern "C" long long BSPlatform_BSBethesdaPlatform_QueryAllProviders(void* self, void* a2, unsigned int a3, void* a4);  // 141255bd0
+extern "C" long long BSPlatform_BSBethesdaPlatform_QueryAllProviders(void* self, void* queryContext, unsigned int providerMask, void* callbackHolder);  // 141255bd0
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 
 extern "C" char vtbl_1419000d8[];

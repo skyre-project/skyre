@@ -23,7 +23,7 @@ extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14
 extern "C" void bnet_GetLanguageTag_Thunk();  // 14128f360
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 extern "C" void sub_1413d70e0(char* a, unsigned long long b);
 extern "C" unsigned long long bnet_UserRegistry_FindKey(long long x);  // 141305380
 extern "C" unsigned int bnet_User_GetBaseLanguage_Locked(long long x);  // 141305850
@@ -43,22 +43,22 @@ struct RcRelease {
 };
 }
 
-extern "C" void* sub_1414378b0(void* object /* src: GUESS (low) */, long long* a2, void* account /* src: GUESS (low) */, void* secret /* src: GUESS (low) */, void* callback /* src: GUESS (medium) */) {
+extern "C" void* sub_1414378b0(void* object /* src: GUESS (low) */, long long* session /* src: GUESS (medium) */, void* account /* src: GUESS (low) */, void* secret /* src: GUESS (low) */, void* callback /* src: GUESS (medium) */) {
     Struct_1414378b0_self* self = (Struct_1414378b0_self*)object;
     SessionTokenRequest_ctor(object, "/game-account/login", 0, callback, 0x10);
     self->unk00 = DAT_141b16c30;
     bnet_Request_AddMaskedField_d4330((long long)self, "username");
     bnet_Request_AddMaskedField_d4330((long long)self, "password");
-    unsigned long long key = bnet_UserRegistry_FindKey(*a2);
+    unsigned long long key = bnet_UserRegistry_FindKey(*session);
     sub_1413d70e0((char*)self, key);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     JsonWriter_WriteTextMember(&self->unk21FB8, "username", account);
     JsonWriter_WriteTextMember(&self->unk21FB8, "password", secret);
-    unsigned int baseLanguage = bnet_User_GetBaseLanguage_Locked(*a2);
+    unsigned int baseLanguage = bnet_User_GetBaseLanguage_Locked(*session);
     void* languageName = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(baseLanguage);
     JsonWriter_WriteTextMember(&self->unk21FB8, "language", languageName);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     RcRelease g;
-    g.p = (volatile long*)a2[1];
+    g.p = (volatile long*)session[1];
     return object;
 }

@@ -55,7 +55,7 @@ extern "C" const float DAT_141b5bdb0;
 extern "C" const float DAT_141b5bdc4;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" char hkGeomConvexHullBuilder_buildConvexHull(char* tolerances, __m128i* vertices, int numVertices, char* hull, ArrData* usedVertices);  // 141118930
 extern "C" char* hkGeomConvexHullTester_isValidHull(char* a1, long long a2, __m128* a3, int a4, long long hull, long long a6);  // 14112f1e0
 extern "C" void VertexLessThan(void* result, void* first, void* second);  // 1411197e0
@@ -65,10 +65,11 @@ extern "C" void hkGeomConvexHullBuilder_computePlanes(void* out0, Config* cfg, c
 extern "C" void removeCollinearVertices(ArrData* arr, float val);  // 14111e030
 extern "C" void BuildPlanarConvexHull(void* normal, char* data, int size, ArrData* hullVertices, ArrData* arr35);  // 14111ee30
 
-extern "C" void sub_141118490(__m128* vertices /* src: GUESS (medium) */, int numVertices /* src: GUESS (medium) */, hkGeomHull* hull /* src: GUESS (medium) */, ArrData* usedVertices /* src: GUESS (medium) */, int a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141118490(__m128* vertices /* src: GUESS (medium) */, int numVertices /* src: GUESS (medium) */, hkGeomHull* hull /* src: GUESS (medium) */, ArrData* usedVertices /* src: GUESS (medium) */, int hullMode /* src: GUESS (medium) */) {
     Config cfg;
     *(uint16_t*)&cfg.b0 = 0;
-    cfg.isMode2 = (a5 == 2);
+    cfg.isMode2 = (hullMode == 2);
     *(uint32_t*)&cfg.f04 = 0x37a7c5ac;
     cfg.f08 = DAT_141a98414;
     _mm_storeu_ps((float*)cfg.vec0C, DAT_141a98430);
@@ -76,12 +77,12 @@ extern "C" void sub_141118490(__m128* vertices /* src: GUESS (medium) */, int nu
     cfg.f2C = kFloat_1em5;
     *(uint32_t*)&cfg.f30 = 0x37a7c5ac;
 
-    __m128 v26;
+    __m128 planarNormal;
     InplaceArr<0x400> arr27;
     InplaceArr<0x400> arr31;
     InplaceArr<0x400> arr35;
     InplaceArr<0xC00> arr39;
-    void* v43;
+    void* planeBuf;
 
     arr27.data = (char*)arr27.storage;
     arr27.size = 0;
@@ -111,7 +112,7 @@ extern "C" void sub_141118490(__m128* vertices /* src: GUESS (medium) */, int nu
         }
     }
 
-    hkGeomConvexHullBuilder_removeDuplicateVertices(cfg.f04, &arr27, &a5);
+    hkGeomConvexHullBuilder_removeDuplicateVertices(cfg.f04, &arr27, &hullMode);
 
     arr31.data = (char*)arr31.storage;
     arr31.size = 0;
@@ -119,25 +120,25 @@ extern "C" void sub_141118490(__m128* vertices /* src: GUESS (medium) */, int nu
     usedVertices->size = 0;
 
     hkGeomConvexHullBuilder_buildConvexHull((char*)&cfg, (__m128i*)arr27.data, arr27.size, (char*)hull, usedVertices);
-    char* res = hkGeomConvexHullTester_isValidHull((char*)&a5, (long long)&cfg, (__m128*)arr27.data, arr27.size, (long long)hull, (long long)usedVertices);
+    char* res = hkGeomConvexHullTester_isValidHull((char*)&hullMode, (long long)&cfg, (__m128*)arr27.data, arr27.size, (long long)hull, (long long)usedVertices);
     char ok = *res;
 
     if (!ok) {
         if (cfg.isMode2) {
             arr31.size = 0;
             arr39.data = (char*)arr39.storage;
-            *(uint8_t*)&a5 = 0;
+            *(uint8_t*)&hullMode = 0;
             arr39.size = 0;
             arr39.capAndFlags = 0x80000040;
-            hkGeomConvexHullBuilder_computePlanes(&v43, &cfg, (char*)hull, usedVertices, &v26, &a5, &arr31, &arr39);
-            if (*(uint8_t*)&a5 != 0) {
+            hkGeomConvexHullBuilder_computePlanes(&planeBuf, &cfg, (char*)hull, usedVertices, &planarNormal, &hullMode, &arr31, &arr39);
+            if (*(uint8_t*)&hullMode != 0) {
                 usedVertices->size = 0;
                 removeCollinearVertices(&arr27, kFloat_0p001);
                 arr35.data = (char*)arr35.storage;
                 arr35.size = 0;
                 arr35.capAndFlags = 0x80000040;
-                BuildPlanarConvexHull(&v26, arr27.data, arr27.size, usedVertices, &arr35);
-                ok = *hkGeomConvexHullTester_isValidHull((char*)&a5, (long long)&cfg, vertices, numVertices, (long long)hull, (long long)usedVertices);
+                BuildPlanarConvexHull(&planarNormal, arr27.data, arr27.size, usedVertices, &arr35);
+                ok = *hkGeomConvexHullTester_isValidHull((char*)&hullMode, (long long)&cfg, vertices, numVertices, (long long)hull, (long long)usedVertices);
                 arr35.size = 0;
                 if (arr35.capAndFlags >= 0) {
                     (*(void (**)(void**, char*, unsigned int))((Struct_141118490_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
@@ -158,15 +159,15 @@ extern "C" void sub_141118490(__m128* vertices /* src: GUESS (medium) */, int nu
         if (!ok) {
             cfg.b0 = 1;
             hkGeomConvexHullBuilder_buildConvexHull((char*)&cfg, (__m128i*)vertices, numVertices, (char*)hull, usedVertices);
-            res = hkGeomConvexHullTester_isValidHull((char*)&a5, (long long)&cfg, vertices, numVertices, (long long)hull, (long long)usedVertices);
+            res = hkGeomConvexHullTester_isValidHull((char*)&hullMode, (long long)&cfg, vertices, numVertices, (long long)hull, (long long)usedVertices);
             if (!*res) {
                 cfg.f08 = DAT_141a98410;
                 hkGeomConvexHullBuilder_buildConvexHull((char*)&cfg, (__m128i*)vertices, numVertices, (char*)hull, usedVertices);
-                res = hkGeomConvexHullTester_isValidHull((char*)&a5, (long long)&cfg, vertices, numVertices, (long long)hull, (long long)usedVertices);
+                res = hkGeomConvexHullTester_isValidHull((char*)&hullMode, (long long)&cfg, vertices, numVertices, (long long)hull, (long long)usedVertices);
                 if (!*res) {
                     cfg.f30 = kFloat_1em6_copy2;
                     hkGeomConvexHullBuilder_buildConvexHull((char*)&cfg, (__m128i*)vertices, numVertices, (char*)hull, usedVertices);
-                    hkGeomConvexHullTester_isValidHull((char*)&a5, (long long)&cfg, vertices, numVertices, (long long)hull, (long long)usedVertices);
+                    hkGeomConvexHullTester_isValidHull((char*)&hullMode, (long long)&cfg, vertices, numVertices, (long long)hull, (long long)usedVertices);
                 }
             }
         }

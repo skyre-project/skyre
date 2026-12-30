@@ -3,6 +3,6 @@
 
 extern "C" void** bnet_Account_VerifyAgeTask_delete(void** a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 1413cb780
 
-extern "C" void** sub_1413cb760(char* a1 /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
-    return bnet_Account_VerifyAgeTask_delete((void**)(a1 - 0x120), flags);
+extern "C" void** sub_1413cb760(char* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+    return bnet_Account_VerifyAgeTask_delete((void**)(self - 0x120), flags);
 }

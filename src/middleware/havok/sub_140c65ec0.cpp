@@ -33,12 +33,12 @@ static_assert(sizeof(Struct_140c65ec0_b) == 0x80, "Struct_140c65ec0_b layout");
 }
 
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
-extern "C" hkObjectResource* Copier_toObject(char* self, void* a2, void* typeReg);  // 140c681d0
+extern "C" hkObjectResource* Copier_toObject(char* self, void* srcObj, void* typeReg);  // 140c681d0
 extern "C" long long Copier_dtor(void* self);  // 140c662c0
 
 struct Opaque_140c65ec0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c65ec0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c65ec0(Opaque_140c65ec0_a1* a1, char* object /* src: GUESS (low) */, Opaque_140c65ec0_a3* typeReg /* src: GUESS (medium) */) {
+extern "C" long long sub_140c65ec0(Opaque_140c65ec0_a1* srcObj /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Opaque_140c65ec0_a3* typeReg /* src: GUESS (medium) */) {
     char b[0x7c];
     ((Struct_140c65ec0_b*)b)->unk1C = 0x80000000;
     ((Struct_140c65ec0_b*)b)->unk00 = 0;
@@ -63,7 +63,7 @@ extern "C" long long sub_140c65ec0(Opaque_140c65ec0_a1* a1, char* object /* src:
     ((Struct_140c65ec0_b*)b)->unk68 = object;
     ((Struct_140c65ec0_b*)b)->unk70 = 0;
     ((Struct_140c65ec0_b*)b)->unk78 = 1;
-    hkObjectResource* r = Copier_toObject(b, a1, typeReg);
+    hkObjectResource* r = Copier_toObject(b, srcObj, typeReg);
     Copier_dtor(b);
     return (long long)r;
 }

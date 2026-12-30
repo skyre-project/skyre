@@ -48,7 +48,7 @@ extern "C" unsigned long long* sub_1412b71c0();
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_c8280(void** self, void* unused, void** src);  // 1412c8280
 extern "C" void bnet_Mods_UpdateCollectionParameters_dtor(char* self);  // 1412c8b90
 extern "C" void DestroyObject_cbb60(void*** a);  // 1412cbb60
-extern "C" char* bnet_Mods_StartUpdateCollection(char* a1, unsigned long long key, const char* pathSuffix, void* metadata, void* a5);  // 1412e7fd0
+extern "C" char* bnet_Mods_StartUpdateCollection(char* a1, unsigned long long key, const char* pathSuffix, void* metadata, void* factory);  // 1412e7fd0
 
 extern "C" void* vtbl_141adfda8[];
 extern "C" void* vtbl_141ae03e0[];
@@ -131,9 +131,9 @@ struct AllocTask {
 
 }  // namespace
 
-extern "C" long long sub_1412c5740(Struct_1412c5740_a1* a1, Struct_1412c5740_a2* source /* src: GUESS (medium) */, void** src /* src: GUESS (medium) */) {
+extern "C" long long sub_1412c5740(Struct_1412c5740_a1* owner /* src: GUESS (medium) */, Struct_1412c5740_a2* source /* src: GUESS (medium) */, void** src /* src: GUESS (medium) */) {
     long long result = -1;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->unk08)) {
         CollectionData col;
         sub_1412770e0(source, col.raw);
 

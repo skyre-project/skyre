@@ -35,8 +35,8 @@ __forceinline void RelSlot(char* a, int off) {
 }
 }
 
-extern "C" void sub_141473170(char* a1) {
-    Frame fr = {a1};
+extern "C" void sub_141473170(char* self /* src: GUESS (medium) */) {
+    Frame fr = {self};
     int v = ((Struct_141473170_p*)fr.p)->unk238;
     if (v != 0x7FFFFFFF) {
         if (v != 0) {

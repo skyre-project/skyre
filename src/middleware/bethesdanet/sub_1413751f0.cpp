@@ -20,11 +20,12 @@ static_assert(sizeof(Struct_1413751f0_v1) == 0x228, "Struct_1413751f0_v1 layout"
 }
 extern "C" void bnet_WinHttpFileTransport_CloseRequestHandle(void* p);  // 141375120
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_1413751f0(Struct_1413751f0_a1* a1) {
-    Struct_1413751f0_v1* v1 = (Struct_1413751f0_v1*)((char*)a1 - 0x120);
+    Struct_1413751f0_v1* transport = (Struct_1413751f0_v1*)((char*)a1 - 0x120);
     if (a1->unk104 == 0) {
-        v1->unk224 = 0x2ef1;
-        bnet_WinHttpFileTransport_CloseRequestHandle(v1);
+        transport->unk224 = 0x2ef1;
+        bnet_WinHttpFileTransport_CloseRequestHandle(transport);
     }
-    return (*(long long (**)(void*, long long))(*(char**)v1 + 0x28))(v1, 0x200000000000bLL);
+    return (*(long long (**)(void*, long long))(*(char**)transport + 0x28))(transport, 0x200000000000bLL);
 }

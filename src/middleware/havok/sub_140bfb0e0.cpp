@@ -17,21 +17,21 @@ extern "C" void hkaAnnotationTrack_dtor(void* elem);  // 140bfb3b0
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
 
-extern "C" void** sub_140bfb0e0(hkaSplineCompressedAnimation* a1) {
-    char* data = (char*)a1->annotationTracks.data;
-    for (int i = a1->annotationTracks.size - 1; i >= 0; --i)
+extern "C" void** sub_140bfb0e0(hkaSplineCompressedAnimation* self /* src: GUESS (high) */) {
+    char* data = (char*)self->annotationTracks.data;
+    for (int i = self->annotationTracks.size - 1; i >= 0; --i)
         hkaAnnotationTrack_dtor((char*)&((Struct_hkaSplineCompressedAnimation_annotationTracks_data_el*)data)[(long long)i]);
-    a1->annotationTracks.size = 0;
-    int cap = a1->annotationTracks.capacityAndFlags;
+    self->annotationTracks.size = 0;
+    int cap = self->annotationTracks.capacityAndFlags;
     if (cap >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->annotationTracks.data, 0x18u * (unsigned)(cap & 0x3fffffff));
-    a1->annotationTracks.data = 0;
-    a1->annotationTracks.capacityAndFlags = 0x80000000u;
-    hkaAnimatedReferenceFrame* owner = a1->extractedMotion;
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->annotationTracks.data, 0x18u * (unsigned)(cap & 0x3fffffff));
+    self->annotationTracks.data = 0;
+    self->annotationTracks.capacityAndFlags = 0x80000000u;
+    hkaAnimatedReferenceFrame* owner = self->extractedMotion;
     if (owner)
         hkReferencedObject_RemoveReference((RefObj*)owner);
-    a1->extractedMotion = 0;
+    self->extractedMotion = 0;
     void** vt = (void**)hkBaseObject_vftable;
-    *(void***)a1 = vt;
+    *(void***)self = vt;
     return vt;
 }

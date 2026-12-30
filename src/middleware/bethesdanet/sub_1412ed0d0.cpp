@@ -16,7 +16,7 @@ extern "C" void* DAT_1433563a0[];
 extern "C" char DAT_143356568[];
 
 extern "C" void std_string_Tidy_deallocate_0d0f0(char* s);  // 14010d0f0
-extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* other);  // 140a7bad0
+extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* valueOut, unsigned long long* other);  // 140a7bad0
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" long long Json_Value_at_CStringConst(long long self, const char* key);  // 140a7dbb0
 extern "C" long long* Json_Value_asString(char* self, long long* result);  // 140a80c60
@@ -37,19 +37,20 @@ struct TempStr {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_1412ed0d0(long long translations /* src: GUESS (medium) */, __m128i* object /* src: GUESS (low) */) {
     TempStr tmp;
-    unsigned long long v17[5];
-    const char* v4 = sLanguage_General;
+    unsigned long long jsonValue[5];
+    const char* currentLanguage = sLanguage_General;
     int index = 0;
     const char** cursor = (const char**)g_BSPlatform_LanguageTable;
-    const char* v7 = str_Empty_19;
+    const char* translationKey = str_Empty_19;
     void* languageKey;
     for (;;) {
-        const char* v8 = str_Empty_19;
+        const char* entryName = str_Empty_19;
         if (*cursor)
-            v8 = *cursor;
-        if (!_stricmp(v4, v8)) {
+            entryName = *cursor;
+        if (!_stricmp(currentLanguage, entryName)) {
             languageKey = g_BSPlatform_LanguageTable[3 * index];
             break;
         }
@@ -61,15 +62,15 @@ extern "C" unsigned char sub_1412ed0d0(long long translations /* src: GUESS (med
         }
     }
     if (languageKey)
-        v7 = (const char*)languageKey;
-    long long v10 = Json_Value_at_CStringConst(translations, v7);
-    Json_Value_ctor_7bad0(v17, (unsigned long long*)v10);
-    StrGuard g(v17);
+        translationKey = (const char*)languageKey;
+    long long jsonNode = Json_Value_at_CStringConst(translations, translationKey);
+    Json_Value_ctor_7bad0(jsonValue, (unsigned long long*)jsonNode);
+    StrGuard g(jsonValue);
     unsigned char result;
-    if (Json_Value_isNull((char*)v17) || !Json_Value_isString((char*)v17)) {
+    if (Json_Value_isNull((char*)jsonValue) || !Json_Value_isString((char*)jsonValue)) {
         result = 0;
     } else {
-        unsigned long long* translatedText = (unsigned long long*)Json_Value_asString((char*)v17, (long long*)&tmp);
+        unsigned long long* translatedText = (unsigned long long*)Json_Value_asString((char*)jsonValue, (long long*)&tmp);
         if ((void*)object != (void*)translatedText) {
             std_string_Tidy_deallocate_0d0f0((char*)object);
             _mm_storeu_si128(object, _mm_loadu_si128((__m128i*)translatedText));
@@ -80,15 +81,15 @@ extern "C" unsigned char sub_1412ed0d0(long long translations /* src: GUESS (med
         }
         if (tmp.cap >= 0x10) {
             size_t sz = tmp.cap + 1;
-            unsigned long long v12 = tmp.buf[0];
+            unsigned long long heapBuffer = tmp.buf[0];
             if (sz >= 0x1000) {
                 sz += 0x27;
-                unsigned long long raw = *(unsigned long long*)(v12 - 8);
-                if ((unsigned long long)(v12 - raw - 8) > 0x1F)
+                unsigned long long raw = *(unsigned long long*)(heapBuffer - 8);
+                if ((unsigned long long)(heapBuffer - raw - 8) > 0x1F)
                     _invalid_parameter_noinfo_noreturn();
-                v12 = raw;
+                heapBuffer = raw;
             }
-            operator_delete_sized((void*)v12, sz);
+            operator_delete_sized((void*)heapBuffer, sz);
         }
         result = 1;
     }

@@ -91,7 +91,7 @@ extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6
 extern "C" unsigned long long* hkStringPtr_assign_a7820(unsigned long long* self, unsigned long long* p);  // 140aa7820
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* a2);  // 140aaf000
-extern "C" char* hkbClientCharacterState_ctor_04170(char* a1, long long a2);  // 141104170
+extern "C" char* hkbClientCharacterState_ctor_04170(char* self, long long charKey);  // 141104170
 
 extern "C" void sub_141105570(Struct_141105570_a1* clientList /* src: GUESS (low) */, Struct_141105570* charSource /* src: GUESS (low) */) {
     if (!hkbBehaviorClient_getCharacterStateById((char*)clientList, (unsigned long long)charSource->unk10)) {

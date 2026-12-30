@@ -32,10 +32,10 @@ static_assert(sizeof(Struct_140abf260_a2) == 0x8, "Struct_140abf260_a2 layout");
 extern "C" void hkCachedHashMap_resizeTable_bf970(Struct_140abf260* table, unsigned int newMask);  // 140abf970
 extern "C" int hkString_strCmp(void* a, void* b);  // 140aa58f0
 
-extern "C" unsigned long long sub_140abf260(Struct_140abf260* a1, Struct_140abf260_a2* a2, long long a3) {
-    int cap = a1->unk0C;
-    if (2 * a1->unk08 > cap)
-        hkCachedHashMap_resizeTable_bf970(a1, 2 * cap + 2);
+extern "C" unsigned long long sub_140abf260(Struct_140abf260* table /* src: GUESS (high) */, Struct_140abf260_a2* a2, long long payload /* src: GUESS (high) */) {
+    int cap = table->unk0C;
+    if (2 * table->unk08 > cap)
+        hkCachedHashMap_resizeTable_bf970(table, 2 * cap + 2);
 
     signed char c = a2->unk00;
     long long h = 0;
@@ -48,19 +48,19 @@ extern "C" unsigned long long sub_140abf260(Struct_140abf260* a1, Struct_140abf2
         } while (*p);
     }
     unsigned long long key = (unsigned long long)h & 0x7FFFFFFFFFFFFFFFULL;
-    unsigned long long i = key & (unsigned long long)(long long)a1->unk0C;
+    unsigned long long i = key & (unsigned long long)(long long)table->unk0C;
 
-    for (;; i = (unsigned long long)(long long)a1->unk0C & (i + 1)) {
+    for (;; i = (unsigned long long)(long long)table->unk0C & (i + 1)) {
         unsigned long long off = 0x18 * i;
-        if (*(unsigned long long*)((char*)a1->unk00 + off) == key &&
-            !hkString_strCmp(a2, ((Struct_140abf260_unk00*)((char*)a1->unk00 + off))->unk08))
+        if (*(unsigned long long*)((char*)table->unk00 + off) == key &&
+            !hkString_strCmp(a2, ((Struct_140abf260_unk00*)((char*)table->unk00 + off))->unk08))
             break;
-        if (*(unsigned long long*)((char*)a1->unk00 + off) == 0xFFFFFFFFFFFFFFFFULL) {
+        if (*(unsigned long long*)((char*)table->unk00 + off) == 0xFFFFFFFFFFFFFFFFULL) {
             unsigned long long o2 = 0x18 * i;
-            *(unsigned long long*)((char*)a1->unk00 + o2) = key;
-            ((Struct_140abf260_unk00_b*)((char*)a1->unk00 + o2))->unk08 = a2;
-            ((Struct_140abf260_unk00_b*)((char*)a1->unk00 + o2))->unk10 = a3;
-            ++a1->unk08;
+            *(unsigned long long*)((char*)table->unk00 + o2) = key;
+            ((Struct_140abf260_unk00_b*)((char*)table->unk00 + o2))->unk08 = a2;
+            ((Struct_140abf260_unk00_b*)((char*)table->unk00 + o2))->unk10 = payload;
+            ++table->unk08;
             return i;
         }
     }

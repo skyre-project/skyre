@@ -23,17 +23,17 @@ extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
 extern "C" bool GFxValue_ObjectInterface_GetMember(Struct_140cf5a40* ctx, VObj* obj, void* x, char* var, bool flag);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 
-extern "C" unsigned int sub_1405b3ff0(Struct_140571400* a1, char a2) {
+extern "C" unsigned int sub_1405b3ff0(Struct_140571400* movieObject /* src: GUESS (high) */, char saveOrder /* src: GUESS (high) */) {
     Var v;
     v.a = 0;
     v.flags = 0;
-    bool flag = (a1->unk08 & 0x8f) == 8;
-    GFxValue_ObjectInterface_GetMember(a1->unk00, (VObj*)a1->unk10, str_filename, (char*)&v, flag);
+    bool flag = (movieObject->unk08 & 0x8f) == 8;
+    GFxValue_ObjectInterface_GetMember(movieObject->unk00, (VObj*)movieObject->unk10, str_filename, (char*)&v, flag);
     Opaque_1405b3ff0_s* s = (Opaque_1405b3ff0_s*)((v.flags & 0x40) ? *(const char**)v.p : (const char*)v.p);
     Opaque_1405b3ff0_r* r = (Opaque_1405b3ff0_r*)(TESDataHandler_GetListFile(g_pTESDataHandler, (char*)s));
     if (r)
         TESFile_SetChecked((char*)r, nullptr);
-    if (a2)
+    if (saveOrder)
         ModManager_SaveLoadOrder(true);
     unsigned int ret = v.flags >> 6;
     if (v.flags & 0x40)

@@ -5,9 +5,9 @@ extern "C" char DAT_1419b5a28[];
 extern "C" char DAT_1419b59f8[];
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 
-extern "C" void* sub_140a7c9f0(void** a1) {
-    *a1 = Json_StreamWriterBuilder_vftable;
-    Json_Value_dtor((char*)(a1 + 1));
-    *a1 = Json_StreamWriter_Factory_vftable;
+extern "C" void* sub_140a7c9f0(void** builderObj /* src: GUESS (medium) */) {
+    *builderObj = Json_StreamWriterBuilder_vftable;
+    Json_Value_dtor((char*)(builderObj + 1));
+    *builderObj = Json_StreamWriter_Factory_vftable;
     return Json_StreamWriter_Factory_vftable;
 }

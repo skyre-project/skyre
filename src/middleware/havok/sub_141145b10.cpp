@@ -23,7 +23,7 @@ extern "C" void* DAT_1420bce08;
 
 struct Opaque_141145b10_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_141145b10_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_141145b10(Opaque_141145b10_a1* a1, Opaque_141145b10_a2* a2) {
+extern "C" void sub_141145b10(Opaque_141145b10_a1* mesh /* src: GUESS (low) */, Opaque_141145b10_a2* hullIn /* src: GUESS (low) */) {
     DualArray arr;
     arr.cap0 = 0x80000000u;
     arr.data0 = 0;
@@ -32,8 +32,8 @@ extern "C" void sub_141145b10(Opaque_141145b10_a1* a1, Opaque_141145b10_a2* a2) 
     arr.size1 = 0;
     arr.cap1 = 0x80000000u;
 
-    hkgpConvexHull_generateGeometry(a2, 0, &arr);
-    hkgpMesh_appendFromGeometry_Transform(a1, &arr, hkTransformIdentity, 0xFFFFFFFFu, false, true);
+    hkgpConvexHull_generateGeometry(hullIn, 0, &arr);
+    hkgpMesh_appendFromGeometry_Transform(mesh, &arr, hkTransformIdentity, 0xFFFFFFFFu, false, true);
 
     int32_t c1 = arr.cap1;
     arr.size1 = 0;

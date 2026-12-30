@@ -72,12 +72,12 @@ struct TempMsg {
 };
 }  // namespace
 
-extern "C" void sub_1414687f0(Struct_1414687f0_a1* self /* src: GUESS (medium) */, long long* a2) {
+extern "C" void sub_1414687f0(Struct_1414687f0_a1* self /* src: GUESS (medium) */, long long* message /* src: GUESS (medium) */) {
     TempMsg msg;
-    msg.f0 = a2[0];
-    msg.f10 = a2[2];
-    FixedString_FixedString_Move_60320(msg.buf, a2 + 3);
-    msg.f238 = a2[0x47];
+    msg.f0 = message[0];
+    msg.f10 = message[2];
+    FixedString_FixedString_Move_60320(msg.buf, message + 3);
+    msg.f238 = message[0x47];
 
     void** unk08 = (void**)self->unk08;
     sub_14146c010(unk08);

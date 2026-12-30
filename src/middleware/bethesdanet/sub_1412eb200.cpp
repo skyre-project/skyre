@@ -8,10 +8,10 @@ extern "C" char DAT_141acd488[];
 extern "C" char DAT_141acd460[];
 extern "C" char DAT_141acd3e0[];
 
-extern "C" void* sub_1412eb200(void** self, void* a2, void* a3) {
-    *self = a2;
-    self[1] = a3;
-    if (a2 && !a3 && bnet_ReportAssert(str_mPtrNullptrMDeleterNullptr, str_ExpectedNoDeleterWithNullPointer, str_eBuildagentWorkF683c548f9575350Scripts, 0x6B))
+extern "C" void* sub_1412eb200(void** self, void* owned /* src: GUESS (high) */, void* deleter /* src: GUESS (high) */) {
+    *self = owned;
+    self[1] = deleter;
+    if (owned && !deleter && bnet_ReportAssert(str_mPtrNullptrMDeleterNullptr, str_ExpectedNoDeleterWithNullPointer, str_eBuildagentWorkF683c548f9575350Scripts, 0x6B))
         __debugbreak();
     return self;
 }

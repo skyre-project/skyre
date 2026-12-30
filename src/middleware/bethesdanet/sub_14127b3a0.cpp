@@ -64,45 +64,46 @@ struct FuncImpl {
 };
 }
 
-extern "C" char* sub_14127b3a0(Struct_14127b3a0_a1* a1, void* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_14127b3a0(Struct_14127b3a0_a1* self /* src: GUESS (medium) */, void* backend /* src: GUESS (medium) */) {
     try {
-        a1->unk00 = a2;
-        a1->unk08 = 0;
-        a1->unk10 = 0;
-        unsigned int v3 = DAT_1420d4fb0;
-        if (!v3)
-            v3 = 0x3200000;
-        a1->unk18 = v3;
-        unsigned int v4 = DAT_1420d4fc8;
-        if (!v4)
-            v4 = 0x100000;
-        a1->unk20 = v4;
-        a1->unk28 = 0xFFFFFFFFu;
-        a1->unk68 = 0;
-        a1->unk70 = 0;
-        a1->unk78 = 0;
-        a1->unk80 = 1;
-        Struct_14127b3a0_rbx* rbx = (Struct_14127b3a0_rbx*)&a1->unk88;
+        self->unk00 = backend;
+        self->unk08 = 0;
+        self->unk10 = 0;
+        unsigned int poolSize = DAT_1420d4fb0;
+        if (!poolSize)
+            poolSize = 0x3200000;
+        self->unk18 = poolSize;
+        unsigned int chunkSize = DAT_1420d4fc8;
+        if (!chunkSize)
+            chunkSize = 0x100000;
+        self->unk20 = chunkSize;
+        self->unk28 = 0xFFFFFFFFu;
+        self->unk68 = 0;
+        self->unk70 = 0;
+        self->unk78 = 0;
+        self->unk80 = 1;
+        Struct_14127b3a0_rbx* rbx = (Struct_14127b3a0_rbx*)&self->unk88;
         BSTArrayHeapAllocator_ctor((char*)rbx);
         BSTArrayBase_ctor((char*)&rbx->unk10);
         alignas(8) unsigned char f1_ff[0x40];  // frame_fix: retail frame object v6 (f1), class 25
         typedef FuncImpl f1_ff_t;
         f1_ff_t& f1 = *reinterpret_cast<f1_ff_t*>(f1_ff + 0x0);
         f1.vt = std_Func_impl_no_alloc_lambda_0953dfb8f7118e3584490d219265f7c4_void_BSPlatform_BNetResult_std_shared_ptr_unsig;
-        f1.cap = (char*)a1;
+        f1.cap = (char*)self;
         *(void**)((char*)&f1 + 0x38) = &f1;  // frame_fix: std::function _Impl -> its own storage
-        bnet_TitleStorage_Get((char*)a1, 0x20, 0, 0, &f1);
+        bnet_TitleStorage_Get((char*)self, 0x20, 0, 0, &f1);
         if (((Struct_14127b3a0_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->unk10 == 3) {
             alignas(8) unsigned char f2_ff[0x40];  // frame_fix: retail frame object v6 (f2), class 25
             typedef FuncImpl f2_ff_t;
             f2_ff_t& f2 = *reinterpret_cast<f2_ff_t*>(f2_ff + 0x0);
             f2.vt = std_Func_impl_no_alloc_lambda_3422424728f1eecb457ac27802457a3c_void_BSPlatform_BNetResult_std_shared_ptr_unsig;
-            f2.cap = (char*)a1;
+            f2.cap = (char*)self;
             *(void**)((char*)&f2 + 0x38) = &f2;  // frame_fix: std::function _Impl -> its own storage
-            bnet_TitleStorage_Get((char*)a1, 0xD, 0, 0, &f2);
+            bnet_TitleStorage_Get((char*)self, 0xD, 0, 0, &f2);
         }
     } catch (...) {
         throw;
     }
-    return (char*)a1;
+    return (char*)self;
 }

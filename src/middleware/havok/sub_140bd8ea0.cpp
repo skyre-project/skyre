@@ -28,10 +28,10 @@ struct HkLifoEntry {
 };
 }  // namespace
 
-extern "C" void* sub_140bd8ea0(HkLifoEntry* a1) {
+extern "C" void* sub_140bd8ea0(HkLifoEntry* self /* src: GUESS (high) */) {
     try {
-        char* p = a1->ptr;
-        int32_t sz = ((a1->count << 6) + 0x7F) & ~0x7F;
+        char* p = self->ptr;
+        int32_t sz = ((self->count << 6) + 0x7F) & ~0x7F;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int32_t alignedSz = (sz + 0xF) & ~0xF;
         if (sz <= tls->stack.slabSize &&

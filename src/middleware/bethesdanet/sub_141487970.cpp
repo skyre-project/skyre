@@ -7,18 +7,18 @@ extern "C" unsigned int sub_141487b30(char* a);
 
 typedef int (*StriFn)(const char*, const char*);
 
-extern "C" char* sub_141487970(char* a1, const char* a2) {
+extern "C" char* sub_141487970(char* out /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
     unsigned short w;
     unsigned char ok;
     unsigned char cl;
     StriFn stri = (StriFn)bnet_StrICmp;
-    if (stri(a2, "online") == 0) {
+    if (stri(text, "online") == 0) {
         ok = 1;
         w = 0x101;
-    } else if (stri(a2, "idle") == 0) {
+    } else if (stri(text, "idle") == 0) {
         ok = 1;
         w = 0x103;
-    } else if (stri(a2, "offline") == 0) {
+    } else if (stri(text, "offline") == 0) {
         ok = 1;
         w = 0x102;
     } else {
@@ -28,17 +28,17 @@ extern "C" char* sub_141487970(char* a1, const char* a2) {
     if (ok) {
         cl = w;
         unsigned int v = sub_141487b30((char*)(uintptr_t)cl);
-        a1[1] = 1;
-        a1[0] = v;
-        return a1;
+        out[1] = 1;
+        out[0] = v;
+        return out;
     }
-    if (stri(a2, "dnd") == 0 || stri(a2, "donotdisturb") == 0) {
-        *(unsigned short*)a1 = 0x104;
-        return a1;
+    if (stri(text, "dnd") == 0 || stri(text, "donotdisturb") == 0) {
+        *(unsigned short*)out = 0x104;
+        return out;
     }
-    if (stri(a2, "appear-offline") == 0)
-        *(unsigned short*)a1 = 0x105;
+    if (stri(text, "appear-offline") == 0)
+        *(unsigned short*)out = 0x105;
     else
-        a1[1] = 0;
-    return a1;
+        out[1] = 0;
+    return out;
 }

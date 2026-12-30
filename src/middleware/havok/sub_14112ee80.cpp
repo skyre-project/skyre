@@ -79,9 +79,9 @@ extern "C" unsigned int sub_14112ee80(Struct_14112ee80_a1* object /* src: GUESS 
         offsets->unk08 = 0;
     if (offsets->unk08) {
         void* obj = object->unk28;
-        int v9 = (*(int (**)(void*, void*))(*(char**)obj + 8))(obj, offsets->unk00);
-        if (v9 > 0) {
-            int n = v9;
+        int readCount = (*(int (**)(void*, void*))(*(char**)obj + 8))(obj, offsets->unk00);
+        if (readCount > 0) {
+            int n = readCount;
             do {
                 *(unsigned char*)((char*)code->unk18 + (code->unk10 - code->unk14) - 1) = 0xCD;
                 (code->unk14)++;
@@ -91,19 +91,19 @@ extern "C" unsigned int sub_14112ee80(Struct_14112ee80_a1* object /* src: GUESS 
             } while (n);
         }
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v12 = (v9 + 0x7F) & 0xFFFFFF80;
+        int allocRound = (readCount + 0x7F) & 0xFFFFFF80;
         char* current = (char*)Value->stack.cur;
-        char* newCurrent = current + v12;
-        if (v12 > Value->stack.slabSize || (unsigned long long)newCurrent > (unsigned long long)Value->stack.end)
-            current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, v12);
+        char* newCurrent = current + allocRound;
+        if (allocRound > Value->stack.slabSize || (unsigned long long)newCurrent > (unsigned long long)Value->stack.end)
+            current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, allocRound);
         else
             Value->stack.cur = newCurrent;
         (*(void (**)(void*, void*, unsigned int, char*))(*(char**)obj + 0x10))(
             obj, offsets->unk00, offsets->unk08, current);
-        hkString_memCpy((char*)code->unk18 + (code->unk10 - code->unk14), current, (char*)(long long)v9);
+        hkString_memCpy((char*)code->unk18 + (code->unk10 - code->unk14), current, (char*)(long long)readCount);
         hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int size = (v12 + 0xF) & 0xFFFFFFF0;
-        if (v12 > memoryRouter->stack.slabSize || current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == current)
+        int size = (allocRound + 0xF) & 0xFFFFFFF0;
+        if (allocRound > memoryRouter->stack.slabSize || current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == current)
             hkLifoAllocator_slowBlockFree((char*)memoryRouter, current, size);
         else
             memoryRouter->stack.cur = current;

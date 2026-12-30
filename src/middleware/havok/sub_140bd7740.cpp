@@ -16,13 +16,13 @@ struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 
-extern "C" void sub_140bd7740(Struct_140bd7740_a1* a1) {
+extern "C" void sub_140bd7740(Struct_140bd7740_a1* self /* src: GUESS (high) */) {
     try {
-        if (a1->unk08) {
-            BSScrapArrayAllocator_Deallocate((ScrapArray*)a1);
-            a1->unk18 = 0;
+        if (self->unk08) {
+            BSScrapArrayAllocator_Deallocate((ScrapArray*)self);
+            self->unk18 = 0;
         }
-        ((void (*)(char*))BSTArrayBase_dtor_e0ca0)((char*)&a1->unk18);
+        ((void (*)(char*))BSTArrayBase_dtor_e0ca0)((char*)&self->unk18);
     } catch (...) {
         throw;
     }

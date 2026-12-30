@@ -111,8 +111,8 @@ extern "C" void FixedString_Append_fb270(void* dst, void* src, unsigned long lon
 extern "C" void FixedString_Append_faf40(void* dst, void* src, unsigned long long n);  // 1412faf40
 extern "C" void FixedString_Append_fb380(void* dst, void* src, unsigned long long n);  // 1412fb380
 
-extern "C" void* sub_1412f9430(void* a1, Struct_1412f9430_s* s) {
-    Struct_1412f9430_d* d = (Struct_1412f9430_d*)a1;
+extern "C" void* sub_1412f9430(void* dest /* src: GUESS (high) */, Struct_1412f9430_s* s) {
+    Struct_1412f9430_d* d = (Struct_1412f9430_d*)dest;
     d->unk08 = s->unk08;
     if (s->unk08) {
         d->unk00 = s->unk00;
@@ -179,5 +179,5 @@ extern "C" void* sub_1412f9430(void* a1, Struct_1412f9430_s* s) {
     d->unk1448 = s->unk1448;
     d->unk1450 = s->unk1450;
     d->unk1458 = s->unk1458;
-    return a1;
+    return dest;
 }

@@ -390,6 +390,7 @@ inline V pointF(const char* s, int x, int y, int z) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1410fd5b0(Struct_1410f67e0* s) {
     const int n0 = s->unk58;
     bool found = false;
@@ -451,12 +452,12 @@ extern "C" bool sub_1410fd5b0(Struct_1410f67e0* s) {
                     _mm_store_ps(plane, nrm);
                     float w = dot3(_mm_mul_ps(nrm, pi));
                     plane[3] = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(w), _mm_set_ss(-0.0f)));
-                    V p4 = _mm_load_ps(plane);
+                    V planeVec = _mm_load_ps(plane);
                     V cur = _mm_loadu_ps((const float*)((Struct_1410fd5b0_s*)s)->unkF0);
                     float c2 = dot3(_mm_mul_ps(cur, cur));
-                    float n2 = dot3(_mm_mul_ps(p4, p4));
+                    float n2 = dot3(_mm_mul_ps(planeVec, planeVec));
                     V diff = _mm_sub_ps(_mm_set1_ps(c2), _mm_set1_ps(n2));
-                    if (_mm_movemask_ps(_mm_shuffle_ps(diff, diff, 0)) & 1) _mm_storeu_ps((float*)((Struct_1410fd5b0_s*)s)->unkF0, p4);
+                    if (_mm_movemask_ps(_mm_shuffle_ps(diff, diff, 0)) & 1) _mm_storeu_ps((float*)((Struct_1410fd5b0_s*)s)->unkF0, planeVec);
                 }
                 for (int l = k + 1; l < n0; ++l) {
                     const Struct_1410fd5b0_vl* vl = (Struct_1410fd5b0_vl*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)l];
@@ -466,28 +467,28 @@ extern "C" bool sub_1410fd5b0(Struct_1410f67e0* s) {
                     if (!side) continue;
 
                     // ---- tetrahedron
-                    char* v0 = newVertex((char*)s, tmpl);
-                    char* v1 = newVertex((char*)s, tmpl);
-                    char* v2 = newVertex((char*)s, tmpl);
-                    char* v3 = newVertex((char*)s, tmpl);
-                    copyVertex(v0, (char*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)i]);
-                    copyVertex(v1, (char*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)j]);
-                    copyVertex(v2, (char*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)k]);
-                    copyVertex(v3, (char*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)l]);
-                    char* a = v0;
-                    char* b = v1;
+                    char* vtxA = newVertex((char*)s, tmpl);
+                    char* vtxB = newVertex((char*)s, tmpl);
+                    char* vtxC = newVertex((char*)s, tmpl);
+                    char* vtxD = newVertex((char*)s, tmpl);
+                    copyVertex(vtxA, (char*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)i]);
+                    copyVertex(vtxB, (char*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)j]);
+                    copyVertex(vtxC, (char*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)k]);
+                    copyVertex(vtxD, (char*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)l]);
+                    char* a = vtxA;
+                    char* b = vtxB;
                     if (side > 0) {
-                        a = v1;
-                        b = v0;
+                        a = vtxB;
+                        b = vtxA;
                     }
                     Struct_1410fd5b0_t0* t0 = (Struct_1410fd5b0_t0*)hkgpPooledList_allocCopy_f9eb0((char*)&s->unk38, tmpl);
                     Struct_1410fd5b0_t1* t1 = (Struct_1410fd5b0_t1*)hkgpPooledList_allocCopy_f9eb0((char*)&s->unk38, tmpl);
                     Struct_1410fd5b0_t2* t2 = (Struct_1410fd5b0_t2*)hkgpPooledList_allocCopy_f9eb0((char*)&s->unk38, tmpl);
                     Struct_1410fd5b0_t3* t3 = (Struct_1410fd5b0_t3*)hkgpPooledList_allocCopy_f9eb0((char*)&s->unk38, tmpl);
-                    setTriangle((char*)t0, a, b, v2);
-                    setTriangle((char*)t1, a, v3, b);
-                    setTriangle((char*)t2, a, v2, v3);
-                    setTriangle((char*)t3, b, v3, v2);
+                    setTriangle((char*)t0, a, b, vtxC);
+                    setTriangle((char*)t1, a, vtxD, b);
+                    setTriangle((char*)t2, a, vtxC, vtxD);
+                    setTriangle((char*)t3, b, vtxD, vtxC);
                     *(char**)&t0->unk28 = (char*)&t1->unk02;
                     *(char**)&t1->unk38 = (char*)t0;
                     *(char**)&t0->unk30 = (char*)&t3->unk02;

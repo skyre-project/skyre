@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_1411606e0_a2) == 0x28, "Struct_1411606e0_a2 layout")
 extern "C" void hkKdTreeBuildingUtils_buildTree(void* buffers, void* treeOut, void* projEntOut, unsigned treeOutSize, int numPrims, unsigned numAvailableEmptyNodes, void* maxDepthOut);  // 1411605e0
 
 struct Opaque_1411606e0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_1411606e0(Opaque_1411606e0_a1* object /* src: GUESS (low) */, Struct_1411606e0_a2* a2) {
-    int numPrims = a2->unk14;
+extern "C" void sub_1411606e0(Opaque_1411606e0_a1* object /* src: GUESS (low) */, Struct_1411606e0_a2* buildCtx /* src: GUESS (medium) */) {
+    int numPrims = buildCtx->unk14;
     if (numPrims > 0)
-        hkKdTreeBuildingUtils_buildTree(object, a2->unk00, a2->unk20, a2->unk08,
-                                        numPrims, a2->unk1C, &a2->unk10);
+        hkKdTreeBuildingUtils_buildTree(object, buildCtx->unk00, buildCtx->unk20, buildCtx->unk08,
+                                        numPrims, buildCtx->unk1C, &buildCtx->unk10);
 }

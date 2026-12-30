@@ -46,6 +46,7 @@ extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, char* b);  // 140a
 extern "C" long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(char* p, long long idx, long long n);  // 140aa6960
 
 }  // namespace
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140b07940(hkbDetectCloseToGroundModifier* self, char** contextPtr /* src: GUESS (medium) */) {
     if (self->isCloseToGround && self->closeToGroundEvent.id != -1) {
         RingBuf* ringBuf = (RingBuf*)contextPtr[3];
@@ -70,12 +71,12 @@ extern "C" void sub_140b07940(hkbDetectCloseToGroundModifier* self, char** conte
         e.v4 = nodeClone;
         int capacity = ringBuf->cap;
         if (ringBuf->count >= capacity) {
-            long long v8;
+            long long reserveCount;
             if (capacity)
-                v8 = (unsigned)(2 * capacity);
+                reserveCount = (unsigned)(2 * capacity);
             else
-                v8 = 8;
-            hkbEventQueue_Reserve(ringBuf, v8);
+                reserveCount = 8;
+            hkbEventQueue_Reserve(ringBuf, reserveCount);
         }
         if (ringBuf->head == ringBuf->cap)
             ringBuf->head = 0;

@@ -111,8 +111,8 @@ union alignas(16) SlotPair {
 };
 }
 
-extern "C" void* sub_140d074b0(GFxResourceWeakLib* a1, int flags) {
-    Struct_140d074b0_self_2* self = (Struct_140d074b0_self_2*)a1;
+extern "C" void* sub_140d074b0(GFxResourceWeakLib* weakLib /* src: GUESS (medium) */, int flags) {
+    Struct_140d074b0_self_2* self = (Struct_140d074b0_self_2*)weakLib;
     *(void**)self = GFxResourceWeakLib_vftable;
     EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140d074b0_self_3*)self)->unk18);
 
@@ -176,10 +176,10 @@ extern "C" void* sub_140d074b0(GFxResourceWeakLib* a1, int flags) {
 
     if (flags & 1) {
         if (flags & 4) {
-            crt_global_delete(a1, 0x50);
+            crt_global_delete(weakLib, 0x50);
         } else {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
         }
     }
-    return a1;
+    return weakLib;
 }

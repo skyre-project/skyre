@@ -100,6 +100,7 @@ struct GfxVal {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14057bcb0(unsigned error /* src: GUESS (medium) */) {
     unsigned level = (unsigned char)g_LoginMenu_ResetGlobals_int & 0x8F;
     if (level < 2)
@@ -133,7 +134,7 @@ extern "C" void sub_14057bcb0(unsigned error /* src: GUESS (medium) */) {
             *(unsigned long long*)&box->menuDepth = 10;
         }
         // Message text: "$CreateAcct_BNET_CANNOT_CONNECT" into the 0x20-byte string buffer.
-        unsigned v10 = 0x1F;
+        unsigned copyLength = 0x1F;
         char* oldBuf = box->bodyText.data;
         unsigned short cap = box->bodyText.capacity;
         char* buf = oldBuf;
@@ -150,18 +151,18 @@ extern "C" void sub_14057bcb0(unsigned error /* src: GUESS (medium) */) {
             buf = box->bodyText.data;
             cur = buf;
             if (v15 <= 0x1F)
-                v10 = v15 - 1;
+                copyLength = v15 - 1;
         }
-        unsigned short v18 = 0xFFFF;
+        unsigned short buttonLength = 0xFFFF;
         if (buf) {
             if (!cap) {
                 box->bodyText.size = 0;
             } else {
-                CopyLit(buf, cap, str_CreateAcctBNETCANNOTCONNECT, v10);
-                *(char*)(box->bodyText.data + v10) = 0;
+                CopyLit(buf, cap, str_CreateAcctBNETCANNOTCONNECT, copyLength);
+                *(char*)(box->bodyText.data + copyLength) = 0;
                 unsigned short l = 0xFFFF;
-                if (v10 <= 0xFFFF)
-                    l = v10;
+                if (copyLength <= 0xFFFF)
+                    l = copyLength;
                 box->bodyText.size = l;
                 cur = box->bodyText.data;
             }
@@ -183,22 +184,22 @@ extern "C" void sub_14057bcb0(unsigned error /* src: GUESS (medium) */) {
             elem->unk00 = tb;
             unsigned long long capb = tb ? 0xA : 0;
             elem->unk0A = capb;
-            unsigned v25 = 0xA;
+            unsigned buttonCapacity = 0xA;
             if ((unsigned)capb < 0xA)
-                v25 = capb;
+                buttonCapacity = capb;
             char* tbuf = (char*)elem->unk00;
-            unsigned v27 = 9;
-            if (v25 <= 9)
-                v27 = v25 - 1;
+            unsigned buttonCopyLength = 9;
+            if (buttonCapacity <= 9)
+                buttonCopyLength = buttonCapacity - 1;
             if (tbuf) {
                 if (!(unsigned)capb) {
                     elem->unk08 = 0;
                 } else {
-                    CopyLit(tbuf, capb, str_CONTINUE, v27);
-                    *(char*)(v27 + (char*)elem->unk00) = 0;
-                    if (v27 <= 0xFFFF)
-                        v18 = v27;
-                    elem->unk08 = v18;
+                    CopyLit(tbuf, capb, str_CONTINUE, buttonCopyLength);
+                    *(char*)(buttonCopyLength + (char*)elem->unk00) = 0;
+                    if (buttonCopyLength <= 0xFFFF)
+                        buttonLength = buttonCopyLength;
+                    elem->unk08 = buttonLength;
                 }
             }
         }

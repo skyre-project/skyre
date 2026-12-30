@@ -31,17 +31,17 @@ struct ArrGuard {
 };
 }
 
-extern "C" void sub_140927d50(CraftingSubMenus__CraftingSubMenu* self /* src: GUESS (medium) */, long long key /* src: GUESS (low) */, Struct_140927d50_a3* a3, char showAll /* src: GUESS (medium) */) {
+extern "C" void sub_140927d50(CraftingSubMenus__CraftingSubMenu* self /* src: GUESS (medium) */, long long key /* src: GUESS (low) */, Struct_140927d50_a3* ingredientList /* src: GUESS (medium) */, char showAll /* src: GUESS (medium) */) {
     Rec arr[3];
     ArrGuard g = {arr};
     arr[0].a = 0;
     arr[0].b = 4;
     arr[0].c = key;
     arr[1].a = 0;
-    arr[1].b = a3->unk08;
-    arr[1].c = ((long long*)a3)[2];
+    arr[1].b = ingredientList->unk08;
+    arr[1].c = ((long long*)ingredientList)[2];
     if ((arr[1].b & 0x40) != 0) {
-        arr[1].a = ((long long*)a3)[0];
+        arr[1].a = ((long long*)ingredientList)[0];
         GFxValue_ObjectInterface_ObjectAddRef((void*)arr[1].a, (char*)&arr[1].a, (int*)arr[1].c);
     }
     arr[2].a = 0;

@@ -21,30 +21,31 @@ struct Buf {
 };
 }
 
-extern "C" void sub_141471170(Buf* self /* src: GUESS (medium) */, size_t a2) {
-    if (a2 <= self->cap) {
-        self->size = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141471170(Buf* self /* src: GUESS (medium) */, size_t newSize /* src: GUESS (medium) */) {
+    if (newSize <= self->cap) {
+        self->size = newSize;
         return;
     }
-    if (self->size == 0 && a2 <= (*(size_t (**)(void*))(*(char**)self->obj + 0x10))(self->obj)) {
+    if (self->size == 0 && newSize <= (*(size_t (**)(void*))(*(char**)self->obj + 0x10))(self->obj)) {
         self->data = (char*)(*(void* (**)(void*))(*(char**)self->obj))(self->obj);
         self->cap = (*(size_t (**)(void*))(*(char**)self->obj + 0x10))(self->obj);
         self->flag = 1;
-        self->size = a2;
+        self->size = newSize;
         return;
     }
-    void* v6 = ((void* (*)(size_t))g_bnet_ModDetails_dtor_pItem)(a2);
+    void* fresh = ((void* (*)(size_t))g_bnet_ModDetails_dtor_pItem)(newSize);
     size_t size = self->size;
-    void* data = v6;
+    void* data = fresh;
     char* oldData = self->data;
     if (size) {
-        if (!v6) goto l7;
-        if (oldData && a2 >= size) {
-            crt_memcpy(v6, self->data, self->size);
+        if (!fresh) goto l7;
+        if (oldData && newSize >= size) {
+            crt_memcpy(fresh, self->data, self->size);
         } else {
-            crt_memset(v6, 0, a2);
+            crt_memset(fresh, 0, newSize);
             if (!oldData) goto l7;
-            if (a2 < size) {
+            if (newSize < size) {
                 *_errno() = 0x22;
                 goto l14;
             }
@@ -67,6 +68,6 @@ l15:
         }
     }
     self->data = (char*)data;
-    self->cap = a2;
-    self->size = a2;
+    self->cap = newSize;
+    self->size = newSize;
 }

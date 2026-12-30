@@ -21,7 +21,7 @@ extern "C" void BSTArray_BSString_dtor(void* self);  // 140144690
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSPlatform_ContentQueryParams_AddCategory(void* self, const char* text);  // 141261050
-extern "C" unsigned long long sub_1412bf900(void* a1, void* searchText, void* a3);
+extern "C" unsigned long long sub_1412bf900(void* a1, void* searchText, void* callback);
 
 extern "C" int DAT_141acdecc;
 

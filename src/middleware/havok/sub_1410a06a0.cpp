@@ -96,6 +96,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  
 extern "C" void hkpRayHitCollector_shapeKeysFromCdBody(void* p, int n, void* body);  // 140b3f100
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_1410a06a0(hkpAllRayHitCollector* self, hkpCdBody* body, Struct_1410a06a0_a3* hitInfo /* src: GUESS (medium) */) {
     Struct_1410a06a0_v3* hits = (Struct_1410a06a0_v3*)&self->hits;
     if (self->hits.size == (self->hits.capacityAndFlags & 0x3FFFFFFF))
@@ -110,13 +111,13 @@ extern "C" void* sub_1410a06a0(hkpAllRayHitCollector* self, hkpCdBody* body, Str
     }
     long long unk08 = hits->unk08;
     hits->unk08 = (int)(unk08 + 1);
-    Struct_1410a06a0_v8* v8 = (Struct_1410a06a0_v8*)((char*)((Struct_1410a06a0_unk00_el*)hits->unk00)[unk08].unk00);
-    *(__m128i*)v8 = *(__m128i*)hitInfo;
-    v8->unk10 = hitInfo->unk10;
-    v8->unk14 = hitInfo->unk14;
-    v8->unk18 = hitInfo->unk18;
-    v8->unk1C = hitInfo->unk1C;
-    hkpRayHitCollector_shapeKeysFromCdBody((char*)&v8->unk20, 8, body);
+    Struct_1410a06a0_v8* hitRec = (Struct_1410a06a0_v8*)((char*)((Struct_1410a06a0_unk00_el*)hits->unk00)[unk08].unk00);
+    *(__m128i*)hitRec = *(__m128i*)hitInfo;
+    hitRec->unk10 = hitInfo->unk10;
+    hitRec->unk14 = hitInfo->unk14;
+    hitRec->unk18 = hitInfo->unk18;
+    hitRec->unk1C = hitInfo->unk1C;
+    hkpRayHitCollector_shapeKeysFromCdBody((char*)&hitRec->unk20, 8, body);
     Struct_1410a06a0_result* result = (Struct_1410a06a0_result*)body->parent;
     if (result) {
         char* unk50;
@@ -124,9 +125,9 @@ extern "C" void* sub_1410a06a0(hkpAllRayHitCollector* self, hkpCdBody* body, Str
             unk50 = (char*)result;
             result = result->unk18;
         } while (result);
-        v8->unk50 = unk50;
+        hitRec->unk50 = unk50;
     } else {
-        v8->unk50 = body;
+        hitRec->unk50 = body;
     }
     return result;
 }

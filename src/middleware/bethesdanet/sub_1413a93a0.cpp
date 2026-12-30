@@ -49,7 +49,7 @@ struct Tmp {
 };
 }
 
-extern "C" long long* sub_1413a93a0(long long* a1, long long* out /* src: GUESS (medium) */) {
+extern "C" long long* sub_1413a93a0(long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Tmp t10;
     Tmp t12;
     unsigned cleanupFlags;
@@ -59,8 +59,8 @@ extern "C" long long* sub_1413a93a0(long long* a1, long long* out /* src: GUESS 
     Struct_1413a93a0_self* self = (Struct_1413a93a0_self*)g_bnet_ModDetails_dtor_pItem(0xCB0);
     self->unk00 = bnet_detail_CallbackImpl_1_SessionUpgradeResult_vftable;
 
-    if (a1[1]) {
-        void* obj = (void*)a1[1];
+    if (source[1]) {
+        void* obj = (void*)source[1];
         movedPair = ((VCall)(*(void***)obj)[2])(obj, (long long*)&t12, &self->unk18, 0x60, 0);
         cleanupFlags = 4;
         unk08 = *movedPair;
@@ -99,8 +99,8 @@ extern "C" long long* sub_1413a93a0(long long* a1, long long* out /* src: GUESS 
     self->unkAA0 = 0;
     self->unkCA0 = 0;
     self->unkCA8 = 0;
-    self->unk78 = a1[0xF];
-    self->unkCA0 = a1[0x194];
+    self->unk78 = source[0xF];
+    self->unkCA0 = source[0x194];
     self->unk00 = bnet_Callback_SessionUpgradeResult_vftable;
 
     *out = (long long)self;

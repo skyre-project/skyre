@@ -41,7 +41,7 @@ struct Tmp {
 };
 }
 
-extern "C" long long* sub_14130ddf0(long long* a1, long long* out /* src: GUESS (medium) */) {
+extern "C" long long* sub_14130ddf0(long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Tmp t1;
     Tmp t2;
     Struct_14130ddf0_b* b = (Struct_14130ddf0_b*)g_bnet_ModDetails_dtor_pItem(0x508);
@@ -49,7 +49,7 @@ extern "C" long long* sub_14130ddf0(long long* a1, long long* out /* src: GUESS 
     long long* movedPair;
     int cleanupFlags;
     long long unk08;
-    long long callable = a1[1];
+    long long callable = source[1];
     if (callable) {
         movedPair = (long long*)(*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)callable + 0x10))((void*)callable, &t2, &b->unk18, 0x60, 0);
         cleanupFlags = 4;
@@ -86,8 +86,8 @@ extern "C" long long* sub_14130ddf0(long long* a1, long long* out /* src: GUESS 
     ((char*)b)[0x2f8] = 0;
     b->unk4F8 = 0;
     ((char*)b)[0x500] = 0;
-    b->unk78 = a1[0xF];
-    b->unk4F8 = a1[0x9F];
+    b->unk78 = source[0xF];
+    b->unk4F8 = source[0x9F];
     b->unk00 = bnet_Callback_FixedString_40_vftable;
     *(char**)out = (char*)b;
     out[1] = (long long)bnet_DeleteObject_0b6e0;

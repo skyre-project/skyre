@@ -13,7 +13,7 @@ struct Struct_140e609b0_a1 {
 static_assert(sizeof(Struct_140e609b0_a1) == 0x40, "Struct_140e609b0_a1 layout");
 }
 
-extern "C" unsigned long long writeString(char* a1, unsigned long long* taggedPtr);  // 140e626f0
+extern "C" unsigned long long writeString(char* stream, unsigned long long* taggedPtr);  // 140e626f0
 
 namespace {
 struct Stream {
@@ -24,30 +24,30 @@ struct Stream {
 };
 }
 
-extern "C" void sub_140e609b0(GFxAmpMemItem* a1, char* a2, unsigned int a3) {
-    Stream* s = (Stream*)a2;
+extern "C" void sub_140e609b0(GFxAmpMemItem* item /* src: GUESS (medium) */, char* stream /* src: GUESS (medium) */, unsigned int version /* src: GUESS (medium) */) {
+    Stream* s = (Stream*)stream;
     uint32_t tmp;
 
-    writeString(a2, (unsigned long long*)&a1->Name);
+    writeString(stream, (unsigned long long*)&item->Name);
 
-    *(bool*)&tmp = (uint8_t)a1->HasValue != 0;
+    *(bool*)&tmp = (uint8_t)item->HasValue != 0;
     s->Write(&tmp, 1);
 
-    *(bool*)&tmp = (uint8_t)a1->StartExpanded != 0;
+    *(bool*)&tmp = (uint8_t)item->StartExpanded != 0;
     s->Write(&tmp, 1);
 
-    tmp = a1->Value;
+    tmp = item->Value;
     s->Write(&tmp, 4);
 
-    tmp = a1->ID;
+    tmp = item->ID;
     s->Write(&tmp, 4);
 
-    GFxAmpMemItemExtra* sub = a1->ImageData;
-    if (a3 > 0xB) {
+    GFxAmpMemItemExtra* sub = item->ImageData;
+    if (version > 0xB) {
         if (sub) {
             *(bool*)&tmp = true;
             s->Write(&tmp, 1);
-            sub = a1->ImageData;
+            sub = item->ImageData;
             tmp = sub->ImageId;
             s->Write(&tmp, 4);
             tmp = sub->AtlasId;
@@ -72,15 +72,15 @@ extern "C" void sub_140e609b0(GFxAmpMemItem* a1, char* a2, unsigned int a3) {
         s->Write(&tmp, 4);
     }
 
-    tmp = *(uint32_t*)&((Struct_140e609b0_a1*)a1)->unk38;
+    tmp = *(uint32_t*)&((Struct_140e609b0_a1*)item)->unk38;
     s->Write(&tmp, 4);
 
     uint64_t i = 0;
-    if (((Struct_140e609b0_a1*)a1)->unk38 != 0) {
+    if (((Struct_140e609b0_a1*)item)->unk38 != 0) {
         do {
-            char* child = ((char**)(*(uintptr_t*)&a1->Children))[i];
-            sub_140e609b0((GFxAmpMemItem*)child, a2, a3);
+            char* child = ((char**)(*(uintptr_t*)&item->Children))[i];
+            sub_140e609b0((GFxAmpMemItem*)child, stream, version);
             ++i;
-        } while (i < ((Struct_140e609b0_a1*)a1)->unk38);
+        } while (i < ((Struct_140e609b0_a1*)item)->unk38);
     }
 }

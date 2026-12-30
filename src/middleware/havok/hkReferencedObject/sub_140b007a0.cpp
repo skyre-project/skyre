@@ -51,21 +51,22 @@ extern "C" unsigned int hkbVariableValueSet_addObject(char* self, long long obj)
 
 struct Opaque_140b007a0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b007a0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_140b007a0(Struct_140b007a0_a1* self, Opaque_140b007a0_a2* a2, void* name, Opaque_140b007a0_a4* object) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned int sub_140b007a0(Struct_140b007a0_a1* self, Opaque_140b007a0_a2* nameChars /* src: GUESS (low) */, void* name, Opaque_140b007a0_a4* object) {
     volatile unsigned short unk04;
     volatile unsigned int zero = 0;
-    unsigned long long v14;
+    unsigned long long nameStr;
     *(volatile unsigned char*)&unk04 = 5;
-    hkStringPtr_ctor_a76e0(&v14, a2, name, object);
+    hkStringPtr_ctor_a76e0(&nameStr, nameChars, name, object);
     hkbBehaviorGraphStringData* unk78 = self->stringData;
     ArrData* A = (ArrData*)&unk78->variableNames;
     if (A->count == (A->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, A, 8);
     char* newName = (char*)&((unsigned long long*)A->data)[A->count];
     if (newName)
-        hkStringPtr_ctor_a7740((unsigned long long*)newName, &v14);
+        hkStringPtr_ctor_a7740((unsigned long long*)newName, &nameStr);
     ++A->count;
-    hkStringPtr_dtor(&v14);
+    hkStringPtr_dtor(&nameStr);
     ArrData* B = (ArrData*)&self->variableInfos;
     if (B->count == (B->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, B, 6);

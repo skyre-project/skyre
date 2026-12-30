@@ -4,15 +4,15 @@
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a2f1f8[];
 
-extern "C" GFxTextClipboard* sub_140d8dca0(GFxTextClipboard* a1) {
-    a1->SType = 0x18;
-    *(void**)a1 = vtbl_1418ef390;
-    *(void**)a1 = vtbl_141a2f1f8;
-    a1->RefCount = 1;
-    *(uint64_t*)a1->PlainText = 0;
-    a1->PlainText_Length = 0;
-    a1->PlainText_Reserved_pBuffer = 0;
-    a1->PlainText_Reserved_Size = 0;
-    a1->pStyledText = 0;
-    return a1;
+extern "C" GFxTextClipboard* sub_140d8dca0(GFxTextClipboard* clipboardText /* src: GUESS (medium) */) {
+    clipboardText->SType = 0x18;
+    *(void**)clipboardText = vtbl_1418ef390;
+    *(void**)clipboardText = vtbl_141a2f1f8;
+    clipboardText->RefCount = 1;
+    *(uint64_t*)clipboardText->PlainText = 0;
+    clipboardText->PlainText_Length = 0;
+    clipboardText->PlainText_Reserved_pBuffer = 0;
+    clipboardText->PlainText_Reserved_Size = 0;
+    clipboardText->pStyledText = 0;
+    return clipboardText;
 }

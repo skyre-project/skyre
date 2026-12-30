@@ -8,26 +8,26 @@ extern "C" void hkgpConvexHullImpl_reset(void* self, int flag);  // 141100be0
 extern "C" char DAT_141a97678[];
 extern "C" long DAT_14333acf8;
 
-extern "C" Struct_1410f34f0* sub_1410f9ab0(Struct_1410f34f0* a1) {
-    hkgpConvexHull_BuildConfig_ctor(a1);
-    a1->unk18 = 0x1FFFF;
-    a1->unk10 = hkgpAbstractMesh_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_vftable;
-    a1->unk20 = 0;
-    a1->unk28 = 0;
-    a1->unk30 = 0;
-    a1->unk38 = 0;
-    a1->unk40 = 0;
-    a1->unk48 = 0;
-    a1->unk50 = 0;
-    a1->unk58 = 0;
-    a1->unk5C = 0x80000000u;
-    a1->unk60 = 0;
-    a1->unk68 = 0;
-    a1->unk6C = 0x80000000u;
-    a1->unk70 = 0;
-    a1->unk78 = 0;
-    a1->unk7C = 0x80000000u;
-    a1->unk1C0 = _InterlockedExchangeAdd(&DAT_14333acf8, 1);
-    hkgpConvexHullImpl_reset(a1, 0);
-    return a1;
+extern "C" Struct_1410f34f0* sub_1410f9ab0(Struct_1410f34f0* self /* src: GUESS (high) */) {
+    hkgpConvexHull_BuildConfig_ctor(self);
+    self->unk18 = 0x1FFFF;
+    self->unk10 = hkgpAbstractMesh_hkgpConvexHullImpl_Triangle_hkContainerHeapAllocator_vftable;
+    self->unk20 = 0;
+    self->unk28 = 0;
+    self->unk30 = 0;
+    self->unk38 = 0;
+    self->unk40 = 0;
+    self->unk48 = 0;
+    self->unk50 = 0;
+    self->unk58 = 0;
+    self->unk5C = 0x80000000u;
+    self->unk60 = 0;
+    self->unk68 = 0;
+    self->unk6C = 0x80000000u;
+    self->unk70 = 0;
+    self->unk78 = 0;
+    self->unk7C = 0x80000000u;
+    self->unk1C0 = _InterlockedExchangeAdd(&DAT_14333acf8, 1);
+    hkgpConvexHullImpl_reset(self, 0);
+    return self;
 }

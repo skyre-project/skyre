@@ -11,22 +11,23 @@ extern "C" void crt_global_delete(void* p, unsigned long long size);  // 141177a
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkxEnum* sub_140c48880(hkxEnum* a1, unsigned int a2, long long a3, hkpSimulationIsland* a4) {
-    hkxEnum_dtor_47bf0(a1, 0, a3);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        crt_global_delete(a1, 0x20);  // retail: mov edx, 0x20; mov rcx, rbx
-        return a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkxEnum* sub_140c48880(hkxEnum* self /* src: GUESS (medium) */, unsigned int deleteFlags /* src: GUESS (medium) */, long long a3, hkpSimulationIsland* a4) {
+    hkxEnum_dtor_47bf0(self, 0, a3);
+    if ((deleteFlags & 1) == 0)
+        return self;
+    if ((deleteFlags & 4) != 0) {
+        crt_global_delete(self, 0x20);  // retail: mov edx, 0x20; mov rcx, rbx
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v7;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned int blockBytes;
     if (w == 0xFFFF)
-        v7 = 0x20;
+        blockBytes = 0x20;
     else
-        v7 = w;
+        blockBytes = w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(a1, v7);
-    return a1;
+    obj->blockFree(self, blockBytes);
+    return self;
 }

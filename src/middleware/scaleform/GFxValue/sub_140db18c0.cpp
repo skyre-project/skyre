@@ -55,30 +55,31 @@ extern "C" unsigned int GASString_GetCharAt(void* arr, int idx);  // 140d0a410
 extern "C" long long* GASString_AppendChar(void* a, void* b, unsigned int idx);  // 140d09a50
 extern "C" char DAT_14183dd78[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140db18c0(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 8))
         return (unsigned long long*)((void* (*)(char*, char*, int, int))GASFnCall_ThisPtrError)((char*)fnCall, str_String, 0, 0);
-    Struct_140db18c0_p3* p3 = (Struct_140db18c0_p3*)fnCall->ThisPtr;
-    char* unk48 = (char*)&p3->unk48;
-    if (!p3)
+    Struct_140db18c0_p3* stringThis = (Struct_140db18c0_p3*)fnCall->ThisPtr;
+    char* unk48 = (char*)&stringThis->unk48;
+    if (!stringThis)
         unk48 = (char*)0x68;
     GASEnvironment* environment = fnCall->Env;
     Struct_140db18c0_v15* result = (Struct_140db18c0_v15*)*(long long**)(int64_t*)&environment->StringContext_pContext->Builtins;
     ++result->unk10;
-    char* v5 = GASFnCall_Arg(fnCall, 0);
-    int innerIndex = GASValue_ToNumber((Val*)v5, (char*)fnCall->Env);
+    char* indexArg = GASFnCall_Arg(fnCall, 0);
+    int innerIndex = GASValue_ToNumber((Val*)indexArg, (char*)fnCall->Env);
     if (innerIndex >= 0 && innerIndex < (int)GASString_GetLength((long long*)unk48)) {
         unsigned int charAt = GASString_GetCharAt(unk48, innerIndex);
-        Struct_140db18c0_v16* v16;
-        long long* joinedText = GASString_AppendChar(&result, &v16, charAt);
+        Struct_140db18c0_v16* joinHandle;
+        long long* joinedText = GASString_AppendChar(&result, &joinHandle, charAt);
         Struct_140db18c0_v9* newNode = (Struct_140db18c0_v9*)*joinedText;
         ++newNode->unk10;
         long long* oldNode = (long long*)result;
         if (--result->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)oldNode);
-        long long* resultNode = (long long*)v16;
+        long long* resultNode = (long long*)joinHandle;
         result = (Struct_140db18c0_v15*)newNode;
-        if (--v16->unk10 == 0)
+        if (--joinHandle->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)resultNode);
     }
     GASValue* rbx = fnCall->Result;

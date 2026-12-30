@@ -57,11 +57,11 @@ struct DstObj {
 
 }  // namespace
 
-extern "C" void sub_140b1a8a0(DstObj* a1, const SrcObj* internalStateIn /* name src: FO4_PDB */) {
-    a1->a0.copyFrom(internalStateIn->a0);
-    a1->a1.copyFrom(internalStateIn->a1);
-    a1->a2.copyFrom(internalStateIn->a2);
-    a1->a3.copyFrom(internalStateIn->a3);
-    a1->fF0 = internalStateIn->f50;
-    a1->fF4 = internalStateIn->f54;
+extern "C" void sub_140b1a8a0(DstObj* dest /* src: GUESS (high) */, const SrcObj* internalStateIn /* name src: FO4_PDB */) {
+    dest->a0.copyFrom(internalStateIn->a0);
+    dest->a1.copyFrom(internalStateIn->a1);
+    dest->a2.copyFrom(internalStateIn->a2);
+    dest->a3.copyFrom(internalStateIn->a3);
+    dest->fF0 = internalStateIn->f50;
+    dest->fF4 = internalStateIn->f54;
 }

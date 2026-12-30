@@ -24,6 +24,7 @@ extern "C" void* hkpWorldOperationUtil_removePhantomBP(hkpWorld* self, char* a2)
 extern "C" void hkpWorldCallbackUtil_firePhantomShapeSet(hkpWorld* a, char* b);  // 140b6a840
 extern "C" void hkpPhantom_firePhantomShapeSet(char* a);  // 140b6f940
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140b65f20(hkpShapePhantom* self, hkReferencedObject* referencedObject) {
     hkpWorld* world = self->world;
     if (world) {
@@ -42,14 +43,14 @@ extern "C" int sub_140b65f20(hkpShapePhantom* self, hkReferencedObject* referenc
     hkpShape* lockedWorld = self->collidable.shape;
     if (lockedWorld)
         hkReferencedObject_RemoveReference((RefObj*)lockedWorld);
-    hkpWorld* v7 = self->world;
+    hkpWorld* curWorld = self->world;
     *(char**)&self->collidable.shape = (char*)referencedObject;
-    if (v7)
-        hkpWorldCallbackUtil_firePhantomShapeSet(v7, (char*)self);
+    if (curWorld)
+        hkpWorldCallbackUtil_firePhantomShapeSet(curWorld, (char*)self);
     hkpPhantom_firePhantomShapeSet((char*)self);
-    hkpWorld* v8 = self->world;
-    if (v8) {
-        hkpWorldOperationUtil_addPhantomBP(v8, (long long*)self);
+    hkpWorld* addWorld = self->world;
+    if (addWorld) {
+        hkpWorldOperationUtil_addPhantomBP(addWorld, (long long*)self);
         hkpWorld* reloadedWorld = self->world;
         if ((reloadedWorld->criticalOperationsLockCount)-- == 1 && !(unsigned char)reloadedWorld->blockExecutingPendingOperations) {
             if (reloadedWorld->pendingOperationsCount)

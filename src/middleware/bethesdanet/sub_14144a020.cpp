@@ -24,8 +24,9 @@ extern "C" void sub_14144c7d0(char* a, char* b);
 extern "C" char DAT_143356368[];
 extern "C" char DAT_143356370[];
 
-extern "C" long long sub_14144a020(long long* object /* src: GUESS (low) */, long long a2) {
-    long long insertIndex = (a2 - object[0]) / 0x60;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14144a020(long long* object /* src: GUESS (low) */, long long position /* src: GUESS (medium) */) {
+    long long insertIndex = (position - object[0]) / 0x60;
     long long oldSize = (object[1] - object[0]) / 0x60;
     if (oldSize == 0x2AAAAAAAAAAAAAALL)
         std_vector_Xlen_74160();
@@ -39,9 +40,9 @@ extern "C" long long sub_14144a020(long long* object /* src: GUESS (low) */, lon
     } else {
         newCapacity = newSize;
     }
-    unsigned long long v23 = newCapacity;
+    unsigned long long capacity = newCapacity;
     char* newBuffer = (char*)(*(void* (**)(unsigned long long))g_bnet_ModDetails_dtor_pItem)(0x60 * newCapacity);
-    char* v22;
+    char* placed;
     char* insertedField;
     long long insertOffset;
     try {
@@ -55,19 +56,19 @@ extern "C" long long sub_14144a020(long long* object /* src: GUESS (low) */, lon
         entry->unk18 = 0;
         entry->unk20 = 0;
         entry->unk08 = *(long long*)(newBuffer + insertOffset);
-        v22 = newBuffer + insertOffset;
+        placed = newBuffer + insertOffset;
         long long oldEnd = object[1];
         long long oldBegin = object[0];
-        if (a2 == oldEnd) {
+        if (position == oldEnd) {
             std_Uninitialized_move_4a9d0((void*)oldBegin, (void*)oldEnd, newBuffer, object);
         } else {
-            std_Uninitialized_move_4a9d0((void*)oldBegin, (void*)a2, newBuffer, object);
-            v22 = newBuffer;
-            std_Uninitialized_move_4a9d0((void*)a2, (void*)object[1], unk60, object);
+            std_Uninitialized_move_4a9d0((void*)oldBegin, (void*)position, newBuffer, object);
+            placed = newBuffer;
+            std_Uninitialized_move_4a9d0((void*)position, (void*)object[1], unk60, object);
         }
     } catch (...) {
-        std_Destroy_range_a3210(object, v22, insertedField);
-        sub_14144c7d0((char*)object, (char*)v23);
+        std_Destroy_range_a3210(object, placed, insertedField);
+        sub_14144c7d0((char*)object, (char*)capacity);
         throw;
     }
     if (object[0]) {

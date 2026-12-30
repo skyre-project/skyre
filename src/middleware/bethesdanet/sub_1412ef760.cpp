@@ -26,15 +26,16 @@ extern "C" unsigned int sub_1412fe140(char* a);
 extern "C" char DAT_141afbde8[];
 extern "C" void* (*DAT_143356368)(unsigned long long);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412ef760(void* object /* src: GUESS (low) */, unsigned long long* a2, void* callback /* src: GUESS (low) */) {
     if (bnet_Library_IsRunning(object)) {
         Out g2;
         bnet_HttpRequest_HttpRequest_FromUrl(&g2, a2[0], a2 + 4, callback);
         unsigned long long* queryPtr = (unsigned long long*)kUnknownFileSize;
         if (a2[1]) queryPtr = a2 + 1;
-        unsigned long long v19 = *(unsigned long long*)((char*)bnet_GetGlobalContext() + 0x1a70) + 0x6b0;
+        unsigned long long contextRef = *(unsigned long long*)((char*)bnet_GetGlobalContext() + 0x1a70) + 0x6b0;
         void* m = (*g_bnet_ModDetails_dtor_pItem)(0x11F0);
-        void* streamRequest = bnet_StreamRequest_ctor_74ea0(m, &g2, a2[2], a2[3], *queryPtr, &v19);
+        void* streamRequest = bnet_StreamRequest_ctor_74ea0(m, &g2, a2[2], a2[3], *queryPtr, &contextRef);
         Out g1;
         g1.d = (unsigned long long)streamRequest;
         g1.f = bnet_DeleteObject_eded0;

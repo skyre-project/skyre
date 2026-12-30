@@ -172,6 +172,7 @@ __forceinline void AddNeighbourPlane(Struct_141142d30_location* location, std::u
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141142d30(const Struct_141142d30_mesh* mesh /* src: GUESS (high) */, const __m128* point /* src: GUESS (high) */,
                               Struct_141142d30_location* location /* src: GUESS (high) */, bool useTree /* src: GUESS (high) */) {
     if (!mesh->hasVertexNormals) {
@@ -265,15 +266,15 @@ extern "C" void sub_141142d30(const Struct_141142d30_mesh* mesh /* src: GUESS (h
     int used1 = weights[1] != 0.0f ? 2 : 0;
     int used2 = weights[2] != 0.0f ? 4 : 0;
 
-    Struct_141142d30_vertex* v0 = nearest->vertices[0];
-    Struct_141142d30_vertex* v1 = nearest->vertices[1];
-    Struct_141142d30_vertex* v2 = nearest->vertices[2];
+    Struct_141142d30_vertex* cornerA = nearest->vertices[0];
+    Struct_141142d30_vertex* cornerB = nearest->vertices[1];
+    Struct_141142d30_vertex* cornerC = nearest->vertices[2];
 
     // the triangle itself is the nearest feature unless the switch below narrows it to an edge or a vertex
     scratch.build.edge.index = 0;
     scratch.build.edge.triangle = nearest;
     scratch.build.feature.type = 1;
-    location->projection = _mm_mul_ps(v0->position, Splat(location->coordinates, 0));
+    location->projection = _mm_mul_ps(cornerA->position, Splat(location->coordinates, 0));
     location->projection = _mm_add_ps(_mm_mul_ps(nearest->vertices[1]->position, Splat(location->coordinates, 1)), location->projection);
     __m128 projection = _mm_add_ps(_mm_mul_ps(nearest->vertices[2]->position, Splat(location->coordinates, 2)), location->projection);
     scratch.build.feature.edge = scratch.build.edge;
@@ -284,11 +285,11 @@ extern "C" void sub_141142d30(const Struct_141142d30_mesh* mesh /* src: GUESS (h
 
     switch (used2 + used1 + used0 - 1) {
     case 0:  // vertex 0
-        location->pseudoNormal = v0->normal;
+        location->pseudoNormal = cornerA->normal;
         SetFeature(location, scratch, nearest, 3, 0);
         break;
     case 1:  // vertex 1
-        location->pseudoNormal = v1->normal;
+        location->pseudoNormal = cornerB->normal;
         SetFeature(location, scratch, nearest, 3, 1);
         break;
     case 2:  // edge 0
@@ -296,7 +297,7 @@ extern "C" void sub_141142d30(const Struct_141142d30_mesh* mesh /* src: GUESS (h
         SetFeature(location, scratch, nearest, 2, 0);
         break;
     case 3:  // vertex 2
-        location->pseudoNormal = v2->normal;
+        location->pseudoNormal = cornerC->normal;
         SetFeature(location, scratch, nearest, 3, 2);
         break;
     case 4:  // edge 2

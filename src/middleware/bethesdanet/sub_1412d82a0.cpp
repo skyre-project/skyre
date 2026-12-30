@@ -9,16 +9,16 @@ struct PairRef {
     long long b;
 };
 }
-// Allocates 0x23040-byte object, packs (a1[0], a1[1] addref'd) and dispatches to sub_14134a090.
-extern "C" long long sub_1412d82a0(long long* a1, long long upload /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+// Allocates 0x23040-byte object, packs (source[0], source[1] addref'd) and dispatches to sub_14134a090.
+extern "C" long long sub_1412d82a0(long long* source /* src: GUESS (medium) */, long long upload /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
     PairRef v = {0, 0};
-    long long p = a1[1];
+    long long p = source[1];
     if (p) {
         _InterlockedIncrement((volatile long*)(p + 8));
-        p = a1[1];
+        p = source[1];
     }
     v.b = p;
-    v.a = *a1;
+    v.a = *source;
     return sub_14134a090(obj, &v, upload, callback);
 }

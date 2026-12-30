@@ -61,25 +61,26 @@ extern "C" int hkpConstraintConstructionKit_setStrength(char* self, float f);  /
 extern "C" void hkpConstraintConstructionKit_restoreStrength(char* self);  // 140b8c5e0
 extern "C" void hkpConstraintConstructionKit_end(char* self);  // 140b8c710
 
-extern "C" void sub_1410cf7a0(Struct_1410cf7a0_a1* self /* src: GUESS (medium) */, const __m128* a2) {
-    __m128 v6[3];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1410cf7a0(Struct_1410cf7a0_a1* self /* src: GUESS (medium) */, const __m128* bodyXform /* src: GUESS (medium) */) {
+    __m128 constructionKit[3];
     // retail: two 0x40 blocks (rsp0-0x88, rsp0-0x48): sub_140aa4460 writes 4 vectors, the 4th is v8 / v10
     __m128 dofBasisInA[4];
     Vec4* pivotInA = (Vec4*)&dofBasisInA[3];
     __m128 dofBasisInB[4];
     Vec4* pivotInB = (Vec4*)&dofBasisInB[3];
     (*(void (**)(void*))(self->unk00)->unk20)(self);
-    hkpConstraintConstructionKit_begin((long long*)v6, (void*)self->unk08);
+    hkpConstraintConstructionKit_begin((long long*)constructionKit, (void*)self->unk08);
     Struct_1410cf7a0_v4* unk20 = self->unk20;
-    hkTransform_setMulInverseMul_a4460(dofBasisInA, (const __m128*)(self->unk18)->unk170, a2);
-    hkTransform_setMulInverseMul_a4460(dofBasisInB, (const __m128*)&unk20->unk170, a2);
-    hkpConstraintConstructionKit_setPivotA((char*)v6, pivotInA);
-    hkpConstraintConstructionKit_setAngularBasisA((char*)v6, dofBasisInA);
-    hkpConstraintConstructionKit_setPivotB((char*)v6, pivotInB);
-    hkpConstraintConstructionKit_setAngularBasisB((char*)v6, dofBasisInB);
-    hkpConstraintConstructionKit_constrainAllLinearDof((char*)v6);
-    hkpConstraintConstructionKit_constrainAllAngularDof((char*)v6);
-    hkpConstraintConstructionKit_setStrength((char*)v6, kFloat_0p1);
-    hkpConstraintConstructionKit_restoreStrength((char*)v6);
-    hkpConstraintConstructionKit_end((char*)v6);
+    hkTransform_setMulInverseMul_a4460(dofBasisInA, (const __m128*)(self->unk18)->unk170, bodyXform);
+    hkTransform_setMulInverseMul_a4460(dofBasisInB, (const __m128*)&unk20->unk170, bodyXform);
+    hkpConstraintConstructionKit_setPivotA((char*)constructionKit, pivotInA);
+    hkpConstraintConstructionKit_setAngularBasisA((char*)constructionKit, dofBasisInA);
+    hkpConstraintConstructionKit_setPivotB((char*)constructionKit, pivotInB);
+    hkpConstraintConstructionKit_setAngularBasisB((char*)constructionKit, dofBasisInB);
+    hkpConstraintConstructionKit_constrainAllLinearDof((char*)constructionKit);
+    hkpConstraintConstructionKit_constrainAllAngularDof((char*)constructionKit);
+    hkpConstraintConstructionKit_setStrength((char*)constructionKit, kFloat_0p1);
+    hkpConstraintConstructionKit_restoreStrength((char*)constructionKit);
+    hkpConstraintConstructionKit_end((char*)constructionKit);
 }

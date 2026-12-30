@@ -7,14 +7,15 @@ extern "C" char DAT_1418fff88[];
 extern "C" void sub_140600970(int result, long long a2, char* message);
 extern "C" long long BSPlatform_BSBethesdaPlatform_RequestMessageOfTheDay(void* a, void* b);  // 141257d50
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140600300() {
     long long result;
-    void* v1[9];
+    void* callback[9];
     if (!g_MessageOfTheDay_TextLength) {
-        v1[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_void_BSPlatform_BNetRe;
-        v1[1] = (void*)&sub_140600970;
-        v1[7] = v1;
-        return BSPlatform_BSBethesdaPlatform_RequestMessageOfTheDay(g_pBSPlatform_BSBethesdaPlatform, v1);
+        callback[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_void_BSPlatform_BNetRe;
+        callback[1] = (void*)&sub_140600970;
+        callback[7] = callback;
+        return BSPlatform_BSBethesdaPlatform_RequestMessageOfTheDay(g_pBSPlatform_BSBethesdaPlatform, callback);
     }
     return result;
 }

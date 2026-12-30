@@ -17,20 +17,21 @@ struct Pair {
     Buf b;
 };
 }
-extern "C" void* sub_1410ebb50(Pair* p1, Pair* a2) {
-    Pair* a1 = p1;
-    if ((a1->a.cap & 0x3fffffff) < a2->a.count) {
-        if (a1->a.cap >= 0)
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->a.data, (unsigned)((a1->a.cap & 0x3fffffff) * 16));
-        int v14 = 0x10 * a2->a.count;
-        a1->a.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v14);
-        a1->a.cap = v14 / 16;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1410ebb50(Pair* dstPair /* src: GUESS (medium) */, Pair* srcPair /* src: GUESS (medium) */) {
+    Pair* dstRef = dstPair;
+    if ((dstRef->a.cap & 0x3fffffff) < srcPair->a.count) {
+        if (dstRef->a.cap >= 0)
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(dstRef->a.data, (unsigned)((dstRef->a.cap & 0x3fffffff) * 16));
+        int sizeBytes = 0x10 * srcPair->a.count;
+        dstRef->a.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&sizeBytes);
+        dstRef->a.cap = sizeBytes / 16;
     }
-    int n = a2->a.count;
-    char* dst = (char*)a1->a.data;
-    a1->a.count = n;
+    int n = srcPair->a.count;
+    char* dst = (char*)dstRef->a.data;
+    dstRef->a.count = n;
     if (n > 0) {
-        long long d = (long long)a2->a.data - (long long)dst;
+        long long d = (long long)srcPair->a.data - (long long)dst;
         int i = 0;
         do {
             ++i;
@@ -38,25 +39,25 @@ extern "C" void* sub_1410ebb50(Pair* p1, Pair* a2) {
             dst += 16;
         } while (i < n);
     }
-    if ((a1->b.cap & 0x3fffffff) < a2->b.count) {
-        if (a1->b.cap >= 0)
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->b.data, (unsigned)((a1->b.cap & 0x3fffffff) * 16));
-        int v14 = 0x10 * a2->b.count;
-        a1->b.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v14);
-        a1->b.cap = v14 / 16;
+    if ((dstRef->b.cap & 0x3fffffff) < srcPair->b.count) {
+        if (dstRef->b.cap >= 0)
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(dstRef->b.data, (unsigned)((dstRef->b.cap & 0x3fffffff) * 16));
+        int sizeBytes = 0x10 * srcPair->b.count;
+        dstRef->b.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&sizeBytes);
+        dstRef->b.cap = sizeBytes / 16;
     }
-    int m = a2->b.count;
-    char* dst2 = (char*)a1->b.data;
-    a1->b.count = m;
+    int m = srcPair->b.count;
+    char* dst2 = (char*)dstRef->b.data;
+    dstRef->b.count = m;
     if (m > 0) {
-        long long d2 = (long long)a2->b.data - (long long)dst2;
+        long long d2 = (long long)srcPair->b.data - (long long)dst2;
         int j = 0;
         do {
-            __m128i v12 = _mm_loadu_si128((const __m128i*)(dst2 + d2));
+            __m128i copyVec = _mm_loadu_si128((const __m128i*)(dst2 + d2));
             ++j;
             dst2 += 16;
-            _mm_storeu_si128((__m128i*)(dst2 - 16), v12);
+            _mm_storeu_si128((__m128i*)(dst2 - 16), copyVec);
         } while (j < m);
     }
-    return p1;
+    return dstPair;
 }

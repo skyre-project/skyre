@@ -32,18 +32,18 @@ extern "C" long long GASDateObject_UpdateLocal(Struct_140dbb650* p);  // 140dbdd
 extern "C" char DAT_141a2d528[];
 extern "C" int DAT_141a34d80[];
 
-extern "C" void sub_140dbb650(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0x23)) {
-        GASFnCall_ThisPtrError((char*)a1, str_Date, 0, 0);
+extern "C" void sub_140dbb650(GASFnCall* fnCall /* src: GUESS (high) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0x23)) {
+        GASFnCall_ThisPtrError((char*)fnCall, str_Date, 0, 0);
         return;
     }
 
-    char* obj = (char*)a1->ThisPtr;
+    char* obj = (char*)fnCall->ThisPtr;
     Struct_140dbb650* date = (Struct_140dbb650*)(obj ? (obj - 0x20) : nullptr);
 
-    if (a1->NArgs >= 1) {
-        Val* arg = GASFnCall_Arg(a1, 0);
-        double d = GASValue_ToNumber(arg, (char*)a1->Env);
+    if (fnCall->NArgs >= 1) {
+        Val* arg = GASFnCall_Arg(fnCall, 0);
+        double d = GASValue_ToNumber(arg, (char*)fnCall->Env);
         int year = date->unk74;
         int month = 0;
         int doy = date->unk78;

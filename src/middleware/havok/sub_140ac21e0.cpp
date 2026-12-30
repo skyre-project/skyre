@@ -6,8 +6,8 @@
 #include "types/Struct_140ac21a0.h"
 extern "C" hkMemoryTracker__TypeDefinition* hkMemoryTracker_findTypeDefinition(hkMemoryTracker* self, void* name);  // 140ac20b0
 
-extern "C" Struct_140ac21a0* sub_140ac21e0(hkMemoryTracker* a1, hkSubString* name /* name src: FO4_PDB */) {
-    hkMemoryTracker__TypeDefinition* result = hkMemoryTracker_findTypeDefinition(a1, name);
+extern "C" Struct_140ac21a0* sub_140ac21e0(hkMemoryTracker* tracker /* src: GUESS (high) */, hkSubString* name /* name src: FO4_PDB */) {
+    hkMemoryTracker__TypeDefinition* result = hkMemoryTracker_findTypeDefinition(tracker, name);
     if (!result || (char)result->type != 1)
         return 0;
     return (Struct_140ac21a0*)result;

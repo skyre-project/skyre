@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_141251da0_a1) == 0x40, "Struct_141251da0_a1 layout")
 }
 extern "C" void BSPathingLocation_Read(void* self, PathingStreamLoadGame* aStream);  // 1411b81e0
 
-extern "C" __int64 sub_141251da0(Struct_141251da0_a1* a1, PathingStreamLoadGame* arStream /* name src: FO4_PDB */) {
-    BSPathingLocation_Read(a1, arStream);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, (char*)&a1->unk30);
-    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, (char*)&a1->unk34);
-    return ((__int64 (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, (char*)&a1->unk38);
+extern "C" __int64 sub_141251da0(Struct_141251da0_a1* self /* src: GUESS (high) */, PathingStreamLoadGame* arStream /* name src: FO4_PDB */) {
+    BSPathingLocation_Read(self, arStream);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, (char*)&self->unk30);
+    ((void (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, (char*)&self->unk34);
+    return ((__int64 (*)(void*, char*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, (char*)&self->unk38);
 }

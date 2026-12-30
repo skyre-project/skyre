@@ -7,10 +7,10 @@
 extern "C" unsigned int DAT_14325a844;
 
 // Null-guarded TLS lookup, then dispatch through the TLS object's vtable slot 2 with size 0x80.
-extern "C" void sub_141131450(void* a1) {
-    if (a1) {
+extern "C" void sub_141131450(void* blockPtr /* src: GUESS (medium) */) {
+    if (blockPtr) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
-        obj->blockFree(a1, 0x80);
+        obj->blockFree(blockPtr, 0x80);
     }
 }

@@ -61,9 +61,10 @@ struct Struct_140b1d4e0_d {
 static_assert(sizeof(Struct_140b1d4e0_d) == 0x68, "Struct_140b1d4e0_d layout");
 }
 extern "C" char DAT_1420bce08[];
-extern "C" __int64 sub_140b1d4e0(hkbClipGenerator* a1, Struct_140b1d4e0_d* internalStateOut);
-extern "C" __int64 sub_140b1d4e0(hkbClipGenerator* a1, Struct_140b1d4e0_d* internalStateOut /* name src: FO4_PDB */) {
-    hkbClipGenerator* s = a1;
+extern "C" __int64 sub_140b1d4e0(hkbClipGenerator* clip, Struct_140b1d4e0_d* internalStateOut);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140b1d4e0(hkbClipGenerator* clip /* src: GUESS (medium) */, Struct_140b1d4e0_d* internalStateOut /* name src: FO4_PDB */) {
+    hkbClipGenerator* s = clip;
     Struct_140b1d4e0_d* d = internalStateOut;
     (*(__m128i*)&d->unk10) = *(__m128i*)(*(unsigned char(*)[16])(&s->extractedMotion));
     (*(__m128i*)&d->unk20) = *(__m128i*)(*(unsigned char(*)[16])((Struct_140b1d4e0_s_2*)s)->unkC0);
@@ -71,9 +72,9 @@ extern "C" __int64 sub_140b1d4e0(hkbClipGenerator* a1, Struct_140b1d4e0_d* inter
     if ((d->unk4C & 0x3fffffff) < s->echos.size) {
         if (d->unk4C >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(d->unk40, (unsigned)((d->unk4C & 0x3fffffff) << 4));
-        int v9 = s->echos.size << 4;
-        d->unk40 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v9);
-        d->unk4C = v9 / 16;
+        int byteLen = s->echos.size << 4;
+        d->unk40 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&byteLen);
+        d->unk4C = byteLen / 16;
     }
     __int64 n = s->echos.size;
     __int64 i = 0;

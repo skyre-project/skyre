@@ -2,14 +2,15 @@
 // Wide-char (16-bit) bounded string compare over first n chars, returns -1/0/1 (AVX2 fast path gated by DAT_143351348).
 #include <intrin.h>
 extern "C" int DAT_143351348;
-extern "C" int sub_14128f190(const unsigned short* a1, const unsigned short* a2, unsigned long long a3) {
-    unsigned long long v3 = 0;
-    const unsigned short* r9 = a1;
-    const unsigned short* r10 = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_14128f190(const unsigned short* leftText /* src: GUESS (medium) */, const unsigned short* rightText /* src: GUESS (medium) */, unsigned long long charCount /* src: GUESS (medium) */) {
+    unsigned long long matchedCount = 0;
+    const unsigned short* r9 = leftText;
+    const unsigned short* r10 = rightText;
     unsigned int bits;
     unsigned long long idx;
-    if (DAT_143351348 && a3 >= 16) {
-        unsigned long long v8 = 16;
+    if (DAT_143351348 && charCount >= 16) {
+        unsigned long long blockLimit = 16;
         for (;;) {
             __m256i x = _mm256_loadu_si256((const __m256i*)r9);
             __m256i y = _mm256_loadu_si256((const __m256i*)r10);
@@ -19,15 +20,15 @@ extern "C" int sub_14128f190(const unsigned short* a1, const unsigned short* a2,
                 bits = ~m;
                 goto bsf32;
             }
-            v3 += 16;
-            v8 += 16;
+            matchedCount += 16;
+            blockLimit += 16;
             r9 += 16;
             r10 += 16;
-            if (v8 > a3) goto after16;
+            if (blockLimit > charCount) goto after16;
         }
     }
 after16:
-    if (v3 + 8 > a3) goto after8;
+    if (matchedCount + 8 > charCount) goto after8;
     for (;;) {
         __m128i x = _mm_loadu_si128((const __m128i*)r10);
         __m128i y = _mm_loadu_si128((const __m128i*)r9);
@@ -36,43 +37,43 @@ after16:
             bits = ~m;
             goto bsf16;
         }
-        v3 += 8;
+        matchedCount += 8;
         r9 += 8;
         r10 += 8;
-        if (v3 + 8 > a3) break;
+        if (matchedCount + 8 > charCount) break;
     }
 after8:
-    if (v3 + 4 <= a3) {
+    if (matchedCount + 4 <= charCount) {
         unsigned long long q1 = *(const unsigned long long*)r9;
         unsigned long long q2 = *(const unsigned long long*)r10;
         if (q1 != q2) {
             unsigned long bi;
             _BitScanForward64(&bi, q1 ^ q2);
-            idx = v3 + (bi >> 4);
+            idx = matchedCount + (bi >> 4);
             goto cmp;
         }
-        v3 += 4;
+        matchedCount += 4;
     }
-    if (v3 >= a3) return 0;
+    if (matchedCount >= charCount) return 0;
     for (;;) {
-        if (a1[v3] != a2[v3]) break;
-        v3++;
-        if (v3 >= a3) return 0;
+        if (leftText[matchedCount] != rightText[matchedCount]) break;
+        matchedCount++;
+        if (matchedCount >= charCount) return 0;
     }
-    idx = v3;
+    idx = matchedCount;
     goto cmp;
 bsf32: {
     unsigned long bi;
     _BitScanForward(&bi, bits);
-    idx = v3 + (bi >> 1);
+    idx = matchedCount + (bi >> 1);
 }
     goto cmp;
 bsf16: {
     unsigned long bi;
     _BitScanForward(&bi, bits);
-    idx = v3 + (bi >> 1);
+    idx = matchedCount + (bi >> 1);
 }
 cmp:
-    if (a1[idx] < a2[idx]) return -1;
+    if (leftText[idx] < rightText[idx]) return -1;
     return 1;
 }

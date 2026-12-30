@@ -14,11 +14,11 @@ struct ArrData {
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140aceb10(hkbBehaviorGraph* self, short a2) {
-    if (a2 >= 0 && a2 >= self->numStaticNodes) {
+extern "C" void sub_140aceb10(hkbBehaviorGraph* self, short nodeId /* src: GUESS (high) */) {
+    if (nodeId >= 0 && nodeId >= self->numStaticNodes) {
         ArrData* d = (ArrData*)&self->uniqueIDPool;
         if (self->uniqueIDPool.size == (self->uniqueIDPool.capacityAndFlags & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 2);
-        d->data[d->count++] = a2;
+        d->data[d->count++] = nodeId;
     }
 }

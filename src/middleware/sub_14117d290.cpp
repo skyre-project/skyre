@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_14117d290_a1) == 0xD0, "Struct_14117d290_a1 layout")
 
 extern "C" unsigned long long GHeapPT_AllocEngine_GetFootprint(char* a);  // 141193f30
 
-extern "C" unsigned long long sub_14117d290(Struct_14117d290_a1* a1) {
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&a1->unk98;
+extern "C" unsigned long long sub_14117d290(Struct_14117d290_a1* heap /* src: GUESS (medium) */) {
+    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&heap->unk98;
     EnterCriticalSection(cs);
-    unsigned long long r = GHeapPT_AllocEngine_GetFootprint(a1->pEngine);
+    unsigned long long r = GHeapPT_AllocEngine_GetFootprint(heap->pEngine);
     LeaveCriticalSection(cs);
     return r;
 }

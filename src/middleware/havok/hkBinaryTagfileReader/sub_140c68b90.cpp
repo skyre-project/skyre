@@ -36,11 +36,11 @@ extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a, void* b);  // 140aa3a
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" void hkMapBase_dtor();  // 140aa6510
 struct hkIArchive;
-extern "C" void** hkIArchive_dtor_c0580(hkIArchive* a1);  // 140cc0580
+extern "C" void** hkIArchive_dtor_c0580(hkIArchive* iarchive);  // 140cc0580
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_140c68b90(Struct_140c68b90_self* a1) {
-    Struct_140c68b90_self* self = a1;
+extern "C" __int64 sub_140c68b90(Struct_140c68b90_self* holder /* src: GUESS (medium) */) {
+    Struct_140c68b90_self* self = holder;
     int i = self->unk58;
     if (i < self->unk50) {
         long long off = 8LL * i;
@@ -60,10 +60,10 @@ extern "C" __int64 sub_140c68b90(Struct_140c68b90_self* a1) {
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk60, ((unsigned int)v6 & 0x3fffffffu) << 3);
     self->unk60 = 0;
     self->unk6C = 0x80000000;
-    int v7 = self->unk54;
+    int textCapFlags = self->unk54;
     self->unk50 = 0;
-    if (v7 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk48, ((unsigned int)v7 & 0x3fffffffu) << 3);
+    if (textCapFlags >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk48, ((unsigned int)textCapFlags & 0x3fffffffu) << 3);
     self->unk48 = 0;
     self->unk54 = 0x80000000;
     int v8 = self->unk44;

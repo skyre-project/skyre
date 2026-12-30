@@ -12,11 +12,11 @@ __forceinline float fix_trunc_adj(float x) {
 }
 }
 
-extern "C" char* sub_140cb2120(float* a1, char* out /* src: GUESS (low) */) {
-    float w = fix_trunc_adj(a1[3]);
-    float z = fix_trunc_adj(a1[2]);
-    float y = fix_trunc_adj(a1[1]);
-    float x = fix_trunc_adj(a1[0]);
+extern "C" char* sub_140cb2120(float* vecIn /* src: GUESS (medium) */, char* out /* src: GUESS (low) */) {
+    float w = fix_trunc_adj(vecIn[3]);
+    float z = fix_trunc_adj(vecIn[2]);
+    float y = fix_trunc_adj(vecIn[1]);
+    float x = fix_trunc_adj(vecIn[0]);
     hkaNURBS_ControlPoint_ctor(out, x, y, z, w);
     return out;
 }

@@ -76,17 +76,17 @@ __forceinline T& at(unsigned char* p, unsigned long long off) {
 }
 }
 
-extern "C" void sub_141388810(Struct_141388810_a1* a1, SharedPair* a2, long long a3) {
+extern "C" void sub_141388810(Struct_141388810_a1* self /* src: GUESS (medium) */, SharedPair* session /* src: GUESS (medium) */, long long now /* src: GUESS (medium) */) {
     // retail frame [rbp-0x90, rbp+0x470): submit result at +0, request object at +0x30
     __declspec(align(16)) unsigned char f[0x500];
     unsigned char* req = f + 0x30;
 
-    RefBlock* ctrl = a2->ctrl;
+    RefBlock* ctrl = session->ctrl;
     if (ctrl) {
         _InterlockedIncrement(&ctrl->uses);
-        ctrl = a2->ctrl;
+        ctrl = session->ctrl;
     }
-    char* ptr = a2->ptr;
+    char* ptr = session->ptr;
 
     if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkUser, 1)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkUser) <= 1)
@@ -96,7 +96,7 @@ extern "C" void sub_141388810(Struct_141388810_a1* a1, SharedPair* a2, long long
     }
 
     // callback object (lambda) at f+0x48, captured {this, shared_ptr}
-    at<char*>(f, 0x50) = (char*)a1;
+    at<char*>(f, 0x50) = (char*)self;
     at<char*>(f, 0x58) = ptr;
     at<RefBlock*>(f, 0x60) = ctrl;
     at<void*>(f, 0x48) = DAT_141afe290;
@@ -119,18 +119,18 @@ extern "C" void sub_141388810(Struct_141388810_a1* a1, SharedPair* a2, long long
     SharedPair arg;
     arg.ptr = 0;
     arg.ctrl = 0;
-    RefBlock* c2 = a2->ctrl;
+    RefBlock* c2 = session->ctrl;
     if (c2) {
         _InterlockedIncrement(&c2->uses);
-        c2 = a2->ctrl;
+        c2 = session->ctrl;
     }
-    arg.ptr = a2->ptr;
+    arg.ptr = session->ptr;
     arg.ctrl = c2;
     long long* res = (long long*)bnet_Session_Refresh(f, (char*)&arg, (char*)req);
 
-    a1->unk10 = res[1];
+    self->unk10 = res[1];
     res[1] = -1;
-    long long* node = (long long*)&a1->unk18;
+    long long* node = (long long*)&self->unk18;
     std_shared_ptr_dtor_84e80((void**)node);
     Struct_141388810_owner* owner = (Struct_141388810_owner*)res[3];
     char* cur = (char*)owner;
@@ -162,13 +162,13 @@ extern "C" void sub_141388810(Struct_141388810_a1* a1, SharedPair* a2, long long
     if (mgr)
         mgr(at<void*>(req, 0x08));
 
-    char st = bnet_AsyncResult_IsSet((char*)&a1->unk08);
-    _InterlockedExchange8((char*)a1, st);
-    _InterlockedExchange8((char*)&a1->unk01, *(volatile char*)a1 == 0);
-    a1->unk68 = DAT_1420d6040 * 1000000000LL + a3;
+    char st = bnet_AsyncResult_IsSet((char*)&self->unk08);
+    _InterlockedExchange8((char*)self, st);
+    _InterlockedExchange8((char*)&self->unk01, *(volatile char*)self == 0);
+    self->unk68 = DAT_1420d6040 * 1000000000LL + now;
 
     // destroy the by-value shared_ptr parameter
-    RefBlock* c = a2->ctrl;
+    RefBlock* c = session->ctrl;
     if (c) {
         if (_InterlockedExchangeAdd(&c->uses, -1) == 1) {
             c->vtbl[0](c);

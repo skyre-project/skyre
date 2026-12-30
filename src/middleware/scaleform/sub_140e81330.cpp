@@ -5,20 +5,21 @@
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e81330(Struct_140e7d780* vec /* src: GUESS (low) */, unsigned long long idx) {
     unsigned long long cap = vec->unk10;
     if (idx >= cap) {
-        long long v6;
-        long long v5 = (long long)vec->unk18;
-        if (v5) {
+        long long newBuffer;
+        long long oldBuffer = (long long)vec->unk18;
+        if (oldBuffer) {
             char* obj = ((char*)GMemory_pGlobalHeap);
-            v6 = (long long)((GMemoryHeap*)obj)->vtbl->Realloc((GMemoryHeap*)obj, (void*)v5, 8 * cap + 0x200);
+            newBuffer = (long long)((GMemoryHeap*)obj)->vtbl->Realloc((GMemoryHeap*)obj, (void*)oldBuffer, 8 * cap + 0x200);
         } else {
             int t = 0x105;
             char* obj = ((char*)GMemory_pGlobalHeap);
-            v6 = (long long)((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0x200, &t);
+            newBuffer = (long long)((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0x200, &t);
         }
-        *(long long*)&vec->unk18 = v6;
+        *(long long*)&vec->unk18 = newBuffer;
         vec->unk10 += 0x40;
     }
     int t2 = 0x105;

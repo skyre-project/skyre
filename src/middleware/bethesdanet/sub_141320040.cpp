@@ -2,15 +2,15 @@
 // Calls optional callback a1[1](a1[0]) if set, then clears a1[0]; returns the callback result (or 0).
 typedef void* (*sub_141320040_fn)(void*);
 
-extern "C" void* sub_141320040(void** a1) {
+extern "C" void* sub_141320040(void** self /* src: GUESS (high) */) {
     void* result;
     try {
-        result = a1[1];
+        result = self[1];
         if (result) {
-            result = ((sub_141320040_fn)result)(a1[0]);
-            a1[0] = 0;
+            result = ((sub_141320040_fn)result)(self[0]);
+            self[0] = 0;
         } else {
-            a1[0] = 0;
+            self[0] = 0;
         }
     } catch (...) {
         throw;

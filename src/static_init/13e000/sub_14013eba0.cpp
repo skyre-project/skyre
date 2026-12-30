@@ -57,22 +57,22 @@ static_assert(sizeof(Struct_14013eba0_b) == 0x58, "Struct_14013eba0_b layout");
 struct Vec8;
 extern "C" Vec8* std_vector_T8_ctor(Vec8* self, Vec8* src);  // 14013edd0
 
-extern "C" long long sub_14013eba0(Struct_14013eba0_a1* object /* src: GUESS (low) */, Struct_14013eba0_a2* a2) {
+extern "C" long long sub_14013eba0(Struct_14013eba0_a1* object /* src: GUESS (low) */, Struct_14013eba0_a2* source /* src: GUESS (medium) */) {
     Struct_14013eba0_b* b = (Struct_14013eba0_b*)object->unk08;
-    b->unk00 = a2->unk00;
-    b->unk08 = a2->unk08;
-    b->unk0C = a2->unk0C;
-    b->unk10 = a2->unk10;
-    b->unk04 = a2->unk04;
-    b->unk18 = a2->unk18;
-    b->unk1C = a2->unk1C;
-    b->unk20 = a2->unk20;
-    b->unk14 = a2->unk14;
-    b->unk24 = a2->unk24;
-    std_vector_T8_ctor((Vec8*)&b->unk28, (Vec8*)&a2->unk28);
-    b->unk40 = a2->unk40;
-    b->unk48 = a2->unk48;
-    unsigned int r = a2->unk50;
+    b->unk00 = source->unk00;
+    b->unk08 = source->unk08;
+    b->unk0C = source->unk0C;
+    b->unk10 = source->unk10;
+    b->unk04 = source->unk04;
+    b->unk18 = source->unk18;
+    b->unk1C = source->unk1C;
+    b->unk20 = source->unk20;
+    b->unk14 = source->unk14;
+    b->unk24 = source->unk24;
+    std_vector_T8_ctor((Vec8*)&b->unk28, (Vec8*)&source->unk28);
+    b->unk40 = source->unk40;
+    b->unk48 = source->unk48;
+    unsigned int r = source->unk50;
     b->unk50 = r;
     object->unk08 += 0x58;
     return (long long)r;

@@ -31,15 +31,15 @@ struct Pending {
 };
 }
 
-extern "C" void* sub_1414181a0(Struct_1414181a0_a1* self /* src: GUESS (medium) */, long long* session /* src: GUESS (medium) */, long long numbers /* src: GUESS (medium) */, short a4, int a5, long long* subscriptionOut /* src: GUESS (medium) */) {
-    short saved = a4;
+extern "C" void* sub_1414181a0(Struct_1414181a0_a1* self /* src: GUESS (medium) */, long long* session /* src: GUESS (medium) */, long long numbers /* src: GUESS (medium) */, short system /* src: GUESS (medium) */, int version /* src: GUESS (medium) */, long long* subscriptionOut /* src: GUESS (medium) */) {
+    short saved = system;
     int refCounts[2];
     long long sharedStorage[2];
     refCounts[1] = 1;
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0;
-    std_allocate_shared_bnet_Subscription(sharedStorage, refCounts, session, numbers, &saved, &a5);
+    std_allocate_shared_bnet_Subscription(sharedStorage, refCounts, session, numbers, &saved, &version);
     long long controlBlock = sharedStorage[1];
     if (controlBlock)
         _InterlockedIncrement((volatile long*)(controlBlock + 0xC));

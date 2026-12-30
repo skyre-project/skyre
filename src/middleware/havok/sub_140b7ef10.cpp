@@ -42,11 +42,12 @@ static_assert(sizeof(Struct_140b7ef10_e1) == 0x168, "Struct_140b7ef10_e1 layout"
 extern "C" char* hkpWorldAgentUtil_getIslandFromAgentEntry(char* entry, hkpSimulationIsland* islandA, char* islandB);  // 140b7f030
 extern "C" long long hkAgentNnMachine_DestroyAgent(long long a1, long long a2, long long a3);  // 140c058e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_140b7ef10(hkpAgentNnEntry* entry /* src: GUESS (medium) */) {
-    hkpLinkedCollidable* p1 = entry->collidable[0];
-    Struct_140b7ef10_e1* e1 = (Struct_140b7ef10_e1*)(((char*)p1) + (int64_t)p1->ownerOffset);
-    hkpLinkedCollidable* p2 = entry->collidable[1];
-    Struct_140b7ef10_e1* e2 = (Struct_140b7ef10_e1*)(((char*)p2) + (int64_t)p2->ownerOffset);
+    hkpLinkedCollidable* collA = entry->collidable[0];
+    Struct_140b7ef10_e1* e1 = (Struct_140b7ef10_e1*)(((char*)collA) + (int64_t)collA->ownerOffset);
+    hkpLinkedCollidable* collB = entry->collidable[1];
+    Struct_140b7ef10_e1* e2 = (Struct_140b7ef10_e1*)(((char*)collB) + (int64_t)collB->ownerOffset);
 
     hkpSimulationIsland* isl1 = (hkpSimulationIsland*)e1->unk130;
     char* isl2 = (char*)e2->unk130;

@@ -35,6 +35,7 @@ extern "C" void GFxEditTextCharacter_ProcessImageTags(GFxEditTextCharacter* a, v
 extern "C" void GFxTextDocView_AppendHtml_48610(void* a, long long b, long long c, long long d, void* e);  // 140e48610
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d8b430(GASFnCall* self /* src: GUESS (medium) */) {
     char* unk10 = (char*)(void*)self->ThisPtr;
     if (unk10 && (*(int (**)(void*))(*(char**)unk10 + 0x10))(unk10) == 4) {
@@ -43,13 +44,13 @@ extern "C" void sub_140d8b430(GASFnCall* self /* src: GUESS (medium) */) {
         char* unk170 = (char*)editTextCharacter->unk170;
         if ((!unk170 || !*(long long*)unk170) && (*(int*)(uint32_t*)&self->NArgs) >= 1) {
             long long unk30 = (long long)(Struct_140d192f0*)self->Env;
-            char* v7 = GASFnCall_Arg(self, 0);
+            char* argValue = GASFnCall_Arg(self, 0);
             Struct_140d8b430_v17* object;
-            GASValue_ToStringImpl(v7, (long long*)&object, unk30, -1, 0);
-            char* v8 = (char*)GMemory_pGlobalHeap->vtbl->GetAllocHeap(GMemory_pGlobalHeap, editTextCharacter);
+            GASValue_ToStringImpl(argValue, (long long*)&object, unk30, -1, 0);
+            char* heapRef = (char*)GMemory_pGlobalHeap->vtbl->GetAllocHeap(GMemory_pGlobalHeap, editTextCharacter);
             char* unk118 = (char*)editTextCharacter->unk118;
             long long pimgInfoArr[4];
-            pimgInfoArr[3] = (long long)v8;
+            pimgInfoArr[3] = (long long)heapRef;
             pimgInfoArr[0] = 0;
             pimgInfoArr[1] = 0;
             pimgInfoArr[2] = 0;

@@ -4,7 +4,7 @@
 extern "C" char DAT_1432701d0[];
 extern "C" char DAT_141a0bfc0[];
 extern "C" char DAT_141a0a910[];
-extern "C" long long hkClass_ctor(void* self, const char* a2, void*, int size, void* a5, int a6, void* a7, int a8, void* a9, int a10, void* a11, void* a12, int a13, int a14);  // 140ab1660
+extern "C" long long hkClass_ctor(void* self, const char* a2, void*, int size, void* a5, int numInterfaces, void* enums, int a8, void* members, int a10, void* a11, void* a12, int a13, int version);  // 140ab1660
 
 extern "C" long long sub_1400df5b0() {
     return hkClass_ctor(hkaSkeletonMapperDataChainMappingClass, str_hkaSkeletonMapperDataChainMapping, 0, 0x70, 0, 0, 0, 0, DAT_141a0a910, 6, 0, 0, 0, 0);

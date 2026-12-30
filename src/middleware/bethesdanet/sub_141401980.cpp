@@ -16,12 +16,12 @@ static_assert(sizeof(Struct_141401980_a2) == 0x38, "Struct_141401980_a2 layout")
 }
 extern "C" bool bnet_Json_ReadNumberMember(void* ctx, const char* name, void* out, bool flag, bool flag2);  // 141448370
 
-extern "C" bool sub_141401980(void* a1, Struct_141401980_a2* stats /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* a4) {
+extern "C" bool sub_141401980(void* json /* src: GUESS (high) */, Struct_141401980_a2* stats /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* request /* src: GUESS (high) */) {
     void* v[5];
     v[2] = out;
     *out = 0;
-    v[1] = a1;
-    v[3] = a4;
+    v[1] = json;
+    v[3] = request;
     v[0] = "ConvertStatsData";
     bool result = bnet_Json_ReadNumberMember(v, "bookmarks", stats, false, false);
     if (result) {

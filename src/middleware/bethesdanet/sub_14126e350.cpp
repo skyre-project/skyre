@@ -2,9 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 bnet_Catalog_Price_dtor_6ef60(__int64 p);  // 14126ef60
 
-extern "C" __int64 sub_14126e350(__int64* a1) {
-    __int64 last = a1[1];
-    __int64 i = *a1;
+extern "C" __int64 sub_14126e350(__int64* self /* src: GUESS (medium) */) {
+    __int64 last = self[1];
+    __int64 i = *self;
     __int64 r;
     while (i != last) {
         if (i)

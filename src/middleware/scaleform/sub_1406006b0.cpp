@@ -97,33 +97,34 @@ struct Functor {  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
 };
 }
 
-extern "C" void sub_1406006b0(Struct_1406006b0_a1* a1) {
-    bool v1 = false;
-    unsigned count = a1->unk10;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1406006b0(Struct_1406006b0_a1* modChanges /* src: GUESS (low) */) {
+    bool needsPrompt = false;
+    unsigned count = modChanges->unk10;
     if (count) {
-        char* end = (char*)&((Struct_1406006b0_unk00_el*)a1->unk00)[count];
-        if (a1->unk00 != end) {
-            Struct_1406006b0_cur* cur = (Struct_1406006b0_cur*)(a1->unk00 + 8);
+        char* end = (char*)&((Struct_1406006b0_unk00_el*)modChanges->unk00)[count];
+        if (modChanges->unk00 != end) {
+            Struct_1406006b0_cur* cur = (Struct_1406006b0_cur*)(modChanges->unk00 + 8);
             do {
                 Item item;
                 item.a = *(unsigned*)((char*)cur - 8);
                 item.b = *(unsigned*)((char*)cur - 4);
                 item.s1.data = 0;
                 item.s1.size_cap = 0;
-                const char* p1 = *(const char**)cur;
-                BSString_Set_0d710(&item.s1, p1 ? p1 : str_Empty_19, 0);
+                const char* primaryText = *(const char**)cur;
+                BSString_Set_0d710(&item.s1, primaryText ? primaryText : str_Empty_19, 0);
                 item.s2.data = 0;
                 item.s2.size_cap = 0;
-                const char* p2 = cur->unk10;
-                BSString_Set_0d710(&item.s2, p2 ? p2 : str_Empty_19, 0);
+                const char* secondaryText = cur->unk10;
+                BSString_Set_0d710(&item.s2, secondaryText ? secondaryText : str_Empty_19, 0);
                 if (!InstalledContent_ProcessModChange(g_pInstalledContent, &item, false))
-                    v1 = true;
+                    needsPrompt = true;
                 ++cur;
             } while ((char*)cur - 8 != end);
         }
     }
     sub_140a68940(g_Main_Init_ptr);
-    if (!v1)
+    if (!needsPrompt)
         return;
 
     if (MemoryManager_Instance_uiinitFence != 2)

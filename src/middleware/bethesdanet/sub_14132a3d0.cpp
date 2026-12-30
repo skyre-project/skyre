@@ -167,22 +167,22 @@ struct Factory {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, char** req /* src: GUESS (low) */, Factory* a4) {
+extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, char** req /* src: GUESS (low) */, Factory* factory /* src: GUESS (medium) */) {
     Holder holder;
-    a4->vtbl[3](a4, &holder);
+    factory->vtbl[3](factory, &holder);
     holder.ptr->unk4B8 = key;
 
     Out result;
     bnet_UserRegistry_Find(&result, key);
 
-    SP v30 = {nullptr, nullptr};
+    SP userRef = {nullptr, nullptr};
     if (result.ctrl) {
         _InterlockedIncrement(&result.ctrl->uses);
     }
-    v30.ptr = result.ptr;
-    v30.ctrl = result.ctrl;
+    userRef.ptr = result.ptr;
+    userRef.ctrl = result.ctrl;
 
-    if (!std_shared_ptr_ReleaseAndTest(&v30)) {
+    if (!std_shared_ptr_ReleaseAndTest(&userRef)) {
         bnet_MakeErrorResult_0003000000000000_db5d0(object, &holder);
     } else {
         HeaderData headerData;
@@ -196,11 +196,11 @@ extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned lon
         JsonWriter_BeginObject((char*)&buffer);
         bnet_Telemetry_WriteCommonFields(&headerData.f0, &buffer);
 
-        const char* v8 = req[1];
+        const char* contentIdText = req[1];
         JsonWriter_BeginMember((char*)&buffer);
         JsonWriter_WriteKey(&buffer, "content_id");
         {
-            TempStr firstText(v8);
+            TempStr firstText(contentIdText);
             FixedString_Append_8b8d0(&buffer, firstText.c_str());
         }
 
@@ -213,8 +213,8 @@ extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned lon
         }
 
         if (req[3] && !bnet_IsNullOrEmpty(req[3])) {
-            char* v15 = bnet_TextOrEmpty(req[3]);
-            JsonWriter_WriteTextMember(&buffer, "content_version_id", v15);
+            char* versionText = bnet_TextOrEmpty(req[3]);
+            JsonWriter_WriteTextMember(&buffer, "content_version_id", versionText);
         }
 
         const char* escapedValue = bnet_TextOrEmpty(req[4]);

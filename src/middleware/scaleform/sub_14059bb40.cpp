@@ -15,35 +15,35 @@ struct RefPair {
 };
 }
 
-extern "C" __int64 sub_14059bb40(int** a1, s64 unusedArg /* src: GUESS (low) */) {
+extern "C" __int64 sub_14059bb40(int** eventRecord /* src: GUESS (low) */, s64 unusedArg /* src: GUESS (low) */) {
     unsigned char result = 1;
-    int eventType = **a1;
+    int eventType = **eventRecord;
     try {
         if (eventType == 0x12D) {
             RefPair t = {0, 0};
-            volatile long* rc = (volatile long*)a1[1];
+            volatile long* rc = (volatile long*)eventRecord[1];
             if (rc) {
                 _InterlockedIncrement(rc + 2);
-                rc = (volatile long*)a1[1];
+                rc = (volatile long*)eventRecord[1];
             }
-            t.p = *a1;
+            t.p = *eventRecord;
             t.rc = rc;
             result = sub_14059d5e0(&t);
         } else if ((unsigned)(eventType - 0x12E) <= 1) {
             RefPair t = {0, 0};
-            volatile long* rc = (volatile long*)a1[1];
+            volatile long* rc = (volatile long*)eventRecord[1];
             if (rc) {
                 _InterlockedIncrement(rc + 2);
-                rc = (volatile long*)a1[1];
+                rc = (volatile long*)eventRecord[1];
             }
-            t.p = *a1;
+            t.p = *eventRecord;
             t.rc = rc;
             result = sub_14059d030(&t, *(int*)t.p == 0x12F);
         }
     } catch (...) {
         throw;
     }
-    volatile long* obj = (volatile long*)a1[1];
+    volatile long* obj = (volatile long*)eventRecord[1];
     if (obj) {
         if (_InterlockedExchangeAdd(obj + 2, -1) - 1 == 0) {
             (**(void(__fastcall***)(volatile long*))obj)(obj);

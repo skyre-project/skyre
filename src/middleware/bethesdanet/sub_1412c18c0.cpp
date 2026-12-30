@@ -106,21 +106,22 @@ struct RawNode {
 
 }  // namespace
 
-extern "C" void sub_1412c18c0(void* a1, unsigned long long* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1412c18c0(void* a1, unsigned long long* payload /* src: GUESS (low) */) {
     (void)a1;
     BSPlatform_LogOperationResult_Stripped();
-    void* reqBase = BSPlatform_BSAsyncRequestMap_Find(a2[0]);
+    void* reqBase = BSPlatform_BSAsyncRequestMap_Find(payload[0]);
     if (reqBase) {
         Struct_1412c18c0_req* req = (Struct_1412c18c0_req*)RTDynamicCast_a97da(reqBase, 0, desc_14217baf8, desc_14217be20, 0);
         if (req) {
             HeapArr harr;
             ArrayAlloc& alloc = harr.alloc;
             ArrayBase& base = harr.base;
-            int res = BSPlatform_GetBNetResultFromError(a2[3]);
-            Struct_1412c18c0_v6* v6 = (Struct_1412c18c0_v6*)a2[1];
-            if (!res && v6) {
-                RawNode* cur = (RawNode*)v6->unk28;
-                RawNode* end = (RawNode*)v6->unk30;
+            int res = BSPlatform_GetBNetResultFromError(payload[3]);
+            Struct_1412c18c0_v6* nodes = (Struct_1412c18c0_v6*)payload[1];
+            if (!res && nodes) {
+                RawNode* cur = (RawNode*)nodes->unk28;
+                RawNode* end = (RawNode*)nodes->unk30;
                 ptrdiff_t count = end - cur;
                 if (cur != cur + count) {
                     do {
@@ -133,12 +134,12 @@ extern "C" void sub_1412c18c0(void* a1, unsigned long long* a2) {
                         func.vftbl = &vtbl_1417e1408;
                         BSPlatform_BSUserContent_ctor_84ba0(((Struct_1412c18c0_data_el*)alloc.data)[(size_t)idx].unk00, built);
                         ++cur;
-                    } while (cur != (RawNode*)v6->unk28 + ((RawNode*)v6->unk30 - (RawNode*)v6->unk28));
+                    } while (cur != (RawNode*)nodes->unk28 + ((RawNode*)nodes->unk30 - (RawNode*)nodes->unk28));
                 }
             }
             void* fn = req->unk80;
             if (fn) {
-                unsigned long long key = a2[0];
+                unsigned long long key = payload[0];
                 int resCopy = res;
                 (*(void (**)(void*, int*, unsigned long long*, ArrayAlloc*))(*(char**)fn + 0x10))(
                     fn, &resCopy, &key, &alloc);
@@ -158,11 +159,11 @@ extern "C" void sub_1412c18c0(void* a1, unsigned long long* a2) {
                 base.size = 0;
             }
         }
-        BSPlatform_BSAsyncRequestMap_Remove(a2[0]);
+        BSPlatform_BSAsyncRequestMap_Remove(payload[0]);
     }
-    void (*cleanup)(unsigned long long) = (void (*)(unsigned long long))a2[2];
+    void (*cleanup)(unsigned long long) = (void (*)(unsigned long long))payload[2];
     if (cleanup) {
-        cleanup(a2[1]);
+        cleanup(payload[1]);
     }
-    a2[1] = 0;
+    payload[1] = 0;
 }

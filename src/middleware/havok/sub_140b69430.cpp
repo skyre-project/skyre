@@ -19,13 +19,13 @@ struct Struct_140b69430_a1 {
 static_assert(sizeof(Struct_140b69430_a1) == 0xE0, "Struct_140b69430_a1 layout");
 }
 // sub_140b69430: store (1/m[0], 1/m[5], 1/m[10], old w) at this+0xD0.
-extern "C" void sub_140b69430(Struct_140b69430_a1* a1, const float* a2) {
+extern "C" void sub_140b69430(Struct_140b69430_a1* motion /* src: GUESS (high) */, const float* invDiag /* src: GUESS (high) */) {
     __m128 one = _mm_set_ss(1.0f);
-    float w = *(const float*)&a1->unkDC;
-    __m128 x = _mm_div_ss(one, _mm_set_ss(a2[0]));
-    __m128 y = _mm_div_ss(one, _mm_set_ss(a2[5]));
-    __m128 z = _mm_div_ss(one, _mm_set_ss(a2[10]));
+    float w = *(const float*)&motion->unkDC;
+    __m128 x = _mm_div_ss(one, _mm_set_ss(invDiag[0]));
+    __m128 y = _mm_div_ss(one, _mm_set_ss(invDiag[5]));
+    __m128 z = _mm_div_ss(one, _mm_set_ss(invDiag[10]));
     __m128 yw = _mm_unpacklo_ps(y, _mm_set_ss(w));
     __m128 xz = _mm_unpacklo_ps(x, z);
-    *(__m128*)((Struct_140b69430_a1_2*)a1)->unkD0 = _mm_unpacklo_ps(xz, yw);
+    *(__m128*)((Struct_140b69430_a1_2*)motion)->unkD0 = _mm_unpacklo_ps(xz, yw);
 }

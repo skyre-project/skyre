@@ -183,9 +183,9 @@ extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* 
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 extern "C" char GASGlobalContext_FindRegisteredClass(void* self, char* stringContext, long long className, long long* pctorFunction);  // 140d24c60
-extern "C" void GFxASCharacter_AddToOptimizedPlayList(GFxSprite* a1, char* a2);  // 140d310b0
+extern "C" void GFxASCharacter_AddToOptimizedPlayList(GFxSprite* sprite, char* movieRoot);  // 140d310b0
 extern "C" void GFxASCharacter_AddToPlayList(char* self, char* proot);  // 140d31170
 extern "C" void GFxASCharacter_RemoveFromOptimizedPlayList(char* self, char* movieRoot);  // 140d36b00
 extern "C" float GFxASCharacter_SetProtoToPrototypeOf(char* self, char* psrcObj);  // 140d38650

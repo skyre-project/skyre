@@ -29,7 +29,7 @@ struct StrBuf {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" hkStreamWriter* /* src: LE_MAP */ sub_140aa6330(hkNativeFileSystem* a1, void* a2) {
+extern "C" hkStreamWriter* /* src: LE_MAP */ sub_140aa6330(hkNativeFileSystem* a1, void* havokName /* src: GUESS (high) */) {
     StrBuf b;
     b.data = b.inl;
     b.cap = 0x80000080;
@@ -38,22 +38,22 @@ extern "C" hkStreamWriter* /* src: LE_MAP */ sub_140aa6330(hkNativeFileSystem* a
 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
-    hkStdioStreamWriter* v4 = (hkStdioStreamWriter*)mm->blockAlloc(0x20);
-    v4->memSizeAndFlags = 0x20;
+    hkStdioStreamWriter* stdioWriter = (hkStdioStreamWriter*)mm->blockAlloc(0x20);
+    stdioWriter->memSizeAndFlags = 0x20;
 
-    void* path = hkNativeFileSystem_s_havokToPlatformConvert(a2, &b);
-    void* v6 = hkStdioStreamWriter_ctor(v4, path);
+    void* path = hkNativeFileSystem_s_havokToPlatformConvert(havokName, &b);
+    void* rawWriter = hkStdioStreamWriter_ctor(stdioWriter, path);
 
     tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     mm = tls->heap;
-    hkBufferedStreamWriter* v8 = (hkBufferedStreamWriter*)mm->blockAlloc(0x30);
-    v8->memSizeAndFlags = 0x30;
+    hkBufferedStreamWriter* bufferedWriter = (hkBufferedStreamWriter*)mm->blockAlloc(0x30);
+    bufferedWriter->memSizeAndFlags = 0x30;
 
-    void* v9 = v8->ctor((char*)v6, 0x1000);
-    hkReferencedObject_RemoveReference((RefObj*)v6);
+    void* writer = bufferedWriter->ctor((char*)rawWriter, 0x1000);
+    hkReferencedObject_RemoveReference((RefObj*)rawWriter);
 
     b.len = 0;
     if (b.cap >= 0)
         ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(b.data, (unsigned int)(b.cap & 0x3fffffff));
-    return (hkStreamWriter*)v9;
+    return (hkStreamWriter*)writer;
 }

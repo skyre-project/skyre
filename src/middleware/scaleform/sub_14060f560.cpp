@@ -58,13 +58,14 @@ struct LockGuard {
 };
 }
 
-extern "C" void sub_14060f560(Struct_14060f560_self* callback /* src: GUESS (medium) */, void* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14060f560(Struct_14060f560_self* callback /* src: GUESS (medium) */, void* waiterTag /* src: GUESS (low) */) {
     Struct_14060f560_self* self = callback;
     if (!((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         char* unk38 = (char*)self->unk38;
         if (unk38) {
             unsigned n = 0x30;
-            void* p = a2;
+            void* p = waiterTag;
             (*(void (**)(void*, void*, void*))(*(char**)unk38 + 0x10))(unk38, &p, &n);
             unk38 = (char*)self->unk38;
         }
@@ -94,7 +95,7 @@ extern "C" void sub_14060f560(Struct_14060f560_self* callback /* src: GUESS (med
                         secondCallable = (*(void* (**)(void*, void*))(*(char**)copiedCallable))(copiedCallable, secondCopy);
                         copiedCallable = firstCallable;
                     }
-                    unk40 = a2;
+                    unk40 = waiterTag;
                     if (copiedCallable) {
                         void* d = firstCopy;
                         *(unsigned char*)&d = copiedCallable != (void*)firstCopy;
@@ -123,13 +124,13 @@ extern "C" void sub_14060f560(Struct_14060f560_self* callback /* src: GUESS (med
                 if (reinterpret_cast<unsigned char (*)(void*)>(BSSystemUtility_CallVirtualSlot8)(systemUtility) && !g_BNetLogin_bRunning) {
                     g_BNetLogin_bRunning = 1;
                     ((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk100 = (void*)sub_14060fa80;
-                    void* v14 = BSWin32SystemUtility_func();
-                    BSSystemUtility_CallVirtualSlot17((void***)v14);
+                    void* utilityHandle = BSWin32SystemUtility_func();
+                    BSSystemUtility_CallVirtualSlot17((void***)utilityHandle);
                 }
             } else {
                 if (unk38) {
                     unsigned n = 0;
-                    void* p = a2;
+                    void* p = waiterTag;
                     (*(void (**)(void*, void*, void*))(*(char**)unk38 + 0x10))(unk38, &p, &n);
                 }
             }

@@ -9,9 +9,10 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Mods_GetCollectionRequest_ctor_56220(void* self, long long* a2, char* a3, const wchar_t* a4);  // 141356220
 
-extern "C" void* sub_1412d8900(long long* a1, char* a2, const wchar_t* a3) {
-    void* v8 = g_bnet_ModDetails_dtor_pItem(0x23040);
-    long long controlBlock = a1[1];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412d8900(long long* sharedRef /* src: GUESS (medium) */, char* a2, const wchar_t* a3) {
+    void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
+    long long controlBlock = sharedRef[1];
     union {
         __m128i x;
         long long q[2];
@@ -19,10 +20,10 @@ extern "C" void* sub_1412d8900(long long* a1, char* a2, const wchar_t* a3) {
     copy.x = _mm_setzero_si128();
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
-        controlBlock = a1[1];
+        controlBlock = sharedRef[1];
     }
-    long long sessionObject = *a1;
+    long long sessionObject = *sharedRef;
     copy.q[1] = controlBlock;
     copy.q[0] = sessionObject;
-    return bnet_Mods_GetCollectionRequest_ctor_56220(v8, copy.q, a2, a3);
+    return bnet_Mods_GetCollectionRequest_ctor_56220(requestMem, copy.q, a2, a3);
 }

@@ -10,17 +10,18 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void hkbClipTriggerArray_dtor_e09b0(hkbClipTriggerArray*);  // 140ae09b0
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140ae24b0(hkbClipTriggerArray* self, char a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140ae24b0(hkbClipTriggerArray* self, char deleteFlags /* src: GUESS (high) */) {
     hkbClipTriggerArray_dtor_e09b0(self);
-    if (!(a2 & 1)) return self;
-    if (a2 & 4) {
+    if (!(deleteFlags & 1)) return self;
+    if (deleteFlags & 4) {
         ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x20);
         return self;
     }
-    unsigned short v4 = self->memSizeAndFlags;
-    unsigned int v5 = (v4 == 0xFFFF) ? 0x20u : (unsigned int)v4;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned int allocSize = (memSize == 0xFFFF) ? 0x20u : (unsigned int)memSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, allocSize);
     return self;
 }

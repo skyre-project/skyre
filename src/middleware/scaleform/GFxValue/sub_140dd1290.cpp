@@ -20,6 +20,7 @@ extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void* GASFnCall_Arg(void* a, unsigned int b);  // 140d0c7f0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd1290(GASFnCall* fnCall) {
     char* environment = (char*)fnCall->Env;
     if (environment) {
@@ -29,8 +30,8 @@ extern "C" void sub_140dd1290(GASFnCall* fnCall) {
         char* imeManager = foundManager;
         if (foundManager) {
             char* managerVtable = *(char**)foundManager;
-            char* v8 = (char*)GASFnCall_Arg(fnCall, 0);
-            double modeNumber = GASValue_ToNumber((Val*)v8, (char*)fnCall->Env);
+            char* modeArgument = (char*)GASFnCall_Arg(fnCall, 0);
+            double modeNumber = GASValue_ToNumber((Val*)modeArgument, (char*)fnCall->Env);
             unk08 = (*(unsigned char (**)(char*, long long))(managerVtable + 8))(imeManager, modeNumber);
         }
         GASValue* result = fnCall->Result;

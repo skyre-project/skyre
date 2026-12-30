@@ -4,7 +4,7 @@
 #include <stddef.h>
 
 extern "C" __int64* bnet_SmallVector_assign(__int64* self, __int64* other);  // 1413916e0
-extern "C" void bnet_SmallVector_bnet_OwnedPointer_dtor(__int64* a1);  // 141390c40
+extern "C" void bnet_SmallVector_bnet_OwnedPointer_dtor(__int64* self);  // 141390c40
 
 namespace {
 struct Elem {
@@ -18,12 +18,12 @@ struct Elem {
 };
 }
 
-extern "C" Elem* sub_14138e790(Elem* a1, Elem* a2) {
-    if (a1 == a2)
-        return a2;
-    Elem* cur = a1 + 1;
-    if (cur == a2)
-        return a2;
+extern "C" Elem* sub_14138e790(Elem* begin /* src: GUESS (medium) */, Elem* end /* src: GUESS (medium) */) {
+    if (begin == end)
+        return end;
+    Elem* cur = begin + 1;
+    if (cur == end)
+        return end;
 
     do {
         Elem val;
@@ -41,9 +41,9 @@ extern "C" Elem* sub_14138e790(Elem* a1, Elem* a2) {
         uint16_t v_w2 = val.w2;
         __int64* target_sub;
 
-        if (v_w0 < a1->w0 || (a1->w0 >= v_w0 && v_w2 < a1->w2)) {
+        if (v_w0 < begin->w0 || (begin->w0 >= v_w0 && v_w2 < begin->w2)) {
             Elem* dst = cur + 1;
-            if (cur != a1) {
+            if (cur != begin) {
                 Elem* src = cur;
                 do {
                     --dst;
@@ -53,15 +53,15 @@ extern "C" Elem* sub_14138e790(Elem* a1, Elem* a2) {
                     dst->w2 = src->w2;
                     dst->q1 = src->q1;
                     bnet_SmallVector_assign(dst->sub, src->sub);
-                } while (src != a1);
+                } while (src != begin);
                 v_w2 = val.w2;
                 v_w0 = val.w0;
             }
-            a1->w0 = v_w0;
-            target_sub = a1->sub;
-            a1->w1 = val.w1;
-            a1->q1 = val.q1;
-            a1->w2 = v_w2;
+            begin->w0 = v_w0;
+            target_sub = begin->sub;
+            begin->w1 = val.w1;
+            begin->q1 = val.q1;
+            begin->w2 = v_w2;
         } else {
             Elem* hole = cur;
             Elem* prev = cur;
@@ -90,7 +90,7 @@ extern "C" Elem* sub_14138e790(Elem* a1, Elem* a2) {
         bnet_SmallVector_assign(target_sub, val.sub);
         bnet_SmallVector_bnet_OwnedPointer_dtor(val.sub);
         ++cur;
-    } while (cur != a2);
+    } while (cur != end);
 
-    return a2;
+    return end;
 }

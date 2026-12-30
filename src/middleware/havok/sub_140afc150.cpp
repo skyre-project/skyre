@@ -35,13 +35,14 @@ extern "C" void hkbnpPhysicsInterface_createConstraintImpl(void* a, void* b, voi
 
 struct Opaque_140afc150_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140afc150_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" Struct_140afc150* sub_140afc150(Opaque_140afc150_a1* self, Opaque_140afc150_a2* world /* src: GUESS (medium) */, void* setup, Struct_140afc150_a4* targets) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    char* v9 = (char*)obj->blockAlloc(0x78);
-    Struct_140afc150* attachment = (Struct_140afc150*)v9;
-    if (v9) {
-        crt_memset(v9, 0, 0x78);
+    char* rawMem = (char*)obj->blockAlloc(0x78);
+    Struct_140afc150* attachment = (Struct_140afc150*)rawMem;
+    if (rawMem) {
+        crt_memset(rawMem, 0, 0x78);
         attachment->unk10 = 0x1FFFF;
         attachment->unk08 = hkbHandle_vftable;
         attachment->unk38 = hkbHandle_vftable;

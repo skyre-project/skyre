@@ -152,9 +152,9 @@ extern "C" long long sub_140ad01b0(hkbBehaviorGraph* self, long long* context, l
     hkbStateMachine* stateMachine = (hkbStateMachine*)hkbBehaviorGraph_getOrCreateNodeClone(self, key);
     stateMachine->nextStartStateIndexOverride = hkbStateMachine_getStateIndex(stateMachine, *(unsigned*)&((Struct_140ad01b0_transitionInfo*)transitionInfo)->unk34);
     for (;;) {
-        char* v15 = (char*)stateInfo->unk00;
+        char* stateTemplate = (char*)stateInfo->unk00;
         if ((*(char*)&self->isActive)) {
-            if (v15 == ((char*)self) || hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->activeNodeTemplateToIndexMap.unk00, v15, -1) != -1) break;
+            if (stateTemplate == ((char*)self) || hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->activeNodeTemplateToIndexMap.unk00, stateTemplate, -1) != -1) break;
         }
         char* nodeClone = hkbBehaviorGraph_getOrCreateNodeClone(self, (void*)stateInfo->unk00);
         int unk2C = curInfo->unk2C;

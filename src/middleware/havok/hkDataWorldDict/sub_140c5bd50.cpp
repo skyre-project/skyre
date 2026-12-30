@@ -115,7 +115,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void* hkString_strDup_a5e80(void* self);  // 140aa5e80
-extern "C" long long hkClassMemberAccessor_ctor_b0160(long long a1, unsigned long long* var, long long memberName);  // 140ab0160
+extern "C" long long hkClassMemberAccessor_ctor_b0160(long long self, unsigned long long* var, long long memberName);  // 140ab0160
 extern "C" char* hkClassMemberAccessor_asCstring(char* a, char* b);  // 140ab0220
 extern "C" unsigned long long hkClassMember_getClass(char* a);  // 140ab1040
 extern "C" int hkClassMember_getCstyleArraySize(char* a);  // 140ab1060
@@ -128,7 +128,7 @@ extern "C" unsigned int hkClass_getDescribedVersion(char* a);  // 140ab2140
 extern "C" unsigned long long hkClass_getAttribute(char* a, char* b);  // 140ab2380
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
-extern "C" void* hkDataClassDict_ctor(void* self, hkDataWorldDict* dataWorldDict, void* a3, int a4);  // 140c5d7c0
+extern "C" void* hkDataClassDict_ctor(void* self, hkDataWorldDict* dataWorldDict, void* nameHandle, int a4);  // 140c5d7c0
 extern "C" void hkDataWorldDict_ObjectTracker_trackClass(void* a, void* b);  // 140c63c40
 extern "C" void** hkDataWorldDict_ObjectTracker_internClassNameHandle(char* tab, void* out, unsigned long long key);  // 140c61840
 extern "C" int GetDataObjectType(unsigned int a, unsigned int b, void* c, unsigned int d);  // 140c65fb0
@@ -140,8 +140,8 @@ extern "C" hkDataClassImpl* sub_140c5bd50(hkDataWorldDict* self, hkClass* klass 
     hkDataClassDict* classMemory = (hkDataClassDict*)alloc->blockAlloc(0x60);
     classMemory->memSize = 0x60;
     unsigned int classVersion = hkClass_getDescribedVersion((char*)klass);
-    void* v7 = (void*)hkClass_getName((char*)klass);
-    Struct_140c5bd50_v8* dataClassDict = (Struct_140c5bd50_v8*)hkDataClassDict_ctor(classMemory, self, v7, classVersion);
+    void* className = (void*)hkClass_getName((char*)klass);
+    Struct_140c5bd50_v8* dataClassDict = (Struct_140c5bd50_v8*)hkDataClassDict_ctor(classMemory, self, className, classVersion);
     if (hkClass_getParent_b16d0((char*)klass)) {
         char* p = (char*)hkClass_getParent_b16d0((char*)klass);
         void* parentName = (void*)hkClass_getName(p);
@@ -182,57 +182,57 @@ extern "C" hkDataClassImpl* sub_140c5bd50(hkDataWorldDict* self, hkClass* klass 
                 char* memberDefault = (char*)hkClassMember_getAttribute((char*)object, DAT_1420c8b38);
                 if (memberDefault) {
                     unsigned long long memberAccessor[2];
-                    unsigned long long v42;
+                    unsigned long long internRef;
                     hkClassMemberAccessor_ctor_b0160((long long)memberAccessor, (unsigned long long*)memberDefault, (long long)str_typeName);
                     unsigned long long key = *(unsigned long long*)hkClassMemberAccessor_asCstring((char*)memberAccessor, 0);
-                    void** internClassNameHandle = hkDataWorldDict_ObjectTracker_internClassNameHandle((char*)self->tracker, &v42, key);
+                    void** internClassNameHandle = hkDataWorldDict_ObjectTracker_internClassNameHandle((char*)self->tracker, &internRef, key);
                     if (*internClassNameHandle)
                         hkReferencedObject_AddReference((char*)*internClassNameHandle);
                     hkReferencedObject_RemoveReference((RefObj*)g_InternedStringRefCounted);
                     unk08 = (char*)*internClassNameHandle;
-                    if (v42)
-                        hkReferencedObject_RemoveReference((RefObj*)v42);
-                    v42 = 0;
+                    if (internRef)
+                        hkReferencedObject_RemoveReference((RefObj*)internRef);
+                    internRef = 0;
                 } else {
                     unsigned long long enumClass = hkClassMember_getClass((char*)object);
                     char* enumDefault = (char*)hkClass_getAttribute((char*)enumClass, DAT_1420c8b38);
                     if (enumDefault) {
                         unsigned long long enumAccessor[8];
-                        unsigned long long v43;
+                        unsigned long long enumRef;
                         hkClassMemberAccessor_ctor_b0160((long long)enumAccessor, (unsigned long long*)enumDefault, (long long)str_typeName);
                         unsigned long long key = *(unsigned long long*)hkClassMemberAccessor_asCstring((char*)enumAccessor, 0);
-                        void** internClassNameHandle = hkDataWorldDict_ObjectTracker_internClassNameHandle((char*)self->tracker, &v43, key);
+                        void** internClassNameHandle = hkDataWorldDict_ObjectTracker_internClassNameHandle((char*)self->tracker, &enumRef, key);
                         if (*internClassNameHandle)
                             hkReferencedObject_AddReference((char*)*internClassNameHandle);
                         hkReferencedObject_RemoveReference((RefObj*)g_InternedStringRefCounted);
                         unk08 = (char*)*internClassNameHandle;
-                        if (v43)
-                            hkReferencedObject_RemoveReference((RefObj*)v43);
-                        v43 = 0;
+                        if (enumRef)
+                            hkReferencedObject_RemoveReference((RefObj*)enumRef);
+                        enumRef = 0;
                     } else {
                         unsigned long long memberClass = hkClassMember_getClass((char*)object);
                         unsigned long long memberClassName = hkClass_getName((char*)memberClass);
-                        unsigned long long v44;
-                        void** internClassNameHandle = hkDataWorldDict_ObjectTracker_internClassNameHandle((char*)self->tracker, &v44, memberClassName);
+                        unsigned long long memberRef;
+                        void** internClassNameHandle = hkDataWorldDict_ObjectTracker_internClassNameHandle((char*)self->tracker, &memberRef, memberClassName);
                         if (*internClassNameHandle)
                             hkReferencedObject_AddReference((char*)*internClassNameHandle);
                         hkReferencedObject_RemoveReference((RefObj*)g_InternedStringRefCounted);
                         unk08 = (char*)*internClassNameHandle;
-                        if (v44)
-                            hkReferencedObject_RemoveReference((RefObj*)v44);
-                        v44 = 0;
+                        if (memberRef)
+                            hkReferencedObject_RemoveReference((RefObj*)memberRef);
+                        memberRef = 0;
                     }
                 }
             }
         }
         void* unk00;
-        void* v34 = *(void**)curObject;
-        if (v34) {
-            void* classNameKey = v34;
+        void* pointedName = *(void**)curObject;
+        if (pointedName) {
+            void* classNameKey = pointedName;
             char* unk78 = (char*)((Struct_140c5bd50_tracker*)self->tracker)->unk78;
             unk00 = hkCachedHashMap_getWithDefault(unk78, classNameKey, 0);
             if (!unk00) {
-                unk00 = hkString_strDup_a5e80(v34);
+                unk00 = hkString_strDup_a5e80(pointedName);
                 hkCachedHashMap_insert_b5b10((Tab140ab5b10*)unk78, (const char*)unk00, unk00);
             }
         } else {

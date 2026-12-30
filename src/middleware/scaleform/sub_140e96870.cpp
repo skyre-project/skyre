@@ -128,16 +128,16 @@ __forceinline uint32_t SwapRB(uint32_t c) {
 
 }  // namespace
 
-extern "C" char sub_140e96870(Struct_140e96870_a1* a1, GFxVertexArray* a2, uintptr_t a3, float* a4) {
-    GFxVertexArray_Resize((unsigned int*)a2, a1->unk00);
+extern "C" char sub_140e96870(Struct_140e96870_a1* shapeSource /* src: GUESS (medium) */, GFxVertexArray* vertexArray /* src: GUESS (medium) */, uintptr_t indexOwner /* src: GUESS (medium) */, float* matrix /* src: GUESS (medium) */) {
+    GFxVertexArray_Resize((unsigned int*)vertexArray, shapeSource->unk00);
     uint32_t i = 0;
-    int fmt = *(int*)(void*)a2->pVertexDesc;
-    int maxStyle = a1->pFills ? a1->unk100 : 0;
+    int fmt = *(int*)(void*)vertexArray->pVertexDesc;
+    int maxStyle = shapeSource->pFills ? shapeSource->unk100 : 0;
 
-    uint32_t vtxCount = a1->unk00;
+    uint32_t vtxCount = shapeSource->unk00;
     for (uint32_t v = 0; v < vtxCount; ++v) {
-        uintptr_t page = ((uintptr_t*)a1->unk18)[((uint64_t)v >> 8)];
-        Struct_140e96870_vtxDesc* vtxDesc = (Struct_140e96870_vtxDesc*)*(uintptr_t*)(void**)&a2->pVertexDesc;
+        uintptr_t page = ((uintptr_t*)shapeSource->unk18)[((uint64_t)v >> 8)];
+        Struct_140e96870_vtxDesc* vtxDesc = (Struct_140e96870_vtxDesc*)*(uintptr_t*)(void**)&vertexArray->pVertexDesc;
         Struct_140e96870_elem* elem = (Struct_140e96870_elem*)&((Struct_140e96870_page_el*)page)[(uint8_t)v];
 
         Vec2f inPt;
@@ -146,11 +146,11 @@ extern "C" char sub_140e96870(Struct_140e96870_a1* a1, GFxVertexArray* a2, uintp
         inPt.x = elem->unk00;
         inPt.y = y;
 
-        uintptr_t dstVtx = *(uintptr_t*)&a2->pData + offset;
+        uintptr_t dstVtx = *(uintptr_t*)&vertexArray->pData + offset;
         Struct_140e67a50* handler = (Struct_140e67a50*)vtxDesc->unk08;
 
         Vec2f outPt;
-        GMatrix2D_Transform(a4, &outPt.x, &inPt.x);
+        GMatrix2D_Transform(matrix, &outPt.x, &inPt.x);
 
         if ((float)fabs(outPt.x) > 32767.0f) {
             if (outPt.x > 32767.0f)
@@ -170,7 +170,7 @@ extern "C" char sub_140e96870(Struct_140e96870_a1* a1, GFxVertexArray* a2, uintp
 
         uint32_t rawStyle = elem->unk08;
         int styleIdx = rawStyle & 0xFFFFFF;
-        uintptr_t styleBase = a1->pFills;
+        uintptr_t styleBase = shapeSource->pFills;
         bool flag = (styleIdx >= maxStyle) || (*(uint8_t*)&((Struct_140e96870_styleBase_el*)styleBase)[styleIdx].unk00 == 0);
 
         if ((int32_t)rawStyle < 0) {
@@ -189,13 +189,13 @@ extern "C" char sub_140e96870(Struct_140e96870_a1* a1, GFxVertexArray* a2, uintp
                 if (styleIdx >= maxStyle) {
                     (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x20))(
                         handler, dstVtx, 0xFFFFFFFF);
-                    c2 = a1->DefFactorRGB;
+                    c2 = shapeSource->DefFactorRGB;
                 } else if (flag) {
                     uint32_t c = *(uint32_t*)&((Struct_140e96870_styleBase_el*)styleBase)[styleIdx].unk08;
                     uint32_t swapped = SwapRB(c);
                     (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x20))(
                         handler, dstVtx, swapped);
-                    c2 = a1->DefFactorRGB;
+                    c2 = shapeSource->DefFactorRGB;
                 } else {
                     c2 = 0xFFFFFF;
                 }
@@ -212,16 +212,16 @@ extern "C" char sub_140e96870(Struct_140e96870_a1* a1, GFxVertexArray* a2, uintp
                 (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x20))(
                     handler, dstVtx, swapped);
             }
-            uint32_t c2 = a1->DefFactorRGB | 0xFF000000;
+            uint32_t c2 = shapeSource->DefFactorRGB | 0xFF000000;
             (*(void(__fastcall**)(void*, uintptr_t, uint32_t))((uintptr_t)handler->unk00 + 0x28))(
                 handler, dstVtx, c2);
         }
     }
 
-    if (a1->unkB8) {
-        U16Array* idxArr = (U16Array*)(a3 + 0x18);
+    if (shapeSource->unkB8) {
+        U16Array* idxArr = (U16Array*)(indexOwner + 0x18);
         do {
-            uintptr_t page = ((uintptr_t*)a1->unkD0)[((uint64_t)i >> 8)];
+            uintptr_t page = ((uintptr_t*)shapeSource->unkD0)[((uint64_t)i >> 8)];
             Struct_140e96870_tri* tri = (Struct_140e96870_tri*)&((Struct_140e96870_page_el*)page)[(uint8_t)i];
             uint16_t i2 = tri->unk08;
             uint16_t i1 = tri->unk04;
@@ -231,7 +231,7 @@ extern "C" char sub_140e96870(Struct_140e96870_a1* a1, GFxVertexArray* a2, uintp
             PushBackU16(idxArr, i1);
             PushBackU16(idxArr, i2);
             ++i;
-        } while (i < a1->unkB8);
+        } while (i < shapeSource->unkB8);
     }
 
     return 1;

@@ -45,7 +45,7 @@ extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" __int64* GASString_Substring(char*** a1, __int64* a2, int a3, int a4);  // 140d0ab60
+extern "C" __int64* GASString_Substring(char*** stringHolder, __int64* outRef, int startIndex, int endIndex);  // 140d0ab60
 extern "C" Struct_140d0ac40* GASString_ToLower(long long* self, void** out);
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void GASEnvironment_LogScriptWarning(char* self, const char* pfmt, ...);  // 140d2bd90
@@ -70,10 +70,10 @@ extern "C" void** sub_140dabb30(GASEnvironment* environment, long long* linkageI
         GFxResource_AddRef_077d0(localDef);
         const char* purl = *(const char**)*linkageId;
         if (((*purl - 'I') & 0xDF) == 0) {
-            char** v36;
-            GASString_ToLower(linkageId, (void**)&v36);
+            char** lowerName;
+            GASString_ToLower(linkageId, (void**)&lowerName);
             __int64 prefixText;
-            __int64* imagePrefix = GASString_Substring(&v36, &prefixText, 0, 6);
+            __int64* imagePrefix = GASString_Substring(&lowerName, &prefixText, 0, 6);
             int cmp1 = strcmp(*(const char**)*imagePrefix, "img://");
             ReleaseASStr(prefixText);
             bool is_img;
@@ -81,12 +81,12 @@ extern "C" void** sub_140dabb30(GASEnvironment* environment, long long* linkageI
                 is_img = true;
             } else {
                 __int64 longPrefixText;
-                __int64* longPrefix = GASString_Substring(&v36, &longPrefixText, 0, 8);
+                __int64* longPrefix = GASString_Substring(&lowerName, &longPrefixText, 0, 8);
                 int cmp2 = strcmp(*(const char**)*longPrefix, "imgps://");
                 ReleaseASStr(longPrefixText);
                 is_img = (cmp2 == 0);
             }
-            ReleaseASStr((__int64)v36);
+            ReleaseASStr((__int64)lowerName);
             if (is_img) {
                 GFxMovieRoot* r = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)environment);
                 uintptr_t stateBagAddress = (uintptr_t)r->pStateBag;

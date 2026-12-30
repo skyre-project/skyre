@@ -34,26 +34,27 @@ struct Guard {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140598e00() {
-    long long v0 = 0;
+    long long downloadResult = 0;
     Guard g;
-    Struct_140598e00* v1 = (Struct_140598e00*)g_MissingContent_CancelAndClear_pNode;
-    if (v1) {
-        g.a = v1->unk00;
-        g.b = v1->unk04;
+    Struct_140598e00* pendingNode = (Struct_140598e00*)g_MissingContent_CancelAndClear_pNode;
+    if (pendingNode) {
+        g.a = pendingNode->unk00;
+        g.b = pendingNode->unk04;
         const char* def = str_Empty_19;
-        const char* p = (const char*)v1->unk08;
+        const char* p = (const char*)pendingNode->unk08;
         BSString_Set_0d710((BSStr*)&g, p ? p : def, 0);
         char v7[16];
         (void)v7;
-        const char* q = (const char*)v1->unk18;
-        char v8[24];
-        BSString_Set_0d710((BSStr*)v8, q ? q : def, 0);
-        g_MissingContent_CancelAndClear_pNode = v1->unk28;
-        BSPlatform_ContentId_dtor((char*)v1);
-        ((void (*)(void*, unsigned))operator_delete_sized)(v1, 0x30);
+        const char* q = (const char*)pendingNode->unk18;
+        char nameBuffer[24];
+        BSString_Set_0d710((BSStr*)nameBuffer, q ? q : def, 0);
+        g_MissingContent_CancelAndClear_pNode = pendingNode->unk28;
+        BSPlatform_ContentId_dtor((char*)pendingNode);
+        ((void (*)(void*, unsigned))operator_delete_sized)(pendingNode, 0x30);
         long long r = RequestContentDownload(&g, 0xff, 0x102);
-        v0 = r;
+        downloadResult = r;
         if (r == -1) {
             if (g_MemoryManager_InitWithRootPath_ptr) {
                 ClearMissingContentDownload();
@@ -65,5 +66,5 @@ extern "C" long long sub_140598e00() {
     } else {
         NotifyMissingContentFinished();
     }
-    return v0;
+    return downloadResult;
 }

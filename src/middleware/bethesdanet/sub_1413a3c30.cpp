@@ -102,12 +102,12 @@ struct ErrorBuf {
 
 }  // namespace
 
-extern "C" void** sub_1413a3c30(void** client /* src: GUESS (medium) */, void** a2, Struct_1413a3c30_a3* reply /* src: GUESS (medium) */) {
-    void* jsonNode = a2;
+extern "C" void** sub_1413a3c30(void** client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_1413a3c30_a3* reply /* src: GUESS (medium) */) {
+    void* jsonNode = out;
     sub_1413a32e0(client, reply);
     long long status = bnet_CommerceResultFromHttpStatus(reply->status, reply->code, reply->context);
     if (bnet_HttpResponse_HasError((char*)reply)) {
-        (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, a2, status);
+        (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, out, status);
     } else {
         char* root = bnet_HttpResponse_GetJson((char*)reply);
         if (((unsigned int (*)(char*, const char*, void*))FindJsonMemberDefault)(root, "platform.response", &jsonNode)) {
@@ -120,7 +120,7 @@ extern "C" void** sub_1413a3c30(void** client /* src: GUESS (medium) */, void** 
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in ServerlessDebitRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, a2, 0x1000000010001LL);
+            (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, out, 0x1000000010001LL);
         } else {
             Struct_1413a3c30_obj* obj = (Struct_1413a3c30_obj*)g_bnet_ModDetails_dtor_pItem(0xD0);
             memset(&obj->unk21, 0, 0xAF);
@@ -152,7 +152,7 @@ extern "C" void** sub_1413a3c30(void** client /* src: GUESS (medium) */, void** 
             ConvertServerlessTransactionResult((const char*)jsonNode, (__int64)obj, (const char*)&parseErr, (const char*)&errBuf);
             if (parseErr) {
                 (*(void (**)(void**, char*))(*(char**)client + 0x30))(client, errBuf.text);
-                (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, a2, parseErr);
+                (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, out, parseErr);
                 Delete_a25b0((void**)obj);
             } else {
                 Struct_1413a3c30_subObj* subObj = (Struct_1413a3c30_subObj*)client[0x4605];
@@ -170,8 +170,8 @@ extern "C" void** sub_1413a3c30(void** client /* src: GUESS (medium) */, void** 
                 dest->unk4C8 = 1;
                 void* finalPtr = client[0x4605];
                 client[0x4605] = 0;
-                a2[0] = finalPtr;
-                a2[1] = (void*)&bnet_DeleteObject_09e30;
+                out[0] = finalPtr;
+                out[1] = (void*)&bnet_DeleteObject_09e30;
                 if (oldDel) {
                     oldDel(0);
                 }
@@ -179,5 +179,5 @@ extern "C" void** sub_1413a3c30(void** client /* src: GUESS (medium) */, void** 
             guard.del = 0;
         }
     }
-    return a2;
+    return out;
 }

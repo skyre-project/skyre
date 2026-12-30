@@ -18,9 +18,10 @@ extern "C" char DAT_141b58020[];
 extern "C" void Json_BuiltStyledStreamWriter_writeCommentBeforeValue(void* self, long long valueParam);  // 140a92fa0
 extern "C" void* std_write_78a60(void* p, unsigned char c);  // 140a78a60
 extern "C" void std_Insert_string(void* dst, const void* src, unsigned long long n);  // 140a7a870
-extern "C" void Json_BuiltStyledStreamWriter_writeValue_93840(Json__BuiltStyledStreamWriter* self, long long a2);  // 140a93840
+extern "C" void Json_BuiltStyledStreamWriter_writeValue_93840(Json__BuiltStyledStreamWriter* self, long long node);  // 140a93840
 extern "C" void Json_BuiltStyledStreamWriter_writeValue_92680(Json__BuiltStyledStreamWriter* self, long long a2);  // 140a92680
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140a91490(Json__BuiltStyledStreamWriter* self, long long root /* name src: FO4_PDB */, long long sout /* name src: FO4_PDB */) {
     *(char*)&self->unkD8 &= 0xfe;
     Struct_140a91490_rdi* rdi = (Struct_140a91490_rdi*)&self->indentString;
@@ -28,17 +29,17 @@ extern "C" long long sub_140a91490(Json__BuiltStyledStreamWriter* self, long lon
     *(long long*)&self->sout = sout;
     std_string_assign_0d1b0((long long*)rdi, str_Empty_19, 0);
     Json_BuiltStyledStreamWriter_writeCommentBeforeValue(self, root);
-    unsigned char v6 = (unsigned char)(char)self->unkD8;
-    if ((v6 & 2) == 0 && self->indentationSize) {
-        void* v7 = std_write_78a60(self->sout, 0xa);
+    unsigned char stateFlags = (unsigned char)(char)self->unkD8;
+    if ((stateFlags & 2) == 0 && self->indentationSize) {
+        void* soutRef = std_write_78a60(self->sout, 0xa);
         unsigned long long r8 = rdi->unk10;
         char* p = (char*)rdi;
         if (rdi->unk18 >= 0x10)
             p = (char*)rdi->unk00;
-        std_Insert_string(v7, p, r8);
-        v6 = (unsigned char)(char)self->unkD8;
+        std_Insert_string(soutRef, p, r8);
+        stateFlags = (unsigned char)(char)self->unkD8;
     }
-    self->unkD8 = (char)(v6 | 2);
+    self->unkD8 = (char)(stateFlags | 2);
     Json_BuiltStyledStreamWriter_writeValue_93840(self, root);
     Json_BuiltStyledStreamWriter_writeValue_92680(self, root);
     char* q = (char*)&self->unkB8;

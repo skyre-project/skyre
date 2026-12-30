@@ -67,6 +67,7 @@ extern "C" void GString_ctor_fc9d0(void* p);  // 140cfc9d0
 extern "C" void GString_EscapeSpecialHTML(long long a, unsigned int b, long long* c);  // 140cfe590
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d19760(GASFnCall* fnCall /* src: GUESS (medium) */) {
     unsigned char* unk08 = (unsigned char*)(char*)fnCall->Result;
     char unk10 = 0;
@@ -74,18 +75,18 @@ extern "C" char sub_140d19760(GASFnCall* fnCall /* src: GUESS (medium) */) {
     *unk08 = 0;
     if (fnCall->NArgs == 1) {
         long long unk30 = (long long)fnCall->Env;
-        long long v5 = GASFnCall_Arg(fnCall, 0);
-        Struct_140d19760_v14* v14;
-        long long v13;
-        GASValue_ToStringImpl((char*)v5, (long long*)&v14, unk30, -1, 0);
-        GString_ctor_fc9d0(&v13);
-        long long unk00 = v14->unk00;
-        unsigned int length = GASString_GetLength((long long*)&v14);
-        GString_EscapeSpecialHTML(unk00, length, &v13);
+        long long argSlot = GASFnCall_Arg(fnCall, 0);
+        Struct_140d19760_v14* srcText;
+        long long escaped;
+        GASValue_ToStringImpl((char*)argSlot, (long long*)&srcText, unk30, -1, 0);
+        GString_ctor_fc9d0(&escaped);
+        long long unk00 = srcText->unk00;
+        unsigned int length = GASString_GetLength((long long*)&srcText);
+        GString_EscapeSpecialHTML(unk00, length, &escaped);
         GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
             ((Struct_140d19760_unkF0*)(((Struct_140d19760_unk30*)(long long)fnCall->Env)->unkF0))->unk4F8,
-            ((GString__DataDesc*)(v13 & ~3ULL))->Data,
-            *(unsigned long long*)(v13 & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL);
+            ((GString__DataDesc*)(escaped & ~3ULL))->Data,
+            *(unsigned long long*)(escaped & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL);
         ++stringNode->RefCount;
         GASValue* resultValue = (GASValue*)(char*)fnCall->Result;
         if (resultValue->T >= 5)
@@ -96,11 +97,11 @@ extern "C" char sub_140d19760(GASFnCall* fnCall /* src: GUESS (medium) */) {
         stringNode->RefCount = unk10;
         if (!unk10)
             GASStringNode_ReleaseNode((Obj*)stringNode);
-        if (_InterlockedExchangeAdd(&((GString__DataDesc*)(v13 & ~3ULL))->RefCount, -1) == 1)
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v13 & ~3ULL));
-        long long v10 = (long long)v14;
-        if (--v14->unk10 == 0)
-            GASStringNode_ReleaseNode((Obj*)v10);
+        if (_InterlockedExchangeAdd(&((GString__DataDesc*)(escaped & ~3ULL))->RefCount, -1) == 1)
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(escaped & ~3ULL));
+        long long textHold = (long long)srcText;
+        if (--srcText->unk10 == 0)
+            GASStringNode_ReleaseNode((Obj*)textHold);
     }
     return unk10;
 }

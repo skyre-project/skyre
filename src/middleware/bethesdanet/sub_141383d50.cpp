@@ -5,7 +5,7 @@
 #include <new>
 
 extern "C" void bnet_ServerAddress_ctor(void* self);  // 141384130
-extern "C" void bnet_ServerAddress_dtor(char* a1);  // 1412f9f40
+extern "C" void bnet_ServerAddress_dtor(char* self);  // 1412f9f40
 extern "C" long long* bnet_FixedString_assign_84270(long long* self, long long* other);  // 141384270
 
 namespace {
@@ -34,8 +34,8 @@ struct ArrayWrap {
 };
 }
 
-extern "C" void* sub_141383d50(void* a1, const void* a2) {
-    __assume(a1 != nullptr);
-    new (a1) ArrayWrap((const char*)a2);
-    return a1;
+extern "C" void* sub_141383d50(void* dest /* src: GUESS (low) */, const void* a2) {
+    __assume(dest != nullptr);
+    new (dest) ArrayWrap((const char*)a2);
+    return dest;
 }

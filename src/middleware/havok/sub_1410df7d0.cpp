@@ -76,11 +76,12 @@ extern "C" void* DAT_1420bce08[];
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
+extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* dest);  // 140c03870
 
-extern "C" void sub_1410df7d0(void* a1, hkpCharacterRigidBody* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1410df7d0(void* a1, hkpCharacterRigidBody* charBody /* src: GUESS (medium) */) {
     (void)a1;
-    if (a2->verticalContactPoints.size == 0)
+    if (charBody->verticalContactPoints.size == 0)
         return;
 
     Arr16 arr;
@@ -88,7 +89,7 @@ extern "C" void sub_1410df7d0(void* a1, hkpCharacterRigidBody* a2) {
     arr.size = 0;
     arr.capAndFlags = 0x80000000;
 
-    hkpLinkedCollidable_getCollisionEntriesSorted((char*)&a2->character->collidable.shape, &arr);
+    hkpLinkedCollidable_getCollisionEntriesSorted((char*)&charBody->character->collidable.shape, &arr);
 
     int64_t count = arr.size;
     if (count > 0) {
@@ -127,12 +128,12 @@ extern "C" void sub_1410df7d0(void* a1, hkpCharacterRigidBody* a2) {
                 (*(void(__fastcall**)(char*, LocalArrU16*))(*(char**)obj + 0x60))((char*)obj, &keys);
 
                 int keysSize = keys.size;
-                int idx = a2->verticalContactPoints.size - 1;
+                int idx = charBody->verticalContactPoints.size - 1;
                 int64_t idx64 = idx;
                 if (idx64 >= 0) {
                     int64_t byteOff = idx64 * 0x30;
                     do {
-                        char* items = (char*)a2->verticalContactPoints.data;
+                        char* items = (char*)charBody->verticalContactPoints.data;
                         if (((Struct_1410df7d0_items*)((char*)items + byteOff))->unk20 == (char*)obj) {
                             int i = 0;
                             int64_t i64 = 0;
@@ -141,18 +142,18 @@ extern "C" void sub_1410df7d0(void* a1, hkpCharacterRigidBody* a2) {
                                 while (true) {
                                     uint16_t k = keys.data[i64];
                                     __m128* pVec = (*(__m128 * (__fastcall**)(char*, uint32_t))(*(char**)obj + 0x58))((char*)obj, k);
-                                    __m128 v0 = *(__m128*)(items + byteOff);
-                                    __m128 v1 = _mm_cmpeq_ps(pVec[1], *(__m128*)&((Struct_1410df7d0_items*)((char*)items + byteOff))->unk10[0]);
-                                    v0 = _mm_cmpeq_ps(v0, pVec[0]);
-                                    if (_mm_movemask_ps(_mm_and_ps(v1, v0)) == 0xF) {
+                                    __m128 vertPos = *(__m128*)(items + byteOff);
+                                    __m128 vertAux = _mm_cmpeq_ps(pVec[1], *(__m128*)&((Struct_1410df7d0_items*)((char*)items + byteOff))->unk10[0]);
+                                    vertPos = _mm_cmpeq_ps(vertPos, pVec[0]);
+                                    if (_mm_movemask_ps(_mm_and_ps(vertAux, vertPos)) == 0xF) {
                                         ((int*)pVec)[3] = 0x3FFA2BB3;
-                                        void* arg3 = *(void**)&a2->character->simulationIsland;
-                                        (*(void(__fastcall**)(char*, uint32_t, void*))(*(char**)obj + 0x28))((char*)obj, k, arg3);
+                                        void* simIsland = *(void**)&charBody->character->simulationIsland;
+                                        (*(void(__fastcall**)(char*, uint32_t, void*))(*(char**)obj + 0x28))((char*)obj, k, simIsland);
 
-                                        int newCount = --(a2->verticalContactPoints.size);
+                                        int newCount = --(charBody->verticalContactPoints.size);
                                         if (newCount != idx) {
-                                            uint64_t* dst = (uint64_t*)((char*)a2->verticalContactPoints.data + byteOff);
-                                            intptr_t diff = ((char*)&((Struct_hkpCharacterRigidBody_verticalContactPoints_data_el*)a2->verticalContactPoints.data)[(int64_t)newCount]) - (char*)dst;
+                                            uint64_t* dst = (uint64_t*)((char*)charBody->verticalContactPoints.data + byteOff);
+                                            intptr_t diff = ((char*)&((Struct_hkpCharacterRigidBody_verticalContactPoints_data_el*)charBody->verticalContactPoints.data)[(int64_t)newCount]) - (char*)dst;
                                             int64_t words = 6;
                                             do {
                                                 *dst = *(uint64_t*)((char*)dst + diff);
@@ -208,7 +209,7 @@ extern "C" void sub_1410df7d0(void* a1, hkpCharacterRigidBody* a2) {
     }
 
     unsigned int capFlags = arr.capAndFlags;
-    a2->verticalContactPoints.size = 0;
+    charBody->verticalContactPoints.size = 0;
     arr.size = 0;
     if ((int)capFlags >= 0) {
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(arr.data, (capFlags & 0x3FFFFFFFu) << 4);

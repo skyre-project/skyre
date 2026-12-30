@@ -25,9 +25,9 @@ struct Guard {
 }
 
 // Moves a 16-byte pair out of sub_141333570's result into a2, then runs the guard's callback.
-extern "C" void** sub_14133b6e0(Struct_14133b6e0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void** a3, unsigned long long a4) {
+extern "C" void** sub_14133b6e0(Struct_14133b6e0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void** callbackArg /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    void** functional = bnet_std_Functional_ctor_33570((void**)&g, (void**)&self->unk08, a3, a4);
+    void** functional = bnet_std_Functional_ctor_33570((void**)&g, (void**)&self->unk08, callbackArg, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

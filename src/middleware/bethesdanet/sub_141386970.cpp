@@ -17,12 +17,12 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" char DAT_141ae63e8[];
 
-extern "C" void sub_141386970(Struct_141386970_a1* a1) {
+extern "C" void sub_141386970(Struct_141386970_a1* self /* src: GUESS (medium) */) {
     try {
-        CRT_EHVectorDestructorIterator(&a1->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
+        CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
     } catch (...) {
         throw;
     }
-    ((void**)a1)[0x1D] = bnet_IProducerConsumerQueue_Job_vftable;
-    bnet_TaskList_dtor((void**)a1);
+    ((void**)self)[0x1D] = bnet_IProducerConsumerQueue_Job_vftable;
+    bnet_TaskList_dtor((void**)self);
 }

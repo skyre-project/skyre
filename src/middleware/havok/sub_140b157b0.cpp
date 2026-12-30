@@ -46,14 +46,14 @@ struct Struct_140b157b0_body {
 static_assert(sizeof(Struct_140b157b0_body) == 0x128, "Struct_140b157b0_body layout");
 }
 
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
 extern "C" void hkRotation_renormalize(void* p);  // 140aa4160
 extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
-extern "C" void hkpShapePhantom_SetTransform(char* a1, float* a2);  // 140b65e30
+extern "C" void hkpShapePhantom_SetTransform(char* phantom, float* a2);  // 140b65e30
 extern "C" char* hkbContext_getWorld(void* self);  // 140acae70
 extern "C" __m128* hkbContext_getWorldUpWS(void* self);  // 140acaea0
-extern "C" void hkpWorld_getClosestPoints(void* a1, void* a2, void* a3, void* a4);  // 140b5a190
+extern "C" void hkpWorld_getClosestPoints(void* worldRef, void* a2, void* a3, void* a4);  // 140b5a190
 extern "C" float acosf_a98fa(float x);  // 1415a98fa
 
 extern "C" char vtbl_141867190[];
@@ -92,9 +92,9 @@ struct __declspec(align(16)) AllCdPointCollector {
 }  // namespace
 
 struct Opaque_140b157b0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b157b0(hkbProxyModifier* a1, Opaque_140b157b0_a2* a2, Struct_140b157b0_a3* a3) {
-    Struct_140b157b0_body* body = (Struct_140b157b0_body*)a1->phantom;
-    float* quat = &a3->unk10;
+extern "C" void sub_140b157b0(hkbProxyModifier* proxy /* src: GUESS (medium) */, Opaque_140b157b0_a2* context /* src: GUESS (medium) */, Struct_140b157b0_a3* quatIn /* src: GUESS (medium) */) {
+    Struct_140b157b0_body* body = (Struct_140b157b0_body*)proxy->phantom;
+    float* quat = &quatIn->unk10;
 
     Transform64 prevTransform;
     Transform64 newTransform;
@@ -112,9 +112,9 @@ extern "C" void sub_140b157b0(hkbProxyModifier* a1, Opaque_140b157b0_a2* a2, Str
 
     hkRotation_set((float*)&newTransform, quat);
     hkRotation_renormalize(&newTransform);
-    hkpShapePhantom_SetTransform((char*)a1->phantom, (float*)&newTransform);
+    hkpShapePhantom_SetTransform((char*)proxy->phantom, (float*)&newTransform);
 
-    if ((uint8_t)a1->ignoreCollisionDuringRotation == 0) {
+    if ((uint8_t)proxy->ignoreCollisionDuringRotation == 0) {
         AllCdPointCollector collector;
         collector.vftable = vtbl_141867190;
         collector.earlyOutDistance = kFloat_3p40282e38;
@@ -122,10 +122,10 @@ extern "C" void sub_140b157b0(hkbProxyModifier* a1, Opaque_140b157b0_a2* a2, Str
         collector.size = 0;
         collector.capacityAndFlags = 0x80000008;
 
-        hkpWorld* w1 = (hkpWorld*)hkbContext_getWorld(a2);
-        Struct_140b157b0_body2* body2 = (Struct_140b157b0_body2*)a1->phantom;
+        hkpWorld* w1 = (hkpWorld*)hkbContext_getWorld(context);
+        Struct_140b157b0_body2* body2 = (Struct_140b157b0_body2*)proxy->phantom;
         void* env = w1->collisionInput;
-        char* w2 = hkbContext_getWorld(a2);
+        char* w2 = hkbContext_getWorld(context);
         hkpWorld_getClosestPoints(w2, &body2->unk20, env, &collector);
 
         int count = collector.size;
@@ -142,7 +142,7 @@ extern "C" void sub_140b157b0(hkbProxyModifier* a1, Opaque_140b157b0_a2* a2, Str
 
                 while (true) {
                     CdPoint* pts = collector.data;
-                    __m128* upPtr = hkbContext_getWorldUpWS(a2);
+                    __m128* upPtr = hkbContext_getWorldUpWS(context);
                     __m128 prod = _mm_mul_ps(*upPtr, *(__m128*)&((Struct_140b157b0_pts*)((char*)pts + offset))->unk10[0]);
                     __m128 y = _mm_shuffle_ps(prod, prod, 0x55);
                     __m128 xy = _mm_add_ss(y, prod);
@@ -163,8 +163,8 @@ extern "C" void sub_140b157b0(hkbProxyModifier* a1, Opaque_140b157b0_a2* a2, Str
                         angle = zero;
                     }
 
-                    if (angle > a1->maxSlopeForRotation * degToRad) {
-                        hkpShapePhantom_SetTransform((char*)a1->phantom, (float*)&prevTransform);
+                    if (angle > proxy->maxSlopeForRotation * degToRad) {
+                        hkpShapePhantom_SetTransform((char*)proxy->phantom, (float*)&prevTransform);
                         hkQuaternion_set((unsigned*)quat, (float*)&prevTransform);
                         break;
                     }

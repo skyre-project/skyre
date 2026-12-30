@@ -29,7 +29,7 @@ struct Struct_1410fa000_r8 {
 static_assert(sizeof(Struct_1410fa000_r8) == 0xA20, "Struct_1410fa000_r8 layout");
 }
 extern "C" char DAT_1420bce08[];
-extern "C" __int64 sub_1410fa000(__int64* a1) {
+extern "C" __int64 sub_1410fa000(__int64* poolHead /* src: GUESS (medium) */) {
     void* unkA00 = 0;
     Struct_1410fa000_r8* r8 = (Struct_1410fa000_r8*)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockAlloc(0xa20);
     void** unk9B0 = (void**)&r8->unk9B0;
@@ -43,8 +43,8 @@ extern "C" __int64 sub_1410fa000(__int64* a1) {
     r8->unkA18 = 0;
     r8->unkA00 = unkA00;
     r8->unkA08 = 0;
-    *(long long*)&r8->unkA10 = *a1;
-    *a1 = (__int64)r8;
+    *(long long*)&r8->unkA10 = *poolHead;
+    *poolHead = (__int64)r8;
     Struct_1410fa000_v6* unkA10 = (Struct_1410fa000_v6*)r8->unkA10;
     if (unkA10)
         unkA10->unkA08 = (char*)r8;

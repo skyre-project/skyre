@@ -43,9 +43,9 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" unsigned long long* std_string_ctor_0cbc0(unsigned long long* self, unsigned long long* other);  // 14010cbc0
 
 // Table insert: grow-if-needed, allocate 0x40-byte node into empty bucket, copy record, return +0x38 field.
-extern "C" unsigned long long sub_140a89830(Struct_140a89830_a1* object /* src: GUESS (low) */, Struct_140a89830_a2* a2p) {
+extern "C" unsigned long long sub_140a89830(Struct_140a89830_a1* object /* src: GUESS (low) */, Struct_140a89830_a2* record /* src: GUESS (high) */) {
     Struct_140a89830_a1* std = object;
-    Struct_140a89830_a2* copy = a2p;
+    Struct_140a89830_a2* copy = record;
     unsigned long long unk10 = std->unk10;
     if (unk10 <= std->unk20 + 1) {
         std_deque_T_Growmap(object, 1);

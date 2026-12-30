@@ -21,6 +21,7 @@ extern "C" int hkString_strLen(void* p);  // 140aa5a90
 extern "C" void hkString_strCpy(char* dst, void* src);  // 140aa5a40
 extern "C" void hkTrackerTypeTreeNode_dumpType(int* t, void** v);  // 140abb660
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140aba8f0(hkTrackerTypeTreeTextCache* self, int* type) {
     if (!type)
         return -1;
@@ -30,30 +31,30 @@ extern "C" int sub_140aba8f0(hkTrackerTypeTreeTextCache* self, int* type) {
     void* stream[4];
     unsigned char buffer[256];
     hkOstream_hkOstream_FromMemory(stream, buffer, 0x100, true);
-    const char* v5;
+    const char* prefix;
     if (*type != 3) {
         if (*type == 0x11) {
-            v5 = str_enum;
+            prefix = str_enum;
             goto L8;
         }
         if (*type != 0x12)
             goto L9;
     }
-    v5 = str_class;
+    prefix = str_class;
 L8:
-    hkOstream_write_char_const((char*)stream, v5);
+    hkOstream_write_char_const((char*)stream, prefix);
 L9:
     hkTrackerTypeTreeNode_dumpType(type, stream);
     int n = hkString_strLen(buffer);
     long long unk18 = self->typeNames.size;
     int textSize = n + 1;
     int capacity = self->typeNames.capacityAndFlags & 0x3fffffff;
-    int v10 = (int)unk18 + textSize;
+    int newOffset = (int)unk18 + textSize;
     if (capacity < (int)unk18 + textSize) {
         int doubledCapacity = 2 * capacity;
-        if (v10 < doubledCapacity)
-            v10 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->typeNames.data, v10, 1);
+        if (newOffset < doubledCapacity)
+            newOffset = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->typeNames.data, newOffset, 1);
     }
     self->typeNames.size += textSize;
     hkString_strCpy((char*)self->typeNames.data + unk18, buffer);

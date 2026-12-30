@@ -114,7 +114,7 @@ static_assert(sizeof(Struct_140d386e0_v19) == 0x20, "Struct_140d386e0_v19 layout
 struct ArrHdr;
 
 extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
-extern "C" long long GArray_GASValue_dtor(ArrHdr* a1);  // 140d30610
+extern "C" long long GArray_GASValue_dtor(ArrHdr* arrHdr);  // 140d30610
 extern "C" unsigned long long* GArrayBase_GArrayData_assign(unsigned long long* self, Struct_140d36de0* other);  // 140d30b60
 extern "C" __int64 GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_findIndex(void* t, void* key);  // 140d30130
 extern "C" void GArrayDataBase_GASValue_Resize_36f90(Struct_140d36de0* a, void* b, __int64 n);  // 140d36f90
@@ -149,21 +149,21 @@ extern "C" __int64 sub_140d386e0(Struct_140d386e0_a1* self /* src: GUESS (medium
     void* (*alloc)(void*, char*, unsigned int, int*) =
         *(void* (**)(void*, char*, unsigned int, int*))(*(char**)mm + 0x70);
     Struct_140d36de0* newHandlers = (Struct_140d36de0*)alloc(mm, (char*)self, 0x18, &allocationInfo);
-    Struct_140d36de0* v12 = newHandlers;
+    Struct_140d36de0* handlerArr = newHandlers;
     if (newHandlers) {
         newHandlers->unk00 = 0;
         newHandlers->unk08 = 0;
         newHandlers->unk10 = 0;
     } else {
-        v12 = 0;
+        handlerArr = 0;
     }
-    GArrayDataBase_GASValue_Resize_36f90(v12, v12, (long long)v12->unk08 + 1);
-    GASValue_ctor_0b700((char*)v12->unk00 + ((long long)v12->unk08 << 5) - 0x20, action);
+    GArrayDataBase_GASValue_Resize_36f90(handlerArr, handlerArr, (long long)handlerArr->unk08 + 1);
+    GASValue_ctor_0b700((char*)handlerArr->unk00 + ((long long)handlerArr->unk08 << 5) - 0x20, action);
 
     unsigned int reloadedEventId = *object;
-    // swapfixA: retail reuses the 16-byte key slot as the pair {a2, v12} handed to sub_140d2ff80 on insert
+    // swapfixA: retail reuses the 16-byte key slot as the pair {a2, handlerArr} handed to sub_140d2ff80 on insert
     *(unsigned int**)key = object;
-    *(char**)&((Struct_140d386e0_key*)key)->unk08 = (char*)v12;
+    *(char**)&((Struct_140d386e0_key*)key)->unk08 = (char*)handlerArr;
     unsigned __int64 eventHash = reloadedEventId;
     if ((reloadedEventId & 0x20000) != 0)
         eventHash = (unsigned __int64)(__int64)((Struct_140d386e0_a2*)object)->unk08 ^ (unsigned __int64)reloadedEventId;
@@ -190,7 +190,7 @@ extern "C" __int64 sub_140d386e0(Struct_140d386e0_a1* self /* src: GUESS (medium
             }
             if ((__int64)unk00 >= 0) {
                 _mm_storeu_si128((__m128i*)&((Struct_140d386e0_unkE0*)((char*)unkE0 + slotOffset))->unk20[0], _mm_loadu_si128((const __m128i*)object));
-                GArrayBase_GArrayData_assign((unsigned long long*)((char*)unkE0 + slotOffset + 0x30), v12);
+                GArrayBase_GArrayData_assign((unsigned long long*)((char*)unkE0 + slotOffset + 0x30), handlerArr);
                 goto done;
             }
         }
@@ -198,7 +198,7 @@ extern "C" __int64 sub_140d386e0(Struct_140d386e0_a1* self /* src: GUESS (medium
 insert:
     GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_Add(&self->unkE0, &self->unkE0, key, eventHash);
 done:
-    GArray_GASValue_dtor((ArrHdr*)v12);
+    GArray_GASValue_dtor((ArrHdr*)handlerArr);
     mm = GMemory_pGlobalHeap;  // retail reloads the heap singleton for the free
-    return ((__int64 (*)(GMemoryHeap*, void*))mm->vtbl->Free)(mm, v12);
+    return ((__int64 (*)(GMemoryHeap*, void*))mm->vtbl->Free)(mm, handlerArr);
 }

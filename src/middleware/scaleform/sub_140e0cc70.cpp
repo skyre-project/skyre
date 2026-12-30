@@ -49,6 +49,7 @@ extern "C" bool GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* self, void*
 extern "C" __int64 GFxLogBase_GFxLoadProcess_LogWarning(void*, const char*, ...);  // 140e0ec00
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e0cc70(Struct_140e0cc70_a1* loadProcess /* src: GUESS (medium) */) {
     struct Out {
         int f;
@@ -92,25 +93,25 @@ extern "C" __int64 sub_140e0cc70(Struct_140e0cc70_a1* loadProcess /* src: GUESS 
         goto LABEL_21;
     if (out.f)
         return result;
-    Struct_140e0cc70_v11* v11 = out.obj;
-    if (!v11)
+    Struct_140e0cc70_v11* resource = out.obj;
+    if (!resource)
         return result;
-    if (((*(int (**)(void*))(v11->unk00)->unk10)(v11) & 0xFF00) == 0x8400) {
-        result = v11->unk50;
+    if (((*(int (**)(void*))(resource->unk00)->unk10)(resource) & 0xFF00) == 0x8400) {
+        result = resource->unk50;
         if (!result) {
             key = 0x108;
-            result = (__int64)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, v11, 0x10, &key);
-            v11->unk50 = result;
+            result = (__int64)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, resource, 0x10, &key);
+            resource->unk50 = result;
         }
     } else {
-        result = (*(int (**)(void*))(v11->unk00)->unk10)(v11) & 0xFF00;
+        result = (*(int (**)(void*))(resource->unk00)->unk10)(resource) & 0xFF00;
         if ((int)result != 0x8100)
             goto LABEL_21;
-        result = v11->unk58;
+        result = resource->unk58;
         if (!result) {
             key = 0x108;
-            result = (__int64)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, v11, 0x10, &key);
-            v11->unk58 = result;
+            result = (__int64)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, resource, 0x10, &key);
+            resource->unk58 = result;
         }
     }
     {

@@ -2,7 +2,7 @@
 // Forwards to sub_14131f580 with constant 0x3000000000000 and returns the first argument.
 extern "C" void bnet_client_MakeErrorResult_1f580(void* result, unsigned long long k, void* callback);  // 14131f580
 
-extern "C" void* sub_14131fa10(void* a1, void* callback /* src: GUESS (medium) */) {
-    bnet_client_MakeErrorResult_1f580(a1, 0x3000000000000ULL, callback);
-    return a1;
+extern "C" void* sub_14131fa10(void* self /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+    bnet_client_MakeErrorResult_1f580(self, 0x3000000000000ULL, callback);
+    return self;
 }

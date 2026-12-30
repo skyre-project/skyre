@@ -6,22 +6,23 @@
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e1ed30(Struct_140e1ed30* self, long long pheapAddr /* src: GUESS (medium) */, long long newCapacity /* src: GUESS (medium) */) {
     long long unk00 = self->unk00;
     unsigned long long unk10;
-    long long v7;
+    long long byteCount;
     if (newCapacity) {
         unk10 = ((unsigned long long)newCapacity + 3) & ~3ULL;
-        v7 = 0xC * unk10;
+        byteCount = 0xC * unk10;
         if (unk00) {
             void* mm = GMemory_pGlobalHeap;
-            self->unk00 = (long long)((GMemoryHeap*)mm)->vtbl->Realloc((GMemoryHeap*)mm, (void*)unk00, v7);
+            self->unk00 = (long long)((GMemoryHeap*)mm)->vtbl->Realloc((GMemoryHeap*)mm, (void*)unk00, byteCount);
             self->unk10 = unk10;
             return;
         }
-        int v8 = 2;
+        int statId = 2;
         GMemoryHeap* mm2 = GMemory_pGlobalHeap;
-        self->unk00 = (long long)mm2->vtbl->AllocAutoHeap_E(mm2, (const void*)pheapAddr, v7, &v8);
+        self->unk00 = (long long)mm2->vtbl->AllocAutoHeap_E(mm2, (const void*)pheapAddr, byteCount, &statId);
     } else {
         unk10 = 0;
         if (unk00) {

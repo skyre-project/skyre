@@ -10,10 +10,10 @@ struct Struct_140e15ad0_self {
 };
 static_assert(sizeof(Struct_140e15ad0_self) == 0x18, "Struct_140e15ad0_self layout");
 }
-extern "C" void GBufferedFile_FlushBuffer(void* a1);  // 140e15b00
+extern "C" void GBufferedFile_FlushBuffer(void* bufferedFile);  // 140e15b00
 
-extern "C" __int64 sub_140e15ad0(GBufferedFile* a1) {
-    GBufferedFile* self = a1;
+extern "C" __int64 sub_140e15ad0(GBufferedFile* bufferedFile /* src: GUESS (high) */) {
+    GBufferedFile* self = bufferedFile;
     GBufferedFile_FlushBuffer(self);
     void* obj = self->pFile;
     return (*(__int64 (**)(void*))(*(char**)obj + 0x68))(obj);

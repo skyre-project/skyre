@@ -16,8 +16,9 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkbModifierWrapper* sub_140ae4640(hkbModifierWrapper* self, unsigned char flags, hkReferencedObject* referencedObject, hkpSimulationIsland* simulationIsland) {
-    unsigned int v8;
+    unsigned int allocSize;
     hkbModifier* modifier = self->modifier;
     if (modifier)
         hkReferencedObject_RemoveReference((RefObj*)modifier);
@@ -32,11 +33,11 @@ extern "C" hkbModifierWrapper* sub_140ae4640(hkbModifierWrapper* self, unsigned 
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
     if (memSizeAndFlags == 0xFFFF)
-        v8 = 0x58;
+        allocSize = 0x58;
     else
-        v8 = memSizeAndFlags;
+        allocSize = memSizeAndFlags;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v8);
+    obj->blockFree(self, allocSize);
     return self;
 }

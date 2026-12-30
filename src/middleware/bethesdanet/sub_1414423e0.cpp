@@ -17,10 +17,11 @@ extern "C" char DAT_141af2148[];
 extern "C" long long DAT_143356368;
 extern "C" void* (*DAT_143356370)(void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1414423e0(char* self /* src: GUESS (medium) */) {
-    unsigned long long v9[1002];
+    unsigned long long agentBuffer[1002];
     Blk b;
-    WOut* r = bnet_Request_BuildAgentText((WOut*)v9);
+    WOut* r = bnet_Request_BuildAgentText((WOut*)agentBuffer);
     b.v5lo = 0;
     b.v5hi = 0;
     b.v6 = 0;
@@ -38,9 +39,9 @@ extern "C" void* sub_1414423e0(char* self /* src: GUESS (medium) */) {
         b.v5lo = 0;
         b.v6 = 0;
     }
-    if (v9[0] && g_bnet_ModDetails_dtor_pItem) {
+    if (agentBuffer[0] && g_bnet_ModDetails_dtor_pItem) {
         if (result)
-            return ((void* (*)(void*))result)((void*)v9[0]);
+            return ((void* (*)(void*))result)((void*)agentBuffer[0]);
     }
     return result;
 }

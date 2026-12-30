@@ -9,10 +9,10 @@ struct Struct_141483e30_a1 {
 };
 static_assert(sizeof(Struct_141483e30_a1) == 0x198, "Struct_141483e30_a1 layout");
 }
-extern "C" bool bnet_Task_IsFinished(void* a1);  // 141382d00
+extern "C" bool bnet_Task_IsFinished(void* self);  // 141382d00
 
-extern "C" bool sub_141483e30(Struct_141483e30_a1* a1) {
-    if (!bnet_Task_IsFinished(a1))
+extern "C" bool sub_141483e30(Struct_141483e30_a1* self /* src: GUESS (high) */) {
+    if (!bnet_Task_IsFinished(self))
         return false;
-    return a1->unk190 == 0;
+    return self->unk190 == 0;
 }

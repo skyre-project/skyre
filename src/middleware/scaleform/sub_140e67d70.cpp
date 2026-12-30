@@ -15,11 +15,11 @@ static_assert(sizeof(Struct_140e67d70_a1) == 0x18, "Struct_140e67d70_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140e67d70(Struct_140e67d70_a1* arr /* src: GUESS (low) */, void* heapOf /* src: GUESS (low) */, unsigned long long a3) {
+extern "C" void sub_140e67d70(Struct_140e67d70_a1* arr /* src: GUESS (low) */, void* heapOf /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (medium) */) {
     void* old = arr->unk00;
     unsigned long long cap;
-    if (a3) {
-        cap = (a3 + 3) & ~3ULL;
+    if (capacity) {
+        cap = (capacity + 3) & ~3ULL;
         unsigned long long bytes = cap << 6;
         void* mgr = GMemory_pGlobalHeap;
         if (old) {

@@ -46,14 +46,15 @@ extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a);  // 140aa77f0
 
 struct Opaque_140b32cf0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b32cf0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b32cf0(hkMemoryResourceHandle* self, Opaque_140b32cf0_a2* memberName /* name src: FO4_PDB */, Opaque_140b32cf0_a3* externalId /* name src: FO4_PDB */) {
     Struct_140b32cf0_v4* references = (Struct_140b32cf0_v4*)&self->references;
     if (self->references.size == (int)((unsigned int)self->references.capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, references, 0x10);
-    Struct_140b32cf0_v7* v7 = (Struct_140b32cf0_v7*)&((Struct_140b32cf0_references_el*)(*(char**)references))[(long long)references->unk08];
-    if (v7) {
-        hkStringPtr_ctor_a76c0((char*)v7);
-        hkStringPtr_ctor_a76c0((char*)&v7->unk08);
+    Struct_140b32cf0_v7* entry = (Struct_140b32cf0_v7*)&((Struct_140b32cf0_references_el*)(*(char**)references))[(long long)references->unk08];
+    if (entry) {
+        hkStringPtr_ctor_a76c0((char*)entry);
+        hkStringPtr_ctor_a76c0((char*)&entry->unk08);
     }
     int idx = references->unk08;
     Struct_140b32cf0_v8* reference = (Struct_140b32cf0_v8*)&((Struct_140b32cf0_references_el*)(*(char**)references))[(long long)idx];

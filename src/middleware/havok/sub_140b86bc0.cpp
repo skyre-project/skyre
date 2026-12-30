@@ -10,6 +10,6 @@ struct Struct_140b86bc0_a1 {
 };
 static_assert(sizeof(Struct_140b86bc0_a1) == 0x48, "Struct_140b86bc0_a1 layout");
 }
-extern "C" void sub_140b86bc0(Struct_140b86bc0_a1* a1, const char* a2) {
-    memcpy(&a1->unk40, a2, 48);
+extern "C" void sub_140b86bc0(Struct_140b86bc0_a1* self /* src: GUESS (high) */, const char* src /* src: GUESS (high) */) {
+    memcpy(&self->unk40, src, 48);
 }

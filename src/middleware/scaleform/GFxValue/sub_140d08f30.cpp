@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_140d08f30_q) == 0x20, "Struct_140d08f30_q layout");
 }
 extern "C" void* GASStringManager_CreateStringNode_09ef0(void* a, void* b, unsigned long long, void* d, unsigned long long e);  // 140d09ef0
 
-extern "C" void** sub_140d08f30(void** a1, void** out /* src: GUESS (medium) */, void** other /* src: GUESS (low) */) {
-    Struct_140d08f30_p* p = (Struct_140d08f30_p*)*a1;
+extern "C" void** sub_140d08f30(void** leftHolder /* src: GUESS (high) */, void** out /* src: GUESS (medium) */, void** other /* src: GUESS (low) */) {
+    Struct_140d08f30_p* p = (Struct_140d08f30_p*)*leftHolder;
     Struct_140d08f30_q* q = (Struct_140d08f30_q*)*other;
     Struct_140d08f30_v* v = (Struct_140d08f30_v*)GASStringManager_CreateStringNode_09ef0(
         *(void**)((unsigned long long)p & ~(unsigned long long)0x7FF),

@@ -34,19 +34,19 @@ struct Fin {
 };
 }
 
-extern "C" void sub_1412b8440(Struct_1412b8440_a1* a1, char* text /* src: GUESS (medium) */) {
+extern "C" void sub_1412b8440(Struct_1412b8440_a1* self /* src: GUESS (medium) */, char* text /* src: GUESS (medium) */) {
     Key k;
     Fin g = {&k};
     BSPlatform_ContentId_ctor_5b430(&k, text);
     unsigned found = 0xFFFFFFFF;
-    unsigned n = a1->unk28;
+    unsigned n = self->unk28;
     unsigned i = 0;
     if (n) {
         unsigned long long off = 0;
         do {
             if (found != 0xFFFFFFFF)
                 return;
-            char* ents = a1->unk18;
+            char* ents = self->unk18;
             const char* en = str_Empty_19;
             if (*(char**)(ents + off + 8))
                 en = *(const char**)(ents + off + 8);
@@ -71,5 +71,5 @@ extern "C" void sub_1412b8440(Struct_1412b8440_a1* a1, char* text /* src: GUESS 
         if (found != 0xFFFFFFFF)
             return;
     }
-    BSTArray_BSPlatform_ContentId_push_back((char*)&a1->unk18, &k);
+    BSTArray_BSPlatform_ContentId_push_back((char*)&self->unk18, &k);
 }

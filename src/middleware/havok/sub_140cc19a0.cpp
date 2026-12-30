@@ -26,14 +26,14 @@ extern "C" char DAT_141a1ed80[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140cc19a0(Struct_140cc19a0_a1* parser /* name src: FO4_PDB */, char* stream /* name src: FO4_PDB */) {
-    __m128i v10;
+    __m128i nameBuf;
     void* result;
     int index;
     long long offset;
     void* key;
     void* keyStream;
     void* equalsStream;
-    void* r = hkXmlStreamParser_getBlockName((char*)parser, &v10);
+    void* r = hkXmlStreamParser_getBlockName((char*)parser, &nameBuf);
     result = write_hkOstream_hkSubString_const(stream, r);
     index = 0;
     if (parser->unk30 > 0) {
@@ -43,8 +43,8 @@ extern "C" void* sub_140cc19a0(Struct_140cc19a0_a1* parser /* name src: FO4_PDB 
             keyStream = hkOstream_write_char_const(stream, DAT_1419c04a8);
             equalsStream = ((void* (*)(void*, const void*))hkOstream_write_char_const)(keyStream, key);
             ((void* (*)(void*, const void*))hkOstream_write_char_const)(equalsStream, DAT_141a1ed80);
-            v10 = _mm_setzero_si128();
-            hkXmlStreamParser_getValue((char*)parser, key, &v10);
+            nameBuf = _mm_setzero_si128();
+            hkXmlStreamParser_getValue((char*)parser, key, &nameBuf);
             result = write_hkOstream_hkSubString_const(stream, 0);
             ++index;
             offset += 8;

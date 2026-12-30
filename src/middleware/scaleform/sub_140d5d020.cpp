@@ -6,10 +6,10 @@
 #include "types/GFxTimelineDef.h"
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
-extern "C" void* GFxASCharacter_DoMouseDrag(void** a1);  // 140d321a0
+extern "C" void* GFxASCharacter_DoMouseDrag(void** character);  // 140d321a0
 extern "C" __int64 GFxDisplayList_MarkAllEntriesForRemoval(__int64* self, unsigned int targetFrame);  // 140d3aec0
 extern "C" long long GFxSprite_ExecuteInitActionFrameTags(GFxSprite* self, unsigned frame);  // 140d5e1a0
-extern "C" long long GFxSprite_ExecuteFrameTags(void* a1, unsigned frame);  // 140d5dff0
+extern "C" long long GFxSprite_ExecuteFrameTags(void* sprite, unsigned frame);  // 140d5dff0
 extern "C" void GFxDisplayList_UnloadMarkedObjects(void* self);  // 140d3bd30
 extern "C" long long GRefCountNTSImpl_Release(void* self);  // 140cf3270
 

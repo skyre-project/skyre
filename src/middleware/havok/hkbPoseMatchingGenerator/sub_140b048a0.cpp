@@ -4,7 +4,7 @@
 #include "types/hkbContext.h"
 extern "C" void hkbPoseMatchingGenerator_updateInternal(void* a1, void* context, float);  // 140b04d20
 
-extern "C" void* sub_140b048a0(hkbPoseMatchingGenerator* a1, hkbContext* context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
-    hkbPoseMatchingGenerator_updateInternal(a1, context, timestep);
-    return (void*)a1->update((char**)context, timestep);
+extern "C" void* sub_140b048a0(hkbPoseMatchingGenerator* generator /* src: GUESS (high) */, hkbContext* context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
+    hkbPoseMatchingGenerator_updateInternal(generator, context, timestep);
+    return (void*)generator->update((char**)context, timestep);
 }

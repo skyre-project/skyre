@@ -39,6 +39,7 @@ extern "C" char DAT_141abb138[];
 extern "C" void png_calculate_crc(char* self, const unsigned char*, unsigned);  // 141196a30
 extern "C" void png_reset_crc(Struct_141196a30* self);  // 141197330
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1411afa40(Struct_141196a30* readContext /* src: GUESS (medium) */, Struct_1411afa40_a2* modTime /* src: GUESS (medium) */) {
     unsigned char unk02 = modTime->unk02;
     if ((unsigned char)(unk02 - 1) > 0xB)
@@ -54,23 +55,23 @@ extern "C" long long sub_1411afa40(Struct_141196a30* readContext /* src: GUESS (
         return png_warning_a16f0((char*)readContext, str_InvalidTimeSpecifiedForTIMEChunk);
     unsigned short w = modTime->unk00;
     unsigned char b[12];
-    Struct_1411afa40_v9* v9 = (Struct_1411afa40_v9*)(b + 4);
-    v9->unk00 = w >> 8;
-    v9->unk01 = w;
+    Struct_1411afa40_v9* timeBytes = (Struct_1411afa40_v9*)(b + 4);
+    timeBytes->unk00 = w >> 8;
+    timeBytes->unk01 = w;
     s64 result = modTime->unk05;
-    v9->unk05 = modTime->unk05;
-    v9->unk02 = unk02;
-    v9->unk03 = unk03;
-    v9->unk04 = unk04;
-    v9->unk06 = unk06;
+    timeBytes->unk05 = modTime->unk05;
+    timeBytes->unk02 = unk02;
+    timeBytes->unk03 = unk03;
+    timeBytes->unk04 = unk04;
+    timeBytes->unk06 = unk06;
     if (readContext) {
         *(unsigned int*)b = 0x7000000;
         png_write_data_a1850((char*)readContext, b, 4);
         png_write_data_a1850((char*)readContext, str_tIME, 4);
         png_reset_crc(readContext);
         ((void (*)(char*, const void*, unsigned int))png_calculate_crc)((char*)readContext, str_tIME, 4);
-        ((void (*)(char*, const void*, unsigned int))png_calculate_crc)((char*)readContext, v9, 7);
-        png_write_data_a1850((char*)readContext, v9, 7);
+        ((void (*)(char*, const void*, unsigned int))png_calculate_crc)((char*)readContext, timeBytes, 7);
+        png_write_data_a1850((char*)readContext, timeBytes, 7);
         unsigned int e = readContext->unk238;
         b[3] = e;
         b[0] = e >> 24;

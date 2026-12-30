@@ -6,20 +6,20 @@ extern "C" char vtbl_1419c0800[];
 extern "C" char DAT_1419dd4d8[];
 
 // hkbTransitionEffect constructor
-extern "C" hkbTransitionEffect* sub_140b00150(hkbTransitionEffect* a1) {
-    *(int*)&a1->memSizeAndFlags = 0x1ffff;
-    a1->variableBindingSet = nullptr;
-    a1->cachedBindables.data = nullptr;
-    a1->cachedBindables.size = 0;
-    a1->cachedBindables.capacityAndFlags = 0x80000000;
-    *(char*)&a1->areBindablesCached = 0;
-    a1->userData = 0;
-    *(void**)a1 = vtbl_1419c0800;
-    hkStringPtr_ctor_a76c0((char*)&a1->name);
-    *(short*)&a1->id = (short)0xffff;
-    a1->cloneState = 0;
-    *(void**)a1 = hkbTransitionEffect_vftable;
-    *(short*)&a1->selfTransitionMode = 0;
-    a1->defaultEventMode = 2;
-    return a1;
+extern "C" hkbTransitionEffect* sub_140b00150(hkbTransitionEffect* self /* src: GUESS (high) */) {
+    *(int*)&self->memSizeAndFlags = 0x1ffff;
+    self->variableBindingSet = nullptr;
+    self->cachedBindables.data = nullptr;
+    self->cachedBindables.size = 0;
+    self->cachedBindables.capacityAndFlags = 0x80000000;
+    *(char*)&self->areBindablesCached = 0;
+    self->userData = 0;
+    *(void**)self = vtbl_1419c0800;
+    hkStringPtr_ctor_a76c0((char*)&self->name);
+    *(short*)&self->id = (short)0xffff;
+    self->cloneState = 0;
+    *(void**)self = hkbTransitionEffect_vftable;
+    *(short*)&self->selfTransitionMode = 0;
+    self->defaultEventMode = 2;
+    return self;
 }

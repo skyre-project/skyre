@@ -3,11 +3,11 @@
 #include "types/hkpShape.h"
 #include "types/hkpMoppBvTreeShape.h"
 #include "types/hkpMoppCode.h"
-extern "C" int sub_140b41830(hkpMoppBvTreeShape* a1, void* a2) {
-    hkpMoppBvTreeShape* self = (hkpMoppBvTreeShape*)a1;
+extern "C" int sub_140b41830(hkpMoppBvTreeShape* shape /* src: GUESS (medium) */, void* spuBuf /* src: GUESS (medium) */) {
+    hkpMoppBvTreeShape* self = (hkpMoppBvTreeShape*)shape;
     if (*(unsigned char*)&self->code->buildType) return -1;
     hkpShape* obj = (hkpShape*)self->child.childShape;
-    int v = (int)obj->calcSizeForSpu(a2, 0x100);
+    int v = (int)obj->calcSizeForSpu(spuBuf, 0x100);
     if (v < 0 || v > 0x100) return -1;
     self->childSize = v;
     return 0x70;

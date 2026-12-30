@@ -59,8 +59,8 @@ extern "C" char DAT_1419c09c0[];
 extern "C" void hkpWorldLinearCaster_linearCast(void*, void*, void*, void*, long long, long long, void*, long long,
                                                 void*, void*);
 
-extern "C" void sub_140b59d80(hkpWorld* self, hkpCollidable* param_2 /* src: LE_MAP */, hkpLinearCastInput* param_3 /* src: LE_MAP */, hkpCdPointCollector* param_4,
-                              hkpCdPointCollector* param_5 /* src: LE_MAP */) {
+extern "C" void sub_140b59d80(hkpWorld* self, hkpCollidable* collidable /* src: LE_MAP */, hkpLinearCastInput* castInput /* src: LE_MAP */, hkpCdPointCollector* collector /* src: GUESS (high) */,
+                              hkpCdPointCollector* startCollector /* src: LE_MAP */) {
     Struct_140b59d80_pv* pv = (Struct_140b59d80_pv*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b59d80_p* p = (Struct_140b59d80_p*)pv->unk08;
     if ((unsigned long long*)p < (unsigned long long*)pv->unk18) {
@@ -77,8 +77,8 @@ extern "C" void sub_140b59d80(hkpWorld* self, hkpCollidable* param_2 /* src: LE_
             if (lVar5 != 0) lVar5 = lVar5 + 0x10;
             Struct_140b59d80_bp* bp = (Struct_140b59d80_bp*)*(long long*)&self->collisionInput;
             VF_(void (*)(long long*, void*, void*, long long, long long, void*, void*, void*),
-                caster, 0x40)(caster, param_2, param_3, lVar5, (long long)bp,
-                              bp->unk90, param_4, param_5);
+                caster, 0x40)(caster, collidable, castInput, lVar5, (long long)bp,
+                              bp->unk90, collector, startCollector);
             goto done;
         }
     }
@@ -94,8 +94,8 @@ extern "C" void sub_140b59d80(hkpWorld* self, hkpCollidable* param_2 /* src: LE_
         long long lVar5 = (long long)self->collisionFilter + 0x10;
         if (self->collisionFilter == nullptr) lVar5 = 0;
         Struct_140b59d80_bp* bp = (Struct_140b59d80_bp*)*(long long*)&self->collisionInput;
-        hkpWorldLinearCaster_linearCast(local_c8, self->broadPhase, param_2, param_3, lVar5, (long long)bp,
-                                        bp->unk90, 0, param_4, param_5);
+        hkpWorldLinearCaster_linearCast(local_c8, self->broadPhase, collidable, castInput, lVar5, (long long)bp,
+                                        bp->unk90, 0, collector, startCollector);
     }
 done:
     pv = (Struct_140b59d80_pv*)TlsGetValue(hkMonitorStream_m_instance);

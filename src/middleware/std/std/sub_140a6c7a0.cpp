@@ -37,16 +37,16 @@ extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  
 extern "C" void* FindInstalledContent(void* a, void* b);  // 140a6b3e0
 extern "C" long long RefreshActivePlugins(void* a);  // 140a6a940
 
-extern "C" void sub_140a6c7a0(Struct_140a6c7a0_a1* a1, int* a2, void* a3, Struct_140a6c7a0_a4* a4) {
-    if (!*a2) {
-        for (unsigned i = 0; i < a4->unk10; ++i) {
+extern "C" void sub_140a6c7a0(Struct_140a6c7a0_a1* owner /* src: GUESS (low) */, int* keyId /* src: GUESS (low) */, void* a3, Struct_140a6c7a0_a4* recordSet /* src: GUESS (low) */) {
+    if (!*keyId) {
+        for (unsigned i = 0; i < recordSet->unk10; ++i) {
             unsigned long long off = 0x2A8ULL * i;
             Rec tmp;
-            BSPlatform_ContentId_ContentId_Copy(&tmp, (const Rec*)(*(char**)a4 + off + 0xD0));
-            Struct_140a6c7a0_v* v = (Struct_140a6c7a0_v*)FindInstalledContent(a1->unk08, &tmp);
+            BSPlatform_ContentId_ContentId_Copy(&tmp, (const Rec*)(*(char**)recordSet + off + 0xD0));
+            Struct_140a6c7a0_v* v = (Struct_140a6c7a0_v*)FindInstalledContent(owner->unk08, &tmp);
             if (v)
-                *(char*)&v->unkAC = *(char*)(*(char**)a4 + off + 0x112);
+                *(char*)&v->unkAC = *(char*)(*(char**)recordSet + off + 0x112);
         }
     }
-    RefreshActivePlugins(a1->unk08);
+    RefreshActivePlugins(owner->unk08);
 }

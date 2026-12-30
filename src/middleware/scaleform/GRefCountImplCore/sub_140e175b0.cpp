@@ -56,39 +56,40 @@ extern "C" long long GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" long long GHashNode_assign_18410(void* dst, Struct_140e175b0* src);  // 140e18410
 
-extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, long long heapAddress /* src: GUESS (medium) */, Struct_140e175b0* a3, long long a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, long long heapAddress /* src: GUESS (medium) */, Struct_140e175b0* sourceEntry /* src: GUESS (low) */, long long hashValue /* src: GUESS (low) */) {
     Struct_140e175b0_b* b;
     Struct_140e175b0_v10* unk00;
     Struct_140e175b0_v14* freeEntry;
-    long long v7, nextIndex, freeIndex, result;
-    long long unk10, unk30, bindingResource, v22, v23;
+    long long bucketIndex, nextIndex, freeIndex, result;
+    long long unk10, unk30, bindingResource, newResource, oldResource;
     int unk28, bindingType;
     long long* chainLink;
     long long i;
     (void)heapAddress;
     GHashSetBase_CheckExpand_19960(object, heapAddress);
     b = (Struct_140e175b0_b*)*object;
-    v7 = b->unk08 & a4;
+    bucketIndex = b->unk08 & hashValue;
     ++*(long long*)*object;
     b = (Struct_140e175b0_b*)*object;
-    nextIndex = ((Struct_140e175b0_b_el*)b)[v7].unk10;
-    unk00 = (Struct_140e175b0_v10*)((Struct_140e175b0_b_el*)b)[v7].unk00;
+    nextIndex = ((Struct_140e175b0_b_el*)b)[bucketIndex].unk10;
+    unk00 = (Struct_140e175b0_v10*)((Struct_140e175b0_b_el*)b)[bucketIndex].unk00;
     if (nextIndex == (long long)-2) {
         unk00->unk10 = -1;
-        unk00->unk20 = a3->unk00;
-        result = (unsigned int)a3->unk08;
+        unk00->unk20 = sourceEntry->unk00;
+        result = (unsigned int)sourceEntry->unk08;
         unk00->unk28 = result;
-        unk10 = (long long)a3->unk10;
+        unk10 = (long long)sourceEntry->unk10;
         unk00->unk30 = unk10;
         if (!(int)result && unk10)
             result = GFxResource_AddRef_077d0((void*)unk10);
     } else {
-        freeIndex = v7;
+        freeIndex = bucketIndex;
         do
             freeIndex = b->unk08 & (freeIndex + 1);
         while (((Struct_140e175b0_b_el*)b)[freeIndex].unk10 != (long long)-2);
         freeEntry = (Struct_140e175b0_v14*)((Struct_140e175b0_b_el*)b)[freeIndex].unk00;
-        if (unk00->unk18 == v7) {
+        if (unk00->unk18 == bucketIndex) {
             freeEntry->unk10 = nextIndex;
             freeEntry->unk18 = unk00->unk18;
             freeEntry->unk20 = unk00->unk20;
@@ -98,11 +99,11 @@ extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, lon
             freeEntry->unk30 = unk30;
             if (!unk28 && unk30)
                 GFxResource_AddRef_077d0((void*)unk30);
-            result = GHashNode_assign_18410(&unk00->unk20, a3);
+            result = GHashNode_assign_18410(&unk00->unk20, sourceEntry);
             unk00->unk10 = freeIndex;
         } else {
             chainLink = (long long*)(&((unsigned long long*)b)[5 * unk00->unk18 + 2]);
-            for (i = *chainLink; *chainLink != v7; i = *chainLink)
+            for (i = *chainLink; *chainLink != bucketIndex; i = *chainLink)
                 chainLink = (long long*)(&((unsigned long long*)b)[5 * i + 2]);
             freeEntry->unk10 = nextIndex;
             freeEntry->unk18 = unk00->unk18;
@@ -114,23 +115,23 @@ extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, lon
             if (!bindingType && bindingResource)
                 GFxResource_AddRef_077d0((void*)bindingResource);
             *chainLink = freeIndex;
-            unk00->unk20 = a3->unk00;
-            if (!a3->unk08) {
-                v22 = (long long)a3->unk10;
-                if (v22)
-                    GFxResource_AddRef_077d0((void*)v22);
+            unk00->unk20 = sourceEntry->unk00;
+            if (!sourceEntry->unk08) {
+                newResource = (long long)sourceEntry->unk10;
+                if (newResource)
+                    GFxResource_AddRef_077d0((void*)newResource);
             }
             if (!unk00->unk28) {
-                v23 = unk00->unk30;
-                if (v23)
-                    GFxResource_Release_07fb0((void**)v23);
+                oldResource = unk00->unk30;
+                if (oldResource)
+                    GFxResource_Release_07fb0((void**)oldResource);
             }
-            unk00->unk28 = a3->unk08;
-            result = (long long)a3->unk10;
+            unk00->unk28 = sourceEntry->unk08;
+            result = (long long)sourceEntry->unk10;
             unk00->unk30 = result;
             unk00->unk10 = -1;
         }
     }
-    unk00->unk18 = v7;
+    unk00->unk18 = bucketIndex;
     return result;
 }

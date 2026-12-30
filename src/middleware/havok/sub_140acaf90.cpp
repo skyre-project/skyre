@@ -132,14 +132,14 @@ extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(vo
 extern "C" char DAT_1420bce08[];
 
 // Locked/unlocked ring-buffer append of a 24-byte record (idx remap, two qwords).
-extern "C" void sub_140acaf90(Struct_140acaf90_a1* object /* src: GUESS (low) */, Struct_140acaf90_a2* a2, Struct_140acaf90_a3* sender /* src: GUESS (medium) */, Struct_140acaf90_a4* eventIdMap /* src: GUESS (medium) */) {
+extern "C" void sub_140acaf90(Struct_140acaf90_a1* object /* src: GUESS (low) */, Struct_140acaf90_a2* event /* src: GUESS (high) */, Struct_140acaf90_a3* sender /* src: GUESS (medium) */, Struct_140acaf90_a4* eventIdMap /* src: GUESS (medium) */) {
     if (object->unk20) {
-        int unk00 = ((int*)a2)[0];
+        int unk00 = ((int*)event)[0];
         if (unk00 >= 0)
             unk00 = ((int*)(eventIdMap->unk10))[unk00];
-        long long unk08 = a2->unk08;
-        long long unk10 = a2->unk10;
-        ((int*)a2)[0] = unk00;
+        long long unk08 = event->unk08;
+        long long unk10 = event->unk10;
+        ((int*)event)[0] = unk00;
         Struct_140acaf90_v8* unk20 = (Struct_140acaf90_v8*)object->unk20;
         EnterCriticalSection((LPCRITICAL_SECTION)&unk20->unk10);
         if (unk20->unk08 == (unk20->unk0C & 0x3fffffff))
@@ -155,16 +155,16 @@ extern "C" void sub_140acaf90(Struct_140acaf90_a1* object /* src: GUESS (low) */
         LeaveCriticalSection((LPCRITICAL_SECTION)&unk20->unk10);
     } else {
         if (!((Struct_140acaf90_unk80*)sender->unk80)->unk18) {
-            int eventId = ((int*)a2)[0];
+            int eventId = ((int*)event)[0];
             if (eventId >= 0)
                 eventId = ((int*)(eventIdMap->unk10))[eventId];
-            ((int*)a2)[0] = eventId;
+            ((int*)event)[0] = eventId;
         }
         Struct_140acaf90_v11* unk80 = (Struct_140acaf90_v11*)sender->unk80;
-        long long hi = a2->unk08;
-        long long tail = a2->unk10;
+        long long hi = event->unk08;
+        long long tail = event->unk10;
         Struct_140acaf90_v12* unk18 = unk80->unk18;
-        int lo = ((int*)a2)[0];
+        int lo = ((int*)event)[0];
         if (unk18) {
             if (unk80->unk20) {
                 if (lo >= 0)

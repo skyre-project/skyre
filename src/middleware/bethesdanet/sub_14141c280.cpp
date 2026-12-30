@@ -27,7 +27,7 @@ struct Struct_14141c280_v4 {
 static_assert(sizeof(Struct_14141c280_v4) == 0x340, "Struct_14141c280_v4 layout");
 }
 
-extern "C" void* bnet_DeleteObject_1c400(void* a1);  // 14141c400
+extern "C" void* bnet_DeleteObject_1c400(void* self);  // 14141c400
 extern "C" void* bnet_CallbackParams_CallbackParams_MessageMove(void* self, void* sourceMessage);  // 14141ce60
 extern "C" long long* bnet_std_Functional_assign_1d8f0(long long* target, long long* source);  // 14141d8f0
 extern "C" void* (*DAT_143356368)(size_t);
@@ -45,7 +45,7 @@ struct TempMove {
 };
 }  // namespace
 
-extern "C" void** sub_14141c280(void** a1, Struct_14141c280_a2* sourceCallback /* src: GUESS (medium) */) {
+extern "C" void** sub_14141c280(void** out /* src: GUESS (high) */, Struct_14141c280_a2* sourceCallback /* src: GUESS (medium) */) {
     Struct_14141c280_v4* newCallback = (Struct_14141c280_v4*)g_bnet_ModDetails_dtor_pItem(0x340);
     newCallback->unk00 = off_141B12E48;
     long long* rsi = (long long*)&newCallback->unk08;
@@ -78,7 +78,7 @@ extern "C" void** sub_14141c280(void** a1, Struct_14141c280_a2* sourceCallback /
     bnet_CallbackParams_CallbackParams_MessageMove(&newCallback->unk78, &sourceCallback->unk78);
     newCallback->unk338 = sourceCallback->unk338;
     newCallback->unk00 = off_141B12E60;
-    a1[0] = newCallback;
-    a1[1] = (void*)&bnet_DeleteObject_1c400;
-    return a1;
+    out[0] = newCallback;
+    out[1] = (void*)&bnet_DeleteObject_1c400;
+    return out;
 }

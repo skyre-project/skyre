@@ -46,14 +46,14 @@ extern "C" int DAT_14333ae40;
 extern "C" char DAT_14333ae30[];
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" long long sub_141150990(Struct_141150990_a1* a1) {
+extern "C" long long sub_141150990(Struct_141150990_a1* rootRec /* src: GUESS (medium) */) {
     Struct_141150990_tls* tls = (Struct_141150990_tls*)((char**)__readgsqword(0x58))[g_tls_index];
-    *(__m128i*)((long long)a1 + 0x00) = *(const __m128i*)kVec4_Zero_copy2;
-    (*(__m128i*)&a1->unk10) = *(const __m128i*)kVec4_Zero_copy2;
-    *(__m128i*)((long long)a1 + 0x20) = *(const __m128i*)kVec4_Zero_copy2;
-    a1->unk40 = 0x7F7FFFEE;
-    a1->unk44 = 0;
-    a1->unk48 = 0;
+    *(__m128i*)((long long)rootRec + 0x00) = *(const __m128i*)kVec4_Zero_copy2;
+    (*(__m128i*)&rootRec->unk10) = *(const __m128i*)kVec4_Zero_copy2;
+    *(__m128i*)((long long)rootRec + 0x20) = *(const __m128i*)kVec4_Zero_copy2;
+    rootRec->unk40 = 0x7F7FFFEE;
+    rootRec->unk44 = 0;
+    rootRec->unk48 = 0;
     if (hkgpMeshBase_Edge_null_guard > tls->unk2A08) {
         crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
         if (hkgpMeshBase_Edge_null_guard == -1) {
@@ -62,6 +62,6 @@ extern "C" long long sub_141150990(Struct_141150990_a1* a1) {
             crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
         }
     }
-    *(__m128i*)&a1->unk50[0] = *(const __m128i*)hkgpMeshBase_Edge_null_e;
-    return (long long)a1;
+    *(__m128i*)&rootRec->unk50[0] = *(const __m128i*)hkgpMeshBase_Edge_null_e;
+    return (long long)rootRec;
 }

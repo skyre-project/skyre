@@ -15,13 +15,13 @@ extern "C" void sub_1414422c0(void* p, int z);
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" __int64 sub_1414437a0(Struct_1414437a0_a1* a1) {
-    char* b = a1->unk00;
+extern "C" __int64 sub_1414437a0(Struct_1414437a0_a1* self /* src: GUESS (high) */) {
+    char* b = self->unk00;
     if (!b) {
         __int64 r;
         return r;
     }
-    char* e = a1->unk08;
+    char* e = self->unk08;
     if (b != e) {
         do {
             if (b)
@@ -29,13 +29,13 @@ extern "C" __int64 sub_1414437a0(Struct_1414437a0_a1* a1) {
             b += 0x1f8;
         } while (b != e);
     }
-    b = a1->unk00;
+    b = self->unk00;
     if (g_bnet_ModDetails_dtor_pItem) {
         if (g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(b);
     }
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    a1->unk10 = 0;
+    self->unk00 = 0;
+    self->unk08 = 0;
+    self->unk10 = 0;
     return 0;
 }

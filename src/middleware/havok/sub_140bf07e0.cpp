@@ -50,6 +50,7 @@ extern "C" void hkQuaternion_ComputeRelativeRotationAngle(__m128* srcQuat, __m12
 extern "C" char* sub_140b65860(void* data, void* tmp);
 extern "C" void hkpRagdollConstraintData_setTargetRelativeOrientationOfBodies(void* data, void* rotation);  // 140b657a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bf07e0(Struct_140ac6fb0* self, __m128* pose) {
     long long n = ((Struct_140bf07e0_unk40*)self->unk40)->unk30;
     __m128* rot = pose + 1;
@@ -94,18 +95,18 @@ extern "C" void sub_140bf07e0(Struct_140ac6fb0* self, __m128* pose) {
             __m128 c = qB;
             __m128 q1w = _mm_shuffle_ps(q1, q1, 0xFF);
             __m128 cw = _mm_shuffle_ps(c, c, 0xFF);
-            __m128 v2 = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(c, c, 0xD2), _mm_shuffle_ps(q1, q1, 0xC9)),
+            __m128 rotVec = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(c, c, 0xD2), _mm_shuffle_ps(q1, q1, 0xC9)),
                                    _mm_mul_ps(_mm_shuffle_ps(c, c, 0xC9), _mm_shuffle_ps(q1, q1, 0xD2)));
             __m128 q1wc = _mm_mul_ps(_mm_shuffle_ps(q1w, q1w, 0), c);
             __m128 prod2 = _mm_mul_ps(c, q1);
             __m128 cwq1 = _mm_mul_ps(_mm_shuffle_ps(cw, cw, 0), q1);
             __m128 h = _mm_add_ps(_mm_shuffle_ps(prod2, prod2, 0x4E), prod2);
-            v2 = _mm_add_ps(v2, cwq1);
+            rotVec = _mm_add_ps(rotVec, cwq1);
             __m128 d = _mm_shuffle_ps(h, h, 0xB1);
-            v2 = _mm_sub_ps(v2, q1wc);
+            rotVec = _mm_sub_ps(rotVec, q1wc);
             d = _mm_add_ps(d, h);
             d = _mm_shuffle_ps(d, d, 0);
-            __m128 q2 = _mm_shuffle_ps(v2, _mm_unpackhi_ps(v2, d), 0xC4);
+            __m128 q2 = _mm_shuffle_ps(rotVec, _mm_unpackhi_ps(rotVec, d), 0xC4);
 
             axis = *(const __m128*)kVec4_1_0_0_0;
             q = q2;

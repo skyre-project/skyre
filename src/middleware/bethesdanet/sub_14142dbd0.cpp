@@ -38,51 +38,52 @@ extern "C" __declspec(noreturn) void std_vector_Xlen_042e0();
 
 extern "C" unsigned int DAT_1420d5024;
 
-extern "C" int sub_14142dbd0(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, long long* a3) {
-    if (a3[0] != a3[1])
-        a3[1] = a3[0];
-    a3[3] = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_14142dbd0(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
+    if (out[0] != out[1])
+        out[1] = out[0];
+    out[3] = 0;
 
-    void* v22;
-    int err = FindJsonMember_e6be0(root, path, &v22, 2);
+    void* nodePtr;
+    int err = FindJsonMember_e6be0(root, path, &nodePtr, 2);
     if (err)
         return err;
 
-    Struct_14142dbd0_node* node = (Struct_14142dbd0_node*)v22;
-    long long first = a3[0];
+    Struct_14142dbd0_node* node = (Struct_14142dbd0_node*)nodePtr;
+    long long first = out[0];
     Struct_14142dbd0_cur* cur = (Struct_14142dbd0_cur*)node->unk38;
     unsigned long long count = node->unk30;
 
-    unsigned long long cap = (first == a3[1]) ? 4ULL : (unsigned long long)((a3[2] - first) >> 4);
-    if (count > cap && count > (unsigned long long)((a3[2] - first) >> 4)) {
+    unsigned long long cap = (first == out[1]) ? 4ULL : (unsigned long long)((out[2] - first) >> 4);
+    if (count > cap && count > (unsigned long long)((out[2] - first) >> 4)) {
         if (count > 0xFFFFFFFFFFFFFFFULL)
             std_vector_Xlen_042e0();
-        std_vector_Reallocate_039b0(a3, count);
-        node = (Struct_14142dbd0_node*)v22;
+        std_vector_Reallocate_039b0(out, count);
+        node = (Struct_14142dbd0_node*)nodePtr;
     }
 
     if ((char*)cur == node->unk38 + 0x48ULL * node->unk30)
         return err;
 
     while (*(int*)cur == 3) {
-        unsigned long long* end = (unsigned long long*)a3[1];
+        unsigned long long* end = (unsigned long long*)out[1];
         unsigned long long lo = cur->unk18;
         unsigned long long hi = cur->unk20;
         unsigned long long elem[2];
         elem[0] = lo;
         elem[1] = hi;
 
-        if ((unsigned long long*)a3[0] != end) {
-            if ((unsigned long long*)a3[2] == end) {
-                std_vector_Emplace_reallocate_f7200((unsigned long long*)a3, end, elem);
+        if ((unsigned long long*)out[0] != end) {
+            if ((unsigned long long*)out[2] == end) {
+                std_vector_Emplace_reallocate_f7200((unsigned long long*)out, end, elem);
             } else {
                 end[0] = lo;
                 end[1] = hi;
-                a3[1] += 0x10;
+                out[1] += 0x10;
             }
-            a3[3] = (a3[1] - a3[0]) >> 4;
+            out[3] = (out[1] - out[0]) >> 4;
         } else {
-            unsigned long long newSize = (unsigned long long)a3[3] + 1;
+            unsigned long long newSize = (unsigned long long)out[3] + 1;
             if (newSize > 4) {
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
@@ -98,50 +99,50 @@ extern "C" int sub_14142dbd0(char* root /* src: GUESS (medium) */, char* path /*
                             "FixedVector size exceeded original capacity, memory will be allocated");
                     }
                 }
-                unsigned long long* capEnd = (unsigned long long*)a3[2];
-                if (newSize > (unsigned long long)(((long long)capEnd - a3[0]) >> 4)) {
+                unsigned long long* capEnd = (unsigned long long*)out[2];
+                if (newSize > (unsigned long long)(((long long)capEnd - out[0]) >> 4)) {
                     if (newSize > 0xFFFFFFFFFFFFFFFULL)
                         std_vector_Xlen_042e0();
-                    std_vector_Reallocate_039b0(a3, newSize);
-                    capEnd = (unsigned long long*)a3[2];
+                    std_vector_Reallocate_039b0(out, newSize);
+                    capEnd = (unsigned long long*)out[2];
                 }
                 unsigned long long i = 0;
-                if ((unsigned long long)a3[3] > 0) {
-                    unsigned long long* src = (unsigned long long*)(a3 + 4);
+                if ((unsigned long long)out[3] > 0) {
+                    unsigned long long* src = (unsigned long long*)(out + 4);
                     do {
-                        unsigned long long* dst = (unsigned long long*)a3[1];
-                        if ((unsigned long long*)a3[2] == dst) {
-                            std_vector_Emplace_reallocate_f78c0(a3, dst, src);
+                        unsigned long long* dst = (unsigned long long*)out[1];
+                        if ((unsigned long long*)out[2] == dst) {
+                            std_vector_Emplace_reallocate_f78c0(out, dst, src);
                         } else {
                             dst[0] = src[0];
                             dst[1] = src[1];
-                            a3[1] += 0x10;
+                            out[1] += 0x10;
                         }
-                        end = (unsigned long long*)a3[1];
+                        end = (unsigned long long*)out[1];
                         ++i;
                         src += 2;
-                    } while (i < (unsigned long long)a3[3]);
-                    capEnd = (unsigned long long*)a3[2];
+                    } while (i < (unsigned long long)out[3]);
+                    capEnd = (unsigned long long*)out[2];
                 } else {
-                    end = (unsigned long long*)a3[1];
+                    end = (unsigned long long*)out[1];
                 }
                 if (capEnd == end) {
-                    std_vector_Emplace_reallocate_f7200((unsigned long long*)a3, end, elem);
+                    std_vector_Emplace_reallocate_f7200((unsigned long long*)out, end, elem);
                 } else {
                     end[0] = lo;
                     end[1] = hi;
-                    a3[1] += 0x10;
+                    out[1] += 0x10;
                 }
-                a3[3] = (a3[1] - a3[0]) >> 4;
+                out[3] = (out[1] - out[0]) >> 4;
             } else {
                 unsigned long long idx = (newSize + 1) * 2;
-                a3[idx] = lo;
-                a3[idx + 1] = hi;
-                ++a3[3];
+                out[idx] = lo;
+                out[idx + 1] = hi;
+                ++out[3];
             }
         }
 
-        node = (Struct_14142dbd0_node*)v22;
+        node = (Struct_14142dbd0_node*)nodePtr;
         ++cur;
         if ((char*)cur == node->unk38 + 0x48ULL * node->unk30)
             return err;

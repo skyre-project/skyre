@@ -45,14 +45,15 @@ struct Iter {
 };
 }
 
-extern "C" long long sub_140be5b10(void* a1, void* a2, char* a3, Struct_140be5b10_a4* a4) {
-    long long v8 = (**(long long (**)(void*, void*, void*, void*))(*(char**)a3 + 0x18))(a3, a1, a2, hkbBehaviorGraphClass);
-    if (!v8) return v8;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140be5b10(void* projectRoot /* src: GUESS (medium) */, void* behaviorPath /* src: GUESS (medium) */, char* loader /* src: GUESS (medium) */, Struct_140be5b10_a4* loadedGraphs /* src: GUESS (medium) */) {
+    long long graph = (**(long long (**)(void*, void*, void*, void*))(*(char**)loader + 0x18))(loader, projectRoot, behaviorPath, hkbBehaviorGraphClass);
+    if (!graph) return graph;
     unsigned idx = 0xFFFFFFFFu;
-    unsigned cnt = a4->unk18;
+    unsigned cnt = loadedGraphs->unk18;
     if (cnt) {
         for (unsigned i = 0; idx == 0xFFFFFFFFu;) {
-            if (((long long*)a4->unk08)[i] == v8) idx = i;
+            if (((long long*)loadedGraphs->unk08)[i] == graph) idx = i;
             ++i;
             if (i >= cnt) break;
         }
@@ -63,12 +64,12 @@ extern "C" long long sub_140be5b10(void* a1, void* a2, char* a3, Struct_140be5b1
             void* arr;
         } fn;
         fn.vt = vtbl_1417efb40;
-        fn.arr = a4;
-        unsigned k = BSTArrayBase_AddUninitialized(&a4->unk18, &fn, a4->unk10, 8);
-        if (k != 0xFFFFFFFFu) ((long long*)a4->unk08)[k] = v8;
+        fn.arr = loadedGraphs;
+        unsigned k = BSTArrayBase_AddUninitialized(&loadedGraphs->unk18, &fn, loadedGraphs->unk10, 8);
+        if (k != 0xFFFFFFFFu) ((long long*)loadedGraphs->unk08)[k] = graph;
     }
     Iter it;
-    GraphTraverser_ctor(it.b, 6, ((Struct_140be5b10_v8*)v8)->unk80);
+    GraphTraverser_ctor(it.b, 6, ((Struct_140be5b10_v8*)graph)->unk80);
     for (;;) {
         char* n = (char*)GraphTraverser_Next(it.b);
         if (!n) break;
@@ -76,13 +77,13 @@ extern "C" long long sub_140be5b10(void* a1, void* a2, char* a3, Struct_140be5b1
         if (t == GetHkbBehaviorReferenceGeneratorClass()) {
             unsigned long long c = *(unsigned long long*)&((hkbClipGenerator*)n)->animationName._data & ~1ull;
             void* r;
-            if (c == 0 || (r = (void*)sub_140be5b10(a1, (void*)c, a3, a4)) == 0) {
-                v8 = 0;
+            if (c == 0 || (r = (void*)sub_140be5b10(projectRoot, (void*)c, loader, loadedGraphs)) == 0) {
+                graph = 0;
                 break;
             }
             *(long long*)&((hkbClipGenerator*)n)->userData = 1;
             sub_140ae7340(n, r);
         }
     }
-    return v8;
+    return graph;
 }

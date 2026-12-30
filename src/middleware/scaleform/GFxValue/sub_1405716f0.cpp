@@ -126,7 +126,7 @@ struct TempStr {
 
 }  // namespace
 
-extern "C" void sub_1405716f0(Struct_1405716f0_a1* a1) {
+extern "C" void sub_1405716f0(Struct_1405716f0_a1* menu /* src: GUESS (high) */) {
     ScrapArray arr;
     BNETRequester_CompleteRequest(g_pRequester, 0x6C, &arr);
 
@@ -140,7 +140,7 @@ extern "C" void sub_1405716f0(Struct_1405716f0_a1* a1) {
         {
             TempStr str(raw);
             const char* cstr = str.s.data ? str.s.data : str_Empty_19;
-            ImageLoader_DeleteEntryByName((char*)&a1->unk160, cstr);
+            ImageLoader_DeleteEntryByName((char*)&menu->unk160, cstr);
         }
         ++it;
         n = arr.sz.size;

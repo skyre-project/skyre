@@ -15,7 +15,7 @@ extern "C" char DAT_1419ba510[];
 
 // a4 is a FLOAT (xmm3): it is the first argument (xmm0) of the DAT_1420c8590 handler, which takes no object pointer.
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_140c4de70(long long* object /* src: GUESS (low) */, unsigned char quantizedTime /* src: GUESS (medium) */, float frameDuration /* src: GUESS (medium) */, float segmentTime /* src: GUESS (medium) */, int degree /* src: GUESS (medium) */, int quantization /* src: GUESS (medium) */, void* a7) {
+extern "C" __int64 sub_140c4de70(long long* object /* src: GUESS (low) */, unsigned char quantizedTime /* src: GUESS (medium) */, float frameDuration /* src: GUESS (medium) */, float segmentTime /* src: GUESS (medium) */, int degree /* src: GUESS (medium) */, int quantization /* src: GUESS (medium) */, void* outQuat /* src: GUESS (medium) */) {
     typedef __int64 (*Fn5)(float, int, void*, void*, void*);
     typedef void (*Fn2)(__int64, void*);
     int lastPoint;
@@ -30,17 +30,17 @@ extern "C" __int64 sub_140c4de70(long long* object /* src: GUESS (low) */, unsig
     if ((degree & 0xF0) != 0) {
         int span = hkaSplineCompressedAnimation_readKnots(object, &lastPoint, &degree, quantizedTime, frameDuration, knots);
         hkaSplineCompressedAnimation_readPackedQuaternions(object, quantization, lastPoint, degree, span, points);
-        return ((Fn5*)DAT_1420c8590)[degree](segmentTime, degree, knots, points, a7);
+        return ((Fn5*)DAT_1420c8590)[degree](segmentTime, degree, knots, points, outQuat);
     } else if ((degree & 0xF) != 0) {
         int m = ((int*)hkaSplineCompressedAnimation_readAlignQuaternion_align)[quantization] - 1;
         __int64 alignedData = (*object + (__int64)m) & ~(__int64)m;
         *object = alignedData;
-        ((Fn2*)DAT_1420c8560)[quantization](alignedData, a7);
+        ((Fn2*)DAT_1420c8560)[quantization](alignedData, outQuat);
         __int64 result = ((int*)hkaSplineCompressedAnimation_bytesPerQuaternion_size)[quantization];
         *object += result;
         return result;
     } else {
-        *(__m128i*)a7 = *(const __m128i*)kVec4_0_0_0_1_copy2;
-        return (__int64)a7;
+        *(__m128i*)outQuat = *(const __m128i*)kVec4_0_0_0_1_copy2;
+        return (__int64)outQuat;
     }
 }

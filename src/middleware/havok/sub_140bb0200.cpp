@@ -4,8 +4,9 @@
 
 extern "C" void BSComputeAddBoneAnimModifier_ctor(void* out, int flag);  // 140bb5a50
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140bb0200(void) {
-    unsigned long long v1[21];
-    BSComputeAddBoneAnimModifier_ctor(v1, 0);
-    return (long long)v1[0];
+    unsigned long long ctorBuf[21];
+    BSComputeAddBoneAnimModifier_ctor(ctorBuf, 0);
+    return (long long)ctorBuf[0];
 }

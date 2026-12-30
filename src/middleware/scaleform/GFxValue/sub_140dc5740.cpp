@@ -27,8 +27,8 @@ extern "C" void sub_140dc5740(GASFnCall* fnCall) {
     if (fnCall->NArgs < 1) {
         controllerIdx = 0;
     } else {
-        Opaque_140dc5740_v4* v4 = (Opaque_140dc5740_v4*)(GASFnCall_Arg(fnCall, 0));
-        controllerIdx = GASValue_ToUInt32(v4, (unsigned long long)fnCall->Env);
+        Opaque_140dc5740_v4* argumentSlot = (Opaque_140dc5740_v4*)(GASFnCall_Arg(fnCall, 0));
+        controllerIdx = GASValue_ToUInt32(argumentSlot, (unsigned long long)fnCall->Env);
     }
     Opaque_140dc5740_v6* modalClip = (Opaque_140dc5740_v6*)(GFxMovieRoot_GetModalClip(movieRoot, controllerIdx));
     GASValue_SetAsCharacter(fnCall->Result, modalClip);

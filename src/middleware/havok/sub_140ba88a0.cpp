@@ -15,14 +15,15 @@ static_assert(sizeof(Struct_140ba88a0_a1) == 0x18, "Struct_140ba88a0_a1 layout")
 }
 extern "C" long long hkpEntity_RemoveContactListener(hkpEntity* a, char* b);  // 140b4af40
 
-extern "C" long long sub_140ba88a0(hkpGunProjectile* a1) {
-    hkpRigidBody* v2 = a1->body;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140ba88a0(hkpGunProjectile* self /* src: GUESS (medium) */) {
+    hkpRigidBody* bodyRef = self->body;
     long long result;
-    if (v2) {
+    if (bodyRef) {
         unsigned char out;
-        result = (long long)v2->world->RemoveEntity(&out, (char*)v2);
-        if (a1->flags & 4)
-            return hkpEntity_RemoveContactListener(a1->body, (char*)((Struct_140ba88a0_a1*)a1)->unk10);
+        result = (long long)bodyRef->world->RemoveEntity(&out, (char*)bodyRef);
+        if (self->flags & 4)
+            return hkpEntity_RemoveContactListener(self->body, (char*)((Struct_140ba88a0_a1*)self)->unk10);
     }
     return result;
 }

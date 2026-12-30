@@ -53,9 +53,10 @@ struct Node;
 extern "C" char* std_Tree_Buynode_29370(void* a, void* b, long long** c);  // 140129370
 extern "C" Node** std_Tree_Emplace_hint(Tree* t, Node** out, Node* where, unsigned long long* key, Node* nn);  // 1401293a0
 
-extern "C" void* sub_1401291e0(Tree* object /* src: GUESS (low) */, Struct_1401291e0_a2* a2, unsigned long long* keyPtr /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1401291e0(Tree* object /* src: GUESS (low) */, Struct_1401291e0_a2* outSlot /* src: GUESS (medium) */, unsigned long long* keyPtr /* src: GUESS (medium) */) {
     Struct_1401291e0_v5* header = (Struct_1401291e0_v5*)*(char**)object;
-    Struct_1401291e0_v6* v6 = (Struct_1401291e0_v6*)*(char**)object;
+    Struct_1401291e0_v6* lowerNode = (Struct_1401291e0_v6*)*(char**)object;
     Struct_1401291e0_v7* unk08 = (Struct_1401291e0_v7*)header->unk08;
     unsigned long long key;
     unsigned long long* unk00;
@@ -65,23 +66,23 @@ extern "C" void* sub_1401291e0(Tree* object /* src: GUESS (low) */, Struct_14012
     key = *keyPtr;
     do {
         if (unk08->unk20 >= key) {
-            v6 = (Struct_1401291e0_v6*)(char*)unk08;
+            lowerNode = (Struct_1401291e0_v6*)(char*)unk08;
             unk08 = (Struct_1401291e0_v7*)unk08->unk00;
         } else {
             unk08 = (Struct_1401291e0_v7*)unk08->unk10;
         }
     } while (!((char*)unk08)[0x19]);
-    if ((char*)v6 == (char*)header || key < v6->unk20) {
+    if ((char*)lowerNode == (char*)header || key < lowerNode->unk20) {
 LABEL_10:
         unk00 = keyPtr;
         mapNode = (Struct_1401291e0_v10*)std_Tree_Buynode_29370(object, header, (long long**)&unk00);
-        std_Tree_Emplace_hint(object, (Node**)&unk00, (Node*)v6, (unsigned long long*)&mapNode->unk20, (Node*)mapNode);
-        a2->unk00 = unk00;
-        *(char*)&a2->unk08 = 1;
-        return a2;
+        std_Tree_Emplace_hint(object, (Node**)&unk00, (Node*)lowerNode, (unsigned long long*)&mapNode->unk20, (Node*)mapNode);
+        outSlot->unk00 = unk00;
+        *(char*)&outSlot->unk08 = 1;
+        return outSlot;
     } else {
-        a2->unk00 = (char*)v6;
-        *(char*)&a2->unk08 = 0;
-        return a2;
+        outSlot->unk00 = (char*)lowerNode;
+        *(char*)&outSlot->unk08 = 0;
+        return outSlot;
     }
 }

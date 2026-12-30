@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141300000_p) == 0x28, "Struct_141300000_p layout");
 }
 extern "C" void bnet_impl_detail_FixedString_format(void*, const char*, int, void*);  // 141301390
 
-extern "C" void* sub_141300000(void* self, int a2, void* unusedArg /* src: GUESS (low) */, void* formatArgs /* src: GUESS (medium) */) {
+extern "C" void* sub_141300000(void* self, int number /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, void* formatArgs /* src: GUESS (medium) */) {
     Struct_141300000_p* p = (Struct_141300000_p*)self;
     try {
         p->unk00 = 0;
@@ -24,7 +24,7 @@ extern "C" void* sub_141300000(void* self, int a2, void* unusedArg /* src: GUESS
         p->unk18 = 0;
         p->unk20 = 0;
         p->unk08 = p->unk00;
-        bnet_impl_detail_FixedString_format(self, "%ld", a2, formatArgs);
+        bnet_impl_detail_FixedString_format(self, "%ld", number, formatArgs);
     } catch (...) {
         throw;
     }

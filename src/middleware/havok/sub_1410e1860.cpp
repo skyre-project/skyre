@@ -57,6 +57,7 @@ extern "C" void MemoryManager_SetExternalHavokAllocator(char* a, unsigned long l
 extern "C" void** IMemoryStore_ctor(void** a);  // 140cebd60
 extern "C" void hkFreeListAllocator_initSizeTables(char* a);  // 1410e2ac0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_1410e1860(Struct_1410e1860_a1* self, int flags /* src: GUESS (low) */) {
     self->unk00 = hkMemoryAllocator_vftable;
     char* unk08 = (char*)&self->unk08;
@@ -87,11 +88,11 @@ extern "C" char* sub_1410e1860(Struct_1410e1860_a1* self, int flags /* src: GUES
     self->allowDecommits = 1;
     void* unk70 = VirtualAlloc(nullptr, (SIZE_T)(int)(unkB8 + 0x40000), 0x2000, 4);
     self->memoryRoot = unk70;
-    char* v7 = (char*)(((unsigned long long)unk70 + 0x3FFFF) & 0xFFFFFFFFFFFC0000ULL);
-    self->allocBase = v7;
-    if (v7) {
-        self->addressSpaceEnd = v7 + (int)self->addressSpaceSize;
-        if (VirtualAlloc(v7, 0x40000, 0x1000, 4)) {
+    char* alignedBase = (char*)(((unsigned long long)unk70 + 0x3FFFF) & 0xFFFFFFFFFFFC0000ULL);
+    self->allocBase = alignedBase;
+    if (alignedBase) {
+        self->addressSpaceEnd = alignedBase + (int)self->addressSpaceSize;
+        if (VirtualAlloc(alignedBase, 0x40000, 0x1000, 4)) {
             char* unk78 = (char*)self->allocBase;
             self->allocEnd = unk78;
             self->commitEnd = unk78 + 0x40000;

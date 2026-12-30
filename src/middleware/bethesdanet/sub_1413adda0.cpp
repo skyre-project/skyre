@@ -2,10 +2,10 @@
 // sub_1413adda0: move-construct {vptr, ptr} from *a2 (zeroing source), returns a1
 #include <windows.h>
 extern "C" void bnet_DeleteObject_09e30();  // a code address (was DAT_141309e30, a zero data stub)
-extern "C" void** sub_1413adda0(void** self, void** a2) {
+extern "C" void** sub_1413adda0(void** self, void** source /* src: GUESS (high) */) {
     try {
-        void* v = *a2;
-        *a2 = 0;
+        void* v = *source;
+        *source = 0;
         *self = v;
         self[1] = ((char*)&bnet_DeleteObject_09e30);
     } catch (...) {

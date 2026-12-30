@@ -21,6 +21,7 @@ struct FrameGuard {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_14136b0f0(void* object /* src: GUESS (low) */) {
     FrameGuard g;
     unsigned long long agentStorage[1016];
@@ -32,29 +33,29 @@ extern "C" void* sub_14136b0f0(void* object /* src: GUESS (low) */) {
         unsigned short v8;
         unsigned short inl[0x2f];
     } fs;
-    unsigned long long(&v5)[2] = fs.v5;
+    unsigned long long(&headerKey)[2] = fs.v5;
     unsigned long long& textBegin = fs.v6;
     unsigned long long& textLength = fs.v7;
     unsigned short& firstChar = fs.v8;
     void* result;
 
     void* agentText = bnet_Request_BuildAgentText(agentStorage);
-    v5[0] = 0;
-    v5[1] = 0;
+    headerKey[0] = 0;
+    headerKey[1] = 0;
     textBegin = 0;
     textLength = 0;
     firstChar = 0;
     unsigned long long n = wcslen16(L"X-BNET-Agent");
-    FixedStringW_48_Append((long long*)v5, (const unsigned short*)L"X-BNET-Agent", n);
-    bnet_Request_AddHeader_49860((char*)object, v5, agentText);
+    FixedStringW_48_Append((long long*)headerKey, (const unsigned short*)L"X-BNET-Agent", n);
+    bnet_Request_AddHeader_49860((char*)object, headerKey, agentText);
     result = *(void**)g_bnet_ModDetails_dtor_ptr;
-    if (v5[0]) {
+    if (headerKey[0]) {
         if (*(void**)g_bnet_ModDetails_dtor_pItem && *(void**)g_bnet_ModDetails_dtor_ptr) {
-            ((void (*)(void*)) * (void**)g_bnet_ModDetails_dtor_ptr)((void*)v5[0]);
+            ((void (*)(void*)) * (void**)g_bnet_ModDetails_dtor_ptr)((void*)headerKey[0]);
             result = *(void**)g_bnet_ModDetails_dtor_ptr;
         }
-        v5[0] = 0;
-        v5[1] = 0;
+        headerKey[0] = 0;
+        headerKey[1] = 0;
         textBegin = 0;
     }
     if (agentStorage[0] && *(void**)g_bnet_ModDetails_dtor_pItem) {

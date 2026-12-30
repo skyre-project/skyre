@@ -38,9 +38,10 @@ inline int comp(const char* p, int v6) {
 
 // Resolve a "name:idx/name/..." member path inside a Havok class description walk.
 // a1 data pointer, a2 path, a3 out: type id, a4 out: class/enum info, a5 out: member record, a6 out: member base
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140aeff80(char* rootObject, const char* memberPath, int* memberTypeOut, long long* memberClassOut, long long* memberOut, char** arrayOut) {
     int componentIndex = 0;
-    char* v10 = nullptr;
+    char* classRef = nullptr;
     const char* cursor = memberPath;
     if (!memberPath) {
     LABEL_41:
@@ -51,13 +52,13 @@ extern "C" char* sub_140aeff80(char* rootObject, const char* memberPath, int* me
     }
     for (;;) {
         bool tmp;
-        if (!v10 || *hkClass_hasVtable(v10, &tmp)) {
+        if (!classRef || *hkClass_hasVtable(classRef, &tmp)) {
             char* classRegistry = (*(char* (**)(void*))(*(char**)*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(*(void**)hkSingleton_hkBuiltinTypeRegistry_s_instance);
-            v10 = (char*)((hkVtableClassRegistry*)classRegistry)->getClassFromVirtualInstance(rootObject);
+            classRef = (char*)((hkVtableClassRegistry*)classRegistry)->getClassFromVirtualInstance(rootObject);
         }
         char c = *cursor;
         const char* copy = nullptr;
-        const char* v35 = cursor;
+        const char* segStart = cursor;
         const char* srcCursor = cursor;
         int arrayIndex;
         if (c) {
@@ -77,19 +78,19 @@ extern "C" char* sub_140aeff80(char* rootObject, const char* memberPath, int* me
             arrayIndex = 0;
             copy = srcCursor;
         }
-        int v15 = (int)(long long)copy - (int)(long long)cursor;
+        int nameLen = (int)(long long)copy - (int)(long long)cursor;
         cursor = nullptr;
         if (*srcCursor)
             cursor = srcCursor + 1;
-        int numMembers = hkClass_getNumMembers(v10);
+        int numMembers = hkClass_getNumMembers(classRef);
         int innerIndex = 0;
         Struct_140ab0c10* object = nullptr;
         bool found = false;
         if (numMembers > 0) {
             for (;;) {
-                object = (Struct_140ab0c10*)hkClass_getMember_b19d0(v10, innerIndex);
+                object = (Struct_140ab0c10*)hkClass_getMember_b19d0(classRef, innerIndex);
                 *memberOut = (long long)object;
-                if (!hkString_strNcmp(v35, (const char*)object->unk00, v15) && !*(char*)((long long)object->unk00 + (long long)v15)) {
+                if (!hkString_strNcmp(segStart, (const char*)object->unk00, nameLen) && !*(char*)((long long)object->unk00 + (long long)nameLen)) {
                     found = true;
                     break;
                 }
@@ -195,7 +196,7 @@ extern "C" char* sub_140aeff80(char* rootObject, const char* memberPath, int* me
                 return rootObject;
             }
         }
-        v10 = hkClassMember_getStructClass((char*)object);
+        classRef = hkClassMember_getStructClass((char*)object);
         if (!cursor)
             goto LABEL_41;
     }

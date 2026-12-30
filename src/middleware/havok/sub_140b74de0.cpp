@@ -69,8 +69,8 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void hkVector4_setTransformedPos_a71c0(void* out, void* a, void* b);  // 140aa71c0
 extern "C" void hkVector4_setRotatedDir(void* out, void* a, void* b);  // 140aa7180
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void* hkpHingeConstraintData_ctor(char* a1);  // 140b62cf0
-extern "C" void* hkpLimitedHingeConstraintData_ctor(void* a1);  // 140b64410
+extern "C" void* hkpHingeConstraintData_ctor(char* self);  // 140b62cf0
+extern "C" void* hkpLimitedHingeConstraintData_ctor(void* self);  // 140b64410
 extern "C" void hkpHingeConstraintData_setInWorldSpace(void* self, void* a, void* b, void* c, void* d);  // 140b630b0
 extern "C" void hkpLimitedHingeConstraintData_setInWorldSpace(void* self, void* a, void* b, void* c, void* d);  // 140b64770
 extern "C" hkpConstraintInstance* hkpConstraintInstance_ctor_63680(hkpConstraintInstance* self, void* a, void* b, void* c, unsigned char prio);  // 140b63680
@@ -81,31 +81,32 @@ struct alignas(16) V4 {
 };
 }
 
-extern "C" void* sub_140b74de0(Struct_140b74de0_a1* rackAndPinion /* src: GUESS (medium) */, Struct_140b74de0_a2* action /* src: GUESS (medium) */, Struct_140b74de0_a3* entityB, bool a4) {
-    V4 axis, pivot, v18, pivotWorld;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_140b74de0(Struct_140b74de0_a1* rackAndPinion /* src: GUESS (medium) */, Struct_140b74de0_a2* action /* src: GUESS (medium) */, Struct_140b74de0_a3* entityB, bool isLimited /* src: GUESS (low) */) {
+    V4 axis, pivot, dirWorld, pivotWorld;
     Struct_140b74de0_v4* entityA = (Struct_140b74de0_v4*)action->unk28;
     char* limitedHingeConstraintData;
-    if (a4) {
+    if (isLimited) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         char* obj = (char*)Value->heap;
         Struct_140b74de0_v11* hingeMemory = (Struct_140b74de0_v11*)((hkMemoryAllocator*)obj)->blockAlloc(0x110);
         hingeMemory->unk08 = 0x110;
         limitedHingeConstraintData = (char*)hkpLimitedHingeConstraintData_ctor(hingeMemory);
         hkVector4_setTransformedPos_a71c0(&pivotWorld, &entityA->unk170, &rackAndPinion->unk60);
-        hkVector4_setRotatedDir(&v18, &entityA->unk170, &rackAndPinion->unk30);
-        hkpLimitedHingeConstraintData_setInWorldSpace(limitedHingeConstraintData, &entityA->unk170, &entityB->unk170, &pivotWorld, &v18);
+        hkVector4_setRotatedDir(&dirWorld, &entityA->unk170, &rackAndPinion->unk30);
+        hkpLimitedHingeConstraintData_setInWorldSpace(limitedHingeConstraintData, &entityA->unk170, &entityB->unk170, &pivotWorld, &dirWorld);
     } else {
         hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         char* obj = (char*)memoryRouter->heap;
-        Struct_140b74de0_v8* v8 = (Struct_140b74de0_v8*)((hkMemoryAllocator*)obj)->blockAlloc(0xE0);
-        v8->unk08 = 0xE0;
-        limitedHingeConstraintData = (char*)hkpHingeConstraintData_ctor((char*)v8);
+        Struct_140b74de0_v8* hingeBlock = (Struct_140b74de0_v8*)((hkMemoryAllocator*)obj)->blockAlloc(0xE0);
+        hingeBlock->unk08 = 0xE0;
+        limitedHingeConstraintData = (char*)hkpHingeConstraintData_ctor((char*)hingeBlock);
         hkVector4_setTransformedPos_a71c0(&pivot, &entityA->unk170, &rackAndPinion->unk60);
         hkVector4_setRotatedDir(&axis, &entityA->unk170, &rackAndPinion->unk30);
         hkpHingeConstraintData_setInWorldSpace(limitedHingeConstraintData, &entityA->unk170, &entityB->unk170, &pivot, &axis);
     }
-    hkMemoryRouter* v12 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj2 = v12->heap;
+    hkMemoryRouter* routerTls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* obj2 = routerTls->heap;
     hkpConstraintInstance* constraintInstance = (hkpConstraintInstance*)obj2->blockAlloc(0x70);
     constraintInstance->memSizeAndFlags = 0x70;
     hkpConstraintInstance* result = hkpConstraintInstance_ctor_63680(constraintInstance, entityA, entityB, limitedHingeConstraintData, 1);

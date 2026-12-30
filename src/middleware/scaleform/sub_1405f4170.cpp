@@ -50,10 +50,10 @@ struct MethodPtr {
 };
 }  // namespace
 
-extern "C" unsigned long long sub_1405f4170(long long a1, unsigned int requestCode /* src: GUESS (medium) */, unsigned int a3, MethodPtr* a4, unsigned char* srcName /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_1405f4170(long long requesterBase /* src: GUESS (low) */, unsigned int requestCode /* src: GUESS (medium) */, unsigned int entryTag /* src: GUESS (low) */, MethodPtr* requestMethod /* src: GUESS (low) */, unsigned char* srcName /* src: GUESS (medium) */) {
     char* mgr = static_cast<char*>(BSWin32SystemUtility_func());
     if (mgr[0x11f] == 0) {
-        BNETRequester_QueueRequestResponse(a1, requestCode, srcName, 0x30);
+        BNETRequester_QueueRequestResponse(requesterBase, requestCode, srcName, 0x30);
         return 0xFFFFFFFFFFFFFFFFULL;
     }
 
@@ -62,11 +62,11 @@ extern "C" unsigned long long sub_1405f4170(long long a1, unsigned int requestCo
     fnObj[1] = reinterpret_cast<void*>(&BNETRequester_OnRequestDone);
     fnObj[7] = fnObj;
 
-    long long res = a4->fn(g_pBSPlatform_BSBethesdaPlatform + a4->adj, a3, fnObj);
+    long long res = requestMethod->fn(g_pBSPlatform_BSBethesdaPlatform + requestMethod->adj, entryTag, fnObj);
     if (res == -1) {
-        BNETRequester_QueueRequestResponse(a1, requestCode, srcName, 2);
+        BNETRequester_QueueRequestResponse(requesterBase, requestCode, srcName, 2);
     } else {
-        Struct_1405f4170_subObj* subObj = (Struct_1405f4170_subObj*)(a1 + 8);
+        Struct_1405f4170_subObj* subObj = (Struct_1405f4170_subObj*)(requesterBase + 8);
         Struct_1405f4170_entry* entry;
         {
             CritSecLock lock(reinterpret_cast<CRITICAL_SECTION*>((char*)&subObj->unk10));
@@ -74,7 +74,7 @@ extern "C" unsigned long long sub_1405f4170(long long a1, unsigned int requestCo
             ++(*(unsigned int*)&subObj->unk38);
         }
         if (entry) {
-            *(unsigned int*)&entry->unk18 = a3;
+            *(unsigned int*)&entry->unk18 = entryTag;
         }
     }
     return res;

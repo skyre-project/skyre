@@ -55,7 +55,7 @@ extern "C" float DAT_141b5be28;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
-extern "C" void hkbRagdollDriver_scalePose(unsigned char param_1, int count, void* param_3, void* arr, float param_5);  // 140ac9010
+extern "C" void hkbRagdollDriver_scalePose(unsigned char toAnim, int count, void* source, void* arr, float param_5);  // 140ac9010
 extern "C" __m128* hkaRagdollInstance_getPoseModelSpace(hkaRagdollInstance* self, long long poseModelSpace, __m128* worldFromModel);  // 140bf4090
 extern "C" unsigned hkaPoseMatchingUtility_findBestCandidatePoseIndex(char* self, void* poseModelSpace, float* error);  // 140bf54a0
 
@@ -84,10 +84,10 @@ __forceinline void lifoFree(void* p, int sz) {
 }
 }  // namespace
 
-extern "C" void sub_140b04d20(hkbPoseMatchingGenerator* a1, hkbContext* context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
+extern "C" void sub_140b04d20(hkbPoseMatchingGenerator* generator /* src: GUESS (low) */, hkbContext* context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
     int i = 0;
     float one = kFloat_1_copy10;
-    if ((unsigned char)a1->mode == 0 && a1->poseMatchingUtility != nullptr) {
+    if ((unsigned char)generator->mode == 0 && generator->poseMatchingUtility != nullptr) {
         char* arg = (char*)context->character->ragdollDriver;
         if (arg != nullptr) {
             hkaRagdollInstance* ragdoll = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll(arg);
@@ -95,7 +95,7 @@ extern "C" void sub_140b04d20(hkbPoseMatchingGenerator* a1, hkbContext* context 
                 hkaSkeleton* skel = ragdoll->skeleton;
                 __m128 xform[3];
                 xform[0] = _mm_setzero_ps();
-                xform[1] = *(__m128*)&a1->worldFromModelRotation;
+                xform[1] = *(__m128*)&generator->worldFromModelRotation;
                 xform[2] = kVec4_1;
 
                 int size1;
@@ -106,37 +106,37 @@ extern "C" void sub_140b04d20(hkbPoseMatchingGenerator* a1, hkbContext* context 
                 void* buf2 = lifoAlloc(skel->bones.size, size2);
                 hkbRagdollDriver_scalePose(0, skel->bones.size, buf1, buf2, one);
 
-                int matched = hkaPoseMatchingUtility_findBestCandidatePoseIndex((char*)a1->poseMatchingUtility, buf2, &a1->error);
-                int curTrack = a1->currentMatch;
+                int matched = hkaPoseMatchingUtility_findBestCandidatePoseIndex((char*)generator->poseMatchingUtility, buf2, &generator->error);
+                int curTrack = generator->currentMatch;
                 if (matched < 0)
                     matched = 0;
 
                 if (curTrack == -1) {
                     int k = 0;
-                    a1->currentMatch = matched;
-                    if (a1->children.size > 0) {
+                    generator->currentMatch = matched;
+                    if (generator->children.size > 0) {
                         intptr_t off = 0;
                         do {
-                            Struct_140b04d20_track* track = (Struct_140b04d20_track*)*(char**)((char*)a1->children.data + off);
+                            Struct_140b04d20_track* track = (Struct_140b04d20_track*)*(char**)((char*)generator->children.data + off);
                             off += 8;
                             ++k;
                             track->unk40 = 0;
-                        } while (k < a1->children.size);
+                        } while (k < generator->children.size);
                     }
-                    Struct_140b04d20_activeTrack* activeTrack = (Struct_140b04d20_activeTrack*)((char**)a1->children.data)[a1->currentMatch];
+                    Struct_140b04d20_activeTrack* activeTrack = (Struct_140b04d20_activeTrack*)((char**)generator->children.data)[generator->currentMatch];
                     activeTrack->unk40 = 0x3F800000u;
                 } else {
-                    if (matched == a1->bestMatch)
-                        a1->timeSinceBetterMatch = timestep + a1->timeSinceBetterMatch;
+                    if (matched == generator->bestMatch)
+                        generator->timeSinceBetterMatch = timestep + generator->timeSinceBetterMatch;
                     else
-                        *(int*)&a1->timeSinceBetterMatch = 0;
-                    a1->bestMatch = matched;
+                        *(int*)&generator->timeSinceBetterMatch = 0;
+                    generator->bestMatch = matched;
 
-                    float err = a1->error;
+                    float err = generator->error;
                     bool ready = matched != curTrack &&
-                                 ((one - err) * a1->minSwitchTimeNoError + err * a1->minSwitchTimeFullError) < a1->timeSinceBetterMatch;
+                                 ((one - err) * generator->minSwitchTimeNoError + err * generator->minSwitchTimeFullError) < generator->timeSinceBetterMatch;
 
-                    int16_t boneIdx = a1->pelvisIndex;
+                    int16_t boneIdx = generator->pelvisIndex;
                     float speed = 0.0f;
                     if (boneIdx >= 0 && (int)boneIdx < skel->bones.size) {
                         intptr_t rbIdx = ((int*)ragdoll->boneToRigidBodyMap.data)[boneIdx];
@@ -156,9 +156,9 @@ extern "C" void sub_140b04d20(hkbPoseMatchingGenerator* a1, hkbContext* context 
                             }
                         }
                     }
-                    if (speed >= a1->minSpeedToSwitch && ready) {
-                        a1->currentMatch = matched;
-                        *(int*)&a1->timeSinceBetterMatch = 0;
+                    if (speed >= generator->minSpeedToSwitch && ready) {
+                        generator->currentMatch = matched;
+                        *(int*)&generator->timeSinceBetterMatch = 0;
                     }
                 }
 
@@ -168,12 +168,12 @@ extern "C" void sub_140b04d20(hkbPoseMatchingGenerator* a1, hkbContext* context 
         }
     }
 
-    if (a1->children.size > 0) {
+    if (generator->children.size > 0) {
         intptr_t off = 0;
         do {
-            float delta = timestep * a1->blendSpeed;
-            Struct_140b04d20_track* track = (Struct_140b04d20_track*)*(char**)((char*)a1->children.data + off);
-            if (i == a1->currentMatch) {
+            float delta = timestep * generator->blendSpeed;
+            Struct_140b04d20_track* track = (Struct_140b04d20_track*)*(char**)((char*)generator->children.data + off);
+            if (i == generator->currentMatch) {
                 __m128 w = _mm_add_ss(_mm_set_ss(delta), _mm_load_ss((float*)&track->unk40));
                 w = _mm_min_ss(w, _mm_set_ss(one));
                 _mm_store_ss((float*)&track->unk40, w);
@@ -184,6 +184,6 @@ extern "C" void sub_140b04d20(hkbPoseMatchingGenerator* a1, hkbContext* context 
             }
             ++i;
             off += 8;
-        } while (i < a1->children.size);
+        } while (i < generator->children.size);
     }
 }

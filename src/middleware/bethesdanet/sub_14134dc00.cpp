@@ -50,8 +50,9 @@ extern "C" void bnet_Request_AddPersistentUserIdHeader(void* self, SP* sp);  // 
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void ProductManifest_SerializeToJson(void* self, void* manifest);  // 14134e9b0
 
-extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** a2, void* manifest /* src: GUESS (medium) */, void** callback /* src: GUESS (low) */) {
-    void* v15;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** sharedSession /* src: GUESS (medium) */, void* manifest /* src: GUESS (medium) */, void** callback /* src: GUESS (low) */) {
+    void* acceptType;
     SP s1;
     SP s2;
     Struct_14134dc00_v10* controlBlock;
@@ -65,20 +66,20 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** a2, void* manifest
     callback[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4e500(self);
-    v15 = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v15);
+    acceptType = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
     self->unk00 = DAT_141af2c60;
     bnet_Request_AddStandardHeaders(self);
 
     s1.p = 0;
     s1.rc = 0;
     {
-        Struct_14134dc00_c* c = (Struct_14134dc00_c*)a2[1];
+        Struct_14134dc00_c* c = (Struct_14134dc00_c*)sharedSession[1];
         if (c) {
             _InterlockedIncrement((volatile long*)c->unk08);
-            c = (Struct_14134dc00_c*)a2[1];
+            c = (Struct_14134dc00_c*)sharedSession[1];
         }
-        s1.p = a2[0];
+        s1.p = sharedSession[0];
         s1.rc = c;
     }
     bnet_Request_AddSessionToken((Client*)self, s1, false);
@@ -88,19 +89,19 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** a2, void* manifest
     s2.p = 0;
     s2.rc = 0;
     {
-        Struct_14134dc00_c* c = (Struct_14134dc00_c*)a2[1];
+        Struct_14134dc00_c* c = (Struct_14134dc00_c*)sharedSession[1];
         if (c) {
             _InterlockedIncrement((volatile long*)c->unk08);
-            c = (Struct_14134dc00_c*)a2[1];
+            c = (Struct_14134dc00_c*)sharedSession[1];
         }
-        s2.p = a2[0];
+        s2.p = sharedSession[0];
         s2.rc = c;
     }
     bnet_Request_AddPersistentUserIdHeader(self, &s2);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     ProductManifest_SerializeToJson(self, manifest);
 
-    controlBlock = (Struct_14134dc00_v10*)a2[1];
+    controlBlock = (Struct_14134dc00_v10*)sharedSession[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
             (*(void (**)(void*))(controlBlock->unk00))(controlBlock);

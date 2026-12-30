@@ -101,8 +101,8 @@ static_assert(sizeof(Struct_140b08f90_v9) == 0xE0, "Struct_140b08f90_v9 layout")
 extern "C" int hkbSymbolIdMap_translateId(void* a, void* b, int c);  // 140af0420
 
 // Per-type clamp/store of a float value into an indexed slot array (switch on type byte).
-extern "C" char sub_140b08f90(int varIdx /* src: GUESS (low) */, Struct_140b08f90_pa* a2, float value /* src: GUESS (low) */) {
-    Struct_140b08f90_pa* pa = a2;
+extern "C" char sub_140b08f90(int varIdx /* src: GUESS (low) */, Struct_140b08f90_pa* pair /* src: GUESS (low) */, float value /* src: GUESS (low) */) {
+    Struct_140b08f90_pa* pa = pair;
     Struct_140b08f90_v5* unk08 = (Struct_140b08f90_v5*)pa->unk08;
     float curValue = value;
     Struct_140b08f90_v7* unk88 = unk08->unk88;

@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_141190fe0_self) == 0x620, "Struct_141190fe0_self lay
 }
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 
-extern "C" void* sub_141190fe0(Struct_141190fe0_self* a1) {
-    Struct_141190fe0_self* self = a1;
+extern "C" void* sub_141190fe0(Struct_141190fe0_self* bin /* src: GUESS (medium) */) {
+    Struct_141190fe0_self* self = bin;
     self->unk00 = 0;
     crt_memset(&self->unk08, 0, 0x200);
     self->unk208 = 0;

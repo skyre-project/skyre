@@ -44,6 +44,7 @@ __forceinline void** list_sentinel(void** a) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d6dd80(GRenderer* self) {
     void** unk18 = (void**)self->unk18;
     *(void**)self = DAT_141a2cb90;
@@ -54,14 +55,14 @@ extern "C" void sub_140d6dd80(GRenderer* self) {
             unk18 = (void**)textureNode->unk10;
             (*(void (**)(void*, void*, int))(textureNode->unk00)->unk08)(textureNode, self, 1);
         }
-        void** v5 = (void**)self->unk18;
-        if (v5) {
+        void** handlerList = (void**)self->unk18;
+        if (handlerList) {
             void** handlerListEnd = list_sentinel((void**)self);
-            while (v5 != handlerListEnd) {
-                void** nextLink = v5 + 2;
-                Struct_140d6dd80_v8* handlerNode = (Struct_140d6dd80_v8*)v5;
-                v5 = (void**)handlerNode->unk10;
-                if (v5) {
+            while (handlerList != handlerListEnd) {
+                void** nextLink = handlerList + 2;
+                Struct_140d6dd80_v8* handlerNode = (Struct_140d6dd80_v8*)handlerList;
+                handlerList = (void**)handlerNode->unk10;
+                if (handlerList) {
                     void* unk08 = handlerNode->unk08;
                     if (unk08) {
                         ((void**)unk08)[2] = handlerNode->unk10;

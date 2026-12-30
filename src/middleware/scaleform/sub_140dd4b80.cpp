@@ -37,25 +37,25 @@ extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  /
 extern "C" __m128 xmmword_141A2B270;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140dd4b80(Struct_140dd4b80_a1* a1, __m128* a2, __m128* a3, int a4) {
+extern "C" void sub_140dd4b80(Struct_140dd4b80_a1* a1, __m128* outPosition /* src: GUESS (medium) */, __m128* outBounds /* src: GUESS (medium) */, int indexOffset /* src: GUESS (medium) */) {
     Struct_140dd4b80_state* state = (Struct_140dd4b80_state*)a1->unk18;
-    long long offset = a4;
+    long long offset = indexOffset;
     char* tf = state->unk08;
     if (tf) {
         unsigned long long mat[3];
-        __m128 v14;
-        __m128 v15;
+        __m128 enclosed;
+        __m128 transformed;
         float rect[4];
 
         GFxMatrix2D_SetIdentity(mat);
         GFxCharacter_GetWorldMatrix_35960(tf, (unsigned*)mat);
 
         char* tf1 = a1->unk18->unk08;
-        (*(void (**)(char*, __m128*, unsigned long long*))(*(char**)tf1 + 0x68))(tf1, &v15, mat);
+        (*(void (**)(char*, __m128*, unsigned long long*))(*(char**)tf1 + 0x68))(tf1, &transformed, mat);
 
         __m128 scale = xmmword_141A2B270;
-        if (a2) {
-            *a2 = _mm_div_ps(v15, scale);
+        if (outPosition) {
+            *outPosition = _mm_div_ps(transformed, scale);
         }
 
         char* tf2 = a1->unk18->unk08;
@@ -75,10 +75,10 @@ extern "C" void sub_140dd4b80(Struct_140dd4b80_a1* a1, __m128* a2, __m128* a3, i
         }
         (*(void (**)(char*, float*, long long, long long, long long))(*(char**)tf4 + 0x388))(tf4, rect, idx, 0, 0);
 
-        v14 = _mm_setzero_ps();
-        GMatrix2D_EncloseTransform((float*)mat, (float*)&v14, rect);
-        if (a3) {
-            *a3 = _mm_div_ps(v14, scale);
+        enclosed = _mm_setzero_ps();
+        GMatrix2D_EncloseTransform((float*)mat, (float*)&enclosed, rect);
+        if (outBounds) {
+            *outBounds = _mm_div_ps(enclosed, scale);
         }
     }
 }

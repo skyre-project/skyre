@@ -36,8 +36,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 
-extern "C" void* sub_140dd35a0(GFxIMEManager* a1) {
-    Struct_140dd35a0_self* self = (Struct_140dd35a0_self*)a1;
+extern "C" void* sub_140dd35a0(GFxIMEManager* imeManager /* src: GUESS (medium) */) {
+    Struct_140dd35a0_self* self = (Struct_140dd35a0_self*)imeManager;
     self->unk10 = 0x1b;
     self->unk00 = GRefCountImplCore_vftable;
     self->unk08 = 1;
@@ -56,5 +56,5 @@ extern "C" void* sub_140dd35a0(GFxIMEManager* a1) {
     }
     self->unk18 = p;
     self->unk20 = 3;
-    return a1;
+    return imeManager;
 }

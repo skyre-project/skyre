@@ -95,7 +95,7 @@ extern "C" char GASMouseCtorFunction_SetCursorType_c1ae0(GFxMovieRoot* self, int
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* extra);  // 140d0df40
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 
@@ -159,6 +159,7 @@ inline char* push(char* v7) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d44cc0(GFxMovieRoot* self, unsigned mouseIdx, unsigned newCursorType) {
     unsigned long long mouseIndex = mouseIdx;
     Struct_140d44cc0_v7* stack = (Struct_140d44cc0_v7*)((char* (*)(void*))self->pLevel0Movie->vtbl->vf1C)(self->pLevel0Movie);
@@ -200,10 +201,10 @@ extern "C" long long sub_140d44cc0(GFxMovieRoot* self, unsigned mouseIdx, unsign
                         p.own0 = 0;
                         p.own1 = 0;
                         if (value.b[0] == 8 || value.b[0] == 0xb) {
-                            Ref3 v36;
-                            long long* orig = GASValue_ToFunction((char*)value.b, (long long*)&v36, stack);
+                            Ref3 savedRef;
+                            long long* orig = GASValue_ToFunction((char*)value.b, (long long*)&savedRef, stack);
                             GASFunctionRefBase_Assign((long long*)&p.own0, orig);
-                            releaseRef3(v36, true);
+                            releaseRef3(savedRef, true);
                         }
                         (*(void (**)(char*, Params*, char*, long long))(*(char**)reference.a + 0x50))(reference.a, &p, reference.b, 0);
                         GASFnCall_dtor((char*)&p);

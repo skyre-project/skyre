@@ -155,7 +155,7 @@ __forceinline void BSString_Set(BSString* str, const char* src) {
 }
 }  // namespace
 
-extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: GUESS (low) */, BSString* a3) {
+extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: GUESS (low) */, BSString* descriptionOut /* src: GUESS (low) */) {
     (void)a1;
     bool hasPrev = false;
     uint32_t idx = 0;
@@ -175,20 +175,20 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
     {
         uint32_t copyLen = 0;
         uint32_t need = 1;
-        char* oldData = a3->data;
-        uint16_t cap = a3->cap;
+        char* oldData = descriptionOut->data;
+        uint16_t cap = descriptionOut->cap;
         char* dst = oldData;
         char* cur = oldData;
         if ((uint16_t)need > cap) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             char* p = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, need, 0, false);
-            a3->data = p;
+            descriptionOut->data = p;
             uint16_t newCap = p ? 1 : 0;
-            a3->cap = newCap;
+            descriptionOut->cap = newCap;
             if (newCap < need)
                 need = newCap;
-            dst = a3->data;
+            dst = descriptionOut->data;
             cur = dst;
             cap = newCap;
             if (!need)
@@ -202,14 +202,14 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
                 } else if (dst != emptyStr) {
                     crt_memcpy_s_0c240(dst, cap, emptyStr, copyLen);
                 }
-                a3->data[copyLen] = 0;
+                descriptionOut->data[copyLen] = 0;
                 uint16_t finalLen = 0xFFFF;
                 if (copyLen <= 0xFFFF)
                     finalLen = copyLen;
-                a3->len = finalLen;
-                cur = a3->data;
+                descriptionOut->len = finalLen;
+                cur = descriptionOut->data;
             } else {
-                a3->len = 0;
+                descriptionOut->len = 0;
             }
             if (oldData != cur && oldData) {
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -223,7 +223,7 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
         GetMagicItemDescriptionFunctor func;
         func.unk08 = 0;
         func.vftbl = (void*)s_functorVtbl;
-        func.outStr = a3;
+        func.outStr = descriptionOut;
         func.openTag = g_strFontFaceEverywhereMediumFontSize20Color;
         func.closeTag = g_strFont;
         func.item = (char*)magicItem;
@@ -232,14 +232,14 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
     }
 
     uint32_t curLen;
-    if (a3->len == 0xFFFF) {
+    if (descriptionOut->len == 0xFFFF) {
         uint64_t l = 0xFFFFFFFFFFFFFFFFull;
         do {
             ++l;
-        } while (a3->data[l] != 0);
+        } while (descriptionOut->data[l] != 0);
         curLen = l;
     } else {
-        curLen = a3->len;
+        curLen = descriptionOut->len;
     }
 
     if (curLen == 0) {
@@ -302,6 +302,6 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: G
                 ++idx;
             }
         }
-        BSString_Set(a3, destination);
+        BSString_Set(descriptionOut, destination);
     }
 }

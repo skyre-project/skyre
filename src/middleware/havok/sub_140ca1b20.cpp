@@ -13,8 +13,9 @@ extern "C" char DAT_1420bce08[];
 
 struct Opaque_140ca1b20_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ca1b20_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void** sub_140ca1b20(hkpArrayAction* a1, Opaque_140ca1b20_a2* a2, unsigned long long a3, Opaque_140ca1b20_a4* a4) {
-    hkpArrayAction* self = (hkpArrayAction*)a1;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void** sub_140ca1b20(hkpArrayAction* action /* src: GUESS (low) */, Opaque_140ca1b20_a2* dtorCtx /* src: GUESS (low) */, unsigned long long a3, Opaque_140ca1b20_a4* dtorExtra /* src: GUESS (low) */) {
+    hkpArrayAction* self = (hkpArrayAction*)action;
     int i = 0;
     *(void**)self = (void*)hkpArrayAction_vftable;
     if (self->entities.size > 0) {
@@ -25,14 +26,14 @@ extern "C" void** sub_140ca1b20(hkpArrayAction* a1, Opaque_140ca1b20_a2* a2, uns
             off += 8;
         } while (i < self->entities.size);
     }
-    unsigned int v7 = (unsigned int)self->entities.capacityAndFlags;
+    unsigned int oldCap = (unsigned int)self->entities.capacityAndFlags;
     self->entities.size = 0;
-    if ((int)v7 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->entities.data, 8 * v7);
+    if ((int)oldCap >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->entities.data, 8 * oldCap);
     self->entities.data = 0;
     self->entities.capacityAndFlags = 0x80000000u;
     *(void**)self = (void*)hkpArrayAction_vftable;
-    hkStringPtr_dtor((char*)&self->name, a2, v7, a4);
+    hkStringPtr_dtor((char*)&self->name, dtorCtx, oldCap, dtorExtra);
     *(void**)self = (void*)hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

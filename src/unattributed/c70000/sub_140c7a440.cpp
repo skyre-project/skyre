@@ -15,7 +15,7 @@ extern "C" void* hkpSymmetricAgentLinearCast_hkpBvAgent_staticGetPenetrations(vo
 extern "C" void* hkpSymmetricAgentLinearCast_hkpBvAgent_staticGetClosestPoints(void* bodyA, void* bodyB, void* input, void* collector);  // 140c7bd60
 extern "C" void hkpSymmetricAgent_staticLinearCast_7bde0();  // 140c7bde0
 extern "C" void* hkpBvAgent_createBvShapeAgent(void* bodyA, void* bodyB, void* input, hkpSimpleConstraintContactMgr* mgr);  // 140c7b5d0
-extern "C" void hkpBvAgent_staticGetPenetrations(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpAllCdBodyPairTempCollector* a4);  // 140c7b0a0
+extern "C" void hkpBvAgent_staticGetPenetrations(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpAllCdBodyPairTempCollector* collector);  // 140c7b0a0
 extern "C" void* hkpBvAgent_staticGetClosestPoints(void** a1, void** a2, void** a3, void* a4);  // 140c7ad00
 extern "C" void** hkpBvAgent_staticLinearCast(void** bodyA, void** bodyB, void** input, void* collector, void* startCollector);  // 140c7a920
 

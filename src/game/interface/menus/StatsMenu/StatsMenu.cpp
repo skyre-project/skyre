@@ -2232,14 +2232,14 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             float crossY = (crossVec.x * vector.z) - (crossVec.z * vector.x);
             float crossZ = (crossVec.z * vector.y) - (crossVec.y * vector.z);
             float crossLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(((crossZ * crossZ) + (crossY * crossY)) + (crossX * crossX))));
-            float copy, v44;
+            float copy, normCrossY;
             if (crossLength <= kFloat_1em6_copy2) {
-                v44 = moveX;
+                normCrossY = moveX;
                 copy = moveX;
             } else {
                 float inv = kFloat_1_copy10 / crossLength;
                 copy = inv * crossX;
-                v44 = inv * crossY;
+                normCrossY = inv * crossY;
                 moveX = inv * crossZ;
             }
             float cameraMatrix[9];
@@ -2247,7 +2247,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             cameraMatrix[3] = -vector.y;
             cameraMatrix[6] = -vector.z;
             cameraMatrix[1] = moveX;
-            cameraMatrix[4] = v44;
+            cameraMatrix[4] = normCrossY;
             cameraMatrix[7] = copy;
             cameraMatrix[2] = crossVec.x;
             cameraMatrix[5] = crossVec.y;

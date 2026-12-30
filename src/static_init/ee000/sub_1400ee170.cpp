@@ -5,7 +5,7 @@ extern "C" char DAT_1433395c0[];
 extern "C" char str_141a95d78[];
 extern "C" char off_141a94188[];
 extern "C" char off_1420d2d80[];
-extern "C" long long hkClass_ctor(void* self, const char* a2, void*, int size, void* a5, int a6, void* a7, int a8, void* a9, int a10, void* a11, void* a12, int a13, int a14);  // 140ab1660
+extern "C" long long hkClass_ctor(void* self, const char* a2, void*, int size, void* a5, int numInterfaces, void* enums, int a8, void* members, int a10, void* a11, void* a12, int a13, int version);  // 140ab1660
 // Registers hkbBehaviorInfoIdToNamePair type info via sub_140ab1660.
 extern "C" long long sub_1400ee170() {
     return hkClass_ctor((void*)DAT_1433395c0, (const char*)str_hkbBehaviorInfoIdToNamePair, 0, 0x18,

@@ -15,7 +15,7 @@ extern "C" char DAT_141ad1c38[];
 extern "C" unsigned int DAT_1420d5024;
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void** sub_14127f3c0(void** a1, long long unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+extern "C" void** sub_14127f3c0(void** outSlot /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     if (room < 0x10) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 0)
@@ -24,13 +24,13 @@ extern "C" void** sub_14127f3c0(void** a1, long long unusedArg /* src: GUESS (lo
                 bnet_ReportLog_bdk_memory(nullptr, "bnet_std::Functional - allocation! (%zu)", 0x10);
         }
         void** p = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
-        *a1 = p;
+        *outSlot = p;
         *p = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_5;
-        a1[1] = (void*)bnet_DeleteObject_7f240;
-        return a1;
+        outSlot[1] = (void*)bnet_DeleteObject_7f240;
+        return outSlot;
     }
-    *a1 = out;
-    a1[1] = (void*)DestroyObject_84e20;
+    *outSlot = out;
+    outSlot[1] = (void*)DestroyObject_84e20;
     *out = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_5;
-    return a1;
+    return outSlot;
 }

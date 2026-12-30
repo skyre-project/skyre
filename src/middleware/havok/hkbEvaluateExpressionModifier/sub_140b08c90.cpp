@@ -5,13 +5,13 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
-extern "C" char* hkStringBuf_ctor_ad4d0(char* self, const void* a2, int length);  // 140aad4d0
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
+extern "C" char* hkStringBuf_ctor_ad4d0(char* self, const void* source, int length);  // 140aad4d0
 extern "C" long long hkStringBuf_indexOf(long long* self, const char* wanted, int start);  // 140aad7e0
 extern "C" char* hkStringBuf_add(void* self, const char* str);  // 140aadff0
 extern "C" unsigned int hkStringBuf_replace_ae820(void* self, char wanted, char replacement, int type);  // 140aae820
 extern "C" int hkCachedHashMap_get_b5920(void* map, void* unused, void** out);  // 140ab5920
-extern "C" int hkbEvaluateExpressionModifier_getEventId(char* self, void* a2);  // 140b08f00
+extern "C" int hkbEvaluateExpressionModifier_getEventId(char* self, void* eventName);  // 140b08f00
 extern "C" void* trimSpaces(void* text);  // 140b091a0
 
 extern "C" int FindCharInRange(void* buf, char ch, int start, int end);  // 140aad7a0

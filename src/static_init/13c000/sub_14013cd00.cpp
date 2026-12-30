@@ -6,20 +6,21 @@ extern "C" void UI_MarkdownText_DestroyRecordRange(char* first, char* last);  //
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void _invalid_parameter_noinfo_noreturn();
 
-extern "C" __int64 sub_14013cd00(void* a1, char* newBuffer /* src: GUESS (medium) */, __int64 newSize /* src: GUESS (medium) */, __int64 newCapacity /* src: GUESS (medium) */) {
-    char** p = (char**)a1;
-    char* v9 = p[0];
-    if (v9) {
-        UI_MarkdownText_DestroyRecordRange(v9, p[1]);
-        v9 = p[0];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_14013cd00(void* vecFields /* src: GUESS (medium) */, char* newBuffer /* src: GUESS (medium) */, __int64 newSize /* src: GUESS (medium) */, __int64 newCapacity /* src: GUESS (medium) */) {
+    char** p = (char**)vecFields;
+    char* oldBuffer = p[0];
+    if (oldBuffer) {
+        UI_MarkdownText_DestroyRecordRange(oldBuffer, p[1]);
+        oldBuffer = p[0];
         __int64 q = ((__int64)(p[2] - p[0])) / 0x58;
         unsigned long long sz = (unsigned long long)(q * 0x58);
         if (sz >= 0x1000) {
-            if ((unsigned long long)(v9 - *(char**)(v9 - 8) - 8) > 0x1F)
+            if ((unsigned long long)(oldBuffer - *(char**)(oldBuffer - 8) - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
-            v9 = *(char**)(v9 - 8);
+            oldBuffer = *(char**)(oldBuffer - 8);
         }
-        ((void (*)(char*))operator_delete_sized)(v9);
+        ((void (*)(char*))operator_delete_sized)(oldBuffer);
     }
     p[0] = newBuffer;
     p[1] = newBuffer + 0x58 * newSize;

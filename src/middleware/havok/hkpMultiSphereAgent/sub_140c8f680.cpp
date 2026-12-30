@@ -11,17 +11,17 @@ struct Struct_140c8f680_unk18 {
 };
 }
 
-extern "C" long long sub_140c8f680(hkpMultiSphereAgent* a1, hkpConstraintOwner* a2) {
-    hkpMultiSphereAgent* self = a1;
+extern "C" long long sub_140c8f680(hkpMultiSphereAgent* agent /* src: GUESS (medium) */, hkpConstraintOwner* owner /* src: GUESS (medium) */) {
+    hkpMultiSphereAgent* self = agent;
     int i = 0;
     if (self->agents.size > 0) {
         long long off = 0;
         do {
             void* obj = ((Struct_140c8f680_unk18*)((char*)self->agents.data + off))->unk08;
-            (*(void (**)(void*, void*))(*(char**)obj + 0x38))(obj, a2);
+            (*(void (**)(void*, void*))(*(char**)obj + 0x38))(obj, owner);
             ++i;
             off += 0x10;
         } while (i < self->agents.size);
     }
-    return ((long long (*)(hkpMultiSphereAgent*, int))(*(const hkpMultiSphereAgent_vtbl**)a1)->__vecDelDtor)(a1, 1);
+    return ((long long (*)(hkpMultiSphereAgent*, int))(*(const hkpMultiSphereAgent_vtbl**)agent)->__vecDelDtor)(agent, 1);
 }

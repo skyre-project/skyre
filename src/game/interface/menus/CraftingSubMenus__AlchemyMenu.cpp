@@ -210,7 +210,7 @@ extern "C" void BGSCreatedObjectManager_IncrementRef(char* self, char* obj);  //
 extern "C" void BGSCreatedObjectManager_DecrementRef(long long owner, long long* form);  // 14063f650
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(char* self, unsigned* out);  // 140725300
 extern "C" long long CraftingSubMenus_AlchemyMenu_ModEffectivenessFunctor_call(long long self, void** effect);  // 14091cf10
-extern "C" void CraftingSubMenus_AlchemyMenu_RebuildList(char* a1, bool a2);  // 1409222d0
+extern "C" void CraftingSubMenus_AlchemyMenu_RebuildList(char* menu, bool keepSelection);  // 1409222d0
 extern "C" void CraftingSubMenus_AlchemyMenu_LinkedEffectData_GetCreationEffects(void* self, void* a2, unsigned useMask, unsigned char hostileOnly);  // 140922b60
 extern "C" int BSTEventSource_ItemCrafted_Event_Notify(char* self, void* a2);  // 1409242d0
 extern "C" long long* ItemCrafted_GetEventSource();  // 140924920

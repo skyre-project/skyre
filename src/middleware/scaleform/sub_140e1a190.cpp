@@ -56,10 +56,11 @@ struct Struct_140e1a190_w {
 };
 static_assert(sizeof(Struct_140e1a190_w) == 0x10, "Struct_140e1a190_w layout");
 }
-extern "C" int sub_140e1a190(GFxFontData* a1, unsigned int a2) {
-    __m128i v5;
-    __m128i v14;
-    char** pp = (char**)&a1->CodeTable;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140e1a190(GFxFontData* fontData /* src: GUESS (medium) */, unsigned int charCode /* src: GUESS (medium) */) {
+    __m128i startState;
+    __m128i walkState;
+    char** pp = (char**)&fontData->CodeTable;
     Struct_140e1a190_blk* blk = (Struct_140e1a190_blk*)*pp;
     if (blk) {
         unsigned long long n = blk->unk08;
@@ -74,12 +75,12 @@ extern "C" int sub_140e1a190(GFxFontData* a1, unsigned int a2) {
         unsigned long long t[2];
         t[0] = (unsigned long long)pp;
         t[1] = i;
-        v5 = _mm_load_si128((__m128i*)t);
+        startState = _mm_load_si128((__m128i*)t);
     } else {
-        v5 = _mm_setzero_si128();
+        startState = _mm_setzero_si128();
     }
-    v14 = v5;
-    Struct_140e1a190_w* w = (Struct_140e1a190_w*)&v14;
+    walkState = startState;
+    Struct_140e1a190_w* w = (Struct_140e1a190_w*)&walkState;
     char** slot = (char**)w->unk00;
     unsigned long long k = w->unk08;
     while (slot) {
@@ -89,7 +90,7 @@ extern "C" int sub_140e1a190(GFxFontData* a1, unsigned int a2) {
         unsigned long long n = node->unk08;
         if ((long long)k > (long long)n)
             break;
-        if (((Struct_140e1a190_node_el_b*)((Struct_140e1a190_node_h*)node)->unk18)[k].unk02 == a2)
+        if (((Struct_140e1a190_node_el_b*)((Struct_140e1a190_node_h*)node)->unk18)[k].unk02 == charCode)
             return ((Struct_140e1a190_node_el_b*)((Struct_140e1a190_node_h*)node)->unk18)[k].unk00;
         if (++k <= n) {
             unsigned long long* s = (unsigned long long*)((Struct_140e1a190_node_el*)node)[k + 1].unk00;

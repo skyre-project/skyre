@@ -16,13 +16,13 @@ extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 14
 extern "C" unsigned long long bnet_StringLength(void* a);  // 14128eb90
 extern "C" void FixedString_Append_fb060(void* a, void* b, unsigned long long c);  // 1412fb060
 
-extern "C" void sub_1413d4f30(long long* object /* src: GUESS (low) */, long long a2) {
-    if (a2) {
-        unsigned long long stringLength = bnet_StringLength((void*)a2);
-        FixedString_Append_fb060(object, (void*)a2, stringLength);
-    } else if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, a2 + 3)) {
+extern "C" void sub_1413d4f30(long long* object /* src: GUESS (low) */, long long text /* src: GUESS (medium) */) {
+    if (text) {
+        unsigned long long stringLength = bnet_StringLength((void*)text);
+        FixedString_Append_fb060(object, (void*)text, stringLength);
+    } else if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, text + 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
-            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)(unsigned)(a2 + 3), str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
+            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)(unsigned)(text + 3), str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
         if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
             bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
     }

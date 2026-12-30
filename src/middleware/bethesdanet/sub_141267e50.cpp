@@ -54,13 +54,13 @@ __forceinline void relUse(char* c) {
 }
 }
 
-extern "C" __int64 sub_141267e50(Elem* e, __int64 a2, __int64 a3, __int64* valuePtr /* src: GUESS (medium) */) {
+extern "C" __int64 sub_141267e50(Elem* e, __int64 holeIndex /* src: GUESS (medium) */, __int64 rootIndex /* src: GUESS (medium) */, __int64* valuePtr /* src: GUESS (medium) */) {
     __int64 result;
     __int64 parentIndex;
-    if (a3 < a2) {
+    if (rootIndex < holeIndex) {
         do {
             Struct_141267e50_v9* valueBlock = (Struct_141267e50_v9*)valuePtr[1];
-            parentIndex = (a2 - 1) >> 1;
+            parentIndex = (holeIndex - 1) >> 1;
             if (valueBlock) {
                 _InterlockedIncrement((volatile long*)&valueBlock->unk08);
                 valueBlock = (Struct_141267e50_v9*)valuePtr[1];
@@ -84,16 +84,16 @@ extern "C" __int64 sub_141267e50(Elem* e, __int64 a2, __int64 a3, __int64* value
             __int64 movedObject = element->p;
             element->p = 0;
             element->c = 0;
-            Elem* dst = &e[a2];
+            Elem* dst = &e[holeIndex];
             dst->p = movedObject;
             char* releasedBlock = dst->c;
             dst->c = movedBlock;
             relUse(releasedBlock);
-            a2 = parentIndex;
-        } while (a3 < parentIndex);
+            holeIndex = parentIndex;
+        } while (rootIndex < parentIndex);
     }
     char* insertedBlock = (char*)valuePtr[1];
-    Elem* dst = &e[a2];
+    Elem* dst = &e[holeIndex];
     result = valuePtr[0];
     valuePtr[0] = 0;
     valuePtr[1] = 0;

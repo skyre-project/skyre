@@ -82,7 +82,7 @@ extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" unsigned char GASLoadVarsProto_LoadVariables(char* a1, void* a2, unsigned long long* packedHandle);  // 140d87f70
-extern "C" char GASAsBroadcaster_BroadcastMessage(void* environment, void* pthis, void* eventName, int a4, int firstArgBottomIndex);  // 140db8f50
+extern "C" char GASAsBroadcaster_BroadcastMessage(void* environment, void* pthis, void* eventName, int argCount, int firstArgBottomIndex);  // 140db8f50
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d87af0(GASFnCall* call /* src: GUESS (medium) */) {

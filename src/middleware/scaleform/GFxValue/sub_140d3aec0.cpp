@@ -12,18 +12,19 @@ struct Struct_140d3aec0_i {
 }
 extern "C" __int64 GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140d3aec0(GFxDisplayList* self, unsigned int targetFrame) {
     s64 unk08 = (unsigned long long)self->DisplayObjectArray_Size;
     s64 result = 0;
     for (unsigned long long i = 0; i < unk08; ++i) {
-        unsigned int* v6 = (unsigned int*)((__int64*)self->DisplayObjectArray)[i];
-        if (!v6 || ((result = (__int64)(unsigned int)(v6[2] + 1)), v6[2] = result,
-                    v6[9] <= 0x3FFFu && v6[10] > targetFrame)) {
+        unsigned int* entry = (unsigned int*)((__int64*)self->DisplayObjectArray)[i];
+        if (!entry || ((result = (__int64)(unsigned int)(entry[2] + 1)), entry[2] = result,
+                    entry[9] <= 0x3FFFu && entry[10] > targetFrame)) {
             result = (long long)self->DisplayObjectArray;
             ((Struct_140d3aec0_i*)(((__int64*)self->DisplayObjectArray)[i]))->unk96 |= 0x40;
         }
-        if (v6)
-            result = GRefCountNTSImpl_Release(v6);
+        if (entry)
+            result = GRefCountNTSImpl_Release(entry);
     }
     return result;
 }

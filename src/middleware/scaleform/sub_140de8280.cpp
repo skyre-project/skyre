@@ -5,15 +5,15 @@
 
 extern "C" void* GHashSet_SetCapacity_ec410(char** table, long long heap, unsigned long long minCount);  // 140dec410
 
-extern "C" unsigned long long sub_140de8280(char** a1, long long heap /* src: GUESS (medium) */) {
-    Struct_140de6a70* table = (Struct_140de6a70*)*a1;
+extern "C" unsigned long long sub_140de8280(char** tableSlot /* src: GUESS (medium) */, long long heap /* src: GUESS (medium) */) {
+    Struct_140de6a70* table = (Struct_140de6a70*)*tableSlot;
     if (!table)
-        return (unsigned long long)GHashSet_SetCapacity_ec410(a1, heap, 8);
+        return (unsigned long long)GHashSet_SetCapacity_ec410(tableSlot, heap, 8);
 
     unsigned long long sizeMask = table->unk08;
     unsigned long long count = table->unk00;
     if (5 * count > 4 * sizeMask + 4)
-        return (unsigned long long)GHashSet_SetCapacity_ec410(a1, heap, 2 * sizeMask + 2);
+        return (unsigned long long)GHashSet_SetCapacity_ec410(tableSlot, heap, 2 * sizeMask + 2);
 
     return count;
 }

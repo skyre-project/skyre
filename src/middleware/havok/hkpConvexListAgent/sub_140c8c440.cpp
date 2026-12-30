@@ -124,14 +124,15 @@ struct Pay {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140c8c440(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, void** collector /* src: GUESS (medium) */) {
     Struct_140c8c440_tv* tv = (Struct_140c8c440_tv*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8c440_v9* v9 = (Struct_140c8c440_v9*)tv->unk08;
-    if ((char*)v9 < (char*)tv->unk18) {
-        v9->unk00 = str_LtCvxList;
-        v9->unk10 = str_StcheckHull;
-        v9->unk08 = __rdtsc();
-        tv->unk08 = &v9->unk18;
+    Struct_140c8c440_v9* hullTimer = (Struct_140c8c440_v9*)tv->unk08;
+    if ((char*)hullTimer < (char*)tv->unk18) {
+        hullTimer->unk00 = str_LtCvxList;
+        hullTimer->unk10 = str_StcheckHull;
+        hullTimer->unk08 = __rdtsc();
+        tv->unk08 = &hullTimer->unk18;
     }
 
     PairColl c1;
@@ -165,24 +166,24 @@ extern "C" unsigned long long sub_140c8c440(hkpCdBody* bodyA /* src: GUESS (medi
 
 L7: {
     Struct_140c8c440_t2* t2 = (Struct_140c8c440_t2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8c440_v13* v13 = (Struct_140c8c440_v13*)t2->unk08;
-    if ((char*)v13 < (char*)t2->unk18) {
-        v13->unk00 = str_Stchildren;
-        v13->unk08 = __rdtsc();
-        t2->unk08 = &v13->unk10;
+    Struct_140c8c440_v13* childTimer = (Struct_140c8c440_v13*)t2->unk08;
+    if ((char*)childTimer < (char*)t2->unk18) {
+        childTimer->unk00 = str_Stchildren;
+        childTimer->unk08 = __rdtsc();
+        t2->unk08 = &childTimer->unk10;
     }
     hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60(bodyA, bodyB, input, collector);
 }
 
 L10: {
     Struct_140c8c440_rt* rt = (Struct_140c8c440_rt*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8c440_v17* v17 = (Struct_140c8c440_v17*)rt->unk08;
+    Struct_140c8c440_v17* exitTimer = (Struct_140c8c440_v17*)rt->unk08;
     unsigned long long ret = (unsigned long long)rt;
-    if ((char*)v17 < (char*)rt->unk18) {
-        v17->unk00 = str_lt;
+    if ((char*)exitTimer < (char*)rt->unk18) {
+        exitTimer->unk00 = str_lt;
         ret = __rdtsc();
-        v17->unk08 = ret;
-        rt->unk08 = &v17->unk10;
+        exitTimer->unk08 = ret;
+        rt->unk08 = &exitTimer->unk10;
     }
     return ret;
 }

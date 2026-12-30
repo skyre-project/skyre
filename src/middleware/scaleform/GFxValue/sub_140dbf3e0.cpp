@@ -68,9 +68,9 @@ extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" unsigned long long* GASValueProperty_delete_27890(void* self, unsigned long long* out, char** a3);  // 140d27890
+extern "C" unsigned long long* GASValueProperty_delete_27890(void* self, unsigned long long* out, char** baseRef);  // 140d27890
 extern "C" void* GFxMovieRoot_GetLevelMovie(void* self, int key);  // 140d48630
-extern "C" char GASAsBroadcaster_BroadcastMessage(void* environment, void* pthis, void* eventName, int a4, int firstArgBottomIndex);  // 140db8f50
+extern "C" char GASAsBroadcaster_BroadcastMessage(void* environment, void* pthis, void* eventName, int argCount, int firstArgBottomIndex);  // 140db8f50
 
 namespace {
 struct StackParam {
@@ -82,31 +82,31 @@ struct StackParam {
 }
 
 extern "C" void sub_140dbf3e0(
-    GASKeyCtorFunction* a1,
-    char** a2,
-    int a3,
-    char a4,
-    int a5,
-    unsigned char a6,
-    unsigned char a7) {
+    GASKeyCtorFunction* keyObject /* src: GUESS (low) */,
+    char** propertyName /* src: GUESS (low) */,
+    int slotIndex /* src: GUESS (low) */,
+    char slotFlag /* src: GUESS (low) */,
+    int slotCount /* src: GUESS (low) */,
+    unsigned char stackFlag /* src: GUESS (low) */,
+    unsigned char pushMark /* src: GUESS (low) */) {
     int pushed = 0;
     StackParam sp;
     sp.b = 0;
     sp.c = 0xFF000000u;
 
-    size_t off = (size_t)a7 * 12;
-    ((Struct_140dbf3e0_a1_b*)((char*)a1 + off))->unk78 = a3;
-    Struct_140dbf3e0_slot* slot = (Struct_140dbf3e0_slot*)((char*)a1 + off);
-    slot->unk7C = a4;
-    slot->unk80 = a5;
+    size_t off = (size_t)pushMark * 12;
+    ((Struct_140dbf3e0_a1_b*)((char*)keyObject + off))->unk78 = slotIndex;
+    Struct_140dbf3e0_slot* slot = (Struct_140dbf3e0_slot*)((char*)keyObject + off);
+    slot->unk7C = slotFlag;
+    slot->unk80 = slotCount;
 
-    sp.a = a6;
+    sp.a = stackFlag;
     sp.d = 0;
 
     unsigned long long objPtr = 0;
-    GASValueProperty_delete_27890(&sp, &objPtr, a2);
+    GASValueProperty_delete_27890(&sp, &objPtr, propertyName);
 
-    void* mgr = a1->pMovieRoot;
+    void* mgr = keyObject->pMovieRoot;
     if (mgr) {
         void* ctx = GFxMovieRoot_GetLevelMovie(mgr, 0);
         if (ctx) {
@@ -120,13 +120,13 @@ extern "C" void sub_140dbf3e0(
                     }
                     Struct_140dbf3e0_top* top = (Struct_140dbf3e0_top*)rsi->unk10;
                     pushed = 1;
-                    top->unk08 = a7;
+                    top->unk08 = pushMark;
                     top->unk00 = 4;
                 }
 
                 int idx = ((rsi->unk38) << 5) - 0x20 +
                           (int)(((int64_t)rsi->unk10 - (int64_t)rsi->unk18) >> 5);
-                GASAsBroadcaster_BroadcastMessage(rsi, &a1->unk20, &objPtr, pushed, idx);
+                GASAsBroadcaster_BroadcastMessage(rsi, &keyObject->unk20, &objPtr, pushed, idx);
 
                 while (pushed) {
                     GASValue_dtor((char*)rsi->unk10);

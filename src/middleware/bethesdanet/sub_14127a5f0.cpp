@@ -12,6 +12,6 @@ struct Rel {
 };
 }
 
-extern "C" void sub_14127a5f0(char* a1) {
-    Rel r{a1};
+extern "C" void sub_14127a5f0(char* holder /* src: GUESS (medium) */) {
+    Rel r{holder};
 }

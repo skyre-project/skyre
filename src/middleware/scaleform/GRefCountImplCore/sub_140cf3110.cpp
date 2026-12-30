@@ -8,17 +8,18 @@ extern "C" char DAT_141a23568[];
 extern "C" char DAT_1418ef390[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void** __fastcall sub_140cf3110(GRefCountWeakSupportImpl* a1) {
-    *(void**)a1 = DAT_141a23568;
-    GWeakPtrProxy* v2 = (GWeakPtrProxy*)((void**)a1)[2];
-    if (v2) {
-        v2->pObject = 0;
-        if (--*(int*)((void**)a1)[2] == 0) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v2);
-            *(void**)a1 = GRefCountImplCore_vftable;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** __fastcall sub_140cf3110(GRefCountWeakSupportImpl* weakSupport /* src: GUESS (medium) */) {
+    *(void**)weakSupport = DAT_141a23568;
+    GWeakPtrProxy* weakProxy = (GWeakPtrProxy*)((void**)weakSupport)[2];
+    if (weakProxy) {
+        weakProxy->pObject = 0;
+        if (--*(int*)((void**)weakSupport)[2] == 0) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, weakProxy);
+            *(void**)weakSupport = GRefCountImplCore_vftable;
             return (void**)GRefCountImplCore_vftable;
         }
     }
-    *(void**)a1 = GRefCountImplCore_vftable;
+    *(void**)weakSupport = GRefCountImplCore_vftable;
     return (void**)GRefCountImplCore_vftable;
 }

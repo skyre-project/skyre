@@ -36,9 +36,9 @@ struct Obj;
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
-extern "C" long long sub_140da8620(GASEnvironment* environment /* src: GUESS (medium) */, GASObject* a2, Struct_140da8620_a3* object /* src: GUESS (low) */) {
+extern "C" long long sub_140da8620(GASEnvironment* environment /* src: GUESS (medium) */, GASObject* targetObject /* src: GUESS (medium) */, Struct_140da8620_a3* object /* src: GUESS (low) */) {
     char* unkF0 = (char*)&environment->StringContext_pContext;
-    char* unk20 = (char*)&a2->objectInterfaceVtable;
+    char* unk20 = (char*)&targetObject->objectInterfaceVtable;
     Struct_140da8620_tmp* tmp;
     long long result;
 

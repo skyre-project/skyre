@@ -18,8 +18,8 @@ struct Struct_140dcd6a0_140dcd6a0 {
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long GASObject_Finalize_GC(void*);  // 140d125c0
 
-extern "C" long long sub_140dcd6a0(void* a1) {
-    Struct_140d125c0* self = (Struct_140d125c0*)a1;
+extern "C" long long sub_140dcd6a0(void* finalizedObject /* src: GUESS (high) */) {
+    Struct_140d125c0* self = (Struct_140d125c0*)finalizedObject;
     if (self->unkB0) {
         void* obj = GMemory_pGlobalHeap;
         ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, *(void**)self->unkB0);
@@ -40,5 +40,5 @@ extern "C" long long sub_140dcd6a0(void* a1) {
             ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, q);
         }
     }
-    return GASObject_Finalize_GC(a1);
+    return GASObject_Finalize_GC(finalizedObject);
 }

@@ -15,6 +15,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GFxShapeWithStyles_ctor_249e0(void* self, unsigned int v);  // 140e249e0
 extern "C" void GFxShapeBase_ctor(void* self);  // 140e24930
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxMorphCharacterDef* sub_140e78050(GFxMorphCharacterDef* self) {
     *(void**)self = GFxResource_vftable;
     self->RefCount = 1;
@@ -48,8 +49,8 @@ extern "C" GFxMorphCharacterDef* sub_140e78050(GFxMorphCharacterDef* self) {
         p = 0;
     }
     *(void**)&self->pShape1 = p;
-    int v8 = 0x102;
-    GFxShapeBase* q = (GFxShapeBase*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x48, &v8);
+    int statId = 0x102;
+    GFxShapeBase* q = (GFxShapeBase*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x48, &statId);
     if (q) {
         GFxShapeBase_ctor(q);
         q->__vftable = DAT_141a3e130;

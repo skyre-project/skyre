@@ -15,19 +15,19 @@ static_assert(sizeof(Struct_14131dd50_v10) == 0xC, "Struct_14131dd50_v10 layout"
 extern "C" __declspec(dllimport) void* malloc(unsigned long long);
 extern "C" long long bnet_AnonymousLoginOperation_ctor(void* a, void* b, long long c, long long d, long long e, long long f);  // 1413b04f0
 
-extern "C" long long sub_14131dd50(void** a1, long long* a2, long long* a3, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+extern "C" long long sub_14131dd50(void** sharedSession /* src: GUESS (medium) */, long long* serviceRef /* src: GUESS (medium) */, long long* parentRef /* src: GUESS (medium) */, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* memory = malloc(0x1b8);
-    long long ownerBase = *a3 ? *a3 + 8 : 0;
+    long long ownerBase = *parentRef ? *parentRef + 8 : 0;
     void* copy[2];
     copy[0] = 0;
     copy[1] = 0;
-    Struct_14131dd50_v10* controlBlock = (Struct_14131dd50_v10*)a1[1];
+    Struct_14131dd50_v10* controlBlock = (Struct_14131dd50_v10*)sharedSession[1];
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->unk08);
-        controlBlock = (Struct_14131dd50_v10*)a1[1];
+        controlBlock = (Struct_14131dd50_v10*)sharedSession[1];
     }
-    long long service = *a2;
-    copy[0] = a1[0];
+    long long service = *serviceRef;
+    copy[0] = sharedSession[0];
     copy[1] = controlBlock;
     return bnet_AnonymousLoginOperation_ctor(memory, copy, service, ownerBase, list, callback);
 }

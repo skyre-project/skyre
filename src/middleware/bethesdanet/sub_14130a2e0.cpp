@@ -19,12 +19,12 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void std_vector_dtor_0a340(void* self);  // 14130a340
 extern "C" char DAT_141ae63e8[];
 
-extern "C" void sub_14130a2e0(Struct_14130a2e0_a1* a1) {
+extern "C" void sub_14130a2e0(Struct_14130a2e0_a1* self /* src: GUESS (medium) */) {
     try {
-        CRT_EHVectorDestructorIterator(&a1->unkF0, 0x18, 2, std_vector_dtor_0a340);
+        CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
     } catch (...) {
         throw;
     }
-    a1->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
-    bnet_TaskList_dtor((void**)a1);
+    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
+    bnet_TaskList_dtor((void**)self);
 }

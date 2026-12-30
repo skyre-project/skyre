@@ -25,6 +25,7 @@ struct StateGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413d83f0(void* object /* src: GUESS (low) */, long long error /* src: GUESS (medium) */, long long* callback /* src: GUESS (medium) */) {
     StateGuard g;
     g.st = 0;
@@ -34,13 +35,13 @@ extern "C" void* sub_1413d83f0(void* object /* src: GUESS (low) */, long long er
     o->unk90 = error;
     o->unk78 = ((long long*)object)[1];
     long long v8 = *callback;
-    void (*v9)(long long) = (void (*)(long long))callback[1];
+    void (*callbackFn)(long long) = (void (*)(long long))callback[1];
     callback[0] = 0;
     callback[1] = 0;
     long long queueStorage;
     long long* callbackQueue = bnet_GetCallbackQueue(&queueStorage);
     bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, &v8);
-    if (v9)
-        v9(v8);
+    if (callbackFn)
+        callbackFn(v8);
     return object;
 }

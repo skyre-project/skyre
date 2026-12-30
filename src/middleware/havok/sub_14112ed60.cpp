@@ -24,8 +24,8 @@ __forceinline void put_byte(void* a1, char v) {
 }
 }
 
-extern "C" void sub_14112ed60(hkpMoppCodeGenerator* a1, int a2) {
-    put_byte(a1, a2 & 0xFF);
-    put_byte(a1, (a2 >> 8) & 0xFF);
-    put_byte(a1, (a2 >> 16) & 0xFF);
+extern "C" void sub_14112ed60(hkpMoppCodeGenerator* codeGen /* src: GUESS (medium) */, int operand /* src: GUESS (medium) */) {
+    put_byte(codeGen, operand & 0xFF);
+    put_byte(codeGen, (operand >> 8) & 0xFF);
+    put_byte(codeGen, (operand >> 16) & 0xFF);
 }

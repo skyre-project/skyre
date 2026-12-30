@@ -35,7 +35,7 @@ struct Struct_140d87040_a1 {
 static_assert(sizeof(Struct_140d87040_a1) == 0xB8, "Struct_140d87040_a1 layout");
 }
 
-extern "C" void GASObject_ForEachChild_GC(long long p1, GRefCountCollector_323* collector);  // 140d0fbb0
+extern "C" void GASObject_ForEachChild_GC(long long owner, GRefCountCollector_323* collector);  // 140d0fbb0
 extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(long long pair, long long ctx);  // 140d15850
 
 // Calls two sub-initialisers, then walks a node array, releasing refs and relinking into a2's list.

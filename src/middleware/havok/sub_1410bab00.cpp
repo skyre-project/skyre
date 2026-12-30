@@ -33,9 +33,9 @@ static_assert(sizeof(Struct_1410bab00_obj) == 0x20, "Struct_1410bab00_obj layout
 }
 extern "C" void hkConstraintCinfo_SaveBinary(void* self, void* serializer);  // 141091180
 
-extern "C" int sub_1410bab00(hkStiffSpringConstraintCinfo* a1, Struct_1410bab00_a2* serializer /* src: GUESS (medium) */) {
-    hkConstraintCinfo_SaveBinary(a1, serializer);
-    Struct_1410bab00_rdi* rdi = (Struct_1410bab00_rdi*)a1->unk08;
+extern "C" int sub_1410bab00(hkStiffSpringConstraintCinfo* cinfo /* src: GUESS (medium) */, Struct_1410bab00_a2* serializer /* src: GUESS (medium) */) {
+    hkConstraintCinfo_SaveBinary(cinfo, serializer);
+    Struct_1410bab00_rdi* rdi = (Struct_1410bab00_rdi*)cinfo->unk08;
     Struct_1410bab00_obj* obj = (Struct_1410bab00_obj*)serializer->unk2A0;
     int v = 0x10;
     int r = (((int (*)(void*, void*, int, int*, int))obj->unk18))(obj, &rdi->unk30, 0x10, &v, 1);

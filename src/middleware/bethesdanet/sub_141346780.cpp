@@ -3,9 +3,9 @@
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void bnet_JobQueueSet_dtor_467b0(void*);  // 1413467b0
 
-extern "C" void sub_141346780(void* a1) {
+extern "C" void sub_141346780(void* self /* src: GUESS (medium) */) {
     try {
-        CRT_EHVectorDestructorIterator(a1, 0xC8, 2, bnet_JobQueueSet_dtor_467b0);
+        CRT_EHVectorDestructorIterator(self, 0xC8, 2, bnet_JobQueueSet_dtor_467b0);
     } catch (...) {
         throw;
     }

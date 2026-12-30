@@ -27,22 +27,22 @@ static_assert(sizeof(Struct_140c03c70_nul) == 0x18, "Struct_140c03c70_nul layout
 extern "C" char vtbl_141a0fe30[];
 extern "C" char vtbl_141a0fe50[];
 
-extern "C" char* sub_140c03c70(Struct_140c03c70_a1* a1) {
-    hkpNullBroadPhaseListener* nul = (hkpNullBroadPhaseListener*)&a1->nullBroadPhaseListener;
+extern "C" char* sub_140c03c70(Struct_140c03c70_a1* self /* src: GUESS (high) */) {
+    hkpNullBroadPhaseListener* nul = (hkpNullBroadPhaseListener*)&self->nullBroadPhaseListener;
     *(uint32_t*)&nul->memSizeAndFlags = 0x1ffff;
     *(void**)nul = vtbl_141a0fe30;
     ((Struct_140c03c70_nul*)nul)->unk10 = vtbl_141a0fe50;
-    char** slot = (char**)&a1->unk10;
+    char** slot = (char**)&self->unk10;
     for (int64_t i = 8; i; --i) {
-        slot[-2] = nul ? (char*)&a1->unk210 : 0;
-        slot[-1] = nul ? (char*)&a1->unk210 : 0;
-        slot[0] = nul ? (char*)&a1->unk210 : 0;
-        slot[1] = nul ? (char*)&a1->unk210 : 0;
-        slot[2] = nul ? (char*)&a1->unk210 : 0;
-        slot[3] = nul ? (char*)&a1->unk210 : 0;
-        slot[4] = nul ? (char*)&a1->unk210 : 0;
-        slot[5] = nul ? (char*)&a1->unk210 : 0;
+        slot[-2] = nul ? (char*)&self->unk210 : 0;
+        slot[-1] = nul ? (char*)&self->unk210 : 0;
+        slot[0] = nul ? (char*)&self->unk210 : 0;
+        slot[1] = nul ? (char*)&self->unk210 : 0;
+        slot[2] = nul ? (char*)&self->unk210 : 0;
+        slot[3] = nul ? (char*)&self->unk210 : 0;
+        slot[4] = nul ? (char*)&self->unk210 : 0;
+        slot[5] = nul ? (char*)&self->unk210 : 0;
         slot += 8;
     }
-    return (char*)a1;
+    return (char*)self;
 }

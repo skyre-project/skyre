@@ -15,8 +15,8 @@ extern "C" void* bnet_CallbackParams_CallbackParams_CopyResponse(void* out, void
 extern "C" void* sub_141421a10(void* self, void* v);
 
 // Scratch-buffer wrapper: fill local via sub_141390170, then forward to sub_141421a10(this+8, result).
-extern "C" void* sub_1414222c0(Struct_1414222c0_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void* sub_1414222c0(Struct_1414222c0_a1* self /* src: GUESS (medium) */, void* response /* src: GUESS (medium) */) {
     char buf[0xa30];
-    void* callbackParams = bnet_CallbackParams_CallbackParams_CopyResponse(buf, a2);
+    void* callbackParams = bnet_CallbackParams_CallbackParams_CopyResponse(buf, response);
     return sub_141421a10(&self->unk08, callbackParams);
 }

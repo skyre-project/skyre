@@ -24,8 +24,8 @@ extern "C" void Scaleform_Render_Text_DocView_Format(long long self);  // 140e4b
 extern "C" void Scaleform_Render_Text_DocView_CreateVisibleTextLayout(long long, GFxTextDocView*, long long, long long, long long);
 extern "C" char GFxTextLineBuffer_Display(void*, void*, void*, void*, char, void*, long long);  // 140e2fcd0
 
-extern "C" char sub_140e48d20(GFxTextDocView* a1p /* src: GUESS (medium) */, GFxDisplayContext* arg2 /* src: GUESS (low) */, GMatrix2D* matrixIn /* src: GUESS (low) */, GRenderer__Cxform* cxform /* src: GUESS (low) */, char nextFrame /* src: GUESS (medium) */) {
-    GFxTextDocView* self = a1p;  // src: GUESS (medium) object the function works on, fields accessed as raw offsets
+extern "C" char sub_140e48d20(GFxTextDocView* docView /* src: GUESS (medium) */, GFxDisplayContext* context /* src: GUESS (low) */, GMatrix2D* matrixIn /* src: GUESS (low) */, GRenderer__Cxform* cxform /* src: GUESS (low) */, char nextFrame /* src: GUESS (medium) */) {
+    GFxTextDocView* self = docView;  // src: GUESS (medium) object the function works on, fields accessed as raw offsets
     unsigned char stateFlags = self->RTFlags;  // src: GUESS (medium) flags byte at 0x1C8
     if ((stateFlags & 3) != 0) {
         Scaleform_Render_Text_DocView_Format((long long)self);
@@ -107,9 +107,9 @@ extern "C" char sub_140e48d20(GFxTextDocView* a1p /* src: GUESS (medium) */, GFx
     {
         long long dep = (int64_t)self->pHighlight;  // src: GUESS (low) dependency pointer at self+0x28
         if (dep) {
-            Scaleform_Render_Text_DocView_CreateVisibleTextLayout(dep, self, (long long)arg2, (long long)matrixIn, (long long)cxform);
+            Scaleform_Render_Text_DocView_CreateVisibleTextLayout(dep, self, (long long)context, (long long)matrixIn, (long long)cxform);
             ctx = (int64_t)self->pHighlight;
         }
     }
-    return GFxTextLineBuffer_Display((uint64_t*)&self->LineBuffer_Lines, arg2, matrixIn, cxform, nextFrame, stateBlock, ctx);
+    return GFxTextLineBuffer_Display((uint64_t*)&self->LineBuffer_Lines, context, matrixIn, cxform, nextFrame, stateBlock, ctx);
 }

@@ -38,12 +38,13 @@ struct alignas(16) V128 {
 };
 }
 
-extern "C" void* sub_14139acf0(Struct_14139acf0_a1* self /* src: GUESS (medium) */, void* proxyOut /* src: GUESS (medium) */, unsigned short localPort /* src: GUESS (medium) */, unsigned short remotePort /* src: GUESS (medium) */, long long sessionId /* src: GUESS (medium) */, V128* a6, void* payload /* src: GUESS (medium) */, long long payloadSize /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14139acf0(Struct_14139acf0_a1* self /* src: GUESS (medium) */, void* proxyOut /* src: GUESS (medium) */, unsigned short localPort /* src: GUESS (medium) */, unsigned short remotePort /* src: GUESS (medium) */, long long sessionId /* src: GUESS (medium) */, V128* source /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */, long long payloadSize /* src: GUESS (medium) */) {
     SharedLock g((char*)&self->unk40);
     if (*(char*)&self->unk48) {
         bnet_Connection_Touch((char*)self);
-        V128 v15 = *a6;
-        sub_141420850(self->unk30, proxyOut, localPort, remotePort, sessionId, &v15, payload, payloadSize);
+        V128 vectorCopy = *source;
+        sub_141420850(self->unk30, proxyOut, localPort, remotePort, sessionId, &vectorCopy, payload, payloadSize);
     } else {
         bnet_Connection_ReportDisconnected((long long)self, (char**)payload, (char*)payloadSize);
         bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(proxyOut);

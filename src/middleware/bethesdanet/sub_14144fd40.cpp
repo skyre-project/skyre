@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_14144fd40_a2) == 0x10, "Struct_14144fd40_a2 layout")
 }
 extern "C" void FixedString_FixedString_Move_525a0(void* a, void* b);  // 1414525a0
 
-extern "C" void* sub_14144fd40(Struct_14144fd40_a1* a1, Struct_14144fd40_a2* a2) {
-    a1->unk00 = a2->unk00;
-    FixedString_FixedString_Move_525a0(&a1->unk08, &a2->unk08);
-    return a1;
+extern "C" void* sub_14144fd40(Struct_14144fd40_a1* dest /* src: GUESS (medium) */, Struct_14144fd40_a2* source /* src: GUESS (medium) */) {
+    dest->unk00 = source->unk00;
+    FixedString_FixedString_Move_525a0(&dest->unk08, &source->unk08);
+    return dest;
 }

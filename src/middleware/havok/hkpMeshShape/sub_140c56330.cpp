@@ -70,6 +70,7 @@ static __forceinline __m128 ScaledVertex(const Struct_140c56330_mesh* mesh, cons
 
 extern "C" void* const vtbl_1419ea130[];  // hkpTriangleShape
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Struct_140c56330_triangle* sub_140c56330(const Struct_140c56330_mesh* self /* src: GUESS (high) */,
                                                     unsigned int key /* src: GUESS (high) */,
                                                     Struct_140c56330_triangle* buffer /* src: GUESS (high) */) {
@@ -82,24 +83,24 @@ extern "C" Struct_140c56330_triangle* sub_140c56330(const Struct_140c56330_mesh*
     const char* vertexBase = subpart->vertexBase;
     const char* record = subpart->indexBase + (unsigned int)(subpart->indexStriding * triangleIndex);
 
-    const float* v0;
-    const float* v1;
-    const float* v2;
+    const float* vertA;
+    const float* vertB;
+    const float* vertC;
     if (subpart->stridingType == 1) {
         const uint16_t* indices = (const uint16_t*)record;
-        v0 = (const float*)(vertexBase + (int)(indices[0] * striding));
-        v1 = (const float*)(vertexBase + (int)(indices[flip + 1] * striding));
-        v2 = (const float*)(vertexBase + (int)(indices[(flip ^ 1) + 1] * striding));
+        vertA = (const float*)(vertexBase + (int)(indices[0] * striding));
+        vertB = (const float*)(vertexBase + (int)(indices[flip + 1] * striding));
+        vertC = (const float*)(vertexBase + (int)(indices[(flip ^ 1) + 1] * striding));
     } else {
         const uint32_t* indices = (const uint32_t*)record;
-        v0 = (const float*)(vertexBase + (unsigned int)(indices[0] * striding));
-        v1 = (const float*)(vertexBase + (unsigned int)(indices[flip + 1] * striding));
-        v2 = (const float*)(vertexBase + (unsigned int)(indices[(flip ^ 1) + 1] * striding));
+        vertA = (const float*)(vertexBase + (unsigned int)(indices[0] * striding));
+        vertB = (const float*)(vertexBase + (unsigned int)(indices[flip + 1] * striding));
+        vertC = (const float*)(vertexBase + (unsigned int)(indices[(flip ^ 1) + 1] * striding));
     }
 
-    const __m128 a = ScaledVertex(self, v0);
-    const __m128 b = ScaledVertex(self, v1);
-    const __m128 c = ScaledVertex(self, v2);
+    const __m128 a = ScaledVertex(self, vertA);
+    const __m128 b = ScaledVertex(self, vertB);
+    const __m128 c = ScaledVertex(self, vertC);
 
     uint16_t welding = 0;
     if (self->weldingInfoSize != 0)

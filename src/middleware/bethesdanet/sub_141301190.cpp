@@ -14,18 +14,19 @@ extern "C" void bnet_FixedVector_push_back_013c0(void* a, void* b);  // 1413013c
 extern "C" char bnet_FixedString_Append_00740(void* self, const char* s);  // 141300740
 extern "C" char DAT_141ae7024[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_141301190(Struct_141301190_self* self) {
-    // splitlocal_fix: retail stack record rsp+0x30..0x35 {v3 +0x0, v4 +0x4} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x30..0x35 {depth +0x0, flag +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v3[0x0 + 0x10];
     using slf_v3_t0 = int;
-    slf_v3_t0& v3 = *reinterpret_cast<slf_v3_t0*>(slf_v3 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v3_t0) <= 0x4, "splitlocal_fix: v3 overruns its retail slot");
+    slf_v3_t0& depth = *reinterpret_cast<slf_v3_t0*>(slf_v3 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v3_t0) <= 0x4, "splitlocal_fix: depth overruns its retail slot");
     using slf_v3_t1 = char;
-    slf_v3_t1& v4 = *reinterpret_cast<slf_v3_t1*>(slf_v3 + 0x0 + 0x4);
-    static_assert(sizeof(slf_v3_t1) <= 0x1, "splitlocal_fix: v4 overruns its retail slot");
+    slf_v3_t1& flag = *reinterpret_cast<slf_v3_t1*>(slf_v3 + 0x0 + 0x4);
+    static_assert(sizeof(slf_v3_t1) <= 0x1, "splitlocal_fix: flag overruns its retail slot");
     JsonWriter_BeginMember((char*)self);
-    v3 = 0;
-    v4 = 0;
-    bnet_FixedVector_push_back_013c0(&self->open, &v3);
+    depth = 0;
+    flag = 0;
+    bnet_FixedVector_push_back_013c0(&self->open, &depth);
     return bnet_FixedString_Append_00740(self, DAT_141ae7024);
 }

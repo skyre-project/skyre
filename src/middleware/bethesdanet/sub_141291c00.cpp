@@ -23,7 +23,7 @@ extern "C" __declspec(dllimport) int __stdio_common_vsprintf(
     unsigned __int64 options, char* buffer, size_t bufferCount,
     const char* format, void* locale, va_list argList);
 
-extern "C" int sub_141291c00(Struct_141291c00_a1* a1, const char* format /* src: GUESS (low) */, ...) {
+extern "C" int sub_141291c00(Struct_141291c00_a1* dest /* src: GUESS (medium) */, const char* format /* src: GUESS (low) */, ...) {
     char buffer[1064];
     va_list va;
     va_start(va, format);
@@ -39,16 +39,16 @@ extern "C" int sub_141291c00(Struct_141291c00_a1* a1, const char* format /* src:
         ++len;
     } while (buffer[len] != 0);
 
-    uint16_t cap = a1->unk32;
+    uint16_t cap = dest->unk32;
     uint32_t req = (uint32_t)len + 1;
     char* dst;
     if (req <= cap) {
-        dst = a1->unk28;
+        dst = dest->unk28;
     } else {
         cap = 0x28;
-        a1->unk28 = (char*)a1;
-        a1->unk32 = 0x28;
-        dst = (char*)a1;
+        dest->unk28 = (char*)dest;
+        dest->unk32 = 0x28;
+        dst = (char*)dest;
         if (req > 0x28) {
             req = 0x28;
         }
@@ -68,14 +68,14 @@ extern "C" int sub_141291c00(Struct_141291c00_a1* a1, const char* format /* src:
             } else {
                 crt_memmove_s_0c1d0(dst, cap, buffer, copyLen);
             }
-            (a1->unk28)[copyLen] = 0;
+            (dest->unk28)[copyLen] = 0;
             uint16_t finalLen = 0xFFFF;
             if (copyLen <= 0xFFFF) {
                 finalLen = copyLen;
             }
-            a1->unk30 = finalLen;
+            dest->unk30 = finalLen;
         } else {
-            a1->unk30 = 0;
+            dest->unk30 = 0;
         }
     }
 

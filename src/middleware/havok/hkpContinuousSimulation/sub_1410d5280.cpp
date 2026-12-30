@@ -109,7 +109,7 @@ extern "C" float DAT_141867468;
 extern "C" char DAT_1419c09c0[];
 
 extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* entry, __int64 input, __int64 output);  // 140c05d80
-extern "C" void hkpContinuousSimulation_addToiEvent(char* a1, char* a2, char* a3);  // 1410d5be0
+extern "C" void hkpContinuousSimulation_addToiEvent(char* queue, char* toiInput, char* agentEntry);  // 1410d5be0
 
 namespace {
 struct NarrowPhaseCollector {
@@ -133,7 +133,7 @@ struct AgentTrack {
 };
 }  // namespace
 
-extern "C" void sub_1410d5280(hkpContinuousSimulation* a1, hkpSimulationIsland* a2, hkpProcessCollisionInput* input /* src: GUESS (medium) */) {
+extern "C" void sub_1410d5280(hkpContinuousSimulation* sim /* src: GUESS (medium) */, hkpSimulationIsland* island /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */) {
     Struct_1410d5280_tls* tls = (Struct_1410d5280_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d5280_cursor* cursor = (Struct_1410d5280_cursor*)tls->unk08;
     if ((uint64_t)cursor < tls->unk18) {
@@ -145,14 +145,14 @@ extern "C" void sub_1410d5280(hkpContinuousSimulation* a1, hkpSimulationIsland* 
 
     float maxDist = kFloat_3p40282e38;
     AgentTrack* tracks[2];
-    tracks[0] = (AgentTrack*)&a2->narrowphaseAgentTrack;
-    tracks[1] = (AgentTrack*)&a2->midphaseAgentTrack;
+    tracks[0] = (AgentTrack*)&island->narrowphaseAgentTrack;
+    tracks[1] = (AgentTrack*)&island->midphaseAgentTrack;
 
     NarrowPhaseCollector collector;
     unsigned int initBits = 0x7f7fffee;
     collector.earlyOutDistance = *(float*)&initBits;
     collector.field_3050 = 0;
-    collector.owner = a2;
+    collector.owner = island;
 
     for (int64_t trackIdx = 0; trackIdx < 2; ++trackIdx) {
         AgentTrack* track = tracks[trackIdx];
@@ -191,7 +191,7 @@ extern "C" void sub_1410d5280(hkpContinuousSimulation* a1, hkpSimulationIsland* 
                             agent->processContactImpl((void*)bodyA, (void*)bodyB, input, &collector);
                         }
                         if (collector.earlyOutDistance != maxDist) {
-                            hkpContinuousSimulation_addToiEvent((char*)a1, (char*)&collector, (char*)entry);
+                            hkpContinuousSimulation_addToiEvent((char*)sim, (char*)&collector, (char*)entry);
                         }
                         entry = (Struct_1410d5280_entry*)((uint8_t*)entry + ((uint8_t*)entry)[3]);
                     } while ((uint8_t*)entry < end);

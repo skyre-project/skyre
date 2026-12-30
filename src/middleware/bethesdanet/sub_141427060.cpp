@@ -4,10 +4,10 @@
 #include "global_names.h"  // global names
 extern "C" void* DAT_143356368;
 typedef void* (*alloc16_fn)(size_t);
-extern "C" unsigned long long* sub_141427060(unsigned long long* a1) {
+extern "C" unsigned long long* sub_141427060(unsigned long long* source /* src: GUESS (high) */) {
     unsigned long long* result = (unsigned long long*)((alloc16_fn)g_bnet_ModDetails_dtor_pItem)(16);
-    unsigned long long second = a1[1];
-    result[0] = a1[0];
+    unsigned long long second = source[1];
+    result[0] = source[0];
     result[1] = second;
     return result;
 }

@@ -7,11 +7,12 @@ extern "C" char desc_1417e0360[];
 extern "C" void* DAT_142078fb8;
 struct Setting;
 extern "C" void* GameSettingCollection_GetSingleton(void);  // 1401499e0
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141740f60(void) {
     try {
         fSpecialLootMaxPCLevelMult_Setting = (void*)desc_1417e0360;
-        GameSettingCollection* v0 = (GameSettingCollection*)GameSettingCollection_GetSingleton();
-        v0->Remove((void*)&fSpecialLootMaxPCLevelMult_Setting);
+        GameSettingCollection* settingCollection = (GameSettingCollection*)GameSettingCollection_GetSingleton();
+        settingCollection->Remove((void*)&fSpecialLootMaxPCLevelMult_Setting);
         ((Setting*)&fSpecialLootMaxPCLevelMult_Setting)->Destroy();
     } catch (...) {
         throw;

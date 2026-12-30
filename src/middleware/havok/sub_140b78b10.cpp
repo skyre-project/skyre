@@ -24,9 +24,9 @@ extern "C" void BuildGenericAngularMotor(__int64 a1, char** command, float** dat
 extern "C" void hk1dAngularLimitBuildJacobian(void* constraint, void* input, void* next);  // 140c22910
 extern "C" float* buildLinearJacobian_23430(__m128* constraint, __int64 input, float** next);  // 140c23430
 extern "C" void hk1dAngularBilateralConstraintBuildJacobian(void* constraint, void* input, void* next);  // 140c23a40
-extern "C" void hkBilateralConstraintBuildJacobian(void* a1, void* a2, void* a3);  // 140c23b50
-extern "C" void sub_140c23d10(void* a1, void* a2, void* a3);
-extern "C" void hkpConstraintAngle_CalcConeOrTwistAngle(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);  // 140c25ab0
+extern "C" void hkBilateralConstraintBuildJacobian(void* input, void* ctx, void* outCursor);  // 140c23b50
+extern "C" void sub_140c23d10(void* source, void* ctx, void* outCursor);
+extern "C" void hkpConstraintAngle_CalcConeOrTwistAngle(void* origin, void* delta, void* weights, void* refs, void* outDir, void* outAngle);  // 140c25ab0
 extern "C" void hkpConstraintMotor_calcMotorData(__int64 motor, void* in, void* out);  // 140c25bc0
 extern "C" void sub_140c25d90(void* axis, void* pivot, void* in, __int64 element, void* motorInput);
 extern "C" void hk1dLinearVelocityMotorCommitJacobian(void* a1, void* a2, __int64 out, void* a4);  // 140c25ec0
@@ -95,18 +95,19 @@ static_assert(offsetof(Frame, pv) == 0x70 && offsetof(Frame, matA) == 0xc0 && of
               "frame");
 }  // namespace
 
-extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* scheme /* src: GUESS (medium) */, Struct_140b78b10_a3* a3, __int64* next /* src: GUESS (medium) */) {
-    __m128* v4 = (__m128*)scheme->unk10;
-    uint64_t* v6 = (uint64_t*)scheme->unk30;
-    int* v8 = (int*)scheme->unk20;
-    int* v101;
-    __m128* v66 = v4;
-    int v84 = 0;
-    uint64_t* v85 = v6;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" __int64 sub_140b78b10(__int64 gcdSelf /* src: GUESS (low) */, Struct_140b78b10* scheme /* src: GUESS (medium) */, Struct_140b78b10_a3* srcMat /* src: GUESS (low) */, __int64* next /* src: GUESS (medium) */) {
+    __m128* vecCursor = (__m128*)scheme->unk10;
+    uint64_t* wordCursor = (uint64_t*)scheme->unk30;
+    int* cmdCursor = (int*)scheme->unk20;
+    int* cmdPtr;
+    __m128* vecSaved = vecCursor;
+    int jacobCount = 0;
+    uint64_t* wordSaved = wordCursor;
 
     Frame F;
 #define ctx F.ctx
-    const __m128* src = (const __m128*)a3;
+    const __m128* src = (const __m128*)srcMat;
     ctx.m[0] = _mm_loadu_ps((const float*)&src[0]);
     ctx.m[1] = _mm_loadu_ps((const float*)&src[1]);
     ctx.m[2] = _mm_loadu_ps((const float*)&src[2]);
@@ -129,110 +130,110 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* scheme /* src: GU
 #define matA F.matA
 #define matB F.matB
 #define sarg F.sarg
-#define v99 F.v99
+#define dvecKeep F.v99
 
     while (true) {
-        __int64 op = *v8;
-        v101 = v8;
+        __int64 op = *cmdCursor;
+        cmdPtr = cmdCursor;
         switch (op) {
         case 0:
             return op;
         case 1:
-            hkVector4_setTransformedPos_a71c0(&pv.p0, ptrA, v4);
-            ++v4;
-            ++v8;
-            v66 = v4;
+            hkVector4_setTransformedPos_a71c0(&pv.p0, ptrA, vecCursor);
+            ++vecCursor;
+            ++cmdCursor;
+            vecSaved = vecCursor;
             break;
         case 2:
-            hkVector4_setTransformedPos_a71c0(&pv.p1, ptrB, v4);
-            ++v4;
-            ++v8;
-            v66 = v4;
+            hkVector4_setTransformedPos_a71c0(&pv.p1, ptrB, vecCursor);
+            ++vecCursor;
+            ++cmdCursor;
+            vecSaved = vecCursor;
             break;
         case 3: {
             const __m128* m = ptrA;
-            __m128 val = *v4;
-            ++v8;
+            __m128 val = *vecCursor;
+            ++cmdCursor;
             __m128 r = _mm_add_ps(
                 _mm_add_ps(
                     _mm_mul_ps(_mm_shuffle_ps(val, val, 0x55), m[1]),
                     _mm_mul_ps(_mm_shuffle_ps(val, val, 0x00), m[0])),
                 _mm_mul_ps(_mm_shuffle_ps(val, val, 0xAA), m[2]));
-            pv.d[*v8] = r;
-            ++v4;
-            ++v8;
-            v66 = v4;
+            pv.d[*cmdCursor] = r;
+            ++vecCursor;
+            ++cmdCursor;
+            vecSaved = vecCursor;
             break;
         }
         case 4: {
             const __m128* m = ptrB;
-            __m128 val = *v4;
-            ++v8;
+            __m128 val = *vecCursor;
+            ++cmdCursor;
             __m128 r = _mm_add_ps(
                 _mm_add_ps(
                     _mm_mul_ps(_mm_shuffle_ps(val, val, 0x55), m[1]),
                     _mm_mul_ps(_mm_shuffle_ps(val, val, 0x00), m[0])),
                 _mm_mul_ps(_mm_shuffle_ps(val, val, 0xAA), m[2]));
-            pv.d[*v8] = r;
-            ++v4;
-            ++v8;
-            v66 = v4;
+            pv.d[*cmdCursor] = r;
+            ++vecCursor;
+            ++cmdCursor;
+            vecSaved = vecCursor;
             break;
         }
         case 5: {
-            int idx = v8[1];
-            ++v8;
-            pv.d[idx] = *v4;
-            ++v4;
-            ++v8;
-            v66 = v4;
+            int idx = cmdCursor[1];
+            ++cmdCursor;
+            pv.d[idx] = *vecCursor;
+            ++vecCursor;
+            ++cmdCursor;
+            vecSaved = vecCursor;
             break;
         }
         case 6: {
-            int idx = v8[1];
+            int idx = cmdCursor[1];
             b50.v[0] = pv.p0;
             b50.v[2] = pv.d[idx];
             b50.v[1] = pv.p1;
             buildLinearJacobian_23430(b50.v, (__int64)&ctx, (float**)next);
-            ++v84;
-            v8 += 2;
+            ++jacobCount;
+            cmdCursor += 2;
             break;
         }
         case 7:
-            hkpGenericConstraintData_constrainAllLinearW(a1, (__int64)&v101, (__int64)&v66, (__int64)scheme, (__int64)&pv.p0, (__int64)&ctx, (float**)next);
-            ++v8;
+            hkpGenericConstraintData_constrainAllLinearW(gcdSelf, (__int64)&cmdPtr, (__int64)&vecSaved, (__int64)scheme, (__int64)&pv.p0, (__int64)&ctx, (float**)next);
+            ++cmdCursor;
             break;
         case 8: {
-            const __m128* old_v4 = v4;
-            v4 += 3;
-            v66 = v4;
+            const __m128* old_v4 = vecCursor;
+            vecCursor += 3;
+            vecSaved = vecCursor;
             hkMatrix3_setMul(&matA, ptrA, old_v4);
-            ++v8;
+            ++cmdCursor;
             break;
         }
         case 9: {
-            const __m128* old_v4 = v4;
-            v4 += 3;
-            v66 = v4;
+            const __m128* old_v4 = vecCursor;
+            vecCursor += 3;
+            vecSaved = vecCursor;
             hkMatrix3_setMul(&matB, ptrB, old_v4);
-            ++v8;
+            ++cmdCursor;
             break;
         }
         case 10:
-            ++v8;
+            ++cmdCursor;
             matA.r[0] = ptrA[0];
             matA.r[1] = ptrA[1];
             matA.r[2] = ptrA[2];
             break;
         case 11:
-            ++v8;
+            ++cmdCursor;
             matB.r[0] = ptrB[0];
             matB.r[1] = ptrB[1];
             matB.r[2] = ptrB[2];
             break;
         case 12: {
-            int idx = v8[1];
-            ++v8;
+            int idx = cmdCursor[1];
+            ++cmdCursor;
             b50.v[1] = matA.r[kAxisModulo3[idx + 1]];
             b50.v[0] = matA.r[kAxisModulo3[idx + 2]];
             b50.v[2] = matB.r[idx];
@@ -241,8 +242,8 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* scheme /* src: GU
             b50.v[0] = _mm_xor_ps(b50.v[1], kMask_AllS);
             b50.v[1] = tmp0;
             hk1dAngularBilateralConstraintBuildJacobian(&b50, &ctx, next);
-            v84 += 2;
-            ++v8;
+            jacobCount += 2;
+            ++cmdCursor;
             break;
         }
         case 13: {
@@ -259,67 +260,67 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* scheme /* src: GU
             b50.v[0] = b70.v[1];
             b50.v[1] = tmp;
             hk1dAngularBilateralConstraintBuildJacobian(&b50, &ctx, next);
-            v84 += 3;
-            ++v8;
+            jacobCount += 3;
+            ++cmdCursor;
             break;
         }
         case 14:
-            BuildGenericAngularMotor(a1, (char**)&v101, (float**)&v66, scheme, (char*)&pv.p0, (char*)&ctx, next);
-            v8 = v101 + 1;
-            v4 = v66;
+            BuildGenericAngularMotor(gcdSelf, (char**)&cmdPtr, (float**)&vecSaved, scheme, (char*)&pv.p0, (char*)&ctx, next);
+            cmdCursor = cmdPtr + 1;
+            vecCursor = vecSaved;
             break;
         case 15: {
-            int idx = v4->m128_f32[0];
-            ++v8;
+            int idx = vecCursor->m128_f32[0];
+            ++cmdCursor;
             uint64_t tbl = ctx.m[7].m128_u64[1];
-            ++v4;
-            v66 = v4;
+            ++vecCursor;
+            vecSaved = vecCursor;
             __int64 obj = ((__int64*)scheme->unk40)[idx];
-            __m128 dvec = pv.d[*v8];
+            __m128 dvec = pv.d[*cmdCursor];
             __m128 prod = _mm_mul_ps(_mm_sub_ps(pv.p0, pv.p1), dvec);
-            v99 = dvec;
+            dvecKeep = dvec;
             float dot = _mm_shuffle_ps(prod, prod, 0xAA).m128_f32[0] +
                         (_mm_shuffle_ps(prod, prod, 0x55).m128_f32[0] + prod.m128_f32[0]);
-            *(float*)&v101 = dot;
+            *(float*)&cmdPtr = dot;
             if (obj) {
                 __int64 a4_val = *next;
                 sarg.u64 = 0;
-                sub_140c25d90(&v99, &pv.p1, &ctx, a4_val, &sarg);
-                uint64_t entry = ((uint64_t*)tbl)[v84];
+                sub_140c25d90(&dvecKeep, &pv.p1, &ctx, a4_val, &sarg);
+                uint64_t entry = ((uint64_t*)tbl)[jacobCount];
                 sarg.v0.m128_u64[1] = (uint64_t)&ctx;
-                sarg.f0 = _mm_xor_ps(_mm_set_ss(*(float*)&v101), kMask_AllS_copy3).m128_f32[0];
+                sarg.f0 = _mm_xor_ps(_mm_set_ss(*(float*)&cmdPtr), kMask_AllS_copy3).m128_f32[0];
                 sarg.u64 = entry;
                 sarg.i0 = 0;
                 hkpConstraintMotor_calcMotorData(obj, &sarg, &b70);
                 hk1dLinearVelocityMotorCommitJacobian(&b70, &ctx, a4_val, next);
             }
-            ++v84;
-            ++v8;
+            ++jacobCount;
+            ++cmdCursor;
             break;
         }
         case 16: {
-            int idx = v8[1];
-            ++v8;
+            int idx = cmdCursor[1];
+            ++cmdCursor;
             b50.v[0] = pv.p0;
             b50.v[1] = pv.p1;
             b50.v[2] = pv.d[idx];
-            __m128* cur_v4 = v4++;
-            v66 = v4;
+            __m128* cur_v4 = vecCursor++;
+            vecSaved = vecCursor;
             b50.i0 = cur_v4->m128_i32[0];
             b50.i1 = cur_v4->m128_i32[1];
             hkBilateralConstraintBuildJacobian(&b50, &ctx, next);
-            ++v84;
-            ++v8;
+            ++jacobCount;
+            ++cmdCursor;
             break;
         }
         case 17: {
-            int idx = v8[1];
-            ++v8;
+            int idx = cmdCursor[1];
+            ++cmdCursor;
             b70.v[1].m128_i32[3] = 0x3F000000;
             b70.v[0] = matA.r[idx];
             float angle = sub_140b797b0(idx, &pv.p0);
-            __m128* cur_v4 = v4++;
-            v66 = v4;
+            __m128* cur_v4 = vecCursor++;
+            vecSaved = vecCursor;
             b70.v[1].m128_f32[2] = angle;
             b70.v[1].m128_f32[0] = cur_v4->m128_f32[0];
             b70.v[1].m128_f32[1] = cur_v4->m128_f32[1];
@@ -339,13 +340,13 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* scheme /* src: GU
             }
             cur_v4->m128_f32[2] = angle;
             hk1dAngularLimitBuildJacobian(&b70, &ctx, next);
-            ++v84;
-            ++v8;
+            ++jacobCount;
+            ++cmdCursor;
             break;
         }
         case 18: {
-            int idx = v8[1];
-            ++v8;
+            int idx = cmdCursor[1];
+            ++cmdCursor;
             b50.v[1].m128_i32[3] = 0x3F000000;
             __m128 va = matA.r[idx];
             __m128 vb = matB.r[idx];
@@ -357,9 +358,9 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* scheme /* src: GU
             __m128 sq = _mm_mul_ps(cross, cross);
             float lenSq = _mm_shuffle_ps(sq, sq, 0xAA).m128_f32[0] +
                           (_mm_shuffle_ps(sq, sq, 0x55).m128_f32[0] + sq.m128_f32[0]);
-            *(float*)&v101 = lenSq;
-            if (*(float*)&v101 < kFloat_1p192093em7) {
-                ++v8;
+            *(float*)&cmdPtr = lenSq;
+            if (*(float*)&cmdPtr < kFloat_1p192093em7) {
+                ++cmdCursor;
                 break;
             }
             __m128 sum = _mm_add_ss(
@@ -376,73 +377,73 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* scheme /* src: GU
             b50.v[1].m128_f32[2] = (b70.v[0].m128_f32[0] * sarg.v0.m128_f32[0] +
                                     sarg.v0.m128_f32[1] * b70.v[0].m128_f32[1]) +
                                    (sarg.v0.m128_f32[2] * b70.v[0].m128_f32[2]);
-            __m128* cur_v4 = v4++;
-            v66 = v4;
+            __m128* cur_v4 = vecCursor++;
+            vecSaved = vecCursor;
             b50.v[1].m128_f32[0] = cur_v4->m128_f32[0];
             b50.v[1].m128_f32[1] = cur_v4->m128_f32[1];
             hk1dAngularLimitBuildJacobian(&b50, &ctx, next);
-            ++v84;
-            ++v8;
+            ++jacobCount;
+            ++cmdCursor;
             break;
         }
         case 19: {
-            int idx1 = v8[1];
-            int idx2 = v8[2];
+            int idx1 = cmdCursor[1];
+            int idx2 = cmdCursor[2];
             b50.v[1].m128_i32[3] = 0x3F000000;
-            v8 += 2;
+            cmdCursor += 2;
             hkpConstraintAngle_CalcConeOrTwistAngle(&matA.r[idx1], &matB.r[idx1], &matA.r[idx2], &matB.r[idx2], &b50.v[0], &b50.v[1].m128_f32[2]);
-            __m128* cur_v4 = v4++;
-            v66 = v4;
+            __m128* cur_v4 = vecCursor++;
+            vecSaved = vecCursor;
             b50.v[1].m128_f32[0] = cur_v4->m128_f32[0];
             b50.v[1].m128_f32[1] = cur_v4->m128_f32[1];
             hk1dAngularLimitBuildJacobian(&b50, &ctx, next);
-            ++v84;
-            ++v8;
+            ++jacobCount;
+            ++cmdCursor;
             break;
         }
         case 20: {
-            int idx = v8[1];
-            ++v8;
+            int idx = cmdCursor[1];
+            ++cmdCursor;
             b70.v[0].m128_u64[0] = (uint64_t)&matA.r[idx];
-            __m128* cur_v4 = v4++;
-            v66 = v4;
+            __m128* cur_v4 = vecCursor++;
+            vecSaved = vecCursor;
             b70.v[1].m128_f32[0] = cur_v4->m128_f32[0];
             b70.v[1].m128_i32[1] = 1;
-            b70.v[0].m128_u64[1] = ctx.m[7].m128_u64[1] + 8LL * v84;
+            b70.v[0].m128_u64[1] = ctx.m[7].m128_u64[1] + 8LL * jacobCount;
             sub_140c23d10(&b70, &ctx, next);
-            ++v84;
-            ++v8;
+            ++jacobCount;
+            ++cmdCursor;
             break;
         }
         case 21:
-            hkpGenericConstraintData_setLinearFrictionW((void*)a1, &v101, (int**)&v66, scheme, &pv.p0, (char*)&ctx, next);
-            v8 = v101 + 1;
-            v4 = v66;
+            hkpGenericConstraintData_setLinearFrictionW((void*)gcdSelf, &cmdPtr, (int**)&vecSaved, scheme, &pv.p0, (char*)&ctx, next);
+            cmdCursor = cmdPtr + 1;
+            vecCursor = vecSaved;
             break;
         case 22: {
-            float scale = v4->m128_f32[0];
-            ++v4;
-            ++v8;
-            v66 = v4;
+            float scale = vecCursor->m128_f32[0];
+            ++vecCursor;
+            ++cmdCursor;
+            vecSaved = vecCursor;
             ctx.m[2].m128_f32[1] *= scale;
             break;
         }
         case 23:
-            ++v8;
-            ctx.m[2].m128_f32[1] = *(const float*)&a3->unk24;
+            ++cmdCursor;
+            ctx.m[2].m128_f32[1] = *(const float*)&srcMat->unk24;
             break;
         case 24: {
-            void* obj = (void*)*v6;
-            unsigned int arg = v8[1];
-            ++v8;
+            void* obj = (void*)*wordCursor;
+            unsigned int arg = cmdCursor[1];
+            ++cmdCursor;
             (*(void (**)(void*, __m128*, unsigned int))(*(char**)obj + 8))(obj, &pv.p0, arg);
-            ++v6;
-            v85 = v6;
-            ++v8;
+            ++wordCursor;
+            wordSaved = wordCursor;
+            ++cmdCursor;
             break;
         }
         default:
-            ++v8;
+            ++cmdCursor;
             break;
         }
     }

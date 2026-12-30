@@ -32,17 +32,18 @@ static_assert(sizeof(Struct_1412b3640_v5) == 0x10, "Struct_1412b3640_v5 layout")
 extern "C" void std_Tree_Erase_b3bd0(void* a1, void* arg);  // 1412b3bd0
 extern "C" void operator_delete_sized();  // 1415a743c
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1412b3640(void** self) {
     Struct_1412b3640_v2* unk08 = (Struct_1412b3640_v2*)*self;
-    char* v3 = unk08->unk08;
-    Struct_1412b3640_v4* unk00 = (Struct_1412b3640_v4*)v3;
+    char* nodeCursor = unk08->unk08;
+    Struct_1412b3640_v4* unk00 = (Struct_1412b3640_v4*)nodeCursor;
     Struct_1412b3640_v5* listHead = (Struct_1412b3640_v5*)*self;
-    if (!v3[0x19]) {
+    if (!nodeCursor[0x19]) {
         do {
             std_Tree_Erase_b3bd0(self, unk00->unk10);
             unk00 = (Struct_1412b3640_v4*)unk00->unk00;
-            ((void (*)(void*, unsigned))operator_delete_sized)(v3, 0x30);
-            v3 = (char*)unk00;
+            ((void (*)(void*, unsigned))operator_delete_sized)(nodeCursor, 0x30);
+            nodeCursor = (char*)unk00;
         } while (!((char*)unk00)[0x19]);
         listHead = (Struct_1412b3640_v5*)*self;
     }

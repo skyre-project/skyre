@@ -171,33 +171,34 @@ void* hkpConvexListShape::getCollisionSpheresImpl_140b454f0(char* sphereBuffer) 
 }
 
 // sub_140b455f0  name: hkpConvexListShape::getAabbImpl  // src: HAVOK_SDK (vtable slot 0x7 of hkpConvexListShape, declared by hkpShape: void getAabbImpl(void* localToWorld, float tolerance, hkAabb* out))
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b455f0: hkpListShape::getAabb
-void hkpConvexListShape::getAabbImpl(void* a2__p, float a3, void* a4__p) {
+void hkpConvexListShape::getAabbImpl(void* a2__p, float tolerance /* src: GUESS (high) */, void* a4__p) {
     SKD_FN(140b455f0);
-    const __m128* a2 = (const __m128*)a2__p;
-    __m128* a4 = (__m128*)a4__p;
+    const __m128* localToWorld = (const __m128*)a2__p;
+    __m128* aabbOut = (__m128*)a4__p;
     if (this->useCachedAabb) {
         __m128 halfExt = (*(const __m128*)&this->aabbHalfExtents.x);
         __m128 mask = kMask_AllA_copy2;
-        __m128 tol = _mm_set_ss(a3 + this->radius);
-        __m128 hx = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(halfExt, halfExt, 0x00), a2[0]), mask);
-        __m128 hy = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(halfExt, halfExt, 0x55), a2[1]), mask);
-        __m128 hz = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(halfExt, halfExt, 0xAA), a2[2]), mask);
+        __m128 tol = _mm_set_ss(tolerance + this->radius);
+        __m128 hx = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(halfExt, halfExt, 0x00), localToWorld[0]), mask);
+        __m128 hy = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(halfExt, halfExt, 0x55), localToWorld[1]), mask);
+        __m128 hz = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(halfExt, halfExt, 0xAA), localToWorld[2]), mask);
         __m128 ext = _mm_add_ps(_mm_add_ps(hx, hy), _mm_add_ps(hz, _mm_shuffle_ps(tol, tol, 0x00)));
 
         __m128 center = (*(const __m128*)&this->aabbCenter.x);
-        __m128 cx = _mm_mul_ps(_mm_shuffle_ps(center, center, 0x00), a2[0]);
-        __m128 cy = _mm_mul_ps(_mm_shuffle_ps(center, center, 0x55), a2[1]);
-        __m128 cz = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(center, center, 0xAA), a2[2]), a2[3]);
+        __m128 cx = _mm_mul_ps(_mm_shuffle_ps(center, center, 0x00), localToWorld[0]);
+        __m128 cy = _mm_mul_ps(_mm_shuffle_ps(center, center, 0x55), localToWorld[1]);
+        __m128 cz = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(center, center, 0xAA), localToWorld[2]), localToWorld[3]);
         __m128 c = _mm_add_ps(_mm_add_ps(cx, cy), cz);
 
-        a4[0] = _mm_add_ps(_mm_xor_ps(ext, kMask_AllS), c);
-        a4[1] = _mm_add_ps(c, ext);
+        aabbOut[0] = _mm_add_ps(_mm_xor_ps(ext, kMask_AllS), c);
+        aabbOut[1] = _mm_add_ps(c, ext);
     } else {
         using GetAabbFn = void (*)(void*, const __m128*, float, __m128*);
         void** children = (void**)this->childShapes.data;
         void* first = children[0];
-        (*(GetAabbFn*)(*(char**)first + 0x38))(first, a2, a3, a4);
+        (*(GetAabbFn*)(*(char**)first + 0x38))(first, localToWorld, tolerance, aabbOut);
 
         int i = 1;
         if ((const int)this->childShapes.size > 1) {
@@ -205,13 +206,13 @@ void hkpConvexListShape::getAabbImpl(void* a2__p, float a3, void* a4__p) {
             do {
                 __m128 tmp[2];
                 void* child = *(void**)((char*)this->childShapes.data + off);
-                (*(GetAabbFn*)(*(char**)child + 0x38))(child, a2, a3, tmp);
+                (*(GetAabbFn*)(*(char**)child + 0x38))(child, localToWorld, tolerance, tmp);
                 off += 8;
                 ++i;
-                __m128 mn = _mm_min_ps(a4[0], tmp[0]);
-                __m128 mx = _mm_max_ps(a4[1], tmp[1]);
-                a4[0] = mn;
-                a4[1] = mx;
+                __m128 mn = _mm_min_ps(aabbOut[0], tmp[0]);
+                __m128 mx = _mm_max_ps(aabbOut[1], tmp[1]);
+                aabbOut[0] = mn;
+                aabbOut[1] = mx;
             } while (i < (const int)this->childShapes.size);
         }
     }
@@ -245,7 +246,7 @@ bool* hkpConvexListShape::castRayImpl_140b45750(bool* result, void* rayCastInput
 // sub_140b45890  name: hkpConvexListShape::castRayWithCollectorImpl  // src: HAVOK_SDK (vtable slot 0x9 of hkpConvexListShape, declared by hkpShape: void castRayWithCollectorImpl(hkpShapeRayCastInput* input, hkpCdBody* cdBody, hkpRayHitCollector* collector))
 // sub_140b45890: TtrcShpCollect scope; iterates a1+0x28 collection calling per-item vfuncs with a stack record.
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* hkpConvexListShape::castRayWithCollectorImpl_140b45890(void* a2, void* input, void* cdBody) {
+void* hkpConvexListShape::castRayWithCollectorImpl_140b45890(void* collector /* src: GUESS (medium) */, void* input, void* cdBody) {
     SKD_FN(140b45890);
     Struct_140b45890_a1* self = (Struct_140b45890_a1*)this;
     Struct_140b45890_Value* Value = (Struct_140b45890_Value*)TlsGetValue((hkMonitorStream_m_instance));
@@ -266,7 +267,7 @@ void* hkpConvexListShape::castRayWithCollectorImpl_140b45890(void* a2, void* inp
         rec.idx = i;
         rec.ctx = ((Struct_140b45890_a3*)input)->unk10;
         rec.src = input;
-        (*(void (**)(void*, void*, TtrcRec*, void*))(*(char**)item + 0x48))(item, a2, &rec, cdBody);
+        (*(void (**)(void*, void*, TtrcRec*, void*))(*(char**)item + 0x48))(item, collector, &rec, cdBody);
         i = (*(unsigned int (**)(void*, unsigned int))(*(char**)b + 0x18))(b, i);
     }
     void* result = TlsGetValue((hkMonitorStream_m_instance));
@@ -282,17 +283,18 @@ void* hkpConvexListShape::castRayWithCollectorImpl_140b45890(void* a2, void* inp
 }
 
 // sub_140b459e0  name: hkpConvexListShape::calcContentStatistics  // src: HAVOK_SDK (vtable slot 0x2 of hkpConvexListShape, declared by hkReferencedObject: void calcContentStatistics(hkStatisticsCollector* collector, hkClass* cls))
-void hkpConvexListShape::calcContentStatistics_140b459e0(void* a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+void hkpConvexListShape::calcContentStatistics_140b459e0(void* collector /* src: GUESS (high) */) {
     SKD_FN(140b459e0);
-    hkpConvexListShape* a1 = this;
-    hkpConvexListShape* self = a1;
-    Struct_140b459e0_ar* ar = (Struct_140b459e0_ar*)a2;
-    int v4 = self->childShapes.capacityAndFlags;
-    if (v4 >= 0 || ar->unk20) {
-        unsigned v5 = hkStatisticsCollector_getAllocatedSize(self->childShapes.data, (v4 & 0x3fffffff) * 8);
+    hkpConvexListShape* shape = this;
+    hkpConvexListShape* self = shape;
+    Struct_140b459e0_ar* ar = (Struct_140b459e0_ar*)collector;
+    int capFlags = self->childShapes.capacityAndFlags;
+    if (capFlags >= 0 || ar->unk20) {
+        unsigned allocBytes = hkStatisticsCollector_getAllocatedSize(self->childShapes.data, (capFlags & 0x3fffffff) * 8);
         (*(void (**)(void*, int, const char*, void*, unsigned, unsigned))(ar->unk00)->unk28)(
             ar, 3, "ChildPtrs", self->childShapes.data,
-            (unsigned)(self->childShapes.size) << 3, v5);
+            (unsigned)(self->childShapes.size) << 3, allocBytes);
     }
     int i = 0;
     if (self->childShapes.size > 0) {
@@ -304,15 +306,16 @@ void hkpConvexListShape::calcContentStatistics_140b459e0(void* a2) {
             off += 8;
         } while (i < self->childShapes.size);
     }
-    a1->hkReferencedObject::calcContentStatistics(a2, hkpConvexShapeClass);
+    shape->hkReferencedObject::calcContentStatistics(collector, hkpConvexShapeClass);
 }
 
 // sub_140b459c0  name: hkpConvexListShape::getContainer  // src: LE_MAP (?getContainer@hkpConvexListShape@@UBEPBVhkpShapeContainer@@XZ, matched by vtable slot 0x4 of hkpConvexListShape)
-// sub_140b459c0: returns (char*)a1 + 0x28 if non-null, else nullptr.
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_140b459c0: returns (char*)self + 0x28 if non-null, else nullptr.
 void* hkpConvexListShape::getContainer_140b459c0() {
     SKD_FN(140b459c0);
-    Struct_140b459c0_a1* a1 = (Struct_140b459c0_a1*)this;
-    if (a1)
-        return &a1->unk28;
+    Struct_140b459c0_a1* self = (Struct_140b459c0_a1*)this;
+    if (self)
+        return &self->unk28;
     return nullptr;
 }

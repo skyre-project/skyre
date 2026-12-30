@@ -46,6 +46,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" char GFxASCharacter_HasEventHandler(void* a, void* b);  // 140d359f0
 extern "C" void GASValueProperty_delete_27890(void* a, void** out, void* b);  // 140d27890
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d62d50(GFxSprite* self, unsigned int* object /* src: GUESS (low) */) {
     if (GFxASCharacter_HasEventHandler(self, object)) return 1;
     Struct_140d62d50_v5* environment = (Struct_140d62d50_v5*)((char* (*)(GFxSprite*))self->vtbl->vf1B)(self);
@@ -65,7 +66,7 @@ extern "C" char sub_140d62d50(GFxSprite* self, unsigned int* object /* src: GUES
             result = 1;
         }
     }
-    Struct_140d62d50_v6* v6 = (Struct_140d62d50_v6*)handlerName;
-    if (--v6->unk10 == 0) GASStringNode_ReleaseNode((Obj*)v6);
+    Struct_140d62d50_v6* handlerNode = (Struct_140d62d50_v6*)handlerName;
+    if (--handlerNode->unk10 == 0) GASStringNode_ReleaseNode((Obj*)handlerNode);
     return result;
 }

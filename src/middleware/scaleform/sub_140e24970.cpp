@@ -7,7 +7,7 @@
 extern "C" char vtbl_141a3e628[];
 extern "C" char vtbl_141a3e6c0[];
 
-extern "C" GFxShapeBase* sub_140e24970(GFxShapeBase* self, uint16_t a2) {
+extern "C" GFxShapeBase* sub_140e24970(GFxShapeBase* self, uint16_t shapeId /* src: GUESS (medium) */) {
     (*(void**)self) = vtbl_141a3e628;
     self->unk08 = 0;
     self->unk10 = 0;
@@ -23,7 +23,7 @@ extern "C" GFxShapeBase* sub_140e24970(GFxShapeBase* self, uint16_t a2) {
     self->unk40 = 0;
     self->unk48 = 0;
     self->unk50 = 0;
-    self->unk52 = a2;
+    self->unk52 = shapeId;
     self->unk58 = 0;
     self->unk60 = 0;
     self->unk68 = 0;

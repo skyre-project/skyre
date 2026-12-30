@@ -224,10 +224,11 @@ void* hkpWorld::addConstraint(void* item__p) {
 }
 
 // sub_140b5a960  name: hkpWorld::getPenetrations  // src: LE_MAP (?getPenetrations@hkpWorld@@QBEXPBVhkpCollidable@@ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z, matched by unique string "LthkpWorld::getPenetrations")
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b5a960: hkpWorld::getPenetrations
-void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* a3, hkpCdBodyPairCollector* collector /* src: GUESS (low) */) {
+void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: GUESS (high) */, hkpCdBodyPairCollector* collector /* src: GUESS (low) */) {
     SKD_FN(140b5a960);
-    Struct_140b5a960_a2* a2 = (Struct_140b5a960_a2*)a2__p;
+    Struct_140b5a960_a2* collidable = (Struct_140b5a960_a2*)a2__p;
     Struct_140b5a960_tls* tls = (Struct_140b5a960_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b5a960_p* p = (Struct_140b5a960_p*)tls->unk08;
     if ((uint64_t)p < tls->unk18) {
@@ -239,12 +240,12 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* a3, hkpCdBodyPair
 
     char aabb[32];
     hkpProcessCollisionInput* sim = this->collisionInput;
-    float tol = a3->tolerance - sim->tolerance * kFloat_0p5_copy3;
+    float tol = cdInput->tolerance - sim->tolerance * kFloat_0p5_copy3;
     float clampedTol = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(tol), _mm_setzero_ps()));
 
-    void* shape = a2->unk00;
+    void* shape = collidable->unk00;
     ((void(__fastcall*)(void*, void*, float, char*))(*(const hkpShape_vtbl**)shape)->getAabbImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
-        shape, a2->unk10, clampedTol, aabb);
+        shape, collidable->unk10, clampedTol, aabb);
 
     hkpBroadPhase* broadPhase = this->broadPhase;
     InplacePairs pairs;
@@ -255,14 +256,14 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* a3, hkpCdBodyPair
     broadPhase->querySingleAabb(aabb, &pairs);
 
     Struct_140b5a960_data* data = (Struct_140b5a960_data*)pairs.data;
-    intptr_t typeA = a2->unk00->unk18;
+    intptr_t typeA = collidable->unk00->unk18;
 
     Struct_140b5a960_tls* tls2 = (Struct_140b5a960_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b5a960_p2* p2 = (Struct_140b5a960_p2*)tls2->unk08;
-    if ((uint64_t)p2 < tls2->unk18) {
-        *(const char**)p2 = str_Stnarrowphase;
-        p2->unk08 = __rdtsc();
-        tls2->unk08 = (uint64_t)p2 + 0x10;
+    Struct_140b5a960_p2* narrowTrace = (Struct_140b5a960_p2*)tls2->unk08;
+    if ((uint64_t)narrowTrace < tls2->unk18) {
+        *(const char**)narrowTrace = str_Stnarrowphase;
+        narrowTrace->unk08 = __rdtsc();
+        tls2->unk08 = (uint64_t)narrowTrace + 0x10;
     }
 
     int idx = pairs.size - 1;
@@ -272,19 +273,19 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* a3, hkpCdBodyPair
         do {
             Struct_140b5a960_bh* bh = (Struct_140b5a960_bh*)*(char**)cur;
             void** other = (void**)((char*)bh + (intptr_t)(int8_t)bh->unk05);
-            if ((void**)a2 != other) {
+            if ((void**)collidable != other) {
                 char* filter = (char*)&static_cast<hkpCollidableCollidableFilter&>(*this->collisionFilter);
                 char filterResult;
                 char* res = ((char*(__fastcall*)(char*, char*, void**, void**))(*(const hkpCollidableCollidableFilter_vtbl**)filter)->isCollisionEnabled)(  // class: GUESS (confidence: medium) (read, not recorded)
-                    filter, &filterResult, (void**)a2, other);
+                    filter, &filterResult, (void**)collidable, other);
                 if (*res != 0) {
                     Struct_140b5a960_otherShape* otherShape = (Struct_140b5a960_otherShape*)*other;
                     if (otherShape != nullptr) {
                         intptr_t typeB = otherShape->unk18;
-                        char* disp = (char*)a3->dispatcher;
+                        char* disp = (char*)cdInput->dispatcher;
                         uint8_t agentIdx = ((uint8_t(*)[32])((Struct_agentTable*)disp)->unk2B0)[row][typeB];
                         (*(void(__fastcall**)(void**, void**, char*, char*))((char*)&((Struct_140b5a960_disp_el*)((Struct_140b5a960_disp_h*)disp)->unkAB8)[(size_t)agentIdx]))(
-                            (void**)a2, other, (char*)a3, (char*)collector);
+                            (void**)collidable, other, (char*)cdInput, (char*)collector);
                         if ((uint8_t)collector->earlyOut != 0)
                             break;
                     }
@@ -296,11 +297,11 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* a3, hkpCdBodyPair
     }
 
     Struct_140b5a960_tls* tls3 = (Struct_140b5a960_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b5a960_p3* p3 = (Struct_140b5a960_p3*)tls3->unk08;
-    if ((uint64_t)p3 < tls3->unk18) {
-        *(const char**)p3 = str_lt;
-        p3->unk08 = __rdtsc();
-        tls3->unk08 = (uint64_t)p3 + 0x10;
+    Struct_140b5a960_p3* ltTrace = (Struct_140b5a960_p3*)tls3->unk08;
+    if ((uint64_t)ltTrace < tls3->unk18) {
+        *(const char**)ltTrace = str_lt;
+        ltTrace->unk08 = __rdtsc();
+        tls3->unk08 = (uint64_t)ltTrace + 0x10;
     }
 
     int cap = pairs.capacityAndFlags;

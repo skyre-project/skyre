@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1411afbb0_png_ptr) == 0x24A, "Struct_1411afbb0_png_p
 
 extern "C" void png_calculate_crc(Struct_141196a30* self, const unsigned char*, unsigned);
 extern "C" void png_reset_crc(char* self);  // 141197330
-extern "C" long long png_write_chunk_end_ad240(char* a1, long long a2, long long a3, long long length);  // 1411ad240
+extern "C" long long png_write_chunk_end_ad240(char* pngCtx, long long chunkName, long long chunkData, long long length);  // 1411ad240
 extern "C" void png_write_data_a1850(char* self, const void* data, size_t length);  // 1411a1850
 extern "C" int png_warning_a16f0(PngReadContext* self, const char* msg);  // 1411a16f0
 

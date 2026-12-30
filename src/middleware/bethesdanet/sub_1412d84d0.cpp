@@ -14,18 +14,19 @@ struct Pair16 {
 };
 }
 
-extern "C" long long sub_1412d84d0(long long* a1, long long contentInfo /* src: GUESS (medium) */, long long a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412d84d0(long long* sharedRef /* src: GUESS (medium) */, long long contentInfo /* src: GUESS (medium) */, long long a3) {
     void* p = g_bnet_ModDetails_dtor_pItem(0x23040);
-    long long r9 = a1[1];
+    long long r9 = sharedRef[1];
     Pair16 pair;
     pair.lo = 0;
     pair.hi = 0;
     if (r9) {
         _InterlockedIncrement((volatile long*)(r9 + 8));
-        r9 = a1[1];
+        r9 = sharedRef[1];
     }
-    long long v9 = *a1;
+    long long sharedTarget = *sharedRef;
     pair.hi = r9;
-    pair.lo = v9;
+    pair.lo = sharedTarget;
     return bnet_Mods_CreateContentRequest_ctor(p, &pair, contentInfo, a3);
 }

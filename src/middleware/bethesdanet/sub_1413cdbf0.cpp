@@ -120,18 +120,18 @@ static __forceinline void FreeStrField(unsigned char* base, size_t off, void (**
 
 }  // namespace
 
-extern "C" uint64_t* sub_1413cdbf0(uint64_t* a1, uint64_t* a2, Struct_14137dbe0* response /* src: GUESS (medium) */) {
-    uint64_t* respNode = a2;
-    bnet_Request_KeepResponse_cd360(a1, response);
+extern "C" uint64_t* sub_1413cdbf0(uint64_t* self /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14137dbe0* response /* src: GUESS (medium) */) {
+    uint64_t* respNode = out;
+    bnet_Request_KeepResponse_cd360(self, response);
     long long status = bnet_ResultFromCoreError(response->unk0C, response->unk10, response->unk1E30);
     if (bnet_HttpResponse_HasError((char*)response)) {
-        (*(void (**)(uint64_t*, uint64_t*, long long))(*a1 + 0x20))(a1, a2, status);
-        return a2;
+        (*(void (**)(uint64_t*, uint64_t*, long long))(*self + 0x20))(self, out, status);
+        return out;
     }
 
     char* root = bnet_HttpResponse_GetJson((char*)response);
     if (FindJsonField(root, "platform.response", &respNode)) {
-        (*(void (**)(uint64_t*, const char*))(*a1 + 0x30))(a1, "\"platform.response\" not found in Json");
+        (*(void (**)(uint64_t*, const char*))(*self + 0x30))(self, "\"platform.response\" not found in Json");
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                 bnet_Log_BDK_Internal((void*)1, "JSON response error in SearchRequest: \"platform.response\" not found");
@@ -140,8 +140,8 @@ extern "C" uint64_t* sub_1413cdbf0(uint64_t* a1, uint64_t* a2, Struct_14137dbe0*
                 bnet_ReportLog_bdk_internal((void*)1, "JSON response error in SearchRequest: \"platform.response\" not found");
             }
         }
-        (*(void (**)(uint64_t*, uint64_t*, long long))(*a1 + 0x20))(a1, a2, 0x1000000010001LL);
-        return a2;
+        (*(void (**)(uint64_t*, uint64_t*, long long))(*self + 0x20))(self, out, 0x1000000010001LL);
+        return out;
     }
 
     __int64* vec = (__int64*)g_bnet_ModDetails_dtor_pItem(0x18);
@@ -215,11 +215,11 @@ extern "C" uint64_t* sub_1413cdbf0(uint64_t* a1, uint64_t* a2, Struct_14137dbe0*
 
             ParseConvertItem(cur, (char*)(vec[1] - 0x530), &errCode, &errBuf);
             if (errCode) {
-                (*(void (**)(uint64_t*, char*))(*a1 + 0x30))(a1, errBuf.msg);
-                (*(void (**)(uint64_t*, uint64_t*, uint64_t))(*a1 + 0x20))(a1, a2, errCode);
+                (*(void (**)(uint64_t*, char*))(*self + 0x30))(self, errBuf.msg);
+                (*(void (**)(uint64_t*, uint64_t*, uint64_t))(*self + 0x20))(self, out, errCode);
                 guard.ptr = nullptr;
                 Delete_cbcf0(vec);
-                return a2;
+                return out;
             }
 
             cur += 0x48;
@@ -229,8 +229,8 @@ extern "C" uint64_t* sub_1413cdbf0(uint64_t* a1, uint64_t* a2, Struct_14137dbe0*
         }
     }
 
-    *(long long*)(a1[0x4605] + 0x90) = status;
-    Struct_1413cdbf0_state* state = (Struct_1413cdbf0_state*)a1[0x4605];
+    *(long long*)(self[0x4605] + 0x90) = status;
+    Struct_1413cdbf0_state* state = (Struct_1413cdbf0_state*)self[0x4605];
     void* (*oldDel)(void*) = *(void* (**)(void*))((uint64_t)state + 0x88);
     *(void* (**)(void*))((uint64_t)state + 0x88) = Delete_cbcf0;
     guard.deleter = oldDel;
@@ -241,13 +241,13 @@ extern "C" uint64_t* sub_1413cdbf0(uint64_t* a1, uint64_t* a2, Struct_14137dbe0*
         oldDel(oldVec);
     }
     state->unk4C8 = 1;
-    uint64_t res = a1[0x4605];
-    a1[0x4605] = 0;
-    a2[0] = res;
-    a2[1] = (uint64_t)bnet_DeleteObject_09e30;
+    uint64_t res = self[0x4605];
+    self[0x4605] = 0;
+    out[0] = res;
+    out[1] = (uint64_t)bnet_DeleteObject_09e30;
     guard.ptr = nullptr;
     if (oldDel) {
         oldDel(nullptr);
     }
-    return a2;
+    return out;
 }

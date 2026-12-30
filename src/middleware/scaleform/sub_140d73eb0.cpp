@@ -31,24 +31,24 @@ inline void Tail(unsigned* fl, unsigned long long* span, unsigned v) {
 }
 }
 
-extern "C" void sub_140d73eb0(Struct_140d73eb0_a1* a1, Struct_140d73eb0_a2* str /* src: GUESS (low) */) {
-    unsigned* fl = (unsigned*)a1;
+extern "C" void sub_140d73eb0(Struct_140d73eb0_a1* flagsFmt /* src: GUESS (medium) */, Struct_140d73eb0_a2* str /* src: GUESS (low) */) {
+    unsigned* fl = (unsigned*)flagsFmt;
     unsigned long long len = str->unk08;
     if (!len) return;
     char* p = (char*)str->unk00;
     if (!p) return;
     switch (*p) {
     case ' ':
-        a1->unk06 |= 2;
+        flagsFmt->unk06 |= 2;
         goto advance;
     case '#':
-        a1->unk06 |= 8;
+        flagsFmt->unk06 |= 8;
         goto advance;
     case '+':
-        a1->unk05 |= 0x80;
+        flagsFmt->unk05 |= 0x80;
         goto advance;
     case '-':
-        a1->unk06 |= 4;
+        flagsFmt->unk06 |= 4;
         goto advance;
     case '.': {
         *fl &= 0xFFFFFFE0u;
@@ -60,8 +60,8 @@ extern "C" void sub_140d73eb0(Struct_140d73eb0_a1* a1, Struct_140d73eb0_a2* str 
         return;
     }
     case '0':
-        a1->unk04 &= 0xB0;
-        a1->unk04 |= 0x30;
+        flagsFmt->unk04 &= 0xB0;
+        flagsFmt->unk04 |= 0x30;
     advance: {
         unsigned long long n = str->unk08;
         unsigned long long d = n != 0;
@@ -71,7 +71,7 @@ extern "C" void sub_140d73eb0(Struct_140d73eb0_a1* a1, Struct_140d73eb0_a2* str 
         str->unk08 = n;
         span[1] = n;
         span[0] = str->unk00;
-        sub_140d73eb0(a1, (Struct_140d73eb0_a2*)span);
+        sub_140d73eb0(flagsFmt, (Struct_140d73eb0_a2*)span);
         return;
     }
     default: {

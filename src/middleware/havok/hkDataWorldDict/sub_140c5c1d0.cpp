@@ -63,45 +63,46 @@ extern "C" char* hkDataClass_getParent(char** self, char* parentOut);  // 140c5b
 extern "C" int sub_140c5b490(char* a);
 extern "C" long long hkDataClass_getAllDeclaredMemberInfo(void** self, void** minfos);  // 140c5b4c0
 
-extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140c5c1d0(hkDataWorldDict* a1, void* a2, hkDataWorld* a3 /* src: LE_MAP */) {
-    hkDataClassImpl* res = a1->findClass((const char*)a2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140c5c1d0(hkDataWorldDict* self /* src: GUESS (medium) */, void* className /* src: GUESS (medium) */, hkDataWorld* sourceWorld /* src: LE_MAP */) {
+    hkDataClassImpl* res = self->findClass((const char*)className);
     if (res)
         return res;
 
-    hkDataClassImpl* v7 = a3->findClass((const char*)a2);
-    char* v33;
-    hkDataClass_ctor((char*)&v33, (char*)v7);
+    hkDataClassImpl* sourceClass = sourceWorld->findClass((const char*)className);
+    char* sourceHandle;
+    hkDataClass_ctor((char*)&sourceHandle, (char*)sourceClass);
 
     ArrData v29;
     v29.cap = 0x80000000;
     v29.data = nullptr;
     v29.size = 0;
 
-    Desc24 v26;
-    v26.f0 = hkDataClass_getName((char*)&v33);
-    v26.f8 = sub_140c5b410((char*)&v33);
+    Desc24 classDesc;
+    classDesc.f0 = hkDataClass_getName((char*)&sourceHandle);
+    classDesc.f8 = sub_140c5b410((char*)&sourceHandle);
 
-    char* v21;
-    hkDataClass_getParent(&v33, (char*)&v21);
+    char* parentHandle;
+    hkDataClass_getParent(&sourceHandle, (char*)&parentHandle);
 
-    hkDataClassImpl* v9;
-    if (hkDataClass_isNull(&v21)) {
-        v26.f10 = nullptr;
+    hkDataClassImpl* createdClass;
+    if (hkDataClass_isNull(&parentHandle)) {
+        classDesc.f10 = nullptr;
     } else {
-        v26.f10 = hkDataClass_getName((char*)&v21);
-        v9 = a1->findClass((const char*)v26.f0);
-        if (v9)
+        classDesc.f10 = hkDataClass_getName((char*)&parentHandle);
+        createdClass = self->findClass((const char*)classDesc.f0);
+        if (createdClass)
             goto cleanup;
     }
 
-    v9 = a1->newClass(&v26);
+    createdClass = self->newClass(&classDesc);
     {
-        int count = sub_140c5b490((char*)&v33);
-        ArrData v23;
-        v23.data = nullptr;
+        int count = sub_140c5b490((char*)&sourceHandle);
+        ArrData memberInfos;
+        memberInfos.data = nullptr;
         intptr_t n = count;
-        v23.size = 0;
-        v23.cap = 0x80000000;
+        memberInfos.size = 0;
+        memberInfos.cap = 0x80000000;
         Item30* mem;
         int allocCount;
         if (count) {
@@ -112,13 +113,13 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140c5c1d0(hkDataWorldDict* a1
             mem = nullptr;
             allocCount = count;
         }
-        v23.data = mem;
+        memberInfos.data = mem;
         unsigned int cap = 0x80000000;
-        v23.size = n;
+        memberInfos.size = n;
         if (allocCount)
             cap = allocCount;
         intptr_t rem = n;
-        v23.cap = cap;
+        memberInfos.cap = cap;
         if ((int)n > 0) {
             Item30* p = mem;
             do {
@@ -135,10 +136,10 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140c5c1d0(hkDataWorldDict* a1
             } while (rem);
         }
 
-        hkDataClass_getAllDeclaredMemberInfo((void**)&v33, (void**)&v23);
+        hkDataClass_getAllDeclaredMemberInfo((void**)&sourceHandle, (void**)&memberInfos);
 
         int curCap = v29.cap & 0x3FFFFFFF;
-        int req = v23.size;
+        int req = memberInfos.size;
         if (curCap < req) {
             int dbl = curCap * 2;
             if (req < dbl)
@@ -146,37 +147,37 @@ extern "C" hkDataClassImpl* /* src: FO4_PDB */ sub_140c5c1d0(hkDataWorldDict* a1
             hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, &v29, req, 0x20);
         }
 
-        char* v22;
-        hkDataClass_ctor((char*)&v22, (char*)v9);
+        char* classHandle;
+        hkDataClass_ctor((char*)&classHandle, (char*)createdClass);
         int i = 0;
-        if (v23.size > 0) {
+        if (memberInfos.size > 0) {
             intptr_t off = 0;
             do {
-                Item30* item = (Item30*)((char*)v23.data + off);
+                Item30* item = (Item30*)((char*)memberInfos.data + off);
                 void* subObj = (void*)item->f18;
-                void* v8 = nullptr;
+                void* memberClass = nullptr;
                 if (subObj) {
-                    v8 = (*(void* (**)(void*))(*(char**)subObj + 0x10))(subObj);
-                    a1->copyClassFromWorld((const char*)v8, a3);
+                    memberClass = (*(void* (**)(void*))(*(char**)subObj + 0x10))(subObj);
+                    self->copyClassFromWorld((const char*)memberClass, sourceWorld);
                 }
-                a1->addClassMember((hkDataClass*)&v22, (const char*)item->f0, item->f10, (const char*)v8, item->f20, 0);
+                self->addClassMember((hkDataClass*)&classHandle, (const char*)item->f0, item->f10, (const char*)memberClass, item->f20, 0);
                 ++i;
                 off += 0x30;
-            } while (i < v23.size);
+            } while (i < memberInfos.size);
         }
 
-        hkDataClass_dtor(&v22);
-        v23.size = 0;
-        if ((int)v23.cap >= 0) {
+        hkDataClass_dtor(&classHandle);
+        memberInfos.size = 0;
+        if ((int)memberInfos.cap >= 0) {
             (*(void (**)(void*, void*, unsigned int))((Struct_140c5c1d0_DAT_1420bce00*)hkContainerTempAllocator_s_alloc)->unk20)(
-                &hkContainerTempAllocator_s_alloc, v23.data, (v23.cap & 0x3FFFFFFFu) * 0x30u);
+                &hkContainerTempAllocator_s_alloc, memberInfos.data, (memberInfos.cap & 0x3FFFFFFFu) * 0x30u);
         }
-        v23.data = nullptr;
-        v23.cap = 0x80000000;
+        memberInfos.data = nullptr;
+        memberInfos.cap = 0x80000000;
     }
 
 cleanup:
-    hkDataClass_dtor(&v21);
+    hkDataClass_dtor(&parentHandle);
     v29.size = 0;
     if ((int)v29.cap >= 0) {
         (*(void (**)(void*, void*, unsigned int))((Struct_140c5c1d0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
@@ -184,6 +185,6 @@ cleanup:
     }
     v29.data = nullptr;
     v29.cap = 0x80000000;
-    hkDataClass_dtor(&v33);
-    return v9;
+    hkDataClass_dtor(&sourceHandle);
+    return createdClass;
 }

@@ -82,8 +82,8 @@ __forceinline int SizeClass(uint64_t len) {
 
 extern "C" void* sub_141461210(
     Struct_141461210_a1* operation /* src: GUESS (low) */,
-    SharedPtrArg* a2,
-    const __m128i* a3,
+    SharedPtrArg* sharedArg /* src: GUESS (low) */,
+    const __m128i* bytes /* src: GUESS (low) */,
     uint8_t flag /* src: GUESS (medium) */,
     uint64_t* extraA /* src: GUESS (low) */,
     void* extraB /* src: GUESS (low) */) {
@@ -97,18 +97,18 @@ extern "C" void* sub_141461210(
     operation->unk40 = 0;
     operation->unk48 = 0;
 
-    volatile long* ctrl = a2->ctrl;
+    volatile long* ctrl = sharedArg->ctrl;
     if (ctrl) {
         _InterlockedIncrement(ctrl + 2);
     }
-    *(void**)&operation->unk40 = a2->ptr;
-    *(volatile long**)&operation->unk48 = a2->ctrl;
+    *(void**)&operation->unk40 = sharedArg->ptr;
+    *(volatile long**)&operation->unk48 = sharedArg->ctrl;
     operation->unk50 = *extraA;
 
     (*(void(__fastcall**)(void*, char*))(*(uint64_t*)extraB + 0x18))(extraB, (char*)&operation->unk58);
     bnet_AsyncOperationProxy_AsyncOperationProxy_Empty((void**)&operation->unk68);
 
-    uint64_t raw_len = ((const uint64_t*)a3)[1];
+    uint64_t raw_len = ((const uint64_t*)bytes)[1];
     int sc1 = SizeClass(raw_len);
     uint64_t total_len;
     if (sc1 == 0) {
@@ -129,7 +129,7 @@ extern "C" void* sub_141461210(
     buf_obj[3] = 0;
     FixedVector_resize_ac8e0(buf_obj, total_len, 0, 0);
 
-    __m128i span_vec = _mm_loadu_si128(a3);
+    __m128i span_vec = _mm_loadu_si128(bytes);
     Span128 span;
     _mm_store_si128((__m128i*)&span, span_vec);
 
@@ -182,7 +182,7 @@ extern "C" void* sub_141461210(
 
     offset += 4;
     if (len != 0) {
-        span_vec = _mm_loadu_si128(a3);
+        span_vec = _mm_loadu_si128(bytes);
         _mm_store_si128((__m128i*)&span, span_vec);
         uint8_t* payload_dst = data + offset;
         ptrdiff_t src_delta = span.ptr - payload_dst;
@@ -192,6 +192,6 @@ extern "C" void* sub_141461210(
         }
     }
 
-    a2->~SharedPtrArg();
+    sharedArg->~SharedPtrArg();
     return operation;
 }

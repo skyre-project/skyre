@@ -9,8 +9,8 @@ struct Struct_140e271b0_a1 {
 };
 static_assert(sizeof(Struct_140e271b0_a1) == 0x28, "Struct_140e271b0_a1 layout");
 }
-extern "C" bool GFxShapeBase_DefPointTestLocalImpl_GFxPathData(char* a1, float* a2, bool a3, char* a4);  // 140e21180
+extern "C" bool GFxShapeBase_DefPointTestLocalImpl_GFxPathData(char* shape, float* point, bool testShape, char* instance);  // 140e21180
 
-extern "C" bool sub_140e271b0(Struct_140e271b0_a1* a1, float* a2, bool testShape, char* pinst) {
-    return GFxShapeBase_DefPointTestLocalImpl_GFxPathData((char*)&a1->unk20, a2, testShape, pinst);
+extern "C" bool sub_140e271b0(Struct_140e271b0_a1* wrapper /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */, bool testShape, char* pinst) {
+    return GFxShapeBase_DefPointTestLocalImpl_GFxPathData((char*)&wrapper->unk20, point, testShape, pinst);
 }

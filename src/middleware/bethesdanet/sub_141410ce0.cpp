@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_141410ce0_p) == 0x28, "Struct_141410ce0_p layout");
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_141410ce0(void* a1) {
+extern "C" void sub_141410ce0(void* self /* src: GUESS (high) */) {
     unsigned long long i = 0;
-    Struct_141410ce0_p* p = (Struct_141410ce0_p*)a1;
+    Struct_141410ce0_p* p = (Struct_141410ce0_p*)self;
     try {
         if (p->unk18) {
             Struct_141410ce0_e* e = (Struct_141410ce0_e*)&p->unk20;

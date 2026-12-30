@@ -14,33 +14,33 @@ static_assert(sizeof(Struct_14118f550_a1) == 0x18, "Struct_14118f550_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_14118f550(Struct_14118f550_a1* a1, void* a2, unsigned long long a3) {
-    if (a3 < (unsigned long long)a1->unk10)
+extern "C" void sub_14118f550(Struct_14118f550_a1* slotArray /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (medium) */, unsigned long long newCount /* src: GUESS (medium) */) {
+    if (newCount < (unsigned long long)slotArray->unk10)
         return;
-    void* rdx = a1->unk00;
-    if (a3 == 0) {
+    void* rdx = slotArray->unk00;
+    if (newCount == 0) {
         if (rdx) {
             void* o = GMemory_pGlobalHeap;
             ((GMemoryHeap*)o)->vtbl->Free((GMemoryHeap*)o, rdx);
-            a1->unk00 = 0;
-            a1->unk10 = 0;
+            slotArray->unk00 = 0;
+            slotArray->unk10 = 0;
             return;
         }
-        a1->unk10 = 0;
+        slotArray->unk10 = 0;
         return;
     }
-    unsigned long long rdi = (a3 + 3) & ~3ULL;
+    unsigned long long rdi = (newCount + 3) & ~3ULL;
     unsigned long long size = rdi * 0xF0;
     if (rdx) {
         void* o = GMemory_pGlobalHeap;
         void* r = ((GMemoryHeap*)o)->vtbl->Realloc((GMemoryHeap*)o, rdx, size);
-        a1->unk00 = r;
-        a1->unk10 = (void*)rdi;
+        slotArray->unk00 = r;
+        slotArray->unk10 = (void*)rdi;
         return;
     }
     int v = 2;
     void* o = GMemory_pGlobalHeap;
-    void* r = ((GMemoryHeap*)o)->vtbl->AllocAutoHeap_E((GMemoryHeap*)o, a2, size, &v);
-    a1->unk00 = r;
-    a1->unk10 = (void*)rdi;
+    void* r = ((GMemoryHeap*)o)->vtbl->AllocAutoHeap_E((GMemoryHeap*)o, heapOwner, size, &v);
+    slotArray->unk00 = r;
+    slotArray->unk10 = (void*)rdi;
 }

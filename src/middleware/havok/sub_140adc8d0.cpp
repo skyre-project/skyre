@@ -28,22 +28,23 @@ struct Ent {
 };
 }
 
-extern "C" int sub_140adc8d0(char* a1, Req* a2, float* localTime /* src: GUESS (low) */) {
-    Ent* tab = (Ent*)a1;
-#define COUNT (((Struct_140adc8d0_a1*)a1)->unk4C)
-#define CYC (((Struct_140adc8d0_a1*)a1)->unk40)
-    int k0 = a2->k0;
-    int k1 = a2->k1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140adc8d0(char* syncInfo /* src: GUESS (medium) */, Req* req /* src: GUESS (medium) */, float* localTime /* src: GUESS (low) */) {
+    Ent* tab = (Ent*)syncInfo;
+#define COUNT (((Struct_140adc8d0_a1*)syncInfo)->unk4C)
+#define CYC (((Struct_140adc8d0_a1*)syncInfo)->unk40)
+    int k0 = req->k0;
+    int k1 = req->k1;
     int i = 0;
-    float v12;
+    float invCycle;
     if (k0 == -1) {
         if (k1 == -1) {
-            *localTime = a2->t / CYC;
+            *localTime = req->t / CYC;
             return 0;
         }
         for (i = 0; i < COUNT; ++i) {
             if (tab[i].key == k1) {
-                *localTime = tab[i].val * a2->t;
+                *localTime = tab[i].val * req->t;
                 return 0;
             }
         }
@@ -52,14 +53,14 @@ extern "C" int sub_140adc8d0(char* a1, Req* a2, float* localTime /* src: GUESS (
     if (k1 == -1) {
         for (i = 0; i < COUNT; ++i) {
             if (tab[i].key == k0) {
-                *localTime = (((1.0f / CYC) - tab[i].val) * a2->t) + tab[i].val;
+                *localTime = (((1.0f / CYC) - tab[i].val) * req->t) + tab[i].val;
                 return 0;
             }
         }
         goto L7;
     }
 L7:
-    v12 = 1.0f / CYC;
+    invCycle = 1.0f / CYC;
     if (k0 == k1) {
         int n = COUNT;
         if (n <= 0) return 1;
@@ -67,7 +68,7 @@ L7:
         while (tab[idx].key != k0) {
             if (++idx >= n) return 1;
         }
-        *localTime = (v12 * a2->t) + tab[idx].val;
+        *localTime = (invCycle * req->t) + tab[idx].val;
         goto L37;
     } else {
         int n = COUNT;
@@ -86,21 +87,21 @@ L7:
             } while (j < n);
             if (i0 != -1) {
                 if (i1 == -1) {
-                    r = (v12 * a2->t) + tab[i0].val;
+                    r = (invCycle * req->t) + tab[i0].val;
                 } else {
-                    float v23 = tab[i0].val;
-                    float v24 = tab[i1].val;
+                    float startVal = tab[i0].val;
+                    float endVal = tab[i1].val;
                     if (i1 > i0) {
-                        *localTime = ((v24 - v23) * a2->t) + v23;
+                        *localTime = ((endVal - startVal) * req->t) + startVal;
                         return 0;
                     }
-                    r = ((((v24 + v12) - v23) * a2->t)) + v23;
+                    r = ((((endVal + invCycle) - startVal) * req->t)) + startVal;
                 }
                 *localTime = r;
                 goto L37;
             }
             if (i1 != -1) {
-                r = (v12 * a2->t) + tab[i1].val;
+                r = (invCycle * req->t) + tab[i1].val;
                 *localTime = r;
                 goto L37;
             }
@@ -108,12 +109,12 @@ L7:
         return 1;
     }
 L37:
-    if ((*localTime + 0.0000099999997f) >= v12) {
-        float v25 = *localTime - v12;
-        float v26 = 0.0f;
-        if (v25 >= 0.0f)
-            v26 = fminf(v25, v12);
-        *localTime = v26;
+    if ((*localTime + 0.0000099999997f) >= invCycle) {
+        float wrapped = *localTime - invCycle;
+        float clamped = 0.0f;
+        if (wrapped >= 0.0f)
+            clamped = fminf(wrapped, invCycle);
+        *localTime = clamped;
     }
     return 0;
 }

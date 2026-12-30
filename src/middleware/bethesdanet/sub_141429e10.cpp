@@ -13,13 +13,13 @@ static_assert(sizeof(Struct_141429e10_a2) == 0x10, "Struct_141429e10_a2 layout")
 
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
 extern "C" char* JsonValue_Create(char* a);  // 141426d60
-extern "C" void* bnet_JsonValue_DeleteList_260b0(char* a1);  // 1414260b0
+extern "C" void* bnet_JsonValue_DeleteList_260b0(char* self);  // 1414260b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_141429e10(char*** a1, Struct_141429e10_a2* out /* src: GUESS (medium) */, char* a3) {
+extern "C" char* sub_141429e10(char*** context /* src: GUESS (medium) */, Struct_141429e10_a2* out /* src: GUESS (medium) */, char* a3) {
     try {
         char* node;
-        FindJsonMemberDefault(**a1, a3, (char*)&node);
+        FindJsonMemberDefault(**context, a3, (char*)&node);
         out->unk00 = JsonValue_Create(node);
         out->unk08 = (char*)bnet_JsonValue_DeleteList_260b0;
         return (char*)out;

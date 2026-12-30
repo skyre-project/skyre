@@ -22,7 +22,7 @@ extern "C" JsonValueNode* Json_Value_ctor_7be00(JsonValueNode* p, const char* s)
 extern "C" void* Json_Value_at_7d8b0(void* p, const char* name);  // 140a7d8b0
 extern "C" void* Json_Value_assign(void* a, JsonValueNode* b);  // 140a7cd50
 extern "C" void Json_Value_dtor(void* v) noexcept;  // 140a7cbd0
-extern "C" JsonValueNode* Json_Value_ctor_7bad0(JsonValueNode* param_1, void* other);  // 140a7bad0
+extern "C" JsonValueNode* Json_Value_ctor_7bad0(JsonValueNode* valueOut, void* other);  // 140a7bad0
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 #include <stdint.h>

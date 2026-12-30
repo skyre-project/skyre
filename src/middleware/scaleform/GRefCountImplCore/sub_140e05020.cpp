@@ -61,6 +61,7 @@ struct Blk28 {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_140e05020(GFxFillStyle* self, Struct_140e05020_a2* ptexture, GFxDisplayContext* object /* src: GUESS (low) */, float scaleMultiplier, float* s9gImgAdjust) {
     void* renderer = ((void**)(void*)object->pRenderConfig)[3];
     Blk28 blk;
@@ -109,15 +110,15 @@ extern "C" char sub_140e05020(GFxFillStyle* self, Struct_140e05020_a2* ptexture,
     blk.v29 = *(int*)&self->unk30;
     if (s9gImgAdjust)
         GMatrix2D_Append((float*)&blk, s9gImgAdjust);
-    Tmp23 v23;
-    GFxMatrix2D_SetIdentity(&v23);
-    GMatrix2D_SetInverse(&v23, &blk);
-    GMatrix2D_Prepend(&ptexture->unk08, (const float*)&v23);
-    v23.a = scaleMultiplier;
-    v23.d = scaleMultiplier;
-    v23.b = 0;
-    v23.c = 0;
-    v23.e = 0;
-    GMatrix2D_Prepend(&ptexture->unk08, (const float*)&v23);
+    Tmp23 inverseMatrix;
+    GFxMatrix2D_SetIdentity(&inverseMatrix);
+    GMatrix2D_SetInverse(&inverseMatrix, &blk);
+    GMatrix2D_Prepend(&ptexture->unk08, (const float*)&inverseMatrix);
+    inverseMatrix.a = scaleMultiplier;
+    inverseMatrix.d = scaleMultiplier;
+    inverseMatrix.b = 0;
+    inverseMatrix.c = 0;
+    inverseMatrix.e = 0;
+    GMatrix2D_Prepend(&ptexture->unk08, (const float*)&inverseMatrix);
     return 1;
 }

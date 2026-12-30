@@ -8,12 +8,12 @@ struct Struct_140d8bd30_a1_el {
     unsigned char unk00[0x10];  // 00
 };
 }
-extern "C" __int64 sub_140d8bd30(__int64* a1, __int64 start /* src: GUESS (medium) */, __int64 end /* src: GUESS (medium) */, unsigned int* searchKey /* src: GUESS (medium) */, int (*function /* src: GUESS (medium) */)(void*, unsigned int)) {
+extern "C" __int64 sub_140d8bd30(__int64* sortedArray /* src: GUESS (medium) */, __int64 start /* src: GUESS (medium) */, __int64 end /* src: GUESS (medium) */, unsigned int* searchKey /* src: GUESS (medium) */, int (*function /* src: GUESS (medium) */)(void*, unsigned int)) {
     __int64 sum = end - start;
     __int64 result = start;
     while (sum > 0) {
         __int64 half = sum >> 1;
-        if (function((void*)&((Struct_140d8bd30_a1_el*)(*a1))[(half + result)], *searchKey)) {
+        if (function((void*)&((Struct_140d8bd30_a1_el*)(*sortedArray))[(half + result)], *searchKey)) {
             result += half + 1;
             sum += -1 - half;
         } else {

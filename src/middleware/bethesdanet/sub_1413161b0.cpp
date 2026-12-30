@@ -78,9 +78,9 @@ struct Buf {
     }
 };
 
-extern "C" unsigned int sub_1413161b0(const char* a1) {
+extern "C" unsigned int sub_1413161b0(const char* country /* src: GUESS (high) */) {
     unsigned int result = 0;
-    Buf buf(a1);
+    Buf buf(country);
 
     Capitalize(buf.c_str());
     const char* key = buf.c_str();
@@ -113,10 +113,10 @@ extern "C" unsigned int sub_1413161b0(const char* a1) {
     if (first == base + total || (result = first->id) == 0) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 3)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 3) {
-                bnet_Log_BDK_Internal((void*)3, "CountryStringToEnum: Unknown Country: %s", a1);
+                bnet_Log_BDK_Internal((void*)3, "CountryStringToEnum: Unknown Country: %s", country);
             }
             if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkInternal)) {
-                bnet_ReportLog_bdk_internal((void*)3, "CountryStringToEnum: Unknown Country: %s", a1);
+                bnet_ReportLog_bdk_internal((void*)3, "CountryStringToEnum: Unknown Country: %s", country);
             }
         }
     }

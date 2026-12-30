@@ -4,7 +4,8 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_Mods_GetCollectionRequest_ctor_560f0(void*, long long, long long);  // 1413560f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412d8970(long long collectionInfo /* src: GUESS (medium) */, long long contentType /* src: GUESS (medium) */) {
-    void* v4 = g_bnet_ModDetails_dtor_pItem(0x23040);
-    return bnet_Mods_GetCollectionRequest_ctor_560f0(v4, collectionInfo, contentType);
+    void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
+    return bnet_Mods_GetCollectionRequest_ctor_560f0(requestMem, collectionInfo, contentType);
 }

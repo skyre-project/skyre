@@ -72,27 +72,27 @@ __forceinline void Invoke(char* a1, const char* name, GFxVal* ret, GFxVal* args,
 
 }  // namespace
 
-extern "C" void sub_1409222d0(Struct_1409222d0_a1* a1, bool a2) {
+extern "C" void sub_1409222d0(Struct_1409222d0_a1* menu /* src: GUESS (medium) */, bool keepSelection /* src: GUESS (medium) */) {
     void* saved[3] = {nullptr, nullptr, nullptr};
-    unsigned int count = a2 ? a1->selectedIndexCount : 0;
+    unsigned int count = keepSelection ? menu->selectedIndexCount : 0;
 
     for (unsigned int i = 0; i < 3; ++i) {
         if (i >= count)
             break;
-        char* idxBase = (char*)&a1->unk120;
-        if (a1->unk118 >= 0)
-            idxBase = a1->unk120;
+        char* idxBase = (char*)&menu->unk120;
+        if (menu->unk118 >= 0)
+            idxBase = menu->unk120;
         unsigned int idx = ((unsigned int*)idxBase)[i];
-        void*** items = (void***)a1->ingredientEntries;
+        void*** items = (void***)menu->ingredientEntries;
         saved[i] = *items[idx * 2];
     }
 
-    Invoke((char*)a1, "PreRebuildList", nullptr, nullptr, 0);
+    Invoke((char*)menu, "PreRebuildList", nullptr, nullptr, 0);
 
     GFxVal oldCats;
-    Invoke((char*)a1, "GetNumCategories", &oldCats, nullptr, 0);
+    Invoke((char*)menu, "GetNumCategories", &oldCats, nullptr, 0);
 
-    CraftingSubMenus_AlchemyMenu_CreateItemList(a1);
+    CraftingSubMenus_AlchemyMenu_CreateItemList(menu);
 
     unsigned int newIdx[3] = {0, 0, 0};
     unsigned int found = 0;
@@ -100,9 +100,9 @@ extern "C" void sub_1409222d0(Struct_1409222d0_a1* a1, bool a2) {
         for (unsigned int i = 0; i < count; ++i) {
             void* target = saved[i];
             if (target) {
-                unsigned int total = a1->unk110;
+                unsigned int total = menu->unk110;
                 if (total) {
-                    void*** items = (void***)a1->ingredientEntries;
+                    void*** items = (void***)menu->ingredientEntries;
                     for (unsigned int j = 0; j < total; ++j) {
                         if (*items[j * 2] == target) {
                             newIdx[i] = j;
@@ -116,12 +116,12 @@ extern "C" void sub_1409222d0(Struct_1409222d0_a1* a1, bool a2) {
 
     if (count == found && count) {
         for (unsigned int i = 0; i < count; ++i) {
-            CraftingSubMenus_AlchemyMenu_ToggleIngredient(a1, newIdx[i]);
+            CraftingSubMenus_AlchemyMenu_ToggleIngredient(menu, newIdx[i]);
         }
     }
 
     GFxVal newCats;
-    Invoke((char*)a1, "GetNumCategories", &newCats, nullptr, 0);
+    Invoke((char*)menu, "GetNumCategories", &newCats, nullptr, 0);
 
     bool changed;
     if (count != found) {
@@ -133,9 +133,9 @@ extern "C" void sub_1409222d0(Struct_1409222d0_a1* a1, bool a2) {
     }
 
     GFxVal arg(changed);
-    Invoke((char*)a1, "PostRebuildList", nullptr, &arg, 1);
+    Invoke((char*)menu, "PostRebuildList", nullptr, &arg, 1);
 
-    CraftingSubMenus_AlchemyMenu_UpdatePotion(a1);
-    Invoke((char*)a1, "UpdateItemDisplay", nullptr, nullptr, 0);
-    CraftingSubMenus_AlchemyMenu_UpdateEntryList(a1, &a1->ingredientEntries, 0);
+    CraftingSubMenus_AlchemyMenu_UpdatePotion(menu);
+    Invoke((char*)menu, "UpdateItemDisplay", nullptr, nullptr, 0);
+    CraftingSubMenus_AlchemyMenu_UpdateEntryList(menu, &menu->ingredientEntries, 0);
 }

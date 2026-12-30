@@ -123,7 +123,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" long long BSPathingSolution_FindClosestPointOnPath(MovementAgentPathFollowerStandard* self, void* a2, float a3, void* a4, void* a5);  // 1411d9020
 extern "C" void BSNavmeshMath_ProjectPointOntoLine(const float* a1, const float* a2, const float* a3, float* a4, void* a5);  // 1411f9220
-extern "C" void sub_14122e6e0(void* a1, void* a2);
+extern "C" void sub_14122e6e0(void* inputPolyline, void* inputPolygon);
 extern "C" void* CheckPathAgainstPolygonFunctor_ctor(void* polyline, void* follower, float a3, float length, float stepSize);  // 14122e8c0
 extern "C" unsigned VelocityObstacle_Polygon_CheckRay_47310(Poly* self, const float* segStart, const float* segEnd, char forwardOnly, CrossResult* out);  // 141247310
 extern "C" void EmptyFunction_48540();  // 141248540

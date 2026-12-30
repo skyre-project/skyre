@@ -18,25 +18,25 @@ __forceinline void fail(const char* msg, unsigned line) {
 }
 }
 
-extern "C" long long sub_140a805c0(char* a1) {
-    switch ((signed char)a1[8]) {
+extern "C" long long sub_140a805c0(char* self /* src: GUESS (high) */) {
+    switch ((signed char)self[8]) {
     case 0:
         return 0;
     case 1:
-        return *(long long*)a1;
+        return *(long long*)self;
     case 2:
-        if (!Json_Value_isInt64(a1))
+        if (!Json_Value_isInt64(self))
             fail("LargestUInt out of Int64 range", 0xC12);
-        return *(long long*)a1;
+        return *(long long*)self;
     case 3: {
-        double d = *(double*)a1;
+        double d = *(double*)self;
         if (d < (double)(-0x7FFFFFFFFFFFFFFFLL - 1) || (double)0x7FFFFFFFFFFFFFFFLL < d)
             fail("double out of Int64 range", 0xC16);
         return d;
     }
     default:
-        if (a1[8] != 5)
+        if (self[8] != 5)
             fail("Value is not convertible to Int64.", 0xC1F);
-        return *a1 != 0;
+        return *self != 0;
     }
 }

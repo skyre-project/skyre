@@ -27,12 +27,12 @@ struct CleanupRec {
 };
 }
 
-extern "C" void* sub_1412efab0(void* a1, long long a2, char* a3, long long a4, void* callback /* src: GUESS (medium) */) {
+extern "C" void* sub_1412efab0(void* self /* src: GUESS (medium) */, long long a2, char* a3, long long a4, void* callback /* src: GUESS (medium) */) {
     void* p = g_bnet_ModDetails_dtor_pItem(0x21FE0);
     CleanupRec rec;
     rec.v = sub_141378710(p, a2, a3, a4, callback, 0);
     rec.f = bnet_DeleteObject_ede90;
     Struct_1412efab0_obj* obj = (Struct_1412efab0_obj*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(obj->unk1A70, a1, &rec.v);
-    return a1;
+    bnet_Network_StartRequest(obj->unk1A70, self, &rec.v);
+    return self;
 }

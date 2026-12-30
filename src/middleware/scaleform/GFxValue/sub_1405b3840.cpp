@@ -175,9 +175,9 @@ struct ScopedFunctor : IAllocatorFunctor {
 };
 }
 
-extern "C" unsigned char sub_1405b3840(void* a1) {
+extern "C" unsigned char sub_1405b3840(void* stream /* src: GUESS (medium) */) {
     unsigned state = 0;
-    ScopedStorage storage(a1);
+    ScopedStorage storage(stream);
     unsigned char ok = 0;
     if (BSSystemFileStorage_IsGood((char*)&storage)) {
         ok = 1;

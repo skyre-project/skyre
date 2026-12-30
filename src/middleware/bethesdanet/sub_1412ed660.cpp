@@ -53,8 +53,8 @@ struct CsGuard {
 };
 }
 
-extern "C" void** sub_1412ed660(void** a1, void** out /* src: GUESS (medium) */) {
-    Struct_1412ed660_v4* outerState = (Struct_1412ed660_v4*)a1[1];
+extern "C" void** sub_1412ed660(void** weakRef /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
+    Struct_1412ed660_v4* outerState = (Struct_1412ed660_v4*)weakRef[1];
     if (!outerState) {
         out[0] = 0;
         out[1] = 0;
@@ -62,16 +62,16 @@ extern "C" void** sub_1412ed660(void** a1, void** out /* src: GUESS (medium) */)
     }
     {
         CsGuard g((char*)&outerState->unk10);
-        Struct_1412ed660_v6* innerState = (Struct_1412ed660_v6*)a1[1];
+        Struct_1412ed660_v6* innerState = (Struct_1412ed660_v6*)weakRef[1];
         Struct_1412ed660_v7* sharedObject = 0;
         if (innerState) {
             CsEnter(&innerState->unk10);
-            sharedObject = (Struct_1412ed660_v7*)a1[0];
+            sharedObject = (Struct_1412ed660_v7*)weakRef[0];
             CsLeave(&innerState->unk10);
         }
         if (sharedObject) {
             Struct_1412ed660_v8* unk18 = (Struct_1412ed660_v8*)sharedObject->unk18;
-            out[0] = a1[0];
+            out[0] = weakRef[0];
             out[1] = unk18;
             if (unk18)
                 CsEnter(&unk18->unk10);

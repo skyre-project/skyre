@@ -33,23 +33,24 @@ static_assert(sizeof(Struct_1410cef50_a5) == 0x20, "Struct_1410cef50_a5 layout")
 // sub_1410cef50: returns true unless a1->0x54==1 and max(|2*acos-based angle of a4|, |...of a5|) > a1->0x1c
 extern "C" float acosf_a98fa(float);  // 1415a98fa
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1410cef50(Struct_1410cef50_a1* self, char* unusedArg1 /* src: GUESS (low) */, char* unusedArg2 /* src: GUESS (low) */, Struct_1410cef50_a4* rotationA /* src: GUESS (medium) */, Struct_1410cef50_a5* rotationB /* src: GUESS (medium) */) {
     if (self->unk54 != 1)
         return true;
     float angleB = 0.0f;
-    float v8 = fabsf(rotationA->unk1C);
+    float cosineA = fabsf(rotationA->unk1C);
     float halfAngleA;
-    if (fabsf(v8) < 1.0f)
-        halfAngleA = acosf_a98fa(v8);
-    else if (v8 <= 0.0f)
+    if (fabsf(cosineA) < 1.0f)
+        halfAngleA = acosf_a98fa(cosineA);
+    else if (cosineA <= 0.0f)
         halfAngleA = 3.1415927f;
     else
         halfAngleA = 0.0f;
-    float v10 = fabsf(rotationB->unk1C);
+    float cosineB = fabsf(rotationB->unk1C);
     float angleA = fabsf(halfAngleA * 2.0f);
-    if (fabsf(v10) < 1.0f)
-        angleB = acosf_a98fa(v10);
-    else if (v10 <= 0.0f)
+    if (fabsf(cosineB) < 1.0f)
+        angleB = acosf_a98fa(cosineB);
+    else if (cosineB <= 0.0f)
         angleB = 3.1415927f;
     float m = fabsf(angleB * 2.0f);
     float r = m > angleA ? m : angleA;

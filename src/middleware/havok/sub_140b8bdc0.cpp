@@ -53,6 +53,7 @@ extern "C" float crt_cosf(float);  // 1415a98e8
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_1419f6530[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140b8bdc0(Struct_140b8bdc0_a1* self, unsigned char angularBasisAxisIndex, float angle) {
     Struct_140b8bdc0_v3* unk08 = (Struct_140b8bdc0_v3*)self->unk08;
     if (unk08->unk28 == (unk08->unk2C & 0x3FFFFFFF))
@@ -67,10 +68,10 @@ extern "C" int sub_140b8bdc0(Struct_140b8bdc0_a1* self, unsigned char angularBas
     (commandScheme->unk28)++;
 
     float c = crt_cosf(angle);
-    __m128 v7 = _mm_set_ss(c);
+    __m128 cosVec = _mm_set_ss(c);
     Struct_140b8bdc0_v8* dataScheme = (Struct_140b8bdc0_v8*)self->unk08;
     Struct_140b8bdc0_v9* unk10 = (Struct_140b8bdc0_v9*)&dataScheme->unk10;
-    __m128 limitVector = _mm_unpacklo_ps(_mm_unpacklo_ps(v7, _mm_setzero_ps()),
+    __m128 limitVector = _mm_unpacklo_ps(_mm_unpacklo_ps(cosVec, _mm_setzero_ps()),
                                          *(__m128*)DAT_1419f6530);
     int unk18 = dataScheme->unk18;
     if (unk18 == (dataScheme->unk1C & 0x3FFFFFFF))

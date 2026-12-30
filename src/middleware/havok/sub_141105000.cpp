@@ -27,18 +27,19 @@ static_assert(sizeof(Struct_141105000_self) == 0x40, "Struct_141105000_self layo
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
-extern "C" void sub_141105000(Struct_141105000_self* a1) {
-    Struct_141105000_self* self = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141105000(Struct_141105000_self* listRoot /* src: GUESS (medium) */) {
+    Struct_141105000_self* self = listRoot;
     long long count = self->unk28;
     for (long long i = 0; i < count; ++i) {
-        Struct_141105000_v6* v6 = (Struct_141105000_v6*)((char**)self->unk20)[i];
+        Struct_141105000_v6* entryRec = (Struct_141105000_v6*)((char**)self->unk20)[i];
         int j = 0;
         if (self->unk38 > 0) {
             long long off = 0;
             do {
                 void* obj = *(void**)((char*)self->unk30 + off);
                 (*(void (**)(void*, void*, void*, unsigned long long))(*(char**)obj + 0x10))(
-                    obj, self, v6->unk70, v6->unk78 & ~1ULL);
+                    obj, self, entryRec->unk70, entryRec->unk78 & ~1ULL);
                 off += 8;
                 ++j;
             } while (j < self->unk38);

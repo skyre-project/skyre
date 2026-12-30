@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_14129af40_self) == 0x4C8, "Struct_14129af40_self lay
 }
 
 extern "C" void* (*DAT_143356368)(unsigned long long);
-extern "C" long long* bnet_std_Functional_assign_99fa0(long long* a1, long long* a2);  // 141299fa0
+extern "C" long long* bnet_std_Functional_assign_99fa0(long long* dest, long long* source);  // 141299fa0
 extern "C" char* FixedString_511_FixedString_Move(char* self, char* other);  // 1412811d0
 extern "C" void* bnet_DeleteObject_99090(void* a1);  // 141299090
 extern "C" char vtbl_141ad4908[];

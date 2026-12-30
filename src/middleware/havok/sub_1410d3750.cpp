@@ -12,28 +12,29 @@ extern "C" char DAT_141a95f60[];
 extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_1410d3750(hkpHeightFieldAgent* a1, char a2) {
-    hkpHeightFieldAgent* self = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_1410d3750(hkpHeightFieldAgent* agent /* src: GUESS (high) */, char freeFlags /* src: GUESS (high) */) {
+    hkpHeightFieldAgent* self = agent;
     *(void**)self = hkpHeightFieldAgent_vftable;
-    int v4 = self->contactPointId.capacityAndFlags;
+    int idCapFlags = self->contactPointId.capacityAndFlags;
     self->contactPointId.size = 0;
-    if (v4 >= 0) {
+    if (idCapFlags >= 0) {
         (*(void (**)(void*, void*, unsigned))((char*)hkContainerHeapAllocator_s_alloc + 0x20))(
-            &hkContainerHeapAllocator_s_alloc, self->contactPointId.data, 2u * ((unsigned)v4 & 0x3fffffffu));
+            &hkContainerHeapAllocator_s_alloc, self->contactPointId.data, 2u * ((unsigned)idCapFlags & 0x3fffffffu));
     }
     self->contactPointId.data = 0;
     self->contactPointId.capacityAndFlags = 0x80000000u;
     *(void**)self = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned))crt_global_delete)(a1, 0x28u);
-        return a1;
+    if ((freeFlags & 1) == 0)
+        return agent;
+    if ((freeFlags & 4) != 0) {
+        ((void (*)(void*, unsigned))crt_global_delete)(agent, 0x28u);
+        return agent;
     }
-    unsigned short v5 = self->memSizeAndFlags;
-    unsigned v6 = (v5 == 0xFFFF) ? 0x28u : (unsigned)v5;
+    unsigned short rawSize = self->memSizeAndFlags;
+    unsigned allocSize = (rawSize == 0xFFFF) ? 0x28u : (unsigned)rawSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v6);
-    return a1;
+    obj->blockFree(agent, allocSize);
+    return agent;
 }

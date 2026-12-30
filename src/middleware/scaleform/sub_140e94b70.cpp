@@ -67,10 +67,10 @@ inline void AddTriangle(char* self, unsigned a, unsigned b, unsigned c) {
 }
 }
 
-extern "C" void sub_140e94b70(Struct_140e94b70_a1* a1) {
-    Chain* left = (Chain*)&a1->unk2F8;
-    Chain* right = (Chain*)&a1->unk318;
-    Chain* loop = (Chain*)&a1->unk338;
+extern "C" void sub_140e94b70(Struct_140e94b70_a1* tessellator /* src: GUESS (medium) */) {
+    Chain* left = (Chain*)&tessellator->unk2F8;
+    Chain* right = (Chain*)&tessellator->unk318;
+    Chain* loop = (Chain*)&tessellator->unk338;
 
     unsigned count = 0;
     loop->size = 0;
@@ -102,7 +102,7 @@ extern "C" void sub_140e94b70(Struct_140e94b70_a1* a1) {
         unsigned long long li = leftSize - 1;
         unsigned lv = left->pages[li >> 8][li & 0xff];
         unsigned rv = At(loop->pages, count - 1);
-        float** verts = (float**)a1->unk1F8;
+        float** verts = (float**)tessellator->unk1F8;
         float ly = VertexAt(verts, lv)[1];
         if (ly > VertexAt(verts, rv)[1])
             end = count;
@@ -143,7 +143,7 @@ extern "C" void sub_140e94b70(Struct_140e94b70_a1* a1) {
         }
     }
 
-    GTessellator_FindLoopDiameter(a1, &start, &end);
+    GTessellator_FindLoopDiameter(tessellator, &start, &end);
 
     unsigned prev = (start - 1 + total) % total;
     unsigned next = (start + 1) % total;
@@ -152,7 +152,7 @@ extern "C" void sub_140e94b70(Struct_140e94b70_a1* a1) {
         unsigned a = At(pages, start);
         unsigned b = At(pages, next);
         unsigned c = At(pages, prev);
-        AddTriangle((char*)a1, a, b, c);
+        AddTriangle((char*)tessellator, a, b, c);
     }
 
     for (;;) {
@@ -167,7 +167,7 @@ extern "C" void sub_140e94b70(Struct_140e94b70_a1* a1) {
             unsigned a = At(pages, prev);
             unsigned b = At(pages, oldNext);
             unsigned c = At(pages, next);
-            AddTriangle((char*)a1, a, b, c);
+            AddTriangle((char*)tessellator, a, b, c);
             continue;
         }
         if (next == e) {
@@ -178,7 +178,7 @@ extern "C" void sub_140e94b70(Struct_140e94b70_a1* a1) {
             unsigned a = At(pages, oldPrev);
             unsigned b = At(pages, next);
             unsigned c = At(pages, prev);
-            AddTriangle((char*)a1, a, b, c);
+            AddTriangle((char*)tessellator, a, b, c);
             continue;
         }
 
@@ -189,7 +189,7 @@ extern "C" void sub_140e94b70(Struct_140e94b70_a1* a1) {
         unsigned B = At(pages, next);
         unsigned C = At(pages, newPrev);
         unsigned D = At(pages, newNext);
-        float** verts = (float**)a1->unk1F8;
+        float** verts = (float**)tessellator->unk1F8;
         const float* pa = VertexAt(verts, A);
         const float* pb = VertexAt(verts, B);
         const float* pc = VertexAt(verts, C);
@@ -201,10 +201,10 @@ extern "C" void sub_140e94b70(Struct_140e94b70_a1* a1) {
         float dBC = bcy * bcy + bcx * bcx;
         float dAD = ady * ady + adx * adx;
         if (dAD > dBC) {
-            AddTriangle((char*)a1, A, B, C);
+            AddTriangle((char*)tessellator, A, B, C);
             prev = newPrev;
         } else {
-            AddTriangle((char*)a1, A, B, D);
+            AddTriangle((char*)tessellator, A, B, D);
             next = newNext;
         }
     }

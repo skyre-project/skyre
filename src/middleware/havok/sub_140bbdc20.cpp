@@ -151,8 +151,8 @@ extern "C" void hkVector4_setTransformedPos_a7390(__m128* result, __m128* transf
 extern "C" long long hkaPose_dtor(char* self);  // 140ad6f80
 extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(long long* output, void* skeleton, void* transforms);  // 140ad87b0
 extern "C" float AngleBetweenHeadings(char* from, char* to);  // 140bbe920
-extern "C" float BSDirectAtModifierUtils_computePitch(char* a1, char* a2);  // 140bbe990
-extern "C" __int64 hkArray_void_dtor_bea20(char* a1);  // 140bbea20
+extern "C" float BSDirectAtModifierUtils_computePitch(char* referenceVec, char* targetDir);  // 140bbe990
+extern "C" __int64 hkArray_void_dtor_bea20(char* self);  // 140bbea20
 extern "C" float BSLimbIKModifier_ComputeClampedWeight(float gain, float dt);  // 140bbea80
 
 extern "C" __m128 DAT_1417ed6c0;
@@ -171,17 +171,17 @@ extern "C" float DAT_141b5be60;
 extern "C" __m128 DAT_141b5c730;
 extern "C" uint32_t DAT_14325a844;
 
-extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a3, __m128* a4, long long* output /* src: GUESS (medium) */) {
+extern "C" void sub_140bbdc20(BSDirectAtModifier* self /* src: GUESS (medium) */, hkaSkeleton* a2, __m128* refFrame /* src: GUESS (medium) */, __m128* forwardDir /* src: GUESS (medium) */, long long* output /* src: GUESS (medium) */) {
     __m128 upVec = kVec4_0_1_0_0;
     Struct_140bbdc20_dstHdr2* outHdr = (Struct_140bbdc20_dstHdr2*)*output;
     int32_t maxBones = (outHdr->unk04 > 2) ? (int32_t)(int16_t)outHdr->unk32 : 0;
 
     if (!a2)
         return;
-    int16_t startBone = a1->startBoneIndex;
+    int16_t startBone = self->startBoneIndex;
     if (startBone < 0)
         return;
-    int16_t endBone = (unsigned short)a1->endBoneIndex;
+    int16_t endBone = (unsigned short)self->endBoneIndex;
     if (endBone < 0)
         return;
     if ((int32_t)startBone >= maxBones || (int32_t)endBone >= maxBones)
@@ -225,9 +225,9 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a
     hkbGeneratorOutputUtils_getPoseLocalSpace(output, a2, *localRef);
 
     __m128 refPos;
-    int16_t neckBone = a1->sourceBoneIndex;
+    int16_t neckBone = self->sourceBoneIndex;
     if (neckBone == -1) {
-        refPos = a3[0];
+        refPos = refFrame[0];
     } else {
         int64_t idx = neckBone;
         __m128* boneXf;
@@ -240,16 +240,16 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a
         hkVector4_setTransformedPos_a7390(&refPos, (__m128*)((char*)h + (int16_t)h->unk14), boneXf);
     }
 
-    uint8_t hasTarget = a1->hasTarget;
-    __m128 targetPos = *(__m128*)&a1->unk70;
+    uint8_t hasTarget = self->hasTarget;
+    __m128 targetPos = *(__m128*)&self->unk70;
     if (hasTarget)
-        targetPos = *(__m128*)&a1->targetLocation;
+        targetPos = *(__m128*)&self->targetLocation;
 
     __m128 zero = _mm_setzero_ps();
-    if (a1->directAtCamera) {
-        __m128 x = _mm_load_ss(&a1->directAtCameraX);
-        __m128 y = _mm_load_ss(&a1->directAtCameraY);
-        __m128 z = _mm_load_ss(&a1->directAtCameraZ);
+    if (self->directAtCamera) {
+        __m128 x = _mm_load_ss(&self->directAtCameraX);
+        __m128 y = _mm_load_ss(&self->directAtCameraY);
+        __m128 z = _mm_load_ss(&self->directAtCameraZ);
         targetPos = _mm_unpacklo_ps(_mm_unpacklo_ps(x, z), _mm_unpacklo_ps(y, zero));
     }
 
@@ -261,7 +261,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a
     float targetPitch;
     float gain;
 
-    if (a1->directAtTarget && hasTarget) {
+    if (self->directAtTarget && hasTarget) {
         active = true;
         __m128 diff = _mm_sub_ps(targetPos, refPos);
         __m128 d2 = _mm_mul_ps(diff, diff);
@@ -275,7 +275,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a
         __m128 scale = _mm_andnot_ps(eq0, nr);
         __m128 dir = _mm_mul_ps(diff, _mm_shuffle_ps(scale, scale, 0));
 
-        __m128 q = a3[1];
+        __m128 q = refFrame[1];
         __m128 q_up = _mm_mul_ps(q, upVec);
         __m128 qw = _mm_shuffle_ps(q, q, 0xFF);
         __m128 dot = _mm_add_ss(_mm_shuffle_ps(q_up, q_up, 0xAA),
@@ -294,51 +294,51 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a
         float rawPitch = BSDirectAtModifierUtils_computePitch((char*)&rotUp, (char*)&dir);
 
         float deg2rad = kFloat_0p01745329;
-        float maxYaw = a1->limitHeadingDegrees * deg2rad;
-        float maxPitch = a1->limitPitchDegrees * deg2rad;
+        float maxYaw = self->limitHeadingDegrees * deg2rad;
+        float maxPitch = self->limitPitchDegrees * deg2rad;
 
         float clampedYaw = -maxYaw;
         if (rawYaw >= clampedYaw)
             clampedYaw = (maxYaw < rawYaw) ? maxYaw : rawYaw;
-        targetYaw = a1->offsetHeadingDegrees * deg2rad + clampedYaw;
+        targetYaw = self->offsetHeadingDegrees * deg2rad + clampedYaw;
 
         float clampedPitch = -maxPitch;
         if (rawPitch >= clampedPitch)
             clampedPitch = (maxPitch < rawPitch) ? maxPitch : rawPitch;
-        targetPitch = a1->offsetPitchDegrees * deg2rad + clampedPitch;
+        targetPitch = self->offsetPitchDegrees * deg2rad + clampedPitch;
 
-        gain = a1->onGain;
+        gain = self->onGain;
     } else {
         active = false;
         targetYaw = 0.0f;
         targetPitch = 0.0f;
-        gain = a1->offGain;
+        gain = self->offGain;
     }
 
-    float step = BSLimbIKModifier_ComputeClampedWeight(gain, a1->timeStep);
-    float curYaw = a1->currentHeadingOffset;
+    float step = BSLimbIKModifier_ComputeClampedWeight(gain, self->timeStep);
+    float curYaw = self->currentHeadingOffset;
     curYaw = (targetYaw - curYaw) * step + curYaw;
-    a1->currentHeadingOffset = curYaw;
+    self->currentHeadingOffset = curYaw;
 
-    float curPitch = a1->currentPitchOffset;
+    float curPitch = self->currentPitchOffset;
     curPitch = (targetPitch - curPitch) * step + curPitch;
-    a1->currentPitchOffset = curPitch;
+    self->currentPitchOffset = curPitch;
 
     if (!active) {
         __m128 absMask = kMask_AllA;
         float eps = kFloat_0p01_copy3;
         if (_mm_cvtss_f32(_mm_and_ps(_mm_set_ss(curYaw), absMask)) < eps)
-            *(int32_t*)&a1->currentHeadingOffset = 0;
+            *(int32_t*)&self->currentHeadingOffset = 0;
         if (_mm_cvtss_f32(_mm_and_ps(_mm_set_ss(curPitch), absMask)) < eps)
-            *(int32_t*)&a1->currentPitchOffset = 0;
+            *(int32_t*)&self->currentPitchOffset = 0;
     }
 
-    if (a1->currentHeadingOffset != 0.0f || a1->currentPitchOffset != 0.0f) {
-        int32_t chainLen = a1->boneChainIndicesSize;
+    if (self->currentHeadingOffset != 0.0f || self->currentPitchOffset != 0.0f) {
+        int32_t chainLen = self->boneChainIndicesSize;
         if (chainLen > 0) {
             __m128 curRot = kVec4_0_0_0_1_copy3;
             int16_t* parents = (int16_t*)a2->parentIndices.data;
-            int16_t pIdx = parents[a1->startBoneIndex];
+            int16_t pIdx = parents[self->startBoneIndex];
             if (pIdx != -1) {
                 Xf* pXf;
                 if (pose.boneFlags[(int64_t)pIdx * 4] & 2) {
@@ -350,10 +350,10 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a
             }
 
             float invLen = kFloat_1_copy10 / (float)chainLen;
-            float stepYaw = invLen * a1->currentHeadingOffset;
-            float stepPitch = invLen * a1->currentPitchOffset;
+            float stepYaw = invLen * self->currentHeadingOffset;
+            float stepPitch = invLen * self->currentPitchOffset;
 
-            __m128 fwd = *a4;
+            __m128 fwd = *forwardDir;
             __m128 side = _mm_sub_ps(
                 _mm_mul_ps(_mm_shuffle_ps(fwd, fwd, 0xD2), _mm_shuffle_ps(upVec, upVec, 0xC9)),
                 _mm_mul_ps(_mm_shuffle_ps(fwd, fwd, 0xC9), _mm_shuffle_ps(upVec, upVec, 0xD2)));
@@ -366,7 +366,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a
                 __m128 invC9 = _mm_shuffle_ps(invRot, invRot, 0xC9);
                 __m128 invW = _mm_shuffle_ps(invRot, invRot, 0xFF);
 
-                __m128 f = *a4;
+                __m128 f = *forwardDir;
                 __m128 f_dot = _mm_mul_ps(f, invRot);
                 __m128 fd = _mm_add_ss(_mm_shuffle_ps(f_dot, f_dot, 0xAA),
                                        _mm_add_ss(_mm_shuffle_ps(f_dot, f_dot, 0x55), f_dot));
@@ -428,7 +428,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a
                 __m128 qW = _mm_sub_ps(q12, _mm_shuffle_ps(qDot, qDot, 0));
                 __m128 deltaQ = _mm_shuffle_ps(qVec, _mm_unpackhi_ps(qVec, qW), 0xC4);
 
-                int16_t* chainBones = (int16_t*)a1->boneChainIndicesData;
+                int16_t* chainBones = (int16_t*)self->boneChainIndicesData;
                 int64_t bIdx = chainBones[i];
                 Xf* localXf;
                 if (pose.boneFlags[bIdx * 4] & 1) {
@@ -523,7 +523,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a
                 __m128 lrW = _mm_sub_ps(lr_dq, _mm_shuffle_ps(lrDot, lrDot, 0));
                 __m128 newLocalRot = _mm_shuffle_ps(lrVec, _mm_unpackhi_ps(lrVec, lrW), 0xC4);
 
-                Struct_140bbdc20_wSlot* wSlot = (Struct_140bbdc20_wSlot*)hkaPose_accessBoneLocalSpace(&pose, ((int16_t*)a1->boneChainIndicesData)[i]);
+                Struct_140bbdc20_wSlot* wSlot = (Struct_140bbdc20_wSlot*)hkaPose_accessBoneLocalSpace(&pose, ((int16_t*)self->boneChainIndicesData)[i]);
                 *(__m128*)&wSlot->unk10 = newLocalRot;
 
                 __m128 crw2 = _mm_shuffle_ps(curRot, curRot, 0xFF);

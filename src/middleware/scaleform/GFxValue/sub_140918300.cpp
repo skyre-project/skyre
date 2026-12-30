@@ -30,6 +30,7 @@ struct Node {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140918300(Struct_140918300_a1* object /* src: GUESS (low) */, unsigned* keyPtr /* src: GUESS (medium) */, unsigned long long* valuePtr /* src: GUESS (medium) */) {
     unsigned hashValue;
     unsigned occupantHash;
@@ -40,7 +41,7 @@ extern "C" char sub_140918300(Struct_140918300_a1* object /* src: GUESS (low) */
     Node* unk20;
     Node* homeSlot;
     Node* next;
-    Node* v12;
+    Node* emptySlot;
     Node* freeSlot;
     Node* entry;
     Node* reloadedNext;
@@ -69,7 +70,7 @@ top:
             next = next->next;
         } while (next != (Node*)object->unk10);
         unk08 = object->unk08;
-        v12 = 0;
+        emptySlot = 0;
         if (!unk08) {
             BSScatterTable_Grow_24bc0((char*)object);
             goto top;
@@ -80,11 +81,11 @@ top:
             object->unk0C = unk0C;
             freeSlot = unk20 + unk0C;
             if (freeSlot->next)
-                freeSlot = v12;
-            v12 = freeSlot;
+                freeSlot = emptySlot;
+            emptySlot = freeSlot;
         } while (!freeSlot);
         object->unk08 = unk08 - 1;
-        if (!v12) {
+        if (!emptySlot) {
             BSScatterTable_Grow_24bc0((char*)object);
             goto top;
         }
@@ -92,15 +93,15 @@ top:
         entry = unk20 + (occupantHash & (unsigned)(object->unk04 - 1));
         if (homeSlot == entry) {
             reloadedNext = homeSlot->next;
-            v12->key = *keyPtr;
-            v12->val = *valuePtr;
-            v12->next = reloadedNext;
-            homeSlot->next = v12;
+            emptySlot->key = *keyPtr;
+            emptySlot->val = *valuePtr;
+            emptySlot->next = reloadedNext;
+            homeSlot->next = emptySlot;
         } else {
             for (i = entry->next; i != homeSlot; i = i->next)
                 entry = i;
-            *v12 = *homeSlot;
-            entry->next = v12;
+            *emptySlot = *homeSlot;
+            entry->next = emptySlot;
             unk10 = (Node*)object->unk10;
             homeSlot->key = *keyPtr;
             homeSlot->val = *valuePtr;

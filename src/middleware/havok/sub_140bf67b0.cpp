@@ -9,8 +9,9 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141a09eb0[];
 extern "C" char DAT_141820b98[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140bf67b0(hkaDefaultAnimationControlMapperData* self) {
-    int capacityAndFlags, storageFlags, v4;
+    int capacityAndFlags, storageFlags, srcFlags;
     *(void**)self = hkaDefaultAnimationControlMapperData_vftable;
     hkReferencedObject_RemoveReference((RefObj*)self->mapper);
     capacityAndFlags = self->dstTrackToBoneIndices.capacityAndFlags;
@@ -25,10 +26,10 @@ extern "C" void** sub_140bf67b0(hkaDefaultAnimationControlMapperData* self) {
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->dstBoneToTrackIndices.data, 2 * ((unsigned)storageFlags & 0x3FFFFFFFu));
     self->dstBoneToTrackIndices.data = 0;
     self->dstBoneToTrackIndices.capacityAndFlags = 0x80000000;
-    v4 = self->srcBoneToTrackIndices.capacityAndFlags;
+    srcFlags = self->srcBoneToTrackIndices.capacityAndFlags;
     self->srcBoneToTrackIndices.size = 0;
-    if (v4 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->srcBoneToTrackIndices.data, 2 * ((unsigned)v4 & 0x3FFFFFFFu));
+    if (srcFlags >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->srcBoneToTrackIndices.data, 2 * ((unsigned)srcFlags & 0x3FFFFFFFu));
     self->srcBoneToTrackIndices.data = 0;
     self->srcBoneToTrackIndices.capacityAndFlags = 0x80000000;
     *(void**)self = hkBaseObject_vftable;

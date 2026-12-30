@@ -11,18 +11,18 @@ struct Struct_140c06d60_a1 {
 static_assert(sizeof(Struct_140c06d60_a1) == 0x10, "Struct_140c06d60_a1 layout");
 }
 
-extern "C" char sub_140c06d60(Struct_140c06d60_a1* a1, uint64_t a2) {
-    long long n = ((int*)a1)[4];
+extern "C" char sub_140c06d60(Struct_140c06d60_a1* sectorSet /* src: GUESS (medium) */, uint64_t address /* src: GUESS (medium) */) {
+    long long n = ((int*)sectorSet)[4];
     if ((int)n <= 0)
         return 0;
-    uint64_t* cursor = (uint64_t*)a1->unk08;
+    uint64_t* cursor = (uint64_t*)sectorSet->unk08;
     long long index = 0;
     int lastSector = n;
     int innerIndex = 1;
     do {
         uint64_t sectorStart = *cursor;
-        int sectorSize = (innerIndex == lastSector) ? (int)*(unsigned short*)a1 : 0x3C0;
-        if (sectorStart <= a2 && a2 < sectorStart + (uint64_t)(int64_t)sectorSize)
+        int sectorSize = (innerIndex == lastSector) ? (int)*(unsigned short*)sectorSet : 0x3C0;
+        if (sectorStart <= address && address < sectorStart + (uint64_t)(int64_t)sectorSize)
             return 1;
         ++innerIndex;
         ++index;

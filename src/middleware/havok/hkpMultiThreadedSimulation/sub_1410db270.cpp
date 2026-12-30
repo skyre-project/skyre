@@ -138,17 +138,18 @@ extern "C" char DAT_143262a70[];
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" unsigned hkJobQueue_processAllJobs(char* a1);  // 140bf9330
+extern "C" unsigned hkJobQueue_processAllJobs(char* queue);  // 140bf9330
 extern "C" unsigned long long* hkpContinuousSimulation_processAgentNnEntries(void* self, void** entries, int numEntries, char* collisionInput, void* island, int collisionQualityOverride);  // 1410d7820
 extern "C" int* hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(hkpMultiThreadedSimulation* self, __int64 entries, __int64 collisionInput, int* info, char collisionQualityOverride, __int64 postCollideJobOut);  // 1410dba50
 extern "C" long long hkCpuPostCollideJob(long long* threads, void* queue, char* job);  // 14110c490
 
-extern "C" void sub_1410db270(hkpMultiThreadedSimulation* a1, void** entries /* src: GUESS (medium) */, int numEntries /* src: GUESS (medium) */, char* a4, int* a5, int collisionQualityOverride /* src: GUESS (medium) */) {
-    void* firstA5 = *(void**)a5;
-    *(void**)&a5 = firstA5;
-    if (a1->unk128 == nullptr ||
-        numEntries <= ((hkpWorld*)((void*)a1->world))->maxNumToiCollisionPairsSinglethreaded) {
-        hkpContinuousSimulation_processAgentNnEntries(a1, entries, numEntries, a4, firstA5, collisionQualityOverride);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1410db270(hkpMultiThreadedSimulation* sim /* src: GUESS (medium) */, void** entries /* src: GUESS (medium) */, int numEntries /* src: GUESS (medium) */, char* collisionIn /* src: GUESS (medium) */, int* infoArr /* src: GUESS (medium) */, int collisionQualityOverride /* src: GUESS (medium) */) {
+    void* firstA5 = *(void**)infoArr;
+    *(void**)&infoArr = firstA5;
+    if (sim->unk128 == nullptr ||
+        numEntries <= ((hkpWorld*)((void*)sim->world))->maxNumToiCollisionPairsSinglethreaded) {
+        hkpContinuousSimulation_processAgentNnEntries(sim, entries, numEntries, collisionIn, firstA5, collisionQualityOverride);
         return;
     }
 
@@ -162,31 +163,31 @@ extern "C" void sub_1410db270(hkpMultiThreadedSimulation* a1, void** entries /* 
         tls->stack.cur = nextCur;
     }
 
-    int c = a5[2];
+    int c = infoArr[2];
     int idx = numEntries - 1;
-    a5[5] = c;
-    a5[4] = 0;
-    a5[6] = 0;
-    a5[7] = c;
+    infoArr[5] = c;
+    infoArr[4] = 0;
+    infoArr[6] = 0;
+    infoArr[7] = c;
     if (idx >= 0) {
         void** p = entries + idx;
         do {
             Struct_1410db270_item* item = (Struct_1410db270_item*)*p;
             --p;
             intptr_t bucket = (intptr_t)item->unk12 - 1;
-            int pos = a5[bucket + 6];
+            int pos = infoArr[bucket + 6];
             *((void**)buf + pos) = item;
-            a5[bucket + 6] = pos + 1;
+            infoArr[bucket + 6] = pos + 1;
             --idx;
         } while (idx >= 0);
     }
 
     OutBuf out;
-    hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(a1, (__int64)buf, (__int64)a4, a5, collisionQualityOverride, (__int64)out.data);
-    hkJobQueue_processAllJobs((char*)a1->unk128);
+    hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(sim, (__int64)buf, (__int64)collisionIn, infoArr, collisionQualityOverride, (__int64)out.data);
+    hkJobQueue_processAllJobs((char*)sim->unk128);
 
-    hkpWorld* v22 = (hkpWorld*)(void*)a1->world;
-    out.savedA5 = a5;
+    hkpWorld* v22 = (hkpWorld*)(void*)sim->world;
+    out.savedA5 = infoArr;
 
     JobCtx ctx;
     ctx.fbc = 0;
@@ -195,26 +196,26 @@ extern "C" void sub_1410db270(hkpMultiThreadedSimulation* a1, void** entries /* 
     Struct_1410db270_rdx* rdx = (Struct_1410db270_rdx*)&((hkpWorld*)v22)->dynamicsStepInfo.stepInfo.startTime;
     ctx.f158 = rdx;
 
-    Struct_1410db270_v23* v23 = (Struct_1410db270_v23*)(void*)v22->collisionInput;
-    ctx.fb0 = v23->unk00;
-    ctx.fb8 = v23->unk08;
-    ctx.fbc = v23->unk0C;
-    ctx.fc0 = v23->unk10;
-    ctx.fc8 = v23->unk18;
-    ctx.fd0 = v23->unk20;
-    ctx.fd8 = v23->unk28;
-    ctx.fe0 = _mm_load_ps(&v23->unk30);
-    ctx.ff0 = _mm_load_ps(&v23->unk40);
-    ctx.f100 = _mm_load_ps(&v23->unk50);
-    ctx.f110 = _mm_load_ps(&v23->unk60);
-    ctx.f120 = v23->unk70;
-    ctx.f130 = v23->unk80;
-    ctx.f138 = v23->unk88;
-    ctx.f139 = v23->unk89;
-    ctx.f140 = v23->unk90;
+    Struct_1410db270_v23* collInput = (Struct_1410db270_v23*)(void*)v22->collisionInput;
+    ctx.fb0 = collInput->unk00;
+    ctx.fb8 = collInput->unk08;
+    ctx.fbc = collInput->unk0C;
+    ctx.fc0 = collInput->unk10;
+    ctx.fc8 = collInput->unk18;
+    ctx.fd0 = collInput->unk20;
+    ctx.fd8 = collInput->unk28;
+    ctx.fe0 = _mm_load_ps(&collInput->unk30);
+    ctx.ff0 = _mm_load_ps(&collInput->unk40);
+    ctx.f100 = _mm_load_ps(&collInput->unk50);
+    ctx.f110 = _mm_load_ps(&collInput->unk60);
+    ctx.f120 = collInput->unk70;
+    ctx.f130 = collInput->unk80;
+    ctx.f138 = collInput->unk88;
+    ctx.f139 = collInput->unk89;
+    ctx.f140 = collInput->unk90;
 
     float c3cc = v22->dynamicsStepInfo.solverInfo.deltaTime;
-    uint64_t v24 = (uint64_t)v22->violatedConstraintArray;
+    uint64_t violatedArr = (uint64_t)v22->violatedConstraintArray;
     ctx.f10 = c3cc;
     ctx.f14 = v22->dynamicsStepInfo.solverInfo.deltaTime * v22->dynamicsStepInfo.solverInfo.invNumMicroSteps;
     ctx.f18 = v22->dynamicsStepInfo.solverInfo.invDeltaTime;
@@ -222,7 +223,7 @@ extern "C" void sub_1410db270(hkpMultiThreadedSimulation* a1, void** entries /* 
     ctx.f28 = v22->dynamicsStepInfo.solverInfo.invNumSteps * v22->dynamicsStepInfo.solverInfo.invNumMicroSteps;
     ctx.f60 = v22->dynamicsStepInfo.solverInfo.tau;
     ctx.f64 = v22->dynamicsStepInfo.solverInfo.damping;
-    ctx.f90 = v24;
+    ctx.f90 = violatedArr;
     ctx.f30 = v22->dynamicsStepInfo.solverInfo.tauDivDamp * v22->dynamicsStepInfo.solverInfo.invDeltaTime;
     ctx.f34 = v22->dynamicsStepInfo.solverInfo.damping;
     ctx.f38 = v22->dynamicsStepInfo.solverInfo.frictionTauDivDamp * v22->dynamicsStepInfo.solverInfo.invDeltaTime;
@@ -231,7 +232,7 @@ extern "C" void sub_1410db270(hkpMultiThreadedSimulation* a1, void** entries /* 
 
     __m128 v3e8 = _mm_load_ss((const float*)&((hkpWorld*)v22)->dynamicsStepInfo.solverInfo.maxConstraintViolationSqrd);
     ctx.f70 = _mm_shuffle_ps(v3e8, v3e8, 0);
-    ctx.f150 = a1;
+    ctx.f150 = sim;
     float v25 = ((hkpProcessCollisionInput*)((void*)v22->collisionInput))->tolerance;
     ctx.f00 = (uint64_t)v22;
     ctx.f168 = hkpWeldingUtility_m_sinCosTable;

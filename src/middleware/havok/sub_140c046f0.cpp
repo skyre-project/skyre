@@ -66,7 +66,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a0fe78[];
 extern "C" char DAT_1419c09c0[];
 
-extern "C" __int64* sub_140c046f0(hkpSimpleWorldRayCaster* self, __int64* a2, __m128i* a3, bhkCollisionFilter* collisionFilter, __int64 a5, __int64 output) {
+extern "C" __int64* sub_140c046f0(hkpSimpleWorldRayCaster* self, __int64* broadphase /* src: GUESS (medium) */, __m128i* rayInput /* src: GUESS (medium) */, bhkCollisionFilter* collisionFilter, __int64 a5, __int64 output) {
     Struct_140c046f0_Value* Value = (Struct_140c046f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c046f0_v11* unk08 = (Struct_140c046f0_v11*)Value->unk08;
     if ((unsigned __int64)unk08 < (unsigned __int64)Value->unk18) {
@@ -78,15 +78,15 @@ extern "C" __int64* sub_140c046f0(hkpSimpleWorldRayCaster* self, __int64* a2, __
     __int64 rayFilter = (__int64)collisionFilter + 0x28;
     *(long long*)&self->result = output;
     __int64 collectionFilter = 0;
-    *(long long*)&self->input = (__int64)a3;
+    *(long long*)&self->input = (__int64)rayInput;
     if (!collisionFilter)
         rayFilter = 0;
     *(long long*)&self->filter = rayFilter;
-    if (*((char*)((Struct_140c046f0_a3*)a3)->unk20) && collisionFilter)
+    if (*((char*)((Struct_140c046f0_a3*)rayInput)->unk20) && collisionFilter)
         collectionFilter = (__int64)collisionFilter + 0x20;
     *(long long*)&self->shapeInput.rayShapeCollectionFilter = collectionFilter;
     // retail builds ONE 0x30-byte record at rsp+0x20 and passes its address to the vfunc:
-    // {+0x00 xmm a3[0], +0x10 int 1, +0x18 a3+0x10, +0x20 int 0x10, +0x28 a5}.
+    // {+0x00 xmm rayInput[0], +0x10 int 1, +0x18 rayInput+0x10, +0x20 int 0x10, +0x28 a5}.
     // (Previously only +0x00/+0x10 were in the object; +0x18/+0x20/+0x28 were separate locals.)
     struct alignas(16) Rec {
         __m128i from;
@@ -99,14 +99,14 @@ extern "C" __int64* sub_140c046f0(hkpSimpleWorldRayCaster* self, __int64* a2, __
     };
     static_assert(sizeof(Rec) == 0x30, "Rec layout");
     Rec rec;
-    __m128i rayStart = _mm_load_si128(a3);
-    rec.to = a3 + 1;
+    __m128i rayStart = _mm_load_si128(rayInput);
+    rec.to = rayInput + 1;
     rec.q28 = a5;
-    __int64 broadphaseVtable = *a2;
+    __int64 broadphaseVtable = *broadphase;
     rec.d10 = 1;
     rec.d20 = 0x10;
     rec.from = rayStart;
-    (*(void (**)(__int64*, Rec*, __int64*, int))(broadphaseVtable + 0xC8))(a2, &rec, (__int64*)self, 0);
+    (*(void (**)(__int64*, Rec*, __int64*, int))(broadphaseVtable + 0xC8))(broadphase, &rec, (__int64*)self, 0);
     Struct_140c046f0_result* result = (Struct_140c046f0_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c046f0_result* monitorStream = result;
     Struct_140c046f0_v19* timerCommand = (Struct_140c046f0_v19*)result->unk08;

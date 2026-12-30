@@ -7,19 +7,19 @@
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" long long bnet_Mods_MediaUploadInitiateRequest_ctor_633d0(void*, void*, long long, long long);  // 1413633d0
 
-extern "C" long long sub_1412d9190(long long* a1, long long uploadInfo /* src: GUESS (medium) */, long long contentType /* src: GUESS (medium) */) {
+extern "C" long long sub_1412d9190(long long* sharedRef /* src: GUESS (medium) */, long long uploadInfo /* src: GUESS (medium) */, long long contentType /* src: GUESS (medium) */) {
     struct Pair {
         long long a;
         long long b;
     };
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
-    long long controlBlock = a1[1];
+    long long controlBlock = sharedRef[1];
     Pair p = {0, 0};
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
-        controlBlock = a1[1];
+        controlBlock = sharedRef[1];
     }
-    long long sessionObject = *a1;
+    long long sessionObject = *sharedRef;
     p.b = controlBlock;
     p.a = sessionObject;
     return bnet_Mods_MediaUploadInitiateRequest_ctor_633d0(obj, &p, uploadInfo, contentType);

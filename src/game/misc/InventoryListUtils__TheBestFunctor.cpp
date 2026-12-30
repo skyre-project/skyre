@@ -24,7 +24,7 @@ struct Struct_140942090_bestRef {
 };
 static_assert(sizeof(Struct_140942090_bestRef) == 0x8, "Struct_140942090_bestRef layout");
 }
-extern "C" unsigned int ItemList_Item_GetFilterFlag(void* a1);
+extern "C" unsigned int ItemList_Item_GetFilterFlag(void* entry);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);
 extern "C" PlayerCharacter* DAT_143230778;

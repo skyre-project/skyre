@@ -50,38 +50,39 @@ extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
-extern "C" void** sub_140db32c0(void* a1, Struct_140db32c0_a2* a2) {
-    void** v2 = (void**)&a2->unkF0;
-    GASObject* v5;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_140db32c0(void* a1, Struct_140db32c0_a2* environment /* src: GUESS (medium) */) {
+    void** contextSlot = (void**)&environment->unkF0;
+    GASObject* stringObject;
     if (*(void**)0 == 0) {
     }
     {
-        char* mm = ((Struct_140db32c0_v2*)(*v2))->unk520;
+        char* mm = ((Struct_140db32c0_v2*)(*contextSlot))->unk520;
         void* r = (*(void* (**)(void*, unsigned, unsigned))(*(char**)mm + 0x50))(mm, 0x70, 0);
         if (r) {
-            v5 = (GASObject*)r;
-            GASObject_ctor_10f50((void**)v5, (char*)a2);
-            ((void**)v5)[0] = GASStringObject_vftable;
-            *(void**)&v5->objectInterfaceVtable = GASStringObject_vftable_GASObjectInterface;
-            Struct_140db32c0_d* d = (Struct_140db32c0_d*)((Struct_140db32c0_v2*)(*v2))->unk10;
-            ((void**)v5)[0xD] = d;
+            stringObject = (GASObject*)r;
+            GASObject_ctor_10f50((void**)stringObject, (char*)environment);
+            ((void**)stringObject)[0] = GASStringObject_vftable;
+            *(void**)&stringObject->objectInterfaceVtable = GASStringObject_vftable_GASObjectInterface;
+            Struct_140db32c0_d* d = (Struct_140db32c0_d*)((Struct_140db32c0_v2*)(*contextSlot))->unk10;
+            ((void**)stringObject)[0xD] = d;
             ++d->unk10;
-            unsigned long long s = GASGlobalContext_GetPrototype((char*)*v2, 3);
-            (*(void (**)(void*, void*, unsigned long long))(*(char**)&v5->objectInterfaceVtable + 0x68))(
-                &v5->objectInterfaceVtable, v2, s);
+            unsigned long long s = GASGlobalContext_GetPrototype((char*)*contextSlot, 3);
+            (*(void (**)(void*, void*, unsigned long long))(*(char**)&stringObject->objectInterfaceVtable + 0x68))(
+                &stringObject->objectInterfaceVtable, contextSlot, s);
         } else {
-            v5 = nullptr;
+            stringObject = nullptr;
         }
     }
-    char* obj = (char*)&v5->objectInterfaceVtable;
+    char* obj = (char*)&stringObject->objectInterfaceVtable;
     char* vt = *(char**)obj;
-    Struct_140db32c0_p* p = (Struct_140db32c0_p*)*v2;
-    unsigned char v11[40];
-    unsigned char v12;
-    v12 = 0;
-    v11[0] = 0xA;
+    Struct_140db32c0_p* p = (Struct_140db32c0_p*)*contextSlot;
+    unsigned char valueBuffer[40];
+    unsigned char flagsByte;
+    flagsByte = 0;
+    valueBuffer[0] = 0xA;
     (*(void (**)(void*, void*, void*, void*, void*))(vt + 0x50))(
-        obj, v2, &p->unk4F0, v11, &v12);
-    GASValue_dtor((char*)v11);
-    return (void**)v5;
+        obj, contextSlot, &p->unk4F0, valueBuffer, &flagsByte);
+    GASValue_dtor((char*)valueBuffer);
+    return (void**)stringObject;
 }

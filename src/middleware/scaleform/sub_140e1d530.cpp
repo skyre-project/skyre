@@ -30,52 +30,52 @@ __forceinline int rdByte(char* a1, unsigned int p) {
 }
 }
 
-extern "C" unsigned int sub_140e1d530(Struct_140e1d530_a1* a1, unsigned int a2) {
-    unsigned int pos = a2;
-    a1->unk08 = a2;
+extern "C" unsigned int sub_140e1d530(Struct_140e1d530_a1* self /* src: GUESS (medium) */, unsigned int position /* src: GUESS (medium) */) {
+    unsigned int pos = position;
+    self->unk08 = position;
 
-    int v = rdByte((char*)a1, pos);
+    int v = rdByte((char*)self, pos);
     int w = v >> 1;
     unsigned int adv = 1;
     if (v & 1) {
-        w = (w & 0x7f) | (rdByte((char*)a1, pos + 1) << 7);
+        w = (w & 0x7f) | (rdByte((char*)self, pos + 1) << 7);
         adv = 2;
     }
     pos = pos + adv;
-    a1->unk0C = w;
-    a1->unk08 = pos;
+    self->unk0C = w;
+    self->unk08 = pos;
 
-    v = rdByte((char*)a1, pos);
+    v = rdByte((char*)self, pos);
     w = v >> 1;
     adv = 1;
     if (v & 1) {
-        w = (w & 0x7f) | (rdByte((char*)a1, pos + 1) << 7);
+        w = (w & 0x7f) | (rdByte((char*)self, pos + 1) << 7);
         adv = 2;
     }
     pos = pos + adv;
-    a1->unk0E = w;
-    a1->unk08 = pos;
+    self->unk0E = w;
+    self->unk08 = pos;
 
-    v = rdByte((char*)a1, pos);
+    v = rdByte((char*)self, pos);
     w = v >> 1;
     adv = 1;
     if (v & 1) {
-        w = (w & 0x7f) | (rdByte((char*)a1, pos + 1) << 7);
+        w = (w & 0x7f) | (rdByte((char*)self, pos + 1) << 7);
         adv = 2;
     }
     pos = pos + adv;
-    a1->unk10 = w;
-    a1->unk08 = pos;
+    self->unk10 = w;
+    self->unk08 = pos;
 
-    v = rdByte((char*)a1, pos);
+    v = rdByte((char*)self, pos);
     w = v >> 1;
     adv = 1;
     if (v & 1) {
-        w = (w & 0x7f) | (rdByte((char*)a1, pos + 1) << 7);
+        w = (w & 0x7f) | (rdByte((char*)self, pos + 1) << 7);
         adv = 2;
     }
     unsigned int result = pos + adv;
-    a1->unk08 = result;
-    a1->unk12 = w;
+    self->unk08 = result;
+    self->unk12 = w;
     return result;
 }

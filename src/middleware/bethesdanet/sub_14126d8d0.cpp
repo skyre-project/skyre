@@ -102,8 +102,8 @@ struct CurGuard {
 };
 }
 
-extern "C" void* sub_14126d8d0(void* a1, const Struct_14126d8d0_s* s) {
-    Struct_14126d8d0_d* d = (Struct_14126d8d0_d*)a1;
+extern "C" void* sub_14126d8d0(void* dest /* src: GUESS (high) */, const Struct_14126d8d0_s* s) {
+    Struct_14126d8d0_d* d = (Struct_14126d8d0_d*)dest;
     CurGuard g;
     d->unk00 = s->unk00;
     d->unk08 = s->unk08;
@@ -145,5 +145,5 @@ extern "C" void* sub_14126d8d0(void* a1, const Struct_14126d8d0_s* s) {
     std_vector_ctor_6bfa0(e, (void*)&s->unk240);
     e->unk18 = 0;
     bnet_FixedVector_assign_6f130(e, (void*)&s->unk240);
-    return a1;
+    return dest;
 }

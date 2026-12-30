@@ -38,8 +38,8 @@ static_assert(sizeof(Struct_140e184d0_s) == 0x38, "Struct_140e184d0_s layout");
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
-extern "C" void* sub_140e184d0(GFxTextureGlyph* a1, Struct_140e184d0_s* s) {
-    Struct_140e184d0_d* d = (Struct_140e184d0_d*)a1;
+extern "C" void* sub_140e184d0(GFxTextureGlyph* dest /* src: GUESS (medium) */, Struct_140e184d0_s* s) {
+    Struct_140e184d0_d* d = (Struct_140e184d0_d*)dest;
     if (s->unk10 == 0) {
         void* p = s->unk18;
         if (p)
@@ -64,5 +64,5 @@ extern "C" void* sub_140e184d0(GFxTextureGlyph* a1, Struct_140e184d0_s* s) {
     float f34 = s->unk34;
     d->unk30 = v30;
     d->unk34 = f34;
-    return a1;
+    return dest;
 }

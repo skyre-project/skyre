@@ -71,6 +71,7 @@ extern "C" void* hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 
 
 struct Opaque_140ac9350_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ac9350_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140ac9350(hkbRagdollDriver* self, Opaque_140ac9350_a2* poseLocal /* src: GUESS (medium) */, Opaque_140ac9350_a3* poseLocalOut /* src: GUESS (medium) */) {
     hkaSkeletonMapper* r15 = (hkaSkeletonMapper*)(char*)((hkbCharacterSetup*)(*(char**)&self->character->setup))->animationToRagdollSkeletonMapper;
     hkaSkeleton* r13 = r15->mapping.skeletonB;
@@ -80,10 +81,10 @@ extern "C" void* sub_140ac9350(hkbRagdollDriver* self, Opaque_140ac9350_a2* pose
 
     hkMemoryRouter* val = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     char* current = (char*)val->stack.cur;
-    int v9 = (0x30 * size + 0x7F) & 0xFFFFFF80;
-    char* newCurrent = current + v9;
-    if (v9 > val->stack.slabSize || (uintptr_t)newCurrent > (uintptr_t)val->stack.end)
-        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)val, v9);
+    int allocBytes = (0x30 * size + 0x7F) & 0xFFFFFF80;
+    char* newCurrent = current + allocBytes;
+    if (allocBytes > val->stack.slabSize || (uintptr_t)newCurrent > (uintptr_t)val->stack.end)
+        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)val, allocBytes);
     else
         val->stack.cur = newCurrent;
 
@@ -102,15 +103,15 @@ extern "C" void* sub_140ac9350(hkbRagdollDriver* self, Opaque_140ac9350_a2* pose
     hkaSkeletonUtils_transformModelPoseToLocalPose(reloadedSize, r13->parentIndices.data, reloadedCurrent, poseLocalOut);
 
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v16 = (alignedSize + 0xF) & 0xFFFFFFF0;
-    if (alignedSize > memoryRouter->stack.slabSize || reloadedCurrent + v16 != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == reloadedCurrent)
-        hkLifoAllocator_slowBlockFree(memoryRouter, reloadedCurrent, v16);
+    int trimBytes = (alignedSize + 0xF) & 0xFFFFFFF0;
+    if (alignedSize > memoryRouter->stack.slabSize || reloadedCurrent + trimBytes != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == reloadedCurrent)
+        hkLifoAllocator_slowBlockFree(memoryRouter, reloadedCurrent, trimBytes);
     else
         memoryRouter->stack.cur = reloadedCurrent;
 
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int maskedBits = (v9 + 0xF) & 0xFFFFFFF0;
-    if (v9 > result->stack.slabSize || current + maskedBits != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == current)
+    int maskedBits = (allocBytes + 0xF) & 0xFFFFFFF0;
+    if (allocBytes > result->stack.slabSize || current + maskedBits != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == current)
         return hkLifoAllocator_slowBlockFree(result, current, maskedBits);
     result->stack.cur = current;
     return result;

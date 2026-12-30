@@ -4,7 +4,7 @@
 #include "types/GFxLoaderImpl.h"
 #include "types/GFxLoader.h"
 
-extern "C" char* sub_140df2e40(GFxLoader* a1) {
-    GFxLoaderImpl* bag = a1->pImpl;
+extern "C" char* sub_140df2e40(GFxLoader* self /* src: GUESS (high) */) {
+    GFxLoaderImpl* bag = self->pImpl;
     return bag ? (char*)&bag->unk10 : 0;
 }

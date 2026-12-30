@@ -17,11 +17,11 @@ __forceinline void relArr(char* self, int ptrOff, int cntOff, int capOff) {
 }
 }
 
-extern "C" void** sub_140ae1360(char* a1) {
-    relArr(a1, 0x40, 0x48, 0x4C);
-    relArr(a1, 0x30, 0x38, 0x3C);
-    relArr(a1, 0x20, 0x28, 0x2C);
-    relArr(a1, 0x10, 0x18, 0x1C);
-    *(void**)a1 = hkBaseObject_vftable;
+extern "C" void** sub_140ae1360(char* self /* src: GUESS (high) */) {
+    relArr(self, 0x40, 0x48, 0x4C);
+    relArr(self, 0x30, 0x38, 0x3C);
+    relArr(self, 0x20, 0x28, 0x2C);
+    relArr(self, 0x10, 0x18, 0x1C);
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

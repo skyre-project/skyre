@@ -89,10 +89,10 @@ inline void handle(long long listBase, long long bhFull, long long ah, int mode,
 }
 }  // namespace
 
-extern "C" long long sub_140c102c0(hkp3AxisSweep* self, Node* a2, int a3, Node* a4, int a5, int a6, ArrData* a7) {
+extern "C" long long sub_140c102c0(hkp3AxisSweep* self, Node* listA /* src: GUESS (low) */, int remainingA /* src: GUESS (low) */, Node* listB /* src: GUESS (low) */, int remainingB /* src: GUESS (low) */, int handleFlags /* src: GUESS (low) */, ArrData* pairs /* src: GUESS (low) */) {
     long long listBase = (long long)self->markers;
-    Node* A = a2;
-    Node* B = a4;
+    Node* A = listA;
+    Node* B = listB;
     unsigned int result = 0;
     bool done;
     do {
@@ -103,28 +103,28 @@ extern "C" long long sub_140c102c0(hkp3AxisSweep* self, Node* a2, int a3, Node* 
                 Node* b = B;
                 do {
                     if ((((A->w4 - b->w0) | (b->w4 - A->w0)) & 0x80008000u) == 0)
-                        handle(listBase, b->h, A->h, a6, A, b, a7);
+                        handle(listBase, b->h, A->h, handleFlags, A, b, pairs);
                     result = b[1].lo;
                     ++b;
                 } while (result < hiA);
             }
-            --a3;
+            --remainingA;
             ++A;
-            done = a3 <= 0;
+            done = remainingA <= 0;
         } else {
             unsigned int hiB = B->hi;
             if (A->lo < hiB) {
                 Node* a = A;
                 do {
                     if ((((B->w4 - a->w0) | (a->w4 - B->w0)) & 0x80008000u) == 0)
-                        handle(listBase, B->h, a->h, a6, a, B, a7);
+                        handle(listBase, B->h, a->h, handleFlags, a, B, pairs);
                     result = a[1].lo;
                     ++a;
                 } while (result < hiB);
             }
             ++B;
-            --a5;
-            result = a5;
+            --remainingB;
+            result = remainingB;
             done = (int)result <= 0;
         }
     } while (!done);

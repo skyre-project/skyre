@@ -59,6 +59,7 @@ struct ShapeData {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e81b20(ShapeData* self) {
     Path* lastPath = &self->paths.At(self->paths.size - 1);
     Vertex lastVer = self->vertices.At(self->vertices.size - 1);
@@ -79,9 +80,9 @@ extern "C" void sub_140e81b20(ShapeData* self) {
         return;
     }
 
-    Vertex v0 = self->vertices.At(start);
-    int minX = v0.x >> 1;
-    int minY = v0.y;
+    Vertex firstVertex = self->vertices.At(start);
+    int minX = firstVertex.x >> 1;
+    int minY = firstVertex.y;
     uint32_t minIdx = 0;
 
     uint32_t i = 1;
@@ -125,9 +126,9 @@ extern "C" void sub_140e81b20(ShapeData* self) {
             if ((v.x & 1) != 0) {
                 ++minIdx;
                 ++step;
-                Vertex v2 = self->vertices.At(lastPath->start + (minIdx % lastPath->count));
+                Vertex secondVertex = self->vertices.At(lastPath->start + (minIdx % lastPath->count));
                 self->tempVertices.PushBack(v);
-                self->tempVertices.PushBack(v2);
+                self->tempVertices.PushBack(secondVertex);
             } else {
                 Vertex& prev = self->tempVertices.At(self->tempVertices.size - 1);
                 if (((v.x ^ prev.x) & 0xFFFE) != 0 || v.y != prev.y) {

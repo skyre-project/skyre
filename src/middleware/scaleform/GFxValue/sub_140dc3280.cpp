@@ -70,7 +70,7 @@ extern "C" char sub_140dc3280(GASFnCall* fnCall) {
     *(char*)&object->unk08 = 0;
     if (fnCall->NArgs >= 1 && fnCall->Env) {
         unsigned int controllerIdx = 0;
-        GFxASCharacter* v5 = 0;
+        GFxASCharacter* targetCharacter = 0;
         char* typeArgument = GASFnCall_Arg((char*)fnCall, 0);
         long long environment = (long long)fnCall->Env;
         if (*typeArgument == 5) {
@@ -88,41 +88,41 @@ extern "C" char sub_140dc3280(GASFnCall* fnCall) {
             blk.p1 = buffer;
             blk.n = 0;
             char variable = GASEnvironment_FindVariable((char*)reloadedEnvironment, &blk, 0, 0);
-            long long v11 = (long long)targetText;
+            long long textNode = (long long)targetText;
             char savedVariable = variable;
             if ((targetText->unk10)-- == 1)
-                GASStringNode_ReleaseNode((Obj*)v11);
+                GASStringNode_ReleaseNode((Obj*)textNode);
             if (savedVariable) {
                 if (buffer[0] == 7) {
                     GFxASCharacter* asCharacter = GASValue_ToASCharacter(buffer, fnCall->Env);
-                    v5 = (GFxASCharacter*)asCharacter;
+                    targetCharacter = (GFxASCharacter*)asCharacter;
                     if (asCharacter)
                         ++asCharacter->RefCount;
                 }
             }
             GASValue_dtor(buffer);
         } else {
-            char* v15 = GASFnCall_Arg((char*)fnCall, 0);
-            GFxASCharacter* asCharacter = GASValue_ToASCharacter(v15, (void*)environment);
-            v5 = (GFxASCharacter*)asCharacter;
+            char* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
+            GFxASCharacter* asCharacter = GASValue_ToASCharacter(argumentSlot, (void*)environment);
+            targetCharacter = (GFxASCharacter*)asCharacter;
             if (asCharacter)
                 ++asCharacter->RefCount;
         }
         GASEnvironment* env = fnCall->Env;
         if (*(unsigned char*)&((GASGlobalContext*)(Struct_140d67b60*)env->StringContext_pContext)->GFxExtensions == 1 && fnCall->NArgs >= 2) {
-            char* v18 = GASFnCall_Arg((char*)fnCall, 1);
-            controllerIdx = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(v18, (long long)env);
+            char* indexArgument = GASFnCall_Arg((char*)fnCall, 1);
+            controllerIdx = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(indexArgument, (long long)env);
         }
-        if (v5) {
-            if (((unsigned char (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)v5)->vf37)(v5)) {
+        if (targetCharacter) {
+            if (((unsigned char (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)targetCharacter)->vf37)(targetCharacter)) {
                 char* movieRoot = ((char* (*)(char*))GASEnvironment_GetMovieRoot)((char*)fnCall->Env);
-                GFxMovieRoot_SetKeyboardFocusTo(movieRoot, v5, controllerIdx);
+                GFxMovieRoot_SetKeyboardFocusTo(movieRoot, targetCharacter, controllerIdx);
                 GASValue* focusResult = fnCall->Result;
                 GASValue_DropRefs((unsigned char*)focusResult);
                 focusResult->T = 2;
                 *(char*)&focusResult->unk08 = 1;
             }
-            return GRefCountNTSImpl_Release(v5);
+            return GRefCountNTSImpl_Release(targetCharacter);
         } else {
             char* clearedMovieRoot = ((char* (*)(char*))GASEnvironment_GetMovieRoot)((char*)fnCall->Env);
             GFxMovieRoot_SetKeyboardFocusTo(clearedMovieRoot, 0, controllerIdx);

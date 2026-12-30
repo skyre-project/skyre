@@ -4,7 +4,7 @@
 #include "types/Struct_140d31c00.h"
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 
-extern "C" void sub_140d3b6c0(GFxDisplayList* a1, unsigned long long idx /* src: GUESS (low) */, Struct_140d31c00* a3) {
+extern "C" void sub_140d3b6c0(GFxDisplayList* displayList /* src: GUESS (medium) */, unsigned long long idx /* src: GUESS (low) */, Struct_140d31c00* newChild /* src: GUESS (medium) */) {
     // f18 at +0x18 (retail: mov qword ptr [rcx+0x18],0); pad[0x10] put it at +0x20
     struct Tbl {
         void** data;
@@ -13,7 +13,7 @@ extern "C" void sub_140d3b6c0(GFxDisplayList* a1, unsigned long long idx /* src:
         unsigned long long f18;
     };
     static_assert(__builtin_offsetof(Tbl, f18) == 0x18, "Tbl layout");
-    Tbl* t = (Tbl*)a1;
+    Tbl* t = (Tbl*)displayList;
     if (idx < t->size) {
         void** data = t->data;
         t->f18 = 0;
@@ -21,8 +21,8 @@ extern "C" void sub_140d3b6c0(GFxDisplayList* a1, unsigned long long idx /* src:
         void** slot = &data[idx];
         if (old)
             GRefCountNTSImpl_Release(old);
-        *slot = a3;
-        if (a3)
-            ++a3->unk08;
+        *slot = newChild;
+        if (newChild)
+            ++newChild->unk08;
     }
 }

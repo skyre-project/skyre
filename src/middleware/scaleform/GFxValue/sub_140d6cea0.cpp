@@ -172,6 +172,7 @@ struct KeyPair {
 typedef void* (*AllocFn)(void*, int, int);
 typedef void (*MemberFn)(void*, Ctx*, void*, void*, unsigned char*);
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140d6cea0_a2* object /* src: GUESS (low) */) {
     Ctx ctx;
     ctx.m = (char*)object;
@@ -182,8 +183,8 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
         GASCFunctionObject_ctor_16080((char*)arrayCtorFunction, &ctx, (void*)GASArrayCtorFunction_GlobalCtor);
         *(char**)arrayCtorFunction = vtbl_141a2c950;
         arrayCtorFunction->unk20 = vtbl_141a2c9d8;
-        const char* v7 = *(const char**)GASArray_SortFlagTable;
-        if (v7) {
+        const char* flagName = *(const char**)GASArray_SortFlagTable;
+        if (flagName) {
             unsigned long long constantIndex = 0;
             unsigned long long off = 0;
             do {
@@ -196,8 +197,8 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
                 intVal.type = 4;
                 do
                     ++position;
-                while (v7[position]);
-                constStringNode = (Struct_140d6cea0_v30*)GASStringManager_CreateConstStringNode(object->StringManager, v7, position, 0);
+                while (flagName[position]);
+                constStringNode = (Struct_140d6cea0_v30*)GASStringManager_CreateConstStringNode(object->StringManager, flagName, position, 0);
                 ++constStringNode->unk10;
                 (*(MemberFn*)((Struct_140d6cea0_unk20*)arrayCtorFunction->unk20)->unk50)(&arrayCtorFunction->unk20, &ctx, &constStringNode, &intVal, &propertyFlags);
                 if (--constStringNode->unk10 == 0)
@@ -205,8 +206,8 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
                 GASValue_dtor(&intVal);
                 ++constantIndex;
                 off = constantIndex << 4;
-                v7 = *(const char**)(GASArray_SortFlagTable + off);
-            } while (v7);
+                flagName = *(const char**)(GASArray_SortFlagTable + off);
+            } while (flagName);
         }
     } else {
         arrayCtorFunction = 0;
@@ -229,11 +230,11 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
         pthis->unk90 = 0;
         pthis->unk94 = 0;
         if (!pthis->pProto) {
-            Val v27;
+            Val undefinedSlot;
             unsigned char propertyFlags = 3;
-            v27.type = 0xa;
-            (*(MemberFn*)((Struct_140d6cea0_unk20*)pthis->objectInterfaceVtable)->unk50)(&pthis->objectInterfaceVtable, &ctx, &object->unk280, &v27, &propertyFlags);
-            GASValue_dtor(&v27);
+            undefinedSlot.type = 0xa;
+            (*(MemberFn*)((Struct_140d6cea0_unk20*)pthis->objectInterfaceVtable)->unk50)(&pthis->objectInterfaceVtable, &ctx, &object->unk280, &undefinedSlot, &propertyFlags);
+            GASValue_dtor(&undefinedSlot);
         }
         if (prototype)
             prototype->unk10 = (prototype->unk10 + 1) & 0x8fffffffu;
@@ -267,11 +268,11 @@ extern "C" GASFunctionRef* sub_140d6cea0(GASFunctionRef* functionRef, Struct_140
         pthis = 0;
     }
     char* savedPthis = (char*)pthis;
-    int v29 = 2;
+    int hashKey = 2;
     KeyPair pair;
-    pair.a = &v29;
+    pair.a = &hashKey;
     pair.b = &savedPthis;
-    unsigned char* kb = (unsigned char*)&v29;
+    unsigned char* kb = (unsigned char*)&hashKey;
     unsigned long long h = ((((unsigned long long)kb[3] * 0x1003f + kb[2]) * 0x1003f + kb[1]) * 0x1003f) + 0xb8908ffcb768f005ull + kb[0];
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((char*)&object->unk500, (char*)&object->unk500, &pair, h);
     {

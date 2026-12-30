@@ -26,12 +26,12 @@ struct Fn {
 };
 }
 
-extern "C" unsigned sub_14129e8c0(Struct_14129e8c0_a1* a1) {
+extern "C" unsigned sub_14129e8c0(Struct_14129e8c0_a1* self /* src: GUESS (medium) */) {
     try {
         Fn f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.p = a1;
-        return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)&f, a1->unk08, 0x18u);
+        f.p = self;
+        return BSTArrayBase_AddUninitialized((unsigned*)&self->unk10, (IAllocatorFunctor*)&f, self->unk08, 0x18u);
     } catch (...) {
         throw;
     }

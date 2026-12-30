@@ -27,11 +27,11 @@ extern "C" long long bnet_Mods_ContentBase_dtor(char* self);  // 14126eab0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" long long std_vector_dtor_6e7a0(char* self);  // 14126e7a0
 
-extern "C" long long sub_141358f60(Struct_141358f60_a1* a1) {
-    if (!a1) return 0;
-    char* rbx = a1->unkAB38;
+extern "C" long long sub_141358f60(Struct_141358f60_a1* self /* src: GUESS (high) */) {
+    if (!self) return 0;
+    char* rbx = self->unkAB38;
     if (rbx) {
-        char* rsi = a1->unkAB40;
+        char* rsi = self->unkAB40;
         if (rbx != rsi) {
             do {
                 if (rbx) {
@@ -40,19 +40,19 @@ extern "C" long long sub_141358f60(Struct_141358f60_a1* a1) {
                 }
                 rbx += 0x38;
             } while (rbx != rsi);
-            rbx = a1->unkAB38;
+            rbx = self->unkAB38;
         }
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(rbx);
         }
-        a1->unkAB38 = 0;
-        a1->unkAB40 = 0;
-        a1->unkAB48 = 0;
+        self->unkAB38 = 0;
+        self->unkAB40 = 0;
+        self->unkAB48 = 0;
     }
-    CRT_EHVectorDestructorIterator(&a1->unkAA18, 0x18, 0xC, (void (*)(void*))std_vector_dtor_6e7a0);
-    bnet_FixedVector_dtor_6dfc0((char*)&a1->unkA0F8);
-    bnet_FixedVector_dtor_6df90((char*)&a1->unk5CF8);
-    bnet_AccountRecord_dtor((char*)&a1->unk5750);
-    return bnet_Mods_ContentBase_dtor((char*)a1);
+    CRT_EHVectorDestructorIterator(&self->unkAA18, 0x18, 0xC, (void (*)(void*))std_vector_dtor_6e7a0);
+    bnet_FixedVector_dtor_6dfc0((char*)&self->unkA0F8);
+    bnet_FixedVector_dtor_6df90((char*)&self->unk5CF8);
+    bnet_AccountRecord_dtor((char*)&self->unk5750);
+    return bnet_Mods_ContentBase_dtor((char*)self);
 }

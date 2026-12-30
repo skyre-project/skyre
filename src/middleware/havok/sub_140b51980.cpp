@@ -9,18 +9,19 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_141820b98[];
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkpBallAndSocketConstraintData* sub_140b51980(hkpBallAndSocketConstraintData* a1, char a2) {
-    *(void**)a1 = hkBaseObject_vftable;
-    if (!(a2 & 1))
-        return a1;
-    if (a2 & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x70);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpBallAndSocketConstraintData* sub_140b51980(hkpBallAndSocketConstraintData* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    *(void**)self = hkBaseObject_vftable;
+    if (!(flags & 1))
+        return self;
+    if (flags & 4) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x70);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v4 = (w == 0xFFFF) ? 0x70u : (unsigned int)w;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned int allocSize = (w == 0xFFFF) ? 0x70u : (unsigned int)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v4);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

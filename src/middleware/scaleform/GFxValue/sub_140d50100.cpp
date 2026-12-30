@@ -6,6 +6,7 @@
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d50100(Struct_140d42ee0* self, void* pheapAddr, unsigned long long newCapacity) {
     void* unk00 = self->unk00;
     unsigned long long unk10;
@@ -24,8 +25,8 @@ extern "C" void sub_140d50100(Struct_140d42ee0* self, void* pheapAddr, unsigned 
             self->unk10 = (void*)unk10;
             return;
         }
-        int v6 = 2;
-        self->unk00 = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 8 * unk10, &v6);
+        int statId = 2;
+        self->unk00 = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 8 * unk10, &statId);
     }
     self->unk10 = (void*)unk10;
 }

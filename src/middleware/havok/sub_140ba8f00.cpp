@@ -3,10 +3,10 @@
 extern "C" long long sub_140ba88f0(void* p, float f);
 
 // Loops over this->array[0..count) calling sub_140ba88f0(elem, f); returns last result.
-extern "C" long long sub_140ba8f00(hkpProjectileGun* a1, float a2) {
+extern "C" long long sub_140ba8f00(hkpProjectileGun* self /* src: GUESS (high) */, float dt /* src: GUESS (high) */) {
     long long result;
-    long long n = a1->projectiles.size;
+    long long n = self->projectiles.size;
     for (long long i = 0; i < n; ++i)
-        result = sub_140ba88f0(((void**)a1->projectiles.data)[i], a2);
+        result = sub_140ba88f0(((void**)self->projectiles.data)[i], dt);
     return result;
 }

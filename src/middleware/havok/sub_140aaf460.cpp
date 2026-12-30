@@ -32,19 +32,20 @@ extern "C" char DAT_1419bf118[];
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkArrayStreamWriter* sub_140aaf460(hkArrayStreamWriter* self, Struct_140aaf460_a2* array, int ownership /* src: GUESS (low) */) {
     *(int*)&self->memSizeAndFlags = 0x1FFFF;
     *(void**)self = hkArrayStreamWriter_vftable;
     self->arr = array;
     self->offset = array->unk08;
     self->ownerShip = ownership;
-    int v4 = array->unk08 + 1;
+    int needed = array->unk08 + 1;
     int arrayCapacity = array->unk0C & 0x3FFFFFFF;
-    if (arrayCapacity < v4) {
+    if (arrayCapacity < needed) {
         int doubledCapacity = 2 * arrayCapacity;
-        if (v4 < doubledCapacity)
-            v4 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)array, v4, 1);
+        if (needed < doubledCapacity)
+            needed = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)array, needed, 1);
     }
     Struct_140aaf460_arr* arr = (Struct_140aaf460_arr*)self->arr;
     *(char*)(*(char**)arr + arr->unk08) = 0;

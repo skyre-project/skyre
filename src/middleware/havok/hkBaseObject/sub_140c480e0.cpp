@@ -6,17 +6,18 @@
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140c480e0(hkxSparselyAnimatedInt* self) {
-    int v1 = self->times.capacityAndFlags;
+    int timesCap = self->times.capacityAndFlags;
     self->times.size = 0;
-    if (v1 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->times.data, (unsigned int)((v1 & 0x3fffffff) << 2));
+    if (timesCap >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->times.data, (unsigned int)((timesCap & 0x3fffffff) << 2));
     self->times.data = 0;
     self->times.capacityAndFlags = 0x80000000u;
-    int v3 = self->ints.capacityAndFlags;
+    int intsCap = self->ints.capacityAndFlags;
     self->ints.size = 0;
-    if (v3 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->ints.data, (unsigned int)((v3 & 0x3fffffff) << 2));
+    if (intsCap >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->ints.data, (unsigned int)((intsCap & 0x3fffffff) << 2));
     self->ints.data = 0;
     self->ints.capacityAndFlags = 0x80000000u;
     void** vt = (void**)hkBaseObject_vftable;

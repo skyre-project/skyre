@@ -8,14 +8,14 @@
 extern "C" void* DAT_14325a8f8;
 extern "C" unsigned long long hkThread_getMyThreadId();  // 140ab37b0
 
-extern "C" char sub_140aa9960(clib::hkMultiThreadCheck* a1) {
-    if (a1->markCount & 0x8000)
+extern "C" char sub_140aa9960(clib::hkMultiThreadCheck* check /* src: GUESS (high) */) {
+    if (check->markCount & 0x8000)
         return 1;
     CRITICAL_SECTION* cs = (CRITICAL_SECTION*)hkMultiThreadCheck_m_criticalSection;
     if (!cs)
         return 1;
     EnterCriticalSection(cs);
-    bool r = a1->threadId == hkThread_getMyThreadId();
+    bool r = check->threadId == hkThread_getMyThreadId();
     LeaveCriticalSection(cs);
     return r;
 }

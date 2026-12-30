@@ -20,12 +20,12 @@ struct Opaque_140c599f0_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c599f0(hkPackfileWriter* self, Opaque_140c599f0_a2* sectionTag /* name src: FO4_PDB */) {
     union {
-        unsigned int v9;
+        unsigned int sectionIndex;
         char v9_room[0x10];
     };  // stackobj: retail rsp0+0x8 next 0x20 room 0x20; sub_140ab5920 touches 0x8 through it
-    v9 = 0;
-    if (!hkCachedHashMap_get_b5920(&self->sectionTagToIndex, sectionTag, (void**)&v9))
-        return v9;
+    sectionIndex = 0;
+    if (!hkCachedHashMap_get_b5920(&self->sectionTagToIndex, sectionTag, (void**)&sectionIndex))
+        return sectionIndex;
     void* key = hkString_strDup_a5e80(sectionTag);
     int unk98 = self->knownSections.size;
     void* copy = key;

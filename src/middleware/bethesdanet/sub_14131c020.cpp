@@ -33,27 +33,27 @@ struct Pair {
 };
 }
 
-extern "C" void** sub_14131c020(void** a1, long long* a2, long long* a3, long long account /* src: GUESS (medium) */, long long* a5, void* list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+extern "C" void** sub_14131c020(void** out /* src: GUESS (medium) */, long long* sharedSession /* src: GUESS (medium) */, long long* gameSessionRef /* src: GUESS (medium) */, long long account /* src: GUESS (medium) */, long long* parentRef /* src: GUESS (medium) */, void* list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x1b8);
-    long long r11 = *a5;
+    long long r11 = *parentRef;
     void* ownerBase = (void*)(r11 ? r11 + 8 : 0);
     Pair pair = {0, 0};
-    Struct_14131c020_c* c = (Struct_14131c020_c*)a3[1];
+    Struct_14131c020_c* c = (Struct_14131c020_c*)gameSessionRef[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->unk08);
-        c = (Struct_14131c020_c*)a3[1];
+        c = (Struct_14131c020_c*)gameSessionRef[1];
     }
-    pair.lo = a3[0];
+    pair.lo = gameSessionRef[0];
     pair.hi = (long long)c;
     Pair copy = {0, 0};
-    Struct_14131c020_d* d = (Struct_14131c020_d*)a2[1];
+    Struct_14131c020_d* d = (Struct_14131c020_d*)sharedSession[1];
     if (d) {
         _InterlockedIncrement((volatile long*)&d->unk08);
-        d = (Struct_14131c020_d*)a2[1];
+        d = (Struct_14131c020_d*)sharedSession[1];
     }
-    copy.lo = a2[0];
+    copy.lo = sharedSession[0];
     copy.hi = (long long)d;
-    *a1 = bnet_GameAccountExternalLinkOperation_ctor(obj, &copy, &pair, account, ownerBase, list, callback);
-    a1[1] = (void*)bnet_DeleteObject_1d5f0;
-    return a1;
+    *out = bnet_GameAccountExternalLinkOperation_ctor(obj, &copy, &pair, account, ownerBase, list, callback);
+    out[1] = (void*)bnet_DeleteObject_1d5f0;
+    return out;
 }

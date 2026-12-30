@@ -52,22 +52,22 @@ __forceinline void unlock_cs(void* p) {
 }
 }  // namespace
 
-extern "C" void sub_1413dd820(Struct_1413dd820_a1* a1, unsigned long long bytes /* src: GUESS (low) */) {
-    unsigned long long cur = a1->unk190;
+extern "C" void sub_1413dd820(Struct_1413dd820_a1* self /* src: GUESS (medium) */, unsigned long long bytes /* src: GUESS (low) */) {
+    unsigned long long cur = self->unk190;
     if (cur >= bytes) {
-        _InterlockedExchangeAdd64((volatile long long*)&a1->unk190, -(long long)bytes);
+        _InterlockedExchangeAdd64((volatile long long*)&self->unk190, -(long long)bytes);
         return;
     }
 
-    if (_InterlockedExchange8((volatile char*)&a1->unk161, 1) == 0) {
+    if (_InterlockedExchange8((volatile char*)&self->unk161, 1) == 0) {
         TaskRef task;
-        void* obj = a1->unk168;
+        void* obj = self->unk168;
         (*(void (**)(void*, unsigned long long*, unsigned long long))(*(char**)obj + 0x20))(
             obj, &task.ptr, 0x2000000000015ULL);
-        (*(void (**)(void*, unsigned long long))(*(char**)a1 + 0x28))(
-            a1, 0x2000000000015ULL);
+        (*(void (**)(void*, unsigned long long))(*(char**)self + 0x28))(
+            self, 0x2000000000015ULL);
 
-        Struct_1412dd9e0* mgr = (Struct_1412dd9e0*)a1->unk198;
+        Struct_1412dd9e0* mgr = (Struct_1412dd9e0*)self->unk198;
         if (mgr) {
             void* cs1 = &mgr->unk10;
             lock_cs(cs1);

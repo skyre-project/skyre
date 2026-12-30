@@ -15,7 +15,7 @@ struct Struct_14141f3c0_obj {
 static_assert(sizeof(Struct_14141f3c0_obj) == 0x340, "Struct_14141f3c0_obj layout");
 }
 
-extern "C" void* bnet_DeleteObject_1c400(void* a1);  // 14141c400
+extern "C" void* bnet_DeleteObject_1c400(void* self);  // 14141c400
 extern "C" void* bnet_CallbackParams_CallbackParams_MessageMove(void* self, void* sourceMessage);  // 14141ce60
 extern "C" long long* bnet_std_Functional_assign_1d8f0(long long* target, long long* source);  // 14141d8f0
 
@@ -30,7 +30,7 @@ struct TempHandle {
 };
 }
 
-extern "C" __int64* sub_14141f3c0(__int64 a1, __int64* a2) {
+extern "C" __int64* sub_14141f3c0(__int64 source /* src: GUESS (high) */, __int64* out /* src: GUESS (high) */) {
     Struct_14141f3c0_obj* obj = (Struct_14141f3c0_obj*)g_bnet_ModDetails_dtor_pItem(0x340);
     *reinterpret_cast<void**>(obj) = vtbl_141b12e48;
 
@@ -38,10 +38,10 @@ extern "C" __int64* sub_14141f3c0(__int64 a1, __int64* a2) {
     dstCallable[0] = 0;
     dstCallable[1] = 0;
 
-    long long* srcCallable = reinterpret_cast<long long*>(a1 + 8);
+    long long* srcCallable = reinterpret_cast<long long*>(source + 8);
     if (dstCallable != srcCallable) {
         long long target = srcCallable[0];
-        if (target != 0 && target == a1 + 0x18) {
+        if (target != 0 && target == source + 0x18) {
             TempHandle tmp;
             typedef long long*(__fastcall * MoveFn)(long long, TempHandle*, char*, int);
             MoveFn fn = *reinterpret_cast<MoveFn*>(*reinterpret_cast<long long*>(target) + 0x18);
@@ -65,11 +65,11 @@ extern "C" __int64* sub_14141f3c0(__int64 a1, __int64* a2) {
         }
     }
 
-    bnet_CallbackParams_CallbackParams_MessageMove(&obj->unk78, reinterpret_cast<void*>(a1 + 0x78));
-    *(uint8_t*)&obj->unk338 = *reinterpret_cast<uint8_t*>(a1 + 0x338);
+    bnet_CallbackParams_CallbackParams_MessageMove(&obj->unk78, reinterpret_cast<void*>(source + 0x78));
+    *(uint8_t*)&obj->unk338 = *reinterpret_cast<uint8_t*>(source + 0x338);
     *reinterpret_cast<void**>(obj) = vtbl_141b12e60;
 
-    a2[0] = reinterpret_cast<__int64>(obj);
-    a2[1] = reinterpret_cast<__int64>(&bnet_DeleteObject_1c400);
-    return a2;
+    out[0] = reinterpret_cast<__int64>(obj);
+    out[1] = reinterpret_cast<__int64>(&bnet_DeleteObject_1c400);
+    return out;
 }

@@ -17,10 +17,10 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSFixedString_Release(void);  // 140eb1100
 
-extern "C" void* sub_140bd79d0(Struct_140bd79d0_a1* a1) {
+extern "C" void* sub_140bd79d0(Struct_140bd79d0_a1* self /* src: GUESS (high) */) {
     try {
-        char* b = a1->unk08;
-        unsigned* cnt = (unsigned*)&a1->unk18;
+        char* b = self->unk08;
+        unsigned* cnt = (unsigned*)&self->unk18;
         if (b) {
             if (*cnt) {
                 size_t n = *cnt;
@@ -31,7 +31,7 @@ extern "C" void* sub_140bd79d0(Struct_140bd79d0_a1* a1) {
                     --n;
                 } while (n);
             }
-            BSScrapArrayAllocator_Deallocate((ScrapArray*)a1);
+            BSScrapArrayAllocator_Deallocate((ScrapArray*)self);
             *cnt = 0;
         }
         return ((void* (*)(void*))BSTArrayBase_dtor_e0ca0)(cnt);

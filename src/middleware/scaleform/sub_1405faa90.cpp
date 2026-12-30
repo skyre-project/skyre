@@ -102,11 +102,12 @@ extern "C" void BNETRequester_CreateImageRequestResponse(void* out, int* id, con
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
-extern "C" long long sub_1405faa90(int a1, void* a2, Struct_1405faa90_a3* bufferPtr /* src: GUESS (medium) */, void* a4) {
-    // retail: ONE record at rsp+0x90 {tag +0 (v25), BSString +8 (v26, rsp+0x98), int +0x18 (v27, rsp+0xa8),
-    // int +0x1c (v28, rsp+0xac), BSString +0x20 (v29[0..1], rsp+0xb0)}, then v29[2] (the EH state) and v29[3]:
-    // sub_1405fbe40 constructs the record through &v25 and sub_1405f7950 fills it. With v26 / v27 / v29 as separate
-    // locals v29[0] was never initialised: it was read as a string and FREED by sub_14010d6a0(v29) (stack garbage).
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_1405faa90(int requestKind /* src: GUESS (low) */, void* requestKey /* src: GUESS (low) */, Struct_1405faa90_a3* bufferPtr /* src: GUESS (medium) */, void* responseCtx /* src: GUESS (low) */) {
+    // retail: ONE record at rsp+0x90 {tag +0 (recordTag), BSString +8 (v26, rsp+0x98), int +0x18 (recordSlotA, rsp+0xa8),
+    // int +0x1c (recordSlotB, rsp+0xac), BSString +0x20 (recordTextSlots[0..1], rsp+0xb0)}, then recordTextSlots[2] (the EH state) and recordTextSlots[3]:
+    // sub_1405fbe40 constructs the record through &recordTag and sub_1405f7950 fills it. With v26 / recordSlotA / recordTextSlots as separate
+    // locals recordTextSlots[0] was never initialised: it was read as a string and FREED by sub_14010d6a0(recordTextSlots) (stack garbage).
     struct Rec25 {
         int v25;
         int pad4;
@@ -119,60 +120,60 @@ extern "C" long long sub_1405faa90(int a1, void* a2, Struct_1405faa90_a3* buffer
     static_assert(offsetof(Rec25, v26) == 8 && offsetof(Rec25, v27) == 0x18 && offsetof(Rec25, v28) == 0x1c &&
                       offsetof(Rec25, v29) == 0x20,
                   "record layout");
-    int& v25 = rec25.v25;
+    int& recordTag = rec25.v25;
     const char*& recordName = rec25.v26;
     int& unk20 = rec25.v27;
     int& unk24 = rec25.v28;
     void** const recordText = rec25.v29;
-    int v19;
-    void* v24;
-    P16 v20;
-    P16 v21;
-    P16 v23;
-    const char* v22;
+    int kindArg;
+    void* contextSlot;
+    P16 imageResult;
+    P16 bufferRef;
+    P16 queuedResponse;
+    const char* recordNameText;
     recordText[2] = (void*)(intptr_t)-2;
-    BSStringRecord_InitEmpty(&v25);
-    if (BNETRequestList_Take(g_pRequester + 8, (long long)a2, (unsigned int*)&v25)) {
-        v21.a = 0;
-        v21.b = 0;
+    BSStringRecord_InitEmpty(&recordTag);
+    if (BNETRequestList_Take(g_pRequester + 8, (long long)requestKey, (unsigned int*)&recordTag)) {
+        bufferRef.a = 0;
+        bufferRef.b = 0;
         Struct_1405faa90_v8* unk08 = (Struct_1405faa90_v8*)bufferPtr->unk08;
         if (unk08) {
             _InterlockedIncrement((volatile long*)&unk08->unk08);
             unk08 = (Struct_1405faa90_v8*)bufferPtr->unk08;
         }
-        v21.a = bufferPtr->unk00;
-        v21.b = unk08;
-        recordText[3] = &v21;
-        v24 = a4;
-        v19 = a1;
+        bufferRef.a = bufferPtr->unk00;
+        bufferRef.b = unk08;
+        recordText[3] = &bufferRef;
+        contextSlot = responseCtx;
+        kindArg = requestKind;
         Struct_1405faa90_v9* requester = (Struct_1405faa90_v9*)g_pRequester;
-        const char* v10 = str_Empty_19;
-        v22 = recordName ? recordName : str_Empty_19;
-        BNETRequester_CreateImageRequestResponse(&v20, &v25, &v22, &v19, &v21, &v24);
-        Struct_1405faa90_v12* responseData = (Struct_1405faa90_v12*)v20.a;
+        const char* defaultText = str_Empty_19;
+        recordNameText = recordName ? recordName : str_Empty_19;
+        BNETRequester_CreateImageRequestResponse(&imageResult, &recordTag, &recordNameText, &kindArg, &bufferRef, &contextSlot);
+        Struct_1405faa90_v12* responseData = (Struct_1405faa90_v12*)imageResult.a;
         responseData->unk20 = unk20;
         responseData->unk24 = unk24;
         char* unk28 = (char*)&responseData->unk28;
-        if (recordText[0]) v10 = (const char*)recordText[0];
-        BSString_Set_0d710((BSStr*)unk28, v10, 0);
-        v23.a = 0;
-        v23.b = 0;
-        Struct_1405faa90_v14* controlBlock = (Struct_1405faa90_v14*)v20.b;
+        if (recordText[0]) defaultText = (const char*)recordText[0];
+        BSString_Set_0d710((BSStr*)unk28, defaultText, 0);
+        queuedResponse.a = 0;
+        queuedResponse.b = 0;
+        Struct_1405faa90_v14* controlBlock = (Struct_1405faa90_v14*)imageResult.b;
         if (controlBlock) {
             _InterlockedIncrement((volatile long*)&controlBlock->unk08);
-            controlBlock = (Struct_1405faa90_v14*)v20.b;
+            controlBlock = (Struct_1405faa90_v14*)imageResult.b;
         }
-        v23 = v20;
-        BNETRequester_QueueResponse((char*)&requester->unk48, &v23);
+        queuedResponse = imageResult;
+        BNETRequester_QueueResponse((char*)&requester->unk48, &queuedResponse);
         if (controlBlock) {
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
-                Struct_1405faa90_v15* releasedResponse = (Struct_1405faa90_v15*)v20.b;
+                Struct_1405faa90_v15* releasedResponse = (Struct_1405faa90_v15*)imageResult.b;
                 (**(void (***)(void*))releasedResponse)(releasedResponse);
                 if (_InterlockedExchangeAdd((volatile long*)&releasedResponse->unk0C, -1) == 1)
                     (*(void (**)(void*))(*(char**)releasedResponse + 8))(releasedResponse);
             }
         }
-        Struct_1405faa90_v16* releasedBuffer = (Struct_1405faa90_v16*)v21.b;
+        Struct_1405faa90_v16* releasedBuffer = (Struct_1405faa90_v16*)bufferRef.b;
         if (releasedBuffer) {
             if (_InterlockedExchangeAdd((volatile long*)&releasedBuffer->unk08, -1) == 1) {
                 (**(void (***)(void*))releasedBuffer)(releasedBuffer);

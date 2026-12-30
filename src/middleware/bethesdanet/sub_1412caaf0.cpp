@@ -14,7 +14,8 @@ extern "C" char* FixedString_511_FixedString_Move(char* self, char* other);  // 
 extern "C" int BSPlatform_GetBNetResultFromError(unsigned long long v);  // 1412b4840
 extern "C" unsigned long long BSPlatform_BSAsyncRequest_Finish_c6490(unsigned long long operation, void* unknown, int result, unsigned long long error);  // 1412c6490
 
-extern "C" unsigned long long sub_1412caaf0(char* a1, Struct_1412caaf0_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_1412caaf0(char* a1, Struct_1412caaf0_a2* completion /* src: GUESS (medium) */) {
     struct Hdr {
         unsigned long long a;
         unsigned long long pad;
@@ -23,22 +24,22 @@ extern "C" unsigned long long sub_1412caaf0(char* a1, Struct_1412caaf0_a2* a2) {
         unsigned int d;
     };
     Hdr h;
-    char v7[528];
-    // splitlocal_fix: retail stack record rsp+0x250..0x468 {v8 +0x0, v9 +0x210} as ONE object (were separate locals)
+    char firstText[528];
+    // splitlocal_fix: retail stack record rsp+0x250..0x468 {secondText +0x0, statusCode +0x210} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v8[0x0 + 0x220];
     using slf_v8_t0 = char[528];
-    slf_v8_t0& v8 = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v8_t0) <= 0x210, "splitlocal_fix: v8 overruns its retail slot");
+    slf_v8_t0& secondText = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v8_t0) <= 0x210, "splitlocal_fix: secondText overruns its retail slot");
     using slf_v8_t1 = volatile unsigned long long;
-    slf_v8_t1& v9 = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x210);
-    static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
-    h.a = ((unsigned long long*)a2)[0];
-    h.b = ((unsigned long long*)a2)[2];
-    h.c = a2->unk18;
-    h.d = a2->unk1C;
-    FixedString_511_FixedString_Move(v7, (char*)((unsigned long long*)a2 + 4));
-    FixedString_511_FixedString_Move(v8, (char*)((unsigned long long*)a2 + 0x46));
-    v9 = ((unsigned long long*)a2)[0x88];
+    slf_v8_t1& statusCode = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x210);
+    static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: statusCode overruns its retail slot");
+    h.a = ((unsigned long long*)completion)[0];
+    h.b = ((unsigned long long*)completion)[2];
+    h.c = completion->unk18;
+    h.d = completion->unk1C;
+    FixedString_511_FixedString_Move(firstText, (char*)((unsigned long long*)completion + 4));
+    FixedString_511_FixedString_Move(secondText, (char*)((unsigned long long*)completion + 0x46));
+    statusCode = ((unsigned long long*)completion)[0x88];
     int r = BSPlatform_GetBNetResultFromError(h.b);
     return BSPlatform_BSAsyncRequest_Finish_c6490(h.a, (void*)h.b, r, (unsigned long long)(&h.c));
 }

@@ -6,6 +6,6 @@ struct GVClass_141a37f18;
 
 extern "C" void** GASTextSnapshotProto_delete(GVClass_141a37f18* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140dd0070
 
-extern "C" void** sub_140dcfe98(GVClass_141a37f18* a1 /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
-    return GASTextSnapshotProto_delete((GVClass_141a37f18*)((char*)a1 - 0x90), flags);
+extern "C" void** sub_140dcfe98(GVClass_141a37f18* secondaryBase /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASTextSnapshotProto_delete((GVClass_141a37f18*)((char*)secondaryBase - 0x90), flags);
 }

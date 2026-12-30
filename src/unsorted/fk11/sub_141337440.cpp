@@ -5,7 +5,7 @@
 #include <string.h>
 #include "global_names.h"  // global names
 
-extern "C" char std_vector_8_Buy(void* a1, unsigned long long a2);  // 14133b970
+extern "C" char std_vector_8_Buy(void* dest, unsigned long long count);  // 14133b970
 extern "C" __declspec(noreturn) void std_vector_Xlen_85a20();
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

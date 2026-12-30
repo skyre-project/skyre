@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" __int64 bnet_Messages_MessagePart_MessagePart_MoveMembers(__int64 dst, __int64 src);  // 14137ce20
-extern "C" void* std_Uninitialized_move_0x970(char* self, char* a2, char* a3);  // 1414103a0
+extern "C" void* std_Uninitialized_move_0x970(char* self, char* source, char* dest);  // 1414103a0
 extern "C" char* std_vector_Change_array_11c80(char* self, char* items, long long size, long long capacity);  // 141411c80
 extern "C" __declspec(noreturn) void std_vector_Xlen_12200();
 extern "C" char* (*DAT_143356368)(size_t);
@@ -18,9 +18,9 @@ struct Elem970 {
 };
 }
 
-extern "C" Elem970* sub_14140ffe0(Elem970** vec /* src: GUESS (low) */, Elem970* a2, Elem970* val /* src: GUESS (low) */) {
+extern "C" Elem970* sub_14140ffe0(Elem970** vec /* src: GUESS (low) */, Elem970* place /* src: GUESS (medium) */, Elem970* val /* src: GUESS (low) */) {
     Elem970* first = vec[0];
-    ptrdiff_t off = a2 - first;
+    ptrdiff_t off = place - first;
     ptrdiff_t old_size = vec[1] - first;
     if (old_size == 0x1B2036406C80D9LL)
         std_vector_Xlen_12200();
@@ -50,11 +50,11 @@ extern "C" Elem970* sub_14140ffe0(Elem970** vec /* src: GUESS (low) */, Elem970*
         Elem970* last = vec[1];
         char* dst = new_vec;
         Elem970* src_first = vec[0];
-        if (a2 != last) {
-            std_Uninitialized_move_0x970((char*)src_first, (char*)a2, new_vec);
+        if (place != last) {
+            std_Uninitialized_move_0x970((char*)src_first, (char*)place, new_vec);
             dst = next_ptr;
             last = vec[1];
-            src_first = a2;
+            src_first = place;
         }
         std_Uninitialized_move_0x970((char*)src_first, (char*)last, dst);
     } catch (...) {

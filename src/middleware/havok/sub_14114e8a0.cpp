@@ -34,12 +34,13 @@ struct Array {
 };
 }  // namespace
 
-extern "C" bool* sub_14114e8a0(void* a1, bool* a2, const Array* arr /* src: GUESS (medium) */, const Edge* pair /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool* sub_14114e8a0(void* a1, bool* resultOut /* src: GUESS (medium) */, const Array* arr /* src: GUESS (medium) */, const Edge* pair /* src: GUESS (low) */) {
     uintptr_t t0 = pair->tri;
     int64_t e0 = pair->idx;
     uintptr_t opp = ((const uintptr_t*)((Struct_14114e8a0_t0_h*)t0)->unk28)[e0] & ~uintptr_t(3);
     int next0 = (9 >> (static_cast<uint8_t>(e0) * 2)) & 3;
-    const __m128* v7 = *ARRAY_ELEMENT(const __m128*, ((Struct_14114e8a0_t0_h*)t0)->unk10, next0);
+    const __m128* pivotVert = *ARRAY_ELEMENT(const __m128*, ((Struct_14114e8a0_t0_h*)t0)->unk10, next0);
 
     int64_t count = arr->size;
     if (count > 0) {
@@ -53,27 +54,27 @@ extern "C" bool* sub_14114e8a0(void* a1, bool* a2, const Array* arr /* src: GUES
 
             if (curTri != t0 && curTri != opp) {
                 int64_t curIdx = localEdge.idx;
-                const __m128* v11 = ((const __m128**)((Struct_14114e8a0_curTri_h*)curTri)->unk10)[curIdx];
+                const __m128* cornerRef = ((const __m128**)((Struct_14114e8a0_curTri_h*)curTri)->unk10)[curIdx];
                 int sh = static_cast<uint8_t>(curIdx) * 2;
                 int idx1 = (9 >> sh) & 3;
-                const __m128* p1 = *ARRAY_ELEMENT(const __m128*, ((Struct_14114e8a0_curTri_h*)curTri)->unk10, idx1);
+                const __m128* vertA = *ARRAY_ELEMENT(const __m128*, ((Struct_14114e8a0_curTri_h*)curTri)->unk10, idx1);
                 int idx2 = (0x12 >> sh) & 3;
-                const __m128* p2 = *ARRAY_ELEMENT(const __m128*, ((Struct_14114e8a0_curTri_h*)curTri)->unk10, idx2);
+                const __m128* vertB = *ARRAY_ELEMENT(const __m128*, ((Struct_14114e8a0_curTri_h*)curTri)->unk10, idx2);
 
-                __m128 v12 = p1[2];
-                __m128 v13 = _mm_sub_ps(v12, v7[2]);
-                __m128 v14 = _mm_sub_ps(v12, v11[2]);
+                __m128 zPivot = vertA[2];
+                __m128 zDiffA = _mm_sub_ps(zPivot, pivotVert[2]);
+                __m128 zDiffB = _mm_sub_ps(zPivot, cornerRef[2]);
 
-                __m128 v15 = p2[2];
-                __m128 v16 = _mm_sub_ps(v15, v7[2]);
-                __m128 v17 = _mm_sub_ps(v15, v11[2]);
+                __m128 zOther = vertB[2];
+                __m128 zDiffC = _mm_sub_ps(zOther, pivotVert[2]);
+                __m128 zDiffD = _mm_sub_ps(zOther, cornerRef[2]);
 
                 __m128 c1 = _mm_sub_ps(
-                    _mm_mul_ps(_mm_shuffle_ps(v16, v16, 0xD2), _mm_shuffle_ps(v13, v13, 0xC9)),
-                    _mm_mul_ps(_mm_shuffle_ps(v16, v16, 0xC9), _mm_shuffle_ps(v13, v13, 0xD2)));
+                    _mm_mul_ps(_mm_shuffle_ps(zDiffC, zDiffC, 0xD2), _mm_shuffle_ps(zDiffA, zDiffA, 0xC9)),
+                    _mm_mul_ps(_mm_shuffle_ps(zDiffC, zDiffC, 0xC9), _mm_shuffle_ps(zDiffA, zDiffA, 0xD2)));
                 __m128 c2 = _mm_sub_ps(
-                    _mm_mul_ps(_mm_shuffle_ps(v17, v17, 0xD2), _mm_shuffle_ps(v14, v14, 0xC9)),
-                    _mm_mul_ps(_mm_shuffle_ps(v17, v17, 0xC9), _mm_shuffle_ps(v14, v14, 0xD2)));
+                    _mm_mul_ps(_mm_shuffle_ps(zDiffD, zDiffD, 0xD2), _mm_shuffle_ps(zDiffB, zDiffB, 0xC9)),
+                    _mm_mul_ps(_mm_shuffle_ps(zDiffD, zDiffD, 0xC9), _mm_shuffle_ps(zDiffB, zDiffB, 0xD2)));
 
                 __m128 prod = _mm_mul_ps(c1, c2);
                 __m128 sum = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0x55), prod);
@@ -81,8 +82,8 @@ extern "C" bool* sub_14114e8a0(void* a1, bool* a2, const Array* arr /* src: GUES
 
                 volatile float dotVal = _mm_cvtss_f32(dot);
                 if (dotVal < 0.0f) {
-                    *a2 = false;
-                    return a2;
+                    *resultOut = false;
+                    return resultOut;
                 }
             }
             ++i;
@@ -92,6 +93,6 @@ extern "C" bool* sub_14114e8a0(void* a1, bool* a2, const Array* arr /* src: GUES
             }
         }
     }
-    *a2 = true;
-    return a2;
+    *resultOut = true;
+    return resultOut;
 }

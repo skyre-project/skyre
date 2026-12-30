@@ -36,7 +36,7 @@ struct Struct_140e16c40_a1 {
 static_assert(sizeof(Struct_140e16c40_a1) == 0x90, "Struct_140e16c40_a1 layout");
 }
 
-extern "C" unsigned int GFxGlyphPathIterator_GArrayPagedLH_POD_ReadBounds(char* a1, unsigned int a2);  // 140e1d530
+extern "C" unsigned int GFxGlyphPathIterator_GArrayPagedLH_POD_ReadBounds(char* self, unsigned int position);  // 140e1d530
 
 extern "C" float DAT_1417f4240;
 extern "C" float DAT_1418121cc;
@@ -59,6 +59,7 @@ __forceinline uint8_t ReadPagedByte(uint64_t** pages, uint32_t pos) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __m128* sub_140e16c40(Struct_140e16c40_a1* self, uint32_t glyphIndex /* src: GUESS (medium) */, __m128* prect /* src: GUESS (medium) */) {
     float bottom, right, top, left;
     if (glyphIndex == 0xFFFFFFFF || glyphIndex >= self->unk60) {
@@ -72,12 +73,12 @@ extern "C" __m128* sub_140e16c40(Struct_140e16c40_a1* self, uint32_t glyphIndex 
         GlyphBounds gb;
         gb.stream = self->unk58;
         uint32_t glyphPosition = unk64 + 8 * glyphIndex;
-        uint64_t** v7 = (uint64_t**)((Struct_140e16c40_stream*)gb.stream)->unk18;
-        uint32_t p0 = glyphPosition + 4;
-        uint32_t p1 = p0 + 1;
-        uint32_t p2 = p0 + 2;
-        uint32_t p3 = p0 + 3;
-        uint32_t val = ReadPagedByte(v7, p0) | ((ReadPagedByte(v7, p1) | ((ReadPagedByte(v7, p2) | (ReadPagedByte(v7, p3) << 8)) << 8)) << 8);
+        uint64_t** pagedStream = (uint64_t**)((Struct_140e16c40_stream*)gb.stream)->unk18;
+        uint32_t bytePosLow = glyphPosition + 4;
+        uint32_t bytePosLowMid = bytePosLow + 1;
+        uint32_t bytePosHighMid = bytePosLow + 2;
+        uint32_t bytePosHigh = bytePosLow + 3;
+        uint32_t val = ReadPagedByte(pagedStream, bytePosLow) | ((ReadPagedByte(pagedStream, bytePosLowMid) | ((ReadPagedByte(pagedStream, bytePosHighMid) | (ReadPagedByte(pagedStream, bytePosHigh) << 8)) << 8)) << 8);
         GFxGlyphPathIterator_GArrayPagedLH_POD_ReadBounds((char*)&gb, val);
         int16_t packedLeft = gb.x0;
         int16_t packedRight = gb.x1;
@@ -88,7 +89,7 @@ extern "C" __m128* sub_140e16c40(Struct_140e16c40_a1* self, uint32_t glyphIndex 
             packedBottom = 0;
             packedTop = 0;
             packedLeft = 0;
-            packedRight = ReadPagedByte(v7, q0) | (ReadPagedByte(v7, q1) << 8);
+            packedRight = ReadPagedByte(pagedStream, q0) | (ReadPagedByte(pagedStream, q1) << 8);
         }
         bottom = packedBottom;
         right = packedRight;
@@ -99,10 +100,10 @@ extern "C" __m128* sub_140e16c40(Struct_140e16c40_a1* self, uint32_t glyphIndex 
     ((float*)prect)[1] = top;
     ((float*)prect)[2] = right;
     ((float*)prect)[3] = bottom;
-    __m128 v17 = _mm_cvtepi32_ps(_mm_shuffle_epi32(_mm_cvtsi32_si128(self->unk8C), 0));
+    __m128 scaleVec = _mm_cvtepi32_ps(_mm_shuffle_epi32(_mm_cvtsi32_si128(self->unk8C), 0));
     __m128 cur = _mm_loadu_ps((const float*)prect);
-    __m128 cmp = _mm_cmplt_ps(v17, _mm_setzero_ps());
-    __m128 adj = _mm_add_ps(_mm_and_ps(cmp, DAT_141a3e600), v17);
+    __m128 cmp = _mm_cmplt_ps(scaleVec, _mm_setzero_ps());
+    __m128 adj = _mm_add_ps(_mm_and_ps(cmp, DAT_141a3e600), scaleVec);
     __m128 res = _mm_div_ps(_mm_mul_ps(DAT_141a3e5f0, cur), adj);
     _mm_storeu_ps((float*)prect, res);
     return prect;

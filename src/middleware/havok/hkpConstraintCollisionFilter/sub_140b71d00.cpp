@@ -21,10 +21,10 @@ struct Struct_140b71d00_vt {
 static_assert(sizeof(Struct_140b71d00_vt) == 0x18, "Struct_140b71d00_vt layout");
 }
 // Dispatch a vtable slot (+0x10 if flag set, else +0x8) on the subobject at this+0x60.
-extern "C" void* sub_140b71d00(Struct_140b71d00_a1* a1, hkpConstraintInstance* a2, bool a3) {
-    char* obj = (char*)&a1->unk60;
+extern "C" void* sub_140b71d00(Struct_140b71d00_a1* owner /* src: GUESS (medium) */, hkpConstraintInstance* a2, bool useSecond /* src: GUESS (medium) */) {
+    char* obj = (char*)&owner->unk60;
     Struct_140b71d00_vt* vt = (Struct_140b71d00_vt*)*(void**)obj;
-    if (a3) {
+    if (useSecond) {
         void* r = (((void* (*)(void*))vt->unk10))(obj);
         _ReadWriteBarrier();
         return r;

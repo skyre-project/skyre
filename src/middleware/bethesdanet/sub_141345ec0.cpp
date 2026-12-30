@@ -12,50 +12,51 @@ struct Struct_141345ec0_a2 {
 static_assert(sizeof(Struct_141345ec0_a2) == 0x48, "Struct_141345ec0_a2 layout");
 }
 
-extern "C" long long* std_vector_vector_Copy_35350(long long* a1, long long* a2);  // 141335350
+extern "C" long long* std_vector_vector_Copy_35350(long long* dest, long long* source);  // 141335350
 extern "C" void std_vector_assign_378f0(long long* self, long long* other);  // 1413378f0
-extern "C" long long* std_vector_unsigned_int_vector_Copy(long long* a1, unsigned long long* a2);  // 1413454a0
+extern "C" long long* std_vector_unsigned_int_vector_Copy(long long* dest, unsigned long long* source);  // 1413454a0
 extern "C" void std_vector_assign_46b40(long long* self, unsigned long long* other);  // 141346b40
 
-extern "C" long long* sub_141345ec0(long long* a1, Struct_141345ec0_a2* a2) {
-    std_vector_vector_Copy_35350(a1, (long long*)a2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_141345ec0(long long* dest /* src: GUESS (medium) */, Struct_141345ec0_a2* source /* src: GUESS (medium) */) {
+    std_vector_vector_Copy_35350(dest, (long long*)source);
     unsigned long long i = 0;
-    a1[3] = 0;
-    if (a1[0] != a1[1])
-        a1[1] = a1[0];
-    a1[3] = 0;
-    std_vector_assign_378f0(a1, (long long*)a2);
-    if (a2->unk00 == *((unsigned long long*)a2 + 1)) {
+    dest[3] = 0;
+    if (dest[0] != dest[1])
+        dest[1] = dest[0];
+    dest[3] = 0;
+    std_vector_assign_378f0(dest, (long long*)source);
+    if (source->unk00 == *((unsigned long long*)source + 1)) {
         unsigned long long j = 0;
-        if (*((unsigned long long*)a2 + 3) > 0) {
-            unsigned long long* dst = (unsigned long long*)(a1 + 4);
-            ptrdiff_t diff = (char*)a2 - (char*)a1;
+        if (*((unsigned long long*)source + 3) > 0) {
+            unsigned long long* dst = (unsigned long long*)(dest + 4);
+            ptrdiff_t diff = (char*)source - (char*)dest;
             do {
                 *dst = *(unsigned long long*)((char*)dst + diff);
                 ++j;
                 ++dst;
-            } while (j < *((unsigned long long*)a2 + 3));
+            } while (j < *((unsigned long long*)source + 3));
         }
     }
-    a1[3] = *((long long*)a2 + 3);
+    dest[3] = *((long long*)source + 3);
 
-    char* v7 = (char*)&a2->unk40;
-    long long* a1_2 = a1 + 8;
-    std_vector_unsigned_int_vector_Copy(a1_2, (unsigned long long*)v7);
+    char* secondSource = (char*)&source->unk40;
+    long long* a1_2 = dest + 8;
+    std_vector_unsigned_int_vector_Copy(a1_2, (unsigned long long*)secondSource);
     a1_2[3] = 0;
     if (a1_2[0] != a1_2[1])
         a1_2[1] = a1_2[0];
     a1_2[3] = 0;
-    std_vector_assign_46b40(a1_2, (unsigned long long*)v7);
-    if (*(unsigned long long*)v7 == *((unsigned long long*)v7 + 1) && *((unsigned long long*)v7 + 3) > 0) {
+    std_vector_assign_46b40(a1_2, (unsigned long long*)secondSource);
+    if (*(unsigned long long*)secondSource == *((unsigned long long*)secondSource + 1) && *((unsigned long long*)secondSource + 3) > 0) {
         unsigned int* dst = (unsigned int*)(a1_2 + 4);
-        ptrdiff_t diff = v7 - (char*)a1_2;
+        ptrdiff_t diff = secondSource - (char*)a1_2;
         do {
             *dst = *(unsigned int*)((char*)dst + diff);
             ++i;
             ++dst;
-        } while (i < *((unsigned long long*)v7 + 3));
+        } while (i < *((unsigned long long*)secondSource + 3));
     }
-    a1_2[3] = *((long long*)v7 + 3);
-    return a1;
+    a1_2[3] = *((long long*)secondSource + 3);
+    return dest;
 }

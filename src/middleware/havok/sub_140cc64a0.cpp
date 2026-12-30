@@ -7,13 +7,13 @@
 
 extern "C" float DAT_1419f6ab8;
 
-extern "C" unsigned int sub_140cc64a0(const Struct_140cc6130* a1, const __m128* a2, float* a3, float* a4) {
-    const __m128* pOrigin = (const __m128* const)a1->unk10;
-    __m128 v = *a2;
-    float lo = *a3;
+extern "C" unsigned int sub_140cc64a0(const Struct_140cc6130* boundsRec /* src: GUESS (low) */, const __m128* vertexIn /* src: GUESS (low) */, float* lowBound /* src: GUESS (low) */, float* bestBound /* src: GUESS (low) */) {
+    const __m128* pOrigin = (const __m128* const)boundsRec->unk10;
+    __m128 v = *vertexIn;
+    float lo = *lowBound;
     v = _mm_sub_ps(v, *pOrigin);
     unsigned int result = 1;
-    v = _mm_mul_ps(v, *(const __m128*)a1);
+    v = _mm_mul_ps(v, *(const __m128*)boundsRec);
 
     __m128 y = _mm_shuffle_ps(v, v, 0x55);
     __m128 xy = _mm_add_ss(y, v);
@@ -25,20 +25,20 @@ extern "C" unsigned int sub_140cc64a0(const Struct_140cc6130* a1, const __m128* 
     float d = dot_spill;
 
     if (d > lo) {
-        if (d < *a4) {
-            *a4 = d;
-            if (d <= *a3)
+        if (d < *bestBound) {
+            *bestBound = d;
+            if (d <= *lowBound)
                 result = 4;
             return result;
         }
     } else {
         float d2 = d + kFloat_1em7;
         if (d2 > lo)
-            *a3 = d2;
+            *lowBound = d2;
         result = 2;
     }
 
-    if (*a4 <= *a3)
+    if (*bestBound <= *lowBound)
         result = 4;
     return result;
 }

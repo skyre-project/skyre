@@ -103,7 +103,7 @@ extern "C" void GArrayDataBase_GPtr_GFxShapeBase_Resize(long long* self, unsigne
 extern "C" void GArrayData_Resize_1ef10(void* self, unsigned long long n);  // 140e1ef10: resize the layout array
 extern "C" void* GFxShapeBase_ctor(void* self);  // 140e24930
 extern "C" void* GFxConstShapeNoStyles_Read(void* self, void* a2, int tagType, int lenInBytes, char withStyle, long long allocator);  // 140e2a480
-extern "C" long GFxResource_AddRef_26370(void* a1);  // 140e26370: AddRef
+extern "C" long GFxResource_AddRef_26370(void* self);  // 140e26370: AddRef
 extern "C" void GFxResource_Release_2b2b0(void* shape);  // 140e2b2b0: Release
 extern "C" void GFxFontData_ReadCodeTable(char* a1, char* a2);  // 140e1d800: read the code table
 extern "C" unsigned int* GHashSetBase_Add_17900(long long* table, long long heapOwner, long long item, long long hash);  // 140e17900

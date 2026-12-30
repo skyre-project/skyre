@@ -18,20 +18,21 @@ extern "C" char DAT_1420bce08[];
 
 struct Opaque_140ac1590_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ac1590_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64* sub_140ac1590(void* memoryTracker /* src: GUESS (medium) */, Opaque_140ac1590_a2* typeCache /* src: GUESS (medium) */, Opaque_140ac1590_a3* typeIndexMap /* src: GUESS (medium) */) {
     struct Arr {
         __int64* p;
         int n;
         int cap;
     } arr;
-    int v6 = (*(int (**)(void*, int))(*(char**)memoryTracker + 0x38))(memoryTracker, 0);
+    int count = (*(int (**)(void*, int))(*(char**)memoryTracker + 0x38))(memoryTracker, 0);
     arr.cap = 0x80000000;
     arr.n = 0;
     arr.p = nullptr;
-    int v7 = v6;
-    if (v6 > 0)
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&arr, v6 < 0 ? 0 : v6, 8);
-    arr.n = v7;
+    int savedCount = count;
+    if (count > 0)
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&arr, count < 0 ? 0 : count, 8);
+    arr.n = savedCount;
     __int64* result = (__int64*)(*(void* (**)(void*, void*))(*(char**)memoryTracker + 0x38))(memoryTracker, arr.p);
     int i = 0;
     if (arr.n > 0) {

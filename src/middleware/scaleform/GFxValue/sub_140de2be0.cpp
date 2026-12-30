@@ -23,7 +23,7 @@ struct Val {};
 }
 
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
-extern "C" char GASObject_SetMember(char* a1, char* environment, long long* a3, char* a4, char* a5);  // 140d13d30
+extern "C" char GASObject_SetMember(char* owner, char* environment, long long* a3, char* newVal, char* propFlags);  // 140d13d30
 
 extern "C" char sub_140de2be0(Struct_140de2be0_a1* self, GASEnvironment* environment, GASString* string, GASValue* value, GASPropFlags* flags) {
     const char* name = *(const char**)string->pNode;

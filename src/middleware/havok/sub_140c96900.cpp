@@ -79,7 +79,8 @@ struct V16 {
     unsigned w[4];
 };
 
-extern "C" bool* sub_140c96900(long long a1, bool* out /* src: GUESS (medium) */, hkpShapeRayCastInput* shapeRayCastInput, hkpShapeRayCastOutput* shapeRayCastOutput, V16* a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool* sub_140c96900(long long gskCtx /* src: GUESS (low) */, bool* out /* src: GUESS (medium) */, hkpShapeRayCastInput* shapeRayCastInput, hkpShapeRayCastOutput* shapeRayCastOutput, V16* flagIn /* src: GUESS (low) */) {
     Struct_140c96900_Value* Value = (Struct_140c96900_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c96900_v10* unk08 = (Struct_140c96900_v10*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
@@ -88,29 +89,29 @@ extern "C" bool* sub_140c96900(long long a1, bool* out /* src: GUESS (medium) */
         unk08->unk08 = t;
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
-    Struct_140c96900_v12* copy = (Struct_140c96900_v12*)a5;
-    // (fix 2026-10-27 split-local: retail v23|v24|v25 @rsp+0x40..0x6f as ONE object; sub_140c96ab0 reads all three)
+    Struct_140c96900_v12* copy = (Struct_140c96900_v12*)flagIn;
+    // (fix 2026-10-27 split-local: retail unitCol|v24|v25 @rsp+0x40..0x6f as ONE object; sub_140c96ab0 reads all three)
     struct alignas(16) M48 {
         V16 a, b, c;
     } m48 = {};
-    V16& v23 = m48.a;
+    V16& unitCol = m48.a;
     V16& rotationColumnB = m48.b;
     V16& rotationColumnC = m48.c;
-    // retail: v26 / v27 are ONE 0x20 record at rsp+0x70; sub_140c96ab0 updates v27 through &v26 (arg 7)
+    // retail: recA / recB are ONE 0x20 record at rsp+0x70; sub_140c96ab0 updates recB through &recA (arg 7)
     struct {
         V16 v26, v27;
     } rec26;
-    V16& v26 = rec26.v26;
-    V16& v27 = rec26.v27;
-    v26 = *(V16*)((Struct_140c96900_v12_2*)copy)->unk00;
-    v27 = *(V16*)&copy->unk10;
+    V16& recA = rec26.v26;
+    V16& recB = rec26.v27;
+    recA = *(V16*)((Struct_140c96900_v12_2*)copy)->unk00;
+    recB = *(V16*)&copy->unk10;
     V16 savedRowA = *(V16*)&copy->unk20;
     V16 savedRowB = *(V16*)&copy->unk30;
     V16 savedRowC = *(V16*)&copy->unk40;
-    v23.w[0] = 0x3f800000;
+    unitCol.w[0] = 0x3f800000;
     rotationColumnB.w[1] = 0x3f800000;
     rotationColumnC.w[2] = 0x3f800000;
-    hkpGsk_linearCast(a1, &a5, (long long)shapeRayCastInput, 0, &v23, (long long)shapeRayCastOutput, &v26);
+    hkpGsk_linearCast(gskCtx, &flagIn, (long long)shapeRayCastInput, 0, &unitCol, (long long)shapeRayCastOutput, &recA);
     Value = (Struct_140c96900_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c96900_v17* timerCommand = (Struct_140c96900_v17*)Value->unk08;
     if ((unsigned long long)timerCommand < Value->unk18) {
@@ -119,14 +120,14 @@ extern "C" bool* sub_140c96900(long long a1, bool* out /* src: GUESS (medium) */
         timerCommand->unk08 = t;
         Value->unk08 = (unsigned long long)&timerCommand->unk10;
     }
-    if (!*(unsigned char*)&a5 || *(float*)&v27.w[0] == 0.0f) {
+    if (!*(unsigned char*)&flagIn || *(float*)&recB.w[0] == 0.0f) {
         *out = 0;
     } else {
-        copy->unk14 = v27.w[1];
-        copy->unk18 = v27.w[2];
-        copy->unk1C = v27.w[3];
-        copy->unk10 = v27.w[0];
-        *(V16*)((Struct_140c96900_v12_2*)copy)->unk00 = v26;
+        copy->unk14 = recB.w[1];
+        copy->unk18 = recB.w[2];
+        copy->unk1C = recB.w[3];
+        copy->unk10 = recB.w[0];
+        *(V16*)((Struct_140c96900_v12_2*)copy)->unk00 = recA;
         copy->unk20 = savedRowA.w[0];
         copy->unk24 = savedRowA.w[1];
         copy->unk28 = savedRowA.w[2];

@@ -10,7 +10,7 @@ extern "C" void GLock_dtor();  // 140d6eb90
 extern "C" __int64 GArray_GPtr_dtor_873f0(__int64* self);  // 1411873f0
 extern "C" void* GArray_GPtr_dtor_874f0(void** self);  // 1411874f0
 extern "C" long long sub_1411875d0(char* self);
-extern "C" void GRendererD3D1xImpl_ReleaseResources(void* a1);  // 141189430
+extern "C" void GRendererD3D1xImpl_ReleaseResources(void* renderer);  // 141189430
 
 extern "C" char vtbl_141ab7768[];
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -115,6 +115,6 @@ struct Obj : Base {
 
 }  // namespace
 
-extern "C" void sub_141187710(Obj* a1) {
-    a1->Obj::~Obj();
+extern "C" void sub_141187710(Obj* instance /* src: GUESS (medium) */) {
+    instance->Obj::~Obj();
 }

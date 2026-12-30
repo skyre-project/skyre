@@ -117,12 +117,12 @@ struct UniquePtr {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (medium) */, void** a2, Struct_14134a900* reply /* src: GUESS (medium) */) {
-    void* respNode = a2;
+extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
+    void* respNode = out;
     JSONParser_ProcessStringToken_51b60(client, reply);
-    long long v6 = bnet_Mods_MapError(reply->unk0C, reply->unk10, reply->unk1E30);
+    long long mappedError = bnet_Mods_MapError(reply->unk0C, reply->unk10, reply->unk1E30);
     if (bnet_HttpResponse_HasError((char*)reply)) {
-        (*(void (**)(char*, void**, long long))(*(void***)client + 4))((char*)client, a2, v6);
+        (*(void (**)(char*, void**, long long))(*(void***)client + 4))((char*)client, out, mappedError);
     } else {
         char* json = bnet_HttpResponse_GetJson((char*)reply);
         int err = ((int (*)(char*, const char*, void*))FindJsonMemberDefault)(json, "platform.response", &respNode);
@@ -136,7 +136,7 @@ extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (mediu
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CreateReleaseNotesRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(char*, void**, long long))(*(void***)client + 4))((char*)client, a2, 0x1000000010001LL);
+            (*(void (**)(char*, void**, long long))(*(void***)client + 4))((char*)client, out, 0x1000000010001LL);
         } else {
             ErrBuf errBuf;
             errBuf.len = 0;
@@ -180,29 +180,29 @@ extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (mediu
 
             if (parseRes) {
                 (*(void (**)(char*, char*))(*(void***)client + 6))((char*)client, errBuf.str);
-                (*(void (**)(char*, void**, long long))(*(void***)client + 4))((char*)client, a2, parseRes);
+                (*(void (**)(char*, void**, long long))(*(void***)client + 4))((char*)client, out, parseRes);
                 DeleteReleaseNotes(answer);
                 uptr.deleter = nullptr;
             } else {
-                Struct_1413515b0_v9* v9 = (Struct_1413515b0_v9*)client->unk23028;
-                void* (*oldDel)(void*) = *(void* (**)(void*))((Struct_1413515b0_v9_2*)v9)->unk88;
-                *(void* (**)(void*))((Struct_1413515b0_v9_2*)v9)->unk88 = DeleteReleaseNotes;
+                Struct_1413515b0_v9* targetState = (Struct_1413515b0_v9*)client->unk23028;
+                void* (*oldDel)(void*) = *(void* (**)(void*))((Struct_1413515b0_v9_2*)targetState)->unk88;
+                *(void* (**)(void*))((Struct_1413515b0_v9_2*)targetState)->unk88 = DeleteReleaseNotes;
                 uptr.deleter = oldDel;
-                void* oldPtr = v9->unk80;
-                v9->unk80 = answer;
+                void* oldPtr = targetState->unk80;
+                targetState->unk80 = answer;
                 uptr.ptr = oldPtr;
                 if (oldDel) {
                     oldDel(oldPtr);
                 }
                 uptr.ptr = nullptr;
-                v9->unk4C8 = 1;
+                targetState->unk4C8 = 1;
                 ((Struct_1413515b0_unk23028*)client->unk23028)->unk90 = 0;
-                void* v12 = client->unk23028;
+                void* resultObject = client->unk23028;
                 client->unk23028 = nullptr;
-                a2[0] = v12;
-                a2[1] = (void*)bnet_DeleteObject_09e30;
+                out[0] = resultObject;
+                out[1] = (void*)bnet_DeleteObject_09e30;
             }
         }
     }
-    return a2;
+    return out;
 }

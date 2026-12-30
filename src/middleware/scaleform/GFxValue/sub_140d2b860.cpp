@@ -10,12 +10,12 @@ struct Struct_140d2b860_a1 {
 static_assert(sizeof(Struct_140d2b860_a1) == 0xF0, "Struct_140d2b860_a1 layout");
 }
 
-extern "C" long long sub_140d2b860(Struct_140d2b860_a1* a1, const char* a2, ...) {
-    char* va = (char*)&a2 + 8;
-    char* obj = (char*)a1->unkE8;
+extern "C" long long sub_140d2b860(Struct_140d2b860_a1* owner /* src: GUESS (high) */, const char* format /* src: GUESS (high) */, ...) {
+    char* va = (char*)&format + 8;
+    char* obj = (char*)owner->unkE8;
     void* result = (*(void* (**)(void*))(*(char**)obj + 0x150))(obj);
     if (result) {
-        return (*(long long (**)(void*, int, const char*, char*))(*(char**)result + 8))(result, 0x10, a2, va);
+        return (*(long long (**)(void*, int, const char*, char*))(*(char**)result + 8))(result, 0x10, format, va);
     }
     return (long long)result;
 }

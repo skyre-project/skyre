@@ -29,6 +29,7 @@ extern "C" void bnet_SharedMutex_unlock();  // 141382250
 extern "C" void bnet_TaskList_TakeNewTasks_Thunk();  // 141382d40
 extern "C" void* bnet_FixedVector_end(void*);  // 1412fc3a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412fc220(Struct_1412fc220_self* self) {
     char* lock = (char*)&self->unkE0;
     if (lock)
@@ -40,15 +41,15 @@ extern "C" long long sub_1412fc220(Struct_1412fc220_self* self) {
     if (ptr == self->unk28)
         ptr = (char*)&self->unk40;
     for (; ptr != (char*)bnet_FixedVector_end(self); ptr += 0x10) {
-        Struct_1412fc220_v4* v4 = (Struct_1412fc220_v4*)*(char**)ptr;
-        if (!(*(unsigned char (**)(void*))(*(char**)v4 + 0x30))(v4)) {
-            if (!*(char*)&v4->unk10) {
-                (*(void (**)(void*))(*(char**)v4 + 0x10))(v4);
-                _InterlockedExchange8((char*)&v4->unk10, 1);
+        Struct_1412fc220_v4* task = (Struct_1412fc220_v4*)*(char**)ptr;
+        if (!(*(unsigned char (**)(void*))(*(char**)task + 0x30))(task)) {
+            if (!*(char*)&task->unk10) {
+                (*(void (**)(void*))(*(char**)task + 0x10))(task);
+                _InterlockedExchange8((char*)&task->unk10, 1);
             }
-            (*(void (**)(void*))(*(char**)v4 + 0x18))(v4);
+            (*(void (**)(void*))(*(char**)task + 0x18))(task);
         }
-        (*(void (**)(void*))(*(char**)v4 + 0x30))(v4);
+        (*(void (**)(void*))(*(char**)task + 0x30))(task);
     }
     return (*(long long (**)(void*))(*(char**)self + 0x38))(self);
 }

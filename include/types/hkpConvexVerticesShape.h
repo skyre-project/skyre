@@ -71,7 +71,7 @@ struct hkpConvexVerticesShape : public hkpConvexShape {
     SKD_METHOD long long setPlaneEquations(char* planes);   // sub_140c3aca0
     SKD_METHOD void transformVerticesAndPlaneEquations(void* a2__p);         // sub_140c3ad80
     SKD_METHOD void Unk_11(void* a2__p);                // sub_140c3b380
-    SKD_METHOD void copyVertexData(char* pts /* src: GUESS (medium) */, int a3, int a4); // sub_140c3b990
+    SKD_METHOD void copyVertexData(char* pts /* src: GUESS (medium) */, int byteStride /* src: GUESS (medium) */, int vertexCount /* src: GUESS (medium) */); // sub_140c3b990
     SKD_METHOD char* ctor(void* a2__p, char* config /* src: GUESS (low) */); // sub_1410ee650
     SKD_METHOD hkpConvexVerticesShape* Construct_140c3a9a0(float radius); // sub_140c3a9a0
     SKD_METHOD void* getCollisionSpheresImpl_140c3b3a0(void* dst__p); // sub_140c3b3a0

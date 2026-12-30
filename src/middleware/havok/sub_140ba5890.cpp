@@ -11,10 +11,10 @@ struct Struct_140ba5890_v2 {
 };
 static_assert(sizeof(Struct_140ba5890_v2) == 0x20, "Struct_140ba5890_v2 layout");
 }
-extern "C" char* sub_140ba5890(hkpConstrainedSystemFilter* self, char* out, void* input, void* a4, unsigned long long a5, unsigned long long container, unsigned int key) {
+extern "C" char* sub_140ba5890(hkpConstrainedSystemFilter* self, char* out, void* input, void* filterCtx /* src: GUESS (low) */, unsigned long long filterArg /* src: GUESS (low) */, unsigned long long container, unsigned int key) {
     char enabledStorage;
     Struct_140ba5890_v2* unk38 = (Struct_140ba5890_v2*)*(char**)&self->type;
-    if (unk38 && !(*(*(char* (**)(void*, char*, void*, void*, unsigned long long, unsigned long long, unsigned int))(unk38->unk18 + 8)))(&unk38->unk18, &enabledStorage, input, a4, a5, container, key)[0]) {
+    if (unk38 && !(*(*(char* (**)(void*, char*, void*, void*, unsigned long long, unsigned long long, unsigned int))(unk38->unk18 + 8)))(&unk38->unk18, &enabledStorage, input, filterCtx, filterArg, container, key)[0]) {
         *out = 0;
         return out;
     }

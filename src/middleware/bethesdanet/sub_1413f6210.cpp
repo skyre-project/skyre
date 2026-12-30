@@ -8,7 +8,7 @@
 extern "C" void* (*DAT_143356368)(size_t);
 
 extern "C" __declspec(noreturn) void std_vector_Xlen_04300(void);
-extern "C" char* bnet_Mods_BundleInfo_ctor(char* a1);  // 141353c00
+extern "C" char* bnet_Mods_BundleInfo_ctor(char* self);  // 141353c00
 extern "C" char* move_constructor_fa590(char* self, char* other);  // 1413fa590
 extern "C" __int64 std_vector_Change_array_02460(__int64* vector, __int64 items, __int64 size, __int64 capacity);  // 141402460
 extern "C" void sub_141404710(char* a, char* b);

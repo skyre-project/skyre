@@ -16,15 +16,16 @@ static_assert(sizeof(Struct_14117db90_v0) == 0x890, "Struct_14117db90_v0 layout"
 extern "C" void* DAT_14333fdf0;
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14117db90() {
-    Struct_14117db90_v0* v0 = (Struct_14117db90_v0*)Scaleform_HeapPT_GlobalRoot;
-    if (v0) {
-        EnterCriticalSection((LPCRITICAL_SECTION)&v0->unk888);
+    Struct_14117db90_v0* globalRoot = (Struct_14117db90_v0*)Scaleform_HeapPT_GlobalRoot;
+    if (globalRoot) {
+        EnterCriticalSection((LPCRITICAL_SECTION)&globalRoot->unk888);
         if (GMemory_pGlobalHeap) {
             GMemory_pGlobalHeap->vtbl->DumpMemoryLeaks_Internal(GMemory_pGlobalHeap);
             GMemory_pGlobalHeap->vtbl->DestroyItself(GMemory_pGlobalHeap);
             GMemory_pGlobalHeap = 0;
         }
-        LeaveCriticalSection((LPCRITICAL_SECTION)&v0->unk888);
+        LeaveCriticalSection((LPCRITICAL_SECTION)&globalRoot->unk888);
     }
 }

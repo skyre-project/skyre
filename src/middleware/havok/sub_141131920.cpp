@@ -33,18 +33,19 @@ extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_linkLeaf(void* a,
 extern "C" char DAT_1420c65f0[];
 extern "C" char DAT_1419ba670[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_141131920(__m128* self, __m128* aabb /* src: GUESS (medium) */, unsigned long long userData /* src: GUESS (medium) */) {
     struct Loc {
         unsigned short w[8];
         unsigned long long a3;
         unsigned int d;
     };
-    __m128 v3 = _mm_add_ps(self[5], aabb[1]);
+    __m128 expandedMax = _mm_add_ps(self[5], aabb[1]);
     __m128 shiftedMin = _mm_add_ps(self[4], aabb[0]);
     Loc L;
     L.a3 = userData;
     L.d = 0x80000000;
-    __m128i quantizedMax = _mm_cvttps_epi32(_mm_max_ps(_mm_min_ps(_mm_mul_ps(v3, self[6]), *(const __m128*)hkVector4Util_hkAabbUint32MaxVal), *(const __m128*)kVec4_Zero_copy2));
+    __m128i quantizedMax = _mm_cvttps_epi32(_mm_max_ps(_mm_min_ps(_mm_mul_ps(expandedMax, self[6]), *(const __m128*)hkVector4Util_hkAabbUint32MaxVal), *(const __m128*)kVec4_Zero_copy2));
     __m128i quantizedMin = _mm_cvttps_epi32(_mm_max_ps(_mm_min_ps(_mm_mul_ps(shiftedMin, self[6]), *(const __m128*)hkVector4Util_hkAabbUint32MaxVal), *(const __m128*)kVec4_Zero_copy2));
     L.w[0] = (unsigned int)_mm_cvtsi128_si32(quantizedMax) >> 0xF;
     L.w[3] = (unsigned int)_mm_cvtsi128_si32(quantizedMin) >> 0xF;

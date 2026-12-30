@@ -21,14 +21,14 @@ struct TagArg {
 };
 }
 
-extern "C" void sub_140b4b1f0(hkpEntity* a1) {
-    Struct_140b4b1f0_v2* v2 = (Struct_140b4b1f0_v2*)a1->world;
+extern "C" void sub_140b4b1f0(hkpEntity* entity /* src: GUESS (high) */) {
+    Struct_140b4b1f0_v2* v2 = (Struct_140b4b1f0_v2*)entity->world;
     if (!v2 || v2->unkF8 == 0) {
-        hkpEntity_deactivate((char*)a1);
+        hkpEntity_deactivate((char*)entity);
         return;
     }
     TagArg arg;
     arg.tag = 0x23;
-    arg.self = (char*)a1;
+    arg.self = (char*)entity;
     ((void (*)(char*, void*))hkpWorld_queueOperation)((char*)v2, &arg);
 }

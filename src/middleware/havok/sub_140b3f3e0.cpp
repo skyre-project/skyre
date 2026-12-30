@@ -12,25 +12,26 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void hkBaseObject_dtor_46df0(void** a);  // 140b46df0
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140b3f3e0(hkpCompressedSampledHeightFieldShape* a1, unsigned int a2) {
-    hkpCompressedSampledHeightFieldShape* self = a1;
-    int v2 = self->storage.capacityAndFlags;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b3f3e0(hkpCompressedSampledHeightFieldShape* shape /* src: GUESS (high) */, unsigned int flags /* src: GUESS (high) */) {
+    hkpCompressedSampledHeightFieldShape* self = shape;
+    int capFlags = self->storage.capacityAndFlags;
     self->storage.size = 0;
-    if (v2 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->storage.data, 2u * ((unsigned int)v2 & 0x3fffffffu));
+    if (capFlags >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->storage.data, 2u * ((unsigned int)capFlags & 0x3fffffffu));
     self->storage.data = 0;
     self->storage.capacityAndFlags = 0x80000000u;
     hkBaseObject_dtor_46df0((void**)self);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x90);
-        return a1;
+    if ((flags & 1) == 0)
+        return shape;
+    if ((flags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(shape, 0x90);
+        return shape;
     }
-    unsigned short v5 = self->memSizeAndFlags;
-    unsigned int v6 = (v5 == 0xFFFF) ? 0x90u : (unsigned int)v5;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned int allocSize = (memSize == 0xFFFF) ? 0x90u : (unsigned int)memSize;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(a1, v6);
-    return a1;
+    obj->blockFree(shape, allocSize);
+    return shape;
 }

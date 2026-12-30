@@ -19,10 +19,10 @@ struct Struct_1411900a0_self {
 };
 static_assert(sizeof(Struct_1411900a0_self) == 0x6F0, "Struct_1411900a0_self layout");
 }
-extern "C" void sub_1411900a0(Struct_1411900a0_self* self, void* data, int a3, int fmt) {
+extern "C" void sub_1411900a0(Struct_1411900a0_self* self, void* data, int rowStride /* src: GUESS (low) */, int fmt) {
     self->unk6A0 = data;
     self->unk6B0 = fmt;
-    self->unk6BC = a3;
+    self->unk6BC = rowStride;
     self->unk6E8 = 0;
     self->unk6B4 = 4;
     if (fmt == 0)

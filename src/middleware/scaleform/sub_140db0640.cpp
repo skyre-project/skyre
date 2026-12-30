@@ -6,11 +6,11 @@ extern "C" void GASPrototype_ForEachChild_GC_afd60(long long self, long long poo
 extern "C" void GASPrototype_ForEachChild_GC_afca0(long long self, long long collector);  // 140dafca0
 extern "C" void GASPrototype_ForEachChild_GC_afe70(long long self, long long prcc);  // 140dafe70
 
-extern "C" void sub_140db0640(s64 a1, s64 prcc, int op) {
+extern "C" void sub_140db0640(s64 childObj /* src: GUESS (medium) */, s64 prcc, int op) {
     switch (op) {
-    case 0: GASPrototype_ForEachChild_GC_afd60(a1, prcc); return;
-    case 1: GASPrototype_ForEachChild_GC_afca0(a1, prcc); return;
-    case 2: GASPrototype_ForEachChild_GC_afe70(a1, prcc); return;
+    case 0: GASPrototype_ForEachChild_GC_afd60(childObj, prcc); return;
+    case 1: GASPrototype_ForEachChild_GC_afca0(childObj, prcc); return;
+    case 2: GASPrototype_ForEachChild_GC_afe70(childObj, prcc); return;
     default: return;
     }
 }

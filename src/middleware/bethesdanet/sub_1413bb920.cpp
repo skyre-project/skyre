@@ -43,18 +43,19 @@ extern "C" void bnet_Request_AddAgentHeader_4a520(void* req);  // 14134a520
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 #define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
 
-extern "C" void* sub_1413bb920(void* a1, void* a2, void** a3) {
-    char* self = (char*)a1;
-    void* v8[1];
+extern "C" void* sub_1413bb920(void* requestObj /* src: GUESS (medium) */, void* pathSuffix /* src: GUESS (medium) */, void** ownedSlot /* src: GUESS (medium) */) {
+    char* self = (char*)requestObj;
+    void* contentType[1];
     void* urlStorage[506];
     volatile int flag = 0;
     char* volatile keep = self;
     Struct_1413bb920_v5* url;
     url = (Struct_1413bb920_v5*)bnet_Url_ctor((char*)urlStorage, str_accountsResendVerification);
     flag = 1;
-    bnet_Url_AppendPath((char*)urlStorage, (const char*)a2);
+    bnet_Url_AppendPath((char*)urlStorage, (const char*)pathSuffix);
     void* arg = url->unk00;
     if (url->unk10 == arg) {
         arg = &url->unk20;
@@ -62,14 +63,14 @@ extern "C" void* sub_1413bb920(void* a1, void* a2, void** a3) {
     CALL(bnet_Request_ctor_d39a0(self, 1, arg, 0, 0, 0));
     *(void**)self = bnet_HttpRequest_void_t_vftable;
     CALL(JsonWriter_ctor_ffec0(self + 0x21fb8));
-    ((Struct_1413bb920_self*)self)->unk23028 = a3[0];
-    ((Struct_1413bb920_self*)self)->unk23030 = a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    ((Struct_1413bb920_self*)self)->unk23028 = ownedSlot[0];
+    ((Struct_1413bb920_self*)self)->unk23030 = ownedSlot[1];
+    ownedSlot[0] = 0;
+    ownedSlot[1] = 0;
     ((Struct_1413bb920_self*)self)->unk23038 = 0;
     CALL(bnet_Request_AddAgentHeader_4a520(self));
-    v8[0] = wstr_ApplicationJson;
-    CALL(bnet_Request_AddHeader_49740(self, (void*)wstr_Accept, (void**)v8));
+    contentType[0] = wstr_ApplicationJson;
+    CALL(bnet_Request_AddHeader_49740(self, (void*)wstr_Accept, (void**)contentType));
     if (urlStorage[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             reinterpret_cast<void (*)(void*)>(g_bnet_ModDetails_dtor_ptr)(urlStorage[0]);
@@ -79,5 +80,5 @@ extern "C" void* sub_1413bb920(void* a1, void* a2, void** a3) {
     }
     *(void**)self = DAT_141b06b58;
     CALL(bnet_Request_AddStandardHeaders(self));
-    return a1;
+    return requestObj;
 }

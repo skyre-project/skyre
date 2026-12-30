@@ -104,15 +104,16 @@ void hkpMultiSphereAgent::registerAgent(hkpCollisionDispatcher* reg /* src: GUES
 }
 
 // sub_140c8e8f0  name: hkpMultiSphereAgent::processCollision  // src: LE_MAP (?processCollision@hkpMultiSphereAgent@@UAEXABVhkpCdBody@@0ABUhkpProcessCollisionInput@@AAUhkpProcessCollisionOutput@@@Z, matched by vtable slot 0x6 of hkpMultiSphereAgent)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c8e8f0: transforms sphere child shape positions and dispatches virtual query (+0x30)
 void hkpMultiSphereAgent::processCollision_140c8e8f0(void* a2__p, void* a3__p, void* a4__p, void* a5__p) {
     SKD_FN(140c8e8f0);
-    Struct_140c8e8f0_a2* a2 = (Struct_140c8e8f0_a2*)a2__p;
-    Opaque_140c8e8f0_a3* a3 = (Opaque_140c8e8f0_a3*)a3__p;
-    Opaque_140c8e8f0_a4* a4 = (Opaque_140c8e8f0_a4*)a4__p;
-    Opaque_140c8e8f0_a5* a5 = (Opaque_140c8e8f0_a5*)a5__p;
-    const TransformContext* src = (const TransformContext*)a2->unk10;
-    const char* basePtr = (const char*)a2->unk00;
+    Struct_140c8e8f0_a2* shapeCtx = (Struct_140c8e8f0_a2*)a2__p;
+    Opaque_140c8e8f0_a3* bodyB = (Opaque_140c8e8f0_a3*)a3__p;
+    Opaque_140c8e8f0_a4* collisionIn = (Opaque_140c8e8f0_a4*)a4__p;
+    Opaque_140c8e8f0_a5* collectorOut = (Opaque_140c8e8f0_a5*)a5__p;
+    const TransformContext* src = (const TransformContext*)shapeCtx->unk10;
+    const char* basePtr = (const char*)shapeCtx->unk00;
 
     TransformContext localCtx;
     localCtx.m0 = src->m0;
@@ -141,10 +142,10 @@ void hkpMultiSphereAgent::processCollision_140c8e8f0(void* a2__p, void* a3__p, v
 
     QueryInput q;
     q.ctx = &localCtx;
-    q.parentInput = a2;
+    q.parentInput = shapeCtx;
 
     for (; count >= 0; --count, ++entry) {
-        const __m128* orig = (const __m128*)a2->unk10;
+        const __m128* orig = (const __m128*)shapeCtx->unk10;
         uintptr_t idx = (uintptr_t)entry->offsetIndex + 3;
         const __m128* vecPtr = (const __m128*)(basePtr + idx * 16);
         __m128 v = *vecPtr;
@@ -164,6 +165,6 @@ void hkpMultiSphereAgent::processCollision_140c8e8f0(void* a2__p, void* a3__p, v
 
         void* target = entry->target;
         (*(void (**)(void*, QueryInput*, void*, void*, void*))(*(char**)target + 0x30))(
-            target, &q, a3, a4, a5);
+            target, &q, bodyB, collisionIn, collectorOut);
     }
 }

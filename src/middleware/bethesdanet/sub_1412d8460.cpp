@@ -22,16 +22,17 @@ struct PairQ {
 };
 }
 
-extern "C" long long sub_1412d8460(long long* a1, long long manifest /* src: GUESS (medium) */, long long a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412d8460(long long* sharedRef /* src: GUESS (medium) */, long long manifest /* src: GUESS (medium) */, long long a3) {
     void* obj = (*(void* (**)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x23040);
-    Struct_1412d8460_v7* v7 = (Struct_1412d8460_v7*)a1[1];
+    Struct_1412d8460_v7* controlBlock = (Struct_1412d8460_v7*)sharedRef[1];
     PairQ pairQ = {0, 0};
-    if (v7) {
-        _InterlockedIncrement((volatile long*)&v7->unk08);
-        v7 = (Struct_1412d8460_v7*)a1[1];
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+        controlBlock = (Struct_1412d8460_v7*)sharedRef[1];
     }
-    long long v9 = *a1;
-    pairQ.hi = (long long)v7;
-    pairQ.lo = v9;
+    long long sharedTarget = *sharedRef;
+    pairQ.hi = (long long)controlBlock;
+    pairQ.lo = sharedTarget;
     return bnet_Mods_CreateCollectionRequest_ctor(obj, &pairQ, manifest, a3);
 }

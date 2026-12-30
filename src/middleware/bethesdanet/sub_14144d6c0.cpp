@@ -14,7 +14,7 @@ extern "C" int bnet_Json_CollectElements(void* root, void* path, unsigned long l
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" unsigned long long sub_1414565e0(char* a);
 extern "C" void bnet_FixedVector_0x60_1_emplace_back(char* a);  // 141456f10
-extern "C" void* std_vector_0x60_reserve_57770(char* allocator, unsigned long long a2);  // 141457770
+extern "C" void* std_vector_0x60_reserve_57770(char* allocator, unsigned long long capacity);  // 141457770
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* DAT_143356368;
@@ -54,14 +54,14 @@ struct JsonArrayLocal {
 }  // namespace
 
 extern "C" bool sub_14144d6c0(
-    char** a1,
+    char** context /* src: GUESS (medium) */,
     const char* path /* src: GUESS (medium) */,
     void (*a3)(uint64_t, uint64_t, char*, char*),
     uint64_t* allocator /* src: GUESS (medium) */,
-    bool a5,
-    bool a6) {
+    bool optional /* src: GUESS (medium) */,
+    bool nullable /* src: GUESS (medium) */) {
     JsonArrayLocal arr;
-    int err = bnet_Json_CollectElements(a1[1], (void*)path, (unsigned long long*)&arr);
+    int err = bnet_Json_CollectElements(context[1], (void*)path, (unsigned long long*)&arr);
     if (err == 0) {
         uint64_t cap = (allocator[0] == allocator[1]) ? 1ULL : (uint64_t)((int64_t)(allocator[2] - allocator[0]) / 0x60);
         if (arr.size > cap) {
@@ -72,8 +72,8 @@ extern "C" bool sub_14144d6c0(
         for (; it != last; ++it) {
             bnet_FixedVector_0x60_1_emplace_back((char*)allocator);
             uint64_t elem = sub_1414565e0((char*)allocator);
-            a3(*it, elem, a1[2], a1[3]);
-            if (*(uint64_t*)a1[2] != 0) {
+            a3(*it, elem, context[2], context[3]);
+            if (*(uint64_t*)context[2] != 0) {
                 return false;
             }
         }
@@ -81,27 +81,27 @@ extern "C" bool sub_14144d6c0(
     }
 
     if (err == 0x22) {
-        if (!a6) {
-            FixedText512_Format(a1[3], "%s: \"%s\" was null in JSON", a1[0], path);
-            *(uint64_t*)a1[2] = 0x1000000010002ULL;
+        if (!nullable) {
+            FixedText512_Format(context[3], "%s: \"%s\" was null in JSON", context[0], path);
+            *(uint64_t*)context[2] = 0x1000000010002ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", context[3] + 0x10);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", context[3] + 0x10);
                 }
             }
         }
-    } else if (!a5) {
-        FixedText512_Format(a1[3], "%s: \"%s\" not found in JSON", a1[0], path);
-        *(uint64_t*)a1[2] = 0x1000000010001ULL;
+    } else if (!optional) {
+        FixedText512_Format(context[3], "%s: \"%s\" not found in JSON", context[0], path);
+        *(uint64_t*)context[2] = 0x1000000010001ULL;
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], path);
+                bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", context[0], path);
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], path);
+                bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", context[0], path);
             }
         }
     }

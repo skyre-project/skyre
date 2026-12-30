@@ -23,12 +23,12 @@ struct Struct_140e2b620_a1 {
 static_assert(sizeof(Struct_140e2b620_a1) == 0x48, "Struct_140e2b620_a1 layout");
 }
 
-extern "C" void sub_140e2b620(char* path /* src: GUESS (medium) */, int a2, int a3, unsigned flags /* src: GUESS (medium) */) {
+extern "C" void sub_140e2b620(char* path /* src: GUESS (medium) */, int deltaX /* src: GUESS (medium) */, int deltaY /* src: GUESS (medium) */, unsigned flags /* src: GUESS (medium) */) {
   unsigned cur = ((Struct_140e2b620_a1*)path)->unk44;
-  ((Struct_140e2b620_a1*)path)->unk14 = a2;
-  ((Struct_140e2b620_a1*)path)->unk0C = a2;
-  ((Struct_140e2b620_a1*)path)->unk18 = a3;
-  ((Struct_140e2b620_a1*)path)->unk10 = a3;
+  ((Struct_140e2b620_a1*)path)->unk14 = deltaX;
+  ((Struct_140e2b620_a1*)path)->unk0C = deltaX;
+  ((Struct_140e2b620_a1*)path)->unk18 = deltaY;
+  ((Struct_140e2b620_a1*)path)->unk10 = deltaY;
   if (flags > cur) {
     ((Struct_140e2b620_a1*)path)->unk44 = flags;
     return;
@@ -36,9 +36,9 @@ extern "C" void sub_140e2b620(char* path /* src: GUESS (medium) */, int a2, int 
   if (flags)
     return;
   unsigned x = 0;
-  if (a2) x = (unsigned)abs(a2) * 2;
+  if (deltaX) x = (unsigned)abs(deltaX) * 2;
   unsigned y = 0;
-  if (a3) y = (unsigned)abs(a3) * 2;
+  if (deltaY) y = (unsigned)abs(deltaY) * 2;
   unsigned v = x | y;
 #define PUT(e) do { unsigned char t_ = (unsigned char)(e); ((Struct_140e2b620_a1*)path)->unk44 = (unsigned char)(cur < t_ ? t_ : cur); return; } while (0)
 #define LEAF(base, thr) PUT((base) - (v < (thr)))

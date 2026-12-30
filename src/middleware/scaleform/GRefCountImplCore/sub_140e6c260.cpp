@@ -18,20 +18,20 @@ extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3fc60[];
 extern "C" char DAT_141a3fc98[];
 
-extern "C" void* sub_140e6c260(GImageInfoBaseImpl* a1, volatile Struct_140e6c260_a2* a2) {
-    a1->__vftable = GRefCountImplCore_vftable;
-    a1->__vftable = GImageInfoBaseImpl_vftable;
-    a1->__vftable_10 = GImageInfoBaseImpl_vftable_GTexture_ChangeHandler;
-    a1->RefCount = 1;
-    if (a2)
-        _InterlockedExchangeAdd((volatile long*)a2->unk08, 1);
-    *(volatile long**)&a1->pTexture = (volatile long*)a2;
-    if (a2) {
-        (*(void (**)(void*, void*))(*(char**)a2 + 0x50))((void*)a2, &a1->__vftable_10);
-        a1->TextureUsage = 1;
-        return a1;
+extern "C" void* sub_140e6c260(GImageInfoBaseImpl* imageInfo /* src: GUESS (medium) */, volatile Struct_140e6c260_a2* textureSource /* src: GUESS (medium) */) {
+    imageInfo->__vftable = GRefCountImplCore_vftable;
+    imageInfo->__vftable = GImageInfoBaseImpl_vftable;
+    imageInfo->__vftable_10 = GImageInfoBaseImpl_vftable_GTexture_ChangeHandler;
+    imageInfo->RefCount = 1;
+    if (textureSource)
+        _InterlockedExchangeAdd((volatile long*)textureSource->unk08, 1);
+    *(volatile long**)&imageInfo->pTexture = (volatile long*)textureSource;
+    if (textureSource) {
+        (*(void (**)(void*, void*))(*(char**)textureSource + 0x50))((void*)textureSource, &imageInfo->__vftable_10);
+        imageInfo->TextureUsage = 1;
+        return imageInfo;
     } else {
-        a1->TextureUsage = 1;
-        return a1;
+        imageInfo->TextureUsage = 1;
+        return imageInfo;
     }
 }

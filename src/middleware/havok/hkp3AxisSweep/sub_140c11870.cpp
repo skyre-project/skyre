@@ -105,18 +105,18 @@ __forceinline void pushBackPair(hkArray<SapPair>* pairs, const SapNode* n1, cons
 
 }  // namespace
 
-extern "C" void sub_140c11870(hkp3AxisSweep* a1, const uint32_t* a2, hkArray<SapPair>* a3, bool a4) {
+extern "C" void sub_140c11870(hkp3AxisSweep* sweep /* src: GUESS (medium) */, const uint32_t* modifiedBits /* src: GUESS (medium) */, hkArray<SapPair>* pairsOut /* src: GUESS (medium) */, bool insertMode /* src: GUESS (medium) */) {
     hkInplaceArray<uint16_t, 256> activeModified;
     hkInplaceArray<uint16_t, 256> activeUnmodified;
 
-    uint32_t* base = (uint32_t*)a1->axis[0].endPoints.data;
-    int countMinus1 = a1->axis[0].endPoints.size - 1;
+    uint32_t* base = (uint32_t*)sweep->axis[0].endPoints.data;
+    int countMinus1 = sweep->axis[0].endPoints.size - 1;
     uint32_t* cur = base + 1;
     uint32_t* end = base + countMinus1;
 
     for (; cur < end; ++cur) {
         uint16_t idx = *((uint16_t*)cur + 1);
-        uint32_t isMod = a2[idx >> 5] & (1u << (idx & 0x1F));
+        uint32_t isMod = modifiedBits[idx >> 5] & (1u << (idx & 0x1F));
 
         if (*cur & 1) {
             hkArray<uint16_t>* target = isMod ? static_cast<hkArray<uint16_t>*>(&activeModified)
@@ -125,11 +125,11 @@ extern "C" void sub_140c11870(hkp3AxisSweep* a1, const uint32_t* a2, hkArray<Sap
             continue;
         }
 
-        SapNode* nodesBase = (SapNode*)a1->nodes.data;
+        SapNode* nodesBase = (SapNode*)sweep->nodes.data;
         SapNode* curNode = nodesBase + idx;
 
         for (int i = 0; i < activeModified.size; ++i) {
-            SapNode* baseB = (SapNode*)a1->nodes.data;
+            SapNode* baseB = (SapNode*)sweep->nodes.data;
             SapNode* otherNode = baseB + activeModified.data[i];
             if (((curNode->maxVal - otherNode->minVal) | (otherNode->maxVal - curNode->minVal)) & 0x80008000u)
                 continue;
@@ -138,17 +138,17 @@ extern "C" void sub_140c11870(hkp3AxisSweep* a1, const uint32_t* a2, hkArray<Sap
             SapNode* nB = otherNode;
             if ((curNode->userData & 1) == 0) {
                 if ((otherNode->userData & 1) == 0) {
-                    pushBackPair(a3, otherNode, curNode);
+                    pushBackPair(pairsOut, otherNode, curNode);
                     continue;
                 }
                 nB = curNode;
                 nA = otherNode;
             }
 
-            char* entry = (char*)a1->markers + (int64_t(int32_t(nA->userData)) & ~1LL);
+            char* entry = (char*)sweep->markers + (int64_t(int32_t(nA->userData)) & ~1LL);
             uint16_t otherIdx = nB - baseB;
             hkArray<uint16_t>* list = reinterpret_cast<hkArray<uint16_t>*>(entry + 8);
-            if (a4) {
+            if (insertMode) {
                 pushBackU16(*list, otherIdx);
             } else {
                 removeUnorderedU16(*list, otherIdx);
@@ -157,7 +157,7 @@ extern "C" void sub_140c11870(hkp3AxisSweep* a1, const uint32_t* a2, hkArray<Sap
 
         if (isMod) {
             for (int i = 0; i < activeUnmodified.size; ++i) {
-                SapNode* baseB = (SapNode*)a1->nodes.data;
+                SapNode* baseB = (SapNode*)sweep->nodes.data;
                 SapNode* otherNode = baseB + activeUnmodified.data[i];
                 if (((curNode->maxVal - otherNode->minVal) | (otherNode->maxVal - curNode->minVal)) & 0x80008000u)
                     continue;
@@ -166,17 +166,17 @@ extern "C" void sub_140c11870(hkp3AxisSweep* a1, const uint32_t* a2, hkArray<Sap
                 SapNode* nB = otherNode;
                 if ((curNode->userData & 1) == 0) {
                     if ((otherNode->userData & 1) == 0) {
-                        pushBackPair(a3, otherNode, curNode);
+                        pushBackPair(pairsOut, otherNode, curNode);
                         continue;
                     }
                     nB = curNode;
                     nA = otherNode;
                 }
 
-                char* entry = (char*)a1->markers + (int64_t(int32_t(nA->userData)) & ~1LL);
+                char* entry = (char*)sweep->markers + (int64_t(int32_t(nA->userData)) & ~1LL);
                 uint16_t otherIdx = nB - baseB;
                 hkArray<uint16_t>* list = reinterpret_cast<hkArray<uint16_t>*>(entry + 8);
-                if (a4) {
+                if (insertMode) {
                     pushBackU16(*list, otherIdx);
                 } else {
                     removeUnorderedU16(*list, otherIdx);

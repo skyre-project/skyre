@@ -39,15 +39,16 @@ static_assert(sizeof(Struct_140b107e0_a3) == 0x8, "Struct_140b107e0_a3 layout");
 }
 
 // sub_140b107e0  name: hkbGetWorldFromModelModifier::modify  // src: LE_MAP (?modify@hkbGetWorldFromModelModifier@@UAEXABVhkbContext@@AAVhkbGeneratorOutput@@@Z, matched by vtable slot 0x17 of hkbGetWorldFromModelModifier)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Copies two 16-byte aligned vectors from a relative offset in *a3 to a1 + 0x50 and a1 + 0x60.
 void hkbGetWorldFromModelModifier::modify_140b107e0(void* context, void* output__p) {
     SKD_FN(140b107e0);
     hkbGetWorldFromModelModifier* self = this;
     Struct_140b107e0_a3* output = (Struct_140b107e0_a3*)output__p;
     (void)context;
-    Struct_140b107e0_p1_2* p1 = (Struct_140b107e0_p1_2*)output->unk00;
-    (*(__m128*)&self->translationOut) = *(__m128*)(p1->unk14 + (char*)p1);
+    Struct_140b107e0_p1_2* translationSource = (Struct_140b107e0_p1_2*)output->unk00;
+    (*(__m128*)&self->translationOut) = *(__m128*)(translationSource->unk14 + (char*)translationSource);
     _ReadWriteBarrier();
-    Struct_140b107e0_p2* p2 = (Struct_140b107e0_p2*)output->unk00;
-    *(__m128*)&self->rotationOut = *(__m128*)((int16_t)p2->unk14 + (char*)((Struct_140b107e0_p2_2*)p2)->unk10);
+    Struct_140b107e0_p2* rotationSource = (Struct_140b107e0_p2*)output->unk00;
+    *(__m128*)&self->rotationOut = *(__m128*)((int16_t)rotationSource->unk14 + (char*)((Struct_140b107e0_p2_2*)rotationSource)->unk10);
 }

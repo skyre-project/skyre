@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1420bce08[];
-extern "C" int hkpPhantom_fireCollidableAdded(hkpPhantom* self, void** a2);  // 140b4f280
+extern "C" int hkpPhantom_fireCollidableAdded(hkpPhantom* self, void** collidable);  // 140b4f280
 struct ArrData;
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 

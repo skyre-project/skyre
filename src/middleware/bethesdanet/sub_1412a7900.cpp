@@ -37,12 +37,12 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141ad8218[];
 extern "C" char DAT_141ad8238[];
 extern "C" void bnet_CallbackParams_ctor(void*);  // 1412ab870
-extern "C" void* bnet_DeleteObject_a8ee0(void* a1);  // 1412a8ee0
+extern "C" void* bnet_DeleteObject_a8ee0(void* holder);  // 1412a8ee0
 
-extern "C" void* sub_1412a7900(void** a1, Struct_1412a7900_a2* a2) {
+extern "C" void* sub_1412a7900(void** out /* src: GUESS (medium) */, Struct_1412a7900_a2* source /* src: GUESS (medium) */) {
     Struct_1412a7900_v4* newCallback = (Struct_1412a7900_v4*)g_bnet_ModDetails_dtor_pItem(0x1e20);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_DocumentResult_5_1_1_bnet_impl_StdA;
-    char* unk08 = a2->unk08;
+    char* unk08 = source->unk08;
     Tmp7900 t10;
     Tmp7900 t12;
     Tmp7900* movedPair;
@@ -71,10 +71,10 @@ extern "C" void* sub_1412a7900(void** a1, Struct_1412a7900_a2* a2) {
         t12.fn(t12.obj);
     bnet_CallbackParams_ctor(&newCallback->unk78);
     newCallback->unk1E18 = 0;
-    newCallback->unk78 = ((void**)a2)[0xF];
-    newCallback->unk1E10 = ((void**)a2)[0x3C2];
+    newCallback->unk78 = ((void**)source)[0xF];
+    newCallback->unk1E10 = ((void**)source)[0x3C2];
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_DocumentResult_5_1_1_bnet_impl_StdAllocator_bnet;
-    *a1 = newCallback;
-    a1[1] = (void*)bnet_DeleteObject_a8ee0;
-    return a1;
+    *out = newCallback;
+    out[1] = (void*)bnet_DeleteObject_a8ee0;
+    return out;
 }

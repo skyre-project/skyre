@@ -23,17 +23,18 @@ struct Struct_141484580_p {
 static_assert(sizeof(Struct_141484580_p) == 0x198, "Struct_141484580_p layout");
 }
 
-extern "C" __int64 sub_141484580(Struct_141484580_p* p, __int64 a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" __int64 sub_141484580(Struct_141484580_p* p, __int64 stored /* src: GUESS (low) */) {
     Struct_141484580_result* result = (Struct_141484580_result*)p->unk08;
     if (!result) {
-        if (!_InterlockedCompareExchange64(&p->unk08, a2, 0)) {
-            char v5 = _InterlockedExchange8((volatile char*)&p->unk11, 1);
-            if (!v5)
+        if (!_InterlockedCompareExchange64(&p->unk08, stored, 0)) {
+            char exchanged = _InterlockedExchange8((volatile char*)&p->unk11, 1);
+            if (!exchanged)
                 (*(void (**)(void*))(*(char**)p + 0x20))(p);
         }
         result = (Struct_141484580_result*)p->unk190;
         if (result)
-            result->unk90 = a2;
+            result->unk90 = stored;
     }
     return (__int64)result;
 }

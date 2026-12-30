@@ -43,9 +43,10 @@ extern "C" void** GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" void GMatrix2D_EncloseTransform(float* a, float* b, float* c);  // 140d035f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d60ff0(GFxSprite* self, Struct_140d60ff0_a2* out /* src: GUESS (medium) */) {
     float localMatrix[6];
-    float v13[6];
+    float boundsMatrix[6];
     void** rbx = 0;
     long long hitAreaHandle = (long long)self->pHitAreaHandle;
     if (hitAreaHandle) {
@@ -62,13 +63,13 @@ extern "C" long long sub_140d60ff0(GFxSprite* self, Struct_140d60ff0_a2* out /* 
         localMatrix[3] = b->unk64;
         localMatrix[4] = b->unk68;
         localMatrix[5] = b->unk6C;
-        (*(void (**)(void*, float*))(*(char**)b + 0x1e8))(b, v13);
+        (*(void (**)(void*, float*))(*(char**)b + 0x1e8))(b, boundsMatrix);
         out->unk00 = 0;
         out->unk08 = 0;
-        GMatrix2D_EncloseTransform(localMatrix, (float*)out, v13);
+        GMatrix2D_EncloseTransform(localMatrix, (float*)out, boundsMatrix);
     } else {
-        GFxMatrix2D_SetIdentity(v13);
-        ((void (*)(long long*, long long, float*))self->vtbl->vfD)((long long*)self, (long long)out, v13);
+        GFxMatrix2D_SetIdentity(boundsMatrix);
+        ((void (*)(long long*, long long, float*))self->vtbl->vfD)((long long*)self, (long long)out, boundsMatrix);
     }
     return (long long)out;
 }

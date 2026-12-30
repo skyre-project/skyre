@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1412542e0_a3) == 0x40, "Struct_1412542e0_a3 layout")
 }
 extern "C" long long BSPlatform_Mods_UpdateContent(void* a, void* b, void* c);  // 1412c54f0
 
-extern "C" long long sub_1412542e0(Struct_1412542e0_a1* self /* src: GUESS (medium) */, void* a2, Struct_1412542e0_a3* object /* src: GUESS (low) */) {
+extern "C" long long sub_1412542e0(Struct_1412542e0_a1* self /* src: GUESS (medium) */, void* updateContext /* src: GUESS (medium) */, Struct_1412542e0_a3* object /* src: GUESS (low) */) {
     long long result = -1;
     if (((char*)self)[9]) {
         if (((char*)self)[0xA]) {
@@ -41,7 +41,7 @@ extern "C" long long sub_1412542e0(Struct_1412542e0_a1* self /* src: GUESS (medi
                     copy = (*(long long (**)(void*, void*))(*(char**)unk38 + 0))(unk38, buf);
                     unkE0 = self->unkE0;
                 }
-                result = BSPlatform_Mods_UpdateContent(unkE0, a2, buf);
+                result = BSPlatform_Mods_UpdateContent(unkE0, updateContext, buf);
             }
         }
     }

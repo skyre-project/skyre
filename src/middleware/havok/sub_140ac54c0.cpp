@@ -3,7 +3,7 @@
 #include "types/Struct_140ac4f50.h"
 extern "C" void hkMapBase_resizeTable_c5be0(Struct_140ac4f50* self, unsigned newcap);  // 140ac5be0
 
-extern "C" long long sub_140ac54c0(Struct_140ac4f50* map /* src: GUESS (low) */, long long key /* src: GUESS (low) */, long long a3) {
+extern "C" long long sub_140ac54c0(Struct_140ac4f50* map /* src: GUESS (low) */, long long key /* src: GUESS (low) */, long long payload /* src: GUESS (high) */) {
     Struct_140ac4f50* t = map;
     int used2 = (t->unk08 & 0x7fffffffu) * 2;
     int cap = t->unk0C;
@@ -20,6 +20,6 @@ extern "C" long long sub_140ac54c0(Struct_140ac4f50* map /* src: GUESS (low) */,
     ++t->unk08;
     d[2 * idx] = key;
     long long* d2 = (long long*)map->unk00;
-    d2[2 * idx + 1] = a3;
+    d2[2 * idx + 1] = payload;
     return (long long)d2;
 }

@@ -62,7 +62,7 @@ struct hkpLinearParametricCurve : public hkpParametricCurve {
     // ---- class methods ----
     SKD_METHOD void* Construct_140b727c0();             // sub_140b727c0
     SKD_METHOD float getEnd_140b72fb0();                // sub_140b72fb0
-    SKD_METHOD float getLengthFromStart_140b72fd0(float a2); // sub_140b72fd0
+    SKD_METHOD float getLengthFromStart_140b72fd0(float distanceIn /* src: GUESS (medium) */); // sub_140b72fd0
     SKD_METHOD void addPoint(void* pt__p);              // sub_140b73210
 };
 

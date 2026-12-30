@@ -30,10 +30,11 @@ extern "C" void ProcessUserContentListRequest(void* a, void* b, void* c, void* d
 extern "C" char DAT_141af0268[];
 extern "C" char DAT_141b58020[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14133a500(Struct_14133a500_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char paramsStorage[1120];
     Struct_14133a500_v3* callbackParams = (Struct_14133a500_v3*)bnet_CallbackParams_ctor_34ba0(paramsStorage, other);
-    const char* v4 = str_SearchBundlesAsync;
+    const char* fallbackName = str_SearchBundlesAsync;
     unsigned short unk10 = self->unk10;
     unsigned long long index;
     if (unk10 == 0xFFFF) {
@@ -46,9 +47,9 @@ extern "C" void* sub_14133a500(Struct_14133a500_a1* self /* src: GUESS (medium) 
     }
     if ((unsigned)index) {
         const char* p = self->unk08;
-        v4 = p ? p : (const char*)str_Empty_19;
+        fallbackName = p ? p : (const char*)str_Empty_19;
     }
-    ProcessUserContentListRequest(callbackParams->unk00, callbackParams->unk08, callbackParams->unk18, &callbackParams->unk20, v4);
+    ProcessUserContentListRequest(callbackParams->unk00, callbackParams->unk08, callbackParams->unk18, &callbackParams->unk20, fallbackName);
     void* result = callbackParams->unk10;
     if (result)
         result = ((void* (*)(void*))result)(callbackParams->unk08);

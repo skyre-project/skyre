@@ -6,10 +6,10 @@
 extern "C" char DAT_141b5aaf0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_140138640(UI_bar* self, char a2) {
+extern "C" void* sub_140138640(UI_bar* self, char freeFlag /* src: GUESS (medium) */) {
   *((void**)self) = UI_bar_vftable;
   self->Destruct();
-  if ((a2 & 1) != 0)
+  if ((freeFlag & 1) != 0)
     operator_delete_sized((void**)self, 0x68);
   return ((void**)self);
 }

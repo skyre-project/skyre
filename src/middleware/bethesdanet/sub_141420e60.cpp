@@ -21,15 +21,15 @@ static_assert(sizeof(Struct_141420e60_base) == 0x20, "Struct_141420e60_base layo
 }
 extern "C" unsigned long long FixedStringW_FixedStringW_Copy_1d140(void* dst, void* src);  // 14141d140
 
-extern "C" unsigned long long sub_141420e60(Struct_141420e60_a1_el* a1, unsigned long long* a2) {
-    unsigned long long r = *(unsigned long long*)&a1->unk00 + 1;
+extern "C" unsigned long long sub_141420e60(Struct_141420e60_a1_el* table /* src: GUESS (medium) */, unsigned long long* source /* src: GUESS (medium) */) {
+    unsigned long long r = *(unsigned long long*)&table->unk00 + 1;
     unsigned long long ret = r;
     if (r <= 8) {
-        Struct_141420e60_base* base = (Struct_141420e60_base*)a1[r].unk00;
-        base->unk08 = a2[0];
-        base->unk10 = a2[1];
-        ret = FixedStringW_FixedStringW_Copy_1d140(&base->unk18, a2 + 2);
-        ++*(unsigned long long*)&a1->unk00;
+        Struct_141420e60_base* base = (Struct_141420e60_base*)table[r].unk00;
+        base->unk08 = source[0];
+        base->unk10 = source[1];
+        ret = FixedStringW_FixedStringW_Copy_1d140(&base->unk18, source + 2);
+        ++*(unsigned long long*)&table->unk00;
     }
     return ret;
 }

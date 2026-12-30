@@ -45,7 +45,7 @@ extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, int c, int d);  /
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" void** GASRectangleObject_ctor(void** self, char* environment);  // 140da7eb0
-extern "C" long long GFxObject_GetRectangleProperties(char* environment, char* a2, char* a3);  // 140da8620
+extern "C" long long GFxObject_GetRectangleProperties(char* environment, char* targetObject, char* a3);  // 140da8620
 extern "C" void GASRectangleObject_GetProperties_a8cf0(char* self, char* env, double* out);  // 140da8cf0
 extern "C" void GASRectangleObject_SetProperties_a9780(char* self, char* environment, double* rect);  // 140da9780
 
@@ -64,29 +64,30 @@ struct RectD {
 };
 }
 
-extern "C" void sub_140da68b0(GASFnCall* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140da68b0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     RectD r1 = {0.0, 0.0, 0.0, 0.0};
-    if (!GASFnCall_CheckThisPtr((void**)a1, 0x11)) {
-        GASFnCall_ThisPtrError((char*)a1, "Rectangle", 0, 0);
+    if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x11)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "Rectangle", 0, 0);
         return;
     }
 
-    char* p = (char*)a1->ThisPtr;
-    Struct_140da68b0_v3* v3 = nullptr;
-    char* v4 = p ? (p - 0x20) : nullptr;
+    char* p = (char*)fnCall->ThisPtr;
+    Struct_140da68b0_v3* resultObject = nullptr;
+    char* thisBase = p ? (p - 0x20) : nullptr;
 
-    if (a1->NArgs > 0) {
-        char* arg0 = GASFnCall_Arg(a1, 0);
-        char* v6 = (char*)GASValue_ToObject(arg0, (long long*)a1->Env);
-        if (v6) {
+    if (fnCall->NArgs > 0) {
+        char* otherArg = GASFnCall_Arg(fnCall, 0);
+        char* otherObject = (char*)GASValue_ToObject(otherArg, (long long*)fnCall->Env);
+        if (otherObject) {
             RectD r2 = {0.0, 0.0, 0.0, 0.0};
             Val vals[4];
-            GASRectangleObject_GetProperties_a8cf0(v4, (char*)a1->Env, &r2.x1);
-            GFxObject_GetRectangleProperties((char*)a1->Env, v6, vals[0].pad);
-            double h = GASValue_ToNumber(&vals[3], (char*)a1->Env);
-            double w = GASValue_ToNumber(&vals[2], (char*)a1->Env);
-            double y = GASValue_ToNumber(&vals[1], (char*)a1->Env);
-            double x = GASValue_ToNumber(&vals[0], (char*)a1->Env);
+            GASRectangleObject_GetProperties_a8cf0(thisBase, (char*)fnCall->Env, &r2.x1);
+            GFxObject_GetRectangleProperties((char*)fnCall->Env, otherObject, vals[0].pad);
+            double h = GASValue_ToNumber(&vals[3], (char*)fnCall->Env);
+            double w = GASValue_ToNumber(&vals[2], (char*)fnCall->Env);
+            double y = GASValue_ToNumber(&vals[1], (char*)fnCall->Env);
+            double x = GASValue_ToNumber(&vals[0], (char*)fnCall->Env);
             double x2 = w + x;
             double y2 = h + y;
             double rx1, ry1, rx2, ry2;
@@ -134,19 +135,19 @@ extern "C" void sub_140da68b0(GASFnCall* a1) {
         }
     }
 
-    Struct_140da68b0_env* env = (Struct_140da68b0_env*)a1->Env;
+    Struct_140da68b0_env* env = (Struct_140da68b0_env*)fnCall->Env;
     char* heap = env->unkF0->unk520;
     void** mem = (*(void** (**)(char*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x68, 0);
     if (mem) {
-        v3 = (Struct_140da68b0_v3*)GASRectangleObject_ctor(mem, (char*)a1->Env);
+        resultObject = (Struct_140da68b0_v3*)GASRectangleObject_ctor(mem, (char*)fnCall->Env);
     }
-    GASRectangleObject_SetProperties_a9780((char*)v3, (char*)a1->Env, &r1.x1);
-    GASValue_SetAsObject((char*)a1->Result, (char*)v3);
-    if (v3) {
-        int rc = v3->unk10;
+    GASRectangleObject_SetProperties_a9780((char*)resultObject, (char*)fnCall->Env, &r1.x1);
+    GASValue_SetAsObject((char*)fnCall->Result, (char*)resultObject);
+    if (resultObject) {
+        int rc = resultObject->unk10;
         if ((rc & 0x3FFFFFF) != 0) {
-            v3->unk10 = rc - 1;
-            GRefCountBaseGC_323_ReleaseInternal((char*)v3);
+            resultObject->unk10 = rc - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)resultObject);
         }
     }
 }

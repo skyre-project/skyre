@@ -19,6 +19,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(char* a);  // 140b4a980
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b4a740(hkpTriSampledHeightFieldCollection* self, int weldingType) {
     if (weldingType != 6) {
         Struct_140b4a740_v3* heightField = (Struct_140b4a740_v3*)hkpTriSampledHeightFieldCollection_GetHeightfield((char*)self);
@@ -28,10 +29,10 @@ extern "C" void sub_140b4a740(hkpTriSampledHeightFieldCollection* self, int weld
         int capacity = self->weldingInfo.capacityAndFlags & 0x3fffffff;
         if (capacity < size) {
             int doubledCapacity = 2 * capacity;
-            int v7 = size;
+            int capTarget = size;
             if (size < doubledCapacity)
-                v7 = doubledCapacity;
-            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->weldingInfo, v7, 2);
+                capTarget = doubledCapacity;
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->weldingInfo, capTarget, 2);
         }
         self->weldingInfo.size = size;
         return;

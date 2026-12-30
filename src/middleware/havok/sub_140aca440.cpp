@@ -262,20 +262,20 @@ extern "C" float DAT_141b5be28;
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void* hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" bool sub_140ac6af0(void* self);
 extern "C" bool sub_140ac6b20(void* obj);
 extern "C" void* sub_140ac6cc0(void* self);
 extern "C" void hkbRagdollDriver_scaleTransf(void* a1, void* a2, void* a3);  // 140ac9090
 extern "C" void hkbGeneratorOutput_setAllPoseBonesValid(char** output);  // 140ad84b0
-extern "C" void hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670(char** a1, void* skeleton, void* poseWorldOut);  // 140ad8670
-extern "C" void hkbGeneratorOutputUtils_setPoseLocalSpaceMapped(void* poseA, char** a2, void* a3, void* poseOut);  // 140ad8860
-extern "C" void hkaSkeletonMapper_mapPose_ecaa0(void* a1, void* poseA, void* poseBLocal, void* poseOut, int constraintSource);  // 140becaa0
+extern "C" void hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670(char** trackRef, void* skeleton, void* poseWorldOut);  // 140ad8670
+extern "C" void hkbGeneratorOutputUtils_setPoseLocalSpaceMapped(void* poseA, char** outputRef, void* mapper, void* poseOut);  // 140ad8860
+extern "C" void hkaSkeletonMapper_mapPose_ecaa0(void* mapper, void* poseA, void* poseBLocal, void* poseOut, int constraintSource);  // 140becaa0
 extern "C" __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int numTransforms, void* parentIndices, __int64 poseLocal, __int64 poseWorldOut);  // 140bf1250
 extern "C" long long hkaSkeletonUtils_transformModelPoseToLocalPose(int numTransforms, void* parentIndices, void* poseWorld, long long poseLocalOut);  // 140bf1410
 extern "C" void sub_140bf1590(int count, void* parent, void* in, void* out);
-extern "C" void hkaSkeletonUtils_blendPoses(unsigned int n, long long a2, long long a3, float t, __m128* out);  // 140bf1d70
+extern "C" void hkaSkeletonUtils_blendPoses(unsigned int n, long long poseA, long long poseB, float t, __m128* out);  // 140bf1d70
 extern "C" void hkaRagdollInstance_ComposeBoneWorldTransform(char* self, int idx, __m128* out);  // 140bf4da0
 extern "C" void hkaPoseMatchingUtility_ctor(void* self, uint16_t firstIndex, uint16_t secondIndex, uint16_t thirdIndex, void* a5);  // 140bf5460
 extern "C" void sub_140bf55d0(void* self, void* poseA, void* poseB, void* out, void* scratch);
@@ -312,37 +312,37 @@ extern "C" void sub_140aca440(
     Struct_140aca440_v16* animationSkeletonData = (Struct_140aca440_v16*)((Struct_140aca440_x50*)(((Struct_140aca440_unk80*)self->unk80)->unk50))->unk20;
     hkaSkeleton* skeleton = (hkaSkeleton*)animationSkeletonData;
 
-    // retail keeps v87 at [rsp+0x40] (16-aligned) and reuses it as the hkQsTransform out-buffer of
+    // retail keeps tempArray at [rsp+0x40] (16-aligned) and reuses it as the hkQsTransform out-buffer of
     // sub_140bf4da0 -> sub_140aa8220 (movaps stores); an 8-aligned slot faults there (c0000005 at -1).
-    __declspec(align(16)) TempArray v87;
+    __declspec(align(16)) TempArray tempArray;
     Transform3 transform;
     __declspec(align(16)) char storage[0x30];  // retail [rsp+0xa0]
 
     if (matchesPose && unk50 != -1 && unk52 != -1 && unk54 != -1 && sub_140ac6af0(self) && sub_140ac6b20(self)) {
         int unk30 = animationSkeletonData->unk30;
-        int32_t v20 = (0x30 * unk30 + 0x7F) & ~0x7F;
-        void* v19 = lifoAlloc(hkMemoryRouter_s_memoryRouter, v20, hkLifoAllocator_allocateFromNewSlab);
+        int32_t partialBytes = (0x30 * unk30 + 0x7F) & ~0x7F;
+        void* partialModel = lifoAlloc(hkMemoryRouter_s_memoryRouter, partialBytes, hkLifoAllocator_allocateFromNewSlab);
 
-        hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670((char**)object, animationSkeletonData, v19);
+        hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670((char**)object, animationSkeletonData, partialModel);
 
         Struct_140aca440_v84* unk40 = (Struct_140aca440_v84*)((Struct_140aca440_unk88*)self->unk88)->unk40;
         int numTransforms = unk40->unk30;
         int32_t allocatedBytes = (0x30 * numTransforms + 0x7F) & ~0x7F;
-        void* v24 = lifoAlloc(hkMemoryRouter_s_memoryRouter, allocatedBytes, hkLifoAllocator_allocateFromNewSlab);
+        void* modelPose = lifoAlloc(hkMemoryRouter_s_memoryRouter, allocatedBytes, hkLifoAllocator_allocateFromNewSlab);
 
-        hkaSkeletonUtils_transformLocalPoseToModelPose(numTransforms, unk40->unk18, (long long)unk40->unk38, (__int64)v24);
+        hkaSkeletonUtils_transformLocalPoseToModelPose(numTransforms, unk40->unk18, (long long)unk40->unk38, (__int64)modelPose);
 
         Struct_140aca440_v27* characterSetup = (Struct_140aca440_v27*)((Struct_140aca440_inOut*)(*inOut))->unk50;
-        hkaSkeletonMapper_mapPose_ecaa0(characterSetup->unk30, v19, unk40->unk38, v24, 2);
-        hkaPoseMatchingUtility_ctor(&v87, firstBone, unk52, thirdBone, &characterSetup->unk40->unk30);
+        hkaSkeletonMapper_mapPose_ecaa0(characterSetup->unk30, partialModel, unk40->unk38, modelPose, 2);
+        hkaPoseMatchingUtility_ctor(&tempArray, firstBone, unk52, thirdBone, &characterSetup->unk40->unk30);
         void* cachedPointer = sub_140ac6cc0(self);
-        sub_140bf55d0(&v87, v24, cachedPointer, storage, &transform);
+        sub_140bf55d0(&tempArray, modelPose, cachedPointer, storage, &transform);
 
         unk32 = 0;
-        v87.size = 0;
-        if (v87.capAndFlags >= 0) {
+        tempArray.size = 0;
+        if (tempArray.capAndFlags >= 0) {
             hkMemoryAllocator* alloc = (hkMemoryAllocator*)(&hkContainerHeapAllocator_s_alloc);
-            alloc->bufFree(v87.data, (v87.capAndFlags & 0x3FFFFFFF) << 5);
+            alloc->bufFree(tempArray.data, (tempArray.capAndFlags & 0x3FFFFFFF) << 5);
         }
 
         Struct_140ad84b0* outputHeader = *object;
@@ -351,22 +351,22 @@ extern "C" void sub_140aca440(
         *(__m128*)&((Struct_140aca440_outputHeader*)((char*)outputHeader + unk14))->unk10[0] = transform.v[1];
         *(__m128*)&((Struct_140aca440_outputHeader*)((char*)outputHeader + unk14))->unk20[0] = transform.v[2];
 
-        lifoFree(hkMemoryRouter_s_memoryRouter, v24, allocatedBytes, hkLifoAllocator_slowBlockFree);
-        lifoFree(hkMemoryRouter_s_memoryRouter, v19, v20, hkLifoAllocator_slowBlockFree);
+        lifoFree(hkMemoryRouter_s_memoryRouter, modelPose, allocatedBytes, hkLifoAllocator_slowBlockFree);
+        lifoFree(hkMemoryRouter_s_memoryRouter, partialModel, partialBytes, hkLifoAllocator_slowBlockFree);
     }
 
     if (sub_140ac6af0(self) && self->unk56 == 4) {
         Struct_140aca440_pA3* pA3 = (Struct_140aca440_pA3*)*object;
         float f = ((Struct_140aca440_pA3_b*)((char*)pA3 + pA3->unk14))->unk20;
-        __m128 v35 = _mm_set_ss(f);
-        hkaRagdollInstance_ComposeBoneWorldTransform((char*)self->unk88, 0, (__m128*)&v87);
-        hkbRagdollDriver_scaleTransf(nullptr, &v87, &transform);
+        __m128 scaleVec = _mm_set_ss(f);
+        hkaRagdollInstance_ComposeBoneWorldTransform((char*)self->unk88, 0, (__m128*)&tempArray);
+        hkbRagdollDriver_scaleTransf(nullptr, &tempArray, &transform);
         Struct_140ad84b0* secondHeader = *object;
         __m128 middleRow = transform.v[1];
         intptr_t unk14 = (int16_t)(short)secondHeader->unk14;
         *(__m128*)((char*)secondHeader + unk14) = transform.v[0];
         *(__m128*)((char*)secondHeader + unk14 + 0x10) = middleRow;
-        *(__m128*)&((Struct_140aca440_secondHeader*)((char*)secondHeader + unk14))->unk20[0] = _mm_shuffle_ps(v35, v35, 0);
+        *(__m128*)&((Struct_140aca440_secondHeader*)((char*)secondHeader + unk14))->unk20[0] = _mm_shuffle_ps(scaleVec, scaleVec, 0);
     }
 
     Struct_140ad84b0* reloadedHeader = *object;
@@ -394,18 +394,18 @@ extern "C" void sub_140aca440(
 
     int ragdollBoneCount = *(int32_t*)&((Struct_140aca440_unk40*)(((Struct_140aca440_unk88*)self->unk88)->unk40))->unk30;
     int32_t ragdollBytes = (0x30 * ragdollBoneCount + 0x7F) & ~0x7F;
-    void* v52 = lifoAlloc(hkMemoryRouter_s_memoryRouter, ragdollBytes, hkLifoAllocator_allocateFromNewSlab);
+    void* retargeted = lifoAlloc(hkMemoryRouter_s_memoryRouter, ragdollBytes, hkLifoAllocator_allocateFromNewSlab);
 
     char* parent = (char*)*object + *(int16_t*)&((Struct_140ad84b0*)(*object))->unk14;
     void* retargetInfo = sub_140ac6cc0(self);
-    sub_140bf1590(ragdollBoneCount, parent, retargetInfo, v52);
+    sub_140bf1590(ragdollBoneCount, parent, retargetInfo, retargeted);
 
     int size = skeleton->bones.size;
     int32_t worldPoseBytes = (0x30 * size + 0x7F) & ~0x7F;
     void* poseWorld = lifoAlloc(hkMemoryRouter_s_memoryRouter, worldPoseBytes, hkLifoAllocator_allocateFromNewSlab);
 
     hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670((char**)object, skeleton, poseWorld);
-    hkbGeneratorOutputUtils_setPoseLocalSpaceMapped(v52, (char**)object, ((Struct_140aca440_x50_b*)(((Struct_140aca440_inOut_b*)(*inOut))->unk50))->unk28, poseWorld);
+    hkbGeneratorOutputUtils_setPoseLocalSpaceMapped(retargeted, (char**)object, ((Struct_140aca440_x50_b*)(((Struct_140aca440_inOut_b*)(*inOut))->unk50))->unk28, poseWorld);
 
     float unkB4, unkB8;
     if (usesPrevious &&
@@ -415,8 +415,8 @@ extern "C" void sub_140aca440(
         void* poseA = lifoAlloc(hkMemoryRouter_s_memoryRouter, worldPoseBytes, hkLifoAllocator_allocateFromNewSlab);
         hkaSkeletonUtils_transformModelPoseToLocalPose(size, skeleton->parentIndices.data, poseWorld, (long long)poseA);
 
-        int32_t v69 = (0x30 * numBones + 0x7F) & ~0x7F;
-        __m128* poseOut = (__m128*)lifoAlloc(hkMemoryRouter_s_memoryRouter, v69, hkLifoAllocator_allocateFromNewSlab);
+        int32_t blendBytes = (0x30 * numBones + 0x7F) & ~0x7F;
+        __m128* poseOut = (__m128*)lifoAlloc(hkMemoryRouter_s_memoryRouter, blendBytes, hkLifoAllocator_allocateFromNewSlab);
 
         float maxVal = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(value0), _mm_set_ss(value1)));
         float t = kFloat_1_copy10 - maxVal;
@@ -426,7 +426,7 @@ extern "C" void sub_140aca440(
         pA3 = (Struct_140aca440_pA3*)*object;
         hkString_memCpy((char*)pA3 + pA3->unk34, (char*)poseOut, (char*)(uintptr_t)(0x30 * numBones));
 
-        lifoFree(hkMemoryRouter_s_memoryRouter, poseOut, v69, hkLifoAllocator_slowBlockFree);
+        lifoFree(hkMemoryRouter_s_memoryRouter, poseOut, blendBytes, hkLifoAllocator_slowBlockFree);
         lifoFree(hkMemoryRouter_s_memoryRouter, poseA, worldPoseBytes, hkLifoAllocator_slowBlockFree);
     } else {
         Struct_140aca440_pA3* pA3 = (Struct_140aca440_pA3*)*object;
@@ -447,6 +447,6 @@ extern "C" void sub_140aca440(
     }
 
     lifoFree(hkMemoryRouter_s_memoryRouter, poseWorld, worldPoseBytes, hkLifoAllocator_slowBlockFree);
-    lifoFree(hkMemoryRouter_s_memoryRouter, v52, ragdollBytes, hkLifoAllocator_slowBlockFree);
+    lifoFree(hkMemoryRouter_s_memoryRouter, retargeted, ragdollBytes, hkLifoAllocator_slowBlockFree);
     lifoFree(hkMemoryRouter_s_memoryRouter, savedScales, scaleBytes, hkLifoAllocator_slowBlockFree);
 }

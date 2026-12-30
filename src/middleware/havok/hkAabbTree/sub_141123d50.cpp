@@ -16,11 +16,12 @@ static_assert(sizeof(Struct_141123d50_a1) == 0x20, "Struct_141123d50_a1 layout")
 }
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141123d50(Struct_141123d50_a1* nodes /* src: GUESS (low) */) {
-    unsigned v1 = nodes->unk1C;
+    unsigned capacity = nodes->unk1C;
     nodes->unk18 = 0;
-    if ((int)v1 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(nodes->unk10, 4 * v1);
+    if ((int)capacity >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(nodes->unk10, 4 * capacity);
     }
     nodes->unk10 = 0;
     nodes->unk1C = 0x80000000;

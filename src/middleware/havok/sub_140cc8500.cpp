@@ -94,7 +94,8 @@ inline float sum3(__m128 v) {
 }
 }  // namespace
 
-extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) */, int count /* src: GUESS (low) */, unsigned long long a3, __m128* added /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) */, int count /* src: GUESS (low) */, unsigned long long startEdge /* src: GUESS (low) */, __m128* added /* src: GUESS (low) */) {
     int64_t buf[100];
     int result = 0;
     int64_t n = count;
@@ -128,7 +129,7 @@ extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) *
         } while (--c);
         polytope->unk10 = next;
     }
-    Struct_140cc8500_cur* cur = (Struct_140cc8500_cur*)a3;
+    Struct_140cc8500_cur* cur = (Struct_140cc8500_cur*)startEdge;
     if ((int)n > 0) {
         int64_t first = buf[0];
         int64_t i = 0;
@@ -143,19 +144,19 @@ extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) *
             f->unk48 = f;
             f->unk68 = f;
             Struct_140cc8500_edge* edge = (Struct_140cc8500_edge*)cur;
-            char* v0 = (char*)edge->unk00;
-            char* v1 = *(char**)edge->unk08;
-            f->unk30 = v0;
+            char* vertA = (char*)edge->unk00;
+            char* vertB = *(char**)edge->unk08;
+            f->unk30 = vertA;
             f->unk50 = added;
-            f->unk10 = v1;
+            f->unk10 = vertB;
             edge->unk10 = &f->unk10;
             f->unk20 = edge;
             g->unk40 = (char*)&f->unk50;
             f->unk60 = &g->unk30;
-            __m128 p0 = *(__m128*)v0;
-            __m128 p1 = *(__m128*)v1;
-            __m128 d = _mm_sub_ps(p1, p0);
-            __m128 e = _mm_sub_ps(p0, *added);
+            __m128 startPt = *(__m128*)vertA;
+            __m128 endPt = *(__m128*)vertB;
+            __m128 d = _mm_sub_ps(endPt, startPt);
+            __m128 e = _mm_sub_ps(startPt, *added);
             __m128 nrm = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(e, e, 0xd2), _mm_shuffle_ps(d, d, 0xc9)),
                                     _mm_mul_ps(_mm_shuffle_ps(e, e, 0xc9), _mm_shuffle_ps(d, d, 0xd2)));
             __m128 sq = _mm_mul_ps(nrm, nrm);
@@ -170,7 +171,7 @@ extern "C" int sub_140cc8500(Struct_140cc8500_a1* polytope /* src: GUESS (low) *
             float t = (kFloat_0p5_copy3 * rr) * (kFloat_3_copy2 - ((s * rr) * rr));
             __m128 scale = _mm_andnot_ps(mask, _mm_set_ss(t));
             nrm = _mm_mul_ps(nrm, _mm_shuffle_ps(scale, scale, 0));
-            __m128 pd = _mm_mul_ps(p1, nrm);
+            __m128 pd = _mm_mul_ps(endPt, nrm);
             f->unk70 = sum3(pd);
             *(__m128*)f = nrm;
             char* mate = cur->unk08;
@@ -200,7 +201,7 @@ cleanup: {
             ++k;
         } while (k < polytope->unk08);
     }
-    if (a3 != (unsigned long long)cur) result = 2;
+    if (startEdge != (unsigned long long)cur) result = 2;
 }
     return result;
 }

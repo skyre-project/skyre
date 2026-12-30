@@ -10,13 +10,13 @@ struct Struct_140e2f3a0_a1 {
 };
 static_assert(sizeof(Struct_140e2f3a0_a1) == 0x10, "Struct_140e2f3a0_a1 layout");
 }
-extern "C" long long sub_140e2f3a0(Struct_140e2f3a0_a1* a1, unsigned* a2, unsigned (*a3)(void*, unsigned)) {
-    s64 n = a1->unk08;
+extern "C" long long sub_140e2f3a0(Struct_140e2f3a0_a1* sortedList /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, unsigned (*a3)(void*, unsigned)) {
+    s64 n = sortedList->unk08;
     s64 i = 0;
     while (n > 0) {
         s64 half = n >> 1;
         s64 mid = half + i;
-        if (a3(((void**)a1->unk00)[mid], *a2)) {
+        if (a3(((void**)sortedList->unk00)[mid], *key)) {
             i = mid + 1;
             n += -1 - half;
         } else {

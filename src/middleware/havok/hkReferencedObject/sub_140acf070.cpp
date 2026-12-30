@@ -17,7 +17,7 @@ namespace {
 typedef long long (*AllocFn)(void*, long long);
 }
 
-extern "C" long long sub_140acf070(hkbBehaviorGraph* self, long long a2, long long a3) {
+extern "C" long long sub_140acf070(hkbBehaviorGraph* self, long long rootGen /* src: GUESS (high) */, long long graphData /* src: GUESS (high) */) {
     *(int*)&self->memSizeAndFlags = 0x1FFFF;
     *(long long*)&self->variableBindingSet = 0;
     *(long long*)&self->cachedBindables.data = 0;
@@ -39,12 +39,12 @@ extern "C" long long sub_140acf070(hkbBehaviorGraph* self, long long a2, long lo
     self->mirroredExternalIDMap.size = 0;
     *(unsigned int*)&self->mirroredExternalIDMap.capacityAndFlags = 0x80000000;
     *(long long*)&self->pseudoRandomGenerator = 0;
-    if (a2)
-        hkReferencedObject_AddReference(a2);
-    *(long long*)&self->rootGenerator = a2;
-    if (a3)
-        hkReferencedObject_AddReference(a3);
-    *(long long*)&self->data = a3;
+    if (rootGen)
+        hkReferencedObject_AddReference(rootGen);
+    *(long long*)&self->rootGenerator = rootGen;
+    if (graphData)
+        hkReferencedObject_AddReference(graphData);
+    *(long long*)&self->data = graphData;
     *(long long*)&self->rootGeneratorClone = 0;
     *(long long*)&self->activeNodes = 0;
     *(long long*)&self->activeNodeTemplateToIndexMap.unk00 = 0;

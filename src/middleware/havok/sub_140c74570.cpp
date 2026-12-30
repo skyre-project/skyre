@@ -7,14 +7,15 @@ extern "C" void hkString_strDup_a5e80(void* self);  // 140aa5e80
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 
-extern "C" void* sub_140c74570(hkVersionPatchManager__UidFromClassVersion* a1, void* name /* name src: FO4_PDB */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140c74570(hkVersionPatchManager__UidFromClassVersion* uidTable /* src: GUESS (medium) */, void* name /* name src: FO4_PDB */) {
     if (!name)
         return 0;
-    void* tab = &a1->unk28;
-    void* v4 = hkCachedHashMap_getWithDefault(tab, name, 0);
-    if (!v4) {
-        v4 = reinterpret_cast<void* (*)(void*)>(hkString_strDup_a5e80)(name);
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)tab, (const char*)v4, v4);
+    void* tab = &uidTable->unk28;
+    void* cachedName = hkCachedHashMap_getWithDefault(tab, name, 0);
+    if (!cachedName) {
+        cachedName = reinterpret_cast<void* (*)(void*)>(hkString_strDup_a5e80)(name);
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)tab, (const char*)cachedName, cachedName);
     }
-    return v4;
+    return cachedName;
 }

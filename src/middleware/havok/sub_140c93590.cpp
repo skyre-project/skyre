@@ -10,11 +10,11 @@ inline float dot3(__m128 v) {
 }
 }
 
-extern "C" float* sub_140c93590(__m128* point /* src: GUESS (low) */, __m128* a2, __m128* vertexB /* src: GUESS (medium) */, __m128* vertexC /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */) {
+extern "C" float* sub_140c93590(__m128* point /* src: GUESS (low) */, __m128* pointA /* src: GUESS (medium) */, __m128* vertexB /* src: GUESS (medium) */, __m128* vertexC /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */) {
     __m128 cornerB = *vertexB;
     __m128 cornerC = *vertexC;
     __m128 edgeBC = _mm_sub_ps(cornerC, cornerB);
-    __m128 edgeBA = _mm_sub_ps(*a2, cornerB);
+    __m128 edgeBA = _mm_sub_ps(*pointA, cornerB);
     float lengthSquaredBA = dot3(_mm_mul_ps(edgeBA, edgeBA));
     float lengthSquaredBC = dot3(_mm_mul_ps(edgeBC, edgeBC));
     float edgeDot = dot3(_mm_mul_ps(edgeBA, edgeBC));
@@ -31,7 +31,7 @@ extern "C" float* sub_140c93590(__m128* point /* src: GUESS (low) */, __m128* a2
         out[1] = ((determinant - weightNumeratorA) - weightNumeratorC) * (1.0f / determinant);
         return out;
     }
-    __m128 edgeCA = _mm_sub_ps(*a2, cornerC);
+    __m128 edgeCA = _mm_sub_ps(*pointA, cornerC);
     float lengthSquaredCA = dot3(_mm_mul_ps(edgeCA, edgeCA));
     __m128 offsetFromC;
     if (lengthSquaredBA < lengthSquaredBC) {

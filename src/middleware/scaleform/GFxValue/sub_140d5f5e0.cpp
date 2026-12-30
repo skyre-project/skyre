@@ -94,6 +94,7 @@ __forceinline static void evInit(Ev& e, int type) {
     e.d68 = 0;
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
     GASEnvironment* environment = fnCall->Env;
     char* thisInterface = (char*)(Struct_140d67b60*)environment->StringContext_pContext;
@@ -102,76 +103,76 @@ extern "C" void sub_140d5f5e0(GASFnCall* fnCall) {
     pctorFunction.a = 0;
     pctorFunction.b = 0;
     long long className;
-    char* v4 = GASFnCall_Arg((char*)fnCall, 0);
-    GASValue_ToStringImpl(v4, &className, (char*)environment, 0xffffffffu, 0);
+    char* classArgument = GASFnCall_Arg((char*)fnCall, 0);
+    GASValue_ToStringImpl(classArgument, &className, (char*)environment, 0xffffffffu, 0);
     Struct_140d5f5e0_v5* object = (Struct_140d5f5e0_v5*)className;
     if (object->unk18) {
         unsigned char registeredClass = GASGlobalContext_FindRegisteredClass(thisInterface, (char*)&fnCall->Env->StringContext_pContext, &className, &pctorFunction);
         long long thisPtr = (long long)fnCall->ThisPtr;
-        GFxASCharacter* v9;
+        GFxASCharacter* targetSprite;
         if (registeredClass) {
-            v9 = (GFxASCharacter*)GASObjectInterface_ToSprite_14810(thisPtr);
-            if (v9)
-                ++v9->RefCount;
+            targetSprite = (GFxASCharacter*)GASObjectInterface_ToSprite_14810(thisPtr);
+            if (targetSprite)
+                ++targetSprite->RefCount;
             long long psrcObj = pctorFunction.a ? pctorFunction.a + 0x20 : 0;
-            GFxASCharacter_SetProtoToPrototypeOf((char*)v9, psrcObj);
+            GFxASCharacter_SetProtoToPrototypeOf((char*)targetSprite, psrcObj);
             Ev e1;
             evInit(e1, 2);
             e1.F = 0x40000;
-            if (v9)
-                ++v9->RefCount;
-            e1.A = (char*)v9;
-            void* r1 = (*(GetFn*)(*(char**)v9 + 0xa8))((char*)v9);
+            if (targetSprite)
+                ++targetSprite->RefCount;
+            e1.A = (char*)targetSprite;
+            void* r1 = (*(GetFn*)(*(char**)targetSprite + 0xa8))((char*)targetSprite);
             GFxMovieRoot_ActionEntry_Execute(&e1, r1);
             GFxMovieRoot_ActionEntry_dtor(&e1);
             Ev e2;
             evInit(e2, 3);
-            ++v9->RefCount;
+            ++targetSprite->RefCount;
             if (e2.A)
                 GRefCountNTSImpl_Release(e2.A);
             char* oldB = e2.B;
-            e2.A = (char*)v9;
+            e2.A = (char*)targetSprite;
             if (oldB)
                 GRefCountNTSImpl_Release(oldB);
             GASFunctionRefBase_Assign(e2.r30, &pctorFunction);
             e2.d68 = 0;
-            void* r2 = (*(GetFn*)(*(char**)v9 + 0xa8))((char*)v9);
+            void* r2 = (*(GetFn*)(*(char**)targetSprite + 0xa8))((char*)targetSprite);
             GFxMovieRoot_ActionEntry_Execute(&e2, r2);
             GFxMovieRoot_ActionEntry_dtor(&e2);
         } else {
-            v9 = (GFxASCharacter*)GASObjectInterface_ToSprite_14810(thisPtr);
-            if (v9)
-                ++v9->RefCount;  // swapfixA: retail AddRefs here too (balanced by the trailing sub_140cf3270(v9))
+            targetSprite = (GFxASCharacter*)GASObjectInterface_ToSprite_14810(thisPtr);
+            if (targetSprite)
+                ++targetSprite->RefCount;  // swapfixA: retail AddRefs here too (balanced by the trailing sub_140cf3270(targetSprite))
             Ev e3;
             evInit(e3, 2);
             e3.F = 0x40000;
-            if (v9) {
-                ++v9->RefCount;
+            if (targetSprite) {
+                ++targetSprite->RefCount;
                 if (e3.A)
                     GRefCountNTSImpl_Release(e3.A);
             }
             char* oldB = e3.B;
-            e3.A = (char*)v9;
+            e3.A = (char*)targetSprite;
             if (oldB)
                 GRefCountNTSImpl_Release(oldB);
             e3.d68 = 0;
-            void* r3 = (*(GetFn*)(*(char**)v9 + 0xa8))((char*)v9);
+            void* r3 = (*(GetFn*)(*(char**)targetSprite + 0xa8))((char*)targetSprite);
             GFxMovieRoot_ActionEntry_Execute(&e3, r3);
             GFxMovieRoot_ActionEntry_dtor(&e3);
         }
-        GRefCountNTSImpl_Release(v9);
+        GRefCountNTSImpl_Release(targetSprite);
         object = (Struct_140d5f5e0_v5*)className;
     }
     if (--object->unk10 == 0)
         GASStringNode_ReleaseNode(object);
     unsigned char flags = pctorFunction.flags;
     if (!(flags & 2)) {
-        Struct_140d5f5e0_v16* v16 = (Struct_140d5f5e0_v16*)pctorFunction.a;
-        if (v16) {
-            unsigned unk10 = v16->unk10;
+        Struct_140d5f5e0_v16* constructorRef = (Struct_140d5f5e0_v16*)pctorFunction.a;
+        if (constructorRef) {
+            unsigned unk10 = constructorRef->unk10;
             if (unk10 & 0x3ffffff) {
-                v16->unk10 = unk10 - 1;
-                GRefCountBaseGC_323_ReleaseInternal(v16);
+                constructorRef->unk10 = unk10 - 1;
+                GRefCountBaseGC_323_ReleaseInternal(constructorRef);
                 flags = pctorFunction.flags;
             }
         }

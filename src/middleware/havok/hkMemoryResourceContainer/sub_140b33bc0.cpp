@@ -13,29 +13,30 @@ static_assert(sizeof(Struct_140b33bc0_v9) == 0x18, "Struct_140b33bc0_v9 layout")
 }
 extern "C" int hkString_strCmp(void* a, unsigned long long b);  // 140aa58f0
 
-extern "C" hkResourceContainer* /* src: LE_MAP */ sub_140b33bc0(hkMemoryResourceContainer* a1, void* containerName /* name src: FO4_PDB */, __int64 prevContainer /* name src: FO4_PDB */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkResourceContainer* /* src: LE_MAP */ sub_140b33bc0(hkMemoryResourceContainer* container /* src: GUESS (medium) */, void* containerName /* name src: FO4_PDB */, __int64 prevContainer /* name src: FO4_PDB */) {
     int idx = 0;
     __int64 off = 0;
-    __int64* v7;
+    __int64* scanSlot;
     do {
         if (!prevContainer)
             break;
-        if (idx >= *(int*)((char*)a1 + offsetof(hkMemoryResourceContainer, children.size)))
+        if (idx >= *(int*)((char*)container + offsetof(hkMemoryResourceContainer, children.size)))
             break;
         ++idx;
-        v7 = (__int64*)((char*)a1->children.data + off);
+        scanSlot = (__int64*)((char*)container->children.data + off);
         off += 8;
-    } while (*v7 != prevContainer);
-    if (idx >= a1->children.size)
+    } while (*scanSlot != prevContainer);
+    if (idx >= container->children.size)
         return nullptr;
     __int64 i = 8LL * idx;
-    Struct_140b33bc0_v9* v9;
+    Struct_140b33bc0_v9* found;
     for (;; i += 8) {
-        v9 = (Struct_140b33bc0_v9*)*(__int64*)((char*)a1->children.data + i);
-        if (!containerName || !hkString_strCmp(containerName, v9->unk10 & 0xFFFFFFFFFFFFFFFEULL))
+        found = (Struct_140b33bc0_v9*)*(__int64*)((char*)container->children.data + i);
+        if (!containerName || !hkString_strCmp(containerName, found->unk10 & 0xFFFFFFFFFFFFFFFEULL))
             break;
-        if (++idx >= a1->children.size)
+        if (++idx >= container->children.size)
             return nullptr;
     }
-    return (hkResourceContainer*)v9;
+    return (hkResourceContainer*)found;
 }

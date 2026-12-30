@@ -28,17 +28,17 @@ struct Stat64 {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140eaa7d0(GFileStat* a1, GFileStat* a2) {
+extern "C" char sub_140eaa7d0(GFileStat* outStat /* src: GUESS (medium) */, GFileStat* entry /* src: GUESS (medium) */) {
     Stat64 st;
-    long long len = Utf8Length((const unsigned char*)(((unsigned long long)a2->ModifyTime & 0xFFFFFFFFFFFFFFFCULL) + 0xC), -1);
+    long long len = Utf8Length((const unsigned char*)(((unsigned long long)entry->ModifyTime & 0xFFFFFFFFFFFFFFFCULL) + 0xC), -1);
     wchar_t* buffer = (wchar_t*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 2 * (unsigned long long)len + 2, 0);
-    GUTF8Util_DecodeString(buffer, (const char*)(((unsigned long long)a2->ModifyTime & 0xFFFFFFFFFFFFFFFCULL) + 0xC), 0xFFFFFFFFFFFFFFFFULL);
+    GUTF8Util_DecodeString(buffer, (const char*)(((unsigned long long)entry->ModifyTime & 0xFFFFFFFFFFFFFFFCULL) + 0xC), 0xFFFFFFFFFFFFFFFFULL);
     int r = crt_wstat64(buffer, &st);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, buffer);
     if (r)
         return 0;
-    a1->AccessTime = st.atime;
-    a1->ModifyTime = st.mtime;
-    a1->FileSize = st.size;
+    outStat->AccessTime = st.atime;
+    outStat->ModifyTime = st.mtime;
+    outStat->FileSize = st.size;
     return 1;
 }

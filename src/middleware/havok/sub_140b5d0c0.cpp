@@ -43,14 +43,14 @@ extern "C" void* hkpPhysicsSystem_addConstraint(void* self, char* constraint);  
 
 // Walks nested child-pointer lists on a1 and calls sub_140b7aee0 for entries whose resolved tag != 0x19.
 struct Opaque_140b5d0c0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b5d0c0(Struct_140b5d0c0_a1* a1, Opaque_140b5d0c0_a2* a2) {
+extern "C" void sub_140b5d0c0(Struct_140b5d0c0_a1* islandSet /* src: GUESS (medium) */, Opaque_140b5d0c0_a2* a2) {
     unsigned int zero = 0;
     unsigned int ebp = zero;
-    if (a1->unk68 > 0) {
+    if (islandSet->unk68 > 0) {
         unsigned long long r14 = zero;
         do {
             unsigned int edi = zero;
-            Struct_140b5d0c0_rsi* rsi = (Struct_140b5d0c0_rsi*)*(char**)((char*)a1->unk60 + r14);
+            Struct_140b5d0c0_rsi* rsi = (Struct_140b5d0c0_rsi*)*(char**)((char*)islandSet->unk60 + r14);
             if ((unsigned short)zero < rsi->unk108) {
                 unsigned long long rbx = zero;
                 do {
@@ -68,6 +68,6 @@ extern "C" void sub_140b5d0c0(Struct_140b5d0c0_a1* a1, Opaque_140b5d0c0_a2* a2) 
             }
             ++ebp;
             r14 += 8;
-        } while ((int)ebp < a1->unk68);
+        } while ((int)ebp < islandSet->unk68);
     }
 }

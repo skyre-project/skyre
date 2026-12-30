@@ -65,10 +65,10 @@ static_assert(sizeof(Struct_1405b5ff0_p0) == 0x20, "Struct_1405b5ff0_p0 layout")
 struct VObj;
 
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
-extern "C" bool ContentMenu_GetMovieMember(char* a1, void* a2, char* pval);  // 1405702b0
-extern "C" __int64 ContentMenu_SetImageIndexByName(char* menu, __int64 a2, __int64 idx, char* movieObject);  // 140570fa0
+extern "C" bool ContentMenu_GetMovieMember(char* a1, void* key, char* pval);  // 1405702b0
+extern "C" __int64 ContentMenu_SetImageIndexByName(char* menu, __int64 userContent, __int64 idx, char* movieObject);  // 140570fa0
 extern "C" void sub_1405710a0(char* a1, char* a2, const char* a3);
-extern "C" void ContentMenu_SetDownloadDefinition(char* a1, char* a2, char* a3);  // 140572cc0
+extern "C" void ContentMenu_SetDownloadDefinition(char* a1, char* definition, char* movie);  // 140572cc0
 extern "C" bool BSPlatform_IsErrorResult(unsigned int id);  // 140591b80
 extern "C" long long BNETRequester_StartRequest_f4ee0(void* self, unsigned requestCode, void* srcName, bool flag);  // 1405f4ee0
 extern "C" void BNETRequester_SetRequestText(char* self, long long a2, const char* src);  // 1405f5fe0
@@ -237,19 +237,20 @@ struct BSString {
 
 }  // namespace
 
-extern "C" void sub_1405b5ff0(SharedPtrArg* a1, bool* a2) {
-    SharedPtrArg guard = *a1;
-    a1->rep = nullptr;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1405b5ff0(SharedPtrArg* request /* src: GUESS (medium) */, bool* succeeded /* src: GUESS (medium) */) {
+    SharedPtrArg guard = *request;
+    request->rep = nullptr;
 
-    Struct_1405b5ff0_p0* p0 = (Struct_1405b5ff0_p0*)guard.ptr;
-    unsigned int status = p0->unk18;
+    Struct_1405b5ff0_p0* record = (Struct_1405b5ff0_p0*)guard.ptr;
+    unsigned int status = record->unk18;
     if (status != 0) {
         if (!BSPlatform_IsErrorResult(status)) {
-            *a2 = false;
+            *succeeded = false;
         }
     } else {
         GFxValue rootObj;
-        char* idStr = (char*)p0->unk08;
+        char* idStr = (char*)record->unk08;
         char* queryId = idStr ? idStr : str_Empty_19;
         ContentMenu_GetMovieMember(g_ContentMenu, queryId, (char*)&rootObj);
 

@@ -46,15 +46,16 @@ struct Loc {
 };
 }
 
-extern "C" long long sub_140bfc830(Struct_140bfc830_a1* self /* src: GUESS (medium) */, char** a2, Struct_140bfc830_a3* object /* src: GUESS (low) */, char* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_140bfc830(Struct_140bfc830_a1* self /* src: GUESS (medium) */, char** tagList /* src: GUESS (low) */, Struct_140bfc830_a3* object /* src: GUESS (low) */, char* remapBuf /* src: GUESS (low) */) {
     Loc loc;
-    unsigned short v22;
-    char* copy = a4;
+    unsigned short separator;
+    char* copy = remapBuf;
     int unk30 = object->unk30;
     long long result = 0;
     unsigned short index = 0;
     if (unk30 > 0) {
-        char* v10 = a4;
+        char* remapCursor = remapBuf;
         do {
             unsigned short curIndex = index;
             int innerIndex = 0;
@@ -64,12 +65,12 @@ extern "C" long long sub_140bfc830(Struct_140bfc830_a1* self /* src: GUESS (medi
                 for (;;) {
                     hkStringBuf_ctor_ad370((char*)&loc, (const char*)(*(unsigned long long*)(boneOffset + object->unk28) & ~1ULL));
                     char* unk00 = (char*)self->unk00;
-                    v22 = 0xFF;
-                    hkStringBuf_replace_ae870((char*)&loc, (const char*)(*(unsigned long long*)(tagOffset + unk00) & ~1ULL), (char*)&v22, 1);
-                    hkStringBuf_replace_ae870((char*)&loc, (const char*)(*(unsigned long long*)(tagOffset + *a2) & ~1ULL),
+                    separator = 0xFF;
+                    hkStringBuf_replace_ae870((char*)&loc, (const char*)(*(unsigned long long*)(tagOffset + unk00) & ~1ULL), (char*)&separator, 1);
+                    hkStringBuf_replace_ae870((char*)&loc, (const char*)(*(unsigned long long*)(tagOffset + *tagList) & ~1ULL),
                                               (char*)(*(unsigned long long*)(tagOffset + (char*)self->unk00) & ~1ULL), 1);
-                    hkStringBuf_replace_ae870((char*)&loc, (const char*)&v22,
-                                              (char*)(*(unsigned long long*)(tagOffset + *a2) & ~1ULL), 1);
+                    hkStringBuf_replace_ae870((char*)&loc, (const char*)&separator,
+                                              (char*)(*(unsigned long long*)(tagOffset + *tagList) & ~1ULL), 1);
                     unsigned short pairedBone = 0;
                     while (pairedBone == index ||
                            ((int (*)(char*, const char*))sub_140aad980)((char*)&loc,
@@ -85,7 +86,7 @@ extern "C" long long sub_140bfc830(Struct_140bfc830_a1* self /* src: GUESS (medi
                         ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(loc.p, loc.b & 0x3FFFFFFF);
                     boneOffset = 0x10LL * (short)index;
                     ++innerIndex;
-                    a2 = a2;
+                    tagList = tagList;
                     tagOffset += 8;
                     if (innerIndex >= self->unk08)
                         goto LABEL_18;
@@ -93,10 +94,10 @@ extern "C" long long sub_140bfc830(Struct_140bfc830_a1* self /* src: GUESS (medi
                 if (loc.b >= 0)
                     ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(loc.p, loc.b & 0x3FFFFFFF);
             LABEL_18:
-                v10 = copy;
+                remapCursor = copy;
             }
             ++index;
-            ((unsigned short*)v10)[(long long)(short)(index - 1)] = curIndex;
+            ((unsigned short*)remapCursor)[(long long)(short)(index - 1)] = curIndex;
             result = 0;
         } while (index < unk30);
     }

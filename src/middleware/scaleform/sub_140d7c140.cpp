@@ -26,13 +26,13 @@ static_assert(sizeof(Struct_140d7c140_obj3) == 0xC, "Struct_140d7c140_obj3 layou
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140d7c140(GFxExporterInfoImpl* a1) {
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *(void**)&a1->CodeOffsets);
-    Struct_140d7c140_obj2* obj2 = (Struct_140d7c140_obj2*)((uintptr_t)*(void**)&a1->SWFName & ~(uintptr_t)3);
+extern "C" long long sub_140d7c140(GFxExporterInfoImpl* exporterInfo /* src: GUESS (high) */) {
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *(void**)&exporterInfo->CodeOffsets);
+    Struct_140d7c140_obj2* obj2 = (Struct_140d7c140_obj2*)((uintptr_t)*(void**)&exporterInfo->SWFName & ~(uintptr_t)3);
     long long result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj2->unk08, -1);
     if ((int)result == 1)
         result = ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, obj2);
-    Struct_140d7c140_obj3* obj3 = (Struct_140d7c140_obj3*)((uintptr_t)*(void**)&a1->Prefix & ~(uintptr_t)3);
+    Struct_140d7c140_obj3* obj3 = (Struct_140d7c140_obj3*)((uintptr_t)*(void**)&exporterInfo->Prefix & ~(uintptr_t)3);
     if (_InterlockedExchangeAdd((volatile long*)&obj3->unk08, -1) == 1)
         return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, obj3);
     return result;

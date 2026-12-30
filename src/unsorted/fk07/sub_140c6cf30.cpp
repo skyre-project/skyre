@@ -34,8 +34,8 @@ extern "C" void hkRefPtr_Release(void* a);  // 140c5aa10
 extern "C" void hkDataObject_Value_asInt(void* a);  // 140c5abd0
 extern "C" void hkDataObject_Value_asReal(void* a);  // 140c5abf0
 extern "C" void hkDataObject_Value_asString(void* a);  // 140c5ac10
-extern "C" char* hkDataObject_Value_asArray(void* a1, void* array);  // 140c5ac30
-extern "C" char* hkDataObject_Value_asObject(void* self, void* a2);  // 140c5ac60
+extern "C" char* hkDataObject_Value_asArray(void* valueRef, void* array);  // 140c5ac30
+extern "C" char* hkDataObject_Value_asObject(void* self, void* outRef);  // 140c5ac60
 extern "C" char* hkDataObject_Value_asVec(void* holder, unsigned int typeIndex);  // 140c5ac90
 extern "C" unsigned int hkDataObject_Value_getType(void* self);  // 140c5acb0
 extern "C" __m128i* hkDataObject_getHandle(void** self, __m128i* a2);  // 140c5adb0
@@ -47,8 +47,8 @@ extern "C" void hkDataClass_dtor(void*);  // 140c5b3e0
 extern "C" void hkDataClass_getName(char* a);  // 140c5b400
 extern "C" void Writer_writeArrayItems(void* writer, const void* array, int count);  // 140c6afb0
 extern "C" void Writer_writeMembersCommon(void* self, void* obj, void* details);  // 140c6b6c0
-extern "C" unsigned int hkMapBase_getWithDefault_6bf10(void* a1, void* a2, unsigned int a3);  // 140c6bf10
-extern "C" long long Writer_writeInt(void* a1, long long a2);  // 140c6d4a0
+extern "C" unsigned int hkMapBase_getWithDefault_6bf10(void* table, void* a2, unsigned int fallback);  // 140c6bf10
+extern "C" long long Writer_writeInt(void* a1, long long number);  // 140c6d4a0
 extern "C" char* hkBinaryTagfileWriter_WriteObjectReference(void* a1, void* implPtr);  // 140c6d670
 extern "C" long long hkBinaryTagfileWriter_Writer_writeString(char* self, long long key);  // 140c6d840
 

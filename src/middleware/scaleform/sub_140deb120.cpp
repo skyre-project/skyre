@@ -15,6 +15,7 @@ static_assert(sizeof(Struct_140deb120_a1) == 0x18, "Struct_140deb120_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140deb120(Struct_140deb120_a1* self, long long pheapAddr /* src: GUESS (medium) */, long long newCapacity /* src: GUESS (medium) */) {
     long long unk00 = self->unk00;
     if (newCapacity == 0) {
@@ -28,13 +29,13 @@ extern "C" void sub_140deb120(Struct_140deb120_a1* self, long long pheapAddr /* 
         return;
     }
     unsigned long long unk10 = ((unsigned long long)newCapacity + 3) & ~3ULL;
-    long long v7 = unk10 << 4;
+    long long byteCount = unk10 << 4;
     if (unk00) {
-        self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk00, v7);
+        self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk00, byteCount);
         self->unk10 = unk10;
         return;
     }
-    int v8 = 2;
-    self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)pheapAddr, v7, &v8);
+    int statId = 2;
+    self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)pheapAddr, byteCount, &statId);
     self->unk10 = unk10;
 }

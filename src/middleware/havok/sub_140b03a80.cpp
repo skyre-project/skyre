@@ -6,8 +6,8 @@ extern "C" char DAT_1419de798[];
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 
-// hkbModifierGenerator ctor: initialises fields, sets vtables, addrefs a2/a3, sets flag bit 0 at +0x30.
-extern "C" hkbModifierGenerator* sub_140b03a80(hkbModifierGenerator* self, char* object /* src: GUESS (low) */, char* a3) {
+// hkbModifierGenerator ctor: initialises fields, sets vtables, addrefs a2/generatorRef, sets flag bit 0 at +0x30.
+extern "C" hkbModifierGenerator* sub_140b03a80(hkbModifierGenerator* self, char* object /* src: GUESS (low) */, char* generatorRef /* src: GUESS (high) */) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
     self->variableBindingSet = 0;
     self->cachedBindables.data = 0;
@@ -23,9 +23,9 @@ extern "C" hkbModifierGenerator* sub_140b03a80(hkbModifierGenerator* self, char*
     if (object)
         hkReferencedObject_AddReference(object);
     *(char**)&self->modifier = object;
-    if (a3)
-        hkReferencedObject_AddReference(a3);
-    *(char**)&self->generator = a3;
+    if (generatorRef)
+        hkReferencedObject_AddReference(generatorRef);
+    *(char**)&self->generator = generatorRef;
     self->userData |= 1ULL;
     return self;
 }

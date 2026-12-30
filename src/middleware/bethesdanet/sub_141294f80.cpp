@@ -46,7 +46,7 @@ extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" unsigned int* BSPlatform_ContentId_ctor_5b430(unsigned int* self, const char* text);  // 14125b430
-extern "C" void bnet_DownloadInfo_dtor(void** a1);  // 141293d90
+extern "C" void bnet_DownloadInfo_dtor(void** self);  // 141293d90
 extern "C" bool sub_141296820(void* rcx, void* rdx, const char* r8, void* r9, void* s1, void* s2);
 
 extern "C" char DAT_141b58020;
@@ -145,33 +145,34 @@ __forceinline const char* get_arg_str(const char* base) {
 
 }  // namespace
 
-extern "C" void sub_141294f80(Struct_141294f80_a1* a1, Struct_141294f80_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141294f80(Struct_141294f80_a1* self /* src: GUESS (medium) */, Struct_141294f80_a2* source /* src: GUESS (medium) */) {
     InfoStruct info;
 
-    uint64_t start = a2->unk5750;
-    int64_t diff = a2->unk5758 - start;
+    uint64_t start = source->unk5750;
+    int64_t diff = source->unk5758 - start;
     SpanArg span;
     span.ptr = start;
     span.count = diff / 0x38;
 
-    const char* s_arg = get_arg_str((char*)a2);
-    if (sub_141296820(a1, &span, s_arg, &a1->unk40, &a1->unk58, &info)) {
-        BSString_Set_0d710((BSStr*)&a1->unkA0, info.s2.c_str(), 0);
-        BSString_Set_0d710((BSStr*)&a1->unk90, info.s1.c_str(), 0);
-        BSString_Set_0d710((BSStr*)&a1->unk80, info.s0.c_str(), 0);
-        a1->unk68 = info.f898;
+    const char* s_arg = get_arg_str((char*)source);
+    if (sub_141296820(self, &span, s_arg, &self->unk40, &self->unk58, &info)) {
+        BSString_Set_0d710((BSStr*)&self->unkA0, info.s2.c_str(), 0);
+        BSString_Set_0d710((BSStr*)&self->unk90, info.s1.c_str(), 0);
+        BSString_Set_0d710((BSStr*)&self->unk80, info.s0.c_str(), 0);
+        self->unk68 = info.f898;
 
-        const char* v9 = &str_Empty_19;
-        if (a1->unk48)
-            v9 = a1->unk48;
+        const char* folderSuffix = &str_Empty_19;
+        if (self->unk48)
+            folderSuffix = self->unk48;
 
-        FormatString_27190(&a1->unk08, "%s-%s.ckm", info.s0.c_str(), v9);
+        FormatString_27190(&self->unk08, "%s-%s.ckm", info.s0.c_str(), folderSuffix);
     }
 
     {
-        TempHandle th(get_arg_str((char*)a2));
-        BSPlatform_ContentId_assign((int*)&a1->unk18, (int*)th.data);
+        TempHandle th(get_arg_str((char*)source));
+        BSPlatform_ContentId_assign((int*)&self->unk18, (int*)th.data);
     }
 
-    BSString_Set_0d710((BSStr*)&a1->unk70, get_arg_str((char*)&a2->unk660), 0);
+    BSString_Set_0d710((BSStr*)&self->unk70, get_arg_str((char*)&source->unk660), 0);
 }

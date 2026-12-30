@@ -150,7 +150,7 @@ static_assert(sizeof(Struct_1410d6020_world) == 0xFC, "Struct_1410d6020_world la
 
 extern "C" int DAT_143271428;
 extern "C" float DAT_141b5be28;
-extern "C" void hkpContinuousSimulation_handleSimpleToi(char* a1, char* a2, char* a3, float a4, float a5);  // 1410d6d90
+extern "C" void hkpContinuousSimulation_handleSimpleToi(char* sim, char* worldRef, char* toi, float a4, float timeFraction);  // 1410d6d90
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
 
@@ -172,6 +172,7 @@ inline void releaseScope(char* w) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1410d6020(Struct_1410d6020_self* self, float maxTime) {
     int result = 0;
     for (;;) {
@@ -228,10 +229,10 @@ extern "C" int sub_1410d6020(Struct_1410d6020_self* self, float maxTime) {
                 float span = endT - t;
                 self->unk24 = t;
                 float inv = (span == 0.0f) ? 0.0f : kFloat_1_copy10 / span;
-                __declspec(align(16)) float v40[4] = {t, endT, span, inv};
+                __declspec(align(16)) float timeWindow[4] = {t, endT, span, inv};
                 hkpWorld* w2 = (hkpWorld*)self->unk18;
-                *(__m128*)((Struct_1410d6020_w2*)w2)->unk2B0 = *(__m128*)v40;
-                *(__m128*)((Struct_1410d6020_unkC8*)(void*)w2->collisionInput)->unk60 = *(__m128*)v40;
+                *(__m128*)((Struct_1410d6020_w2*)w2)->unk2B0 = *(__m128*)timeWindow;
+                *(__m128*)((Struct_1410d6020_unkC8*)(void*)w2->collisionInput)->unk60 = *(__m128*)timeWindow;
                 if (((Struct_1410d6020_rec*)rec)->unk08)
                     hkpContinuousSimulation_handleSimpleToi((char*)self, self->unk18, rec, self->unk2C, toiParam);
                 else

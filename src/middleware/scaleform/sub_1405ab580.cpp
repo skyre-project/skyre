@@ -23,8 +23,8 @@ struct KeyCleanup {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_1405ab580(char* a1) {
-    MarketplaceContent* obj = (MarketplaceContent*)FindMarketplaceContent(a1);
+extern "C" unsigned long long sub_1405ab580(char* contentRef /* src: GUESS (medium) */) {
+    MarketplaceContent* obj = (MarketplaceContent*)FindMarketplaceContent(contentRef);
     if (!obj || !obj->vf5())
         return -1;
 
@@ -46,13 +46,13 @@ extern "C" unsigned long long sub_1405ab580(char* a1) {
     const char* src2 = obj->unk20 ? (const char*)obj->unk20 : (const char*)str_Empty_19;
     BSString_Set_0d710(&s2, src2, 0);
 
-    const char* v6 = str_Empty_19;
+    const char* titleText = str_Empty_19;
     if (obj->unk40)
-        v6 = (const char*)obj->unk40;
-    const char* v3 = str_Empty_19;
+        titleText = (const char*)obj->unk40;
+    const char* descriptionText = str_Empty_19;
     if (obj->unk30)
-        v3 = (const char*)obj->unk30;
+        descriptionText = (const char*)obj->unk30;
 
-    void* r = BNETRequester_StartRequest_f55d0(g_pRequester, 0xde, key, v3, v6, 0);
+    void* r = BNETRequester_StartRequest_f55d0(g_pRequester, 0xde, key, descriptionText, titleText, 0);
     return (unsigned long long)r;
 }

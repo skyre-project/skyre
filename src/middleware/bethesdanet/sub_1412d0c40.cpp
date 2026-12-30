@@ -57,36 +57,37 @@ struct TempPtr {
 };
 }
 
-extern "C" void* sub_1412d0c40(uint64_t* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412d0c40(uint64_t* source /* src: GUESS (medium) */) {
     uint32_t state = 0;
-    Struct_1412d0c40_v2* v2 = (Struct_1412d0c40_v2*)g_bnet_ModDetails_dtor_pItem(0xCE0);
-    v2->unk00 = vtbl_141ae1758;
-    Struct_1412d0c40_rsi* rsi = (Struct_1412d0c40_rsi*)&v2->unk08;
+    Struct_1412d0c40_v2* dest = (Struct_1412d0c40_v2*)g_bnet_ModDetails_dtor_pItem(0xCE0);
+    dest->unk00 = vtbl_141ae1758;
+    Struct_1412d0c40_rsi* rsi = (Struct_1412d0c40_rsi*)&dest->unk08;
 
     {
         TempPtr v8_pair;
         TempPtr v10_pair;
 
-        void* v3 = (void*)a1[1];
-        void** v4;
-        void* v6;
-        if (v3) {
+        void* callable = (void*)source[1];
+        void** movedPair;
+        void* movedCallable;
+        if (callable) {
             typedef void** (*CloneFn)(void*, TempPtr*, char*, uint64_t);
-            CloneFn fn = *(CloneFn*)(*(char**)v3 + 0x10);
-            v4 = fn(v3, &v10_pair, (char*)&rsi->unk10, 0x60);
+            CloneFn fn = *(CloneFn*)(*(char**)callable + 0x10);
+            movedPair = fn(callable, &v10_pair, (char*)&rsi->unk10, 0x60);
             state = 1;
-            v6 = *v4;
+            movedCallable = *movedPair;
         } else {
             v8_pair.deleter = nullptr;
-            v4 = &v8_pair.obj;
+            movedPair = &v8_pair.obj;
             state = 2;
-            v6 = nullptr;
+            movedCallable = nullptr;
         }
 
-        rsi->unk00 = v6;
-        rsi->unk08 = v4[1];
-        v4[0] = nullptr;
-        v4[1] = nullptr;
+        rsi->unk00 = movedCallable;
+        rsi->unk08 = movedPair[1];
+        movedPair[0] = nullptr;
+        movedPair[1] = nullptr;
 
         if (state & 2) {
             state &= ~2u;
@@ -100,25 +101,25 @@ extern "C" void* sub_1412d0c40(uint64_t* a1) {
         }
     }
 
-    v2->unk78 = 0xFFFFFFFFFFFFFFFFULL;
-    v2->unk80 = 0;
-    v2->unk88 = 0;
-    v2->unk90 = 0;
-    v2->unk98 = 0;
-    v2->unkA0 = 0;
+    dest->unk78 = 0xFFFFFFFFFFFFFFFFULL;
+    dest->unk80 = 0;
+    dest->unk88 = 0;
+    dest->unk90 = 0;
+    dest->unk98 = 0;
+    dest->unkA0 = 0;
     _ReadWriteBarrier();
-    v2->unk88 = v2->unk80;
-    v2->unk8A0 = 0;
-    v2->unk8A8 = 0xFFFFFFFFFFFFFFFFULL;
-    v2->unk8B8 = 0;
-    v2->unk8C0 = 0;
-    v2->unkAC8 = 0;
-    v2->unkAD0 = 0;
-    v2->unkCD0 = 0;
-    v2->unkCD8 = 0;
+    dest->unk88 = dest->unk80;
+    dest->unk8A0 = 0;
+    dest->unk8A8 = 0xFFFFFFFFFFFFFFFFULL;
+    dest->unk8B8 = 0;
+    dest->unk8C0 = 0;
+    dest->unkAC8 = 0;
+    dest->unkAD0 = 0;
+    dest->unkCD0 = 0;
+    dest->unkCD8 = 0;
     _ReadWriteBarrier();
-    v2->unk78 = a1[0xF];
-    v2->unkCD0 = a1[0x19A];
-    v2->unk00 = vtbl_141ae1778;
-    return v2;
+    dest->unk78 = source[0xF];
+    dest->unkCD0 = source[0x19A];
+    dest->unk00 = vtbl_141ae1778;
+    return dest;
 }

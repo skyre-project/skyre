@@ -38,55 +38,56 @@ typedef unsigned long long (*VF0)(void*);
 #define VCALL(o, off, T) ((T)(*(char**)(*(char**)(o) + (off))))
 }
 
-extern "C" GFile* sub_140df6a30(const char* a1, unsigned a2, GFxLoadStates* a3, int* a4, int* a5, GString* a6 /* src: LE_MAP */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GFile* sub_140df6a30(const char* url /* src: GUESS (medium) */, unsigned openFlags /* src: GUESS (medium) */, GFxLoadStates* loadStates /* src: GUESS (medium) */, int* outFormat /* src: GUESS (medium) */, int* outMode /* src: GUESS (medium) */, GString* errorMessage /* src: LE_MAP */) {
     unsigned long long msg;
-    GFile* file = GFxLoadStates_OpenFile(a3, a1, a2, a4);
-    void* v10 = file;
+    GFile* file = GFxLoadStates_OpenFile(loadStates, url, openFlags, outFormat);
+    void* openedFile = file;
     if (file) {
         unsigned pos = ((unsigned long long (*)(void*)) * (void**)(*(char**)file + 0x20))(file);
-        int v14 = 1;
+        int loadMode = 1;
         union {
             int i;
             unsigned char b[4];
             unsigned short w[2];
-        } v23;
-        v23.i = 0;
-        unsigned v15 = pos;
+        } magicBytes;
+        magicBytes.i = 0;
+        unsigned savedPos = pos;
         int kind = 1;
-        if (((long long (*)(void*, void*, long long)) * (void**)(*(char**)v10 + 0x50))(v10, &v23, 4) > 0) {
-            switch ((char)v23.b[0]) {
+        if (((long long (*)(void*, void*, long long)) * (void**)(*(char**)openedFile + 0x50))(openedFile, &magicBytes, 4) > 0) {
+            switch ((char)magicBytes.b[0]) {
             case 0x43:
             case 0x46: {
-                unsigned char b1 = v23.b[1];
+                unsigned char b1 = magicBytes.b[1];
                 if (b1 != 0x57) goto L8;
-                if (v23.b[2] == 0x53) kind = 2;
+                if (magicBytes.b[2] == 0x53) kind = 2;
                 break;
             }
             case 0x44:
-                if (*(unsigned short*)&v23.b[1] == 0x5344) kind = 0xE;
+                if (*(unsigned short*)&magicBytes.b[1] == 0x5344) kind = 0xE;
                 break;
             case 0x47: {
-                unsigned char b1 = v23.b[1];
+                unsigned char b1 = magicBytes.b[1];
                 if (b1 == 0x49) {
-                    if (v23.w[1] == 0x3846) kind = 0xC;
+                    if (magicBytes.w[1] == 0x3846) kind = 0xC;
                 } else {
                 L8:
-                    if (v23.b[1] == 0x46 && v23.b[2] == 0x58) kind = 3;
+                    if (magicBytes.b[1] == 0x46 && magicBytes.b[2] == 0x58) kind = 3;
                 }
                 break;
             }
             case (char)0x89:
-                if (*(unsigned short*)&v23.b[1] == 0x4E50 && v23.b[3] == 0x47) kind = 0xB;
+                if (*(unsigned short*)&magicBytes.b[1] == 0x4E50 && magicBytes.b[3] == 0x47) kind = 0xB;
                 break;
             case (char)0xFF:
-                if (v23.b[1] == 0xD8) kind = 0xA;
+                if (magicBytes.b[1] == 0xD8) kind = 0xA;
                 break;
             default:
                 break;
             }
-            ((void (*)(void*, unsigned, unsigned)) * (void**)(*(char**)v10 + 0x70))(v10, v15, 0);
+            ((void (*)(void*, unsigned, unsigned)) * (void**)(*(char**)openedFile + 0x70))(openedFile, savedPos, 0);
             if (kind == 1) {
-                const char* name = ((const char* (*)(void*)) * (void**)(*(char**)v10 + 8))(v10);
+                const char* name = ((const char* (*)(void*)) * (void**)(*(char**)openedFile + 8))(openedFile);
                 if (name) {
                     char* dot = crt_strrchr_a97fe(name, 0x2E);
                     if (dot) {
@@ -95,13 +96,13 @@ extern "C" GFile* sub_140df6a30(const char* a1, unsigned a2, GFxLoadStates* a3, 
                 }
             }
         }
-        *a4 = kind;
+        *outFormat = kind;
         switch (kind) {
         case 2:
-            if ((a2 & 0x80000) == 0) goto L31;
+            if ((openFlags & 0x80000) == 0) goto L31;
             {
                 unsigned long long s;
-                GString_assign_fd1f0(a6, Scaleform_String_ctor(&s, "Error loading SWF file \"", a1, "\" - GFX file format expected\n"));
+                GString_assign_fd1f0(errorMessage, Scaleform_String_ctor(&s, "Error loading SWF file \"", url, "\" - GFX file format expected\n"));
                 msg = s;
             }
             goto L33;
@@ -111,16 +112,16 @@ extern "C" GFile* sub_140df6a30(const char* a1, unsigned a2, GFxLoadStates* a3, 
         case 0xB:
         case 0xD:
         case 0xE:
-            if ((a2 & 0x10000) == 0) goto L32;
-            v14 = 2;
+            if ((openFlags & 0x10000) == 0) goto L32;
+            loadMode = 2;
         L31:
-            *a5 = v14;
-            RefCountImpl_AddRef(v10);
+            *outMode = loadMode;
+            RefCountImpl_AddRef(openedFile);
             goto L37;
         default:
         L32: {
             unsigned long long s;
-            GString_assign_fd1f0(a6, Scaleform_String_ctor(&s, "Unknown file format at URL \"", a1, "\"\n"));
+            GString_assign_fd1f0(errorMessage, Scaleform_String_ctor(&s, "Unknown file format at URL \"", url, "\"\n"));
             msg = s;
         }
         L33:
@@ -131,11 +132,11 @@ extern "C" GFile* sub_140df6a30(const char* a1, unsigned a2, GFxLoadStates* a3, 
     }
     {
         unsigned long long s;
-        GString_assign_fd1f0(a6, Scaleform_String_ctor(&s, "GFxLoader failed to open \"", a1, "\"\n"));
+        GString_assign_fd1f0(errorMessage, Scaleform_String_ctor(&s, "GFxLoader failed to open \"", url, "\"\n"));
         ReleaseStr(s);
         file = 0;
     }
 L37:
-    if (v10) RefCountImpl_Release(v10);
+    if (openedFile) RefCountImpl_Release(openedFile);
     return file;
 }

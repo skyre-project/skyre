@@ -26,7 +26,7 @@ extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned 
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
 extern "C" void* sub_1412b71c0();
 extern "C" void DestroyObject_cbba0(void*** a);  // 1412cbba0
-extern "C" char* bnet_Mods_StartReviewContentRequest(char* a1, unsigned long long key, const char** contentId, void* a4);  // 1412e7410
+extern "C" char* bnet_Mods_StartReviewContentRequest(char* self, unsigned long long key, const char** contentId, void* factory);  // 1412e7410
 
 extern "C" char vtbl_141ad47d8[];
 extern "C" char vtbl_141ad4928[];

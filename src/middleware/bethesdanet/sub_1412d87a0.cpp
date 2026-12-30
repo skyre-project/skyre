@@ -23,16 +23,17 @@ struct Pair16 {
 };
 }
 
-extern "C" long long sub_1412d87a0(long long* a1, long long query /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412d87a0(long long* sharedRef /* src: GUESS (medium) */, long long query /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
-    Struct_1412d87a0_p1* p1 = (Struct_1412d87a0_p1*)a1[1];
+    Struct_1412d87a0_p1* controlBlock = (Struct_1412d87a0_p1*)sharedRef[1];
     Pair16 pr = {0, 0};
-    if (p1) {
-        _InterlockedIncrement((volatile long*)&p1->unk08);
-        p1 = (Struct_1412d87a0_p1*)a1[1];
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+        controlBlock = (Struct_1412d87a0_p1*)sharedRef[1];
     }
-    long long v9 = *a1;
-    pr.hi = (long long)p1;
-    pr.lo = v9;
+    long long sharedTarget = *sharedRef;
+    pr.hi = (long long)controlBlock;
+    pr.lo = sharedTarget;
     return bnet_Mods_GetStatsTimeSeriesRequest_ctor(obj, &pr, query, callback);
 }

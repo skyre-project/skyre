@@ -16,28 +16,28 @@ static_assert(sizeof(Struct_140d452f0_a1) == 0x18, "Struct_140d452f0_a1 layout")
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long GArrayDataBase_Reserve_50060(void*, void*, unsigned long long);  // 140d50060
 
-extern "C" long long sub_140d452f0(Struct_140d452f0_a1* a1) {
-    s64 result = a1->unk10;
-    if (a1->unk08) {
+extern "C" long long sub_140d452f0(Struct_140d452f0_a1* dataBlock /* src: GUESS (high) */) {
+    s64 result = dataBlock->unk10;
+    if (dataBlock->unk08) {
         if (((unsigned long long)result & 0xFFFFFFFFFFFFFFFEULL) != 0) {
-            if (a1->unk00) {
+            if (dataBlock->unk00) {
                 GMemoryHeap* obj = GMemory_pGlobalHeap;
-                result = ((long long (*)(void*, void*))obj->vtbl->Free)(obj, (void*)(a1->unk00));
-                a1->unk00 = 0;
+                result = ((long long (*)(void*, void*))obj->vtbl->Free)(obj, (void*)(dataBlock->unk00));
+                dataBlock->unk00 = 0;
             }
-            a1->unk10 = 0;
-            a1->unk08 = 0;
+            dataBlock->unk10 = 0;
+            dataBlock->unk08 = 0;
             return result;
         }
-        a1->unk08 = 0;
+        dataBlock->unk08 = 0;
         return result;
     } else {
         if (result == 0) {
-            result = GArrayDataBase_Reserve_50060(a1, a1, 0);
-            a1->unk08 = 0;
+            result = GArrayDataBase_Reserve_50060(dataBlock, dataBlock, 0);
+            dataBlock->unk08 = 0;
             return result;
         }
-        a1->unk08 = 0;
+        dataBlock->unk08 = 0;
         return result;
     }
 }

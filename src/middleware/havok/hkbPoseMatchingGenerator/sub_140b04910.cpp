@@ -11,21 +11,22 @@
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" long long sub_140b04910(hkbPoseMatchingGenerator* a1) {
-    long long result = a1->Deactivate_01b00();
-    HavokPoseMatchEntry* v3 = (HavokPoseMatchEntry*)a1->poseMatchingUtility;
-    if (v3) {
-        int v4 = v3->flags;
-        v3->poseIndex = 0;
-        if (v4 >= 0) {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(v3->data, (((unsigned int)v4) & 0x3fffffffu) << 5);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140b04910(hkbPoseMatchingGenerator* self /* src: GUESS (medium) */) {
+    long long result = self->Deactivate_01b00();
+    HavokPoseMatchEntry* matchEntry = (HavokPoseMatchEntry*)self->poseMatchingUtility;
+    if (matchEntry) {
+        int entryFlags = matchEntry->flags;
+        matchEntry->poseIndex = 0;
+        if (entryFlags >= 0) {
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(matchEntry->data, (((unsigned int)entryFlags) & 0x3fffffffu) << 5);
         }
-        v3->data = 0;
-        v3->flags = 0x80000000u;
+        matchEntry->data = 0;
+        matchEntry->flags = 0x80000000u;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* o = tls->heap;
-        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)o)->blockFree)(o, v3, 0x30);
+        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)o)->blockFree)(o, matchEntry, 0x30);
     }
-    a1->poseMatchingUtility = 0;
+    self->poseMatchingUtility = 0;
     return result;
 }

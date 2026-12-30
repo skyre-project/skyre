@@ -18,19 +18,19 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Mods_PurchaseRequest_ctor_72fc0(void*, void*, void*, void*);  // 141372fc0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_1412d94c0(void** a1, void** priceIdPtr /* src: GUESS (medium) */, void* a3) {
+extern "C" void* sub_1412d94c0(void** sharedRef /* src: GUESS (medium) */, void** priceIdPtr /* src: GUESS (medium) */, void* callbackRef /* src: GUESS (medium) */) {
     void* pair[2];
-    void* v6 = g_bnet_ModDetails_dtor_pItem(0x23040);
-    Struct_1412d94c0_v7* controlBlock = (Struct_1412d94c0_v7*)a1[1];
+    void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
+    Struct_1412d94c0_v7* controlBlock = (Struct_1412d94c0_v7*)sharedRef[1];
     pair[0] = 0;
     pair[1] = 0;
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->unk08);
-        controlBlock = (Struct_1412d94c0_v7*)a1[1];
+        controlBlock = (Struct_1412d94c0_v7*)sharedRef[1];
     }
-    void* sessionObject = *a1;
+    void* sessionObject = *sharedRef;
     void* priceId = *priceIdPtr;
     pair[1] = controlBlock;
     pair[0] = sessionObject;
-    return bnet_Mods_PurchaseRequest_ctor_72fc0(v6, pair, priceId, a3);
+    return bnet_Mods_PurchaseRequest_ctor_72fc0(requestMem, pair, priceId, callbackRef);
 }

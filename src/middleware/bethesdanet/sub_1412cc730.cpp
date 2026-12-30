@@ -29,18 +29,18 @@ static_assert(sizeof(Struct_1412cc730_node) == 0x48, "Struct_1412cc730_node layo
 }
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" long long BSPlatform_ModCategories_Request(unsigned int* a1);  // 1412cc830
+extern "C" long long BSPlatform_ModCategories_Request(unsigned int* self);  // 1412cc830
 extern "C" void StringList_Clear(void*** head);  // 1412ce320
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1412cc730(Struct_1412cc730_a1* a1) {
-    void*** head = (void***)&a1->names;
+extern "C" long long sub_1412cc730(Struct_1412cc730_a1* self /* src: GUESS (medium) */) {
+    void*** head = (void***)&self->names;
     if (*head)
         StringList_Clear(head);
 
-    Struct_1412cc730_node* node = (Struct_1412cc730_node*)a1->categories;
+    Struct_1412cc730_node* node = (Struct_1412cc730_node*)self->categories;
     if (node) {
         do {
             char* next = node->unk20;
@@ -64,8 +64,8 @@ extern "C" long long sub_1412cc730(Struct_1412cc730_a1* a1) {
             operator_delete_sized((__int64)node);
             node = (Struct_1412cc730_node*)next;
         } while (node);
-        a1->categories = nullptr;
+        self->categories = nullptr;
     }
-    a1->operation = -1;
-    return BSPlatform_ModCategories_Request((unsigned int*)a1);
+    self->operation = -1;
+    return BSPlatform_ModCategories_Request((unsigned int*)self);
 }

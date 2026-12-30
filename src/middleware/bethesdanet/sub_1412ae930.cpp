@@ -34,28 +34,29 @@ struct Slot {
 };
 }
 
-extern "C" long long* sub_1412ae930(unsigned long long* a1, long long* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_1412ae930(unsigned long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Slot s10;
     Slot s40;
     unsigned char flags;
     long long* r6;
-    long long v8;
+    long long savedValue;
     Struct_1412ae930_o* o = (Struct_1412ae930_o*)g_bnet_ModDetails_dtor_pItem(0x19f8);
     o->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
-    if (a1[1]) {
-        void* obj = (void*)a1[1];
+    if (source[1]) {
+        void* obj = (void*)source[1];
         long long* (*fn)(void*, Slot*, void*, int, int, unsigned long long) =
             (long long* (*)(void*, Slot*, void*, int, int, unsigned long long))(*(void***)obj)[2];
         r6 = fn(obj, &s40, &o->unk18, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
         flags = 4;
-        v8 = *r6;
+        savedValue = *r6;
     } else {
         s10.f = 0;
         r6 = (long long*)&s10;
         flags = 8;
-        v8 = 0;
+        savedValue = 0;
     }
-    o->unk08 = v8;
+    o->unk08 = savedValue;
     o->unk10 = r6[1];
     r6[0] = 0;
     r6[1] = 0;
@@ -73,10 +74,10 @@ extern "C" long long* sub_1412ae930(unsigned long long* a1, long long* a2) {
     bnet_DocumentStatus_ctor_abc90(&o->unk98);
     o->unk19E8 = 0;
     o->unk19F0 = 0;
-    o->unk78 = a1[0xF];
-    o->unk19E8 = a1[0x33d];
+    o->unk78 = source[0xF];
+    o->unk19E8 = source[0x33d];
     o->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
-    *a2 = (long long)o;
-    a2[1] = (long long)bnet_DeleteObject_a8f60;
-    return a2;
+    *out = (long long)o;
+    out[1] = (long long)bnet_DeleteObject_a8f60;
+    return out;
 }

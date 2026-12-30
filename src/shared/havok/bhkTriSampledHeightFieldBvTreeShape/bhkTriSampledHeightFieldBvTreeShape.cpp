@@ -186,7 +186,7 @@ extern "C" void hkBaseObject_dtor_46df0(void** a);  // 140b46df0
 extern "C" void hkpSampledHeightFieldShape_ctor(void* p, void* q, int n);  // 140b46cd0
 extern "C" void* hkpCompressedSampledHeightFieldShape_ctor_48490(void* self, void* src);  // 140b48490
 extern "C" char* hkpTriSampledHeightFieldCollection_ctor(hkpTriSampledHeightFieldCollection* self, char* a2, float a3);  // 140b4a3b0
-extern "C" char* hkpTriSampledHeightFieldBvTreeShape_ctor(hkpTriSampledHeightFieldBvTreeShape* self, char* shape, char a3);  // 140b49920
+extern "C" char* hkpTriSampledHeightFieldBvTreeShape_ctor(hkpTriSampledHeightFieldBvTreeShape* self, char* shape, char rejectFlag);  // 140b49920
 extern "C" long long hkpMeshWeldingUtility_computeWeldingInfo(void* a1, void* a2, int a3, unsigned char a4, unsigned char a5);  // 140b37940
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 extern "C" unsigned long DAT_14325a844;

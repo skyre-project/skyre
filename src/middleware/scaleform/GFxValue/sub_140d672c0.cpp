@@ -54,10 +54,11 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" char DAT_141a2c468[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d672c0(GASMovieClipObject* self, char* stringContext, GASObject* protoObj) {
-    alignas(8) unsigned char v13_ff[0x20];  // frame_fix: retail frame object v13 (v13,v14,v15), class 20
+    alignas(8) unsigned char v13_ff[0x20];  // frame_fix: retail frame object ctorSlot (ctorSlot,v14,v15), class 20
     typedef void* v13_ff_t;
-    v13_ff_t& v13 = *reinterpret_cast<v13_ff_t*>(v13_ff + 0x0);
+    v13_ff_t& ctorSlot = *reinterpret_cast<v13_ff_t*>(v13_ff + 0x0);
     typedef char* v14_ff_t;
     v14_ff_t& curP = *reinterpret_cast<v14_ff_t*>(v13_ff + 0x8);
     typedef volatile char* v15_ff_t;
@@ -67,9 +68,9 @@ extern "C" void sub_140d672c0(GASMovieClipObject* self, char* stringContext, GAS
         char* unk00 = (char*)(*(void**)self);
         char* constructorName = *(char**)stringContext + 0x280;
         propertyFlags = 3;
-        *(unsigned char*)&v13 = 0xA;
-        (*(void (**)(char*, char*, char*, char*, char*))(unk00 + 0x50))((char*)self, stringContext, constructorName, (char*)&v13, (char*)&propertyFlags);
-        GASValue_dtor((char*)&v13);
+        *(unsigned char*)&ctorSlot = 0xA;
+        (*(void (**)(char*, char*, char*, char*, char*))(unk00 + 0x50))((char*)self, stringContext, constructorName, (char*)&ctorSlot, (char*)&propertyFlags);
+        GASValue_dtor((char*)&ctorSlot);
     }
     if (protoObj) {
         protoObj->RefCount = (protoObj->RefCount + 1) & 0x8FFFFFFFu;
@@ -86,7 +87,7 @@ extern "C" void sub_140d672c0(GASMovieClipObject* self, char* stringContext, GAS
     }
     self->RefCount = protoObj;
     if (protoObj && (*(unsigned (**)(char*))((Struct_140d672c0_unk20*)protoObj->objectInterfaceVtable)->unk10)((char*)(Struct_140d672c0_unk20**)&protoObj->objectInterfaceVtable) != 0xB) {
-        v13 = DAT_141a2c468;
+        ctorSlot = DAT_141a2c468;
         {
             Struct_140d672c0_p* p = (Struct_140d672c0_p*)((char*)self - 0x20);
             if (p) {
@@ -97,7 +98,7 @@ extern "C" void sub_140d672c0(GASMovieClipObject* self, char* stringContext, GAS
         {
             char* unk20 = (char*)((Struct_140d672c0_unk10*)self->RefCount)->unk20;
             curStringContext = stringContext;
-            (*(void (**)(char*, char*, char*, int, void*))(*(char**)unk20 + 0x40))(unk20, stringContext, (char*)&v13, 0xD, nullptr);
+            (*(void (**)(char*, char*, char*, int, void*))(*(char**)unk20 + 0x40))(unk20, stringContext, (char*)&ctorSlot, 0xD, nullptr);
         }
         {
             Struct_140d672c0_v11* object = (Struct_140d672c0_v11*)curP;

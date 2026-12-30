@@ -141,34 +141,36 @@ char* hkCpuJobThreadPool::ctor(char* object /* src: GUESS (low) */) {
 }
 
 // sub_1410e5130  name: hkCpuJobThreadPool::addThread  // src: HAVOK_SDK (declared in hkCpuJobThreadPool.h; fills the next worker thread record and starts the thread)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1410e5130: init per-thread slot at a1+idx*0x40, GetSystemInfo modulo, spawn via sub_140ab3680, bump counter.
 __int64 hkCpuJobThreadPool::addThread() {
     SKD_FN(1410e5130);
-    Struct_1410e5130_v2* v2 = (Struct_1410e5130_v2*)&((Struct_1410e5130_this_el*)this)[(__int64)this->sharedThreadData.numThreads];
-    v2->unk10 = &this->sharedThreadData;
-    v2->unk28 = this->sharedThreadData.numThreads + 1;
-    v2->unk40 = 0;
-    v2->unk48 = 0;
-    v2->unk30 = 0;
+    Struct_1410e5130_v2* threadRecord = (Struct_1410e5130_v2*)&((Struct_1410e5130_this_el*)this)[(__int64)this->sharedThreadData.numThreads];
+    threadRecord->unk10 = &this->sharedThreadData;
+    threadRecord->unk28 = this->sharedThreadData.numThreads + 1;
+    threadRecord->unk40 = 0;
+    threadRecord->unk48 = 0;
+    threadRecord->unk30 = 0;
     SYSTEM_INFO si;
     GetSystemInfo(&si);
-    v2->unk2C = v2->unk28 % (int)si.dwNumberOfProcessors;
-    __int64 result = ((__int64 (*)(void*, void*, void*, __int64, int))hkThread_startThread)(&v2->unk18, (void*)hkWorkerThreadFunc, &v2->unk10,
+    threadRecord->unk2C = threadRecord->unk28 % (int)si.dwNumberOfProcessors;
+    __int64 result = ((__int64 (*)(void*, void*, void*, __int64, int))hkThread_startThread)(&threadRecord->unk18, (void*)hkWorkerThreadFunc, &threadRecord->unk10,
                                                                                             (long long)this->threadName, this->stackSize);
     ++this->sharedThreadData.numThreads;
     return result;
 }
 
 // sub_1410e51d0  name: hkCpuJobThreadPool::removeThread  // src: HAVOK_SDK (declared in hkCpuJobThreadPool.h; tells the last worker thread to end and waits until it has)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_1410e51d0: decrement slot counter at +0x320, set record flag, call two helpers, tail-return sub_140ab3720 result.
 int hkCpuJobThreadPool::removeThread() {
     SKD_FN(1410e51d0);
     int n = --this->sharedThreadData.numThreads;
-    long long v2 = (long long)this->sharedThreadData.numThreads << 6;
-    *(char*)&((Struct_1410e51d0_this*)((char*)this + v2))->unk30 = 1;
-    hkSemaphoreBusyWait_release((char*)&this->workerThreads[0].semaphore.semaphore + v2, (char*)1);
+    long long recordOffset = (long long)this->sharedThreadData.numThreads << 6;
+    *(char*)&((Struct_1410e51d0_this*)((char*)this + recordOffset))->unk30 = 1;
+    hkSemaphoreBusyWait_release((char*)&this->workerThreads[0].semaphore.semaphore + recordOffset, (char*)1);
     WaitForHandleInfinite(&this->sharedThreadData.workerThreadFinished.semaphore);
-    return hkStackTracer_refreshSymbols_b3720((void**)((char*)&this->workerThreads[0].thread.thread + v2));
+    return hkStackTracer_refreshSymbols_b3720((void**)((char*)&this->workerThreads[0].thread.thread + recordOffset));
 }
 
 // sub_1410e4fb0  name: hkCpuJobThreadPool::isProcessing  // src: HAVOK_SDK (slot 0x5 of hkCpuJobThreadPool: bool isProcessing(); class hkCpuJobThreadPool by the exe's RTTI, vtbl_141a96f98+0x28)

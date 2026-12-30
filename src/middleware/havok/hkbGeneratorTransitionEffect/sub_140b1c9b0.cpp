@@ -9,6 +9,7 @@ extern "C" void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDur
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140b1c9b0(hkbGeneratorTransitionEffect* self, hkbContext* context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
     hkbGeneratorTransitionEffect* p = self;
     char stage = p->stage;
@@ -17,20 +18,20 @@ extern "C" unsigned int sub_140b1c9b0(hkbGeneratorTransitionEffect* self, hkbCon
     if (p->duration == 0.0f) {
         p->stage = (p->effectiveBlendInDuration == 0.0f) ? 1 : 0;
     } else {
-        float v11, v12;
-        hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(self, &v12, &v11);
+        float blendOut, blendIn;
+        hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(self, &blendIn, &blendOut);
         float timeInTransition = p->timeInTransition;
         char stageAtEnd;
-        if (timeInTransition >= v12)
-            stageAtEnd = (v11 > (p->duration - timeInTransition)) + 1;
+        if (timeInTransition >= blendIn)
+            stageAtEnd = (blendOut > (p->duration - timeInTransition)) + 1;
         else
             stageAtEnd = 0;
         char reloadedStage = p->stage;
-        char* laterStage = (char*)&v12;
-        *(char*)&v11 = stageAtEnd;
-        *(char*)&v12 = reloadedStage;
+        char* laterStage = (char*)&blendIn;
+        *(char*)&blendOut = stageAtEnd;
+        *(char*)&blendIn = reloadedStage;
         if (reloadedStage <= stageAtEnd)
-            laterStage = (char*)&v11;
+            laterStage = (char*)&blendOut;
         p->stage = *laterStage;
     }
     bool result = (char)p->updateActiveNodes != 0;

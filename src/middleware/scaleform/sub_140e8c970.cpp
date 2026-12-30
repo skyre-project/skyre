@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140e8c970_p) == 0x10, "Struct_140e8c970_p layout");
 }
 typedef unsigned char (*CmpFn)(void*, void*);
 
-extern "C" void sub_140e8c970(long long* a1, long long lo, long long hi, CmpFn cmp) {
+extern "C" void sub_140e8c970(long long* arrayRef /* src: GUESS (medium) */, long long lo, long long hi, CmpFn cmp) {
     if ((unsigned long long)(hi - lo) < 2) return;
 
     long long stack[80];
@@ -23,30 +23,30 @@ extern "C" void sub_140e8c970(long long* a1, long long lo, long long hi, CmpFn c
             long long i = lo + 1;
             if (hi - lo <= 9) break;
             long long j = hi - 1;
-            void** arr = *(void***)a1;
+            void** arr = *(void***)arrayRef;
             long long mid = (hi - lo) / 2 + lo;
             {
                 void* t = arr[lo];
                 arr[lo] = arr[mid];
                 arr[mid] = t;
             }
-            arr = *(void***)a1;
+            arr = *(void***)arrayRef;
             if (cmp(arr[j], arr[i])) {
-                arr = *(void***)a1;
+                arr = *(void***)arrayRef;
                 void* t = arr[j];
                 arr[j] = arr[i];
                 arr[i] = t;
             }
-            arr = *(void***)a1;
+            arr = *(void***)arrayRef;
             if (cmp(arr[lo], arr[i])) {
-                arr = *(void***)a1;
+                arr = *(void***)arrayRef;
                 void* t = arr[lo];
                 arr[lo] = arr[i];
                 arr[i] = t;
             }
-            arr = *(void***)a1;
+            arr = *(void***)arrayRef;
             if (cmp(arr[j], arr[lo])) {
-                arr = *(void***)a1;
+                arr = *(void***)arrayRef;
                 void* t = arr[j];
                 arr[j] = arr[lo];
                 arr[lo] = t;
@@ -55,13 +55,13 @@ extern "C" void sub_140e8c970(long long* a1, long long lo, long long hi, CmpFn c
             for (;;) {
                 do {
                     ++i;
-                    arr = *(void***)a1;
+                    arr = *(void***)arrayRef;
                 } while (cmp(arr[i], arr[lo]));
                 do {
                     --j;
-                    arr = *(void***)a1;
+                    arr = *(void***)arrayRef;
                 } while (cmp(arr[lo], arr[j]));
-                arr = *(void***)a1;
+                arr = *(void***)arrayRef;
                 ej = arr[j];
                 if (i > j) break;
                 void* t = arr[i];
@@ -92,16 +92,16 @@ extern "C" void sub_140e8c970(long long* a1, long long lo, long long hi, CmpFn c
         long long cur = lo;
         if (k < hi) {
             do {
-                void** arr = *(void***)a1;
+                void** arr = *(void***)arrayRef;
                 if (cmp(arr[cur + 1], arr[cur])) {
                     for (;;) {
-                        Struct_140e8c970_p* p = (Struct_140e8c970_p*)(*(void***)a1 + cur);
+                        Struct_140e8c970_p* p = (Struct_140e8c970_p*)(*(void***)arrayRef + cur);
                         void* t = p->unk08;
                         p->unk08 = p->unk00;
                         p->unk00 = t;
                         if (cur == lo) break;
                         --cur;
-                        arr = *(void***)a1;
+                        arr = *(void***)arrayRef;
                         if (!cmp(arr[cur + 1], arr[cur])) break;
                     }
                 }

@@ -55,8 +55,8 @@ struct EHGuard {
 
 }  // namespace
 
-extern "C" char sub_1409630f0(Struct_1409630f0_a1* a1, const char* src /* src: GUESS (medium) */) {
-    if (!a1 || !src)
+extern "C" char sub_1409630f0(Struct_1409630f0_a1* messageBox /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */) {
+    if (!messageBox || !src)
         return 0;
 
     IMenu* mgr = (IMenu*)g_pMessageBoxMenu;
@@ -75,10 +75,10 @@ extern "C" char sub_1409630f0(Struct_1409630f0_a1* a1, const char* src /* src: G
         reinterpret_cast<void(__cdecl*)(void*)>(&GFxValue_Release));
     resp.index = 1;
 
-    BSString_Set_0d710(reinterpret_cast<BSStr*>((char*)&a1->unk10), src, 0);
+    BSString_Set_0d710(reinterpret_cast<BSStr*>((char*)&messageBox->unk10), src, 0);
     const char* str = str_Empty_19;
-    if (a1->unk10)
-        str = (const char*)a1->unk10;
+    if (messageBox->unk10)
+        str = (const char*)messageBox->unk10;
 
     GFxValue tmp;
     tmp.pObjectInterface = nullptr;
@@ -106,7 +106,7 @@ extern "C" char sub_1409630f0(Struct_1409630f0_a1* a1, const char* src /* src: G
         GFxValue_ObjectInterface_ObjectRelease(tmp.pObjectInterface, reinterpret_cast<char*>(&tmp), reinterpret_cast<int*>(const_cast<char*>(tmp.value)));
     }
 
-    char flag = a1->unk4D;
+    char flag = messageBox->unk4D;
     tmp.pObjectInterface = nullptr;
     tmp.type = 2;
     *reinterpret_cast<char*>(&tmp.value) = flag;

@@ -43,20 +43,21 @@ struct Frame {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dcf4b0(GASFnCall* fnCall) {
     if (GASFnCall_CheckThisPtr(fnCall, 0x2b)) {
         char* thisPtr = (char*)fnCall->ThisPtr;
         GVClass_141a2c670* arrayObject = 0;
         Struct_140dcf4b0_v4* textSnapshot = (Struct_140dcf4b0_v4*)(thisPtr ? thisPtr - 0x20 : 0);
         if (textSnapshot && fnCall->NArgs >= 2) {
-            char* v5 = GASFnCall_Arg((char*)fnCall, 0);
-            unsigned long long beginIndex = (unsigned int)((unsigned long long (*)(char*, char*))GASValue_ToUInt32)(v5, (char*)fnCall->Env);
+            char* beginArgument = GASFnCall_Arg((char*)fnCall, 0);
+            unsigned long long beginIndex = (unsigned int)((unsigned long long (*)(char*, char*))GASValue_ToUInt32)(beginArgument, (char*)fnCall->Env);
             char* endArgument = GASFnCall_Arg((char*)fnCall, 1);
             unsigned long long endIndex = (unsigned int)((unsigned long long (*)(char*, char*))GASValue_ToUInt32)(endArgument, (char*)fnCall->Env);
             GMemoryHeap* contextHeap = (GMemoryHeap*)(*(char**)&fnCall->Env->StringContext_pContext->pHeap);
-            char* v10 = (char*)contextHeap->vtbl->Alloc_A(contextHeap, 0x98, 0);
-            if (v10)
-                arrayObject = GASArrayObject_ctor_6aaf0(v10, (char*)fnCall->Env);
+            char* arrayAlloc = (char*)contextHeap->vtbl->Alloc_A(contextHeap, 0x98, 0);
+            if (arrayAlloc)
+                arrayObject = GASArrayObject_ctor_6aaf0(arrayAlloc, (char*)fnCall->Env);
             GASEnvironment* environment = fnCall->Env;
             Frame f;
             GFxMatrix2D_SetIdentity(f.v14);

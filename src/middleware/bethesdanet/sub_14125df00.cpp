@@ -21,10 +21,11 @@ static_assert(sizeof(Struct_14125df00_v1) == 0x18, "Struct_14125df00_v1 layout")
 }
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 
-extern "C" void sub_14125df00(Struct_14125df00_a1* a1) {
-    Struct_14125df00_v1* v1 = (Struct_14125df00_v1*)&a1->unk210;
-    if (v1->unk00) {
-        BSTArrayHeapAllocator_Deallocate((void**)v1);
-        v1->unk10 = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14125df00(Struct_14125df00_a1* self /* src: GUESS (medium) */) {
+    Struct_14125df00_v1* innerArray = (Struct_14125df00_v1*)&self->unk210;
+    if (innerArray->unk00) {
+        BSTArrayHeapAllocator_Deallocate((void**)innerArray);
+        innerArray->unk10 = 0;
     }
 }

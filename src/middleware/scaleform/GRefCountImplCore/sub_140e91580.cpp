@@ -19,6 +19,6 @@ struct Struct_140e91580_a2 {
 };
 static_assert(sizeof(Struct_140e91580_a2) == 0xC, "Struct_140e91580_a2 layout");
 }
-extern "C" bool sub_140e91580(const Struct_140e91580_a1* a1, const Struct_140e91580_a2* a2) {
-    return a2->unk08 > a1->unk08;
+extern "C" bool sub_140e91580(const Struct_140e91580_a1* lhsRec /* src: GUESS (high) */, const Struct_140e91580_a2* rhsRec /* src: GUESS (high) */) {
+    return rhsRec->unk08 > lhsRec->unk08;
 }

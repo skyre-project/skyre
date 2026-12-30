@@ -5,13 +5,13 @@
 
 extern "C" long long BSTHashMap_Resize_84030(Struct_140d7e9d0* table, void* a2, unsigned long long newCount);  // 140d84030
 
-extern "C" long long sub_140d7e9d0(Struct_140d7e9d0* table /* src: GUESS (medium) */, void* a2) {
+extern "C" long long sub_140d7e9d0(Struct_140d7e9d0* table /* src: GUESS (medium) */, void* heapHint /* src: GUESS (medium) */) {
     long long* tbl = (long long*)table->unk00;
     if (!tbl)
-        return BSTHashMap_Resize_84030(table, a2, 8);
+        return BSTHashMap_Resize_84030(table, heapHint, 8);
     unsigned long long cap = tbl[1];
     unsigned long long count = tbl[0];
     if (5 * count > 4 * cap + 4)
-        return BSTHashMap_Resize_84030(table, a2, 2 * cap + 2);
+        return BSTHashMap_Resize_84030(table, heapHint, 2 * cap + 2);
     return count;
 }

@@ -18,14 +18,14 @@ extern "C" int DAT_1420d5024;
 typedef int (*vfmt_t)(char*, unsigned long long, const char*, void*);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_14128dce0(long long* object /* src: GUESS (low) */, const char* a2, void* a3) {
-    int result = ((vfmt_t)&bnet_FormatText_Thunk)(nullptr, 0, a2, a3);
+extern "C" int sub_14128dce0(long long* object /* src: GUESS (low) */, const char* format /* src: GUESS (medium) */, void* a3) {
+    int result = ((vfmt_t)&bnet_FormatText_Thunk)(nullptr, 0, format, a3);
     if (result >= 0) {
         long long capacityEnd = object[2];
         char* buffer = (char*)object[0];
         unsigned long long savedResult = (unsigned long long)(long long)result;
         unsigned long long maxLength = (capacityEnd == object[0]) ? 0x7F : (unsigned long long)(capacityEnd - object[0] - 1);
-        unsigned long long v12 = 0x80;
+        unsigned long long bufferSize = 0x80;
         if (savedResult > maxLength) {
             unsigned long long capacity = savedResult + 1;
             if (capacity > 0x80) {
@@ -48,10 +48,10 @@ extern "C" int sub_14128dce0(long long* object /* src: GUESS (low) */, const cha
         }
         long long allocated = capacityEnd - (long long)buffer;
         if (allocated)
-            v12 = allocated;
+            bufferSize = allocated;
         else
             buffer = (char*)(object + 4);
-        result = ((vfmt_t)&bnet_FormatText_Thunk)(buffer, v12, a2, a3);
+        result = ((vfmt_t)&bnet_FormatText_Thunk)(buffer, bufferSize, format, a3);
         long long secondAllocated = object[2] - object[0];
         unsigned long long secondMaxLength = (secondAllocated == 0) ? 0x7F : (unsigned long long)(secondAllocated - 1);
         if (result < 0 || (unsigned long long)(long long)result > secondMaxLength) {

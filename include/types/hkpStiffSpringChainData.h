@@ -63,7 +63,7 @@ struct hkpStiffSpringChainData : public hkpConstraintChainData {
     unsigned char _pad_4C[0x4];
 
     // ---- class methods ----
-    SKD_METHOD void getRuntimeInfo_140b78290(bool a2, uint32_t* a3); // sub_140b78290
+    SKD_METHOD void getRuntimeInfo_140b78290(bool wantInfo /* src: GUESS (medium) */, uint32_t* runtimeInfo /* src: GUESS (medium) */); // sub_140b78290
 };
 
 static_assert(sizeof(hkpStiffSpringChainData) == 0x50, "hkpStiffSpringChainData layout");

@@ -9,29 +9,30 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
 
-extern "C" void** sub_1410d16c0(hkbSetBehaviorCommand* a1) {
-    void** arr = (void**)a1->referencedBehaviors.data;
-    long long i = (int)(a1->referencedBehaviors.size - 1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_1410d16c0(hkbSetBehaviorCommand* self /* src: GUESS (medium) */) {
+    void** arr = (void**)self->referencedBehaviors.data;
+    long long i = (int)(self->referencedBehaviors.size - 1);
     for (; i >= 0; i--) {
         void* p = arr[i];
         if (p)
             hkReferencedObject_RemoveReference((RefObj*)p);
         arr[i] = 0;
     }
-    int v = a1->referencedBehaviors.capacityAndFlags;
-    a1->referencedBehaviors.size = 0;
+    int v = self->referencedBehaviors.capacityAndFlags;
+    self->referencedBehaviors.size = 0;
     if (v >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->referencedBehaviors.data, (unsigned int)((v & 0x3fffffff) << 3));
-    a1->referencedBehaviors.data = 0;
-    a1->referencedBehaviors.capacityAndFlags = 0x80000000u;
-    hkbGenerator* p1 = a1->rootGenerator;
-    if (p1)
-        hkReferencedObject_RemoveReference((RefObj*)p1);
-    a1->rootGenerator = 0;
-    hkbBehaviorGraph* p2 = a1->behavior;
-    if (p2)
-        hkReferencedObject_RemoveReference((RefObj*)p2);
-    a1->behavior = 0;
-    *(void**)a1 = hkBaseObject_vftable;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->referencedBehaviors.data, (unsigned int)((v & 0x3fffffff) << 3));
+    self->referencedBehaviors.data = 0;
+    self->referencedBehaviors.capacityAndFlags = 0x80000000u;
+    hkbGenerator* rootGen = self->rootGenerator;
+    if (rootGen)
+        hkReferencedObject_RemoveReference((RefObj*)rootGen);
+    self->rootGenerator = 0;
+    hkbBehaviorGraph* graphRef = self->behavior;
+    if (graphRef)
+        hkReferencedObject_RemoveReference((RefObj*)graphRef);
+    self->behavior = 0;
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

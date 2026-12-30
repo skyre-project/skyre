@@ -71,16 +71,17 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASFunctionRef* sub_140ddd050(GASFunctionRef* functionRef, Struct_140ddd050_a2* object /* src: GUESS (low) */) {
     Ctx18 ctx;
     ctx.p = (char*)object;
     ctx.b = 8;
     char* obj = object->pHeap;
-    void* v5 = (*(void* (**)(void*, unsigned, int))(*(char**)obj + 0x50))(obj, 0x70u, 0);
+    void* allocMemory = (*(void* (**)(void*, unsigned, int))(*(char**)obj + 0x50))(obj, 0x70u, 0);
     Struct_140ddd050_v6* objectProto = 0;
     void* capabilitiesCtorFunction;
-    if (v5)
-        capabilitiesCtorFunction = GASCapabilitiesCtorFunction_ctor(v5, &ctx);
+    if (allocMemory)
+        capabilitiesCtorFunction = GASCapabilitiesCtorFunction_ctor(allocMemory, &ctx);
     else
         capabilitiesCtorFunction = 0;
     functionRef->Flags = 0;

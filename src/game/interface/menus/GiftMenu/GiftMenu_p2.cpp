@@ -22,7 +22,7 @@ extern "C" void BSTArrayBase_Resize_05c70(void* a, void* unused, long long n);  
 extern "C" long long ReleaseGFxValueArray(void* entries, long long count);  // 140905220
 extern "C" void* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
-extern "C" void ItemList_AddCategories(char* a1, const char* a2, bool flag);  // 1409404e0
+extern "C" void ItemList_AddCategories(char* list, const char* filterName, bool flag);  // 1409404e0
 extern "C" long long FxValue_AssignAndInvokeCall(void* ctx, int* val, Provider* prov);  // 14117a9d0
 extern "C" void* vtbl_14196f3b0;
 extern "C" unsigned int DAT_143230774;

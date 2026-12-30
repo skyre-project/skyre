@@ -36,16 +36,17 @@ extern "C" bool ReadJsonString_ee720(void* ctx, const char* name, void* out, int
 extern "C" bool ReadJsonTime(void* ctx, const char* name, void* out, int z, bool f);  // 141447fc0
 extern "C" void bnet_UnescapeJsonText_7f030(void* a, void* b);  // 14137f030
 
-extern "C" void sub_1413fd100(Struct_1413fd100_a1* self /* src: GUESS (medium) */, Struct_1413fd100_a2* object /* src: GUESS (low) */, void* a3, void* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1413fd100(Struct_1413fd100_a1* self /* src: GUESS (medium) */, Struct_1413fd100_a2* object /* src: GUESS (low) */, void* node /* src: GUESS (medium) */, void* request /* src: GUESS (medium) */) {
     struct Fr {
         const char* n;
         void* o;
         void* p;
         void* q;
     };
-    Fr v8 = {"ConvertBinarySlotInfo", (void*)self, a3, a4};
-    Fr sizeContext = {"ConvertBinarySlotInfo", (void*)self, a3, a4};
-    Fr timeContext = {"ConvertBinarySlotInfo", (void*)self, a3, a4};
+    Fr stringContext = {"ConvertBinarySlotInfo", (void*)self, node, request};
+    Fr sizeContext = {"ConvertBinarySlotInfo", (void*)self, node, request};
+    Fr timeContext = {"ConvertBinarySlotInfo", (void*)self, node, request};
     void* unk10 = self->unk10;
     if (unk10) {
         void* unk08 = self->unk08;
@@ -54,12 +55,12 @@ extern "C" void sub_1413fd100(Struct_1413fd100_a1* self /* src: GUESS (medium) *
         object->unk08 = object->unk00;
         FixedString_Append_70cc0(object, unk08, unk10);
         if (ReadJsonUInt64(&sizeContext, "size", &object->unk8D0, 0, false)) {
-            if (ReadJsonString_ee720(&v8, "etag", &object->unk60, 0, false) && ReadJsonTime(&timeContext, "ctime", &object->unk8C8, 0, false)) {
-                v8.n = 0;
-                v8.o = 0;
-                unsigned r = ((unsigned (*)(void*, const char*, void*))bnet_JsonNode_ReadStringView)(self, "download_url", &v8);
+            if (ReadJsonString_ee720(&stringContext, "etag", &object->unk60, 0, false) && ReadJsonTime(&timeContext, "ctime", &object->unk8C8, 0, false)) {
+                stringContext.n = 0;
+                stringContext.o = 0;
+                unsigned r = ((unsigned (*)(void*, const char*, void*))bnet_JsonNode_ReadStringView)(self, "download_url", &stringContext);
                 if (!r)
-                    bnet_UnescapeJsonText_7f030(&v8, &object->unkA8);
+                    bnet_UnescapeJsonText_7f030(&stringContext, &object->unkA8);
             }
         }
     }

@@ -12,7 +12,7 @@ struct Struct_140d63c50_unk98 {
 static_assert(sizeof(Struct_140d63c50_unk98) == 0x70, "Struct_140d63c50_unk98 layout");
 }
 extern "C" void GFxSprite_SetHitArea(void* self, char*);  // 140d659a0
-extern "C" void GFxDisplayList_Clear(void* a1);  // 140d3a740
+extern "C" void GFxDisplayList_Clear(void* displayList);  // 140d3a740
 extern "C" void GFxASCharacter_OnEventUnload(void* a1);  // 140d36330
 
 extern "C" long long sub_140d63c50(GFxSprite* self /* src: GUESS (medium) */) {

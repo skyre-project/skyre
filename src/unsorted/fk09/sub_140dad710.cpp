@@ -46,7 +46,7 @@ extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(void* a, const void* b, int aw3, int aw4);  // 140d0dd80
 extern "C" double GASValue_ToNumber(void* v, GASEnvironment* env);  // 140d0e090
 extern "C" void GASPointObject_GetProperties_af2a0(void* self, GASEnvironment* environment, void* out);  // 140daf2a0
-extern "C" void GASPointObject_SetProperties_af960(void* a1, void* env, void* a3);  // 140daf960
+extern "C" void GASPointObject_SetProperties_af960(void* pointObject, void* env, void* a3);  // 140daf960
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dad710(GASFnCall* call /* src: GUESS (medium) */) {

@@ -67,6 +67,7 @@ inline void ReleaseMasked(long long p) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d44ae0(GFxSwfEvent* self, GFxASCharacter* ch) {
     GASActionBufferData* name = self->pActionOpData;
     if (!name) return;
@@ -75,8 +76,8 @@ extern "C" void sub_140d44ae0(GFxSwfEvent* self, GFxASCharacter* ch) {
 
     GASEnvironment* actionBuffer = (GASEnvironment*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)ch)->vf1C)(ch);
     char* heap = ((Struct_140d44ae0_unkF0*)(*(int64_t*)&actionBuffer->StringContext_pContext))->unk520;
-    char* v7 = (*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x40, 0);
-    char* v8 = v7 ? (char*)GASActionBuffer_ctor(v7, (void**)&actionBuffer->StringContext_pContext, (char*)self->pActionOpData) : (char*)0;
+    char* actionMem = (*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x40, 0);
+    char* actionBufRef = actionMem ? (char*)GASActionBuffer_ctor(actionMem, (void**)&actionBuffer->StringContext_pContext, (char*)self->pActionOpData) : (char*)0;
 
     int mode;
     int kind = (*(int*)self);
@@ -87,7 +88,7 @@ extern "C" void sub_140d44ae0(GFxSwfEvent* self, GFxASCharacter* ch) {
         if (kind == 0x40000) mode = 4;
     }
     char* asFunctionObject = (*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0xd0, 0);
-    if (asFunctionObject) asFunctionObject = GASAsFunctionObject_ctor(asFunctionObject, actionBuffer, v8, 0, (self->pActionOpData->BufferLen), 0, mode);
+    if (asFunctionObject) asFunctionObject = GASAsFunctionObject_ctor(asFunctionObject, actionBuffer, actionBufRef, 0, (self->pActionOpData->BufferLen), 0, mode);
 
     RefPair obj;
     obj.flags = 0;
@@ -101,5 +102,5 @@ extern "C" void sub_140d44ae0(GFxSwfEvent* self, GFxASCharacter* ch) {
 
     GFxASCharacter_SetClipEventHandlers((__int64)ch, (unsigned int*)self, (__int64)method);
     GASValue_dtor((char*)method);
-    if (v8) GRefCountNTSImpl_Release(v8);
+    if (actionBufRef) GRefCountNTSImpl_Release(actionBufRef);
 }

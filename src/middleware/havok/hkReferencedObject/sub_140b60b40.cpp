@@ -32,55 +32,55 @@ struct Tmp {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned int sub_140b60b40(ahkpWorld* self, hkpEntity* a2, ArrData* a3) {
-    hkpSimulationIsland* v4 = a2->simulationIsland;
-    unsigned int v8 = 0;
+extern "C" unsigned int sub_140b60b40(ahkpWorld* self, hkpEntity* entity /* src: GUESS (medium) */, ArrData* actionsOut /* src: GUESS (medium) */) {
+    hkpSimulationIsland* island = entity->simulationIsland;
+    unsigned int actionIdx = 0;
     unsigned int n = 0;
-    if (a2->actions.size) {
-        long long v9 = 0;
+    if (entity->actions.size) {
+        long long actionOff = 0;
         do {
-            char* action = *(char**)((char*)a2->actions.data + v9);
+            char* action = *(char**)((char*)entity->actions.data + actionOff);
             Tmp t;
             t.a.data = (void**)t.buf;
             t.a.size = 0;
             t.a.cap = 0x80000010;
             (*(void (**)(void*, void*))(*(char**)action + 0x20))(action, &t.a);
-            int v11 = 0;
+            int innerIdx = 0;
             if (t.a.size <= 0)
                 goto L8;
             {
                 char** p = (char**)t.a.data;
-                while (((Struct_140b60b40_140b60b40*)(*p))->unk160 == 5 || *p == (char*)a2) {
-                    ++v11;
+                while (((Struct_140b60b40_140b60b40*)(*p))->unk160 == 5 || *p == (char*)entity) {
+                    ++innerIdx;
                     ++p;
-                    if (v11 >= t.a.size)
+                    if (innerIdx >= t.a.size)
                         goto L8;
                 }
             }
             goto after;
         L8:
-            if (a3->size == (a3->cap & 0x3fffffff))
-                hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a3, 8);
-            a3->data[a3->size++] = action;
+            if (actionsOut->size == (actionsOut->cap & 0x3fffffff))
+                hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, actionsOut, 8);
+            actionsOut->data[actionsOut->size++] = action;
             hkReferencedObject_AddReference(action);
-            hkpSimulationIsland_RemoveAction(v4, action);
-            *(char*)&v4->actionListCleanupNeeded &= 0xdf;
-            *(char*)&v4->actionListCleanupNeeded |= 0x10;
-            if (v4->dirtyListIndex == 0xFFFF) {
+            hkpSimulationIsland_RemoveAction(island, action);
+            *(char*)&island->actionListCleanupNeeded &= 0xdf;
+            *(char*)&island->actionListCleanupNeeded |= 0x10;
+            if (island->dirtyListIndex == 0xFFFF) {
                 ArrData* d1 = (ArrData*)&self->dirtySimulationIslands;
-                v4->dirtyListIndex = *(unsigned short*)&self->dirtySimulationIslands.size;
+                island->dirtyListIndex = *(unsigned short*)&self->dirtySimulationIslands.size;
                 if (d1->size == (d1->cap & 0x3fffffff))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d1, 8);
-                d1->data[d1->size++] = v4;
+                d1->data[d1->size++] = island;
             }
         after:
             t.a.size = 0;
             if (t.a.cap >= 0)
                 ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(t.a.data, (unsigned int)((t.a.cap & 0x3fffffff) << 3));
-            ++v8;
-            v9 += 8;
-            n = a2->actions.size;
-        } while ((int)v8 < (int)n);
+            ++actionIdx;
+            actionOff += 8;
+            n = entity->actions.size;
+        } while ((int)actionIdx < (int)n);
     }
     return n;
 }

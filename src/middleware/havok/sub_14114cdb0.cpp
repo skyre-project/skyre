@@ -75,57 +75,58 @@ struct Elem {
 }
 
 // Scales the vec4 of matching nodes, collects (node,idx) pairs, clears their slots, and releases the buffer.
-extern "C" void sub_14114cdb0(Struct_14114cdb0_a1* a1, int a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14114cdb0(Struct_14114cdb0_a1* mesh /* src: GUESS (medium) */, int matchTag /* src: GUESS (medium) */) {
     ArrData arr;
-    Struct_14114cdb0_v4* v4 = (Struct_14114cdb0_v4*)a1->unk30;
+    Struct_14114cdb0_v4* nodeCur = (Struct_14114cdb0_v4*)mesh->unk30;
     arr.data = 0;
     arr.count = 0;
     arr.cap = 0x80000000u;
 
-    for (; v4; v4 = (Struct_14114cdb0_v4*)v4->unk00) {
-        if (v4->unk50 != a2)
+    for (; nodeCur; nodeCur = (Struct_14114cdb0_v4*)nodeCur->unk00) {
+        if (nodeCur->unk50 != matchTag)
             continue;
-        *(__m128*)((Struct_14114cdb0_v4_2*)v4)->unk40 = _mm_mul_ps(*(__m128*)kVec4_Neg1, *(__m128*)((Struct_14114cdb0_v4_2*)v4)->unk40);
+        *(__m128*)((Struct_14114cdb0_v4_2*)nodeCur)->unk40 = _mm_mul_ps(*(__m128*)kVec4_Neg1, *(__m128*)((Struct_14114cdb0_v4_2*)nodeCur)->unk40);
         int k = 0;
-        int v6 = arr.count;
+        int countCur = arr.count;
         do {
             Elem e;
-            e.node = (char*)v4;
+            e.node = (char*)nodeCur;
             e.idx = k;
-            if (v6 == (int)(arr.cap & 0x3fffffffu)) {
+            if (countCur == (int)(arr.cap & 0x3fffffffu)) {
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &arr, 0x10);
-                v6 = arr.count;
+                countCur = arr.count;
             }
-            Elem* slot = &((Elem*)arr.data)[(long long)v6];
+            Elem* slot = &((Elem*)arr.data)[(long long)countCur];
             if (slot) {
                 *slot = e;
-                v6 = arr.count;
+                countCur = arr.count;
             }
-            ++v6;
+            ++countCur;
             ++k;
-            arr.count = v6;
+            arr.count = countCur;
         } while (k < 3);
-        unsigned long long t = v4->unk10;
-        v4->unk10 = v4->unk18;
-        v4->unk18 = t;
+        unsigned long long t = nodeCur->unk10;
+        nodeCur->unk10 = nodeCur->unk18;
+        nodeCur->unk18 = t;
     }
 
-    int v9 = 0;
+    int clearIdx = 0;
     if (arr.count > 0) {
         long long off = 0;
         do {
             Elem* e = (Elem*)(arr.data + off);
-            unsigned long long v12 = ((unsigned long long*)((Struct_14114cdb0_node_h*)e->node)->unk28)[(long long)e->idx];
-            if (v12 & ~3ULL)
-                *&((unsigned long long*)((Struct_14114cdb0_ULL_h*)(v12 & ~3ULL))->unk28)[(long long)(int)(v12 & 3)] = 0;
-            ++v9;
+            unsigned long long linkVal = ((unsigned long long*)((Struct_14114cdb0_node_h*)e->node)->unk28)[(long long)e->idx];
+            if (linkVal & ~3ULL)
+                *&((unsigned long long*)((Struct_14114cdb0_ULL_h*)(linkVal & ~3ULL))->unk28)[(long long)(int)(linkVal & 3)] = 0;
+            ++clearIdx;
             ((unsigned long long*)((Struct_14114cdb0_node_h*)e->node)->unk28)[(long long)e->idx] = 0;
             off += 0x10;
-        } while (v9 < arr.count);
+        } while (clearIdx < arr.count);
     }
 
-    hkgpMesh_bindEdgeList((char*)a1, &arr);
-    a1->unk109 = 0;
+    hkgpMesh_bindEdgeList((char*)mesh, &arr);
+    mesh->unk109 = 0;
     arr.count = 0;
     if ((int)arr.cap >= 0) {
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(arr.data, (arr.cap & 0x3fffffffu) << 4);

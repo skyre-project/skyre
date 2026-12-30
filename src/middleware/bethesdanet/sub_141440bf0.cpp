@@ -65,6 +65,7 @@ struct RawBuf {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_141440bf0(long long* object /* src: GUESS (low) */, Struct_141440bf0_a2* options /* src: GUESS (low) */) {
     bnet_Url_ctor((char*)object, "/catalog/bundle/list");  // retail: rdx = str 0x141b17ef0
     int platformNumber = *(int*)options;
@@ -85,20 +86,20 @@ extern "C" long long* sub_141440bf0(long long* object /* src: GUESS (low) */, St
         if (options->unk18 == unk08)
             unk08 = (char*)options->unk28;
         if (unk08 && strnlen(unk08, -1)) {
-            char* v8 = options->unk08;
-            if (options->unk18 == v8)
-                v8 = (char*)options->unk28;
-            bnet_Url_AppendParameter(object, "catalog_external_id", v8);
+            char* externalId = options->unk08;
+            if (options->unk18 == externalId)
+                externalId = (char*)options->unk28;
+            bnet_Url_AppendParameter(object, "catalog_external_id", externalId);
         }
     }
     char* unk68 = options->unk68;
     if (options->unk78 == unk68)
         unk68 = (char*)options->unk88;
     if (unk68 && strnlen(unk68, -1)) {
-        char* v10 = options->unk68;
-        if (options->unk78 == v10)
-            v10 = (char*)options->unk88;
-        bnet_Url_AppendParameter(object, "currency_external_id", v10);
+        char* currencyExternalId = options->unk68;
+        if (options->unk78 == currencyExternalId)
+            currencyExternalId = (char*)options->unk88;
+        bnet_Url_AppendParameter(object, "currency_external_id", currencyExternalId);
     }
     unsigned long long unkC8 = options->unkC8;
     if (unkC8) {

@@ -36,14 +36,15 @@ struct SRWGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1413058c0(Struct_1413058c0_a1* self /* src: GUESS (medium) */) {
     Struct_1413058c0_v1* unk08 = (Struct_1413058c0_v1*)self->unk08;
     if (!unk08)
         return 0x11;
-    char* v2 = (char*)&unk08->unk08;
-    if (v2)
-        ((void (*)(void*))bnet_SharedMutex_lock_shared)(v2);
-    SRWGuard g(v2);
+    char* lock = (char*)&unk08->unk08;
+    if (lock)
+        ((void (*)(void*))bnet_SharedMutex_lock_shared)(lock);
+    SRWGuard g(lock);
     unsigned int baseLanguage = bnet_GetBaseLanguage(unk08->unk14C);
     return baseLanguage;
 }

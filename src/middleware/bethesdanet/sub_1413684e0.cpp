@@ -58,13 +58,14 @@ extern "C" char off_141AF8360[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1413684e0(void* self, long long* pair /* src: GUESS (low) */, Struct_1413684e0_a3* query /* src: GUESS (medium) */, const wchar_t* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413684e0(void* self, long long* pair /* src: GUESS (low) */, Struct_1413684e0_a3* query /* src: GUESS (medium) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     long long buf[506];
     Struct_1413684e0_v8* searchCollectionUrl = (Struct_1413684e0_v8*)bnet_Mods_BuildSearchCollectionUrl(buf, query);
     void* unk20 = (void*)((long long*)searchCollectionUrl)[0];
     if (((long long*)searchCollectionUrl)[2] == ((long long*)searchCollectionUrl)[0])
         unk20 = &searchCollectionUrl->unk20;
-    bnet_Mods_ListCollectionRequest_Base_ctor(self, 10, unk20, 0, a4, 0, 0);
+    bnet_Mods_ListCollectionRequest_Base_ctor(self, 10, unk20, 0, contentType, 0, 0);
     if (buf[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(long long))g_bnet_ModDetails_dtor_ptr)(buf[0]);
@@ -72,17 +73,17 @@ extern "C" void* sub_1413684e0(void* self, long long* pair /* src: GUESS (low) *
     }
     *(void**)self = off_141AF8360;
     bnet_Request_AddStandardHeaders(self);
-    SP v16;
-    v16.p = 0;
-    v16.c = 0;
+    SP sessionToken;
+    sessionToken.p = 0;
+    sessionToken.c = 0;
     Struct_1413684e0_c* c = (Struct_1413684e0_c*)pair[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->unk08);
         c = (Struct_1413684e0_c*)pair[1];
     }
-    v16.p = (void*)pair[0];
-    v16.c = (volatile long*)c;
-    bnet_Request_AddSessionToken((Client*)self, v16, true);
+    sessionToken.p = (void*)pair[0];
+    sessionToken.c = (volatile long*)c;
+    bnet_Request_AddSessionToken((Client*)self, sessionToken, true);
     if (*(char*)&query->unk158) {
         SP copy;
         copy.p = 0;

@@ -4124,13 +4124,13 @@ void TESObjectREFR::ApplyDecal() {
             pos[1] = this->data.location.y;
             pos[2] = this->data.location.z;
             float zRotation = this->data.angle.z;
-            float xRotation = 0.0f, a3 = 0.0f;
+            float xRotation = 0.0f, angleY = 0.0f;
             if (((unsigned char)((char*)this)[0x1A]) != 0x3E) {
-                a3 = this->data.angle.y;
+                angleY = this->data.angle.y;
                 xRotation = this->data.angle.x;
             }
             float orient[9];  // src: GUESS (medium)
-            NiMatrix3_FromEulerAnglesXYZ(orient, xRotation, a3, zRotation);
+            NiMatrix3_FromEulerAnglesXYZ(orient, xRotation, angleY, zRotation);
             TESBoundObject* base = this->data.objectReference;
             if (base) {
                 unsigned char bt = (unsigned char)(char)base->formType;
@@ -6008,8 +6008,8 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
   else
     isBoxPhantom = false;
   if (world) {
-    TESBoundObject* v40o = this->data.objectReference;
-    TESWaterForm* waterForm = v40o->GetWaterType();
+    TESBoundObject* waterBaseObject = this->data.objectReference;
+    TESWaterForm* waterForm = waterBaseObject->GetWaterType();
     NiNode* waterNode;
     unsigned tagSave;
     if (isBoxPhantom) {

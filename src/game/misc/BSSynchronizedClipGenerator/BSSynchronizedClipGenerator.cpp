@@ -196,9 +196,9 @@ extern "C" char* NiTransform_IsApproximatelyEqual(void*, bool*, void*, float);  
 extern "C" void* DAT_143260f70;
 extern "C" char DAT_14325cf30[];
 extern "C" char DAT_1420bce00[];
-extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* startClass);  // 140ab1720
 extern "C" void* hkStringBuf_ctor_ad370(char* self, const char* src);  // 140aad370
-extern "C" char* hkStringBuf_ctor_ad430(char* a1, unsigned long long* a2);  // 140aad430
+extern "C" char* hkStringBuf_ctor_ad430(char* dest, unsigned long long* a2);  // 140aad430
 extern "C" bool* hkString_beginsWith(bool* out, const char* str, const char* prefix);  // 140aa5c10
 extern "C" long long hkStringPtr_printf(void* self, const char* fmt, ...);  // 140aa7870
 namespace {

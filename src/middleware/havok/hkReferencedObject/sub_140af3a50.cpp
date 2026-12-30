@@ -14,6 +14,7 @@ extern "C" char DAT_1420bce08[];
 struct Opaque_140af3a50_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140af3a50_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140af3a50_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140af3a50(hkbStateMachine__StateInfo* self, Opaque_140af3a50_a2* a2, Opaque_140af3a50_a3* a3, Opaque_140af3a50_a4* a4) {
     hkbStateMachine__StateInfo* const self_ = self;
     int index = 0;
@@ -31,9 +32,9 @@ extern "C" void** sub_140af3a50(hkbStateMachine__StateInfo* self, Opaque_140af3a
     if (refObj)
         hkReferencedObject_RemoveReference(refObj);
     self_->generator = nullptr;
-    RefObj* v8 = (RefObj*)self_->transitions;
-    if (v8)
-        hkReferencedObject_RemoveReference(v8);
+    RefObj* transRef = (RefObj*)self_->transitions;
+    if (transRef)
+        hkReferencedObject_RemoveReference(transRef);
     self_->transitions = nullptr;
     RefObj* exitEvents = (RefObj*)self_->exitNotifyEvents;
     if (exitEvents)
@@ -55,9 +56,9 @@ extern "C" void** sub_140af3a50(hkbStateMachine__StateInfo* self, Opaque_140af3a
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree((*(clib::hkArray*)&self_->cachedBindables).data, (unsigned int)((reloadedCapacityAndFlags & 0x3fffffff) << 4));
     (*(clib::hkArray*)&self_->cachedBindables).data = 0;
     (*(clib::hkArray*)&self_->cachedBindables).capacityAndFlags = 0x80000000;
-    RefObj* v13 = (RefObj*)self_->variableBindingSet;
-    if (v13)
-        hkReferencedObject_RemoveReference(v13);
+    RefObj* bindingSet = (RefObj*)self_->variableBindingSet;
+    if (bindingSet)
+        hkReferencedObject_RemoveReference(bindingSet);
     self_->variableBindingSet = 0;
     *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

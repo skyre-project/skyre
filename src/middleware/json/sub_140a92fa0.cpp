@@ -49,6 +49,7 @@ struct Str {
 }
 
 // string-prefix/newline emitter: walks a string at this+0x28 and forwards chars to sub_140a78a60
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140a92fa0(void* object /* src: GUESS (low) */, void* valueParam /* src: GUESS (medium) */) {
     unsigned long long ck = security_cookie ^ (unsigned long long)&ck;
     {
@@ -63,24 +64,24 @@ extern "C" void sub_140a92fa0(void* object /* src: GUESS (low) */, void* valuePa
                         Json_BuiltStyledStreamWriter_writeIndent(object);
                         unk10 = (char**)value->unk10;
                     }
-                    char* v5;
+                    char* text;
                     unsigned long long index;
-                    if (unk10 && (v5 = *unk10) != nullptr) {
+                    if (unk10 && (text = *unk10) != nullptr) {
                         _mm_storeu_si128((__m128i*)&s.size,
                                          _mm_load_si128((const __m128i*)kInt4_0_0_f_0));
                         s.buf[0] = 0;
                         index = 0xFFFFFFFFFFFFFFFFULL;
                         do
                             ++index;
-                        while (v5[index]);
+                        while (text[index]);
                     } else {
                         _mm_storeu_si128((__m128i*)&s.size,
                                          _mm_load_si128((const __m128i*)kInt4_0_0_f_0));
                         s.buf[0] = 0;
                         index = 0;
-                        v5 = str_Empty_19;
+                        text = str_Empty_19;
                     }
-                    std_string_assign_0d1b0((long long*)&s, v5, index);
+                    std_string_assign_0d1b0((long long*)&s, text, index);
                     unsigned char* buffer = (unsigned char*)s.buf;
                     if (s.cap >= 0x10)
                         buffer = (unsigned char*)s.ptr;

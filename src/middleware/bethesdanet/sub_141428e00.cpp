@@ -5,8 +5,8 @@ struct Pos {
     unsigned long long o;
 };
 
-extern "C" Pos* sub_141428e00(Pos* a1, Pos* a2, long long offset /* src: GUESS (medium) */) {
-    Pos v = *a1;
+extern "C" Pos* sub_141428e00(Pos* position /* src: GUESS (medium) */, Pos* out /* src: GUESS (medium) */, long long offset /* src: GUESS (medium) */) {
+    Pos v = *position;
     unsigned long long o;
     if (offset >= 0 || v.o >= (unsigned long long)-offset) {
         o = v.o + offset;
@@ -16,6 +16,6 @@ extern "C" Pos* sub_141428e00(Pos* a1, Pos* a2, long long offset /* src: GUESS (
         v.p = 0xFFFFFFFFFFFFFFFCull - 4 * (~o >> 5) + v.p;
     }
     v.o = o & 0x1F;
-    *a2 = v;
-    return a2;
+    *out = v;
+    return out;
 }

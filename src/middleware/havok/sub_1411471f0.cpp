@@ -31,17 +31,17 @@ struct TriPack {
 };
 }
 
-extern "C" unsigned char sub_1411471f0(Struct_1411471f0_a1* self /* src: GUESS (medium) */, void* a2, void* a3, float margin /* src: GUESS (medium) */, char a5) {
+extern "C" unsigned char sub_1411471f0(Struct_1411471f0_a1* self /* src: GUESS (medium) */, void* shape /* src: GUESS (medium) */, void* userData /* src: GUESS (medium) */, float margin /* src: GUESS (medium) */, char collideFlag /* src: GUESS (medium) */) {
     char containerBuffer[32];
     TriPack pk;
-    pk.q = a2;
+    pk.q = shape;
     pk.f = margin;
     pk.vt = hkgpMesh_CollideShapeTriangle_vftable;
     pk.p = self->unk40;
-    pk.flag = a5;
+    pk.flag = collideFlag;
     pk.res = 0;
-    pk.r = a3;
-    void* container = (*(void* (**)(void*, void*))(*(char**)a2 + 0x18))(a2, containerBuffer);
+    pk.r = userData;
+    void* container = (*(void* (**)(void*, void*))(*(char**)shape + 0x18))(shape, containerBuffer);
     hkAabbTreeQueryUtils_queryAabb(&self->unk50, container, &pk);
     return pk.res;
 }

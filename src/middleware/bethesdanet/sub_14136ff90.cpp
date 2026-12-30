@@ -2,12 +2,12 @@
 // Moves *src into out[0], clears *src, stores v in out[1], returns out.
 #include <windows.h>
 
-extern "C" void** sub_14136ff90(void** self, void** a2, void* a3) {
+extern "C" void** sub_14136ff90(void** self, void** source /* src: GUESS (medium) */, void* deleter /* src: GUESS (medium) */) {
     try {
-        void* v = *a2;
-        *a2 = 0;
+        void* v = *source;
+        *source = 0;
         *self = v;
-        self[1] = a3;
+        self[1] = deleter;
         return self;
     } catch (...) {
         throw;

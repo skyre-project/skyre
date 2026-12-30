@@ -37,24 +37,25 @@ static_assert(sizeof(Struct_140e9ee40_rbx) == 0x30, "Struct_140e9ee40_rbx layout
 }
 extern "C" void GFxGlyphSlotQueue_computeGlyphArea(void* self, void* p, unsigned int* out);  // 140e9fee0
 
-extern "C" unsigned int sub_140e9ee40(Struct_140e9ee40_a1* a1) {
-    char* rbp = (char*)&a1->unkA88;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140e9ee40(Struct_140e9ee40_a1* cache /* src: GUESS (medium) */) {
+    char* rbp = (char*)&cache->unkA88;
     unsigned int esi = 0;
-    Struct_140e9ee40_rdi* rdi = (Struct_140e9ee40_rdi*)a1->unkAD8;
-    char* r14 = (char*)&a1->unkAD0;
+    Struct_140e9ee40_rdi* rdi = (Struct_140e9ee40_rdi*)cache->unkAD8;
+    char* r14 = (char*)&cache->unkAD0;
     while ((char*)rdi != r14) {
-        int v5 = 0;
-        unsigned int v8 = 0;
+        int nodeArea = 0;
+        unsigned int glyphArea = 0;
         Struct_140e9ee40_rbx* rbx = (Struct_140e9ee40_rbx*)rdi->unk10;
         if (rbx) {
             if (rbx->unk00)
-                v8 = (unsigned int)(rbx->unk2C) * (unsigned int)(rbx->unk2E);
-            GFxGlyphSlotQueue_computeGlyphArea(rbp, rbx->unk18, &v8);
-            GFxGlyphSlotQueue_computeGlyphArea(rbp, rbx->unk20, &v8);
-            v5 = v8;
+                glyphArea = (unsigned int)(rbx->unk2C) * (unsigned int)(rbx->unk2E);
+            GFxGlyphSlotQueue_computeGlyphArea(rbp, rbx->unk18, &glyphArea);
+            GFxGlyphSlotQueue_computeGlyphArea(rbp, rbx->unk20, &glyphArea);
+            nodeArea = glyphArea;
         }
         rdi = (Struct_140e9ee40_rdi*)rdi->unk08;
-        esi += v5;
+        esi += nodeArea;
     }
     return esi;
 }

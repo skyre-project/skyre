@@ -6,11 +6,11 @@ extern "C" void GFxDrawingContext_MoveTo(char* p, float x, float y);  // 140e070
 extern "C" unsigned int sub_140d35d50(char* a);
 extern "C" float DAT_141b5be8c;
 
-extern "C" unsigned int sub_140d63680(GFxSprite* self, float a2, float a3) {
+extern "C" unsigned int sub_140d63680(GFxSprite* self, float localX /* src: GUESS (high) */, float localY /* src: GUESS (high) */) {
     GFxSprite_AcquirePath(self, 0);
     float k = kFloat_20;
-    float x = a2 * k;
-    float y = a3 * k;
+    float x = localX * k;
+    float y = localY * k;
     GFxDrawingContext_MoveTo((char*)self->pDrawingAPI, x, y);
     return sub_140d35d50((char*)self);
 }

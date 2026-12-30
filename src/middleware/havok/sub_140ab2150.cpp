@@ -28,7 +28,7 @@ struct Struct_140ab2150_e {
 };
 static_assert(sizeof(Struct_140ab2150_e) == 0x20, "Struct_140ab2150_e layout");
 }
-extern "C" unsigned long long sub_140ab2150(hkClass* a1, hkStreamWriter* a2);
+extern "C" unsigned long long sub_140ab2150(hkClass* klass, hkStreamWriter* a2);
 extern "C" void hkOArchive_ctor(char* buf, char* streamWriter, unsigned int z);  // 140ab7730
 extern "C" void hkOArchive_write32(char* buf, unsigned int v);  // 140ab79d0
 extern "C" void hkClassEnum_writeSignature(char* p, char* writer);  // 140ab7660
@@ -41,83 +41,84 @@ extern "C" unsigned long long hkClassMember_getClass(char* a);  // 140ab1040
 extern "C" unsigned long long hkClassMember_getEnumClass(char* a);  // 140ab1050
 extern "C" char* hkClassMember_getClassMemberTypeProperties(char* a);  // 140ab1570
 
-extern "C" unsigned long long sub_140ab2150(hkClass* a1, hkStreamWriter* w /* name src: FO4_PDB */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_140ab2150(hkClass* klass /* src: GUESS (medium) */, hkStreamWriter* w /* name src: FO4_PDB */) {
     char buf[32];
     int i;
     int n;
     hkOArchive_ctor(buf, (char*)w, 0);
-    hkOArchive_write32(buf, a1->numImplementedInterfaces);
-    for (i = 0; i < a1->declaredEnums.size; ++i)
-        hkClassEnum_writeSignature((char*)ARRAY_ELEMENT(hkClassEnum, a1->declaredEnums.data, i), (char*)w);
-    hkOArchive_write32(buf, a1->declaredEnums.size);
+    hkOArchive_write32(buf, klass->numImplementedInterfaces);
+    for (i = 0; i < klass->declaredEnums.size; ++i)
+        hkClassEnum_writeSignature((char*)ARRAY_ELEMENT(hkClassEnum, klass->declaredEnums.data, i), (char*)w);
+    hkOArchive_write32(buf, klass->declaredEnums.size);
     n = 0;
-    if (a1->declaredMembers.size > 0) {
+    if (klass->declaredMembers.size > 0) {
         long long off = 0;
         do {
-            char* base = (char*)a1->declaredMembers.data;
+            char* base = (char*)klass->declaredMembers.data;
             Struct_140ab2150_e* e = (Struct_140ab2150_e*)(base + off);
             unsigned long long p0 = e->unk00;
-            unsigned long long p8 = e->unk08;
+            unsigned long long subClass = e->unk08;
             unsigned long long q0 = e->unk10;
             unsigned char t8 = e->unk18;
             unsigned char t9 = e->unk19;
             unsigned short w5 = e->unk1A;
             unsigned short w6 = e->unk1C;
-            unsigned char v10 = t8;
-            unsigned char v17 = t8;
-            unsigned short v11;
-            unsigned char v12;
-            unsigned char v26;
-            unsigned short v27;
-            char* v13;
+            unsigned char memberType = t8;
+            unsigned char writtenType = t8;
+            unsigned short attrs;
+            unsigned char subType;
+            unsigned char outSubType;
+            unsigned short extraSubType;
+            char* childClass;
             if (t8 == 0x18 || t8 == 0x1f) {
                 Struct_140ab2150_r* r = (Struct_140ab2150_r*)hkClassMember_getClassMemberTypeProperties((char*)(unsigned long long)t9);
-                v11 = (8 * r->unk10) ^ w6;
-                v10 = t8;
-                v12 = 0;
+                attrs = (8 * r->unk10) ^ w6;
+                memberType = t8;
+                subType = 0;
             } else {
-                v11 = w6;
-                v12 = t9;
+                attrs = w6;
+                subType = t9;
             }
-            v26 = v12;
-            v27 = 0;
-            if ((v11 & 0x400) != 0) {
-                v11 ^= 0x400u;
-                if (v12)
-                    v27 = v12;
-                v26 = v10;
-                v17 = 0x13;
+            outSubType = subType;
+            extraSubType = 0;
+            if ((attrs & 0x400) != 0) {
+                attrs ^= 0x400u;
+                if (subType)
+                    extraSubType = subType;
+                outSubType = memberType;
+                writtenType = 0x13;
             }
-            if (p8) {
+            if (subClass) {
                 if (e->unk18 != 0x14 && e->unk19 != 0x14) {
-                    v13 = (char*)hkClassMember_getClass((char*)e);
-                    if (v13) {
+                    childClass = (char*)hkClassMember_getClass((char*)e);
+                    if (childClass) {
                         do {
-                            sub_140ab2150((hkClass*)v13, w);
-                            v13 = (char*)hkClass_getParent_b16d0(v13);
-                        } while (v13);
+                            sub_140ab2150((hkClass*)childClass, w);
+                            childClass = (char*)hkClass_getParent_b16d0(childClass);
+                        } while (childClass);
                         e = (Struct_140ab2150_e*)(base + off);
                     }
                 }
             }
             if (q0) {
-                char* v14 = (char*)hkClassMember_getEnumClass((char*)e);
-                hkClassEnum_writeSignature(v14, (char*)w);
+                char* enumClass = (char*)hkClassMember_getEnumClass((char*)e);
+                hkClassEnum_writeSignature(enumClass, (char*)w);
             }
             {
-                unsigned int v15 = hkString_strLen(p0);
-                hkOArchive_writeRaw(buf, p0, v15);
+                unsigned int nameLen = hkString_strLen(p0);
+                hkOArchive_writeRaw(buf, p0, nameLen);
             }
-            hkOArchive_write16(buf, v17);
-            hkOArchive_write16(buf, v26);
-            if (v27)
-                hkOArchive_write16(buf, v27);
+            hkOArchive_write16(buf, writtenType);
+            hkOArchive_write16(buf, outSubType);
+            if (extraSubType)
+                hkOArchive_write16(buf, extraSubType);
             hkOArchive_write16(buf, w5);
-            hkOArchive_write16(buf, v11);
+            hkOArchive_write16(buf, attrs);
             ++n;
             off += 0x28;
-        } while (n < a1->declaredMembers.size);
+        } while (n < klass->declaredMembers.size);
     }
-    hkOArchive_write32(buf, a1->declaredMembers.size);
+    hkOArchive_write32(buf, klass->declaredMembers.size);
     return hkOArchive_dtor_b78d0(buf);
 }

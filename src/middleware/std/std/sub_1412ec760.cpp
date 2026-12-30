@@ -7,12 +7,13 @@
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_1412ec760(_Ref_count_resource* a1) {
-    void* v1 = a1->unk10;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1412ec760(_Ref_count_resource* resource /* src: GUESS (medium) */) {
+    void* heldBlock = resource->unk10;
     try {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v1, false);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(heldBlock, false);
     } catch (...) {
         throw;
     }

@@ -136,7 +136,7 @@ extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 extern "C" long long* hkpWorld_addEntity(char* w, void* p, unsigned int n);  // 140b54b70
 extern "C" unsigned char* hkpWorld_RemoveEntity(char* w, unsigned char* out, char* o);  // 140b54d10
 extern "C" void hkpWorldOperationUtil_updateEntityBP(char* w, hkpRigidBody* o);  // 140b5e070
-extern "C" long long hkpRigidBody_setMotionType(char* entity, int newMotionType, int a3, int a4);  // 140b4d3f0
+extern "C" long long hkpRigidBody_setMotionType(char* entity, int newMotionType, int extraFlag, int a4);  // 140b4d3f0
 extern "C" void hkpWorld_addEntityBatch(char* w, void* ents, int n, int mode);  // 140b54e20
 extern "C" void hkpWorld_removeEntityBatch(char* w, void* ents, int n);  // 140b55500
 extern "C" void* hkpWorld_addConstraint(char* w, char* item);  // 140b55940
@@ -146,18 +146,18 @@ extern "C" char* hkpWorld_AddPhantom(char* w, hkpWorldObject* ent);  // 140b5604
 extern "C" void hkpWorld_RemovePhantom(char* w, hkpWorldObject* ent);  // 140b56640
 extern "C" void hkpWorld_addPhantomBatch(char* w, void* arr, unsigned int n);  // 140b56160
 extern "C" void hkpWorld_removePhantomBatch(char* w, void* ents, unsigned int n);  // 140b56780
-extern "C" void hkReferencedObject_removeReferences(char* a1, int a2, int a3);  // 140aa29b0
+extern "C" void hkReferencedObject_removeReferences(char* a1, int a2, int elemStride);  // 140aa29b0
 extern "C" void hkpPhantom_updateBroadPhase(hkpWorldObject* self, void* arg);  // 140b6f9f0
 extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* w, hkpEntity* obj, int p3, int flag);  // 140b56fd0
-extern "C" char* hkpWorld_reenableCollisionBetweenEntityPair(char* a1, char* a2, char* a3);  // 140b57620
-extern "C" void hkpWorld_updateCollisionFilterOnPhantom(char* w, void* p2, int add);  // 140b57710
+extern "C" char* hkpWorld_reenableCollisionBetweenEntityPair(char* world, char* entityA, char* entityB);  // 140b57620
+extern "C" void hkpWorld_updateCollisionFilterOnPhantom(char* w, void* phantom, int add);  // 140b57710
 extern "C" void hkpWorld_updateCollisionFilterOnWorld(char* w, int mode, int flag);  // 140b57a30
 extern "C" void hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(char* entity);  // 140b4dcd0
-extern "C" void hkpRigidBody_setPosition_4cef0(hkpRigidBody* entity, void* a2, void* a3);  // 140b4cef0
+extern "C" void hkpRigidBody_setPosition_4cef0(hkpRigidBody* entity, void* position, void* rotation);  // 140b4cef0
 extern "C" long long hkpRigidBody_applyPointImpulse(char* self, long long imp, long long point);  // 140b80980
-extern "C" void hkpWorld_activateRegion(char* a1, char* a2);  // 140b56b50
+extern "C" void hkpWorld_activateRegion(char* world, char* aabb);  // 140b56b50
 extern "C" void hkpEntity_deactivate(char* self);  // 140b4b0c0
-extern "C" void* hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate(char* a1, void* a2, unsigned char a3);  // 140b71d00
+extern "C" void* hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate(char* owner, void* a2, unsigned char useSecond);  // 140b71d00
 extern "C" long long* hkpWorld_addAction(char* self, void* o);  // 140b55c00
 extern "C" void hkReferencedObject_unlockAll();  // 140aa2b50
 
@@ -191,25 +191,25 @@ inline void vecCall(char* obj, unsigned slot, const char* e) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
+extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* queue /* src: GUESS (low) */) {
     hkReferencedObject_lockAll();
     HkArr ops;
     ops.data = 0;
     ops.size = 0;
     ops.cap = 0x80000000u;
-    sub_140b809d0((char*)&ops, (char*)a1);
-    ++(*(Struct_140b7f9c0_a1_unk10**)&a1->world)->unk110;
+    sub_140b809d0((char*)&ops, (char*)queue);
+    ++(*(Struct_140b7f9c0_a1_unk10**)&queue->world)->unk110;
 
-    int n = a1->islandMerges.size;
+    int n = queue->islandMerges.size;
     if (n) {
         if (n > 1)
-            hkAlgorithm_quickSort((char*)a1->islandMerges.data, 0, n - 1, (void*)sub_140b80500);
-        while (a1->islandMerges.size) {
-            char* arr = (char*)a1->islandMerges.data;
-            int idx = a1->islandMerges.size - 1;
+            hkAlgorithm_quickSort((char*)queue->islandMerges.data, 0, n - 1, (void*)sub_140b80500);
+        while (queue->islandMerges.size) {
+            char* arr = (char*)queue->islandMerges.data;
+            int idx = queue->islandMerges.size - 1;
             Struct_140b7f9c0_ent* ent = (Struct_140b7f9c0_ent*)&((Struct_140b7f9c0_arr_el*)arr)[idx];
-            --a1->islandMerges.size;
-            char* world = (char*)(Struct_140b7f9c0_a1_unk10*)a1->world;
+            --queue->islandMerges.size;
+            char* world = (char*)(Struct_140b7f9c0_a1_unk10*)queue->world;
             hkpRigidBody* a = (hkpRigidBody*)ent->unk08;
             hkpRigidBody* b = (hkpRigidBody*)ent->unk10;
             if ((char*)a->world == world && (char*)b->world == world &&
@@ -224,9 +224,9 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
     if (ops.size > 0) {
         Struct_140b7f9c0_e* e = (Struct_140b7f9c0_e*)ops.data;
         for (int left = ops.size; left > 0; --left, ++e) {
-            char* world = (char*)(Struct_140b7f9c0_a1_unk10*)a1->world;
+            char* world = (char*)(Struct_140b7f9c0_a1_unk10*)queue->world;
             hkpRigidBody* entity = (hkpRigidBody*)e->unk08;
-            Struct_140b7f9c0_p1* p1 = (Struct_140b7f9c0_p1*)*(char**)&e->unk10;
+            Struct_140b7f9c0_p1* payload = (Struct_140b7f9c0_p1*)*(char**)&e->unk10;
             unsigned char op = *(unsigned char*)e;
             // rel: 0 = release entity afterwards; 2 = already released; -1 = nothing to release
             int rel = 0;
@@ -246,13 +246,13 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
                 hkpRigidBody_setMotionType((char*)entity, e->unk10, e->unk11, e->unk12);
                 break;
             case 5:
-                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)entity)->setShape)(entity, p1);
+                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)entity)->setShape)(entity, payload);
                 hkReferencedObject_RemoveReference(entity);
-                hkReferencedObject_RemoveReference(p1);
+                hkReferencedObject_RemoveReference(payload);
                 rel = 2;
                 break;
             case 6:
-                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)entity)->updateShape)(entity, p1);
+                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)entity)->updateShape)(entity, payload);
                 break;
             case 7:
                 hkpWorld_addEntityBatch(world, entity, *(unsigned short*)&e->unk10, e->unk12);
@@ -263,8 +263,8 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
             case 9:
                 if (!entity->world) {
                     if (((Struct_140b7f9c0_collidable_shapeKey*)(*(char**)&entity->collidable.shapeKey))->unk10 == world) {
-                        Struct_140b7f9c0_v19* v19 = (Struct_140b7f9c0_v19*)entity->collidable.motion;
-                        if (!v19 || v19->unk10 == world)
+                        Struct_140b7f9c0_v19* motionRef = (Struct_140b7f9c0_v19*)entity->collidable.motion;
+                        if (!motionRef || motionRef->unk10 == world)
                             hkpWorld_addConstraint(world, (char*)entity);
                     }
                 }
@@ -283,13 +283,13 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
                 ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)entity)->updateShape)(entity, &tmp);
                 bool allSame = true;
                 for (int k = 0; k < tmp.size; ++k) {
-                    if (((Struct_140b7f9c0_k*)(((char**)tmp.data)[k]))->unk10 != (char*)(Struct_140b7f9c0_a1_unk10*)a1->world) {
+                    if (((Struct_140b7f9c0_k*)(((char**)tmp.data)[k]))->unk10 != (char*)(Struct_140b7f9c0_a1_unk10*)queue->world) {
                         allSame = false;
                         break;
                     }
                 }
                 if (allSame)
-                    hkpWorld_addAction((char*)(Struct_140b7f9c0_a1_unk10*)a1->world, entity);
+                    hkpWorld_addAction((char*)(Struct_140b7f9c0_a1_unk10*)queue->world, entity);
                 tmp.size = 0;
                 if ((int)tmp.cap >= 0)
                     heapFree(tmp.data, (tmp.cap & 0x3FFFFFFFu) << 3);
@@ -315,9 +315,9 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
                 rel = -1;
                 break;
             case 0x12:
-                if ((char*)entity->world == world) hkpPhantom_updateBroadPhase(entity, p1);
+                if ((char*)entity->world == world) hkpPhantom_updateBroadPhase(entity, payload);
                 hkReferencedObject_RemoveReference(entity);
-                if (p1) tlsFree(p1, 0x20);
+                if (payload) tlsFree(payload, 0x20);
                 rel = -1;
                 break;
             case 0x13:
@@ -325,10 +325,10 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
                     hkpWorld_updateCollisionFilterOnEntity(world, entity, e->unk10, e->unk11);
                 break;
             case 0x14:
-                if ((char*)entity->world == world && p1->unk10 == world)
-                    hkpWorld_reenableCollisionBetweenEntityPair(world, (char*)entity, (char*)p1);
+                if ((char*)entity->world == world && payload->unk10 == world)
+                    hkpWorld_reenableCollisionBetweenEntityPair(world, (char*)entity, (char*)payload);
                 hkReferencedObject_RemoveReference(entity);
-                hkReferencedObject_RemoveReference(p1);
+                hkReferencedObject_RemoveReference(payload);
                 rel = 2;
                 break;
             case 0x15:
@@ -349,7 +349,7 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
                     char** hi = base + (cnt - 1);
                     for (char** i = hi; i >= base; --i) {
                         Struct_140b7f9c0_o* o = (Struct_140b7f9c0_o*)*i;
-                        if (o->unk10 != (char*)(Struct_140b7f9c0_a1_unk10*)a1->world) {
+                        if (o->unk10 != (char*)(Struct_140b7f9c0_a1_unk10*)queue->world) {
                             *i = *hi;
                             *hi = (char*)o;
                             --hi;
@@ -358,9 +358,9 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
                     }
                 }
                 if (cnt) {
-                    char* w2 = (char*)a1->world->simulation;
+                    char* w2 = (char*)queue->world->simulation;
                     (*(void (**)(void*, void*, unsigned int, void*, unsigned int))(*(char**)w2 + 0x80))(
-                        w2, entity, cnt, a1->world, e->unk12);
+                        w2, entity, cnt, queue->world, e->unk12);
                 }
                 char** q = (char**)entity;
                 char** end = q + *(unsigned short*)&e->unk10;
@@ -371,8 +371,8 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
                 break;
             }
             case 0x19:
-                hkpRigidBody_setPosition_4cef0(entity, p1, &p1->unk10);
-                tlsFree(p1, 0x20);
+                hkpRigidBody_setPosition_4cef0(entity, payload, &payload->unk10);
+                tlsFree(payload, 0x20);
                 break;
             case 0x1A:
                 vecCall((char*)entity, 0x80, (char*)e);
@@ -384,8 +384,8 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
                 vecCall((char*)entity, 0x98, (char*)e);
                 break;
             case 0x1D:
-                hkpRigidBody_applyPointImpulse((char*)entity, (long long)&p1->unk10, (long long)p1);
-                tlsFree(p1, 0x20);
+                hkpRigidBody_applyPointImpulse((char*)entity, (long long)&payload->unk10, (long long)payload);
+                tlsFree(payload, 0x20);
                 break;
             case 0x1E:
                 vecCall((char*)entity, 0xA8, (char*)e);
@@ -402,13 +402,13 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
                 if ((char*)entity->world == world) hkpEntity_deactivate((char*)entity);
                 break;
             case 0x24:
-                hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate((char*)entity, p1, *(unsigned char*)&e->unk18);
+                hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate((char*)entity, payload, *(unsigned char*)&e->unk18);
                 hkReferencedObject_RemoveReference(entity);
-                hkReferencedObject_RemoveReference(p1);
+                hkReferencedObject_RemoveReference(payload);
                 rel = 2;
                 break;
             case 0x25:
-                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)entity)->setShape)(entity, p1);
+                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)entity)->setShape)(entity, payload);
                 break;
             default:
                 rel = -1;
@@ -416,14 +416,14 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
             }
             if (rel == 0)
                 hkReferencedObject_RemoveReference(entity);
-            if (a1->pending.size)
-                sub_140b7f9c0(a1);
+            if (queue->pending.size)
+                sub_140b7f9c0(queue);
         }
     }
 
-    sub_140b809d0((char*)&ops, (char*)a1);
-    a1->pending.size = 0;
-    --(*(Struct_140b7f9c0_a1_unk10**)&a1->world)->unk110;
+    sub_140b809d0((char*)&ops, (char*)queue);
+    queue->pending.size = 0;
+    --(*(Struct_140b7f9c0_a1_unk10**)&queue->world)->unk110;
     hkReferencedObject_unlockAll();
     if ((int)ops.cap >= 0)
         heapFree(ops.data, (ops.cap & 0x3FFFFFFFu) * 0x28);

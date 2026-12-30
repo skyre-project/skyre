@@ -45,17 +45,17 @@ extern "C" void hkArrayUtil_reserve(void* alloc, Arr16* d, int count, int elemSi
 extern "C" void hkAlgorithm_quickSortRecursive_03a10(char* base, int lo, int hi, void* cmp);  // 140c03a10
 extern "C" void sub_140c039f0();
 
-extern "C" long long sub_140c03870(Struct_140c03870_self* self, Arr16* a2) {
+extern "C" long long sub_140c03870(Struct_140c03870_self* self, Arr16* dest /* src: GUESS (medium) */) {
     int n = self->unk78;
     int common = n;
-    if (n > a2->size)
-        common = a2->size;
-    int cap = a2->cap & 0x3FFFFFFF;
+    if (n > dest->size)
+        common = dest->size;
+    int cap = dest->cap & 0x3FFFFFFF;
     if (cap < n) {
         int dbl = 2 * cap;
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, a2, n < dbl ? dbl : n, 0x10);
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, dest, n < dbl ? dbl : n, 0x10);
     }
-    char* p = a2->data;
+    char* p = dest->data;
     if (common > 0) {
         long long off = (char*)self->collisionEntries - p;
         long long i = common;
@@ -67,9 +67,9 @@ extern "C" long long sub_140c03870(Struct_140c03870_self* self, Arr16* a2) {
         } while (i);
     }
     long long rest = n - common;
-    char* q = (char*)&((Struct_140c03870_data_el*)a2->data)[common];
+    char* q = (char*)&((Struct_140c03870_data_el*)dest->data)[common];
     if (rest > 0) {
-        long long off = (char*)self->collisionEntries - a2->data;
+        long long off = (char*)self->collisionEntries - dest->data;
         do {
             if (q)
                 _mm_storeu_si128((__m128i*)q, _mm_loadu_si128((__m128i*)(q + off)));
@@ -77,9 +77,9 @@ extern "C" long long sub_140c03870(Struct_140c03870_self* self, Arr16* a2) {
             --rest;
         } while (rest);
     }
-    a2->size = n;
+    dest->size = n;
     long long result = self->unk20;
     if (*(unsigned char*)(result + (char*)((Struct_140c03870_self_2*)self)->unk160) == 5 && n > 1)
-        hkAlgorithm_quickSortRecursive_03a10(a2->data, 0, n - 1, (void*)sub_140c039f0);
+        hkAlgorithm_quickSortRecursive_03a10(dest->data, 0, n - 1, (void*)sub_140c039f0);
     return result;
 }

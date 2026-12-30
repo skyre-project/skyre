@@ -87,17 +87,18 @@ struct AllocFunctor : IAllocatorFunctor {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t* sub_1412c0760(Struct_1412c0760_a1* self /* src: GUESS (medium) */, uint64_t* object /* src: GUESS (low) */, FuncStorage* func /* src: GUESS (low) */) {
     ArgFuncGuard guard{func};
 
-    FuncStorage v24;
-    v24.impl = nullptr;
+    FuncStorage funcCopy;
+    funcCopy.impl = nullptr;
     void* c = func->impl;
     if (c) {
-        v24.impl = (*(void* (**)(void*, FuncStorage*))(*(uint64_t*)c))(c, &v24);
+        funcCopy.impl = (*(void* (**)(void*, FuncStorage*))(*(uint64_t*)c))(c, &funcCopy);
     }
 
-    BSPlatform_BNet_ContentQuery_Make(object, (long long)&v24, 1, 0, str_Subscribed);
+    BSPlatform_BNet_ContentQuery_Make(object, (long long)&funcCopy, 1, 0, str_Subscribed);
 
     unsigned index = 0;
     if (self->unk18) {

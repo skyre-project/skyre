@@ -67,11 +67,12 @@ __forceinline void release_ref(char* p) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140cf45a0(GFxMovieRoot* self, GFxValue* pvalue, GFxFunctionHandler* pfc, char* puserData) {
     char propertyFlags;
-    alignas(8) unsigned char v24_ff[0x20];  // frame_fix: retail frame object v24 (v24,v25,v26), class 20
+    alignas(8) unsigned char v24_ff[0x20];  // frame_fix: retail frame object frameValue (frameValue,v25,v26), class 20
     typedef long long v24_ff_t;
-    v24_ff_t& v24 = *reinterpret_cast<v24_ff_t*>(v24_ff + 0x0);
+    v24_ff_t& frameValue = *reinterpret_cast<v24_ff_t*>(v24_ff + 0x0);
     typedef long long v25_ff_t;
     v25_ff_t& boundFunction = *reinterpret_cast<v25_ff_t*>(v24_ff + 0x8);
     typedef unsigned char v26_ff_t;
@@ -80,8 +81,8 @@ extern "C" void sub_140cf45a0(GFxMovieRoot* self, GFxValue* pvalue, GFxFunctionH
     GFxSprite* level0Movie = self->pLevel0Movie;
     Struct_140cf45a0_v9* environment = (Struct_140cf45a0_v9*)((char* (*)(char*))level0Movie->vtbl->vf1C)((char*)level0Movie);
     storage[0] = 0;
-    char* p2 = environment->unkF0->unk520;
-    Struct_140cf45a0_v11* functionMemory = (Struct_140cf45a0_v11*)(*(void* (**)(char*, int))(*(char**)p2 + 0x50))(p2, 0x78);
+    char* memoryHeap = environment->unkF0->unk520;
+    Struct_140cf45a0_v11* functionMemory = (Struct_140cf45a0_v11*)(*(void* (**)(char*, int))(*(char**)memoryHeap + 0x50))(memoryHeap, 0x78);
     Struct_140cf45a0_v11* object = functionMemory;
     if (object) {
         GASFunctionObject_ctor_16220((char*)object, (char*)&environment->unkF0);
@@ -96,10 +97,10 @@ extern "C" void sub_140cf45a0(GFxMovieRoot* self, GFxValue* pvalue, GFxFunctionH
             char* unk20 = (char*)object->unk20;
             char* unk280 = (char*)&environment->unkF0->unk280;
             propertyFlags = 3;
-            *(char*)&v24 = 0xa;
+            *(char*)&frameValue = 0xa;
             (*(void (**)(char*, char*, char*, long long*, char*))(unk20 + 0x50))(
-                (char*)&object->unk20, (char*)&environment->unkF0, unk280, &v24, &propertyFlags);
-            GASValue_dtor((char*)&v24);
+                (char*)&object->unk20, (char*)&environment->unkF0, unk280, &frameValue, &propertyFlags);
+            GASValue_dtor((char*)&frameValue);
         }
         if (prototype)
             add_ref(prototype);
@@ -109,17 +110,17 @@ extern "C" void sub_140cf45a0(GFxMovieRoot* self, GFxValue* pvalue, GFxFunctionH
         object = 0;
     }
     valueFlags = 0;
-    v24 = (long long)object;
+    frameValue = (long long)object;
     if (object)
         add_ref((char*)object);
     boundFunction = 0;
-    GASValue_SetAsFunction(storage, &v24);
+    GASValue_SetAsFunction(storage, &frameValue);
     unsigned char savedFlags = valueFlags;
     if ((savedFlags & 2) == 0) {
-        release_ref((char*)v24);
+        release_ref((char*)frameValue);
         savedFlags = valueFlags;
     }
-    v24 = 0;
+    frameValue = 0;
     if ((savedFlags & 1) == 0) {
         release_ref((char*)boundFunction);
     }

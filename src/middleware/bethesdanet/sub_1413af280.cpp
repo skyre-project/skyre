@@ -12,15 +12,15 @@ static_assert(sizeof(Struct_1413af280_a1) == 0x18, "Struct_1413af280_a1 layout")
 }
 typedef long long (*sub_1413af280_fn)(long long);
 
-extern "C" long long sub_1413af280(Struct_1413af280_a1* a1) {
+extern "C" long long sub_1413af280(Struct_1413af280_a1* ownedSlot /* src: GUESS (medium) */) {
     try {
-        sub_1413af280_fn f = *(sub_1413af280_fn*)&a1->unk10;
+        sub_1413af280_fn f = *(sub_1413af280_fn*)&ownedSlot->unk10;
         long long r = 0;
         if (f) {
-            r = f(a1->unk08);
-            a1->unk08 = 0;
+            r = f(ownedSlot->unk08);
+            ownedSlot->unk08 = 0;
         } else {
-            a1->unk08 = 0;
+            ownedSlot->unk08 = 0;
         }
         return r;
     } catch (...) {

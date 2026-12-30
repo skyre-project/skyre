@@ -11,6 +11,6 @@ static_assert(sizeof(Struct_1413b6a30_a1) == 0x150, "Struct_1413b6a30_a1 layout"
 }
 extern "C" bool bnet_Task_IsFinished(void* self);  // 141382d00
 
-extern "C" bool sub_1413b6a30(Struct_1413b6a30_a1* a1) {
-    return bnet_Task_IsFinished(a1) && a1->unk148 == 0;
+extern "C" bool sub_1413b6a30(Struct_1413b6a30_a1* self /* src: GUESS (medium) */) {
+    return bnet_Task_IsFinished(self) && self->unk148 == 0;
 }

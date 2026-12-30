@@ -89,23 +89,23 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" u64 std_vector_void_Insert_reallocate(u64* a1, u64 pos, u64* item);  // 1412655f0
+extern "C" u64 std_vector_void_Insert_reallocate(u64* self, u64 pos, u64* item);  // 1412655f0
 extern "C" unsigned long long std_vector_Emplace_reallocate_65960(unsigned long long* self, unsigned long long place, unsigned long long* item);  // 141265960
-extern "C" long long* std_vector_vector_Copy_6cb90(long long* a1, long long* other);  // 14126cb90
+extern "C" long long* std_vector_vector_Copy_6cb90(long long* dest, long long* other);  // 14126cb90
 extern "C" char* bnet_FixedVector_unsigned_int64_CopyInline(char* self, char* a2);  // 14126f490
 extern "C" long long FixedString_Assign_OrWarn_70450(void* self, const char* text);  // 141270450
 extern "C" long long std_vector_Reallocate_73a30(long long* self, long long capacity);  // 141273a30
 extern "C" __declspec(noreturn) void std_vector_Xlen_74300();
-extern "C" void* bnet_Optional_Get_Checked4(void* a1);  // 14127a8a0
+extern "C" void* bnet_Optional_Get_Checked4(void* self);  // 14127a8a0
 extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" char bnet_FixedString_Append_9a650(unsigned long long* self, const char* text);  // 14129a650
-extern "C" __int64 bnet_Optional_Get_Checked120(__int64 a1);  // 14129ac70
-extern "C" void* bnet_Optional_Get_Checked40(void* a1);  // 14129ace0
-extern "C" __int64 bnet_Optional_Get_Checked68(__int64 a1);  // 14129ad50
-extern "C" long long BSPlatform_GetPlatformTags(int a1, long long a2);  // 1412b4590
+extern "C" __int64 bnet_Optional_Get_Checked120(__int64 self);  // 14129ac70
+extern "C" void* bnet_Optional_Get_Checked40(void* self);  // 14129ace0
+extern "C" __int64 bnet_Optional_Get_Checked68(__int64 self);  // 14129ad50
+extern "C" long long BSPlatform_GetPlatformTags(int variant, long long a2);  // 1412b4590
 
 extern "C" char DAT_141b58020[];
 extern "C" unsigned int DAT_1420d5024;
@@ -190,35 +190,36 @@ struct OptField2 {
 
 }  // namespace
 
-extern "C" void sub_141297da0(Struct_141297da0_a1* a1, Struct_141297da0_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141297da0(Struct_141297da0_a1* entry /* src: GUESS (medium) */, Struct_141297da0_a2* target /* src: GUESS (medium) */) {
     const char* defStr = str_Empty_19;
     const char* s1 = defStr;
-    if (a1->unk28)
-        s1 = a1->unk28;
+    if (entry->unk28)
+        s1 = entry->unk28;
 
-    if (a2->unk120) {
-        Struct_141297da0_v6* v6 = (Struct_141297da0_v6*)bnet_Optional_Get_Checked120((__int64)a2);
-        v6->unk18 = 0;
-        v6->unk20 = 0;
-        v6->unk08 = v6->unk00;
-        FixedString_Assign_OrWarn_70450(v6, s1);
+    if (target->unk120) {
+        Struct_141297da0_v6* textField = (Struct_141297da0_v6*)bnet_Optional_Get_Checked120((__int64)target);
+        textField->unk18 = 0;
+        textField->unk20 = 0;
+        textField->unk08 = textField->unk00;
+        FixedString_Assign_OrWarn_70450(textField, s1);
     } else {
-        __assume(a2 != 0);
-        new ((void*)a2) OptField0(s1);
-        a2->unk120 = 1;
+        __assume(target != 0);
+        new ((void*)target) OptField0(s1);
+        target->unk120 = 1;
     }
 
     const char* s2 = defStr;
-    if (a1->unk38)
-        s2 = a1->unk38;
+    if (entry->unk38)
+        s2 = entry->unk38;
 
-    Struct_141297da0_f1* f1 = (Struct_141297da0_f1*)(&a2->unk198);
+    Struct_141297da0_f1* f1 = (Struct_141297da0_f1*)(&target->unk198);
     if (f1->unk40) {
-        Struct_141297da0_v7* v7 = (Struct_141297da0_v7*)bnet_Optional_Get_Checked40(f1);
-        v7->unk18 = 0;
-        v7->unk20 = 0;
-        v7->unk08 = v7->unk00;
-        bnet_FixedString_Append_9a650((unsigned long long*)v7, s2);
+        Struct_141297da0_v7* descField = (Struct_141297da0_v7*)bnet_Optional_Get_Checked40(f1);
+        descField->unk18 = 0;
+        descField->unk20 = 0;
+        descField->unk08 = descField->unk00;
+        bnet_FixedString_Append_9a650((unsigned long long*)descField, s2);
     } else {
         __assume(f1 != 0);
         new ((void*)f1) OptField1(s2);
@@ -228,12 +229,12 @@ extern "C" void sub_141297da0(Struct_141297da0_a1* a1, Struct_141297da0_a2* a2) 
     FixedVec fv;
 
     uint32_t* it = nullptr;
-    if (a1->unk90 != 0)
-        it = (uint32_t*)a1->unk80;
+    if (entry->unk90 != 0)
+        it = (uint32_t*)entry->unk80;
 
     for (;;) {
-        uint32_t cnt = a1->unk90;
-        uint32_t* endIt = cnt ? ((uint32_t*)a1->unk80 + cnt) : nullptr;
+        uint32_t cnt = entry->unk90;
+        uint32_t* endIt = cnt ? ((uint32_t*)entry->unk80 + cnt) : nullptr;
         if (it == endIt)
             break;
 
@@ -331,22 +332,22 @@ extern "C" void sub_141297da0(Struct_141297da0_a1* a1, Struct_141297da0_a2* a2) 
         ++it;
     }
 
-    Struct_141297da0_f2* f2 = (Struct_141297da0_f2*)(&a2->unk128);
+    Struct_141297da0_f2* f2 = (Struct_141297da0_f2*)(&target->unk128);
     if (f2->unk68) {
-        __int64 v21 = bnet_Optional_Get_Checked68((__int64)f2);
-        bnet_FixedVector_unsigned_int64_CopyInline((char*)v21, (char*)&fv);
+        __int64 fieldList = bnet_Optional_Get_Checked68((__int64)f2);
+        bnet_FixedVector_unsigned_int64_CopyInline((char*)fieldList, (char*)&fv);
     } else {
         __assume(f2 != 0);
         new ((void*)f2) OptField2(&fv);
         f2->unk68 = 1;
     }
 
-    uint32_t* f3 = (uint32_t*)&a2->unk1E0;
+    uint32_t* f3 = (uint32_t*)&target->unk1E0;
     if (*((uint8_t*)f3 + 4)) {
-        uint32_t v23 = a1->unk70;
-        *(uint32_t*)bnet_Optional_Get_Checked4(f3) = v23;
+        uint32_t ordinal = entry->unk70;
+        *(uint32_t*)bnet_Optional_Get_Checked4(f3) = ordinal;
     } else {
-        *f3 = a1->unk70;
+        *f3 = entry->unk70;
         *((uint8_t*)f3 + 4) = 1;
     }
 }

@@ -35,14 +35,14 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_DropRefs_IfNeeded(void* p);  // 140d0cf40
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-// Walks a 0x48-stride record array at *a1, releases live entries, calls vtbl+0x60 on the global, clears *a1.
-extern "C" long long sub_140d115b0(long long* a1) {
-    Struct_140d115b0_result* result = (Struct_140d115b0_result*)(*a1);
-    if (*a1) {
+// Walks a 0x48-stride record array at *tableRef, releases live entries, calls vtbl+0x60 on the global, clears *tableRef.
+extern "C" long long sub_140d115b0(long long* tableRef /* src: GUESS (high) */) {
+    Struct_140d115b0_result* result = (Struct_140d115b0_result*)(*tableRef);
+    if (*tableRef) {
         long long i = 0;
         long long n = result->unk08 + 1;
         do {
-            Struct_140d115b0_rec* rec = (Struct_140d115b0_rec*)(i + *a1);
+            Struct_140d115b0_rec* rec = (Struct_140d115b0_rec*)(i + *tableRef);
             if (rec->unk10 != -2) {
                 Struct_140d115b0_obj* obj = (Struct_140d115b0_obj*)rec->unk18;
                 if ((obj->unk10)-- == 1)
@@ -53,8 +53,8 @@ extern "C" long long sub_140d115b0(long long* a1) {
             i += 0x48;
             --n;
         } while (n);
-        result = (Struct_140d115b0_result*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *a1));
-        *a1 = 0;
+        result = (Struct_140d115b0_result*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableRef));
+        *tableRef = 0;
     }
     return (long long)result;
 }

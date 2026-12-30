@@ -50,7 +50,8 @@ struct TempDeleterGuard {
 };
 }
 
-extern "C" void** sub_14138b140(void** a1, Struct_14138b140_a2* object /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_14138b140(void** out /* src: GUESS (medium) */, Struct_14138b140_a2* object /* src: GUESS (low) */) {
     Struct_14138b140_v4* newCallback = (Struct_14138b140_v4*)g_bnet_ModDetails_dtor_pItem(0xab0);
     newCallback->unk00 = off_141B00400;
     long long* rsi = (long long*)&newCallback->unk08;
@@ -63,9 +64,9 @@ extern "C" void** sub_14138b140(void** a1, Struct_14138b140_a2* object /* src: G
         if (sourceCallable && (char*)sourceCallable == (char*)&object->unk18) {
             {
                 TempDeleterGuard cloneStorage;
-                long long* v7 = (*(long long* (**)(long long, TempDeleterGuard*, char*, int))(*(uint64_t*)sourceCallable + 0x18))(
+                long long* clonedCallable = (*(long long* (**)(long long, TempDeleterGuard*, char*, int))(*(uint64_t*)sourceCallable + 0x18))(
                     sourceCallable, &cloneStorage, (char*)&newCallback->unk18, 0x60);
-                bnet_OwnedPointer_assign_91900(rsi, v7);
+                bnet_OwnedPointer_assign_91900(rsi, clonedCallable);
             }
             void (*function)(long long) = (void (*)(long long))rbx[1];
             rbx[1] = 0;
@@ -85,7 +86,7 @@ extern "C" void** sub_14138b140(void** a1, Struct_14138b140_a2* object /* src: G
     bnet_CallbackParams_CallbackParams_CopyResponse((char*)&newCallback->unk78, (char*)&object->unk78);
     newCallback->unkAA8 = object->unkAA8;
     newCallback->unk00 = off_141B00418;
-    a1[0] = newCallback;
-    a1[1] = (void*)bnet_DeleteObject_8bb10;
-    return a1;
+    out[0] = newCallback;
+    out[1] = (void*)bnet_DeleteObject_8bb10;
+    return out;
 }

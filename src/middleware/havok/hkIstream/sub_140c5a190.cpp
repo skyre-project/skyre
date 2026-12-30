@@ -4,7 +4,7 @@
 
 extern "C" float ReadFloat_5a630(void* p);  // 140c5a630
 
-extern "C" void* sub_140c5a190(hkIstream* a1, float* a2) {
-    *a2 = ReadFloat_5a630(a1->streamReader);
-    return a1;
+extern "C" void* sub_140c5a190(hkIstream* istream /* src: GUESS (high) */, float* floatOut /* src: GUESS (high) */) {
+    *floatOut = ReadFloat_5a630(istream->streamReader);
+    return istream;
 }

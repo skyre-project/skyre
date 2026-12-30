@@ -21,16 +21,16 @@ struct PairTmp {
     void* b;
 };
 
-extern "C" void* sub_141386440(void** a1) {
+extern "C" void* sub_141386440(void** source /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x230);
     PairTmp v;
     v.a = 0;
     v.b = 0;
-    Struct_141386440_t* t = (Struct_141386440_t*)a1[1];
+    Struct_141386440_t* t = (Struct_141386440_t*)source[1];
     if (t) {
         _InterlockedIncrement((volatile long*)&t->unk08);
     }
-    v.b = a1[1];
-    v.a = a1[0];
+    v.b = source[1];
+    v.a = source[0];
     return bnet_UserProcessor_ctor_86490(obj, &v);
 }

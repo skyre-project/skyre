@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140b94d30_a2) == 0x28, "Struct_140b94d30_a2 layout")
 }
 extern "C" __int64 hkpMoppSphereVirtualMachine_querySphereOnTree(void* self, void* arr, void* p, __int64);  // 140b94e00
 
-extern "C" __int64 sub_140b94d30(Struct_140b94d30_a1* object /* src: GUESS (low) */, Struct_140b94d30_a2* moppCode /* src: GUESS (medium) */, float* a3, __int64 a4) {
+extern "C" __int64 sub_140b94d30(Struct_140b94d30_a1* object /* src: GUESS (low) */, Struct_140b94d30_a2* moppCode /* src: GUESS (medium) */, float* posIn /* src: GUESS (medium) */, __int64 queryTag /* src: GUESS (medium) */) {
     struct {
         int v[4];
         __int64 z0;
@@ -50,13 +50,13 @@ extern "C" __int64 sub_140b94d30(Struct_140b94d30_a1* object /* src: GUESS (low)
         __int64 c;
     } f;
     __int64 unk20 = moppCode->unk20;
-    object->unk00 = a4;
-    float t = a3[0] - moppCode->unk10;
+    object->unk00 = queryTag;
+    float t = posIn[0] - moppCode->unk10;
     f.c = 0x10;
     object->unk20 = (int)(t * moppCode->unk1C) - 1;
-    object->unk24 = (int)((a3[1] - moppCode->unk14) * moppCode->unk1C) - 1;
-    object->unk28 = (int)((a3[2] - moppCode->unk18) * moppCode->unk1C) - 1;
-    float scaledRadius = a3[3] * moppCode->unk1C;
+    object->unk24 = (int)((posIn[1] - moppCode->unk14) * moppCode->unk1C) - 1;
+    object->unk28 = (int)((posIn[2] - moppCode->unk18) * moppCode->unk1C) - 1;
+    float scaledRadius = posIn[3] * moppCode->unk1C;
     f.v[0] = ((Struct_140b94d30_a1_2*)object)->unk22;
     f.v[1] = ((Struct_140b94d30_a1_2*)object)->unk26;
     f.v[2] = ((Struct_140b94d30_a1_2*)object)->unk2A;
@@ -65,5 +65,5 @@ extern "C" __int64 sub_140b94d30(Struct_140b94d30_a1* object /* src: GUESS (low)
     int unk2C = (int)scaledRadius + 2;
     object->unk2C = unk2C;
     f.v[3] = (unk2C >> 0x10) + 1;
-    return hkpMoppSphereVirtualMachine_querySphereOnTree(object, &f, (void*)unk20, a4);
+    return hkpMoppSphereVirtualMachine_querySphereOnTree(object, &f, (void*)unk20, queryTag);
 }

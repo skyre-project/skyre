@@ -44,19 +44,19 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" unsigned long long sub_140cf8960(GFxValue__ObjectInterface* self, GString* pstr, GFxValue* thisVal) {
     char pdestVal[40];
     Struct_140cf8960_v12* textValue;
-    unsigned long long v13;
+    unsigned long long stringHolder;
     GFxSprite* p = (GFxSprite*)(((char*)self->pMovieRoot->pLevel0Movie));
-    long long v5 = ((long long (*)(GFxSprite*))p->vtbl->vf1C)(p);
+    long long envHandle = ((long long (*)(GFxSprite*))p->vtbl->vf1C)(p);
     pdestVal[0] = 0;
-    char* root = ((char* (*)(char*)) & GASEnvironment_GetMovieRoot)((char*)v5);
+    char* root = ((char* (*)(char*)) & GASEnvironment_GetMovieRoot)((char*)envHandle);
     GFxMovieRoot_GFxValue2ASValue(root, (unsigned long long)thisVal, pdestVal);
-    GASValue_ToStringImpl(pdestVal, (long long*)&textValue, v5, -1, 0);
-    GString_ctor_fc860((void**)&v13, (const char*)textValue->unk00);
-    GString_assign_fd1f0((unsigned long long*)pstr, &v13);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140cf8960_xFFFFFFFFFFFFFFFCULL*)(v13 & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v13 & 0xFFFFFFFFFFFFFFFCULL));
-    Struct_140cf8960_v12* v8 = textValue;
-    if (--v8->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v8);
+    GASValue_ToStringImpl(pdestVal, (long long*)&textValue, envHandle, -1, 0);
+    GString_ctor_fc860((void**)&stringHolder, (const char*)textValue->unk00);
+    GString_assign_fd1f0((unsigned long long*)pstr, &stringHolder);
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140cf8960_xFFFFFFFFFFFFFFFCULL*)(stringHolder & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(stringHolder & 0xFFFFFFFFFFFFFFFCULL));
+    Struct_140cf8960_v12* textRef = textValue;
+    if (--textRef->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)textRef);
     return ((unsigned long long (*)(char*))&GASValue_dtor)(pdestVal);
 }

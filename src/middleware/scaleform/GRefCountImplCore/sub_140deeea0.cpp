@@ -13,8 +13,8 @@ struct Struct_140deeea0_self {
 static_assert(sizeof(Struct_140deeea0_self) == 0x18, "Struct_140deeea0_self layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_140deeea0(Struct_140deeea0_self* a1, void* pheapAddr, unsigned long long newCapacity) {
-    Struct_140deeea0_self* self = a1;
+extern "C" void sub_140deeea0(Struct_140deeea0_self* arrayBase /* src: GUESS (medium) */, void* pheapAddr, unsigned long long newCapacity) {
+    Struct_140deeea0_self* self = arrayBase;
     void* old = self->unk00;
     if (newCapacity) {
         unsigned long long unk10 = (newCapacity + 3) & ~3ULL;

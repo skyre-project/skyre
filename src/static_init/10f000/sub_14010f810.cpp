@@ -33,10 +33,10 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14010f810(Struct_14010f810_a1* a1) {
-    AllocFunctor f(((void*)a1));
-    return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk18,
+extern "C" unsigned sub_14010f810(Struct_14010f810_a1* scrapArray /* src: GUESS (low) */) {
+    AllocFunctor f(((void*)scrapArray));
+    return BSTArrayBase_AddUninitialized((unsigned*)&scrapArray->unk18,
                          reinterpret_cast<IAllocatorFunctor*>(&f),
-                         a1->unk10,
+                         scrapArray->unk10,
                          0x10);
 }

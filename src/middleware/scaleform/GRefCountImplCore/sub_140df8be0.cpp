@@ -40,31 +40,31 @@ extern "C" void* sub_140df8be0(GFxLoadProcess* self) {
     GFxLoadProcess* s = self;
     GFxDataAllocator* tagMemAllocator = (GFxDataAllocator*)s->pLoadData->TagMemAllocator;
     unsigned long long bytesLeft = tagMemAllocator->BytesLeft;
-    Struct_140df8be0_v4* v4;
+    Struct_140df8be0_v4* recordEntry;
     if (bytesLeft < 0x38) {
-        v4 = (Struct_140df8be0_v4*)GFxDataAllocator_OverflowAlloc(tagMemAllocator, 0x38);
+        recordEntry = (Struct_140df8be0_v4*)GFxDataAllocator_OverflowAlloc(tagMemAllocator, 0x38);
     } else {
-        v4 = (Struct_140df8be0_v4*)tagMemAllocator->pCurrent;
+        recordEntry = (Struct_140df8be0_v4*)tagMemAllocator->pCurrent;
         *(unsigned long long*)&tagMemAllocator->pCurrent += 0x38;
         tagMemAllocator->BytesLeft = bytesLeft - 0x38;
     }
-    v4->unk08 = 0;
-    v4->unk10 = 0;
-    v4->unk18 = 0;
-    v4->unk20 = 0;
-    v4->unk28 = 0;
-    v4->unk00 = 0;
-    v4->unk30 = 0;
-    *((unsigned int*)v4 + 3) = *(unsigned int*)&(((Struct_140df8be0_s*)s)->unk350);
-    v4->unk18 = (((Struct_140df8be0_s*)s)->unk368);
-    *(unsigned int*)&v4->unk08 = (s->FontDataCount);
-    v4->unk20 = ((unsigned long long)s->pFontData);
-    v4->unk10 = s->ResourceDataCount;
-    v4->unk28 = (uint64_t)s->pResourceData;
+    recordEntry->unk08 = 0;
+    recordEntry->unk10 = 0;
+    recordEntry->unk18 = 0;
+    recordEntry->unk20 = 0;
+    recordEntry->unk28 = 0;
+    recordEntry->unk00 = 0;
+    recordEntry->unk30 = 0;
+    *((unsigned int*)recordEntry + 3) = *(unsigned int*)&(((Struct_140df8be0_s*)s)->unk350);
+    recordEntry->unk18 = (((Struct_140df8be0_s*)s)->unk368);
+    *(unsigned int*)&recordEntry->unk08 = (s->FontDataCount);
+    recordEntry->unk20 = ((unsigned long long)s->pFontData);
+    recordEntry->unk10 = s->ResourceDataCount;
+    recordEntry->unk28 = (uint64_t)s->pResourceData;
     ((Struct_140df8be0_s*)s)->unk350 = 0;
     s->FontDataCount = 0;
     ((Struct_140df8be0_s*)s)->unk368 = 0;
     s->pResourceData = 0;
     s->pFontData = 0;
-    return v4;
+    return recordEntry;
 }

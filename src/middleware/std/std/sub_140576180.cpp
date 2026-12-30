@@ -9,9 +9,9 @@ struct Struct_140576180_self {
 };
 static_assert(sizeof(Struct_140576180_self) == 0x10, "Struct_140576180_self layout");
 }
-extern "C" long long sub_140576180(Struct_140576180_self* self, void** a2, unsigned int* a3) {
+extern "C" long long sub_140576180(Struct_140576180_self* self, void** firstArg /* src: GUESS (low) */, unsigned int* countArg /* src: GUESS (low) */) {
     try {
-        return (*(long long (**)(void*, unsigned int))self->unk08)(*a2, *a3);
+        return (*(long long (**)(void*, unsigned int))self->unk08)(*firstArg, *countArg);
     } catch (...) {
         throw;
     }

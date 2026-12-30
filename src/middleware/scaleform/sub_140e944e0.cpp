@@ -60,31 +60,31 @@ inline void AddTriangle(char* self, unsigned a, unsigned b, unsigned c) {
 }
 }
 
-extern "C" void sub_140e944e0(Struct_140e944e0_a1* a1) {
+extern "C" void sub_140e944e0(Struct_140e944e0_a1* tessellator /* src: GUESS (medium) */) {
     unsigned i = 1;  // left chain cursor
     unsigned j = 1;  // right chain cursor
 
     {
-        unsigned* l0 = *(unsigned int**)a1->unk310;
+        unsigned* l0 = *(unsigned int**)tessellator->unk310;
         unsigned a = l0[0];
         unsigned c = l0[1];
-        unsigned b = (*(unsigned int**)a1->unk330)[1];
-        AddTriangle((char*)a1, a, b, c);
+        unsigned b = (*(unsigned int**)tessellator->unk330)[1];
+        AddTriangle((char*)tessellator, a, b, c);
     }
 
     unsigned nextJ = 2;
-    unsigned lastI = a1->unk2F8 - 1;
-    unsigned lastJ = a1->unk318 - 1;
+    unsigned lastI = tessellator->unk2F8 - 1;
+    unsigned lastJ = tessellator->unk318 - 1;
     unsigned nextI = 2;
 
     for (;;) {
         if (i < lastI && j < lastJ) {
-            unsigned** left = (unsigned int**)a1->unk310;
-            unsigned** right = (unsigned int**)a1->unk330;
+            unsigned** left = (unsigned int**)tessellator->unk310;
+            unsigned** right = (unsigned int**)tessellator->unk330;
             unsigned A = ChainAt(left, i);
             unsigned B = ChainAt(right, j);
             unsigned C = ChainAt(left, nextI);
-            float** verts = (float**)a1->unk1F8;
+            float** verts = (float**)tessellator->unk1F8;
             unsigned D = ChainAt(right, nextJ);
             const float* pa = VertexAt(verts, A);
             float ax = pa[0], ay = pa[1];
@@ -122,11 +122,11 @@ extern "C" void sub_140e944e0(Struct_140e944e0_a1* a1) {
                 }
             }
             if (takeRight) {
-                AddTriangle((char*)a1, A, B, D);
+                AddTriangle((char*)tessellator, A, B, D);
                 ++j;
                 ++nextJ;
             } else {
-                AddTriangle((char*)a1, A, B, C);
+                AddTriangle((char*)tessellator, A, B, C);
                 ++i;
                 ++nextI;
             }
@@ -136,23 +136,23 @@ extern "C" void sub_140e944e0(Struct_140e944e0_a1* a1) {
             return;
 
         // one chain is exhausted: fan the rest of the other one
-        unsigned** left = (unsigned int**)a1->unk310;
+        unsigned** left = (unsigned int**)tessellator->unk310;
         unsigned a = ChainAt(left, i);
         unsigned b, c;
         if (i < lastI) {
-            unsigned** right = (unsigned int**)a1->unk330;
+            unsigned** right = (unsigned int**)tessellator->unk330;
             ++i;
             ++nextI;
             b = ChainAt(right, j);
             c = ChainAt(left, i);
         } else {
-            unsigned** right = (unsigned int**)a1->unk330;
+            unsigned** right = (unsigned int**)tessellator->unk330;
             unsigned oldJ = j;
             ++j;
             ++nextJ;
             b = ChainAt(right, oldJ);
             c = ChainAt(right, j);
         }
-        AddTriangle((char*)a1, a, b, c);
+        AddTriangle((char*)tessellator, a, b, c);
     }
 }

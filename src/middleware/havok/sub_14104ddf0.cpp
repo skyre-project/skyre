@@ -27,13 +27,13 @@ struct Struct_14104ddf0_r {
 };
 static_assert(sizeof(Struct_14104ddf0_r) == 0x28, "Struct_14104ddf0_r layout");
 }
-extern "C" void sub_14104ddf0(Struct_14104ddf0_a1* a1, Struct_14104ddf0_a2* a2) {
-    char* obj = a1->unk20;
+extern "C" void sub_14104ddf0(Struct_14104ddf0_a1* bodyObj /* src: GUESS (medium) */, Struct_14104ddf0_a2* flagsIn /* src: GUESS (medium) */) {
+    char* obj = bodyObj->unk20;
     if (obj) {
         Struct_14104ddf0_r* r = (Struct_14104ddf0_r*)(*(void* (**)(void*))(*(char**)obj + 0xa8))(obj);
         if (r) {
             unsigned short v = r->unk20;
-            if (a2->unk10)
+            if (flagsIn->unk10)
                 r->unk20 = v | 0x40;
             else
                 r->unk20 = v & 0xFFBF;

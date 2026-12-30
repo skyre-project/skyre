@@ -86,34 +86,35 @@ extern "C" __m128 DAT_1420c65f0;
 extern "C" __m128 DAT_1419ba670;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_buildBranch(void* self, void* boxes, void* userData, int count, long long node, void* leaves, char usesOldLeaves);  // 141133940
 extern "C" void hkAabbTree_collectNodePointers(char* self, char* rootNode);  // 141134a70
 extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_refitNode(void* self, long long node, unsigned int index, unsigned int next);  // 141135aa0
 extern "C" long long hkAabbTreeNodeManager_allocNode_36180(void* nodeManager, void* rootNode, void* rootIndex, int* nodeIndexOut);  // 141136180
 extern "C" long long hkAabbTreeNodeManager_reserve_37e90(char* self, int size, long long* rootNode, int* rootIndex);  // 141137e90
 
-extern "C" void sub_141132d30(Struct_141132d30_a1* a1, const __m128* a2, int64_t* userData /* src: GUESS (medium) */, int a4, ArrData* leaves /* src: GUESS (medium) */) {
-    int64_t count = a4;
-    a1->unk1C = a4;
-    if (!a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141132d30(Struct_141132d30_a1* tree /* src: GUESS (medium) */, const __m128* boxIn /* src: GUESS (medium) */, int64_t* userData /* src: GUESS (medium) */, int leafCount /* src: GUESS (medium) */, ArrData* leaves /* src: GUESS (medium) */) {
+    int64_t count = leafCount;
+    tree->unk1C = leafCount;
+    if (!leafCount) {
         return;
     }
 
     int cap = leaves->capAndFlags & 0x3FFFFFFF;
-    if (cap < a4) {
+    if (cap < leafCount) {
         int newCap = cap * 2;
-        int req = a4;
-        if (a4 < newCap) {
+        int req = leafCount;
+        if (leafCount < newCap) {
             req = newCap;
         }
         hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, leaves, req, 4);
     }
     leaves->size = count;
 
-    hkAabbTreeNodeManager_reserve_37e90((char*)&a1->unk20, count * 2 - 1, (long long*)&a1->unk10, &a1->unk18);
-    Struct_141132d30_root* root = (Struct_141132d30_root*)hkAabbTreeNodeManager_allocNode_36180(&a1->unk20, &a1->unk10, &a1->unk18, &a1->unk18);
-    *(long long*)&a1->unk10 = (long long)root;
+    hkAabbTreeNodeManager_reserve_37e90((char*)&tree->unk20, count * 2 - 1, (long long*)&tree->unk10, &tree->unk18);
+    Struct_141132d30_root* root = (Struct_141132d30_root*)hkAabbTreeNodeManager_allocNode_36180(&tree->unk20, &tree->unk10, &tree->unk18, &tree->unk18);
+    *(long long*)&tree->unk10 = (long long)root;
     root->unk18 |= 0x7FFFFFFFu;
 
     ArrData localArr;
@@ -130,22 +131,22 @@ extern "C" void sub_141132d30(Struct_141132d30_a1* a1, const __m128* a2, int64_t
     int64_t rem = count;
     if ((int)count > 0) {
         int64_t offset = 0;
-        const __m128* src = a2;
+        const __m128* src = boxIn;
         do {
-            __m128 v1 = _mm_add_ps(src[1], *(__m128*)&a1->unk50);
-            __m128 v0 = _mm_add_ps(*(__m128*)&a1->unk40, src[0]);
+            __m128 vecHi = _mm_add_ps(src[1], *(__m128*)&tree->unk50);
+            __m128 vecLo = _mm_add_ps(*(__m128*)&tree->unk40, src[0]);
             char* dstBase = (char*)localArr.data;
             src += 2;
-            __m128 scale = *(__m128*)&a1->unk60;
-            v1 = _mm_mul_ps(v1, scale);
-            v0 = _mm_mul_ps(v0, scale);
-            v1 = _mm_min_ps(v1, hkVector4Util_hkAabbUint32MaxVal);
-            v0 = _mm_min_ps(v0, hkVector4Util_hkAabbUint32MaxVal);
-            v1 = _mm_max_ps(v1, kVec4_Zero_copy2);
-            v0 = _mm_max_ps(v0, kVec4_Zero_copy2);
+            __m128 scale = *(__m128*)&tree->unk60;
+            vecHi = _mm_mul_ps(vecHi, scale);
+            vecLo = _mm_mul_ps(vecLo, scale);
+            vecHi = _mm_min_ps(vecHi, hkVector4Util_hkAabbUint32MaxVal);
+            vecLo = _mm_min_ps(vecLo, hkVector4Util_hkAabbUint32MaxVal);
+            vecHi = _mm_max_ps(vecHi, kVec4_Zero_copy2);
+            vecLo = _mm_max_ps(vecLo, kVec4_Zero_copy2);
 
-            __m128i i1 = _mm_cvttps_epi32(v1);
-            __m128i i0 = _mm_cvttps_epi32(v0);
+            __m128i i1 = _mm_cvttps_epi32(vecHi);
+            __m128i i0 = _mm_cvttps_epi32(vecLo);
 
             uint32_t x1 = _mm_cvtsi128_si32(i1);
             __m128i i1_y = _mm_srli_si128(i1, 4);
@@ -175,21 +176,21 @@ extern "C" void sub_141132d30(Struct_141132d30_a1* a1, const __m128* a2, int64_t
     }
 
     if ((int)count == 1) {
-        Struct_141132d30_node* node = (Struct_141132d30_node*)a1->unk10;
+        Struct_141132d30_node* node = (Struct_141132d30_node*)tree->unk10;
         int64_t val = *userData;
         node->unk18 |= 0x80000000u;
         node->unk10 = val;
-        a1->unk10->unk1C = 0x7FFFFFFFu;
+        tree->unk10->unk1C = 0x7FFFFFFFu;
 
         const QuantizedBox* box = (const QuantizedBox*)localArr.data;
-        *(QuantizedBox*)(a1->unk10) = *box;
-        *(int*)(leaves->data) = a1->unk18;
+        *(QuantizedBox*)(tree->unk10) = *box;
+        *(int*)(leaves->data) = tree->unk18;
     } else {
-        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_buildBranch(a1, localArr.data, userData, count, (long long)a1->unk10, leaves, 0);
+        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_buildBranch(tree, localArr.data, userData, count, (long long)tree->unk10, leaves, 0);
     }
 
-    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_refitNode(a1, (long long)a1->unk10, a1->unk18, 0x7FFFFFFFu);
-    hkAabbTree_collectNodePointers((char*)a1, (char*)a1->unk10);
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_refitNode(tree, (long long)tree->unk10, tree->unk18, 0x7FFFFFFFu);
+    hkAabbTree_collectNodePointers((char*)tree, (char*)tree->unk10);
 
     int capFlags = localArr.capAndFlags;
     localArr.size = 0;

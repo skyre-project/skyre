@@ -46,6 +46,7 @@ extern "C" void hkString_strNcpy(char* a, char* b, char* c);  // 140aa5a70
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" unsigned int sub_140c76590(char* a);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c75700(hkBinaryPackfileWriter* self, Struct_140c75700_a2* object /* src: GUESS (low) */) {
     Struct_140c75700_v2* unk08 = (Struct_140c75700_v2*)&object->unk08;
     int capacity = object->unk14 & 0x3FFFFFFF;
@@ -57,10 +58,10 @@ extern "C" void* sub_140c75700(hkBinaryPackfileWriter* self, Struct_140c75700_a2
             reloadedSize = doubledCapacity;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)unk08, reloadedSize, 0x30);
     }
-    long long v9 = unk08->unk08;
-    char* unk00 = (char*)(unk08->unk00)[v9].unk00;
-    if (size - (int)v9 > 0) {
-        int remaining = size - (int)v9;
+    long long firstIdx = unk08->unk08;
+    char* unk00 = (char*)(unk08->unk00)[firstIdx].unk00;
+    if (size - (int)firstIdx > 0) {
+        int remaining = size - (int)firstIdx;
         do {
             if (unk00)
                 hkString_memSet(unk00, nullptr, (char*)(unsigned long long)8u);
@@ -69,8 +70,8 @@ extern "C" void* sub_140c75700(hkBinaryPackfileWriter* self, Struct_140c75700_a2
         } while (remaining);
     }
     unk08->unk08 = size;
-    unsigned int v12 = sub_140c76590((char*)unk08);
-    hkString_memSet((char*)unk08->unk00, (char*)(unsigned long long)0xFFFFFFFFu, (char*)(unsigned long long)v12);
+    unsigned int tableBytes = sub_140c76590((char*)unk08);
+    hkString_memSet((char*)unk08->unk00, (char*)(unsigned long long)0xFFFFFFFFu, (char*)(unsigned long long)tableBytes);
     int index = 0;
     if (self->knownSections.size > 0) {
         long long offset = 0;

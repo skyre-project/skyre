@@ -35,15 +35,15 @@ struct Struct_1411a43b0_v9 {
 static_assert(sizeof(Struct_1411a43b0_v9) == 0x10, "Struct_1411a43b0_v9 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void* sub_1411a43b0(Struct_1411a43b0_v12* object /* src: GUESS (low) */, void* cachedTexture /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, void* a4, int a5, Struct_1411a43b0_a6* a6) {
+extern "C" void* sub_1411a43b0(Struct_1411a43b0_v12* object /* src: GUESS (low) */, void* cachedTexture /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, void* texKey /* src: GUESS (low) */, int texFlags /* src: GUESS (low) */, Struct_1411a43b0_a6* cacheSlot /* src: GUESS (low) */) {
     Struct_1411a43b0_v9* unk00;
     void* oldTexture;
     Struct_1411a43b0_v12* unk08;
-    if (cachedTexture && (unk00 = (Struct_1411a43b0_v9*)a6->unk00, cachedTexture == *(void**)a6->unk00)) {
+    if (cachedTexture && (unk00 = (Struct_1411a43b0_v9*)cacheSlot->unk00, cachedTexture == *(void**)cacheSlot->unk00)) {
         if (unk00)
             return unk00;
     } else {
-        unk00 = (Struct_1411a43b0_v9*)a6->unk00;
+        unk00 = (Struct_1411a43b0_v9*)cacheSlot->unk00;
     }
     oldTexture = unk00->unk00;
     if (unk00->unk00 != cachedTexture) {
@@ -52,9 +52,9 @@ extern "C" void* sub_1411a43b0(Struct_1411a43b0_v12* object /* src: GUESS (low) 
         unk00->unk00 = 0;
         unk00->unk08 = 0;
     }
-    *(void**)a6->unk00 = cachedTexture;
-    unk00 = (Struct_1411a43b0_v9*)a6->unk00;
-    a6->unk08 = 0;
+    *(void**)cacheSlot->unk00 = cachedTexture;
+    unk00 = (Struct_1411a43b0_v9*)cacheSlot->unk00;
+    cacheSlot->unk08 = 0;
     if (!unk00)
         return 0;
     unk08 = (Struct_1411a43b0_v12*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x28, 0);
@@ -63,8 +63,8 @@ extern "C" void* sub_1411a43b0(Struct_1411a43b0_v12* object /* src: GUESS (low) 
         unk08->unk00 = object;
         *(void**)object->unk08 = unk08;
         object->unk08 = unk08;
-        unk08->unk18 = a4;
-        unk08->unk20 = a5;
+        unk08->unk18 = texKey;
+        unk08->unk20 = texFlags;
         unk08->unk10 = unk00;
     }
     unk00->unk08 = unk08;

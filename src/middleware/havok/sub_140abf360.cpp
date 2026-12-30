@@ -6,10 +6,11 @@ extern "C" char* sub_140abf500(void* a, char* b);
 
 struct Opaque_140abf360_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140abf360_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140abf360(Opaque_140abf360_a1* self, Opaque_140abf360_a2* key /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */) {
-    char v7;
+    char validFlag;
     char* v5 = hkCachedHashMap_findKey_bf190(self, key);
-    if (!*sub_140abf740(self, &v7, v5))
+    if (!*sub_140abf740(self, &validFlag, v5))
         return 1;
     *out = sub_140abf500(self, v5);
     return 0;

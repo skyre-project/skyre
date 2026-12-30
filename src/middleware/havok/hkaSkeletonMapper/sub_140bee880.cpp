@@ -73,31 +73,31 @@ extern "C" float DAT_141b5bdd0;
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, __int64 aw2);  // 140aaf000
-extern "C" char* hkOstream_write_af170(char* a1, float f);  // 140aaf170
-extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* text);  // 140aaf270
+extern "C" char* hkOstream_write_af170(char* ostream, float f);  // 140aaf170
+extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bee880(hkaSkeletonMapperData* m_mapping /* name src: FO4_PDB */) {
-    long long v2 = 0;
+    long long lockIndex = 0;
     const char* file = "Mapper\\hkaSkeletonMapper.cpp";
-    void* v20[4];
+    void* errStream[4];
     char assertBuf[512] /* name src: FO4_PDB */;
 
     if (m_mapping->mappingType == 0) {
-        int v4 = 0;
+        int mappingIndex = 0;
         if (m_mapping->simpleMappings.size > 0) {
-            long long v5 = 0;
+            long long mappingOffset = 0;
             float thresh = kFloat_0p01_copy3;
             do {
-                char* v6 = (char*)m_mapping->simpleMappings.data;
+                char* simpleMapping = (char*)m_mapping->simpleMappings.data;
                 hkaSkeleton* skelA = m_mapping->skeletonA;
-                long long idxA = *(short*)(v6 + v5);
+                long long idxA = *(short*)(simpleMapping + mappingOffset);
                 unsigned long long* text = (unsigned long long*)&((Struct_140bee880_data_el*)skelA->bones.data)[idxA];
                 hkaSkeleton* skelB = m_mapping->skeletonB;
-                long long idxB = ((Struct_140bee880_v6*)((char*)v6 + v5))->unk02;
-                Struct_140bee880_v8* v8 = &((Struct_140bee880_v8*)skelB->bones.data)[idxB];
-                if (*(char*)&v8->unk08 != 0) {
-                    __m128 v = *(__m128*)&((Struct_140bee880_v6*)((char*)v6 + v5))->unk10[0];
+                long long idxB = ((Struct_140bee880_v6*)((char*)simpleMapping + mappingOffset))->unk02;
+                Struct_140bee880_v8* boneB = &((Struct_140bee880_v8*)skelB->bones.data)[idxB];
+                if (*(char*)&boneB->unk08 != 0) {
+                    __m128 v = *(__m128*)&((Struct_140bee880_v6*)((char*)simpleMapping + mappingOffset))->unk10[0];
                     __m128 sq = _mm_mul_ps(v, v);
                     __m128 y = _mm_shuffle_ps(sq, sq, 0x55);
                     __m128 xy = _mm_add_ss(y, sq);
@@ -106,41 +106,41 @@ extern "C" void sub_140bee880(hkaSkeletonMapperData* m_mapping /* name src: FO4_
                     __m128 splat = _mm_shuffle_ps(xyz, xyz, 0x00);
                     float err = _mm_cvtss_f32(_mm_sqrt_ss(splat));
                     if (err > thresh) {
-                        hkErrStream_ctor(v20, assertBuf, 0x200);
-                        void* s1 = hkOstream_write_char_const((char*)v20, (__int64)"Bones A:");
+                        hkErrStream_ctor(errStream, assertBuf, 0x200);
+                        void* s1 = hkOstream_write_char_const((char*)errStream, (__int64)"Bones A:");
                         Struct_140aaf000* s2 = hkOstream_write_hkStringPtr_const((char*)s1, text);
                         void* s3 = hkOstream_write_char_const((char*)s2, (__int64)" and B:");
-                        Struct_140aaf000* s4 = hkOstream_write_hkStringPtr_const((char*)s3, (unsigned long long*)v8);
+                        Struct_140aaf000* s4 = hkOstream_write_hkStringPtr_const((char*)s3, (unsigned long long*)boneB);
                         void* s5 = hkOstream_write_char_const((char*)s4, (__int64)" are not fully aligned (error :");
                         char* s6 = hkOstream_write_af170((char*)s5, err);
                         hkOstream_write_char_const(s6, (__int64)").");
                         void* errObj = hkSingleton_hkError_s_instance;
                         ((hkError*)errObj)->message(1, 0xABBAEFBFu, assertBuf, file, 0x212);
-                        hkOstream_dtor_aeed0(v20);
+                        hkOstream_dtor_aeed0(errStream);
                     }
                 }
-                ++v4;
-                v5 += 0x40;
-            } while (v4 < m_mapping->simpleMappings.size);
+                ++mappingIndex;
+                mappingOffset += 0x40;
+            } while (mappingIndex < m_mapping->simpleMappings.size);
         }
     }
 
     if (m_mapping->mappingType == 0) {
-        hkaSkeleton* v18 = m_mapping->skeletonB;
-        long long v19 = v18->bones.size;
-        if (v19 > 0) {
-            char* p = (char*)&((Struct_140bee880_v18_unk28*)v18->bones.data)->unk08;
+        hkaSkeleton* boneSkeleton = m_mapping->skeletonB;
+        long long boneCount = boneSkeleton->bones.size;
+        if (boneCount > 0) {
+            char* p = (char*)&((Struct_140bee880_v18_unk28*)boneSkeleton->bones.data)->unk08;
             do {
                 if (*p != 0)
                     return;
-                ++v2;
+                ++lockIndex;
                 p += 0x10;
-            } while (v2 < v19);
+            } while (lockIndex < boneCount);
         }
-        hkErrStream_ctor(v20, assertBuf, 0x200);
-        hkOstream_write_char_const((char*)v20, (__int64)"None of the bones in skeleton have translations locked - did you forget to lock translations ?.");
+        hkErrStream_ctor(errStream, assertBuf, 0x200);
+        hkOstream_write_char_const((char*)errStream, (__int64)"None of the bones in skeleton have translations locked - did you forget to lock translations ?.");
         void* errObj = hkSingleton_hkError_s_instance;
         ((hkError*)errObj)->message(1, 0xABBA77A5u, assertBuf, file, 0x228);
-        hkOstream_dtor_aeed0(v20);
+        hkOstream_dtor_aeed0(errStream);
     }
 }

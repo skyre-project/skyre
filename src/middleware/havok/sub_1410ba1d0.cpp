@@ -7,7 +7,7 @@
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned DAT_14325a844;
-extern "C" void* hkpRagdollLimitsData_ctor_775b0(void* a1, bool a2);  // 140b775b0
+extern "C" void* hkpRagdollLimitsData_ctor_775b0(void* self, bool a2);  // 140b775b0
 
 namespace {
 struct TagScope {
@@ -30,10 +30,10 @@ struct HkObjD0 {
 };
 }
 
-extern "C" __int64 sub_1410ba1d0(void** a1) {
+extern "C" __int64 sub_1410ba1d0(void** slots /* src: GUESS (high) */) {
     TagScope scope(0x32);
-    if (!a1[1]) {
-        a1[1] = new HkObjD0();
+    if (!slots[1]) {
+        slots[1] = new HkObjD0();
     }
     return 0xD0;
 }

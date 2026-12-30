@@ -10,10 +10,11 @@
 
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkbNode* /* src: FO4_PDB */ sub_140af3220(long long a1, long long rootBehavior /* name src: FO4_PDB */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkbNode* /* src: FO4_PDB */ sub_140af3220(long long owner /* src: GUESS (medium) */, long long rootBehavior /* name src: FO4_PDB */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = value->heap;
-    hkbStateMachine* v5 = (hkbStateMachine*)mgr->blockAlloc(0x108);
-    v5->memSizeAndFlags = 0x108;
-    return (hkbNode*)v5->ctor((hkbStateMachine*)a1, (char*)rootBehavior);
+    hkbStateMachine* newState = (hkbStateMachine*)mgr->blockAlloc(0x108);
+    newState->memSizeAndFlags = 0x108;
+    return (hkbNode*)newState->ctor((hkbStateMachine*)owner, (char*)rootBehavior);
 }

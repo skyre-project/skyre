@@ -121,7 +121,7 @@ extern "C" uint32_t DAT_14325a844;
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a);  // 140aa77f0
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
@@ -146,81 +146,82 @@ struct EventEntry {
 }
 
 struct Opaque_140b2b9f0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b2b9f0(Struct_140b2b9f0_bindingWithTriggers* bindingWithTriggers /* name src: FO4_PDB */, Opaque_140b2b9f0_a2* annotationToEventIdMap /* name src: FO4_PDB */) {
-    Struct_140b2b9f0_v2* v2 = (Struct_140b2b9f0_v2*)bindingWithTriggers;
+    Struct_140b2b9f0_v2* trigBinding = (Struct_140b2b9f0_v2*)bindingWithTriggers;
     Struct_140b2b9f0_result* result = (bindingWithTriggers->unk10)->unk18;
-    int64_t v5 = result->unk30;
-    if (v5 > 0) {
-        int64_t v6 = 0;
+    int64_t outerCount = result->unk30;
+    if (outerCount > 0) {
+        int64_t outerOff = 0;
         do {
-            char* v7 = (char*)result->unk28;
-            int64_t v8 = ((Struct_140b2b9f0_v7*)((char*)v7 + v6))->unk10;
-            if (v8 > 0) {
-                int64_t v9 = 0;
+            char* groupBase = (char*)result->unk28;
+            int64_t innerCount = ((Struct_140b2b9f0_v7*)((char*)groupBase + outerOff))->unk10;
+            if (innerCount > 0) {
+                int64_t innerOff = 0;
                 do {
-                    char* v10 = ((Struct_140b2b9f0_v7*)((char*)v7 + v6))->unk08;
-                    void* strPtr = (void*)(*(uintptr_t*)&((Struct_140b2b9f0_v10*)((char*)v10 + v9))->unk08 & ~(uintptr_t)1);
-                    int v11 = (int)(intptr_t)hkCachedHashMap_getWithDefault(annotationToEventIdMap, strPtr, (void*)(intptr_t)-1);
-                    if (v11 != -1) {
-                        float v12 = *(float*)(v9 + v10);
-                        ArrData* arr = (ArrData*)&v2->unk18;
+                    char* pairBase = ((Struct_140b2b9f0_v7*)((char*)groupBase + outerOff))->unk08;
+                    void* strPtr = (void*)(*(uintptr_t*)&((Struct_140b2b9f0_v10*)((char*)pairBase + innerOff))->unk08 & ~(uintptr_t)1);
+                    int eventId = (int)(intptr_t)hkCachedHashMap_getWithDefault(annotationToEventIdMap, strPtr, (void*)(intptr_t)-1);
+                    if (eventId != -1) {
+                        float eventTime = *(float*)(innerOff + pairBase);
+                        ArrData* arr = (ArrData*)&trigBinding->unk18;
                         if (arr->size == (arr->capacityAndFlags & 0x3FFFFFFF)) {
                             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 0x18);
                         }
                         EventEntry* entry = (EventEntry*)(arr->data)[arr->size].unk00;
                         if (entry) {
-                            entry->time = v12;
-                            entry->id = v11;
+                            entry->time = eventTime;
+                            entry->id = eventId;
                             entry->payload = nullptr;
                         }
                         arr->size++;
                     } else {
-                        void* rawStr = (void*)(*(uintptr_t*)&((Struct_140b2b9f0_v10*)((char*)v10 + v9))->unk08 & ~(uintptr_t)1);
+                        void* rawStr = (void*)(*(uintptr_t*)&((Struct_140b2b9f0_v10*)((char*)pairBase + innerOff))->unk08 & ~(uintptr_t)1);
                         hkStringBuf128 sBuf;
                         hkStringBuf128 tBuf;
                         if (hkbBehaviorLinkingUtils_SplitAnnotationToEventAndPayload(rawStr, (long long*)&sBuf, &tBuf)) {
-                            int v15 = (int)(intptr_t)hkCachedHashMap_getWithDefault(annotationToEventIdMap, sBuf.m_data, (void*)(intptr_t)-1);
-                            if (v15 != -1) {
+                            int splitId = (int)(intptr_t)hkCachedHashMap_getWithDefault(annotationToEventIdMap, sBuf.m_data, (void*)(intptr_t)-1);
+                            if (splitId != -1) {
                                 hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                                 hkMemoryAllocator* mem = tls->heap;
-                                RefObj* v17 = (RefObj*)mem->blockAlloc(0x18);
-                                v17->memSizeAndFlags = 0x1FFFF;
-                                v17->vftable = vtbl_1419dd3d8;
-                                hkStringPtr_ctor_a76c0((char*)((Struct_140b2b9f0_v17*)v17)->unk10);
-                                hkStringPtr_ctor_a77f0(((Struct_140b2b9f0_v17*)v17)->unk10, tBuf.m_data);
-                                float v20 = *(float*)(v9 + v10);
-                                hkReferencedObject_AddReference((char*)v17);
-                                hkReferencedObject_AddReference((char*)v17);
-                                hkReferencedObject_RemoveReference(v17);
+                                RefObj* payloadRef = (RefObj*)mem->blockAlloc(0x18);
+                                payloadRef->memSizeAndFlags = 0x1FFFF;
+                                payloadRef->vftable = vtbl_1419dd3d8;
+                                hkStringPtr_ctor_a76c0((char*)((Struct_140b2b9f0_v17*)payloadRef)->unk10);
+                                hkStringPtr_ctor_a77f0(((Struct_140b2b9f0_v17*)payloadRef)->unk10, tBuf.m_data);
+                                float splitTime = *(float*)(innerOff + pairBase);
+                                hkReferencedObject_AddReference((char*)payloadRef);
+                                hkReferencedObject_AddReference((char*)payloadRef);
+                                hkReferencedObject_RemoveReference(payloadRef);
                                 ArrData* arr = (ArrData*)&bindingWithTriggers->unk18;
                                 if (arr->size == (arr->capacityAndFlags & 0x3FFFFFFF)) {
                                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 0x18);
                                 }
-                                EventEntry* v21 = (EventEntry*)(arr->data)[arr->size].unk00;
-                                if (v21) {
-                                    v21->time = v20;
-                                    v21->id = v15;
-                                    v21->payload = nullptr;
-                                    hkReferencedObject_AddReference((char*)v17);
-                                    RefObj* old = v21->payload;
+                                EventEntry* newEntry = (EventEntry*)(arr->data)[arr->size].unk00;
+                                if (newEntry) {
+                                    newEntry->time = splitTime;
+                                    newEntry->id = splitId;
+                                    newEntry->payload = nullptr;
+                                    hkReferencedObject_AddReference((char*)payloadRef);
+                                    RefObj* old = newEntry->payload;
                                     if (old) {
                                         hkReferencedObject_RemoveReference(old);
                                     }
-                                    v21->payload = v17;
+                                    newEntry->payload = payloadRef;
                                 }
                                 arr->size++;
-                                hkReferencedObject_RemoveReference(v17);
+                                hkReferencedObject_RemoveReference(payloadRef);
                             }
                         }
                     }
-                    v2 = (Struct_140b2b9f0_v2*)bindingWithTriggers;
-                    v9 += 0x10;
-                    --v8;
-                } while (v8);
+                    trigBinding = (Struct_140b2b9f0_v2*)bindingWithTriggers;
+                    innerOff += 0x10;
+                    --innerCount;
+                } while (innerCount);
             }
-            v6 += 0x18;
-            --v5;
-        } while (v5);
+            outerOff += 0x18;
+            --outerCount;
+        } while (outerCount);
     }
     return result;
 }

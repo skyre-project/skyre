@@ -57,7 +57,7 @@ extern "C" void BSResource_DecRefAndRelease(void* p);  // 140bc8780
 extern "C" void BSResourceAssetLoader_dtor(Loader* self);  // 140be14e0
 extern "C" void hkbHandlePointer_assign(Dst* dst, char** src);  // 140be24f0
 extern "C" _A0x3d37f7d5__BSResourceAssetLoader* BSResourceAssetLoader_ctor_e2d50(char* self);  // 140be2d50
-extern "C" long long BShkbUtils_CollectReferencedBehaviors(void* a1, void* a2, char* a3, char* a4);  // 140be5b10
+extern "C" long long BShkbUtils_CollectReferencedBehaviors(void* projectRoot, void* behaviorPath, char* loader, char* loadedGraphs);  // 140be5b10
 extern "C" void BShkbUtils_LoadCharacterOfProject(void* ctx, hkbProjectData* desc, hkbCharacter* dst, void** ser);  // 140be5c80
 extern "C" bool sub_140be6440(void* a, hkbProjectData* b, hkbCharacter* c, void* d);
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
@@ -108,51 +108,51 @@ struct TempStr {
 
 struct Opaque_140bde550_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140bde550(void* a1, const char* path /* src: GUESS (medium) */, hkbCharacter* dst /* src: GUESS (medium) */, Dst* a4, Opaque_140bde550_a5* a5, Struct_140bde550_a6* a6) {
+extern "C" long long sub_140bde550(void* resourceSource /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */, hkbCharacter* dst /* src: GUESS (medium) */, Dst* outHandle /* src: GUESS (medium) */, Opaque_140bde550_a5* outName /* src: GUESS (medium) */, Struct_140bde550_a6* referencedBehaviors /* src: GUESS (medium) */) {
     LoaderGuard loader;
 
     typedef char* (*VCall3)(Loader*, void*, const char*, void*);
-    hkbProjectData* desc = (hkbProjectData*)(*(VCall3*)((Struct_140bde550_vtbl*)loader.l.vtbl)->unk18)(&loader.l, a1, path, hkbProjectDataClass);
+    hkbProjectData* desc = (hkbProjectData*)(*(VCall3*)((Struct_140bde550_vtbl*)loader.l.vtbl)->unk18)(&loader.l, resourceSource, path, hkbProjectDataClass);
 
     if (loader.l.ptr68) {
-        hkbHandlePointer_assign(a4, (char**)(loader.l.ptr68 + 8));
+        hkbHandlePointer_assign(outHandle, (char**)(loader.l.ptr68 + 8));
     } else {
-        void* v11 = a4->ptr;
-        if (v11) {
-            a4->ptr = nullptr;
-            BSResource_DecRefAndRelease(v11);
+        void* oldPtr = outHandle->ptr;
+        if (oldPtr) {
+            outHandle->ptr = nullptr;
+            BSResource_DecRefAndRelease(oldPtr);
         }
     }
 
-    long long v12 = 0;
+    long long result = 0;
     if (desc && desc->stringData != nullptr) {
         desc->AddReference();
-        RefObj* v13 = (RefObj*)dst->projectData;
-        if (v13) {
-            hkReferencedObject_RemoveReference(v13);
+        RefObj* oldProject = (RefObj*)dst->projectData;
+        if (oldProject) {
+            hkReferencedObject_RemoveReference(oldProject);
         }
         dst->projectData = desc;
         hkReferencedObject_RemoveReference((RefObj*)desc);
-        BShkbUtils_LoadCharacterOfProject(a1, desc, dst, &loader.l.vtbl);
+        BShkbUtils_LoadCharacterOfProject(resourceSource, desc, dst, &loader.l.vtbl);
 
         hkbCharacterSetup* v14 = dst->setup;
         if (v14) {
-            hkbCharacterData* v15 = v14->data;
-            if (v15) {
-                hkbCharacterStringData* v16 = v15->stringData;
-                if (v16) {
+            hkbCharacterData* charData = v14->data;
+            if (charData) {
+                hkbCharacterStringData* stringTable = charData->stringData;
+                if (stringTable) {
                     ScrapGuard sg;
-                    unsigned int* pSize = (unsigned int*)&a6->unk18;
+                    unsigned int* pSize = (unsigned int*)&referencedBehaviors->unk18;
                     unsigned int req = *pSize + 0x14;
-                    unsigned int cur = a6->unk10;
+                    unsigned int cur = referencedBehaviors->unk10;
                     if (req > cur) {
                         void* functor[2];
                         functor[0] = vtbl_1417efb40;
-                        functor[1] = a6;
+                        functor[1] = referencedBehaviors;
                         BSTArrayBase_SetAllocSize(pSize, (void***)functor, cur, req, 8);
                     }
-                    v12 = BShkbUtils_CollectReferencedBehaviors(a1, (void*)((uintptr_t)v16->behaviorFilename._data & ~(uintptr_t)1), (char*)&loader.l, (char*)a6);
-                    if (v12) {
+                    result = BShkbUtils_CollectReferencedBehaviors(resourceSource, (void*)((uintptr_t)stringTable->behaviorFilename._data & ~(uintptr_t)1), (char*)&loader.l, (char*)referencedBehaviors);
+                    if (result) {
                         SStr s1;
                         SStr s2;
                         s1.ptr = nullptr;
@@ -160,21 +160,21 @@ extern "C" long long sub_140bde550(void* a1, const char* path /* src: GUESS (med
                         s2.ptr = nullptr;
                         s2.len = 0;
                         SplitPathExtension(path, &s1, &s2);
-                        const char* v19 = str_Empty_19;
+                        const char* baseName = str_Empty_19;
                         if (s1.ptr) {
-                            v19 = s1.ptr;
+                            baseName = s1.ptr;
                         }
                         {
-                            TempStr ts(v19);
-                            BSFixedString_MoveAssign(a5, (char*)ts.p);
+                            TempStr ts(baseName);
+                            BSFixedString_MoveAssign(outName, (char*)ts.p);
                         }
-                        if (!sub_140be6440(a1, desc, dst, &loader.l)) {
-                            v12 = 0;
+                        if (!sub_140be6440(resourceSource, desc, dst, &loader.l)) {
+                            result = 0;
                         }
                     }
                 }
             }
         }
     }
-    return v12;
+    return result;
 }

@@ -65,36 +65,37 @@ struct AnimGraphEvent {
 static_assert(sizeof(AnimGraphEvent) == 0x18, "BSAnimationGraphEvent size");
 }
 
-extern "C" long long sub_140bcf360(Struct_140bcf360_self* a1, Struct_140bcf360_rec* a2) {
-    BShkbAnimationGraph* const self_ = (BShkbAnimationGraph*)a1;
-    Struct_140bcf360_self* self = a1;
-    Struct_140bcf360_rec* rec = a2;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_140bcf360(Struct_140bcf360_self* graphState /* src: GUESS (low) */, Struct_140bcf360_rec* eventBatch /* src: GUESS (low) */) {
+    BShkbAnimationGraph* const self_ = (BShkbAnimationGraph*)graphState;
+    Struct_140bcf360_self* self = graphState;
+    Struct_140bcf360_rec* rec = eventBatch;
     unsigned int i = 0;
     for (; i < rec->unk18; ++i) {
-        Actor* v5 = self_->holder;
-        Struct_140bcf360_v6* v6 = (Struct_140bcf360_v6*)(rec->unk08)[(size_t)i].unk00;
+        Actor* actorRef = self_->holder;
+        Struct_140bcf360_v6* eventEntry = (Struct_140bcf360_v6*)(rec->unk08)[(size_t)i].unk00;
         AnimGraphEvent ev;
-        BSFixedString_ctor_b1040(&ev.tag, (void* const*)v6);
-        ev.holder = v5;
-        BSFixedString_ctor_b1040(&ev.payload, (void* const*)&v6->unk08);
+        BSFixedString_ctor_b1040(&ev.tag, (void* const*)eventEntry);
+        ev.holder = actorRef;
+        BSFixedString_ctor_b1040(&ev.payload, (void* const*)&eventEntry->unk08);
         ListenerSet_PumpDeferred(&self->unk68, &ev);
         ((void (*)(void*))BSFixedString_Release)(&ev.payload);
         ((void (*)(void*))BSFixedString_Release)(&ev.tag);
     }
-    int v7 = self->unk1A8;
-    void** v8 = (void**)&self->unk1B0;
+    int allocState = self->unk1A8;
+    void** slotPtr = (void**)&self->unk1B0;
     long long result = (long long)&self->unk1B0;
-    if (v7 >= 0)
-        result = (long long)*v8;
+    if (allocState >= 0)
+        result = (long long)*slotPtr;
     if (result) {
-        if (v7 >= 0)
-            v8 = (void**)*v8;
+        if (allocState >= 0)
+            slotPtr = (void**)*slotPtr;
         if (self->unk1B8) {
             size_t n = self->unk1B8;
             do {
-                if (*v8)
-                    hkReferencedObject_RemoveReference((RefObj*)*v8);
-                *v8++ = 0;
+                if (*slotPtr)
+                    hkReferencedObject_RemoveReference((RefObj*)*slotPtr);
+                *slotPtr++ = 0;
                 --n;
             } while (n);
         }

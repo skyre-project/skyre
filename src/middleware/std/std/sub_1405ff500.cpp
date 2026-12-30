@@ -16,13 +16,14 @@ struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1405ff500(Struct_1405ff500_a1* self /* src: GUESS (medium) */) {
     try {
         struct {
             void* vt;
             void* arr;
-        } v2 = {(void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (void*)(self)};  // BSTArray allocator functor {vtable, array}
-        return BSTArrayBase_AddUninitialized((unsigned*)&self->unk10, (IAllocatorFunctor*)&v2,
+        } allocFunctor = {(void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, (void*)(self)};  // BSTArray allocator functor {vtable, array}
+        return BSTArrayBase_AddUninitialized((unsigned*)&self->unk10, (IAllocatorFunctor*)&allocFunctor,
                                              self->unk08, 8);
     } catch (...) {
         throw;

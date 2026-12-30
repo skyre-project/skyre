@@ -37,27 +37,28 @@ extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 extern "C" void bnet_Url_AppendParameter(void* a, const char* unused, void* c);  // 1413e5fe0
 extern "C" void bnet_Mods_CollectionRequest_Base_ctor(void* self, unsigned int n, void* s, unsigned int z, const wchar_t* p, bool b1, bool b2);  // 141356040
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_141356220(void* self, long long* session /* src: GUESS (low) */, Struct_141356220_a3* object /* src: GUESS (low) */, const wchar_t* callback /* src: GUESS (low) */) {
-    long long v20[506];
+    long long urlBuffer[506];
     long long tokenSession[2];
     long long languageSession[2];
 
-    Struct_141356220_v8* url = (Struct_141356220_v8*)bnet_Url_ctor((char*)v20, str_ugcmodsV2Collection_3);
-    bnet_Url_AppendPath((char*)v20, object->unk00);
+    Struct_141356220_v8* url = (Struct_141356220_v8*)bnet_Url_ctor((char*)urlBuffer, str_ugcmodsV2Collection_3);
+    bnet_Url_AppendPath((char*)urlBuffer, object->unk00);
     if (!bnet_IsNullOrEmpty(object->unk08))
-        bnet_Url_AppendParameter(v20, str_product, object->unk08);
+        bnet_Url_AppendParameter(urlBuffer, str_product, object->unk08);
 
     void* p = (void*)((long long*)url)[0];
     if (((long long*)url)[2] == ((long long*)url)[0])
         p = &url->unk20;
     bnet_Mods_CollectionRequest_Base_ctor(self, 0xA, p, 0, callback, false, false);
 
-    if (v20[0]) {
+    if (urlBuffer[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)v20[0]);
-        v20[0] = 0;
-        v20[1] = 0;
-        v20[2] = 0;
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)urlBuffer[0]);
+        urlBuffer[0] = 0;
+        urlBuffer[1] = 0;
+        urlBuffer[2] = 0;
     }
 
     *(void**)self = DAT_141af4570;

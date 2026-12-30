@@ -78,7 +78,7 @@ struct hkbManualSelectorGenerator : public hkbGenerator {
     SKD_METHOD char* ctor(hkbManualSelectorGenerator* gen /* name src: FO4_PDB */); // sub_140b032c0
     SKD_METHOD unsigned char Activate_034e0();           // sub_140b034e0
     SKD_METHOD void* Update_03500(void* context /* src: GUESS (medium) */); // sub_140b03500
-    SKD_METHOD char isValid_03710(void* a2);            // sub_140b03710
+    SKD_METHOD char isValid_03710(void* error /* src: GUESS (high) */);            // sub_140b03710
     SKD_METHOD int UpdateSync_03820(char** contextPtr /* src: GUESS (medium) */, char* context); // sub_140b03820
 };
 

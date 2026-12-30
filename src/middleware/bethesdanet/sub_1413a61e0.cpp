@@ -50,14 +50,15 @@ struct TempDeleter {
 }  // namespace
 
 extern "C" void* bnet_DeleteObject_a6b10(void* callback);  // 1413a6b10
-extern "C" void* bnet_CallbackParams_CallbackParams_CopyUpgrade(char* a1, char* a2);  // 1413a7e90
+extern "C" void* bnet_CallbackParams_CallbackParams_CopyUpgrade(char* a1, char* source);  // 1413a7e90
 extern "C" long long* bnet_OwnedPointer_assign_a89d0(long long* self, long long* other);  // 1413a89d0
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char off_141B03460[];
 extern "C" char off_141B03478[];
 
-extern "C" long long* sub_1413a61e0(long long* a1, Struct_1413a61e0_a2* object /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_1413a61e0(long long* out /* src: GUESS (medium) */, Struct_1413a61e0_a2* object /* src: GUESS (low) */) {
     Struct_1413a61e0_v4* newCallback = (Struct_1413a61e0_v4*)g_bnet_ModDetails_dtor_pItem(0xcb0);
     newCallback->unk00 = off_141B03460;
     Struct_1413a61e0_dst_fn* dst_fn = (Struct_1413a61e0_dst_fn*)&newCallback->unk08;
@@ -67,12 +68,12 @@ extern "C" long long* sub_1413a61e0(long long* a1, Struct_1413a61e0_a2* object /
     if ((long long*)dst_fn != src_fn) {
         long long sourceCallable = src_fn[0];
         if (sourceCallable && (char*)sourceCallable == (char*)&object->unk18) {
-            long long* v7;
+            long long* movedCallable;
             {
                 TempDeleter td;
-                v7 = (*(long long* (**)(long long, TempDeleter*, char*, int))(*(long long*)sourceCallable + 0x18))(
+                movedCallable = (*(long long* (**)(long long, TempDeleter*, char*, int))(*(long long*)sourceCallable + 0x18))(
                     sourceCallable, &td, (char*)&dst_fn->unk10, 0x60);
-                bnet_OwnedPointer_assign_a89d0((long long*)dst_fn, v7);
+                bnet_OwnedPointer_assign_a89d0((long long*)dst_fn, movedCallable);
             }
             void (*function)(long long) = (void (*)(long long))src_fn[1];
             src_fn[1] = 0;
@@ -91,7 +92,7 @@ extern "C" long long* sub_1413a61e0(long long* a1, Struct_1413a61e0_a2* object /
     bnet_CallbackParams_CallbackParams_CopyUpgrade((char*)&newCallback->unk78, (char*)&object->unk78);
     newCallback->unkCA8 = object->unkCA8;
     newCallback->unk00 = off_141B03478;
-    a1[0] = (long long)newCallback;
-    a1[1] = (long long)&bnet_DeleteObject_a6b10;
-    return a1;
+    out[0] = (long long)newCallback;
+    out[1] = (long long)&bnet_DeleteObject_a6b10;
+    return out;
 }

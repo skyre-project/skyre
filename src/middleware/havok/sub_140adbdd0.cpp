@@ -32,23 +32,24 @@ extern "C" void* hkStringPtr_assign_a7820(void* self, unsigned long long* p);  /
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" unsigned int hkClass_getObjectSize(char* a);  // 140ab1cb0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_140adbdd0(hkbNode* self) {
     char* classRegistry = (*(char* (**)(char*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
-    char* v3 = (*(char* (**)(char*, char*))(*(char**)classRegistry + 0x20))(classRegistry, (char*)self);
-    unsigned int v4 = hkClass_getObjectSize(v3);
+    char* classInfo = (*(char* (**)(char*, char*))(*(char**)classRegistry + 0x20))(classRegistry, (char*)self);
+    unsigned int objSize = hkClass_getObjectSize(classInfo);
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* o = tv->heap;
-    Struct_140adbdd0_v6* result = (Struct_140adbdd0_v6*)(char*)o->blockAlloc(v4);
-    hkString_memCpy((char*)result, (char*)self, (char*)(unsigned long long)v4);
+    Struct_140adbdd0_v6* result = (Struct_140adbdd0_v6*)(char*)o->blockAlloc(objSize);
+    hkString_memCpy((char*)result, (char*)self, (char*)(unsigned long long)objSize);
     char* b = (char*)&result->unk38;
     if (b)
         hkStringPtr_ctor_a76c0(b);
     hkStringPtr_assign_a7820(&result->unk38, (unsigned long long*)&self->name);
     char* typeRegistry = (*(char* (**)(char*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x18))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
     char* registryVtable = *(char**)typeRegistry;
-    unsigned long long className = hkClass_getName(v3);
+    unsigned long long className = hkClass_getName(classInfo);
     (*(void (**)(char*, char*, unsigned long long))(registryVtable + 0x20))(typeRegistry, (char*)result, className);
-    result->unk08 = v4;
+    result->unk08 = objSize;
     result->unk0A = 1;
     result->unk42 = 2;
     char* variableBindingSet = (char*)self->variableBindingSet;

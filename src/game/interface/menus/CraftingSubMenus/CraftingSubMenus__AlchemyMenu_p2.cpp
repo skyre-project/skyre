@@ -48,7 +48,7 @@ extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsig
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
 extern "C" void BSTArrayBase_dtor_e0ca0();
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);
+extern "C" char GFxValue_ObjectInterface_GetElement(void** rootHandle, void* arrayObj, int index, void* tag);
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);

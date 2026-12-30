@@ -118,55 +118,55 @@ extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf
 extern "C" void* DAT_14325a898;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1410d5be0(Struct_1410d5be0_a1* a1, Struct_1410d5be0_a2* a2, hkpAgentNnEntry* a3) {
-    if (a1->unk48 == (int)(a1->unk4C & 0x3fffffffu)) {
-        void* v12[4];
+extern "C" void sub_1410d5be0(Struct_1410d5be0_a1* queue /* src: GUESS (medium) */, Struct_1410d5be0_a2* toiInput /* src: GUESS (medium) */, hkpAgentNnEntry* agentEntry /* src: GUESS (medium) */) {
+    if (queue->unk48 == (int)(queue->unk4C & 0x3fffffffu)) {
+        void* errStream[4];
         char buf[0x200];
-        hkErrStream_ctor(v12, buf, 0x200);
+        hkErrStream_ctor(errStream, buf, 0x200);
         hkOstream_write_char_const(
-            (char*)v12,
+            (char*)errStream,
             "TOI event queue full, consider using HK_COLLIDABLE_QUALITY_DEBRIS for some objects or increase hkpWorldCinfo::m_sizeOfToiEventQueue");
         ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0xF0323454u, buf, "World\\Simulation\\Continuous\\hkpContinuousSimulation.cpp", 0x456);
-        hkOstream_dtor_aeed0(v12);
+        hkOstream_dtor_aeed0(errStream);
         return;
     } else {
-        int oldn = a1->unk48;
-        Struct_1410d5be0_base* base = a1->unk40;
+        int oldn = queue->unk48;
+        Struct_1410d5be0_base* base = queue->unk40;
         int nw = oldn + 1;
-        a1->unk48 = nw;
-        long long v8 = 0x90LL * oldn;
+        queue->unk48 = nw;
+        long long byteOffset = 0x90LL * oldn;
         int cnt = nw - oldn;
         if (cnt > 0) {
-            char* p = (char*)base->unk28 + v8;
+            char* p = (char*)base->unk28 + byteOffset;
             long long k = cnt;
             do {
-                if ((long long)base + v8 != 0) *(long long*)p = 0;
+                if ((long long)base + byteOffset != 0) *(long long*)p = 0;
                 p += 0x90;
             } while (--k);
         }
-        Struct_1410d5be0_dst* dst = (Struct_1410d5be0_dst*)((char*)a1->unk40 + v8);
-        dst->unk00 = a2->unk3030;
-        dst->unk08 = ((Struct_1410d5be0_unkD8_el*)((Struct_1410d5be0_unkD8_h*)a1->unk18->unkD8)->unk2764)[(long long)(signed char)a3->collisionQualityIndex].unk00;
-        dst->unk04 = a2->unk3034;
-        (*(__m128*)&dst->unk70) = *(__m128*)a2->unk3010;
-        *(__m128*)&dst->unk80 = *(__m128*)a2->unk3020;
+        Struct_1410d5be0_dst* dst = (Struct_1410d5be0_dst*)((char*)queue->unk40 + byteOffset);
+        dst->unk00 = toiInput->unk3030;
+        dst->unk08 = ((Struct_1410d5be0_unkD8_el*)((Struct_1410d5be0_unkD8_h*)queue->unk18->unkD8)->unk2764)[(long long)(signed char)agentEntry->collisionQualityIndex].unk00;
+        dst->unk04 = toiInput->unk3034;
+        (*(__m128*)&dst->unk70) = *(__m128*)toiInput->unk3010;
+        *(__m128*)&dst->unk80 = *(__m128*)toiInput->unk3020;
         {
-            Struct_1410d5be0_r* r = (Struct_1410d5be0_r*)(void*)a3->collidable[0];
+            Struct_1410d5be0_r* r = (Struct_1410d5be0_r*)(void*)agentEntry->collidable[0];
             dst->unk10 = (long long)r + r->unk20;
         }
         {
-            Struct_1410d5be0_r* r = (Struct_1410d5be0_r*)(void*)a3->collidable[1];
+            Struct_1410d5be0_r* r = (Struct_1410d5be0_r*)(void*)agentEntry->collidable[1];
             dst->unk18 = (long long)r + r->unk20;
         }
-        (*(__m128*)&dst->unk28) = *(__m128*)a2->unk3050;
-        (*(__m128*)&dst->unk38) = *(__m128*)a2->unk3060;
-        dst->unk20 = (long long)(void*)a3->contactMgr;
-        dst->unk48 = a2->unk3070;
-        dst->unk4C = a2->unk3074;
-        dst->unk50 = a2->unk3078;
-        dst->unk54 = a2->unk307C;
-        dst->unk58 = a2->unk3080;
-        dst->unk5C = a2->unk3084;
-        dst->unk60 = a2->unk3088;
+        (*(__m128*)&dst->unk28) = *(__m128*)toiInput->unk3050;
+        (*(__m128*)&dst->unk38) = *(__m128*)toiInput->unk3060;
+        dst->unk20 = (long long)(void*)agentEntry->contactMgr;
+        dst->unk48 = toiInput->unk3070;
+        dst->unk4C = toiInput->unk3074;
+        dst->unk50 = toiInput->unk3078;
+        dst->unk54 = toiInput->unk307C;
+        dst->unk58 = toiInput->unk3080;
+        dst->unk5C = toiInput->unk3084;
+        dst->unk60 = toiInput->unk3088;
     }
 }

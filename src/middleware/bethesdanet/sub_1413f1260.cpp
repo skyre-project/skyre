@@ -38,29 +38,29 @@ static __forceinline void pushBack(FixedVec* v, void* val) {
     v->inlCount = v->end - v->begin;
 }
 
-extern "C" unsigned sub_1413f1260(void* root /* src: GUESS (medium) */, void* path /* src: GUESS (medium) */, FixedVec* a3) {
-    if (a3->begin != a3->end)
-        a3->end = a3->begin;
-    a3->inlCount = 0;
+extern "C" unsigned sub_1413f1260(void* root /* src: GUESS (medium) */, void* path /* src: GUESS (medium) */, FixedVec* members /* src: GUESS (medium) */) {
+    if (members->begin != members->end)
+        members->end = members->begin;
+    members->inlCount = 0;
     LookupResult* res;
     unsigned st = FindJsonMember_e6be0(root, path, (void**)&res, 2);
     if (st)
         return st;
     char* it = res->items;
     unsigned long long n = res->count;
-    unsigned long long curCap = (a3->begin == a3->end) ? 4 : (unsigned long long)(a3->cap - a3->begin);
-    if (n > curCap && n > (unsigned long long)(a3->cap - a3->begin)) {
+    unsigned long long curCap = (members->begin == members->end) ? 4 : (unsigned long long)(members->cap - members->begin);
+    if (n > curCap && n > (unsigned long long)(members->cap - members->begin)) {
         if (n > 0x1FFFFFFFFFFFFFFFULL)
             std_vector_Xlen_a0400();
-        std_vector_Reallocate_a0260(a3, n);
+        std_vector_Reallocate_a0260(members, n);
     }
     while (it != res->items + 0x48 * res->count) {
         void* val = it;
-        if (a3->begin == a3->end) {
-            unsigned long long k = a3->inlCount + 1;
+        if (members->begin == members->end) {
+            unsigned long long k = members->inlCount + 1;
             if (k <= 4) {
-                a3->inl[k - 1] = val;
-                a3->inlCount++;
+                members->inl[k - 1] = val;
+                members->inlCount++;
             } else {
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkMemory) <= 3)
@@ -72,24 +72,24 @@ extern "C" unsigned sub_1413f1260(void* root /* src: GUESS (medium) */, void* pa
                                                   "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
                                                   "FixedVector size exceeded original capacity, memory will be allocated");
                 }
-                if (k > (unsigned long long)(a3->cap - a3->begin)) {
+                if (k > (unsigned long long)(members->cap - members->begin)) {
                     if (k > 0x1FFFFFFFFFFFFFFFULL)
                         std_vector_Xlen_a0400();
-                    std_vector_Reallocate_a0260(a3, k);
+                    std_vector_Reallocate_a0260(members, k);
                 }
-                for (unsigned long long i = 0; i < a3->inlCount; i++) {
-                    void* e = a3->inl[i];
-                    if (a3->cap == a3->end) {
-                        std_vector_Emplace_reallocate_9ece0(a3, a3->end, &a3->inl[i]);
+                for (unsigned long long i = 0; i < members->inlCount; i++) {
+                    void* e = members->inl[i];
+                    if (members->cap == members->end) {
+                        std_vector_Emplace_reallocate_9ece0(members, members->end, &members->inl[i]);
                     } else {
-                        *a3->end = e;
-                        a3->end++;
+                        *members->end = e;
+                        members->end++;
                     }
                 }
-                pushBack(a3, val);
+                pushBack(members, val);
             }
         } else {
-            pushBack(a3, val);
+            pushBack(members, val);
         }
         it += 0x48;
     }

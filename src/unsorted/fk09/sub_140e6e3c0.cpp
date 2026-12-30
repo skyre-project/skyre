@@ -23,15 +23,15 @@ struct Struct_140e6e3c0_v2 {
 static_assert(sizeof(Struct_140e6e3c0_v2) == 0x10, "Struct_140e6e3c0_v2 layout");
 }
 
-extern "C" long long* GHashSetBase_GFxGlyphParam_setRawCapacity(void* a1, long long a2, unsigned long long a3);  // 140e733b0
+extern "C" long long* GHashSetBase_GFxGlyphParam_setRawCapacity(void* table, long long heapOwner, unsigned long long count);  // 140e733b0
 
-extern "C" long long* sub_140e6e3c0(Struct_140e6e3c0_a1* object /* src: GUESS (low) */, long long a2) {
+extern "C" long long* sub_140e6e3c0(Struct_140e6e3c0_a1* object /* src: GUESS (low) */, long long heapOwner /* src: GUESS (medium) */) {
     Struct_140e6e3c0_v2* unk00 = object->unk00;
     if (!unk00)
-        return GHashSetBase_GFxGlyphParam_setRawCapacity(object, a2, 8);
+        return GHashSetBase_GFxGlyphParam_setRawCapacity(object, heapOwner, 8);
     unsigned long long unk08 = unk00->unk08;
     unsigned long long count = unk00->unk00;
     if (5 * count <= 4 * unk08 + 4)
         return (long long*)count;
-    return GHashSetBase_GFxGlyphParam_setRawCapacity(object, a2, 2 * unk08 + 2);
+    return GHashSetBase_GFxGlyphParam_setRawCapacity(object, heapOwner, 2 * unk08 + 2);
 }

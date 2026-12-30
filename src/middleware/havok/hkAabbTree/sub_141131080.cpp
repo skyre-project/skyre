@@ -12,8 +12,8 @@ struct Obj_sub_141131080 {
     unsigned char unk20;
 };
 }
-extern "C" __int64 sub_141131080(Obj_sub_141131080* a1) {
-    a1->__vftable = hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_vftable;
-    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_clear(a1);
-    return hkAabbTreeNodeManager_dtor_311d0(&a1->unk20);
+extern "C" __int64 sub_141131080(Obj_sub_141131080* self /* src: GUESS (high) */) {
+    self->__vftable = hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_vftable;
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_clear(self);
+    return hkAabbTreeNodeManager_dtor_311d0(&self->unk20);
 }

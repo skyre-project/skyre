@@ -19,23 +19,24 @@ extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" void hkpEntity_addContactListener(char* self, bhkObstacleDeactivationListener* p);  // 140b4ad60
 
-extern "C" void sub_1404cf130(NavMeshObstacleManager* a1, bhkRefObject* a2) {
-    ahkpWorld* r = ((bhkSerializable*)a2)->GetWorld2();
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1404cf130(NavMeshObstacleManager* obstacleManager /* src: GUESS (medium) */, bhkRefObject* refObject /* src: GUESS (medium) */) {
+    ahkpWorld* r = ((bhkSerializable*)refObject)->GetWorld2();
     if (r) {
         char* p = (char*)r->userData;
         if (p)
             bhkWorld_LockForWrite(p);
     }
-    char* s = (char*)a2->referencedObject;
+    char* s = (char*)refObject->referencedObject;
     if (s) {
-        hkpEntity_addContactListener(s, a1->deactivationListener);
-        char* s2 = (char*)a2->referencedObject;
+        hkpEntity_addContactListener(s, obstacleManager->deactivationListener);
+        char* s2 = (char*)refObject->referencedObject;
         if (s2)
-            hkpEntity_addEntityListener(s2, a1->removalListener);
+            hkpEntity_addEntityListener(s2, obstacleManager->removalListener);
     }
     if (r) {
-        char* p2 = (char*)r->userData;
-        if (p2)
-            bhkWorld_UnlockForWrite(p2);
+        char* worldLock = (char*)r->userData;
+        if (worldLock)
+            bhkWorld_UnlockForWrite(worldLock);
     }
 }

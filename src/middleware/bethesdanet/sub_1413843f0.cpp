@@ -20,19 +20,20 @@ static_assert(sizeof(Struct_1413843f0_b) == 0x428, "Struct_1413843f0_b layout");
 }
 extern "C" void FixedString_Append_84710(void* a, void* b, unsigned long long c);  // 141384710
 
-extern "C" void* sub_1413843f0(void* a1, void* a2) {
-    Struct_1413843f0_b* b = (Struct_1413843f0_b*)((long long)a2 + 0x20);
-    long long d = (long long)a1 - (long long)a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413843f0(void* dest /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
+    Struct_1413843f0_b* b = (Struct_1413843f0_b*)((long long)source + 0x20);
+    long long d = (long long)dest - (long long)source;
     int n = 0x14;
     do {
         *(unsigned long long*)(d + (long long)b - 0x8) = 0;
         *(unsigned short*)(d + (long long)b) = 0;
         unsigned long long* nameText = (unsigned long long*)(d + (long long)b - 0x20);
         *(unsigned long long*)(d + (long long)b - 0x18) = *nameText;
-        char* v7 = *(char**)((long long)b - 0x20);
-        if (!((*(long long*)((long long)b - 0x10) - (long long)v7) >> 1))
-            v7 = (char*)b;
-        FixedString_Append_84710(nameText, v7, *(unsigned long long*)((long long)b - 0x8));
+        char* textData = *(char**)((long long)b - 0x20);
+        if (!((*(long long*)((long long)b - 0x10) - (long long)textData) >> 1))
+            textData = (char*)b;
+        FixedString_Append_84710(nameText, textData, *(unsigned long long*)((long long)b - 0x8));
         *(unsigned long long*)(d + (long long)b + 0x218) = 0;
         *(unsigned short*)(d + (long long)b + 0x220) = 0;
         unsigned long long* addressText = (unsigned long long*)(d + (long long)b + 0x200);
@@ -47,5 +48,5 @@ extern "C" void* sub_1413843f0(void* a1, void* a2) {
         b = (Struct_1413843f0_b*)((long long)b + 0x448);
         --n;
     } while (n);
-    return a1;
+    return dest;
 }

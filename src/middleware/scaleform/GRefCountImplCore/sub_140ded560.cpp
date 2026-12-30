@@ -26,14 +26,15 @@ static_assert(sizeof(Struct_140ded560_v2) == 0x650, "Struct_140ded560_v2 layout"
 }
 extern "C" void* crt_memset(void* dst, int val, unsigned __int64 n);  // 1415a97f8
 
-extern "C" __int64 sub_140ded560(GFxKeyboardState* a1) {
-    Struct_140ded560_v2* v2 = (Struct_140ded560_v2*)&a1->KeyQueue;
-    v2->unk640 = 0;
-    v2->unk648 = 0;
-    crt_memset(v2, 0, 0x640);
-    *(unsigned __int64*)&a1->Keymap = 0;
-    *(unsigned __int64*)((Struct_140ded560_a1_2*)a1)->unk66D = 0;
-    *(unsigned __int64*)((Struct_140ded560_a1_2*)a1)->unk675 = 0;
-    *(unsigned __int64*)((Struct_140ded560_a1_2*)a1)->unk67D = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140ded560(GFxKeyboardState* keyboardState /* src: GUESS (medium) */) {
+    Struct_140ded560_v2* queueStorage = (Struct_140ded560_v2*)&keyboardState->KeyQueue;
+    queueStorage->unk640 = 0;
+    queueStorage->unk648 = 0;
+    crt_memset(queueStorage, 0, 0x640);
+    *(unsigned __int64*)&keyboardState->Keymap = 0;
+    *(unsigned __int64*)((Struct_140ded560_a1_2*)keyboardState)->unk66D = 0;
+    *(unsigned __int64*)((Struct_140ded560_a1_2*)keyboardState)->unk675 = 0;
+    *(unsigned __int64*)((Struct_140ded560_a1_2*)keyboardState)->unk67D = 0;
     return 0;
 }

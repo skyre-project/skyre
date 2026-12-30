@@ -25,19 +25,20 @@ struct FlagRec {
     char f;
 };
 
-extern "C" void* sub_14130fda0(void** a1, void** a2, char* a3, void* contentType /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14130fda0(void** sharedSession /* src: GUESS (medium) */, void** a2, char* flag /* src: GUESS (medium) */, void* contentType /* src: GUESS (medium) */) {
     void* r10 = ((AllocFn)g_bnet_ModDetails_dtor_pItem)(0x23040);
-    Struct_14130fda0_v9* controlBlock = (Struct_14130fda0_v9*)a1[1];
-    char ch = *a3;
+    Struct_14130fda0_v9* controlBlock = (Struct_14130fda0_v9*)sharedSession[1];
+    char ch = *flag;
     PairRef pairRef = {0, 0};
     FlagRec flagRec = {ch, 1};
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->unk08);
-        controlBlock = (Struct_14130fda0_v9*)a1[1];
+        controlBlock = (Struct_14130fda0_v9*)sharedSession[1];
     }
-    void* sessionObject = *a1;
-    void* v13 = *a2;
+    void* sessionObject = *sharedSession;
+    void* key = *a2;
     pairRef.q = controlBlock;
     pairRef.p = sessionObject;
-    return bnet_Wallet_BalanceRequest_ctor_9d100(r10, &pairRef, v13, &flagRec, contentType);
+    return bnet_Wallet_BalanceRequest_ctor_9d100(r10, &pairRef, key, &flagRec, contentType);
 }

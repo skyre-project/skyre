@@ -1,7 +1,7 @@
 // name: bnet::GetLanguageTag  // src: GUESS (confidence: high) (Maps language enum ID (0..16) to its locale string literal)
 // Maps language enum ID (0..16) to its locale string literal.
-extern "C" const char* sub_141302600(int a1) {
-    switch (a1) {
+extern "C" const char* sub_141302600(int language /* src: GUESS (high) */) {
+    switch (language) {
     case 0: return "en";
     case 1: return "en-GB";
     case 2: return "fr";

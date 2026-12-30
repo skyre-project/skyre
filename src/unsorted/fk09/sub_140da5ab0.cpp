@@ -19,7 +19,7 @@ struct Val;
 }
 
 extern "C" double GASValue_ToNumber(void* v, GASEnvironment* env);  // 140d0e090
-extern "C" char GASObject_SetMember(GASObject* a1, GASEnvironment* environment, void* a3, const GASValue* a4, const GASPropFlags* a5);  // 140d13d30
+extern "C" char GASObject_SetMember(GASObject* owner, GASEnvironment* environment, void* a3, const GASValue* newVal, const GASPropFlags* propFlags);  // 140d13d30
 
 #pragma intrinsic(strcmp)
 

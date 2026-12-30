@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140b6f2f0_a2) == 0x78, "Struct_140b6f2f0_a2 layout")
 }
 
 extern "C" unsigned __int64 hkpWorldCallbackUtil_fireContactImpulseLimitBreached(ahkpWorld* world, __int64 breachedContacts, unsigned int numBreachedContacts);  // 140b6c6b0
-extern "C" void hkpSimpleCollisionResponse_SolveSingleContact(char* a1, float a2, void* a3, uint64_t a4, uint64_t a5, uint64_t a6, void* a7);  // 140b8a870
+extern "C" void hkpSimpleCollisionResponse_SolveSingleContact(char* frame, float dt, void* solveIn, uint64_t motionA, uint64_t motionB, uint64_t hooks, void* impulseOut);  // 140b8a870
 
 extern "C" float DAT_141b5bde4;
 extern "C" float DAT_1419ba8c0[];
@@ -82,10 +82,11 @@ struct OutArray {
 };
 }
 
-extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* a2, float a3, OutArray* a4) {
-    uint8_t idx0 = a2->unk38;
-    Struct_140b6f2f0_entA* entA = (Struct_140b6f2f0_entA*)a2->unk10;
-    Struct_140b6f2f0_entB* entB = (Struct_140b6f2f0_entB*)a2->unk18;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* contact /* src: GUESS (medium) */, float timeStep /* src: GUESS (medium) */, OutArray* outList /* src: GUESS (medium) */) {
+    uint8_t idx0 = contact->unk38;
+    Struct_140b6f2f0_entA* entA = (Struct_140b6f2f0_entA*)contact->unk10;
+    Struct_140b6f2f0_entB* entB = (Struct_140b6f2f0_entB*)contact->unk18;
 
     QueryParams params;
     PairUnion pair;
@@ -95,14 +96,14 @@ extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* a2, float a3
     pair.ptrs[0] = (uint64_t)entA;
     pair.ptrs[1] = (uint64_t)entB;
     __m128i v = _mm_loadu_si128((const __m128i*)&pair);
-    params.f5 = a3;
+    params.f5 = timeStep;
     v = _mm_add_epi64(v, DAT_1419f59e0);
     _mm_storeu_si128((__m128i*)&payload, v);
 
-    params.f3 = a2->unk04;
+    params.f3 = contact->unk04;
     params.f0 = str_Empty_11[idx0];
-    uint32_t b39 = a2->unk39;
-    uint8_t b3a = a2->unk3A;
+    uint32_t b39 = contact->unk39;
+    uint8_t b3a = contact->unk3A;
     params.f1 = (float)(int)b39 * kFloat_0p0078125;
     if (b3a) {
         params.f2 = str_Empty_11[b3a];
@@ -110,63 +111,63 @@ extern "C" char sub_140b6f2f0(ahkpWorld* self, Struct_140b6f2f0_a2* a2, float a3
         params.f2 = kFloat_3p40282e38;
     }
 
-    char* p70 = (char*)&a2->unk70;
-    hkpSimpleCollisionResponse_SolveSingleContact(p70, a2->unk00, &params, payload.w0, payload.w1, a2->unk20, &pair);
+    char* solverState = (char*)&contact->unk70;
+    hkpSimpleCollisionResponse_SolveSingleContact(solverState, contact->unk00, &params, payload.w0, payload.w1, contact->unk20, &pair);
 
     if (params.flag != 0) {
         *(uint32_t*)&payload.w0 = 0x10002;
-        payload.w1 = a2->unk20 + 0x78;
-        payload.w2 = (uint64_t)&a2->unk28;
-        payload.w3 = (uint64_t)p70;
+        payload.w1 = contact->unk20 + 0x78;
+        payload.w2 = (uint64_t)&contact->unk28;
+        payload.w3 = (uint64_t)solverState;
         return hkpWorldCallbackUtil_fireContactImpulseLimitBreached(self, (__int64)&payload, 1u);
     }
 
-    float v1 = pair.vals[1];
-    float v2 = pair.vals[2];
-    if (v1 < 0.0f) {
+    float distA = pair.vals[1];
+    float distB = pair.vals[2];
+    if (distA < 0.0f) {
         uint8_t tA = entA->unk160 - 4;
-        if (v2 < 0.0f) {
+        if (distB < 0.0f) {
             if (tA > 1u) {
-                a4->data[a4->size++] = (char*)entA;
+                outList->data[outList->size++] = (char*)entA;
             }
             uint8_t tB = entB->unk160 - 4;
             if (tB > 1u) {
-                a4->data[a4->size++] = (char*)entB;
+                outList->data[outList->size++] = (char*)entB;
             }
             return tB;
         }
-        int idx = a4->size;
-        char** data = a4->data;
+        int idx = outList->size;
+        char** data = outList->data;
         if (tA > 1u) {
             data[idx] = (char*)entA;
         } else {
             data[idx] = (char*)entB;
         }
-        ++a4->size;
+        ++outList->size;
         return (char)(uintptr_t)data;
     }
 
-    if (v2 < 0.0f) {
+    if (distB < 0.0f) {
         uint8_t tB = entB->unk160 - 4;
-        int idx = a4->size;
-        char** data = a4->data;
+        int idx = outList->size;
+        char** data = outList->data;
         if (tB > 1u) {
             data[idx] = (char*)entB;
         } else {
             data[idx] = (char*)entA;
         }
-        ++a4->size;
+        ++outList->size;
         return (char)(uintptr_t)data;
     }
 
     if ((uint8_t)(entA->unk160 - 4) > 1u &&
-        ((uint8_t)(entB->unk160 - 4) <= 1u || v1 <= v2)) {
-        char** data = a4->data;
-        data[a4->size++] = (char*)entA;
+        ((uint8_t)(entB->unk160 - 4) <= 1u || distA <= distB)) {
+        char** data = outList->data;
+        data[outList->size++] = (char*)entA;
         return (char)(uintptr_t)data;
     }
 
-    char** data = a4->data;
-    data[a4->size++] = (char*)entB;
+    char** data = outList->data;
+    data[outList->size++] = (char*)entB;
     return (char)(uintptr_t)data;
 }

@@ -19,8 +19,8 @@ struct Derived : Base {
 };
 }  // namespace
 
-extern "C" int* sub_14125b6c0(int* self, int a2, int contentType /* src: GUESS (medium) */, const char* a4) {
+extern "C" int* sub_14125b6c0(int* self, int firstKind /* src: GUESS (low) */, int contentType /* src: GUESS (medium) */, const char* pathText /* src: GUESS (low) */) {
     __assume(self != nullptr);
-    new (self) Derived(a2, contentType, a4);
+    new (self) Derived(firstKind, contentType, pathText);
     return self;
 }

@@ -46,7 +46,7 @@ struct Rec {
 };
 }
 
-extern "C" void* sub_140c8d5f0(hkpShapeCollectionAgent* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProcessCollisionInput* a4, hkpProcessCollisionOutput* a5) {
+extern "C" void* sub_140c8d5f0(hkpShapeCollectionAgent* self /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpProcessCollisionInput* collisionIn /* src: GUESS (medium) */, hkpProcessCollisionOutput* collectorOut /* src: GUESS (medium) */) {
     TlsBuf* v = (TlsBuf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8d5f0_p* p = (Struct_140c8d5f0_p*)v->cur;
     if ((char*)p < v->end) {
@@ -55,20 +55,20 @@ extern "C" void* sub_140c8d5f0(hkpShapeCollectionAgent* a1, hkpCdBody* a2, hkpCd
         p->unk08 = t;
         v->cur = (char*)&p->unk10;
     }
-    long long obj = (long long)a2->shape->getContainer();
-    Struct_140c8d5f0_ent* ent = (Struct_140c8d5f0_ent*)a1->agents.data;
-    volatile long long i = (long long)a2->motion;
-    volatile hkpCdBody* v25 = a2;
+    long long obj = (long long)bodyA->shape->getContainer();
+    Struct_140c8d5f0_ent* ent = (Struct_140c8d5f0_ent*)self->agents.data;
+    volatile long long i = (long long)bodyA->motion;
+    volatile hkpCdBody* v25 = bodyA;
     Rec rec;
     char buf[512];
-    int n = a1->agents.size - 1;
+    int n = self->agents.size - 1;
     for (; n >= 0; ++ent, --n) {
         unsigned w = ((unsigned*)ent)[0];
         long long r = (*(long long (**)(long long, unsigned, char*))(*(char**)obj + 0x28))(obj, w, buf);
         rec.k = w;
         rec.r = r;
         void* h = ent->unk08;
-        (*(void (**)(void*, Rec*, void*, void*, void*))(*(char**)h + 0x30))(h, &rec, a3, a4, a5);
+        (*(void (**)(void*, Rec*, void*, void*, void*))(*(char**)h + 0x30))(h, &rec, bodyB, collisionIn, collectorOut);
     }
     v = (TlsBuf*)TlsGetValue(hkMonitorStream_m_instance);
     p = (Struct_140c8d5f0_p*)v->cur;

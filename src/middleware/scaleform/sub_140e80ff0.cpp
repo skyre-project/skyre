@@ -22,16 +22,16 @@ struct PagedStream {
 };
 }
 
-extern "C" long long sub_140e80ff0(PagedStream** a1, int a2) {
-    uint8_t low = (uint8_t)(a2 << 4);
-    if ((uint32_t)(a2 + 0x800) <= 0xFFF) {
-        (*a1)->WriteByte(low | 2);
-        (*a1)->WriteByte((uint8_t)(a2 >> 4));
+extern "C" long long sub_140e80ff0(PagedStream** streamRef /* src: GUESS (medium) */, int delta /* src: GUESS (medium) */) {
+    uint8_t low = (uint8_t)(delta << 4);
+    if ((uint32_t)(delta + 0x800) <= 0xFFF) {
+        (*streamRef)->WriteByte(low | 2);
+        (*streamRef)->WriteByte((uint8_t)(delta >> 4));
         return 2;
     } else {
-        (*a1)->WriteByte(low | 3);
-        (*a1)->WriteByte((uint8_t)(a2 >> 4));
-        (*a1)->WriteByte((uint8_t)(a2 >> 12));
+        (*streamRef)->WriteByte(low | 3);
+        (*streamRef)->WriteByte((uint8_t)(delta >> 4));
+        (*streamRef)->WriteByte((uint8_t)(delta >> 12));
         return 3;
     }
 }

@@ -59,7 +59,7 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070();
-extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* a2);  // 1413d45f0
+extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* rawValue);  // 1413d45f0
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
 extern "C" char* bnet_Url_ctor(char* self, const char* s);  // 1413e5980
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
@@ -86,6 +86,7 @@ struct SharedPtrGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t* sub_1413d0b20(Struct_1413d0b20_a1* self, uint64_t* session /* src: GUESS (low) */, int64_t entitlementId /* src: GUESS (medium) */, const char* reference /* src: GUESS (low) */, uint64_t* callback /* src: GUESS (low) */) {
     SharedPtrGuard guard{session};
 
@@ -135,8 +136,8 @@ extern "C" uint64_t* sub_1413d0b20(Struct_1413d0b20_a1* self, uint64_t* session 
 
     bnet_Request_AddAgentHeader_d1510(self);
 
-    void* v14 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, L"Accept", &v14);
+    void* acceptValue = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, L"Accept", &acceptValue);
 
     if (strBufLarge.ptr) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
@@ -152,16 +153,16 @@ extern "C" uint64_t* sub_1413d0b20(Struct_1413d0b20_a1* self, uint64_t* session 
     bnet_Request_AddMaskedResponseField(self, "email");
     bnet_Request_AddStandardHeaders(self);
 
-    SP v15 = {0, 0};
+    SP sessionCopy = {0, 0};
     uint64_t controlBlock = session[1];
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
         controlBlock = session[1];
     }
-    v15.a = session[0];
-    v15.b = controlBlock;
+    sessionCopy.a = session[0];
+    sessionCopy.b = controlBlock;
 
-    bnet_Request_AddSessionToken((Client*)self, v15, false);
+    bnet_Request_AddSessionToken((Client*)self, sessionCopy, false);
     ((void (*)(void*))sub_1413d4070)(self);
     bnet_Request_AddHeader_d4050(self, "application/json");
 

@@ -17,15 +17,16 @@ struct Triple {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140ae6b50() {
     void* vt = hkbProjectStringData_vftable;
-    void* v1;
+    void* firstMember;
     void* secondMember;
     void* thirdMember;
     void* fourthMember;
     Triple triple;
     typedef char* (*F2)(void*, int);
-    ((F2)hkStringPtr_ctor_a77c0)(&v1, 0);
+    ((F2)hkStringPtr_ctor_a77c0)(&firstMember, 0);
     ((F2)hkStringPtr_ctor_a77c0)(&secondMember, 0);
     ((F2)hkStringPtr_ctor_a77c0)(&thirdMember, 0);
     ((F2)hkStringPtr_ctor_a77c0)(&fourthMember, 0);

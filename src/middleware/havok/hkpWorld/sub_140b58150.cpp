@@ -84,116 +84,116 @@ __forceinline void report_array8(char* a1, int off, char* a2, const char* name) 
 
 }  // namespace
 
-extern "C" void sub_140b58150(hkpWorld* a1, hkStatisticsCollector* a2) {
-    a2->clientData = (void*)a1->collisionInput;
+extern "C" void sub_140b58150(hkpWorld* world /* src: GUESS (high) */, hkStatisticsCollector* statsCollector /* src: GUESS (high) */) {
+    statsCollector->clientData = (void*)world->collisionInput;
 
-    report_array8((char*)a1, 0x40, (char*)a2, "activeIslands");
-    for (int64_t i = a1->activeSimulationIslands.size - 1; i >= 0; --i) {
-        call_v18((char*)a2, "Active", ((void**)a1->activeSimulationIslands.data)[i]);
+    report_array8((char*)world, 0x40, (char*)statsCollector, "activeIslands");
+    for (int64_t i = world->activeSimulationIslands.size - 1; i >= 0; --i) {
+        call_v18((char*)statsCollector, "Active", ((void**)world->activeSimulationIslands.data)[i]);
     }
 
-    report_array8((char*)a1, 0x50, (char*)a2, "inactiveIslands");
-    for (int64_t j = a1->inactiveSimulationIslands.size - 1; j >= 0; --j) {
-        call_v18((char*)a2, "Inactive", ((void**)a1->inactiveSimulationIslands.data)[j]);
+    report_array8((char*)world, 0x50, (char*)statsCollector, "inactiveIslands");
+    for (int64_t j = world->inactiveSimulationIslands.size - 1; j >= 0; --j) {
+        call_v18((char*)statsCollector, "Inactive", ((void**)world->inactiveSimulationIslands.data)[j]);
     }
 
-    call_v18((char*)a2, "Fixed", (void*)a1->fixedIsland);
+    call_v18((char*)statsCollector, "Fixed", (void*)world->fixedIsland);
 
-    report_array8((char*)a1, 0x198, (char*)a2, "PhantomPtrs");
-    int num_phantoms = a1->phantoms.size;
+    report_array8((char*)world, 0x198, (char*)statsCollector, "PhantomPtrs");
+    int num_phantoms = world->phantoms.size;
     if (num_phantoms > 0) {
         int idx = 0;
         int64_t byte_off = 0;
         do {
-            call_v18((char*)a2, "Phantoms", *(void**)((char*)a1->phantoms.data + byte_off));
+            call_v18((char*)statsCollector, "Phantoms", *(void**)((char*)world->phantoms.data + byte_off));
             ++idx;
             byte_off += 8;
-        } while (idx < a1->phantoms.size);
+        } while (idx < world->phantoms.size);
     }
 
-    hkCriticalSection* mod_cs = a1->modifyConstraintCriticalSection;
+    hkCriticalSection* mod_cs = world->modifyConstraintCriticalSection;
     if (mod_cs) {
-        hkStatisticsCollector_addNormalChunk(a2, (void*)"modifyConstraintCriticalSection", mod_cs, 0x28, 0);
+        hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"modifyConstraintCriticalSection", mod_cs, 0x28, 0);
     }
-    hkStatisticsCollector_addNormalChunk(a2, (void*)"islandDirtyListCriticalSection", (void*)a1->islandDirtyListCriticalSection, 0x28, 0);
-    hkCriticalSection* prop_lock = a1->propertyMasterLock;
+    hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"islandDirtyListCriticalSection", (void*)world->islandDirtyListCriticalSection, 0x28, 0);
+    hkCriticalSection* prop_lock = world->propertyMasterLock;
     if (prop_lock) {
-        hkStatisticsCollector_addNormalChunk(a2, (void*)"propertyMasterLock", prop_lock, 0x28, 0);
+        hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"propertyMasterLock", prop_lock, 0x28, 0);
     }
-    hkStatisticsCollector_addNormalChunk(a2, (void*)"multithreadedSimulationJobData", a1->multithreadedSimulationJobData, 0x170, 0);
+    hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"multithreadedSimulationJobData", world->multithreadedSimulationJobData, 0x170, 0);
 
-    for (Struct_140b58150_k* k = (Struct_140b58150_k*)a1->pendingOperationQueues; k != nullptr; k = (Struct_140b58150_k*)k->unk10) {
-        hkStatisticsCollector_addNormalChunk(a2, (void*)"pendingOperationQueues", (void*)a1->pendingOperationQueues, 0x20, 0);
-        Struct_140b58150_q* q = (Struct_140b58150_q*)*(char**)a1->pendingOperationQueues;
+    for (Struct_140b58150_k* k = (Struct_140b58150_k*)world->pendingOperationQueues; k != nullptr; k = (Struct_140b58150_k*)k->unk10) {
+        hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"pendingOperationQueues", (void*)world->pendingOperationQueues, 0x20, 0);
+        Struct_140b58150_q* q = (Struct_140b58150_q*)*(char**)world->pendingOperationQueues;
         if (q) {
             int cap = q->unk0C;
-            if (cap >= 0 || (char)a2->includeUnmanagedArrayMemory != 0) {
+            if (cap >= 0 || (char)statsCollector->includeUnmanagedArrayMemory != 0) {
                 unsigned alloc_sz = hkStatisticsCollector_getAllocatedSize(q->unk00, (unsigned)(cap & 0x3FFFFFFF) * 0x28);
-                call_v28((char*)a2, "pendingOperationQueuesArray", q->unk00, q->unk08 * 0x28, alloc_sz);
+                call_v28((char*)statsCollector, "pendingOperationQueuesArray", q->unk00, q->unk08 * 0x28, alloc_sz);
             }
         }
     }
 
-    call_v30((char*)a2, "Internal");
-    call_v18((char*)a2, "Simulation", (void*)a1->simulation);
+    call_v30((char*)statsCollector, "Internal");
+    call_v18((char*)statsCollector, "Simulation", (void*)world->simulation);
 
-    report_array8((char*)a1, 0x60, (char*)a2, "DirtyIslPtr");
+    report_array8((char*)world, 0x60, (char*)statsCollector, "DirtyIslPtr");
 
-    call_v18((char*)a2, "MaintnceMgr", (void*)a1->maintenanceMgr);
-    hkStatisticsCollector_addNormalChunk(a2, (void*)"OpQueue", (void*)a1->pendingOperations, 0x38, 0);
-    call_v30((char*)a2, "OpQueue");
+    call_v18((char*)statsCollector, "MaintnceMgr", (void*)world->maintenanceMgr);
+    hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"OpQueue", (void*)world->pendingOperations, 0x38, 0);
+    call_v30((char*)statsCollector, "OpQueue");
 
     {
-        Struct_140b58150_opq* opq = (Struct_140b58150_opq*)a1->pendingOperations;
+        Struct_140b58150_opq* opq = (Struct_140b58150_opq*)world->pendingOperations;
         int cap = opq->unk24;
-        if (cap >= 0 || (char)a2->includeUnmanagedArrayMemory != 0) {
+        if (cap >= 0 || (char)statsCollector->includeUnmanagedArrayMemory != 0) {
             unsigned alloc_sz = hkStatisticsCollector_getAllocatedSize(opq->unk18, (unsigned)(cap & 0x3FFFFFFF) * 0x28);
-            call_v28((char*)a2, "IslandMerges", opq->unk18, opq->unk20 * 0x28, alloc_sz);
+            call_v28((char*)statsCollector, "IslandMerges", opq->unk18, opq->unk20 * 0x28, alloc_sz);
         }
     }
     {
-        Struct_140b58150_opq* opq = (Struct_140b58150_opq*)a1->pendingOperations;
+        Struct_140b58150_opq* opq = (Struct_140b58150_opq*)world->pendingOperations;
         int cap = opq->unk34;
-        if (cap >= 0 || (char)a2->includeUnmanagedArrayMemory != 0) {
+        if (cap >= 0 || (char)statsCollector->includeUnmanagedArrayMemory != 0) {
             unsigned alloc_sz = hkStatisticsCollector_getAllocatedSize(opq->unk28, (unsigned)(cap & 0x3FFFFFFF) * 0x18);
-            call_v28((char*)a2, "BodyOperations", opq->unk28, opq->unk30 * 0x18, alloc_sz);
+            call_v28((char*)statsCollector, "BodyOperations", opq->unk28, opq->unk30 * 0x18, alloc_sz);
         }
     }
 
-    call_v38((char*)a2);
-    call_v18((char*)a2, "broadPhaseBorder", (void*)a1->broadPhaseBorder);
-    call_v30((char*)a2, "Collide");
-    call_v18((char*)a2, "Broadphase", (void*)a1->broadPhase);
+    call_v38((char*)statsCollector);
+    call_v18((char*)statsCollector, "broadPhaseBorder", (void*)world->broadPhaseBorder);
+    call_v30((char*)statsCollector, "Collide");
+    call_v18((char*)statsCollector, "Broadphase", (void*)world->broadPhase);
 
-    hkStatisticsCollector_addNormalChunk(a2, (void*)"BpDispatch", (void*)a1->broadPhaseDispatcher, 0x218, 0);
-    hkStatisticsCollector_addNormalChunk(a2, (void*)"BpDispatch", (void*)a1->entityEntityBroadPhaseListener, 0x20, 0);
-    hkStatisticsCollector_addNormalChunk(a2, (void*)"BpDispatch", (void*)a1->phantomBroadPhaseListener, 0x18, 0);
-    hkStatisticsCollector_addNormalChunk(a2, (void*)"BpDispatch", (void*)a1->broadPhaseBorderListener, 0x18, 0);
-    hkStatisticsCollector_addNormalChunk(a2, (void*)"CollInput", (void*)a1->collisionInput, 0xA0, 0);
+    hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"BpDispatch", (void*)world->broadPhaseDispatcher, 0x218, 0);
+    hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"BpDispatch", (void*)world->entityEntityBroadPhaseListener, 0x20, 0);
+    hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"BpDispatch", (void*)world->phantomBroadPhaseListener, 0x18, 0);
+    hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"BpDispatch", (void*)world->broadPhaseBorderListener, 0x18, 0);
+    hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"CollInput", (void*)world->collisionInput, 0xA0, 0);
 
-    hkpProcessCollisionInput* coll_input = a1->collisionInput;
+    hkpProcessCollisionInput* coll_input = world->collisionInput;
     if (coll_input) {
-        hkStatisticsCollector_addNormalChunk(a2, (void*)"collisionAgentConfig", (void*)coll_input->config, 0x10, 0);
+        hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"collisionAgentConfig", (void*)coll_input->config, 0x10, 0);
     }
 
-    call_v18((char*)a2, "Filter", (void*)a1->collisionFilter);
-    call_v18((char*)a2, "convexListFilter", (void*)a1->convexListFilter);
-    call_v18((char*)a2, "Dispatcher", (void*)a1->collisionDispatcher);
-    call_v38((char*)a2);
-    call_v38((char*)a2);
+    call_v18((char*)statsCollector, "Filter", (void*)world->collisionFilter);
+    call_v18((char*)statsCollector, "convexListFilter", (void*)world->convexListFilter);
+    call_v18((char*)statsCollector, "Dispatcher", (void*)world->collisionDispatcher);
+    call_v38((char*)statsCollector);
+    call_v38((char*)statsCollector);
 
-    call_v30((char*)a2, "Listeners");
-    report_array8((char*)a1, 0x1B8, (char*)a2, "EntLisPtr");
-    report_array8((char*)a1, 0x1C8, (char*)a2, "PhantLisPtr");
-    report_array8((char*)a1, 0x1D8, (char*)a2, "ConstrLisPtr");
-    report_array8((char*)a1, 0x1E8, (char*)a2, "WldDelLisPtr");
-    report_array8((char*)a1, 0x1F8, (char*)a2, "IslActLisPtr");
-    report_array8((char*)a1, 0x208, (char*)a2, "PstSimLisPtr");
-    report_array8((char*)a1, 0x218, (char*)a2, "PstIntLisPtr");
-    report_array8((char*)a1, 0x228, (char*)a2, "PstColLisPtr");
-    report_array8((char*)a1, 0x238, (char*)a2, "PstIntLisPtr");
-    report_array8((char*)a1, 0x258, (char*)a2, "CollLisPtr");
+    call_v30((char*)statsCollector, "Listeners");
+    report_array8((char*)world, 0x1B8, (char*)statsCollector, "EntLisPtr");
+    report_array8((char*)world, 0x1C8, (char*)statsCollector, "PhantLisPtr");
+    report_array8((char*)world, 0x1D8, (char*)statsCollector, "ConstrLisPtr");
+    report_array8((char*)world, 0x1E8, (char*)statsCollector, "WldDelLisPtr");
+    report_array8((char*)world, 0x1F8, (char*)statsCollector, "IslActLisPtr");
+    report_array8((char*)world, 0x208, (char*)statsCollector, "PstSimLisPtr");
+    report_array8((char*)world, 0x218, (char*)statsCollector, "PstIntLisPtr");
+    report_array8((char*)world, 0x228, (char*)statsCollector, "PstColLisPtr");
+    report_array8((char*)world, 0x238, (char*)statsCollector, "PstIntLisPtr");
+    report_array8((char*)world, 0x258, (char*)statsCollector, "CollLisPtr");
 
-    call_v38((char*)a2);
-    a2->clientData = nullptr;
+    call_v38((char*)statsCollector);
+    statsCollector->clientData = nullptr;
 }

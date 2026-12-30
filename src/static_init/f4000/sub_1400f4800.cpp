@@ -35,7 +35,7 @@ extern "C" void sub_1417b7530(void);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400f4800(void) {
     void* angleGainString;
-    long long* v4;
+    long long* factorySlot;
     try {
         angleGainString = GetAngleGainString();
         DAT_1433510a0 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementHandlerAgentAngleGain_MovementAgent_BSTCreateFactoryManager_BSFi;
@@ -54,8 +54,8 @@ extern "C" int sub_1400f4800(void) {
                 crt_Init_thread_footer(&MovementControllerAI_LoadSet_guard_2);
             }
         }
-        v4 = (long long*)&DAT_1433510a0;
-        BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)angleGainString, (long long*)&v4);
+        factorySlot = (long long*)&DAT_1433510a0;
+        BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)angleGainString, (long long*)&factorySlot);
         DAT_1433510a0 = (void*)AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleGain_vftable;
         MovementAgent_RegisterSaveType((char)3, angleGainString);
     } catch (...) {

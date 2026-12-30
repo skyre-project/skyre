@@ -144,24 +144,24 @@ static __forceinline u64 resetString(char* a1, unsigned off) {
 }
 }
 
-extern "C" u64 sub_140572ee0(Struct_140572ee0_a1* a1) {
+extern "C" u64 sub_140572ee0(Struct_140572ee0_a1* menu /* src: GUESS (high) */) {
     u64 result;
-    char* owner = (char*)a1->unk48;
+    char* owner = (char*)menu->unk48;
     if (owner)
         (*(void (**)(void*))(*(char**)owner + 0x228))(owner);
-    a1->unk48 = 0;
-    resetValue((char*)a1, 0x50);
-    resetValue((char*)a1, 0x68);
-    resetValue((char*)a1, 0x80);
-    resetValue((char*)a1, 0x98);
-    BSTArrayRecord0x40_Clear(&a1->unkB0, 1);
-    if (a1->unkC8) {
-        BSTArrayHeapAllocator_Deallocate(&a1->unkC8);
-        a1->unkD8 = 0;
+    menu->unk48 = 0;
+    resetValue((char*)menu, 0x50);
+    resetValue((char*)menu, 0x68);
+    resetValue((char*)menu, 0x80);
+    resetValue((char*)menu, 0x98);
+    BSTArrayRecord0x40_Clear(&menu->unkB0, 1);
+    if (menu->unkC8) {
+        BSTArrayHeapAllocator_Deallocate(&menu->unkC8);
+        menu->unkD8 = 0;
     }
-    Struct_140572ee0_arr* arr = (Struct_140572ee0_arr*)a1->unkE0;
+    Struct_140572ee0_arr* arr = (Struct_140572ee0_arr*)menu->unkE0;
     if (arr) {
-        unsigned n = a1->unkF0;
+        unsigned n = menu->unkF0;
         if (n) {
             volatile int** p = (volatile int**)&arr->unk08;
             u64 left = n;
@@ -178,25 +178,25 @@ extern "C" u64 sub_140572ee0(Struct_140572ee0_a1* a1) {
                 --left;
             } while (left);
         }
-        BSTArrayHeapAllocator_Deallocate(&a1->unkE0);
-        a1->unkF0 = 0;
+        BSTArrayHeapAllocator_Deallocate(&menu->unkE0);
+        menu->unkF0 = 0;
     }
-    a1->unkF8 = 0;
-    *(unsigned*)((Struct_140572ee0_a1_2*)a1)->unkFB = 0;
-    a1->unkFF = 0;
-    resetString((char*)a1, 0x100);
-    resetString((char*)a1, 0x110);
-    a1->unk120 = 0;
-    resetString((char*)a1, 0x128);
-    resetString((char*)a1, 0x138);
-    result = resetString((char*)a1, 0x148);
-    a1->unk158 = 0;
-    char* o40 = (char*)a1->unk40;
+    menu->unkF8 = 0;
+    *(unsigned*)((Struct_140572ee0_a1_2*)menu)->unkFB = 0;
+    menu->unkFF = 0;
+    resetString((char*)menu, 0x100);
+    resetString((char*)menu, 0x110);
+    menu->unk120 = 0;
+    resetString((char*)menu, 0x128);
+    resetString((char*)menu, 0x138);
+    result = resetString((char*)menu, 0x148);
+    menu->unk158 = 0;
+    char* o40 = (char*)menu->unk40;
     if (o40) {
-        result = (*(u64(**)(void*, bool))(*(char**)o40 + 0x20))(o40, o40 != (char*)&a1->unk08);
-        a1->unk40 = 0;
+        result = (*(u64(**)(void*, bool))(*(char**)o40 + 0x20))(o40, o40 != (char*)&menu->unk08);
+        menu->unk40 = 0;
     }
-    a1->unk1B8 = 0;
-    a1->unk15C = 0;
+    menu->unk1B8 = 0;
+    menu->unk15C = 0;
     return result;
 }

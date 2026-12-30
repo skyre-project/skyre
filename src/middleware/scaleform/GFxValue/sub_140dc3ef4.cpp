@@ -6,7 +6,7 @@ struct GVClass_141a36948;
 
 extern "C" GVClass_141a36948* GASSelectionProto_delete(GVClass_141a36948* self, char flags);  // 140dc4050
 
-// a1 points 0x68 bytes into the GVClass (the subobject this thunk is called with); flags is passed through unchanged.
-extern "C" GVClass_141a36948* sub_140dc3ef4(char* a1 /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
-    return GASSelectionProto_delete((GVClass_141a36948*)(a1 - 0x68), flags);
+// secondaryBase points 0x68 bytes into the GVClass (the subobject this thunk is called with); flags is passed through unchanged.
+extern "C" GVClass_141a36948* sub_140dc3ef4(char* secondaryBase /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASSelectionProto_delete((GVClass_141a36948*)(secondaryBase - 0x68), flags);
 }

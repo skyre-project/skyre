@@ -8,7 +8,7 @@ extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" int bnet_MemCompare(const void* s1, const void* s2, size_t n);  // 14128ec60
 extern "C" void FixedString_Append_18560(unsigned long long* self, const char* text, unsigned long long length);  // 141318560
 extern "C" unsigned short sub_1413da830(char* a);
-extern "C" unsigned long long* bnet_Uri_SplitPort(unsigned long long* a1, const unsigned long long* a2);  // 1413dbff0
+extern "C" unsigned long long* bnet_Uri_SplitPort(unsigned long long* out, const unsigned long long* a2);  // 1413dbff0
 extern "C" unsigned long long* GetScheme_dc180(unsigned long long* result, const unsigned long long* address);  // 1413dc180
 
 extern "C" char str_141afd6b8[];
@@ -64,7 +64,7 @@ __forceinline const unsigned long long& min_u64(const unsigned long long& a, con
 
 }  // namespace
 
-extern "C" unsigned short sub_141384aa0(const char* str /* src: GUESS (medium) */, unsigned short a2) {
+extern "C" unsigned short sub_141384aa0(const char* str /* src: GUESS (medium) */, unsigned short defaultPort /* src: GUESS (medium) */) {
     StrBuf buf;
     unsigned short result;
 
@@ -113,7 +113,7 @@ extern "C" unsigned short sub_141384aa0(const char* str /* src: GUESS (medium) *
                     if (bnet_MemCompare(buf.c_str(), s4, min_u64(m4, n4)) == 0) {
                         result = 443;
                     } else {
-                        result = a2;
+                        result = defaultPort;
                     }
                 }
             }

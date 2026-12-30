@@ -144,40 +144,41 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" __int64 hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
-extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
-extern "C" void sub_1410db270(char* self, void* arr, int count, void* a4, OutInfo* info, int zero);
-extern "C" void hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(char* self, char** a2, int a3, void* input, void* a5);  // 1410d63d0
+extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* dest);  // 140c03870
+extern "C" void sub_1410db270(char* self, void* arr, int count, void* collisionIn, OutInfo* info, int zero);
+extern "C" void hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(char* self, char** entities, int entityCount, void* input, void* a5);  // 1410d63d0
 
-extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* a1, char** a2, int a3, hkpProcessCollisionInput* input /* src: GUESS (medium) */, Map* table /* src: GUESS (medium) */) {
-    intptr_t count = a3;
-    if (a1->unk128 == nullptr) {
-        hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly((char*)a1, a2, count, input, &a1->unk50);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* sim /* src: GUESS (medium) */, char** items /* src: GUESS (medium) */, int itemCount /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, Map* table /* src: GUESS (medium) */) {
+    intptr_t count = itemCount;
+    if (sim->unk128 == nullptr) {
+        hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly((char*)sim, items, count, input, &sim->unk50);
         return;
     }
 
-    Struct_1410dbf30_v8* v8 = (Struct_1410dbf30_v8*)((Struct_1410dbf30_a2*)(*a2))->unk130;
-    unsigned int v9 = v8->unk68;
-    char* v12;
-    if (v9 != 0) {
+    Struct_1410dbf30_v8* island = (Struct_1410dbf30_v8*)((Struct_1410dbf30_a2*)(*items))->unk130;
+    unsigned int maskBytes = island->unk68;
+    char* cellMask;
+    if (maskBytes != 0) {
         hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int aligned = (v9 + 0x7F) & 0xFFFFFF80;
-        v12 = (char*)lifo->stack.cur;
-        char* next = v12 + aligned;
+        int aligned = (maskBytes + 0x7F) & 0xFFFFFF80;
+        cellMask = (char*)lifo->stack.cur;
+        char* next = cellMask + aligned;
         if (aligned > lifo->stack.slabSize || (uintptr_t)next > (uintptr_t)lifo->stack.end) {
-            v12 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo, aligned);
+            cellMask = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo, aligned);
         } else {
             lifo->stack.cur = next;
         }
     } else {
-        v12 = nullptr;
+        cellMask = nullptr;
     }
 
-    unsigned int v14 = v9 | 0x80000000u;
-    hkString_memSet(v12, nullptr, (char*)(uintptr_t)v9);
+    unsigned int maskTag = maskBytes | 0x80000000u;
+    hkString_memSet(cellMask, nullptr, (char*)(uintptr_t)maskBytes);
 
     ArrData arr41;
     arr41.data = nullptr;
@@ -209,12 +210,12 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* a1, char** a2, int a3,
         info.counts[k + 2] = 0;
         info.counts[k + 4] = 0;
     }
-    info.ptr = v8;
+    info.ptr = island;
 
     if ((int)count > 0) {
         for (intptr_t i = 0; i < count; ++i) {
-            Struct_1410dbf30_item* item = (Struct_1410dbf30_item*)a2[i];
-            v12[item->unkFC] = 1;
+            Struct_1410dbf30_item* item = (Struct_1410dbf30_item*)items[i];
+            cellMask[item->unkFC] = 1;
             hkpLinkedCollidable_getCollisionEntriesSorted((char*)&item->unk20, &arr38);
 
             if (arr38.size > 0) {
@@ -223,9 +224,9 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* a1, char** a2, int a3,
                     char* base = arr38.data;
                     Struct_1410dbf30_p* p = (Struct_1410dbf30_p*)((Struct_1410dbf30_base*)((char*)base + offset))->unk08;
                     Struct_1410dbf30_target* target = (Struct_1410dbf30_target*)((char*)p + (int8_t)p->unk20);
-                    if (target->unk130 != (char*)v8 || v12[target->unkFC] == 0) {
+                    if (target->unk130 != (char*)island || cellMask[target->unkFC] == 0) {
                         Struct_1410dbf30_entry* entry = (Struct_1410dbf30_entry*)*(char**)(base + offset);
-                        char* d8 = (char*)a1->world->collisionDispatcher;
+                        char* d8 = (char*)sim->world->collisionDispatcher;
                         intptr_t idx = (intptr_t)(int8_t)entry->unk10 << 6;
                         if (((Struct_1410dbf30_d8*)((char*)d8 + idx))->unk2760 != 0 && *(uint8_t*)&((Struct_1410dbf30_d8*)((char*)d8 + idx))->unk2764 == 0) {
                             intptr_t cidx = (int)entry->unk12 - 1;
@@ -247,7 +248,7 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* a1, char** a2, int a3,
     }
 
     if (arr41.size != 0) {
-        sub_1410db270((char*)a1, arr41.data, arr41.size, input, &info, 0);
+        sub_1410db270((char*)sim, arr41.data, arr41.size, input, &info, 0);
     }
 
     arr38.size = 0;
@@ -282,17 +283,17 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* a1, char** a2, int a3,
     arr41.data = nullptr;
     arr41.capAndFlags = 0x80000000u;
 
-    int aligned3 = (v9 + 0x7F) & 0xFFFFFF80;
+    int aligned3 = (maskBytes + 0x7F) & 0xFFFFFF80;
     hkMemoryRouter* lifo4 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int r8_3 = (aligned3 + 0xF) & 0xFFFFFFF0;
-    if (aligned3 > lifo4->stack.slabSize || v12 + r8_3 != (char*)lifo4->stack.cur || (char*)lifo4->stack.firstNonLifoEnd == v12) {
-        hkLifoAllocator_slowBlockFree((Lifo*)lifo4, v12, r8_3);
+    if (aligned3 > lifo4->stack.slabSize || cellMask + r8_3 != (char*)lifo4->stack.cur || (char*)lifo4->stack.firstNonLifoEnd == cellMask) {
+        hkLifoAllocator_slowBlockFree((Lifo*)lifo4, cellMask, r8_3);
     } else {
-        lifo4->stack.cur = v12;
+        lifo4->stack.cur = cellMask;
     }
 
-    if ((int)v14 >= 0) {
+    if ((int)maskTag >= 0) {
         (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410dbf30_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
-            &hkContainerHeapAllocator_s_alloc, v12, v14 & 0x3FFFFFFFu);
+            &hkContainerHeapAllocator_s_alloc, cellMask, maskTag & 0x3FFFFFFFu);
     }
 }

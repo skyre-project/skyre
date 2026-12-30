@@ -31,6 +31,7 @@ extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, voi
 extern "C" void GFxMovieView_CreateString(void* a, Tmp* b, const char* c);  // 14116f100
 extern "C" void ContentMenu_ShowEULA(Struct_14056ffd0* self, unsigned edx);  // 140572190
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140573d40(Struct_14056ffd0* object /* src: GUESS (low) */, unsigned char* src /* src: GUESS (medium) */) {
     try {
         BSStr s;
@@ -39,18 +40,18 @@ extern "C" long long sub_140573d40(Struct_14056ffd0* object /* src: GUESS (low) 
         BSString_Set_0d710(&s, (const char*)src, 0);
         const char* unk148 = str_Empty_19;
         char* data = s.data;
-        char* v5;
+        char* oldBuffer;
         if (s.data) {
-            v5 = s.data;
+            oldBuffer = s.data;
         } else {
             data = str_Empty_19;
-            v5 = nullptr;
+            oldBuffer = nullptr;
         }
         BSString_Set_0d710((BSStr*)&(((Struct_140573d40_a1*)object)->unk148), data, 0);
-        if (v5) {
+        if (oldBuffer) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v5, 0);
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(oldBuffer, 0);
         }
         Tmp t;
         t.p = nullptr;

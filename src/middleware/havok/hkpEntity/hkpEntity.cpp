@@ -224,33 +224,34 @@ static_assert(sizeof(Struct_1404041b0_tlsBlock) == 0x60, "Struct_1404041b0_tlsBl
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 // sub_140b4ad60  name: hkpEntity::addContactListener  // src: GUESS (confidence: medium) (makes the extended listeners when there are none, puts the listener into their contact list and resets the contact delay (declared in hkpEntity.h))
+// locals: src: GUESS (confidence: medium) (named from their use)
 void* hkpEntity::addContactListener(bhkObstacleDeactivationListener* val) {
     SKD_FN(140b4ad60);
     int v2 = 0;
     if (!this->extendedListeners) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
-        Struct_1404041b0* v6 = (Struct_1404041b0*)obj->blockAlloc(0x20);
-        if (v6) {
-            v6->unk00 = 0;
-            v6->unk08 = 0x80000000;
-            v6->unk10 = 0;
-            v6->unk18 = 0x80000000;
+        Struct_1404041b0* listeners = (Struct_1404041b0*)obj->blockAlloc(0x20);
+        if (listeners) {
+            listeners->unk00 = 0;
+            listeners->unk08 = 0x80000000;
+            listeners->unk10 = 0;
+            listeners->unk18 = 0x80000000;
         } else {
-            v6 = 0;
+            listeners = 0;
         }
-        this->extendedListeners = v6;
+        this->extendedListeners = listeners;
     }
     hkpWorldObject* t = (hkpWorldObject*)(char*)this->extendedListeners;
-    int v8 = t->memSizeAndFlags;
+    int listenerCount = t->memSizeAndFlags;
     if (!t->memSizeAndFlags)
         goto L10;
     {
-        void** v9 = *(void***)t;
-        while (*v9) {
+        void** cursor = *(void***)t;
+        while (*cursor) {
             ++v2;
-            ++v9;
-            if (v2 >= v8)
+            ++cursor;
+            if (v2 >= listenerCount)
                 goto L10;
         }
     }
@@ -259,7 +260,7 @@ void* hkpEntity::addContactListener(bhkObstacleDeactivationListener* val) {
         return (void*)(long long)v2;
     }
 L10:
-    if ((unsigned short)v8 == ((unsigned short)t->referenceCount & 0x3FFF))
+    if ((unsigned short)listenerCount == ((unsigned short)t->referenceCount & 0x3FFF))
         hkSmallArrayUtil_reserveMore(t, 8);
     unsigned short n = t->memSizeAndFlags;
     void** arr = *(void***)t;
@@ -406,6 +407,7 @@ void hkpEntity::deallocateInternalArrays() {
 }
 
 // sub_140526950  name: hkpEntity::ProcessFloatingSettle  // src: GUESS (confidence: medium) (called from ProcessInWater; damps physics velocity over an AABB z-range ramp, then stamps node state)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140526950 -- per-frame "settle" step for a physics-driven actor node (self+0x18 = bound node with an AABB getter
 // vtbl+0x1d8, quaternion getter vtbl+0x1a0, owner at self+0x10, impulse sub-object at self+0x150).
 //   node->aabb; if (aabb.minZ > tm) { maybe fade (sub_140524c10) -> result 1/0, then sub_141048380(node,0); stamp node+0x24 }.
@@ -436,12 +438,12 @@ unsigned hkpEntity::ProcessFloatingSettle(float dt, float tm) {
     Struct_140526950_owner* owner = 0;
     if (IsDynamicMotionType(&gate)) owner = ((Struct_140526950_owner*)this->world);
     if (owner) {
-        int v60;
+        int constraintCount;
         __m128 ownerVec;
         {
             RdGuard g(((char*)owner));
             ownerVec = _mm_loadu_ps((float*)&owner->unk20);
-            v60 = hkpEntity_getNumConstraints((char*)this);
+            constraintCount = hkpEntity_getNumConstraints((char*)this);
         }
         __m128 selfVec = _mm_loadu_ps((float*)&this->motion.linearVelocity);
         hkpMaxSizeMotion* sub = &this->motion;  // impulse sub-object at +0x150; src: GUESS (confidence: medium) (read off the code: sub -> hkpMotion)
@@ -452,22 +454,22 @@ unsigned hkpEntity::ProcessFloatingSettle(float dt, float tm) {
         float t = (tm - lo) / (hi - lo);
         if (!(t > 0.0f)) return 0;
 
-        float v22 = TESHavokUtilities_GetTotalBuoyancy(node);
+        float buoyancy = TESHavokUtilities_GetTotalBuoyancy(node);
         bool useZ = true, shape = false;
-        if (t < 1.2f && v22 > 0.0f) {
+        if (t < 1.2f && buoyancy > 0.0f) {
             if (!(t > 0.75f)) {
-                shape = (v60 == 0);
+                shape = (constraintCount == 0);
                 if (t > 0.5f)
-                    v22 = v22 * ((t - 0.5f) * 4.0f);
+                    buoyancy = buoyancy * ((t - 0.5f) * 4.0f);
                 else if (t > 0.0f)
-                    v22 = 0.0f;
+                    buoyancy = 0.0f;
             }
             float z = _mm_cvtss_f32(_mm_shuffle_ps(selfVec, selfVec, 0xAA));
             useZ = fabsf(z) >= 1.0f;
         }
-        __m128 v56 = _mm_mul_ps(_mm_set1_ps(-v22 * rate), ownerVec);
+        __m128 buoyancyVec = _mm_mul_ps(_mm_set1_ps(-buoyancy * rate), ownerVec);
 
-        alignas(16) __m128 v53;
+        alignas(16) __m128 pivotPoint;
         if (shape) {
             alignas(16) float bb2[8];
             ((void (*)(char*, float*))VT_(node, 0x1d8))((char*)node, bb2);
@@ -486,9 +488,9 @@ unsigned hkpEntity::ProcessFloatingSettle(float dt, float tm) {
             float emax = e[imax], emin = e[imin];
             if (emax > emin * 1.5f) {
                 float k = 0.0f;
-                if (v22 < 0.0f)
+                if (buoyancy < 0.0f)
                     k = 0.1f;
-                else if (v22 > 0.0f)
+                else if (buoyancy > 0.0f)
                     k = -0.1f;
                 alignas(16) float va[4] = {0.0f, 0.0f, 0.0f, 0.0f};
                 va[imin] = (emax / emin) * k;
@@ -506,31 +508,31 @@ unsigned hkpEntity::ProcessFloatingSettle(float dt, float tm) {
                 __m128 c2 = _mm_mul_ps(_mm_shuffle_ps(q, q, 0xD2), _mm_shuffle_ps(v, v, 0xC9));
                 __m128 cr = _mm_mul_ps(_mm_sub_ps(c1, c2), w);
                 __m128 r = _mm_add_ps(_mm_add_ps(_mm_mul_ps(t6, v), a), cr);
-                v53 = _mm_add_ps(_mm_add_ps(r, r), _mm_loadu_ps((float*)&this->motion.motionState.sweptTransform.centerOfMass1));
+                pivotPoint = _mm_add_ps(_mm_add_ps(r, r), _mm_loadu_ps((float*)&this->motion.motionState.sweptTransform.centerOfMass1));
             } else {
-                v53 = _mm_loadu_ps((float*)&this->motion.motionState.sweptTransform.centerOfMass1);
+                pivotPoint = _mm_loadu_ps((float*)&this->motion.motionState.sweptTransform.centerOfMass1);
             }
         } else {
-            v53 = _mm_loadu_ps((float*)&this->motion.motionState.sweptTransform.centerOfMass1);
+            pivotPoint = _mm_loadu_ps((float*)&this->motion.motionState.sweptTransform.centerOfMass1);
         }
 
         {
             WrGuard g(((char*)owner));
             this->Activate();
-            ((void (*)(char*, float, __m128*, __m128*))VT_((char*)sub, 0xB0))((char*)sub, dt, &v56, &v53);
+            ((void (*)(char*, float, __m128*, __m128*))VT_((char*)sub, 0xB0))((char*)sub, dt, &buoyancyVec, &pivotPoint);
             rate = rate * -1.0f;
-            alignas(16) __m128 v51a = _mm_mul_ps(_mm_set1_ps(rate), ownerVec);
+            alignas(16) __m128 dampingVec = _mm_mul_ps(_mm_set1_ps(rate), ownerVec);
             this->Activate();
-            ((void (*)(char*, float, __m128*))VT_((char*)sub, 0xB8))((char*)sub, dt, &v51a);
+            ((void (*)(char*, float, __m128*))VT_((char*)sub, 0xB8))((char*)sub, dt, &dampingVec);
         }
 
-        alignas(16) float v51[4];
-        _mm_storeu_ps(v51, _mm_loadu_ps((float*)&this->motion.linearVelocity));
-        float vz = v51[2];
-        v51[2] = 0.0f;
+        alignas(16) float linVel[4];
+        _mm_storeu_ps(linVel, _mm_loadu_ps((float*)&this->motion.linearVelocity));
+        float vz = linVel[2];
+        linVel[2] = 0.0f;
         if (useZ) vz = vz * expf(fSubmergedLinearDampingV * -1.0f * dt);
         {
-            __m128 vv = _mm_load_ps(v51);
+            __m128 vv = _mm_load_ps(linVel);
             __m128 sq = _mm_mul_ps(vv, vv);
             __m128 s1 = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
             __m128 s2 = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xAA), s1);
@@ -538,18 +540,18 @@ unsigned hkpEntity::ProcessFloatingSettle(float dt, float tm) {
             __m128 len = _mm_sqrt_ss(s3);
             if (_mm_cvtss_f32(len) > fSubmergedMaxSpeed) {
                 float k = expf(fSubmergedLinearDampingH * -1.0f * dt);
-                _mm_store_ps(v51, _mm_mul_ps(vv, _mm_set1_ps(k)));
+                _mm_store_ps(linVel, _mm_mul_ps(vv, _mm_set1_ps(k)));
             }
         }
-        v51[2] = vz;
-        alignas(16) __m128 v54 = _mm_mul_ps(_mm_loadu_ps((float*)&this->motion.angularVelocity),
+        linVel[2] = vz;
+        alignas(16) __m128 angularDamp = _mm_mul_ps(_mm_loadu_ps((float*)&this->motion.angularVelocity),
                                             _mm_set1_ps(expf(fSubmergedAngularDamping * -1.0f * dt)));
         {
             WrGuard g(((char*)owner));
             this->Activate();
-            ((void (*)(char*, float*))VT_((char*)sub, 0x80))((char*)sub, v51);
+            ((void (*)(char*, float*))VT_((char*)sub, 0x80))((char*)sub, linVel);
             this->Activate();
-            ((void (*)(char*, __m128*))VT_((char*)sub, 0x88))((char*)sub, &v54);
+            ((void (*)(char*, __m128*))VT_((char*)sub, 0x88))((char*)sub, &angularDamp);
         }
     }
 

@@ -12,17 +12,17 @@ struct Struct_1413427c0_a1 {
 };
 static_assert(sizeof(Struct_1413427c0_a1) == 0x21FD8, "Struct_1413427c0_a1 layout");
 }
-extern "C" void bnet_HttpTransportBase_ctor_dbad0(void* self, int kind, long long, unsigned short a3, void* path, char a7);  // 1413dbad0
+extern "C" void bnet_HttpTransportBase_ctor_dbad0(void* self, int kind, long long, unsigned short port, void* path, char isSecure);  // 1413dbad0
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" char DAT_141af1010[];
 extern "C" char DAT_141af10c0[];
 
-extern "C" void* sub_1413427c0(Struct_1413427c0_a1* self, long long a2, unsigned short a3, void* path /* src: GUESS (medium) */, void* a5, void* callback /* src: GUESS (medium) */, char a7, char a8) {
-    bnet_HttpTransportBase_ctor_dbad0(self, 2, a2, a3, path, a7);
+extern "C" void* sub_1413427c0(Struct_1413427c0_a1* self, long long host /* src: GUESS (medium) */, unsigned short port /* src: GUESS (medium) */, void* path /* src: GUESS (medium) */, void* uploadData /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */, char secure /* src: GUESS (medium) */, char useOctetStream /* src: GUESS (medium) */) {
+    bnet_HttpTransportBase_ctor_dbad0(self, 2, host, port, path, secure);
     self->unk00 = bnet_UploadChunkRequest_vftable;
     (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->unk21FC0);
-    self->unk21FD0 = a5;
-    if (a8)
+    self->unk21FD0 = uploadData;
+    if (useOctetStream)
         bnet_Request_AddHeader_d4050(self, str_applicationOctetStream);
     return self;
 }

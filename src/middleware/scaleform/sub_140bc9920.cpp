@@ -33,17 +33,18 @@ struct LockGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bc9920(_A0xfa78e63f__GraphPhysicsStepListener* self) {
     char buf[0x8030];
     LockGuard g((char*)self->unk08);
     if (self->unk10) {
         unsigned i = 0;
         do {
-            Struct_140bc9920_v5* v5 = (Struct_140bc9920_v5*)(&((unsigned long long*)self)[(size_t)i]);
-            BShkbAnimationGraph_ReadRagdollPostStep(v5->unk18, buf);
-            Struct_140bc9920_self* obj = (Struct_140bc9920_self*)v5->unk18;
+            Struct_140bc9920_v5* stepRecord = (Struct_140bc9920_v5*)(&((unsigned long long*)self)[(size_t)i]);
+            BShkbAnimationGraph_ReadRagdollPostStep(stepRecord->unk18, buf);
+            Struct_140bc9920_self* obj = (Struct_140bc9920_self*)stepRecord->unk18;
             if (obj) {
-                v5->unk18 = 0;
+                stepRecord->unk18 = 0;
                 if (_InterlockedExchangeAdd((volatile long*)obj->unk08, -1) == 1)
                     (*(void (**)(void*, int))(*(char**)obj))(obj, 1);
             }

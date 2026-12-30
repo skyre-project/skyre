@@ -89,7 +89,7 @@ __forceinline void release_ref(char* p) {
 }
 }  // namespace
 
-extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* a2, void** stringContext /* src: GUESS (medium) */, void** tbl /* src: GUESS (medium) */, GASPropFlags* flag /* src: GUESS (medium) */) {
+extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* owner /* src: GUESS (medium) */, void** stringContext /* src: GUESS (medium) */, void** tbl /* src: GUESS (medium) */, GASPropFlags* flag /* src: GUESS (medium) */) {
     (void)(void*)a1;
     Struct_140d13360_holder* holder = (Struct_140d13360_holder*)GASGlobalContext_GetPrototype((char*)*stringContext, 7);
     if (holder)
@@ -123,7 +123,7 @@ extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* a2, void** string
             Obj* strSlot = strNode;
             ++((Struct_140d13360_strNode*)strNode)->unk10;
 
-            void* target = &a2->objectInterfaceVtable;
+            void* target = &owner->objectInterfaceVtable;
             typedef void (*SetMemberFn)(void*, void**, Obj**, unsigned char*, void*);
             (*(SetMemberFn*)(*(char**)target + 0x50))(target, stringContext, &strSlot, val, flag);
 

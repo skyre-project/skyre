@@ -11,7 +11,7 @@ extern "C" char DAT_1417c8640[];
 extern "C" char DAT_1417c8778[];
 extern "C" char DAT_1417c85a8[];
 extern "C" long long* std_write_82b80(long long* stream, char* text);  // 140382b80
-extern "C" char Json_Value_isInt(char* a1);  // 140a870d0
+extern "C" char Json_Value_isInt(char* self);  // 140a870d0
 extern "C" __declspec(dllimport) void _wassert(const wchar_t* a, const wchar_t* b, unsigned int c);
 extern "C" __declspec(dllimport) void abort(void);
 
@@ -38,24 +38,25 @@ __declspec(noinline) void json_fail(const char* msg, unsigned line) {
 }
 }
 
-extern "C" int sub_140a808b0(char* a1) {
-    switch ((signed char)a1[8]) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" int sub_140a808b0(char* self /* src: GUESS (high) */) {
+    switch ((signed char)self[8]) {
     case 0:
         return 0;
     case 1:
-        if (!Json_Value_isInt(a1)) json_fail("LargestInt out of Int range", 0xBE2u);
-        return *(unsigned int*)a1;
+        if (!Json_Value_isInt(self)) json_fail("LargestInt out of Int range", 0xBE2u);
+        return *(unsigned int*)self;
     case 2:
-        if (!Json_Value_isInt(a1)) json_fail("LargestUInt out of Int range", 0xBE5u);
-        return *(unsigned int*)a1;
+        if (!Json_Value_isInt(self)) json_fail("LargestUInt out of Int range", 0xBE5u);
+        return *(unsigned int*)self;
     case 3: {
-        double v4 = *(double*)a1;
-        if (v4 < -2147483648.0 || v4 > 2147483647.0) json_fail("double out of Int range", 0xBE9u);
-        return v4;
+        double number = *(double*)self;
+        if (number < -2147483648.0 || number > 2147483647.0) json_fail("double out of Int range", 0xBE9u);
+        return number;
     }
     default:
         break;
     }
-    if (a1[8] != 5) json_fail("Value is not convertible to Int.", 0xBF2u);
-    return *a1 != 0;
+    if (self[8] != 5) json_fail("Value is not convertible to Int.", 0xBF2u);
+    return *self != 0;
 }

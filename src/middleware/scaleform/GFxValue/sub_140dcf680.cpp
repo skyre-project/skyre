@@ -36,28 +36,28 @@ extern "C" char DAT_141a2d648[];
 extern "C" float DAT_141b5be8c;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140dcf680(GASFnCall* a1) {
-    char* v2;
-    if (GASFnCall_CheckThisPtr(a1, 0x2b)) {
-        v2 = (char*)a1->ThisPtr;
-        Struct_140dcf680_d* d = (Struct_140dcf680_d*)((char*)v2 - 0x20);
-        if (!v2)
+extern "C" char sub_140dcf680(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    char* thisBase;
+    if (GASFnCall_CheckThisPtr(fnCall, 0x2b)) {
+        thisBase = (char*)fnCall->ThisPtr;
+        Struct_140dcf680_d* d = (Struct_140dcf680_d*)((char*)thisBase - 0x20);
+        if (!thisBase)
             d = 0;
-        if (d && a1->NArgs >= 2) {
-            float f0 = GASValue_ToNumber((Val*)GASFnCall_Arg(a1, 0), (char*)a1->Env);
-            float f1 = GASValue_ToNumber((Val*)GASFnCall_Arg(a1, 1), (char*)a1->Env);
+        if (d && fnCall->NArgs >= 2) {
+            float f0 = GASValue_ToNumber((Val*)GASFnCall_Arg(fnCall, 0), (char*)fnCall->Env);
+            float f1 = GASValue_ToNumber((Val*)GASFnCall_Arg(fnCall, 1), (char*)fnCall->Env);
             float f2 = 0.0f;
-            if (a1->NArgs > 2)
-                f2 = GASValue_ToNumber((Val*)GASFnCall_Arg(a1, 2), (char*)a1->Env);
+            if (fnCall->NArgs > 2)
+                f2 = GASValue_ToNumber((Val*)GASFnCall_Arg(fnCall, 2), (char*)fnCall->Env);
             float s = kFloat_20;
             f1 *= s;
             f0 *= s;
             f2 *= s;
             int number = TextLayout_GetCharIndexAtPoint(&d->unk68, f0, f1, f2);
-            return GASValue_SetNumber(a1->Result, number);
+            return GASValue_SetNumber(fnCall->Result, number);
         }
     } else {
-        return ((char (*)(char*, char*))GASFnCall_ThisPtrError)((char*)a1, str_TextSnapshot);
+        return ((char (*)(char*, char*))GASFnCall_ThisPtrError)((char*)fnCall, str_TextSnapshot);
     }
-    return (char)v2;
+    return (char)thisBase;
 }

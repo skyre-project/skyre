@@ -114,7 +114,7 @@ struct NiCullingProcess {
     SKD_METHOD void SetFrustum(void* src /* src: GUESS (medium) */); // sub_140f04850
     SKD_METHOD NiCullingProcess* ctor(NiVisibleArray* visibleSet /* src: GUESS (medium) */, unsigned char useVirtualAppend /* src: GUESS (medium) */); // sub_140f048b0
     SKD_METHOD NiCullingProcess* DeletingDtor(unsigned int freeMemory /* src: GUESS (medium) */);       // sub_140f04c80
-    SKD_METHOD __int64 DoCulling(NiNode* a2p /* src: GUESS (medium) */, unsigned int cullFlags /* src: GUESS (low) */); // sub_140f049c0
+    SKD_METHOD __int64 DoCulling(NiNode* node /* src: GUESS (medium) */, unsigned int cullFlags /* src: GUESS (low) */); // sub_140f049c0
     SKD_METHOD void Process2_141555fc0(unsigned long long b); // sub_141555fc0
 };
 

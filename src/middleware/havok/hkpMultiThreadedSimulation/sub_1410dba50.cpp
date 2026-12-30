@@ -118,6 +118,7 @@ extern "C" int* hkLifoAllocator_slowBlockFree(int* self, __int64 p, unsigned int
 extern "C" void hkJobQueue_addJob_f96b0(void* cs, void* p, int n);  // 140bf96b0
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int* sub_1410dba50(hkpMultiThreadedSimulation* self, __int64 entries, hkpProcessCollisionInput* collisionInput, int* info, char collisionQualityOverride, Struct_1410dba50_q* postCollideJobOut) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     __int64 current = (long long)Value->stack.cur;
@@ -132,7 +133,7 @@ extern "C" int* sub_1410dba50(hkpMultiThreadedSimulation* self, __int64 entries,
     int sectorCount = 0;
     int unk3A = info[2] + info[3];
     if (unk3A) {
-        int v16 = ((hkpWorld*)((void*)self->world))->maxEntriesPerToiMidphaseCollideTask;
+        int maxPerMidphase = ((hkpWorld*)((void*)self->world))->maxEntriesPerToiMidphaseCollideTask;
         Struct_1410dba50_v20* nextConstraint;
         if (current) {
             __int64 islandIndex = info[4];
@@ -144,15 +145,15 @@ extern "C" int* sub_1410dba50(hkpMultiThreadedSimulation* self, __int64 entries,
             b->unk20 = 0;
             b->unk04 = 0x70;
             b->unk10 = -1;
-            __m128 v19 = *(__m128*)&((unsigned char*)&collisionInput->stepInfo.startTime)[0];
+            __m128 stepInfoVec = *(__m128*)&((unsigned char*)&collisionInput->stepInfo.startTime)[0];
             ((char*)b)[0x68] = collisionQualityOverride;
             nextConstraint = (Struct_1410dba50_v20*)b;
-            _mm_storeu_ps((float*)&b->unk50, v19);
+            _mm_storeu_ps((float*)&b->unk50, stepInfoVec);
             b->unk10 = 0;
             b->unk38 = 0;
             b->unk40 = unk40;
             b->unk3A = unk3A;
-            b->unk3C = v16;
+            b->unk3C = maxPerMidphase;
             ((char*)b)[0x3E] = 0;
             b->unk30 = 0;
             ((char*)b)[1] = 1;
@@ -161,7 +162,7 @@ extern "C" int* sub_1410dba50(hkpMultiThreadedSimulation* self, __int64 entries,
         }
         nextConstraint->unk38 = 0;
         sectorCount = 1;
-        numTasks = (unsigned int)((unk3A - 1) / v16 + 1);
+        numTasks = (unsigned int)((unk3A - 1) / maxPerMidphase + 1);
     }
 
     hkpWorld* unk18 = (hkpWorld*)(void*)self->world;

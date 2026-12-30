@@ -46,7 +46,7 @@ struct Struct_141293420_v15 {
 static_assert(sizeof(Struct_141293420_v15) == 0x48, "Struct_141293420_v15 layout");
 }
 
-extern "C" void std_shared_ptr_dtor_81be0(void* a1);  // 141281be0
+extern "C" void std_shared_ptr_dtor_81be0(void* holder);  // 141281be0
 extern "C" void std_function_call_94300(const void*, int, void*, int, void*, void*);  // 141294300
 extern "C" void BSPlatform_BSBNETFile_OnStreamComplete(unsigned long long key, int a2, void* a3, int a4);  // 141295d40
 extern "C" BSAsyncRequest* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60

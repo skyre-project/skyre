@@ -10,22 +10,23 @@ extern "C" void hkpSimpleShapePhantom_dtor_622c0(void* p);  // 140b622c0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_140b52870(hkpSimpleShapePhantom* self, char a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b52870(hkpSimpleShapePhantom* self, char flags /* src: GUESS (high) */) {
     hkpSimpleShapePhantom_dtor_622c0(self);
-    if ((a2 & 1) == 0)
+    if ((flags & 1) == 0)
         return self;
-    if ((a2 & 4) != 0) {
+    if ((flags & 4) != 0) {
         ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x1C0);
         return self;
     }
-    unsigned short v4 = self->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0x1C0;
+    unsigned short sizeField = self->memSizeAndFlags;
+    unsigned int allocSize;
+    if (sizeField == 0xFFFF)
+        allocSize = 0x1C0;
     else
-        v5 = v4;
+        allocSize = sizeField;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, allocSize);
     return self;
 }

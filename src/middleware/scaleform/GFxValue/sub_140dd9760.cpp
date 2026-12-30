@@ -4,8 +4,8 @@
 
 extern "C" void GFxASCharacter_DoMouseDrag(void* self);  // 140d321a0
 
-extern "C" __int64 sub_140dd9760(GFxButtonCharacter* a1, int* a2) {
-    if (*a2 == 8)
-        GFxASCharacter_DoMouseDrag(a1);
-    return ((__int64 (*)(void*, int*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->OnEvent)(a1, a2);
+extern "C" __int64 sub_140dd9760(GFxButtonCharacter* buttonCharacter /* src: GUESS (medium) */, int* eventId /* src: GUESS (medium) */) {
+    if (*eventId == 8)
+        GFxASCharacter_DoMouseDrag(buttonCharacter);
+    return ((__int64 (*)(void*, int*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->OnEvent)(buttonCharacter, eventId);
 }

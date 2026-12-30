@@ -95,28 +95,28 @@ inline unsigned char readU8(char* s) {
 }
 }
 
-extern "C" char sub_140dda3c0(GFxButtonRecord* a1, GFxLoadProcess* p /* name src: FO4_PDB */, int tagType /* name src: FO4_PDB */) {
+extern "C" char sub_140dda3c0(GFxButtonRecord* buttonRecord /* src: GUESS (medium) */, GFxLoadProcess* p /* name src: FO4_PDB */, int tagType /* name src: FO4_PDB */) {
     char* s0 = streamOf((char*)p);
     unsigned char flags = readU8(s0);
     if (!flags)
         return 0;
     char* s = streamOf((char*)p);
     GFxLogBase_LogParse_634c0(s, "-- action record:  ");
-    a1->Flags = 0;
+    buttonRecord->Flags = 0;
     if (flags & 8) {
-        a1->Flags = 1;
+        buttonRecord->Flags = 1;
         GFxLogBase_LogParse_634c0(s, "HitTest ");
     }
     if (flags & 4) {
-        *(char*)&a1->Flags |= 2;
+        *(char*)&buttonRecord->Flags |= 2;
         GFxLogBase_LogParse_634c0(s, "Down ");
     }
     if (flags & 2) {
-        *(char*)&a1->Flags |= 4;
+        *(char*)&buttonRecord->Flags |= 4;
         GFxLogBase_LogParse_634c0(s, "Over ");
     }
     if (flags & 1) {
-        *(char*)&a1->Flags |= 8;
+        *(char*)&buttonRecord->Flags |= 8;
         GFxLogBase_LogParse_634c0(s, "Up ");
     }
     GFxLogBase_LogParse_634c0(s, "\n");
@@ -133,13 +133,13 @@ extern "C" char sub_140dda3c0(GFxButtonRecord* a1, GFxLoadProcess* p /* name src
     unsigned lo = *(unsigned char*)(buf + pos);
     s2->unk4C = pos + 2;
     unsigned charId = (hi << 8) | lo;
-    ((*(unsigned int*)&a1->CharacterId)) = charId;
-    a1->ButtonLayer = GFxLoadProcess_ReadU16((char*)p);
-    GFxStream_ReadMatrix(s, &a1->ButtonMatrix);
-    GFxLogBase_LogParse_634c0(s, "   CharId = %d, ButtonLayer = %d\n", charId, (unsigned)a1->ButtonLayer);
+    ((*(unsigned int*)&buttonRecord->CharacterId)) = charId;
+    buttonRecord->ButtonLayer = GFxLoadProcess_ReadU16((char*)p);
+    GFxStream_ReadMatrix(s, &buttonRecord->ButtonMatrix);
+    GFxLogBase_LogParse_634c0(s, "   CharId = %d, ButtonLayer = %d\n", charId, (unsigned)buttonRecord->ButtonLayer);
     GFxLogBase_LogParse_634c0(s, "   mat:\n");
     if (tagType == 0x22) {
-        GFxStream_ReadCxformRgba(s, (float*)&a1->ButtonCxform);
+        GFxStream_ReadCxformRgba(s, (float*)&buttonRecord->ButtonCxform);
         GFxLogBase_LogParse_634c0(s, "   cxform:\n");
     }
     if (flags & 0x10) {
@@ -158,7 +158,7 @@ extern "C" char sub_140dda3c0(GFxButtonRecord* a1, GFxLoadProcess* p /* name src
         }
         unsigned n = ReadFilterList(s, arr, 4);
         if (n) {
-            Struct_140d7c720* v = (Struct_140d7c720*)a1;
+            Struct_140d7c720* v = (Struct_140d7c720*)buttonRecord;
             GArrayData_Resize_36ed0((long long*)v, 0);
             unsigned long long cnt = v->unk08;
             unsigned long long cap = v->unk10;
@@ -178,10 +178,10 @@ extern "C" char sub_140dda3c0(GFxButtonRecord* a1, GFxLoadProcess* p /* name src
         unsigned char e = b;
         if ((unsigned char)(b - 1) > 0xd)
             e = 1;
-        a1->BlendMode = e;
+        buttonRecord->BlendMode = e;
         GFxLogBase_LogParse_634c0(s, "   HasBlending, %d\n", (unsigned)e);
     } else {
-        a1->BlendMode = 0;
+        buttonRecord->BlendMode = 0;
     }
     return 1;
 }

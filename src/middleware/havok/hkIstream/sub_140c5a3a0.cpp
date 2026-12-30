@@ -17,17 +17,17 @@ struct LocalBuf {
 
 struct Opaque_140c5a3a0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c5a3a0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c5a3a0(Opaque_140c5a3a0_a1* a1, Opaque_140c5a3a0_a2* str /* name src: FO4_PDB */) {
+extern "C" void* sub_140c5a3a0(Opaque_140c5a3a0_a1* istream /* src: GUESS (high) */, Opaque_140c5a3a0_a2* str /* name src: FO4_PDB */) {
     LocalBuf s;
     s.v9 = 0x80000080u;
     s.v8 = 1;
     s.p = &s.c;
     s.c = 0;
-    hkIstream_read_hkStringBuf(a1, &s.p);
+    hkIstream_read_hkStringBuf(istream, &s.p);
     hkStringPtr_ctor_a77f0(str, s.p);
     s.v8 = 0;
     if (s.v9 >= 0) {
         ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(s.p, (unsigned)(s.v9 & 0x3FFFFFFF));
     }
-    return a1;
+    return istream;
 }

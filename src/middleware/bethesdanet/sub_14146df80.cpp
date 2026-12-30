@@ -3,15 +3,15 @@
 // Iterates [a2, a3) in 0xC0-byte strides, calling sub_1414619c0 on each non-null element.
 extern "C" void bnet_SocketPeer_dtor(void*);  // 1414619c0
 
-extern "C" void* sub_14146df80(void* unusedArg /* src: GUESS (low) */, char* a2, char* a3) {
+extern "C" void* sub_14146df80(void* unusedArg /* src: GUESS (low) */, char* begin /* src: GUESS (medium) */, char* end /* src: GUESS (medium) */) {
     void* result;
-    if (a2 != a3) {
-        char* cursor = a2;
+    if (begin != end) {
+        char* cursor = begin;
         do {
             if (cursor)
                 bnet_SocketPeer_dtor(cursor);
             cursor += 0xc0;
-        } while (cursor != a3);
+        } while (cursor != end);
     }
     return result;
 }

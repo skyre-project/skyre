@@ -15,9 +15,10 @@ static_assert(sizeof(Struct_140b714f0_a1) == 0x10, "Struct_140b714f0_a1 layout")
 extern "C" __int64 sub_140b71120(void* self, void* key);
 extern "C" void hkMap_remove_pairKey(void* self, __int64 idx);  // 140b71530
 
-extern "C" __int64 sub_140b714f0(Struct_140b714f0_a1* self, __m128i* a2) {
-    __m128i v5 = *a2;
-    __int64 index = sub_140b71120(self, &v5);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" __int64 sub_140b714f0(Struct_140b714f0_a1* self, __m128i* keyPtr /* src: GUESS (high) */) {
+    __m128i keyCopy = *keyPtr;
+    __int64 index = sub_140b71120(self, &keyCopy);
     if ((int)index > self->unk0C)
         return 1;
     hkMap_remove_pairKey(self, index);

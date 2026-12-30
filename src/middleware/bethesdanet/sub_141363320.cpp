@@ -19,19 +19,19 @@ extern "C" void bnet_Request_AddAgentHeader_63940(void* self);  // 141363940
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 
-extern "C" void* sub_141363320(Struct_141363320_a1* self, int a2, void* a3, int a4, const wchar_t* a5, unsigned char a6, unsigned char a7) {
+extern "C" void* sub_141363320(Struct_141363320_a1* self, int requestId /* src: GUESS (medium) */, void* a3, int a4, const wchar_t* callbackRef /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
     unsigned long long* p = (unsigned long long*)self;
-    bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
+    bnet_Request_ctor_d39a0(self, requestId, a3, a4, a6, a7);
     self->unk00 = bnet_Mods_MediaUploadInitiateRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    const wchar_t* copy = a5;
+    const wchar_t* copy = callbackRef;
     p[0x4605] = *(unsigned long long*)copy;
     p[0x4606] = *((unsigned long long*)copy + 1);
     *(unsigned long long*)copy = 0;
     *((unsigned long long*)copy + 1) = 0;
     p[0x4607] = 0;
     bnet_Request_AddAgentHeader_63940(self);
-    a5 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&a5);
+    callbackRef = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&callbackRef);
     return self;
 }

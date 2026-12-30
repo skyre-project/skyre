@@ -68,33 +68,33 @@ __forceinline float dot3(__m128 a) {
 }
 }  // namespace
 
-extern "C" void sub_1410e01e0(hkpCharacterRigidBodyListener* a1, hkpWorld* a2, hkpCharacterRigidBody* a3, char** a4, void** a5, U16Array* a6) {
-    Struct_1410e01e0_ev* ev = (Struct_1410e01e0_ev*)*a4;
+extern "C" void sub_1410e01e0(hkpCharacterRigidBodyListener* a1, hkpWorld* world /* src: GUESS (medium) */, hkpCharacterRigidBody* charBody /* src: GUESS (medium) */, char** entryRef /* src: GUESS (medium) */, void** contactMgr /* src: GUESS (medium) */, U16Array* pointIds /* src: GUESS (medium) */) {
+    Struct_1410e01e0_ev* ev = (Struct_1410e01e0_ev*)*entryRef;
     char* cA = (char*)ev->unk18;
     char* cB = (char*)ev->unk20;
     char* bodyA = cA[0x28] == 1 ? cA + (signed char)cA[0x20] : 0;
     float sign;
-    if (bodyA == (char*)a3->character)
+    if (bodyA == (char*)charBody->character)
         sign = 1.0f;
     else
         sign = -1.0f;
-    long long n = a6->size;
+    long long n = pointIds->size;
     for (long long i = 0; i < n; ++i) {
-        unsigned short* ids = a6->data;
-        char* props = (*(char* (**)(void*, unsigned int))(*(char**)a5 + 0x50))(a5, ids[i]);
+        unsigned short* ids = pointIds->data;
+        char* props = (*(char* (**)(void*, unsigned int))(*(char**)contactMgr + 0x50))(contactMgr, ids[i]);
         if (props[0x13] & 8)
             continue;
-        Struct_1410e01e0_pt* pt = (Struct_1410e01e0_pt*)(*(char* (**)(void*, unsigned int))(*(char**)a5 + 0x58))(a5, ids[i]);
-        __m128 vel = *(__m128*)&a3->up;
+        Struct_1410e01e0_pt* pt = (Struct_1410e01e0_pt*)(*(char* (**)(void*, unsigned int))(*(char**)contactMgr + 0x58))(contactMgr, ids[i]);
+        __m128 vel = *(__m128*)&charBody->up;
         __m128 nrm = *(__m128*)&pt->unk10;
         float d = dot3(_mm_mul_ps(vel, nrm));
         float sd = d * sign;
-        if (sd > 0.01f && !(sd >= a3->maxSlopeCosine)) {
+        if (sd > 0.01f && !(sd >= charBody->maxSlopeCosine)) {
             SurfacePoint sp;
             sp.pos = *(__m128*)pt;
             __m128 nd = _mm_set_ss(-d);
-            hkpProcessCollisionInput* filter = a2->collisionInput;
-            sp.coll = a5;
+            hkpProcessCollisionInput* filter = world->collisionInput;
+            sp.coll = contactMgr;
             sp.pos.m128_i32[3] = 0x3f8df4a7;
             nrm = _mm_add_ps(nrm, _mm_mul_ps(_mm_shuffle_ps(nd, nd, 0), vel));
             __m128 l2 = _mm_set_ss(dot3(_mm_mul_ps(nrm, nrm)));
@@ -110,21 +110,21 @@ extern "C" void sub_1410e01e0(hkpCharacterRigidBodyListener* a1, hkpWorld* a2, h
             sp.nrm = _mm_mul_ps(nrm, y);
             sp.nrm.m128_f32[3] = _mm_cvtss_f32(_mm_min_ss(_mm_load_ss((float*)&pt->unk1C), zero));
             Collector col;
-            col.shape = a3->character->simulationIsland;
+            col.shape = charBody->character->simulationIsland;
             *(unsigned*)&col.maxDist = 0x7f7fffeeu;
             col.hit = 0;
             unsigned short id = (*(unsigned short (**)(void*, char*, char*, void*, Collector*, void*, SurfacePoint*))(
-                *(char**)a5 + 0x18))(a5, cA, cB, filter, &col, 0, &sp);
+                *(char**)contactMgr + 0x18))(contactMgr, cA, cB, filter, &col, 0, &sp);
             if (id != 0xffff) {
-                if (a3->verticalContactPoints.size == (a3->verticalContactPoints.capacityAndFlags & 0x3fffffff))
-                    hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &a3->verticalContactPoints, 0x30);
-                SurfacePoint* e = (SurfacePoint*)a3->verticalContactPoints.data + a3->verticalContactPoints.size;
+                if (charBody->verticalContactPoints.size == (charBody->verticalContactPoints.capacityAndFlags & 0x3fffffff))
+                    hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &charBody->verticalContactPoints, 0x30);
+                SurfacePoint* e = (SurfacePoint*)charBody->verticalContactPoints.data + charBody->verticalContactPoints.size;
                 new (e) SurfacePoint(sp);
-                ++a3->verticalContactPoints.size;
-                if (a6->size == (a6->cap & 0x3fffffff))
-                    hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, a6, 2);
-                a6->data[a6->size] = id;
-                ++a6->size;
+                ++charBody->verticalContactPoints.size;
+                if (pointIds->size == (pointIds->cap & 0x3fffffff))
+                    hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, pointIds, 2);
+                pointIds->data[pointIds->size] = id;
+                ++pointIds->size;
             }
         }
     }

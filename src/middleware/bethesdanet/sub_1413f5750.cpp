@@ -34,7 +34,7 @@ extern "C" void (*DAT_143356370)(void*);
 
 extern "C" __declspec(noreturn) void std_vector_Xlen_04240();
 extern "C" void UninitializedMove(void* first, void* last, void* dest, void* alloc);  // 1413f8850
-extern "C" void std_Destroy_range_0x60_f43f0(void* a1, void* a2);  // 1413f43f0
+extern "C" void std_Destroy_range_0x60_f43f0(void* a1, void* last);  // 1413f43f0
 extern "C" void DestroyRange_028e0(void* alloc, void* first, void* last);  // 1414028e0
 extern "C" void sub_1414046b0(char* a, char* b);
 
@@ -50,8 +50,8 @@ struct Vec60 {
 };
 }
 
-extern "C" Elem60* sub_1413f5750(Vec60* alloc /* src: GUESS (medium) */, Elem60* a2) {
-    intptr_t idx = a2 - alloc->first;
+extern "C" Elem60* sub_1413f5750(Vec60* alloc /* src: GUESS (medium) */, Elem60* place /* src: GUESS (high) */) {
+    intptr_t idx = place - alloc->first;
     intptr_t old_size = alloc->last - alloc->first;
     if (old_size == 0x2AAAAAAAAAAAAAALL) {
         std_vector_Xlen_04240();
@@ -99,12 +99,12 @@ extern "C" Elem60* sub_1413f5750(Vec60* alloc /* src: GUESS (medium) */, Elem60*
 
         Elem60* old_last = alloc->last;
         Elem60* old_first = alloc->first;
-        if (a2 == old_last) {
+        if (place == old_last) {
             UninitializedMove(old_first, old_last, new_vec, alloc);
         } else {
-            UninitializedMove(old_first, a2, new_vec, alloc);
+            UninitializedMove(old_first, place, new_vec, alloc);
             destroy_start = new_vec;
-            UninitializedMove(a2, alloc->last, next_elem, alloc);
+            UninitializedMove(place, alloc->last, next_elem, alloc);
         }
     } catch (...) {
         DestroyRange_028e0(alloc, destroy_start, next_elem);

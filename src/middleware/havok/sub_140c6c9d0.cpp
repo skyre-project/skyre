@@ -48,10 +48,10 @@ extern "C" void* DAT_1420bce08;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" void hkRefPtr_Release(void* a);  // 140c5aa10
 extern "C" __m128i* hkDataObject_getHandle(void** self, __m128i* a2);  // 140c5adb0
-extern "C" char* hkDataObject_getClass(char** a1, char* a2);  // 140c5ae00
+extern "C" char* hkDataObject_getClass(char** implRef, char* a2);  // 140c5ae00
 extern "C" int hkDataObject_isNull(void* a);  // 140c5ae30
 extern "C" int sub_140c5ae40(char* a);
 extern "C" int sub_140c5ae50(char* a, int idx);
@@ -61,27 +61,28 @@ extern "C" void* sub_140c5aea0(char* a, int idx);
 extern "C" void hkDataClass_dtor(void* a);  // 140c5b3e0
 extern "C" int hkDataClass_getNumMembers(char* a);  // 140c5b530
 extern "C" int sub_140c5b550(char* a, void* b);
-extern "C" int hkBinaryTagfileWriter_IsMemberSet(char* a1, __m128i* a2);  // 140c6a7a0
-extern "C" void* Writer_MemberWriteFlags_ctor(void* a1, int a2);  // 140c6a9d0
+extern "C" int hkBinaryTagfileWriter_IsMemberSet(char* a1, __m128i* valueRef);  // 140c6a7a0
+extern "C" void* Writer_MemberWriteFlags_ctor(void* a1, int sizeIn);  // 140c6a9d0
 extern "C" char* sub_140c6b8f0(char* writer, char* objectOut, char* implPtr);
-extern "C" unsigned int hkMapBase_getWithDefault_6bf10(char* a1, long long* a2, unsigned int a3);  // 140c6bf10
-extern "C" void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(char* a1, void* allocator, __m128i* key, unsigned int a4);  // 140c6c060
+extern "C" unsigned int hkMapBase_getWithDefault_6bf10(char* table, long long* a2, unsigned int fallback);  // 140c6bf10
+extern "C" void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(char* table, void* allocator, __m128i* key, unsigned int valueIdx);  // 140c6c060
 extern "C" void Writer_scanObjectMembers(char* writer, void* object, ArrData* pending, unsigned int insideStruct);  // 140c6c460
 extern "C" long long PackBitField(char* flags, char* packed);  // 140c6ce10
 extern "C" void Writer_writeClass(char* a1, void* a2);  // 140c6d1b0
 
-extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */, void* world /* src: GUESS (low) */, void** a3, uint32_t a4) {
-    void* v24;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */, void* world /* src: GUESS (low) */, void** rootObj /* src: GUESS (low) */, uint32_t rootFlag /* src: GUESS (low) */) {
+    void* objRef;
     ArrData stackArr;
-    void* v28;
-    void* v29;
+    void* dataClass;
+    void* curObj;
     ArrData bitArr;
-    __m128i v33;
+    __m128i handleKey;
     WorkItem item;
-    __m128i v36;
-    __m128i v37;
-    __m128i v38;
-    __m128i v39;
+    __m128i memberValue;
+    __m128i lookupHandle;
+    __m128i insertHandle;
+    __m128i entryHandle;
 
     stackArr.data = nullptr;
     stackArr.size = 0;
@@ -94,8 +95,8 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */
     int idx = stackArr.size;
     stackArr.size = idx + 1;
     WorkItem* top = (WorkItem*)stackArr.data + idx;
-    __m128i initId = *hkDataObject_getHandle(a3, &v36);
-    top->flag = a4;
+    __m128i initId = *hkDataObject_getHandle(rootObj, &memberValue);
+    top->flag = rootFlag;
     top->id = initId;
 
     while (stackArr.size != 0) {
@@ -108,28 +109,28 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */
         uint64_t low = _mm_cvtsi128_si64(item.id);
         uint64_t high = *(uint64_t*)&((Struct_140c6c9d0_id*)(&item.id))->unk08;
         if (low != 0 || high != 0) {
-            (*(void (**)(void*, void**, WorkItem*))(*(char**)world + 0x50))(world, &v29, &item);
-            sub_140c6b8f0((char*)&writer->unk88, (char*)&v24, (char*)&v29);
-            if (!hkDataObject_isNull(&v24)) {
-                v33 = *hkDataObject_getHandle(&v24, &v37);
-                if (hkMapBase_getWithDefault_6bf10((char*)((Struct_140c6c9d0_a1*)writer)->unk58, (long long*)&v33, 0xFFFFFFFFu) == 0xFFFFFFFFu) {
-                    hkDataObject_getClass((char**)&v24, (char*)&v28);
-                    Writer_writeClass((char*)writer, &v28);
-                    int cnt = hkDataClass_getNumMembers((char*)&v28);
+            (*(void (**)(void*, void**, WorkItem*))(*(char**)world + 0x50))(world, &curObj, &item);
+            sub_140c6b8f0((char*)&writer->unk88, (char*)&objRef, (char*)&curObj);
+            if (!hkDataObject_isNull(&objRef)) {
+                handleKey = *hkDataObject_getHandle(&objRef, &lookupHandle);
+                if (hkMapBase_getWithDefault_6bf10((char*)((Struct_140c6c9d0_a1*)writer)->unk58, (long long*)&handleKey, 0xFFFFFFFFu) == 0xFFFFFFFFu) {
+                    hkDataObject_getClass((char**)&objRef, (char*)&dataClass);
+                    Writer_writeClass((char*)writer, &dataClass);
+                    int cnt = hkDataClass_getNumMembers((char*)&dataClass);
                     Writer_MemberWriteFlags_ctor(&bitArr, cnt);
-                    int it = sub_140c5ae40((char*)&v24);
-                    while (sub_140c5ae50((char*)&v24, it)) {
-                        hkDataObject_getMemberValue(&v24, (long long)&v36, it);
-                        if (hkBinaryTagfileWriter_IsMemberSet((char*)writer, &v36)) {
-                            void* key = sub_140c5aea0((char*)&v24, it);
-                            int bitIdx = sub_140c5b550((char*)&v28, key);
+                    int it = sub_140c5ae40((char*)&objRef);
+                    while (sub_140c5ae50((char*)&objRef, it)) {
+                        hkDataObject_getMemberValue(&objRef, (long long)&memberValue, it);
+                        if (hkBinaryTagfileWriter_IsMemberSet((char*)writer, &memberValue)) {
+                            void* key = sub_140c5aea0((char*)&objRef, it);
+                            int bitIdx = sub_140c5b550((char*)&dataClass, key);
                             *((uint8_t*)bitArr.data + bitIdx) = 1;
                         }
-                        it = sub_140c5ae60((char*)&v24, it);
+                        it = sub_140c5ae60((char*)&objRef, it);
                     }
-                    unsigned int v14 = writer->unk60 & 0x7FFFFFFFu;
-                    v33 = *hkDataObject_getHandle(&v24, &v38);
-                    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert((char*)((Struct_140c6c9d0_a1*)writer)->unk58, &hkContainerHeapAllocator_s_alloc, &v33, v14);
+                    unsigned int objIndex = writer->unk60 & 0x7FFFFFFFu;
+                    handleKey = *hkDataObject_getHandle(&objRef, &insertHandle);
+                    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert((char*)((Struct_140c6c9d0_a1*)writer)->unk58, &hkContainerHeapAllocator_s_alloc, &handleKey, objIndex);
 
                     ArrData* outArr = (ArrData*)&writer->unk78;
                     if (outArr->size == (outArr->capAndFlags & 0x3FFFFFFF)) {
@@ -138,7 +139,7 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */
                     int outIdx = outArr->size;
                     OutEntry* entry = (OutEntry*)outArr->data + outIdx;
                     outArr->size = outIdx + 1;
-                    entry->id = *hkDataObject_getHandle(&v24, &v39);
+                    entry->id = *hkDataObject_getHandle(&objRef, &entryHandle);
                     entry->offset = writer->unk70;
                     uint32_t entryIndex;
                     if (item.flag != 0) {
@@ -162,7 +163,7 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */
                     }
                     writer->unk70 += addBytes;
                     PackBitField((char*)&bitArr, (char*)writer->unk68 + oldBytes);
-                    Writer_scanObjectMembers((char*)writer, &v24, &stackArr, 0);
+                    Writer_scanObjectMembers((char*)writer, &objRef, &stackArr, 0);
 
                     int bCap = bitArr.capAndFlags;
                     bitArr.size = 0;
@@ -172,11 +173,11 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */
                     }
                     bitArr.data = nullptr;
                     bitArr.capAndFlags = 0x80000000;
-                    hkDataClass_dtor(&v28);
+                    hkDataClass_dtor(&dataClass);
                 }
             }
-            hkRefPtr_Release(&v24);
-            hkRefPtr_Release(&v29);
+            hkRefPtr_Release(&objRef);
+            hkRefPtr_Release(&curObj);
         }
     }
 

@@ -65,37 +65,37 @@ __forceinline void release_buf(void** slot) {
 }
 }
 
-extern "C" void sub_1412c8d60(Struct_1412c8d60_a1* a1) {
-    if (a1->unkAE0) a1->unkAE0 = 0;
-    if (a1->unkAD3) a1->unkAD3 = 0;
-    if (a1->unkAD1) a1->unkAD1 = 0;
-    if (a1->unkAC8) {
-        bnet_Buffer_Close_6dff0(&a1->unkA60);
-        a1->unkAC8 = 0;
+extern "C" void sub_1412c8d60(Struct_1412c8d60_a1* self /* src: GUESS (medium) */) {
+    if (self->unkAE0) self->unkAE0 = 0;
+    if (self->unkAD3) self->unkAD3 = 0;
+    if (self->unkAD1) self->unkAD1 = 0;
+    if (self->unkAC8) {
+        bnet_Buffer_Close_6dff0(&self->unkA60);
+        self->unkAC8 = 0;
     }
-    Optional_Reset(&a1->unk8B8);
-    if (a1->unk8B0) bnet_Optional_Reset_ca3e0(&a1->unk770);
-    if (a1->unk768) bnet_Optional_bnet_FixedVector_Reset(&a1->unk4C8);
-    bnet_OptionalBuffer_Reset(&a1->unk458);
-    if (a1->unk454) a1->unk454 = 0;
-    if (a1->unk448) {
-        release_buf((void**)&a1->unk328);
-        a1->unk448 = 0;
+    Optional_Reset(&self->unk8B8);
+    if (self->unk8B0) bnet_Optional_Reset_ca3e0(&self->unk770);
+    if (self->unk768) bnet_Optional_bnet_FixedVector_Reset(&self->unk4C8);
+    bnet_OptionalBuffer_Reset(&self->unk458);
+    if (self->unk454) self->unk454 = 0;
+    if (self->unk448) {
+        release_buf((void**)&self->unk328);
+        self->unk448 = 0;
     }
-    if (a1->unk320) {
-        release_buf((void**)&a1->unk2C0);
-        a1->unk320 = 0;
+    if (self->unk320) {
+        release_buf((void**)&self->unk2C0);
+        self->unk320 = 0;
     }
-    if (a1->unk2B8) {
-        release_buf((void**)&a1->unk198);
-        a1->unk2B8 = 0;
+    if (self->unk2B8) {
+        release_buf((void**)&self->unk198);
+        self->unk2B8 = 0;
     }
-    if (a1->unk190) {
-        release_buf((void**)&a1->unk70);
-        a1->unk190 = 0;
+    if (self->unk190) {
+        release_buf((void**)&self->unk70);
+        self->unk190 = 0;
     }
-    if (a1->unk68) {
-        release_buf((void**)&a1->unk08);
-        a1->unk68 = 0;
+    if (self->unk68) {
+        release_buf((void**)&self->unk08);
+        self->unk68 = 0;
     }
 }

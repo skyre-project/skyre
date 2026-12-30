@@ -4,16 +4,16 @@
 
 extern "C" void destructor_3db00(void* p);  // 14143db00
 
-extern "C" void* sub_14143e8d0(void* unusedArg /* src: GUESS (low) */, char* a2, char* a3) {
+extern "C" void* sub_14143e8d0(void* unusedArg /* src: GUESS (low) */, char* a2, char* last /* src: GUESS (high) */) {
     void* result;
     (void)unusedArg;
-    if (a2 != a3) {
+    if (a2 != last) {
         char* v = a2;
         do {
             if (v)
                 destructor_3db00(v);
             v += 0x2F0;
-        } while (v != a3);
+        } while (v != last);
     }
     return result;
 }

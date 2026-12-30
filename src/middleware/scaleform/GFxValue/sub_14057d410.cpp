@@ -28,14 +28,15 @@ extern "C" void (*DAT_143204dd0)(int);
 extern "C" char* DAT_1421a05c8;
 extern "C" char* DAT_1421a05c0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14057d410(int code /* src: GUESS (medium) */) {
     if (code == 0) {
         if (!g_BNetAccountMenu_OnSteamLoginAnswer_flag && g_BNetAccountMenu_OnLoginAnswer_flag) {
             g_BNetAccountMenu_OnLoginAnswer_flag = 0;
             BSWin32SystemUtility* p = (BSWin32SystemUtility*)BSWin32SystemUtility_func();
             *(void**)&p->unk060[20] = (void*)BNetAccountMenu_BeginLogin;
-            void* v1 = BSWin32SystemUtility_func();
-            BSSystemUtility_CallVirtualSlot17((void***)v1);
+            void* utility = BSWin32SystemUtility_func();
+            BSSystemUtility_CallVirtualSlot17((void***)utility);
         }
         if (g_MenuManager_OpenMenuWithCallback_ptr)
             g_MenuManager_OpenMenuWithCallback_ptr(0);

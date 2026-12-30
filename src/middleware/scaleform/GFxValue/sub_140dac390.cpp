@@ -62,7 +62,7 @@ extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" char DAT_141a32240[];
 extern "C" char DAT_141a32270[];
 extern "C" char DAT_141a322b8[];
@@ -73,6 +73,7 @@ extern "C" char DAT_141a32458[];
 extern "C" char DAT_141a324a0[];
 extern "C" char DAT_141a32548[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140dac390(Struct_140dac390_a1* self, void** stringContext /* src: GUESS (medium) */, Struct_140dac390_a3* pprototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
     unsigned char buffer[32];
     unsigned char flags;
@@ -82,10 +83,10 @@ extern "C" char* sub_140dac390(Struct_140dac390_a1* self, void** stringContext /
     self->unk68 = 0;
     self->unk70 = 0;
     if (!self->pProto) {
-        char* p3 = (char*)*stringContext + 0x280;
+        char* fieldName = (char*)*stringContext + 0x280;
         flags = 3;
         buffer[0] = 0xa;
-        (*(void (**)(char*, void**, char*, unsigned char*, unsigned char*))((Struct_140dac390_DAT_141a322b8*)GASBitmapData_vftable_GASObjectInterface)->unk50)((char*)&self->objectInterfaceVtable, stringContext, p3, buffer, &flags);
+        (*(void (**)(char*, void**, char*, unsigned char*, unsigned char*))((Struct_140dac390_DAT_141a322b8*)GASBitmapData_vftable_GASObjectInterface)->unk50)((char*)&self->objectInterfaceVtable, stringContext, fieldName, buffer, &flags);
         GASValue_dtor((char*)buffer);
     }
     if (pprototype)

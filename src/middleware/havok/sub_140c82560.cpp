@@ -21,12 +21,12 @@ static_assert(sizeof(Struct_140c82560_result) == 0x20, "Struct_140c82560_result 
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_141a1a370[];
 
-extern "C" void* sub_140c82560(void* a1, void* a2, void* a3, void* a4) {
+extern "C" void* sub_140c82560(void* a1, void* a2, void* a3, void* contactMgr /* src: GUESS (medium) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
     Struct_140c82560_result* result = (Struct_140c82560_result*)obj->blockAlloc(0x20);
     result->unk08 = 0x1ffff;
-    result->unk10 = a4;
+    result->unk10 = contactMgr;
     result->unk00 = hkpSphereCapsuleAgent_vftable;
     result->unk18 = 0xffff;
     return result;

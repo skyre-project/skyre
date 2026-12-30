@@ -45,29 +45,29 @@ struct ChunkGuard {
 };
 }
 
-extern "C" long long sub_14137b590(Struct_14137b590_a1* a1, long long a2, long long a3) {
-    Struct_14137b590_self* self = (Struct_14137b590_self*)a1;
-    ChunkGuard g((char*)&a1->unk60, (void*)a3);
+extern "C" long long sub_14137b590(Struct_14137b590_a1* reader /* src: GUESS (low) */, long long chunkOffset /* src: GUESS (low) */, long long chunkSize /* src: GUESS (low) */) {
+    Struct_14137b590_self* self = (Struct_14137b590_self*)reader;
+    ChunkGuard g((char*)&reader->unk60, (void*)chunkSize);
     char* r14 = (char*)self - 0x148;
     long long ret;
     if ((*(int (**)(void*))(*(char**)r14 + 0x58))(r14)) {
         ret = 0x2000000000016LL;
         (*(void (**)(void*, long long))(*(char**)r14 + 0x28))(r14, ret);
     } else {
-        self->unk38 = a2;
-        self->unk40 = a3;
+        self->unk38 = chunkOffset;
+        self->unk40 = chunkSize;
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
                 long long unk48 = self->unk48;
                 long long unk50 = self->unk50;
                 long long downloadName = (*(long long (**)(void*))(*(char**)((char*)self - 0x28) + 0x10))((char*)self - 0x28);
-                bnet_Log_BDK_Network_f8170(0, str_ReadingChunkReading, downloadName, a3, unk50, unk48);
+                bnet_Log_BDK_Network_f8170(0, str_ReadingChunkReading, downloadName, chunkSize, unk50, unk48);
             }
             if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                 long long unk48 = self->unk48;
                 long long unk50 = self->unk50;
                 long long secondName = (*(long long (**)(void*))(*(char**)((char*)self - 0x28) + 0x10))((char*)self - 0x28);
-                bnet_ReportLog_bdk_network_f81e0(0, str_ReadingChunkReading, secondName, a3, unk50, unk48);
+                bnet_ReportLog_bdk_network_f81e0(0, str_ReadingChunkReading, secondName, chunkSize, unk50, unk48);
             }
         }
         ret = (*(long long (**)(void*))(*(char**)r14 + 0x50))(r14);

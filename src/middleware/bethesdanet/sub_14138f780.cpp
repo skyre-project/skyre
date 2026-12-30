@@ -55,13 +55,13 @@ static_assert(sizeof(Struct_14138f780_v12) == 0x266, "Struct_14138f780_v12 layou
 
 extern "C" __int64* bnet_SmallVector_assign(__int64* self, __int64* other);  // 1413916e0
 
-extern "C" __int64 sub_14138f780(char* a1, __int64 a2, __int64 a3, Struct_14138f780_a4* object /* src: GUESS (low) */) {
-    __int64 lastParent = (a3 - 1) >> 1;
-    __int64 copy = a2;
-    __int64 i = a2;
+extern "C" __int64 sub_14138f780(char* heapBase /* src: GUESS (medium) */, __int64 holeIndex /* src: GUESS (medium) */, __int64 heapLength /* src: GUESS (medium) */, Struct_14138f780_a4* object /* src: GUESS (low) */) {
+    __int64 lastParent = (heapLength - 1) >> 1;
+    __int64 copy = holeIndex;
+    __int64 i = holeIndex;
     while (i < lastParent) {
         __int64 doubledHole = 2 * i;
-        Struct_14138f780_v12* leftChild = (Struct_14138f780_v12*)(a1 + 0x130 * doubledHole);
+        Struct_14138f780_v12* leftChild = (Struct_14138f780_v12*)(heapBase + 0x130 * doubledHole);
         unsigned short c2 = leftChild->unk260;
         unsigned short c1 = leftChild->unk130;
         __int64 childStep;
@@ -70,8 +70,8 @@ extern "C" __int64 sub_14138f780(char* a1, __int64 a2, __int64 a3, Struct_14138f
         else
             childStep = 2;
         i = childStep + doubledHole;
-        Struct_14138f780_p* p = (Struct_14138f780_p*)(a1 + 0x130 * copy);
-        Struct_14138f780_p* q = (Struct_14138f780_p*)(a1 + 0x130 * i);
+        Struct_14138f780_p* p = (Struct_14138f780_p*)(heapBase + 0x130 * copy);
+        Struct_14138f780_p* q = (Struct_14138f780_p*)(heapBase + 0x130 * i);
         *(unsigned short*)p = *(unsigned short*)q;
         p->unk02 = q->unk02;
         p->unk04 = q->unk04;
@@ -79,35 +79,35 @@ extern "C" __int64 sub_14138f780(char* a1, __int64 a2, __int64 a3, Struct_14138f
         bnet_SmallVector_assign(&((Struct_14138f780_p_2*)p)->unk10, &((Struct_14138f780_p_2*)q)->unk10);
         copy = i;
     }
-    if (i == lastParent && (a3 & 1) == 0) {
-        Struct_14138f780_p* p = (Struct_14138f780_p*)(a1 + 0x130 * copy);
-        Struct_14138f780_p* q = (Struct_14138f780_p*)(a1 + 0x130 * (a3 - 1));
+    if (i == lastParent && (heapLength & 1) == 0) {
+        Struct_14138f780_p* p = (Struct_14138f780_p*)(heapBase + 0x130 * copy);
+        Struct_14138f780_p* q = (Struct_14138f780_p*)(heapBase + 0x130 * (heapLength - 1));
         *(unsigned short*)p = *(unsigned short*)(q);
         p->unk02 = q->unk02;
         p->unk04 = q->unk04;
         p->unk08 = q->unk08;
         bnet_SmallVector_assign(&((Struct_14138f780_p_2*)p)->unk10, &((Struct_14138f780_p_2*)q)->unk10);
-        copy = a3 - 1;
+        copy = heapLength - 1;
     }
-    if (a2 < copy) {
+    if (holeIndex < copy) {
         __int64 parentIndex;
         do {
             parentIndex = (copy - 1) >> 1;
             __int64 parentOffset = 0x130 * parentIndex;
-            unsigned short parentKey = *(unsigned short*)(a1 + parentOffset);
+            unsigned short parentKey = *(unsigned short*)(heapBase + parentOffset);
             if (parentKey >= object->unk00 &&
-                (object->unk00 < parentKey || *(unsigned short*)(a1 + parentOffset + 4) >= object->unk04))
+                (object->unk00 < parentKey || *(unsigned short*)(heapBase + parentOffset + 4) >= object->unk04))
                 break;
-            Struct_14138f780_p* p = (Struct_14138f780_p*)(a1 + 0x130 * copy);
+            Struct_14138f780_p* p = (Struct_14138f780_p*)(heapBase + 0x130 * copy);
             *(unsigned short*)p = parentKey;
-            p->unk02 = *(unsigned short*)(a1 + parentOffset + 2);
-            p->unk04 = *(unsigned short*)(a1 + parentOffset + 4);
-            p->unk08 = *(unsigned long long*)(a1 + parentOffset + 8);
-            bnet_SmallVector_assign(&((Struct_14138f780_p_2*)p)->unk10, (__int64*)(a1 + parentOffset + 0x10));
+            p->unk02 = *(unsigned short*)(heapBase + parentOffset + 2);
+            p->unk04 = *(unsigned short*)(heapBase + parentOffset + 4);
+            p->unk08 = *(unsigned long long*)(heapBase + parentOffset + 8);
+            bnet_SmallVector_assign(&((Struct_14138f780_p_2*)p)->unk10, (__int64*)(heapBase + parentOffset + 0x10));
             copy = parentIndex;
-        } while (a2 < parentIndex);
+        } while (holeIndex < parentIndex);
     }
-    Struct_14138f780_p* p = (Struct_14138f780_p*)(a1 + 0x130 * copy);
+    Struct_14138f780_p* p = (Struct_14138f780_p*)(heapBase + 0x130 * copy);
     *(unsigned short*)p = object->unk00;
     p->unk02 = object->unk02;
     p->unk04 = object->unk04;

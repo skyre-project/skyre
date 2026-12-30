@@ -20,13 +20,13 @@ __forceinline void ReleaseSlot(char* a1, unsigned off) {
 }
 }
 
-extern "C" void sub_14135c560(char* a1) {
-    ReleaseSlot(a1, 0x338);
-    ReleaseSlot(a1, 0x2f0);
-    bnet_Buffer_Close_6dff0(a1 + 0x280);
-    ReleaseSlot(a1, 0x240);
-    ReleaseSlot(a1, 0x1e0);
-    ReleaseSlot(a1, 0x180);
-    ReleaseSlot(a1, 0x120);
-    ReleaseSlot(a1, 0x0);
+extern "C" void sub_14135c560(char* self /* src: GUESS (medium) */) {
+    ReleaseSlot(self, 0x338);
+    ReleaseSlot(self, 0x2f0);
+    bnet_Buffer_Close_6dff0(self + 0x280);
+    ReleaseSlot(self, 0x240);
+    ReleaseSlot(self, 0x1e0);
+    ReleaseSlot(self, 0x180);
+    ReleaseSlot(self, 0x120);
+    ReleaseSlot(self, 0x0);
 }

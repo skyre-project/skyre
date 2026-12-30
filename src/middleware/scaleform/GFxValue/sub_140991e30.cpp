@@ -108,8 +108,9 @@ struct FxResponseArgs1 : FxResponseArgsBase {
 
 }  // namespace
 
-extern "C" void sub_140991e30(Struct_140991e30_a1* a1) {
-    GFxValElem* arg = (GFxValElem*)a1->unk28;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140991e30(Struct_140991e30_a1* request /* src: GUESS (medium) */) {
+    GFxValElem* arg = (GFxValElem*)request->unk28;
     const char* s = ((arg->type >> 6) & 1) ? *(const char**)arg->val : arg->val;
     GString key(s);
     GString out;
@@ -125,8 +126,8 @@ extern "C" void sub_140991e30(Struct_140991e30_a1* a1) {
     if ((unsigned int)BSFixedString_length(&out.p)) {
         res = out.p;
     } else {
-        GFxValElem* arg2 = (GFxValElem*)a1->unk28;
-        res = ((arg2->type >> 6) & 1) ? *(const char**)arg2->val : arg2->val;
+        GFxValElem* fallbackArg = (GFxValElem*)request->unk28;
+        res = ((fallbackArg->type >> 6) & 1) ? *(const char**)fallbackArg->val : fallbackArg->val;
     }
 
     val.SetString(res);
@@ -134,5 +135,5 @@ extern "C" void sub_140991e30(Struct_140991e30_a1* a1) {
     FxResponseArgs1 resp;
     resp.count = 2;
     *(GFxValue*)&resp.args[1] = val;
-    FxDelegateArgs_Respond((long long)a1, (long long*)&resp);
+    FxDelegateArgs_Respond((long long)request, (long long*)&resp);
 }

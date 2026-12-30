@@ -19,17 +19,18 @@ extern "C" int sub_140e074e0(char* self);
 extern "C" float DAT_141b5bf6c;
 extern "C" float DAT_141b5bf14;
 
-extern "C" void sub_140d58860(GASFnCall* a1) {
-    GFxSprite* obj = GFx_SpriteGetTarget(a1);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140d58860(GASFnCall* fnCall /* src: GUESS (high) */) {
+    GFxSprite* obj = GFx_SpriteGetTarget(fnCall);
     if (!obj)
         return;
 
-    if (a1->NArgs > 0) {
-        Val* arg0 = GASFnCall_Arg((char*)a1, 0);
-        unsigned int color = GASValue_ToUInt32(arg0, (char*)a1->Env) | 0xFF000000u;
-        if (a1->NArgs > 1) {
-            Val* arg1 = GASFnCall_Arg((char*)a1, 1);
-            double d = GASValue_ToNumber(arg1, (char*)a1->Env);
+    if (fnCall->NArgs > 0) {
+        Val* colorArgument = GASFnCall_Arg((char*)fnCall, 0);
+        unsigned int color = GASValue_ToUInt32(colorArgument, (char*)fnCall->Env) | 0xFF000000u;
+        if (fnCall->NArgs > 1) {
+            Val* alphaArgument = GASFnCall_Arg((char*)fnCall, 1);
+            double d = GASValue_ToNumber(alphaArgument, (char*)fnCall->Env);
             unsigned int rgb = color & 0xFFFFFFu;
             __m128 zero = _mm_setzero_ps();
             __m128 val = _mm_cvtsd_ss(_mm_setzero_ps(), _mm_set_sd(d));

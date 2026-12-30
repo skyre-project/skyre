@@ -21,6 +21,7 @@ extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
 extern "C" hkbBoneWeightArray* hkbBoneWeightArray_ctor(hkbBoneWeightArray* self, void* src);  // 140b01390
 extern "C" hkbBoneIndexArray* hkbBoneIndexArray_ctor(hkbBoneIndexArray* self, void* src);  // 140b16830
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkbPoweredRagdollControlsModifier* sub_140b169f0(hkbPoweredRagdollControlsModifier* self, hkbPoweredRagdollControlsModifier* mod /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     hkbNode_ctor((void**)self, (char*)mod);
     *(void* volatile*)self = hkbModifier_vftable;
@@ -40,11 +41,11 @@ extern "C" hkbPoweredRagdollControlsModifier* sub_140b169f0(hkbPoweredRagdollCon
             char* obj = (char*)Value->heap;
             hkbBoneWeightArray* boneWeightArray = (hkbBoneWeightArray*)((hkMemoryAllocator*)obj)->blockAlloc(0x40);
             boneWeightArray->memSizeAndFlags = 0x40;
-            char* v8 = (char*)hkbBoneWeightArray_ctor(boneWeightArray, mod->boneWeights);
+            char* weightsClone = (char*)hkbBoneWeightArray_ctor(boneWeightArray, mod->boneWeights);
             char* oldWeights = (char*)self->boneWeights;
-            if (oldWeights && oldWeights != v8)
+            if (oldWeights && oldWeights != weightsClone)
                 hkReferencedObject_RemoveReference((RefObj*)oldWeights);
-            *(char**)&self->boneWeights = v8;
+            *(char**)&self->boneWeights = weightsClone;
         } else {
             mod->boneWeights->AddReference();
             char* currentWeights = (char*)self->boneWeights;
@@ -62,11 +63,11 @@ extern "C" hkbPoweredRagdollControlsModifier* sub_140b169f0(hkbPoweredRagdollCon
         char* obj = (char*)memoryRouter->heap;
         hkbBoneIndexArray* boneIndexArray = (hkbBoneIndexArray*)((hkMemoryAllocator*)obj)->blockAlloc(0x40);
         boneIndexArray->memSizeAndFlags = 0x40;
-        char* v16 = (char*)hkbBoneIndexArray_ctor(boneIndexArray, mod->bones);
+        char* bonesClone = (char*)hkbBoneIndexArray_ctor(boneIndexArray, mod->bones);
         char* oldBones = (char*)self->bones;
-        if (oldBones && oldBones != v16)
+        if (oldBones && oldBones != bonesClone)
             hkReferencedObject_RemoveReference((RefObj*)oldBones);
-        *(char**)&self->bones = v16;
+        *(char**)&self->bones = bonesClone;
         return self;
     }
     mod->bones->AddReference();

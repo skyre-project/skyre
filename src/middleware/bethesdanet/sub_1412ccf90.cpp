@@ -15,14 +15,14 @@ static_assert(sizeof(Struct_1412ccf90_a1) == 0x30, "Struct_1412ccf90_a1 layout")
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
 extern "C" void NameList_Add(const char* s, void* p);  // 1412cdfa0
 
-extern "C" unsigned long long sub_1412ccf90(Struct_1412ccf90_a1* a1) {
-    unsigned long long v = a1->unk18;
+extern "C" unsigned long long sub_1412ccf90(Struct_1412ccf90_a1* self /* src: GUESS (medium) */) {
+    unsigned long long v = self->unk18;
     if (v != 0xFFFFFFFFFFFFFFFFull) {
         unsigned r = BSPlatform_BSAsyncRequestMap_Wait(v);
         if (r)
             return r;
     }
-    if (a1->unk28 == 0)
-        NameList_Add("NONE", &a1->unk28);
-    return a1->unk20;
+    if (self->unk28 == 0)
+        NameList_Add("NONE", &self->unk28);
+    return self->unk20;
 }

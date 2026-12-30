@@ -34,7 +34,7 @@ extern "C" char DAT_141b16250[];
 extern "C" char DAT_141afaa60[];
 extern "C" char DAT_141a398c0[];
 extern "C" void SessionTokenRequest_ctor(void* self, const char* s, bool b, long long c, int d);  // 14145a330
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 extern "C" void sub_1413d70e0(char* a, unsigned long long b);
 extern "C" void bnet_Request_AddHeader_d4890(long long a, long long b);  // 1413d4890
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
@@ -43,9 +43,10 @@ extern "C" void* GetPlatformName_18980(unsigned int v);  // 141318980
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void bnet_GetLanguageTag_Thunk();  // 14128f360
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_141437ab0(unsigned long long* object /* src: GUESS (low) */, Struct_141437ab0_p2* account /* src: GUESS (low) */, long long token /* src: GUESS (low) */, unsigned int* providerPtr /* src: GUESS (medium) */, unsigned long long user /* src: GUESS (low) */, long long callback /* src: GUESS (medium) */) {
     Struct_141437ab0_self* self = (Struct_141437ab0_self*)object;
-    char* p4 = (char*)providerPtr;
+    char* provider = (char*)providerPtr;
     SessionTokenRequest_ctor(self, str_gameAccountExternalLogin, true, callback, 0x10);
     self->unk00 = DAT_141b16d00;
     bnet_Request_AddMaskedField_d4330((long long)object, str_token);
@@ -59,12 +60,12 @@ extern "C" unsigned long long* sub_141437ab0(unsigned long long* object /* src: 
     if (account->unk20 == unk10)
         unk10 = &account->unk30;
     JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
-    if (p4[4]) {
+    if (provider[4]) {
         void* providerName = ((void* (*)(unsigned int)) & bnet_GetLanguageTag_Thunk)(*providerPtr);
         JsonWriter_WriteTextMember(&self->unk21FB8, str_language, providerName);
     }
     JsonWriter_EndObject((Q*)&self->unk21FB8);
-    if (p4[4])
-        p4[4] = 0;
+    if (provider[4])
+        provider[4] = 0;
     return object;
 }

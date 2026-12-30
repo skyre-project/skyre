@@ -13,8 +13,8 @@ extern "C" void bnet_impl_detail_FixedString_Append(void*, const char*, unsigned
 extern "C" char DAT_141978588[];
 extern "C" char DAT_141b0fde8[];
 
-extern "C" void sub_141406210(void* a1) {
-    Struct_141406210_p* p = (Struct_141406210_p*)a1;
+extern "C" void sub_141406210(void* self /* src: GUESS (high) */) {
+    Struct_141406210_p* p = (Struct_141406210_p*)self;
     if (((char*)p)[0x221]) {
         const char* s;
         unsigned long long n;
@@ -25,7 +25,7 @@ extern "C" void sub_141406210(void* a1) {
             n = 2;
             s = DAT_141b0fde8;
         }
-        bnet_impl_detail_FixedString_Append(a1, s, n);
+        bnet_impl_detail_FixedString_Append(self, s, n);
     }
     ++p->unk218;
     ((char*)p)[0x220] = 1;

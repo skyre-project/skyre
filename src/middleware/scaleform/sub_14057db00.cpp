@@ -27,12 +27,12 @@ struct BSStr;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void BNetAccountMenu_OnLoginError(unsigned error);  // 14057bcb0
-extern "C" void BNetAccountMenu_ShowSpinner(long long a1);  // 14057ce90
+extern "C" void BNetAccountMenu_ShowSpinner(long long text);  // 14057ce90
 extern "C" void LoginMenu_OnCreateQuickAccountResult(unsigned int result);  // 14057d800
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
-extern "C" long long BSPlatform_BSBethesdaPlatform_Account_QuickCreate(char* a1, char* a2, char* a3);  // 1412538c0
+extern "C" long long BSPlatform_BSBethesdaPlatform_Account_QuickCreate(char* a1, char* accountName, char* a3);  // 1412538c0
 extern "C" char* BSPlatform_BSBNetAccountInfo_ctor(char* self);  // 14125be30
 extern "C" void QuickAccountReq_AddLegalDocument(char* self, unsigned int a2);  // 14125bef0
 

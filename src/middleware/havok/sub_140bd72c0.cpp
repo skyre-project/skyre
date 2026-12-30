@@ -69,7 +69,7 @@ extern "C" unsigned long long* ScrapHeap_Allocate(char* heap, unsigned long long
 extern "C" unsigned hkbBehaviorGraph_getNumAttributes(unsigned long long a);  // 140acd730
 extern "C" void hkLifoAllocator_slowBlockFree(char* self, char* p, unsigned n);  // 140aa3430
 
-extern "C" char* sub_140bd72c0(Struct_140bd72c0_a1* self, hkbCharacter* character, unsigned long long behaviorGraph /* src: GUESS (medium) */, char* a4) {
+extern "C" char* sub_140bd72c0(Struct_140bd72c0_a1* self, hkbCharacter* character, unsigned long long behaviorGraph /* src: GUESS (medium) */, char* outputBuf /* src: GUESS (medium) */) {
     try {
         unsigned size = 0;
         unsigned reloadedSize = 0;
@@ -112,19 +112,19 @@ extern "C" char* sub_140bd72c0(Struct_140bd72c0_a1* self, hkbCharacter* characte
         hkbGeneratorOutput_InitTrackDescriptors(size, reloadedSize, numAttributes, 0LL, r15, 0x15, current);
         int outputComputeSize = hkbGeneratorOutput_ComputeSize(0x15, current);
 
-        if (a4) {
-            self->unk00 = a4;
+        if (outputBuf) {
+            self->unk00 = outputBuf;
             self->unk08 = 1;
         } else {
             self->unk08 = 0;
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* h = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);
-            a4 = (char*)ScrapHeap_Allocate((char*)h, 0x10LL * (outputComputeSize >> 4), 0x10);
-            self->unk00 = a4;
+            outputBuf = (char*)ScrapHeap_Allocate((char*)h, 0x10LL * (outputComputeSize >> 4), 0x10);
+            self->unk00 = outputBuf;
         }
 
-        hkbGeneratorOutput_BuildHeader(outputComputeSize, 0x15, current, (unsigned*)a4);
+        hkbGeneratorOutput_BuildHeader(outputComputeSize, 0x15, current, (unsigned*)outputBuf);
 
         hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         if (memoryRouter->stack.slabSize < 0x80 ||

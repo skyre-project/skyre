@@ -45,15 +45,16 @@ extern "C" long long* FixedString_FixedString_Move_60320(long long* dst, long lo
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-// Copies a2 header, runs sub_141460320 into a 71-qword buffer, then dispatches via a1->+0x2280 vtable and a global callback.
-extern "C" int sub_141468590(Struct_141468590_a1* self /* src: GUESS (medium) */, Struct_141468590_a2* a2) {
+// Copies request header, runs sub_141460320 into a 71-qword buffer, then dispatches via a1->+0x2280 vtable and a global callback.
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_141468590(Struct_141468590_a1* self /* src: GUESS (medium) */, Struct_141468590_a2* request /* src: GUESS (medium) */) {
     volatile long long L[3];
-    long long v7[71];
+    long long payload[71];
     char result;
-    L[0] = a2->unk00;
-    L[2] = a2->unk10;
-    FixedString_FixedString_Move_60320(v7, (long long*)&a2->unk18);
-    v7[68] = a2->unk238;
+    L[0] = request->unk00;
+    L[2] = request->unk10;
+    FixedString_FixedString_Move_60320(payload, (long long*)&request->unk18);
+    payload[68] = request->unk238;
     long long unk2280 = ((Struct_141468590_unk08*)self->unk08)->unk2280;
     if (unk2280 && !(*(char (**)(void*))(*(char**)unk2280 + 0x28))((void*)unk2280)) {
         long long v = ((Struct_141468590_unk08*)self->unk08)->unk2280;
@@ -63,11 +64,11 @@ extern "C" int sub_141468590(Struct_141468590_a1* self /* src: GUESS (medium) */
     result = _InterlockedExchange8((char*)&unk08->unk11, 1);
     if (!result)
         result = (*(char (**)(void*))(*(char**)unk08 + 0x20))(unk08);
-    if (v7[0] && g_bnet_ModDetails_dtor_pItem) {
+    if (payload[0] && g_bnet_ModDetails_dtor_pItem) {
         void* fn = g_bnet_ModDetails_dtor_ptr;
         if (fn) {
             typedef char (*Fn)(long long);
-            return ((Fn)fn)(v7[0]);
+            return ((Fn)fn)(payload[0]);
         }
     }
     return result;

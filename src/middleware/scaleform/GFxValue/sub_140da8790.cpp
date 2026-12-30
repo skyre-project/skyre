@@ -11,7 +11,7 @@ extern "C" void GASRectangleObject_GetProperties_a8cf0(char* self, char* env, do
 extern "C" void GASValue_assign(void* dst, void* src);  // 140d0be80
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
 extern "C" char* GASPointObject_ctor_ae910(char* self, char* environment);  // 140dae910
-extern "C" void GASPointObject_SetProperties_af960(char* a1, char* env, double* a3);  // 140daf960
+extern "C" void GASPointObject_SetProperties_af960(char* pointObject, char* env, double* a3);  // 140daf960
 extern "C" void GASValue_ctor_0bb00(void* out, char* o);  // 140d0bb00
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned char GASObjectInterface_GetMember(char* a1, char* a2, void* a3, void* a4);  // 140d12890

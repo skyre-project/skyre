@@ -21,12 +21,12 @@ static_assert(sizeof(Struct_1413ac610_a2) == 0x28, "Struct_1413ac610_a2 layout")
 typedef unsigned char u8;
 typedef unsigned long long u64;
 
-extern "C" void FixedString_Append_70a00(long long* p1, long long from, unsigned long long size);  // 141270a00
+extern "C" void FixedString_Append_70a00(long long* target, long long from, unsigned long long size);  // 141270a00
 extern "C" char* FixedVector_resize_ac8e0(unsigned long long* a1, unsigned long long a2, long long a3, long long a4);  // 1413ac8e0
 extern "C" long long bnet_Base64_Decode(const u8* text, u8* out, u64 length, unsigned* isValid);  // 1413d9f30
 extern "C" long long bnet_Base64_GetDecodedSize(void* a1, unsigned long long length);  // 1413da670
 extern "C" char* sub_141428020(char* a);
-extern "C" void** bnet_JsonValue_MakeDocument_FromText(void** a1, void* a2, void* length);  // 1414280f0
+extern "C" void** bnet_JsonValue_MakeDocument_FromText(void** out, void* a2, void* length);  // 1414280f0
 extern "C" char* sub_141428260(char* a);
 extern "C" unsigned int JsonValue_ReadText_29aa0(__int64** self, char* name, __int64* value);  // 141429aa0
 extern "C" int sub_14142a370(void** document, char* name, void** out);
@@ -116,25 +116,26 @@ struct JsonStr {
 
 }  // namespace
 
-extern "C" __int64 sub_1413ac610(const char* Buf, Struct_1413ac610_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1413ac610(const char* Buf, Struct_1413ac610_a2* out /* src: GUESS (medium) */) {
     size_t len = Buf ? strnlen(Buf, -1) : 0;
     const char* end = Buf + len;
     const char* dot1 = (const char*)memchr(Buf, '.', len);
-    const char* p1 = dot1 ? dot1 : end;
-    if (p1 == end)
+    const char* firstDot = dot1 ? dot1 : end;
+    if (firstDot == end)
         return 0x1000000000001LL;
 
-    const char* seg = p1 + 1;
+    const char* seg = firstDot + 1;
     if (seg == end)
         return 0x1000000000001LL;
 
     const char* dot2 = (const char*)memchr(seg, '.', end - seg);
-    const char* p2 = dot2 ? dot2 : end;
-    if (p2 == end)
+    const char* secondDot = dot2 ? dot2 : end;
+    if (secondDot == end)
         return 0x1000000000001LL;
 
     SboBuf buf;
-    u64 segLen = p2 - seg;
+    u64 segLen = secondDot - seg;
     u64 decLen = bnet_Base64_GetDecodedSize((void*)seg, segLen);
     FixedVector_resize_ac8e0((unsigned long long*)&buf, decLen, 0, 0);
 
@@ -159,11 +160,11 @@ extern "C" __int64 sub_1413ac610(const char* Buf, Struct_1413ac610_a2* a2) {
     if (!acct.p || JsonValue_ReadText_29aa0((__int64**)&acct, "external_username", &user.p))
         return 0x1000000000001LL;
 
-    a2->unk18 = 0;
-    a2->unk20 = 0;
-    a2->unk08 = a2->unk00;
+    out->unk18 = 0;
+    out->unk20 = 0;
+    out->unk08 = out->unk00;
     unsigned long long ulen = sub_14142c2c0(&user);
     long long uptr = sub_14142b890(&user);
-    FixedString_Append_70a00((long long*)a2, uptr, ulen);
+    FixedString_Append_70a00((long long*)out, uptr, ulen);
     return 0;
 }

@@ -16,24 +16,25 @@ extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_140ae5700(hkbTimerModifier* a1, unsigned char a2) {
-    hkbTimerModifier* self = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140ae5700(hkbTimerModifier* node /* src: GUESS (high) */, unsigned char deleteFlags /* src: GUESS (high) */) {
+    hkbTimerModifier* self = node;
     hkbEventPayload* v6 = self->alarmEvent.payload;
     if (v6)
         hkReferencedObject_RemoveReference((RefObj*)v6);
     self->alarmEvent.payload = 0;
     hkStringPtr_dtor(&self->name);
-    hkbNode_dtor_d1a70((Obj*)a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if (a2 & 4) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x70);
-        return a1;
+    hkbNode_dtor_d1a70((Obj*)node);
+    if ((deleteFlags & 1) == 0)
+        return node;
+    if (deleteFlags & 4) {
+        ((void (*)(void*, int))crt_global_delete)(node, 0x70);
+        return node;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v8 = (w == 0xFFFF) ? 0x70u : (unsigned int)w;
+    unsigned int allocSize = (w == 0xFFFF) ? 0x70u : (unsigned int)w;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(a1, v8);
-    return a1;
+    obj->blockFree(node, allocSize);
+    return node;
 }

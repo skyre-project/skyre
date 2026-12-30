@@ -7,11 +7,11 @@ extern "C" void hkMemoryAllocator_dtor_aa700(void** a);  // 140aaa700
 extern "C" void hkStackTracer_CallTree_dtor();  // 140ab27d0
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkTempDetectAllocator* sub_140c77bf0(hkTempDetectAllocator* a1, char a2) {
-    ((void (*)(char*))hkStackTracer_CallTree_dtor)((char*)&a1->callTree);
-    DeleteCriticalSection((LPCRITICAL_SECTION)&a1->lock);
-    hkMemoryAllocator_dtor_aa700((void**)a1);
-    if ((a2 & 5) == 5)
-        ((void (*)(char*, unsigned))crt_global_delete)((char*)a1, 0xA0);
-    return a1;
+extern "C" hkTempDetectAllocator* sub_140c77bf0(hkTempDetectAllocator* self /* src: GUESS (high) */, char freeFlags /* src: GUESS (high) */) {
+    ((void (*)(char*))hkStackTracer_CallTree_dtor)((char*)&self->callTree);
+    DeleteCriticalSection((LPCRITICAL_SECTION)&self->lock);
+    hkMemoryAllocator_dtor_aa700((void**)self);
+    if ((freeFlags & 5) == 5)
+        ((void (*)(char*, unsigned))crt_global_delete)((char*)self, 0xA0);
+    return self;
 }

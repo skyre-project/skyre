@@ -53,6 +53,7 @@ struct Big {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412c4460(Struct_1412c4460_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c4460_a3* src /* src: GUESS (medium) */) {
     long long result = -1;
     // splitlocal_fix: retail stack record rsp+0x20..0x48 {v12 +0x0, v13 +0x20} as ONE object (were separate locals)
@@ -63,7 +64,7 @@ extern "C" long long sub_1412c4460(Struct_1412c4460_a1* self /* src: GUESS (medi
     using slf_v12_t1 = char*;
     slf_v12_t1& contentId = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x0 + 0x20);
     static_assert(sizeof(slf_v12_t1) <= 0x8, "splitlocal_fix: v13 overruns its retail slot");
-    long long v15[2];
+    long long request[2];
     void* callbackHolder[3];
     void** callbackVtable;
     void (*function)(void*);
@@ -89,18 +90,18 @@ extern "C" long long sub_1412c4460(Struct_1412c4460_a1* self /* src: GUESS (medi
         big.v26 = 0;
         callbackVtable = (void**)bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
         void** globalContext = ((void** (*)())sub_1412b71c0)();
-        bnet_Mods_StartUpdateContentPreference(v15, *globalContext, preferenceInfo, &callbackVtable);
+        bnet_Mods_StartUpdateContentPreference(request, *globalContext, preferenceInfo, &callbackVtable);
         if (function)
             function(callbackPtr);
         callbackPtr = nullptr;
-        result = v15[1];
+        result = request[1];
         if (result != -1) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
             void** asyncRequest;
             if (memory)
-                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, v15, (void**)src);
+                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, request, (void**)src);
             else
                 asyncRequest = nullptr;
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)asyncRequest);

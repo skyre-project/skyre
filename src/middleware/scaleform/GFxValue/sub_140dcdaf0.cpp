@@ -25,11 +25,12 @@ static_assert(sizeof(Struct_140dcdaf0_p) == 0x40, "Struct_140dcdaf0_p layout");
 }
 extern "C" void GArrayData_Resize_ce290(void* self, long long idx);  // 140dce290
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140dcdaf0(GASSharedObjectLoader* self) {
     GASSharedObjectLoader* p = self;
     GArrayData_Resize_ce290(&p->unk20, (long long)p->unk28 - 1);
-    Struct_140dcdaf0_v2* v2 = (Struct_140dcdaf0_v2*)*(char**)((char*)p->unk20 + (long long)p->unk28 * 8 - 8);
-    bool r = (*(int (**)(void*))(v2->unk20 + 0x10))(&v2->unk20) == 7;
+    Struct_140dcdaf0_v2* lastObject = (Struct_140dcdaf0_v2*)*(char**)((char*)p->unk20 + (long long)p->unk28 * 8 - 8);
+    bool r = (*(int (**)(void*))(lastObject->unk20 + 0x10))(&lastObject->unk20) == 7;
     p->unk38 = r;
     return r;
 }

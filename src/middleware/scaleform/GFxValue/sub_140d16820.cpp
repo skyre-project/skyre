@@ -16,32 +16,32 @@ static_assert(sizeof(Struct_140d16820_cur) == 0x18, "Struct_140d16820_cur layout
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* obj);  // 140cf6c80
 extern "C" void GASFunctionRefBase_SetLocalFrame(long long* dst, long long src, unsigned char flag);  // 140d17890
 
-extern "C" void sub_140d16820(GASFunctionRefBase* p1, GASFunctionRefBase* other /* src: GUESS (medium) */) {
-    if ((long long*)p1 == (long long*)other)
+extern "C" void sub_140d16820(GASFunctionRefBase* dest /* src: GUESS (high) */, GASFunctionRefBase* other /* src: GUESS (medium) */) {
+    if ((long long*)dest == (long long*)other)
         return;
-    unsigned char b = p1->Flags;
-    Struct_140d0d9c0* old = (Struct_140d0d9c0*)(*(int64_t*)&p1->Function);
+    unsigned char b = dest->Flags;
+    Struct_140d0d9c0* old = (Struct_140d0d9c0*)(*(int64_t*)&dest->Function);
     if (!(b & 2) && old != 0 && (long long)old != (long long)(*(int64_t*)&other->Function)) {
         if (old->unk10 & 0x3ffffff) {
             old->unk10 = old->unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal(old);
-            b = p1->Flags;
+            b = dest->Flags;
         }
     }
-    p1->Function = other->Function;
+    dest->Function = other->Function;
     Struct_140d0d9c0* nw = (Struct_140d0d9c0*)(*(int64_t*)&other->Function);
     if (!(b & 2) && nw != 0 && old != nw) {
         nw->unk10 = ((nw->unk10) + 1u) & 0x8fffffffu;
     }
     if (other->LocalFrame != nullptr) {
-        GASFunctionRefBase_SetLocalFrame((long long*)p1, (long long)other->LocalFrame, other->Flags & 1);
+        GASFunctionRefBase_SetLocalFrame((long long*)dest, (long long)other->LocalFrame, other->Flags & 1);
         return;
     }
-    Struct_140d16820_cur* cur = (Struct_140d16820_cur*)p1->LocalFrame;
-    if (cur != 0 && !(p1->Flags & 1) && (cur->unk10 & 0x3ffffff)) {
+    Struct_140d16820_cur* cur = (Struct_140d16820_cur*)dest->LocalFrame;
+    if (cur != 0 && !(dest->Flags & 1) && (cur->unk10 & 0x3ffffff)) {
         cur->unk10 = cur->unk10 - 1;
         GRefCountBaseGC_323_ReleaseInternal(cur);
     }
-    p1->Flags = p1->Flags & 0xfe;
-    p1->LocalFrame = 0;
+    dest->Flags = dest->Flags & 0xfe;
+    dest->LocalFrame = 0;
 }

@@ -32,6 +32,7 @@ struct GFxValue {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140572d50(void* unusedArg /* src: GUESS (low) */, Struct_140572d50* movieObject /* src: GUESS (medium) */, unsigned int requestId /* src: GUESS (medium) */, long long second /* src: GUESS (medium) */) {
     (void)unusedArg;
     GFxValue pval;
@@ -41,9 +42,9 @@ extern "C" bool sub_140572d50(void* unusedArg /* src: GUESS (low) */, Struct_140
         GFxValue_ObjectInterface_GetMember((void**)movieObject->unk00, (VObj*)movieObject->unk10, "downloadDefinition", (char*)&value, (movieObject->unk08 & 0x8F) == 8)) {
         GFxValue unused;
         if ((pval.Type & 0x8F) == 4 && (value.Type & 0x8F) == 4) {
-            long long arg4 = ((value.Type >> 6) & 1) ? *value.pValue : value.mValue;
-            unsigned char* arg3 = (unsigned char*)(((pval.Type >> 6) & 1) ? *pval.pValue : pval.mValue);
-            return sub_1405f6550(g_pRequester, requestId, arg3, arg4, second) != -1;
+            long long definition = ((value.Type >> 6) & 1) ? *value.pValue : value.mValue;
+            unsigned char* contentId = (unsigned char*)(((pval.Type >> 6) & 1) ? *pval.pValue : pval.mValue);
+            return sub_1405f6550(g_pRequester, requestId, contentId, definition, second) != -1;
         }
     } else {
         GFxValue_ObjectInterface_GetMember((void**)movieObject->unk00, (VObj*)movieObject->unk10, "contentId", (char*)&pval, (movieObject->unk08 & 0x8F) == 8);

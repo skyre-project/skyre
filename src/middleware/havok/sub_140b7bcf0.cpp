@@ -11,17 +11,17 @@ struct Struct_140b7bcf0_moved {
 };
 static_assert(sizeof(Struct_140b7bcf0_moved) == 0xFE, "Struct_140b7bcf0_moved layout");
 }
-extern "C" unsigned long long sub_140b7bcf0(hkpSimulationIsland* self, hkpEntity* a2) {
+extern "C" unsigned long long sub_140b7bcf0(hkpSimulationIsland* self, hkpEntity* entity /* src: GUESS (high) */) {
     void** arr = (void**)self->entities.unk00;
     int cnt = self->entities.unk08;
-    unsigned short idx = a2->storageIndex;
+    unsigned short idx = entity->storageIndex;
     arr[idx] = arr[cnt - 1];
-    idx = a2->storageIndex;
+    idx = entity->storageIndex;
     Struct_140b7bcf0_moved* moved = (Struct_140b7bcf0_moved*)((void**)self->entities.unk00)[idx];
     moved->unkFC = idx;
     --self->entities.unk08;
-    a2->simulationIsland = nullptr;
-    a2->storageIndex = 0xFFFF;
+    entity->simulationIsland = nullptr;
+    entity->storageIndex = 0xFFFF;
     *(unsigned char*)&self->actionListCleanupNeeded &= 0xFD;
     *(unsigned char*)&self->actionListCleanupNeeded |= 1;
     return 0xFFFF;

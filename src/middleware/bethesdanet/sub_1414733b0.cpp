@@ -69,40 +69,41 @@ extern "C" unsigned char bnet_Library_IsRunning();  // 1412fce70
 extern "C" char* bnet_MakeErrorResult_AndQueueCallback_da290(char* self, void* arg, Holder* h);  // 1412da290
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
-extern "C" const char* bnet_User_GetText_Locked_05590(void* a1);  // 141305590
+extern "C" const char* bnet_User_GetText_Locked_05590(void* self);  // 141305590
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" void bnet_DeleteObject_729e0(void** a1);  // 1414729e0
-extern "C" void* bnet_Entitlements_FulfillFirstPartyRequest_ctor_87b90(char* self, void* token, void** a3);  // 141487b90
+extern "C" void bnet_DeleteObject_729e0(void** self);  // 1414729e0
+extern "C" void* bnet_Entitlements_FulfillFirstPartyRequest_ctor_87b90(char* self, void* token, void** tokenArgs);  // 141487b90
 
 extern "C" void* DAT_1433d36a8;
 extern "C" char* (*DAT_143356368)(size_t);
 
 }  // namespace
-extern "C" char* sub_1414733b0(char* a1, unsigned long long key /* src: GUESS (medium) */, void** a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_1414733b0(char* result /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, void** factory /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning()) {
         Holder h20;
-        Holder* r = (*(Holder * (**)(void**, Holder*))((char*)*a3 + 0x18))(a3, &h20);
-        bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000006ULL, r);
+        Holder* r = (*(Holder * (**)(void**, Holder*))((char*)*factory + 0x18))(factory, &h20);
+        bnet_MakeErrorResult_AndQueueCallback_da290(result, (void*)0x1000000000006ULL, r);
     } else {
         Holder h14;
-        (*(void (**)(void**, Holder*))((char*)*a3 + 0x18))(a3, &h14);
+        (*(void (**)(void**, Holder*))((char*)*factory + 0x18))(factory, &h14);
         ((Struct_1414733b0_ptr*)h14.ptr)->unk4B8 = key;
 
-        Out v18;
-        bnet_UserRegistry_Find(&v18, key);
-        if (DAT_1433d36a8 == v18.ptr) {
-            bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, &h14);
+        Out found;
+        bnet_UserRegistry_Find(&found, key);
+        if (DAT_1433d36a8 == found.ptr) {
+            bnet_MakeErrorResult_AndQueueCallback_da290(result, (void*)0x3000000000000ULL, &h14);
         } else {
-            const char* s = bnet_User_GetText_Locked_05590(v18.ptr);
+            const char* s = bnet_User_GetText_Locked_05590(found.ptr);
             char* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
-            TaskArg v16;
-            v16.ptr = bnet_Entitlements_FulfillFirstPartyRequest_ctor_87b90(mem, (void*)s, &h14.ptr);
-            v16.deleter = bnet_DeleteObject_729e0;
-            v16.f30 = 0;
-            v16.f38 = 0;
+            TaskArg taskArg;
+            taskArg.ptr = bnet_Entitlements_FulfillFirstPartyRequest_ctor_87b90(mem, (void*)s, &h14.ptr);
+            taskArg.deleter = bnet_DeleteObject_729e0;
+            taskArg.f30 = 0;
+            taskArg.f38 = 0;
             Struct_1414733b0_ctx* ctx = (Struct_1414733b0_ctx*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(ctx->unk1A70, a1, &v16);
+            bnet_Network_StartRequest(ctx->unk1A70, result, &taskArg);
         }
     }
-    return a1;
+    return result;
 }

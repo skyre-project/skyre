@@ -45,8 +45,8 @@ struct RangeArray {
 };
 }  // namespace
 
-extern "C" char sub_140d96610(GFxEditTextCharacter* a1, char*** a2) {
-    RangeArray* oldArr = (RangeArray*)a1->unk1A0;
+extern "C" char sub_140d96610(GFxEditTextCharacter* textField /* src: GUESS (medium) */, char*** patternRef /* src: GUESS (medium) */) {
+    RangeArray* oldArr = (RangeArray*)textField->unk1A0;
     if (oldArr) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, oldArr->data);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, oldArr);
@@ -61,11 +61,11 @@ extern "C" char sub_140d96610(GFxEditTextCharacter* a1, char*** a2) {
         newArr = nullptr;
     }
 
-    a1->unk1A0 = newArr;
+    textField->unk1A0 = newArr;
     if (!newArr)
         return 0;
 
-    Struct_140d96610_strObj* strObj = (Struct_140d96610_strObj*)*a2;
+    Struct_140d96610_strObj* strObj = (Struct_140d96610_strObj*)*patternRef;
     uint32_t rangeStart = 0;
     uint32_t lastChar = 0;
     const char* cur = (char*)strObj->unk00;
@@ -86,7 +86,7 @@ extern "C" char sub_140d96610(GFxEditTextCharacter* a1, char*** a2) {
                 continue;
             }
 
-            RangeArray* arr = (RangeArray*)a1->unk1A0;
+            RangeArray* arr = (RangeArray*)textField->unk1A0;
             uint32_t lo = rangeStart ? rangeStart : ch;
             lastChar = (ch >= lo) ? ch : lo;
 
@@ -97,7 +97,7 @@ extern "C" char sub_140d96610(GFxEditTextCharacter* a1, char*** a2) {
                     fullRange.count = 0x10000;
                     fullRange.data = 0;
                     GRangeDataArray_void_SetRange(arr, &fullRange);
-                    arr = (RangeArray*)a1->unk1A0;
+                    arr = (RangeArray*)textField->unk1A0;
                 }
                 GRangeDataArray_void_RemoveRange(arr, lo, lastChar - lo + 1);
             } else {

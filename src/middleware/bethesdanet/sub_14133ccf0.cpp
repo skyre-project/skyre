@@ -85,7 +85,7 @@ struct CallbackFrame {
 
 }  // namespace
 
-extern "C" int64_t sub_14133ccf0(const char* a1, Struct_14133ccf0_a2* a2) {
+extern "C" int64_t sub_14133ccf0(const char* a1, Struct_14133ccf0_a2* callback /* src: GUESS (medium) */) {
     int64_t handle = -1;
 
     if (a1 && *a1) {
@@ -141,18 +141,18 @@ extern "C" int64_t sub_14133ccf0(const char* a1, Struct_14133ccf0_a2* a2) {
                 asyncReq[0] = (uint64_t)vtbl_141aef710;
                 uint64_t* fnDst = asyncReq + 9;
                 fnDst[7] = 0;
-                uint64_t fnImpl = a2->unk38;
+                uint64_t fnImpl = callback->unk38;
                 if (fnImpl) {
-                    if (fnImpl == (uint64_t)a2) {
+                    if (fnImpl == (uint64_t)callback) {
                         fnDst[7] = (*(uint64_t (**)(uint64_t, uint64_t*))(*(uint64_t*)fnImpl + 0x8))(fnImpl, fnDst);
-                        uint64_t curImpl = a2->unk38;
+                        uint64_t curImpl = callback->unk38;
                         if (curImpl) {
-                            (*(void (**)(uint64_t, bool))(*(uint64_t*)curImpl + 0x20))(curImpl, curImpl != (uint64_t)a2);
-                            a2->unk38 = 0;
+                            (*(void (**)(uint64_t, bool))(*(uint64_t*)curImpl + 0x20))(curImpl, curImpl != (uint64_t)callback);
+                            callback->unk38 = 0;
                         }
                     } else {
                         fnDst[7] = fnImpl;
-                        a2->unk38 = 0;
+                        callback->unk38 = 0;
                     }
                 }
             } else {
@@ -182,10 +182,10 @@ extern "C" int64_t sub_14133ccf0(const char* a1, Struct_14133ccf0_a2* a2) {
         }
     }
 
-    uint64_t fnImpl = a2->unk38;
+    uint64_t fnImpl = callback->unk38;
     if (fnImpl) {
-        (*(void (**)(uint64_t, bool))(*(uint64_t*)fnImpl + 0x20))(fnImpl, fnImpl != (uint64_t)a2);
-        a2->unk38 = 0;
+        (*(void (**)(uint64_t, bool))(*(uint64_t*)fnImpl + 0x20))(fnImpl, fnImpl != (uint64_t)callback);
+        callback->unk38 = 0;
     }
 
     return handle;

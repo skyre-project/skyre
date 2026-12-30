@@ -137,32 +137,33 @@ struct StrBuf {
 };
 }
 
-extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* a2, long long /*unused: retail never reads r8*/) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* ctx /* src: GUESS (medium) */, long long /*unused: retail never reads r8*/) {
     hkbStateMachine* const self_ = (hkbStateMachine*)node;
-    unsigned int v6;
+    unsigned int startStateId;
     int sm = self_->nextStartStateIndexOverride;
     if (sm >= 0) {
         Struct_140af8d30_st* st = (Struct_140af8d30_st*)((char**)self_->states.data)[sm];
-        v6 = st->unk68;
+        startStateId = st->unk68;
         self_->nextStartStateIndexOverride = -1;
     } else {
         unsigned char mode = self_->startStateMode;
         if (mode == 3) {
             hkbStateChooser* obj = (hkbStateChooser*)self_->startStateChooser;
-            v6 = ((unsigned int (*)(hkbStateChooser*, void*, char*))(*(const hkbStateChooser_vtbl**)obj)->chooseStateId)(obj, a2, node);
-            if (v6 == 0xFFFFFFFFu)
-                v6 = self_->startStateID;
+            startStateId = ((unsigned int (*)(hkbStateChooser*, void*, char*))(*(const hkbStateChooser_vtbl**)obj)->chooseStateId)(obj, ctx, node);
+            if (startStateId == 0xFFFFFFFFu)
+                startStateId = self_->startStateID;
         } else if (mode == 2) {
             int cnt = self_->states.size;
             hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            int v10 = (4 * cnt + 0x7F) & 0xFFFFFF80;
-            char* v11 = (char*)Value->stack.cur;
-            unsigned long long v12 = (unsigned long long)(v11 + v10);
-            if (v10 > Value->stack.slabSize || v12 > (unsigned long long)Value->stack.end)
-                v11 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, v10);
+            int idsBytes = (4 * cnt + 0x7F) & 0xFFFFFF80;
+            char* lifoBase = (char*)Value->stack.cur;
+            unsigned long long lifoEnd = (unsigned long long)(lifoBase + idsBytes);
+            if (idsBytes > Value->stack.slabSize || lifoEnd > (unsigned long long)Value->stack.end)
+                lifoBase = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, idsBytes);
             else
-                *(unsigned long long*)&Value->stack.cur = v12;
-            int* ids = (int*)v11;
+                *(unsigned long long*)&Value->stack.cur = lifoEnd;
+            int* ids = (int*)lifoBase;
             int n = 0;
             int j = 0;
             Struct_140af8d30_st* st;
@@ -179,39 +180,39 @@ extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* a2, 
                 } while (j < self_->states.size);
             }
             if (n) {
-                int pick = self_->getRandomState(ids, n, *(char**)((char*)a2->character + offsetof(hkbCharacter, behaviorGraph)));
+                int pick = self_->getRandomState(ids, n, *(char**)((char*)ctx->character + offsetof(hkbCharacter, behaviorGraph)));
                 st = (Struct_140af8d30_st*)((char**)self_->states.data)[(long long)ids[pick]];
             } else {
                 st = (Struct_140af8d30_st*)*(char**)self_->states.data;
             }
-            v6 = st->unk68;
+            startStateId = st->unk68;
             hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            int r8 = (v10 + 0xF) & 0xFFFFFFF0;
-            if (v10 > t->stack.slabSize || v11 + r8 != (char*)t->stack.cur || (char*)t->stack.firstNonLifoEnd == v11)
-                hkLifoAllocator_slowBlockFree(t, v11, r8);
+            int r8 = (idsBytes + 0xF) & 0xFFFFFFF0;
+            if (idsBytes > t->stack.slabSize || lifoBase + r8 != (char*)t->stack.cur || (char*)t->stack.firstNonLifoEnd == lifoBase)
+                hkLifoAllocator_slowBlockFree(t, lifoBase, r8);
             else
-                t->stack.cur = v11;
+                t->stack.cur = lifoBase;
         } else if (!mode || self_->syncVariableIndex == -1) {
-            v6 = self_->startStateID;
+            startStateId = self_->startStateID;
         } else {
-            Struct_140af8d30_x* x = (Struct_140af8d30_x*)a2->character;
+            Struct_140af8d30_x* x = (Struct_140af8d30_x*)ctx->character;
             Struct_140af8d30_xs* xs = (Struct_140af8d30_xs*)x->unk58;
-            hkbBehaviorGraph* z = a2->behavior;
+            hkbBehaviorGraph* z = ctx->behavior;
             int e = hkbSymbolIdMap_translateId(z->variableIDMap.unk00, xs->unkC8, self_->syncVariableIndex);
-            v6 = ((unsigned int*)(((Struct_140af8d30_unkD8*)xs->unkD8)->unk10))[e];
-            if (hkbStateMachine_getStateIndex(self_, v6, 0) == -1)
-                v6 = self_->startStateID;
+            startStateId = ((unsigned int*)(((Struct_140af8d30_unkD8*)xs->unkD8)->unk10))[e];
+            if (hkbStateMachine_getStateIndex(self_, startStateId, 0) == -1)
+                startStateId = self_->startStateID;
         }
     }
 
-    if (hkbStateMachine_getStateIndex(self_, v6, 0) == -1 ||
-        !*(char*)&((Struct_140af8d30_v6*)(((char**)self_->states.data)[hkbStateMachine_getStateIndex(self_, v6, 0)]))->unk70) {
+    if (hkbStateMachine_getStateIndex(self_, startStateId, 0) == -1 ||
+        !*(char*)&((Struct_140af8d30_v6*)(((char**)self_->states.data)[hkbStateMachine_getStateIndex(self_, startStateId, 0)]))->unk70) {
         StrBuf s;
         s.capFlags = 0x80000080;
         s.data = s.buf;
         s.size = 1;
         s.buf[0] = 0;
-        Struct_140af8d30_x* x = (Struct_140af8d30_x*)a2->character;
+        Struct_140af8d30_x* x = (Struct_140af8d30_x*)ctx->character;
         Struct_140af8d30_xs* xs = (Struct_140af8d30_xs*)x->unk58;
         const char* name1 = xs ? (const char*)(xs->unk38 & ~1ULL) : "";
         const char* name2 = (const char*)((unsigned long long)self_->name._data & ~1ULL);
@@ -220,14 +221,14 @@ extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* a2, 
         ((hkError*)eh)->message(1, 0xA781B89Fu, s.data, "StateMachine\\hkbStateMachine.cpp", 0xB17);
         char* tbl = (char*)self_->states.data;
         int idx = 0;
-        v6 = ((Struct_140af8d30_tbl_2*)(*(char**)tbl))->unk68;
+        startStateId = ((Struct_140af8d30_tbl_2*)(*(char**)tbl))->unk68;
         long long cnt = self_->states.size;
         if (cnt > 0) {
             long long k = 0;
             char* p = tbl;
             for (;;) {
                 if (*(char*)&((Struct_140af8d30_140af8d30*)(*(char**)p))->unk70) {
-                    v6 = ((Struct_140af8d30_tbl*)(((char**)tbl)[idx]))->unk68;
+                    startStateId = ((Struct_140af8d30_tbl*)(((char**)tbl)[idx]))->unk68;
                     break;
                 }
                 ++idx;
@@ -241,5 +242,5 @@ extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* a2, 
         if (s.capFlags >= 0)
             ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(s.data, (unsigned int)(s.capFlags & 0x3fffffff));
     }
-    return v6;
+    return startStateId;
 }

@@ -4,7 +4,7 @@ extern "C" void hkaNURBS_ControlPoint_operator_b2040(void* a, void* b, double c)
 
 struct Opaque_140cb83e0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140cb83e0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140cb83e0(Opaque_140cb83e0_a1* a1, double divisor /* src: GUESS (medium) */, Opaque_140cb83e0_a3* controlPoint /* src: GUESS (medium) */) {
-    hkaNURBS_ControlPoint_operator_b2040(controlPoint, a1, divisor);
-    return a1;
+extern "C" void* sub_140cb83e0(Opaque_140cb83e0_a1* resultPt /* src: GUESS (medium) */, double divisor /* src: GUESS (medium) */, Opaque_140cb83e0_a3* controlPoint /* src: GUESS (medium) */) {
+    hkaNURBS_ControlPoint_operator_b2040(controlPoint, resultPt, divisor);
+    return resultPt;
 }

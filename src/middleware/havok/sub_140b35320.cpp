@@ -183,11 +183,12 @@ struct Struct_140b35320_p {
 static_assert(sizeof(Struct_140b35320_p) == 0x2990, "Struct_140b35320_p layout");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140b35320(Struct_140b35320_p* world /* src: GUESS (low) */, Struct_140b35320_a* worldInfo /* src: GUESS (medium) */) {
     Struct_140b35320_p* p = world;
     Struct_140b35320_a* a = worldInfo;
     float gravityDistance;
-    float firstRatio, v15, firstDamping, secondRatio, v18, secondDamping, thirdRatio, thirdDamping, reloadedThirdRatio, unk2884, unk1C, unk28AC, fourthRatio, unk28C4;
+    float firstRatio, firstSlope, firstDamping, secondRatio, secondSlope, secondDamping, thirdRatio, thirdDamping, reloadedThirdRatio, unk2884, unk1C, unk28AC, fourthRatio, unk28C4;
     p->unk298C = *(unsigned int*)&a->unk08;
     p->unk2988 = *(unsigned int*)&a->unk0C;
     gravityDistance = (float)((float)(a->unk00 * 0.5f) * a->unk08) * a->unk08;
@@ -253,10 +254,10 @@ extern "C" __int64 sub_140b35320(Struct_140b35320_p* world /* src: GUESS (low) *
         firstRatio = a->unk10 - 1.0f;
         p->unk27F8 = 0xBE800000;
         p->unk27EC = -0.5f / firstRatio;
-        v15 = -0.34999999f / (float)(a->unk10 - 1.0f);
+        firstSlope = -0.34999999f / (float)(a->unk10 - 1.0f);
         firstDamping = -0.5f / firstRatio;
-        p->unk27FC = v15;
-        p->unk2800 = v15 * -0.30000001f;
+        p->unk27FC = firstSlope;
+        p->unk2800 = firstSlope * -0.30000001f;
         p->unk2804 = firstDamping * -1.0f;
         p->unk27F0 = 5.0f / a->unk0C;
         p->unk27F4 = 0.0049999999f / a->unk0C;
@@ -269,10 +270,10 @@ extern "C" __int64 sub_140b35320(Struct_140b35320_p* world /* src: GUESS (low) *
             secondRatio = a->unk14 - 1.0f;
             p->unk2838 = 0xBE800000;
             p->unk282C = -0.5f / secondRatio;
-            v18 = -0.34999999f / (float)(a->unk14 - 1.0f);
+            secondSlope = -0.34999999f / (float)(a->unk14 - 1.0f);
             secondDamping = -0.5f / secondRatio;
-            p->unk283C = v18;
-            p->unk2840 = v18 * -0.30000001f;
+            p->unk283C = secondSlope;
+            p->unk2840 = secondSlope * -0.30000001f;
             p->unk2844 = secondDamping * -1.0f;
             p->unk2830 = 5.0f / a->unk0C;
             p->unk2834 = 0.0049999999f / a->unk0C;

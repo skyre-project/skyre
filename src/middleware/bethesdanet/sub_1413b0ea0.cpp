@@ -9,19 +9,20 @@ extern "C" void (*DAT_143356370)(char*);
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 
-extern "C" void sub_1413b0ea0(Struct_141328320* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1413b0ea0(Struct_141328320* self /* src: GUESS (medium) */) {
     try {
-        if (a1) {
-            a1->unk00 = bnet_HttpRequest_SessionAuthResult_vftable;
-            void (*v2)(void*) = *(void (**)(void*))(&a1->unk23030);
-            if (v2)
-                v2(a1->unk23028);
-            a1->unk23028 = 0;
-            bnet_TextBuffers_Clear((void**)&a1->unk21FB8);
-            bnet_Request_dtor_283c0((char*)a1);
+        if (self) {
+            self->unk00 = bnet_HttpRequest_SessionAuthResult_vftable;
+            void (*releaseFn)(void*) = *(void (**)(void*))(&self->unk23030);
+            if (releaseFn)
+                releaseFn(self->unk23028);
+            self->unk23028 = 0;
+            bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+            bnet_Request_dtor_283c0((char*)self);
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
-                    g_bnet_ModDetails_dtor_ptr((char*)a1);
+                    g_bnet_ModDetails_dtor_ptr((char*)self);
             }
         }
     } catch (...) {

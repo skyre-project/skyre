@@ -27,12 +27,12 @@ struct SPHold {
 };
 }
 
-extern "C" void* sub_14128fae0(void* a1, void* userId /* src: GUESS (medium) */) {
+extern "C" void* sub_14128fae0(void* outNumber /* src: GUESS (medium) */, void* userId /* src: GUESS (medium) */) {
     SPHold s;
     bnet_UserRegistry_FindSession(&s, userId);
     if (s.p)
-        bnet_Session_GetNumber400_Locked((void*)s.p, a1);
+        bnet_Session_GetNumber400_Locked((void*)s.p, outNumber);
     else
-        *(long long*)a1 = s.p;
-    return a1;
+        *(long long*)outNumber = s.p;
+    return outNumber;
 }

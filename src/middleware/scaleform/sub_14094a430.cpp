@@ -92,53 +92,54 @@ extern "C" Obj* DAT_143230778;
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
-extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (low) */, const char* tag /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, const char* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (low) */, const char* tag /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, const char* formName /* src: GUESS (low) */) {
     (void)unusedArg;
     EHGuard eh;
 
-    unsigned int v7 = 0;
+    unsigned int copyLen = 0;
     char* unk00 = (char*)object->unk00;
     unsigned short unk0A = object->unk0A;
-    char* v10 = unk00;
-    char* v11 = unk00;
-    unsigned int v12 = 1;
+    char* oldBuffer = unk00;
+    char* newBuffer = unk00;
+    unsigned int allocLength = 1;
 
     if (1 > unk0A) {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        v11 = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, v12, 0, false);
-        object->unk00 = v11;
-        unk0A = (v11 != nullptr) ? 1 : 0;
+        newBuffer = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, allocLength, 0, false);
+        object->unk00 = newBuffer;
+        unk0A = (newBuffer != nullptr) ? 1 : 0;
         object->unk0A = unk0A;
-        if (unk0A < v12)
-            v12 = unk0A;
-        v10 = v11;
-        if (!v12)
-            v7 = v12 - 1;
+        if (unk0A < allocLength)
+            allocLength = unk0A;
+        oldBuffer = newBuffer;
+        if (!allocLength)
+            copyLen = allocLength - 1;
     }
 
-    const char* v13 = str_Empty_19;
-    if (v10) {
+    const char* emptyText = str_Empty_19;
+    if (oldBuffer) {
         if (unk0A < 1) {
             object->unk08 = 0;
         } else {
-            if (v10 > v13) {
-                if (v10 <= v13 + v7) {
-                    crt_memmove_s_0c1d0(v10, unk0A, v13, v7);
+            if (oldBuffer > emptyText) {
+                if (oldBuffer <= emptyText + copyLen) {
+                    crt_memmove_s_0c1d0(oldBuffer, unk0A, emptyText, copyLen);
                     goto copy_done;
                 }
             }
-            if (v10 != v13)
-                crt_memcpy_s_0c240(v10, unk0A, v13, v7);
+            if (oldBuffer != emptyText)
+                crt_memcpy_s_0c240(oldBuffer, unk0A, emptyText, copyLen);
         copy_done:
-            ((char*)object->unk00)[v7] = 0;
+            ((char*)object->unk00)[copyLen] = 0;
             unsigned short len = 0xFFFF;
-            if (v7 <= 0xFFFF)
-                len = v7;
+            if (copyLen <= 0xFFFF)
+                len = copyLen;
             object->unk08 = len;
-            v11 = (char*)object->unk00;
+            newBuffer = (char*)object->unk00;
         }
-        if (unk00 != v11 && unk00) {
+        if (unk00 != newBuffer && unk00) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(unk00, false);
@@ -153,14 +154,14 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
             BGSEntryPoint_HandleEntryPoint(0x1D, g_pPlayer, object->unk28, (void*)0, &val);
             intptr_t av = mgef->unkC4;
             if (((mgef->unk68 >> 10) & 1) == 0) {
-                float v19;
+                float magnitudeRaw;
                 if ((int)av != -1 && ((((Struct_14094a430_av*)(((char**)((Struct_14094a430_g_ActorValueList_ctor_pTable_h*)g_ActorValueList_ctor_pTable)->unk08)[av]))->unk60 >> 21) & 1) != 0) {
                     val = val * kFloat_100;
-                    v19 = val;
+                    magnitudeRaw = val;
                 } else {
-                    v19 = val;
+                    magnitudeRaw = val;
                 }
-                FormatString_27190(object, "%s%d%s", (const char*)object->unk18, (intptr_t)v19, (const char*)object->unk20);
+                FormatString_27190(object, "%s%d%s", (const char*)object->unk18, (intptr_t)magnitudeRaw, (const char*)object->unk20);
             }
         } else if (!_stricmp(tag, "DUR")) {
             float val = EffectItem_GetDuration(object->unk10);
@@ -178,7 +179,7 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
                 FormatString_27190(object, "%s%d%s", (const char*)object->unk18, area, (const char*)object->unk20);
             }
         } else if (!_stricmp(tag, "GLOBAL")) {
-            Struct_14094a430_glob* glob = (Struct_14094a430_glob*)TESForm_GetFormByEditorID(a4);
+            Struct_14094a430_glob* glob = (Struct_14094a430_glob*)TESForm_GetFormByEditorID(formName);
             if (glob && glob->unk1A == 9) {
                 FormatString_27190(object, "%s%d%s", (const char*)object->unk18, (intptr_t)glob->unk34, (const char*)object->unk20);
             }
@@ -188,5 +189,5 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
     }
 
     const char* res = (const char*)object->unk00;
-    return res ? res : v13;
+    return res ? res : emptyText;
 }

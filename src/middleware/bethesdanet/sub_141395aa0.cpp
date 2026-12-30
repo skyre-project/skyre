@@ -12,10 +12,10 @@ static_assert(sizeof(Struct_141395aa0_a1) == 0x28, "Struct_141395aa0_a1 layout")
 extern "C" long long crt_Query_perf_frequency(void);  // 1415a6eea
 extern "C" long long crt_Query_perf_counter(void);  // 1415a6ee4
 
-extern "C" long long sub_141395aa0(Struct_141395aa0_a1* a1) {
+extern "C" long long sub_141395aa0(Struct_141395aa0_a1* self /* src: GUESS (medium) */) {
     long long freq = crt_Query_perf_frequency();
     long long counter = crt_Query_perf_counter();
     long long result = 1000000000LL * (counter / freq) + (1000000000LL * (counter % freq)) / freq;
-    a1->unk20 = result;
+    self->unk20 = result;
     return result;
 }

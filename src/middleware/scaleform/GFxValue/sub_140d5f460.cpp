@@ -6,13 +6,13 @@
 extern "C" long long GASObject_Finalize_GC(void* self);  // 140d125c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140d5f460(GASMovieClipObject* a1) {
-    int* rc = (int*)a1->pSprite;
+extern "C" long long sub_140d5f460(GASMovieClipObject* self /* src: GUESS (medium) */) {
+    int* rc = (int*)self->pSprite;
     if (rc) {
         if (--*rc == 0) {
             GMemoryHeap* o = GMemory_pGlobalHeap;
             o->vtbl->Free(o, rc);
         }
     }
-    return GASObject_Finalize_GC(a1);
+    return GASObject_Finalize_GC(self);
 }

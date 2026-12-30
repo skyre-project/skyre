@@ -81,7 +81,8 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419eb120[];
 extern "C" char DAT_1419c09c0[];
 
-extern "C" bool* sub_140b404b0(hkpListShape* self, bool* out /* src: GUESS (medium) */, Struct_140b404b0_a3* object /* src: GUESS (low) */, Struct_140b404b0_a4* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool* sub_140b404b0(hkpListShape* self, bool* out /* src: GUESS (medium) */, Struct_140b404b0_a3* object /* src: GUESS (low) */, Struct_140b404b0_a4* castCtx /* src: GUESS (medium) */) {
     Struct_140b404b0_tl* tl = (Struct_140b404b0_tl*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b404b0_cur* cur = (Struct_140b404b0_cur*)tl->unk08;
     if ((unsigned long long)cur < tl->unk18) {
@@ -90,7 +91,7 @@ extern "C" bool* sub_140b404b0(hkpListShape* self, bool* out /* src: GUESS (medi
         cur->unk08 = (unsigned int)t;
         tl->unk08 = (unsigned long long)&cur->unk10;
     }
-    ++a4->unk40;
+    ++castCtx->unk40;
     unsigned hitKey = 0xFFFFFFFFu;
     unsigned index = 0;
     bool anyHit = false;
@@ -106,7 +107,7 @@ extern "C" bool* sub_140b404b0(hkpListShape* self, bool* out /* src: GUESS (medi
                     if (*r) {
                         char* base = (char*)self->childInfo.data;
                         void* item = *(void**)(base + offset);
-                        (*(void (**)(void*, bool*, void*, void*))(*(char**)item + 0x40))(item, &anyHit, object, a4);
+                        (*(void (**)(void*, bool*, void*, void*))(*(char**)item + 0x40))(item, &anyHit, object, castCtx);
                         hitKey = anyHit ? index : hitKey;
                     }
                 }
@@ -117,22 +118,22 @@ extern "C" bool* sub_140b404b0(hkpListShape* self, bool* out /* src: GUESS (medi
         }
     } else if (self->childInfo.size > 0) {
         unsigned childMask = 1;
-        long long v14 = 0;
+        long long childOffset = 0;
         do {
             if (index >= 0x100 || (childMask & ((unsigned*)&self->enabledChildren[0])[((unsigned long long)index >> 5)]) != 0) {
                 char* base = (char*)self->childInfo.data;
-                void* item = *(void**)(base + v14);
-                (*(void (**)(void*, bool*, void*, void*))(*(char**)item + 0x40))(item, &anyHit, object, a4);
+                void* item = *(void**)(base + childOffset);
+                (*(void (**)(void*, bool*, void*, void*))(*(char**)item + 0x40))(item, &anyHit, object, castCtx);
                 hitKey = anyHit ? index : hitKey;
             }
             ++index;
             childMask = _rotl(childMask, 1);
-            v14 += 0x20;
+            childOffset += 0x20;
         } while ((int)index < self->childInfo.size);
     }
-    --a4->unk40;
+    --castCtx->unk40;
     if (hitKey != 0xFFFFFFFFu)
-        *&((unsigned*)(((Struct_140b404b0_self*)a4)->unk20))[(long long)a4->unk40] = hitKey;
+        *&((unsigned*)(((Struct_140b404b0_self*)castCtx)->unk20))[(long long)castCtx->unk40] = hitKey;
     Struct_140b404b0_tl2* tl2 = (Struct_140b404b0_tl2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b404b0_cur2* cur2 = (Struct_140b404b0_cur2*)tl2->unk08;
     if ((unsigned long long)cur2 < tl2->unk18) {

@@ -27,8 +27,8 @@ extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" void bnet_ServerAddress_dtor(char* a1);  // 1412f9f40
-extern "C" void* bnet_ServerAddress_assign_83fd0(void* a1, void* other);  // 141383fd0
+extern "C" void bnet_ServerAddress_dtor(char* self);  // 1412f9f40
+extern "C" void* bnet_ServerAddress_assign_83fd0(void* dest, void* other);  // 141383fd0
 extern "C" long long bnet_HttpConnection_ctor(void* a1, void* other);  // 1413d2c80
 extern "C" long long bnet_HttpConnection_dtor(void* a1);  // 1413d2cf0
 extern "C" void std_vector_Emplace_reallocate_e38c0(void* elements, void* position, void* entry);  // 1413e38c0

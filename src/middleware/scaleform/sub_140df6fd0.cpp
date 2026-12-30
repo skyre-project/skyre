@@ -78,7 +78,7 @@ static_assert(sizeof(Struct_140df6fd0_p) == 0x3F0, "Struct_140df6fd0_p layout");
 }
 extern "C" char vtbl_141a3c310[];
 extern "C" char vtbl_141a3c328[];
-extern "C" void* GFxLoaderTask_ctor(void* a1, GFxLoadStates* pls, int flags);  // 140df3970
+extern "C" void* GFxLoaderTask_ctor(void* loadTask, GFxLoadStates* pls, int flags);  // 140df3970
 extern "C" GVClass_141a2dab0* GFxStream_ctor_77e00(void* self, void* file, void* heap, void* log, void* parseControl);  // 140d77e00
 extern "C" void GString_ctor_fc9d0(void* p);  // 140cfc9d0
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0

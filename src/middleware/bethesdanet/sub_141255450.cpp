@@ -31,22 +31,22 @@ struct Frame {
 };
 }
 
-extern "C" __int64 sub_141255450(Struct_141255450_self* self, Rec* object /* src: GUESS (low) */, int kind /* src: GUESS (medium) */, __int64 reportReason /* src: GUESS (medium) */, Struct_141255450_a5* a5) {
+extern "C" __int64 sub_141255450(Struct_141255450_self* self, Rec* object /* src: GUESS (low) */, int kind /* src: GUESS (medium) */, __int64 reportReason /* src: GUESS (medium) */, Struct_141255450_a5* callbackHolder /* src: GUESS (medium) */) {
     __int64 r = -1;
     if (((char*)self)[9] && self->unkE0) {
         Frame f;
         f.v16 = 0;
-        char* o = a5->unk38;
+        char* o = callbackHolder->unk38;
         if (o)
             f.v16 = (*(__int64 (**)(void*, void*))(*(char**)o))(o, f.v15);
         Rec* p = BSPlatform_ContentId_ContentId_Copy((Rec*)f.v17, object);
         r = BSPlatform_Mods_ReportContent((char*)self->unkE0, p, kind, reportReason, f.v15);
     }
     BSPlatform_ContentId_dtor((char*)object);
-    char* unk38 = a5->unk38;
+    char* unk38 = callbackHolder->unk38;
     if (unk38) {
-        (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)a5);
-        a5->unk38 = 0;
+        (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)callbackHolder);
+        callbackHolder->unk38 = 0;
     }
     return r;
 }

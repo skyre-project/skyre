@@ -187,7 +187,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
 
     {
         NiAVObject* originalNode = targetObject;
-        char skipRoomCheck = 0, local_138 = 0, local_137 = 0;
+        char skipRoomCheck = 0, roomFound = 0, roomRejected = 0;
         unsigned char formTypeOffset = targetRef->data.objectReference->formType - 0x2b;
         if (bUseMultibounds_General == 0 || ExtraDataList_GetMultiBoundRef((long long*)&targetRef->extraList) != 0 ||
             (formTypeOffset < 0x2d && ((0x100000000183ULL >> (formTypeOffset & 0x3f)) & 1) != 0)) {
@@ -211,34 +211,34 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
 
             TESObjectREFR* multiboundRef = ExtraDataList_GetMultiBoundRef((long long*)&targetRef->extraList);
             if (multiboundRef != nullptr && forceRecheck == 0) {
-                char handleBuffer[4], local_90[4], local_94[4], local_98[4], local_9c[4];
+                char handleBuffer[4], linkedRoomBuf[4], portalKeyBuf[4], secondRoomBuf[4], secondRoomKeyBuf[4];
                 int* k = (int*)multiboundRef->GetHandle((unsigned*)handleBuffer);
                 NiTMap_SetAt(gatherMap, k, 1);
-                local_138 = TESObjectCELL_TestObjectAgainstRoom((long long)this, targetRef, targetObject, multiboundRef, &local_137, 0);
-                if (local_138 == 0) {
+                roomFound = TESObjectCELL_TestObjectAgainstRoom((long long)this, targetRef, targetObject, multiboundRef, &roomRejected, 0);
+                if (roomFound == 0) {
                     Struct_1402ca230_it* it = (Struct_1402ca230_it*)sub_14016b6b0((unsigned long long)&multiboundRef->extraList);
                     while (it != 0) {
                         long long itemRef = 0;
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((long long)it, &itemRef);
                         if (itemRef != 0) {
                             BaseExtraList* base = (BaseExtraList*)(itemRef + 0x70);
-                            long long u = ExtraDataList_GetPortalLinkedRoomRef(base, local_90, 0);
+                            long long u = ExtraDataList_GetPortalLinkedRoomRef(base, linkedRoomBuf, 0);
                             TESObjectREFR* portalRef = 0;
                             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(u, (long long*)&portalRef);
                             TESObjectREFR* lastPortalRef = portalRef;
                             if (portalRef != 0) {
-                                int* portalKey = (int*)portalRef->GetHandle((unsigned*)local_94);
+                                int* portalKey = (int*)portalRef->GetHandle((unsigned*)portalKeyBuf);
                                 NiTMap_SetAt(gatherMap, portalKey, 1);
-                                local_138 = TESObjectCELL_TestObjectAgainstRoom((long long)this, targetRef, targetObject, lastPortalRef, &local_137, 0);
+                                roomFound = TESObjectCELL_TestObjectAgainstRoom((long long)this, targetRef, targetObject, lastPortalRef, &roomRejected, 0);
                             }
-                            if (local_138 == 0) {
-                                long long secondRoomHandle = ExtraDataList_GetPortalLinkedRoomRef(base, local_98, 1);
+                            if (roomFound == 0) {
+                                long long secondRoomHandle = ExtraDataList_GetPortalLinkedRoomRef(base, secondRoomBuf, 1);
                                 long long secondRoomRef = 0;
                                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(secondRoomHandle, &secondRoomRef);
                                 long long secondRoom = secondRoomRef;
                                 if (secondRoomRef != 0) {
-                                    local_138 = TESObjectCELL_TestObjectAgainstRoom((long long)this, targetRef, targetObject, (TESObjectREFR*)secondRoomRef, &local_137, 0);
-                                    int* secondRoomKey = (int*)((TESObjectREFR*)secondRoom)->GetHandle((unsigned*)local_9c);
+                                    roomFound = TESObjectCELL_TestObjectAgainstRoom((long long)this, targetRef, targetObject, (TESObjectREFR*)secondRoomRef, &roomRejected, 0);
+                                    int* secondRoomKey = (int*)((TESObjectREFR*)secondRoom)->GetHandle((unsigned*)secondRoomKeyBuf);
                                     NiTMap_SetAt(gatherMap, secondRoomKey, 1);  // retail: LOBYTE(r8) = 1 like the other two inserts
                                     RelRef(secondRoom);
                                     lastPortalRef = portalRef;
@@ -261,7 +261,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
             long long* savedMap = (long long*)multiboundMap;
             long long* roomEntry = (long long*)NiTObjectArray_FindFirstNonNull((long long*)multiboundMap);
 
-            while (roomEntry != 0 && local_138 == 0) {
+            while (roomEntry != 0 && roomFound == 0) {
                 long long* heldRoom = 0;
                 long long* handleSlot = roomEntry + 1;
                 unsigned roomHandle = *handleSlot;
@@ -318,20 +318,20 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
                                 NiNode* pp = (NiNode*)targetRef->parentCell->GetMultiBoundNode(&roomKey);
                                 if (pp != 0) {
                                     ((void (*)(long long*, long long, int))(*(const NiNode_vtbl**)pp)->AttachChild)((long long*)pp, (long long)originalNode, 1);
-                                    local_138 = 1;
+                                    roomFound = 1;
                                     TESObjectREFR_SetMultiBoundRef(targetRef, (long long)targetObject);
                                 }
                             } else {
                                 long long secondRoom = (long long)((BSMultiBoundNode*)roomNode)->GetMultiBoundRoom();
                                 if (secondRoom == 0) {
                                     if (TESObjectREFR_QCenterInsideMultibound(targetRef, lVar11b) != 0) {
-                                        char handleScratch[8], local_88[4];
+                                        char handleScratch[8], targetHandleBuf[4];
                                         char insertOutput[8];
                                         // retail +0x6f0: only the spin lock DAT_1431df130 is taken (an extra sub_1401b4d80 on the map
                                         // DAT_14207bb10 itself spun on its vtable bytes)
                                         BSRecursiveLock_Lock(&g_BSTHashMap_Remove_c99d0_lock, 0);
                                         int* kk = (int*)TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)targetObject, (unsigned*)handleScratch);
-                                        int* targetKey = (int*)targetRef->GetHandle((unsigned*)local_88);
+                                        int* targetKey = (int*)targetRef->GetHandle((unsigned*)targetHandleBuf);
                                         BSTScatterTable_Insert_d0380(g_TESObjectCELL_TestObjectAgainstMultibounds_data, (long long)targetKey, (long long)kk, insertOutput);
                                         _mm_lfence();
                                         if (g_BSTHashMap_Remove_c99d0_lock == (long)GetCurrentThreadId()) {
@@ -372,7 +372,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
                                         BSPortalGraph_DetachAlwaysRenderChild(rt, (long long)originalNode);
                                     }
                                 } else {
-                                    char cv = TESObjectCELL_TestObjectAgainstRoom((long long)this, targetRef, originalNode, (TESObjectREFR*)targetObject, &local_137, forceRecheck);
+                                    char cv = TESObjectCELL_TestObjectAgainstRoom((long long)this, targetRef, originalNode, (TESObjectREFR*)targetObject, &roomRejected, forceRecheck);
                                     if (cv != 0) {
                                         RelRef((long long)targetObject);
                                         relNi1(heldRoom);
@@ -392,7 +392,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
             }
 
             // LAB_1402caa54 fallback
-            if (local_138 == 0 && local_137 == 0) {
+            if (roomFound == 0 && roomRejected == 0) {
                 long long* room = (long long*)TESObjectCELL_GetPortalGraph((long long)this);
                 savedMap = room;
                 targetObject = originalNode;

@@ -4,15 +4,15 @@
 
 extern "C" void bnet_FixedVector_bnet_OwnedPointer_Destroy(void* p);  // 141432350
 
-extern "C" void* sub_1414722b0(void* unusedArg /* src: GUESS (low) */, char* a2, char* a3) {
+extern "C" void* sub_1414722b0(void* unusedArg /* src: GUESS (low) */, char* begin /* src: GUESS (medium) */, char* end /* src: GUESS (medium) */) {
     void* result;
-    if (a2 != a3) {
-        char* v = a2;
+    if (begin != end) {
+        char* v = begin;
         do {
             if (v)
                 bnet_FixedVector_bnet_OwnedPointer_Destroy(v);
             v += 0x948;
-        } while (v != a3);
+        } while (v != end);
     }
     return result;
 }

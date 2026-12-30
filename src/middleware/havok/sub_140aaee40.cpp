@@ -11,16 +11,17 @@ extern "C" char DAT_1419bf0c0[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
-extern "C" hkOstream* sub_140aaee40(hkOstream* a1, hkMemoryTrack* buf /* name src: FO4_PDB */ /* src: FO4_PDB */) {
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1FFFF;
-    *(char**)a1 = hkOstream_vftable;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkOstream* sub_140aaee40(hkOstream* self /* src: GUESS (high) */, hkMemoryTrack* buf /* name src: FO4_PDB */ /* src: FO4_PDB */) {
+    *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
+    *(char**)self = hkOstream_vftable;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    hkMemoryTrackStreamWriter* v5 = (hkMemoryTrackStreamWriter*)obj->blockAlloc(0x20);
-    v5->track = buf;
-    v5->ownerShip = 1;
-    *(unsigned int*)&v5->memSizeAndFlags = 0x1FFFF;
-    *(char**)v5 = hkMemoryTrackStreamWriter_vftable;
-    a1->writer = v5;
-    return a1;
+    hkMemoryTrackStreamWriter* trackWriter = (hkMemoryTrackStreamWriter*)obj->blockAlloc(0x20);
+    trackWriter->track = buf;
+    trackWriter->ownerShip = 1;
+    *(unsigned int*)&trackWriter->memSizeAndFlags = 0x1FFFF;
+    *(char**)trackWriter = hkMemoryTrackStreamWriter_vftable;
+    self->writer = trackWriter;
+    return self;
 }

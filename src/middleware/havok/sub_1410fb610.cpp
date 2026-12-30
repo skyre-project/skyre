@@ -197,6 +197,7 @@ struct EdgeRef {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int32_t* vertex /* name src: FO4_PDB */, EdgeRef* root /* name src: FO4_PDB */, __m128i* horizon /* name src: FO4_PDB */) {
     Struct_1410fb610_f* f = (Struct_1410fb610_f*)root->face;
     if (!f)
@@ -256,9 +257,9 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int
     for (int64_t k = 3; k != 0; --k, ++vtxIt) {
         Struct_1410fb610_v* v = (Struct_1410fb610_v*)*vtxIt;
         if (--v->unk30 == 0) {
-            Struct_1410fb610_v2* v2 = (Struct_1410fb610_v2*)*vtxIt;
-            Struct_1410fb610_next* next = (Struct_1410fb610_next*)v2->unk00;
-            char* prev = (char*)v2->unk08;
+            Struct_1410fb610_v2* vertRecord = (Struct_1410fb610_v2*)*vtxIt;
+            Struct_1410fb610_next* next = (Struct_1410fb610_next*)vertRecord->unk00;
+            char* prev = (char*)vertRecord->unk08;
             if (next)
                 next->unk08 = prev;
             if (prev)
@@ -267,7 +268,7 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int
                 hull->unk28 = next;
             --hull->unk30;
 
-            Struct_1410fb610_page* page = (Struct_1410fb610_page*)v2->unk40;
+            Struct_1410fb610_page* page = (Struct_1410fb610_page*)vertRecord->unk40;
             if (--page->unkA18 == 0) {
                 Struct_1410fb610_pPrev* pPrev = (Struct_1410fb610_pPrev*)page->unkA08;
                 char* pNext = (char*)page->unkA10;

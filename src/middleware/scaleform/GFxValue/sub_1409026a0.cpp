@@ -104,12 +104,12 @@ struct RefPtr {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1409026a0(BarterMenu* a1) {
+extern "C" void sub_1409026a0(BarterMenu* menu /* src: GUESS (high) */) {
     RefCtx ctx(BarterMenu_hVendorRef);
-    ItemList_ClearItems(a1->itemList);
+    ItemList_ClearItems(menu->itemList);
     ctx.flag0 = false;
     Opaque_1409026a0_v2* changes = (Opaque_1409026a0_v2*)(sub_14022b2c0_ptr(g_pPlayer));
-    ItemList_AddItemsOfContainer((char*)a1->itemList, (char*)changes, reinterpret_cast<char*>(&ctx));
+    ItemList_AddItemsOfContainer((char*)menu->itemList, (char*)changes, reinterpret_cast<char*>(&ctx));
 
     RefPtr tmp;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&BarterMenu_hVendorRef, &tmp.p);
@@ -117,7 +117,7 @@ extern "C" void sub_1409026a0(BarterMenu* a1) {
     TESDataHandler_CreateBarterContainer(g_pTESDataHandler, (char*)rbx);
     ctx.flag0 = true;
     ItemList_AddItemsOfContainer(
-        (char*)a1->itemList,
+        (char*)menu->itemList,
         *(char**)&((TESDataHandler*)g_pTESDataHandler)->merchantInventory,
         reinterpret_cast<char*>(&ctx));
 }

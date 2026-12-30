@@ -15,21 +15,21 @@ static_assert(sizeof(Struct_1412d8fd0_v7) == 0xC, "Struct_1412d8fd0_v7 layout");
 extern "C" void* DAT_143356368;
 extern "C" long long bnet_Mods_DeleteMediaRequest_ctor(void* obj, void* pair, long long mediaId, long long callback);  // 141362350
 
-extern "C" long long sub_1412d8fd0(long long* a1, long long mediaId /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+extern "C" long long sub_1412d8fd0(long long* sharedRef /* src: GUESS (medium) */, long long mediaId /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     struct Pair {
         long long lo;
         long long hi;
     };
     void* obj = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
-    Struct_1412d8fd0_v7* controlBlock = (Struct_1412d8fd0_v7*)a1[1];
+    Struct_1412d8fd0_v7* controlBlock = (Struct_1412d8fd0_v7*)sharedRef[1];
     Pair p;
     p.lo = 0;
     p.hi = 0;
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->unk08);
-        controlBlock = (Struct_1412d8fd0_v7*)a1[1];
+        controlBlock = (Struct_1412d8fd0_v7*)sharedRef[1];
     }
-    long long sessionObject = *a1;
+    long long sessionObject = *sharedRef;
     p.hi = (long long)controlBlock;
     p.lo = sessionObject;
     return bnet_Mods_DeleteMediaRequest_ctor(obj, &p, mediaId, callback);

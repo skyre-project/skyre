@@ -51,15 +51,15 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_140d0a930(long long* self) {
     Struct_140d0a930_rbx* rbx = (Struct_140d0a930_rbx*)*self;
     if (rbx->unk08 == nullptr) {
-        unsigned long long sourceText, v8;
+        unsigned long long sourceText, lowerCopy;
         void** r = GString_ctor_fc860((void**)&sourceText, (const char*)rbx->unk00);
-        GString_ToLower((unsigned long long*)r, &v8);
+        GString_ToLower((unsigned long long*)r, &lowerCopy);
         if (_InterlockedExchangeAdd(&((GString__DataDesc*)(sourceText & ~3ULL))->RefCount, -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(sourceText & ~3ULL));
         GASStringManager* rsi = (GASStringManager*)*(char**)((unsigned long long)rbx & ~0x7FFULL);
-        const char* str = ((GString__DataDesc*)(v8 & ~3ULL))->Data;
+        const char* str = ((GString__DataDesc*)(lowerCopy & ~3ULL))->Data;
         Struct_140d0a930_v5* unk40;
-        if (((v8 & ~3ULL) + 0xC) == 0) {
+        if (((lowerCopy & ~3ULL) + 0xC) == 0) {
             unk40 = (Struct_140d0a930_v5*)(void*)rsi->pEmptyStringNode;
         } else {
             unsigned long long n = -1;
@@ -74,7 +74,7 @@ extern "C" void sub_140d0a930(long long* self) {
             if (unk40 != (void*)rbx)
                 ++unk40->unk10;
         }
-        if (_InterlockedExchangeAdd(&((GString__DataDesc*)(v8 & ~3ULL))->RefCount, -1) - 1 == 0)
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v8 & ~3ULL));
+        if (_InterlockedExchangeAdd(&((GString__DataDesc*)(lowerCopy & ~3ULL))->RefCount, -1) - 1 == 0)
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(lowerCopy & ~3ULL));
     }
 }

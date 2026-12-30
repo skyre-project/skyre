@@ -43,16 +43,16 @@ struct Holder {
 };
 }
 
-extern "C" void** sub_1412848f0(Struct_1412848f0_a1* a1, void** out) {
+extern "C" void** sub_1412848f0(Struct_1412848f0_a1* source /* src: GUESS (medium) */, void** out) {
     Struct_1412848f0_obj* obj = (Struct_1412848f0_obj*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_MOTD_Messages_bnet_HttpResponseInfo_vftable;
     void** dst = (void**)&obj->unk08;
     dst[0] = 0;
     dst[1] = 0;
-    void** src = (void**)&a1->unk08;
+    void** src = (void**)&source->unk08;
     if (dst != src) {
         void* f = src[0];
-        if (f && f == (char*)&a1->unk18) {
+        if (f && f == (char*)&source->unk18) {
             {
                 Holder tmp;
                 void* r = (*(void* (**)(void*, void*, void*, int))(*(char**)f + 0x18))(f, &tmp, &obj->unk18, 0x60);
@@ -69,8 +69,8 @@ extern "C" void** sub_1412848f0(Struct_1412848f0_a1* a1, void** out) {
             bnet_std_Functional_assign_82690(dst, src);
         }
     }
-    bnet_CallbackParams_ctor_810c0(&obj->unk78, &a1->unk78);
-    ((char*)obj)[0x4c8] = ((char*)a1)[0x4c8];
+    bnet_CallbackParams_ctor_810c0(&obj->unk78, &source->unk78);
+    ((char*)obj)[0x4c8] = ((char*)source)[0x4c8];
     obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_MOTD_Messages_bnet_HttpResponseInfo_vftable;
     out[0] = obj;
     out[1] = (void*)bnet_DeleteObject_7f1c0;

@@ -14,15 +14,16 @@ static_assert(sizeof(Struct_140e76fb0_a1) == 0x2A, "Struct_140e76fb0_a1 layout")
 }
 
 // sub_140e76fb0  name: GFxTextHighlighter::fk03_GetClampedCount  // src: GUESS (confidence: low) (Returns clamped non-negative count from +0x1D or +0x28, selected by bit 31 of +0x0; class unknown)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Returns clamped positive count from +0x1D (if bit 31 of +0x0 is set) or +0x28.
 int GFxTextHighlighter::fk03_GetClampedCount() {
     SKD_FN(140e76fb0);
-    const Struct_140e76fb0_a1* a1 = (const Struct_140e76fb0_a1*)this;
-    if ((uint8_t)(*(const uint32_t*)a1 >> 31)) {
-        int8_t v = a1->unk1D;
+    const Struct_140e76fb0_a1* self = (const Struct_140e76fb0_a1*)this;
+    if ((uint8_t)(*(const uint32_t*)self >> 31)) {
+        int8_t v = self->unk1D;
         return v > 0 ? v : 0;
     }
-    int16_t v = a1->unk28;
+    int16_t v = self->unk28;
     if (v > 0)
         return v;
     return 0;

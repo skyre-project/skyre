@@ -15,6 +15,7 @@ static_assert(sizeof(Struct_140c46840_a2) == 0x10, "Struct_140c46840_a2 layout")
 
 extern "C" void hkVectorN_setSize(void* self, int n);  // 140c46c50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c46840(void** self, Struct_140c46840_a2* rhs /* src: GUESS (medium) */) {
     hkVectorN_setSize(self, rhs->unk08);
     __m128* result = (__m128*)*self;
@@ -24,8 +25,8 @@ extern "C" void* sub_140c46840(void** self, Struct_140c46840_a2* rhs /* src: GUE
     if (result != dstEnd) {
         do {
             __m128 element = *unk00++;
-            __m128* v8 = result++;
-            *v8 = element;
+            __m128* destQuad = result++;
+            *destQuad = element;
         } while (result != dstEnd);
     }
     return result;

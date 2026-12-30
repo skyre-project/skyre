@@ -5,21 +5,22 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140c68b00(Struct_140c68b00* p) {
     long long result;
-    int v1 = p->unk1C;
+    int secondCapFlags = p->unk1C;
     p->unk18 = 0;
-    if (v1 >= 0) {
+    if (secondCapFlags >= 0) {
         void* obj = hkContainerHeapAllocator_s_alloc;
-        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)((hkMemoryAllocator*)obj, p->unk10, (v1 & 0x3fffffff) << 4);
+        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)((hkMemoryAllocator*)obj, p->unk10, (secondCapFlags & 0x3fffffff) << 4);
     }
     p->unk10 = 0;
     p->unk1C = 0x80000000;
-    int v4 = p->unk0C;
+    int firstCapFlags = p->unk0C;
     p->unk08 = 0;
-    if (v4 >= 0) {
+    if (firstCapFlags >= 0) {
         void* obj = hkContainerHeapAllocator_s_alloc;
-        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)((hkMemoryAllocator*)obj, p->unk00, (v4 & 0x3fffffff) << 4);
+        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)((hkMemoryAllocator*)obj, p->unk00, (firstCapFlags & 0x3fffffff) << 4);
     }
     p->unk0C = 0x80000000;
     p->unk00 = 0;

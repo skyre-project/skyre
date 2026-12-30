@@ -3,12 +3,13 @@
 #include "types/Struct_141281810.h"
 #include <windows.h>
 typedef void* (*FnT)(void*);
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412819a0(Struct_141281810* self) {
     void* result = 0;
     try {
-        FnT v2 = *(FnT*)&self->unk88;
-        if (v2)
-            v2(self->unk80);
+        FnT destroyFn = *(FnT*)&self->unk88;
+        if (destroyFn)
+            destroyFn(self->unk80);
         self->unk80 = 0;
         result = self->unk10;
         if (result)

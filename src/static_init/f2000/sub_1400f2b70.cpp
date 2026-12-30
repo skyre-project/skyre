@@ -14,19 +14,20 @@ extern "C" char DAT_141ac4938[];
 extern "C" char DAT_141ac4978[];
 extern "C" char DAT_141ac49f0[];
 
-extern "C" __int64 sub_1400f2b70(__int64 a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1400f2b70(__int64 singletonSrc /* src: GUESS (medium) */) {
   try {
     int savedID = MovementMessageBlocked_GetClassType_icrc;
     if (!savedID) {
       BSCRC32_GenerateCRC_e2240((unsigned*)&MovementMessageBlocked_GetClassType_icrc, "MovementMessageBlocked", 0);
       savedID = MovementMessageBlocked_GetClassType_icrc;
     }
-    int v5 = savedID;
+    int typeID = savedID;
     DAT_143350a98 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessageBlocked_MovementMessage_BSTSmartPointerPathingFactoryMana;
     void* factory = (void*)&DAT_143350a98;
     char inserted;
-    Struct_1407a6be0* factoryTable = (Struct_1407a6be0*)((char*)BSTSingletonImplicit_QInstance_a6e20((void*)a1) + 8);  // src: GUESS (confidence: low) (read off the code: v2 -> Struct_1407a6be0)
-    BSTScatterTable_Insert_a6be0((void*)factoryTable, &v5, &factory, &inserted);
+    Struct_1407a6be0* factoryTable = (Struct_1407a6be0*)((char*)BSTSingletonImplicit_QInstance_a6e20((void*)singletonSrc) + 8);  // src: GUESS (confidence: low) (read off the code: v2 -> Struct_1407a6be0)
+    BSTScatterTable_Insert_a6be0((void*)factoryTable, &typeID, &factory, &inserted);
     DAT_143350a98 = (void*)AutoRegisterPathing_MovementMessageBlocked_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vftable;
   } catch (...) {
     throw;

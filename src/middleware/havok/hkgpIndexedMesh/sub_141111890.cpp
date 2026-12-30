@@ -70,32 +70,33 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(void* self, char* alloc, int count);  // 140aa6d10
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
-extern "C" char* sub_141111890(hkgpIndexedMesh* a1) {
-    *(int*)&a1->memSizeAndFlags = 0x1FFFF;
-    a1->unk10 = 0;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
-    a1->unk28 = 0;
-    a1->unk30 = 0;
-    a1->unk38 = 0;
-    (*(void**)a1) = hkgpIndexedMesh_vftable;
-    Struct_141111890_p* p = (Struct_141111890_p*)&a1->unk40;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" char* sub_141111890(hkgpIndexedMesh* self /* src: GUESS (high) */) {
+    *(int*)&self->memSizeAndFlags = 0x1FFFF;
+    self->unk10 = 0;
+    self->unk18 = 0;
+    self->unk20 = 0;
+    self->unk28 = 0;
+    self->unk30 = 0;
+    self->unk38 = 0;
+    (*(void**)self) = hkgpIndexedMesh_vftable;
+    Struct_141111890_p* p = (Struct_141111890_p*)&self->unk40;
     p->unk00 = 0;
     p->unk08 = 0;
     p->unk0C = 0xFFFFFFFFu;
-    a1->unk50 = 0;
-    a1->unk58 = 0;
-    a1->unk5C = 0x80000000u;
-    a1->unk60 = 0;
-    a1->unk70 = 0;
-    a1->unk78 = 0;
-    a1->unk7C = 0x80000000u;
+    self->unk50 = 0;
+    self->unk58 = 0;
+    self->unk5C = 0x80000000u;
+    self->unk60 = 0;
+    self->unk70 = 0;
+    self->unk78 = 0;
+    self->unk7C = 0x80000000u;
     hkMapBase_unsigned_long_long_unsigned_long_long_reserve(p, hkContainerHeapAllocator_s_alloc, 0x407);
 
-    int i = a1->unk58 - 1;
+    int i = self->unk58 - 1;
     long long idx = i;
     if (i >= 0) {
-        char* e = (char*)&((Struct_141111890_unk407C_el*)(((Struct_141111890_unk50*)(Struct_141111890_a1_unk50*)a1->unk50)->unk0C))[idx];
+        char* e = (char*)&((Struct_141111890_unk407C_el*)(((Struct_141111890_unk50*)(Struct_141111890_a1_unk50*)self->unk50)->unk0C))[idx];
         do {
             int r8 = *(int*)e;
             *(int*)(e - 4) = 0;
@@ -108,19 +109,19 @@ extern "C" char* sub_141111890(hkgpIndexedMesh* a1) {
         } while (idx >= 0);
     }
 
-    a1->unk58 = 0;
-    a1->unk60 = 0;
-    if ((a1->unk5C & 0x3FFFFFFFu) < 0x407u) {
-        int v7 = 0x407;
-        if (2 * (int)(a1->unk5C & 0x3FFFFFFFu) > 0x407)
-            v7 = 2 * (int)(a1->unk5C & 0x3FFFFFFFu);
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)(Struct_141111890_a1_unk50**)&a1->unk50, v7, 0x10);
+    self->unk58 = 0;
+    self->unk60 = 0;
+    if ((self->unk5C & 0x3FFFFFFFu) < 0x407u) {
+        int reserveCount = 0x407;
+        if (2 * (int)(self->unk5C & 0x3FFFFFFFu) > 0x407)
+            reserveCount = 2 * (int)(self->unk5C & 0x3FFFFFFFu);
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)(Struct_141111890_a1_unk50**)&self->unk50, reserveCount, 0x10);
     }
 
-    int j = a1->unk58 - 0x408;
+    int j = self->unk58 - 0x408;
     long long idx2 = j;
     if (j >= 0) {
-        char* e = (char*)&((Struct_141111890_unk407C_el*)(((Struct_141111890_unk50*)(Struct_141111890_a1_unk50*)a1->unk50)->unk407C))[idx2];
+        char* e = (char*)&((Struct_141111890_unk407C_el*)(((Struct_141111890_unk50*)(Struct_141111890_a1_unk50*)self->unk50)->unk407C))[idx2];
         do {
             int r8 = *(int*)e;
             *(int*)(e - 4) = 0;
@@ -133,9 +134,9 @@ extern "C" char* sub_141111890(hkgpIndexedMesh* a1) {
         } while (idx2 >= 0);
     }
 
-    long long n = a1->unk58;
+    long long n = self->unk58;
     int cnt = 0x407 - (int)n;
-    Struct_141111890_q* q = (Struct_141111890_q*)((Struct_141111890_unk50_el*)(Struct_141111890_a1_unk50*)a1->unk50)[n].unk00;
+    Struct_141111890_q* q = (Struct_141111890_q*)((Struct_141111890_unk50_el*)(Struct_141111890_a1_unk50*)self->unk50)[n].unk00;
     long long rem = cnt;
     if (cnt > 0) {
         do {
@@ -148,9 +149,9 @@ extern "C" char* sub_141111890(hkgpIndexedMesh* a1) {
             --rem;
         } while (rem);
     }
-    a1->unk58 = 0x407;
+    self->unk58 = 0x407;
     for (long long k = 0; k < 0x4070; k += 0x10)
-        *(int*)(k + (char*)((Struct_141111890_unk50*)(Struct_141111890_a1_unk50*)a1->unk50)->unk08) = 0;
-    a1->unk68 = 0;
-    return (char*)a1;
+        *(int*)(k + (char*)((Struct_141111890_unk50*)(Struct_141111890_a1_unk50*)self->unk50)->unk08) = 0;
+    self->unk68 = 0;
+    return (char*)self;
 }

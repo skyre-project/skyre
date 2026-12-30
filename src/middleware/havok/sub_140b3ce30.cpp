@@ -25,26 +25,27 @@ extern "C" char DAT_1419e68b0[];
 extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkpCollisionFilter* sub_140b3ce30(hkpCollisionFilter* self, char a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpCollisionFilter* sub_140b3ce30(hkpCollisionFilter* self, char flags /* src: GUESS (high) */) {
     ((Struct_140b3ce30_self*)self)->unk28 = hkpRayCollidableFilter_vftable;
     ((Struct_140b3ce30_self*)self)->unk20 = hkpRayShapeCollectionFilter_vftable;
     ((Struct_140b3ce30_self*)self)->unk18 = hkpShapeCollectionFilter_vftable;
     ((Struct_140b3ce30_self*)self)->unk10 = hkpCollidableCollidableFilter_vftable;
     *(void**)self = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
+    if ((flags & 1) == 0)
         return self;
-    if ((a2 & 4) != 0) {
+    if ((flags & 4) != 0) {
         ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x48);
         return self;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v4;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v4 = 0x48;
+        allocSize = 0x48;
     else
-        v4 = w;
+        allocSize = w;
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tv->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, allocSize);
     return self;
 }

@@ -18,10 +18,11 @@ struct Guard {
 
 extern "C" void** bnet_std_Functional_ctor_f8210(void** self, void* target, void** buffer, size_t room);  // 1412f8210
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1412fb630(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    void** v9 = out;
+    void** target = out;
     Guard g;
-    void** functional = bnet_std_Functional_ctor_f8210((void**)&g, &v9, (void**)buffer, room);
+    void** functional = bnet_std_Functional_ctor_f8210((void**)&g, &target, (void**)buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

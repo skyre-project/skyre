@@ -12,10 +12,10 @@ static_assert(sizeof(Struct_140124200_p) == 0x178, "Struct_140124200_p layout");
 struct Rec;
 extern "C" Rec* MarketplaceContent_ctor_bdf90(Rec* self);  // 1415bdf90
 
-extern "C" Rec* sub_140124200(void* allocator /* src: GUESS (medium) */, Rec* a2, unsigned long long count /* src: GUESS (low) */) {
+extern "C" Rec* sub_140124200(void* allocator /* src: GUESS (medium) */, Rec* srcBegin /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (low) */) {
   try {
     void* volatile saved = *(void**)allocator;
-    Rec* p = a2;
+    Rec* p = srcBegin;
     for (unsigned long long i = count; i; --i) {
       MarketplaceContent_ctor_bdf90(p);
       p = (Rec*)((Struct_140124200_p*)p)->unk170;

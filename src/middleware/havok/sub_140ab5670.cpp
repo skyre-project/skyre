@@ -27,15 +27,15 @@ static_assert(sizeof(Struct_140ab5670_a1) == 0x10, "Struct_140ab5670_a1 layout")
 extern "C" char DAT_1420bce08[];
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
-extern "C" char* sub_140ab5670(Struct_140ab5670_a1* a1, Struct_140ab5670_a2* a2) {
+extern "C" char* sub_140ab5670(Struct_140ab5670_a1* dest /* src: GUESS (high) */, Struct_140ab5670_a2* source /* src: GUESS (high) */) {
     hkMemoryAllocator* mgr = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-    mgr->blockFree(a1->unk00, 0x18u * (a1->unk0C + 1));
-    unsigned n = a2->unk0C;
-    a1->unk0C = n;
-    a1->unk08 = a2->unk08;
+    mgr->blockFree(dest->unk00, 0x18u * (dest->unk0C + 1));
+    unsigned n = source->unk0C;
+    dest->unk0C = n;
+    dest->unk08 = source->unk08;
     void* p = mgr->blockAlloc(0x18u * (n + 1));
-    unsigned m = a1->unk0C + 1;
-    a1->unk00 = p;
-    hkString_memCpy((char*)p, a2->unk00, (char*)(size_t)(0x18u * m));
-    return (char*)a1;
+    unsigned m = dest->unk0C + 1;
+    dest->unk00 = p;
+    hkString_memCpy((char*)p, source->unk00, (char*)(size_t)(0x18u * m));
+    return (char*)dest;
 }

@@ -75,6 +75,7 @@ static_assert(sizeof(Struct_140df18e0_v10) == 0x17D8, "Struct_140df18e0_v10 layo
 extern "C" unsigned int GFxMeshSet_GetNumStrokes(char* a);  // 140e67300
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerShape /* src: GUESS (medium) */, char* meshSet /* src: GUESS (medium) */) {
     Struct_140df18e0_v3* unk28 = (Struct_140df18e0_v3*)(void*)ownerShape->unk28;
     if (!unk28) {
@@ -85,8 +86,8 @@ extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerSha
             unsigned unk90 = self->unk90;
             if (unk90 >= 0x7F) {
                 char* unkA0 = (char*)self->unkA0;
-                int v17 = 0x8A;
-                unk28 = (Struct_140df18e0_v3*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, unkA0, 0x27B8, &v17);
+                int statId = 0x8A;
+                unk28 = (Struct_140df18e0_v3*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, unkA0, 0x27B8, &statId);
                 unk28->unk27B0 = 0;
                 Struct_140df22c0* unk88 = (Struct_140df22c0*)self->unk88;
                 if (unk88)
@@ -115,8 +116,8 @@ extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerSha
         unsigned unk48 = self->unk48;
         if (unk48 >= 0x7F) {
             char* unk58 = (char*)self->unk58;
-            int v18 = 0x8A;
-            unk50 = (Struct_140df18e0_v10*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, unk58, 0x17D8, &v18);
+            int allocTagAlt = 0x8A;
+            unk50 = (Struct_140df18e0_v10*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, unk58, 0x17D8, &allocTagAlt);
             unk50->unk17D0 = 0;
             Struct_140df18e0_v10* unk40 = (Struct_140df18e0_v10*)self->unk40;
             if (unk40)

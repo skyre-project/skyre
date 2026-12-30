@@ -6,10 +6,10 @@
 
 extern "C" void* GLock_ctor(void* cs, unsigned spin);  // 140d6eb10
 
-extern "C" GWaitConditionImpl* sub_140e139d0(GWaitConditionImpl* a1) {
-    GLock_ctor(a1, 0);
-    a1->unk28 = 0;
-    a1->unk38 = 0;
-    a1->unk30 = 0;
-    return a1;
+extern "C" GWaitConditionImpl* sub_140e139d0(GWaitConditionImpl* self /* src: GUESS (high) */) {
+    GLock_ctor(self, 0);
+    self->unk28 = 0;
+    self->unk38 = 0;
+    self->unk30 = 0;
+    return self;
 }

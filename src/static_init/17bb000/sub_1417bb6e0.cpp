@@ -6,13 +6,14 @@
 
 extern "C" void* DAT_143359790;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1417bb6e0() {
-  NiRefObject* v0 = (NiRefObject*)DAT_143359790;  // src: GUESS (confidence: low) (read off the code: v0 -> NiRefObject)
-  if (v0) {
-    if (_InterlockedExchangeAdd((volatile LONG*)&v0->_refCount, -1) == 1) {
-      ((void (*)(void*))(*(NiRefObject_vtbl**)v0)->__vecDelDtor)(v0);
-      if (_InterlockedExchangeAdd((volatile LONG*)&v0->unk0C, -1) == 1) {
-        ((NiRefObject*)v0)->DeleteThis();
+  NiRefObject* refBase = (NiRefObject*)DAT_143359790;  // src: GUESS (confidence: low) (read off the code: refBase -> NiRefObject)
+  if (refBase) {
+    if (_InterlockedExchangeAdd((volatile LONG*)&refBase->_refCount, -1) == 1) {
+      ((void (*)(void*))(*(NiRefObject_vtbl**)refBase)->__vecDelDtor)(refBase);
+      if (_InterlockedExchangeAdd((volatile LONG*)&refBase->unk0C, -1) == 1) {
+        ((NiRefObject*)refBase)->DeleteThis();
       }
     }
   }

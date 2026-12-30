@@ -92,30 +92,31 @@ struct Rec48 {
 };
 }
 
-extern "C" long long sub_140be6520(long long a1, long long a2, long long* a3, hkbCharacter* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140be6520(long long projectRoot /* src: GUESS (medium) */, long long behaviorName /* src: GUESS (medium) */, long long* loader /* src: GUESS (medium) */, hkbCharacter* character /* src: GUESS (medium) */) {
     long long result = 0;
-    long long list = ((long long (*)(long long*, long long, long long, void*))(*(void***)a3)[3])(a3, a1, a2, desc_1432612d0);
+    long long list = ((long long (*)(long long*, long long, long long, void*))(*(void***)loader)[3])(loader, projectRoot, behaviorName, desc_1432612d0);
     if (list) {
-        Struct_140be1770* v8 = (Struct_140be1770*)hkRootLevelContainer_findObjectByType(list, hkClass_getName(desc_1432705e0), 0);
-        Struct_140be1770* v11 = (Struct_140be1770*)hkRootLevelContainer_findObjectByType(list, hkClass_getName(desc_143270700), 0);
-        if (v11) {
-            long long v12 = v11->unk40;
-            if (v12) {
-                Rec48* rec = new Rec48(((long long)&v11->unk10), (long long)v11 + 0x20, (long long)v11->unk40, (long long)&v11->unk30);
-                hkbRagdollDriver_setRagdoll(a4->ragdollDriver, (long long)rec);
+        Struct_140be1770* ragdollInfo = (Struct_140be1770*)hkRootLevelContainer_findObjectByType(list, hkClass_getName(desc_1432705e0), 0);
+        Struct_140be1770* rigInfo = (Struct_140be1770*)hkRootLevelContainer_findObjectByType(list, hkClass_getName(desc_143270700), 0);
+        if (rigInfo) {
+            long long rigId = rigInfo->unk40;
+            if (rigId) {
+                Rec48* rec = new Rec48(((long long)&rigInfo->unk10), (long long)rigInfo + 0x20, (long long)rigInfo->unk40, (long long)&rigInfo->unk30);
+                hkbRagdollDriver_setRagdoll(character->ragdollDriver, (long long)rec);
                 hkReferencedObject_RemoveReference((long long)rec);
                 for (Struct_140be6520_i* i = (Struct_140be6520_i*)hkRootLevelContainer_findObjectByType(list, hkClass_getName(desc_143270100), 0); i;
                      i = (Struct_140be6520_i*)hkRootLevelContainer_findObjectByType(list, hkClass_getName(desc_143270100), (long long)i)) {
-                    if (i->unk10 == v12) {
-                        Struct_140be6520_s* s = (Struct_140be6520_s*)a4->setup;
+                    if (i->unk10 == rigId) {
+                        Struct_140be6520_s* s = (Struct_140be6520_s*)character->setup;
                         hkReferencedObject_AddReference((long long)i);
                         long long old = s->unk28;
                         if (old)
                             hkReferencedObject_RemoveReference(old);
                         s->unk28 = (long long)i;
                     }
-                    if (i->unk18 == v12) {
-                        hkbCharacterSetup* s = a4->setup;
+                    if (i->unk18 == rigId) {
+                        hkbCharacterSetup* s = character->setup;
                         hkReferencedObject_AddReference((long long)i);
                         long long old = (long long)s->animationToRagdollSkeletonMapper;
                         if (old)
@@ -123,33 +124,33 @@ extern "C" long long sub_140be6520(long long a1, long long a2, long long* a3, hk
                         *(long long*)&s->animationToRagdollSkeletonMapper = (long long)i;
                     }
                 }
-                Struct_140be6520_cur* cur = (Struct_140be6520_cur*)a4->ragdollDriver;
+                Struct_140be6520_cur* cur = (Struct_140be6520_cur*)character->ragdollDriver;
                 if (cur) {
                     cur->unk1D = 1;
-                    *(char*)&((Struct_hkbCharacter_ragdollDriver*)a4->ragdollDriver)->unk1C = 0;
+                    *(char*)&((Struct_hkbCharacter_ragdollDriver*)character->ragdollDriver)->unk1C = 0;
                 }
             }
         }
-        if (v8 && v8->unk18 > 0) {
+        if (ragdollInfo && ragdollInfo->unk18 > 0) {
             long long key;
-            if (a4->ragdollDriver && hkbRagdollDriver_getRagdoll((long long)a4->ragdollDriver)) {
-                if (a4->ragdollDriver)
-                    key = *(long long*)&((hkaRagdollInstance*)(hkbRagdollDriver_getRagdoll((long long)a4->ragdollDriver)))->skeleton;
+            if (character->ragdollDriver && hkbRagdollDriver_getRagdoll((long long)character->ragdollDriver)) {
+                if (character->ragdollDriver)
+                    key = *(long long*)&((hkaRagdollInstance*)(hkbRagdollDriver_getRagdoll((long long)character->ragdollDriver)))->skeleton;
                 else
                     key = *(long long*)0x40;
             } else {
                 key = 0;
             }
-            if (v8->unk18 > 0) {
+            if (ragdollInfo->unk18 > 0) {
                 long long k = 0;
                 do {
                     if (result)
                         break;
-                    long long* arr = (long long*)v8->unk10;
+                    long long* arr = (long long*)ragdollInfo->unk10;
                     if (key != arr[k])
                         result = arr[k];
                     ++k;
-                } while (k < v8->unk18);
+                } while (k < ragdollInfo->unk18);
             }
         }
     }

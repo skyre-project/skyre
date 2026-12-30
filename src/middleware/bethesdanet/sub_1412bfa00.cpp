@@ -102,7 +102,7 @@ struct Request {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GUESS (medium) */, Struct_1412bfa00_a2* object /* src: GUESS (low) */, Struct_1412bfa00_a3* onResult /* src: GUESS (low) */, unsigned char a4) {
+extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GUESS (medium) */, Struct_1412bfa00_a2* object /* src: GUESS (low) */, Struct_1412bfa00_a3* onResult /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     unsigned long long unk48 = 0xFFFFFFFFFFFFFFFFull;
     if (self->unk00 && self->unk00->unk0A) {
         alignas(8) unsigned char v32_ff[0x40];  // frame_fix: retail frame object onDone (onDone,v33), class 25
@@ -120,7 +120,7 @@ extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GU
         Struct_1412bfa00_v10* contextState = (Struct_1412bfa00_v10*)ctx[0];
         long long block = ctx[1];
         if (self->unk18) {
-            Struct_1412bfa00_v12* v12 = (Struct_1412bfa00_v12*)(ctx[0] + 0x50);
+            Struct_1412bfa00_v12* results = (Struct_1412bfa00_v12*)(ctx[0] + 0x50);
             long long* contextLock = (long long*)(ctx[0] + 0x48);
             do {
                 char* provider = *(char**)(self->unk08 + 8ull * index);
@@ -143,9 +143,9 @@ extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GU
                 } v25_s = {};  // BSString {data, len|cap}: one object (callee reads +8..+0xb)
                 long long& nameText = v25_s.a;
                 int& nameSize = v25_s.b;
-                const char* p1 = str_Empty_19;
-                if (object->unk08) p1 = object->unk08;
-                BSString_Set_0d710(&nameText, p1, 0);
+                const char* nameValue = str_Empty_19;
+                if (object->unk08) nameValue = object->unk08;
+                BSString_Set_0d710(&nameText, nameValue, 0);
                 struct {
                     long long a;
                     int b;
@@ -155,11 +155,11 @@ extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GU
                 const char* p2 = str_Empty_19;
                 if (object->unk18) p2 = object->unk18;
                 BSString_Set_0d710(&valueText, p2, 0);
-                long long requestId = (*(long long (**)(char*, void*, void*, unsigned int))(*(char**)provider + 0x48))(provider, contentPair, &l, a4);
-                AllocFunctor f(((char*)v12));
-                unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&v12->unk10, &f, v12->unk08, 8u);
+                long long requestId = (*(long long (**)(char*, void*, void*, unsigned int))(*(char**)provider + 0x48))(provider, contentPair, &l, flag);
+                AllocFunctor f(((char*)results));
+                unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&results->unk10, &f, results->unk08, 8u);
                 if (slotIndex != 0xFFFFFFFFu)
-                    *(long long*)(*(char**)v12 + 8ull * slotIndex) = requestId;
+                    *(long long*)(*(char**)results + 8ull * slotIndex) = requestId;
                 *contextLock = requestId;
                 ++index;
             } while (index < self->unk18);

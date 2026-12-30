@@ -156,11 +156,12 @@ inline __m128 xf(const __m128* m, __m128 in) {
 typedef void (*CastVf)(char*, long long*, In*, Res*);
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (low) */, __m128* ray /* src: GUESS (low) */) {
     Arr arr;
     Res res;
     In in;
-    long long v57;
+    long long collAddr;
     unsigned char ret = 0;
     Struct_1410542d0_guard* guard = (Struct_1410542d0_guard*)*(char**)&phantom->world;
     if (guard) {
@@ -192,12 +193,12 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (lo
     arr.data = (char*)cur;
     arr.capFlags = 0x80000014;
     arr.data2 = (char*)cur;
-    v57 = (long long)&phantom->collidable;
+    collAddr = (long long)&phantom->collidable;
     hkpLinkedCollidable_getCollisionEntriesSorted((char*)&phantom->collidable, &arr);
     long long n = arr.size;
     if (n > 0) {
         long long off = 0;
-        long long self = v57;
+        long long self = collAddr;
         do {
             Struct_1410542d0_link* link = (Struct_1410542d0_link*)*(char**)(arr.data + off);
             Struct_1410542d0_node* node = link->unk18;
@@ -211,8 +212,8 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (lo
                 res.k0 = res.k1 = 0xffffffff;
                 res.z = 0;
                 res.id = 0xffffffff;
-                (*(CastVf*)(*(char**)shape + 0x40))(shape, &v57, &in, &res);
-                if (*(char*)&v57) {
+                (*(CastVf*)(*(char**)shape + 0x40))(shape, &collAddr, &in, &res);
+                if (*(char*)&collAddr) {
                     if (!hit || res.frac < ((Struct_1410542d0_a2*)ray)->unk40) {
                         hit = 1;
                         ((Struct_1410542d0_a2*)ray)->unk40 = res.frac;

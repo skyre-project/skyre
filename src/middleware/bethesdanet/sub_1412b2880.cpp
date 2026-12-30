@@ -31,21 +31,22 @@ extern "C" void OwnedBuffer_assign(void* dst, void* src);  // 1412b3700
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" void* sub_1412b2880(Struct_1412b2880_a1* a1, void* other /* src: GUESS (medium) */) {
-    void** d = (void**)a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412b2880(Struct_1412b2880_a1* dest /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
+    void** d = (void**)dest;
     void** s = (void**)other;
-    if (a1 != other) {
-        sub_1412b3770(a1, other);
-        if ((char*)&a1->unk48 != (char*)((Struct_1412b2880_a2*)other)->unk48) {
-            void* v5 = d[0x10];
-            if (v5) {
-                bool f = v5 != (void*)&a1->unk48;
-                (*(void (**)(void*, bool))(*(char**)v5 + 0x20))(v5, f);
+    if (dest != other) {
+        sub_1412b3770(dest, other);
+        if ((char*)&dest->unk48 != (char*)((Struct_1412b2880_a2*)other)->unk48) {
+            void* oldFn = d[0x10];
+            if (oldFn) {
+                bool f = oldFn != (void*)&dest->unk48;
+                (*(void (**)(void*, bool))(*(char**)oldFn + 0x20))(oldFn, f);
                 d[0x10] = 0;
             }
-            std_function_Reset_move_b4070(&a1->unk48, ((Struct_1412b2880_a2*)other)->unk48);
+            std_function_Reset_move_b4070(&dest->unk48, ((Struct_1412b2880_a2*)other)->unk48);
         }
-        OwnedBuffer_assign(&a1->unk88, ((Struct_1412b2880_a2*)other)->unk88);
+        OwnedBuffer_assign(&dest->unk88, ((Struct_1412b2880_a2*)other)->unk88);
         d[0x12] = s[0x12];
         void* t13 = s[0x13];
         s[0x12] = 0;
@@ -59,10 +60,10 @@ extern "C" void* sub_1412b2880(Struct_1412b2880_a1* a1, void* other /* src: GUES
             if (old)
                 (*(void (**)(void*, int))(*(char**)old))(old, 1);
         }
-        const char* p1 = s[0x15] ? (const char*)s[0x15] : (const char*)str_Empty_19;
-        BSString_Set_0d710((BSStr*)&a1->unkA8, p1, 0);
-        const char* p2 = s[0x17] ? (const char*)s[0x17] : (const char*)str_Empty_19;
-        BSString_Set_0d710((BSStr*)&a1->unkB8, p2, 0);
+        const char* titleText = s[0x15] ? (const char*)s[0x15] : (const char*)str_Empty_19;
+        BSString_Set_0d710((BSStr*)&dest->unkA8, titleText, 0);
+        const char* subtitleText = s[0x17] ? (const char*)s[0x17] : (const char*)str_Empty_19;
+        BSString_Set_0d710((BSStr*)&dest->unkB8, subtitleText, 0);
     }
-    return a1;
+    return dest;
 }

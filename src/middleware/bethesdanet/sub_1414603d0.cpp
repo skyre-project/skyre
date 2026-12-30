@@ -35,23 +35,23 @@ extern "C" char DAT_141acd328[];
 extern "C" char str_141acd350[];
 extern "C" char DAT_141acd380[];
 
-extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* a1, Struct_1414603d0_a2* other /* src: GUESS (medium) */) {
-    ((unsigned long long*)a1)[0] = 0;
-    ((unsigned long long*)a1)[1] = 0;
-    ((unsigned long long*)a1)[2] = 0;
-    ((unsigned long long*)a1)[3] = 0;
-    *(char*)&a1->unk20 = 0;
-    ((unsigned long long*)a1)[1] = ((unsigned long long*)a1)[0];
+extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* dest /* src: GUESS (medium) */, Struct_1414603d0_a2* other /* src: GUESS (medium) */) {
+    ((unsigned long long*)dest)[0] = 0;
+    ((unsigned long long*)dest)[1] = 0;
+    ((unsigned long long*)dest)[2] = 0;
+    ((unsigned long long*)dest)[3] = 0;
+    *(char*)&dest->unk20 = 0;
+    ((unsigned long long*)dest)[1] = ((unsigned long long*)dest)[0];
     if (((unsigned long long*)other)[2] != ((unsigned long long*)other)[0]) {
-        if ((unsigned long long*)a1 != (unsigned long long*)other) {
-            ((unsigned long long*)a1)[0] = ((unsigned long long*)other)[0];
-            ((unsigned long long*)a1)[1] = ((unsigned long long*)other)[1];
-            ((unsigned long long*)a1)[2] = ((unsigned long long*)other)[2];
+        if ((unsigned long long*)dest != (unsigned long long*)other) {
+            ((unsigned long long*)dest)[0] = ((unsigned long long*)other)[0];
+            ((unsigned long long*)dest)[1] = ((unsigned long long*)other)[1];
+            ((unsigned long long*)dest)[2] = ((unsigned long long*)other)[2];
             ((unsigned long long*)other)[0] = 0;
             ((unsigned long long*)other)[1] = 0;
             ((unsigned long long*)other)[2] = 0;
         }
-        ((unsigned long long*)a1)[3] = ((unsigned long long*)other)[3];
+        ((unsigned long long*)dest)[3] = ((unsigned long long*)other)[3];
 
     } else {
         unsigned long long len = ((unsigned long long*)other)[3];
@@ -68,34 +68,34 @@ extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* a1, Struct_141
         } else if (len) {
             unsigned long long off = 0;
             unsigned long long total = off + len;
-            unsigned long long cap = ((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0];
+            unsigned long long cap = ((unsigned long long*)dest)[2] - ((unsigned long long*)dest)[0];
             if (cap == 0 && total <= 0x3b) {
-                FixedString_WarnUnless_64510(a1, true, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
-                unsigned long long room = ((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0];
+                FixedString_WarnUnless_64510(dest, true, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
+                unsigned long long room = ((unsigned long long*)dest)[2] - ((unsigned long long*)dest)[0];
                 if (room)
                     room = room - 1;
                 else
                     room = 0x3b;
-                room -= ((unsigned long long*)a1)[3];
+                room -= ((unsigned long long*)dest)[3];
                 if (len < room) room = len;
-                crt_memcpy_s_6e6c0((char*)&a1->unk20 + ((unsigned long long*)a1)[3], room, (const void*)src, room);
-                ((unsigned long long*)a1)[3] += room;
-                *((char*)a1 + ((unsigned long long*)a1)[3] + 0x20) = 0;
+                crt_memcpy_s_6e6c0((char*)&dest->unk20 + ((unsigned long long*)dest)[3], room, (const void*)src, room);
+                ((unsigned long long*)dest)[3] += room;
+                *((char*)dest + ((unsigned long long*)dest)[3] + 0x20) = 0;
             } else {
-                FixedString_resize_68070((unsigned long long*)a1, total + 1, (unsigned long long*)a1);
+                FixedString_resize_68070((unsigned long long*)dest, total + 1, (unsigned long long*)dest);
                 if (cap == 0) {
-                    crt_memcpy_s_6e6c0((void*)((unsigned long long*)a1)[0], ((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0], &a1->unk20, off);
-                    *(char*)&a1->unk20 = 0;
+                    crt_memcpy_s_6e6c0((void*)((unsigned long long*)dest)[0], ((unsigned long long*)dest)[2] - ((unsigned long long*)dest)[0], &dest->unk20, off);
+                    *(char*)&dest->unk20 = 0;
                 }
-                unsigned long long base = ((unsigned long long*)a1)[0];
-                crt_memcpy_s_6e6c0((void*)(base + off), ((unsigned long long*)a1)[2] - base - off, (const void*)src, len);
-                *(char*)(total + ((unsigned long long*)a1)[0]) = 0;
-                ((unsigned long long*)a1)[3] = total;
+                unsigned long long base = ((unsigned long long*)dest)[0];
+                crt_memcpy_s_6e6c0((void*)(base + off), ((unsigned long long*)dest)[2] - base - off, (const void*)src, len);
+                *(char*)(total + ((unsigned long long*)dest)[0]) = 0;
+                ((unsigned long long*)dest)[3] = total;
             }
         }
     }
     ((unsigned long long*)other)[3] = 0;
     *(char*)&other->unk20 = 0;
     ((unsigned long long*)other)[1] = ((unsigned long long*)other)[0];
-    return (unsigned long long*)a1;
+    return (unsigned long long*)dest;
 }

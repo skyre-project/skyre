@@ -21,19 +21,20 @@ struct Struct_140bf9f00_a1 {
 };
 static_assert(sizeof(Struct_140bf9f00_a1) == 0x68, "Struct_140bf9f00_a1 layout");
 }
-extern "C" int sub_140bf9f00(hkJobQueue* a1, hkJob* job /* name src: FO4_PDB */) {
-    int v2 = 0;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" int sub_140bf9f00(hkJobQueue* self /* src: GUESS (high) */, hkJob* job /* name src: FO4_PDB */) {
+    int customIdx = 0;
     long long i = 0;
-    long long n = a1->numCustomJobs;
-    if (a1->numCustomJobs > 0) {
-        unsigned char* p = &a1->customJobs[0].jobSubType;
+    long long n = self->numCustomJobs;
+    if (self->numCustomJobs > 0) {
+        unsigned char* p = &self->customJobs[0].jobSubType;
         do {
             if (job->jobType == p[-4] && job->jobSubType == *p)
-                return ((Struct_140bf9f00_a1_el*)&a1->customJobs[0].queueId)[(long long)v2].unk00;
-            ++v2;
+                return ((Struct_140bf9f00_a1_el*)&self->customJobs[0].queueId)[(long long)customIdx].unk00;
+            ++customIdx;
             ++i;
             p += 8;
         } while (i < n);
     }
-    return a1->cpuTypesQueuesBegin + job->jobType;
+    return self->cpuTypesQueuesBegin + job->jobType;
 }

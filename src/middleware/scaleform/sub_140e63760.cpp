@@ -18,7 +18,7 @@ struct Struct_140e63760_blk_el {
 
 extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long idx);  // 140e2bf20
 
-extern "C" Struct_140e63760* sub_140e63760(Struct_140e62780* a1, float x0, float y0, float cx, float cy, float ex, float ey) {
+extern "C" Struct_140e63760* sub_140e63760(Struct_140e62780* shape /* src: GUESS (medium) */, float x0, float y0, float cx, float cy, float ex, float ey) {
     float m01x = (x0 + cx) * 0.5f;
     float m12x = (cx + ex) * 0.5f;
     float m12y = (cy + ey) * 0.5f;
@@ -28,11 +28,11 @@ extern "C" Struct_140e63760* sub_140e63760(Struct_140e62780* a1, float x0, float
     float d = (cx - ex) * dy - (cy - ey) * dx;
     float ad = fabs(d);
     while (ad > 9.999999747378752e-05f) {
-        if ((dy * dy + dx * dx) * a1->unk04 >= ad * ad)
+        if ((dy * dy + dx * dx) * shape->unk04 >= ad * ad)
             break;
         float midx = (m12x + m01x) * 0.5f;
         float midy = (m12y + m01y) * 0.5f;
-        sub_140e63760(a1, x0, y0, m01x, m01y, midx, midy);
+        sub_140e63760(shape, x0, y0, m01x, m01y, midx, midy);
         // second half: P0 = mid, control = old m12, end unchanged
         dx = ex - midx;
         dy = ey - midy;
@@ -49,17 +49,17 @@ extern "C" Struct_140e63760* sub_140e63760(Struct_140e62780* a1, float x0, float
         m12y = nm12y;
         ad = fabs(nd);
     }
-    unsigned long long cnt = a1->unk08;
+    unsigned long long cnt = shape->unk08;
     unsigned long long blk = cnt >> 8;
-    if (blk >= a1->unk10) {
-        GArrayPagedBase_allocatePage_2bf20(&a1->unk08, blk);
-        cnt = a1->unk08;
+    if (blk >= shape->unk10) {
+        GArrayPagedBase_allocatePage_2bf20(&shape->unk08, blk);
+        cnt = shape->unk08;
     }
-    float* p = (float*)&((Struct_140e63760_blk_el*)(((char**)a1->unk20)[blk]))[(unsigned char)cnt];
+    float* p = (float*)&((Struct_140e63760_blk_el*)(((char**)shape->unk20)[blk]))[(unsigned char)cnt];
     p[0] = ex;
     p[1] = ey;
-    ++a1->unk08;
-    Struct_140e63760* r = (Struct_140e63760*)a1->unk48;
+    ++shape->unk08;
+    Struct_140e63760* r = (Struct_140e63760*)shape->unk48;
     ++r->unk08;
     return r;
 }

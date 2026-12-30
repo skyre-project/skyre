@@ -26,33 +26,34 @@ extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" Obj* sub_140ae19e0(Obj* a1, unsigned int a2) {
-    Struct_140ae19e0_self* self = (Struct_140ae19e0_self*)a1;
-    unsigned int v4 = self->unk5C;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" Obj* sub_140ae19e0(Obj* node /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */) {
+    Struct_140ae19e0_self* self = (Struct_140ae19e0_self*)node;
+    unsigned int capacity = self->unk5C;
     self->unk58 = 0;
-    if ((int)v4 >= 0) {
+    if ((int)capacity >= 0) {
         void* p = self->unk50;
-        unsigned int sz = (v4 & 0x3fffffff) << 3;
+        unsigned int sz = (capacity & 0x3fffffff) << 3;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(p, sz);
     }
     self->unk50 = 0;
     self->unk5C = 0x80000000;
     hkStringPtr_dtor(&self->unk38);
-    hkbNode_dtor_d1a70(a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(Obj*, unsigned int))crt_global_delete)(a1, 0x60);
-        return a1;
+    hkbNode_dtor_d1a70(node);
+    if ((deleteFlags & 1) == 0)
+        return node;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(Obj*, unsigned int))crt_global_delete)(node, 0x60);
+        return node;
     }
-    unsigned short v7 = self->unk08;
-    unsigned int v8;
-    if (v7 == 0xFFFF)
-        v8 = 0x60;
+    unsigned short memSize = self->unk08;
+    unsigned int allocSize;
+    if (memSize == 0xFFFF)
+        allocSize = 0x60;
     else
-        v8 = v7;
+        allocSize = memSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* o = tls->heap;
-    o->blockFree(a1, v8);
-    return a1;
+    o->blockFree(node, allocSize);
+    return node;
 }

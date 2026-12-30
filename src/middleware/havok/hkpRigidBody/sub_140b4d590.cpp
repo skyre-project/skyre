@@ -9,7 +9,7 @@ struct RefObj;
 
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void hkpEntity_setCachedShapeData(hkpEntity* self, char* p2, char* p3);  // 140b4b670
+extern "C" void hkpEntity_setCachedShapeData(hkpEntity* self, char* world, char* shape);  // 140b4b670
 extern "C" void hkpRigidBody_updateCachedShapeInfo(hkpEntity* self, char* obj, float* out);  // 140b4d4a0
 extern "C" void hkpWorld_queueOperation(char* a);  // 140b5c280
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
@@ -21,7 +21,7 @@ extern "C" void hkpEntityCallbackUtil_fireEntityShapeSet(hkpRigidBody* a);  // 1
 extern "C" void hkpWorldCallbackUtil_fireEntityShapeSet(char* a, char* b);  // 140b6a2c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_140b4d590(hkpRigidBody* entity /* src: GUESS (medium) */, char* a2) {
+extern "C" int sub_140b4d590(hkpRigidBody* entity /* src: GUESS (medium) */, char* newShape /* src: GUESS (medium) */) {
     // retail: ONE record at rsp+0x20 {type +0, body +8, shape +0x10} (room 0x20); sub_140b5c280 reads it through halfExtents
     struct {
         char v13[8];
@@ -33,7 +33,7 @@ extern "C" int sub_140b4d590(hkpRigidBody* entity /* src: GUESS (medium) */, cha
     hkpWorld* v2 = entity->world;
     if (v2 && v2->criticalOperationsLockCount) {
         rec13.v14 = (char*)entity;
-        rec13.v15 = a2;
+        rec13.v15 = newShape;
         halfExtents[0] = 5;
         ((void (*)(char*, char*))hkpWorld_queueOperation)((char*)v2, halfExtents);
         return 0;
@@ -42,34 +42,34 @@ extern "C" int sub_140b4d590(hkpRigidBody* entity /* src: GUESS (medium) */, cha
         ++v2->criticalOperationsLockCount;
         hkpWorldOperationUtil_removeEntityBP(entity->world, (hkpWorldObject*)entity);
     }
-    hkpShape* v6 = entity->collidable.shape;
-    *(char**)&entity->collidable.shape = a2;
-    hkReferencedObject_AddReference(a2);
-    if (v6)
-        hkReferencedObject_RemoveReference((RefObj*)v6);
-    hkpRigidBody_updateCachedShapeInfo((hkpEntity*)entity, a2, (float*)halfExtents);
+    hkpShape* oldShape = entity->collidable.shape;
+    *(char**)&entity->collidable.shape = newShape;
+    hkReferencedObject_AddReference(newShape);
+    if (oldShape)
+        hkReferencedObject_RemoveReference((RefObj*)oldShape);
+    hkpRigidBody_updateCachedShapeInfo((hkpEntity*)entity, newShape, (float*)halfExtents);
     unsigned fmax = 0x7F7FFFEEu;
-    if (v6 && entity->collidable.allowedPenetrationDepth != *(float*)&fmax)
+    if (oldShape && entity->collidable.allowedPenetrationDepth != *(float*)&fmax)
         *(unsigned int*)&entity->collidable.allowedPenetrationDepth = 0xBF800000u;
     if (entity->collidable.allowedPenetrationDepth <= 0.0f)
-        sub_140b4df70((char*)&entity->collidable, a2, halfExtents);
-    char* v8 = (char*)entity->world;
-    if (v8)
-        hkpEntity_setCachedShapeData((hkpEntity*)entity, v8, a2);
-    char* v9 = (char*)entity->world;
-    if (v9)
-        hkpWorldCallbackUtil_fireEntityShapeSet(v9, (char*)entity);
+        sub_140b4df70((char*)&entity->collidable, newShape, halfExtents);
+    char* cachedWorld = (char*)entity->world;
+    if (cachedWorld)
+        hkpEntity_setCachedShapeData((hkpEntity*)entity, cachedWorld, newShape);
+    char* notifyWorld = (char*)entity->world;
+    if (notifyWorld)
+        hkpWorldCallbackUtil_fireEntityShapeSet(notifyWorld, (char*)entity);
     hkpEntityCallbackUtil_fireEntityShapeSet(entity);
-    char* v10 = (char*)entity->world;
-    if (v10) {
-        hkpWorldOperationUtil_addEntityBP(v10, (hkpWorldObject*)entity);
-        hkpWorld* v11 = entity->world;
-        if ((v11->criticalOperationsLockCount)-- == 1 && !(char)v11->blockExecutingPendingOperations) {
-            if (v11->pendingOperationsCount)
-                hkpWorld_executePendingOperations((char*)v11);
-            if (v11->pendingOperationQueueCount == 1) {
-                if (v11->pendingBodyOperationsCount)
-                    hkpWorld_executePendingBodyOperations((char*)v11);
+    char* bpWorld = (char*)entity->world;
+    if (bpWorld) {
+        hkpWorldOperationUtil_addEntityBP(bpWorld, (hkpWorldObject*)entity);
+        hkpWorld* lockWorld = entity->world;
+        if ((lockWorld->criticalOperationsLockCount)-- == 1 && !(char)lockWorld->blockExecutingPendingOperations) {
+            if (lockWorld->pendingOperationsCount)
+                hkpWorld_executePendingOperations((char*)lockWorld);
+            if (lockWorld->pendingOperationQueueCount == 1) {
+                if (lockWorld->pendingBodyOperationsCount)
+                    hkpWorld_executePendingBodyOperations((char*)lockWorld);
             }
         }
     }

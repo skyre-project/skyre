@@ -3,6 +3,6 @@
 // sub_140d038e0: computes atan2(a1[3], a1[0]) from a float array/struct
 extern "C" double atan2_a9aa4(double y, double x);  // 1415a9aa4
 
-extern "C" double sub_140d038e0(const float* a1) {
-    return atan2_a9aa4(a1[3], a1[0]);
+extern "C" double sub_140d038e0(const float* matrix /* src: GUESS (high) */) {
+    return atan2_a9aa4(matrix[3], matrix[0]);
 }

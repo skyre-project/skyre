@@ -5,7 +5,7 @@ extern "C" void* hkaQuantizedAnimationBuilder_appendData_00660(void*, const void
 
 struct Opaque_140c00720_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c00720_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c00720(Opaque_140c00720_a1* a1, const Opaque_140c00720_a2* a2) {
-    hkaQuantizedAnimationBuilder_align_005d0(a1, 4u);
-    return hkaQuantizedAnimationBuilder_appendData_00660(a1, a2, 4u);
+extern "C" void* sub_140c00720(Opaque_140c00720_a1* arrRef /* src: GUESS (medium) */, const Opaque_140c00720_a2* a2) {
+    hkaQuantizedAnimationBuilder_align_005d0(arrRef, 4u);
+    return hkaQuantizedAnimationBuilder_appendData_00660(arrRef, a2, 4u);
 }

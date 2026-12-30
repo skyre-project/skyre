@@ -47,16 +47,16 @@ extern "C" float crt_logf(float x);  // 1415a993c
 extern "C" void sub_140d1b2e0(void* a, long long b, void* c, unsigned int d);
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d2f690(void** a1, long long a2, unsigned long long a3) {
+extern "C" void* sub_140d2f690(void** tableRef /* src: GUESS (medium) */, long long heapOwner /* src: GUESS (medium) */, unsigned long long newCount /* src: GUESS (medium) */) {
     void* result;
-    if (a3 == 0) {
-        Struct_140d2f690_nt* t = (Struct_140d2f690_nt*)*a1;
+    if (newCount == 0) {
+        Struct_140d2f690_nt* t = (Struct_140d2f690_nt*)*tableRef;
         result = t;
         if (t) {
             long long off = 0;
             unsigned long long cnt = t->unk08 + 1;
             do {
-                char* b = (char*)*a1;
+                char* b = (char*)*tableRef;
                 if (((Struct_140d2f690_b*)((char*)b + off))->unk10 != -2) {
                     GASValue_dtor(b + off + 0x20);
                     Struct_140d2f690_o* o = (Struct_140d2f690_o*)((Struct_140d2f690_b*)((char*)b + off))->unk18;
@@ -66,20 +66,20 @@ extern "C" void* sub_140d2f690(void** a1, long long a2, unsigned long long a3) {
                 off += 0x30;
                 --cnt;
             } while (cnt);
-            result = ((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *a1);
-            *a1 = 0;
+            result = ((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableRef);
+            *tableRef = 0;
         }
     } else {
         unsigned long long n;
-        if (a3 >= 8) {
-            float v = (float)(long long)(a3 - 1);
-            if ((long long)(a3 - 1) < 0) v = v + 1.8446744e19f;
+        if (newCount >= 8) {
+            float v = (float)(long long)(newCount - 1);
+            if ((long long)(newCount - 1) < 0) v = v + 1.8446744e19f;
             n = 1ULL << (int)(crt_logf(v) / 0.69314718f + 1.0f);
         } else {
             n = 8;
         }
         int tag = 0x143;
-        Struct_140d2f690_nt* nt = (Struct_140d2f690_nt*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)a2, 0x30 * n + 0x10, &tag);
+        Struct_140d2f690_nt* nt = (Struct_140d2f690_nt*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)heapOwner, 0x30 * n + 0x10, &tag);
         nt->unk00 = 0;
         nt->unk08 = (long long)(n - 1);
         if (n) {
@@ -90,15 +90,15 @@ extern "C" void* sub_140d2f690(void** a1, long long a2, unsigned long long a3) {
                 --n;
             } while (n);
         }
-        Struct_140d2f690_nt* old = (Struct_140d2f690_nt*)*a1;
+        Struct_140d2f690_nt* old = (Struct_140d2f690_nt*)*tableRef;
         if (old) {
             long long off = 0;
             unsigned long long cnt = old->unk08 + 1;
             do {
-                char* b = (char*)*a1;
+                char* b = (char*)*tableRef;
                 if (((Struct_140d2f690_b*)((char*)b + off))->unk10 != -2) {
                     Struct_140d2f690_obj* obj = (Struct_140d2f690_obj*)((Struct_140d2f690_b*)((char*)b + off))->unk18;
-                    sub_140d1b2e0(&nt, a2, b + off + 0x18, obj->unk14);
+                    sub_140d1b2e0(&nt, heapOwner, b + off + 0x18, obj->unk14);
                     GASValue_dtor(b + off + 0x20);
                     obj = (Struct_140d2f690_obj*)((Struct_140d2f690_b*)((char*)b + off))->unk18;
                     if (--obj->unk10 == 0) GASStringNode_ReleaseNode((Obj*)obj);
@@ -107,9 +107,9 @@ extern "C" void* sub_140d2f690(void** a1, long long a2, unsigned long long a3) {
                 off += 0x30;
                 --cnt;
             } while (cnt);
-            ((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *a1);
+            ((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableRef);
         }
-        *a1 = nt;
+        *tableRef = nt;
         result = nt;
     }
     return result;

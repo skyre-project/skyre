@@ -115,7 +115,8 @@ extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, char* b);  // 140a
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(char* a, long long b, unsigned long long c);  // 140aa6960
 
 }  // namespace
-extern "C" void* sub_140b0b0a0(hkbFootIkModifier* a1, void** context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140b0b0a0(hkbFootIkModifier* modifier /* src: GUESS (medium) */, void** context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
     Struct_140b0b0a0_tb* tb = (Struct_140b0b0a0_tb*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b0b0a0_cur* cur = (Struct_140b0b0a0_cur*)tb->unk08;
     if ((char*)cur < (char*)tb->unk18) {
@@ -124,51 +125,51 @@ extern "C" void* sub_140b0b0a0(hkbFootIkModifier* a1, void** context /* name src
         cur->unk08 = (unsigned int)t;
         tb->unk08 = (char*)&cur->unk10;
     }
-    a1->timeStep = timestep;
-    RingBuf* v8 = (RingBuf*)context[3];
-    if (!v8)
-        v8 = *(RingBuf**)&((Struct_140b0b0a0_context*)context[0])->unk80;
-    long long v9 = a1->legs.size;
-    if (v9 > 0) {
-        long long v10 = 0;
+    modifier->timeStep = timestep;
+    RingBuf* queue = (RingBuf*)context[3];
+    if (!queue)
+        queue = *(RingBuf**)&((Struct_140b0b0a0_context*)context[0])->unk80;
+    long long legCount = modifier->legs.size;
+    if (legCount > 0) {
+        long long legOff = 0;
         do {
-            char* v11 = (char*)a1->legs.data;
-            if (v11[v10 + 0x97] != 0 && v11[v10 + 0x96] == 0 && ((Struct_140b0b0a0_v11*)((char*)v11 + v10))->unk60 != -1) {
-                char* v12 = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140b0b0a0_context*)context[0])->unk58, (char*)a1);
-                Struct_140b0b0a0_src* src = (Struct_140b0b0a0_src*)v8->src;
-                int v14 = ((Struct_140b0b0a0_v11*)((char*)v11 + v10))->unk60;
-                unsigned long long hi = ((Struct_140b0b0a0_v11*)((char*)v11 + v10))->unk68;
+            char* legBase = (char*)modifier->legs.data;
+            if (legBase[legOff + 0x97] != 0 && legBase[legOff + 0x96] == 0 && ((Struct_140b0b0a0_v11*)((char*)legBase + legOff))->unk60 != -1) {
+                char* nodeClone = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140b0b0a0_context*)context[0])->unk58, (char*)modifier);
+                Struct_140b0b0a0_src* src = (Struct_140b0b0a0_src*)queue->src;
+                int srcIdx = ((Struct_140b0b0a0_v11*)((char*)legBase + legOff))->unk60;
+                unsigned long long hi = ((Struct_140b0b0a0_v11*)((char*)legBase + legOff))->unk68;
                 if (src) {
-                    if (v8->flag) {
-                        if (v14 >= 0)
-                            v14 = ((int*)src->unk10)[v14];
-                    } else if (v14 >= 0) {
-                        v14 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&src->unk20, (long long)v14 + 1, 0xFFFFFFFFFFFFFFFFull);
+                    if (queue->flag) {
+                        if (srcIdx >= 0)
+                            srcIdx = ((int*)src->unk10)[srcIdx];
+                    } else if (srcIdx >= 0) {
+                        srcIdx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&src->unk20, (long long)srcIdx + 1, 0xFFFFFFFFFFFFFFFFull);
                     }
                 }
                 RingKey k;
-                k.idx = v14;
+                k.idx = srcIdx;
                 k.hi = hi;
-                if (v8->count >= v8->cap) {
+                if (queue->count >= queue->cap) {
                     int want;
-                    if (v8->cap)
-                        want = 2 * v8->cap;
+                    if (queue->cap)
+                        want = 2 * queue->cap;
                     else
                         want = 8;
-                    hkbEventQueue_Reserve(v8, want);
+                    hkbEventQueue_Reserve(queue, want);
                 }
-                if (v8->pos == v8->cap)
-                    v8->pos = 0;
-                long long idx = v8->pos;
-                Struct_140b0b0a0_e* e = &((Struct_140b0b0a0_e*)v8->data)[idx];
+                if (queue->pos == queue->cap)
+                    queue->pos = 0;
+                long long idx = queue->pos;
+                Struct_140b0b0a0_e* e = &((Struct_140b0b0a0_e*)queue->data)[idx];
                 *(RingKey*)e = k;
-                e->unk10 = v12;
-                ++v8->pos;
-                ++v8->count;
+                e->unk10 = nodeClone;
+                ++queue->pos;
+                ++queue->count;
             }
-            v10 += 0xA0;
-            --v9;
-        } while (v9);
+            legOff += 0xA0;
+            --legCount;
+        } while (legCount);
     }
     Struct_140b0b0a0_tb2* tb2 = (Struct_140b0b0a0_tb2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b0b0a0_c2* c2 = (Struct_140b0b0a0_c2*)tb2->unk08;

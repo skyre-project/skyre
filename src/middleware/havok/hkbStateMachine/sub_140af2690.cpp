@@ -102,79 +102,80 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" __int64 hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* table, __int64 key, __int64 defaultVal);  // 140aa6960
 extern "C" void hkbEventQueue_Reserve(RingBuf* b, int want);  // 140acb130
 extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, char* b);  // 140ace660
-extern "C" __int64 hkbStateMachine_StateInfo_onUpdate(char* self, void* a2, float a3, void* a4);  // 140af3ef0
-extern "C" void sub_140af7c00(hkbStateMachine* self, void* a2, bool a3);
+extern "C" __int64 hkbStateMachine_StateInfo_onUpdate(char* self, void* a2, float deltaTime, void* a4);  // 140af3ef0
+extern "C" void sub_140af7c00(hkbStateMachine* self, void* context, bool forceFlag);
 extern "C" void hkbStateMachine_updateActiveTransitions(hkbStateMachine* a1, void* a2, void* a3);  // 140af88c0
 extern "C" bool ReturnFalse_f8cc0(char* a1, char* a2, float a3);  // 140af8cc0
 
-extern "C" void sub_140af2690(hkbStateMachine* a1, hkbContext* context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
-    hkbStateMachine* const self_ = a1;
-    if (!a1->isActive)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140af2690(hkbStateMachine* machine /* src: GUESS (medium) */, hkbContext* context /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
+    hkbStateMachine* const self_ = machine;
+    if (!machine->isActive)
         return;
 
     Struct_140af2690_tls1* tls1 = (Struct_140af2690_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140af2690_p1* p1 = (Struct_140af2690_p1*)tls1->unk08;
-    if ((uint64_t)p1 < tls1->unk18) {
-        p1->unk00 = "LthkbStateMachine::update";
-        p1->unk10 = "StUpdateStateListeners";
-        p1->unk08 = __rdtsc();
-        tls1->unk08 = (uint64_t)&p1->unk18;
+    Struct_140af2690_p1* updateSlot = (Struct_140af2690_p1*)tls1->unk08;
+    if ((uint64_t)updateSlot < tls1->unk18) {
+        updateSlot->unk00 = "LthkbStateMachine::update";
+        updateSlot->unk10 = "StUpdateStateListeners";
+        updateSlot->unk08 = __rdtsc();
+        tls1->unk08 = (uint64_t)&updateSlot->unk18;
     }
 
-    hkbBehaviorGraph* v8 = context->character->behaviorGraph;
+    hkbBehaviorGraph* graph = context->character->behaviorGraph;
     uint16_t idx = self_->sCurrentStateIndexAndEntered >> 1;
     char* listener = ((char**)(*(clib::hkArray*)&self_->states).data)[idx];
-    hkbStateMachine_StateInfo_onUpdate(listener, context, timestep, a1);
+    hkbStateMachine_StateInfo_onUpdate(listener, context, timestep, machine);
 
     self_->timeInState = timestep + self_->timeInState;
 
     Struct_140af2690_tls1* tls2 = (Struct_140af2690_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140af2690_p2* p2 = (Struct_140af2690_p2*)tls2->unk08;
-    if ((uint64_t)p2 < tls2->unk18) {
-        p2->unk00 = "StUpdateActiveTransitions";
-        p2->unk08 = __rdtsc();
-        tls2->unk08 = (uint64_t)&p2->unk10;
+    Struct_140af2690_p2* transitionSlot = (Struct_140af2690_p2*)tls2->unk08;
+    if ((uint64_t)transitionSlot < tls2->unk18) {
+        transitionSlot->unk00 = "StUpdateActiveTransitions";
+        transitionSlot->unk08 = __rdtsc();
+        tls2->unk08 = (uint64_t)&transitionSlot->unk10;
     }
 
-    hkbStateMachine_updateActiveTransitions(a1, context, tls2);
+    hkbStateMachine_updateActiveTransitions(machine, context, tls2);
 
     Struct_140af2690_tls1* tls3 = (Struct_140af2690_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140af2690_p3* p3 = (Struct_140af2690_p3*)tls3->unk08;
-    if ((uint64_t)p3 < tls3->unk18) {
-        p3->unk00 = "StUpdateTransitions";
-        p3->unk08 = __rdtsc();
-        tls3->unk08 = (uint64_t)&p3->unk10;
+    Struct_140af2690_p3* listenerSlot = (Struct_140af2690_p3*)tls3->unk08;
+    if ((uint64_t)listenerSlot < tls3->unk18) {
+        listenerSlot->unk00 = "StUpdateTransitions";
+        listenerSlot->unk08 = __rdtsc();
+        tls3->unk08 = (uint64_t)&listenerSlot->unk10;
     }
 
-    bool v15 = ReturnFalse_f8cc0((char*)a1, (char*)v8, timestep);
-    sub_140af7c00(a1, context, v15);
+    bool shouldSkip = ReturnFalse_f8cc0((char*)machine, (char*)graph, timestep);
+    sub_140af7c00(machine, context, shouldSkip);
 
     RingBuf* q = (RingBuf*)context->eventQueue;
     if (!q)
         q = (RingBuf*)context->character->eventQueue;
 
-    if (a1->stateOrTransitionChanged) {
-        if (a1->eventToSendWhenStateOrTransitionChanges.id != -1) {
-            RefObj* v17 = (RefObj*)a1->eventToSendWhenStateOrTransitionChanges.payload;
-            int64_t v18 = a1->eventToSendWhenStateOrTransitionChanges.id;
-            if (v17)
-                hkReferencedObject_AddReference((char*)v17);
-            char* v19 = hkbBehaviorGraph_getNodeClone_ce660((char*)context->character->behaviorGraph, (char*)a1);
-            Struct_140af2690_v20* v20 = (Struct_140af2690_v20*)q->map;
+    if (machine->stateOrTransitionChanged) {
+        if (machine->eventToSendWhenStateOrTransitionChanges.id != -1) {
+            RefObj* payloadRef = (RefObj*)machine->eventToSendWhenStateOrTransitionChanges.payload;
+            int64_t eventId = machine->eventToSendWhenStateOrTransitionChanges.id;
+            if (payloadRef)
+                hkReferencedObject_AddReference((char*)payloadRef);
+            char* senderNode = hkbBehaviorGraph_getNodeClone_ce660((char*)context->character->behaviorGraph, (char*)machine);
+            Struct_140af2690_v20* eventMap = (Struct_140af2690_v20*)q->map;
             EventItem item;
-            item.payload = v17;
-            item.sender = v19;
-            if (v20) {
+            item.payload = payloadRef;
+            item.sender = senderNode;
+            if (eventMap) {
                 if (q->mapType) {
-                    if ((int32_t)v18 >= 0)
-                        v18 = ((int32_t*)v20->unk10)[v18];
+                    if ((int32_t)eventId >= 0)
+                        eventId = ((int32_t*)eventMap->unk10)[eventId];
                 } else {
-                    if ((int32_t)v18 >= 0)
-                        v18 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&v20->unk20, (int32_t)v18 + 1, -1);
+                    if ((int32_t)eventId >= 0)
+                        eventId = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&eventMap->unk20, (int32_t)eventId + 1, -1);
                 }
             }
             int32_t cap = q->cap;
-            item.id = v18;
+            item.id = eventId;
             if (q->count >= cap) {
                 int want = cap ? (cap * 2) : 8;
                 hkbEventQueue_Reserve(q, want);
@@ -184,18 +185,18 @@ extern "C" void sub_140af2690(hkbStateMachine* a1, hkbContext* context /* name s
             q->data[q->tail] = item;
             ++q->tail;
             ++q->count;
-            if (v17)
-                hkReferencedObject_RemoveReference(v17);
+            if (payloadRef)
+                hkReferencedObject_RemoveReference(payloadRef);
         }
-        v8->stateOrTransitionChanged = 1;
-        a1->stateOrTransitionChanged = 0;
+        graph->stateOrTransitionChanged = 1;
+        machine->stateOrTransitionChanged = 0;
     }
 
     Struct_140af2690_tls1* tls4 = (Struct_140af2690_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140af2690_p4* p4 = (Struct_140af2690_p4*)tls4->unk08;
-    if ((uint64_t)p4 < tls4->unk18) {
-        p4->unk00 = "lt";
-        p4->unk08 = __rdtsc();
-        tls4->unk08 = (uint64_t)&p4->unk10;
+    Struct_140af2690_p4* tailSlot = (Struct_140af2690_p4*)tls4->unk08;
+    if ((uint64_t)tailSlot < tls4->unk18) {
+        tailSlot->unk00 = "lt";
+        tailSlot->unk08 = __rdtsc();
+        tls4->unk08 = (uint64_t)&tailSlot->unk10;
     }
 }

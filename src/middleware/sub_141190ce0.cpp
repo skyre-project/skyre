@@ -12,10 +12,10 @@ struct Ent {
 };
 }
 
-extern "C" void sub_141190ce0(uint64_t* tbl /* src: GUESS (low) */, unsigned long long a2, Struct_1411a5db0* a3) {
-    unsigned long long end = a2 + (unsigned long long)a3;
+extern "C" void sub_141190ce0(uint64_t* tbl /* src: GUESS (low) */, unsigned long long address /* src: GUESS (medium) */, Struct_1411a5db0* size /* src: GUESS (medium) */) {
+    unsigned long long end = address + (unsigned long long)size;
     unsigned long long last = end - 1;
-    unsigned long long i0 = a2 >> 0x34;
+    unsigned long long i0 = address >> 0x34;
     unsigned long long i0e = last >> 0x34;
     if (i0 > i0e)
         return;
@@ -24,7 +24,7 @@ extern "C" void sub_141190ce0(uint64_t* tbl /* src: GUESS (low) */, unsigned lon
     do {
         unsigned long long lo1 = 0, hi1 = 0xFFF;
         if (i == i0)
-            lo1 = (a2 >> 0x28) & 0xFFF;
+            lo1 = (address >> 0x28) & 0xFFF;
         if (i == i0e)
             hi1 = (last >> 0x28) & 0xFFF;
         unsigned long long j = lo1;
@@ -33,7 +33,7 @@ extern "C" void sub_141190ce0(uint64_t* tbl /* src: GUESS (low) */, unsigned lon
                 Ent* t1 = (Ent*)e0->ptr + j;
                 unsigned long long lo2 = 0, hi2 = 0xFFF;
                 if (j == lo1)
-                    lo2 = (a2 >> 0x1C) & 0xFFF;
+                    lo2 = (address >> 0x1C) & 0xFFF;
                 if (j == hi1)
                     hi2 = (last >> 0x1C) & 0xFFF;
                 unsigned long long k = lo2;
@@ -42,7 +42,7 @@ extern "C" void sub_141190ce0(uint64_t* tbl /* src: GUESS (low) */, unsigned lon
                         Ent* t2 = (Ent*)t1->ptr + k;
                         unsigned long long lo3 = 0, hi3 = 0xFF;
                         if (k == lo2)
-                            lo3 = (unsigned char)(a2 >> 0x14);
+                            lo3 = (unsigned char)(address >> 0x14);
                         if (k == hi2)
                             hi3 = (unsigned char)(last >> 0x14);
                         if (lo3 <= hi3) {

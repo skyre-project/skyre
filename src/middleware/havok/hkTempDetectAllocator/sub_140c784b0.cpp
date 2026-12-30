@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_140c784b0_unk00_el) == 0x8, "Struct_140c784b0_unk00_
 }
 extern "C" void hkMapBase_int_int_resizeTable(Struct_140c784b0* self, long long allocator, unsigned int newcap);  // 140c78c20
 
-// Hash-table insert (key key, value a4); grows when 2*count > capacity; returns 1 if key was new.
-extern "C" unsigned int sub_140c784b0(Struct_140c784b0* self /* src: GUESS (medium) */, long long allocator /* src: GUESS (medium) */, unsigned int key /* src: GUESS (low) */, unsigned int a4) {
+// Hash-table insert (key key, value payload); grows when 2*count > capacity; returns 1 if key was new.
+extern "C" unsigned int sub_140c784b0(Struct_140c784b0* self /* src: GUESS (medium) */, long long allocator /* src: GUESS (medium) */, unsigned int key /* src: GUESS (low) */, unsigned int payload /* src: GUESS (medium) */) {
     unsigned int unk0C = self->unk0C;
     if ((int)((self->unk08 & 0x7fffffffu) * 2) > (int)unk0C)
         hkMapBase_int_int_resizeTable(self, allocator, 2 * unk0C + 2);
@@ -42,6 +42,6 @@ extern "C" unsigned int sub_140c784b0(Struct_140c784b0* self /* src: GUESS (medi
 LABEL_8:
     self->unk08 += result;
     ((Struct_140c784b0_unk00_el_b*)unk00)[(size_t)slotIndex].unk00 = key;
-    ((Struct_140c784b0_unk00_el*)self->unk00)[(size_t)slotIndex].unk04 = a4;
+    ((Struct_140c784b0_unk00_el*)self->unk00)[(size_t)slotIndex].unk04 = payload;
     return result;
 }

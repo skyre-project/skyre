@@ -23,30 +23,31 @@ static_assert(sizeof(Struct_1413fc940_a2) == 0x68, "Struct_1413fc940_a2 layout")
 extern "C" bool ReadJsonDate(void* ctx, const char* name, void* obj, int zero);  // 141448540
 extern "C" bool bnet_Json_ReadNumberMember(void* ctx, const char* name, void* field, int zero, bool dflt);  // 141448370
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1413fc940(void* json /* src: GUESS (low) */, Struct_1413fc940_a2* object /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* request /* src: GUESS (low) */) {
-    void* v6[4];
-    void* v7[4];
+    void* numberContext[4];
+    void* bucketContext[4];
     *out = 0;
-    v6[2] = out;
-    v7[2] = out;
-    v6[1] = json;
-    v6[3] = request;
-    v7[1] = json;
-    v7[3] = request;
-    v6[0] = "ConvertAuthorStatsBucket";
-    v7[0] = "ConvertAuthorStatsBucket";
-    bool r = ReadJsonDate(v7, "bucket", object, 0);
-    if (r) r = bnet_Json_ReadNumberMember(v6, "views", &object->unk08, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(v6, "enableds", &object->unk10, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(v6, "bookmarks", &object->unk18, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(v6, "unbookmarks", &object->unk20, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(v6, "subscribes", &object->unk28, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(v6, "unsubscribes", &object->unk30, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(v6, "likes", &object->unk38, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(v6, "unlikes", &object->unk40, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(v6, "download_starts", &object->unk48, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(v6, "download_ends", &object->unk50, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(v6, "reports", &object->unk58, 0, false);
-    if (r) r = bnet_Json_ReadNumberMember(v6, "subscribe_and_likes", &object->unk60, 0, false);
+    numberContext[2] = out;
+    bucketContext[2] = out;
+    numberContext[1] = json;
+    numberContext[3] = request;
+    bucketContext[1] = json;
+    bucketContext[3] = request;
+    numberContext[0] = "ConvertAuthorStatsBucket";
+    bucketContext[0] = "ConvertAuthorStatsBucket";
+    bool r = ReadJsonDate(bucketContext, "bucket", object, 0);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "views", &object->unk08, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "enableds", &object->unk10, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "bookmarks", &object->unk18, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "unbookmarks", &object->unk20, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "subscribes", &object->unk28, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "unsubscribes", &object->unk30, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "likes", &object->unk38, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "unlikes", &object->unk40, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "download_starts", &object->unk48, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "download_ends", &object->unk50, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "reports", &object->unk58, 0, false);
+    if (r) r = bnet_Json_ReadNumberMember(numberContext, "subscribe_and_likes", &object->unk60, 0, false);
     return r;
 }

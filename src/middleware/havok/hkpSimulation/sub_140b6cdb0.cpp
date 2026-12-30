@@ -45,13 +45,13 @@ __forceinline void prof_tag(void* tag) {
 }
 }
 
-extern "C" unsigned int sub_140b6cdb0(hkpSimulation* a1, float a2) {
-    hkpSimulation* self = a1;
+extern "C" unsigned int sub_140b6cdb0(hkpSimulation* simulation /* src: GUESS (high) */, float physicsDelta /* src: GUESS (high) */) {
+    hkpSimulation* self = simulation;
     prof_tag(str_TtPhysics);
     float old = self->currentPsiTime;
-    self->physicsDeltaTime = a2;
+    self->physicsDeltaTime = physicsDelta;
     __declspec(align(16)) float v[4];
-    float s = old + a2;
+    float s = old + physicsDelta;
     v[0] = old;
     v[1] = s;
     float d = s - old;
@@ -66,7 +66,7 @@ extern "C" unsigned int sub_140b6cdb0(hkpSimulation* a1, float a2) {
     *(__m128*)&o18->collisionInput->stepInfo.startTime = *(__m128*)v;
     hkpWorldMaintenanceMgr* o70 = (hkpWorldMaintenanceMgr*)self->world->maintenanceMgr;
     ((void (*)(hkpWorldMaintenanceMgr*, void*, void*))(*(const hkpWorldMaintenanceMgr_vtbl**)o70)->performMaintenance)(o70, self->world, v);
-    unsigned int r = hkpSimulation_integrateInternal(a1, v);
+    unsigned int r = hkpSimulation_integrateInternal(simulation, v);
     self->previousStepResult = r;
     unsigned int edi = r;
     if (!r)

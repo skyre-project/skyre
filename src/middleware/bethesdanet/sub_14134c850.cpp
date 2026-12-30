@@ -5,10 +5,10 @@ struct Pair16 {
     long long first;
     long long second;
 };
-extern "C" Pair16* sub_14134c850(Pair16* self, long long* a2, long long a3) {
+extern "C" Pair16* sub_14134c850(Pair16* self, long long* source /* src: GUESS (high) */, long long a3) {
     try {
-        long long v = *a2;
-        *a2 = 0;
+        long long v = *source;
+        *source = 0;
         self->first = v;
         self->second = a3;
     } catch (...) {

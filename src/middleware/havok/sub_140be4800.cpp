@@ -213,22 +213,23 @@ struct MapEventFindFunctor {
 }  // namespace
 
 struct Opaque_140be4800_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" bool sub_140be4800(hkbBehaviorGraph* a1, Opaque_140be4800_a2* a2, void* a3) {
-    hkbAnimationBindingSet* v6 = (hkbAnimationBindingSet*)hkbCharacter_accessAnimationBindingSet(a2);
-    bool v7 = v6 != nullptr;
-    if (v6) {
-        TraversalIter iter((long long)a1->rootGenerator);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140be4800(hkbBehaviorGraph* behaviorGraph /* src: GUESS (medium) */, Opaque_140be4800_a2* character /* src: GUESS (medium) */, void* eventMap /* src: GUESS (medium) */) {
+    hkbAnimationBindingSet* bindingSet = (hkbAnimationBindingSet*)hkbCharacter_accessAnimationBindingSet(character);
+    bool hasBindings = bindingSet != nullptr;
+    if (bindingSet) {
+        TraversalIter iter((long long)behaviorGraph->rootGenerator);
         BlockList list;
-        Struct_140be4800_v8* v8 = (Struct_140be4800_v8*)GraphTraverser_Next((char*)&iter.q);
-        if (v8) {
+        Struct_140be4800_v8* node = (Struct_140be4800_v8*)GraphTraverser_Next((char*)&iter.q);
+        if (node) {
             do {
-                void* v9 = ((hkReferencedObject*)v8)->getClassType();
-                if (v9 == GetGlobal_afd50()) {
-                    list.push((char*)v8);
-                    Struct_140be4800_v12* v12 = (Struct_140be4800_v12*)v8->unk50;
-                    if (v12) {
-                        int16_t v13 = v12->unk70;
-                        if (v13 >= 0 && (int)v13 < v6->bindings.size) {
+                void* classType = ((hkReferencedObject*)node)->getClassType();
+                if (classType == GetGlobal_afd50()) {
+                    list.push((char*)node);
+                    Struct_140be4800_v12* nodeInfo = (Struct_140be4800_v12*)node->unk50;
+                    if (nodeInfo) {
+                        int16_t bindingIndex = nodeInfo->unk70;
+                        if (bindingIndex >= 0 && (int)bindingIndex < bindingSet->bindings.size) {
                             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                             hkMemoryAllocator* allocObj = tls->heap;
                             hkbAnimationBindingWithTriggers* mem = (hkbAnimationBindingWithTriggers*)allocObj->blockAlloc(0x28);
@@ -236,25 +237,25 @@ extern "C" bool sub_140be4800(hkbBehaviorGraph* a1, Opaque_140be4800_a2* a2, voi
                             void* volatile spill = mem;
                             (void)spill;
                             void* obj = hkbAnimationBindingWithTriggers_ctor(mem);
-                            ArrData* arr = (ArrData*)&v6->bindings;
+                            ArrData* arr = (ArrData*)&bindingSet->bindings;
                             if (arr->size == (arr->cap & 0x3FFFFFFFu)) {
                                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
                             }
                             arr->data[arr->size] = obj;
                             ++arr->size;
-                            if (v8->unk128 == 0xFFFF) {
-                                v8->unk128 = arr->size - 1;
+                            if (node->unk128 == 0xFFFF) {
+                                node->unk128 = arr->size - 1;
                             }
                         }
                     }
                 }
-                v8 = (Struct_140be4800_v8*)GraphTraverser_Next((char*)&iter.q);
-            } while (v8);
-            v7 = v6 != nullptr;
+                node = (Struct_140be4800_v8*)GraphTraverser_Next((char*)&iter.q);
+            } while (node);
+            hasBindings = bindingSet != nullptr;
         }
 
         {
-            MapEventFindFunctor func(a3);
+            MapEventFindFunctor func(eventMap);
             BlockNode* tailNode = list.tail;
             char** rPtr = list.readPtr;
             char** endPtr = list.writePtr;
@@ -274,7 +275,7 @@ extern "C" bool sub_140be4800(hkbBehaviorGraph* a1, Opaque_140be4800_a2* a2, voi
             if (tailNode && endPtr >= &tailNode->items[32] && tailNode->next)
                 endPtr = tailNode->next->items;
             while (curPtr != endPtr) {
-                sub_140bbc660(a2, *curPtr++, &func);
+                sub_140bbc660(character, *curPtr++, &func);
                 if (curPtr >= &curNode->items[32]) {
                     curNode = curNode->next;
                     if (curNode)
@@ -283,5 +284,5 @@ extern "C" bool sub_140be4800(hkbBehaviorGraph* a1, Opaque_140be4800_a2* a2, voi
             }
         }
     }
-    return v7;
+    return hasBindings;
 }

@@ -149,7 +149,7 @@ static_assert(offsetof(ExportRec, q50) == 0x50 && offsetof(ExportRec, b60) == 0x
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_14110b230(char** a1, hkJobQueue* jobQueue, Struct_14110b230_a3* oldJob) {
+extern "C" __int64 sub_14110b230(char** solverCtx /* src: GUESS (medium) */, hkJobQueue* jobQueue, Struct_14110b230_a3* oldJob) {
     Struct_14110b230_Value* Value = (Struct_14110b230_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b230_v7* unk08 = (Struct_14110b230_v7*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
@@ -160,9 +160,9 @@ extern "C" __int64 sub_14110b230(char** a1, hkJobQueue* jobQueue, Struct_14110b2
     }
     char* unk30 = oldJob->unk30;
     char* accums = unk30 + oldJob->unk3C;
-    char* v11 = unk30 + oldJob->unk40;
-    char* v12 = unk30 + oldJob->unk44;
-    char* cursor = v12;
+    char* velArr = unk30 + oldJob->unk40;
+    char* impulseOut = unk30 + oldJob->unk44;
+    char* cursor = impulseOut;
     unsigned int remaining = ((4u * oldJob->unk4C + 0xF) & 0xFFFFFFF0u) >> 4;
     if (remaining) {
         do {
@@ -171,7 +171,7 @@ extern "C" __int64 sub_14110b230(char** a1, hkJobQueue* jobQueue, Struct_14110b2
             --remaining;
         } while (remaining);
     }
-    hkSolveConstraints(*a1 + 0x2C0, v11, accums, v12);
+    hkSolveConstraints(*solverCtx + 0x2C0, velArr, accums, impulseOut);
     Struct_14110b230_v15* unk20 = (Struct_14110b230_v15*)oldJob->unk20;
     ExportRec arg;
     arg.w0 = 0xB;
@@ -196,7 +196,7 @@ extern "C" __int64 sub_14110b230(char** a1, hkJobQueue* jobQueue, Struct_14110b2
         timerCommand->unk08 = __rdtsc();
         monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
     }
-    ((void (*)(void*, void*, void*, void*))hkExportImpulsesAndRhs_Thunk)(*a1 + 0x2C0, unk20->unk60, unk20->unk58, unk20->unk40);
+    ((void (*)(void*, void*, void*, void*))hkExportImpulsesAndRhs_Thunk)(*solverCtx + 0x2C0, unk20->unk60, unk20->unk58, unk20->unk40);
 
     Struct_14110b230_v20* endStream = (Struct_14110b230_v20*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b230_v21* endCommand = (Struct_14110b230_v21*)endStream->unk08;

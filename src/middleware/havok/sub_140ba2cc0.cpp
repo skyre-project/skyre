@@ -11,15 +11,16 @@ extern "C" void hkpUnaryAction_ctor(hkpUnaryAction* self, void* a2, char*);  // 
 extern "C" char DAT_1419fa0b8[];
 
 struct Opaque_140ba2cc0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140ba2cc0(hkpMotorAction* self, Opaque_140ba2cc0_a2* a2, const __m128* a3, float value /* src: GUESS (low) */, int a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140ba2cc0(hkpMotorAction* self, Opaque_140ba2cc0_a2* a2, const __m128* axisIn /* src: GUESS (medium) */, float value /* src: GUESS (low) */, int gainIn /* src: GUESS (medium) */) {
     hkpUnaryAction_ctor(self, a2, 0);
     *(void**)self = hkpMotorAction_vftable;
-    (*(__m128*)&self->axis.x) = *a3;
-    *(int*)&self->gain = a5;
+    (*(__m128*)&self->axis.x) = *axisIn;
+    *(int*)&self->gain = gainIn;
     self->spinRate = value;
     self->active = 1;
-    __m128 v8 = (*(__m128*)&self->axis.x);
-    __m128 squared = _mm_mul_ps(v8, v8);
+    __m128 axisVec = (*(__m128*)&self->axis.x);
+    __m128 squared = _mm_mul_ps(axisVec, axisVec);
     __m128 pairSum = _mm_add_ps(_mm_shuffle_ps(squared, squared, 0x4E), squared);
     __m128 lengthSquared = _mm_add_ps(_mm_shuffle_ps(pairSum, pairSum, 0xB1), pairSum);
     __m128 x = _mm_shuffle_ps(lengthSquared, lengthSquared, 0);
@@ -31,6 +32,6 @@ extern "C" void* sub_140ba2cc0(hkpMotorAction* self, Opaque_140ba2cc0_a2* a2, co
     __m128 mask = _mm_cmpeq_ss(x, _mm_setzero_ps());
     __m128 res = _mm_andnot_ps(mask, h);
     res = _mm_shuffle_ps(res, res, 0);
-    (*(__m128*)&self->axis.x) = _mm_mul_ps(res, v8);
+    (*(__m128*)&self->axis.x) = _mm_mul_ps(res, axisVec);
     return self;
 }

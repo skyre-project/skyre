@@ -12,12 +12,12 @@ struct SkArr {
 extern "C" long long hkResourceContainer_findAllResourceRecursively(void* self, SkArr* out);  // 140b32860
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_140b32a90(hkResourceContainer* a1, hkResourceMap* map /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+extern "C" long long sub_140b32a90(hkResourceContainer* self /* src: GUESS (medium) */, hkResourceMap* map /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SkArr v;
     v.data = 0;
     v.count = 0;
     v.cap = 0x80000000;
-    long long result = hkResourceContainer_findAllResourceRecursively(a1, &v);
+    long long result = hkResourceContainer_findAllResourceRecursively(self, &v);
     int i = 0;
     if (v.count > 0) {
         long long off = 0;

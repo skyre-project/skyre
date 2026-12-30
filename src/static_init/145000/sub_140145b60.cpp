@@ -27,20 +27,20 @@ extern "C" long long sub_140145b60(AlchemyItem* self) {
     self->MagicItem::InitItemImpl();
     BGSPickupPutdownSounds_InitComponent((char*)&static_cast<BGSPickupPutdownSounds&>(*self), (char*)self);
     BGSEquipType_InitComponent((char*)&static_cast<BGSEquipType&>(*self), (char*)self);
-    long long v3 = *(long long*)&self->data_138.addictionItem;
-    unsigned uitempID /* name src: FO4_PDB */ = (unsigned)v3;
+    long long addictionForm = *(long long*)&self->data_138.addictionItem;
+    unsigned uitempID /* name src: FO4_PDB */ = (unsigned)addictionForm;
     if (uitempID) {
-      TESFile* v4 = (TESFile*)TESForm_GetFile((TESForm*)self, -1);
-      TESForm_AddCompileIndex(&uitempID, v4);
+      TESFile* addictionFile = (TESFile*)TESForm_GetFile((TESForm*)self, -1);
+      TESForm_AddCompileIndex(&uitempID, addictionFile);
       TESForm* inptr = (TESForm*)TESForm_GetFormByNumericID(uitempID);
-      v3 = (long long)RTDynamicCast_a97da((void*)inptr, 0, TESForm_TypeDescriptor, SpellItem_TypeDescriptor, 0);
+      addictionForm = (long long)RTDynamicCast_a97da((void*)inptr, 0, TESForm_TypeDescriptor, SpellItem_TypeDescriptor, 0);
     }
-    *(long long*)&self->data_138.addictionItem = v3;
+    *(long long*)&self->data_138.addictionItem = addictionForm;
     result = *(long long*)&self->data_138.consumptionSound;
     uitempID = (unsigned)result;
     if (uitempID) {
-      TESFile* v6 = (TESFile*)TESForm_GetFile((TESForm*)self, -1);
-      TESForm_AddCompileIndex(&uitempID, v6);
+      TESFile* consumeFile = (TESFile*)TESForm_GetFile((TESForm*)self, -1);
+      TESForm_AddCompileIndex(&uitempID, consumeFile);
       result = BGSAudio_GetSoundDescriptor_59a10(uitempID);
     }
     *(long long*)&self->data_138.consumptionSound = result;

@@ -14,7 +14,7 @@ extern "C" void* hkpMultiSphereTriangleAgent_createTriangleMultiSphereAgent(void
 extern "C" long long hkpSymmetricAgentLinearCast_staticGetPenetrations_888e0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector);  // 140c888e0
 extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_888a0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, long long collector);  // 140c888a0
 extern "C" void hkpSymmetricAgent_staticLinearCast_88920();  // 140c88920
-extern "C" hkpMultiSphereTriangleAgent* hkpMultiSphereTriangleAgent_createMultiSphereTriangleAgent(void* a1, void** a2, void* a3, void* a4);  // 140c88160
+extern "C" hkpMultiSphereTriangleAgent* hkpMultiSphereTriangleAgent_createMultiSphereTriangleAgent(void* a1, void** bodyA, void* a3, void* mgr);  // 140c88160
 extern "C" void hkpMultiSphereTriangleAgent_staticGetPenetrations();  // 140c879e0
 extern "C" void hkpMultiSphereTriangleAgent_staticGetClosestPoints();  // 140c87e50
 extern "C" void hkpIterativeLinearCastAgent_staticLinearCast();  // 140cc2120

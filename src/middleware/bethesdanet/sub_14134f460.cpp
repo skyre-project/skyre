@@ -5,10 +5,10 @@ struct MovePair {
     unsigned long long first;
     unsigned long long second;
 };
-extern "C" MovePair* sub_14134f460(MovePair* self, unsigned long long* a2, unsigned long long a3) {
+extern "C" MovePair* sub_14134f460(MovePair* self, unsigned long long* source /* src: GUESS (high) */, unsigned long long a3) {
     try {
-        unsigned long long v = *a2;
-        *a2 = 0;
+        unsigned long long v = *source;
+        *source = 0;
         self->first = v;
         self->second = a3;
         return self;

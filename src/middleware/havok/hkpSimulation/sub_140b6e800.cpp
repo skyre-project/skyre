@@ -17,8 +17,9 @@ struct Struct_140b6e800_group {
 static_assert(sizeof(Struct_140b6e800_group) == 0x58, "Struct_140b6e800_group layout");
 }
 
-extern "C" void sub_140b6e800(hkpSimulation* a1) {
-    hkpWorld* p = a1->world;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140b6e800(hkpSimulation* simulation /* src: GUESS (high) */) {
+    hkpWorld* p = simulation->world;
     int i = 0;
     if (p->activeSimulationIslands.size > 0) {
         int64_t offOuter = 0;
@@ -29,8 +30,8 @@ extern "C" void sub_140b6e800(hkpSimulation* a1) {
                 int64_t offInner = 0;
                 do {
                     hkpAction* item = *(hkpAction**)(group->unk48 + offInner);
-                    hkpWorldDynamicsStepInfo* arg2 = &a1->world->dynamicsStepInfo;
-                    item->applyAction(arg2);
+                    hkpWorldDynamicsStepInfo* stepInfo = &simulation->world->dynamicsStepInfo;
+                    item->applyAction(stepInfo);
                     ++j;
                     offInner += 8;
                 } while (j < group->unk50);

@@ -22,9 +22,9 @@ struct ArrData {
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140b13650(hkbModifierList* self, char flags, ArrData** a3) {
+extern "C" void sub_140b13650(hkbModifierList* self, char flags, ArrData** outArr /* src: GUESS (high) */) {
     if ((flags & 2) == 0 && ((char)self->enable != 0 || (flags & 1) == 0)) {
-        ArrData* d = *a3;
+        ArrData* d = *outArr;
         int n = self->modifiers.size;
         int cap = d->capFlags & 0x3fffffff;
         if (cap < n) {
@@ -37,7 +37,7 @@ extern "C" void sub_140b13650(hkbModifierList* self, char flags, ArrData** a3) {
         int i = 0;
         if (n > 0) {
             do {
-                ArrData* cur = *a3;
+                ArrData* cur = *outArr;
                 void** src = (void**)self->modifiers.data;
                 unsigned long long v = (unsigned long long)src[i];
                 cur->data[i].unk00 = v;

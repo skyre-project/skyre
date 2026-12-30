@@ -6,9 +6,9 @@
 // sub_140ac3940  name: hkTrackerLayoutCalculator::calcBasicAlignment  // src: FO4_PDB (hkTrackerLayoutCalculator::calcBasicAlignment, Diaphora best match (Same rare KOKA hash, ratio 1.000), agrees with candidate rank 1)
 // sub_140ac3940: returns element byte width (1, 2, 4, 8, or 0) for a type enum
 // static
-uint32_t hkTrackerLayoutCalculator::calcBasicAlignment(int a1) {
+uint32_t hkTrackerLayoutCalculator::calcBasicAlignment(int typeCode /* src: GUESS (high) */) {
     SKD_FN(140ac3940);
-    switch (a1) {
+    switch (typeCode) {
     case 4:
     case 8:
     case 14:
@@ -34,9 +34,9 @@ uint32_t hkTrackerLayoutCalculator::calcBasicAlignment(int a1) {
 // sub_140ac39c0  name: hkTrackerLayoutCalculator::calcBasicSize  // src: FO4_PDB (hkTrackerLayoutCalculator::calcBasicSize, Diaphora best match (Same rare KOKA hash, ratio 1.000), agrees with candidate rank 1)
 // sub_140ac39c0: returns byte size (1, 2, 4, 8, or 0) for type code 1..14
 // static
-unsigned __int64 hkTrackerLayoutCalculator::calcBasicSize(int a1) {
+unsigned __int64 hkTrackerLayoutCalculator::calcBasicSize(int typeCode /* src: GUESS (high) */) {
     SKD_FN(140ac39c0);
-    switch (a1) {
+    switch (typeCode) {
     case 4:
     case 8:
     case 14:

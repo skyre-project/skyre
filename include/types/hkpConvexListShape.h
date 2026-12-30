@@ -70,8 +70,8 @@ struct hkpConvexListShape : public hkpConvexShape, public hkpShapeContainer {
     SKD_METHOD unsigned int getNumCollisionSpheresImpl_140b45490(); // sub_140b45490
     SKD_METHOD void* getCollisionSpheresImpl_140b454f0(char* sphereBuffer); // sub_140b454f0
     SKD_METHOD bool* castRayImpl_140b45750(bool* result, void* rayCastInput, char* rayCastOutput); // sub_140b45750
-    SKD_METHOD void* castRayWithCollectorImpl_140b45890(void* a2, void* input, void* cdBody); // sub_140b45890
-    SKD_METHOD void calcContentStatistics_140b459e0(void* a2); // sub_140b459e0
+    SKD_METHOD void* castRayWithCollectorImpl_140b45890(void* collector /* src: GUESS (medium) */, void* input, void* cdBody); // sub_140b45890
+    SKD_METHOD void calcContentStatistics_140b459e0(void* collector /* src: GUESS (high) */); // sub_140b459e0
     SKD_METHOD void* getContainer_140b459c0();          // sub_140b459c0
 };
 

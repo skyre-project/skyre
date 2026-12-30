@@ -52,11 +52,12 @@ static inline void* allocElems(int count, int elemSize, int& capFlags) {
 }
 }
 
-extern "C" unsigned sub_1410c5b00(HkArr* a1, HkArr* a2) {
-    int n = a1->size;
-    int m = a2->size;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned sub_1410c5b00(HkArr* boneKeys /* src: GUESS (low) */, HkArr* constraintsIn /* src: GUESS (low) */) {
+    int n = boneKeys->size;
+    int m = constraintsIn->size;
     int nm1 = n - 1;
-    unsigned v11;
+    unsigned failCode;
 
     if (m != nm1) {
         char sb[32];
@@ -67,10 +68,10 @@ extern "C" unsigned sub_1410c5b00(HkArr* a1, HkArr* a2) {
         r = hkOstream_write_char_const((char*)r, " constraints, not ");
         r = hkOstream_write_int((char*)r, m);
         hkOstream_write_char_const((char*)r, ". Can't create rag doll");
-        v11 = 1;
+        failCode = 1;
         ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0xABBA54BBu, buf, "Utils\\hkaRagdollUtils.cpp", 0x143);
         hkOstream_dtor_aeed0((void**)sb);
-        return v11;
+        return failCode;
     }
 
     int capX, capY, capZ;
@@ -84,40 +85,40 @@ extern "C" unsigned sub_1410c5b00(HkArr* a1, HkArr* a2) {
 
     bool failed = false;
     if (m > 0) {
-        long long* A = (long long*)a1->data;
+        long long* A = (long long*)boneKeys->data;
         for (int i = 0; i < m; ++i) {
-            Struct_1410c5b00_obj* obj = (Struct_1410c5b00_obj*)((char**)a2->data)[i];
+            Struct_1410c5b00_obj* obj = (Struct_1410c5b00_obj*)((char**)constraintsIn->data)[i];
             long long key0 = obj->unk28;
             long long key1 = obj->unk30;
-            long long v27 = -1;
+            long long startIdx = -1;
             for (long long j = 0; j < n; ++j)
                 if (A[j] == key0) {
-                    v27 = j;
+                    startIdx = j;
                     break;
                 }
-            int v32 = -1;
+            int endIdx = -1;
             for (int j = 0; j < n; ++j)
                 if (A[j] == key1) {
-                    v32 = j;
+                    endIdx = j;
                     break;
                 }
-            if (v27 < 0 || v32 < 0 || Z[v27] != -1 || X[v27] != 0) {
+            if (startIdx < 0 || endIdx < 0 || Z[startIdx] != -1 || X[startIdx] != 0) {
                 failed = true;
                 break;
             }
-            X[v27] = i;
-            Z[v27] = v32;
+            X[startIdx] = i;
+            Z[startIdx] = endIdx;
         }
     }
 
     if (failed) {
-        v11 = 1;
+        failCode = 1;
     } else {
         int capW;
         int* W = (int*)allocElems(n, 4, capW);
         if (n > 0)
             for (int i = 0; i < n; ++i) W[i] = 0;
-        long long v40 = n;
+        long long nodeCount = n;
         if (n > 0) {
             for (int i = 0; i < n; ++i) {
                 int p = Z[i];
@@ -148,41 +149,41 @@ extern "C" unsigned sub_1410c5b00(HkArr* a1, HkArr* a2) {
         int cap1, cap2;
         long long* P1 = (long long*)allocElems(n, 8, cap1);
         long long* P2 = (long long*)allocElems(m, 8, cap2);
-        for (long long i = 0; i < v40; ++i) {
+        for (long long i = 0; i < nodeCount; ++i) {
             long long idx = Y[i];
-            P1[i] = ((long long*)a1->data)[idx];
+            P1[i] = ((long long*)boneKeys->data)[idx];
             if (i > 0) {
                 if (X[idx] < 0)
                     P2[i - 1] = 0;
                 else
-                    P2[i - 1] = ((long long*)a2->data)[X[idx]];
+                    P2[i - 1] = ((long long*)constraintsIn->data)[X[idx]];
             }
         }
-        if ((a1->capFlags & 0x3fffffff) < n) {
-            if (a1->capFlags >= 0) freeCall(a1->data, 8 * a1->capFlags);
+        if ((boneKeys->capFlags & 0x3fffffff) < n) {
+            if (boneKeys->capFlags >= 0) freeCall(boneKeys->data, 8 * boneKeys->capFlags);
             int bytes = 8 * n;
-            a1->data = (char*)allocCall(&bytes);
-            a1->capFlags = bytes / 8;
+            boneKeys->data = (char*)allocCall(&bytes);
+            boneKeys->capFlags = bytes / 8;
         }
-        long long* dst = (long long*)a1->data;
-        a1->size = n;
-        for (long long i = 0; i < v40; ++i) dst[i] = P1[i];
+        long long* dst = (long long*)boneKeys->data;
+        boneKeys->size = n;
+        for (long long i = 0; i < nodeCount; ++i) dst[i] = P1[i];
 
-        if ((a2->capFlags & 0x3fffffff) < m) {
-            if (a2->capFlags >= 0) freeCall(a2->data, 8 * a2->capFlags);
+        if ((constraintsIn->capFlags & 0x3fffffff) < m) {
+            if (constraintsIn->capFlags >= 0) freeCall(constraintsIn->data, 8 * constraintsIn->capFlags);
             int bytes = 8 * m;
-            a2->data = (char*)allocCall(&bytes);
-            a2->capFlags = bytes / 8;
+            constraintsIn->data = (char*)allocCall(&bytes);
+            constraintsIn->capFlags = bytes / 8;
         }
-        dst = (long long*)a2->data;
-        a2->size = m;
+        dst = (long long*)constraintsIn->data;
+        constraintsIn->size = m;
         for (long long i = 0; i < m; ++i) dst[i] = P2[i];
-        v11 = 0;
+        failCode = 0;
         if (cap2 >= 0) freeCall(P2, 8 * cap2);
         if (cap1 >= 0) freeCall(P1, 8 * cap1);
     }
     if (capZ >= 0) freeCall(Z, 4 * capZ);
     if (capY >= 0) freeCall(Y, 4 * capY);
     if (capX >= 0) freeCall(X, 4 * capX);
-    return v11;
+    return failCode;
 }

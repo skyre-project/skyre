@@ -15,12 +15,13 @@ static_assert(sizeof(Struct_140b06cb0_v3) == 0xA, "Struct_140b06cb0_v3 layout");
 }
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
-extern "C" void* hkbComputeRotationFromAxisAngleModifier_ctor_06c30(void* a1, void* mod);  // 140b06c30
+extern "C" void* hkbComputeRotationFromAxisAngleModifier_ctor_06c30(void* self, void* mod);  // 140b06c30
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140b06cb0(hkbComputeRotationFromAxisAngleModifier* mod /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    Struct_140b06cb0_v3* v3 = (Struct_140b06cb0_v3*)(char*)obj->blockAlloc(0x80);
-    v3->unk08 = 0x80;
-    return hkbComputeRotationFromAxisAngleModifier_ctor_06c30(v3, mod);
+    Struct_140b06cb0_v3* clone = (Struct_140b06cb0_v3*)(char*)obj->blockAlloc(0x80);
+    clone->unk08 = 0x80;
+    return hkbComputeRotationFromAxisAngleModifier_ctor_06c30(clone, mod);
 }

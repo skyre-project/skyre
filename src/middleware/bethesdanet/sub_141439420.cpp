@@ -37,17 +37,18 @@ extern "C" long long std_vector_Reallocate_a0260(long long* self, unsigned long 
 extern "C" __declspec(noreturn) void std_vector_Xlen_a0400();
 extern "C" int FindJsonMember_e6be0(char* root, char* path, void** result, int wanted);  // 1413e6be0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_141439420(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, long long* outVec /* src: GUESS (low) */) {
-    Struct_141439420_v17* v17;
-    unsigned long long v18;
+    Struct_141439420_v17* node;
+    unsigned long long entry;
 
     if (outVec[0] != outVec[1])
         outVec[1] = outVec[0];
     outVec[3] = 0;
 
-    int res = FindJsonMember_e6be0(root, path, (void**)&v17, 2);
+    int res = FindJsonMember_e6be0(root, path, (void**)&node, 2);
     if (!res) {
-        Struct_141439420_rec* rec = (Struct_141439420_rec*)v17;
+        Struct_141439420_rec* rec = (Struct_141439420_rec*)node;
         long long first = outVec[0];
         unsigned long long cur = rec->unk38;
         unsigned long long count = rec->unk30;
@@ -62,14 +63,14 @@ extern "C" int sub_141439420(char* root /* src: GUESS (medium) */, char* path /*
                 if (count > 0x1FFFFFFFFFFFFFFFULL)
                     std_vector_Xlen_a0400();
                 std_vector_Reallocate_a0260(outVec, count);
-                rec = (Struct_141439420_rec*)v17;
+                rec = (Struct_141439420_rec*)node;
             }
         }
 
         if (cur != rec->unk38 + 0x48ULL * rec->unk30) {
             do {
                 unsigned long long* last = (unsigned long long*)outVec[1];
-                v18 = cur;
+                entry = cur;
                 if ((unsigned long long*)outVec[0] == last) {
                     unsigned long long newSize = (unsigned long long)outVec[3] + 1;
                     if (newSize <= 10) {
@@ -125,7 +126,7 @@ extern "C" int sub_141439420(char* root /* src: GUESS (medium) */, char* path /*
                 } else {
                     if ((unsigned long long*)outVec[2] == last) {
                     emplace_v18:
-                        std_vector_Emplace_reallocate_9ece0((unsigned long long*)outVec, (unsigned long long)last, &v18);
+                        std_vector_Emplace_reallocate_9ece0((unsigned long long*)outVec, (unsigned long long)last, &entry);
                         outVec[3] = (outVec[1] - outVec[0]) >> 3;
                         goto next_iter;
                     }
@@ -135,7 +136,7 @@ extern "C" int sub_141439420(char* root /* src: GUESS (medium) */, char* path /*
                 }
             next_iter:
                 cur += 0x48;
-            } while (cur != v17->unk38 + 0x48ULL * v17->unk30);
+            } while (cur != node->unk38 + 0x48ULL * node->unk30);
         }
     }
     return res;

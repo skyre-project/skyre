@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140d60f20_v2) == 0xF8, "Struct_140d60f20_v2 layout")
 }
 extern "C" bool GFxSprite_ActsAsButton(GFxSprite* p);  // 140d5b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
@@ -29,21 +29,21 @@ extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" unsigned int sub_140d60f20(GFxSprite* self) {
     if (!GFxSprite_ActsAsButton(self))
         return (unsigned int)(bool)(false);
-    Struct_140d60f20_v2* v2 = (Struct_140d60f20_v2*)((char* (*)(void*))self->vtbl->vf1B)(self);
-    alignas(8) unsigned char v6_ff[0x20];  // frame_fix: retail frame object v6 (v6), class 20
+    Struct_140d60f20_v2* ownerEnv = (Struct_140d60f20_v2*)((char* (*)(void*))self->vtbl->vf1B)(self);
+    alignas(8) unsigned char v6_ff[0x20];  // frame_fix: retail frame object scriptBuffer (scriptBuffer), class 20
     typedef char v6_ff_t;
-    v6_ff_t& v6 = *reinterpret_cast<v6_ff_t*>(v6_ff + 0x0);
-    v6 = 0;
-    long long environment = (long long)v2;
+    v6_ff_t& scriptBuffer = *reinterpret_cast<v6_ff_t*>(v6_ff + 0x0);
+    scriptBuffer = 0;
+    long long environment = (long long)ownerEnv;
     bool ok = (*(bool (**)(void*, char*, long long, char*))((Struct_140d60f20_unk98*)self->unk98)->unk58)(
-        &self->unk98, (char*)&v2->unkF0, v2->unkF0 + 0x410, &v6);
-    bool v4;
+        &self->unk98, (char*)&ownerEnv->unkF0, ownerEnv->unkF0 + 0x410, &scriptBuffer);
+    bool enabledFlag;
     if (!ok)
-        v4 = true;
-    else if (v6 == 0 || v6 == 0xA)
-        v4 = false;
+        enabledFlag = true;
+    else if (scriptBuffer == 0 || scriptBuffer == 0xA)
+        enabledFlag = false;
     else
-        v4 = GASValue_ToBool(&v6, environment);
-    GASValue_dtor(&v6);
-    return (unsigned int)(bool)(v4);
+        enabledFlag = GASValue_ToBool(&scriptBuffer, environment);
+    GASValue_dtor(&scriptBuffer);
+    return (unsigned int)(bool)(enabledFlag);
 }

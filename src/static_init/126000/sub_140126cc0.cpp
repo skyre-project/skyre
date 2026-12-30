@@ -9,11 +9,12 @@ extern "C" int DAT_14369ac98;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void ReleaseMenuTexture(void** slot);  // 1415d4d00
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140126cc0(MemoryManager* self) {
-    Opaque_140126cc0_v2* v2 = (Opaque_140126cc0_v2*)((*(void**)&self->heapsByContext[0]));
+    Opaque_140126cc0_v2* firstHeap = (Opaque_140126cc0_v2*)((*(void**)&self->heapsByContext[0]));
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(v2, false);
+    MemoryManager_Instance_cbuffer.Deallocate(firstHeap, false);
     ReleaseMenuTexture((void**)((char*)&self->heapsByContext[2]));
     Opaque_140126cc0_v3* heaps = (Opaque_140126cc0_v3*)((void*)self->heaps);
     if (heaps) {

@@ -31,11 +31,11 @@ static_assert(sizeof(Struct_1413f2f90_a2) == 0xC0, "Struct_1413f2f90_a2 layout")
 extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long long* src);  // 14130c6e0
 extern "C" void FixedString_FixedString_Move_7c470(void* dst, void* src);  // 14137c470
 
-extern "C" void* sub_1413f2f90(Struct_1413f2f90_a1* a1, Struct_1413f2f90_a2* a2) {
-    FixedString_FixedString_Move_0c6e0((long long*)a1, (long long*)a2);
-    a1->unk48 = a2->unk48;
-    FixedString_FixedString_Move_7c470(&a1->unk50, &a2->unk50);
-    a1->unkB0 = a2->unkB0;
-    a1->unkB8 = a2->unkB8;
-    return a1;
+extern "C" void* sub_1413f2f90(Struct_1413f2f90_a1* dest /* src: GUESS (high) */, Struct_1413f2f90_a2* source /* src: GUESS (high) */) {
+    FixedString_FixedString_Move_0c6e0((long long*)dest, (long long*)source);
+    dest->unk48 = source->unk48;
+    FixedString_FixedString_Move_7c470(&dest->unk50, &source->unk50);
+    dest->unkB0 = source->unkB0;
+    dest->unkB8 = source->unkB8;
+    return dest;
 }

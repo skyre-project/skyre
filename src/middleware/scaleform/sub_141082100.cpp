@@ -10,19 +10,19 @@ extern "C" void bhkWorld_SethkOrigin(__m128* self, __m128* arOrigin);  // 141049
 extern "C" char DAT_1417f3db0[];
 extern "C" char DAT_141829430[];
 
-extern "C" bool sub_141082100(__m128* a1, __m128* a2) {
-    __m128 pos = *a2;
-    __m128 centre = a1[0xC5B];
+extern "C" bool sub_141082100(__m128* world /* src: GUESS (medium) */, __m128* position /* src: GUESS (medium) */) {
+    __m128 pos = *position;
+    __m128 centre = world[0xC5B];
     __m128 delta = _mm_sub_ps(pos, centre);
     bool outside = false;
     for (int i = 0; i < 3 && !outside; ++i)
-        outside = fabsf(((float*)&delta)[i]) >= a1[0xC72].m128_f32[i];
+        outside = fabsf(((float*)&delta)[i]) >= world[0xC72].m128_f32[i];
     if (!outside)
         return false;
 
     float* v = (float*)&pos;
     for (int i = 0; i < 3; ++i) {
-        float margin = a1[0xC73].m128_f32[i] - a1[0xC71].m128_f32[i];
+        float margin = world[0xC73].m128_f32[i] - world[0xC71].m128_f32[i];
         float s = (!(v[i] >= 0.0f)) ? -1.0f : 1.0f;
         float t = margin * s + v[i];
         if (s * t > 0.0f)
@@ -34,6 +34,6 @@ extern "C" bool sub_141082100(__m128* a1, __m128* a2) {
                7;
     bool changed = mask != 7;
     if (changed)
-        bhkWorld_SethkOrigin(a1, &pos);
+        bhkWorld_SethkOrigin(world, &pos);
     return changed;
 }

@@ -37,12 +37,12 @@ extern "C" unsigned long long bnet_Telemetry_GetEnvironmentName(unsigned int v);
 extern "C" void sub_1412f4df0(void* self, void* key, unsigned long long v);
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 
-extern "C" void sub_1412f56d0(Q* object /* src: GUESS (low) */, void* a2) {
+extern "C" void sub_1412f56d0(Q* object /* src: GUESS (low) */, void* eventType /* src: GUESS (high) */) {
     unsigned long long milliseconds;
     unsigned long long ticks = crt_Xtime_get_ticks();
     bnet_ToMilliseconds(ticks, &milliseconds);
     JsonWriter_BeginObject_Named(object, str_metadata);
-    JsonWriter_WriteTextMember(object, str_eventType, a2);
+    JsonWriter_WriteTextMember(object, str_eventType, eventType);
     Struct_1412f56d0_p* p = (Struct_1412f56d0_p*)bnet_GetGlobalContext();
     unsigned long long environmentName = bnet_Telemetry_GetEnvironmentName(p->unk1A70->unkD9C0);
     JsonWriter_WriteTextMember(object, str_gameEnvironment, (void*)environmentName);

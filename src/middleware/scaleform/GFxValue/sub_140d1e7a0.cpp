@@ -2,15 +2,15 @@
 // sub_140d1e7a0: hash table reserve/grow check
 #include "types/Struct_140d2f370.h"
 #include "types/Struct_140d1e7a0.h"
-extern "C" long long GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(Struct_140d1e7a0* self, void* a2, unsigned long long a3);  // 140d2f370
+extern "C" long long GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(Struct_140d1e7a0* self, void* heapOwner, unsigned long long newCount);  // 140d2f370
 
-extern "C" unsigned long long sub_140d1e7a0(Struct_140d1e7a0* self /* src: GUESS (medium) */, void* a2) {
+extern "C" unsigned long long sub_140d1e7a0(Struct_140d1e7a0* self /* src: GUESS (medium) */, void* pmemAddr /* src: GUESS (high) */) {
     Struct_140d2f370* p = self->unk00;
     if (!p)
-        return GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(self, a2, 8);
+        return GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(self, pmemAddr, 8);
     unsigned long long cap = p->unk08;
     unsigned long long count = p->unk00;
     if (5 * count > 4 * cap + 4)
-        return GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(self, a2, 2 * cap + 2);
+        return GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(self, pmemAddr, 2 * cap + 2);
     return count;
 }

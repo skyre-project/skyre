@@ -92,7 +92,8 @@ struct Record {
 
 }  // namespace
 
-extern "C" long long sub_14135abf0(Struct_14135abf0_a1* a1, HttpResponse* response /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14135abf0(Struct_14135abf0_a1* self /* src: GUESS (medium) */, HttpResponse* response /* src: GUESS (low) */) {
     long long span[3];
     long long* r = bnet_HttpResponse_GetErrorMessage((char*)response, span);
 
@@ -143,7 +144,7 @@ extern "C" long long sub_14135abf0(Struct_14135abf0_a1* a1, HttpResponse* respon
 
     {
         Record rec(response->status, response->code, buf);
-        Struct_14134ee40* dst = (Struct_14134ee40*)a1->unk23028;
+        Struct_14134ee40* dst = (Struct_14134ee40*)self->unk23028;
         dst->unk98 = rec.a;
         dst->unk9C = rec.b;
 
@@ -159,8 +160,8 @@ extern "C" long long sub_14135abf0(Struct_14135abf0_a1* a1, HttpResponse* respon
         FixedString_Append_8baf0((char*)&dst->unk2B0, rec.s2.data, rec.s2.len);
     }
 
-    Struct_14135abf0_vtbl* vtbl = (Struct_14135abf0_vtbl*)a1->unk00;
-    long long v16 = (*(long long (**)(void*, unsigned int, unsigned int))vtbl->unk28)(
-        a1, response->status, response->code);
-    return (*(long long (**)(void*, long long))vtbl->unk30)(a1, v16);
+    Struct_14135abf0_vtbl* vtbl = (Struct_14135abf0_vtbl*)self->unk00;
+    long long mappedError = (*(long long (**)(void*, unsigned int, unsigned int))vtbl->unk28)(
+        self, response->status, response->code);
+    return (*(long long (**)(void*, long long))vtbl->unk30)(self, mappedError);
 }

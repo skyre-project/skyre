@@ -101,6 +101,7 @@ extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GVClass_141a2e8f0* sub_140d87900(void* self, GASEnvironment* environment) {
     void** stringContext = (void**)&environment->StringContext_pContext;
     char* obj = ((Struct_140d87900_stringContext*)(*stringContext))->unk520;
@@ -121,19 +122,19 @@ extern "C" GVClass_141a2e8f0* sub_140d87900(void* self, GASEnvironment* environm
     Struct_140d87900_v7* globalContext = (Struct_140d87900_v7*)*stringContext;
     Struct_140d87900_v8* constStringNode = (Struct_140d87900_v8*)GASStringManager_CreateConstStringNode(globalContext->unk4F8, "application/x-www-form-urlencoded", 0x21, 0);
     ++constStringNode->unk10;
-    alignas(8) unsigned char v38_ff[0x20];  // frame_fix: retail frame object v14 (v38), class 20
+    alignas(8) unsigned char v38_ff[0x20];  // frame_fix: retail frame object v14 (contentSlot), class 20
     typedef char v38_ff_t[16];
-    v38_ff_t& v38 = *reinterpret_cast<v38_ff_t*>(v38_ff + 0x0);
-    v38[0] = 5;
-    ((Struct_140d87900_v38*)v38)->unk08 = (char*)constStringNode;
+    v38_ff_t& contentSlot = *reinterpret_cast<v38_ff_t*>(v38_ff + 0x0);
+    contentSlot[0] = 5;
+    ((Struct_140d87900_v38*)contentSlot)->unk08 = (char*)constStringNode;
     ++constStringNode->unk10;
-    Struct_140d87900_v19* v19 = (Struct_140d87900_v19*)GASStringManager_CreateConstStringNode(((Struct_140d87900_stringContext*)(*stringContext))->unk4F8, "contentType", 0xB, 0);
-    ++v19->unk10;
-    GASObject_SetMemberRaw((long long*)&result->unk20, (long long*)stringContext, (long long*)&v19, v38, &flags);
-    Struct_140d87900_t* t = (Struct_140d87900_t*)v19;
+    Struct_140d87900_v19* contentTypeNode = (Struct_140d87900_v19*)GASStringManager_CreateConstStringNode(((Struct_140d87900_stringContext*)(*stringContext))->unk4F8, "contentType", 0xB, 0);
+    ++contentTypeNode->unk10;
+    GASObject_SetMemberRaw((long long*)&result->unk20, (long long*)stringContext, (long long*)&contentTypeNode, contentSlot, &flags);
+    Struct_140d87900_t* t = (Struct_140d87900_t*)contentTypeNode;
     if (--t->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)t);
-    GASValue_dtor(v38);
+    GASValue_dtor(contentSlot);
     if (--constStringNode->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)constStringNode);
 

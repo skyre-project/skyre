@@ -33,24 +33,24 @@ extern "C" long long bnet_Accounts_CheckAccountRequest_ctor(void* self, long lon
 extern "C" void bnet_DeleteObject_ede90(long long);  // 1412ede90
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" char* sub_141325020(char* a1, long long a2, char* a3) {
+extern "C" char* sub_141325020(char* out /* src: GUESS (medium) */, long long request /* src: GUESS (medium) */, char* callback /* src: GUESS (medium) */) {
     bool t = bnet_Library_IsRunning();
-    char* vt = *(char**)a3;
+    char* vt = *(char**)callback;
     if (!t) {
         Cleanup h;
-        void* r = (*(void* (**)(void*, void*))(vt + 0x18))(a3, &h);
-        bnet_MakeErrorResult_AndQueueCallback_1f840(a1, (void*)0x1000000000006LL, (Holder*)r);
-        return a1;
+        void* r = (*(void* (**)(void*, void*))(vt + 0x18))(callback, &h);
+        bnet_MakeErrorResult_AndQueueCallback_1f840(out, (void*)0x1000000000006LL, (Holder*)r);
+        return out;
     }
     Cleanup h15;
-    void* rb = (*(void* (**)(void*, void*))(vt + 0x18))(a3, &h15);
+    void* rb = (*(void* (**)(void*, void*))(vt + 0x18))(callback, &h15);
     void* alloc = g_bnet_ModDetails_dtor_pItem(0x23040);
     Slot s;
-    s.val = bnet_Accounts_CheckAccountRequest_ctor(alloc, a2, rb);
+    s.val = bnet_Accounts_CheckAccountRequest_ctor(alloc, request, rb);
     s.fn = bnet_DeleteObject_ede90;
     Struct_141325020_m* m = (Struct_141325020_m*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(m->unk1A70, a1, &s);
+    bnet_Network_StartRequest(m->unk1A70, out, &s);
     if (s.fn) s.fn(s.val);
     s.val = 0;
-    return a1;
+    return out;
 }

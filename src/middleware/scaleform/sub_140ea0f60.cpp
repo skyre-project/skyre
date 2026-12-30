@@ -15,7 +15,7 @@ struct Struct_140ea0f60_unk90 {
 };
 }
 
-extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* self, unsigned short* band, short a3, short a4);  // 140ea0510
+extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* self, unsigned short* band, short startX, short startY);  // 140ea0510
 extern "C" long long GFxGlyphSlotQueue_packGlyph(char* self, unsigned glyphWidth, unsigned glyphHeight, char* a4);  // 140ea0dc0
 
 extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* self, unsigned glyphWidth /* src: GUESS (medium) */, unsigned glyphHeight /* src: GUESS (medium) */, Struct_140ea0ae0* glyphSlot /* src: GUESS (medium) */) {

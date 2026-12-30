@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1413a7710_v2) == 0xCB0, "Struct_1413a7710_v2 layout"
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char off_141B03460[];
 extern "C" char off_141B03478[];
-extern "C" void* bnet_CallbackParams_CallbackParams_CopyUpgrade(char* a1, char* a2);  // 1413a7e90
+extern "C" void* bnet_CallbackParams_CallbackParams_CopyUpgrade(char* a1, char* source);  // 1413a7e90
 extern "C" long long* bnet_OwnedPointer_assign_a89d0(long long* self, long long* other);  // 1413a89d0
 
 namespace {
@@ -56,15 +56,16 @@ struct EmbeddedFunc {
 
 }  // namespace
 
-extern "C" void* sub_1413a7710(Struct_1413a7710_a1* a1) {
-    Struct_1413a7710_v2* v2 = (Struct_1413a7710_v2*)g_bnet_ModDetails_dtor_pItem(0xCB0);
-    v2->unk00 = off_141B03460;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413a7710(Struct_1413a7710_a1* source /* src: GUESS (medium) */) {
+    Struct_1413a7710_v2* newCallback = (Struct_1413a7710_v2*)g_bnet_ModDetails_dtor_pItem(0xCB0);
+    newCallback->unk00 = off_141B03460;
 
-    EmbeddedFunc* dst = (EmbeddedFunc*)&v2->unk08;
+    EmbeddedFunc* dst = (EmbeddedFunc*)&newCallback->unk08;
     dst->ptr = nullptr;
     dst->del = nullptr;
 
-    EmbeddedFunc* src = (EmbeddedFunc*)&a1->unk08;
+    EmbeddedFunc* src = (EmbeddedFunc*)&source->unk08;
     if (dst != src) {
         void* p = src->ptr;
         if (p && p == src->storage) {
@@ -90,8 +91,8 @@ extern "C" void* sub_1413a7710(Struct_1413a7710_a1* a1) {
         }
     }
 
-    bnet_CallbackParams_CallbackParams_CopyUpgrade((char*)&v2->unk78, (char*)&a1->unk78);
-    v2->unkCA8 = a1->unkCA8;
-    v2->unk00 = off_141B03478;
-    return v2;
+    bnet_CallbackParams_CallbackParams_CopyUpgrade((char*)&newCallback->unk78, (char*)&source->unk78);
+    newCallback->unkCA8 = source->unkCA8;
+    newCallback->unk00 = off_141B03478;
+    return newCallback;
 }

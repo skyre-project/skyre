@@ -40,8 +40,8 @@ static_assert(sizeof(Struct_140e6df20_self) == 0x48, "Struct_140e6df20_self layo
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e6df20(Struct_140e6df20_self* a1, char flags) {
-    Struct_140e6df20_self* self = a1;
+extern "C" void* sub_140e6df20(Struct_140e6df20_self* target /* src: GUESS (medium) */, char flags) {
+    Struct_140e6df20_self* self = target;
     char* unk38 = (char*)self->unk38;
     if (unk38)
         (*(void (**)(void*, void*, int))(*(char**)unk38 + 0xE8))(unk38, &self->unk38, 3);

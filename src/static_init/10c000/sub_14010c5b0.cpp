@@ -16,10 +16,10 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" void* sub_14010c5b0(Struct_14010c5b0_a1* self, const char** a2) {
+extern "C" void* sub_14010c5b0(Struct_14010c5b0_a1* self, const char** source /* src: GUESS (medium) */) {
     self->unk00 = 0;
     self->unk08 = 0;
-    const char* chars = *a2;
+    const char* chars = *source;
     const char* text = chars ? chars : str_Empty_19;
     BSString_Set_0d710((BSStr*)self, text, 0);
     return self;

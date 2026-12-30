@@ -7,11 +7,11 @@
 #include "types/GFxSprite.h"
 extern "C" long long GFxMovieRoot_GetLevelMovie(GFxMovieRoot* self, int key);  // 140d48630
 
-extern "C" long long sub_140d607f0(GFxSprite* self, s64 a2) {
+extern "C" long long sub_140d607f0(GFxSprite* self, s64 allowParent /* src: GUESS (medium) */) {
     GFxSprite* o = self->pParent;
     if (!o) return (long long)self;
-    if (!(char)a2 && (self->unk348 & 0x30) == 0x30) return (long long)self;
+    if (!(char)allowParent && (self->unk348 & 0x30) == 0x30) return (long long)self;
     if (!((*(unsigned char*)&self->Flags >> 4) & 1))
-        return ((long long (*)(void*, long long))o->vtbl->vf1A)(o, a2);
+        return ((long long (*)(void*, long long))o->vtbl->vf1A)(o, allowParent);
     return GFxMovieRoot_GetLevelMovie(self->pRoot, 0);
 }

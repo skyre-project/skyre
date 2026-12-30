@@ -24,15 +24,16 @@ struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d16340(Struct_140d16340_a1* self) {
     long long unk08 = self->unk08;
     long long unk00 = self->unk00;
     if (unk08) {
         long long* cursor = (long long*)(unk00 + 0x10 * self->unk08 - 8);
         do {
-            char* v5 = (char*)(*cursor);
+            char* oldName = (char*)(*cursor);
             if ((((Struct_140d16340_cursor*)(*cursor))->unk10)-- == 1)
-                GASStringNode_ReleaseNode((Obj*)v5);
+                GASStringNode_ReleaseNode((Obj*)oldName);
             cursor += -2;
             --unk08;
         } while (unk08);

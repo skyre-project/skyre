@@ -3,13 +3,13 @@
 #include "types/hkpConstraintOwner.h"
 #include "types/hkpCollisionAgent.h"
 #include "types/hkpBvAgent.h"
-extern "C" __int64 sub_140c7b250(hkpBvAgent* a1, hkpConstraintOwner* a2) {
-    hkpCollisionAgent* p = a1->boundingVolumeAgent;
-    p->cleanup(a2);
-    hkpCollisionAgent* v = a1->childAgent;
+extern "C" __int64 sub_140c7b250(hkpBvAgent* self /* src: GUESS (high) */, hkpConstraintOwner* owner /* src: GUESS (high) */) {
+    hkpCollisionAgent* p = self->boundingVolumeAgent;
+    p->cleanup(owner);
+    hkpCollisionAgent* v = self->childAgent;
     if (v) {
-        v->cleanup(a2);
-        a1->childAgent = 0;
+        v->cleanup(owner);
+        self->childAgent = 0;
     }
-    return ((__int64 (*)(void*, int))(*(hkpBvAgent_vtbl**)a1)->__vecDelDtor)(a1, 1);
+    return ((__int64 (*)(void*, int))(*(hkpBvAgent_vtbl**)self)->__vecDelDtor)(self, 1);
 }

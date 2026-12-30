@@ -9,12 +9,13 @@ struct Struct_1412596f0_self {
 };
 static_assert(sizeof(Struct_1412596f0_self) == 0x40, "Struct_1412596f0_self layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412596f0(Struct_1412596f0_self* self) {
-    char* v3 = self->unk38;
+    char* pendingCallback = self->unk38;
     long long result;
-    if (v3) {
-        bool b = v3 != (char*)self;
-        result = (*(long long (**)(void*, bool))(*(char**)v3 + 0x20))(v3, b);
+    if (pendingCallback) {
+        bool b = pendingCallback != (char*)self;
+        result = (*(long long (**)(void*, bool))(*(char**)pendingCallback + 0x20))(pendingCallback, b);
         self->unk38 = 0;
     }
     return result;

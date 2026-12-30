@@ -17,8 +17,9 @@ struct Blk {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140ae6110() {
-    char v1[80];
+    char scratch[80];
     volatile Blk blk;
     blk.b = (int)0x80000000u;
     blk.z = 0;
@@ -26,6 +27,6 @@ extern "C" void** sub_140ae6110() {
     blk.a = 0;
     blk.b = 0;
     blk.c = 0;
-    hkStringPtr_ctor_a77c0(v1);
+    hkStringPtr_ctor_a77c0(scratch);
     return (void**)hkbDetectCloseToGroundModifier_vftable;
 }

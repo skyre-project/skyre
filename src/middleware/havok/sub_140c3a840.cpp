@@ -13,9 +13,10 @@ struct Struct_140c3a840_p {
 static_assert(sizeof(Struct_140c3a840_p) == 0x28, "Struct_140c3a840_p layout");
 }
 extern "C" void hkMatrix3_mul_ab1e0(void* a, void* b);  // 140aab1e0
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140c3a840(float s, Struct_140c3a840_p* p) {
     float unk04 = s * p->unk04;
-    __m128 v3 = _mm_shuffle_ps(_mm_set_ss(s), _mm_set_ss(s), 0);
+    __m128 scaleSplat = _mm_shuffle_ps(_mm_set_ss(s), _mm_set_ss(s), 0);
     p->unk04 = unk04;
-    hkMatrix3_mul_ab1e0(&p->unk20, &v3);
+    hkMatrix3_mul_ab1e0(&p->unk20, &scaleSplat);
 }

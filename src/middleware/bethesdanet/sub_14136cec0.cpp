@@ -34,8 +34,8 @@ extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
 extern "C" void* bnet_Mods_DeleteCollectionResponse(char* a1);  // 14134d780
-extern "C" char* bnet_Mods_CollectionInfo_ctor(char* a1);  // 14134d980
-extern "C" long long bnet_Mods_CollectionRequest_StoreErrorMessage(unsigned long long* a1, char* a2);  // 14134ee40
+extern "C" char* bnet_Mods_CollectionInfo_ctor(char* self);  // 14134d980
+extern "C" long long bnet_Mods_CollectionRequest_StoreErrorMessage(unsigned long long* self, char* a2);  // 14134ee40
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
@@ -110,24 +110,25 @@ struct ErrBuf {
 
 }  // namespace
 
-extern "C" uint64_t* sub_14136cec0(unsigned long long* a1, uint64_t* a2, Struct_14134a900* a3) {
-    char* jsonNode = (char*)a2;
-    bnet_Mods_CollectionRequest_StoreErrorMessage(a1, (char*)a3);
-    long long v6 = bnet_Mods_MapError(a3->unk0C, a3->unk10, a3->unk1E30);
-    if (bnet_HttpResponse_HasError((char*)a3)) {
-        (*(void (**)(unsigned long long*, uint64_t*, long long))(*a1 + 0x20))(a1, a2, v6);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" uint64_t* sub_14136cec0(unsigned long long* self /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14134a900* httpReply /* src: GUESS (medium) */) {
+    char* jsonNode = (char*)out;
+    bnet_Mods_CollectionRequest_StoreErrorMessage(self, (char*)httpReply);
+    long long mappedError = bnet_Mods_MapError(httpReply->unk0C, httpReply->unk10, httpReply->unk1E30);
+    if (bnet_HttpResponse_HasError((char*)httpReply)) {
+        (*(void (**)(unsigned long long*, uint64_t*, long long))(*self + 0x20))(self, out, mappedError);
     } else {
-        char* v7 = (char*)(new BigObj());
-        UniquePtr up(v7, bnet_Mods_DeleteCollectionResponse);
+        char* collectionRecord = (char*)(new BigObj());
+        UniquePtr up(collectionRecord, bnet_Mods_DeleteCollectionResponse);
         long long errCode = 0;
         ErrBuf errBuf;
         errBuf.len = 0;
         errBuf.buf[0] = 0;
 
-        char* root = bnet_HttpResponse_GetJson((char*)a3);
+        char* root = bnet_HttpResponse_GetJson((char*)httpReply);
         int findRes = ((int (*)(char*, const char*, char**))(void*)FindJsonMemberDefault)(root, "platform.response", &jsonNode);
         if (findRes != 0) {
-            (*(void (**)(unsigned long long*, const char*))(*a1 + 0x30))(a1, "\"platform.response\" not found in Json");
+            (*(void (**)(unsigned long long*, const char*))(*self + 0x30))(self, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in UpdateCollectionRequest: \"platform.response\" not found");
@@ -136,36 +137,36 @@ extern "C" uint64_t* sub_14136cec0(unsigned long long* a1, uint64_t* a2, Struct_
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in UpdateCollectionRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(unsigned long long*, uint64_t*, long long))(*a1 + 0x20))(a1, a2, 0x1000000010001LL);
-            bnet_Mods_DeleteCollectionResponse(v7);
+            (*(void (**)(unsigned long long*, uint64_t*, long long))(*self + 0x20))(self, out, 0x1000000010001LL);
+            bnet_Mods_DeleteCollectionResponse(collectionRecord);
             up.del = nullptr;
         } else {
-            ((void (*)(char*, char*, long long*, ErrBuf*))(void*)sub_141401e00)(jsonNode, v7, &errCode, &errBuf);
+            ((void (*)(char*, char*, long long*, ErrBuf*))(void*)sub_141401e00)(jsonNode, collectionRecord, &errCode, &errBuf);
             if (errCode != 0) {
-                (*(void (**)(unsigned long long*, char*))(*a1 + 0x30))(a1, errBuf.buf);
-                (*(void (**)(unsigned long long*, uint64_t*, long long))(*a1 + 0x20))(a1, a2, errCode);
-                bnet_Mods_DeleteCollectionResponse(v7);
+                (*(void (**)(unsigned long long*, char*))(*self + 0x30))(self, errBuf.buf);
+                (*(void (**)(unsigned long long*, uint64_t*, long long))(*self + 0x20))(self, out, errCode);
+                bnet_Mods_DeleteCollectionResponse(collectionRecord);
                 up.del = nullptr;
             } else {
-                Struct_14136cec0_v9* v9 = (Struct_14136cec0_v9*)a1[0x4605];
-                void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_14136cec0_v9_2*)v9)->unk88;
-                *(void* (**)(char*))((Struct_14136cec0_v9_2*)v9)->unk88 = bnet_Mods_DeleteCollectionResponse;
+                Struct_14136cec0_v9* targetState = (Struct_14136cec0_v9*)self[0x4605];
+                void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_14136cec0_v9_2*)targetState)->unk88;
+                *(void* (**)(char*))((Struct_14136cec0_v9_2*)targetState)->unk88 = bnet_Mods_DeleteCollectionResponse;
                 up.del = oldDel;
-                char* oldPtr = v9->unk80;
-                v9->unk80 = v7;
+                char* oldPtr = targetState->unk80;
+                targetState->unk80 = collectionRecord;
                 up.ptr = oldPtr;
                 if (oldDel) {
                     oldDel(oldPtr);
                 }
-                v9->unk4C8 = 1;
-                *(long long*)(a1[0x4605] + 0x90) = v6;
-                unsigned long long v12 = a1[0x4605];
-                a1[0x4605] = 0;
-                a2[0] = v12;
-                a2[1] = (uint64_t)&bnet_DeleteObject_09e30;
+                targetState->unk4C8 = 1;
+                *(long long*)(self[0x4605] + 0x90) = mappedError;
+                unsigned long long resultObject = self[0x4605];
+                self[0x4605] = 0;
+                out[0] = resultObject;
+                out[1] = (uint64_t)&bnet_DeleteObject_09e30;
                 up.ptr = nullptr;
             }
         }
     }
-    return a2;
+    return out;
 }

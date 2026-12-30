@@ -3,8 +3,8 @@
 #include "types/hkFreeList.h"
 extern "C" void* hkFreeList_freeBlocks(void* self, void* v);  // 140abc200
 
-extern "C" void* sub_140abbda0(hkFreeList* a1) {
-    void* result = hkFreeList_freeBlocks(a1, a1->freeBlocks);
-    a1->freeBlocks = 0;
+extern "C" void* sub_140abbda0(hkFreeList* list /* src: GUESS (high) */) {
+    void* result = hkFreeList_freeBlocks(list, list->freeBlocks);
+    list->freeBlocks = 0;
     return result;
 }

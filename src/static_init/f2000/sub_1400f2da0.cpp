@@ -24,20 +24,21 @@ struct PathingRestore {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400f2da0(void* unusedArg /* src: GUESS (low) */) {
     unsigned savedID = MovementMessageSetStaticPath_GetClassType_icrc;
     if (!MovementMessageSetStaticPath_GetClassType_icrc) {
         BSCRC32_GenerateCRC_e2240(&MovementMessageSetStaticPath_GetClassType_icrc, (const char*)str_MovementMessageSetStaticPath, 0);
         savedID = MovementMessageSetStaticPath_GetClassType_icrc;
     }
-    unsigned v5 = savedID;
+    unsigned typeID = savedID;
     char inserted;
     DAT_143350ac8 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_BSTSmartPointerPathingFacto;
     void** factory = &DAT_143350ac8;
     {
         PathingRestore guard;
         Struct_1407a6be0* factoryTable = (Struct_1407a6be0*)((char*)BSTSingletonImplicit_QInstance_a6e20() + 8);  // src: GUESS (confidence: low) (read off the code: v2 -> Struct_1407a6be0)
-        BSTScatterTable_Insert_a6be0(factoryTable, &v5, &factory, &inserted);
+        BSTScatterTable_Insert_a6be0(factoryTable, &typeID, &factory, &inserted);
     }
     return crt_atexit(sub_1417b6b20);
 }

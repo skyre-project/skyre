@@ -16,7 +16,7 @@ extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* sel
 extern "C" void* bnet_DeleteObject_ede90(void* p);  // 1412ede90
 extern "C" long long* bnet_GetCallbackQueue(long long* out);  // 14133f250
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" void* bnet_Account_CheckDisplayNameRequest_ctor(void* a1, void* a2, void** a3);  // 1413b7a50
+extern "C" void* bnet_Account_CheckDisplayNameRequest_ctor(void* requestObj, void* pathSuffix, void** ownedSlot);  // 1413b7a50
 
 extern "C" void* (*DAT_143356368)(size_t);
 
@@ -31,7 +31,8 @@ struct UniquePair {
 };
 }
 
-extern "C" Proxy* sub_141320a40(Proxy* self /* src: GUESS (medium) */, void* a2, void* callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" Proxy* sub_141320a40(Proxy* self /* src: GUESS (medium) */, void* pathSuffix /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     UniquePair uniquePair;
     if (!bnet_Library_IsRunning()) {
         unsigned long long* copy = (*(unsigned long long* (**)(void*, UniquePair*))(*(unsigned long long*)callback + 0x18))(callback, &uniquePair);
@@ -39,31 +40,31 @@ extern "C" Proxy* sub_141320a40(Proxy* self /* src: GUESS (medium) */, void* a2,
         *(unsigned long long*)(*copy + 0x90) = 0x1000000000006ULL;
         *(void**)(*copy + 0x78) = self->p1;
 
-        UniquePair v14;
-        v14.ptr = copy[0];
-        v14.del = (void (*)(void*))copy[1];
+        UniquePair pending;
+        pending.ptr = copy[0];
+        pending.del = (void (*)(void*))copy[1];
         copy[0] = 0;
         copy[1] = 0;
 
         long long dummy;
         char** callbackQueue = (char**)bnet_GetCallbackQueue(&dummy);
-        bnet_JobQueueSet_Push_dd9e0(callbackQueue, (long long*)&v14);
+        bnet_JobQueueSet_Push_dd9e0(callbackQueue, (long long*)&pending);
         return self;
     } else {
         void** requestCallback = (*(void** (**)(void*, UniquePair*))(*(unsigned long long*)callback + 0x18))(callback, &uniquePair);
         void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
 
-        UniquePair v14;
-        v14.ptr = (unsigned long long)bnet_Account_CheckDisplayNameRequest_ctor(mem, a2, requestCallback);
-        v14.del = (void (*)(void*))bnet_DeleteObject_ede90;
+        UniquePair pending;
+        pending.ptr = (unsigned long long)bnet_Account_CheckDisplayNameRequest_ctor(mem, pathSuffix, requestCallback);
+        pending.del = (void (*)(void*))bnet_DeleteObject_ede90;
 
         char* ctx = *(char**)(bnet_GetGlobalContext() + 0x1a70);
-        bnet_Network_StartRequest(ctx, self, &v14);
+        bnet_Network_StartRequest(ctx, self, &pending);
 
-        if (v14.del)
-            v14.del((void*)v14.ptr);
-        v14.ptr = 0;
-        v14.del = nullptr;
+        if (pending.del)
+            pending.del((void*)pending.ptr);
+        pending.ptr = 0;
+        pending.del = nullptr;
         return self;
     }
 }

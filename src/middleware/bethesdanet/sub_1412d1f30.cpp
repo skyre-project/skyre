@@ -2,8 +2,8 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // Conditional sized-delete helper: if (flags & 1) free(this, 0x10); return this.
-extern "C" long long sub_1412d1f30(long long a1, char flags /* src: GUESS (medium) */) {
+extern "C" long long sub_1412d1f30(long long self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
     if ((flags & 1) != 0)
-        ((void (*)(long long, int))operator_delete_sized)(a1, 0x10);
-    return a1;
+        ((void (*)(long long, int))operator_delete_sized)(self, 0x10);
+    return self;
 }

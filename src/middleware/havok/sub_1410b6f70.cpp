@@ -17,9 +17,9 @@ extern "C" void hkConstraintCinfo_dtor_b6df0(void*);  // 1410b6df0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_1410b6f70(void* a1, char flags /* src: GUESS (medium) */) {
+extern "C" void* sub_1410b6f70(void* constrObj /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     try {
-        Struct_1410b6f70_self* self = (Struct_1410b6f70_self*)a1;
+        Struct_1410b6f70_self* self = (Struct_1410b6f70_self*)constrObj;
         self->unk40 = 0;
         int v = self->unk44;
         if (v >= 0) {
@@ -27,10 +27,10 @@ extern "C" void* sub_1410b6f70(void* a1, char flags /* src: GUESS (medium) */) {
         }
         self->unk38 = 0;
         self->unk44 = 0x80000000;
-        hkConstraintCinfo_dtor_b6df0(a1);
+        hkConstraintCinfo_dtor_b6df0(constrObj);
         if (flags & 1)
-            ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x48);
-        return a1;
+            ((void (*)(void*, unsigned))operator_delete_sized)(constrObj, 0x48);
+        return constrObj;
     } catch (...) {
         throw;
     }

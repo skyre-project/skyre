@@ -15,26 +15,26 @@ extern "C" void bnet_Mods_GetCuratedListResponse_dtor(void*);  // 141359ff0
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" __int64 sub_14136a0d0(Struct_14136a0d0_a1* a1) {
-    char* b = a1->unk00;
+extern "C" __int64 sub_14136a0d0(Struct_14136a0d0_a1* self /* src: GUESS (medium) */) {
+    char* b = self->unk00;
     if (!b)
         return 0;
-    char* e = a1->unk08;
+    char* e = self->unk08;
     if (b != e) {
         do {
             if (b)
                 bnet_Mods_GetCuratedListResponse_dtor(b);
             b += 0xcf8;
         } while (b != e);
-        b = a1->unk00;
+        b = self->unk00;
     }
     if (g_bnet_ModDetails_dtor_pItem) {
         void* f = g_bnet_ModDetails_dtor_ptr;
         if (f)
             ((void (*)(void*))f)(b);
     }
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    a1->unk10 = 0;
+    self->unk00 = 0;
+    self->unk08 = 0;
+    self->unk10 = 0;
     return 0;
 }

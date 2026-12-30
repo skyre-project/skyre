@@ -1,7 +1,7 @@
 // name: RegisterHkxMaterialEffectType  // src: GUESS (confidence: medium) (static init passes the "hkxMaterialEffect" string and size 0x30 to sub_140ab1660, returns its result)
 // Registers the hkxMaterialEffect type record via sub_140ab1660 (14-arg call, returns its result).
 #include "global_names.h"  // global names
-extern "C" void* hkClass_ctor(void* self, const char* a2, void* a3, int size, void* a5, int a6, void* a7, int a8, void* a9, int a10, void* a11, void* a12, int a13, int a14);  // 140ab1660
+extern "C" void* hkClass_ctor(void* self, const char* a2, void* a3, int size, void* a5, int numInterfaces, void* enums, int a8, void* members, int a10, void* a11, void* a12, int a13, int version);  // 140ab1660
 extern "C" char DAT_1432724f0[];
 extern "C" char DAT_14325acd0[];
 extern "C" char DAT_141a12dc8[];

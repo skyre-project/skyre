@@ -78,19 +78,19 @@ struct FunctorScope {
 };
 }
 
-extern "C" void* sub_1409a51a0(Struct_1409a51a0_a1* a1, void* a2, void* a3, void* a4) {
+extern "C" void* sub_1409a51a0(Struct_1409a51a0_a1* itemSource /* src: GUESS (low) */, void* a2, void* a3, void* sortKeyArg /* src: GUESS (low) */) {
     TempArray arr;
     unsigned i = 0;
-    unsigned count = a1->unk18;
+    unsigned count = itemSource->unk18;
     if (count > 0) {
         int mask = 0x221D;
         do {
-            void** items = (void**)a1->unk08;
+            void** items = (void**)itemSource->unk08;
             void* item = items[i];
             if (item) {
                 unsigned type = (*(unsigned (**)(void*))(*(uintptr_t*)item + 0x298))(item);
                 if (type <= 0xD && _bittest((const long*)&mask, type)) {
-                    void** items2 = (void**)a1->unk08;
+                    void** items2 = (void**)itemSource->unk08;
                     unsigned found = 0xFFFFFFFF;
                     unsigned j = 0;
                     unsigned sz = arr.size;
@@ -123,7 +123,7 @@ extern "C" void* sub_1409a51a0(Struct_1409a51a0_a1* a1, void* a2, void* a3, void
             }
         next_iter:
             ++i;
-        } while (i < a1->unk18);
+        } while (i < itemSource->unk18);
     }
 
     unsigned sz = arr.size;
@@ -157,11 +157,11 @@ extern "C" void* sub_1409a51a0(Struct_1409a51a0_a1* a1, void* a2, void* a3, void
             char tmp2[16];
             MemSwapViaTemp(d, &d[hi], tmp2, 0x10);
             if (hi != 0) {
-                QuickSortByKey_a4140(&arr, &a4, 0, hi - 1);
+                QuickSortByKey_a4140(&arr, &sortKeyArg, 0, hi - 1);
             }
             sz = arr.size;
             if (hi < sz - 1) {
-                QuickSortByKey_a4140(&arr, &a4, hi + 1, high);
+                QuickSortByKey_a4140(&arr, &sortKeyArg, hi + 1, high);
                 sz = arr.size;
             }
         }

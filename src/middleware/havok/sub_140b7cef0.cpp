@@ -8,22 +8,23 @@ extern "C" __int64 hkpBroadPhaseBorder_dtor_7c950(hkpBroadPhaseBorder*);  // 140
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkpBroadPhaseBorder* sub_140b7cef0(hkpBroadPhaseBorder* a1, char a2) {
-    unsigned int v5;
-    hkpBroadPhaseBorder_dtor_7c950(a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(__int64, unsigned int))crt_global_delete)((__int64)a1, 0x78);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpBroadPhaseBorder* sub_140b7cef0(hkpBroadPhaseBorder* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    unsigned int allocSize;
+    hkpBroadPhaseBorder_dtor_7c950(self);
+    if ((flags & 1) == 0)
+        return self;
+    if ((flags & 4) != 0) {
+        ((void (*)(__int64, unsigned int))crt_global_delete)((__int64)self, 0x78);
+        return self;
     }
-    unsigned short v4 = a1->memSizeAndFlags;
-    if (v4 == 0xFFFF)
-        v5 = 0x78;
+    unsigned short sizeField = self->memSizeAndFlags;
+    if (sizeField == 0xFFFF)
+        allocSize = 0x78;
     else
-        v5 = v4;
+        allocSize = sizeField;
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tv->heap;
-    obj->blockFree((void*)((__int64)a1), v5);
-    return a1;
+    obj->blockFree((void*)((__int64)self), allocSize);
+    return self;
 }

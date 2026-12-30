@@ -4,7 +4,7 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Account_RetrieveExternalAccountRequest_ctor(void*, void*, void*, void*);  // 141436220
 
-extern "C" void* sub_1413b6320(void* req /* src: GUESS (medium) */, void** a2, void* src /* src: GUESS (medium) */) {
+extern "C" void* sub_1413b6320(void* req /* src: GUESS (medium) */, void** sessionRef /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */) {
     void* v = g_bnet_ModDetails_dtor_pItem(0x23040);
-    return bnet_Account_RetrieveExternalAccountRequest_ctor(v, req, *a2, src);
+    return bnet_Account_RetrieveExternalAccountRequest_ctor(v, req, *sessionRef, src);
 }

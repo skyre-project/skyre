@@ -59,12 +59,12 @@ struct LambdaPayload {
 };
 }
 
-extern "C" void** sub_14127f6b0(void** self, char* a2, Struct_14127f6b0_a3* object /* src: GUESS (low) */, unsigned long long a4) {
+extern "C" void** sub_14127f6b0(void** self, char* captured /* src: GUESS (low) */, Struct_14127f6b0_a3* object /* src: GUESS (low) */, unsigned long long roomSize /* src: GUESS (low) */) {
     Struct_14127f6b0_v4* curObject = (Struct_14127f6b0_v4*)object;
     void* deleter;
-    if (a4 >= 0x58) {
+    if (roomSize >= 0x58) {
         object->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_3;
-        ::new ((char*)&object->unk08) LambdaPayload(a2);
+        ::new ((char*)&object->unk08) LambdaPayload(captured);
         curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_4;
         deleter = (void*)DestroyObject_84e50;
     } else {
@@ -76,7 +76,7 @@ extern "C" void** sub_14127f6b0(void** self, char* a2, Struct_14127f6b0_a3* obje
         }
         curObject = (Struct_14127f6b0_v4*)g_bnet_ModDetails_dtor_pItem(0x58);
         curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_3;
-        ::new ((char*)&curObject->unk08) LambdaPayload(a2);
+        ::new ((char*)&curObject->unk08) LambdaPayload(captured);
         curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_4;
         deleter = (void*)bnet_DeleteObject_7f300;
     }

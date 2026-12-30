@@ -10,14 +10,14 @@ struct Struct_1413a5190_a1 {
 };
 static_assert(sizeof(Struct_1413a5190_a1) == 0x170, "Struct_1413a5190_a1 layout");
 }
-extern "C" char bnet_Task_IsFinished(void* a1);  // 141382d00
+extern "C" char bnet_Task_IsFinished(void* self);  // 141382d00
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_1413a5190(Struct_1413a5190_a1* a1) {
-    if (bnet_Task_IsFinished(a1) && !a1->unk168)
+extern "C" unsigned int sub_1413a5190(Struct_1413a5190_a1* self /* src: GUESS (medium) */) {
+    if (bnet_Task_IsFinished(self) && !self->unk168)
         return 1;
-    char result = *(char*)&a1->unk165;
+    char result = *(char*)&self->unk165;
     if (result)
         return 1;
     return (unsigned int)(unsigned char)(result);

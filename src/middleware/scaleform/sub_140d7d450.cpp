@@ -18,22 +18,22 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d7d450(void** a1, unsigned char flags) {
-    Struct_140d7d450_self* self = (Struct_140d7d450_self*)a1;
+extern "C" void* sub_140d7d450(void** weakHolder /* src: GUESS (medium) */, unsigned char flags) {
+    Struct_140d7d450_self* self = (Struct_140d7d450_self*)weakHolder;
     void* unk18 = self->unk18;
     if (unk18)
         RefCountImpl_Release(unk18);
     void* unk10 = self->unk10;
     if (unk10)
         GFxResource_Release_07fb0((void**)unk10);
-    GRefCountImplCore_dtor_f3100(a1);
+    GRefCountImplCore_dtor_f3100(weakHolder);
     if (flags & 1) {
         if (!(flags & 4)) {
             GMemoryHeap* obj = GMemory_pGlobalHeap;
-            obj->vtbl->Free(obj, a1);
-            return a1;
+            obj->vtbl->Free(obj, weakHolder);
+            return weakHolder;
         }
-        ((void (*)(void**, int))crt_global_delete)(a1, 0x20);
+        ((void (*)(void**, int))crt_global_delete)(weakHolder, 0x20);
     }
-    return a1;
+    return weakHolder;
 }

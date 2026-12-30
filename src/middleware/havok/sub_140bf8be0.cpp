@@ -73,91 +73,92 @@ struct SubGroupEntry {
 };
 }
 
-extern "C" void sub_140bf8be0(Struct_140bf8530* a1) {
-    int numGroups = a1->unk90;
-    int v3 = 1;
-    int numSub = a1->unk418;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140bf8be0(Struct_140bf8530* self /* src: GUESS (medium) */) {
+    int numGroups = self->unk90;
+    int scanIdx = 1;
+    int numSub = self->unk418;
     if (!numGroups)
         numGroups = 1;
-    a1->unk64 = numSub;
-    if (a1->unk7C)
-        a1->unk44 = 0;
+    self->unk64 = numSub;
+    if (self->unk7C)
+        self->unk44 = 0;
     else
-        a1->unk44 = a1->unk40;
+        self->unk44 = self->unk40;
 
-    int i = a1->unk44;
+    int i = self->unk44;
     int endGroup = i + numGroups;
     int total = endGroup + numSub;
-    a1->unk48 = endGroup;
-    a1->unk4C = total;
-    a1->unk50 = total + a1->unk40;
+    self->unk48 = endGroup;
+    self->unk4C = total;
+    self->unk50 = total + self->unk40;
 
-    for (; i < a1->unk48; ++i) {
-        hkQueue_hkJobQueue_JobQueueEntry_setCapacity((char*)ARRAY_ELEMENT(Struct_140bf8be0_unk28_el, a1->unk28, (i * 3 + 8)), 0x80);
+    for (; i < self->unk48; ++i) {
+        hkQueue_hkJobQueue_JobQueueEntry_setCapacity((char*)ARRAY_ELEMENT(Struct_140bf8be0_unk28_el, self->unk28, (i * 3 + 8)), 0x80);
     }
 
-    a1->unk68 = a1->unk44;
-    a1->unk6C = a1->unk4C;
+    self->unk68 = self->unk44;
+    self->unk6C = self->unk4C;
 
-    if (a1->unk90 > 0) {
-        for (int k = 0; k < a1->unk84; ++k) {
-            *(unsigned char*)((char*)&a1->unk158 + k) = 0xFF;
+    if (self->unk90 > 0) {
+        for (int k = 0; k < self->unk84; ++k) {
+            *(unsigned char*)((char*)&self->unk158 + k) = 0xFF;
         }
-        for (int g = 0; g < a1->unk90; ++g) {
-            GroupArray* arr = (GroupArray*)a1->unk88;
+        for (int g = 0; g < self->unk90; ++g) {
+            GroupArray* arr = (GroupArray*)self->unk88;
             for (int m = 0; m < arr[g].size; ++m) {
-                unsigned char val = (unsigned char)g + *(unsigned char*)&a1->unk44;
-                int idx = ((GroupArray*)a1->unk88)[g].data[m];
-                *(unsigned char*)((char*)&a1->unk158 + idx) = val;
+                unsigned char val = (unsigned char)g + *(unsigned char*)&self->unk44;
+                int idx = ((GroupArray*)self->unk88)[g].data[m];
+                *(unsigned char*)((char*)&self->unk158 + idx) = val;
             }
         }
     }
-    if (a1->unk90 == 0) {
-        for (int k = 0; k < a1->unk84; ++k) {
-            *(unsigned char*)((char*)&a1->unk158 + k) = *(unsigned char*)&a1->unk44;
+    if (self->unk90 == 0) {
+        for (int k = 0; k < self->unk84; ++k) {
+            *(unsigned char*)((char*)&self->unk158 + k) = *(unsigned char*)&self->unk44;
         }
     }
 
     for (int j = 0; j < numGroups; ++j) {
-        char* row = (char*)&((Struct_140bf8be0_unkCC_el*)(((Struct_140bf8be0_a1*)a1)->unkCC))[(long long)(a1->unk44 + j)];
-        *row = (unsigned char)j + *(unsigned char*)&a1->unk44;
+        char* row = (char*)&((Struct_140bf8be0_unkCC_el*)(((Struct_140bf8be0_a1*)self)->unkCC))[(long long)(self->unk44 + j)];
+        *row = (unsigned char)j + *(unsigned char*)&self->unk44;
         unsigned char* dst = (unsigned char*)(row + 1);
-        for (int m = 0; m < a1->unk90; ++m) {
+        for (int m = 0; m < self->unk90; ++m) {
             if (j != m) {
-                *dst++ = (unsigned char)m + *(unsigned char*)&a1->unk44;
+                *dst++ = (unsigned char)m + *(unsigned char*)&self->unk44;
             }
         }
-        for (int m = 0; m < a1->unk40; ++m) {
-            *dst++ = (unsigned char)m + *(unsigned char*)&a1->unk4C;
+        for (int m = 0; m < self->unk40; ++m) {
+            *dst++ = (unsigned char)m + *(unsigned char*)&self->unk4C;
         }
-        if (a1->unk78 == 0) {
-            for (int m = 0; m < a1->unk40; ++m) {
+        if (self->unk78 == 0) {
+            for (int m = 0; m < self->unk40; ++m) {
                 *dst++ = m;
             }
         }
-        for (int m = 0; m < a1->unk64; ++m) {
-            *dst++ = (unsigned char)m + *(unsigned char*)&a1->unk48;
+        for (int m = 0; m < self->unk64; ++m) {
+            *dst++ = (unsigned char)m + *(unsigned char*)&self->unk48;
         }
         *dst = 0xFF;
     }
 
-    for (int jj = 0; jj < a1->unk64; ++jj) {
-        Struct_140bf8be0_slot* slot = (Struct_140bf8be0_slot*)(&((unsigned long long*)a1)[(long long)jj]);
-        SubGroupEntry* entries = (SubGroupEntry*)a1->unk410;
+    for (int jj = 0; jj < self->unk64; ++jj) {
+        Struct_140bf8be0_slot* slot = (Struct_140bf8be0_slot*)(&((unsigned long long*)self)[(long long)jj]);
+        SubGroupEntry* entries = (SubGroupEntry*)self->unk410;
         slot->unk54 = entries[jj].field0;
-        entries = (SubGroupEntry*)a1->unk410;
+        entries = (SubGroupEntry*)self->unk410;
         slot->unk58 = entries[jj].field4;
-        unsigned char id = (unsigned char)jj + *(unsigned char*)&a1->unk48;
+        unsigned char id = (unsigned char)jj + *(unsigned char*)&self->unk48;
         slot->unk59 = id;
-        entries = (SubGroupEntry*)a1->unk410;
+        entries = (SubGroupEntry*)self->unk410;
         int idx = entries[jj].index;
-        int oldId = *(signed char*)((char*)&a1->unk158 + idx);
-        *(unsigned char*)((char*)&a1->unk158 + idx) = id;
+        int oldId = *(signed char*)((char*)&self->unk158 + idx);
+        *(unsigned char*)((char*)&self->unk158 + idx) = id;
 
-        char* dstRow = (char*)&((Struct_140bf8be0_unkCC_el*)(((Struct_140bf8be0_a1*)a1)->unkCC))[(long long)(a1->unk48 + jj)];
-        *dstRow = (unsigned char)jj + *(unsigned char*)&a1->unk48;
+        char* dstRow = (char*)&((Struct_140bf8be0_unkCC_el*)(((Struct_140bf8be0_a1*)self)->unkCC))[(long long)(self->unk48 + jj)];
+        *dstRow = (unsigned char)jj + *(unsigned char*)&self->unk48;
         unsigned char* dst = (unsigned char*)(dstRow + 1);
-        signed char* src = (signed char*)&((Struct_140bf8be0_unkCC_el*)(((Struct_140bf8be0_a1*)a1)->unkCC))[(long long)oldId];
+        signed char* src = (signed char*)&((Struct_140bf8be0_unkCC_el*)(((Struct_140bf8be0_a1*)self)->unkCC))[(long long)oldId];
         while (*src != -1) {
             int c = *src;
             if (c != slot->unk59) {
@@ -168,27 +169,27 @@ extern "C" void sub_140bf8be0(Struct_140bf8530* a1) {
         *dst = 0xFF;
     }
 
-    int firstVal = (signed char)a1->unk158;
-    int count = a1->unk84;
-    int syncCount = a1->unk4C;
-    a1->unk70 = firstVal;
+    int firstVal = (signed char)self->unk158;
+    int count = self->unk84;
+    int syncCount = self->unk4C;
+    self->unk70 = firstVal;
     if (count > 1) {
-        unsigned char firstByte = a1->unk158;
-        unsigned char* p = ((Struct_140bf8be0_a1*)a1)->unk159;
+        unsigned char firstByte = self->unk158;
+        unsigned char* p = ((Struct_140bf8be0_a1*)self)->unk159;
         while (*p != firstByte) {
-            ++v3;
+            ++scanIdx;
             ++p;
-            if (v3 >= count)
+            if (scanIdx >= count)
                 goto after_search;
         }
-        a1->unk158 = syncCount;
+        self->unk158 = syncCount;
         ++syncCount;
     }
 
 after_search:
-    if (a1->unk98) {
-        for (int k = a1->unk44; k < a1->unkC8; ++k) {
-            char* ptr = ((char**)(&a1->unkA0))[(long long)k];
+    if (self->unk98) {
+        for (int k = self->unk44; k < self->unkC8; ++k) {
+            char* ptr = ((char**)(&self->unkA0))[(long long)k];
             if (ptr) {
                 sub_140c03c00(ptr);
                 void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -198,19 +199,19 @@ after_search:
         }
     }
 
-    a1->unkC8 = syncCount;
+    self->unkC8 = syncCount;
     if (syncCount > 0) {
-        for (int k = 0; k < a1->unkC8; ++k) {
-            ((unsigned short*)(((Struct_140bf8be0_unk28*)a1->unk28)->unk36))[(long long)k] = 0;
-            if (k >= a1->unk44) {
+        for (int k = 0; k < self->unkC8; ++k) {
+            ((unsigned short*)(((Struct_140bf8be0_unk28*)self->unk28)->unk36))[(long long)k] = 0;
+            if (k >= self->unk44) {
                 void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 void* alloc = tls[11];
                 void** mem = (void**)((hkMemoryAllocator*)alloc)->blockAlloc(8);
                 void** obj = mem ? hkSemaphoreBusyWait_ctor(mem, 0, 1000) : nullptr;
-                ((void***)(&a1->unkA0))[(long long)k] = obj;
+                ((void***)(&self->unkA0))[(long long)k] = obj;
             }
         }
     }
 
-    a1->unk98 = 1;
+    self->unk98 = 1;
 }

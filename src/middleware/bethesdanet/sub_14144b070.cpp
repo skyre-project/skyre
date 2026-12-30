@@ -25,10 +25,10 @@ static_assert(sizeof(Struct_14144b070_a1) == 0x28, "Struct_14144b070_a1 layout")
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_14144b070(Struct_14144b070_a1* a1) {
+extern "C" void sub_14144b070(Struct_14144b070_a1* items /* src: GUESS (medium) */) {
     unsigned long long i = 0;
-    if (a1->unk18) {
-        Struct_14144b070_e* e = (Struct_14144b070_e*)&a1->unk20;
+    if (items->unk18) {
+        Struct_14144b070_e* e = (Struct_14144b070_e*)&items->unk20;
         do {
             if (*(void**)e) {
                 if (g_bnet_ModDetails_dtor_pItem) {
@@ -41,6 +41,6 @@ extern "C" void sub_14144b070(Struct_14144b070_a1* a1) {
             }
             ++i;
             ++e;
-        } while (i < a1->unk18);
+        } while (i < items->unk18);
     }
 }

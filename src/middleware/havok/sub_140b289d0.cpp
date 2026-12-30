@@ -168,24 +168,24 @@ extern "C" void sub_140b289d0(char* mod /* name src: FO4_PDB */, char** inOut /*
         if (unk00 > 0 && hasTrack) {
             int alignedBytes = (unk00 * unk50->unk06 + 0xF) & 0xFFFFFFF0;
             hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            int v13 = (alignedBytes + unk00 + 0x7F) & 0xFFFFFF80;
+            int blockBytes = (alignedBytes + unk00 + 0x7F) & 0xFFFFFF80;
             Struct_140b289d0_v14* current = (Struct_140b289d0_v14*)Value->stack.cur;
-            char* newCurrent = (char*)current + v13;
-            if (v13 > Value->stack.slabSize || newCurrent > (char*)Value->stack.end)
-                current = (Struct_140b289d0_v14*)hkLifoAllocator_allocateFromNewSlab(Value, v13);
+            char* newCurrent = (char*)current + blockBytes;
+            if (blockBytes > Value->stack.slabSize || newCurrent > (char*)Value->stack.end)
+                current = (Struct_140b289d0_v14*)hkLifoAllocator_allocateFromNewSlab(Value, blockBytes);
             else
                 Value->stack.cur = newCurrent;
             _mm_store_si128((__m128i*)((Struct_140b289d0_v14_2*)current)->unk00, *(__m128i*)((Struct_140b289d0_mod*)mod)->unk50);
             _mm_store_si128((__m128i*)&current->unk10, *(__m128i*)((Struct_140b289d0_mod*)mod)->unk60);
             _mm_store_si128((__m128i*)&current->unk20, *(__m128i*)((Struct_140b289d0_mod*)mod)->unk70);
-            char* v16 = (char*)current + alignedBytes;
+            char* paletteOut = (char*)current + alignedBytes;
             _mm_store_si128((__m128i*)&current->unk30, *(__m128i*)&((Struct_140b289d0_mod*)mod)->unk80);
-            hkString_memSet(v16, (char*)(unsigned long long)(unsigned)(-(unk38 != 0)), (char*)(long long)unk00);
+            hkString_memSet(paletteOut, (char*)(unsigned long long)(unsigned)(-(unk38 != 0)), (char*)(long long)unk00);
             for (int i = 0; i < unk38;) {
                 char* t = ((Struct_140b289d0_unk90*)(((Struct_140b289d0_mod*)mod)->unk90))->unk30;
                 short idx = ((short*)t)[i];
                 i++;
-                v16[idx] = 0;
+                paletteOut[idx] = 0;
             }
             Tmp tmp;
             tmp.f1 = 0x3F800000;
@@ -199,8 +199,8 @@ extern "C" void sub_140b289d0(char* mod /* name src: FO4_PDB */, char** inOut /*
             hkbGeneratorOutputUtils_overlayPaletteTrack(trackIn, trackInOut);
             ((Struct_140b289d0_trackInOut*)trackInOut[0])->unk08 = 0x3F800000;
             hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            int size = (v13 + 0xF) & 0xFFFFFFF0;
-            if (v13 > memoryRouter->stack.slabSize || (char*)current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == (char*)current)
+            int size = (blockBytes + 0xF) & 0xFFFFFFF0;
+            if (blockBytes > memoryRouter->stack.slabSize || (char*)current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == (char*)current)
                 hkLifoAllocator_slowBlockFree(memoryRouter, current, size);
             else
                 memoryRouter->stack.cur = current;

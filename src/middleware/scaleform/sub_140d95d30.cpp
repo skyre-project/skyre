@@ -26,19 +26,20 @@ extern "C" bool GFxIMEManager_IsTextFieldFocused(void* a, void* b);  // 140dd525
 extern "C" void GFxIMEManager_DoFinalize(void* p);  // 140dd48b0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d95d30(GFxEditTextCharacter* self) {
     Struct_140d95d30_v2* movieRoot = (Struct_140d95d30_v2*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
     if (movieRoot) {
-        void* v3 = (*(void* (**)(void*, int))(movieRoot->unk10 + 0x18))(&movieRoot->unk10, 0x1B);
-        void* manager = v3;
-        if (v3) {
-            if (GFxIMEManager_IsTextFieldFocused(v3, self))
+        void* imeManager = (*(void* (**)(void*, int))(movieRoot->unk10 + 0x18))(&movieRoot->unk10, 0x1B);
+        void* manager = imeManager;
+        if (imeManager) {
+            if (GFxIMEManager_IsTextFieldFocused(imeManager, self))
                 GFxIMEManager_DoFinalize(manager);
             RefCountImpl_Release(manager);
         }
     }
-    Struct_140d95d30_v5* v5 = (Struct_140d95d30_v5*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
-    if (v5)
-        v5->unk25E0 |= 0x400u;
+    Struct_140d95d30_v5* rootState = (Struct_140d95d30_v5*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
+    if (rootState)
+        rootState->unk25E0 |= 0x400u;
     return GFxASCharacter_OnEventUnload(self);
 }

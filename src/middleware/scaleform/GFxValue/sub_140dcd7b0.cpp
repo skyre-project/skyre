@@ -4,7 +4,7 @@
 extern "C" void GHashSetBase_dtor_ccb20(void* p);  // 140dccb20
 extern "C" long long GASObject_Finalize_GC(void* p);  // 140d125c0
 
-extern "C" long long sub_140dcd7b0(GASSharedObjectCtorFunction* a1) {
-    GHashSetBase_dtor_ccb20(&a1->SharedObjects);
-    return GASObject_Finalize_GC(a1);
+extern "C" long long sub_140dcd7b0(GASSharedObjectCtorFunction* ctorFunction /* src: GUESS (high) */) {
+    GHashSetBase_dtor_ccb20(&ctorFunction->SharedObjects);
+    return GASObject_Finalize_GC(ctorFunction);
 }

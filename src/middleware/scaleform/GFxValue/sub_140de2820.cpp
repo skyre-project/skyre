@@ -155,7 +155,7 @@ extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, GASFunctionRe
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
@@ -177,31 +177,32 @@ extern "C" char vtbl_141a3a950[];
 extern "C" char vtbl_141a3a958[];
 extern "C" char vtbl_141a3a9e0[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140dddd70* object /* src: GUESS (low) */) {
     Stack24 stack;
-    Stack26 v26;
+    Stack26 valueHolder;
     Struct_140de2820_v29* className;
     char* flags;
 
     className = (Struct_140de2820_v29*)object->unk138;
     className->unk10 += 1;
     if (!GASGlobalContext_GetBuiltinClassRegistrar((char*)object, (long long*)&className)) {
-        GASBitmapFilterCtorFunction_Register((char*)&v26, object);
-        unsigned char valueFlags = v26.b10;
+        GASBitmapFilterCtorFunction_Register((char*)&valueHolder, object);
+        unsigned char valueFlags = valueHolder.b10;
         if ((valueFlags & 2) == 0) {
-            Struct_140de2820_v5* releasedFunction = (Struct_140de2820_v5*)v26.p0;
+            Struct_140de2820_v5* releasedFunction = (Struct_140de2820_v5*)valueHolder.p0;
             if (releasedFunction) {
                 int unk10 = releasedFunction->unk10;
                 if ((unk10 & 0x3FFFFFF) != 0) {
                     releasedFunction->unk10 = unk10 - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)releasedFunction);
-                    valueFlags = v26.b10;
+                    valueFlags = valueHolder.b10;
                 }
             }
         }
-        v26.p0 = nullptr;
+        valueHolder.p0 = nullptr;
         if ((valueFlags & 1) == 0) {
-            Struct_140de2820_v7* releasedFrame = (Struct_140de2820_v7*)v26.p8;
+            Struct_140de2820_v7* releasedFrame = (Struct_140de2820_v7*)valueHolder.p8;
             if (releasedFrame) {
                 int unk10 = releasedFrame->unk10;
                 if ((unk10 & 0x3FFFFFF) != 0) {
@@ -215,10 +216,10 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
     void* unk520 = object->unk520;
     stack.p0 = object;
     stack.b8 = 8;
-    void** v10 = (void**)((*(void***(__fastcall**)(void*, uint64_t, uint64_t))(*(char**)unk520 + 0x50))(unk520, 0x70, 0));
-    void** copy = v10;
-    if (v10) {
-        GASCFunctionObject_ctor_16080(v10, &stack.p0, (void*)GASBlurFilterCtorFunction_GlobalCtor);
+    void** ctorObject = (void**)((*(void***(__fastcall**)(void*, uint64_t, uint64_t))(*(char**)unk520 + 0x50))(unk520, 0x70, 0));
+    void** copy = ctorObject;
+    if (ctorObject) {
+        GASCFunctionObject_ctor_16080(ctorObject, &stack.p0, (void*)GASBlurFilterCtorFunction_GlobalCtor);
         copy[0] = vtbl_141a3a958;
         copy[4] = vtbl_141a3a9e0;
     } else {
@@ -246,14 +247,14 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
         if (!pthis->pProto) {
             char* unk20 = (char*)pthis->objectInterfaceVtable;
             *(unsigned char*)&className = 3;
-            *(unsigned char*)&v26.p0 = 0xA;
+            *(unsigned char*)&valueHolder.p0 = 0xA;
             (*(void(__fastcall**)(char*, void**, char*, void**, long long*))(unk20 + 0x50))(
                 (char*)&pthis->objectInterfaceVtable,
                 &stack.p0,
                 (char*)((Struct_140de2820_p0*)stack.p0)->unk280,
-                &v26.p0,
+                &valueHolder.p0,
                 (long long*)&className);
-            GASValue_dtor((char*)&v26);
+            GASValue_dtor((char*)&valueHolder);
         }
         if (prototype) {
             prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFF;
@@ -292,13 +293,13 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
     uint32_t key = 0x28;
     flags = (char*)pthis;
     *(uint32_t*)&className = key;
-    v26.p0 = &className;
-    v26.p8 = &flags;
+    valueHolder.p0 = &className;
+    valueHolder.p8 = &flags;
     const unsigned char* kb = (const unsigned char*)&className;
     uint64_t h = (uint64_t)kb[3] * 0x1003Full + kb[2];
     h = h * 0x1003Full + kb[1];
     h = h * 0x1003Full + 0xB8908FFCB768F005ull + (unsigned char)key;
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((Struct_140de2820_a2*)object)->unk500, ((Struct_140de2820_a2*)object)->unk500, &v26.p0, h);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((Struct_140de2820_a2*)object)->unk500, ((Struct_140de2820_a2*)object)->unk500, &valueHolder.p0, h);
 
     Struct_140de2820_v17* releasedFlags = (Struct_140de2820_v17*)flags;
     if (releasedFlags) {
@@ -312,14 +313,14 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
     Struct_140ddf870* unk548 = (Struct_140ddf870*)object->unk548;
     *(unsigned char*)&className = 0;
     char* globalVtable = (char*)unk548->unk20;
-    unsigned char* constructorValue = GASValue_ctor_0baa0((unsigned char*)&v26, functionRef);
+    unsigned char* constructorValue = GASValue_ctor_0baa0((unsigned char*)&valueHolder, functionRef);
     (*(void(__fastcall**)(char*, void**, char*, unsigned char*, long long*))(globalVtable + 0x50))(
         (char*)((Struct_140de2820_unk548*)object->unk548)->unk20,
         &stack.p0,
         (char*)((Struct_140de2820_a2*)object)->unk150,
         constructorValue,
         (long long*)&className);
-    GASValue_dtor((char*)&v26);
+    GASValue_dtor((char*)&valueHolder);
 
     if (pthis) {
         int unk10 = pthis->RefCount;

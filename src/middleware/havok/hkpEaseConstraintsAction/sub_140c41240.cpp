@@ -15,11 +15,11 @@ static_assert(sizeof(Struct_140c41240_a1) == 0x10, "Struct_140c41240_a1 layout")
 
 extern "C" unsigned long long hkpConstraintUtils_loosenConstraintLimits(void* p);  // 140bad530
 
-extern "C" unsigned long long sub_140c41240(Struct_140c41240_a1* a1) {
-    unsigned long long result = (unsigned int)(a1->unk08 - 1);
+extern "C" unsigned long long sub_140c41240(Struct_140c41240_a1* self /* src: GUESS (medium) */) {
+    unsigned long long result = (unsigned int)(self->unk08 - 1);
     long long i = (int)result;
     for (; i >= 0; i--) {
-        result = hkpConstraintUtils_loosenConstraintLimits(((void**)a1->unk00)[i]);
+        result = hkpConstraintUtils_loosenConstraintLimits(((void**)self->unk00)[i]);
     }
     return result;
 }

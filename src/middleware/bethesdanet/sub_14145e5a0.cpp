@@ -5,10 +5,10 @@ extern "C" char DAT_141b1db08[];
 extern "C" char DAT_141b1db28[];
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_14145e5a0(void** a1) {
+extern "C" void* sub_14145e5a0(void** callback /* src: GUESS (medium) */) {
     void** r = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
     *r = DAT_141b1db08;
-    r[1] = *a1;
+    r[1] = *callback;
     *r = bnet_std_Functional_WebSocket_OnHandshakeSent_vftable;
     return r;
 }

@@ -16,14 +16,15 @@ struct Obj_sub_140cbb1e0 {
     void* __vftable;
 };
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140cbb1e0(Obj_sub_140cbb1e0* self /* src: GUESS (medium) */, Opaque_140cbb1e0_a2* dataObject /* src: GUESS (medium) */) {
     union {
-        char v6;
+        char classBuf;
         char v6_room[0x10];
     };  // stackobj: retail rsp0+0x8 next 0x20 room 0x20; sub_140c5ae00 touches 0x8 through it
-    void* dataClass = hkDataObject_getClass(dataObject, &v6);
+    void* dataClass = hkDataObject_getClass(dataObject, &classBuf);
     long long className = ((long long (*)(char*))hkDataClass_getName)((char*)dataClass);
-    ((void (*)(char*))hkDataClass_dtor)(&v6);
+    ((void (*)(char*))hkDataClass_dtor)(&classBuf);
     void* obj = self->__vftable;
     return (long long)((hkClassNameRegistry*)obj)->getClassByName((const char*)className);
 }

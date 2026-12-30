@@ -63,29 +63,29 @@ struct Context {
 
 extern "C" unsigned int sub_1413eb5c0(
     Context* arr /* src: GUESS (low) */,
-    char* a2,
+    char* path /* src: GUESS (medium) */,
     void (*a3)(void*, Elem38*, uint64_t*, char*),
-    TargetVec* a4,
-    bool a5,
-    bool a6) {
+    TargetVec* items /* src: GUESS (medium) */,
+    bool optional /* src: GUESS (medium) */,
+    bool allowNull /* src: GUESS (medium) */) {
     TempVec temp;
-    unsigned int res = ReadJsonArray_f1f30(arr->json, a2, reinterpret_cast<long long*>(&temp));
+    unsigned int res = ReadJsonArray_f1f30(arr->json, path, reinterpret_cast<long long*>(&temp));
     bool ret;
     if (res == 0) {
         void** end = temp.last;
         ptrdiff_t count = end - temp.first;
-        ptrdiff_t cap = a4->end - a4->first;
+        ptrdiff_t cap = items->end - items->first;
         if (static_cast<size_t>(count) > static_cast<size_t>(cap)) {
             if (static_cast<size_t>(count) > 0x492492492492492ULL) {
                 std_vector_Xlen_74240();
             }
-            std_vector_Reallocate_03800(reinterpret_cast<char**>(a4), count);
+            std_vector_Reallocate_03800(reinterpret_cast<char**>(items), count);
             end = temp.last;
         }
         for (void** i = temp.first; i != end; ++i) {
-            Elem38* cur = a4->last;
-            if (a4->end == cur) {
-                bnet_Vector38_EmplaceReallocate(a4, cur);
+            Elem38* cur = items->last;
+            if (items->end == cur) {
+                bnet_Vector38_EmplaceReallocate(items, cur);
             } else {
                 cur->f0 = 0;
                 cur->f1 = 0;
@@ -94,9 +94,9 @@ extern "C" unsigned int sub_1413eb5c0(
                 cur->f4 = 0;
                 cur->f5 = 0;
                 cur->f6 = 0;
-                a4->last = cur + 1;
+                items->last = cur + 1;
             }
-            a3(*i, a4->last - 1, arr->err, arr->err_buf);
+            a3(*i, items->last - 1, arr->err, arr->err_buf);
             if (*arr->err != 0) {
                 ret = false;
                 return (bool)(ret);
@@ -105,8 +105,8 @@ extern "C" unsigned int sub_1413eb5c0(
         ret = true;
     } else {
         if (res == 0x22) {
-            if (!a6) {
-                FixedText512_Format(arr->err_buf, "%s: \"%s\" was null in JSON", arr->name, a2);
+            if (!allowNull) {
+                FixedText512_Format(arr->err_buf, "%s: \"%s\" was null in JSON", arr->name, path);
                 *arr->err = 0x1000000010002ULL;
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                     if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkInternal)))) <= 1) {
@@ -118,15 +118,15 @@ extern "C" unsigned int sub_1413eb5c0(
                 }
             }
         } else {
-            if (!a5) {
-                FixedText512_Format(arr->err_buf, "%s: \"%s\" not found in JSON", arr->name, a2);
+            if (!optional) {
+                FixedText512_Format(arr->err_buf, "%s: \"%s\" not found in JSON", arr->name, path);
                 *arr->err = 0x1000000010001ULL;
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                     if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkInternal)))) <= 1) {
-                        bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", arr->name, a2);
+                        bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", arr->name, path);
                     }
                     if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                        bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", arr->name, a2);
+                        bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", arr->name, path);
                     }
                 }
             }

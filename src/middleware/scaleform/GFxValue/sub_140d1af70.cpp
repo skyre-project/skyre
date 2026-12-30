@@ -107,29 +107,29 @@ struct Struct_140d1af70_v16 {
 static_assert(sizeof(Struct_140d1af70_v16) == 0x30, "Struct_140d1af70_v16 layout");
 }
 
-extern "C" void GHashSetBase_GHashNode_GASString_GPtr_GASObject_CheckExpand(long long** table, long long a2);  // 140d1e7a0
+extern "C" void GHashSetBase_GHashNode_GASString_GPtr_GASObject_CheckExpand(long long** table, long long pmemAddr);  // 140d1e7a0
 extern "C" long long GHashNode_assign_1ccd0(void*, void*);  // 140d1ccd0
 
-extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium) */, long long a2, long long* a3, unsigned long long a4) {
+extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium) */, long long pmemAddr /* src: GUESS (medium) */, long long* pair /* src: GUESS (medium) */, unsigned long long hashValue /* src: GUESS (medium) */) {
     long long result;
-    GHashSetBase_GHashNode_GASString_GPtr_GASObject_CheckExpand((long long**)self, a2);
-    unsigned long long slotIndex = *(unsigned long long*)((long long*)self->unk00 + 1) & a4;
+    GHashSetBase_GHashNode_GASString_GPtr_GASObject_CheckExpand((long long**)self, pmemAddr);
+    unsigned long long slotIndex = *(unsigned long long*)((long long*)self->unk00 + 1) & hashValue;
     ++*(long long*)self->unk00;
     Struct_140d2f370* unk00 = self->unk00;
     Struct_140d1af70_v16* occupiedEntry = (Struct_140d1af70_v16*)((Struct_140d1af70_v8_el*)unk00)[slotIndex].unk00;
     long long unk10 = occupiedEntry->unk10;
     if (unk10 == -2) {
         occupiedEntry->unk10 = -1;
-        Struct_140d1af70_v11* unk18 = (Struct_140d1af70_v11*)*a3;
+        Struct_140d1af70_v11* unk18 = (Struct_140d1af70_v11*)*pair;
         occupiedEntry->unk18 = (long long)unk18;
         ++unk18->unk10;
-        result = a3[1];
+        result = pair[1];
         occupiedEntry->unk20 = result;
-        Struct_140d1af70_v13* unk28 = (Struct_140d1af70_v13*)a3[2];
+        Struct_140d1af70_v13* unk28 = (Struct_140d1af70_v13*)pair[2];
         if (unk28) {
             result = (unk28->unk10 + 1) & 0x8fffffff;
             unk28->unk10 = result;
-            unk28 = (Struct_140d1af70_v13*)a3[2];
+            unk28 = (Struct_140d1af70_v13*)pair[2];
         }
         occupiedEntry->unk28 = (long long)unk28;
     } else {
@@ -152,7 +152,7 @@ extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium)
                 unk28 = (Struct_140d1af70_v19*)occupiedEntry->unk28;
             }
             freeEntry->unk28 = (long long)unk28;
-            result = GHashNode_assign_1ccd0(&occupiedEntry->unk18, a3);
+            result = GHashNode_assign_1ccd0(&occupiedEntry->unk18, pair);
             occupiedEntry->unk10 = freeIndex;
         } else {
             Struct_140d2f370* chainEntry = (Struct_140d2f370*)&((Struct_140d1af70_unk10_el*)(((Struct_140d1af70_v8*)unk00)->unk10))[naturalIndex];
@@ -173,7 +173,7 @@ extern "C" long long sub_140d1af70(Struct_140d1e7a0* self /* src: GUESS (medium)
             }
             freeEntry->unk28 = (long long)unk28;
             chainEntry->unk00 = (long long)freeIndex;
-            result = GHashNode_assign_1ccd0(&occupiedEntry->unk18, a3);
+            result = GHashNode_assign_1ccd0(&occupiedEntry->unk18, pair);
             occupiedEntry->unk10 = -1;
         }
     }

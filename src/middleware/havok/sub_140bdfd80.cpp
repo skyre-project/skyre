@@ -68,23 +68,24 @@ extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(void* a, char* b);  // 140a
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(char* a, char* b, unsigned long long c);  // 140aa6960
 
 struct Opaque_140bdfd80_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" bool sub_140bdfd80(char* object /* src: GUESS (low) */, Opaque_140bdfd80_a2* a2, Struct_140bdfd80_a3* stateId, Struct_140bdfd80_a4* nodeResult /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140bdfd80(char* object /* src: GUESS (low) */, Opaque_140bdfd80_a2* behaviorGraph /* src: GUESS (medium) */, Struct_140bdfd80_a3* stateId, Struct_140bdfd80_a4* nodeResult /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
     nodeResult->unk00 = object;
     nodeResult->unk08 = 0;
     int unk34 = stateId->unk34;
     *out = unk34;
     if (stateId->unk42 & 0x2000) {
-        long long v9 = hkbStateMachine_getStateIndex(object, unk34, (char*)stateId);
-        if (hkbBehaviorGraph_getGlobalTransitionData(a2)) {
-            Struct_140bdfd80_v10* graphData = (Struct_140bdfd80_v10*)hkbBehaviorGraph_getGlobalTransitionData(a2);
+        long long stateIdx = hkbStateMachine_getStateIndex(object, unk34, (char*)stateId);
+        if (hkbBehaviorGraph_getGlobalTransitionData(behaviorGraph)) {
+            Struct_140bdfd80_v10* graphData = (Struct_140bdfd80_v10*)hkbBehaviorGraph_getGlobalTransitionData(behaviorGraph);
             Struct_140bdfd80_rax* rax = (Struct_140bdfd80_rax*)nodeResult->unk00;
             if (rax->unk42 == 2)
-                rax = (Struct_140bdfd80_rax*)hkbBehaviorGraph_getNodeClone_ce660(a2, (char*)rax);
+                rax = (Struct_140bdfd80_rax*)hkbBehaviorGraph_getNodeClone_ce660(behaviorGraph, (char*)rax);
             char* rdi = graphData->unk10;
             int idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&graphData->unk30, (char*)rax, 0xFFFFFFFFFFFFFFFFull);
             char* stateIndices = ((Struct_140bdfd80_rdi_el*)rdi)[(long long)idx].unk20;
             if (stateIndices) {
-                int stateIndex = ((int*)(*(char**)stateIndices))[v9];
+                int stateIndex = ((int*)(*(char**)stateIndices))[stateIdx];
                 if (stateIndex != -1) {
                     long long nodeOffset = 6 * (long long)stateIndex;
                     unsigned long long nodeId = ((Struct_140bdfd80_rdi_el*)rdi)[(long long)stateIndex].unk00;

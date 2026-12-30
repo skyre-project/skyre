@@ -91,9 +91,10 @@ struct PtrArr {
 };
 }  // namespace
 
-extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* pdata /* src: GUESS (medium) */, unsigned long long a3, void* a4) {
-    Struct_140d7f870_state* state = (Struct_140d7f870_state*)((Struct_140d7f870_unk18*)(((Struct_140d7f870_unk38*)(*(void**)&a1->pBindData))->unk18))->unk40;
-    int v40 = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140d7f870(GFxMovieDefImpl* movieDef /* src: GUESS (medium) */, Struct_140d7f870_a2* pdata /* src: GUESS (medium) */, unsigned long long bindKey /* src: GUESS (medium) */, void* skipMovie /* src: GUESS (medium) */) {
+    Struct_140d7f870_state* state = (Struct_140d7f870_state*)((Struct_140d7f870_unk18*)(((Struct_140d7f870_unk38*)(*(void**)&movieDef->pBindData))->unk18))->unk40;
+    int hitKind = 0;
     HitRec hit;
     hit.kind = 0;
     hit.res = 0;
@@ -102,22 +103,22 @@ extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* pdata /*
         locked = (Struct_140d7f870_locked*)state;
         EnterCriticalSection(&state->unk138);
     }
-    Struct_140d7f870* tbl = (Struct_140d7f870*)((Struct_140d7f870_unk18*)(((Struct_140d7f870_unk38*)(*(void**)&a1->pBindData))->unk18))->unk40;
-    unsigned long long key = a3;
+    Struct_140d7f870* tbl = (Struct_140d7f870*)((Struct_140d7f870_unk18*)(((Struct_140d7f870_unk38*)(*(void**)&movieDef->pBindData))->unk18))->unk40;
+    unsigned long long key = bindKey;
     bool found = false;
     long long idx = BSTHashMap_BSFixedString_FindIndex((char*)&tbl->unk168, &key);
     if (idx >= 0) {
         Struct_140d7f870_ent* ent = (Struct_140d7f870_ent*)(&((unsigned long long*)tbl->unk168)[5 * idx + 4]);
         if (ent) {
             int k = ent->unk08;
-            v40 = k;
+            hitKind = k;
             if (!k) {
                 void* r = ent->unk10;
-                v40 = 0;
+                hitKind = 0;
                 if (r) {
                     GFxResource_AddRef_077d0(r);
                     k = ent->unk08;
-                    v40 = k;
+                    hitKind = k;
                 }
             }
             found = true;
@@ -128,7 +129,7 @@ extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* pdata /*
     if (locked)
         LeaveCriticalSection(&locked->unk138);
 
-    GFxMovieDefImpl__BindTaskData* impl = (GFxMovieDefImpl__BindTaskData*)(*(void**)&a1->pBindData);
+    GFxMovieDefImpl__BindTaskData* impl = (GFxMovieDefImpl__BindTaskData*)(*(void**)&movieDef->pBindData);
     bool result;
     if (found) {
         if (hit.kind == 1) {
@@ -136,7 +137,7 @@ extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* pdata /*
             result = pdata->unk00 != 0;
         } else {
             pdata->unk08 = &impl->ResourceBinding_pHeap;
-            void* r = GFxResourceHandle_GetResourceAndBinding(&hit, (char*)((Struct_140d7f870_unk38*)(*(void**)&a1->pBindData))->unk30);
+            void* r = GFxResourceHandle_GetResourceAndBinding(&hit, (char*)((Struct_140d7f870_unk38*)(*(void**)&movieDef->pBindData))->unk30);
             if (r)
                 GFxResource_AddRef_077d0(r);
             if (pdata->unk00)
@@ -151,7 +152,7 @@ extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* pdata /*
         arr.size = 0;
         arr.cap = 0;
         EnterCriticalSection(cs);
-        impl = (GFxMovieDefImpl__BindTaskData*)(*(void**)&a1->pBindData);
+        impl = (GFxMovieDefImpl__BindTaskData*)(*(void**)&movieDef->pBindData);
         if (impl->ImportSourceMovies_Size) {
             GArrayDataBase_GPtr_GFxMovieDefImpl_Reserve(&arr, &arr, (unsigned long long)impl->ImportSourceMovies_Size);
         }
@@ -159,7 +160,7 @@ extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* pdata /*
         if (impl->ImportSourceMovies_Size) {
             do {
                 void* child = ((void**)impl->ImportSourceMovies_Data)[i];
-                if (child != a4) {
+                if (child != skipMovie) {
                     if (child)
                         GFxResource_AddRef_077d0(child);
                     unsigned long long n = arr.size + 1;
@@ -172,7 +173,7 @@ extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* pdata /*
                     if (child)
                         GFxResource_Release_07fb0(child);
                 }
-                impl = (GFxMovieDefImpl__BindTaskData*)(*(void**)&a1->pBindData);
+                impl = (GFxMovieDefImpl__BindTaskData*)(*(void**)&movieDef->pBindData);
                 ++i;
             } while (i < (unsigned long long)impl->ImportSourceMovies_Size);
         }
@@ -184,7 +185,7 @@ extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* pdata /*
         bool hitChild = false;
         while (j < n) {
             void* c = arr.data[j];
-            if (c && sub_140d7f870((GFxMovieDefImpl*)c, pdata, a3, 0)) {
+            if (c && sub_140d7f870((GFxMovieDefImpl*)c, pdata, bindKey, 0)) {
                 hitChild = true;
                 break;
             }
@@ -198,7 +199,7 @@ extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* pdata /*
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, arr.data);
         result = hitChild;
     }
-    if (!v40 && hit.res)
+    if (!hitKind && hit.res)
         GFxResource_Release_07fb0(hit.res);
     return result;
 }

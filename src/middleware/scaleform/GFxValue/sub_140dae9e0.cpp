@@ -28,20 +28,20 @@ extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  // 140cf8630
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 
-extern "C" void** sub_140dae9e0(GVClass_141a327d8* self, Struct_140dae9e0_a2* a2, Struct_140dae9e0_a3* a3) {
+extern "C" void** sub_140dae9e0(GVClass_141a327d8* self, Struct_140dae9e0_a2* environment /* src: GUESS (medium) */, Struct_140dae9e0_a3* sourceObject /* src: GUESS (medium) */) {
     struct Pair {
         char a[32];
         char b[32];
     };
     Pair p;
     char propertyFlags;
-    long long* stringContext = &a2->unkF0;
-    GASObject_ctor_10f50((void**)self, (char*)a2);
+    long long* stringContext = &environment->unkF0;
+    GASObject_ctor_10f50((void**)self, (char*)environment);
     *(void**)self = GASPointObject_vftable;
     self->unk20 = GASPointObject_vftable_GASObjectInterface;
     unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)*stringContext, 0xe);
     GASObject_Set_proto(&self->unk20, stringContext, (char*)protoObj);
-    char* obj = (char*)&a3->unk20;
+    char* obj = (char*)&sourceObject->unk20;
     p.a[0] = 0;
     p.b[0] = 0;
     (*(void (**)(char*, long long*, long long, char*))(*(char**)obj + 0x58))(obj, stringContext, *stringContext + 0x418, p.a);

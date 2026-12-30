@@ -19,9 +19,9 @@ extern "C" void WinHttpFileRequest_OnStatus(void* handle, char* self, unsigned i
 extern "C" __declspec(dllimport) int WinHttpSendRequest(void* hRequest, const wchar_t* hdrs, unsigned hdrLen, void* opt, unsigned optLen, unsigned total, void* ctx);
 
 // fwdwidth fix: retail forwards rdx untouched (no 32-bit op) into sub_1413de1f0 (mov r13,rdx; movzx eax,byte [rdx+0x10]), which uses it as a 64-bit pointer -- widened from int.
-extern "C" long long sub_141375240(Struct_141375240_self* self, char* a2) {
+extern "C" long long sub_141375240(Struct_141375240_self* self, char* path /* src: GUESS (medium) */) {
     void* hRequest = 0;
-    long long result = bnet_WinHttp_OpenRequest(self->unk168, a2, (void*)WinHttpFileRequest_OnStatus, 0, &hRequest);
+    long long result = bnet_WinHttp_OpenRequest(self->unk168, path, (void*)WinHttpFileRequest_OnStatus, 0, &hRequest);
     if (result)
         return result;
     void* h = hRequest;

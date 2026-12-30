@@ -77,17 +77,18 @@ extern "C" float DAT_141829400;
 extern "C" __m128 DAT_1419ba4b0;
 extern "C" char DAT_1419ba4c0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c2de50(
     Struct_140c2de50_a1* object /* src: GUESS (low) */,
-    __m128* a2,
-    __m128* a3,
-    __m128* a4,
+    __m128* planeA /* src: GUESS (medium) */,
+    __m128* planeB /* src: GUESS (medium) */,
+    __m128* planeC /* src: GUESS (medium) */,
     int flag /* src: GUESS (low) */,
     __m128* velocityIn /* src: GUESS (medium) */,
-    __m128* a7) {
-    __m128 normalA = *a2;
-    __m128 normalB = *a3;
-    __m128 normalC = *a4;
+    __m128* solutionOut /* src: GUESS (medium) */) {
+    __m128 normalA = *planeA;
+    __m128 normalB = *planeB;
+    __m128 normalC = *planeC;
 
     __m128 normalAYzx = _mm_shuffle_ps(normalA, normalA, 0xC9);
     __m128 normalAZxy = _mm_shuffle_ps(normalA, normalA, 0xD2);
@@ -112,9 +113,9 @@ extern "C" void sub_140c2de50(
         goto fallback;
 
     {
-        __m128 offsetProductsA = _mm_mul_ps(a2[1], normalA);
-        __m128 offsetProductsB = _mm_mul_ps(a3[1], normalB);
-        __m128 offsetProductsC = _mm_mul_ps(a4[1], normalC);
+        __m128 offsetProductsA = _mm_mul_ps(planeA[1], normalA);
+        __m128 offsetProductsB = _mm_mul_ps(planeB[1], normalB);
+        __m128 offsetProductsC = _mm_mul_ps(planeC[1], normalC);
 
         __m128 d2_0 = _mm_add_ss(_mm_shuffle_ps(offsetProductsC, offsetProductsC, 0x55), offsetProductsC);
         __m128 d2_1 = _mm_add_ss(_mm_shuffle_ps(offsetProductsC, offsetProductsC, 0xAA), d2_0);
@@ -139,16 +140,16 @@ extern "C" void sub_140c2de50(
         __m128 inverseDeterminant = _mm_div_ps(c1, determinant);
         inverseDeterminant = _mm_shuffle_ps(inverseDeterminant, inverseDeterminant, 0);
 
-        __m128 p0 = _mm_mul_ps(_mm_shuffle_ps(planeOffsets, planeOffsets, 0x00), crossBC);
-        __m128 p1 = _mm_mul_ps(_mm_shuffle_ps(planeOffsets, planeOffsets, 0x55), crossCA);
-        __m128 p2 = _mm_mul_ps(_mm_shuffle_ps(planeOffsets, planeOffsets, 0xAA), crossAB);
-        __m128 solution = _mm_mul_ps(_mm_add_ps(_mm_add_ps(p0, p1), p2), inverseDeterminant);
+        __m128 termA = _mm_mul_ps(_mm_shuffle_ps(planeOffsets, planeOffsets, 0x00), crossBC);
+        __m128 termB = _mm_mul_ps(_mm_shuffle_ps(planeOffsets, planeOffsets, 0x55), crossCA);
+        __m128 termC = _mm_mul_ps(_mm_shuffle_ps(planeOffsets, planeOffsets, 0xAA), crossAB);
+        __m128 solution = _mm_mul_ps(_mm_add_ps(_mm_add_ps(termA, termB), termC), inverseDeterminant);
 
-        Struct_140c2de50_p68* p68 = (Struct_140c2de50_p68*)object->unk68;
-        __m128 limit = *(__m128*)&p68->unk20;
+        Struct_140c2de50_p68* limits = (Struct_140c2de50_p68*)object->unk68;
+        __m128 limit = *(__m128*)&limits->unk20;
         __m128 abs_v38 = _mm_and_ps(solution, kMask_AllA_copy2);
         if ((_mm_movemask_ps(_mm_cmplt_ps(limit, abs_v38)) & 7) == 0) {
-            *a7 = solution;
+            *solutionOut = solution;
             return;
         }
     }
@@ -156,21 +157,21 @@ extern "C" void sub_140c2de50(
 fallback:
     if (flag) {
         sub_140c2e170(object);
-        a2 = (__m128*)object->unk08;
-        a3 = (__m128*)object->unk20;
-        a4 = (__m128*)object->unk38;
+        planeA = (__m128*)object->unk08;
+        planeB = (__m128*)object->unk20;
+        planeC = (__m128*)object->unk38;
     }
 
-    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)a2 - *(intptr_t*)((Struct_140c2de50_unk68*)object->unk68)->unk48) >> 6)].unk0C = 1;
-    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)a3 - *(intptr_t*)((Struct_140c2de50_unk68*)object->unk68)->unk48) >> 6)].unk0C = 1;
-    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)a4 - *(intptr_t*)((Struct_140c2de50_unk68*)object->unk68)->unk48) >> 6)].unk0C = 1;
+    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)planeA - *(intptr_t*)((Struct_140c2de50_unk68*)object->unk68)->unk48) >> 6)].unk0C = 1;
+    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)planeB - *(intptr_t*)((Struct_140c2de50_unk68*)object->unk68)->unk48) >> 6)].unk0C = 1;
+    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)planeC - *(intptr_t*)((Struct_140c2de50_unk68*)object->unk68)->unk48) >> 6)].unk0C = 1;
 
     int32_t count = object->unk60;
-    hkSimplexSolverSolve2d(object, a2, a3, velocityIn, a7);
+    hkSimplexSolverSolve2d(object, planeA, planeB, velocityIn, solutionOut);
     if (count == object->unk60) {
-        hkSimplexSolverSolve2d(object, a2, a4, a7, a7);
+        hkSimplexSolverSolve2d(object, planeA, planeC, solutionOut, solutionOut);
         if (count == object->unk60) {
-            hkSimplexSolverSolve2d(object, a3, a4, a7, a7);
+            hkSimplexSolverSolve2d(object, planeB, planeC, solutionOut, solutionOut);
         }
     }
 }

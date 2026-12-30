@@ -11,6 +11,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkpCharacterRigidBodyListener* sub_14109c3f0(hkpCharacterRigidBodyListener* self, char flags) {
     try {
         *(void**)self = hkBaseObject_vftable;
@@ -18,13 +19,13 @@ extern "C" hkpCharacterRigidBodyListener* sub_14109c3f0(hkpCharacterRigidBodyLis
             return self;
         if ((flags & 4) == 0) {
             unsigned short w = self->memSizeAndFlags;
-            unsigned int v4;
+            unsigned int allocSize;
             if (w == 0xFFFF)
-                v4 = 0x10;
+                allocSize = 0x10;
             else
-                v4 = w;
+                allocSize = w;
             hkMemoryAllocator* memoryAllocator = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
-            memoryAllocator->blockFree(self, v4);
+            memoryAllocator->blockFree(self, allocSize);
         } else {
             ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x10);
         }

@@ -11,6 +11,6 @@ struct Struct_140e26370_a1 {
 static_assert(sizeof(Struct_140e26370_a1) == 0x1C, "Struct_140e26370_a1 layout");
 }
 
-extern "C" long sub_140e26370(Struct_140e26370_a1* a1) {
-    return _InterlockedExchangeAdd((volatile long*)&a1->unk18, 1);
+extern "C" long sub_140e26370(Struct_140e26370_a1* self /* src: GUESS (high) */) {
+    return _InterlockedExchangeAdd((volatile long*)&self->unk18, 1);
 }

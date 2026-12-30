@@ -181,10 +181,10 @@ NiCullingProcess* NiCullingProcess::DeletingDtor(unsigned int freeMemory /* src:
 
 // sub_140f049c0  name: NiCullingProcess::DoCulling  // src: FO4_PDB (?DoCulling@NiCullingProcess@@IEAAXPEAVNiAVObject@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 2.5 above the next one)
 // sub_140f049c0: 6-slot threshold test loop over a1 bitmask, then vfunc+0x1A0 dispatch and flag-bit update
-__int64 NiCullingProcess::DoCulling(NiNode* a2p /* src: GUESS (medium) */, unsigned int cullFlags /* src: GUESS (low) */) {
+__int64 NiCullingProcess::DoCulling(NiNode* node /* src: GUESS (medium) */, unsigned int cullFlags /* src: GUESS (low) */) {
     SKD_FN(140f049c0);
     NiCullingProcess* selfBytes = this;  // src: GUESS (medium)
-    NiNode* geomBytes = a2p;  // src: GUESS (low)
+    NiNode* geomBytes = node;  // src: GUESS (low)
     s64 dispatchResult;  // src: GUESS (medium) [retyped dispatchResult -> s64: GUESS (confidence: low), read off the code]
     if ((*(unsigned int*)&geomBytes->worldBound.radius)) {
         unsigned int planeIndex = 0;  // src: GUESS (high)

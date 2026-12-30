@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct hkFloatParseUtil {
-    static SKD_METHOD uint32_t getFloatType(float a1);  // sub_140cc1a60
+    static SKD_METHOD uint32_t getFloatType(float number /* src: GUESS (high) */);  // sub_140cc1a60
 };

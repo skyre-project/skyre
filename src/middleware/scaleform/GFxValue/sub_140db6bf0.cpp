@@ -22,9 +22,10 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" double crt_exp(double x);  // 1415a9af2
 extern "C" char* GASFnCall_Arg(char* self, int flag);  // 140d0c7f0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140db6bf0(GASFnCall* self /* src: GUESS (medium) */) {
-    char* v2 = GASFnCall_Arg((char*)self, 0);
-    double argument = GASValue_ToNumber((Val*)v2, (char*)self->Env);
+    char* argumentSlot = GASFnCall_Arg((char*)self, 0);
+    double argument = GASValue_ToNumber((Val*)argumentSlot, (char*)self->Env);
     double exponential = crt_exp(argument);
     Struct_140db6bf0_v5* unk08 = (Struct_140db6bf0_v5*)self->Result;
     if ((unsigned char)unk08->T >= 5)

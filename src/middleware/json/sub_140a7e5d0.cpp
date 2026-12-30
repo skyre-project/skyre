@@ -18,7 +18,7 @@ struct Vec40 {
 };
 }  // namespace
 
-extern "C" void sub_140a7e5d0(Vec40* self /* src: GUESS (medium) */, Elem40* a2, uint64_t a3, uint64_t a4) {
+extern "C" void sub_140a7e5d0(Vec40* self /* src: GUESS (medium) */, Elem40* buffer /* src: GUESS (high) */, uint64_t count /* src: GUESS (high) */, uint64_t capacity /* src: GUESS (high) */) {
     Elem40* first = self->first;
     if (first) {
         std_Destroy_range_78f30((long long*)first, (long long*)self->last);
@@ -34,7 +34,7 @@ extern "C" void sub_140a7e5d0(Vec40* self /* src: GUESS (medium) */, Elem40* a2,
         }
         operator_delete_sized((__int64)ptr);
     }
-    self->first = a2;
-    self->last = a2 + a3;
-    self->end = a2 + a4;
+    self->first = buffer;
+    self->last = buffer + count;
+    self->end = buffer + capacity;
 }

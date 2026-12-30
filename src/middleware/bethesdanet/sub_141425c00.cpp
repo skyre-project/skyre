@@ -41,10 +41,11 @@ extern "C" char DAT_141b13d60[];
 extern "C" char DAT_141b13d80[];
 extern "C" int DAT_1420d5040;
 
-extern "C" unsigned long long* sub_141425c00(void* object /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* a3) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" unsigned long long* sub_141425c00(void* object /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* response /* src: GUESS (high) */) {
     Struct_141425c00_self* self = (Struct_141425c00_self*)object;
-    Struct_14137dbe0* src = (Struct_14137dbe0*)a3;
-    bnet_Account_DeviceAuthRequest_StoreErrorMessage(object, a3);
+    Struct_14137dbe0* src = (Struct_14137dbe0*)response;
+    bnet_Account_DeviceAuthRequest_StoreErrorMessage(object, response);
     long long unk1E30 = bnet_ResultFromCoreError(src->unk0C, src->unk10, src->unk1E30);
     if (bnet_HttpResponse_HasError((char*)src)) {
         char* unk23028 = self->unk23028;
@@ -52,14 +53,14 @@ extern "C" unsigned long long* sub_141425c00(void* object /* src: GUESS (low) */
         unk23028[0x4C0] = 1;
         (*(void (**)(void*, void*, long long))(*(char**)object + 0x20))(object, out, unk1E30);
     } else {
-        unsigned char v14 = 0;
+        unsigned char accepted = 0;
         char* json = bnet_HttpResponse_GetJson((char*)src);
-        bool zf = bnet_JsonNode_ReadBool(json, str_accepted, &v14) == 0;
+        bool zf = bnet_JsonNode_ReadBool(json, str_accepted, &accepted) == 0;
         Struct_141425c00_v10* unk23028 = (Struct_141425c00_v10*)self->unk23028;
         if (zf) {
             unk23028->unk88 = unk1E30;
             char* operation = self->unk23028;
-            operation[0x80] = v14;
+            operation[0x80] = accepted;
             operation[0x4C0] = 1;
             char* answerOperation = self->unk23028;
             self->unk23028 = 0;

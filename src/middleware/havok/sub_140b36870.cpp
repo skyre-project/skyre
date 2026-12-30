@@ -7,7 +7,7 @@
 extern "C" __m128 DAT_1419e6b60;
 extern "C" __m128 DAT_1419ba490;
 
-extern "C" float sub_140b36870(void* a1, const __m128* a2, float a3) {
+extern "C" float sub_140b36870(void* shape /* src: GUESS (medium) */, const __m128* direction /* src: GUESS (medium) */, float a3) {
     __m128 aabb[2];
     __m128 transform[4];
 
@@ -20,13 +20,13 @@ extern "C" float sub_140b36870(void* a1, const __m128* a2, float a3) {
     *(uint32_t*)&transform[2].m128_f32[2] = 0x3F800000;
     transform[3] = zero;
 
-    (*(void (**)(void*, __m128*, float, __m128*))(*(char**)a1 + 0x38))(a1, transform, 0.0f, aabb);  // no tolerance (retail: xmm2 = 0)
+    (*(void (**)(void*, __m128*, float, __m128*))(*(char**)shape + 0x38))(shape, transform, 0.0f, aabb);  // no tolerance (retail: xmm2 = 0)
 
     __m128 half = hkQuadRealHalf;
     __m128 signMask = kMask_AllS_copy4;
     __m128 maxPt = aabb[1];
     __m128 minPt = aabb[0];
-    __m128 dir = *a2;
+    __m128 dir = *direction;
 
     __m128 diff = _mm_mul_ps(_mm_sub_ps(maxPt, minPt), half);
     __m128 sum = _mm_mul_ps(_mm_add_ps(maxPt, minPt), half);

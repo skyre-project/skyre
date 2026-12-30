@@ -29,18 +29,18 @@ struct StrInit {
 };
 }
 
-extern "C" void* sub_14125c280(Struct_14125c280_a1* a1) {
-    a1->unk00 = -1;
-    a1->unk04 = 5;
+extern "C" void* sub_14125c280(Struct_14125c280_a1* self /* src: GUESS (high) */) {
+    self->unk00 = -1;
+    self->unk04 = 5;
     {
-        StrInit s0((char*)&a1->unk08);
+        StrInit s0((char*)&self->unk08);
     }
     {
-        StrInit s1((char*)&a1->unk18);
+        StrInit s1((char*)&self->unk18);
     }
     {
-        StrInit s2((char*)&a1->unk28);
+        StrInit s2((char*)&self->unk28);
     }
-    a1->unk38 = 0;
-    return a1;
+    self->unk38 = 0;
+    return self;
 }

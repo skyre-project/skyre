@@ -21,38 +21,38 @@ struct Str {
 };
 }
 
-extern "C" int sub_140aae870(Str* a1, const char* from /* name src: FO4_PDB */, const char* to /* name src: FO4_PDB */, int rtype /* name src: FO4_PDB */) {
+extern "C" int sub_140aae870(Str* builder /* src: GUESS (high) */, const char* from /* name src: FO4_PDB */, const char* to /* name src: FO4_PDB */, int rtype /* name src: FO4_PDB */) {
     int findLen = hkString_strLen(from);
     long long repLen = hkString_strLen(to);
     long long i = 0;
     int result = 0;
     if (repLen > findLen) {
         Str tmp;
-        hkArray_char_hkContainerTempAllocator_assign(&tmp, a1);
-        hkStringBuf_clear(a1);
+        hkArray_char_hkContainerTempAllocator_assign(&tmp, builder);
+        hkStringBuf_clear(builder);
         int hit = hkStringBuf_indexOf(&tmp, from, 0, 0x7fffffff);
         if (hit >= 0) {
             result = 1;
             do {
-                hkStringBuf_append(a1, tmp.data + (int)i, hit - (int)i);
-                hkStringBuf_append(a1, to, repLen);
+                hkStringBuf_append(builder, tmp.data + (int)i, hit - (int)i);
+                hkStringBuf_append(builder, to, repLen);
                 i = hit + findLen;
                 if (!rtype)
                     break;
                 hit = hkStringBuf_indexOf(&tmp, from, i, 0x7fffffff);
             } while (hit >= 0);
         }
-        hkStringBuf_append(a1, tmp.data + (int)i, tmp.size - (int)i - 1);
+        hkStringBuf_append(builder, tmp.data + (int)i, tmp.size - (int)i - 1);
         tmp.size = 0;
         if (tmp.capFlags >= 0)
             ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(tmp.data, tmp.capFlags & 0x3fffffff);
         return result;
     }
     {
-        char* base = a1->data;
+        char* base = builder->data;
         int rd = 0;
         int wr = 0;
-        int hit = hkStringBuf_indexOf(a1, from, 0, 0x7fffffff);
+        int hit = hkStringBuf_indexOf(builder, from, 0, 0x7fffffff);
         if (hit != -1) {
             long long flen = findLen;
             long long w = 0;
@@ -80,32 +80,32 @@ extern "C" int sub_140aae870(Str* a1, const char* from /* name src: FO4_PDB */, 
                 i += flen;
                 if (!rtype)
                     break;
-                hit = hkStringBuf_indexOf(a1, from, findLen + hit, 0x7fffffff);
+                hit = hkStringBuf_indexOf(builder, from, findLen + hit, 0x7fffffff);
             } while (hit != -1);
         }
         result = 0;
-        if (rd < a1->size - 1) {
+        if (rd < builder->size - 1) {
             char* dst = base + wr;
             char* src = base + rd;
             do {
                 ++wr;
                 *dst++ = *src++;
                 ++rd;
-            } while (rd < a1->size - 1);
+            } while (rd < builder->size - 1);
         }
         long long end = wr;
         int newSize = wr + 1;
         base[end] = 0;
-        int cap = a1->capFlags & 0x3fffffff;
+        int cap = builder->capFlags & 0x3fffffff;
         if (cap < newSize) {
             int want = 2 * cap;
             int n = newSize;
             if (newSize < want)
                 n = want;
-            hkArrayUtil_reserve(hkContainerTempAllocator_s_alloc, a1, n, 1);
+            hkArrayUtil_reserve(hkContainerTempAllocator_s_alloc, builder, n, 1);
         }
-        a1->size = newSize;
-        a1->data[end] = 0;
+        builder->size = newSize;
+        builder->data[end] = 0;
         return result;
     }
 }

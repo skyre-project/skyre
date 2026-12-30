@@ -40,7 +40,7 @@ struct Rel {
 
 }
 
-extern "C" long long sub_141292a50(char* Source, long long a2, long long a3, Struct_141292a50_a4* callback /* src: GUESS (medium) */) {
+extern "C" long long sub_141292a50(char* Source, long long requestId /* src: GUESS (low) */, long long requestFlags /* src: GUESS (low) */, Struct_141292a50_a4* callback /* src: GUESS (medium) */) {
     long long result = -1;
     Rel g = {(char*)callback};
     if (BSPlatform_IsSourceVersion2(Source) && BSPlatform_BSBNETFile_IsComplete(Source)) {
@@ -56,7 +56,7 @@ extern "C" long long sub_141292a50(char* Source, long long a2, long long a3, Str
             char* unk38 = callback->unk38;
             if (unk38)
                 copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
-            result = BSBNETFile_RequestMarketplaceModDownload(&recordStorage, a2, a3, buffer, buffer);
+            result = BSBNETFile_RequestMarketplaceModDownload(&recordStorage, requestId, requestFlags, buffer, buffer);
         }
     }
     return result;

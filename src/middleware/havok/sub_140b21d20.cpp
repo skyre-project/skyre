@@ -286,7 +286,7 @@ __forceinline bool BitSet(const unsigned* bits, int i) { return ((bits[i >> 5] >
 
 }  // namespace
 
-extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** output /* src: GUESS (medium) */, __m128* a4, __m128* a5) {
+extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** childPoses /* src: GUESS (medium) */, void** output /* src: GUESS (medium) */, __m128* refRoot /* src: GUESS (medium) */, __m128* refBones /* src: GUESS (medium) */) {
     long long numChildren = self->numActiveChildren;
     int idxBytes;
     int* activeIdx = (int*)LifoAlloc(4 * (int)numChildren, &idxBytes);
@@ -302,14 +302,14 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** outp
 
     if (numChildren == 1 && thr == 0.0f) {
         // single child at full weight: copy it through
-        if ((char**)output != *a2)
-            CopyRecordDataPlanes_Thunk(*a2, (char**)output);
+        if ((char**)output != *childPoses)
+            CopyRecordDataPlanes_Thunk(*childPoses, (char**)output);
         Struct_140b21d20_info* info = (Struct_140b21d20_info*)((char**)self->children.data)[(long long)activeIdx[0]];
         if (info->unk44 == 0.0f) {
             __m128* r = (__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk14);
-            r[0] = a4[0];
-            r[1] = a4[1];
-            r[2] = a4[2];
+            r[0] = refRoot[0];
+            r[1] = refRoot[1];
+            r[2] = refRoot[2];
             Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
             if (o->unk04 > 1) {
                 __m128* m = (__m128*)((char*)o + o->unk24);
@@ -390,8 +390,8 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** outp
     if (n > 0) {
         allAdd = (int)numChildren > 0;
         for (long long k = 0; k < numChildren; ++k) {
-            mode[k] = ((Struct_140b21d20_k*)(*a2[k]))->unk3C & 1;
-            allAdd &= ((Struct_140b21d20_k*)(*a2[k]))->unk3C & 1;
+            mode[k] = ((Struct_140b21d20_k*)(*childPoses[k]))->unk3C & 1;
+            allAdd &= ((Struct_140b21d20_k*)(*childPoses[k]))->unk3C & 1;
         }
         if (self->doSubtractiveBlend)
             mode[(int)numChildren - 1] = 2;
@@ -456,7 +456,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** outp
     unsigned char anyPartial = 0;  // set by the bone blenders when a child's partition is partial
     for (int pass = 0; pass <= passes; ++pass) {
         for (long long k = 0; k < numChildren; ++k) {
-            void** child = (void**)a2[k];
+            void** child = (void**)childPoses[k];
             if (pass != mode[k])
                 continue;
             char* childPose = 0;
@@ -546,7 +546,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** outp
         Profile("Ttadd reference pose");
         for (long long i = 0; i < n; ++i) {
             __m128* dst = pose + 3 * i;
-            __m128* ref = a5 + 3 * i;
+            __m128* ref = refBones + 3 * i;
             if (BitSet(bits.data, i)) {
                 float s = sums[i];
                 if (!(s > thr)) {
@@ -572,7 +572,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** outp
             else
                 w3 = thr - sumRootW;
             __m128 b = _mm_shuffle_ps(_mm_set_ss(w3), _mm_set_ss(w3), 0);
-            AccumXf((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk14), a4, b);
+            AccumXf((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk14), refRoot, b);
             Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
             if (o->unk04 > 1) {
                 __m128* m = (__m128*)((char*)o + o->unk24);

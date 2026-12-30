@@ -81,6 +81,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 typedef void* (*AllocFn)(void*, long long, unsigned long long, int*);
 typedef void* (*FreeFn)(void*, void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d3a120(void** table /* src: GUESS (low) */, long long heap /* src: GUESS (medium) */, unsigned long long capacity /* src: GUESS (low) */) {
     if (capacity == 0) {
         Struct_140d3a120_result* result = (Struct_140d3a120_result*)*table;
@@ -104,46 +105,46 @@ extern "C" void* sub_140d3a120(void** table /* src: GUESS (low) */, long long he
         return result;
     }
 
-    long long v11;
+    long long bucketCount;
     if (capacity >= 8) {
-        float v12 = (float)(long long)(capacity - 1);
-        if ((long long)(capacity - 1) < 0) v12 = v12 + 1.8446744e19f;
-        v11 = 1LL << (int)(float)((float)(logf(v12) / 0.69314718f) + 1.0f);
+        float logInput = (float)(long long)(capacity - 1);
+        if ((long long)(capacity - 1) < 0) logInput = logInput + 1.8446744e19f;
+        bucketCount = 1LL << (int)(float)((float)(logf(logInput) / 0.69314718f) + 1.0f);
     } else {
-        v11 = 8;
+        bucketCount = 8;
     }
 
     int tag = 0x143;
     void* mm = GMemory_pGlobalHeap;
-    Struct_140d3a120_v19* v19 = (Struct_140d3a120_v19*)(*(AllocFn*)(*(char**)mm + 0x70))(mm, heap, 0x18 * v11 + 0x10, &tag);
-    v19->unk00 = 0;
-    v19->unk08 = v11 - 1;
-    if (v11) {
+    Struct_140d3a120_v19* newBlock = (Struct_140d3a120_v19*)(*(AllocFn*)(*(char**)mm + 0x70))(mm, heap, 0x18 * bucketCount + 0x10, &tag);
+    newBlock->unk00 = 0;
+    newBlock->unk08 = bucketCount - 1;
+    if (bucketCount) {
         long long k = 0;
         do {
             k += 3;
-            ((long long*)v19)[k - 1] = -2;
-            --v11;
-        } while (v11);
+            ((long long*)newBlock)[k - 1] = -2;
+            --bucketCount;
+        } while (bucketCount);
     }
     if (*table) {
-        long long v15 = ((Struct_140d3a120_a1*)(*table))->unk08 + 1;
-        long long v13 = 0;
+        long long oldCount = ((Struct_140d3a120_a1*)(*table))->unk08 + 1;
+        long long byteOff = 0;
         do {
             char* blk = (char*)*table;
-            if (((Struct_140d3a120_blk_b*)((char*)blk + v13))->unk10 != -2) {
-                HashSetBase_AddAlt((void**)&v19, heap, blk + v13 + 0x18,
-                                   ((Struct_140d3a120_x18*)(((Struct_140d3a120_blk_c*)((char*)blk + v13))->unk18))->unk14);
-                Struct_140d3a120_o* o = (Struct_140d3a120_o*)((Struct_140d3a120_blk_b*)((char*)blk + v13))->unk18;
+            if (((Struct_140d3a120_blk_b*)((char*)blk + byteOff))->unk10 != -2) {
+                HashSetBase_AddAlt((void**)&newBlock, heap, blk + byteOff + 0x18,
+                                   ((Struct_140d3a120_x18*)(((Struct_140d3a120_blk_c*)((char*)blk + byteOff))->unk18))->unk14);
+                Struct_140d3a120_o* o = (Struct_140d3a120_o*)((Struct_140d3a120_blk_b*)((char*)blk + byteOff))->unk18;
                 if (--o->unk10 == 0) GASStringNode_ReleaseNode((Obj*)o);
-                ((Struct_140d3a120_blk_b*)((char*)blk + v13))->unk10 = -2;
+                ((Struct_140d3a120_blk_b*)((char*)blk + byteOff))->unk10 = -2;
             }
-            v13 += 0x18;
-            --v15;
-        } while (v15);
+            byteOff += 0x18;
+            --oldCount;
+        } while (oldCount);
         GMemoryHeap* mm2 = GMemory_pGlobalHeap;
         (*(FreeFn*)(*(char**)mm2 + 0x60))(mm2, *table);
     }
-    *table = v19;
-    return v19;
+    *table = newBlock;
+    return newBlock;
 }

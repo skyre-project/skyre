@@ -39,7 +39,7 @@ struct Str {
 
 extern "C" unsigned long long wcslen16(const unsigned short* s);  // 14128ebf0
 extern "C" Str* bnet_Request_GetUrlText(char* self, Str* a2);  // 1413d69e0
-extern "C" void FixedString_Assign_Wide_e4c10(long long* a1, const wchar_t* text, unsigned long long length);  // 1413e4c10
+extern "C" void FixedString_Assign_Wide_e4c10(long long* dest, const wchar_t* text, unsigned long long length);  // 1413e4c10
 extern "C" void bnet_WinHttpDownloadRequest_CloseRequestHandle(void* a1);  // 141446a90
 extern "C" void* FixedString_FixedString_Format_47890(void* self, const char* format, ...);  // 141447890
 extern "C" void* Request_Retry(char* request);  // 1414766d0
@@ -69,12 +69,12 @@ struct ScopedBuf {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141446f80(Struct_141446f80_a1* request /* src: GUESS (medium) */, Struct_141446f80_a2* asyncResult /* src: GUESS (low) */) {
     if (((uint64_t*)asyncResult)[0] == 5) {
-        uint32_t v4 = asyncResult->unk08 - 0x2EE4u;
-        int v5 = 0x16000801;
-        if (v4 <= 0x1Cu && _bittest((const long*)&v5, v4) && request->unk5C == 0) {
-            void* v6 = Request_Retry((char*)request);
-            if (v6) {
-                (*(void (**)(char*, void*))(*(uint64_t*)request + 0x28))((char*)request, v6);
+        uint32_t errorCode = asyncResult->unk08 - 0x2EE4u;
+        int retryMask = 0x16000801;
+        if (errorCode <= 0x1Cu && _bittest((const long*)&retryMask, errorCode) && request->unk5C == 0) {
+            void* retry = Request_Retry((char*)request);
+            if (retry) {
+                (*(void (**)(char*, void*))(*(uint64_t*)request + 0x28))((char*)request, retry);
             }
             return;
         }
@@ -83,15 +83,15 @@ extern "C" void sub_141446f80(Struct_141446f80_a1* request /* src: GUESS (medium
     ScopedBuf msg;
     Str urlStr;
     Str* urlText = bnet_Request_GetUrlText(request->unk40, &urlStr);
-    const wchar_t* v8 = (const wchar_t*)urlText->p0;
+    const wchar_t* urlPtr = (const wchar_t*)urlText->p0;
     int64_t diff = (char*)urlText->p2 - (char*)urlText->p0;
     if ((diff >> 1) == 0) {
-        v8 = (const wchar_t*)urlText->sso;
+        urlPtr = (const wchar_t*)urlText->sso;
     }
 
     ScopedBuf conv;
-    unsigned long long len = wcslen16((const unsigned short*)v8);
-    FixedString_Assign_Wide_e4c10((long long*)&conv, v8, len + 1);
+    unsigned long long len = wcslen16((const unsigned short*)urlPtr);
+    FixedString_Assign_Wide_e4c10((long long*)&conv, urlPtr, len + 1);
 
     const char* s = conv.sso;
     if (conv.p2 != conv.p0) {

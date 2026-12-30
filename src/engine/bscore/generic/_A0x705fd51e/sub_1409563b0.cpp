@@ -46,7 +46,7 @@ extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" long long MagicItemList_GetSelectedItem(void* a1);  // 140956c10
+extern "C" long long MagicItemList_GetSelectedItem(void* menuList);  // 140956c10
 extern "C" int TESShout_GetHighestKnownVariation(TESShout* self);  // 140387da0
 extern "C" int TESShout_GetHighestVariation(TESShout* self);  // 140387e20
 extern "C" long long ShoutMastered_NotifyOfShoutMastered();  // 14073e720

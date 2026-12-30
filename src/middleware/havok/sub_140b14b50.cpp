@@ -34,8 +34,8 @@ extern "C" char* hkpWorld_AddPhantom(char* self, char* ent);  // 140b56040
 extern "C" __int64 hkpWorld_lock(__int64 self);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 extern "C" void* hkpSimpleShapePhantom_ctor_62260(void** self, void* a, void* b, int c);  // 140b62260
-extern "C" char* hkpCachingShapePhantom_ctor(char* self, void* a2, char* transform, int flag);  // 140b66080
-extern "C" void* hkpCharacterProxy_ctor(void* val, void* a2);  // 140b9cae0
+extern "C" char* hkpCachingShapePhantom_ctor(char* self, void* shape, char* transform, int flag);  // 140b66080
+extern "C" void* hkpCharacterProxy_ctor(void* val, void* cinfo);  // 140b9cae0
 
 extern "C" char vtbl_1419e4a80[];
 extern "C" float DAT_141b5bde4;
@@ -89,12 +89,12 @@ __forceinline void* hkThreadAlloc(int size) {
 
 }  // namespace
 
-extern "C" void sub_140b14b50(hkbProxyModifier* a1, void** a2) {
-    *(uint32_t*)&a1->timestep = 0;
-    a1->isTouchingGround = 1;
-    a1->previousFrameFollowWorldFromModel = 1;
+extern "C" void sub_140b14b50(hkbProxyModifier* proxy /* src: GUESS (medium) */, void** context /* src: GUESS (medium) */) {
+    *(uint32_t*)&proxy->timestep = 0;
+    proxy->isTouchingGround = 1;
+    proxy->previousFrameFollowWorldFromModel = 1;
 
-    char* world = hkbContext_getWorld(a2);
+    char* world = hkbContext_getWorld(context);
     if (world) {
         HkpCharacterProxyCinfo cinfo;
         cinfo.vftable = vtbl_1419e4a80;
@@ -117,34 +117,34 @@ extern "C" void sub_140b14b50(hkbProxyModifier* a1, void** a2) {
 
         _ReadWriteBarrier();
 
-        Struct_140b14b50_node* node = (Struct_140b14b50_node*)*a2;
+        Struct_140b14b50_node* node = (Struct_140b14b50_node*)*context;
         __m128* posPtr = (__m128*)node->unk88;
-        RefObj* shape = (RefObj*)a1->phantomShape;
+        RefObj* shape = (RefObj*)proxy->phantomShape;
 
         cinfo.position = *posPtr;
-        cinfo.dynamicFriction = a1->proxyInfo.dynamicFriction;
-        cinfo.staticFriction = a1->proxyInfo.staticFriction;
-        cinfo.keepContactTolerance = a1->proxyInfo.keepContactTolerance;
-        cinfo.up = *(__m128*)&a1->proxyInfo.up.x;
-        cinfo.keepDistance = a1->proxyInfo.keepDistance;
-        cinfo.contactAngleSensitivity = a1->proxyInfo.contactAngleSensitivity;
-        cinfo.userPlanesCount = a1->proxyInfo.userPlanes;
-        cinfo.maxCharacterSpeedForSolver = a1->proxyInfo.maxCharacterSpeedForSolver;
-        cinfo.characterStrength = a1->proxyInfo.characterStrength;
-        cinfo.characterMass = a1->proxyInfo.characterMass;
-        cinfo.maxSlope = a1->proxyInfo.maxSlope * kFloat_0p01745329;
-        cinfo.penetrationRecoverySpeed = a1->proxyInfo.penetrationRecoverySpeed;
-        cinfo.maxCastIterations = a1->proxyInfo.maxCastIterations;
-        cinfo.refreshManifoldInCheckSupport = a1->proxyInfo.refreshManifoldInCheckSupport;
+        cinfo.dynamicFriction = proxy->proxyInfo.dynamicFriction;
+        cinfo.staticFriction = proxy->proxyInfo.staticFriction;
+        cinfo.keepContactTolerance = proxy->proxyInfo.keepContactTolerance;
+        cinfo.up = *(__m128*)&proxy->proxyInfo.up.x;
+        cinfo.keepDistance = proxy->proxyInfo.keepDistance;
+        cinfo.contactAngleSensitivity = proxy->proxyInfo.contactAngleSensitivity;
+        cinfo.userPlanesCount = proxy->proxyInfo.userPlanes;
+        cinfo.maxCharacterSpeedForSolver = proxy->proxyInfo.maxCharacterSpeedForSolver;
+        cinfo.characterStrength = proxy->proxyInfo.characterStrength;
+        cinfo.characterMass = proxy->proxyInfo.characterMass;
+        cinfo.maxSlope = proxy->proxyInfo.maxSlope * kFloat_0p01745329;
+        cinfo.penetrationRecoverySpeed = proxy->proxyInfo.penetrationRecoverySpeed;
+        cinfo.maxCastIterations = proxy->proxyInfo.maxCastIterations;
+        cinfo.refreshManifoldInCheckSupport = proxy->proxyInfo.refreshManifoldInCheckSupport;
 
         if (!shape) {
-            float halfHeight = a1->capsuleHeight;
-            float radius = a1->capsuleRadius;
-            __m128* dir1 = hkbContext_getWorldUpWS(a2);
+            float halfHeight = proxy->capsuleHeight;
+            float radius = proxy->capsuleRadius;
+            __m128* dir1 = hkbContext_getWorldUpWS(context);
             float diff = halfHeight - radius;
             __m128 vDiff = _mm_set_ss(diff);
             __m128 top = _mm_mul_ps(_mm_shuffle_ps(vDiff, vDiff, 0), *dir1);
-            __m128* dir2 = hkbContext_getWorldUpWS(a2);
+            __m128* dir2 = hkbContext_getWorldUpWS(context);
             __m128 vRad = _mm_set_ss(radius);
             __m128 bottom = _mm_mul_ps(_mm_shuffle_ps(vRad, vRad, 0), *dir2);
 
@@ -153,30 +153,30 @@ extern "C" void sub_140b14b50(hkbProxyModifier* a1, void** a2) {
         }
 
         char* phantom;
-        if ((uint8_t)a1->phantomType == 0) {
+        if ((uint8_t)proxy->phantomType == 0) {
             void* phantomMem = hkThreadAlloc(0x1C0);
-            phantom = (char*)hkpSimpleShapePhantom_ctor_62260((void**)phantomMem, shape, hkTransformIdentity, a1->collisionFilterInfo);
+            phantom = (char*)hkpSimpleShapePhantom_ctor_62260((void**)phantomMem, shape, hkTransformIdentity, proxy->collisionFilterInfo);
         } else {
             void* phantomMem = hkThreadAlloc(0x1C0);
-            phantom = hkpCachingShapePhantom_ctor((char*)phantomMem, shape, hkTransformIdentity, a1->collisionFilterInfo);
+            phantom = hkpCachingShapePhantom_ctor((char*)phantomMem, shape, hkTransformIdentity, proxy->collisionFilterInfo);
         }
 
-        bool createdShape = (a1->phantomShape == nullptr);
-        a1->phantom = phantom;
+        bool createdShape = (proxy->phantomShape == nullptr);
+        proxy->phantom = phantom;
         if (createdShape) {
             hkReferencedObject_RemoveReference(shape);
         }
 
         hkpWorld_lock((__int64)world);
-        char* curPhantom = (char*)a1->phantom;
+        char* curPhantom = (char*)proxy->phantom;
         cinfo.shapePhantom = curPhantom;
         hkpWorld_AddPhantom(world, curPhantom);
 
         void* proxyMem = hkThreadAlloc(0xF0);
-        a1->characterProxy = hkpCharacterProxy_ctor(proxyMem, &cinfo);
+        proxy->characterProxy = hkpCharacterProxy_ctor(proxyMem, &cinfo);
         hkpWorld_unlock(world);
     }
 
-    *(uint32_t*)&a1->verticalDisplacement = 0;
-    (*(__m128*)&a1->horizontalDisplacement.x) = _mm_setzero_ps();
+    *(uint32_t*)&proxy->verticalDisplacement = 0;
+    (*(__m128*)&proxy->horizontalDisplacement.x) = _mm_setzero_ps();
 }

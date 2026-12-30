@@ -109,6 +109,7 @@ static_assert(sizeof(Struct_140df9bd0_v13) == 0x20, "Struct_140df9bd0_v13 layout
 extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const char* s, unsigned long long len, unsigned int seed);  // 140cfe240
 extern "C" void GString_CompareNoCase();  // 140cfe2f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140df9bd0(void* self, Struct_140df9bd0_a2* key /* src: GUESS (medium) */) {
     if (!*(void**)self) return 0;
     const char* name = (const char*)key->unk00;
@@ -129,10 +130,10 @@ extern "C" void* sub_140df9bd0(void* self, Struct_140df9bd0_a2* key /* src: GUES
             Struct_140df9bd0_v13* unk18 = rec->unk30->unk18;
             if (((rec->unk10 | unk18->unk1C) & ((flags & 0x10) | styleMask)) == (flags & 0x313)) {
                 Struct_140df9bd0_v14* nameNode = (Struct_140df9bd0_v14*)(rec->unk18 & 0xFFFFFFFFFFFFFFFCull);
-                const char* v15 = (*(unsigned long long*)nameNode & 0x7FFFFFFFFFFFFFFFull) != 0
+                const char* candidateName = (*(unsigned long long*)nameNode & 0x7FFFFFFFFFFFFFFFull) != 0
                                       ? (const char*)&nameNode->unk0C
                                       : (const char*)(*(void* (**)(void*))(unk18->unk00)->unk78)(unk18);
-                if (((int (*)(const char*, const char*))GString_CompareNoCase)(v15, name) == 0)
+                if (((int (*)(const char*, const char*))GString_CompareNoCase)(candidateName, name) == 0)
                     break;
             }
         }

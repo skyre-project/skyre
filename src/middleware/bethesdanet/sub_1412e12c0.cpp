@@ -35,16 +35,16 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_1412e12c0(char* a1, void** query /* src: GUESS (medium) */, char* a3) {
-    if (!bnet_Library_IsRunning(a1)) {
+extern "C" void* sub_1412e12c0(char* self /* src: GUESS (medium) */, void** query /* src: GUESS (medium) */, char* factory /* src: GUESS (medium) */) {
+    if (!bnet_Library_IsRunning(self)) {
         Guard g;
-        void* r = (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &g);
-        bnet_MakeOperation_AndQueueCallback_da4a0(a1, 0x1000000000006ULL, r);
-        return a1;
+        void* r = (*(void* (**)(void*, void*))(*(char**)factory + 0x18))(factory, &g);
+        bnet_MakeOperation_AndQueueCallback_da4a0(self, 0x1000000000006ULL, r);
+        return self;
     }
     if (*query && *(char*)*query) {
         Guard g2;
-        void* b = (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &g2);
+        void* b = (*(void* (**)(void*, void*))(*(char**)factory + 0x18))(factory, &g2);
         void* alloc = g_bnet_ModDetails_dtor_pItem(0x23040);
         Pend p;
         p.v = (long long)bnet_Mods_BundleRequest_ctor_53f50(alloc, (char*)query, (const wchar_t*)b);
@@ -52,14 +52,14 @@ extern "C" void* sub_1412e12c0(char* a1, void** query /* src: GUESS (medium) */,
         volatile long long z1 = 0;
         volatile long long z2 = 0;
         Struct_1412e12c0_o* o = (Struct_1412e12c0_o*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(o->unk1A70, a1, &p);
+        bnet_Network_StartRequest(o->unk1A70, self, &p);
         if (p.f)
             p.f(p.v);
         p.v = 0;
-        return a1;
+        return self;
     }
     Guard g3;
-    void* r = (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &g3);
-    bnet_MakeOperation_AndQueueCallback_da4a0(a1, 0x1000000000001ULL, r);
-    return a1;
+    void* r = (*(void* (**)(void*, void*))(*(char**)factory + 0x18))(factory, &g3);
+    bnet_MakeOperation_AndQueueCallback_da4a0(self, 0x1000000000001ULL, r);
+    return self;
 }

@@ -34,12 +34,12 @@ extern "C" GMemoryHeap* sub_140d80510(GFxMovieDataDef__LoadTaskData* self) {
         o.d = 0xFFFFFFFFFFFFFFFFull;
         o.e = 0;
         o.f = 7;
-        void* v6 = heap->vtbl->CreateHeap(heap, str_Images, &o);
+        void* newHeap = heap->vtbl->CreateHeap(heap, str_Images, &o);
         GMemoryHeap* imageHeap = (GMemoryHeap*)self->pImageHeap;
         if (imageHeap)
             imageHeap->vtbl->Release(imageHeap);
-        *(void**)&self->pImageHeap = v6;
-        return (GMemoryHeap*)v6;
+        *(void**)&self->pImageHeap = newHeap;
+        return (GMemoryHeap*)newHeap;
     }
     return (GMemoryHeap*)result;
 }

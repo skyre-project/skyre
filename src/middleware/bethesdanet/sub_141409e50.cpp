@@ -26,11 +26,11 @@ static_assert(sizeof(Struct_141409e50_a2) == 0x18, "Struct_141409e50_a2 layout")
 extern "C" char DAT_141b10480[];
 extern "C" char DAT_141b105b8[];
 
-extern "C" void* sub_141409e50(Struct_141409e50_a1* a1, Struct_141409e50_a2* a2) {
-    (*(void (**)(void*))(*(char**)a1 + 0x28))(a1);
-    a2->unk00 = bnet_CustomData_Value_vftable;
-    a2->unk08 = a1->unk08;
-    a2->unk00 = bnet_CustomData_BoolValue_vftable;
-    *(char*)&a2->unk10 = *(char*)&a1->unk10;
-    return a2;
+extern "C" void* sub_141409e50(Struct_141409e50_a1* source /* src: GUESS (high) */, Struct_141409e50_a2* dest /* src: GUESS (high) */) {
+    (*(void (**)(void*))(*(char**)source + 0x28))(source);
+    dest->unk00 = bnet_CustomData_Value_vftable;
+    dest->unk08 = source->unk08;
+    dest->unk00 = bnet_CustomData_BoolValue_vftable;
+    *(char*)&dest->unk10 = *(char*)&source->unk10;
+    return dest;
 }

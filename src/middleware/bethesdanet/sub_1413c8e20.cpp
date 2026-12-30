@@ -5,6 +5,7 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" __int64 bnet_Session_GameAccountExternalAuthRequest_ctor(void* p, void* a1, __int64 v10, int* pv13, __int64 v12, __int64 callback);  // 141437ab0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_1413c8e20(__int64 a1, __int64* tokenPtr /* src: GUESS (medium) */, int* providerPtr /* src: GUESS (medium) */, __int64* a4, __int64 callback /* src: GUESS (medium) */) {
     void* p = g_bnet_ModDetails_dtor_pItem(0x23048);
     // splitlocal_fix: retail stack record rsp+0x40..0x45 {v13 +0x0, v14 +0x4} as ONE object (were separate locals)
@@ -17,8 +18,8 @@ extern "C" __int64 sub_1413c8e20(__int64 a1, __int64* tokenPtr /* src: GUESS (me
     static_assert(sizeof(slf_v13_t1) <= 0x1, "splitlocal_fix: v14 overruns its retail slot");
     provider = *providerPtr;
     __int64 account = *a4;
-    __int64 v10 = *tokenPtr;
+    __int64 token = *tokenPtr;
     isLogin = 1;
     (void)isLogin;
-    return bnet_Session_GameAccountExternalAuthRequest_ctor(p, (void*)a1, v10, &provider, account, callback);
+    return bnet_Session_GameAccountExternalAuthRequest_ctor(p, (void*)a1, token, &provider, account, callback);
 }

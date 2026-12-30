@@ -13,13 +13,14 @@ static_assert(sizeof(Struct_141305620_a1) == 0x50, "Struct_141305620_a1 layout")
 extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141305620(Struct_141305620_a1* session /* src: GUESS (medium) */) {
     try {
-        char* v2 = (char*)&session->unk08;
-        if (v2)
-            ((void (*)(void*))bnet_SharedMutex_lock_shared)(v2);
-        if (v2)
-            ((void (*)(void*))bnet_SharedMutex_unlock_shared)(v2);
+        char* lock = (char*)&session->unk08;
+        if (lock)
+            ((void (*)(void*))bnet_SharedMutex_lock_shared)(lock);
+        if (lock)
+            ((void (*)(void*))bnet_SharedMutex_unlock_shared)(lock);
         return &session->unk48;
     } catch (...) {
         throw;

@@ -88,15 +88,16 @@ extern "C" float DAT_141a27a4c;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5c090;
 
-extern "C" void* sub_140dced00(void** a1, long long a2, unsigned long long newSize /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_140dced00(void** tableHandle /* src: GUESS (low) */, long long heapOwner /* src: GUESS (low) */, unsigned long long newSize /* src: GUESS (medium) */) {
     Struct_140dced00_result* result;
     if (!newSize) {
-        result = (Struct_140dced00_result*)*a1;
-        if (*a1) {
+        result = (Struct_140dced00_result*)*tableHandle;
+        if (*tableHandle) {
             long long offset = 0;
             unsigned long long remaining = result->unk08 + 1;
             do {
-                char* oldTable = (char*)*a1;
+                char* oldTable = (char*)*tableHandle;
                 if (((Struct_140dced00_oldTable*)((char*)oldTable + offset))->unk10 != -2) {
                     ((Struct_140dced00_oldTable*)((char*)oldTable + offset))->unk20 = GASSharedObjectPtr_vftable;
                     Struct_140dced00_o* o = (Struct_140dced00_o*)((Struct_140dced00_oldTable*)((char*)oldTable + offset))->unk28;
@@ -113,21 +114,21 @@ extern "C" void* sub_140dced00(void** a1, long long a2, unsigned long long newSi
                 }
                 offset += 0x20;
             } while (--remaining);
-            result = (Struct_140dced00_result*)((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *a1);
-            *a1 = 0;
+            result = (Struct_140dced00_result*)((void* (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableHandle);
+            *tableHandle = 0;
         }
     } else {
         unsigned long long roundedSize;
         if (newSize >= 8) {
-            float v14 = (float)(long long)(newSize - 1);
-            if ((long long)(newSize - 1) < 0) v14 = v14 + kFloat_1p844674e19;
-            int sh = (float)(crt_logf(v14) / kFloat_0p6931472) + kFloat_1_copy10;
+            float sizeFloat = (float)(long long)(newSize - 1);
+            if ((long long)(newSize - 1) < 0) sizeFloat = sizeFloat + kFloat_1p844674e19;
+            int sh = (float)(crt_logf(sizeFloat) / kFloat_0p6931472) + kFloat_1_copy10;
             roundedSize = 1ULL << sh;
         } else {
             roundedSize = 8;
         }
-        int v22 = 0x143;
-        Struct_140dced00_v23* object = (Struct_140dced00_v23*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)a2, (roundedSize << 5) + 0x10, &v22);
+        int statId = 0x143;
+        Struct_140dced00_v23* object = (Struct_140dced00_v23*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)heapOwner, (roundedSize << 5) + 0x10, &statId);
         object->unk00 = 0;
         object->unk08 = roundedSize - 1;
         if (roundedSize) {
@@ -138,15 +139,15 @@ extern "C" void* sub_140dced00(void** a1, long long a2, unsigned long long newSi
                 *(long long*)((char*)object + i - 0x10) = -2;
             } while (--n);
         }
-        if (*a1) {
-            long long v15 = 0;
-            unsigned long long remaining = ((Struct_140dced00_object*)(*a1))->unk08 + 1;
+        if (*tableHandle) {
+            long long tableOffset = 0;
+            unsigned long long remaining = ((Struct_140dced00_object*)(*tableHandle))->unk08 + 1;
             do {
-                char* tableData = (char*)*a1;
-                if (((Struct_140dced00_tableData*)((char*)tableData + v15))->unk10 != -2) {
-                    GHashSetBase_add_cc410(&object, a2, tableData + v15 + 0x18, ((Struct_140dced00_x18*)(((Struct_140dced00_tableData_b*)((char*)tableData + v15))->unk18))->unk14);
-                    ((Struct_140dced00_tableData*)((char*)tableData + v15))->unk20 = GASSharedObjectPtr_vftable;
-                    Struct_140dced00_o* o = (Struct_140dced00_o*)((Struct_140dced00_tableData*)((char*)tableData + v15))->unk28;
+                char* tableData = (char*)*tableHandle;
+                if (((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->unk10 != -2) {
+                    GHashSetBase_add_cc410(&object, heapOwner, tableData + tableOffset + 0x18, ((Struct_140dced00_x18*)(((Struct_140dced00_tableData_b*)((char*)tableData + tableOffset))->unk18))->unk14);
+                    ((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->unk20 = GASSharedObjectPtr_vftable;
+                    Struct_140dced00_o* o = (Struct_140dced00_o*)((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->unk28;
                     if (o) {
                         int eax = o->unk10;
                         if (eax & 0x3ffffff) {
@@ -154,16 +155,16 @@ extern "C" void* sub_140dced00(void** a1, long long a2, unsigned long long newSi
                             GRefCountBaseGC_323_ReleaseInternal((char*)o);
                         }
                     }
-                    Struct_140dced00_o* e = (Struct_140dced00_o*)((Struct_140dced00_tableData*)((char*)tableData + v15))->unk18;
+                    Struct_140dced00_o* e = (Struct_140dced00_o*)((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->unk18;
                     if (--e->unk10 == 0) GASStringNode_ReleaseNode((Obj*)e);
-                    ((Struct_140dced00_tableData*)((char*)tableData + v15))->unk10 = -2;
+                    ((Struct_140dced00_tableData*)((char*)tableData + tableOffset))->unk10 = -2;
                 }
-                v15 += 0x20;
+                tableOffset += 0x20;
             } while (--remaining);
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *a1);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *tableHandle);
         }
         result = (Struct_140dced00_result*)object;
-        *a1 = object;
+        *tableHandle = object;
     }
     return result;
 }

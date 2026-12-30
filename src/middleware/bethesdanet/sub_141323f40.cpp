@@ -21,19 +21,20 @@ extern "C" void* bnet_Account_ResendVerificationRequest_ctor(void* a, void* b, v
 extern "C" void bnet_DeleteObject_ede90(void* p);  // 1412ede90
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" char* sub_141323f40(char* a1, char* a2, char* callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_141323f40(char* out /* src: GUESS (medium) */, char* request /* src: GUESS (medium) */, char* callback /* src: GUESS (medium) */) {
     PtrFn o;
     PtrFn r;
     void* copy = (*(void* (**)(void*, void*))(*(char**)callback + 0x18))(callback, &o);
-    void* v6 = g_bnet_ModDetails_dtor_pItem(0x23040);
-    r.p = bnet_Account_ResendVerificationRequest_ctor(v6, a2, copy);
+    void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
+    r.p = bnet_Account_ResendVerificationRequest_ctor(requestMem, request, copy);
     r.f = bnet_DeleteObject_ede90;
     Struct_141323f40_v7* globalContext = (Struct_141323f40_v7*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(globalContext->unk1A70, a1, &r);
+    bnet_Network_StartRequest(globalContext->unk1A70, out, &r);
     if (r.f)
         r.f(r.p);
     r.p = 0;
     if (o.f)
         o.f(o.p);
-    return a1;
+    return out;
 }

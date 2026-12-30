@@ -25,15 +25,15 @@ static_assert(sizeof(Struct_140d39fd0_obj) == 0x28, "Struct_140d39fd0_obj layout
 }
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 
-extern "C" char sub_140d39fd0(GFxASCharacter* a1, GASStringContext* a2, GASObjectInterface__MemberVisitor* a3, unsigned int a4) {
-    char* rdi = (char*)a1 - 0x98;
-    char* rsi = (char*)a1;
+extern "C" char sub_140d39fd0(GFxASCharacter* character /* src: GUESS (medium) */, GASStringContext* stringContext /* src: GUESS (medium) */, GASObjectInterface__MemberVisitor* visitor /* src: GUESS (medium) */, unsigned int visitFlags /* src: GUESS (medium) */) {
+    char* rdi = (char*)character - 0x98;
+    char* rsi = (char*)character;
     Struct_140d39fd0_obj* obj = (Struct_140d39fd0_obj*)(*(char* (**)(char*))(*(char**)rdi + 0x200))(rdi);
     char r = 0;
     if (obj) {
         obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFFu;
         char* p = rdi ? rsi : (char*)0;
-        (*(void (**)(char*, void*, void*, unsigned int, char*))(obj->unk20)->unk40)((char*)&obj->unk20, a2, a3, a4, p);
+        (*(void (**)(char*, void*, void*, unsigned int, char*))(obj->unk20)->unk40)((char*)&obj->unk20, stringContext, visitor, visitFlags, p);
         unsigned int v = obj->unk10;
         r = v;
         if (v & 0x3FFFFFFu) {

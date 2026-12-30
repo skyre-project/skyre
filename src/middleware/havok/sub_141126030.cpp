@@ -80,7 +80,8 @@ extern "C" int hkKdTreeAabbQueryUtils_queryAabbIterative(void*, void*, __int64*,
 extern "C" int hkJobQueue_finishJobAndGetNextJob(void*, char*, char*, unsigned int);  // 140bf9980
 
 struct Opaque_141126030_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_141126030(Opaque_141126030_lpCriticalSection* lpCriticalSection, Struct_141126030_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_141126030(Opaque_141126030_lpCriticalSection* lpCriticalSection, Struct_141126030_a2* kdJob /* src: GUESS (medium) */) {
     Struct_141126030_v* v = (Struct_141126030_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141126030_c* c = (Struct_141126030_c*)v->unk08;
     if ((unsigned long long)c < v->unk18) {
@@ -88,38 +89,38 @@ extern "C" int sub_141126030(Opaque_141126030_lpCriticalSection* lpCriticalSecti
         c->unk08 = __rdtsc();
         v->unk08 = (unsigned long long)&c->unk10;
     }
-    int cnt = a2->unk40;
-    Struct_141126030_el* el = (Struct_141126030_el*)a2->unk38;
+    int cnt = kdJob->unk40;
+    Struct_141126030_el* el = (Struct_141126030_el*)kdJob->unk38;
     if (cnt > 0) {
         unsigned long long n = (unsigned int)cnt;
         do {
-            __int64 v10 = el->unk28;
-            int v11 = 0;
+            __int64 baseKey = el->unk28;
+            int treeIdx = 0;
             unsigned int r14 = el->unk20;
             el->unk30 = 0;
-            __int64 v19 = v10;
-            if (a2->unk44 > 0) {
-                void** v13 = (void**)&a2->unk48;
+            __int64 cursorKey = baseKey;
+            if (kdJob->unk44 > 0) {
+                void** treeSlot = (void**)&kdJob->unk48;
                 do {
-                    if (*v13) {
-                        int r = hkKdTreeAabbQueryUtils_queryAabbIterative(*v13, el, &v19, r14);
+                    if (*treeSlot) {
+                        int r = hkKdTreeAabbQueryUtils_queryAabbIterative(*treeSlot, el, &cursorKey, r14);
                         el->unk30 += r;
                         r14 -= (unsigned int)r;
                     }
-                    ++v11;
-                    ++v13;
-                } while (v11 < a2->unk44);
+                    ++treeIdx;
+                    ++treeSlot;
+                } while (treeIdx < kdJob->unk44);
             }
             ++el;
             --n;
         } while (n);
     }
-    Struct_141126030_v15* v15 = (Struct_141126030_v15*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141126030_c2* c2 = (Struct_141126030_c2*)v15->unk08;
-    if ((unsigned long long)c2 < v15->unk18) {
+    Struct_141126030_v15* monitorTls = (Struct_141126030_v15*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_141126030_c2* c2 = (Struct_141126030_c2*)monitorTls->unk08;
+    if ((unsigned long long)c2 < monitorTls->unk18) {
         c2->unk00 = str_Et;
         c2->unk08 = __rdtsc();
-        v15->unk08 = (unsigned long long)&c2->unk10;
+        monitorTls->unk08 = (unsigned long long)&c2->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (char*)a2, (char*)a2, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (char*)kdJob, (char*)kdJob, 0);
 }

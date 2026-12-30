@@ -50,6 +50,7 @@ struct GFxVal {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140576470(Struct_140576470_a1* object /* src: GUESS (low) */, Struct_140576470_a2* target /* src: GUESS (low) */) {
     if (object->unk18 == 2) {
         GFxVal pval;
@@ -57,9 +58,9 @@ extern "C" unsigned long long* sub_140576470(Struct_140576470_a1* object /* src:
             char* x = ImageRequest_GetName((char*)object);
             bool flag = (target->unk08 & 0x8F) == 8;
             if (GFxValue_ObjectInterface_GetMember((void**)target->unk00, (VObj*)target->unk10, x, (char*)&pval, flag)) {
-                GFxVal v9(0.0);
+                GFxVal loadState(0.0);
                 char resolve = (pval.type & 0x8F) == 8;
-                GFxValue_ObjectInterface_SetMember((void**)pval.p0, (char*)pval.pval, "imageLoadState", &v9, resolve);
+                GFxValue_ObjectInterface_SetMember((void**)pval.p0, (char*)pval.pval, "imageLoadState", &loadState, resolve);
             }
         }
     }

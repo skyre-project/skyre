@@ -49,6 +49,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140d1c910(long long* self) {
     Struct_140d1c910_result* result = (Struct_140d1c910_result*)(*self);
     if (result) {
@@ -65,9 +66,9 @@ extern "C" __int64 sub_140d1c910(long long* self) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)object);
                     }
                 }
-                Struct_140d1c910_v8* v8 = (Struct_140d1c910_v8*)((Struct_140d1c910_b*)((char*)b + off))->unk18;
-                if (--v8->unk10 == 0)
-                    GASStringNode_ReleaseNode((Obj*)v8);
+                Struct_140d1c910_v8* keyNode = (Struct_140d1c910_v8*)((Struct_140d1c910_b*)((char*)b + off))->unk18;
+                if (--keyNode->unk10 == 0)
+                    GASStringNode_ReleaseNode((Obj*)keyNode);
                 *(__int64*)&((Struct_140d1c910_b*)((char*)b + off))->unk10 = -2;
             }
             off += 0x20;

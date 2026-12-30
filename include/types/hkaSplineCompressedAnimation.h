@@ -69,10 +69,10 @@ struct hkaSplineCompressedAnimation : public hkaAnimation {
     unsigned char _pad_AC[0x4];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD long long sampleTracks_140c4ca00(long long a2, long long a3, long long a4, long long a5); // sub_140c4ca00
-    SKD_METHOD void samplePartialTracks_140c4ca40(float a2, unsigned int a3, char* a4, unsigned int a5, float* a6); // sub_140c4ca40
-    SKD_METHOD void sampleIndividualTransformTracks_140c4cd50(float a2, const int16_t* a3, unsigned int a4, char* a5); // sub_140c4cd50
-    SKD_METHOD void sampleIndividualFloatTracks_140c4cfe0(float a2, const int16_t* a3, unsigned int a4, float* a5); // sub_140c4cfe0
+    SKD_METHOD long long sampleTracks_140c4ca00(long long a2, long long transformOut /* src: GUESS (medium) */, long long floatOut /* src: GUESS (medium) */, long long cache /* src: GUESS (medium) */); // sub_140c4ca00
+    SKD_METHOD void samplePartialTracks_140c4ca40(float time /* src: GUESS (medium) */, unsigned int maxTransforms /* src: GUESS (medium) */, char* transformOut /* src: GUESS (medium) */, unsigned int maxFloats /* src: GUESS (medium) */, float* floatOut /* src: GUESS (medium) */); // sub_140c4ca40
+    SKD_METHOD void sampleIndividualTransformTracks_140c4cd50(float time /* src: GUESS (medium) */, const int16_t* trackList /* src: GUESS (medium) */, unsigned int trackCount /* src: GUESS (medium) */, char* transformOut /* src: GUESS (medium) */); // sub_140c4cd50
+    SKD_METHOD void sampleIndividualFloatTracks_140c4cfe0(float time /* src: GUESS (medium) */, const int16_t* trackList /* src: GUESS (medium) */, unsigned int trackCount /* src: GUESS (medium) */, float* floatOut /* src: GUESS (medium) */); // sub_140c4cfe0
     static SKD_METHOD void deinterleaveFloat(const float* src, int stride, int count, int row, int col, void* dst__p); // sub_140c50170
     static SKD_METHOD unsigned char packQuantizationTypes(unsigned char translation, unsigned char rotation, unsigned char scale); // sub_140c501d0
     static SKD_METHOD void Linspace(int count, float** out, float start, float end); // sub_140c508e0

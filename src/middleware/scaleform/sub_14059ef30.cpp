@@ -141,13 +141,13 @@ struct Node {
 
 }  // namespace
 
-extern "C" void sub_14059ef30(SharedPtr* a1, unsigned int imageIndex /* src: GUESS (medium) */, const SourceEntry* a3) {
+extern "C" void sub_14059ef30(SharedPtr* sharedRef /* src: GUESS (medium) */, unsigned int imageIndex /* src: GUESS (medium) */, const SourceEntry* entryRef /* src: GUESS (medium) */) {
     if (g_TextureCreator_StartImageCreationThread_pImageCreationThread != nullptr) {
-        Node* n = new Node(*a1, imageIndex, a3);
+        Node* n = new Node(*sharedRef, imageIndex, entryRef);
         Node* tmp = n;
         Struct_14059ef30_mgr* mgr = (Struct_14059ef30_mgr*)g_TextureCreator_StartImageCreationThread_pImageCreationThread;
         LockFreeQueue_Push(&mgr->unk68, &tmp);
         SignalWorkerThread_At50((char*)mgr);
     }
-    a1->~SharedPtr();
+    sharedRef->~SharedPtr();
 }

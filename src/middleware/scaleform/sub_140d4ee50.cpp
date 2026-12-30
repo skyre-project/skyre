@@ -46,37 +46,38 @@ __forceinline void relcall(unsigned long long h) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140d4ee50(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxLoadStates* pls, GString* level0Path) {
     unsigned long long result = GString_GetLength(&pentry->unk10);
     if (result) {
-        int v13 = 5;
-        unsigned long long v14, levelPath, v16, v12;
-        GString_ctor_fc640(&v14, &pentry->unk10);
+        int urlFlags = 5;
+        unsigned long long entryPath, levelPath, builtUrl, resolvedUrl;
+        GString_ctor_fc640(&entryPath, &pentry->unk10);
         GString_ctor_fc640(&levelPath, (unsigned long long*)level0Path);
-        GString_ctor_fc9d0(&v16);
-        Scaleform_GFx_LoadStates_BuildURL(pls, &v16, &v13);
-        GString_ctor_fc860((void**)&v12, ((GString__DataDesc*)(v16 & ~3ULL))->Data);
+        GString_ctor_fc9d0(&builtUrl);
+        Scaleform_GFx_LoadStates_BuildURL(pls, &builtUrl, &urlFlags);
+        GString_ctor_fc860((void**)&resolvedUrl, ((GString__DataDesc*)(builtUrl & ~3ULL))->Data);
         void* obj = pentry->unk98;
         void* r8 = pls->pBindStates->pFileOpener;
-        (*(void (**)(void*, void*, void*))(*(char**)obj + 8))(obj, &v12, r8);
-        if (relref(v12) == 1)
-            relcall(v12);
-        GFxSprite* p58 = self->pLevel0Movie;
-        void* v7 = ((void* (*)(void*))p58->vtbl->vf1C)(p58);
+        (*(void (**)(void*, void*, void*))(*(char**)obj + 8))(obj, &resolvedUrl, r8);
+        if (relref(resolvedUrl) == 1)
+            relcall(resolvedUrl);
+        GFxSprite* rootMovie = self->pLevel0Movie;
+        void* movieCtx = ((void* (*)(void*))rootMovie->vtbl->vf1C)(rootMovie);
         long long* unk98 = (long long*)pentry->unk98;
-        void* copy = v7;
+        void* copy = movieCtx;
         long long loaderVtable = *unk98;
-        long long targetObject = GASValue_ToObject((char*)((Struct_140d4ee50_a2*)pentry)->unk78, (long long*)v7);
+        long long targetObject = GASValue_ToObject((char*)((Struct_140d4ee50_a2*)pentry)->unk78, (long long*)movieCtx);
         (*(void (**)(long long*, void*, long long))(loaderVtable + 0x10))(unk98, copy, targetObject);
-        if (relref(v16) == 1)
-            relcall(v16);
+        if (relref(builtUrl) == 1)
+            relcall(builtUrl);
         int r = relref(levelPath);
         if (r == 1)
             result = ((unsigned long long (*)(GMemoryHeap*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(levelPath & ~3ULL));
         else
             result = (unsigned int)r;
-        if (relref(v14) == 1)
-            return ((unsigned long long (*)(GMemoryHeap*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(v14 & ~3ULL));
+        if (relref(entryPath) == 1)
+            return ((unsigned long long (*)(GMemoryHeap*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(entryPath & ~3ULL));
     }
     return result;
 }

@@ -37,30 +37,31 @@ extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b);  // 140d0dd80
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140db2240(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 8))
         return ((long long (*)(char*, char*))GASFnCall_ThisPtrError)((char*)fnCall, str_String);
     char* thisPtr = (char*)fnCall->ThisPtr;
     int sum = 0;
-    unsigned v5 = 0xFFFFFFFFu;
+    unsigned endIndex = 0xFFFFFFFFu;
     if (fnCall->NArgs >= 1) {
-        char* v6 = (char*)GASFnCall_Arg((char*)fnCall, 0);
-        sum = GASValue_ToNumber((Val*)v6, (char*)fnCall->Env);
+        char* startArg = (char*)GASFnCall_Arg((char*)fnCall, 0);
+        sum = GASValue_ToNumber((Val*)startArg, (char*)fnCall->Env);
         if (sum < 0) {
-            long long v7 = (long long)thisPtr + 0x48;
-            if (!thisPtr) v7 = 0x68;
-            sum += (int)GASString_GetLength((long long*)v7);
+            long long startLength = (long long)thisPtr + 0x48;
+            if (!thisPtr) startLength = 0x68;
+            sum += (int)GASString_GetLength((long long*)startLength);
         }
     }
     if (fnCall->NArgs >= 2) {
-        char* v8 = (char*)GASFnCall_Arg((char*)fnCall, 1);
-        int v9 = GASValue_ToNumber((Val*)v8, (char*)fnCall->Env);
-        if (v9 < 0) {
-            long long v10 = (long long)thisPtr + 0x48;
-            if (!thisPtr) v10 = 0x68;
-            v9 += (int)GASString_GetLength((long long*)v10);
+        char* endArg = (char*)GASFnCall_Arg((char*)fnCall, 1);
+        int endOffset = GASValue_ToNumber((Val*)endArg, (char*)fnCall->Env);
+        if (endOffset < 0) {
+            long long lengthAdjust = (long long)thisPtr + 0x48;
+            if (!thisPtr) lengthAdjust = 0x68;
+            endOffset += (int)GASString_GetLength((long long*)lengthAdjust);
         }
-        if (v9 < sum) {
+        if (endOffset < sum) {
             GASEnvironment* environment = fnCall->Env;
             GASValue* emptyResult = fnCall->Result;
             GASGlobalContext* unkF0 = environment->StringContext_pContext;
@@ -71,12 +72,12 @@ extern "C" long long sub_140db2240(GASFnCall* fnCall) {
             ++result->unk10;
             return (long long)result;
         }
-        v5 = v9 - sum;
+        endIndex = endOffset - sum;
     }
     long long stringAddress = (long long)thisPtr + 0x48;
     if (!thisPtr) stringAddress = 0x68;
     Obj* substringHolder;
-    Struct_140db2240* substring = (Struct_140db2240*)GASStringProto_StringSubstring_b40d0(&substringHolder, (char*)stringAddress, sum, v5);
+    Struct_140db2240* substring = (Struct_140db2240*)GASStringProto_StringSubstring_b40d0(&substringHolder, (char*)stringAddress, sum, endIndex);
     GASValue* resultValue = fnCall->Result;
     if (resultValue->T >= 5) GASValue_DropRefs(resultValue);
     resultValue->T = 5;

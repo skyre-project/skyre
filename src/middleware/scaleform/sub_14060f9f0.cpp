@@ -3,6 +3,6 @@
 // callback by sub_14060fa00.
 extern "C" void BNetLogin_NotifyWaiters(int result);  // 14060f8d0
 
-extern "C" void sub_14060f9f0(int a1) {
-    BNetLogin_NotifyWaiters(a1);
+extern "C" void sub_14060f9f0(int resultCode /* src: GUESS (high) */) {
+    BNetLogin_NotifyWaiters(resultCode);
 }

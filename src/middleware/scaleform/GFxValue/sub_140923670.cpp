@@ -57,9 +57,9 @@ struct Val {
 };
 }
 
-extern "C" long long sub_140923670(Struct_140923670_self* a1, Struct_140923670_ctx* a2) {
-    Struct_140923670_self* self = a1;
-    Struct_140923670_ctx* ctx = a2;
+extern "C" long long sub_140923670(Struct_140923670_self* entry /* src: GUESS (medium) */, Struct_140923670_ctx* context /* src: GUESS (medium) */) {
+    Struct_140923670_self* self = entry;
+    Struct_140923670_ctx* ctx = context;
     {
         Val v;
         v.ptr = 0;
@@ -85,5 +85,5 @@ extern "C" long long sub_140923670(Struct_140923670_self* a1, Struct_140923670_c
         GFxValue_ObjectInterface_SetMember((void**)ctx->unk00, (char*)ctx->unk10, str_equipState, &v,
                                            (ctx->unk08 & 0x8F) == 8);
     }
-    return (*(long long (**)(void*, void*))(self->unk00)->unk20)(a1, a2);
+    return (*(long long (**)(void*, void*))(self->unk00)->unk20)(entry, context);
 }

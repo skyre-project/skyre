@@ -5,10 +5,10 @@ extern "C" char DAT_141b1d900[];
 extern "C" char DAT_141b1d920[];
 extern "C" void* DAT_143356368;
 
-extern "C" void** sub_14145e660(void** a1) {
+extern "C" void** sub_14145e660(void** callback /* src: GUESS (medium) */) {
     void** result = (void**)((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x10);
     *result = DAT_141b1d900;
-    result[1] = *a1;
+    result[1] = *callback;
     *result = DAT_141b1d920;
     return result;
 }

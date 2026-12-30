@@ -26,14 +26,14 @@ struct Frame {
 };
 }
 
-extern "C" unsigned long long sub_1412bcf20(char* a1, Struct_1412bcf20_a2* a2) {
+extern "C" unsigned long long sub_1412bcf20(char* a1, Struct_1412bcf20_a2* source /* src: GUESS (medium) */) {
     Frame f;
-    f.v4 = ((unsigned long long*)a2)[0];
-    f.v5 = ((unsigned long long*)a2)[2];
-    f.v6[0] = a2->unk18;
-    f.v6[1] = a2->unk1C;
-    FixedString_511_FixedString_Move(f.v7, (char*)((unsigned long long*)a2 + 4));
-    FixedString_511_FixedString_Move(f.v8, (char*)((unsigned long long*)a2 + 0x46));
-    f.v9 = ((unsigned long long*)a2)[0x88];
+    f.v4 = ((unsigned long long*)source)[0];
+    f.v5 = ((unsigned long long*)source)[2];
+    f.v6[0] = source->unk18;
+    f.v6[1] = source->unk1C;
+    FixedString_511_FixedString_Move(f.v7, (char*)((unsigned long long*)source + 4));
+    FixedString_511_FixedString_Move(f.v8, (char*)((unsigned long long*)source + 0x46));
+    f.v9 = ((unsigned long long*)source)[0x88];
     return BSPlatform_OnRequestDone_Bool(f.v4, f.v5, (unsigned long long)f.v6);
 }

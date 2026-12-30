@@ -81,58 +81,59 @@ struct MsgObj {
 };
 }
 
-extern "C" void sub_14057f5d0(char* a1, unsigned code /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14057f5d0(char* menuBase /* src: GUESS (low) */, unsigned code /* src: GUESS (medium) */) {
     TextBuf buf;
     BSString_Set_0d710(&buf, BSPlatform_BSBethesdaPlatform_GetBNetResultString(code), 0);
     BSString_Set_0d710(&buf, BSPlatform_BSBethesdaPlatform_GetBNetResultString(GetShownMenuErrorCode(code)), 0);
-    if (a1[0x48])
+    if (menuBase[0x48])
         return;
     BNetLogin_LogOut();
-    Struct_14057f5d0_v10* v10 = (Struct_14057f5d0_v10*)new MsgObj;
-    // BSString::Set(v10 + 0x10, "$CreateAcct_BNET_CANNOT_CONNECT", 31)
+    Struct_14057f5d0_v10* messageObj = (Struct_14057f5d0_v10*)new MsgObj;
+    // BSString::Set(messageObj + 0x10, "$CreateAcct_BNET_CANNOT_CONNECT", 31)
     const char* lit = "$CreateAcct_BNET_CANNOT_CONNECT";
-    unsigned v11 = 0x1f;
-    char* old = (char*)v10->unk10;
-    unsigned short cap = v10->unk1A;
+    unsigned copyLimit = 0x1f;
+    char* old = (char*)messageObj->unk10;
+    unsigned short cap = messageObj->unk1A;
     char* data = old;
     char* cur = old;
-    unsigned v16 = 0x20;
+    unsigned copyCapacity = 0x20;
     if (cap < 0x20) {
         void* p = mmAlloc(0x20);
-        v10->unk10 = p;
+        messageObj->unk10 = p;
         unsigned nc = p ? 0x20 : 0;
-        v10->unk1A = nc;
+        messageObj->unk1A = nc;
         cap = nc;
         if (nc < 0x20)
-            v16 = nc;
-        data = (char*)v10->unk10;
+            copyCapacity = nc;
+        data = (char*)messageObj->unk10;
         cur = data;
-        if (v16 <= 0x1f)
-            v11 = v16 - 1;
+        if (copyCapacity <= 0x1f)
+            copyLimit = copyCapacity - 1;
     }
     if (data) {
         if (!cap) {
-            v10->unk18 = 0;
+            messageObj->unk18 = 0;
         } else {
             bool same = data == lit;
-            if (data > lit && data <= lit + v11) {
-                crt_memmove_s_0c1d0(data, cap, lit, v11);
+            if (data > lit && data <= lit + copyLimit) {
+                crt_memmove_s_0c1d0(data, cap, lit, copyLimit);
             } else {
                 if (!same)
-                    crt_memcpy_s_0c240(data, cap, lit, v11);
+                    crt_memcpy_s_0c240(data, cap, lit, copyLimit);
             }
-            *(char*)((char*)v10->unk10 + v11) = 0;
+            *(char*)((char*)messageObj->unk10 + copyLimit) = 0;
             unsigned short l = 0xffff;
-            if (v11 <= 0xffff)
-                l = v11;
-            v10->unk18 = l;
-            cur = (char*)v10->unk10;
+            if (copyLimit <= 0xffff)
+                l = copyLimit;
+            messageObj->unk18 = l;
+            cur = (char*)messageObj->unk10;
         }
         if (old != cur && old)
             mmFree(old);
     }
-    v10->unk38 = 0x19;
-    BSTArray_AppendStringSlot(&v10->unk20, "$CONTINUE");
+    messageObj->unk38 = 0x19;
+    BSTArray_AppendStringSlot(&messageObj->unk20, "$CONTINUE");
     MarketplaceMenu__errorCallback* cb = (MarketplaceMenu__errorCallback*)mmAlloc(0x10);
     if (cb) {
         cb->_refCount = 0;
@@ -140,15 +141,15 @@ extern "C" void sub_14057f5d0(char* a1, unsigned code /* src: GUESS (medium) */)
     } else {
         cb = 0;
     }
-    Struct_14057f5d0_prev* prev = (Struct_14057f5d0_prev*)v10->unk40;
+    Struct_14057f5d0_prev* prev = (Struct_14057f5d0_prev*)messageObj->unk40;
     if ((long long*)cb != (long long*)prev) {
         if (cb)
             _InterlockedIncrement((volatile long*)&cb->_refCount);
-        v10->unk40 = cb;
+        messageObj->unk40 = cb;
         if (prev && _InterlockedExchangeAdd((volatile long*)&prev->unk08, -1) == 1)
             (*(void (**)(void*, int))prev->unk00)(prev, 1);
     }
-    v10->unk48 = 0xa;
-    MessageBoxMenu_QueueMessage(v10);
-    a1[0x48] = 1;
+    messageObj->unk48 = 0xa;
+    MessageBoxMenu_QueueMessage(messageObj);
+    menuBase[0x48] = 1;
 }

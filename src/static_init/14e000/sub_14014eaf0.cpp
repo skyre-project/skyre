@@ -5,7 +5,7 @@
 #include <new>
 #include <intrin.h>
 
-extern "C" char* MagicItem_ctor(char* a1);  // 14014fff0
+extern "C" char* MagicItem_ctor(char* self);  // 14014fff0
 extern "C" void MagicItem_InitializeData();  // 1401500b0
 extern "C" char* BGSDestructibleObjectForm_ctor(char* a);  // 1401d26d0
 extern "C" char* BGSEquipType_ctor(char* a);  // 1401d7200

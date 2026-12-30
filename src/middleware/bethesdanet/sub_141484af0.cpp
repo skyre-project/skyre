@@ -49,6 +49,7 @@ extern "C" char sub_141487620(void* self);
 extern "C" void ReadBuffer_Consume(void* buf, size_t n);  // 141482fb0
 extern "C" void* crt_memmove(void* dst, const void* src, size_t n);  // 1415a97f2
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_141484af0(Struct_141484af0_self* self /* src: GUESS (medium) */) {
     Struct_141484af0_v2* unk168 = (Struct_141484af0_v2*)self->unk168;
     char* unk00 = unk168->unk00;
@@ -58,26 +59,26 @@ extern "C" char sub_141484af0(Struct_141484af0_self* self /* src: GUESS (medium)
     if (!pendingSize)
         return sub_141487620(self);
     size_t usedSize = *(size_t*)&self->unk180;
-    size_t v6 = *(size_t*)&self->unk178 - usedSize;
-    if (v6 >= pendingSize)
-        v6 = *(size_t*)&unk168->unk1020;
-    if (v6) {
-        crt_memmove((void*)(usedSize + *(size_t*)&self->unk170), unk00, v6);
+    size_t copied = *(size_t*)&self->unk178 - usedSize;
+    if (copied >= pendingSize)
+        copied = *(size_t*)&unk168->unk1020;
+    if (copied) {
+        crt_memmove((void*)(usedSize + *(size_t*)&self->unk170), unk00, copied);
         usedSize = *(size_t*)&self->unk180;
         unk168 = (Struct_141484af0_v2*)self->unk168;
     }
-    *(size_t*)&self->unk180 = v6 + usedSize;
-    ReadBuffer_Consume(unk168, v6);
-    if (v6 < pendingSize) {
+    *(size_t*)&self->unk180 = copied + usedSize;
+    ReadBuffer_Consume(unk168, copied);
+    if (copied < pendingSize) {
         size_t capacity = *(size_t*)&self->unk178;
-        size_t copy = v6;
+        size_t copy = copied;
         if (*(size_t*)&self->unk180 != capacity) {
             char* unk1A0 = self->unk1A0;
             bool ok;
             if (unk1A0)
                 ok = (*(unsigned char (**)(void*, size_t*))(*(char**)unk1A0 + 8))(unk1A0, &copy) != 0;
             else
-                ok = v6 != 0;
+                ok = copied != 0;
             if (!ok)
                 return sub_141487620(self);
         }

@@ -125,19 +125,20 @@ inline void releaseRef(char* o) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d15460(GASFnCall* fnCall) {
     GASValue* result = fnCall->Result;
     Struct_140d15460_v2* object = 0;
     int count = 0;
-    long long v53 = 0;
+    long long interfaceRef = 0;
     GFxValueSlot* valueSlot = 0;
     Val24 value;
     GASValue_DropRefs((unsigned char*)result);
     result->T = 0;
     if (fnCall->NArgs >= 1) {
-        long long v6 = GASFnCall_Arg(fnCall, 0);
-        long long thisInterface = GASValue_ToObjectInterface((char*)v6, (long long)fnCall->Env);
-        v53 = thisInterface;
+        long long firstSlot = GASFnCall_Arg(fnCall, 0);
+        long long thisInterface = GASValue_ToObjectInterface((char*)firstSlot, (long long)fnCall->Env);
+        interfaceRef = thisInterface;
         char* environment = (char*)thisInterface;
         if (thisInterface) {
             unsigned r = (*(unsigned (**)(char*))(*(char**)thisInterface + 0x10))(environment);
@@ -157,7 +158,7 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         count = nArgs - 1;
         int innerIndex = nArgs - 1;
         do {
-            long long v12 = GASFnCall_Arg(fnCall, innerIndex);
+            long long argSlot = GASFnCall_Arg(fnCall, innerIndex);
             Struct_140d0f0b0* environment = (Struct_140d0f0b0*)fnCall->Env;
             *(unsigned long long*)&environment->unk10 += 0x20;
             unsigned long long unk10 = environment->unk10;
@@ -165,7 +166,7 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
                 GASPagedStack_GASValue_32_PushPage(&environment->unk10);
                 unk10 = environment->unk10;
             }
-            GASValue_ctor_0b700((char*)unk10, (char*)v12);
+            GASValue_ctor_0b700((char*)unk10, (char*)argSlot);
             --innerIndex;
         } while (innerIndex >= 1);
     }
@@ -176,7 +177,7 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         int firstArgument = ((long long)((long long)environment->unk10 - (long long)environment->unk18) >> 5) +
                             0x20 * environment->unk38 - 0x20;
         Params p;
-        initParams(p, &value, (void*)v53, environment, count, firstArgument);
+        initParams(p, &value, (void*)interfaceRef, environment, count, firstArgument);
         (*(void (**)(char*, Params*, long long, long long))(*(char**)thisFunctionRef_Function + 0x50))(
             thisFunctionRef_Function, &p, (long long)fnCall->ThisFunctionRef_LocalFrame, 0);
         char flags = p.flags;
@@ -214,7 +215,7 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         int nextArgument = ((long long)((long long)environment->unk10 - (long long)environment->unk18) >> 5) +
                            0x20 * environment->unk38 - 0x20;
         Params p;
-        initParams(p, &value, (void*)v53, environment, count, nextArgument);
+        initParams(p, &value, (void*)interfaceRef, environment, count, nextArgument);
         (*(void (**)(char*, Params*, long long, long long))(calledFunction->unk00)->unk50)((char*)calledFunction, &p, 0, 0);
         char flags = p.flags;
         p.vt = vtbl_141a23588;

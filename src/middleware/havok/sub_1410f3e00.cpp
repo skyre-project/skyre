@@ -51,6 +51,7 @@ struct TmpArr {
 
 struct Opaque_1410f3e00_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1410f3e00_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1410f3e00(Struct_1410f3e00_a1* self, Opaque_1410f3e00_a2* direction /* src: GUESS (medium) */, Opaque_1410f3e00_a3* vertexOut /* src: GUESS (medium) */) {
     Struct_1410f3e00* rbx = (Struct_1410f3e00*)self->unk10;
     if (rbx->unk78 != 0)
@@ -70,8 +71,8 @@ extern "C" long long sub_1410f3e00(Struct_1410f3e00_a1* self, Opaque_1410f3e00_a
     Struct_1410f3e00_n* n = (Struct_1410f3e00_n*)rbx->unk28;
     v.i = unk30 + blockIndex;
     for (; n; n = (Struct_1410f3e00_n*)n->unk00) {
-        __m128i* v10 = cursor++;
-        *v10 = *(__m128i*)&n->unk10;
+        __m128i* packCursor = cursor++;
+        *packCursor = *(__m128i*)&n->unk10;
     }
     hkFourTransposedPoints_PackArray(&v, ((Struct_1410f3e00_rbx*)rbx)->unk70, vertexOut, cursor);
     v.i = 0;

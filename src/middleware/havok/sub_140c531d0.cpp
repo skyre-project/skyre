@@ -13,7 +13,7 @@ extern "C" const __m128 DAT_1417f3db0;
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 
-extern "C" int16_t sub_140c531d0(const __m128* a1, uint16_t* a2) {
+extern "C" int16_t sub_140c531d0(const __m128* quat /* src: GUESS (medium) */, uint16_t* outPacked /* src: GUESS (medium) */) {
     int epoch = *(int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned int)_tls_index * 8) + 0x2A08);
     if (hkaSignedQuaternion_Pack48_guard > epoch) {
         crt_Init_thread_header(&hkaSignedQuaternion_Pack48_guard);
@@ -23,7 +23,7 @@ extern "C" int16_t sub_140c531d0(const __m128* a1, uint16_t* a2) {
         }
     }
 
-    __m128 v = _mm_and_ps(*a1, kMask_AllA_copy2);
+    __m128 v = _mm_and_ps(*quat, kMask_AllA_copy2);
     __declspec(align(16)) float absV[4];
     _mm_store_ps(absV, v);
 
@@ -36,7 +36,7 @@ extern "C" int16_t sub_140c531d0(const __m128* a1, uint16_t* a2) {
         maxIdx = 3;
 
     float scale = DAT_143272f74;
-    const float* comp = (const float*)a1;
+    const float* comp = (const float*)quat;
     int m = maxIdx;
     int i0 = (m == 0) ? 1 : 0;
     uint16_t q0 = (int)(scale * comp[i0]) + 0x3FFF;
@@ -49,12 +49,12 @@ extern "C" int16_t sub_140c531d0(const __m128* a1, uint16_t* a2) {
     int i2 = i1 + 1;
     int64_t idx2 = i2 + (i2 == m ? 1 : 0);
 
-    a2[0] = ((uint16_t)maxIdx << 15) | q0;
-    a2[1] = (((uint16_t)maxIdx & 0xFFFE) << 14) | q1;
+    outPacked[0] = ((uint16_t)maxIdx << 15) | q0;
+    outPacked[1] = (((uint16_t)maxIdx & 0xFFFE) << 14) | q1;
 
     uint16_t q2 = (int)(scale * comp[idx2]) + 0x3FFF;
     uint16_t signBit = (0.0f > comp[maxIdx]) ? 1 : 0;
-    a2[2] = (signBit << 15) | q2;
+    outPacked[2] = (signBit << 15) | q2;
 
     return maxIdx;
 }

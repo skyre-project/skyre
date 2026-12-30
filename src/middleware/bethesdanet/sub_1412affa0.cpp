@@ -47,12 +47,12 @@ extern "C" void* sub_1412affa0(Struct_1412affa0_a1* self /* src: GUESS (medium) 
     slf_v11_t1& copy = *reinterpret_cast<slf_v11_t1*>(slf_v11 + 0x8 + 0x38);
     static_assert(sizeof(slf_v11_t1) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
     int v14;
-    long long v15;
+    long long savedKey;
     try {
         char** callbackParams = (char**)bnet_CallbackParams_CallbackParams_Move(paramsStorage, (char*)other);
-        char* v4 = callbackParams[0];
+        char* requestId = callbackParams[0];
         char* key = callbackParams[3];
-        void* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find((unsigned long long)v4);
+        void* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find((unsigned long long)requestId);
         if (asyncRequestMap) {
             Struct_1412affa0_v7* typedRequest = (Struct_1412affa0_v7*)RTDynamicCast_a97da(asyncRequestMap, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
             if (typedRequest) {
@@ -61,12 +61,12 @@ extern "C" void* sub_1412affa0(Struct_1412affa0_a1* self /* src: GUESS (medium) 
                 BSPlatform_Mods_UpdateFirstPartyEntitlements(self->unk08, buffer);
                 char* unk80 = typedRequest->unk80;
                 if (unk80) {
-                    v15 = (long long)v4;
+                    savedKey = (long long)requestId;
                     v14 = status;
-                    (*(void (**)(void*, int*, long long*))(*(char**)unk80 + 0x10))(unk80, &v14, &v15);
+                    (*(void (**)(void*, int*, long long*))(*(char**)unk80 + 0x10))(unk80, &v14, &savedKey);
                 }
             }
-            BSPlatform_BSAsyncRequestMap_Remove_Thunk(*(char**)self->unk08, v4);
+            BSPlatform_BSAsyncRequestMap_Remove_Thunk(*(char**)self->unk08, requestId);
         }
         void* (*result)(void*) = (void* (*)(void*))callbackParams[2];
         if (result)

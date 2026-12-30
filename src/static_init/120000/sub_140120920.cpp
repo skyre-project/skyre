@@ -46,9 +46,9 @@ static_assert(sizeof(Struct_140120920_s) == 0x34, "Struct_140120920_s layout");
 }
 extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
 
-extern "C" void* sub_140120920(void* a1, void* a2) {
-    Struct_140120920_d* d = (Struct_140120920_d*)a1;
-    Struct_140120920_s* s = (Struct_140120920_s*)a2;
+extern "C" void* sub_140120920(void* dest /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
+    Struct_140120920_d* d = (Struct_140120920_d*)dest;
+    Struct_140120920_s* s = (Struct_140120920_s*)source;
     d->unk00 = s->unk00;
     d->unk04 = s->unk04;
     d->unk08 = s->unk08;
@@ -62,5 +62,5 @@ extern "C" void* sub_140120920(void* a1, void* a2) {
     d->unk28 = s->unk28;
     d->unk2C = s->unk2C;
     d->unk30 = s->unk30;
-    return a1;
+    return dest;
 }

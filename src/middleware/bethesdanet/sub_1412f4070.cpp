@@ -36,19 +36,19 @@ static_assert(sizeof(Struct_1412f4070_a3) == 0x38, "Struct_1412f4070_a3 layout")
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" bool sub_1412f4070(void* self, Struct_1412f4070_a2* object /* src: GUESS (low) */, Struct_1412f4070_a3* a3) {
+extern "C" bool sub_1412f4070(void* self, Struct_1412f4070_a2* object /* src: GUESS (low) */, Struct_1412f4070_a3* source /* src: GUESS (high) */) {
     (void)self;
-    object->unk00 = a3->unk00;
+    object->unk00 = source->unk00;
     object->unk08 = 0;
     object->unk10 = 0;
-    const char* v = a3->unk08 ? (const char*)a3->unk08 : str_Empty_19;
+    const char* v = source->unk08 ? (const char*)source->unk08 : str_Empty_19;
     bool result = BSString_Set_0d710(&object->unk08, v, 0);
     object->unk28 = 0;
     object->unk30 = 0;
-    _mm_storeu_si128((__m128i*)&object->unk18, _mm_loadu_si128((const __m128i*)&a3->unk18));
-    _mm_storeu_si128((__m128i*)&object->unk28, _mm_loadu_si128((const __m128i*)&a3->unk28));
-    a3->unk28 = 0;
-    a3->unk30 = 0xf;
-    *(char*)&a3->unk18 = 0;
+    _mm_storeu_si128((__m128i*)&object->unk18, _mm_loadu_si128((const __m128i*)&source->unk18));
+    _mm_storeu_si128((__m128i*)&object->unk28, _mm_loadu_si128((const __m128i*)&source->unk28));
+    source->unk28 = 0;
+    source->unk30 = 0xf;
+    *(char*)&source->unk18 = 0;
     return result;
 }

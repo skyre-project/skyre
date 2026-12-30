@@ -21,15 +21,16 @@ struct Xf {
 };
 }
 
-extern "C" long long sub_140bcb640(BShkbAnimationGraph* self, __m128* a2) {
-    __m128* v3 = (__m128*)self->characterInstance.unk88;
-    __m128 v5 = v3[1];
-    __m128 v6 = v3[0];
-    __m128 v7 = v3[2];
-    float qw = _mm_shuffle_ps(v5, v5, 0xFF).m128_f32[0];
-    float qy = _mm_shuffle_ps(v5, v5, 0x55).m128_f32[0];
-    float qz = _mm_shuffle_ps(v5, v5, 0xAA).m128_f32[0];
-    float qx = v5.m128_f32[0];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140bcb640(BShkbAnimationGraph* self, __m128* source /* src: GUESS (medium) */) {
+    __m128* dest = (__m128*)self->characterInstance.unk88;
+    __m128 oldRotation = dest[1];
+    __m128 oldTranslation = dest[0];
+    __m128 oldScale = dest[2];
+    float qw = _mm_shuffle_ps(oldRotation, oldRotation, 0xFF).m128_f32[0];
+    float qy = _mm_shuffle_ps(oldRotation, oldRotation, 0x55).m128_f32[0];
+    float qz = _mm_shuffle_ps(oldRotation, oldRotation, 0xAA).m128_f32[0];
+    float qx = oldRotation.m128_f32[0];
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(((qw * qw + qx * qx) + qy * qy) + qz * qz)));
     float inv = 1.0f / len;
     float quat[4];
@@ -40,25 +41,25 @@ extern "C" long long sub_140bcb640(BShkbAnimationGraph* self, __m128* a2) {
     float q[9];
     NiQuaternion_ToRotation(quat, q);
 
-    float oldx = v6.m128_f32[0];
-    float oldy = _mm_shuffle_ps(v6, v6, 0x55).m128_f32[0];
-    float oldz = _mm_shuffle_ps(v6, v6, 0xAA).m128_f32[0];
-    v3[0] = a2[0];
-    v3[1] = a2[1];
-    v3[2] = a2[2];
+    float oldx = oldTranslation.m128_f32[0];
+    float oldy = _mm_shuffle_ps(oldTranslation, oldTranslation, 0x55).m128_f32[0];
+    float oldz = _mm_shuffle_ps(oldTranslation, oldTranslation, 0xAA).m128_f32[0];
+    dest[0] = source[0];
+    dest[1] = source[1];
+    dest[2] = source[2];
 
-    __m128* v13 = (__m128*)self->characterInstance.unk88;
-    __m128 v14 = v13[1];
-    __m128 v15 = _mm_mul_ps(v14, v14);
-    __m128 v16 = _mm_add_ps(_mm_shuffle_ps(v15, v15, 0x4E), v15);
-    __m128 v17 = _mm_add_ps(_mm_shuffle_ps(v16, v16, 0xB1), v16);
-    __m128 v18 = _mm_shuffle_ps(v17, v17, 0);
-    float s = v18.m128_f32[0];
-    float r = _mm_cvtss_f32(_mm_rsqrt_ss(v18));
+    __m128* current = (__m128*)self->characterInstance.unk88;
+    __m128 rotation = current[1];
+    __m128 squared = _mm_mul_ps(rotation, rotation);
+    __m128 partialSum = _mm_add_ps(_mm_shuffle_ps(squared, squared, 0x4E), squared);
+    __m128 lenSq = _mm_add_ps(_mm_shuffle_ps(partialSum, partialSum, 0xB1), partialSum);
+    __m128 lenSqSplat = _mm_shuffle_ps(lenSq, lenSq, 0);
+    float s = lenSqSplat.m128_f32[0];
+    float r = _mm_cvtss_f32(_mm_rsqrt_ss(lenSqSplat));
     float scale = (0.5f * r) * (3.0f - (s * r) * r);
     if (s == 0.0f)
         scale = 0.0f;
-    v13[1] = _mm_mul_ps(_mm_set1_ps(scale), v14);
+    current[1] = _mm_mul_ps(_mm_set1_ps(scale), rotation);
 
     char flag[8];
     char* ok = hkQsTransform_isOk(self->characterInstance.unk88, flag);
@@ -117,10 +118,10 @@ extern "C" long long sub_140bcb640(BShkbAnimationGraph* self, __m128* a2) {
         out.t[2] = tz;
         out.w = 1.0f;
     } else {
-        __m128* v24 = (__m128*)self->characterInstance.unk88;
-        v24[0] = v6;
-        v24[1] = v5;
-        v24[2] = v7;
+        __m128* restoreDst = (__m128*)self->characterInstance.unk88;
+        restoreDst[0] = oldTranslation;
+        restoreDst[1] = oldRotation;
+        restoreDst[2] = oldScale;
         NiTransform_MakeIdentity(&out);
     }
     return BSTEventSource_SendEvent_da400(&self->sinks, &out);

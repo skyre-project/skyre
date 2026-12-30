@@ -20,11 +20,11 @@ struct Struct_140b40960_data {
 };
 }
 
-extern "C" int sub_140b40960(hkpListShape* a1, unsigned char* a2) {
-    if (a2[0] != 0 && a2[1] == 0 && a1->childInfo.size > 0xFC) {
+extern "C" int sub_140b40960(hkpListShape* self /* src: GUESS (medium) */, unsigned char* flags /* src: GUESS (medium) */) {
+    if (flags[0] != 0 && flags[1] == 0 && self->childInfo.size > 0xFC) {
         return -1;
     }
-    int count = a1->childInfo.size;
+    int count = self->childInfo.size;
     if (count >= 0x7FF) {
         return -1;
     }
@@ -32,17 +32,17 @@ extern "C" int sub_140b40960(hkpListShape* a1, unsigned char* a2) {
     if (count > 0) {
         __int64 offset = 0;
         do {
-            char* base = (char*)a1->childInfo.data;
+            char* base = (char*)self->childInfo.data;
             void* obj = *(void**)(base + offset);
-            int res = (*(int(__fastcall**)(void*, unsigned char*, int))(*(char**)obj + 0x30))(obj, a2, 0x100);
+            int res = (*(int(__fastcall**)(void*, unsigned char*, int))(*(char**)obj + 0x30))(obj, flags, 0x100);
             ((Struct_140b40960_base*)((char*)base + offset))->unk0C = res;
-            ((Struct_140b40960_data*)((char*)a1->childInfo.data + offset))->unk10 = a1->childInfo.size;
-            if (((Struct_140b40960_data*)((char*)a1->childInfo.data + offset))->unk0C == -1) {
+            ((Struct_140b40960_data*)((char*)self->childInfo.data + offset))->unk10 = self->childInfo.size;
+            if (((Struct_140b40960_data*)((char*)self->childInfo.data + offset))->unk0C == -1) {
                 return -1;
             }
             ++i;
             offset += 0x20;
-        } while (i < a1->childInfo.size);
+        } while (i < self->childInfo.size);
     }
     return 0x90;
 }

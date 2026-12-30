@@ -28,7 +28,7 @@ extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" int bnet_Json_CollectElements_256(void* root, void* path, void* a3);  // 141408db0
+extern "C" int bnet_Json_CollectElements_256(void* root, void* path, void* members);  // 141408db0
 extern "C" void SetConversionError(char* self, void* key);  // 1414097e0
 extern "C" void** ReadCustomData_0ade0(void** result, char* json, int kind, char* error, char* request);  // 14140ade0
 
@@ -77,15 +77,15 @@ struct SmallVec {
 
 }  // namespace
 
-extern "C" void sub_14140a910(void* root /* src: GUESS (medium) */, void* a2, void* a3, uint64_t* a4, Struct_14140a910_a5* request /* src: GUESS (medium) */) {
+extern "C" void sub_14140a910(void* root /* src: GUESS (medium) */, void* memberName /* src: GUESS (medium) */, void* converter /* src: GUESS (medium) */, uint64_t* error /* src: GUESS (medium) */, Struct_14140a910_a5* request /* src: GUESS (medium) */) {
     SmallVec vec;
-    int err = bnet_Json_CollectElements_256(root, a2, &vec);
+    int err = bnet_Json_CollectElements_256(root, memberName, &vec);
     if (err == 0x21) {
         return;
     }
     if (err != 0) {
-        SetConversionError((char*)request, a2);
-        *a4 = 0x1000000010002ULL;
+        SetConversionError((char*)request, memberName);
+        *error = 0x1000000010002ULL;
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                 bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&request->unk10);
@@ -115,18 +115,18 @@ extern "C" void sub_14140a910(void* root /* src: GUESS (medium) */, void* a2, vo
             elem_ptr = &vec.inline_buf[0];
         }
 
-        int expected_type = (*(int (**)(void*))(*(uintptr_t*)a3 + 0x48))(a3);
+        int expected_type = (*(int (**)(void*))(*(uintptr_t*)converter + 0x48))(converter);
         UniqueVal val;
-        ReadCustomData_0ade0(&val.ptr, *elem_ptr, expected_type, (char*)a4, (char*)request);
-        if (*a4 != 0) {
+        ReadCustomData_0ade0(&val.ptr, *elem_ptr, expected_type, (char*)error, (char*)request);
+        if (*error != 0) {
             break;
         }
 
         int actual_type = ((Struct_14140a910_ptr*)val.ptr)->unk08;
-        if ((*(int (**)(void*))(*(uintptr_t*)a3 + 0x48))(a3) == actual_type) {
-            (*(void (**)(void*, UniqueVal*))(*(uintptr_t*)a3 + 0x58))(a3, &val);
+        if ((*(int (**)(void*))(*(uintptr_t*)converter + 0x48))(converter) == actual_type) {
+            (*(void (**)(void*, UniqueVal*))(*(uintptr_t*)converter + 0x58))(converter, &val);
         } else {
-            *((uint64_t*)a3 + 3) = err_code;
+            *((uint64_t*)converter + 3) = err_code;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response type mismatch error in CustomDataValue");
@@ -137,7 +137,7 @@ extern "C" void sub_14140a910(void* root /* src: GUESS (medium) */, void* a2, vo
             }
         }
 
-        if (*((uint64_t*)a3 + 3) != 0) {
+        if (*((uint64_t*)converter + 3) != 0) {
             break;
         }
 

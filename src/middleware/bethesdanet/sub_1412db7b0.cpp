@@ -2,7 +2,7 @@
 // sub_1412db7b0: calls sub_1412dab80(a1, 0x3000000000000, a2) and returns a1.
 extern "C" void* bnet_MakeOperation_AndQueueCallback_dab80(void*, unsigned long long, void*);  // 1412dab80
 
-extern "C" void* sub_1412db7b0(void* a1, void* a2) {
-    bnet_MakeOperation_AndQueueCallback_dab80(a1, 0x3000000000000ULL, a2);
-    return a1;
+extern "C" void* sub_1412db7b0(void* dest /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+    bnet_MakeOperation_AndQueueCallback_dab80(dest, 0x3000000000000ULL, callback);
+    return dest;
 }

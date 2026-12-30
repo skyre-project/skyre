@@ -64,8 +64,8 @@ static_assert(sizeof(Struct_14112e7b0_d) == 0x48, "Struct_14112e7b0_d layout");
 extern "C" void sub_14112f150(void* a, void* b, void* c);
 extern "C" void sub_14112ee00(void* a);
 
-extern "C" __int64 sub_14112e7b0(__int64 a1, __int64 parent /* src: GUESS (medium) */, int* source /* src: GUESS (medium) */, __int64 space /* src: GUESS (medium) */) {
-    Struct_14112e7b0_d* d = (Struct_14112e7b0_d*)a1;
+extern "C" __int64 sub_14112e7b0(__int64 dest /* src: GUESS (medium) */, __int64 parent /* src: GUESS (medium) */, int* source /* src: GUESS (medium) */, __int64 space /* src: GUESS (medium) */) {
+    Struct_14112e7b0_d* d = (Struct_14112e7b0_d*)dest;
     const Struct_14112e7b0_s* s = (Struct_14112e7b0_s*)parent;
     _mm_storeu_ps((float*)((Struct_14112e7b0_d_2*)d)->unk00, _mm_loadu_ps((const float*)((const char*)s + 0x00)));
     _mm_storeu_ps((float*)&d->unk10, _mm_loadu_ps(&s->unk10));
@@ -77,7 +77,7 @@ extern "C" __int64 sub_14112e7b0(__int64 a1, __int64 parent /* src: GUESS (mediu
     int index = 0;
     d->unk3C = unk3C;
     if (source[0xC] > 0) {
-        long long childOffset = (char*)a1 - (char*)source;
+        long long childOffset = (char*)dest - (char*)source;
         char* unk34 = (char*)((Struct_14112e7b0_a3*)source)->unk34;
         do {
             ++index;
@@ -86,9 +86,9 @@ extern "C" __int64 sub_14112e7b0(__int64 a1, __int64 parent /* src: GUESS (mediu
             unk34 += 4;
         } while (index < source[0xC]);
     }
-    sub_14112f150((void*)a1, source, (void*)space);
-    *(int*)a1 = *(const int*)parent + 1;
+    sub_14112f150((void*)dest, source, (void*)space);
+    *(int*)dest = *(const int*)parent + 1;
     d->unk04 = 0;
-    sub_14112ee00((void*)a1);
-    return a1;
+    sub_14112ee00((void*)dest);
+    return dest;
 }

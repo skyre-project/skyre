@@ -16,13 +16,13 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14091e980(unsigned* a1) {
+extern "C" unsigned sub_14091e980(unsigned* array /* src: GUESS (high) */) {
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
-    f.self = a1;
-    unsigned cap = *a1 & 0x7FFFFFFFu;
+    f.self = array;
+    unsigned cap = *array & 0x7FFFFFFFu;
     try {
-        return BSTArrayBase_AddUninitialized(a1 + 6, (IAllocatorFunctor*)&f, cap, 4);
+        return BSTArrayBase_AddUninitialized(array + 6, (IAllocatorFunctor*)&f, cap, 4);
     } catch (...) {
         throw;
     }

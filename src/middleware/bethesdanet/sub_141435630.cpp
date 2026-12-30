@@ -41,7 +41,7 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070();
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 extern "C" void sub_1413d70e0(char* a, unsigned long long b);
 extern "C" void JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
 extern "C" void** std_shared_ptr_shared_ptr_FromAt8(void* a, void* out);  // 1413056d0
@@ -66,12 +66,13 @@ __forceinline void ReleaseCB(void* cb) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, unsigned long long* pay) {
     Struct_141435630_self* self = (Struct_141435630_self*)object;
     void** src = (void**)out;
     Ref r1;
     Ref r2;
-    const wchar_t* v19 = L"application/json";
+    const wchar_t* jsonType = L"application/json";
 
     bnet_Request_ctor_d39a0(object, 0x10, str_logout, 1, 0, 1);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
@@ -82,7 +83,7 @@ extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /*
     pay[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4a520(self);
-    bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&v19);
+    bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&jsonType);
     self->unk00 = DAT_141b16378;
     bnet_Request_AddMaskedField_d4330((long long)self, str_sessionToken);
     void** operationCopy = std_shared_ptr_shared_ptr_FromAt8(src, &r1);
@@ -93,8 +94,8 @@ extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /*
     sub_1413d4070();
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    void** v9 = std_shared_ptr_shared_ptr_FromAt18(src, &r2);
-    const char* text = bnet_Session_GetText_Locked_08c10((char*)*v9);
+    void** session = std_shared_ptr_shared_ptr_FromAt18(src, &r2);
+    const char* text = bnet_Session_GetText_Locked_08c10((char*)*session);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_sessionToken, (void*)text);
     ReleaseCB(r2.rc);
     JsonWriter_EndObject((Q*)&self->unk21FB8);

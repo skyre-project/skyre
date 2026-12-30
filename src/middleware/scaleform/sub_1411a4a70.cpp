@@ -29,7 +29,8 @@ struct Arr {
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* crt_memmove(void*, const void*, size_t);  // 1415a97f2
 
-extern "C" void sub_1411a4a70(Struct_1411a4a70_a1* self /* src: GUESS (medium) */, Opaque_1411a4a70_a2* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1411a4a70(Struct_1411a4a70_a1* self /* src: GUESS (medium) */, Opaque_1411a4a70_a2* removed /* src: GUESS (low) */) {
     if (self->unk28) {
         Arr* unk30 = (Arr*)self->unk30;
         unsigned int index = 0;
@@ -38,7 +39,7 @@ extern "C" void sub_1411a4a70(Struct_1411a4a70_a1* self /* src: GUESS (medium) *
             Arr* object;
             for (;;) {
                 object = unk30;
-                if (unk30->data[curIndex] == a2) {
+                if (unk30->data[curIndex] == removed) {
                     size_t count = unk30->count;
                     if (count == 1) {
                         if (unk30->cap & ~(size_t)1) {
@@ -63,15 +64,15 @@ extern "C" void sub_1411a4a70(Struct_1411a4a70_a1* self /* src: GUESS (medium) *
                 if (index >= object->count)
                     return;
             }
-            Opaque_1411a4a70_v9* v9 = (Opaque_1411a4a70_v9*)(object->data[0]);
+            Opaque_1411a4a70_v9* survivor = (Opaque_1411a4a70_v9*)(object->data[0]);
             if (object) {
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->data);
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
             }
-            self->unk30 = v9;
+            self->unk30 = survivor;
             self->unk28 = 0;
         }
-    } else if (self->unk30 == a2) {
+    } else if (self->unk30 == removed) {
         self->unk30 = nullptr;
     }
 }

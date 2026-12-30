@@ -33,6 +33,7 @@ extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Releases refcounted member at +0x10 and tears down critical section / vtable state.
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140d761f0(GEvent* self) {
     char* unk28 = (char*)&self->unk28;
     GMutex_Lock(unk28);
@@ -42,16 +43,16 @@ extern "C" long long sub_140d761f0(GEvent* self) {
     volatile long* unk10 = (volatile long*)self->unk10;
     volatile Struct_140d761f0_v4* handlerArray = 0;
     volatile long* curUnk10 = 0;
-    volatile long* v5 = 0;
+    volatile long* pendingRef = 0;
     if (unk10) {
         handlerArray = (Struct_140d761f0_v4*)unk10;
         _InterlockedExchangeAdd(unk10, 1);
         curUnk10 = unk10;
-        v5 = unk10;
+        pendingRef = unk10;
     }
     long long result;
     GMutex_Unlock(unk28);
-    if (v5) {
+    if (pendingRef) {
         GWaitable_HandlerArray_CallWaitHandlers((char*)handlerArray);
         long r = _InterlockedExchangeAdd(&handlerArray->RefCount, -1);
         result = (unsigned int)r;

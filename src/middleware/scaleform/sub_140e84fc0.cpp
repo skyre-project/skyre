@@ -21,17 +21,17 @@ struct Node28 {
 };
 }
 
-extern "C" void* GArrayPagedBase_GRectPacker_NodeType_allocatePage(Arr* a1, unsigned long long a2);  // 140e84b30
+extern "C" void* GArrayPagedBase_GRectPacker_NodeType_allocatePage(Arr* pageArray, unsigned long long a2);  // 140e84b30
 
-extern "C" uint64_t sub_140e84fc0(uint64_t* a1, uint32_t a2, int32_t* a3) {
-    Arr* arr = (Arr*)(a1 + 15);
-    Node28* src = &((Node28*)(((char**)a1[18])[((uint64_t)a2 >> 8)]))[(uint64_t)(uint8_t)a2];
+extern "C" uint64_t sub_140e84fc0(uint64_t* packer /* src: GUESS (medium) */, uint32_t nodeIndex /* src: GUESS (medium) */, int32_t* splitVector /* src: GUESS (medium) */) {
+    Arr* arr = (Arr*)(packer + 15);
+    Node28* src = &((Node28*)(((char**)packer[18])[((uint64_t)nodeIndex >> 8)]))[(uint64_t)(uint8_t)nodeIndex];
 
     Node28 c1 = *src;
     Node28 c2 = *src;
 
-    int32_t dx = a3[0];
-    int32_t dy = a3[1];
+    int32_t dx = splitVector[0];
+    int32_t dy = splitVector[1];
 
     c1.f2 -= dx;
     c1.f3 = dy;
@@ -60,9 +60,9 @@ extern "C" uint64_t sub_140e84fc0(uint64_t* a1, uint32_t a2, int32_t* a3) {
 
     ++arr->count;
 
-    src->f2 = a3[0];
-    src->f3 = a3[1];
-    src->f4 = a3[2];
+    src->f2 = splitVector[0];
+    src->f3 = splitVector[1];
+    src->f4 = splitVector[2];
     src->f5 = (int32_t)arr->count - 2;
     uint32_t res = (uint32_t)arr->count - 1;
     src->f6 = res;

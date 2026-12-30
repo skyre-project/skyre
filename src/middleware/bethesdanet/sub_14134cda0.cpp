@@ -25,10 +25,11 @@ struct HdrFrame {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 #pragma strict_gs_check(on)
 extern "C" void* sub_14134cda0(char* self /* src: GUESS (medium) */) {
     HdrFrame f;
-    void* v2 = bnet_Request_BuildAgentText(f.v9);
+    void* agentText = bnet_Request_BuildAgentText(f.v9);
     f.v5lo = 0;
     f.v5hi = 0;
     f.v6 = 0;
@@ -36,7 +37,7 @@ extern "C" void* sub_14134cda0(char* self /* src: GUESS (medium) */) {
     f.v8 = 0;
     unsigned long long n = wcslen16(L"X-BNET-Agent");
     FixedStringW_48_Append((long long*)&f.v5lo, (const unsigned short*)L"X-BNET-Agent", n);
-    bnet_Request_AddHeader_49860(self, &f.v5lo, v2);
+    bnet_Request_AddHeader_49860(self, &f.v5lo, agentText);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (f.v5lo) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

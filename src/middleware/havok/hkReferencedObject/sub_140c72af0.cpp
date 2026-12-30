@@ -10,8 +10,8 @@ struct RefObj;
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" int hkVersionPatchManager_recomputePatchDependencies(hkVersionPatchManager* obj);  // 140c72c70
-extern "C" unsigned int hkVersionPatchManager_preparePatches(char* a1, void* a2, void* a3, void* a4);  // 140c738e0
-extern "C" unsigned int hkVersionPatchManager_ApplyPatchList(void* a2, void* a4);  // 140c747c0
+extern "C" unsigned int hkVersionPatchManager_preparePatches(char* patchManager, void* dataWorld, void* classRegistry, void* patchList);  // 140c738e0
+extern "C" unsigned int hkVersionPatchManager_ApplyPatchList(void* handler, void* modList);  // 140c747c0
 
 extern "C" void* DAT_143260f70;
 extern "C" char DAT_1420bce08[];
@@ -24,25 +24,26 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c72af0(hkVersionPatchManager* self, hkDataWorldDict* world, hkDefaultClassNameRegistry* defaultClassNameRegistry) {
-    void* v3 = defaultClassNameRegistry;
+    void* nameRegistry = defaultClassNameRegistry;
     if (!defaultClassNameRegistry)
-        v3 = (*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x20))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
-    hkReferencedObject_AddReference((char*)v3);
+        nameRegistry = (*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x20))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
+    hkReferencedObject_AddReference((char*)nameRegistry);
     int result = 0;
     if (((unsigned int)self->patchIndexFromUid.numElems & 0x7fffffff) != 0 || !self->patchInfos.size || (result = hkVersionPatchManager_recomputePatchDependencies(self)) != 1) {
         Tmp t;
         t.p = 0;
         t.a = 0;
         t.b = 0x80000000;
-        unsigned int v7 = hkVersionPatchManager_preparePatches((char*)self, world, v3, &t);
-        if (!v7)
-            v7 = hkVersionPatchManager_ApplyPatchList(world, &t);
-        hkReferencedObject_RemoveReference((RefObj*)v3);
+        unsigned int patchError = hkVersionPatchManager_preparePatches((char*)self, world, nameRegistry, &t);
+        if (!patchError)
+            patchError = hkVersionPatchManager_ApplyPatchList(world, &t);
+        hkReferencedObject_RemoveReference((RefObj*)nameRegistry);
         t.a = 0;
         if (t.b >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(t.p, 8u * ((unsigned)t.b & 0x3fffffffu));
-        return v7;
+        return patchError;
     }
     return result;
 }

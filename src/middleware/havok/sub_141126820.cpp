@@ -2,7 +2,7 @@
 // Adjusts rcx by -8, forwards to sub_141126850, returns rdx.
 extern "C" long long hkCpuWorldRayCastCollector_testCollidable(void* self, long long result, long long collidable);  // 141126850
 
-extern "C" long long sub_141126820(char* self, long long a2, long long primId) {
-    hkCpuWorldRayCastCollector_testCollidable(self - 8, a2, primId);
-    return a2;
+extern "C" long long sub_141126820(char* self, long long outResult /* src: GUESS (medium) */, long long primId) {
+    hkCpuWorldRayCastCollector_testCollidable(self - 8, outResult, primId);
+    return outResult;
 }

@@ -15,7 +15,7 @@ extern "C" unsigned long long DAT_1420da488;
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(unsigned long long);
 
-extern "C" long long* sub_14142a880(long long** a1, long long* object /* src: GUESS (low) */, char* a3) {
+extern "C" long long* sub_14142a880(long long** context /* src: GUESS (medium) */, long long* object /* src: GUESS (low) */, char* path /* src: GUESS (medium) */) {
     struct Frame {
         unsigned long long v7[2];
         long long v8;
@@ -29,7 +29,7 @@ extern "C" long long* sub_14142a880(long long** a1, long long* object /* src: GU
     f.v9 = 0;
     f.size = 0;
     unsigned long long ck = security_cookie ^ (unsigned long long)&f;
-    JsonReadBoolArray(**a1, a3, f.v7);
+    JsonReadBoolArray(**context, path, f.v7);
     std_vector_ctor_27d70(object, f.v7);
     long long length = f.v9;
     object[3] = length;

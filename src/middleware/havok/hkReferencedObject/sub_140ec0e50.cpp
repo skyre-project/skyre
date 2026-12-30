@@ -24,32 +24,32 @@ static_assert(sizeof(PathObj) == 0x118, "PathObj size");
 }
 
 struct Opaque_140ec0e50_p2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" bool sub_140ec0e50(const char* p1, const Opaque_140ec0e50_p2* src /* src: GUESS (medium) */, Struct_140be0b90* p3) {
+extern "C" bool sub_140ec0e50(const char* dirPath /* src: GUESS (medium) */, const Opaque_140ec0e50_p2* src /* src: GUESS (medium) */, Struct_140be0b90* outPath /* src: GUESS (medium) */) {
     unsigned long long len = 0;
-    if (p1 != 0) {
+    if (dirPath != 0) {
         unsigned long long i = 0xffffffffffffffffull;
         do {
             len = i + 1;
             i = len;
-        } while (p1[len] != 0);
+        } while (dirPath[len] != 0);
     }
     PathObj pathObj;
     pathObj.str = 0;
     pathObj.len = 0;
     BSString_Assign_9ebc0(&pathObj, src, 0);
     bool needsSeparator = false;
-    if (p1 != 0 && (unsigned int)len > 1) {
-        int lastPathSeparator = FindLastPathSeparator(p1);
+    if (dirPath != 0 && (unsigned int)len > 1) {
+        int lastPathSeparator = FindLastPathSeparator(dirPath);
         needsSeparator = ((unsigned int)len - 1 != (unsigned int)lastPathSeparator);
     }
-    BSString_Assign_9ebc0(p3, p1, 0);
-    if (needsSeparator) BSString_Append_bacf0(p3, str_Backslash);
+    BSString_Assign_9ebc0(outPath, dirPath, 0);
+    if (needsSeparator) BSString_Append_bacf0(outPath, str_Backslash);
     const void* puVar5 = (pathObj.str != 0) ? (const void*)pathObj.str : (const void*)str_Empty_19;
-    BSString_Append_bacf0(p3, puVar5);
-    unsigned short unk110 = p3->unk110;
+    BSString_Append_bacf0(outPath, puVar5);
+    unsigned short unk110 = outPath->unk110;
     unsigned long long pathLength;
     if (unk110 == 0xffff) {
-        const char* s = (const char*)p3->unk108;
+        const char* s = (const char*)outPath->unk108;
         pathLength = 0xffffffffffffffffull;
         do {
             pathLength = pathLength + 1;

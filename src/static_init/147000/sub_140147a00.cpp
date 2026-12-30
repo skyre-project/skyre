@@ -20,13 +20,13 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 #include "call_noexcept.h"
 #include "global_names.h"
 
-extern "C" char* sub_140147a00(NiTMap* self, unsigned int a2) {
+extern "C" char* sub_140147a00(NiTMap* self, unsigned int freeFlag /* src: GUESS (medium) */) {
   *(void**)self = (void*)NiTMap_char_const_ptr64_Setting_ptr64_vftable;
   CallNoexcept(BSTHashMap_Clear_49b10, (char*)self);
   *(void**)self = (void*)NiTMapBase_DFALL_NiTMapItem_char_const_ptr64_Setting_ptr64_char_const_ptr64_Setting_ptr64_vftable;
   CallNoexcept(BSTHashMap_Clear_49b10, (char*)self);
   CallNoexcept(crt_NiFree, ((Struct_140147a00_self*)self)->unk10);
-  if ((a2 & 1) != 0)
+  if ((freeFlag & 1) != 0)
     CallNoexcept(operator_delete_sized, (char*)self, 0x20);
   return (char*)self;
 }

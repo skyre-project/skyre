@@ -22,12 +22,13 @@ static_assert(sizeof(Struct_140c781a0_a1) == 0x10, "Struct_140c781a0_a1 layout")
 
 extern "C" int hkMapBase_findKey_77ff0(void* self, unsigned long long key);  // 140c77ff0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c781a0(Struct_140c781a0_a1* self, unsigned long long key /* src: GUESS (medium) */, __m128i* out /* src: GUESS (medium) */) {
     int iterator = hkMapBase_findKey_77ff0(self, key);
     if (iterator > self->unk0C)
         return 1;
     char* base = (char*)self->unk00;
-    __m128i v6 = _mm_loadu_si128((const __m128i*)&((Struct_140c781a0_base_el*)base)[(long long)iterator].unk08[0]);
-    _mm_storeu_si128(out, v6);
+    __m128i entryData = _mm_loadu_si128((const __m128i*)&((Struct_140c781a0_base_el*)base)[(long long)iterator].unk08[0]);
+    _mm_storeu_si128(out, entryData);
     return 0;
 }

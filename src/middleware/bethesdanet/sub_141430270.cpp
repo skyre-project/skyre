@@ -17,15 +17,15 @@ extern "C" char DAT_141b14cb8[];
 extern "C" char DAT_141b14cc0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_141430270(char* a1, Struct_141430270_a2* linkInfo /* src: GUESS (medium) */) {
-    void* v4;
+extern "C" int sub_141430270(char* root /* src: GUESS (medium) */, Struct_141430270_a2* linkInfo /* src: GUESS (medium) */) {
+    void* links;
     unsigned long long json[2];
-    int r = ((int (*)(char*, char*, char*))FindJsonMemberDefault)(a1, str_links, (char*)&v4);
+    int r = ((int (*)(char*, char*, char*))FindJsonMemberDefault)(root, str_links, (char*)&links);
     if (r)
         return r;
     json[0] = 0;
     json[1] = 0;
-    r = ((int (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(v4, str_vpcSiteHref, json);
+    r = ((int (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(links, str_vpcSiteHref, json);
     if (r)
         return r;
     return UnescapeJsonText_2d670(json, &linkInfo->unk808);

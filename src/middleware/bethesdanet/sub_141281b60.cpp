@@ -20,9 +20,9 @@ struct ClrArg141281b60 {
 };
 }
 
-extern "C" void* sub_141281b60(Struct_141281b60_a1* a1) {
-    ClrArg141281b60 g{(char*)a1};
-    Fn141281b60 f = *(Fn141281b60*)&a1->unk10;
-    if (f) f = (Fn141281b60)f(a1->unk08);
+extern "C" void* sub_141281b60(Struct_141281b60_a1* holder /* src: GUESS (medium) */) {
+    ClrArg141281b60 g{(char*)holder};
+    Fn141281b60 f = *(Fn141281b60*)&holder->unk10;
+    if (f) f = (Fn141281b60)f(holder->unk08);
     return (void*)f;
 }

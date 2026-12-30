@@ -206,27 +206,28 @@ extern "C" void* hkbBehaviorGraph_getOrCreateNodeClone(char* p1, char* key);  //
 extern "C" void hkbBehaviorGraph_addSelfClone(char* self, void* x);  // 140ace570
 extern "C" int hkbBindable_copyVariablesToMembers(char* self, void* arg, bool only);  // 140adba30
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_140af10b0(
     char* key /* src: GUESS (medium) */,
-    uint64_t* a2,
-    Struct_140af10b0_a3* a3,
-    ArrData* a4,
+    uint64_t* walkCtx /* src: GUESS (low) */,
+    Struct_140af10b0_a3* rootNode /* src: GUESS (low) */,
+    ArrData* childIdxArr /* src: GUESS (low) */,
     uint64_t* nodeInfos /* src: GUESS (medium) */,
     Map* object /* src: GUESS (low) */,
-    ArrData* a7,
+    ArrData* recArr /* src: GUESS (low) */,
     Map* table /* src: GUESS (medium) */,
-    bool a9) {
+    bool forceActivate /* src: GUESS (low) */) {
     char* unk58 = key;
-    char* v10 = key;
-    hkReferencedObject* v11 = (hkReferencedObject*)key;
+    char* keyPtr = key;
+    hkReferencedObject* nodeRef = (hkReferencedObject*)key;
     __int64 oldNodeIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(object, key, 0xFFFFFFFFFFFFFFFFULL);
     __int64 savedOldIndex = oldNodeIndex;
 
-    if ((unsigned char)((char*)v11)[0x42] == 2) {
-        if ((*(unsigned char(__fastcall**)(char*))(*(uint64_t*)v11 + 0x98))((char*)v11) &&
-            v11->referenceCount == 1) {
-            hkbBehaviorGraph_addSelfClone(((Struct_140af10b0_a2*)(*a2))->unk58, v11);
-            hkReferencedObject_AddReference((char*)v11);
+    if ((unsigned char)((char*)nodeRef)[0x42] == 2) {
+        if ((*(unsigned char(__fastcall**)(char*))(*(uint64_t*)nodeRef + 0x98))((char*)nodeRef) &&
+            nodeRef->referenceCount == 1) {
+            hkbBehaviorGraph_addSelfClone(((Struct_140af10b0_a2*)(*walkCtx))->unk58, nodeRef);
+            hkReferencedObject_AddReference((char*)nodeRef);
         }
     } else if ((int)oldNodeIndex == -1) {
         uint64_t* tls = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
@@ -236,8 +237,8 @@ extern "C" __int64 sub_140af10b0(
             cur->unk08 = __rdtsc();
             tls[1] = (uint64_t)cur + 0x10;
         }
-        v11 = (hkReferencedObject*)hkbBehaviorGraph_getOrCreateNodeClone(((Struct_140af10b0_a2*)(*a2))->unk58, v10);
-        unk58 = (char*)v11;
+        nodeRef = (hkReferencedObject*)hkbBehaviorGraph_getOrCreateNodeClone(((Struct_140af10b0_a2*)(*walkCtx))->unk58, keyPtr);
+        unk58 = (char*)nodeRef;
         uint64_t* tls2 = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140af10b0_cur* cur2 = (Struct_140af10b0_cur*)tls2[1];
         if ((uint64_t)cur2 < tls2[3]) {
@@ -246,27 +247,27 @@ extern "C" __int64 sub_140af10b0(
             tls2[1] = (uint64_t)cur2 + 0x10;
         }
     } else {
-        v11 = (hkReferencedObject*)((Struct_140af10b0_nodeInfos_el*)(*nodeInfos))[(int)oldNodeIndex].unk58;
-        unk58 = (char*)v11;
+        nodeRef = (hkReferencedObject*)((Struct_140af10b0_nodeInfos_el*)(*nodeInfos))[(int)oldNodeIndex].unk58;
+        unk58 = (char*)nodeRef;
     }
 
-    _mm_prefetch((char*)v11, _MM_HINT_T0);
+    _mm_prefetch((char*)nodeRef, _MM_HINT_T0);
 
-    if ((*(unsigned char(__fastcall**)(char*))(*(uint64_t*)v10 + 0xB0))(v10))
-        a3 = (Struct_140af10b0_a3*)v11;
-    char* unk60 = (char*)a3;
-    Struct_140af10b0_v24* eventQueue = (Struct_140af10b0_v24*)a2[3];
-    a2[1] = (uint64_t)a3;
-    uint64_t unkB8 = a3->unkB8;
+    if ((*(unsigned char(__fastcall**)(char*))(*(uint64_t*)keyPtr + 0xB0))(keyPtr))
+        rootNode = (Struct_140af10b0_a3*)nodeRef;
+    char* unk60 = (char*)rootNode;
+    Struct_140af10b0_v24* eventQueue = (Struct_140af10b0_v24*)walkCtx[3];
+    walkCtx[1] = (uint64_t)rootNode;
+    uint64_t unkB8 = rootNode->unkB8;
     if (!eventQueue)
-        eventQueue = (Struct_140af10b0_v24*)*(uint64_t*)&((Struct_140af10b0_a2*)(*a2))->unk80;
+        eventQueue = (Struct_140af10b0_v24*)*(uint64_t*)&((Struct_140af10b0_a2*)(*walkCtx))->unk80;
 
     bool isNewNode = true;
     eventQueue->unk18 = unkB8;
     eventQueue->unk20 = 1;
 
     if ((int)savedOldIndex != -1) {
-        if (a9) {
+        if (forceActivate) {
             uint64_t* tls = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140af10b0_cur* cur = (Struct_140af10b0_cur*)tls[1];
             if ((uint64_t)cur < tls[3]) {
@@ -274,7 +275,7 @@ extern "C" __int64 sub_140af10b0(
                 cur->unk08 = __rdtsc();
                 tls[1] = (uint64_t)cur + 0x10;
             }
-            (*(void(__fastcall**)(char*, uint64_t*))(*(uint64_t*)v11 + 0x38))((char*)v11, a2);
+            (*(void(__fastcall**)(char*, uint64_t*))(*(uint64_t*)nodeRef + 0x38))((char*)nodeRef, walkCtx);
             uint64_t* tls2 = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140af10b0_cur* cur2 = (Struct_140af10b0_cur*)tls2[1];
             if ((uint64_t)cur2 < tls2[3]) {
@@ -287,7 +288,7 @@ extern "C" __int64 sub_140af10b0(
         }
     }
 
-    unsigned char unk85 = (*(unsigned char(__fastcall**)(char*))(*(uint64_t*)v11 + 0xA8))((char*)v11);
+    unsigned char unk85 = (*(unsigned char(__fastcall**)(char*))(*(uint64_t*)nodeRef + 0xA8))((char*)nodeRef);
     if (isNewNode) {
         uint64_t* tls = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140af10b0_cur* cur = (Struct_140af10b0_cur*)tls[1];
@@ -296,10 +297,10 @@ extern "C" __int64 sub_140af10b0(
             cur->unk08 = __rdtsc();
             tls[1] = (uint64_t)cur + 0x10;
         }
-        bool isSet = hkbBindable_copyVariablesToMembers((char*)v11, a2, false);
-        (*(void(__fastcall**)(char*, uint64_t*))(*(uint64_t*)v11 + 0x20))((char*)v11, a2);
-        if (isSet && (unk85 || ((char*)v11)[0x48]))
-            hkbBindable_copyVariablesToMembers((char*)v11, a2, true);
+        bool isSet = hkbBindable_copyVariablesToMembers((char*)nodeRef, walkCtx, false);
+        (*(void(__fastcall**)(char*, uint64_t*))(*(uint64_t*)nodeRef + 0x20))((char*)nodeRef, walkCtx);
+        if (isSet && (unk85 || ((char*)nodeRef)[0x48]))
+            hkbBindable_copyVariablesToMembers((char*)nodeRef, walkCtx, true);
         uint64_t* tls2 = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140af10b0_cur* cur2 = (Struct_140af10b0_cur*)tls2[1];
         if ((uint64_t)cur2 < tls2[3]) {
@@ -309,7 +310,7 @@ extern "C" __int64 sub_140af10b0(
         }
     }
 
-    int numChildren = (*(int(__fastcall**)(char*, __int64))(*(uint64_t*)v11 + 0x40))((char*)v11, 1);
+    int numChildren = (*(int(__fastcall**)(char*, __int64))(*(uint64_t*)nodeRef + 0x40))((char*)nodeRef, 1);
     ArrData localArr;
     localArr.data = nullptr;
     localArr.size = 0;
@@ -321,10 +322,10 @@ extern "C" __int64 sub_140af10b0(
     if (numChildren) {
         hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         current = (char*)lifo->stack.cur;
-        int v42 = (0x10 * numChildren + 0x7F) & ~0x7F;
-        char* newCurrent = current + v42;
-        if (v42 > lifo->stack.slabSize || (uintptr_t)newCurrent > (uintptr_t)lifo->stack.end)
-            current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo, v42);
+        int childAlloc = (0x10 * numChildren + 0x7F) & ~0x7F;
+        char* newCurrent = current + childAlloc;
+        if (childAlloc > lifo->stack.slabSize || (uintptr_t)newCurrent > (uintptr_t)lifo->stack.end)
+            current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo, childAlloc);
         else
             lifo->stack.cur = newCurrent;
     }
@@ -339,21 +340,21 @@ extern "C" __int64 sub_140af10b0(
     childInfo.f2 = 0;
     childInfo.f3 = 0;
 
-    (*(void(__fastcall**)(char*, __int64, ChildInfoOut*))(*(uint64_t*)v11 + 0x48))((char*)v11, 1, &childInfo);
+    (*(void(__fastcall**)(char*, __int64, ChildInfoOut*))(*(uint64_t*)nodeRef + 0x48))((char*)nodeRef, 1, &childInfo);
 
     __int64 size = localArr.size;
     int unk70 = size;
     hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int childIndexStorage = ((int)(4 * size) + 0x7F) & ~0x7F;
     int* reloadedCurrent = (int*)lifo2->stack.cur;
-    char* v48 = (char*)reloadedCurrent + childIndexStorage;
+    char* idxEnd = (char*)reloadedCurrent + childIndexStorage;
     int savedChildIndexStorage = childIndexStorage;
-    int* v80 = reloadedCurrent;
-    if (childIndexStorage > lifo2->stack.slabSize || (uintptr_t)v48 > (uintptr_t)lifo2->stack.end) {
+    int* childIdxBuf = reloadedCurrent;
+    if (childIndexStorage > lifo2->stack.slabSize || (uintptr_t)idxEnd > (uintptr_t)lifo2->stack.end) {
         reloadedCurrent = (int*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo2, childIndexStorage);
-        v80 = reloadedCurrent;
+        childIdxBuf = reloadedCurrent;
     } else {
-        lifo2->stack.cur = v48;
+        lifo2->stack.cur = idxEnd;
     }
 
     __int64 savedSize = size;
@@ -366,16 +367,16 @@ extern "C" __int64 sub_140af10b0(
                 if (childNode) {
                     int childIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(table, childNode, 0xFFFFFFFFFFFFFFFFULL);
                     if (childIndex == -1) {
-                        bool isSet = a9 || (childInfo.f1 && ((Struct_140af10b0_data*)((char*)localArr.data + offset))->unk09);
-                        childIndex = sub_140af10b0(childNode, a2, (Struct_140af10b0_a3*)unk60, a4, nodeInfos, object, a7, table, isSet);
+                        bool isSet = forceActivate || (childInfo.f1 && ((Struct_140af10b0_data*)((char*)localArr.data + offset))->unk09);
+                        childIndex = sub_140af10b0(childNode, walkCtx, (Struct_140af10b0_a3*)unk60, childIdxArr, nodeInfos, object, recArr, table, isSet);
                     }
-                    v80[index] = childIndex;
-                    ++((Struct_140af10b0_data_el*)a7->data)[childIndex].unk6C;
+                    childIdxBuf[index] = childIndex;
+                    ++((Struct_140af10b0_data_el*)recArr->data)[childIndex].unk6C;
                     bool isSynchronized = childInfo.f3 &&
-                                          ((Struct_140af10b0_data_el*)a7->data)[childIndex].unk87 &&
+                                          ((Struct_140af10b0_data_el*)recArr->data)[childIndex].unk87 &&
                                           ((Struct_140af10b0_data*)((char*)localArr.data + offset))->unk0B;
-                    ((Struct_140af10b0_data_el*)a7->data)[childIndex].unk87 = isSynchronized ? 1 : 0;
-                    reloadedCurrent = v80;
+                    ((Struct_140af10b0_data_el*)recArr->data)[childIndex].unk87 = isSynchronized ? 1 : 0;
+                    reloadedCurrent = childIdxBuf;
                 } else {
                     reloadedCurrent[index] = -1;
                 }
@@ -383,78 +384,78 @@ extern "C" __int64 sub_140af10b0(
                 offset += 0x10;
             } while (index < savedSize);
         }
-        v11 = (hkReferencedObject*)unk58;
-        v10 = key;
+        nodeRef = (hkReferencedObject*)unk58;
+        keyPtr = key;
     }
 
-    _mm_prefetch((char*)v11, _MM_HINT_T0);
+    _mm_prefetch((char*)nodeRef, _MM_HINT_T0);
 
-    if (a7->size == (a7->capAndFlags & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a7, 0x90);
+    if (recArr->size == (recArr->capAndFlags & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, recArr, 0x90);
 
-    __int64 reloadedSize = a7->size;
+    __int64 reloadedSize = recArr->size;
     int reloadedOldIndex = savedOldIndex;
-    a7->size = (int)reloadedSize + 1;
-    Struct_140af10b0_v59* v59 = (Struct_140af10b0_v59*)&((Struct_140af10b0_data_el*)a7->data)[reloadedSize];
-    v59->unk58 = unk58;
-    v59->unk60 = unk60;
-    v59->unk70 = unk70;
-    v59->unk50 = v10;
-    v59->unk6C = 0;
-    *(uint64_t*)&v59->unk74 = 0xFFFFFFFFFFFFFFFFULL;
-    v59->unk7C = -1;
-    v59->unk84 = 0;
-    v59->unk85 = unk85;
-    v59->unk80 = 0;
-    *(uint32_t*)&v59->unk86 = 0x10100;
-    v59->unk68 = -1;
+    recArr->size = (int)reloadedSize + 1;
+    Struct_140af10b0_v59* recEntry = (Struct_140af10b0_v59*)&((Struct_140af10b0_data_el*)recArr->data)[reloadedSize];
+    recEntry->unk58 = unk58;
+    recEntry->unk60 = unk60;
+    recEntry->unk70 = unk70;
+    recEntry->unk50 = keyPtr;
+    recEntry->unk6C = 0;
+    *(uint64_t*)&recEntry->unk74 = 0xFFFFFFFFFFFFFFFFULL;
+    recEntry->unk7C = -1;
+    recEntry->unk84 = 0;
+    recEntry->unk85 = unk85;
+    recEntry->unk80 = 0;
+    *(uint32_t*)&recEntry->unk86 = 0x10100;
+    recEntry->unk68 = -1;
 
     if (reloadedOldIndex != -1) {
         if (unk85) {
-            Struct_140af10b0_v60* v60 = (Struct_140af10b0_v60*)&((Struct_140af10b0_nodeInfos_el*)(*nodeInfos))[reloadedOldIndex];
-            if (!v60->unk89) {
-                hkString_memCpy((char*)v59, (char*)v60, (char*)0x50);
+            Struct_140af10b0_v60* oldRec = (Struct_140af10b0_v60*)&((Struct_140af10b0_nodeInfos_el*)(*nodeInfos))[reloadedOldIndex];
+            if (!oldRec->unk89) {
+                hkString_memCpy((char*)recEntry, (char*)oldRec, (char*)0x50);
                 reloadedOldIndex = savedOldIndex;
-                v59->unk4E = 0;
+                recEntry->unk4E = 0;
             }
         }
-        v59->unk88 = ((Struct_140af10b0_nodeInfos_el*)(*nodeInfos))[reloadedOldIndex].unk88;
+        recEntry->unk88 = ((Struct_140af10b0_nodeInfos_el*)(*nodeInfos))[reloadedOldIndex].unk88;
     }
 
-    hkMapBase_insert_a6a60(table, hkContainerHeapAllocator_s_alloc, (unsigned long long)v10, (unsigned long long)(int)(a7->size - 1));
+    hkMapBase_insert_a6a60(table, hkContainerHeapAllocator_s_alloc, (unsigned long long)keyPtr, (unsigned long long)(int)(recArr->size - 1));
 
     __int64 childOffset = 0;
-    int v62 = a7->size - 1;
-    unsigned int result = v62;
+    int parentIdx = recArr->size - 1;
+    unsigned int result = parentIdx;
 
     if (unk70 > 0) {
-        ArrData* childIndices = a4;
+        ArrData* childIndices = childIdxArr;
         __int64 childTotal = savedSize;
-        ((Struct_140af10b0_data_el*)a7->data)[v62].unk74 = childIndices->size;
+        ((Struct_140af10b0_data_el*)recArr->data)[parentIdx].unk74 = childIndices->size;
         __int64 index = 0;
         if (childTotal > 0) {
             do {
-                __int64 appendedChild = v80[index];
+                __int64 appendedChild = childIdxBuf[index];
                 if (childIndices->size == (childIndices->capAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, childIndices, 4);
-                    v62 = result;
-                    childIndices = a4;
+                    parentIdx = result;
+                    childIndices = childIdxArr;
                     childTotal = savedSize;
                 }
                 ((int*)childIndices->data)[childIndices->size++] = appendedChild;
                 if ((int)appendedChild > -1) {
                     bool isSet = childInfo.f0 && ((Struct_140af10b0_data_b*)((char*)localArr.data + childOffset))->unk08;
                     __int64 childRecordOffset = 0x90LL * appendedChild;
-                    ((Struct_140af10b0_data_c*)((char*)a7->data + childRecordOffset))->unk84 = isSet ? 1 : 0;
-                    ((Struct_140af10b0_data_c*)((char*)a7->data + childRecordOffset))->unk7C = v62;
+                    ((Struct_140af10b0_data_c*)((char*)recArr->data + childRecordOffset))->unk84 = isSet ? 1 : 0;
+                    ((Struct_140af10b0_data_c*)((char*)recArr->data + childRecordOffset))->unk7C = parentIdx;
                 }
                 if (childInfo.f2 && ((Struct_140af10b0_data_b*)((char*)localArr.data + childOffset))->unk0A) {
                     __int64 parentRecordOffset = 0x90LL * appendedChild;
-                    ((Struct_140af10b0_data_d*)((char*)a7->data + parentRecordOffset))->unk78 = v62;
-                    ((Struct_140af10b0_data_d*)((char*)a7->data + parentRecordOffset))->unk86 = 1;
+                    ((Struct_140af10b0_data_d*)((char*)recArr->data + parentRecordOffset))->unk78 = parentIdx;
+                    ((Struct_140af10b0_data_d*)((char*)recArr->data + parentRecordOffset))->unk86 = 1;
                 }
-                if (((Struct_140af10b0_data_el*)a7->data)[appendedChild].unk78 == -1)
-                    *(int*)&((Struct_140af10b0_data_el*)a7->data)[appendedChild].unk78 = v62;
+                if (((Struct_140af10b0_data_el*)recArr->data)[appendedChild].unk78 == -1)
+                    *(int*)&((Struct_140af10b0_data_el*)recArr->data)[appendedChild].unk78 = parentIdx;
                 ++index;
                 childOffset += 0x10;
             } while (index < childTotal);
@@ -462,18 +463,18 @@ extern "C" __int64 sub_140af10b0(
     }
 
     // sweep1 (class 1): vfunc +0xC8 takes the node's new record as its 3rd argument -- retail keeps
-    // r8 = a7->data + 0x90*(size-1) live into the call (e.g. 0x140adc030 writes [r8+0x40]/[r8+0x48]); Hex-Rays
+    // r8 = recArr->data + 0x90*(size-1) live into the call (e.g. 0x140adc030 writes [r8+0x40]/[r8+0x48]); Hex-Rays
     // printed two arguments and ours left r8 stale (swap run: write AV at 0x48 inside 0x140adc030).
-    Struct_140af10b0_rec* rec = (Struct_140af10b0_rec*)&((Struct_140af10b0_data_el*)a7->data)[(a7->size - 1)];
+    Struct_140af10b0_rec* rec = (Struct_140af10b0_rec*)&((Struct_140af10b0_data_el*)recArr->data)[(recArr->size - 1)];
     if (rec->unk85)
-        (*(void(__fastcall**)(char*, uint64_t*, char*))(*(uint64_t*)unk58 + 0xC8))(unk58, a2, (char*)rec);
+        (*(void(__fastcall**)(char*, uint64_t*, char*))(*(uint64_t*)unk58 + 0xC8))(unk58, walkCtx, (char*)rec);
 
     hkMemoryRouter* lifo3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v71 = (savedChildIndexStorage + 0xF) & ~0xF;
-    if (savedChildIndexStorage > lifo3->stack.slabSize || (char*)v80 + v71 != (char*)lifo3->stack.cur || (char*)lifo3->stack.firstNonLifoEnd == (char*)v80)
-        hkLifoAllocator_slowBlockFree((Lifo*)lifo3, v80, v71);
+    int idxBytes = (savedChildIndexStorage + 0xF) & ~0xF;
+    if (savedChildIndexStorage > lifo3->stack.slabSize || (char*)childIdxBuf + idxBytes != (char*)lifo3->stack.cur || (char*)lifo3->stack.firstNonLifoEnd == (char*)childIdxBuf)
+        hkLifoAllocator_slowBlockFree((Lifo*)lifo3, childIdxBuf, idxBytes);
     else
-        lifo3->stack.cur = v80;
+        lifo3->stack.cur = childIdxBuf;
 
     int childArraySize = localArr.size;
     char* releasedChildren = copy;

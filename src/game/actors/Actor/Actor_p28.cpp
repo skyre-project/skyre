@@ -252,7 +252,7 @@ extern "C" unsigned int BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(voi
 extern "C" char* AIProcess_GetCharController(void* self);  // 140722110
 extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);  // 140aa46d0
 extern "C" unsigned int hkpCharacterContext_getState(char* a);  // 140b97880
-extern "C" long long hkpCharacterRigidBody_dtor_988c0(char* a1);  // 140b988c0
+extern "C" long long hkpCharacterRigidBody_dtor_988c0(char* self);  // 140b988c0
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" void bhkCharacterController_ApplyRotation(void* self, void* vec);  // 141066290

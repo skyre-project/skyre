@@ -5,11 +5,11 @@ extern "C" unsigned int hkaSplineCompressedAnimation_handleEndianKnots(unsigned 
 extern "C" void SwapRotationTrackBytes(unsigned char, unsigned int, unsigned int, unsigned __int64*);  // 140c50820
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140c50670(unsigned __int64 mask /* src: GUESS (low) */, unsigned int quantization /* src: GUESS (medium) */, unsigned __int64* a3) {
+extern "C" void sub_140c50670(unsigned __int64 mask /* src: GUESS (low) */, unsigned int quantization /* src: GUESS (medium) */, unsigned __int64* curveCursor /* src: GUESS (medium) */) {
     if ((unsigned char)mask) {
         unsigned char splineCompressedAnimation = mask;
-        unsigned int lastPoint = hkaSplineCompressedAnimation_handleEndianKnots(mask, a3);
-        SwapRotationTrackBytes(splineCompressedAnimation, lastPoint, quantization, a3);
-        *a3 = (*a3 + 3) & 0xFFFFFFFFFFFFFFFCull;
+        unsigned int lastPoint = hkaSplineCompressedAnimation_handleEndianKnots(mask, curveCursor);
+        SwapRotationTrackBytes(splineCompressedAnimation, lastPoint, quantization, curveCursor);
+        *curveCursor = (*curveCursor + 3) & 0xFFFFFFFFFFFFFFFCull;
     }
 }

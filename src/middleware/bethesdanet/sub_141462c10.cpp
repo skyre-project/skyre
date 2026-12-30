@@ -2,8 +2,8 @@
 // sub_141462c10: if (flag & 1) sub_1415a743c(this, 0x10); return this;  (deleting-dtor style wrapper)
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" long long sub_141462c10(long long a1, char flags /* src: GUESS (medium) */) {
+extern "C" long long sub_141462c10(long long self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
     if (flags & 1)
-        ((void (*)(long long, unsigned int))operator_delete_sized)(a1, 0x10);
-    return a1;
+        ((void (*)(long long, unsigned int))operator_delete_sized)(self, 0x10);
+    return self;
 }

@@ -8,6 +8,7 @@ extern "C" int hkGskPenetration_UpdateBounds(Struct_140cc6130* a1, __m128* a2, i
 extern "C" int hkGskPolytope_FindHorizon(int* a1, char* a2, __m128* a3, int* a4, void** a5);  // 140cc8be0
 extern "C" int hkGskPolytope_ConnectHorizon(int* a1, int a2, void* a3, __m128* a4);  // 140cc8500
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_140cc6130(const __m128* search /* src: GUESS (low) */, int* polytope /* src: GUESS (low) */, Struct_140cc6130* face /* src: GUESS (low) */, __m128* vertex /* src: GUESS (low) */, int* status /* src: GUESS (low) */) {
     __m128 n = *(const __m128*)face;
     __m128 p = *vertex;
@@ -33,19 +34,19 @@ extern "C" int sub_140cc6130(const __m128* search /* src: GUESS (low) */, int* p
         return 1;
     }
 
-    void* v16 = nullptr;
-    int v15 = 0;
+    void* horizonBuf = nullptr;
+    int horizonCount = 0;
     polytope[0] = 0x33D6BF95;
     polytope[1] = 0x7F7FFFEE;
 
     int r = hkGskPenetration_UpdateBounds(face, vertex, polytope, polytope + 1);
     face->unk74 = r;
-    if (r == 1 && hkGskPolytope_FindHorizon(polytope, (char*)face, vertex, &v15, &v16) == 0) {
-        if (polytope[3] - polytope[4] + 100 < v15) {
+    if (r == 1 && hkGskPolytope_FindHorizon(polytope, (char*)face, vertex, &horizonCount, &horizonBuf) == 0) {
+        if (polytope[3] - polytope[4] + 100 < horizonCount) {
             *status = 2;
             return 1;
         }
-        int res = hkGskPolytope_ConnectHorizon(polytope, v15, v16, vertex);
+        int res = hkGskPolytope_ConnectHorizon(polytope, horizonCount, horizonBuf, vertex);
         if (!res)
             return 0;
     }

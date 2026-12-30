@@ -9,13 +9,13 @@ struct Struct_140c8e3e0_data {
     char* unk08;  // 08
 };
 }
-extern "C" void sub_140c8e3e0(hkpShapeCollectionAgent* self, float a2, float a3, void* a4) {
+extern "C" void sub_140c8e3e0(hkpShapeCollectionAgent* self, float scaleA /* src: GUESS (medium) */, float scaleB /* src: GUESS (medium) */, void* collectorOut /* src: GUESS (medium) */) {
     int i = 0;
     if (self->agents.size > 0) {
         long long off = 0;
         do {
             char* obj = ((Struct_140c8e3e0_data*)((char*)self->agents.data + off))->unk08;
-            (*(void (**)(void*, float, float, void*))(*(char**)obj + 0x50))(obj, a2, a3, a4);
+            (*(void (**)(void*, float, float, void*))(*(char**)obj + 0x50))(obj, scaleA, scaleB, collectorOut);
             ++i;
             off += 0x10;
         } while (i < self->agents.size);

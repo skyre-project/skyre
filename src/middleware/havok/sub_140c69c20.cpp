@@ -142,14 +142,14 @@ extern "C" void* sub_140c69c20(Struct_140c68730* self /* src: GUESS (medium) */,
     }
     if (!className)
         className = ((char**)self->unk38)[(int)ReadPackedInt((char*)self)];
-    long long v54[2];
-    hkDataClass_ctor(v54, className);
-    long long allocSz = (int)hkDataClass_getNumMembers(v54);
+    long long classHandle[2];
+    hkDataClass_ctor(classHandle, className);
+    long long allocSz = (int)hkDataClass_getNumMembers(classHandle);
     long long argPair[2];
     {
         char* o = (char*)self->unk28;
-        void* v10 = (*(void* (**)(char*, void*))(*(char**)o + 0x20))(o, v54);
-        hkRefPtr_ctor(argPair, v10);
+        void* rawObject = (*(void* (**)(char*, void*))(*(char**)o + 0x20))(o, classHandle);
+        hkRefPtr_ctor(argPair, rawObject);
     }
     int tagOffset = currentTag - 3;
     if (tagOffset) {
@@ -239,7 +239,7 @@ extern "C" void* sub_140c69c20(Struct_140c68730* self /* src: GUESS (medium) */,
         }
     }
     r.size = allocSz;
-    hkDataClass_getAllMemberInfo(v54, &r);
+    hkDataClass_getAllMemberInfo(classHandle, &r);
     long long savedAllocSz = allocSz;
     for (long long memberIndex = 0; memberIndex < savedAllocSz; ++memberIndex) {
         char* memberInfo = (char*)&((Struct_140c69c20_data_el*)r.data)[memberIndex];
@@ -276,6 +276,6 @@ extern "C" void* sub_140c69c20(Struct_140c68730* self /* src: GUESS (medium) */,
     f.data = 0;
     f.capFlags = 0x80000000;
     hkRefPtr_Release(argPair);
-    hkDataClass_dtor(v54);
+    hkDataClass_dtor(classHandle);
     return objectOut;
 }

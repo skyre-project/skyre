@@ -28,12 +28,13 @@ static_assert(sizeof(Struct_140c65160_a1) == 0x30, "Struct_140c65160_a1 layout")
 }
 
 // sub_140c64da0  name: hkDataArrayNative::asInt  // src: LE_MAP (?asInt@hkDataArrayNative@@UBEHH@Z, matched by vtable slot 0x11 of hkDataArrayNative)
-// sub_140c64da0: reads an integer element at index a2 from a typed buffer descriptor
-int hkDataArrayNative::asInt_140c64da0(int a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_140c64da0: reads an integer element at index index from a typed buffer descriptor
+int hkDataArrayNative::asInt_140c64da0(int index /* src: GUESS (high) */) {
     SKD_FN(140c64da0);
-    const Struct_140c64da0_a1* a1 = (const Struct_140c64da0_a1*)this;
-    const char* p = (const char* const)a1->unk18 + (const int)a1->unk24 * a2;
-    switch ((const int)a1->unk28) {
+    const Struct_140c64da0_a1* self = (const Struct_140c64da0_a1*)this;
+    const char* p = (const char* const)self->unk18 + (const int)self->unk24 * index;
+    switch ((const int)self->unk28) {
     case 1:
     case 2:
     case 3:
@@ -56,19 +57,20 @@ int hkDataArrayNative::asInt_140c64da0(int a2) {
 }
 
 // sub_140c65160  name: hkDataArrayNative::asReal  // src: LE_MAP (?asReal@hkDataArrayNative@@UBEMH@Z, matched by vtable slot 0xd of hkDataArrayNative)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140c65160: reads a float element from a strided buffer (format 0xB = f32, 0x20 = top-16-bit f32)
-float hkDataArrayNative::asReal_140c65160(int a2) {
+float hkDataArrayNative::asReal_140c65160(int index /* src: GUESS (high) */) {
     SKD_FN(140c65160);
-    Struct_140c65160_a1* a1 = (Struct_140c65160_a1*)this;
-    int type = a1->unk28;
+    Struct_140c65160_a1* self = (Struct_140c65160_a1*)this;
+    int type = self->unk28;
     if (type == 0x0B) {
-        int offset = a1->unk24 * a2;
-        char* data = (char*)a1->unk18;
+        int offset = self->unk24 * index;
+        char* data = (char*)self->unk18;
         return *(float*)(data + offset);
     }
     if (type == 0x20) {
-        int offset = a1->unk24 * a2;
-        char* data = (char*)a1->unk18;
+        int offset = self->unk24 * index;
+        char* data = (char*)self->unk18;
         int bits = (int)*(int16_t*)(data + offset) << 16;
         return *(float*)&bits;
     }

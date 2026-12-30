@@ -5,9 +5,10 @@ extern "C" char DAT_141a04fb0[];
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 typedef char* (*Fn2)(char*, int);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140bfbb30() {
-    char v1[72];
+    char strBuf[72];
     void* volatile slot = hkaAnimationBinding_vftable;
-    ((Fn2)hkStringPtr_ctor_a77c0)(v1, 0);
+    ((Fn2)hkStringPtr_ctor_a77c0)(strBuf, 0);
     return (void**)slot;
 }

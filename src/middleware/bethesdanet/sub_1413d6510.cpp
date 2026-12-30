@@ -68,9 +68,9 @@ struct FixedWString {
 
 }  // namespace
 
-extern "C" void* sub_1413d6510(FixedWString<1>* self /* src: GUESS (medium) */, void* world /* src: GUESS (low) */, unsigned int a3, const char* object /* src: GUESS (low) */) {
+extern "C" void* sub_1413d6510(FixedWString<1>* self /* src: GUESS (medium) */, void* world /* src: GUESS (low) */, unsigned int serverIndex /* src: GUESS (medium) */, const char* object /* src: GUESS (low) */) {
     if (world) {
-        Struct_1413d6510_v6* server = (Struct_1413d6510_v6*)(*(uintptr_t (**)(void*, unsigned int))(*(uintptr_t*)world + 8))(world, a3);
+        Struct_1413d6510_v6* server = (Struct_1413d6510_v6*)(*(uintptr_t (**)(void*, unsigned int))(*(uintptr_t*)world + 8))(world, serverIndex);
         const uint16_t* unk220 = (const uint16_t*)server->unk220;
         intptr_t nameLength = (const uint16_t*)server->unk230 - unk220;
         const uint16_t* unk240 = (const uint16_t*)&server->unk240;

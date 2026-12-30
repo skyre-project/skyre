@@ -293,6 +293,7 @@ __forceinline u64 LookupName(char* a1, PO* main) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
     u64* sentinel = (u64*)&psnapshot->unk48;
     if ((u64)psnapshot->unk50 == (u64)sentinel)
@@ -318,17 +319,17 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
         }
         case 2: {
             BuildInfo((char*)unk50, &main);
-            u64 v104 = LookupName((char*)self, &main);
-            // LookupName already took the extra reference that v104 owns
+            u64 nameNode = LookupName((char*)self, &main);
+            // LookupName already took the extra reference that nameNode owns
             int rid = main.d58;
-            long long v107[2];
-            GFxMovieDefImpl_GetCharacterCreateInfo(self->pDefImpl, v107, &rid);
-            if (v107[0]) {
+            long long createInfo[2];
+            GFxMovieDefImpl_GetCharacterCreateInfo(self->pDefImpl, createInfo, &rid);
+            if (createInfo[0]) {
                 rid = main.d58;
-                Struct_140d5e240_v40* ch = (Struct_140d5e240_v40*)((char* (*)(long long, char*, int*, long long))(*(char***)v107[0])[0x48 / 8])(
-                    v107[0], (char*)self, &rid, v107[1]);
-                if (((Struct_140d5e240_v104*)v104)->unk18)
-                    ((void (*)(char*, u64*))((char**)ch->unk00)[0x50 / 8])((char*)ch, &v104);
+                Struct_140d5e240_v40* ch = (Struct_140d5e240_v40*)((char* (*)(long long, char*, int*, long long))(*(char***)createInfo[0])[0x48 / 8])(
+                    createInfo[0], (char*)self, &rid, createInfo[1]);
+                if (((Struct_140d5e240_v104*)nameNode)->unk18)
+                    ((void (*)(char*, u64*))((char**)ch->unk00)[0x50 / 8])((char*)ch, &nameNode);
                 u64 unk30 = ch->unk30;
                 while (unk30) {
                     u64 r = ((u64(*)(u64))(*(char***)unk30)[0x98 / 8])(unk30);
@@ -340,9 +341,9 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
                     unk30 = ((Struct_140d5e240_v41*)unk30)->unk30;
                 }
                 GFxDisplayList_ReplaceDisplayObject(&self->DisplayList_DisplayObjectArray, &main, ch);
-                if (((Struct_140d5e240_v104*)v104)->unk18 && *(char*)&ch->unk96 < 0) {
-                    long long v43 = ((long long (*)(char*))(*(char***)self)[0xa8 / 8])((char*)self);
-                    GFxMovieRoot_ResolveStickyVariables(v43, (long long*)ch);
+                if (((Struct_140d5e240_v104*)nameNode)->unk18 && *(char*)&ch->unk96 < 0) {
+                    long long movieRoot = ((long long (*)(char*))(*(char***)self)[0xa8 / 8])((char*)self);
+                    GFxMovieRoot_ResolveStickyVariables(movieRoot, (long long*)ch);
                 }
                 *(u32*)&self->pRoot->Flags |= 0x400;
                 ch->unk28 = self->CurrentFrame;
@@ -355,17 +356,17 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
                 GFxLogBase_GFxCharacter_LogError((char*)&self->unk18, "%s, Sprite::ReplaceDisplayObject(): unknown cid = %d\n",
                                                  *(const char**)((Struct_140d5e240_v38*)characterHandle)->unk18, characterId);
             }
-            if ((((Struct_140d5e240_v104*)v104)->unk10)-- == 1)
-                GASStringNode_ReleaseNode((void*)v104);
+            if ((((Struct_140d5e240_v104*)nameNode)->unk10)-- == 1)
+                GASStringNode_ReleaseNode((void*)nameNode);
             HeapFree((void*)main.s0);
             break;
         }
         case 0: {
             BuildInfo((char*)unk50, &main);
-            u64 v106 = LookupName((char*)self, &main);
-            GFxSprite_AddDisplayObject(self, &main, &v106, main.f60, 0, unk50->unk10, ((u8)unk50->unk61 & 2) | 4, 0, 0);
-            if ((((Struct_140d5e240_v106*)v106)->unk10)-- == 1)
-                GASStringNode_ReleaseNode((void*)v106);
+            u64 placedName = LookupName((char*)self, &main);
+            GFxSprite_AddDisplayObject(self, &main, &placedName, main.f60, 0, unk50->unk10, ((u8)unk50->unk61 & 2) | 4, 0, 0);
+            if ((((Struct_140d5e240_v106*)placedName)->unk10)-- == 1)
+                GASStringNode_ReleaseNode((void*)placedName);
             HeapFree((void*)main.s0);
             break;
         }

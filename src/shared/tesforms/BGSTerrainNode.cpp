@@ -2094,7 +2094,7 @@ char BGSTerrainNode::CheckNodeVisible(TESObjectCELL* cell /* src: GUESS (medium)
     using slf_v25_t1 = int;
     slf_v25_t1& saved = *reinterpret_cast<slf_v25_t1*>(slf_v25 + 0xc + 0x4);
     static_assert(sizeof(slf_v25_t1) <= 0x4, "splitlocal_fix: v26 overruns its retail slot");
-    int v22, cellY, v24, savedY;
+    int v22, cellY, cellX, savedY;
     // slf_extend: v28 [rsp+0x40] = record slf_v25 + 0x14 (retail); was a stand-alone local outside the record
     using slf_v25_t2 = void*;
     slf_v25_t2& refVisitor = *reinterpret_cast<slf_v25_t2*>(slf_v25 + 0xc + 0x14);
@@ -2128,7 +2128,7 @@ char BGSTerrainNode::CheckNodeVisible(TESObjectCELL* cell /* src: GUESS (medium)
                 if (visibilityData)
                     return BitArray_TestRecordBit(visibilityData, this);
             } else {
-                TESObjectCELL_GetDataXandY(cell, &v24, &cellY);
+                TESObjectCELL_GetDataXandY(cell, &cellX, &cellY);
                 curCellY = cellY;
                 *(short*)&savedY = cellY;
                 if (*(unsigned char*)&cell->cellFlags & 1)
@@ -2137,7 +2137,7 @@ char BGSTerrainNode::CheckNodeVisible(TESObjectCELL* cell /* src: GUESS (medium)
                     worldSpace = cell->worldSpace;
                 offsetX = 0xFFFF;
                 tlsBlock = (Struct_140519e30_v12*)((char*)__readgsqword(0x58) + 8 * (unsigned long long)g_tls_index);
-                columnKey = (int)((short)v24) << 0x10;
+                columnKey = (int)((short)cellX) << 0x10;
                 saved = columnKey;
                 refVisitor = ((char*)CellMapLock);
             LABEL_14:

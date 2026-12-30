@@ -36,6 +36,7 @@ static __forceinline void SetFromFactory(long long* slot, long long a3, int id) 
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxLoadStates* sub_140df71d0(GFxLoadStates* self, GFxLoaderImpl* ploader, long long pstates, long long pbindStates) {
     long long movieDefBindStates = 0;
     *(void**)self = GRefCountImplCore_vftable;
@@ -74,13 +75,13 @@ extern "C" GFxLoadStates* sub_140df71d0(GFxLoadStates* self, GFxLoaderImpl* ploa
     ((long long*)self)[12] = weakResourceLib;
     if (!pstates)
         pstates = (long long)&ploader->unk10;
-    long long v12 = (long long)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x58, 0);
+    long long bindStatesMem = (long long)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x58, 0);
     if (pbindStates) {
-        if (v12)
-            movieDefBindStates = GFxMovieDefBindStates_ctor_f75d0((void*)v12, (void*)pbindStates);
+        if (bindStatesMem)
+            movieDefBindStates = GFxMovieDefBindStates_ctor_f75d0((void*)bindStatesMem, (void*)pbindStates);
     } else {
-        if (v12)
-            movieDefBindStates = GFxMovieDefBindStates_ctor_f7780((void*)v12, (void*)pstates);
+        if (bindStatesMem)
+            movieDefBindStates = GFxMovieDefBindStates_ctor_f7780((void*)bindStatesMem, (void*)pstates);
     }
     long long oldBindData = ((long long*)self)[2];
     if (oldBindData)

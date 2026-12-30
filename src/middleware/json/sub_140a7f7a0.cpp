@@ -16,36 +16,37 @@ extern "C" void Json_OurReader_ErrorInfo_dtor(void* p);  // 140a7c690
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
-extern "C" __int64 sub_140a7f7a0(Struct_140a7f7a0_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140a7f7a0(Struct_140a7f7a0_a1* self /* src: GUESS (medium) */) {
     __int64 result = 0;
-    while (a1->unk20) {
-        __int64 i = a1->unk20;
-        __int64 node = ((__int64*)a1->unk08)[(a1->unk10 - 1) & (a1->unk18 - 1 + i)];
+    while (self->unk20) {
+        __int64 i = self->unk20;
+        __int64 node = ((__int64*)self->unk08)[(self->unk10 - 1) & (self->unk18 - 1 + i)];
         Json_OurReader_ErrorInfo_dtor((void*)node);
-        if (a1->unk20-- == 1)
-            a1->unk18 = 0;
+        if (self->unk20-- == 1)
+            self->unk18 = 0;
     }
-    __int64 v5 = a1->unk10;
-    while (v5) {
-        result = a1->unk08;
-        --v5;
-        __int64 v6 = *(__int64*)(result + 8 * v5);
-        if (v6)
-            ((void (*)(void*, unsigned __int64))operator_delete_sized)((void*)v6, 0x40);
+    __int64 mapSize = self->unk10;
+    while (mapSize) {
+        result = self->unk08;
+        --mapSize;
+        __int64 block = *(__int64*)(result + 8 * mapSize);
+        if (block)
+            ((void (*)(void*, unsigned __int64))operator_delete_sized)((void*)block, 0x40);
     }
-    __int64 v7 = a1->unk08;
-    if (v7) {
-        unsigned __int64 sz = (unsigned __int64)a1->unk10 << 3;
+    __int64 mapBuffer = self->unk08;
+    if (mapBuffer) {
+        unsigned __int64 sz = (unsigned __int64)self->unk10 << 3;
         if (sz >= 0x1000) {
-            __int64 hdr = *(__int64*)(v7 - 8);
+            __int64 hdr = *(__int64*)(mapBuffer - 8);
             sz += 0x27;
-            if ((unsigned __int64)(v7 - hdr - 8) > 0x1F)
+            if ((unsigned __int64)(mapBuffer - hdr - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
-            v7 = hdr;
+            mapBuffer = hdr;
         }
-        ((void (*)(void*, unsigned __int64))operator_delete_sized)((void*)v7, sz);
+        ((void (*)(void*, unsigned __int64))operator_delete_sized)((void*)mapBuffer, sz);
     }
-    a1->unk10 = 0;
-    a1->unk08 = 0;
+    self->unk10 = 0;
+    self->unk08 = 0;
     return result;
 }

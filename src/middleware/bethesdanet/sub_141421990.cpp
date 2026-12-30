@@ -30,15 +30,16 @@ struct PairGuard {
 };
 }
 
-extern "C" void sub_141421990(Struct_141421990_a1* a1, const __m128* rec /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141421990(Struct_141421990_a1* self /* src: GUESS (medium) */, const __m128* rec /* src: GUESS (low) */) {
     void* mem = g_bnet_ModDetails_dtor_pItem(0x3C0);
     __m128 tmp = _mm_loadu_ps((const float*)rec);
-    void* obj = sub_14146f3a0(mem, &a1->unk1A0, a1->unk1B0, &tmp);
-    PairGuard v6;
-    v6.p = obj;
-    v6.d = bnet_DeleteObject_211d0;
+    void* obj = sub_14146f3a0(mem, &self->unk1A0, self->unk1B0, &tmp);
+    PairGuard guard;
+    guard.p = obj;
+    guard.d = bnet_DeleteObject_211d0;
     tmp = _mm_setzero_ps();
     _mm_store_ps((float*)&tmp, tmp);
-    void* sub = &a1->unk18;
-    (*(void (**)(void*, PairGuard*))(*(uint64_t*)sub))(sub, &v6);
+    void* sub = &self->unk18;
+    (*(void (**)(void*, PairGuard*))(*(uint64_t*)sub))(sub, &guard);
 }

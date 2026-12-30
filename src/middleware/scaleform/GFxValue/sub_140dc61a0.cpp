@@ -19,49 +19,50 @@ static_assert(sizeof(Struct_140dc61a0_unkF0) == 0x559, "Struct_140dc61a0_unkF0 l
 // GFxMovieRoot in sub_140dc61a0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
-extern "C" bool GASValue_ToBool(char* p1, GASEnvironment* environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, GASEnvironment* environment);  // 140d0dde0
 extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 extern "C" void GFxMovieRoot_SetModalClip(char* a, void* b, unsigned c);  // 140d52310
-extern "C" char GASObject_SetMember(char* a1, GASEnvironment* environment, void* a3, char* a4, char* a5);  // 140d13d30
+extern "C" char GASObject_SetMember(char* owner, GASEnvironment* environment, void* a3, char* newVal, char* propFlags);  // 140d13d30
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140dc61a0(char* self, GASEnvironment* environment, void** name, GASValue* value, GASPropFlags* flags) {
     if (((Struct_140dc61a0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk558 != 1)
         return GASObject_SetMember(self, environment, name, (char*)value, (char*)flags);
 
     GFxMovieRoot* object = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)environment);
-    const char* v10 = *(const char**)(*name);
+    const char* propertyName = *(const char**)(*name);
 
-    if (!crt_strcmp(v10, "disableFocusAutoRelease")) {
+    if (!crt_strcmp(propertyName, "disableFocusAutoRelease")) {
         unsigned char isKeyboardEnabled = GASValue_ToBool((char*)value, environment);
         object->Flags &= 0xFF3FFFFFu;
         object->Flags |= (unsigned)isKeyboardEnabled << 0x16;
         return 1;
     }
-    if (!crt_strcmp(v10, "alwaysEnableArrowKeys")) {
+    if (!crt_strcmp(propertyName, "alwaysEnableArrowKeys")) {
         unsigned char isRolloverDisabled = GASValue_ToBool((char*)value, environment);
         object->Flags &= 0xFCFFFFFFu;
         object->Flags |= (unsigned)isRolloverDisabled << 0x18;
         return 1;
     }
-    if (!crt_strcmp(v10, "alwaysEnableKeyboardPress")) {
+    if (!crt_strcmp(propertyName, "alwaysEnableKeyboardPress")) {
         unsigned char isTabDisabled = GASValue_ToBool((char*)value, environment);
         object->Flags &= 0xF3FFFFFFu;
         object->Flags |= (unsigned)isTabDisabled << 0x1A;
         return 1;
     }
-    if (!crt_strcmp(v10, "disableFocusRolloverEvent")) {
+    if (!crt_strcmp(propertyName, "disableFocusRolloverEvent")) {
         unsigned char isArrowDisabled = GASValue_ToBool((char*)value, environment);
         object->Flags &= 0xCFFFFFFFu;
         object->Flags |= (unsigned)isArrowDisabled << 0x1C;
         return 1;
     }
-    if (!crt_strcmp(v10, "disableFocusKeys")) {
+    if (!crt_strcmp(propertyName, "disableFocusKeys")) {
         unsigned char isFocusVisible = GASValue_ToBool((char*)value, environment);
         object->Flags &= 0x3FFFFFFFu;
         object->Flags |= (unsigned)isFocusVisible << 0x1E;
         return 1;
     }
-    if (crt_strcmp(v10, "modalClip"))
+    if (crt_strcmp(propertyName, "modalClip"))
         return GASObject_SetMember(self, environment, name, (char*)value, (char*)flags);
 
     GFxASCharacter* pmovie = GASValue_ToASCharacter((char*)value, environment);

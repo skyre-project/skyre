@@ -20,27 +20,28 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkbEventsFromRangeModifierInternalState* sub_140ae3440(hkbEventsFromRangeModifierInternalState* a1, char a2) {
-    int v2 = a1->wasActiveInPreviousFrame.capacityAndFlags;
-    a1->wasActiveInPreviousFrame.size = 0;
-    if (v2 >= 0) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbEventsFromRangeModifierInternalState* sub_140ae3440(hkbEventsFromRangeModifierInternalState* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    int capacity = self->wasActiveInPreviousFrame.capacityAndFlags;
+    self->wasActiveInPreviousFrame.size = 0;
+    if (capacity >= 0) {
         void* obj = hkContainerHeapAllocator_s_alloc;
         Struct_140ae3440_vt* vt = (Struct_140ae3440_vt*)*(void***)obj;
-        (*(void (**)(void*, void*, unsigned int))vt->unk20)(obj, a1->wasActiveInPreviousFrame.data, v2 & 0x3FFFFFFF);
+        (*(void (**)(void*, void*, unsigned int))vt->unk20)(obj, self->wasActiveInPreviousFrame.data, capacity & 0x3FFFFFFF);
     }
-    a1->wasActiveInPreviousFrame.data = 0;
-    a1->wasActiveInPreviousFrame.capacityAndFlags = 0x80000000u;
-    *(void**)a1 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x20);
-        return a1;
+    self->wasActiveInPreviousFrame.data = 0;
+    self->wasActiveInPreviousFrame.capacityAndFlags = 0x80000000u;
+    *(void**)self = hkBaseObject_vftable;
+    if ((deleteFlags & 1) == 0)
+        return self;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(void*, int))crt_global_delete)(self, 0x20);
+        return self;
     }
-    unsigned short v5 = a1->memSizeAndFlags;
-    unsigned int v6 = (v5 == 0xFFFF) ? 0x20u : (unsigned int)v5;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned int allocSize = (memSize == 0xFFFF) ? 0x20u : (unsigned int)memSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj2 = tls->heap;
-    obj2->blockFree(a1, v6);
-    return a1;
+    obj2->blockFree(self, allocSize);
+    return self;
 }

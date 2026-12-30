@@ -18,18 +18,18 @@ struct BStr {
 };
 }
 
-extern "C" void sub_140c72390(char* a1, hkOstream* os /* src: FO4_PDB */ /* name src: FO4_PDB */, float r /* name src: FO4_PDB */) {
+extern "C" void sub_140c72390(char* options /* src: GUESS (medium) */, hkOstream* os /* src: FO4_PDB */ /* name src: FO4_PDB */, float r /* name src: FO4_PDB */) {
     BStr s;
     s.cap = 0x80000080;
     s.data = s.buf;
     s.len = 1;
     s.buf[0] = 0;
-    if (a1[0x78] == 0) {
+    if (options[0x78] == 0) {
         hkFloatParseUtil_calcFloatTextWithPoint(r, (char*)&s);
     } else {
         unsigned bits = *(unsigned*)&r;
         hkStringBuf_printf((char*)&s, "x%08x", bits);
-        if (a1[0x79]) {
+        if (options[0x79]) {
             BStr t;
             t.cap = 0x80000080;
             t.data = t.buf;

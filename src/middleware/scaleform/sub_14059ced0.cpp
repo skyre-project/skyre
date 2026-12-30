@@ -40,6 +40,7 @@ extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_14059ced0(char* String2, Struct_14059ced0_a2* out /* src: GUESS (medium) */) {
     unsigned int entryCount = g_MarketplaceDataProducer_Shutdown_BSTArrayBase;
     unsigned int index = 0;
@@ -47,17 +48,17 @@ extern "C" char sub_14059ced0(char* String2, Struct_14059ced0_a2* out /* src: GU
         return 0;
     const char* unk00 = str_Empty_19;
     for (;;) {
-        const char* v7 = str_Empty_19;
+        const char* candidateName = str_Empty_19;
         long long entryOffset = 0x20LL * index;
         void* entryName = *(void**)((char*)g_pSourceEntry + entryOffset);
         if (entryName)
-            v7 = (const char*)entryName;
+            candidateName = (const char*)entryName;
         if (!String2) {
             if (entryName)
                 goto next;
             goto found;
         }
-        if (!_stricmp(v7, String2))
+        if (!_stricmp(candidateName, String2))
             goto found;
         entryCount = g_MarketplaceDataProducer_Shutdown_BSTArrayBase;
     next:

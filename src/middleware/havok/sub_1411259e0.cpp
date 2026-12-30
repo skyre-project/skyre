@@ -141,7 +141,7 @@ extern "C" char vtbl_141a98788[];
 extern "C" char DAT_1419c09c0[];
 
 extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* oldJob, void* jobOut, int waitStatus);  // 140bf9980
-extern "C" void hkAabbTree_linearCast_39f00(void* a1, void* a2, void* a3, void* a4, float a5, void* a6, int a7);  // 141139f00
+extern "C" void hkAabbTree_linearCast_39f00(void* tree, void* a2, void* rayPts, void* hitCallback, float maxFrac, void* hitOut, int hitLimit);  // 141139f00
 extern "C" void hkAabbTreeQueryUtils_castAabb(void* tree, void* unused, void* cast, void* collector, float radius, void* leavesOut, int maxLeaves);  // 141139950
 extern "C" void sub_14115b250(void* result, void* tree, void* input, void* collector, float tolerance);
 
@@ -200,7 +200,7 @@ struct LinearCastCollector {
 
 struct Opaque_1411259e0_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCriticalSection, Struct_1411259e0_a2* a2) {
+extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCriticalSection, Struct_1411259e0_a2* castJob /* src: GUESS (medium) */) {
     Struct_1411259e0_tls* tls = (Struct_1411259e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1411259e0_cur* cur = (Struct_1411259e0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -210,7 +210,7 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
-    Struct_1411259e0_src* src = (Struct_1411259e0_src*)a2->unk20;
+    Struct_1411259e0_src* src = (Struct_1411259e0_src*)castJob->unk20;
 
     FixedBufferCollector fixedColl;
     Aabb aabb;
@@ -245,10 +245,10 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
     collector.field90 = *(__m128*)&src->unk50[0];
     collector.fieldB8 = src->unk90;
 
-    if (a2->unk40 > 0) {
+    if (castJob->unk40 > 0) {
         int64_t offset = 0;
         do {
-            Struct_1411259e0_cmd* cmd = (Struct_1411259e0_cmd*)((uint8_t*)a2->unk38 + offset);
+            Struct_1411259e0_cmd* cmd = (Struct_1411259e0_cmd*)((uint8_t*)castJob->unk38 + offset);
             uint64_t pts = cmd->unk28;
             uint32_t cap = cmd->unk30;
             fixedColl.points = pts;
@@ -280,7 +280,7 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
 
             Struct_1411259e0_coll2* coll2 = (Struct_1411259e0_coll2*)cmd->unk20;
             float tol = cmd->unk14;
-            if (a2->unk48 != nullptr) {
+            if (castJob->unk48 != nullptr) {
                 castIn.userData = 0;
                 uint8_t* sh = (uint8_t*)coll2->unk00;
                 (*(void(__fastcall**)(void*, void*, float, void*))(*(uint64_t*)sh + 0x38))(
@@ -289,7 +289,7 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
                 __m128 half = _mm_shuffle_ps(hkQuadRealHalf, hkQuadRealHalf, 0);
                 __m128 one = kVec4_1_copy2;
                 __m128 ext = _mm_sub_ps(vmax, aabb.min);
-                void* bp = a2->unk48;
+                void* bp = castJob->unk48;
                 castIn.userData = 0;
                 __m128 half2 = _mm_shuffle_ps(half, half, 0);
                 __m128 invHalf = _mm_sub_ps(one, half2);
@@ -310,15 +310,15 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
                 __m128 center = _mm_mul_ps(_mm_add_ps(vmax, aabb.min), half);
                 __m128 ext = _mm_mul_ps(_mm_sub_ps(vmax, aabb.min), half);
                 __m128 endPt = _mm_add_ps(center, diff);
-                void* p50 = a2->unk50;
-                if (p50 != 0 || a2->unk58 != 0) {
+                void* aabbTreeRoot = castJob->unk50;
+                if (aabbTreeRoot != 0 || castJob->unk58 != 0) {
                     castIn.from = center;
                     castIn.to = endPt;
                     castIn.halfExtents = ext;
-                    hkAabbTree_linearCast_39f00(p50, &aabb, &castIn, &collector.vftable2, 0.0f, 0, 0);
-                    hkAabbTreeQueryUtils_castAabb(a2->unk58, &aabb, &castIn, &collector.vftable3, 0.0f, 0, 0);
+                    hkAabbTree_linearCast_39f00(aabbTreeRoot, &aabb, &castIn, &collector.vftable2, 0.0f, 0, 0);
+                    hkAabbTreeQueryUtils_castAabb(castJob->unk58, &aabb, &castIn, &collector.vftable3, 0.0f, 0, 0);
                 }
-                void* tree = a2->unk60;
+                void* tree = castJob->unk60;
                 if (tree != 0) {
                     castIn.from = center;
                     castIn.to = endPt;
@@ -329,7 +329,7 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
             ++i;
             cmd->unk34 = fixedColl.numPoints;
             offset += 0x40;
-        } while (i < a2->unk40);
+        } while (i < castJob->unk40);
     }
 
     Struct_1411259e0_tls2* tls2 = (Struct_1411259e0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
@@ -341,5 +341,5 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
         tls2->unk08 = (uint64_t)&cur2->unk10;
     }
 
-    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)a2, a2, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)castJob, castJob, 0);
 }

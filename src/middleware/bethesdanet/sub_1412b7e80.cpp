@@ -45,15 +45,15 @@ struct Arg2Guard {
 };
 }  // namespace
 
-extern "C" uint64_t sub_1412b7e80(Struct_1412b7e80_a1* a1, FuncStorage* a2) {
-    Arg2Guard guard{a2};
+extern "C" uint64_t sub_1412b7e80(Struct_1412b7e80_a1* owner /* src: GUESS (medium) */, FuncStorage* source /* src: GUESS (medium) */) {
+    Arg2Guard guard{source};
 
-    FuncStorage* dst = (FuncStorage*)&a1->unk48;
+    FuncStorage* dst = (FuncStorage*)&owner->unk48;
     FuncStorage tmp1;
     FuncStorage tmp2;
 
     tmp1.impl = nullptr;
-    FuncBase* srcImpl = a2->impl;
+    FuncBase* srcImpl = source->impl;
     FuncBase* copied = nullptr;
     if (srcImpl) {
         copied = srcImpl->Copy(&tmp1);
@@ -90,9 +90,9 @@ extern "C" uint64_t sub_1412b7e80(Struct_1412b7e80_a1* a1, FuncStorage* a2) {
         toDestroy->DeleteThis((void*)toDestroy != (void*)&tmp1);
     }
 
-    void* handler = a1->unk80;
-    if (handler && a1->unk10 == 0 && a1->unk28 > 0) {
-        (*(void (**)(void*, void*))(*(char**)handler + 0x10))(handler, &a1->unk18);
+    void* handler = owner->unk80;
+    if (handler && owner->unk10 == 0 && owner->unk28 > 0) {
+        (*(void (**)(void*, void*))(*(char**)handler + 0x10))(handler, &owner->unk18);
     }
 
     return 0;

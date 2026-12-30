@@ -10,22 +10,23 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void hkpSerializedAgentNnEntry_dtor_a68b0(hkpSerializedAgentNnEntry*, char);  // 140ba68b0
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkpSerializedAgentNnEntry* sub_140b9c500(hkpSerializedAgentNnEntry* a1, char a2) {
-    hkpSerializedAgentNnEntry_dtor_a68b0(a1, a2);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x170);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpSerializedAgentNnEntry* sub_140b9c500(hkpSerializedAgentNnEntry* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    hkpSerializedAgentNnEntry_dtor_a68b0(self, flags);
+    if ((flags & 1) == 0)
+        return self;
+    if ((flags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x170);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v5;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v5 = 0x170;
+        allocSize = 0x170;
     else
-        v5 = w;
+        allocSize = w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v5);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

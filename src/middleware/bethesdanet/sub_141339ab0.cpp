@@ -41,14 +41,14 @@ struct StrGuard {
 };
 }
 
-extern "C" long long* sub_141339ab0(Struct_141339ab0_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" long long* sub_141339ab0(Struct_141339ab0_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* argText /* src: GUESS (medium) */, void* argSize /* src: GUESS (medium) */) {
     void* unk08 = self->unk08;
     StrGuard g;
     const char* src = self->unk10;
     if (!src) src = str_Empty_19;
     g.init(src);
     Tmp t;
-    long long* functional = bnet_std_Functional_ctor_32ca0(&t, &unk08, a3, a4);
+    long long* functional = bnet_std_Functional_ctor_32ca0(&t, &unk08, argText, argSize);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

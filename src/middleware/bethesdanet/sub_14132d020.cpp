@@ -28,7 +28,7 @@ extern "C" void bnet_Mods_SearchBundlesParams_dtor(char* self);  // 141336f00
 extern "C" void DestroyObject_3b840(void*** a);  // 14133b840
 extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* self);  // 14133d920
 extern "C" void bnet_Mods_SearchBundlesParams_ctor(void* a1);  // 1413356d0
-extern "C" void* bnet_Mods_StartSearchBundles(void* out, unsigned int a2, void* a3, void* a4);  // 1412e5910
+extern "C" void* bnet_Mods_StartSearchBundles(void* out, unsigned int language, void* a3, void* factory);  // 1412e5910
 
 extern "C" char vtbl_141aef698[];
 extern "C" char vtbl_141aefdd0[];
@@ -126,9 +126,9 @@ struct AsyncReqAlloc {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int64_t sub_14132d020(Struct_14132d020_a1* a1, StdFunc* a2) {
-    int64_t v3 = -1;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
+extern "C" int64_t sub_14132d020(Struct_14132d020_a1* self /* src: GUESS (medium) */, StdFunc* callback /* src: GUESS (medium) */) {
+    int64_t result = -1;
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
         SearchParams params;
         bnet_Mods_SearchParams_SetDefaults((char*)&params);
         params.f0 = 0xC;
@@ -172,13 +172,13 @@ extern "C" int64_t sub_14132d020(Struct_14132d020_a1* a1, StdFunc* a2) {
             cb.deleter((void***)cb.callablePtr);
         cb.callablePtr = nullptr;
 
-        v3 = req.handle;
-        if (v3 != -1) {
-            void* v7 = new AsyncReqAlloc(&req, (char*)a2);
-            BSPlatform_BSAsyncRequestMap_Add(v3, (unsigned long long)v7);
-            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)v3, "bnet::Mods::SearchDefaultBundles", 0, 0);
+        result = req.handle;
+        if (result != -1) {
+            void* asyncRequest = new AsyncReqAlloc(&req, (char*)callback);
+            BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)asyncRequest);
+            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::SearchDefaultBundles", 0, 0);
         }
     }
-    a2->~StdFunc();
-    return v3;
+    callback->~StdFunc();
+    return result;
 }

@@ -2,15 +2,15 @@
 // Conditional callback invoke: if a1[1] is set, call it with *a1, then clear *a1; returns the call result.
 #include <windows.h>
 typedef void* (*sub_141310d60_fn)(void*);
-extern "C" void* sub_141310d60(void** a1) {
+extern "C" void* sub_141310d60(void** self /* src: GUESS (medium) */) {
     try {
-        sub_141310d60_fn f = (sub_141310d60_fn)a1[1];
+        sub_141310d60_fn f = (sub_141310d60_fn)self[1];
         void* result = (void*)f;
         if (f) {
-            result = f(*a1);
-            *a1 = 0;
+            result = f(*self);
+            *self = 0;
         } else {
-            *a1 = 0;
+            *self = 0;
         }
         return result;
     } catch (...) {

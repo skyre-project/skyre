@@ -8,8 +8,8 @@ extern "C" __int64 MainMenu_ProcessStartButtonPress(void* p);  // 14095c490
 extern "C" void* DAT_143230530;
 extern "C" void* DAT_143258220;
 
-extern "C" __int64 sub_140959290(FxDelegateArgs* self, __int64 a2) {
-    void* v = BSStreamSystemUtility_QInstance((__int64)self, a2);
+extern "C" __int64 sub_140959290(FxDelegateArgs* self, __int64 startArgs /* src: GUESS (medium) */) {
+    void* v = BSStreamSystemUtility_QInstance((__int64)self, startArgs);
     if ((*(unsigned char (**)(void*))(*(char**)v + 0x38))(v))
         Main_MoviePlayer_Initialize(appMain, 0);
     return MainMenu_ProcessStartButtonPress(pMainMenu_G);

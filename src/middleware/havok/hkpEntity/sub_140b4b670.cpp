@@ -12,17 +12,17 @@
 extern "C" void hkpCollidable_BoundingVolumeData_deallocate(void*);  // 140b3b540
 extern "C" void hkpCollidable_BoundingVolumeData_allocate(void*, unsigned);  // 140b3b5d0
 extern "C" void hkpEntity_updateCachedAabb(hkpWorldObject*);  // 140b4b750
-extern "C" void sub_140b4b670(hkpEntity* self, hkpWorld* p2, hkpShape* p3) {
+extern "C" void sub_140b4b670(hkpEntity* self, hkpWorld* world /* src: GUESS (medium) */, hkpShape* shape /* src: GUESS (medium) */) {
     if (self->collidable.boundingVolumeData.childShapeAabbs != nullptr) hkpCollidable_BoundingVolumeData_deallocate(&self->collidable.boundingVolumeData.min);
-    if (p2 != nullptr && p3 != 0) {
+    if (world != nullptr && shape != 0) {
         bool b = false;
-        unsigned u = ((unsigned*)&p2->collisionDispatcher->hasAlternateType[0])[(long long)(int)p3->type];
+        unsigned u = ((unsigned*)&world->collisionDispatcher->hasAlternateType[0])[(long long)(int)shape->type];
         char* o;
         if ((char)u < 0) {
-            o = (char*)p3->getContainer();
+            o = (char*)shape->getContainer();
         } else {
             if (((u >> 8) & 1) == 0) return;
-            o = (char*)p3->getContainer();
+            o = (char*)shape->getContainer();
             b = true;
         }
         if ((unsigned char)(self->motion.type - 4) > 1 || !b) {

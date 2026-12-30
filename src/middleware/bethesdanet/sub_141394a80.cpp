@@ -2,7 +2,7 @@
 // sub_141394a80: invokes sub_14138c050 with a ref-counted handle copy and transfers the returned deleter pair to out.
 #include <intrin.h>
 
-extern "C" void** bnet_std_Functional_ctor_8c050(void** self, void** a2, void** out, unsigned long long a4);  // 14138c050
+extern "C" void** bnet_std_Functional_ctor_8c050(void** self, void** source, void** out, unsigned long long storageSize);  // 14138c050
 
 namespace {
 struct RefCtrl {
@@ -32,13 +32,13 @@ struct Unique {
 };
 }
 
-extern "C" void** sub_141394a80(void** a1, void** out /* src: GUESS (medium) */, void** buffer /* src: GUESS (low) */, unsigned long long room /* src: GUESS (medium) */) {
-    RefCtrl* c = (RefCtrl*)a1[2];
+extern "C" void** sub_141394a80(void** source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void** buffer /* src: GUESS (low) */, unsigned long long room /* src: GUESS (medium) */) {
+    RefCtrl* c = (RefCtrl*)source[2];
     if (c) {
         _InterlockedIncrement(&c->count);
-        c = (RefCtrl*)a1[2];
+        c = (RefCtrl*)source[2];
     }
-    Shared sh{a1[1], c};
+    Shared sh{source[1], c};
     Unique uq;
     void** res = bnet_std_Functional_ctor_8c050((void**)&uq, (void**)&sh, buffer, room);
     out[0] = res[0];

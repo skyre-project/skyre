@@ -36,12 +36,12 @@ static_assert(sizeof(Struct_14112db10_a2) == 0x90, "Struct_14112db10_a2 layout")
 }
 
 extern "C" __int64 hkpMoppDefaultAssembler_initTopDown(__int64 self, __int64 node, __int64 reference, __int64 target, __int64 rescale);  // 14112c260
-extern "C" unsigned __int64 hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(void* self, void* node, void* rightNode, void* a4);  // 14112c2d0
+extern "C" unsigned __int64 hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(void* self, void* node, void* rightNode, void* leftNode);  // 14112c2d0
 extern "C" int hkpMoppDefaultAssembler_assembleNonTerminalCommand(hkpMoppDefaultAssembler* self, void* node, void* parentInfo, void* info, unsigned char* rescale);  // 14112c360
 extern "C" void hkpMoppDefaultAssembler_fixScale(void* a1, void* a2);  // 14112d510
 extern "C" unsigned char* sub_14112dae0(void* a1, void* result, void* a3, void* a4);
 extern "C" void hkpMoppDefaultAssembler_releaseNode(hkpMoppDefaultAssembler* self, char* a2);  // 14112e750
-extern "C" __int64 hkpMoppAssemblerNodeInfo_ctor(__int64 a1, __int64 parent, int* source, __int64 space);  // 14112e7b0
+extern "C" __int64 hkpMoppAssemblerNodeInfo_ctor(__int64 dest, __int64 parent, int* source, __int64 space);  // 14112e7b0
 
 namespace {
 struct StateBlock {
@@ -57,67 +57,67 @@ struct TempInfo {
 };
 }  // namespace
 
-extern "C" int sub_14112db10(hkpMoppDefaultAssembler* a1, Struct_14112db10_a2* node /* src: GUESS (medium) */, void* parent /* src: GUESS (low) */, StateBlock* state /* src: GUESS (low) */) {
+extern "C" int sub_14112db10(hkpMoppDefaultAssembler* assembler /* src: GUESS (low) */, Struct_14112db10_a2* node /* src: GUESS (medium) */, void* parent /* src: GUESS (low) */, StateBlock* state /* src: GUESS (low) */) {
     if (node->unk3C)
         return 3;
 
-    if (state->val0 <= a1->unk30 && (state->val0 % a1->unk90) == 0 && !state->flag4) {
+    if (state->val0 <= assembler->unk30 && (state->val0 % assembler->unk90) == 0 && !state->flag4) {
         state->flag4 = 1;
         int res = -1;
-        int saved30 = a1->unk30;
+        int saved30 = assembler->unk30;
         if (!node->unk3C) {
             do {
                 StateBlock subState = *state;
-                int saved14 = ((Struct_14112db10_unk20*)a1->unk20)->unk14;
-                res = sub_14112db10(a1, node, parent, &subState);
-                if (a1->unk40 > a1->unk3C)
+                int saved14 = ((Struct_14112db10_unk20*)assembler->unk20)->unk14;
+                res = sub_14112db10(assembler, node, parent, &subState);
+                if (assembler->unk40 > assembler->unk3C)
                     break;
-                if (saved14 == ((Struct_14112db10_unk20*)a1->unk20)->unk14) {
-                    int cur30 = a1->unk30;
+                if (saved14 == ((Struct_14112db10_unk20*)assembler->unk20)->unk14) {
+                    int cur30 = assembler->unk30;
                     if (cur30 < 0)
                         break;
-                    a1->unk30 = cur30 - a1->unk90;
+                    assembler->unk30 = cur30 - assembler->unk90;
                 }
             } while (!node->unk3C);
         }
-        a1->unk30 = saved30;
+        assembler->unk30 = saved30;
         state->flag4 = 0;
         return res;
     }
 
     if (node->unk08) {
-        hkpMoppDefaultAssembler_fixScale(a1, node);
+        hkpMoppDefaultAssembler_fixScale(assembler, node);
         void* dummy;
-        if (*sub_14112dae0(a1, &dummy, node, state))
-            return hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(a1, node, parent, state);
+        if (*sub_14112dae0(assembler, &dummy, node, state))
+            return hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(assembler, node, parent, state);
         return -1;
     }
 
     TempInfo temp;
     temp.flag = 0;
     temp.val = -1;
-    hkpMoppDefaultAssembler_initTopDown((__int64)a1, (__int64)node, (__int64)parent, (__int64)state, (__int64)&temp);
+    hkpMoppDefaultAssembler_initTopDown((__int64)assembler, (__int64)node, (__int64)parent, (__int64)state, (__int64)&temp);
 
     int resRight = -1;
     char* childRight = (char*)node->unk88;
     StateBlock childState;
     if (childRight) {
-        hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)state, (int*)childRight, (__int64)((Struct_14112db10_a1*)a1)->unk50);
-        resRight = sub_14112db10(a1, (Struct_14112db10_a2*)childRight, state, &childState);
+        hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)state, (int*)childRight, (__int64)((Struct_14112db10_a1*)assembler)->unk50);
+        resRight = sub_14112db10(assembler, (Struct_14112db10_a2*)childRight, state, &childState);
         if (resRight >= 0)
-            hkpMoppDefaultAssembler_releaseNode(a1, childRight);
+            hkpMoppDefaultAssembler_releaseNode(assembler, childRight);
     }
 
     char* childLeft = (char*)node->unk80;
     if (childLeft) {
-        hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)state, (int*)childLeft, (__int64)((Struct_14112db10_a1*)a1)->unk50);
-        int resLeft = sub_14112db10(a1, (Struct_14112db10_a2*)childLeft, state, &childState);
+        hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)state, (int*)childLeft, (__int64)((Struct_14112db10_a1*)assembler)->unk50);
+        int resLeft = sub_14112db10(assembler, (Struct_14112db10_a2*)childLeft, state, &childState);
         if (resLeft >= 0) {
-            hkpMoppDefaultAssembler_releaseNode(a1, childLeft);
+            hkpMoppDefaultAssembler_releaseNode(assembler, childLeft);
             if (resRight >= 0) {
-                if (*sub_14112dae0(a1, &childLeft, node, state)) {
-                    ++a1->unk40;
-                    return hkpMoppDefaultAssembler_assembleNonTerminalCommand(a1, node, parent, state, &temp.flag) + resLeft + resRight;
+                if (*sub_14112dae0(assembler, &childLeft, node, state)) {
+                    ++assembler->unk40;
+                    return hkpMoppDefaultAssembler_assembleNonTerminalCommand(assembler, node, parent, state, &temp.flag) + resLeft + resRight;
                 }
             }
         }

@@ -127,7 +127,7 @@ extern "C" void FixedString_512_Append(Struct_14146ba70_text* self, const char* 
 extern "C" void* bnet_DeleteObject_8be50(void* p);  // 14138be50
 extern "C" void* bnet_Subscription_ctor(void* operation);  // 141390450
 extern "C" void* bnet_DeleteObject_5d080(void* p);  // 14145d080
-extern "C" long long FixedString_FixedString_Copy_627a0(void* a1, void* a2);  // 1414627a0
+extern "C" long long FixedString_FixedString_Copy_627a0(void* dest, void* source);  // 1414627a0
 
 extern "C" unsigned int DAT_1420d5020;  // log channel
 extern "C" void* (*DAT_143356368)(unsigned long long size);  // allocate

@@ -40,7 +40,7 @@ extern "C" __m128 DAT_1419ba670;
 extern "C" __m128 DAT_1419ba680;
 extern "C" __m128 DAT_141a98810;
 
-extern "C" void sub_14113aa90(Struct_14113aa90_a1* tree /* src: GUESS (low) */, const __m128* from /* src: GUESS (low) */, const __m128* a3, void* collector /* src: GUESS (low) */, float maxFraction /* src: GUESS (low) */) {
+extern "C" void sub_14113aa90(Struct_14113aa90_a1* tree /* src: GUESS (low) */, const __m128* from /* src: GUESS (low) */, const __m128* toPt /* src: GUESS (medium) */, void* collector /* src: GUESS (low) */, float maxFraction /* src: GUESS (low) */) {
     if (!tree)
         return;
 
@@ -50,7 +50,7 @@ extern "C" void sub_14113aa90(Struct_14113aa90_a1* tree /* src: GUESS (low) */, 
 
     __m128 zero = kVec4_Zero_copy2;
     __m128 rayStart = *from;
-    __m128 rayDelta = _mm_sub_ps(*a3, rayStart);
+    __m128 rayDelta = _mm_sub_ps(*toPt, rayStart);
     __m128 maxT = _mm_set_ss(maxFraction);
     maxT = _mm_shuffle_ps(maxT, maxT, 0);
 

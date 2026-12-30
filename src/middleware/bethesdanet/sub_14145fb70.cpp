@@ -6,10 +6,10 @@ struct MoveObj {
     void* fn;
 };
 
-extern "C" MoveObj* sub_14145fb70(MoveObj* self, void** a2) {
+extern "C" MoveObj* sub_14145fb70(MoveObj* self, void** source /* src: GUESS (high) */) {
     try {
-        void* v = *a2;
-        *a2 = 0;
+        void* v = *source;
+        *source = 0;
         self->p = v;
         self->fn = (void*)&bnet_DeleteObject_5d000;
     } catch (...) {

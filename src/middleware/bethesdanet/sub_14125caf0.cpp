@@ -21,14 +21,14 @@ extern "C" char DAT_141b58020[];
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 
-extern "C" void sub_14125caf0(Struct_14125caf0_a1* a1) {
-    a1->unk00 = -1;
-    a1->unk04 = 5;
-    BSString_Set_0d710((BSStr*)&a1->unk08, str_Empty_19, 0);
-    BSString_Set_0d710((BSStr*)&a1->unk18, str_Empty_19, 0);
-    BSString_Set_0d710((BSStr*)&a1->unk28, str_Empty_19, 0);
-    void* v = a1->unk38;
-    a1->unk38 = 0;
+extern "C" void sub_14125caf0(Struct_14125caf0_a1* self /* src: GUESS (high) */) {
+    self->unk00 = -1;
+    self->unk04 = 5;
+    BSString_Set_0d710((BSStr*)&self->unk08, str_Empty_19, 0);
+    BSString_Set_0d710((BSStr*)&self->unk18, str_Empty_19, 0);
+    BSString_Set_0d710((BSStr*)&self->unk28, str_Empty_19, 0);
+    void* v = self->unk38;
+    self->unk38 = 0;
     if (v) {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);

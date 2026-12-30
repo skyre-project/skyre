@@ -18,11 +18,11 @@ struct Dt32 {
 };
 }
 
-extern "C" void sub_1412f40f0(void* object /* src: GUESS (low) */, void* a2) {
+extern "C" void sub_1412f40f0(void* object /* src: GUESS (low) */, void* other /* src: GUESS (high) */) {
     char savedRecord[56];
     Dt8 dt;
     Dt32 savedTail;
     BSPlatform_CatalogFulfillment_ctor(savedRecord, object);
-    BSPlatform_CatalogFulfillment_assign(object, a2);
-    BSPlatform_CatalogFulfillment_assign(a2, savedRecord);
+    BSPlatform_CatalogFulfillment_assign(object, other);
+    BSPlatform_CatalogFulfillment_assign(other, savedRecord);
 }

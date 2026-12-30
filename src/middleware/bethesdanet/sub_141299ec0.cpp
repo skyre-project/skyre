@@ -29,36 +29,37 @@ extern "C" void bnet_Buffer_Close_6dff0(void* p);  // 14126dff0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_141299ec0(Struct_141299ec0_a1* a1) {
-    if (a1->unk1E4)
-        a1->unk1E4 = 0;
-    if (a1->unk1D8) {
-        void* v2 = a1->unk198;
-        if (v2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141299ec0(Struct_141299ec0_a1* self /* src: GUESS (medium) */) {
+    if (self->unk1E4)
+        self->unk1E4 = 0;
+    if (self->unk1D8) {
+        void* bufferPtr = self->unk198;
+        if (bufferPtr) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
-                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v2);
+                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(bufferPtr);
             }
-            a1->unk198 = 0;
-            a1->unk1A0 = 0;
-            a1->unk1A8 = 0;
+            self->unk198 = 0;
+            self->unk1A0 = 0;
+            self->unk1A8 = 0;
         }
-        a1->unk1D8 = 0;
+        self->unk1D8 = 0;
     }
-    if (a1->unk190) {
-        bnet_Buffer_Close_6dff0(&a1->unk128);
-        a1->unk190 = 0;
+    if (self->unk190) {
+        bnet_Buffer_Close_6dff0(&self->unk128);
+        self->unk190 = 0;
     }
-    if (a1->unk120) {
-        if (a1->unk00) {
+    if (self->unk120) {
+        if (self->unk00) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
-                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(a1->unk00);
+                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(self->unk00);
             }
-            a1->unk00 = 0;
-            a1->unk08 = 0;
-            a1->unk10 = 0;
+            self->unk00 = 0;
+            self->unk08 = 0;
+            self->unk10 = 0;
         }
-        a1->unk120 = 0;
+        self->unk120 = 0;
     }
 }

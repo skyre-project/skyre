@@ -136,26 +136,26 @@ __forceinline static void relKey(long long k) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140cf4800(GFxMovieRoot* root /* src: GUESS (medium) */, GFxValue* tag /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */, char* a4, unsigned argumentCount /* src: GUESS (medium) */) {
-    unsigned v5 = argumentCount;
+extern "C" void sub_140cf4800(GFxMovieRoot* root /* src: GUESS (medium) */, GFxValue* tag /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */, char* argBase /* src: GUESS (medium) */, unsigned argumentCount /* src: GUESS (medium) */) {
+    unsigned pendingArgs = argumentCount;
     char tmp[32];
-    char v40[256];
+    char pathBuffer[256];
     Struct_140cf4800_key* key;
-    GFxSprite* v8 = root->pLevel0Movie;
-    Struct_140cf4800_v12* env = (Struct_140cf4800_v12*)(*(CtxFn*)(*(char**)v8 + 0xe0))(v8);
-    char* v29;
+    GFxSprite* baseSprite = root->pLevel0Movie;
+    Struct_140cf4800_v12* env = (Struct_140cf4800_v12*)(*(CtxFn*)(*(char**)baseSprite + 0xe0))(baseSprite);
+    char* resultVal;
     if (!str) {
         Struct_140cf4800_c* c = (Struct_140cf4800_c*)env->unkF0;
-        v29 = GASEnvironment_OperatorNew_2c5e0((char*)env, c->unk550, &c->unk18, 0, -1);
-        void* t = GASValue_ctor_0bb00(tmp, v29);
+        resultVal = GASEnvironment_OperatorNew_2c5e0((char*)env, c->unk550, &c->unk18, 0, -1);
+        void* t = GASValue_ctor_0bb00(tmp, resultVal);
         GFxMovieRoot_ASValue2GFxValue(root, (char*)env, t, tag);
         GASValue_dtor(tmp);
-        relRef(v29);
+        relRef(resultVal);
         return;
     }
     if (argumentCount && (int)(argumentCount - 1) > -1) {
         long long n = argumentCount;
-        char* p = (char*)&((GFxValue*)a4)[(int)(argumentCount - 1)];
+        char* p = (char*)&((GFxValue*)argBase)[(int)(argumentCount - 1)];
         do {
             tmp[0] = 0;
             GFxMovieRoot_GFxValue2ASValue((char*)root, p, tmp);
@@ -176,13 +176,13 @@ extern "C" void sub_140cf4800(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
     if (!dot) {
         key = (Struct_140cf4800_key*)GASStringManager_CreateStringNode_09c80(ctxf0->unk4F8, str);
         ++key->unk10;
-        v29 = GASEnvironment_OperatorNew_2c5e0((char*)env, env->unkF0->unk550, &key, argumentCount, -1);
+        resultVal = GASEnvironment_OperatorNew_2c5e0((char*)env, env->unkF0->unk550, &key, argumentCount, -1);
         relKey((long long)key);
     } else {
-        Struct_140cf4800_v18* v18 = ctxf0->unk550;
-        if (v18) {
-            v18->unk10 = (v18->unk10 + 1) & 0x8fffffffu;
-            v18 = ctxf0->unk550;
+        Struct_140cf4800_v18* scope = ctxf0->unk550;
+        if (scope) {
+            scope->unk10 = (scope->unk10 + 1) & 0x8fffffffu;
+            scope = ctxf0->unk550;
         }
         unsigned long long lim = 0x100;
         const char* path = str;
@@ -191,9 +191,9 @@ extern "C" void sub_140cf4800(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
             if (!d) {
                 key = (Struct_140cf4800_key*)GASStringManager_CreateStringNode_09c80(env->unkF0->unk4F8, path);
                 ++key->unk10;
-                v29 = GASEnvironment_OperatorNew_2c5e0((char*)env, v18, &key, argumentCount, -1);
+                resultVal = GASEnvironment_OperatorNew_2c5e0((char*)env, scope, &key, argumentCount, -1);
                 relKey((long long)key);
-                relRef((char*)v18);
+                relRef((char*)scope);
                 break;
             }
             const char* next = d + 1;
@@ -201,36 +201,36 @@ extern "C" void sub_140cf4800(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
             if (len > lim)
                 len = lim;
             unsigned long long n2 = len - 1;
-            memcpy(v40, path, n2);
+            memcpy(pathBuffer, path, n2);
             if (n2 >= 0x100)
                 crt_report_rangecheckfailure();
-            v40[n2] = 0;
+            pathBuffer[n2] = 0;
             path = next;
             tmp[0] = 0;
-            key = (Struct_140cf4800_key*)GASStringManager_CreateStringNode_09c80(env->unkF0->unk4F8, v40);
+            key = (Struct_140cf4800_key*)GASStringManager_CreateStringNode_09c80(env->unkF0->unk4F8, pathBuffer);
             ++key->unk10;
-            if (!(*(GetMemberFn*)(v18->unk20)->unk58)(&v18->unk20, &env->unkF0, (long long*)&key, tmp)) {
+            if (!(*(GetMemberFn*)(scope->unk20)->unk58)(&scope->unk20, &env->unkF0, (long long*)&key, tmp)) {
                 if (tag->Type & 0x40)
                     GFxValue_ReleaseManagedValue(tag);
                 tag->Type = 0;
                 relKey((long long)key);
                 GASValue_dtor(tmp);
-                relRef((char*)v18);
+                relRef((char*)scope);
                 return;
             }
-            Struct_140cf4800_v25* v25 = (Struct_140cf4800_v25*)GASValue_ToObject(tmp, 0);
-            if (v25)
-                v25->unk10 = (((v25->unk10 + 1) & 0x8fffffffu) + 1) & 0x8fffffffu;
-            relRef((char*)v18);
-            v18 = (Struct_140cf4800_v18*)v25;
+            Struct_140cf4800_v25* nextScope = (Struct_140cf4800_v25*)GASValue_ToObject(tmp, 0);
+            if (nextScope)
+                nextScope->unk10 = (((nextScope->unk10 + 1) & 0x8fffffffu) + 1) & 0x8fffffffu;
+            relRef((char*)scope);
+            scope = (Struct_140cf4800_v18*)nextScope;
             relKey((long long)key);
-            relRef((char*)v25);
+            relRef((char*)nextScope);
             GASValue_dtor(tmp);
             lim = 0x100;
         }
     }
-    if (v29) {
-        void* t = GASValue_ctor_0bb00(tmp, v29);
+    if (resultVal) {
+        void* t = GASValue_ctor_0bb00(tmp, resultVal);
         GFxMovieRoot_ASValue2GFxValue(root, (char*)env, t, tag);
         GASValue_dtor(tmp);
     } else {
@@ -244,8 +244,8 @@ extern "C" void sub_140cf4800(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
             env->unk10 -= 0x20;
             if ((unsigned long long)env->unk10 < env->unk18)
                 GASPagedStack_GASValue_32_PopPage(&env->unk10);
-            --v5;
-        } while (v5);
+            --pendingArgs;
+        } while (pendingArgs);
     }
-    relRef(v29);
+    relRef(resultVal);
 }

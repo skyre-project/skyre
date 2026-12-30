@@ -26,13 +26,13 @@ struct PathContainer {
 };
 }  // namespace
 
-extern "C" bool sub_140e630a0(const PathContainer* a1, float x, float y, bool nonZero) {
-    uint32_t count = a1->numSegments;
+extern "C" bool sub_140e630a0(const PathContainer* pathContainer /* src: GUESS (medium) */, float x, float y, bool nonZero) {
+    uint32_t count = pathContainer->numSegments;
     int32_t winding = 0;
     if (count != 0) {
         uint64_t segCount = count;
         uint64_t i = 0;
-        PathSegment** segPages = a1->segmentPages;
+        PathSegment** segPages = pathContainer->segmentPages;
         do {
             const PathSegment* seg = &segPages[i >> 6][i & 0x3F];
             int32_t styleL = seg->leftStyle;

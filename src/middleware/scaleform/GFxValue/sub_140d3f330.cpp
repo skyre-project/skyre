@@ -25,13 +25,13 @@ static_assert(sizeof(Struct_140d3f330_result) == 0x10, "Struct_140d3f330_result 
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140d3f330(long long* a1) {
-    Struct_140d3f330_result* result = (Struct_140d3f330_result*)(*a1);
+extern "C" long long sub_140d3f330(long long* tableRef /* src: GUESS (high) */) {
+    Struct_140d3f330_result* result = (Struct_140d3f330_result*)(*tableRef);
     if (result) {
         long long i = 0;
         unsigned long long n = result->unk08 + 1;
         do {
-            char* base = (char*)*a1;
+            char* base = (char*)*tableRef;
             if (((Struct_140d3f330_base*)((char*)base + i))->unk10 != -2) {
                 char* v = (char*)(((Struct_140d3f330_base*)((char*)base + i))->unk20);
                 if (v)
@@ -42,8 +42,8 @@ extern "C" long long sub_140d3f330(long long* a1) {
             --n;
         } while (n);
         GMemoryHeap* obj = GMemory_pGlobalHeap;
-        result = (Struct_140d3f330_result*)(((long long (*)(void*, long long))obj->vtbl->Free)(obj, *a1));
-        *a1 = 0;
+        result = (Struct_140d3f330_result*)(((long long (*)(void*, long long))obj->vtbl->Free)(obj, *tableRef));
+        *tableRef = 0;
     }
     return (long long)result;
 }

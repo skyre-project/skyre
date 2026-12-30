@@ -36,32 +36,33 @@ extern "C" void GFxMovieRoot_ASValue2GFxValue(void* a, void* b, void* c, char* d
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140cf5c00(void** self, void* pdata /* src: GUESS (medium) */, char* pval /* src: GUESS (medium) */, unsigned char ishtml /* src: GUESS (medium) */) {
     char* character = (char*)GFxCharacterHandle_ResolveCharacter(pdata, *self);
     if (!character)
         return 0;
     if ((*(unsigned (**)(void*))(*(char**)character + 0x160))(character) != 4) {
-        char* v10 = str_text;
+        char* fieldName = str_text;
         if (ishtml)
-            v10 = str_htmlText;
-        return GFxValue_ObjectInterface_GetMember(self, (VObj*)pdata, v10, pval, true);
+            fieldName = str_htmlText;
+        return GFxValue_ObjectInterface_GetMember(self, (VObj*)pdata, fieldName, pval, true);
     }
     GFxMovieRoot* ctx = (GFxMovieRoot*)*self;
     GFxSprite* p = ctx->pLevel0Movie;
     char* environment = (char*)((void* (*)(void*))p->vtbl->vf1C)(p);
-    Struct_140cf5c00_v17* v17;
-    (*(void (**)(void*, char**, char*, unsigned char))(*(char**)character + 0x2d8))(character, (char**)&v17, environment, ishtml);
+    Struct_140cf5c00_v17* textNode;
+    (*(void (**)(void*, char**, char*, unsigned char))(*(char**)character + 0x2d8))(character, (char**)&textNode, environment, ishtml);
     struct {
         char tag[8];
         char* ref;
     } stringValue;
-    stringValue.ref = (char*)v17;
+    stringValue.ref = (char*)textNode;
     stringValue.tag[0] = 5;
-    ++v17->unk10;
+    ++textNode->unk10;
     GFxMovieRoot_ASValue2GFxValue(*self, environment, stringValue.tag, pval);
     GASValue_dtor(stringValue.tag);
-    Struct_140cf5c00_v12* v12 = (Struct_140cf5c00_v12*)v17;
-    if (--v12->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v12);
+    Struct_140cf5c00_v12* stringRef = (Struct_140cf5c00_v12*)textNode;
+    if (--stringRef->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)stringRef);
     return 1;
 }

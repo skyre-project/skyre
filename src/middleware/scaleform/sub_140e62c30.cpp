@@ -45,11 +45,12 @@ static_assert(sizeof(Struct_140e62c30_p) == 0x68, "Struct_140e62c30_p layout");
 extern "C" void GArrayPagedBase_ClearAndRelease_62b10(void* p);  // 140e62b10
 extern "C" long long GArrayPagedBase_ClearAndRelease_62ba0(void* p);  // 140e62ba0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e62c30(GCompoundShape* self) {
     GCompoundShape* p = self;
     p->Vertices = 0;
     (*(unsigned long long*)&p->Paths) = 0;
-    void* v3 = &(*(unsigned long long*)&p->Paths);
+    void* pathsSlot = &(*(unsigned long long*)&p->Paths);
     p->CurrPath = 0;
     (p->MinStyle) = 0x7FFFFFFF;
     (p->MaxStyle) = 0x80000001;
@@ -57,5 +58,5 @@ extern "C" long long sub_140e62c30(GCompoundShape* self) {
     *(uint64_t*)((Struct_140e62c30_p_2*)p)->unk5C = 0x3F800000ULL;
     (((Struct_140e62c30_p_3*)p)->unk64) = 0;
     GArrayPagedBase_ClearAndRelease_62b10(&p->Vertices);
-    return GArrayPagedBase_ClearAndRelease_62ba0(v3);
+    return GArrayPagedBase_ClearAndRelease_62ba0(pathsSlot);
 }

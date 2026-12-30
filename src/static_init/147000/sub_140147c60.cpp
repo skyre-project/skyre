@@ -7,10 +7,10 @@ extern "C" char DAT_1417e0638[];
 extern "C" void NiTStringTemplateMap_dtor_49460(NiTStringTemplateMap*);  // 140149460
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_140147c60(BSTCaseInsensitiveStringMap* self, unsigned int a2) {
+extern "C" void* sub_140147c60(BSTCaseInsensitiveStringMap* self, unsigned int freeFlag /* src: GUESS (medium) */) {
   *(void**)self = (void*)BSTCaseInsensitiveStringMap_Setting_ptr64_vftable;
   NiTStringTemplateMap_dtor_49460((NiTStringTemplateMap*)self);
-  if (a2 & 1)
+  if (freeFlag & 1)
     operator_delete_sized((void*)self, 0x28);
   return (void*)self;
 }

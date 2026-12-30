@@ -12,6 +12,6 @@ static_assert(sizeof(Struct_140e277d0_self) == 0x28, "Struct_140e277d0_self layo
 }
 extern "C" void GFxShapeBase_Display_27610(char* self, void* a2, void* a3, void* a4);  // 140e27610
 
-extern "C" void sub_140e277d0(Struct_140e277d0_self* self, void* a2, void* a3, void* inst) {
-    GFxShapeBase_Display_27610((char*)&self->unk20, a2, a3, inst);
+extern "C" void sub_140e277d0(Struct_140e277d0_self* self, void* context /* src: GUESS (medium) */, void* a3, void* inst) {
+    GFxShapeBase_Display_27610((char*)&self->unk20, context, a3, inst);
 }

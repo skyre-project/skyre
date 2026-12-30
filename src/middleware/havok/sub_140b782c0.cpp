@@ -4,11 +4,11 @@
 extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
 extern "C" char DAT_1419f5c10[];
 
-extern "C" char* sub_140b782c0(hkpStiffSpringChainData* a1, int flag /* src: GUESS (low) */) {
-    *(char**)a1 = hkpStiffSpringChainData_vftable;
+extern "C" char* sub_140b782c0(hkpStiffSpringChainData* self /* src: GUESS (high) */, int flag /* src: GUESS (low) */) {
+    *(char**)self = hkpStiffSpringChainData_vftable;
     if (flag) {
-        hkpBridgeConstraintAtom_init((char*)&a1->atoms, (char*)a1->atoms.bridgeAtom.constraintData);
-        hkpBridgeConstraintAtom_init((char*)&a1->atoms, (char*)a1);
+        hkpBridgeConstraintAtom_init((char*)&self->atoms, (char*)self->atoms.bridgeAtom.constraintData);
+        hkpBridgeConstraintAtom_init((char*)&self->atoms, (char*)self);
     }
-    return (char*)a1;
+    return (char*)self;
 }

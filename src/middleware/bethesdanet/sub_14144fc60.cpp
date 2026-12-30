@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_14144fc60_p) == 0x60, "Struct_14144fc60_p layout");
 }
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 
-extern "C" void* sub_14144fc60(void* a1) {
-    Struct_14144fc60_p* p = (Struct_14144fc60_p*)a1;
+extern "C" void* sub_14144fc60(void* self /* src: GUESS (high) */) {
+    Struct_14144fc60_p* p = (Struct_14144fc60_p*)self;
     crt_memset(p, 0, 0x60u);
     p->unk20 = 0;
     p->unk28 = 0;
@@ -29,5 +29,5 @@ extern "C" void* sub_14144fc60(void* a1) {
     p->unk20 = p->unk18;
     p->unk48 = 0;
     p->unk58 = 0;
-    return a1;
+    return self;
 }

@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_1412bee90_payload) == 0x60, "Struct_1412bee90_payloa
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(char* self, char* a2, int* a3, long long* a4, char** a5);  // 1412c1750
-extern "C" void BSPlatform_BNet_ContentQuery_AddRequest(void* a1, void* a2);  // 1412c1180
+extern "C" void BSPlatform_BNet_ContentQuery_AddRequest(void* self, void* item);  // 1412c1180
 
 extern "C" void* vtbl_141adec18;
 extern "C" char DAT_14369a810[];
@@ -85,24 +85,25 @@ struct Arg3Guard {
 };
 }  // namespace
 
-extern "C" uint64_t sub_1412bee90(Struct_1412bee90_a1* a1, Struct_1412bee90_a2* a2, FuncStorage* a3) {
-    Arg3Guard guard{a3};
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" uint64_t sub_1412bee90(Struct_1412bee90_a1* owner /* src: GUESS (medium) */, Struct_1412bee90_a2* query /* src: GUESS (medium) */, FuncStorage* callback /* src: GUESS (medium) */) {
+    Arg3Guard guard{callback};
     uint64_t result = 0xFFFFFFFFFFFFFFFFull;
 
-    char* p0 = a1->unk00;
-    if (p0 && p0[0xA] != 0 && a1->unk18 > 0) {
-        void** arr = (void**)a1->unk08;
+    char* platform = owner->unk00;
+    if (platform && platform[0xA] != 0 && owner->unk18 > 0) {
+        void** arr = (void**)owner->unk08;
         void* service = arr[0];
         if (service) {
             FuncStorage localFunc;
             void* pLocal = &localFunc;
             localFunc.impl = nullptr;
-            if (a3->impl) {
-                localFunc.impl = a3->impl->Copy(&localFunc);
+            if (callback->impl) {
+                localFunc.impl = callback->impl->Copy(&localFunc);
             }
 
             const char* name = "ContentListSearch";
-            int64_t val10 = a2->unk10;
+            int64_t val10 = query->unk10;
             int zeroArg = (int)(uintptr_t)pLocal;
             zeroArg = 0;
 
@@ -131,7 +132,7 @@ extern "C" uint64_t sub_1412bee90(Struct_1412bee90_a1* a1, Struct_1412bee90_a2* 
             lambdaBuf[2] = blk;
             lambdaBuf[7] = lambdaBuf;
 
-            void* callRes = (*(void* (**)(void*, char*, void**))(*(char**)service + 0x58))(service, (char*)a2, lambdaBuf);
+            void* callRes = (*(void* (**)(void*, char*, void**))(*(char**)service + 0x58))(service, (char*)query, lambdaBuf);
             BSPlatform_BNet_ContentQuery_AddRequest(payload, callRes);
             result = payload->unk58;
 

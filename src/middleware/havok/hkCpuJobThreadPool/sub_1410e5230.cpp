@@ -21,13 +21,13 @@ static_assert(sizeof(Struct_1410e5230_a1) == 0x40, "Struct_1410e5230_a1 layout")
 extern "C" char* hkThread_ctor(char* a);  // 140ab3650
 extern "C" void hkSemaphoreBusyWait_ctor(void* p, unsigned int a, unsigned int b);  // 140c03bd0
 
-extern "C" char* sub_1410e5230(Struct_1410e5230_a1* a1) {
-    hkThread_ctor((char*)&a1->unk08);
-    hkSemaphoreBusyWait_ctor(&a1->unk28, 0u, 1u);
-    a1->unk18 = -1;
-    a1->unk30 = 0;
-    a1->unk38 = 0;
-    a1->unk20 = 0;
-    a1->unk00 = 0;
-    return (char*)a1;
+extern "C" char* sub_1410e5230(Struct_1410e5230_a1* self /* src: GUESS (high) */) {
+    hkThread_ctor((char*)&self->unk08);
+    hkSemaphoreBusyWait_ctor(&self->unk28, 0u, 1u);
+    self->unk18 = -1;
+    self->unk30 = 0;
+    self->unk38 = 0;
+    self->unk20 = 0;
+    self->unk00 = 0;
+    return (char*)self;
 }

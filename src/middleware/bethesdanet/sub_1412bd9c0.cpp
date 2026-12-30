@@ -43,7 +43,7 @@ struct SPair {
 
 extern "C" void sub_1412c02c0(void* a, void* out, void* buf);
 
-extern "C" unsigned long long sub_1412bd9c0(void* object /* src: GUESS (low) */, Struct_1412bd9c0_v2* v2) {
+extern "C" unsigned long long sub_1412bd9c0(void* object /* src: GUESS (low) */, Struct_1412bd9c0_v2* callbackOwner /* src: GUESS (medium) */) {
     unsigned long long unk58 = 0xFFFFFFFFFFFFFFFFull;
     char* obj = *(char**)object;
     if (obj && obj[0xA]) {
@@ -56,7 +56,7 @@ extern "C" unsigned long long sub_1412bd9c0(void* object /* src: GUESS (low) */,
         slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
         static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
         copy = 0;
-        void*** unk38 = (void***)v2->unk38;
+        void*** unk38 = (void***)callbackOwner->unk38;
         if (unk38)
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buf);
         SPair sp;
@@ -71,10 +71,10 @@ extern "C" unsigned long long sub_1412bd9c0(void* object /* src: GUESS (low) */,
             }
         }
     }
-    char* function = (char*)v2->unk38;
+    char* function = (char*)callbackOwner->unk38;
     if (function) {
-        (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)v2);
-        v2->unk38 = 0;
+        (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callbackOwner);
+        callbackOwner->unk38 = 0;
     }
     return unk58;
 }

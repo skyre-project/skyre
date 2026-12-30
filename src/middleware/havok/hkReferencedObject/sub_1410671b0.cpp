@@ -92,16 +92,16 @@ struct ReadLockGuard {
 };
 }
 
-extern "C" void sub_1410671b0(bhkCharacterController* a1, Struct_1410671b0_a2* a2, __m128* a3) {
-    float mass = bhkRigidBody_GetInverseMass((char*)&a2->unk30->unk150);
+extern "C" void sub_1410671b0(bhkCharacterController* controller /* src: GUESS (medium) */, Struct_1410671b0_a2* contact /* src: GUESS (medium) */, __m128* velocity /* src: GUESS (medium) */) {
+    float mass = bhkRigidBody_GetInverseMass((char*)&contact->unk30->unk150);
     int prop;
     {
-        Struct_1410671b0_body* body = (Struct_1410671b0_body*)a2->unk30;
+        Struct_1410671b0_body* body = (Struct_1410671b0_body*)contact->unk30;
         ReadLockGuard guard(body->unk10);
-        prop = a2->unk30->unk4C;
+        prop = contact->unk30->unk4C;
     }
 
-    __m128 v = *a3;
+    __m128 v = *velocity;
     __m128 sq = _mm_mul_ps(v, v);
     __m128 y = _mm_shuffle_ps(sq, sq, 0x55);
     __m128 xy = _mm_add_ss(y, sq);
@@ -112,7 +112,7 @@ extern "C" void sub_1410671b0(bhkCharacterController* a1, Struct_1410671b0_a2* a
 
     float scale = 0.0f;
     if (mass <= 0.0f || mass >= g_TES_ctor_float_4) {
-        *a3 = _mm_setzero_ps();
+        *velocity = _mm_setzero_ps();
         return;
     }
 
@@ -137,26 +137,26 @@ extern "C" void sub_1410671b0(bhkCharacterController* a1, Struct_1410671b0_a2* a
         scale *= (maxAccel / accel);
     }
 
-    if ((a1->flags >> 3) & 1) {
-        char* cb = (char*)a1->orientationCtrl;
+    if ((controller->flags >> 3) & 1) {
+        char* cb = (char*)controller->orientationCtrl;
         typedef void(__fastcall * Fn28)(char*, char*, char*, float, __m128*);
-        (*(Fn28*)(*(char**)cb + 0x28))(cb, (char*)a1, (char*)a2, len, a3);
-        v = *a3;
+        (*(Fn28*)(*(char**)cb + 0x28))(cb, (char*)controller, (char*)contact, len, velocity);
+        v = *velocity;
     }
 
     __m128 svec = _mm_set_ss(scale);
     svec = _mm_shuffle_ps(svec, svec, 0x00);
-    *a3 = _mm_mul_ps(svec, v);
+    *velocity = _mm_mul_ps(svec, v);
 
     float scaledLen = len * scale;
-    if (scaledLen > a1->bumpedForce) {
-        a1->bumpedForce = scaledLen;
-        char* newRef = (char*)a2->unk30;
+    if (scaledLen > controller->bumpedForce) {
+        controller->bumpedForce = scaledLen;
+        char* newRef = (char*)contact->unk30;
         if (newRef)
             hkReferencedObject_AddReference(newRef);
-        RefObj* oldRef = (RefObj*)a1->bumpedBody;
+        RefObj* oldRef = (RefObj*)controller->bumpedBody;
         if (oldRef)
             hkReferencedObject_RemoveReference(oldRef);
-        *(void**)&a1->bumpedBody = newRef;
+        *(void**)&controller->bumpedBody = newRef;
     }
 }

@@ -80,13 +80,14 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3fa38[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e5bc70(GFxAmpMemItem* self, GFxAmpMemItem* other) {
-    GFxAmpMemItem* p1 = self;
-    GFxAmpMemItem* p2 = other;
-    char hasValue = p1->HasValue;
-    if (hasValue || (*(unsigned long long*)((*(unsigned long long*)&p1->Name) & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL) != 0 || (((Struct_140e5bc70_p1_2*)p1)->unk38)) {
-        unsigned long long r8 = ((*(unsigned long long*)&p1->Name) & ~3ULL) + 0xC;
-        unsigned char* rax = (unsigned char*)((GString__DataDesc*)((*(unsigned long long*)&p2->Name) & ~3ULL))->Data;
+    GFxAmpMemItem* dest = self;
+    GFxAmpMemItem* source = other;
+    char hasValue = dest->HasValue;
+    if (hasValue || (*(unsigned long long*)((*(unsigned long long*)&dest->Name) & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL) != 0 || (((Struct_140e5bc70_p1_2*)dest)->unk38)) {
+        unsigned long long r8 = ((*(unsigned long long*)&dest->Name) & ~3ULL) + 0xC;
+        unsigned char* rax = (unsigned char*)((GString__DataDesc*)((*(unsigned long long*)&source->Name) & ~3ULL))->Data;
         r8 -= (unsigned long long)rax;
         int charB, difference;
         do {
@@ -98,23 +99,23 @@ extern "C" char sub_140e5bc70(GFxAmpMemItem* self, GFxAmpMemItem* other) {
         if (difference) {
             return 0;
         }
-        *(int*)&p1->Value += (int)p2->Value;
-        bool eitherHasValue = hasValue || p2->HasValue;
-        p1->HasValue = eitherHasValue;
-        for (unsigned long long i = 0; i < (((Struct_140e5bc70_p1_2*)p2)->unk38); ++i) {
+        *(int*)&dest->Value += (int)source->Value;
+        bool eitherHasValue = hasValue || source->HasValue;
+        dest->HasValue = eitherHasValue;
+        for (unsigned long long i = 0; i < (((Struct_140e5bc70_p1_2*)source)->unk38); ++i) {
             unsigned long long j = 0;
-            if ((((Struct_140e5bc70_p1_2*)p1)->unk38)) {
-                while (!sub_140e5bc70((GFxAmpMemItem*)(*(void**)((void**)(*(void**)&p1->Children) + j)), (GFxAmpMemItem*)(*(void**)((void**)(*(void**)&p2->Children) + i)))) {
-                    if (++j >= (((Struct_140e5bc70_p1_2*)p1)->unk38)) goto L18;
+            if ((((Struct_140e5bc70_p1_2*)dest)->unk38)) {
+                while (!sub_140e5bc70((GFxAmpMemItem*)(*(void**)((void**)(*(void**)&dest->Children) + j)), (GFxAmpMemItem*)(*(void**)((void**)(*(void**)&source->Children) + i)))) {
+                    if (++j >= (((Struct_140e5bc70_p1_2*)dest)->unk38)) goto L18;
                 }
                 goto NEXT;
             }
         L18: {
-            int v16 = 2;
+            int statId = 2;
             GMemoryHeap* mm = GMemory_pGlobalHeap;
-            Struct_140e5bc70_v13* object = (Struct_140e5bc70_v13*)mm->vtbl->AllocAutoHeap_E(mm, self, 0x48, &v16);
+            Struct_140e5bc70_v13* object = (Struct_140e5bc70_v13*)mm->vtbl->AllocAutoHeap_E(mm, self, 0x48, &statId);
             if (object) {
-                int unk20 = ((Struct_140e5bc70_i*)(((void**)(*(void**)&p2->Children))[i]))->unk20;
+                int unk20 = ((Struct_140e5bc70_i*)(((void**)(*(void**)&source->Children))[i]))->unk20;
                 object->unk00 = GRefCountImplCore_vftable;
                 object->unk08 = 1;
                 object->unk00 = FunctionTable_BSScaleform_GFxObjectArray_dtor;
@@ -129,9 +130,9 @@ extern "C" char sub_140e5bc70(GFxAmpMemItem* self, GFxAmpMemItem* other) {
             } else {
                 object = 0;
             }
-            GFxAmpMemItem_assign(object, ((void**)(*(void**)&p2->Children))[i]);
-            BSTArrayBase_Resize_5fbb0(&(*(void**)&p1->Children), &(*(void**)&p1->Children), (((Struct_140e5bc70_p1_2*)p1)->unk38) + 1);
-            void** childrenEnd = (void**)(*(void**)&p1->Children) + (((Struct_140e5bc70_p1_2*)p1)->unk38);
+            GFxAmpMemItem_assign(object, ((void**)(*(void**)&source->Children))[i]);
+            BSTArrayBase_Resize_5fbb0(&(*(void**)&dest->Children), &(*(void**)&dest->Children), (((Struct_140e5bc70_p1_2*)dest)->unk38) + 1);
+            void** childrenEnd = (void**)(*(void**)&dest->Children) + (((Struct_140e5bc70_p1_2*)dest)->unk38);
             if (object) RefCountImpl_AddRef(object);
             childrenEnd[-1] = object;
             if (object) RefCountImpl_Release(object);

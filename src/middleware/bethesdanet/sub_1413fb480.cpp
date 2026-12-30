@@ -40,7 +40,7 @@ struct Struct_1413fb480_a2 {
 static_assert(sizeof(Struct_1413fb480_a2) == 0x5A8, "Struct_1413fb480_a2 layout");
 }
 extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long long* src);  // 14130c6e0
-extern "C" char* FixedString_FixedString_Move_7c470(char* dst, char* a2);  // 14137c470
+extern "C" char* FixedString_FixedString_Move_7c470(char* dst, char* source);  // 14137c470
 extern "C" void FixedString_Append_70130(void* d, const char* src, unsigned long long n);  // 141270130
 extern "C" void FixedString_Append_70e50(void* d, const char* src, unsigned long long n);  // 141270e50
 extern "C" void FixedString_Append_71380(void* d, const char* src, unsigned long long n);  // 141271380

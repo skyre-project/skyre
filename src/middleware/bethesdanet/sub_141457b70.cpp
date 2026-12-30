@@ -30,15 +30,15 @@ extern "C" char vtbl_141b10480[];
 extern "C" char vtbl_141b1a8b8[];
 extern "C" void bnet_FixedVector_bnet_CustomData_Entry_assign_Move(void*, void*);  // 141458a80
 
-extern "C" void* sub_141457b70(Struct_141457b70_a1* a1) {
+extern "C" void* sub_141457b70(Struct_141457b70_a1* source /* src: GUESS (medium) */) {
     Struct_141457b70_v* v = (Struct_141457b70_v*)g_bnet_ModDetails_dtor_pItem(0x2830);
     *(void* volatile*)&v->unk00 = (void*)vtbl_141b10480;
     v->unk00 = vtbl_141b1a8b8;
-    v->unk08 = a1->unk08;
+    v->unk08 = source->unk08;
     v->unk10 = 0;
     v->unk18 = 0;
     v->unk20 = 0;
     v->unk28 = 0;
-    bnet_FixedVector_bnet_CustomData_Entry_assign_Move(&v->unk10, &a1->unk10);
+    bnet_FixedVector_bnet_CustomData_Entry_assign_Move(&v->unk10, &source->unk10);
     return v;
 }

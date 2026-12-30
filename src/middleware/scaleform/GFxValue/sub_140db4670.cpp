@@ -43,6 +43,7 @@ extern "C" void* vtbl_141a33ae0[];
 extern "C" void* vtbl_141a33b68[];
 extern "C" TableEntry DAT_141a33750[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140db4670(GVClass_141a33ae0* self, void** stringContext /* src: GUESS (medium) */) {
     GASCFunctionObject_ctor_16080((void**)self, stringContext, (void*)GASNumberCtorFunction_GlobalCtor);
     *(void**)self = vtbl_141a33ae0;
@@ -71,9 +72,9 @@ extern "C" void** sub_140db4670(GVClass_141a33ae0* self, void** stringContext /*
                 &constStringNode,
                 (char*)&asVal,
                 &propertyFlags);
-            Obj* v11 = constStringNode;
-            if (v11->refCount-- == 1)
-                GASStringNode_ReleaseNode(v11);
+            Obj* nameNode = constStringNode;
+            if (nameNode->refCount-- == 1)
+                GASStringNode_ReleaseNode(nameNode);
             GASValue_dtor((char*)&asVal);
             ++index;
             curIndex = index;

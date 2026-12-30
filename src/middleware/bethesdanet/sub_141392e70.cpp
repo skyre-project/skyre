@@ -38,16 +38,16 @@ struct LockGuard {
 };
 }
 
-extern "C" void* sub_141392e70(Struct_141392e70_self* self, Struct_141392e70_a2* a2) {
+extern "C" void* sub_141392e70(Struct_141392e70_self* self, Struct_141392e70_a2* entry /* src: GUESS (medium) */) {
     void* lock = &self->unk1358;
     {
         LockGuard g(lock);
-        bnet_FixedVector_0x20_2_push_back(&self->unk1360, a2);
+        bnet_FixedVector_0x20_2_push_back(&self->unk1360, entry);
     }
-    void* (*f)(void*) = *(void* (**)(void*))a2->unk18;
+    void* (*f)(void*) = *(void* (**)(void*))entry->unk18;
     void* result = (void*)f;
     if (f)
-        result = f(a2->unk10);
-    a2->unk10 = 0;
+        result = f(entry->unk10);
+    entry->unk10 = 0;
     return result;
 }

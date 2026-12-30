@@ -25,14 +25,14 @@ struct Node { char links[0x20]; Str key; };
 
 extern "C" void std_map_lower_bound(void* a1, Node** out, Str* key);  // 140110ae0
 extern "C" Node* std_Tree_Buynode_12970(void* a1, Str* a2, Node** out);  // 140112970
-extern "C" Node** std_Tree_Insert_hint_129d0(void* a1, Node** out, Node* where, Str* key, Node* nn);  // 1401129d0
+extern "C" Node** std_Tree_Insert_hint_129d0(void* treeRoot, Node** out, Node* where, Str* key, Node* nn);  // 1401129d0
 extern "C" int crt_memcmp(const void* a, const void* b, size_t n);  // 1415a9804
 extern "C" Node* DAT_14369ad10;
 
 // map find-or-insert by string key: returns value slot (node+0x40)
-extern "C" size_t* sub_140110730(Struct_140110730_a1* a1, Str* a2) {
-    std_map_lower_bound(a1, (Node**)&a1, a2);
-    Node* n = (Node*)a1;
+extern "C" size_t* sub_140110730(Struct_140110730_a1* tree /* src: GUESS (medium) */, Str* a2) {
+    std_map_lower_bound(tree, (Node**)&tree, a2);
+    Node* n = (Node*)tree;
     if (n == g_pNode_2)
         goto insert;
     {
@@ -51,10 +51,10 @@ extern "C" size_t* sub_140110730(Struct_140110730_a1* a1, Str* a2) {
         return (size_t*)((Struct_140110730_n*)n)->unk40;
     }
 insert:
-    a1 = (Struct_140110730_a1*)a2;
+    tree = (Struct_140110730_a1*)a2;
     {
-        Node* nn = std_Tree_Buynode_12970(0, a2, (Node**)&a1);
-        std_Tree_Insert_hint_129d0(0, (Node**)&a1, n, &nn->key, nn);  // src: GUESS (confidence: low) (read off the code: member Str*)
+        Node* nn = std_Tree_Buynode_12970(0, a2, (Node**)&tree);
+        std_Tree_Insert_hint_129d0(0, (Node**)&tree, n, &nn->key, nn);  // src: GUESS (confidence: low) (read off the code: member Str*)
     }
-    return (size_t*)&a1->unk40;
+    return (size_t*)&tree->unk40;
 }

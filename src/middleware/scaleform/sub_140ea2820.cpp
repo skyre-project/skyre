@@ -19,18 +19,18 @@ struct Struct_140ea2820_node {
 static_assert(sizeof(Struct_140ea2820_node) == 0x38, "Struct_140ea2820_node layout");
 }
 
-extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* self, unsigned short* band, short a3, short a4);  // 140ea0510
+extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* self, unsigned short* band, short startX, short startY);  // 140ea0510
 
-extern "C" void sub_140ea2820(GFxGlyphSlotQueue* a1, Struct_140ea0ae0* a2, char a3, int16_t a4) {
+extern "C" void sub_140ea2820(GFxGlyphSlotQueue* queue /* src: GUESS (medium) */, Struct_140ea0ae0* a2, char splitFront /* src: GUESS (medium) */, int16_t newLength /* src: GUESS (medium) */) {
     Struct_140ea2820* info = a2->unk10;
     uint16_t* tbl = (uint16_t*)a2->unk38;
     uint16_t oldLen = info->unk2C;
     uint16_t start = info->unk28;
-    int16_t diff = oldLen - a4;
+    int16_t diff = oldLen - newLength;
     Struct_140ea2820_node* node;
 
-    if (a3) {
-        node = (Struct_140ea2820_node*)GFxGlyphSlotQueue_initNewSlot((char*)a1, tbl, start, diff);
+    if (splitFront) {
+        node = (Struct_140ea2820_node*)GFxGlyphSlotQueue_initNewSlot((char*)queue, tbl, start, diff);
         Struct_140ea0ae0* prev = a2->unk18;
         node->unk20 = (char*)a2;
         node->unk18 = (char*)prev;
@@ -40,7 +40,7 @@ extern "C" void sub_140ea2820(GFxGlyphSlotQueue* a1, Struct_140ea0ae0* a2, char 
         *(char**)&a2->unk18 = (char*)node;
         info->unk28 = newStart;
     } else {
-        node = (Struct_140ea2820_node*)GFxGlyphSlotQueue_initNewSlot((char*)a1, tbl, start + a4, diff);
+        node = (Struct_140ea2820_node*)GFxGlyphSlotQueue_initNewSlot((char*)queue, tbl, start + newLength, diff);
         Struct_140ea0ae0* next = a2->unk20;
         node->unk18 = (char*)a2;
         node->unk20 = (char*)next;
@@ -48,18 +48,18 @@ extern "C" void sub_140ea2820(GFxGlyphSlotQueue* a1, Struct_140ea0ae0* a2, char 
         *(char**)&a2->unk20 = (char*)node;
     }
 
-    info->unk2C = a4;
+    info->unk2C = newLength;
     a2->unk44 -= (uint16_t)diff;
 
-    Struct_140ea0ae0* list1 = (Struct_140ea0ae0*)&a1->SlotQueue;
+    Struct_140ea0ae0* list1 = (Struct_140ea0ae0*)&queue->SlotQueue;
     char* list1Next = (char*)list1->unk08;
     node->unk00 = (char*)list1;
     node->unk08 = list1Next;
     *(char**)list1->unk08 = (char*)node;
     *(char**)&list1->unk08 = (char*)node;
 
-    Struct_140ea0ae0* list2 = (Struct_140ea0ae0*)&a1->ActiveSlots;
-    ++a1->SlotQueueSize;
+    Struct_140ea0ae0* list2 = (Struct_140ea0ae0*)&queue->ActiveSlots;
+    ++queue->SlotQueueSize;
     char* list2Next = (char*)list2->unk30;
     node->unk30 = list2Next;
     node->unk28 = (char*)list2;

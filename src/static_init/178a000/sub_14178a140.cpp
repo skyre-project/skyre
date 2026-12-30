@@ -10,17 +10,18 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14178a140() {
   try {
-    void** v0 = (void**)g_pRefObj_8;
-    if (v0) {
+    void** faceGenNodes = (void**)g_pRefObj_8;
+    if (faceGenNodes) {
       unsigned int edi = g_BSFaceGenNiNode_ReleaseAllNodes_BSTArrayBase;
       if (edi) {
         do {
-          NiRefObject* o = (NiRefObject*)v0[0];
+          NiRefObject* o = (NiRefObject*)faceGenNodes[0];
           if (((char*)o) && _InterlockedExchangeAdd((volatile long*)&o->_refCount, -1) == 1)
             o->DeleteThis();
-          ++v0;
+          ++faceGenNodes;
           --edi;
         } while (edi);
       }

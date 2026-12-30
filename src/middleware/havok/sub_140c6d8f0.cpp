@@ -14,16 +14,17 @@ extern "C" char* hkDataObject_ctor_5a910(char* a, char* b);  // 140c5a910
 extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10
 extern "C" void Reader_dtor(char* a);  // 140c6ddc0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64* sub_140c6d8f0(hkXmlTagfileReader* self, __int64* dataObjectOut /* src: GUESS (medium) */, hkStreamReader* stream /* src: FO4_PDB */, hkDataWorldDict* world) {
     __int64 reader[2];
-    char v7[328];
-    Reader_ctor_6dc30(v7, stream, world);
+    char xmlReader[328];
+    Reader_ctor_6dc30(xmlReader, stream, world);
     sub_140c5a8d0((char*)reader);
-    if (Reader_parseRoot(v7, (char*)reader))
+    if (Reader_parseRoot(xmlReader, (char*)reader))
         hkRefPtr_ctor((char*)dataObjectOut, 0);
     else
         hkDataObject_ctor_5a910((char*)dataObjectOut, (char*)reader);
     hkRefPtr_Release((char*)reader);
-    Reader_dtor(v7);
+    Reader_dtor(xmlReader);
     return dataObjectOut;
 }

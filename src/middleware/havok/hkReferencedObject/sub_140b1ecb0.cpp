@@ -73,7 +73,7 @@ struct Struct_140b1ecb0_s {
 static_assert(sizeof(Struct_140b1ecb0_s) == 0x60, "Struct_140b1ecb0_s layout");
 }
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(long long a, long long b, long long c);  // 140aa6960
-extern "C" unsigned* hkbVariableBindingSet_Binding_getMemberAddress(Struct_140aff450* o, long long p4);  // 140b1f120
+extern "C" unsigned* hkbVariableBindingSet_Binding_getMemberAddress(Struct_140aff450* o, long long table);  // 140b1f120
 extern "C" void sub_140b1f750(void* s, Struct_140aff450* o, unsigned* v, int i, unsigned* p, unsigned char a, int b, unsigned char c);
 extern "C" void hkbVariableBindingSetUtils_updateBindingInt8(void* s, Struct_140aff450* o, unsigned* v, int i, unsigned* p, unsigned char a, bool b, unsigned char c);  // 140b1f140
 extern "C" void hkbVariableBindingSetUtils_updateBindingInt16(void* s, Struct_140aff450* o, unsigned* v, int i, unsigned* p, unsigned char a, bool b, unsigned char c);  // 140b1f2a0
@@ -89,7 +89,7 @@ extern "C" void RefCountedObject_Release(long long p);  // 140aa2890
 extern "C" int hkString_strCmp(long long a, long long b);  // 140aa58f0
 extern "C" long long* DAT_143270908;
 extern "C" long long* DAT_143270910;
-extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsigned char same, long long p4, unsigned char flagRead /* src: GUESS (medium) */) {
+extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsigned char same, long long instanceBase /* src: GUESS (low) */, unsigned char flagRead /* src: GUESS (medium) */) {
     int variableIndex, unk1C;
     long long unk18, unk10;
     if (o->unk21 == 0) {
@@ -124,7 +124,7 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
         bitMatches = flagRead == (o->unk24 & 1);
     if (bitMatches && variableIndex != -1 && unk18 != 0) {
         unsigned* puVar16 = &((unsigned*)(((Struct_140b1ecb0_lVar17*)unk18)->unk10))[(long long)variableIndex];
-        Struct_140b1ecb0_puVar10* memberAddress = (Struct_140b1ecb0_puVar10*)hkbVariableBindingSet_Binding_getMemberAddress(o, p4);
+        Struct_140b1ecb0_puVar10* memberAddress = (Struct_140b1ecb0_puVar10*)hkbVariableBindingSet_Binding_getMemberAddress(o, instanceBase);
         switch (unk1C) {
         case 0: {
             unsigned char unk20 = o->unk20;

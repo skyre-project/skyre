@@ -74,12 +74,12 @@ __forceinline unsigned int StrLen(const BSStr* s) {
 }
 }
 
-extern "C" void sub_140949e40(BSStr* a1, void* a2) {
-    const char* s = a1->data ? a1->data : str_Empty_19;
+extern "C" void sub_140949e40(BSStr* textOut /* src: GUESS (low) */, void* tagContext /* src: GUESS (low) */) {
+    const char* s = textOut->data ? textOut->data : str_Empty_19;
     if (!crt_strchr_a97e0(s, '<'))
         return;
 
-    unsigned int len = StrLen(a1);
+    unsigned int len = StrLen(textOut);
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     unsigned int allocSize = len + 1;
@@ -87,12 +87,12 @@ extern "C" void sub_140949e40(BSStr* a1, void* a2) {
     char* buf = (char*)ScrapHeap_Allocate(heap, allocSize, 8);
     ScrapBuf guard(buf);
 
-    strcpy_s(buf, allocSize, a1->data ? a1->data : str_Empty_19);
+    strcpy_s(buf, allocSize, textOut->data ? textOut->data : str_Empty_19);
 
     {
         unsigned int newLen = 0;
-        char* oldData = a1->data;
-        uint16_t cap = a1->cap;
+        char* oldData = textOut->data;
+        uint16_t cap = textOut->cap;
         char* curData = oldData;
         char* newData = oldData;
         uint16_t req = 1;
@@ -100,9 +100,9 @@ extern "C" void sub_140949e40(BSStr* a1, void* a2) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             newData = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 1, 0, false);
-            a1->data = newData;
+            textOut->data = newData;
             cap = newData != nullptr ? 1 : 0;
-            a1->cap = cap;
+            textOut->cap = cap;
             uint32_t minCap = cap < 1u ? cap : 1u;
             curData = newData;
             if (!minCap)
@@ -115,11 +115,11 @@ extern "C" void sub_140949e40(BSStr* a1, void* a2) {
                 } else if (curData != str_Empty_19) {
                     crt_memcpy_s_0c240(curData, cap, str_Empty_19, newLen);
                 }
-                a1->data[newLen] = 0;
-                a1->len = newLen <= 0xFFFF ? (uint16_t)newLen : 0xFFFF;
-                newData = a1->data;
+                textOut->data[newLen] = 0;
+                textOut->len = newLen <= 0xFFFF ? (uint16_t)newLen : 0xFFFF;
+                newData = textOut->data;
             } else {
-                a1->len = 0;
+                textOut->len = 0;
             }
             if (oldData != newData && oldData) {
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -157,23 +157,23 @@ extern "C" void sub_140949e40(BSStr* a1, void* a2) {
                     *capStr = 0;
                 }
             }
-            const Struct_140949e40_rep* rep = (Struct_140949e40_rep*)ItemCard_FormatEffectTag(a2, open + 1, dot, eq);
+            const Struct_140949e40_rep* rep = (Struct_140949e40_rep*)ItemCard_FormatEffectTag(tagContext, open + 1, dot, eq);
             if (rep) {
                 *open = 0;
-                BSString_Append_497e0(a1, cur);
+                BSString_Append_497e0(textOut, cur);
                 unsigned int pos = 0;
                 if (capFlag)
-                    pos = BSString_GetLength_49ae0(a1);
-                BSString_Append_497e0(a1, (const char*)rep);
+                    pos = BSString_GetLength_49ae0(textOut);
+                BSString_Append_497e0(textOut, (const char*)rep);
                 if (capFlag && rep->unk00 && !isupper((const char)rep->unk00)) {
                     char up = toupper((const char)rep->unk00);
-                    char* d = a1->data;
+                    char* d = textOut->data;
                     if (d) {
-                        unsigned int curLen = StrLen(a1);
+                        unsigned int curLen = StrLen(textOut);
                         if (pos < curLen) {
                             d[pos] = up;
                             if (!up) {
-                                a1->len = pos <= 0xFFFF ? (uint16_t)pos : 0xFFFF;
+                                textOut->len = pos <= 0xFFFF ? (uint16_t)pos : 0xFFFF;
                             }
                         }
                     }
@@ -189,36 +189,36 @@ extern "C" void sub_140949e40(BSStr* a1, void* a2) {
                 eq[-1] = '=';
         }
         *open = 0;
-        BSString_Append_497e0(a1, cur);
+        BSString_Append_497e0(textOut, cur);
 
         {
             unsigned int count = 1;
-            unsigned int curLen = StrLen(a1);
-            char* d = a1->data;
+            unsigned int curLen = StrLen(textOut);
+            char* d = textOut->data;
             unsigned int newLen = curLen + 1;
-            unsigned int cap = a1->cap;
+            unsigned int cap = textOut->cap;
             unsigned int capCopy = cap;
             if (newLen >= cap) {
-                BSString_Set_0d710(a1, d, newLen);
-                cap = a1->cap;
+                BSString_Set_0d710(textOut, d, newLen);
+                cap = textOut->cap;
                 capCopy = cap;
                 unsigned int maxLen = cap - 1;
                 if (newLen < maxLen)
                     maxLen = newLen;
                 newLen = maxLen;
-                curLen = StrLen(a1);
-                d = a1->data;
+                curLen = StrLen(textOut);
+                d = textOut->data;
                 count = newLen - curLen;
             }
             if (d) {
                 const char* lt = "<";
-                unsigned int off1 = StrLen(a1);
-                if (d + off1 > lt && d + StrLen(a1) <= lt + count) {
-                    unsigned int rem = capCopy - BSString_GetLength_49ae0(a1);
-                    unsigned int off = BSString_GetLength_49ae0(a1);
+                unsigned int off1 = StrLen(textOut);
+                if (d + off1 > lt && d + StrLen(textOut) <= lt + count) {
+                    unsigned int rem = capCopy - BSString_GetLength_49ae0(textOut);
+                    unsigned int off = BSString_GetLength_49ae0(textOut);
                     crt_memmove_s_0c1d0(d + off, rem, lt, count);
                 } else if (d != lt) {
-                    uint16_t l = a1->len;
+                    uint16_t l = textOut->len;
                     size_t off2;
                     size_t off3;
                     if (l == 0xFFFF) {
@@ -236,10 +236,10 @@ extern "C" void sub_140949e40(BSStr* a1, void* a2) {
                     }
                     crt_memcpy_s_0c240(d + (unsigned int)off3, (uint16_t)cap - (unsigned int)off2, lt, count);
                 }
-                a1->data[newLen] = 0;
-                a1->len = newLen <= 0xFFFF ? (uint16_t)newLen : 0xFFFF;
+                textOut->data[newLen] = 0;
+                textOut->len = newLen <= 0xFFFF ? (uint16_t)newLen : 0xFFFF;
             } else {
-                BSString_Set_0d710(a1, "<", 0);
+                BSString_Set_0d710(textOut, "<", 0);
             }
         }
 
@@ -248,5 +248,5 @@ extern "C" void sub_140949e40(BSStr* a1, void* a2) {
         open = crt_strchr_a97e0(cur, '<');
     }
 
-    BSString_Append_497e0(a1, cur);
+    BSString_Append_497e0(textOut, cur);
 }

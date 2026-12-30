@@ -185,8 +185,8 @@ void BSGraphics__RenderTargetManager::SetCurrentDepthStencilTarget(int depthMode
 // static
 long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
     SKD_FN(14153b680);
-    Desc desc, defaultDesc, copyDesc, colorDesc, mainDesc, normalDesc, motionDesc, savedDesc, maskDesc, depthDesc, quarterMipDesc, quarterColorDesc, v64, quarterDesc, mainMipDesc, refractionDesc, velocityDesc, scaledDesc, halfDesc, halfCopyDesc, v101,
-        lutDesc, v111, squareDesc, v123, v127, previousMainDesc;
+    Desc desc, defaultDesc, copyDesc, colorDesc, mainDesc, normalDesc, motionDesc, savedDesc, maskDesc, depthDesc, quarterMipDesc, quarterColorDesc, singlePixelDesc, quarterDesc, mainMipDesc, refractionDesc, velocityDesc, scaledDesc, halfDesc, halfCopyDesc, bigSquareDesc,
+        lutDesc, screenshotDesc, squareDesc, reflectionDesc, fullSizeDesc, previousMainDesc;
     memset(&desc, 0, sizeof(desc));
     memset(&defaultDesc, 0, sizeof(defaultDesc));
     memset(&copyDesc, 0, sizeof(copyDesc));
@@ -215,7 +215,7 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
     Set(desc, width, height, 0x31);
     unsigned halfWidth = width >> 1;
     unsigned halfHeight = height >> 1;
-    v127 = desc;
+    fullSizeDesc = desc;
     Set(maskDesc, width, height, 0x1C);
     unsigned savedHalfWidth = width >> 1;
     Set(halfDesc, width >> 1, height >> 1, 0x1C);
@@ -227,14 +227,14 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
     Set(refractionDesc, width, height, 0x1A, 0, 1);
 
     BSGraphics_CreateRenderTarget(tbl, 1, &mainMipDesc);
-    BSGraphics_CreateRenderTarget(tbl, 0x70, &v127);
+    BSGraphics_CreateRenderTarget(tbl, 0x70, &fullSizeDesc);
     BSGraphics_CreateRenderTarget(tbl, 0x71, &refractionDesc);
     BSGraphics_CreateRenderTarget(tbl, 2, &mainDesc);
     BSGraphics_CreateRenderTarget(tbl, 3, &previousMainDesc);
     BSGraphics_CreateRenderTarget(tbl, 4, &normalDesc);
     BSGraphics_CreateRenderTarget(tbl, 5, &normalDesc);
-    Set(v123, normalDesc.w / iReflectionResolutionDivider_Display, normalDesc.h / iReflectionResolutionDivider_Display, normalDesc.fmt, 0, 1);
-    BSGraphics_CreateRenderTarget(tbl, 6, &v123);
+    Set(reflectionDesc, normalDesc.w / iReflectionResolutionDivider_Display, normalDesc.h / iReflectionResolutionDivider_Display, normalDesc.fmt, 0, 1);
+    BSGraphics_CreateRenderTarget(tbl, 6, &reflectionDesc);
     BSGraphics_CreateRenderTarget(tbl, 7, &velocityDesc);
     BSGraphics_CreateRenderTarget(tbl, 0xD, &colorDesc);
     BSGraphics_CreateRenderTarget(tbl, 0x16, &quarterMipDesc);
@@ -246,8 +246,8 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
     BSGraphics_CreateRenderTarget(tbl, 0x11, &halfCopyDesc);
     BSGraphics_CreateRenderTarget(tbl, 0x13, &maskDesc);
     BSGraphics_CreateRenderTarget(tbl, 0x14, &maskDesc);
-    Set(v101, 0x200, 0x200, 0x1C);
-    BSGraphics_CreateRenderTarget(tbl, 0xF, &v101);
+    Set(bigSquareDesc, 0x200, 0x200, 0x1C);
+    BSGraphics_CreateRenderTarget(tbl, 0xF, &bigSquareDesc);
     BSGraphics_CreateRenderTarget(tbl, 0x28, &lutDesc);
     BSGraphics_CreateRenderTarget(tbl, 0x29, &colorDesc);
     BSGraphics_CreateRenderTarget(tbl, 0x2A, &colorDesc);
@@ -389,10 +389,10 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
         }
         ++targetId;
     }
-    Set(v64, 1, 1, mainDesc.fmt);
-    v64.f10 = 0xFFFFFFFFu;
-    BSGraphics_CreateRenderTarget(tbl, targetId, &v64);
-    BSGraphics_CreateRenderTarget(tbl, targetId + 2, &v64);
+    Set(singlePixelDesc, 1, 1, mainDesc.fmt);
+    singlePixelDesc.f10 = 0xFFFFFFFFu;
+    BSGraphics_CreateRenderTarget(tbl, targetId, &singlePixelDesc);
+    BSGraphics_CreateRenderTarget(tbl, targetId + 2, &singlePixelDesc);
 
     unsigned screenshotWidth = iSaveGameScreenShotWidth_Display;
     unsigned screenshotHeight = iSaveGameScreenShotHeight_Display;
@@ -400,8 +400,8 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
         screenshotWidth = iSaveGameScreenShotWidthWS_Display;
         screenshotHeight = iSaveGameScreenShotHeighWSt_Display;
     }
-    Set(v111, screenshotWidth, screenshotHeight, 0x1C, 1, 0, 0, 1);
-    BSGraphics_CreateRenderTarget(tbl, 0x4B, &v111);
+    Set(screenshotDesc, screenshotWidth, screenshotHeight, 0x1C, 1, 0, 0, 1);
+    BSGraphics_CreateRenderTarget(tbl, 0x4B, &screenshotDesc);
     Set(defaultDesc, width, height, 0x1C, 0, 0, 0, 1);
     defaultDesc.f18 = 0x101;
     BSGraphics_CreateRenderTarget(tbl, 0x4C, &defaultDesc);
@@ -422,7 +422,7 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
         BSGraphics_CreateRenderTarget(tbl, 0x56, &desc);
         BSGraphics_CreateRenderTarget(tbl, 0x57, &desc);
     }
-    BSGraphics_CreateRenderTarget(tbl, 0x55, &v127);
+    BSGraphics_CreateRenderTarget(tbl, 0x55, &fullSizeDesc);
     Set(defaultDesc, width, height, 0x18);
     BSGraphics_CreateRenderTarget(tbl, 0x58, &mainDesc);
     BSGraphics_CreateRenderTarget(tbl, 0x59, &defaultDesc);
@@ -447,7 +447,7 @@ long long BSGraphics__RenderTargetManager::CreateRenderTargets() {
     SetB(desc, height, height, 4, 0, 1, 0);
     BSGraphics_RenderTargetManager_CreateDepthStencilTarget(tbl, 9, &desc);
     for (unsigned i = 0; i < 4; ++i) BSGraphics_CreateRenderTarget(tbl, i + 0x69, &squareDesc);
-    Set(defaultDesc, v123.w, v123.h, 0xA, 0, 1);
+    Set(defaultDesc, reflectionDesc.w, reflectionDesc.h, 0xA, 0, 1);
     BSGraphics_CreateRenderTarget(tbl, 0x6D, &defaultDesc);
     BSGraphics_CreateRenderTarget(tbl, 0x6E, &defaultDesc);
     BSGraphics_CreateRenderTarget(tbl, 0x6F, &defaultDesc);

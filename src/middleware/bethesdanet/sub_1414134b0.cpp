@@ -18,15 +18,15 @@ extern "C" void crypt_argchk(const char* expr, const char* file, int line);  // 
 extern "C" char DAT_141b0c350[];
 extern "C" char DAT_141b110b0[];
 
-extern "C" long long sub_1414134b0(Struct_1414134b0_a1* a1) {
-    if (!a1)
+extern "C" long long sub_1414134b0(Struct_1414134b0_a1* self /* src: GUESS (high) */) {
+    if (!self)
         crypt_argchk(str_mdNULL, str_eProjectsSkyrimhdSkyrim10Sdk10_2, 0xa5);
-    a1->unk08 = 0x67452301;
-    a1->unk1C = 0;
-    a1->unk00 = 0;
-    a1->unk0C = 0xefcdab89;
-    a1->unk10 = 0x98badcfe;
-    a1->unk14 = 0x10325476;
-    a1->unk18 = 0xc3d2e1f0;
+    self->unk08 = 0x67452301;
+    self->unk1C = 0;
+    self->unk00 = 0;
+    self->unk0C = 0xefcdab89;
+    self->unk10 = 0x98badcfe;
+    self->unk14 = 0x10325476;
+    self->unk18 = 0xc3d2e1f0;
     return 0;
 }

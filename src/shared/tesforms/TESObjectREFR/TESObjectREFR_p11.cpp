@@ -1535,9 +1535,9 @@ int TESObjectREFR::AttachAllChildRef3D() {
         NiAVObject* obj = this->Get3D2();
         NiNode* attachPoint = (NiNode*)((unsigned long long (*)(Obj* obj, void* key, bool fallback))BSUtilities_GetObjectByName)((Obj*)obj, attachName, true);  // src: GUESS (confidence: low) (read off the code: attachPoint -> NiNode)
         BSFixedString_Release((clib::BSFixedString*)slot);
-        NiNode* v7p = attachPoint;
-        if (v7p) {
-            NiNode* attachNode = v7p->AsNode();
+        NiNode* attachRoot = attachPoint;
+        if (attachRoot) {
+            NiNode* attachNode = attachRoot->AsNode();
             childList = (Struct_1403037b0_v2*)attachNode;
             if (attachNode) {
                 do {
@@ -1968,6 +1968,7 @@ L6: {
 }
 
 // sub_140869540  name: TESObjectREFR::CheckActorSegmentSweepCollision  // src: GUESS (confidence: low) (sweeps actor capsule along segment, tests nearby refs from proc list, clips segEnd to earliest hit)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140869540: actor swept-capsule collision check along a segment
 bool TESObjectREFR::CheckActorSegmentSweepCollision(float* segStart /* src: GUESS (medium) */, float* segEnd /* src: GUESS (medium) */, float speed /* src: GUESS (low) */, float maxDist /* src: GUESS (medium) */) {
     SKD_FN(140869540);
@@ -1985,12 +1986,12 @@ bool TESObjectREFR::CheckActorSegmentSweepCollision(float* segStart /* src: GUES
         radius = TESObjectREFR_GetModelBoundSize((char*)this);
     }
 
-    float p0z = segStart[2];
-    float dz = segEnd[2] - p0z;
-    float p0y = segStart[1];
-    float dy = segEnd[1] - p0y;
-    float p0x = segStart[0];
-    float dx = segEnd[0] - p0x;
+    float startZ = segStart[2];
+    float dz = segEnd[2] - startZ;
+    float startY = segStart[1];
+    float dy = segEnd[1] - startY;
+    float startX = segStart[0];
+    float dx = segEnd[0] - startX;
 
     Vec3 delta;
     delta.x = dx;
@@ -2006,9 +2007,9 @@ bool TESObjectREFR::CheckActorSegmentSweepCollision(float* segStart /* src: GUES
     SweptSphere sweptA;
     sweptA.sweptType = g_InitCollisionPairDispatchTable_index_3;
     sweptA.shapeType = g_InitCollisionPairDispatchTable_index;
-    sweptA.x = p0x;
-    sweptA.y = p0y;
-    sweptA.z = p0z;
+    sweptA.x = startX;
+    sweptA.y = startY;
+    sweptA.z = startZ;
     sweptA.radius = radius;
     sweptA.dx = dx;
     sweptA.dy = dy;

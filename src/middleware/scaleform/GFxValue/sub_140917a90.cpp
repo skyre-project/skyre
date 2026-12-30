@@ -66,33 +66,33 @@ struct AllocF {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_140917a90(BGSConstructibleObject* a1, Struct_140917a90_a2* a2) {
-    for (unsigned i = 0; i < a1->requiredItems.numContainerObjects; ++i) {
-        char** arr = (char**)a1->requiredItems.containerObjects;
+extern "C" int sub_140917a90(BGSConstructibleObject* recipe /* src: GUESS (medium) */, Struct_140917a90_a2* results /* src: GUESS (medium) */) {
+    for (unsigned i = 0; i < recipe->requiredItems.numContainerObjects; ++i) {
+        char** arr = (char**)recipe->requiredItems.containerObjects;
         Struct_140917a90_p* p = (Struct_140917a90_p*)arr[i];
-        int v8 = p->unk00;
-        char* v9 = (char*)p->unk08;
+        int requiredCount = p->unk00;
+        char* requiredForm = (char*)p->unk08;
         QIF f;
-        int v11;
-        char* flt = (char*)a2->unk18;
+        int filterResult;
+        char* flt = (char*)results->unk18;
         if (flt)
-            v11 = sub_140239600(flt, v9, (char*)&f);  // retail r8 = &f (the QIF temp)
+            filterResult = sub_140239600(flt, requiredForm, (char*)&f);  // retail r8 = &f (the QIF temp)
         else
-            v11 = 0;
-        char* fullName = (char*)TESForm_GetFullName(v9);
+            filterResult = 0;
+        char* fullName = (char*)TESForm_GetFullName(requiredForm);
         AllocF af;
         af.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        af.owner = (char*)a2;
-        unsigned v13 = BSTArrayBase_AddUninitialized(&a2->unk10, (IAllocatorFunctor*)&af, a2->unk08, 0x10);
+        af.owner = (char*)results;
+        unsigned v13 = BSTArrayBase_AddUninitialized(&results->unk10, (IAllocatorFunctor*)&af, results->unk08, 0x10);
         af.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
         if (v13 != 0xFFFFFFFFu) {
-            Struct_140917a90_e* e = &((Struct_140917a90_e*)a2->unk00)[v13];
+            Struct_140917a90_e* e = &((Struct_140917a90_e*)results->unk00)[v13];
             e->unk00 = fullName;
             int t = 0;
-            if (v11 >= 0) t = v11;
+            if (filterResult >= 0) t = filterResult;
             e->unk08 = t;
             int u = 0;
-            if (v8 > 0) u = v8;
+            if (requiredCount > 0) u = requiredCount;
             e->unk0C = u;
         }
     }

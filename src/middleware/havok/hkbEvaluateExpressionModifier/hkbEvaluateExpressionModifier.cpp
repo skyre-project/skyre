@@ -192,8 +192,8 @@ struct Tab140ab5b10 {
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce00[];
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
-extern "C" hkStringBuf* hkStringBuf_ctor_ad430(char* a1, unsigned long long* a2);  // 140aad430
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
+extern "C" hkStringBuf* hkStringBuf_ctor_ad430(char* dest, unsigned long long* a2);  // 140aad430
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
@@ -396,6 +396,7 @@ void hkbEvaluateExpressionModifier::update(uint64_t* ctx) {
 }
 
 // sub_140b083f0  name: hkbEvaluateExpressionModifier::Activate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of hkbNode; the name our header has for it from CommonLib; LE: activate)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // TthkbEvaluateExpressionModifier::activate: TLS event logging + clear 16-bit flags in list at +0x50
 unsigned long long hkbEvaluateExpressionModifier::activate() {
     SKD_FN(140b083f0);
@@ -411,28 +412,29 @@ unsigned long long hkbEvaluateExpressionModifier::activate() {
     if (p) {
         int n = p->expressionsData.size;
         if (n > 0) {
-            unsigned long long v7 = 0;
+            unsigned long long entryOffset = 0;
             do {
-                v7 += 0x18;
-                *(unsigned short*)(v7 + *(char**)&this->expressions->expressionsData.data - 7) = 0;
+                entryOffset += 0x18;
+                *(unsigned short*)(entryOffset + *(char**)&this->expressions->expressionsData.data - 7) = 0;
                 --n;
             } while (n);
         }
     }
-    Struct_140b083f0_v2* v2 = (Struct_140b083f0_v2*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
-    unsigned long long ret = (unsigned long long)v2;
-    Struct_140b083f0_c2* c2 = (Struct_140b083f0_c2*)v2->unk08;
-    if ((unsigned long long)c2 < v2->unk18) {
+    Struct_140b083f0_v2* traceState = (Struct_140b083f0_v2*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
+    unsigned long long ret = (unsigned long long)traceState;
+    Struct_140b083f0_c2* c2 = (Struct_140b083f0_c2*)traceState->unk08;
+    if ((unsigned long long)c2 < traceState->unk18) {
         c2->unk00 = str_Et;
         unsigned long long t2 = __rdtsc();
         c2->unk08 = (unsigned int)t2;
-        v2->unk08 = (unsigned long long)&c2->unk10;
+        traceState->unk08 = (unsigned long long)&c2->unk10;
         ret = t2;
     }
     return ret;
 }
 
 // sub_140b084a0  name: hkbEvaluateExpressionModifier::precompute  // src: LE_MAP (?precompute@hkbEvaluateExpressionModifier@@UAEXABVhkbContext@@@Z, matched by vtable slot 0xb of hkbEvaluateExpressionModifier)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b084a0: initializes +0x58 map and processes entries from +0x50
 void hkbEvaluateExpressionModifier::precompute_084a0(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SKD_FN(140b084a0);
@@ -459,10 +461,10 @@ void hkbEvaluateExpressionModifier::precompute_084a0(hkbContext* context /* src:
     hkCachedHashMap_ctor_b5560(&tab1.p0);
     hkCachedHashMap_ctor_b5560(&tab2.p0);
 
-    hkbBehaviorGraph* p8 = context->behavior;
-    hkbBehaviorGraphData* p88 = p8->data;
-    if (p88) {
-        hkbBehaviorGraphStringData* p78 = p88->stringData;
+    hkbBehaviorGraph* graph = context->behavior;
+    hkbBehaviorGraphData* graphData = graph->data;
+    if (graphData) {
+        hkbBehaviorGraphStringData* p78 = graphData->stringData;
         int i1 = 0;
         int64_t idx1 = 0;
         int64_t count1 = p78->variableNames.size;
@@ -535,14 +537,14 @@ long long hkbEvaluateExpressionModifier::getActiveVariablesSpecial_08ae0(void* a
 
 // sub_140b08b70  name: hkbEvaluateExpressionModifier::getInternalStateUser  // src: LE_MAP (?getInternalStateUser@hkbEvaluateExpressionModifier@@UBEXABVhkbBehaviorGraph@@AAVhkReferencedObject@@@Z, matched by vtable slot 0xf of hkbEvaluateExpressionModifier)
 // sub_140b08b70: extract 2-byte expression flags into output array
-void hkbEvaluateExpressionModifier::getInternalStateUser_08b70(void* rootBehavior /* name src: FO4_PDB */, char* a3) {
+void hkbEvaluateExpressionModifier::getInternalStateUser_08b70(void* rootBehavior /* name src: FO4_PDB */, char* outStates /* src: GUESS (medium) */) {
     SKD_FN(140b08b70);
     (void)rootBehavior;
     hkbExpressionDataArray* exprArr = this->expressions;
     if (!exprArr)
         return;
 
-    ArrData* outArr = (ArrData*)(a3 + 0x10);
+    ArrData* outArr = (ArrData*)(outStates + 0x10);
     int64_t count = exprArr->expressionsData.size;
     int cap = outArr->capAndFlags & 0x3FFFFFFF;
     if (cap < (int)count) {
@@ -579,14 +581,14 @@ __int64 hkbEvaluateExpressionModifier::setInternalStateUser_08c20(__int64 unused
     if (size <= 0) {
         this->internalExpressionsData.size = 0;
     } else {
-        __int64 v7 = 0;
+        __int64 offset = 0;
         do {
-            v7 += 0x18;
+            offset += 0x18;
             char* expressionsData = *(char**)&this->expressions->expressionsData.data;
             Struct_140b08c20_v9* savedExpression = (Struct_140b08c20_v9*)&((Struct_140b08c20_unk10_el*)(((Struct_140b08c20_a3*)context)->unk10))[index++];
-            expressionsData[v7 - 7] = (char)savedExpression->unk00;
+            expressionsData[offset - 7] = (char)savedExpression->unk00;
             result = savedExpression->unk01;
-            expressionsData[v7 - 6] = (char)result;
+            expressionsData[offset - 6] = (char)result;
         } while (index < size);
         this->internalExpressionsData.size = 0;
     }
@@ -612,10 +614,11 @@ unsigned short* hkbEvaluateExpressionModifier::setInternalState_09350(char* inte
 }
 
 // sub_140b08780  name: hkbEvaluateExpressionModifier::isValid  // src: LE_MAP (?isValid@hkbEvaluateExpressionModifier@@UBE_NAAVhkStringPtr@@@Z, matched by vtable slot 0xa of hkbEvaluateExpressionModifier)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b08780: evaluates Havok expression array and formats error output on failure
 bool hkbEvaluateExpressionModifier::isValid_140b08780(void* a2__p) {
     SKD_FN(140b08780);
-    Opaque_140b08780_a2* a2 = (Opaque_140b08780_a2*)a2__p;
+    Opaque_140b08780_a2* error = (Opaque_140b08780_a2*)a2__p;
     hkbExpressionDataArray* arr = this->expressions;
     if (!arr || !arr->expressionsData.size)
         return true;
@@ -648,17 +651,17 @@ bool hkbEvaluateExpressionModifier::isValid_140b08780(void* a2__p) {
 
             long long offset = 0x18LL * i;
             hkStringPtr exprStr;
-            ((char* (*)(char* a1, unsigned long long* a2))hkStringBuf_ctor_ad430)((char*)&exprStr, (unsigned long long*)(((char*)this->expressions->expressionsData.data) + offset));
+            ((char* (*)(char* a1, unsigned long long* error))hkStringBuf_ctor_ad430)((char*)&exprStr, (unsigned long long*)(((char*)this->expressions->expressionsData.data) + offset));
 
             hkbExpressionData* elemBase = (hkbExpressionData*)(*(char**)&this->expressions->expressionsData.data);
-            bool res1 = ((bool (*)(long long* a1, char* a2, int* a3, int* a4, Struct_140b084a0* a5, void* a6))hkbEvaluateExpressionModifier_parseLHS)(
+            bool res1 = ((bool (*)(long long* a1, char* error, int* a3, int* a4, Struct_140b084a0* a5, void* a6))hkbEvaluateExpressionModifier_parseLHS)(
                 &exprStr.m_data,
                 (char*)&itemBuf,
                 (int*)((char*)&elemBase->assignmentEventIndex + offset),
                 (int*)((char*)&elemBase->assignmentVariableIndex + offset),
                 0,
                 0);
-            bool res2 = ((bool (*)(void* self, long long a2, void* a3, void* a4, void* a5))hkbCompiledExpressionSet_addExpression)(&eval, exprStr.m_data, 0, 0, &itemBuf);
+            bool res2 = ((bool (*)(void* self, long long error, void* a3, void* a4, void* a5))hkbCompiledExpressionSet_addExpression)(&eval, exprStr.m_data, 0, 0, &itemBuf);
 
             if ((res1 & res2) == 0) {
                 hkStringBuf_add((char*)&errBuf, itemBuf.m_data);
@@ -686,7 +689,7 @@ bool hkbEvaluateExpressionModifier::isValid_140b08780(void* a2__p) {
                 len = errBuf.m_size - 1;
             hkString_memCpy(g_hkbEvaluateExpressionModifier_isValid_data, errBuf.m_data, (char*)(uintptr_t)(unsigned int)len);
             g_hkbEvaluateExpressionModifier_isValid_data[len] = '0';
-            hkStringPtr_ctor_a77f0(a2, g_hkbEvaluateExpressionModifier_isValid_data, len);
+            hkStringPtr_ctor_a77f0(error, g_hkbEvaluateExpressionModifier_isValid_data, len);
         }
     }
 

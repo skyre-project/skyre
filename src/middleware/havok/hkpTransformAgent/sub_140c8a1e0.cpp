@@ -31,17 +31,17 @@ struct TempCdBody {
 };
 }  // namespace
 
-extern "C" void sub_140c8a1e0(hkpTransformAgent* a1, hkpCdBody* a2, hkpCdBody* a3 /* src: LE_MAP */, hkpCollisionInput* a4, hkpCdPointCollector* a5 /* src: LE_MAP */) {
-    Struct_140c8a1e0_shape* shape = (Struct_140c8a1e0_shape*)a2->shape;
+extern "C" void sub_140c8a1e0(hkpTransformAgent* transformAgent /* src: GUESS (high) */, hkpCdBody* bodyA /* src: GUESS (high) */, hkpCdBody* bodyB /* src: LE_MAP */, hkpCollisionInput* collisionInput /* src: GUESS (high) */, hkpCdPointCollector* pointCollector /* src: LE_MAP */) {
+    Struct_140c8a1e0_shape* shape = (Struct_140c8a1e0_shape*)bodyA->shape;
     __m128 transform[4];
-    hkTransform_setMul(transform, (const __m128*)a2->motion, (const __m128*)&shape->unk50);
+    hkTransform_setMul(transform, (const __m128*)bodyA->motion, (const __m128*)&shape->unk50);
 
-    hkpCollisionAgent* subAgent = a1->childAgent;
+    hkpCollisionAgent* subAgent = transformAgent->childAgent;
     TempCdBody tempBody;
     tempBody.m_motion = transform;
-    tempBody.m_parent = a2;
+    tempBody.m_parent = bodyA;
     tempBody.m_shape = shape->unk28;
     tempBody.m_shapeKey = 0;
 
-    subAgent->getClosestPoints((hkpCdBody*)&tempBody, a3, a4, a5);
+    subAgent->getClosestPoints((hkpCdBody*)&tempBody, bodyB, collisionInput, pointCollector);
 }

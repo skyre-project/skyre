@@ -15,10 +15,11 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b785b0(hkpConstraintChainInstance* self, char* obj) {
-    long long v2 = self->chainedEntities.size;
-    if ((int)v2 < 2 && !((char**)((Struct_140b785b0_self_h*)self)->unk28)[v2]) {
-        ((char**)((Struct_140b785b0_self_h*)self)->unk28)[v2] = obj;
+    long long count = self->chainedEntities.size;
+    if ((int)count < 2 && !((char**)((Struct_140b785b0_self_h*)self)->unk28)[count]) {
+        ((char**)((Struct_140b785b0_self_h*)self)->unk28)[count] = obj;
         hkReferencedObject_AddReference(obj);
     }
     if (self->chainedEntities.size == (self->chainedEntities.capacityAndFlags & 0x3fffffff))

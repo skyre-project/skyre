@@ -37,7 +37,7 @@ typedef Value Val;
 extern "C" double GASNumberUtil_NaN();  // 140d0b210
 extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" void GASValue_Add_0c350(Value* self, void* a2, Value* a3);  // 140d0c350
+extern "C" void GASValue_Add_0c350(Value* self, void* a2, Value* rightOperand);  // 140d0c350
 extern "C" char* GASFnCall_Arg(GASFnCall* self, unsigned int idx);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
@@ -73,74 +73,75 @@ struct GFxVal {
 };
 }
 
-extern "C" void sub_140dade60(GASFnCall* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140dade60(GASFnCall* fnCall /* src: GUESS (medium) */) {
     double nanVal = GASNumberUtil_NaN();
-    GFxVal* res = ((GFxVal*)(uint64_t)a1->Result);
+    GFxVal* res = ((GFxVal*)(uint64_t)fnCall->Result);
     res->SetNumber(nanVal);
 
-    if ((*(int*)(uint32_t*)&a1->NArgs) <= 1)
+    if ((*(int*)(uint32_t*)&fnCall->NArgs) <= 1)
         return;
 
-    char* arg0 = GASFnCall_Arg(a1, 0);
-    Struct_140dade60_obj0* obj0 = (Struct_140dade60_obj0*)GASValue_ToObject(arg0, (long long*)(Struct_140d192f0*)a1->Env);
-    char* arg1 = GASFnCall_Arg(a1, 1);
-    Struct_140dade60_obj1* obj1 = (Struct_140dade60_obj1*)GASValue_ToObject(arg1, (long long*)(Struct_140d192f0*)a1->Env);
+    char* firstArg = GASFnCall_Arg(fnCall, 0);
+    Struct_140dade60_obj0* obj0 = (Struct_140dade60_obj0*)GASValue_ToObject(firstArg, (long long*)(Struct_140d192f0*)fnCall->Env);
+    char* secondArg = GASFnCall_Arg(fnCall, 1);
+    Struct_140dade60_obj1* obj1 = (Struct_140dade60_obj1*)GASValue_ToObject(secondArg, (long long*)(Struct_140d192f0*)fnCall->Env);
 
     if (!obj0 || !obj1)
         return;
 
-    char* p0 = (char*)&obj0->unk20;
-    char* p1 = (char*)&obj1->unk20;
+    char* firstInterface = (char*)&obj0->unk20;
+    char* secondInterface = (char*)&obj1->unk20;
 
     typedef unsigned int(__fastcall * GetObjTypeFn)(void*);
     typedef void(__fastcall * GetMemberFn)(void*, void*, long long, void*);
 
-    if ((*(GetObjTypeFn*)(*(char**)p0 + 0x10))(p0) != 0x10 &&
-        (*(GetObjTypeFn*)(*(char**)p1 + 0x10))(p1) != 0x10) {
-        (((GFxVal*)(uint64_t)a1->Result))->SetUndefined();
+    if ((*(GetObjTypeFn*)(*(char**)firstInterface + 0x10))(firstInterface) != 0x10 &&
+        (*(GetObjTypeFn*)(*(char**)secondInterface + 0x10))(secondInterface) != 0x10) {
+        (((GFxVal*)(uint64_t)fnCall->Result))->SetUndefined();
         return;
     }
 
-    Struct_140d192f0* env0 = (Struct_140d192f0*)a1->Env;
+    Struct_140d192f0* env0 = (Struct_140d192f0*)fnCall->Env;
     GFxVal pt0[2];
     GFxVal pt1[2];
 
-    (*(GetMemberFn*)(*(char**)p0 + 0x58))(p0, &env0->unkF0, (long long)env0->unkF0 + 0x418, &pt0[0]);
-    (*(GetMemberFn*)(*(char**)p0 + 0x58))(p0, &env0->unkF0, (long long)env0->unkF0 + 0x420, &pt0[1]);
+    (*(GetMemberFn*)(*(char**)firstInterface + 0x58))(firstInterface, &env0->unkF0, (long long)env0->unkF0 + 0x418, &pt0[0]);
+    (*(GetMemberFn*)(*(char**)firstInterface + 0x58))(firstInterface, &env0->unkF0, (long long)env0->unkF0 + 0x420, &pt0[1]);
 
-    Struct_140d192f0* env1 = (Struct_140d192f0*)a1->Env;
-    (*(GetMemberFn*)(*(char**)p1 + 0x58))(p1, &env1->unkF0, (long long)env1->unkF0 + 0x418, &pt1[0]);
-    (*(GetMemberFn*)(*(char**)p1 + 0x58))(p1, &env1->unkF0, (long long)env1->unkF0 + 0x420, &pt1[1]);
+    Struct_140d192f0* env1 = (Struct_140d192f0*)fnCall->Env;
+    (*(GetMemberFn*)(*(char**)secondInterface + 0x58))(secondInterface, &env1->unkF0, (long long)env1->unkF0 + 0x418, &pt1[0]);
+    (*(GetMemberFn*)(*(char**)secondInterface + 0x58))(secondInterface, &env1->unkF0, (long long)env1->unkF0 + 0x420, &pt1[1]);
 
     GFxVal dx(pt1[0]);
-    char* env2 = (char*)(Struct_140d192f0*)a1->Env;
+    char* env2 = (char*)(Struct_140d192f0*)fnCall->Env;
     double dxVal = GASValue_ToNumber(&dx.v, env2) - GASValue_ToNumber(&pt0[0].v, env2);
     dx.SetNumber(dxVal);
 
-    char* env3 = (char*)(Struct_140d192f0*)a1->Env;
+    char* env3 = (char*)(Struct_140d192f0*)fnCall->Env;
     double dxSq = GASValue_ToNumber(&dx.v, env3);
     dxSq *= GASValue_ToNumber(&dx.v, env3);
     dx.SetNumber(dxSq);
 
     GFxVal dy(pt1[1]);
-    char* env4 = (char*)(Struct_140d192f0*)a1->Env;
+    char* env4 = (char*)(Struct_140d192f0*)fnCall->Env;
     double dyVal = GASValue_ToNumber(&dy.v, env4) - GASValue_ToNumber(&pt0[1].v, env4);
     dy.SetNumber(dyVal);
 
-    char* env5 = (char*)(Struct_140d192f0*)a1->Env;
+    char* env5 = (char*)(Struct_140d192f0*)fnCall->Env;
     double dySq = GASValue_ToNumber(&dy.v, env5);
     dySq *= GASValue_ToNumber(&dy.v, env5);
     dy.SetNumber(dySq);
 
-    GASValue_Add_0c350(&dx.v, (Struct_140d192f0*)a1->Env, &dy.v);
-    double sum = GASValue_ToNumber(&dx.v, (char*)(Struct_140d192f0*)a1->Env);
+    GASValue_Add_0c350(&dx.v, (Struct_140d192f0*)fnCall->Env, &dy.v);
+    double sum = GASValue_ToNumber(&dx.v, (char*)(Struct_140d192f0*)fnCall->Env);
     double dist = sqrt(sum);
 
     double finalDist;
     {
-        char* env6 = (char*)(Struct_140d192f0*)a1->Env;
+        char* env6 = (char*)(Struct_140d192f0*)fnCall->Env;
         GFxVal tmp(dist);
         finalDist = GASValue_ToNumber(&tmp.v, env6);
     }
-    GASValue_SetNumber(((unsigned char*)(uint64_t)a1->Result), finalDist);
+    GASValue_SetNumber(((unsigned char*)(uint64_t)fnCall->Result), finalDist);
 }

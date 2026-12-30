@@ -127,13 +127,14 @@ set:
 }
 }
 
-extern "C" void sub_140d64a60(unsigned* a1, Struct_140d64a60_a2* a2, unsigned short* a3) {
-    Struct_140d271d0* s = (Struct_140d271d0*)a2->unk3E8;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Struct_140d64a60_a2* loader /* src: GUESS (medium) */, unsigned short* characterId /* src: GUESS (medium) */) {
+    Struct_140d271d0* s = (Struct_140d271d0*)loader->unk3E8;
     if (!s)
-        s = (Struct_140d271d0*)&a2->unk48;
+        s = (Struct_140d271d0*)&loader->unk48;
     unsigned end = GFxStream_GetTagEndPosition((char*)s);
-    a2->unk390 = 1;
-    a2->unk398 = a1;
+    loader->unk390 = 1;
+    loader->unk398 = spriteDef;
     unsigned pos = s->unk4C;
     int avail = s->unk50 - (int)pos;
     s->unk29 = 0;
@@ -146,25 +147,25 @@ extern "C" void sub_140d64a60(unsigned* a1, Struct_140d64a60_a2* a2, unsigned sh
     unsigned hi = buf[pos + 1];
     unsigned frames = lo | (hi << 8);
     s->unk4C = pos + 2;
-    a1[0xC] = frames;
+    spriteDef[0xC] = frames;
     if (frames < 1) {
-        a1[0xC] = 1;
+        spriteDef[0xC] = 1;
         frames = 1;
     }
-    Struct_140d654e0* frameArr = (Struct_140d654e0*)(a1 + 0xE);
+    Struct_140d654e0* frameArr = (Struct_140d654e0*)(spriteDef + 0xE);
     GArrayData_Resize_65620(frameArr, frames);
-    GFxLogBase_LogParse_634c0((char*)s, "  frames = %d\n", a1[0xC]);
-    a1[0xD] = 0;
+    GFxLogBase_LogParse_634c0((char*)s, "  frames = %d\n", spriteDef[0xC]);
+    spriteDef[0xD] = 0;
 
     if ((unsigned)Tell((char*)s) < end) {
         do {
-            unsigned v37[4];
-            unsigned tag = GFxStream_OpenTag_782e0(s, v37);
+            unsigned tagFields[4];
+            unsigned tag = GFxStream_OpenTag_782e0(s, tagFields);
             unsigned long long name;
-            GString_ctor_fc860(&name, ((GString__DataDesc*)(a2->unk38->FileURL & ~3ULL))->Data);
-            void* sink = a2->unk18->unk28;
+            GString_ctor_fc860(&name, ((GString__DataDesc*)(loader->unk38->FileURL & ~3ULL))->Data);
+            void* sink = loader->unk18->unk28;
             if (sink) {
-                unsigned r3 = v37[3], r2 = v37[2], r1 = v37[1], r0 = v37[0];
+                unsigned r3 = tagFields[3], r2 = tagFields[2], r1 = tagFields[1], r0 = tagFields[0];
                 TagRec rec;
                 GString_ctor_fc640(&rec.str, &name);
                 rec.a = r0;
@@ -177,14 +178,14 @@ extern "C" void sub_140d64a60(unsigned* a1, Struct_140d64a60_a2* a2, unsigned sh
             ReleaseStr(name);
 
             if (tag == 1) {
-                if (a1[0xD] == a1[0x10]) {
+                if (spriteDef[0xD] == spriteDef[0x10]) {
                     ResizeInline((unsigned long long*)frameArr, frameArr->unk08 + 1);
                     GFxLogBase_GFxStream_LogError((char*)s, "An extra frame is found for sprite id = %d, framecnt = %d, actual frames = %d\n",
-                                                  (int)*a3, a1[0xC], a1[0xD] + 1);
+                                                  (int)*characterId, spriteDef[0xC], spriteDef[0xD] + 1);
                 }
-                GFxLoadProcess_CommitFrameTags((char*)a2);
-                GFxLogBase_LogParse_634c0((char*)s, "  ShowFrame (sprite, char id = %d)\n", (int)*a3);
-                ++a1[0xD];
+                GFxLoadProcess_CommitFrameTags((char*)loader);
+                GFxLogBase_LogParse_634c0((char*)s, "  ShowFrame (sprite, char id = %d)\n", (int)*characterId);
+                ++spriteDef[0xD];
             } else {
                 void* fn;
                 if (tag >= 0x55) {
@@ -194,7 +195,7 @@ extern "C" void sub_140d64a60(unsigned* a1, Struct_140d64a60_a2* a2, unsigned sh
                     fn = ((void**)GFx_SWF_TagLoaderTable)[tag];
                 }
                 if (fn)
-                    ((void (*)(char*, unsigned*))fn)((char*)a2, v37);
+                    ((void (*)(char*, unsigned*))fn)((char*)loader, tagFields);
                 else
                     GFxLogBase_LogParse_634c0((char*)s, "*** no tag loader for type %d\n", tag);
             }
@@ -202,16 +203,16 @@ extern "C" void sub_140d64a60(unsigned* a1, Struct_140d64a60_a2* a2, unsigned sh
         } while ((unsigned)Tell((char*)s) < end);
     }
 
-    long long mode = (int)a2->unk390;
-    if (((Struct_140d64a60_a2_el*)a2)[mode + 0x27].unk00 || (!mode && a2->unk3D8)) {
-        if (a1[0xD] == a1[0x10]) {
+    long long mode = (int)loader->unk390;
+    if (((Struct_140d64a60_a2_el*)loader)[mode + 0x27].unk00 || (!mode && loader->unk3D8)) {
+        if (spriteDef[0xD] == spriteDef[0x10]) {
             GArrayData_Resize_65620(frameArr, frameArr->unk08 + 1);
             GFxLogBase_GFxStream_LogError((char*)s, "An extra frame is found for sprite id = %d, framecnt = %d, actual frames = %d\n",
-                                          (int)*a3, a1[0xC], a1[0xD] + 1);
+                                          (int)*characterId, spriteDef[0xC], spriteDef[0xD] + 1);
         }
-        GFxLoadProcess_CommitFrameTags((char*)a2);
+        GFxLoadProcess_CommitFrameTags((char*)loader);
     }
-    a2->unk390 = 0;
-    a2->unk398 = 0;
-    GFxLogBase_LogParse_634c0((char*)s, "  -- sprite END, char id = %d --\n", (int)*a3);
+    loader->unk390 = 0;
+    loader->unk398 = 0;
+    GFxLogBase_LogParse_634c0((char*)s, "  -- sprite END, char id = %d --\n", (int)*characterId);
 }

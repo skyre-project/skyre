@@ -134,6 +134,7 @@ struct BindRec {  // {ptr, flag} passed to renderer vtable +0xd8 / sub_140e86e90
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 #define VF(obj, off) (*(void***)(obj))[(off) / 8]
 
 extern "C" long long sub_140e66c90(GFxMeshSet* self, GFxDisplayParams* params, unsigned char scale9Grid) {
@@ -238,8 +239,8 @@ extern "C" long long sub_140e66c90(GFxMeshSet* self, GFxDisplayParams* params, u
                     flag = 1;
                 }
             } else {
-                Struct_140e66c90_v19* v19 = (Struct_140e66c90_v19*)&((Struct_140e66c90_pTexture9Grids_el*)(*(char**)self->pTexture9Grids))[idx];
-                GFxTexture9Grid_Display(v19, *(void**)params, (char*)&((Struct_140e66c90_unk08_el*)(void*)params->pFillStyles)[v19->unk14C], &mtx);
+                Struct_140e66c90_v19* gridRec = (Struct_140e66c90_v19*)&((Struct_140e66c90_pTexture9Grids_el*)(*(char**)self->pTexture9Grids))[idx];
+                GFxTexture9Grid_Display(gridRec, *(void**)params, (char*)&((Struct_140e66c90_unk08_el*)(void*)params->pFillStyles)[gridRec->unk14C], &mtx);
                 flag = 1;
             }
             ++index;

@@ -4,7 +4,7 @@
 #include <stddef.h>
 
 extern "C" void std_vector_Emplace_reallocate_7be50(void* list, char* position, char* entry);  // 14137be50
-extern "C" char* bnet_Messages_Message_Message_Move(char* a1, char* a2);  // 14137c780
+extern "C" char* bnet_Messages_Message_Message_Move(char* dest, char* source);  // 14137c780
 extern "C" void bnet_Messages_Message_dtor(char* a1) noexcept;  // 14137d220
 extern "C" void std_vector_Reallocate_7e790(void* list, size_t capacity);  // 14137e790
 extern "C" __declspec(noreturn) void std_vector_Xlen_7e9a0();

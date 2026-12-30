@@ -45,7 +45,7 @@ extern "C" void GASNameFunction_AddConstMembers(void** reg, long long* ctx, long
 extern "C" char* GASValue_ctor_0bc20(char* a, long long* b, void (*c)());  // 140d0bc20
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* environment);  // 140d0df40: a3: retail r8, passed through to sub_140d0d4c0
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 

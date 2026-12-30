@@ -13,14 +13,15 @@ extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsig
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400e83d0() {
     try {
         BSTArrayHeapAllocator_ctor(BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue);
         BSTArrayBase_ctor(g_BSMultiStreamInstanceTriShape_BSTArrayBase);
-        void* v1[2];
-        v1[0] = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        v1[1] = (void*)BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue;
-        BSTArrayBase_InitialReserve(g_BSMultiStreamInstanceTriShape_BSTArrayBase, (void***)&v1, 0x200, 0x18);
+        void* allocFunctor[2];
+        allocFunctor[0] = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+        allocFunctor[1] = (void*)BSTArray_BSMultiStreamInstanceTriShape_GroupAttachQueue;
+        BSTArrayBase_InitialReserve(g_BSMultiStreamInstanceTriShape_BSTArrayBase, (void***)&allocFunctor, 0x200, 0x18);
     } catch (...) {
         throw;
     }

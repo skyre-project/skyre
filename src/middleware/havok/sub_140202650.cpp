@@ -96,15 +96,15 @@ typedef void* (*VF10)(void*);
 __forceinline void* rtti(void* o) { return (*(VF10**)o)[2](o); }
 }
 
-extern "C" unsigned sub_140202650(Struct_140202650_a1* object /* src: GUESS (low) */, Struct_140202650_a2* a2) {
+extern "C" unsigned sub_140202650(Struct_140202650_a1* object /* src: GUESS (low) */, Struct_140202650_a2* node /* src: GUESS (low) */) {
     unsigned r = 0;
-    if ((a2->unkF4 & 0x401) != 0 ||
-        *(void**)FixedStrings_GetSingleton(object) == a2->unk10 ||
-        rtti(a2) == g_BGSDecalManager_InitializeNonSkinnedDecal_data ||
-        rtti(a2) == BSFaceGenNiNode_ms_RTTI)
+    if ((node->unkF4 & 0x401) != 0 ||
+        *(void**)FixedStrings_GetSingleton(object) == node->unk10 ||
+        rtti(node) == g_BGSDecalManager_InitializeNonSkinnedDecal_data ||
+        rtti(node) == BSFaceGenNiNode_ms_RTTI)
         return 2;
 
-    void** t = (void**)rtti(a2);
+    void** t = (void**)rtti(node);
     if (!t) return 0;
     while ((char*)t != BSTriShape_ms_RTTI) {
         t = (void**)t[1];
@@ -114,14 +114,14 @@ extern "C" unsigned sub_140202650(Struct_140202650_a1* object /* src: GUESS (low
     object->unk1C = c;
     if (((unsigned char*)object)[9] && c != object->unk00->unkC0)
         return 0;
-    Struct_140202650_v8* unk128 = (Struct_140202650_v8*)a2->unk128;
-    Struct_140202650_v9* unk120 = (Struct_140202650_v9*)a2->unk120;
+    Struct_140202650_v8* unk128 = (Struct_140202650_v8*)node->unk128;
+    Struct_140202650_v9* unk120 = (Struct_140202650_v9*)node->unk120;
     if (unk128 && (unk128->unk38 & 0x4000000) != 0)
         return r;
     if (unk120 && (unk120->unk30 & 0x201) != 0 && !bAllowDecalsOnAlpha_Decals)
         return 0;
-    NiPointer_NiAVObject_assign((unsigned char*)&object->unk00->unk28, a2);
-    if (a2->unk130) {
+    NiPointer_NiAVObject_assign((unsigned char*)&object->unk00->unk28, node);
+    if (node->unk130) {
         if ((object->unk10 < DAT_142079258 || ((unsigned char*)object)[8]) &&
             (object->unk14 < DAT_142079228 || ((unsigned char*)object)[8]) &&
             sub_1401ff3d0(BGSDecalManager_pInstance, object->unk00)) {

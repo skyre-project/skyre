@@ -47,14 +47,14 @@ extern "C" void GFxFontCompactor_ContourKeyHashType_Add(void* self, void* heapOw
 extern "C" void GFxFontCompactor_GlyphKeyHashType_Add(void* self, void* heapOwner, void* key);  // 140e7c7b0
 extern "C" char GFxConstShapeNoStyles_IsEqualPath(void* left, unsigned leftPosition, Struct_140e7e310* right, unsigned rightPosition);  // 140e7ee00
 extern "C" unsigned long long GFxPathDataEncoder_UpdateUInt32fixlen(void* self, unsigned int position, int number);  // 140e7f4f0
-extern "C" void sub_140e7f5b0(void* a1, int a2);
+extern "C" void sub_140e7f5b0(void* streamRef, int delta);
 extern "C" void GFxPathDataEncoder_WriteLine(void* data, int a2, int a3);  // 140e7f730
 extern "C" void GFxPathDataEncoder_WriteQuad(void* data, int cx, int cy, int ax, int ay);  // 140e7fb60
 extern "C" void GFxPathDataEncoder_WriteSInt15(void* data, int value);  // 140e809f0
-extern "C" void GFxPathDataEncoder_GArrayPagedLH_POD_WriteUInt30(void* a1, unsigned int a2);  // 140e80c30
-extern "C" void GFxPathDataEncoder_GArrayPagedLH_POD_WriteHLine(void* a1, int a2);  // 140e80ff0
+extern "C" void GFxPathDataEncoder_GArrayPagedLH_POD_WriteUInt30(void* stream, unsigned int number);  // 140e80c30
+extern "C" void GFxPathDataEncoder_GArrayPagedLH_POD_WriteHLine(void* streamRef, int delta);  // 140e80ff0
 extern "C" long long GArrayPagedBase_allocatePage_81170(void* p, unsigned long long page);  // 140e81170
-extern "C" void* GArrayPagedBase_GFxFontCompactor_VertexType_allocatePage(unsigned long long* a1, unsigned long long a2);  // 140e812a0
+extern "C" void* GArrayPagedBase_GFxFontCompactor_VertexType_allocatePage(unsigned long long* container, unsigned long long page);  // 140e812a0
 extern "C" void GFxFontCompactor_ComputeBounds(void* path, int* minX, int* minY, int* maxX, int* maxY);  // 140e81470
 extern "C" unsigned int GFxFontCompactor_GlyphEnd(void* self, unsigned int start);  // 140e81930
 extern "C" void GFxFontCompactor_NormalizeLastContour(void* self);  // 140e81b20
@@ -135,7 +135,8 @@ __forceinline void WriteVarInt15(BytePageArray** streamPtr, int val) {
 
 }  // namespace
 
-extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) */, char a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) */, char dedupe /* src: GUESS (medium) */) {
     BytePageArray** streamPtr = (BytePageArray**)((Struct_140e7e310_a1*)self)->unk10;
     RecordEntry rec;
     rec.idx = *(uint16_t*)&self->unkDC;
@@ -188,9 +189,9 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
 
             Point** ptPages = (Point**)self->unk48;
             uint32_t startIdx = c->start;
-            Point* p0 = &ptPages[startIdx >> 6][startIdx & 0x3F];
-            int curX = p0->x >> 1;
-            int curY = p0->y;
+            Point* startPoint = &ptPages[startIdx >> 6][startIdx & 0x3F];
+            int curX = startPoint->x >> 1;
+            int curY = startPoint->y;
 
             WriteVarInt15(streamPtr, curX);
             WriteVarInt15(streamPtr, curY);
@@ -229,7 +230,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
                 }
             }
 
-            if (a2) {
+            if (dedupe) {
                 uint32_t hash = 0;
                 uint32_t pos = bound3;
                 int hdrLen = GFxPathDataDecoder_GArrayPagedLH_POD_ReadUInt30((char*)&self->unk18, pos, &bound1);
@@ -313,7 +314,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
     }
 
     (self->unkDC)++;
-    if (a2 && !insertedNew) {
+    if (dedupe && !insertedNew) {
         uint32_t endPos = GFxFontCompactor_GlyphEnd(self, startPos);
         uint32_t hash = 0;
         if (startPos < endPos) {
@@ -347,15 +348,15 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
                         uint32_t otherEnd = GFxFontCompactor_GlyphEnd(otherOwner, otherStart);
                         uint32_t thisEnd = GFxFontCompactor_GlyphEnd(self, startPos);
                         if (otherEnd - otherStart == thisEnd - startPos) {
-                            uint32_t p1 = otherStart;
-                            uint32_t p2 = startPos;
-                            if (p1 < otherEnd) {
+                            uint32_t compareA = otherStart;
+                            uint32_t compareB = startPos;
+                            if (compareA < otherEnd) {
                                 uint8_t** pages2 = ((BytePageArray*)self->unk18)->pages;
                                 uint8_t** pages1 = ((BytePageArray*)otherOwner->unk18)->pages;
-                                while (pages1[p1 >> 12][p1 & 0xFFF] == pages2[p2 >> 12][p2 & 0xFFF]) {
-                                    ++p1;
-                                    ++p2;
-                                    if (p1 >= otherEnd) {
+                                while (pages1[compareA >> 12][compareA & 0xFFF] == pages2[compareB >> 12][compareB & 0xFFF]) {
+                                    ++compareA;
+                                    ++compareB;
+                                    if (compareA >= otherEnd) {
                                         goto match_found;
                                     }
                                 }

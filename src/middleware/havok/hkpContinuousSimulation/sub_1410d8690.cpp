@@ -132,7 +132,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 14
 extern "C" void hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);  // 140aa3780
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, char* ptr, int size);  // 140aa3430
 extern "C" int hkSolveGetToiViolatingConstraintVelocity(void* a, void* b, void* c, int d, void* e);  // 141106e90
-extern "C" int sub_1410d8a10(float scale, void* a2, void* a3, int count, void* a5);
+extern "C" int sub_1410d8a10(float scale, void* bodyInfo, void* velocities, int count, void* tableRef);
 
 namespace {
 struct Arr {
@@ -149,10 +149,10 @@ struct Ent {
 
 struct Opaque_1410d8690_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1410d8690(Struct_140b89660* a1, Opaque_1410d8690_a2* a2, Arr* a3v, int* a4, int a5, char** a6, Arr* a7, Arr* a8) {
-    Ent*& a3data = *(Ent**)a3v;
+extern "C" void sub_1410d8690(Struct_140b89660* sim /* src: GUESS (medium) */, Opaque_1410d8690_a2* solveCtx /* src: GUESS (medium) */, Arr* entArr /* src: GUESS (medium) */, int* partitionCursor /* src: GUESS (medium) */, int minLevel /* src: GUESS (medium) */, char** flagBase /* src: GUESS (medium) */, Arr* agentsIn /* src: GUESS (medium) */, Arr* violated /* src: GUESS (medium) */) {
+    Ent*& a3data = *(Ent**)entArr;
     hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int sz = (a7->size * 32 + 0x7f) & 0xffffff80;
+    int sz = (agentsIn->size * 32 + 0x7f) & 0xffffff80;
     char* base = (char*)lifo->stack.cur;
     char* nxt = base + sz;
     if (sz > lifo->stack.slabSize || (unsigned long long)nxt > (unsigned long long)lifo->stack.end)
@@ -162,9 +162,9 @@ extern "C" void sub_1410d8690(Struct_140b89660* a1, Opaque_1410d8690_a2* a2, Arr
 
     {
         __m128* out = (__m128*)base;
-        for (int i = 0; i < a7->size; ++i) {
-            Struct_1410d8690_x* x = (Struct_1410d8690_x*)a7->data[i];
-            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)a1->unk18 + x->unkF8);
+        for (int i = 0; i < agentsIn->size; ++i) {
+            Struct_1410d8690_x* x = (Struct_1410d8690_x*)agentsIn->data[i];
+            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)sim->unk18 + x->unkF8);
             out[0] = *(__m128*)r->unk10;
             out[1] = *(__m128*)r->unk20;
             out += 2;
@@ -177,33 +177,33 @@ extern "C" void sub_1410d8690(Struct_140b89660* a1, Opaque_1410d8690_a2* a2, Arr
         }
     }
 
-    int j = *a4;
-    if (j < a3v->size) {
+    int j = *partitionCursor;
+    if (j < entArr->size) {
         long long off = 24LL * j;
         for (;;) {
             Ent* e = (Ent*)((char*)a3data + off);
-            if (a5 <= e->a->unk38) {
+            if (minLevel <= e->a->unk38) {
                 Struct_1410d8690_p* p = (e->a)->unk60;
                 Struct_1410d8690_first* first = p->unk08;
-                int idx = (*(unsigned char*)(first->unkFC + *(char**)a6) == 0x10);
-                Struct_1410d8690_v41* v41 = (Struct_1410d8690_v41*)((char**)((Struct_1410d8690_p_h*)p)->unk08)[idx];
+                int idx = (*(unsigned char*)(first->unkFC + *(char**)flagBase) == 0x10);
+                Struct_1410d8690_v41* partnerNode = (Struct_1410d8690_v41*)((char**)((Struct_1410d8690_p_h*)p)->unk08)[idx];
                 bool doSwap = true;
-                if ((*(unsigned char*)(v41->unkFC + *(char**)a6) & 4) == 0) {
+                if ((*(unsigned char*)(partnerNode->unkFC + *(char**)flagBase) & 4) == 0) {
                     __declspec(align(16)) char velocities[0x100 * 4];
-                    int cnt = hkSolveGetToiViolatingConstraintVelocity(a1->unk08, e->b, a1->unk18, 0x100, velocities);
-                    if (sub_1410d8a10(((Struct_1410d8690_unk00*)a1->unk00)->unk08, e, velocities, cnt, a2) == -1) {
+                    int cnt = hkSolveGetToiViolatingConstraintVelocity(sim->unk08, e->b, sim->unk18, 0x100, velocities);
+                    if (sub_1410d8a10(((Struct_1410d8690_unk00*)sim->unk00)->unk08, e, velocities, cnt, solveCtx) == -1) {
                         doSwap = false;
                     } else {
-                        *(unsigned char*)(v41->unkFC + *(char**)a6) |= 4;
-                        if (a8->size == (int)(a8->capFlags & 0x3fffffff))
-                            hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, a8, 8);
-                        a8->data[a8->size] = (char*)v41;
-                        ++a8->size;
+                        *(unsigned char*)(partnerNode->unkFC + *(char**)flagBase) |= 4;
+                        if (violated->size == (int)(violated->capFlags & 0x3fffffff))
+                            hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, violated, 8);
+                        violated->data[violated->size] = (char*)partnerNode;
+                        ++violated->size;
                     }
                 }
                 if (doSwap) {
-                    long long k = *a4;
-                    *a4 = (int)k + 1;
+                    long long k = *partitionCursor;
+                    *partitionCursor = (int)k + 1;
                     Ent* d = (Ent*)a3data + k;
                     Ent* s = (Ent*)((char*)a3data + off);
                     __m128 t0 = *(__m128*)d;
@@ -216,22 +216,22 @@ extern "C" void sub_1410d8690(Struct_140b89660* a1, Opaque_1410d8690_a2* a2, Arr
             }
             ++j;
             off += 24;
-            if (j >= a3v->size) break;
+            if (j >= entArr->size) break;
         }
     }
 
     {
         __m128* in = (__m128*)base;
-        for (int i = 0; i < a7->size; ++i) {
-            Struct_1410d8690_x* x = (Struct_1410d8690_x*)a7->data[i];
-            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)a1->unk18 + x->unkF8);
+        for (int i = 0; i < agentsIn->size; ++i) {
+            Struct_1410d8690_x* x = (Struct_1410d8690_x*)agentsIn->data[i];
+            Struct_1410d8690_r* r = (Struct_1410d8690_r*)((char*)sim->unk18 + x->unkF8);
             *(__m128*)r->unk10 = in[0];
             *(__m128*)r->unk20 = in[1];
             in += 2;
         }
     }
 
-    int sz2 = (a7->size * 32 + 0x7f) & 0xffffff80;
+    int sz2 = (agentsIn->size * 32 + 0x7f) & 0xffffff80;
     hkMemoryRouter* l2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int fsz = (sz2 + 0xf) & 0xfffffff0;
     if (sz2 > l2->stack.slabSize || base + fsz != (char*)l2->stack.cur || (char*)l2->stack.firstNonLifoEnd == base) {

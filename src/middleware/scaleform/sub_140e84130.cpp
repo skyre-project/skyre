@@ -56,22 +56,23 @@ struct F3 {
 };
 }
 
-extern "C" void* sub_140e84130(Struct_140e84130_a1* stroker /* src: GUESS (low) */, Struct_140e84130_a2* a2, void* shapeOut /* src: GUESS (medium) */, unsigned char forceBoth /* src: GUESS (medium) */) {
-    unsigned int v4 = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140e84130(Struct_140e84130_a1* stroker /* src: GUESS (low) */, Struct_140e84130_a2* source /* src: GUESS (medium) */, void* shapeOut /* src: GUESS (medium) */, unsigned char forceBoth /* src: GUESS (medium) */) {
+    unsigned int pointIndex = 0;
     stroker->unk18 = 0;
     stroker->unk38 = 0;
-    if (a2->unk08) {
-        unsigned long long v8 = 0;
+    if (source->unk08) {
+        unsigned long long outCount = 0;
         do {
-            unsigned idx = a2->unk0C + v4;
-            Struct_140e84130_P* P = (Struct_140e84130_P*)a2->unk00;
+            unsigned idx = source->unk0C + pointIndex;
+            Struct_140e84130_P* P = (Struct_140e84130_P*)source->unk00;
             unsigned long long* ctbl = (unsigned long long*)P->unk20;
             char* E = (char*)ctbl[idx >> 8];
-            F2 v23 = *(F2*)&((Struct_140e84130_E_el*)E)[(unsigned char)idx].unk00[0];
-            if (v8 > 1) {
+            F2 point = *(F2*)&((Struct_140e84130_E_el*)E)[(unsigned char)idx].unk00[0];
+            if (outCount > 1) {
                 unsigned long long* tbl = (unsigned long long*)stroker->unk30;
-                F3* pa = ((F3*)tbl[(v8 - 1) >> 6]) + ((v8 - 1) & 0x3f);
-                F3* pb = ((F3*)tbl[(v8 - 2) >> 6]) + ((v8 - 2) & 0x3f);
+                F3* pa = ((F3*)tbl[(outCount - 1) >> 6]) + ((outCount - 1) & 0x3f);
+                F3* pb = ((F3*)tbl[(outCount - 2) >> 6]) + ((outCount - 2) & 0x3f);
                 float dy = pa->y - pb->y;
                 float dx = pa->x - pb->x;
                 float s = dy * dy + dx * dx;
@@ -90,13 +91,13 @@ extern "C" void* sub_140e84130(Struct_140e84130_a1* stroker /* src: GUESS (low) 
                 GArrayPagedBase_GStrokeVertexType_allocatePage(&stroker->unk18, chunk);
                 c = stroker->unk18;
             }
-            ++v4;
+            ++pointIndex;
             unsigned long long* tbl2 = (unsigned long long*)stroker->unk30;
             F3* dst = ((F3*)tbl2[chunk]) + (c & 0x3f);
-            *(F2*)dst = v23;
+            *(F2*)dst = point;
             ((unsigned*)dst)[2] = 0;
-            v8 = ++stroker->unk18;
-        } while (v4 < a2->unk08);
+            outCount = ++stroker->unk18;
+        } while (pointIndex < source->unk08);
     }
     GStrokePath_ClosePolygon(&stroker->unk18, forceBoth ^ 1);
     return StrokePath_BuildOutline(stroker, shapeOut, forceBoth);

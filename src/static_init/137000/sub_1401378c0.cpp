@@ -34,10 +34,10 @@ struct FreeGuard {
 };
 }
 
-extern "C" void* sub_1401378c0(Options* self, char a2) {
+extern "C" void* sub_1401378c0(Options* self, char freeFlag /* src: GUESS (medium) */) {
     FreeGuard g;
     g.p = (char*)self;
-    g.flag = a2;
+    g.flag = freeFlag;
     *(void**)self = (void*)Options_vftable;
     Sizing_mpSizer_DeleteAllChildren((char*)self->unk58);
     relvec((char*)self, 0xa8);

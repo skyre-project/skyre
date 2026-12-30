@@ -182,6 +182,7 @@ typedef long long (*VFn0)(long long);
 typedef long long (*VFn1)(long long, long long);
 typedef long long (*AllocFn)(long long heap, unsigned size, unsigned align);
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struct_140d8d660* object /* src: GUESS (low) */, GFxMovieDefImpl* pbindingDefImpl, long long pparent, int* characterId /* src: GUESS (medium) */) {
     int init = *characterId;
     int init2 = init;
@@ -237,7 +238,7 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
         ((Struct_140d8d660_a1*)self)->unk12F = 0xFF;
         ((Struct_140d8d660_a1*)self)->unk133 = 0xFF;
     }
-    Struct_140d8d660_v20* v20 = (Struct_140d8d660_v20*)(*(VFn0*)(*(char**)pparent + 0xA8))(pparent);
+    Struct_140d8d660_v20* parentCharacter = (Struct_140d8d660_v20*)(*(VFn0*)(*(char**)pparent + 0xA8))(pparent);
     long long asEnvironment = GFxCharacter_GetASEnvironment((char*)self);
     long long globalContext = GFxASCharacter_GetGC((char*)self);
     Struct_140d8d660_v23* actualPrototype = (Struct_140d8d660_v23*)GASGlobalContext_GetActualPrototype(globalContext, asEnvironment, 0xA);
@@ -257,15 +258,15 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     GASAsBroadcaster_InitializeInstance_b96b0(ownerEnvironment + 0xF0, (char*)&self->unk98);
     long long environment = (*(VFn0*)(*(char**)pparent + 0xE0))(pparent);
     GASAsBroadcaster_AddListener(environment, (char*)&self->unk98, (char*)&self->unk98);
-    Struct_140d8d660_v30* pallocator = (Struct_140d8d660_v30*)sub_140d48da0((long long)v20);
+    Struct_140d8d660_v30* pallocator = (Struct_140d8d660_v30*)sub_140d48da0((long long)parentCharacter);
     if (pallocator)
         ++pallocator->unk08;
-    long long heap = v20->unk38;
-    long long v31 = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x1D0, 0);
-    if (v31) {
+    long long heap = parentCharacter->unk38;
+    long long docViewMem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x1D0, 0);
+    if (docViewMem) {
         long long cachedLog = GFxMovieRoot_GetCachedLog((char*)self);
         long long pfontMgr = (*(VFn0*)(*(char**)pparent + 0xC0))(pparent);
-        textDocView = (GFxTextDocView*)GFxTextDocView_ctor(v31, (long long)pallocator, pfontMgr, cachedLog);
+        textDocView = (GFxTextDocView*)GFxTextDocView_ctor(docViewMem, (long long)pallocator, pfontMgr, cachedLog);
     }
     Struct_140d8f0a0* unk118 = (Struct_140d8f0a0*)self->unk118;
     if (unk118)

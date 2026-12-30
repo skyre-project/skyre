@@ -76,21 +76,21 @@ extern "C" long long sub_14091ec10(FxDelegateArgs* self) {
     if (self->_numArgs) {
         unsigned idx = enchantConstructMenu->sliderEnchantmentIndex;
         if (idx < enchantConstructMenu->unk128) {
-            Struct_14091ec10_v3* v3 = (Struct_14091ec10_v3*)((char**)enchantConstructMenu->listEntries)[(long long)idx];
-            if (v3->unk0C == 0x10) {
-                float v4 = v3->unk20;
-                v3->unk20 = *(double*)&self->_args->Value;
+            Struct_14091ec10_v3* listEntry = (Struct_14091ec10_v3*)((char**)enchantConstructMenu->listEntries)[(long long)idx];
+            if (listEntry->unk0C == 0x10) {
+                float previousValue = listEntry->unk20;
+                listEntry->unk20 = *(double*)&self->_args->Value;
                 CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(enchantConstructMenu);
                 if (enchantConstructMenu->chargeAmount < enchantConstructMenu->enchantmentCost) {
                     SendHUDMessage_ShowHUDMessage(sEnchantInsufficientCharge, 0, true);
                     void* c = TESAudio_GetNoActivationSound();
                     UIUtils_PlayMenuSound_92170((char*)c);
-                    v3->unk20 = v4;
+                    listEntry->unk20 = previousValue;
                     CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(enchantConstructMenu);
                     Rec r;
                     r.a = 0;
                     r.b = 3;
-                    r.c = v4;
+                    r.c = previousValue;
                     GFxValue_ObjectInterface_Invoke((void**)enchantConstructMenu->unk38, (char*)enchantConstructMenu->unk48, 0,
                                                     str_SetSliderValue, (char*)&r.a, 1,
                                                     (enchantConstructMenu->unk40 & 0x8F) == 8);
@@ -102,9 +102,9 @@ extern "C" long long sub_14091ec10(FxDelegateArgs* self) {
                     Rec q;
                     q.a = 0;
                     q.b = 0;
-                    void* v7 = enchantConstructMenu->craftItemPreview;
-                    if (v7)
-                        CraftingSubMenu_SetItemInfo_Entry(enchantConstructMenu, v7);
+                    void* craftPreview = enchantConstructMenu->craftItemPreview;
+                    if (craftPreview)
+                        CraftingSubMenu_SetItemInfo_Entry(enchantConstructMenu, craftPreview);
                     else
                         CraftingSubMenu_SetItemInfo_Form(enchantConstructMenu, result);
                     result = (char*)(q.b >> 6);

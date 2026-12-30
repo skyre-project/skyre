@@ -243,7 +243,7 @@ struct Struct_1407e65b0_refNode {
 static_assert(sizeof(Struct_1407e65b0_refNode) == 0x20, "Struct_1407e65b0_refNode layout");
 }
 extern "C" void sub_1407ea080(float* matrix);
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" bool bhkWorldObject_MoveToWorld(char* self, char* obj);  // 141047d00

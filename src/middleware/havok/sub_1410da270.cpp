@@ -11,11 +11,12 @@
 extern "C" unsigned int DAT_14325a844;
 extern "C" long long hkpMultiThreadedSimulation_ctor(void* obj, long long world);  // 1410d9f90
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_1410da270(long long world /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     unsigned int sz = 0x1C0;
-    hkpMultiThreadedSimulation* v3 = (hkpMultiThreadedSimulation*)mm->blockAlloc(sz);
-    v3->memSizeAndFlags = sz;
-    return hkpMultiThreadedSimulation_ctor(v3, world);
+    hkpMultiThreadedSimulation* simMem = (hkpMultiThreadedSimulation*)mm->blockAlloc(sz);
+    simMem->memSizeAndFlags = sz;
+    return hkpMultiThreadedSimulation_ctor(simMem, world);
 }

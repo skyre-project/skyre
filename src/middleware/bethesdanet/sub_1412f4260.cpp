@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1412f4260_a1) == 0x58, "Struct_1412f4260_a1 layout")
 extern "C" void std_vector_Tidy_8a250(void* p);  // 14128a250
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
-extern "C" void sub_1412f4260(Struct_1412f4260_a1* a1) {
-    std_vector_Tidy_8a250(&a1->unk50);
-    FreeBlockAndNull((void**)&a1->unk28);
+extern "C" void sub_1412f4260(Struct_1412f4260_a1* self /* src: GUESS (medium) */) {
+    std_vector_Tidy_8a250(&self->unk50);
+    FreeBlockAndNull((void**)&self->unk28);
 }

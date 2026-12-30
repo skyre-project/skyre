@@ -72,6 +72,7 @@ extern "C" char DAT_141ade9b0[];
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned long long sub_1412bdf10(Struct_1412bdf10_a1* self /* src: GUESS (medium) */, void** a2) {
     void** callbackWords = a2;
     unsigned long long unk58 = 0xFFFFFFFFFFFFFFFFull;
@@ -86,9 +87,9 @@ extern "C" unsigned long long sub_1412bdf10(Struct_1412bdf10_a1* self /* src: GU
         static_assert(sizeof(slf_v19_t1) <= 0x8, "splitlocal_fix: v20 overruns its retail slot");
         copy = 0;
         char* functionRef = buffer;
-        const char* v25;
-        long long v26 = 0;
-        void* v16[3];
+        const char* queryKind;
+        long long queryFlag = 0;
+        void* allocSlots[3];
         void** resultStorage;
         Struct_1412bdf10_v7* refCountObj = 0;
         void** pv;
@@ -102,15 +103,15 @@ extern "C" unsigned long long sub_1412bdf10(Struct_1412bdf10_a1* self /* src: GU
         void** sourceCallable = (void**)a2[7];
         if (sourceCallable)
             copy = (char*)(*(void* (**)(void*, void*))(*(char**)sourceCallable))(sourceCallable, buffer);
-        v16[0] = buffer;
-        v25 = "Authored";
+        allocSlots[0] = buffer;
+        queryKind = "Authored";
         *(int*)&functionRef = 1;
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0xB0, 0, 0);
-        v16[2] = memory;
+        allocSlots[2] = memory;
         if (memory)
-            refCountObj = (Struct_1412bdf10_v7*)std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(memory, buffer, &functionRef, &v26, &v25);
+            refCountObj = (Struct_1412bdf10_v7*)std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(memory, buffer, &functionRef, &queryFlag, &queryKind);
         else
             refCountObj = 0;
         unk10 = (Struct_1412bdf10_v8*)&refCountObj->unk10;
@@ -122,7 +123,7 @@ extern "C" unsigned long long sub_1412bdf10(Struct_1412bdf10_a1* self /* src: GU
         index = 0;
         if (self->unk18) {
             do {
-                void* v11 = *(void**)(self->unk08 + 8 * (unsigned long long)index);
+                void* pageSource = *(void**)(self->unk08 + 8 * (unsigned long long)index);
                 if (refCountObj) {
                     _InterlockedIncrement((volatile long*)&refCountObj->unk08);
                     unk10 = (Struct_1412bdf10_v8*)&refCountObj->unk10;
@@ -131,13 +132,13 @@ extern "C" unsigned long long sub_1412bdf10(Struct_1412bdf10_a1* self /* src: GU
                 paramsStorage[1] = unk10;
                 paramsStorage[2] = refCountObj;
                 paramsStorage[7] = paramsStorage;
-                unk68 = BSPlatform_StartPagedAuthoredQuery(v11, paramsStorage);
+                unk68 = BSPlatform_StartPagedAuthoredQuery(pageSource, paramsStorage);
                 // retail: lea rax, [0x1417e16e8] -> functor vtable, reset to 0x1417e1408 after the call (the three
                 // vtables were rotated: the callback object's 0x141ade9b0 stood in for the allocator functor)
-                v16[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                v16[1] = &refCountObj->unk70;
-                slotIndex = BSTArrayBase_AddUninitialized(&refCountObj->unk80, (IAllocatorFunctor*)v16, refCountObj->unk78, 8u);
-                v16[0] = BSTArrayBase_IAllocatorFunctor_vftable;
+                allocSlots[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+                allocSlots[1] = &refCountObj->unk70;
+                slotIndex = BSTArrayBase_AddUninitialized(&refCountObj->unk80, (IAllocatorFunctor*)allocSlots, refCountObj->unk78, 8u);
+                allocSlots[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                 if (slotIndex != 0xFFFFFFFFu)
                     *(void**)(refCountObj->unk70 + 8 * (unsigned long long)slotIndex) = unk68;
                 refCountObj->unk68 = unk68;
@@ -154,10 +155,10 @@ extern "C" unsigned long long sub_1412bdf10(Struct_1412bdf10_a1* self /* src: GU
             }
         }
     }
-    void** v14 = (void**)callbackWords[7];
-    if (v14) {
-        void* r = (v14 != callbackWords) ? (void*)1 : (void*)0;
-        (*(void (**)(void**, void*))(*(char**)v14 + 0x20))(v14, r);
+    void** tailFn = (void**)callbackWords[7];
+    if (tailFn) {
+        void* r = (tailFn != callbackWords) ? (void*)1 : (void*)0;
+        (*(void (**)(void**, void*))(*(char**)tailFn + 0x20))(tailFn, r);
         callbackWords[7] = 0;
     }
     return unk58;

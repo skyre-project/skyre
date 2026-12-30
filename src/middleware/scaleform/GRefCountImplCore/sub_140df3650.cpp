@@ -90,6 +90,7 @@ __forceinline void SetState(char* a1, int id, void* st) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxLoaderImpl* sub_140df3650(GFxLoaderImpl* self, GFxResourceLib* pownerLib, unsigned char debugHeap) {
     void* textKeyMap = 0;
     *(void**)self = vtbl_1418ef390;
@@ -110,26 +111,26 @@ extern "C" GFxLoaderImpl* sub_140df3650(GFxLoaderImpl* self, GFxResourceLib* pow
         if (weakResourceLib) RefCountImpl_Release(weakResourceLib);
         *(void**)&self->pWeakResourceLib = weakLib;
     }
-    Struct_140df3650_v10* v10 = (Struct_140df3650_v10*)HeapAlloc(0x60);
-    if (v10) {
-        v10->unk00 = vtbl_1418ef390;
-        v10->unk08 = 1;
-        v10->unk00 = vtbl_141a2aa70;
-        v10->unk10 = vtbl_141a2aa78;
-        v10->unk20 = vtbl_141a2aaa0;
-        v10->unk28 = 0;
-        v10->unk30 = 0;
-        GLock_ctor(&v10->unk38, 0);
-        void* unk28 = v10->unk28;
+    Struct_140df3650_v10* stateBagObj = (Struct_140df3650_v10*)HeapAlloc(0x60);
+    if (stateBagObj) {
+        stateBagObj->unk00 = vtbl_1418ef390;
+        stateBagObj->unk08 = 1;
+        stateBagObj->unk00 = vtbl_141a2aa70;
+        stateBagObj->unk10 = vtbl_141a2aa78;
+        stateBagObj->unk20 = vtbl_141a2aaa0;
+        stateBagObj->unk28 = 0;
+        stateBagObj->unk30 = 0;
+        GLock_ctor(&stateBagObj->unk38, 0);
+        void* unk28 = stateBagObj->unk28;
         if (unk28) RefCountImpl_Release(unk28);
-        v10->unk28 = 0;
+        stateBagObj->unk28 = 0;
     } else {
-        v10 = 0;
+        stateBagObj = 0;
     }
     void* stateBag = self->pStateBag;
     if (stateBag) RefCountImpl_Release(stateBag);
-    *(void**)&self->pStateBag = v10;
-    if (v10) {
+    *(void**)&self->pStateBag = stateBagObj;
+    if (stateBagObj) {
         Struct_140df3650_v14* object = (Struct_140df3650_v14*)HeapAlloc(0x20);
         if (object) {
             object->unk00 = vtbl_1418ef390;
@@ -157,19 +158,19 @@ extern "C" GFxLoaderImpl* sub_140df3650(GFxLoaderImpl* self, GFxResourceLib* pow
         if (fontCache) RefCountImpl_Release(fontCache);
 
         SetState((char*)self, 0x11, 0);  // clear state 0x11
-        void* v17 = HeapAlloc(0x60);
+        void* fontCacheMem = HeapAlloc(0x60);
         void* fontCacheManager;
-        if (v17)
-            fontCacheManager = GFxFontCacheManager_ctor_6d8d0(v17, 1, self->DebugHeap);
+        if (fontCacheMem)
+            fontCacheManager = GFxFontCacheManager_ctor_6d8d0(fontCacheMem, 1, self->DebugHeap);
         else
             fontCacheManager = 0;
         SetState((char*)self, 0x12, fontCacheManager);
         if (fontCacheManager) RefCountImpl_Release(fontCacheManager);
 
-        void* v20 = HeapAlloc(0x40);
+        void* clipboardMem = HeapAlloc(0x40);
         void* textClipboard;
-        if (v20)
-            textClipboard = GFxClipboard_ctor(v20);
+        if (clipboardMem)
+            textClipboard = GFxClipboard_ctor(clipboardMem);
         else
             textClipboard = 0;
         SetState((char*)self, 0x18, textClipboard);

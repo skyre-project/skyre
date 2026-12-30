@@ -18,10 +18,10 @@ struct CleanupHolder {
 };
 }
 
-extern "C" void** sub_141377ee0(void** self, void* download /* src: GUESS (medium) */, void* a3) {
+extern "C" void** sub_141377ee0(void** self, void* download /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
     {
         CleanupHolder h;
-        void* r = (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &h.val);
+        void* r = (*(void* (**)(void*, void*))(*(char**)factory + 0x18))(factory, &h.val);
         bnet_PlainRequest_ctor_76a90(self, download, r);
         self[0] = bnet_PlainRequest_void_t_Base_vftable;
     }

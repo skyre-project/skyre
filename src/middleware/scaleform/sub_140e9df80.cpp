@@ -15,14 +15,15 @@ static_assert(sizeof(Struct_140e9df80_self) == 0x20, "Struct_140e9df80_self layo
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long sub_140e9df80(Struct_140e9df80_self* self);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e9df80(Struct_140e9df80_self* self) {
     long long n = self->unk08;
     if (n) {
-        void** v3 = (void**)self->unk18 + (n - 1);
+        void** pagePtr = (void**)self->unk18 + (n - 1);
         do {
             --self->unk08;
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *v3);
-            v3--;
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *pagePtr);
+            pagePtr--;
         } while (self->unk08);
         void* base = (void*)self->unk18;
         self->unk08 = -1;

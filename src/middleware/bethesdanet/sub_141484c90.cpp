@@ -15,12 +15,12 @@ extern "C" unsigned char bnet_AsyncOperationProxy_IsPending(char* self);  // 141
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5be28;
 
-extern "C" float sub_141484c90(Struct_141484c90_a1* a1) {
-    char* obj = (char*)a1 - 0x18;
+extern "C" float sub_141484c90(Struct_141484c90_a1* self /* src: GUESS (high) */) {
+    char* obj = (char*)self - 0x18;
     if ((*(unsigned char (**)(void*))(*(char**)obj + 0x30))(obj))
         return kFloat_1_copy10;
-    if (bnet_AsyncOperationProxy_IsPending((char*)&a1->unk60)) {
-        float r = bnet_AsyncOperationProxy_GetProgress((char*)&a1->unk60);
+    if (bnet_AsyncOperationProxy_IsPending((char*)&self->unk60)) {
+        float r = bnet_AsyncOperationProxy_GetProgress((char*)&self->unk60);
         return r * kFloat_0p5_copy3;
     }
     return kFloat_0p5_copy3;

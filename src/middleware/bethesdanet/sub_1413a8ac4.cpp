@@ -5,6 +5,6 @@ struct Struct_1413a8fc0_a1;
 
 extern "C" char* sub_1413a8fc0(Struct_1413a8fc0_a1* a1 /* src: GUESS (high) */, unsigned long long a2 /* src: GUESS (high) (passed through in rdx unchanged) */);
 
-extern "C" char* sub_1413a8ac4(char* a1 /* src: GUESS (high) */, unsigned long long flags /* src: GUESS (high) */) {
-    return sub_1413a8fc0((Struct_1413a8fc0_a1*)(a1 - 0x120), flags);
+extern "C" char* sub_1413a8ac4(char* self /* src: GUESS (high) */, unsigned long long flags /* src: GUESS (high) */) {
+    return sub_1413a8fc0((Struct_1413a8fc0_a1*)(self - 0x120), flags);
 }

@@ -79,7 +79,7 @@ extern "C" __int64 ItemList_RemoveItems(ItemList* self, __int64* object);  // 14
 extern "C" void ItemList_RemoveItemsByFilter(char* a1, void* a2);  // 140903a60
 extern "C" char* Menu_AddListEntry(char* owner, void* a2, void* a3);  // 140904df0
 extern "C" char InventoryEntryData_IsPlayable(char* inventoryEntryData);  // 140940d00
-extern "C" long long ItemList_WriteSoulLevel(long long* a1, char* movieObject);  // 140940e50
+extern "C" long long ItemList_WriteSoulLevel(long long* entry, char* movieObject);  // 140940e50
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0

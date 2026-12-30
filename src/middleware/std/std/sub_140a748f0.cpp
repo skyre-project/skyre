@@ -16,13 +16,13 @@ extern "C" void std_basic_stringbuf_char_dtor(char* p);  // 14013ab60
 extern "C" __declspec(dllimport) void sub_1417c8780(char* p);
 extern "C" __declspec(dllimport) void* sub_1417c8620(char* p);
 
-extern "C" void* sub_140a748f0(Struct_140a748f0_a1* a1) {
-    char* rbx = (char*)&a1->unk88;
-    int off = *(int*)(*(char**)a1 + 4);
-    *(char**)((char*)a1 + off) = std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_vftable_at_88;
-    int off2 = *(int*)(*(char**)a1 + 4);
-    *(int*)((char*)a1 + off2 - 4) = off2 - 0x88;
-    std_basic_stringbuf_char_dtor((char*)&a1->unk08);
+extern "C" void* sub_140a748f0(Struct_140a748f0_a1* self /* src: GUESS (medium) */) {
+    char* rbx = (char*)&self->unk88;
+    int off = *(int*)(*(char**)self + 4);
+    *(char**)((char*)self + off) = std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_vftable_at_88;
+    int off2 = *(int*)(*(char**)self + 4);
+    *(int*)((char*)self + off2 - 4) = off2 - 0x88;
+    std_basic_stringbuf_char_dtor((char*)&self->unk08);
     sub_1417c8780(rbx - 0x78);
     return sub_1417c8620(rbx);
 }

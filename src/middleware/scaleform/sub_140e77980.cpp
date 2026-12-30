@@ -35,8 +35,8 @@ extern "C" void sub_140e77980(Struct_140e77980_buffer* buffer /* src: GUESS (med
             buffer->unk10 = (void*)roundedCount;
             return;
         }
-        int allocFlags = 2;  // src: GUESS (low)
-        buffer->unk00 = ((GMemoryHeap*)allocator)->vtbl->Alloc_A((GMemoryHeap*)allocator, roundedCount << 6, &allocFlags);
+        int statId = 2;  // src: GUESS (low)
+        buffer->unk00 = ((GMemoryHeap*)allocator)->vtbl->Alloc_A((GMemoryHeap*)allocator, roundedCount << 6, &statId);
     }
     buffer->unk10 = (void*)roundedCount;
 }

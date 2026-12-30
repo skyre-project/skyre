@@ -53,13 +53,13 @@ struct ScrapArray {
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* BSResourceAssetLoader_dtor(Loader* self);  // 140be14e0
 extern "C" _A0x3d37f7d5__BSResourceAssetLoader* BSResourceAssetLoader_ctor_e2c70(char* self, void* a2);  // 140be2c70
-extern "C" long long BShkbUtils_CollectReferencedBehaviors(void* a1, void* a2, char* a3, char* a4);  // 140be5b10
+extern "C" long long BShkbUtils_CollectReferencedBehaviors(void* projectRoot, void* behaviorPath, char* loader, char* loadedGraphs);  // 140be5b10
 extern "C" char* hkbSymbolLinker_link(void* a, unsigned long long* src, int n);  // 140c01090
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, char* outPath);  // 140ec0e50
 extern "C" unsigned short SplitPathAtLastSeparator(long long src, char* p2, char* p3);  // 140ec0f70
 
 extern "C" char DAT_141b58020;
@@ -110,30 +110,31 @@ struct ScrapArrayGuard {
 }
 
 struct Opaque_140be0cf0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" bool sub_140be0cf0(long long path /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* a3, Opaque_140be0cf0_a4* a4) {
-    PathBuf p27;
-    PathBuf p24;
-    PathBuf p31;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140be0cf0(long long path /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* loaderSource /* src: GUESS (medium) */, Opaque_140be0cf0_a4* linker /* src: GUESS (medium) */) {
+    PathBuf projectBuf;
+    PathBuf behaviorBuf;
+    PathBuf dirBuf;
 
-    SplitPathAtLastSeparator(path, p27.buf, p24.buf);
+    SplitPathAtLastSeparator(path, projectBuf.buf, behaviorBuf.buf);
 
     const char* def = &str_Empty_19;
-    const char* projectPath = p27.ptr ? p27.ptr : def;
-    SplitPathAtLastSeparator((long long)projectPath, p27.buf, p31.buf);
+    const char* projectPath = projectBuf.ptr ? projectBuf.ptr : def;
+    SplitPathAtLastSeparator((long long)projectPath, projectBuf.buf, dirBuf.buf);
 
-    const char* behaviorName = p24.ptr ? p24.ptr : def;
-    const char* projectDirectory = p31.ptr ? p31.ptr : def;
-    BShkbUtils_BuildResourcePath(projectDirectory, behaviorName, p24.buf);
+    const char* behaviorName = behaviorBuf.ptr ? behaviorBuf.ptr : def;
+    const char* projectDirectory = dirBuf.ptr ? dirBuf.ptr : def;
+    BShkbUtils_BuildResourcePath(projectDirectory, behaviorName, behaviorBuf.buf);
 
-    LoaderGuard loader(a3);
+    LoaderGuard loader(loaderSource);
 
-    const char* behaviorPath = p24.ptr ? p24.ptr : def;
-    const char* v7 = p27.ptr ? p27.ptr : def;
+    const char* behaviorPath = behaviorBuf.ptr ? behaviorBuf.ptr : def;
+    const char* projectRoot = projectBuf.ptr ? projectBuf.ptr : def;
 
     long long loadedAny;
     {
         ScrapArrayGuard scrap;
-        loadedAny = BShkbUtils_CollectReferencedBehaviors((void*)v7, (void*)behaviorPath, loader.l.pad, (char*)&scrap.arr);
+        loadedAny = BShkbUtils_CollectReferencedBehaviors((void*)projectRoot, (void*)behaviorPath, loader.l.pad, (char*)&scrap.arr);
         uint32_t i = scrap.arr.size;
         for (uint32_t index = 0; index < i; ++index) {
             Struct_140be0cf0_v15* loadedResource = (Struct_140be0cf0_v15*)scrap.arr.data[index];
@@ -144,9 +145,9 @@ extern "C" bool sub_140be0cf0(long long path /* src: GUESS (medium) */, long lon
                     if (unk78) {
                         uint64_t dummy = 0;
                         (void)dummy;
-                        char* v18 = hkbSymbolLinker_link(a4, (unsigned long long*)unk78->unk10, unk78->unk18);
-                        if (v18) {
-                            hkReferencedObject_RemoveReference((RefObj*)v18);
+                        char* linked = hkbSymbolLinker_link(linker, (unsigned long long*)unk78->unk10, unk78->unk18);
+                        if (linked) {
+                            hkReferencedObject_RemoveReference((RefObj*)linked);
                         }
                         i = scrap.arr.size;
                     }

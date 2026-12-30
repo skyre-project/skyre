@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_14013eb80_self) == 0x10, "Struct_14013eb80_self layo
 }
 extern "C" void UI_Text_ctor_f4b00(void* p, void*);  // 1415f4b00
 
-extern "C" void sub_14013eb80(Struct_14013eb80_self* self, void* a2) {
-    UI_Text_ctor_f4b00(self->unk08, a2);
+extern "C" void sub_14013eb80(Struct_14013eb80_self* self, void* source /* src: GUESS (medium) */) {
+    UI_Text_ctor_f4b00(self->unk08, source);
     *(char**)&self->unk08 += 0xe8;
 }

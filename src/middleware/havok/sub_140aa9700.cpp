@@ -20,22 +20,23 @@ extern "C" void* hkCriticalSection_ctor(void* cs, unsigned long spin);  // 140aa
 extern "C" void* hkStackTracer_getSharedInstance();  // 140ab2e80
 extern "C" void RefCountedObject_Release(void* p);  // 140aa2890
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140aa9700(hkMemoryAllocator* memoryAllocator /* name src: FO4_PDB */) {
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tv->heap;
-    void* v3 = obj->blockAlloc(0x28);
-    if (v3)
-        hkMultiThreadCheck_m_criticalSection = hkCriticalSection_ctor(v3, 0x3e8);
+    void* criticalSection = obj->blockAlloc(0x28);
+    if (criticalSection)
+        hkMultiThreadCheck_m_criticalSection = hkCriticalSection_ctor(criticalSection, 0x3e8);
     else
         hkMultiThreadCheck_m_criticalSection = 0;
-    void* v4 = hkSingleton_hkStackTracer_s_instance;
-    if (!v4) {
-        v4 = hkStackTracer_getSharedInstance();
+    void* tracer = hkSingleton_hkStackTracer_s_instance;
+    if (!tracer) {
+        tracer = hkStackTracer_getSharedInstance();
         if (hkSingleton_hkStackTracer_s_instance)
             RefCountedObject_Release(hkSingleton_hkStackTracer_s_instance);
-        hkSingleton_hkStackTracer_s_instance = v4;
+        hkSingleton_hkStackTracer_s_instance = tracer;
     }
-    hkMultiThreadCheck_s_stackTracer = v4;
+    hkMultiThreadCheck_s_stackTracer = tracer;
     hkMultiThreadCheck_s_stackTree = &hkMultiThreadCheck_s_stackTreeStorage;
     hkMultiThreadCheck_s_stackTreeStorage = 0;
     DAT_14325a908 = 0;

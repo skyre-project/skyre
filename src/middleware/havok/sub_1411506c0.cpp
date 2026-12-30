@@ -55,12 +55,12 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" Struct_1411506c0* hkGeometryProcessing_PoolAllocator_allocateNewPool_522e0(void** blocks);  // 1411522e0
 extern "C" void sub_141152f70(void* result);
 
-extern "C" void sub_1411506c0(void** a1, const EdgeRef* a2, const ArrData* a3) {
-    if (!a1[0])
-        sub_141152f70(a1);
+extern "C" void sub_1411506c0(void** poolBlocks /* src: GUESS (low) */, const EdgeRef* seedRef /* src: GUESS (low) */, const ArrData* outArr /* src: GUESS (low) */) {
+    if (!poolBlocks[0])
+        sub_141152f70(poolBlocks);
 
-    EdgeRef ref = *a2;
-    Table* tbl = (Table*)a1[0];
+    EdgeRef ref = *seedRef;
+    Table* tbl = (Table*)poolBlocks[0];
 
     Entry localEntry;
     localEntry.list = nullptr;
@@ -110,7 +110,7 @@ extern "C" void sub_1411506c0(void** a1, const EdgeRef* a2, const ArrData* a3) {
         ((Entry*)insBucket->data)[insBucket->size++] = localEntry;
 
         found = &((Entry*)insBucket->data)[insBucket->size - 1];
-        void** poolPtr = &a1[1];
+        void** poolPtr = &poolBlocks[1];
         Struct_1411506c0* pool = (Struct_1411506c0*)*poolPtr;
         if (!pool || !pool->unk600)
             pool = hkGeometryProcessing_PoolAllocator_allocateNewPool_522e0(poolPtr);
@@ -127,7 +127,7 @@ extern "C" void sub_1411506c0(void** a1, const EdgeRef* a2, const ArrData* a3) {
 
     ArrData* list = found->list;
     int32_t i = 0;
-    if (a3->size > 0) {
+    if (outArr->size > 0) {
         int64_t offset = 0;
         do {
             int64_t lSize = list->size;
@@ -136,7 +136,7 @@ extern "C" void sub_1411506c0(void** a1, const EdgeRef* a2, const ArrData* a3) {
             if (lSize <= 0)
                 goto append_item;
             {
-                void* target = *(void**)((char*)a3->data + offset);
+                void* target = *(void**)((char*)outArr->data + offset);
                 void** cur = (void**)list->data;
                 while (*cur != target) {
                     ++idx;
@@ -148,13 +148,13 @@ extern "C" void sub_1411506c0(void** a1, const EdgeRef* a2, const ArrData* a3) {
             }
             if (idx == -1) {
             append_item:
-                void* srcBase = a3->data;
+                void* srcBase = outArr->data;
                 if ((int32_t)lSize == (int32_t)(list->cap & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, list, 8);
                 ((void**)list->data)[list->size++] = *(void**)((char*)srcBase + offset);
             }
             ++i;
             offset += 8;
-        } while (i < a3->size);
+        } while (i < outArr->size);
     }
 }

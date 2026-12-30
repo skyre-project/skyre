@@ -76,24 +76,25 @@ struct EventData {
 }
 
 // sub_140b62350  name: hkpSimpleShapePhantom::setPositionAndLinearCast  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0xf of hkpShapePhantom; Havok's name for it; CommonLib: SetPositionAndLinearCast)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b62350: Havok collidable sweep AABB update and agent linear cast dispatch
-void hkpSimpleShapePhantom::setPositionAndLinearCast(void* a2__p, void* a3__p, void* a4, void* a5) {
+void hkpSimpleShapePhantom::setPositionAndLinearCast(void* a2__p, void* a3__p, void* collector /* src: GUESS (high) */, void* startCollector /* src: GUESS (high) */) {
     SKD_FN(140b62350);
-    const __m128* a2 = (const __m128*)a2__p;
-    const __m128* a3 = (const __m128*)a3__p;
-    *(__m128*)&this->motionState.transform.translation.x = *a2;
+    const __m128* startPosition = (const __m128*)a2__p;
+    const __m128* endPosition = (const __m128*)a3__p;
+    *(__m128*)&this->motionState.transform.translation.x = *startPosition;
 
     char* shape = *(char**)&this->collidable.shape;
     hkpWorld* world = this->world;
     hkpProcessCollisionInput* colInput = world->collisionInput;
 
-    float extraRadius = colInput->tolerance * kFloat_0p5_copy3 + ((const float*)a3)[5];
+    float extraRadius = colInput->tolerance * kFloat_0p5_copy3 + ((const float*)endPosition)[5];
 
     Aabb aabb;
     (*(void(__fastcall**)(void*, void*, float, void*))(*(uint64_t*)shape + 0x38))(
         shape, (char*)&this->motionState, extraRadius, &aabb);
 
-    __m128 path = _mm_sub_ps(*a3, *a2);
+    __m128 path = _mm_sub_ps(*endPosition, *startPosition);
     __m128 zero = _mm_setzero_ps();
     aabb.m_min = _mm_add_ps(aabb.m_min, _mm_min_ps(zero, path));
     aabb.m_max = _mm_add_ps(aabb.m_max, _mm_max_ps(zero, path));
@@ -115,7 +116,7 @@ void hkpSimpleShapePhantom::setPositionAndLinearCast(void* a2__p, void* a3__p, v
     castIn.f28 = (uint32_t)colInput->createPredictiveAgents;
     castIn.f30 = *(__m128*)&colInput->aabb32Info;
     castIn.f40 = *(__m128*)((Struct_140b62350_colInput*)colInput)->unk40;
-    float f14 = ((const float*)a3)[5];
+    float f14 = ((const float*)endPosition)[5];
     castIn.f50 = *(__m128*)((Struct_140b62350_colInput*)colInput)->unk50;
     uint64_t cfg = (uint64_t)colInput->config;
     castIn.m_path = path;
@@ -133,7 +134,7 @@ void hkpSimpleShapePhantom::setPositionAndLinearCast(void* a2__p, void* a3__p, v
     volatile float lenSpill;
     _mm_store_ss((float*)&lenSpill, lenVec);
     castIn.m_cachedPathLength = lenSpill;
-    castIn.m_maxExtraPenetration = ((const float*)a3)[4];
+    castIn.m_maxExtraPenetration = ((const float*)endPosition)[4];
 
     char* disp = (char*)world->collisionDispatcher;
     if (i >= 0) {
@@ -145,19 +146,20 @@ void hkpSimpleShapePhantom::setPositionAndLinearCast(void* a2__p, void* a3__p, v
             uint8_t agentIdx = *(uint8_t*)(disp + (typeA << 5) + typeB + 0x2B0);
             auto fn = *(void(__fastcall**)(void*, void*, void*, void*, void*))(
                 (char*)&((Struct_140b62350_disp_el*)disp)[((uint64_t)agentIdx + 0x45)]);
-            fn((char*)&this->collidable, other, &castIn, a4, a5);
+            fn((char*)&this->collidable, other, &castIn, collector, startCollector);
         }
     }
 }
 
 // sub_140b62b90  name: hkpSimpleShapePhantom::deallocateInternalArrays  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0xe of hkpPhantom; Havok's name for it; CommonLib: DeallocateInternalArrays)
+// locals: src: GUESS (confidence: high) (named from their use)
 void hkpSimpleShapePhantom::deallocateInternalArrays() {
     SKD_FN(140b62b90);
     if (this->collisionDetails.size == 0) {
-        int v2 = this->collisionDetails.capacityAndFlags;
+        int capacity = this->collisionDetails.capacityAndFlags;
         this->collisionDetails.size = 0;
-        if (v2 >= 0) {
-            unsigned int sz = (unsigned int)(v2 & 0x3fffffff) << 3;
+        if (capacity >= 0) {
+            unsigned int sz = (unsigned int)(capacity & 0x3fffffff) << 3;
             ((hkMemoryAllocator*)(&hkContainerHeapAllocator_s_alloc))->bufFree(this->collisionDetails.data, sz);
         }
         this->collisionDetails.data = 0;
@@ -168,23 +170,23 @@ void hkpSimpleShapePhantom::deallocateInternalArrays() {
 
 // sub_140b62990  name: hkpSimpleShapePhantom::isOverlappingCollidableAdded  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x9 of hkpPhantom; Havok's name for it; CommonLib: IsOverlappingCollidableAdded)
 // sub_140b62990: linear search of 64-bit array at +0x1A0/+0x1A8, returns out-bool pointer
-uint8_t* hkpSimpleShapePhantom::isOverlappingCollidableAdded_140b62990(uint8_t* a2, u64 a3) {
+uint8_t* hkpSimpleShapePhantom::isOverlappingCollidableAdded_140b62990(uint8_t* found /* src: GUESS (high) */, u64 collidable /* src: GUESS (high) */) {
     SKD_FN(140b62990);
     int64_t count = this->collisionDetails.size;
     if ((int32_t)count > 0) {
         uint64_t* p = (uint64_t*)this->collisionDetails.data;
         ptrdiff_t i = 0;
         do {
-            if (*p == a3) {
-                *a2 = 1;
-                return a2;
+            if (*p == collidable) {
+                *found = 1;
+                return found;
             }
             ++i;
             ++p;
         } while (i < count);
     }
-    *a2 = 0;
-    return a2;
+    *found = 0;
+    return found;
 }
 
 // sub_140b629d0  name: hkpSimpleShapePhantom::removeOverlappingCollidable  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0xa of hkpPhantom; Havok's name for it; CommonLib: RemoveOverlappingCollidable)

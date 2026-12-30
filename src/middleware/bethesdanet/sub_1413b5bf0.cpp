@@ -30,32 +30,33 @@ extern "C" long long DAT_143356370;
 
 typedef long long (*hook_fn_t)(long long);
 
-extern "C" long long sub_1413b5bf0(Struct_1413b5bf0_a1* a1, long long* a2) {
-    long long v7[68];
-    // splitlocal_fix: retail stack record rsp+0x250..0x680 {v8 +0x0, v9 +0x428} as ONE object (were separate locals)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1413b5bf0(Struct_1413b5bf0_a1* self /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) {
+    long long copiedText[68];
+    // splitlocal_fix: retail stack record rsp+0x250..0x680 {copiedParams +0x0, copiedCount +0x428} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v8[0x0 + 0x430];
     using slf_v8_t0 = char[1064];
-    slf_v8_t0& v8 = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v8_t0) <= 0x428, "splitlocal_fix: v8 overruns its retail slot");
+    slf_v8_t0& copiedParams = *reinterpret_cast<slf_v8_t0*>(slf_v8 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v8_t0) <= 0x428, "splitlocal_fix: copiedParams overruns its retail slot");
     using slf_v8_t1 = long long;
-    slf_v8_t1& v9 = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x428);
-    static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
-    volatile long long t0 = a2[0];
-    FixedString_FixedString_Move_8b220(v7, a2 + 1);
-    v7[0x43] = a2[0x44];
-    bnet_DownloadParams_DownloadParams_Move(v8, (char*)(a2 + 0x45));
-    v9 = a2[0xCA];
-    Struct_1413b5bf0_p* p = (Struct_1413b5bf0_p*)a1->unk08;
+    slf_v8_t1& copiedCount = *reinterpret_cast<slf_v8_t1*>(slf_v8 + 0x0 + 0x428);
+    static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: copiedCount overruns its retail slot");
+    volatile long long t0 = source[0];
+    FixedString_FixedString_Move_8b220(copiedText, source + 1);
+    copiedText[0x43] = source[0x44];
+    bnet_DownloadParams_DownloadParams_Move(copiedParams, (char*)(source + 0x45));
+    copiedCount = source[0xCA];
+    Struct_1413b5bf0_p* p = (Struct_1413b5bf0_p*)self->unk08;
     unsigned int result = _InterlockedExchangeAdd((volatile long*)&p->unk160, -1);
-    int v6 = p->unk168;
-    if (v6 > 0) {
-        float f = 1.0f / (float)v6;
+    int waiterCount = p->unk168;
+    if (waiterCount > 0) {
+        float f = 1.0f / (float)waiterCount;
         p->unk164 = f + p->unk164;
     }
-    if (v7[0] && g_bnet_ModDetails_dtor_pItem) {
+    if (copiedText[0] && g_bnet_ModDetails_dtor_pItem) {
         hook_fn_t fn = (hook_fn_t)g_bnet_ModDetails_dtor_ptr;
         if (fn)
-            return fn(v7[0]);
+            return fn(copiedText[0]);
     }
     return result;
 }

@@ -14,17 +14,17 @@ struct HandlerPair {
 };
 }
 
-extern "C" void sub_1405951e0(void* a1, long long* a2) {
+extern "C" void sub_1405951e0(void* a1, long long* requestRec /* src: GUESS (medium) */) {
     try {
         HandlerPair p;
         p.fn = (void*)BSPlatform_BSBethesdaPlatform_QueryAuthoredContent_55540;
         p.v = 0;
-        BNETRequester_StartRequest_f50c0(g_pRequester, 0xA, &p, *(unsigned*)a2);
+        BNETRequester_StartRequest_f50c0(g_pRequester, 0xA, &p, *(unsigned*)requestRec);
         p.fn = (void*)BSPlatform_BSBethesdaPlatform_QueryAuthored;
         p.v = 0;
-        BNETRequester_StartRequest_f50c0(g_pRequester, 0xB, &p, *(unsigned*)a2);
+        BNETRequester_StartRequest_f50c0(g_pRequester, 0xB, &p, *(unsigned*)requestRec);
     } catch (...) {
         throw;
     }
-    FreeBlockAndNull((void**)(a2 + 1));
+    FreeBlockAndNull((void**)(requestRec + 1));
 }

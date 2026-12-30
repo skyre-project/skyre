@@ -93,23 +93,24 @@ extern "C" void* GHashSetBase_GHashNode_setRawCapacity(void* a, long long b, uns
 extern "C" long long GArray_GASValue_ctor(void* p, long long q);  // 140d30250
 extern "C" long long GArrayBase_GArrayData_assign(void* p, long long q);  // 140d30b60
 
-extern "C" long long sub_140d2ff80(long long* a1, long long a2, Struct_140d2ff80_a3* key /* src: GUESS (low) */, long long a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d2ff80(long long* tableRef /* src: GUESS (medium) */, long long heapOwner /* src: GUESS (medium) */, Struct_140d2ff80_a3* key /* src: GUESS (low) */, long long hash /* src: GUESS (medium) */) {
     long long result;
-    long long v9;
-    Struct_140d2ff80_hdr* hdr = (Struct_140d2ff80_hdr*)*a1;
+    long long newCap;
+    Struct_140d2ff80_hdr* hdr = (Struct_140d2ff80_hdr*)*tableRef;
     if (hdr) {
         long long c = hdr->unk08;
         if ((unsigned long long)(5 * hdr->unk00) <= (unsigned long long)(4 * c + 4))
             goto L6;
-        v9 = 2 * c + 2;
+        newCap = 2 * c + 2;
     } else {
-        v9 = 8;
+        newCap = 8;
     }
-    GHashSetBase_GHashNode_setRawCapacity(a1, a2, v9);
+    GHashSetBase_GHashNode_setRawCapacity(tableRef, heapOwner, newCap);
 L6: {
-    long long idx = ((Struct_140d2ff80_a1*)(*a1))->unk08 & a4;
-    ++*(long long*)*a1;
-    Struct_140d2ff80_base* base = (Struct_140d2ff80_base*)*a1;
+    long long idx = ((Struct_140d2ff80_a1*)(*tableRef))->unk08 & hash;
+    ++*(long long*)*tableRef;
+    Struct_140d2ff80_base* base = (Struct_140d2ff80_base*)*tableRef;
     Struct_140d2ff80_node* node = &((Struct_140d2ff80_node*)base)[idx];
     long long k = node->unk10;
     if (k == -2) {
@@ -119,13 +120,13 @@ L6: {
         result = GArray_GASValue_ctor(&node->unk30, key->unk08);
         node->unk18 = idx;
     } else {
-        long long v16 = idx;
+        long long probeIdx = idx;
         do {
-            v16 = base->unk08 & (v16 + 1);
-        } while (((Struct_140d2ff80_base_el*)base)[v16].unk10 != -2);
-        long long v17 = node->unk18;
-        Struct_140d2ff80_dst* dst = &((Struct_140d2ff80_dst*)base)[v16];
-        if (v17 == idx) {
+            probeIdx = base->unk08 & (probeIdx + 1);
+        } while (((Struct_140d2ff80_base_el*)base)[probeIdx].unk10 != -2);
+        long long homeIdx = node->unk18;
+        Struct_140d2ff80_dst* dst = &((Struct_140d2ff80_dst*)base)[probeIdx];
+        if (homeIdx == idx) {
             dst->unk10 = k;
             dst->unk18 = node->unk18;
             _mm_storeu_si128((__m128i*)&dst->unk20,
@@ -134,20 +135,20 @@ L6: {
             _mm_storeu_si128((__m128i*)&node->unk20,
                              _mm_loadu_si128((__m128i*)key->unk00));
             result = GArrayBase_GArrayData_assign(&node->unk30, key->unk08);
-            node->unk10 = v16;
+            node->unk10 = probeIdx;
         } else {
-            long long* v19 = (long long*)&((Struct_140d2ff80_unk10_el*)(((Struct_140d2ff80_base_2*)base)->unk10))[v17];
-            long long i = *v19;
+            long long* linkRef = (long long*)&((Struct_140d2ff80_unk10_el*)(((Struct_140d2ff80_base_2*)base)->unk10))[homeIdx];
+            long long i = *linkRef;
             while (i != idx) {
-                v19 = (long long*)&((Struct_140d2ff80_unk10_el*)(((Struct_140d2ff80_base_2*)base)->unk10))[i];
-                i = *v19;
+                linkRef = (long long*)&((Struct_140d2ff80_unk10_el*)(((Struct_140d2ff80_base_2*)base)->unk10))[i];
+                i = *linkRef;
             }
             dst->unk10 = k;
             dst->unk18 = node->unk18;
             _mm_storeu_si128((__m128i*)&dst->unk20,
                              _mm_loadu_si128((__m128i*)&node->unk20));
             GArray_GASValue_ctor(&dst->unk30, (long long)&node->unk30);
-            *v19 = v16;
+            *linkRef = probeIdx;
             _mm_storeu_si128((__m128i*)&node->unk20,
                              _mm_loadu_si128((__m128i*)key->unk00));
             result = GArrayBase_GArrayData_assign(&node->unk30, key->unk08);

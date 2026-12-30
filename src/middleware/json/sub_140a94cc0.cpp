@@ -28,25 +28,25 @@ extern "C" void DestroyStringRange(long long* first, long long* last);  // 14010
 extern "C" void* std_string_add_char(void* p, char c);  // 140113fe0
 extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count);  // 140114530
 extern "C" const void** std_string_Reallocate_grow_by_append(const void** Src, unsigned long long extraSize, long long a3, const void* text, size_t Size);  // 140115830
-extern "C" char Json_Value_asBool(char* a1);  // 140a80060
-extern "C" double Json_Value_asDouble(char* a1);  // 140a802e0
-extern "C" long long Json_Value_asInt64(char* a1);  // 140a805c0
-extern "C" unsigned long long Json_Value_asUInt64(char* a1);  // 140a80e40
+extern "C" char Json_Value_asBool(char* self);  // 140a80060
+extern "C" double Json_Value_asDouble(char* self);  // 140a802e0
+extern "C" long long Json_Value_asInt64(char* self);  // 140a805c0
+extern "C" unsigned long long Json_Value_asUInt64(char* self);  // 140a80e40
 extern "C" long long* Json_Value_find(long long** self, const char* key, const char* end);  // 140a844e0
-extern "C" unsigned long long* Json_Value_getMemberNames(char* a1, unsigned long long* a2);  // 140a85cf0
+extern "C" unsigned long long* Json_Value_getMemberNames(char* self, unsigned long long* a2);  // 140a85cf0
 extern "C" void Json_StyledWriter_indent(char* self);  // 140a86c50
 extern "C" void** Json_StyledWriter_pushValue(Json__StyledWriter* self, void** a2);  // 140a897c0
-extern "C" void Json_StyledWriter_unindent(char* a1);  // 140a8f880
-extern "C" long long* Json_valueToQuotedString(long long* a1, const char* a2);  // 140a8ff20
+extern "C" void Json_StyledWriter_unindent(char* self);  // 140a8f880
+extern "C" long long* Json_valueToQuotedString(long long* quoted, const char* text);  // 140a8ff20
 extern "C" long long* EscapeJsonString(long long* out, const char* text, unsigned long long len);  // 140a907f0
 extern "C" long long* Json_valueToString_91120(long long* result, double d);  // 140a91120
 extern "C" long long* Json_valueToString_91220(long long* result, long long value);  // 140a91220
 extern "C" long long* Json_valueToString_91320(long long* result, unsigned long long value);  // 140a91320
-extern "C" void Json_StyledWriter_writeArrayValue(char* self, char* a2);  // 140a920b0
+extern "C" void Json_StyledWriter_writeArrayValue(char* self, char* array);  // 140a920b0
 extern "C" void* Json_StyledWriter_writeCommentAfterValueOnSameLine(char* writer, char* a2);  // 140a92bd0
-extern "C" void Json_StyledWriter_writeCommentBeforeValue(Writer* self, char* a2);  // 140a93320
+extern "C" void Json_StyledWriter_writeCommentBeforeValue(Writer* self, char* comment);  // 140a93320
 extern "C" const void** Json_StyledWriter_writeIndent(char* self);  // 140a93630
-extern "C" void sub_140a94cc0(Json__StyledWriter* self, Struct_140a94cc0_a2* a2);
+extern "C" void sub_140a94cc0(Json__StyledWriter* self, Struct_140a94cc0_a2* node);
 extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a743c
 
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
@@ -142,8 +142,8 @@ __forceinline void writeWithIndent(char* writer, StdStr& s) {
 
 }  // namespace
 
-extern "C" void sub_140a94cc0(Json__StyledWriter* self /* src: GUESS (medium) */, Struct_140a94cc0_a2* a2) {
-    int type = (signed char)*(char*)&a2->unk08;
+extern "C" void sub_140a94cc0(Json__StyledWriter* self /* src: GUESS (medium) */, Struct_140a94cc0_a2* node /* src: GUESS (high) */) {
+    int type = (signed char)*(char*)&node->unk08;
     switch (type) {
     case 0: {
         StdStr s;
@@ -153,30 +153,30 @@ extern "C" void sub_140a94cc0(Json__StyledWriter* self /* src: GUESS (medium) */
     }
     case 1: {
         StdStr s;
-        long long v = Json_Value_asInt64((char*)a2);
+        long long v = Json_Value_asInt64((char*)node);
         long long* r = Json_valueToString_91220((long long*)&s, v);
         Json_StyledWriter_pushValue(self, (void**)r);
         break;
     }
     case 2: {
         StdStr s;
-        unsigned long long v = Json_Value_asUInt64((char*)a2);
+        unsigned long long v = Json_Value_asUInt64((char*)node);
         long long* r = Json_valueToString_91320((long long*)&s, v);
         Json_StyledWriter_pushValue(self, (void**)r);
         break;
     }
     case 3: {
         StdStr s;
-        double v = Json_Value_asDouble((char*)a2);
+        double v = Json_Value_asDouble((char*)node);
         long long* r = Json_valueToString_91120((long long*)&s, v);
         Json_StyledWriter_pushValue(self, (void**)r);
         break;
     }
     case 4: {
         const char* cstr;
-        if ((char)type == 4 && (cstr = a2->unk00) != nullptr) {
+        if ((char)type == 4 && (cstr = node->unk00) != nullptr) {
             u64 len;
-            if ((a2->unk08 >> 8) & 1) {
+            if ((node->unk08 >> 8) & 1) {
                 unsigned int l = *(const unsigned int*)cstr;
                 cstr += 4;
                 len = (unsigned int)((cstr + l) - cstr);
@@ -197,7 +197,7 @@ extern "C" void sub_140a94cc0(Json__StyledWriter* self /* src: GUESS (medium) */
         break;
     }
     case 5: {
-        char b = Json_Value_asBool((char*)a2);
+        char b = Json_Value_asBool((char*)node);
         const char* str = b ? "true" : "false";
         StdStr s;
         *(__m128i*)&s.size = _mm_load_si128(&kInt4_0_0_f_0);
@@ -211,12 +211,12 @@ extern "C" void sub_140a94cc0(Json__StyledWriter* self /* src: GUESS (medium) */
         break;
     }
     case 6: {
-        Json_StyledWriter_writeArrayValue((char*)self, (char*)a2);
+        Json_StyledWriter_writeArrayValue((char*)self, (char*)node);
         break;
     }
     case 7: {
         StrVec members;
-        Json_Value_getMemberNames((char*)a2, (unsigned long long*)&members);
+        Json_Value_getMemberNames((char*)node, (unsigned long long*)&members);
         StdStr* it = members.first;
         StdStr* end = members.last;
         if (it == end) {
@@ -234,7 +234,7 @@ extern "C" void sub_140a94cc0(Json__StyledWriter* self /* src: GUESS (medium) */
             for (;;) {
                 const char* nameStart = it->c_str();
                 const char* nameEnd = it->c_str() + it->size;
-                childValue = (char*)Json_Value_find((long long**)a2, nameStart, nameEnd);
+                childValue = (char*)Json_Value_find((long long**)node, nameStart, nameEnd);
                 if (!childValue) {
                     childValue = Json_Value_nullRef;
                 }

@@ -58,7 +58,7 @@ extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" void* bnet_Logger_Start(void* other, int a2);  // 14128c390
+extern "C" void* bnet_Logger_Start(void* other, int level);  // 14128c390
 extern "C" void sub_14128e9c0(char* a);
 extern "C" void bnet_Log_BDK_Engine_State(void* a1, char* format, ...);  // 1412f8130
 extern "C" void bnet_ReportLog_bdk_engine_state(void* a1, const char* format, ...);  // 1412f81b0
@@ -116,7 +116,8 @@ struct FuncBox {
 
 }  // namespace
 
-extern "C" long long sub_1412fba10(Struct_1412fba10_a1* a1, Struct_1412fba10_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412fba10(Struct_1412fba10_a1* self /* src: GUESS (medium) */, Struct_1412fba10_a2* source /* src: GUESS (medium) */) {
     _InterlockedExchange64(&g_bnet_NetworkLoopCount, 0);
     _InterlockedExchange64(&g_bnet_NotificationConnectionCount, 0);
     _InterlockedExchange64(&g_bnet_PlayerCount, 0);
@@ -126,15 +127,15 @@ extern "C" long long sub_1412fba10(Struct_1412fba10_a1* a1, Struct_1412fba10_a2*
     _InterlockedExchange64(&g_bnet_SecureSocketCount, 0);
     _InterlockedExchange64(&g_bnet_PlainSocketCount, 0);
 
-    Struct_1412fba10_src1* src1 = (Struct_1412fba10_src1*)&a2->unk80;
-    Struct_1412fba10_dst1* dst1 = (Struct_1412fba10_dst1*)&a1->unk70;
+    Struct_1412fba10_src1* src1 = (Struct_1412fba10_src1*)&source->unk80;
+    Struct_1412fba10_dst1* dst1 = (Struct_1412fba10_dst1*)&self->unk70;
     if ((char*)dst1 != (char*)src1) {
-        void* v5 = ((void**)src1)[0];
-        if (v5 && v5 == (char*)&src1->unk10) {
+        void* ownedValue = ((void**)src1)[0];
+        if (ownedValue && ownedValue == (char*)&src1->unk10) {
             {
                 SmallGuard g1;
-                long long* r = (*(long long* (**)(void*, void*, void*, long long))(*(char**)v5 + 0x18))(
-                    v5, &g1, &dst1->unk10, 0x60);
+                long long* r = (*(long long* (**)(void*, void*, void*, long long))(*(char**)ownedValue + 0x18))(
+                    ownedValue, &g1, &dst1->unk10, 0x60);
                 bnet_OwnedPointer_assign_59990((long long*)dst1, r);
             }
             void (*fn)(void*) = (void (*)(void*))((void**)src1)[1];
@@ -149,11 +150,11 @@ extern "C" long long sub_1412fba10(Struct_1412fba10_a1* a1, Struct_1412fba10_a2*
 
     {
         FuncBox box1;
-        box1.storage[1] = a1;
+        box1.storage[1] = self;
         box1.storage[0] = vtbl_141ae6ce8;
         box1.p = box1.storage;
         box1.fn = DestroyObject_fd0b0;
-        bnet_Logger_Start(&box1, a2->unkF0);
+        bnet_Logger_Start(&box1, source->unkF0);
     }
 
     if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, 2)) {
@@ -163,15 +164,15 @@ extern "C" long long sub_1412fba10(Struct_1412fba10_a1* a1, Struct_1412fba10_a2*
             bnet_ReportLog_bdk_engine_state((void*)2, str_BDKCreating);
     }
 
-    Struct_1412fba10_src2* src2 = (Struct_1412fba10_src2*)&a2->unk10;
-    if ((char*)a1 != (char*)src2) {
-        void* v10 = ((void**)src2)[0];
-        if (v10 && v10 == (char*)&src2->unk10) {
+    Struct_1412fba10_src2* src2 = (Struct_1412fba10_src2*)&source->unk10;
+    if ((char*)self != (char*)src2) {
+        void* ownedFunctor = ((void**)src2)[0];
+        if (ownedFunctor && ownedFunctor == (char*)&src2->unk10) {
             {
                 SmallGuard g2;
-                long long* r = (*(long long* (**)(void*, void*, void*, long long))(*(char**)v10 + 0x18))(
-                    v10, &g2, &a1->unk10, 0x60);
-                bnet_std_Functional_assign_fa0b0((long long*)a1, r);
+                long long* r = (*(long long* (**)(void*, void*, void*, long long))(*(char**)ownedFunctor + 0x18))(
+                    ownedFunctor, &g2, &self->unk10, 0x60);
+                bnet_std_Functional_assign_fa0b0((long long*)self, r);
             }
             void (*fn)(void*) = (void (*)(void*))((void**)src2)[1];
             ((void**)src2)[1] = nullptr;
@@ -179,13 +180,13 @@ extern "C" long long sub_1412fba10(Struct_1412fba10_a1* a1, Struct_1412fba10_a2*
             ((void**)src2)[0] = nullptr;
             EraseGuard eg2(p, fn);
         } else {
-            bnet_std_Functional_assign_fa0b0((long long*)a1, (long long*)src2);
+            bnet_std_Functional_assign_fa0b0((long long*)self, (long long*)src2);
         }
     }
 
     {
         FuncBox box2;
-        box2.storage[1] = a1;
+        box2.storage[1] = self;
         box2.storage[0] = vtbl_141ae6d28;
         box2.p = box2.storage;
         box2.fn = DestroyObject_fd0d0;
@@ -193,6 +194,6 @@ extern "C" long long sub_1412fba10(Struct_1412fba10_a1* a1, Struct_1412fba10_a2*
     }
 
     bnet_TomCryptLibrary_Initialize();
-    _InterlockedExchange8((volatile char*)&a1->unk1A50, 1);
+    _InterlockedExchange8((volatile char*)&self->unk1A50, 1);
     return 0;
 }

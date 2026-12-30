@@ -34,17 +34,18 @@ static_assert(sizeof(Struct_141128140_a1) == 0x30, "Struct_141128140_a1 layout")
 extern "C" char* hkpTriangleUtil_isDegenerate(void* buf, void* a, void* b, void* c, float eps);  // 140b3e920
 extern "C" char DAT_1420c2d38[];
 
-extern "C" int sub_141128140(Struct_141128140_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_141128140(Struct_141128140_a1* triSet /* src: GUESS (medium) */) {
     unsigned int ebx = 0;
-    if (a1->unk28 <= 0)
+    if (triSet->unk28 <= 0)
         return -1;
     long long rdi = 0;
     do {
-        char* base = (char*)a1->unk10;
-        char* arr = (char*)a1->unk20;
+        char* base = (char*)triSet->unk10;
+        char* arr = (char*)triSet->unk20;
         float eps = *(float*)hkDefaultTriangleDegeneracyTolerance;
-        char v5[16];
-        char* r = hkpTriangleUtil_isDegenerate(v5,
+        char degenBuf[16];
+        char* r = hkpTriangleUtil_isDegenerate(degenBuf,
                                                (char*)&((Struct_hkpCdBody_motion_el*)base)[(long long)*(int*)(arr + rdi)],
                                                (char*)&((Struct_hkpCdBody_motion_el*)base)[(long long)((Struct_141128140_arr*)((char*)arr + rdi))->unk04],
                                                (char*)&((Struct_hkpCdBody_motion_el*)base)[(long long)((Struct_141128140_arr*)((char*)arr + rdi))->unk08],
@@ -53,6 +54,6 @@ extern "C" int sub_141128140(Struct_141128140_a1* a1) {
             return ebx;
         ++ebx;
         rdi += 0x10;
-    } while ((int)ebx < a1->unk28);
+    } while ((int)ebx < triSet->unk28);
     return -1;
 }

@@ -12,7 +12,7 @@ struct Struct_140b7ca40_a2 {
 static_assert(sizeof(Struct_140b7ca40_a2) == 0x18, "Struct_140b7ca40_a2 layout");
 }
 struct hkpWorld;
-extern "C" long long hkpRigidBody_setMotionType(void* entity, int newMotionType, int a3, int a4);
+extern "C" long long hkpRigidBody_setMotionType(void* entity, int newMotionType, int extraFlag, int a4);
 
 // sub_140b7ca40  name: hkpBroadPhaseBorder::maxPositionExceededCallback  // src: LE_MAP (?maxPositionExceededCallback@hkpBroadPhaseBorder@@UAEXPAVhkpEntity@@@Z, matched by vtable slot 0x3 of hkpBroadPhaseBorder)
 // locals: src: GUESS (confidence: medium) (named from their use)

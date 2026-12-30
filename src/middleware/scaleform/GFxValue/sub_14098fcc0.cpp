@@ -69,7 +69,7 @@ extern "C" bool sub_140614880(BGSSaveLoadFileEntry* self);
 extern "C" bool sub_1406148c0(BGSSaveLoadFileEntry* self);
 extern "C" char* BGSSaveLoadManager_GetSaveFileList(char* a);  // 1406239f0
 extern "C" void SendSaveLoadBatchCompleteEvent(void* menu, bool isFinished, unsigned int processed, unsigned int total);  // 140991670
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** rootHandle, void* arrayObj, int index, void* tag);  // 140cf5820
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
@@ -144,17 +144,17 @@ struct FormattedBuf {
 
 }  // namespace
 
-extern "C" void sub_14098fcc0(Struct_14098fcc0_a1* a1, void** menu /* src: GUESS (medium) */, bool a3) {
-    if (!a1->unk61)
+extern "C" void sub_14098fcc0(Struct_14098fcc0_a1* state /* src: GUESS (medium) */, void** menu /* src: GUESS (medium) */, bool checkPanel /* src: GUESS (medium) */) {
+    if (!state->unk61)
         return;
-    if ((a1->unk38 & 0x8F) != 7)
+    if ((state->unk38 & 0x8F) != 7)
         return;
-    if (a1->unk58 != 0 &&
-        (uint64_t)GetTickCount() - a1->unk58 <= 0x3E8)
+    if (state->unk58 != 0 &&
+        (uint64_t)GetTickCount() - state->unk58 <= 0x3E8)
         return;
 
     Struct_14098fcc0_mgr* mgr = (Struct_14098fcc0_mgr*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
-    uint32_t idx = a1->unk50;
+    uint32_t idx = state->unk50;
     if (idx < mgr->unk10) {
         do {
             BGSSaveLoadFileEntry* item = nullptr;
@@ -166,8 +166,8 @@ extern "C" void sub_14098fcc0(Struct_14098fcc0_a1* a1, void** menu /* src: GUESS
 
             GFxValue elem;
             GFxValue val;
-            if (GFxValue_ObjectInterface_GetElement((void**)a1->unk30, a1->unk40,
-                                                    (int)a1->unk50 + a1->unk54, &elem)) {
+            if (GFxValue_ObjectInterface_GetElement((void**)state->unk30, state->unk40,
+                                                    (int)state->unk50 + state->unk54, &elem)) {
                 if (sub_1406148c0(item)) {
                     val.SetString(sAutosaveAbbrev);
                 } else if (sub_140614880(item)) {
@@ -213,24 +213,24 @@ extern "C" void sub_14098fcc0(Struct_14098fcc0_a1* a1, void** menu /* src: GUESS
                 elem.SetMember("text", &val);
             }
 
-            ++a1->unk50;
+            ++state->unk50;
             Struct_14098fcc0_mgrNext* mgrNext = (Struct_14098fcc0_mgrNext*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
-            idx = a1->unk50;
+            idx = state->unk50;
             if (idx >= mgrNext->unk10)
                 break;
         } while (true);
     }
 
     if (*(uint32_t*)&((Struct_14098fcc0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager)))->unk10 == 0) {
-        a1->unk50 = 0;
-        a1->unk58 = 0;
+        state->unk50 = 0;
+        state->unk58 = 0;
     }
 
-    if (a1->unk50 == *(uint32_t*)&((Struct_14098fcc0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager)))->unk10) {
-        a1->unk61 = 0;
+    if (state->unk50 == *(uint32_t*)&((Struct_14098fcc0_pSaveLoadManager*)(BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager)))->unk10) {
+        state->unk61 = 0;
     }
 
-    if (a3 && a1->unk58 == 0) {
+    if (checkPanel && state->unk58 == 0) {
         GFxValue panel;
         void* view = *menu;
         (*(void (**)(void*, GFxValue*, const char*))(*(char**)view + 0x88))(
@@ -239,13 +239,13 @@ extern "C" void sub_14098fcc0(Struct_14098fcc0_a1* a1, void** menu /* src: GUESS
             GFxValue isSaving;
             panel.GetMember("isSaving", &isSaving);
             if ((uint8_t)(isSaving.Type & 0x8F) == 2 && isSaving.BValue != 0) {
-                ++a1->unk50;
-                ++*(uint32_t*)&a1->unk54;
+                ++state->unk50;
+                ++*(uint32_t*)&state->unk54;
             }
         }
     }
 
     Struct_14098fcc0_mgrEnd* mgrEnd = (Struct_14098fcc0_mgrEnd*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
-    SendSaveLoadBatchCompleteEvent(menu, a1->unk58 == 0, a1->unk50, mgrEnd->unk10);
-    a1->unk58 = GetTickCount();
+    SendSaveLoadBatchCompleteEvent(menu, state->unk58 == 0, state->unk50, mgrEnd->unk10);
+    state->unk58 = GetTickCount();
 }

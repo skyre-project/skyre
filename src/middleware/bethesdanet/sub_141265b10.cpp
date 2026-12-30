@@ -59,11 +59,11 @@ __forceinline void ReleaseRef(RefBlock* b) {
 }
 }  // namespace
 
-extern "C" int64_t* sub_141265b10(int64_t* a1, int64_t* a2) {
-    int64_t* result = a2;
-    int64_t* copy = a1;
-    if (a1 != a2) {
-        for (int64_t* i = a1 + 2; i != a2; i += 2) {
+extern "C" int64_t* sub_141265b10(int64_t* rangeStart /* src: GUESS (medium) */, int64_t* rangeEnd /* src: GUESS (medium) */) {
+    int64_t* result = rangeEnd;
+    int64_t* copy = rangeStart;
+    if (rangeStart != rangeEnd) {
+        for (int64_t* i = rangeStart + 2; i != rangeEnd; i += 2) {
             Struct_141265b10_v5* insertedValue = (Struct_141265b10_v5*)i[0];
             int64_t* curI = i;
             RefBlock* refBlock = (RefBlock*)i[1];
@@ -139,11 +139,11 @@ extern "C" int64_t* sub_141265b10(int64_t* a1, int64_t* a2) {
                 }
                 curI[0] = (int64_t)comparedValue;
                 RefBlock* oldFirstBlock = (RefBlock*)curI[1];
-                copy = a1;
+                copy = rangeStart;
                 curI[1] = (int64_t)refBlock;
                 ReleaseRef(oldFirstBlock);
             }
-            result = a2;
+            result = rangeEnd;
         }
     }
     return result;

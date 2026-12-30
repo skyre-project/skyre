@@ -20,6 +20,7 @@ extern "C" void* GASFnCall_Arg(void* self, int idx);  // 140d0c7f0
 extern "C" void GASEnvironment_LogScriptWarning(void* self, const char* msg);  // 140d2bd90
 extern "C" char DAT_141a36060[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140dbf5d0(GASFnCall* fnCall) {
     GASValue* resultValue = fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultValue);
@@ -29,8 +30,8 @@ extern "C" void sub_140dbf5d0(GASFnCall* fnCall) {
     if (unk150) {
         int mouseIndex = 0;
         if (fnCall->NArgs >= 1) {
-            char* v6 = (char*)GASFnCall_Arg(fnCall, 0);
-            mouseIndex = ((unsigned long long (*)(char*, char*))(void*)GASValue_ToUInt32)(v6, (char*)fnCall->Env);
+            char* argumentSlot = (char*)GASFnCall_Arg(fnCall, 0);
+            mouseIndex = ((unsigned long long (*)(char*, char*))(void*)GASValue_ToUInt32)(argumentSlot, (char*)fnCall->Env);
             unk150 = (char*)movieRoot->unk150;
         }
         struct Ev {

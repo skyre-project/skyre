@@ -15,8 +15,9 @@ static_assert(sizeof(Struct_140e9f630_a1) == 0x18, "Struct_140e9f630_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e9f630(Struct_140e9f630_a1* self, u64 capacity /* src: GUESS (medium) */, u64 extraTail /* src: GUESS (medium) */) {
-    int v6;
+    int statId;
     if (capacity <= self->unk10) {
         self->unk08 = capacity;
     } else {
@@ -24,8 +25,8 @@ extern "C" void sub_140e9f630(Struct_140e9f630_a1* self, u64 capacity /* src: GU
         s64 end = capacity + extraTail;
         self->unk10 = end;
         if (end) {
-            v6 = 0xC3;
-            self->unk00 = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (unsigned long long*)self, end, &v6);
+            statId = 0xC3;
+            self->unk00 = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (unsigned long long*)self, end, &statId);
             self->unk08 = capacity;
         } else {
             self->unk08 = capacity;

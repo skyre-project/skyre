@@ -27,7 +27,7 @@ extern "C" void* hkErrStream_ctor(void* self, void* buf, int size);  // 140aa6e9
 extern "C" void hkOstream_dtor_aeed0(void* self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* a2);  // 140aaf000
 extern "C" void hkMatrix3_TransformVector(void* out, const void* xf, const void* vec);  // 140aa7140
-extern "C" void* hkpConstraintAngle_CalcConeOrTwistAngle(const void* a1, const void* a2, const void* a3, const void* a4, void* a5, void* a6);  // 140c25ab0
+extern "C" void* hkpConstraintAngle_CalcConeOrTwistAngle(const void* origin, const void* delta, const void* weights, const void* refs, void* outDir, void* outAngle);  // 140c25ab0
 
 extern "C" void* DAT_14325a898;
 
@@ -92,17 +92,17 @@ extern "C" int sub_140bad530(hkpConstraintInstance* sourceInstance /* src: GUESS
         const Struct_140bad530_bytes* bytes = (Struct_140bad530_bytes*)data;
         float* floats = (float*)data;
 
-        __m128 transformedA, v25, v26, v27;
+        __m128 transformedA, worldBasisB, twistAxisB, twistAxisA;
 
         hkMatrix3_TransformVector(&transformedA, xfA, &basisA[(const uint8_t)bytes->unk143]);
-        hkMatrix3_TransformVector(&v25, xfB, &basisB[(const uint8_t)bytes->unk144]);
-        float firstDot = dot3(transformedA, v25);
+        hkMatrix3_TransformVector(&worldBasisB, xfB, &basisB[(const uint8_t)bytes->unk144]);
+        float firstDot = dot3(transformedA, worldBasisB);
         float ang1 = safe_acos(firstDot);
         floats[0x14c / 4] = max_ss(ang1 + 0.0099999998f, floats[0x14c / 4]);
 
         hkMatrix3_TransformVector(&transformedA, xfA, &basisA[(const uint8_t)bytes->unk157]);
-        hkMatrix3_TransformVector(&v25, xfB, &basisB[(const uint8_t)bytes->unk158]);
-        float secondDot = dot3(transformedA, v25);
+        hkMatrix3_TransformVector(&worldBasisB, xfB, &basisB[(const uint8_t)bytes->unk158]);
+        float secondDot = dot3(transformedA, worldBasisB);
         float ang2 = safe_acos(secondDot);
         const float half_pi = 1.5707964f;
         if (ang2 <= half_pi) {
@@ -112,13 +112,13 @@ extern "C" int sub_140bad530(hkpConstraintInstance* sourceInstance /* src: GUESS
         }
 
         hkMatrix3_TransformVector(&transformedA, xfA, &basisA[(const uint8_t)bytes->unk12F]);
-        hkMatrix3_TransformVector(&v25, xfB, &basisB[(const uint8_t)bytes->unk12F]);
-        hkMatrix3_TransformVector(&v27, xfA, &basisA[(const uint8_t)bytes->unk130]);
-        hkMatrix3_TransformVector(&v26, xfB, &basisB[(const uint8_t)bytes->unk130]);
+        hkMatrix3_TransformVector(&worldBasisB, xfB, &basisB[(const uint8_t)bytes->unk12F]);
+        hkMatrix3_TransformVector(&twistAxisA, xfA, &basisA[(const uint8_t)bytes->unk130]);
+        hkMatrix3_TransformVector(&twistAxisB, xfB, &basisB[(const uint8_t)bytes->unk130]);
 
         __m128 dummyAxis;
         float twistAng;
-        hkpConstraintAngle_CalcConeOrTwistAngle(&transformedA, &v25, &v27, &v26, &dummyAxis, &twistAng);
+        hkpConstraintAngle_CalcConeOrTwistAngle(&transformedA, &worldBasisB, &twistAxisA, &twistAxisB, &dummyAxis, &twistAng);
         if (twistAng >= 0.0f) {
             floats[0x138 / 4] = max_ss(twistAng + 0.0099999998f, floats[0x138 / 4]);
         } else {
@@ -126,15 +126,15 @@ extern "C" int sub_140bad530(hkpConstraintInstance* sourceInstance /* src: GUESS
         }
     } else {
         float* floats = (float*)data;
-        __m128 transformedA, v26, v27;
+        __m128 transformedA, twistAxisB, twistAxisA;
 
-        hkMatrix3_TransformVector(&v27, xfA, data + 4);
+        hkMatrix3_TransformVector(&twistAxisA, xfA, data + 4);
         hkMatrix3_TransformVector(&transformedA, xfB, data + 8);
-        hkMatrix3_TransformVector(&v26, xfB, data + 9);
+        hkMatrix3_TransformVector(&twistAxisB, xfB, data + 9);
 
         int sign = -1;
-        float dSin = dot3(v27, v26);
-        float dCos = dot3(transformedA, v27);
+        float dSin = dot3(twistAxisA, twistAxisB);
+        float dCos = dot3(transformedA, twistAxisA);
         if (dSin >= 0.0f)
             sign = 1;
 

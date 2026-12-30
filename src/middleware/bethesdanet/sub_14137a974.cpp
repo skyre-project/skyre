@@ -3,7 +3,7 @@
 
 extern "C" void* bnet_BaseFileDownloader_delete(void* self, unsigned char flags);  // 14137aa20
 
-extern "C" void* sub_14137a974(char* a1 /* src: GUESS (high) (object pointer; the 0x18 offset is the base-class sub-object) */,
+extern "C" void* sub_14137a974(char* self /* src: GUESS (high) (object pointer; the 0x18 offset is the base-class sub-object) */,
                                unsigned long long flags /* src: GUESS (high) (second argument register, passed on) */) {
-    return bnet_BaseFileDownloader_delete(a1 - 0x18, (unsigned char)flags);
+    return bnet_BaseFileDownloader_delete(self - 0x18, (unsigned char)flags);
 }

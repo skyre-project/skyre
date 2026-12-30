@@ -2622,8 +2622,8 @@ char Script::ModifyFaceGen(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB *
             struct {
                 float f;
                 int i;
-            } arg68 = {0.0f, 0};  // src: GUESS (low) - float/int argument pair
-            NiAVObject_Update(object3D, &arg68);
+            } updateParams = {0.0f, 0};  // src: GUESS (low) - float/int argument pair
+            NiAVObject_Update(object3D, &updateParams);
         } else if (idx == 1) {
             BSFaceGenNiNode* proc = (BSFaceGenNiNode*)apRefObject->GetFaceNode();  // src: GUESS (medium) - proc object from refr vfunc
             unsigned int out;  // src: GUESS (medium) - out param of sub_140687400

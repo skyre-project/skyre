@@ -4,26 +4,27 @@
 #include "types/GFILEFile.h"
 extern "C" int fseek_a9a2c(void* f, int off, int whence);  // 1415a9a2c
 
-extern "C" long long sub_140eaaad0(GFILEFile* self, int a2, int a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140eaaad0(GFILEFile* self, int offset /* src: GUESS (medium) */, int whence /* src: GUESS (medium) */) {
     int originIndex;
-    int v6;
-    originIndex = a3 - 1;
-    if (a3 == 0)
+    int stdOrigin;
+    originIndex = whence - 1;
+    if (whence == 0)
         goto L6;
     if (originIndex == 0) {
-        v6 = 1;
+        stdOrigin = 1;
         goto L7;
     }
     if (originIndex == 1) {
-        v6 = 2;
+        stdOrigin = 2;
         goto L7;
     }
 L6:
-    v6 = 0;
-    if (a2 == (int)((unsigned (*)(void*))self->vtbl->Tell)(self))
+    stdOrigin = 0;
+    if (offset == (int)((unsigned (*)(void*))self->vtbl->Tell)(self))
         return ((long long (*)(void*))self->vtbl->Tell)(self);
 L7:
-    if (fseek_a9a2c(self->unk20, a2, v6))
+    if (fseek_a9a2c(self->unk20, offset, stdOrigin))
         return 0xFFFFFFFFLL;
     return ((long long (*)(void*))self->vtbl->Tell)(self);
 }

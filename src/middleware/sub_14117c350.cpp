@@ -37,13 +37,13 @@ static_assert(sizeof(Struct_14117c350_v2) == 0xD0, "Struct_14117c350_v2 layout")
 extern "C" char* DAT_1433408b0;
 extern "C" void* GHeapAllocEngine_Alloc_939c0(void* a, void* b);  // 1411939c0
 
-extern "C" void* sub_14117c350(void* self, unsigned long long a2, void* size /* src: GUESS (medium) */) {
+extern "C" void* sub_14117c350(void* self, unsigned long long address /* src: GUESS (medium) */, void* size /* src: GUESS (medium) */) {
     char* t = Scaleform_HeapPT_GlobalPageTable;
-    Struct_14117c350_p* p = (Struct_14117c350_p*)*(char**)(t + 0x10 * (unsigned long long)(a2 >> 0x34) + 8);
-    p = (Struct_14117c350_p*)((Struct_14117c350_p_el*)p)[((a2 >> 0x28) & 0xFFF)].unk00;
-    p = (Struct_14117c350_p*)((Struct_14117c350_p_el*)p)[((a2 >> 0x1C) & 0xFFF)].unk00;
-    p = (Struct_14117c350_p*)((Struct_14117c350_p_el*)p)[(unsigned char)(a2 >> 0x14)].unk00;
-    p = (Struct_14117c350_p*)((char**)p)[(unsigned char)(a2 >> 0xC)];
+    Struct_14117c350_p* p = (Struct_14117c350_p*)*(char**)(t + 0x10 * (unsigned long long)(address >> 0x34) + 8);
+    p = (Struct_14117c350_p*)((Struct_14117c350_p_el*)p)[((address >> 0x28) & 0xFFF)].unk00;
+    p = (Struct_14117c350_p*)((Struct_14117c350_p_el*)p)[((address >> 0x1C) & 0xFFF)].unk00;
+    p = (Struct_14117c350_p*)((Struct_14117c350_p_el*)p)[(unsigned char)(address >> 0x14)].unk00;
+    p = (Struct_14117c350_p*)((char**)p)[(unsigned char)(address >> 0xC)];
     Struct_14117c350_v2* unk28 = (Struct_14117c350_v2*)p->unk28;
     if (!unk28->unkC0)
         return GHeapAllocEngine_Alloc_939c0(unk28->unkC8, size);

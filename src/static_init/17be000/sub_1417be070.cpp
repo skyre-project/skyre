@@ -14,13 +14,14 @@ struct SharedCB {
 };
 
 }  // namespace
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1417be070() {
-    SharedCB* v0 = (SharedCB*)DAT_14335a008;
-    if (v0) {
-        if (_InterlockedExchangeAdd(&v0->strong, -1) == 1) {
-            ((void (*)(void *))(*(const StdRefCountBase_vtbl**)v0)->Destroy)(v0);  // class: GUESS (confidence: low) (read, not recorded)
-            if (_InterlockedExchangeAdd(&v0->weak, -1) == 1)
-                ((void (*)(void *))(*(const StdRefCountBase_vtbl**)v0)->DeleteThis)(v0);  // class: GUESS (confidence: low) (read, not recorded)
+    SharedCB* sharedCb = (SharedCB*)DAT_14335a008;
+    if (sharedCb) {
+        if (_InterlockedExchangeAdd(&sharedCb->strong, -1) == 1) {
+            ((void (*)(void *))(*(const StdRefCountBase_vtbl**)sharedCb)->Destroy)(sharedCb);  // class: GUESS (confidence: low) (read, not recorded)
+            if (_InterlockedExchangeAdd(&sharedCb->weak, -1) == 1)
+                ((void (*)(void *))(*(const StdRefCountBase_vtbl**)sharedCb)->DeleteThis)(sharedCb);  // class: GUESS (confidence: low) (read, not recorded)
         }
     }
 }

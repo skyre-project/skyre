@@ -11,12 +11,12 @@ struct Struct_140dd5e50_unk18 {
 };
 static_assert(sizeof(Struct_140dd5e50_unk18) == 0x10, "Struct_140dd5e50_unk18 layout");
 }
-extern "C" long long sub_140dd5e50(GFxIMEManager* a1) {
-    Struct_140dd4920* p = (Struct_140dd4920*)a1->pImpl;
+extern "C" long long sub_140dd5e50(GFxIMEManager* imeManager /* src: GUESS (medium) */) {
+    Struct_140dd4920* p = (Struct_140dd4920*)imeManager->pImpl;
     char* q = (char*)p->unk08;
     if (q) {
         long long v = (*(long long (**)(void*))(*(char**)q + 0x2F8))(q);
-        q = ((Struct_140dd5e50_unk18*)a1->pImpl)->unk08;
+        q = ((Struct_140dd5e50_unk18*)imeManager->pImpl)->unk08;
         return (*(long long (**)(void*, long long))(*(char**)q + 0x358))(q, v);
     }
     return (long long)p;

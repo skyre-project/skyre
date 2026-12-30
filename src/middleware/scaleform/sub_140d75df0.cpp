@@ -1,21 +1,21 @@
 // name: GAcquireInterface_TryAcquireAll  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.856; declared bool GAcquireInterface_TryAcquireAll(GAcquireInterface * *,unsigned int))
 // Calls vfunc+0x10 on each element until one returns false; then either calls vfunc+0x18 on all (returns 1) or vfunc+0x20 on the processed prefix in reverse (returns 0).
-extern "C" char sub_140d75df0(void** a1, unsigned int a2) {
+extern "C" char sub_140d75df0(void** acquireList /* src: GUESS (high) */, unsigned int acquireCount /* src: GUESS (high) */) {
     unsigned int cnt = 0;
-    if (a2) {
-        void** p = a1;
+    if (acquireCount) {
+        void** p = acquireList;
         do {
             void* o = *p;
             if (!(*(unsigned char (**)(void*))(*(char**)o + 0x10))(o))
                 break;
             cnt = cnt + 1;
             ++p;
-        } while (cnt < a2);
+        } while (cnt < acquireCount);
     }
-    if (cnt == a2) {
-        if (a2) {
-            unsigned int r = a2;
-            void** q = a1;
+    if (cnt == acquireCount) {
+        if (acquireCount) {
+            unsigned int r = acquireCount;
+            void** q = acquireList;
             do {
                 void* o = *q;
                 (*(void (**)(void*))(*(char**)o + 0x18))(o);
@@ -26,7 +26,7 @@ extern "C" char sub_140d75df0(void** a1, unsigned int a2) {
         return 1;
     } else {
         if (cnt) {
-            void** q = a1 + cnt;
+            void** q = acquireList + cnt;
             do {
                 void* o = q[-1];
                 --q;

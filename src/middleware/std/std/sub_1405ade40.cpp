@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_1405ade40_a2) == 0x10, "Struct_1405ade40_a2 layout")
 extern "C" char DAT_1418f3770[];
 extern "C" void std_vector_T_ctor_acd00(void* dst, void* src);  // 1405acd00
 
-extern "C" void* sub_1405ade40(Struct_1405ade40_a1* a1, Struct_1405ade40_a2* a2) {
-    a2->unk00 = std_Func_impl_no_alloc_lambda_2ae18812d988cfa360817fe04af29e22_void_bool_vftable;
-    std_vector_T_ctor_acd00(&a2->unk08, &a1->unk08);
-    return a2;
+extern "C" void* sub_1405ade40(Struct_1405ade40_a1* source /* src: GUESS (medium) */, Struct_1405ade40_a2* dest /* src: GUESS (medium) */) {
+    dest->unk00 = std_Func_impl_no_alloc_lambda_2ae18812d988cfa360817fe04af29e22_void_bool_vftable;
+    std_vector_T_ctor_acd00(&dest->unk08, &source->unk08);
+    return dest;
 }

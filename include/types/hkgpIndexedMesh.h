@@ -32,7 +32,7 @@ struct hkgpIndexedMesh : public hkgpAbstractMesh {
     // flat union member was: const hkgpIndexedMesh_vtbl* vtbl;             // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* Destruct_141112f00(char a2);       // sub_141112f00
+    SKD_METHOD void* Destruct_141112f00(char flags /* src: GUESS (high) */);       // sub_141112f00
     uint64_t unk10;                           // 10
     uint64_t unk18;                           // 18
     int32_t unk20;                            // 20

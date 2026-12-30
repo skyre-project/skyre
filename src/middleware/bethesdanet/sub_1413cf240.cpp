@@ -51,8 +51,9 @@ extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddSessionToken(void* self, void* sp, bool flag);  // 1413d48b0
 extern "C" void sub_1413d4070();
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* session /* src: GUESS (low) */, long long parameter /* src: GUESS (low) */, unsigned long long* callback /* src: GUESS (low) */) {
-    unsigned long long v22[506];
+    unsigned long long urlBuilder[506];
     // splitlocal_fix: retail stack record rsp+0x70..0x91 {v18 +0x0, v19 +0x10, v20 +0x18, v21 +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v18[0x0 + 0x30];
     using slf_v18_t0 = unsigned long long[2];
@@ -74,7 +75,7 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* sessi
     unsigned long long sessionBlock;
     volatile long* releasedBlock;
 
-    url = (Struct_1413cf240_v8*)bnet_Url_ctor((char*)v22, "/entitlements/products/");
+    url = (Struct_1413cf240_v8*)bnet_Url_ctor((char*)urlBuilder, "/entitlements/products/");
     numberText[0] = 0;
     numberText[1] = 0;
     textLength = 0;
@@ -84,7 +85,7 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* sessi
     const char* vsd = vs->unk00;  // string data: heap ptr, or inline buffer at +0x20
     if ((const char*)vs->unk10 == vsd)
         vsd = (char*)&vs->unk20;
-    bnet_Url_AppendPath((char*)v22, vsd);
+    bnet_Url_AppendPath((char*)urlBuilder, vsd);
     if (numberText[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)numberText[0]);
@@ -92,7 +93,7 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* sessi
         numberText[1] = 0;
         textLength = 0;
     }
-    bnet_Url_AppendPath((char*)v22, str_combinedEntitlements);
+    bnet_Url_AppendPath((char*)urlBuilder, str_combinedEntitlements);
     unk20 = *(unsigned long long*)url;
     if (((unsigned long long*)url)[2] == *(unsigned long long*)url)
         unk20 = (unsigned long long)&url->unk20;
@@ -107,12 +108,12 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* sessi
     bnet_Request_AddAgentHeader_cfd30(self);
     urlStorage = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, L"Accept", &urlStorage);
-    if (v22[0]) {
+    if (urlBuilder[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)v22[0]);
-        v22[0] = 0;
-        v22[1] = 0;
-        v22[2] = 0;
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)urlBuilder[0]);
+        urlBuilder[0] = 0;
+        urlBuilder[1] = 0;
+        urlBuilder[2] = 0;
     }
     self->unk00 = DAT_141b0a628;
     bnet_Request_AddMaskedResponseField(self, "buid");

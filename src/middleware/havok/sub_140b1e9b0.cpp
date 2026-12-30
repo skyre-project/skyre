@@ -41,60 +41,61 @@ extern "C" bool* hkVector4_isNormalized3(__m128* self, bool* result, float toler
 extern "C" float DAT_1417ed698;
 
 struct Opaque_140b1e9b0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char sub_140b1e9b0(Struct_140b1e9b0_a1* a1, Struct_140b1e9b0_a2* a2, Opaque_140b1e9b0_a3* a3, void* a4) {
-    int v4 = 0;
-    if (a1->unk18 <= 0)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140b1e9b0(Struct_140b1e9b0_a1* limbs /* src: GUESS (medium) */, Struct_140b1e9b0_a2* skeleton /* src: GUESS (medium) */, Opaque_140b1e9b0_a3* errorOut /* src: GUESS (medium) */, void* a4) {
+    int validCount = 0;
+    if (limbs->unk18 <= 0)
         return 1;
     float eps = kFloat_0p0001;
     long long i = 0;
     for (;;) {
-        Struct_140b1e9b0_e* e = (Struct_140b1e9b0_e*)(a1->hands + i);
+        Struct_140b1e9b0_e* e = (Struct_140b1e9b0_e*)(limbs->hands + i);
         if (e->unk48 < 0) break;
         if (e->unk4C < 0) break;
         if (e->unk50 < 0) break;
         if (e->unk48 == e->unk4C ||
             e->unk48 == e->unk50 ||
             e->unk4C == e->unk50) {
-            hkStringPtr_ctor_a77f0(a3, "You must specify unique bone indices for the three bones.");
+            hkStringPtr_ctor_a77f0(errorOut, "You must specify unique bone indices for the three bones.");
             return 0;
         }
         bool out1;
         if (!*hkVector4_isNormalized3((__m128*)e, &out1, eps)) {
-            hkStringPtr_ctor_a77f0(a3, "Elbow axis must be normalized.");
+            hkStringPtr_ctor_a77f0(errorOut, "Elbow axis must be normalized.");
             return 0;
         }
         bool out2;
         if (!*hkVector4_isNormalized3((__m128*)&e->unk10, &out2, eps)) {
-            hkStringPtr_ctor_a77f0(a3, "Back hand normal must be normalized.");
+            hkStringPtr_ctor_a77f0(errorOut, "Back hand normal must be normalized.");
             return 0;
         }
-        if (a2) {
-            short v15 = e->unk50;
-            int v16 = -1;
-            int v17 = -1;
-            if (v15 == (short)-1)
+        if (skeleton) {
+            short boneIdx = e->unk50;
+            int elbowPos = -1;
+            int wristPos = -1;
+            if (boneIdx == (short)-1)
                 goto out_of_order;
             short b1 = e->unk4C;
             short b0 = e->unk48;
             int idx = 0;
             do {
-                if (v15 == b1) v16 = idx;
-                if (v15 == b0) v17 = idx;
+                if (boneIdx == b1) elbowPos = idx;
+                if (boneIdx == b0) wristPos = idx;
                 idx++;
-                v15 = ((short*)a2->unk18)[(long long)v15];
-            } while (v15 != (short)-1);
-            if (v16 <= 0 || v17 <= 0 || v16 >= v17)
+                boneIdx = ((short*)skeleton->unk18)[(long long)boneIdx];
+            } while (boneIdx != (short)-1);
+            if (elbowPos <= 0 || wristPos <= 0 || elbowPos >= wristPos)
                 goto out_of_order;
         }
-        v4++;
+        validCount++;
         i += 0x60;
-        if (v4 >= a1->unk18)
+        if (validCount >= limbs->unk18)
             return 1;
         continue;
     out_of_order:
-        hkStringPtr_ctor_a77f0(a3, "The bones are out of order.  The shoulder must be rootward of the elbow and the elbow must be rootward of the wrist.");
+        hkStringPtr_ctor_a77f0(errorOut, "The bones are out of order.  The shoulder must be rootward of the elbow and the elbow must be rootward of the wrist.");
         return 0;
     }
-    hkStringPtr_ctor_a77f0(a3, "You must specify all three bone indices.");
+    hkStringPtr_ctor_a77f0(errorOut, "You must specify all three bone indices.");
     return 0;
 }

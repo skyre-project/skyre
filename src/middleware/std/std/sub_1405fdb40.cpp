@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_1405fdb40_self) == 0x50, "Struct_1405fdb40_self layo
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void sub_140575690(void* a, void* b);
 
-extern "C" void sub_1405fdb40(Struct_1405fdb40_self* self, void* a2) {
-    sub_140575690(&self->unk48, a2);
+extern "C" void sub_1405fdb40(Struct_1405fdb40_self* self, void* source /* src: GUESS (low) */) {
+    sub_140575690(&self->unk48, source);
     FreeBlockAndNull((void**)&self->unk38);
     FreeBlockAndNull((void**)&self->unk18);
 }

@@ -17,11 +17,11 @@ extern "C" void hkClassEnum_writeSignature(void* self, char* obj);  // 140ab7660
 extern "C" char DAT_1419bf5a8[];
 
 struct Opaque_140ab7620_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_140ab7620(Opaque_140ab7620_a1* a1) {
+extern "C" unsigned int sub_140ab7620(Opaque_140ab7620_a1* klass /* src: GUESS (medium) */) {
     char obj[0x18];
     *(void**)(obj) = hkCrc32StreamWriter_vftable;
     ((Struct_140ab7620_obj*)obj)->unk08 = 0x1ffff;
     ((Struct_140ab7620_obj*)obj)->unk10 = 0xffffffffu;
-    hkClassEnum_writeSignature(a1, obj);
+    hkClassEnum_writeSignature(klass, obj);
     return sub_140ab2590(obj);
 }

@@ -5,9 +5,10 @@ extern "C" void* bnet_AuthInfo_ctor_1a7e0(void* self, void* other);  // 14131a7e
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141aea380[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14131a5b0(void* other /* src: GUESS (medium) */) {
-    char* v2 = (char*)g_bnet_ModDetails_dtor_pItem(0x458);
-    bnet_AuthInfo_ctor_1a7e0(v2, other);
-    *(void**)v2 = bnet_EpicExternalAuthInfo_vftable;
-    return v2;
+    char* created = (char*)g_bnet_ModDetails_dtor_pItem(0x458);
+    bnet_AuthInfo_ctor_1a7e0(created, other);
+    *(void**)created = bnet_EpicExternalAuthInfo_vftable;
+    return created;
 }

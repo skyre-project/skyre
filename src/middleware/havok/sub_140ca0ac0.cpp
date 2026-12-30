@@ -9,29 +9,30 @@
 
 extern "C" __m128 DAT_1418ea790;
 
-extern "C" void sub_140ca0ac0(__m128* a1) {
-    uint16_t* p16 = (uint16_t*)(a1 + 3);
-    uint8_t* p8 = (uint8_t*)p16;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ca0ac0(__m128* packedRec /* src: GUESS (medium) */) {
+    uint16_t* keyWords = (uint16_t*)(packedRec + 3);
+    uint8_t* keyBytes = (uint8_t*)keyWords;
 
-    a1[1] = _mm_xor_ps(a1[1], kMask_SSS0);
+    packedRec[1] = _mm_xor_ps(packedRec[1], kMask_SSS0);
 
-    uint8_t b10 = p8[10];
-    uint8_t b8 = p8[8];
-    uint8_t b9 = p8[9];
+    uint8_t b10 = keyBytes[10];
+    uint8_t b8 = keyBytes[8];
+    uint8_t b9 = keyBytes[9];
 
-    p8[8] = b9;
-    p8[10] = (b10 >> 4) | ((b10 & 0xF) << 4);
-    p8[9] = b8;
+    keyBytes[8] = b9;
+    keyBytes[10] = (b10 >> 4) | ((b10 & 0xF) << 4);
+    keyBytes[9] = b8;
 
     int idx = (int)b9 - 1 + (int)b8;
-    uint16_t w0 = p16[0];
-    p16[0] = p16[idx];
-    p16[idx] = w0;
+    uint16_t w0 = keyWords[0];
+    keyWords[0] = keyWords[idx];
+    keyWords[idx] = w0;
 
-    if ((p8[8] & p8[9]) == 2) {
-        uint16_t w1 = p16[1];
-        uint16_t w2 = p16[2];
-        p16[1] = w2;
-        p16[2] = w1;
+    if ((keyBytes[8] & keyBytes[9]) == 2) {
+        uint16_t w1 = keyWords[1];
+        uint16_t w2 = keyWords[2];
+        keyWords[1] = w2;
+        keyWords[2] = w1;
     }
 }

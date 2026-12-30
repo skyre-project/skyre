@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140ac5420_p) == 0x10, "Struct_140ac5420_p layout");
 }
 extern "C" void hkMapBase_resizeTable_c5af0(void* self, unsigned int newcap);  // 140ac5af0
 
-extern "C" long long sub_140ac5420(Struct_140ac5420_p* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (low) */, long long a3) {
+extern "C" long long sub_140ac5420(Struct_140ac5420_p* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (low) */, long long payload /* src: GUESS (high) */) {
     Struct_140ac5420_p* p = self;
     int unk0C = p->unk0C;
     if (2 * (int)(p->unk08 & 0x7fffffffu) > unk0C)
@@ -29,6 +29,6 @@ extern "C" long long sub_140ac5420(Struct_140ac5420_p* self /* src: GUESS (mediu
     ++*(int*)&p->unk08;
     unk00[2 * slotIndex] = key;
     long long result = self->unk00;
-    ((long long*)result)[2 * slotIndex + 1] = a3;
+    ((long long*)result)[2 * slotIndex + 1] = payload;
     return result;
 }

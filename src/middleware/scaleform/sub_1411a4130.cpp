@@ -49,11 +49,11 @@ __forceinline void vpush(Vec* v, void* val) {
 }
 }
 
-extern "C" void sub_1411a4130(Struct_1411a4130_self* renderTarget /* src: GUESS (medium) */, Opaque_1411a4130_a2* a2) {
+extern "C" void sub_1411a4130(Struct_1411a4130_self* renderTarget /* src: GUESS (medium) */, Opaque_1411a4130_a2* item /* src: GUESS (low) */) {
     Struct_1411a4130_self* self = renderTarget;
     Opaque_1411a4130_v2* unk30 = (Opaque_1411a4130_v2*)(self->unk30);
     if (!unk30) {
-        self->unk30 = a2;
+        self->unk30 = item;
         return;
     }
     if (!self->unk28) {
@@ -71,5 +71,5 @@ extern "C" void sub_1411a4130(Struct_1411a4130_self* renderTarget /* src: GUESS 
         vpush(vec, unk30);
         self->unk28 = 1;
     }
-    vpush((Vec*)self->unk30, a2);
+    vpush((Vec*)self->unk30, item);
 }

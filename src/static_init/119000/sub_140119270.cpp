@@ -9,7 +9,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_140119270(ImageScroller* self, int a2) {
+extern "C" void* sub_140119270(ImageScroller* self, int freeFlag /* src: GUESS (medium) */) {
     try {
         *(void**)self = (void*)ImageScroller_vftable;
         if (*(void**)&self->unk58) {
@@ -23,7 +23,7 @@ extern "C" void* sub_140119270(ImageScroller* self, int a2) {
         BSTArrayBase_dtor_e0ca0((char*)&self->unk58.size);
         BSTArrayHeapAllocator_dtor((char*)&self->unk58);
         self->Destruct();
-        if (a2 & 1)
+        if (freeFlag & 1)
             operator_delete_sized((void*)self, 0xc0);
     } catch (...) {
         throw;

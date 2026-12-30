@@ -5,13 +5,14 @@
 
 extern "C" long long FindFirstNotOf(const unsigned char* s, long long n, long long, const unsigned char* set, long long setLen);  // 14013c390
 
-extern "C" long long sub_14013a070(long long* a1, const unsigned char* set /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14013a070(long long* text /* src: GUESS (medium) */, const unsigned char* set /* src: GUESS (medium) */) {
     long long position = -1;
     do
         ++position;
     while (set[position]);
-    const unsigned char* v3 = (const unsigned char*)a1;
-    if ((unsigned long long)a1[3] >= 0x10)
-        v3 = (const unsigned char*)a1[0];
-    return FindFirstNotOf(v3, a1[2], (long long)v3, set, position);
+    const unsigned char* textChars = (const unsigned char*)text;
+    if ((unsigned long long)text[3] >= 0x10)
+        textChars = (const unsigned char*)text[0];
+    return FindFirstNotOf(textChars, text[2], (long long)textChars, set, position);
 }

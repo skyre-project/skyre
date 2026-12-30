@@ -23,12 +23,13 @@ extern "C" void bnet_JsonNode_ClearChildren(void* p);  // 141343410
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413435c0(Struct_1413435c0_self* self) {
     bnet_JsonNode_ClearChildren(&self->unk1E00);
-    void* v2 = self->unk648;
-    if (v2) {
+    void* buffer = self->unk648;
+    if (buffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v2);
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
         self->unk648 = 0;
         self->unk650 = 0;
         self->unk658 = 0;

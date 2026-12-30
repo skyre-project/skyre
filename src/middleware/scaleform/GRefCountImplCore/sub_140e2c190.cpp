@@ -22,8 +22,8 @@ extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void GRectPacker_ctor(void* p);  // 140e84800
 extern "C" char* sub_140e853c0(char* a);
 
-extern "C" GVClass_141a3ebc8* sub_140e2c190(GVClass_141a3ebc8* self /* src: GUESS (medium) */, void* a2, void* object /* src: GUESS (low) */, void* a4, void* a5, void* a6, void* a7, char a8) {
-    self->unk10 = a2;
+extern "C" GVClass_141a3ebc8* sub_140e2c190(GVClass_141a3ebc8* self /* src: GUESS (medium) */, void* ownerRef /* src: GUESS (low) */, void* object /* src: GUESS (low) */, void* fontRef /* src: GUESS (low) */, void* glyphRef /* src: GUESS (low) */, void* pageSizeLimit /* src: GUESS (low) */, void* packerFlags /* src: GUESS (low) */, char useFlag /* src: GUESS (low) */) {
+    self->unk10 = ownerRef;
     *(void**)self = GRefCountImplCore_vftable;
     _ReadWriteBarrier();
     *(void**)self = GFxFontGlyphPacker_vftable;
@@ -32,17 +32,17 @@ extern "C" GVClass_141a3ebc8* sub_140e2c190(GVClass_141a3ebc8* self /* src: GUES
     self->unk1C = 3;
     self->unk20 = 0x400;
     self->unk24 = 0x400;
-    self->unk28 = a6;
+    self->unk28 = pageSizeLimit;
     if (object)
         RefCountImpl_AddRef(object);
     self->unk30 = object;
-    if (a4)
-        RefCountImpl_AddRef(a4);
-    self->unk38 = a4;
-    if (a5)
-        RefCountImpl_AddRef(a5);
-    self->unk40 = a5;
-    self->unk48 = a7;
+    if (fontRef)
+        RefCountImpl_AddRef(fontRef);
+    self->unk38 = fontRef;
+    if (glyphRef)
+        RefCountImpl_AddRef(glyphRef);
+    self->unk40 = glyphRef;
+    self->unk48 = packerFlags;
     GRectPacker_ctor(&self->unk50);
     sub_140e853c0((char*)&self->unk108);
     self->unk1A8 = 0x3F800000;
@@ -63,7 +63,7 @@ extern "C" GVClass_141a3ebc8* sub_140e2c190(GVClass_141a3ebc8* self /* src: GUES
     self->unk200 = 0x3F800000;
     *(unsigned long long*)&self->unk204 = 0x3F800000ULL;
     self->unk218 = 0;
-    self->unk220 = a8;
+    self->unk220 = useFlag;
     Struct_140e2c190_v11* unk10 = (Struct_140e2c190_v11*)self->unk10;
     if (unk10)
         _mm_storeu_si128((__m128i*)&self->unk18, _mm_loadu_si128((const __m128i*)&unk10->unk18));

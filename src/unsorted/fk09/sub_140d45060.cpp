@@ -7,7 +7,7 @@
 // Opaque_140d45060_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d45060_a2;
 
-extern "C" void* GHashSetBase_setRawCapacity_55680(void* a1, void* pmemAddr, unsigned long long a3);  // 140d55680
+extern "C" void* GHashSetBase_setRawCapacity_55680(void* hashOwner, void* pmemAddr, unsigned long long bucketCount);  // 140d55680
 
 extern "C" void* sub_140d45060(Struct_140d45060* table /* src: GUESS (medium) */, Opaque_140d45060_a2* pmemAddr /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: table -> Struct_140d45060)
     Struct_140d45370* p = (Struct_140d45370*)table->unk00;

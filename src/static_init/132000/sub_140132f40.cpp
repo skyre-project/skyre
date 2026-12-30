@@ -23,16 +23,16 @@ static_assert(sizeof(Struct_140132f40_a1) == 0x18, "Struct_140132f40_a1 layout")
 
 extern "C" void std_string_Tidy_deallocate_0d0f0(char* s);  // 14010d0f0
 
-extern "C" void* sub_140132f40(Struct_140132f40_a1* object /* src: GUESS (low) */, void* a2) {
-    if (object != a2) {
+extern "C" void* sub_140132f40(Struct_140132f40_a1* object /* src: GUESS (low) */, void* source /* src: GUESS (medium) */) {
+    if (object != source) {
         std_string_Tidy_deallocate_0d0f0((char*)object);
-        __m128i x0 = _mm_loadu_si128((__m128i*)a2);
+        __m128i x0 = _mm_loadu_si128((__m128i*)source);
         _mm_storeu_si128((__m128i*)object, x0);
-        __m128i x1 = _mm_loadu_si128((__m128i*)&((Struct_140132f40_a2*)a2)->unk10);
+        __m128i x1 = _mm_loadu_si128((__m128i*)&((Struct_140132f40_a2*)source)->unk10);
         _mm_storeu_si128((__m128i*)&object->unk10, x1);
-        ((Struct_140132f40_a2*)a2)->unk10 = 0;
-        ((Struct_140132f40_a2*)a2)->unk18 = 0xF;
-        *(unsigned char*)a2 = 0;
+        ((Struct_140132f40_a2*)source)->unk10 = 0;
+        ((Struct_140132f40_a2*)source)->unk18 = 0xF;
+        *(unsigned char*)source = 0;
     }
     return object;
 }

@@ -127,46 +127,47 @@ inline void FinishFrame(FrameCall& f) {
 }
 }  // namespace
 
-extern "C" void sub_140d15060(GASFnCall* a1) {
-    long long v3 = 0;
-    Struct_140d15060_v4* v4 = 0;
-    GFxValueSlot* v57 = 0;
-    GFxValueSlot* v5 = 0;
-    long long v56 = 0;
-    int v6 = 0;
-    GASValue* rv = (GASValue*)(*(int64_t*)&a1->Result);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d15060(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    long long arrayRef = 0;
+    Struct_140d15060_v4* objectRef = 0;
+    GFxValueSlot* characterSlot = 0;
+    GFxValueSlot* characterHold = 0;
+    long long thisInterface = 0;
+    int pushedCount = 0;
+    GASValue* rv = (GASValue*)(*(int64_t*)&fnCall->Result);
     GASValue_DropRefs((unsigned char*)rv);
     rv->T = 0;
 
-    if (a1->NArgs >= 1) {
-        long long t = GASValue_ToObjectInterface(GASFnCall_Arg((char*)a1, 0), (long long)(*(void**)&a1->Env));
-        v56 = t;
+    if (fnCall->NArgs >= 1) {
+        long long t = GASValue_ToObjectInterface(GASFnCall_Arg((char*)fnCall, 0), (long long)(*(void**)&fnCall->Env));
+        thisInterface = t;
         if (t) {
             unsigned int kind = (*(unsigned int (**)(long long))(*(char**)t + 0x10))(t);
             if (kind - 2 > 3) {
-                v4 = (Struct_140d15060_v4*)(t - 0x20);
-                if (v4) v4->unk10 = (v4->unk10 + 1) & 0x8fffffff;
+                objectRef = (Struct_140d15060_v4*)(t - 0x20);
+                if (objectRef) objectRef->unk10 = (objectRef->unk10 + 1) & 0x8fffffff;
             } else {
-                v57 = (GFxValueSlot*)GASObjectInterface_ToASCharacter_14730((void*)t);
-                v5 = v57;
-                if (v5) v5->valueType = v5->valueType + 1;
+                characterSlot = (GFxValueSlot*)GASObjectInterface_ToASCharacter_14730((void*)t);
+                characterHold = characterSlot;
+                if (characterHold) characterHold->valueType = characterHold->valueType + 1;
             }
         }
     }
 
-    if (a1->NArgs >= 2) {
-        Struct_140d15060_arr* arr = (Struct_140d15060_arr*)GASValue_ToObject(GASFnCall_Arg((char*)a1, 1), (long long*)(*(void**)&a1->Env));
+    if (fnCall->NArgs >= 2) {
+        Struct_140d15060_arr* arr = (Struct_140d15060_arr*)GASValue_ToObject(GASFnCall_Arg((char*)fnCall, 1), (long long*)(*(void**)&fnCall->Env));
         if (arr) {
             Struct_140d15060_arr* av = arr;
             if ((*(unsigned int (**)(char*))(av->unk20)->unk10)((char*)&av->unk20) == 7) {
-                v3 = (long long)arr;
+                arrayRef = (long long)arr;
                 arr->unk10 = (arr->unk10 + 1) & 0x8fffffff;
-                v6 = arr->unk78;
-                if (v6 > 0) {
-                    long long idx = v6 - 1;
-                    if (v6 - 1 >= 0) {
+                pushedCount = arr->unk78;
+                if (pushedCount > 0) {
+                    long long idx = pushedCount - 1;
+                    if (pushedCount - 1 >= 0) {
                         do {
-                            Struct_140d15060_env* env = (Struct_140d15060_env*)(*(void**)&a1->Env);
+                            Struct_140d15060_env* env = (Struct_140d15060_env*)(*(void**)&fnCall->Env);
                             long long elem = ((long long*)arr->unk70)[idx];
                             env->unk10 += 0x20;
                             long long top = env->unk10;
@@ -177,47 +178,47 @@ extern "C" void sub_140d15060(GASFnCall* a1) {
                             GASValue_ctor_0b700((char*)top, (char*)elem);
                             --idx;
                         } while (idx >= 0);
-                        v5 = v57;
+                        characterHold = characterSlot;
                     }
                 }
             }
         }
     }
 
-    alignas(8) unsigned char v55_ff[0x20];  // frame_fix: retail frame object v55 (v55), class 20
+    alignas(8) unsigned char v55_ff[0x20];  // frame_fix: retail frame object resultBuf (resultBuf), class 20
     typedef unsigned char v55_ff_t[0x18];
-    v55_ff_t& v55 = *reinterpret_cast<v55_ff_t*>(v55_ff + 0x0);
-    v55[0] = 0;
-    char* fnObj = (char*)(*(int64_t*)&a1->ThisFunctionRef_Function);
+    v55_ff_t& resultBuf = *reinterpret_cast<v55_ff_t*>(v55_ff + 0x0);
+    resultBuf[0] = 0;
+    char* fnObj = (char*)(*(int64_t*)&fnCall->ThisFunctionRef_Function);
     if (fnObj) {
         FrameCall f;
-        InitFrame(f, v55, v56, (char*)(*(void**)&a1->Env), v6);
-        (*(void (**)(char*, FrameCall*, long long, int))(*(char**)fnObj + 0x50))(fnObj, &f, (int64_t)a1->ThisFunctionRef_LocalFrame, 0);
+        InitFrame(f, resultBuf, thisInterface, (char*)(*(void**)&fnCall->Env), pushedCount);
+        (*(void (**)(char*, FrameCall*, long long, int))(*(char**)fnObj + 0x50))(fnObj, &f, (int64_t)fnCall->ThisFunctionRef_LocalFrame, 0);
         FinishFrame(f);
     } else {
-        char* o = (char*)(*(int64_t*)&a1->ThisPtr);
-        Struct_140d15060_v29* v29 = (Struct_140d15060_v29*)(o - 0x20);
-        if (!o) v29 = 0;
-        if (v29) v29->unk10 = (v29->unk10 + 1) & 0x8fffffff;
+        char* o = (char*)(*(int64_t*)&fnCall->ThisPtr);
+        Struct_140d15060_v29* receiver = (Struct_140d15060_v29*)(o - 0x20);
+        if (!o) receiver = 0;
+        if (receiver) receiver->unk10 = (receiver->unk10 + 1) & 0x8fffffff;
         FrameCall f;
-        InitFrame(f, v55, v56, (char*)(*(void**)&a1->Env), v6);
-        (*(void (**)(char*, FrameCall*, long long, int))(*(char**)v29 + 0x50))((char*)v29, &f, 0, 0);
+        InitFrame(f, resultBuf, thisInterface, (char*)(*(void**)&fnCall->Env), pushedCount);
+        (*(void (**)(char*, FrameCall*, long long, int))(*(char**)receiver + 0x50))((char*)receiver, &f, 0, 0);
         FinishFrame(f);
-        ReleaseMasked((long long)v29);
+        ReleaseMasked((long long)receiver);
     }
 
-    if (v6 > 0) {
-        Struct_140d15060_env* env = (Struct_140d15060_env*)(*(void**)&a1->Env);
+    if (pushedCount > 0) {
+        Struct_140d15060_env* env = (Struct_140d15060_env*)(*(void**)&fnCall->Env);
         do {
             GASValue_dtor((char*)env->unk10);
             env->unk10 -= 0x20;
             if (env->unk10 < *(unsigned long long*)&env->unk18) GASPagedStack_GASValue_32_PopPage(&env->unk10);
-            --v6;
-        } while (v6);
+            --pushedCount;
+        } while (pushedCount);
     }
-    GASValue_assign((unsigned char*)(*(int64_t*)&a1->Result), v55);
-    GASValue_dtor((char*)v55);
-    ReleaseMasked(v3);
-    if (v5) GRefCountNTSImpl_Release(v5);
-    ReleaseMasked((long long)v4);
+    GASValue_assign((unsigned char*)(*(int64_t*)&fnCall->Result), resultBuf);
+    GASValue_dtor((char*)resultBuf);
+    ReleaseMasked(arrayRef);
+    if (characterHold) GRefCountNTSImpl_Release(characterHold);
+    ReleaseMasked((long long)objectRef);
 }

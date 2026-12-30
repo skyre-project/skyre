@@ -4,19 +4,19 @@
 extern "C" void std_vector_Xlen_85a20();  // 141285a20
 extern "C" void* (*DAT_143356368)(unsigned long long);
 
-extern "C" char sub_14133b970(void** a1, unsigned long long a2) {
+extern "C" char sub_14133b970(void** dest /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */) {
     char result = 0;
-    a1[0] = 0;
-    a1[1] = 0;
-    a1[2] = 0;
-    if (a2) {
-        if (a2 > 0x1FFFFFFFFFFFFFFFULL)
+    dest[0] = 0;
+    dest[1] = 0;
+    dest[2] = 0;
+    if (count) {
+        if (count > 0x1FFFFFFFFFFFFFFFULL)
             std_vector_Xlen_85a20();
-        unsigned long long n = 8 * a2;
+        unsigned long long n = 8 * count;
         void* p = g_bnet_ModDetails_dtor_pItem(n);
-        a1[0] = p;
-        a1[1] = p;
-        a1[2] = (char*)a1[0] + n;
+        dest[0] = p;
+        dest[1] = p;
+        dest[2] = (char*)dest[0] + n;
         return 1;
     }
     return result;

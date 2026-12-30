@@ -340,6 +340,7 @@ found:
 }
 
 // sub_140b56780  name: hkpWorld::removePhantomBatch  // src: HAVOK_SDK (matching code by its callees, constants and strings (score 0.500))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b56780 -- world: remove `n` entities in one go (batched variant). If a batch/lock count (+0xf8 + +0xfc) is non-zero, defer a type-0x11 command {ents,(u16)n}.
 // Else: open the batch, gather the broadphase handles (ent->+0x44) into a stack-allocated array (also running sub_140b6a6e0 / sub_140b6f8e0 per entity),
 // run the broadphase collector (self->+0x88 vfn[9]) into a second stack array, forward the result to sub_140c042b0(self->+0xa0, ...), return both stack arrays to the
@@ -358,29 +359,29 @@ void hkpWorld::removePhantomBatch(long long* ents, unsigned n) {
             return;
         }
         this->criticalOperationsLockCount = this->criticalOperationsLockCount + 1;
-        SA a0;
-        SAInit(a0, n, 3);
+        SA handles;
+        SAInit(handles, n, 3);
         long long* p = ents;
         unsigned long long k = cnt;
         if (0 < (int)n) {
             do {
                 long long ent = *p;
-                ((long long*)a0.data)[a0.size] = ent + 0x44;
-                a0.size = a0.size + 1;
+                ((long long*)handles.data)[handles.size] = ent + 0x44;
+                handles.size = handles.size + 1;
                 ((void (*)(void* self, void* ent))hkpWorldCallbackUtil_firePhantomRemoved)(this, (void*)ent);
                 hkpPhantom_firePhantomRemoved((void*)ent);
                 k = k - 1;
                 p = p + 1;
             } while (k != 0);
         }
-        if (a0.size != 0) {
-            SA a1;
+        if (handles.size != 0) {
+            SA removedPairs;
             int u = this->broadPhaseQuerySize;
-            SAInit(a1, u, 4);
+            SAInit(removedPairs, u, 4);
             void** bp = (void**)this->broadPhase;
-            ((void (*)(void*, void*, void*))(*(void***)bp)[0x48 / 8])(bp, &a0, &a1);
-            hkpTypedBroadPhaseDispatcher_removePairs(this->broadPhaseDispatcher, a1.data, a1.size);
-            SARelease(a1, 4);
+            ((void (*)(void*, void*, void*))(*(void***)bp)[0x48 / 8])(bp, &handles, &removedPairs);
+            hkpTypedBroadPhaseDispatcher_removePairs(this->broadPhaseDispatcher, removedPairs.data, removedPairs.size);
+            SARelease(removedPairs, 4);
         }
         if (0 < (int)n) {
             do {
@@ -415,14 +416,14 @@ void hkpWorld::removePhantomBatch(long long* ents, unsigned n) {
             } while (cnt != 0);
         }
         CloseBatch((char*)this);
-        SARelease(a0, 3);
+        SARelease(handles, 3);
     }
 }
 
 // sub_140b598c0  name: hkpWorld::CastRay  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140b598c0: TLS-buffered trace tag around a world ray-cast dispatch (vtable or hkpSimpleWorldRayCaster).
 // locals: src: GUESS (confidence: medium) (named from their use)
-unsigned long long* hkpWorld::CastRay(void* a2, void* output) {
+unsigned long long* hkpWorld::CastRay(void* rayInput /* src: GUESS (high) */, void* output) {
     SKD_FN(140b598c0);
     unsigned long long eventKey = 0;
     Struct_140b598c0_Value* Value = (Struct_140b598c0_Value*)TlsGetValue((hkMonitorStream_m_instance));
@@ -439,15 +440,15 @@ unsigned long long* hkpWorld::CastRay(void* a2, void* output) {
         (*(unsigned char (**)(void*, unsigned long long, void*, unsigned long long*))(*(char**)kdTreeManager + 0x20))(
             kdTreeManager, eventKey, nullptr, (unsigned long long*)Value)) {
         (*(void (**)(void*, void*, void*, void*))(*(char**)*(unsigned long long*)&this->kdTreeManager + 0x38))(
-            (void*)*(unsigned long long*)&this->kdTreeManager, a2, (void*)*(unsigned long long*)&this->collisionFilter, output);
+            (void*)*(unsigned long long*)&this->kdTreeManager, rayInput, (void*)*(unsigned long long*)&this->collisionFilter, output);
     } else {
-        void* v12 = (void*)*(unsigned long long*)&this->collisionFilter;
-        void* v13 = (void*)*(unsigned long long*)&this->broadPhase;
+        void* filter = (void*)*(unsigned long long*)&this->collisionFilter;
+        void* broadPhaseRef = (void*)*(unsigned long long*)&this->broadPhase;
         RayCaster c;
         c.vt = hkpSimpleWorldRayCaster_vftable;
         c.v18 = 0;
         c.v19 = 0;
-        hkpSimpleWorldRayCaster_castRay_046f0(&c, v13, a2, v12, nullptr, output);
+        hkpSimpleWorldRayCaster_castRay_046f0(&c, broadPhaseRef, rayInput, filter, nullptr, output);
     }
     Struct_140b598c0_result* result = (Struct_140b598c0_result*)TlsGetValue((hkMonitorStream_m_instance));
     Struct_140b598c0_v16* monitorEntry = (Struct_140b598c0_v16*)result->unk08;

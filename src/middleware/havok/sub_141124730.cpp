@@ -18,7 +18,7 @@ struct Struct_141124730_a2 {
 };
 static_assert(sizeof(Struct_141124730_a2) == 0x68, "Struct_141124730_a2 layout");
 }
-extern "C" void hkpWorldOperationUtil_addConstraintToCriticalLockedIsland(__int64 a1, __int64 constraint);  // 140b5e900
+extern "C" void hkpWorldOperationUtil_addConstraintToCriticalLockedIsland(__int64 world, __int64 constraint);  // 140b5e900
 
 extern "C" __int64 sub_141124730(__int64 world, Struct_141124730_a2* constraint, char priority /* src: GUESS (low) */) {
     hkpWorldOperationUtil_addConstraintToCriticalLockedIsland(world, (__int64)constraint);

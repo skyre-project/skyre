@@ -17,12 +17,12 @@ static_assert(sizeof(Struct_14129c4c0_a1) == 0x20, "Struct_14129c4c0_a1 layout")
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" char* Json_Reader_ctor(char* self);  // 140a7b6b0
-extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* other);  // 140a7bad0
+extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* valueOut, unsigned long long* other);  // 140a7bad0
 extern "C" void* Json_Value_ctor_7be50(void* self, int type);  // 140a7be50
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" unsigned long long* Json_Value_at_7d8b0(void* self, const char* key);  // 140a7d8b0
 extern "C" unsigned int Json_Value_asInt(void* self);  // 140a808b0
-extern "C" char Json_Value_isInt(char* a1);  // 140a870d0
+extern "C" char Json_Value_isInt(char* self);  // 140a870d0
 extern "C" bool Json_Value_isNull(char* a);  // 140a876a0
 extern "C" bool Json_Value_isObject(char* a);  // 140a87700
 extern "C" char Json_Reader_parse_88c20(char* self, unsigned long long* a2, void* root, bool collectComments);  // 140a88c20
@@ -128,15 +128,15 @@ struct BSFixedString {
 
 }  // namespace
 
-extern "C" void sub_14129c4c0(Struct_14129c4c0_a1* a1, const char* a2) {
-    if (!a2) {
+extern "C" void sub_14129c4c0(Struct_14129c4c0_a1* self /* src: GUESS (medium) */, const char* jsonText /* src: GUESS (medium) */) {
+    if (!jsonText) {
         return;
     }
 
     size_t len = -1;
     do {
         ++len;
-    } while (a2[len] != '\0');
+    } while (jsonText[len] != '\0');
 
     if (!len) {
         return;
@@ -147,7 +147,7 @@ extern "C" void sub_14129c4c0(Struct_14129c4c0_a1* a1, const char* a2) {
 
     bool parsed;
     {
-        StdString doc(a2);
+        StdString doc(jsonText);
         parsed = Json_Reader_parse_88c20(
                      reinterpret_cast<char*>(&reader),
                      reinterpret_cast<unsigned long long*>(&doc),
@@ -159,7 +159,7 @@ extern "C" void sub_14129c4c0(Struct_14129c4c0_a1* a1, const char* a2) {
         JsonValue displayOrder(Json_Value_at_7d8b0(&root, "DisplayOrder"));
         if (!Json_Value_isNull(reinterpret_cast<char*>(&displayOrder)) &&
             Json_Value_isInt(reinterpret_cast<char*>(&displayOrder))) {
-            *(unsigned int*)&a1->unk18 = Json_Value_asInt(&displayOrder);
+            *(unsigned int*)&self->unk18 = Json_Value_asInt(&displayOrder);
         }
 
         JsonValue label(Json_Value_at_7d8b0(&root, "Label"));
@@ -168,7 +168,7 @@ extern "C" void sub_14129c4c0(Struct_14129c4c0_a1* a1, const char* a2) {
             StdString labelStr;
             if (BSPlatform_Translations_TranslateToString(reinterpret_cast<char*>(&label), reinterpret_cast<__m128i*>(&labelStr))) {
                 BSFixedString fixedLabel(labelStr.c_str());
-                BSFixedString_assign_b11e0(reinterpret_cast<char**>((char*)&a1->unk10), &fixedLabel.data);
+                BSFixedString_assign_b11e0(reinterpret_cast<char**>((char*)&self->unk10), &fixedLabel.data);
             }
         }
     }

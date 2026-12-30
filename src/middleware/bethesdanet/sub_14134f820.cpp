@@ -63,6 +63,7 @@ extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, SP* sessio
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void bnet_Mods_CreateContentRequest_WriteContent(void* self, void* a);  // 1413504e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14134f820(Struct_14134dc00* self, void** session /* src: GUESS (low) */, void* contentInfo /* src: GUESS (medium) */, void** callback /* src: GUESS (low) */) {
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Content_2, 1, 0, 0);
     self->unk00 = bnet_Mods_ContentRequest_Base_vftable;
@@ -73,20 +74,20 @@ extern "C" void* sub_14134f820(Struct_14134dc00* self, void** session /* src: GU
     callback[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4ffd0((char*)self);
-    void* v15 = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v15);
+    void* acceptType = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
     self->unk00 = DAT_141af3138;
     bnet_Request_AddStandardHeaders(self);
 
-    SP v14 = {0, 0};
+    SP sessionCopy = {0, 0};
     Struct_14134f820_c* c = (Struct_14134f820_c*)session[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->unk08);
         c = (Struct_14134f820_c*)session[1];
     }
-    v14.obj = session[0];
-    v14.ctrl = c;
-    bnet_Request_AddSessionToken((Client*)self, v14, false);
+    sessionCopy.obj = session[0];
+    sessionCopy.ctrl = c;
+    bnet_Request_AddSessionToken((Client*)self, sessionCopy, false);
     bnet_Request_AddNumberHeader(self);
     bnet_Request_AddGameSessionHeader(self);
 

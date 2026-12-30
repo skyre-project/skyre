@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_140e89ca0_a4) == 0xE0, "Struct_140e89ca0_a4 layout")
 
 extern "C" long long GStrokerAA_addTriangle(char* self, unsigned int firstVertex, unsigned int secondVertex, int thirdVertex);  // 140e87b80
 extern "C" unsigned int GStrokerAA_addVertex(void* self, float a2, float a3, int id);  // 140e87bf0
-extern "C" void GStrokerAA_calcBevelJoin(char* self, float* a2, char* a3, char* a4, int a5);  // 140e87db0
+extern "C" void GStrokerAA_calcBevelJoin(char* self, float* linePoint, char* widths, char* joinParam, int joinMode);  // 140e87db0
 extern "C" void GStrokerAA_calcRoundJoin(char* self, float* vertex, char* strokerAAWidthsType, char* joinParamType);  // 140e8a7f0
 
 extern "C" void sub_140e89ca0(GStrokerAA* self, float* vertex /* src: GUESS (medium) */, GStrokerAA__WidthsType* strokerAAWidthsType, GStrokerAA__JoinParamType* joinParamType, int lineJoin) {

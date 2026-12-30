@@ -13,6 +13,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141820b98[];
 extern "C" DWORD DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkTrackerTypeTreeCache* sub_140abe600(hkTrackerTypeTreeCache* self, unsigned char flags) {
     hkCachedHashMap_dtor_b55b0((char*)&self->expressionTypeMap);
     hkCachedHashMap_dtor_b55b0((char*)&self->namedTypeMap);
@@ -26,14 +27,14 @@ extern "C" hkTrackerTypeTreeCache* sub_140abe600(hkTrackerTypeTreeCache* self, u
         ((void (*)(char*, unsigned int))crt_global_delete)((char*)self, 0x170);
         return self;
     }
-    unsigned short v4 = self->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0x170;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned int allocSize;
+    if (memSize == 0xFFFF)
+        allocSize = 0x170;
     else
-        v5 = v4;
+        allocSize = memSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, allocSize);
     return self;
 }

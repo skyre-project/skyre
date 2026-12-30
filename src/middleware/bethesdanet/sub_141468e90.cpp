@@ -34,13 +34,13 @@ extern "C" unsigned long long ByteSwap64_6e780(unsigned long long);  // 14146e78
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 
-extern "C" void sub_141468e90(long long* a1, unsigned long long* a2, char a3) {
-    Struct_141468e90_p* p = (Struct_141468e90_p*)*a1;
-    unsigned long long n = a2[1];
+extern "C" void sub_141468e90(long long* payloadRef /* src: GUESS (medium) */, unsigned long long* lengthRef /* src: GUESS (medium) */, char opcode /* src: GUESS (medium) */) {
+    Struct_141468e90_p* p = (Struct_141468e90_p*)*payloadRef;
+    unsigned long long n = lengthRef[1];
     unsigned long long i = 0;
     int cls = 0;
     long long off = 1;
-    ((char*)p)[0] = a3 | 0x80;
+    ((char*)p)[0] = opcode | 0x80;
     if (n > 0x7D) {
         cls = (n > 0xFFFF);
         cls++;
@@ -84,7 +84,7 @@ extern "C" void sub_141468e90(long long* a1, unsigned long long* a2, char a3) {
         *maskSlot = maskKey;
     }
     if (n) {
-        long long sourceOffset = *a2 - (unsigned long long)(maskSlot + 1);
+        long long sourceOffset = *lengthRef - (unsigned long long)(maskSlot + 1);
         do {
             char* maskedByte = (char*)maskSlot + i + 4;
             unsigned long long maskIndex = i++ & 3;

@@ -57,20 +57,21 @@ static_assert(sizeof(Struct_140ba3820_r) == 0x80, "Struct_140ba3820_r layout");
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkpSpringAction_ctor(void* a, void* b, void* c, void* d);  // 140ba3420
 
-extern "C" hkpAction* /* src: LE_MAP */ sub_140ba3820(hkpSpringAction* a1, Struct_140ba3820_a2* a2, Struct_140ba3820_a3* a3) {
-    if (a2->unk08 != 2 || a3->unk08)
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpAction* /* src: LE_MAP */ sub_140ba3820(hkpSpringAction* source /* src: GUESS (high) */, Struct_140ba3820_a2* infoA /* src: GUESS (high) */, Struct_140ba3820_a3* infoB /* src: GUESS (high) */) {
+    if (infoA->unk08 != 2 || infoB->unk08)
         return nullptr;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    hkpSpringAction* v6 = (hkpSpringAction*)obj->blockAlloc(0x80);
-    v6->memSizeAndFlags = 0x80;
-    Struct_140ba3820_r* r = (Struct_140ba3820_r*)hkpSpringAction_ctor(v6, *(void**)(a2->unk00), a2->unk00->unk08, *(void**)&a1->userData);
-    (*(__m128*)&r->unk50) = *(__m128*)(unsigned char(*)[0x10]) & a1->positionAinA;
-    (*(__m128*)&r->unk60) = *(__m128*)(unsigned char(*)[0x10]) & a1->positionBinB;
-    r->unk70 = *(unsigned int*)&a1->restLength;
-    r->unk74 = *(unsigned int*)&a1->strength;
-    r->unk78 = *(unsigned int*)&a1->damping;
-    r->unk7C = *(unsigned char*)&a1->onCompression;
-    r->unk7D = *(unsigned char*)&a1->onExtension;
+    hkpSpringAction* newSpring = (hkpSpringAction*)obj->blockAlloc(0x80);
+    newSpring->memSizeAndFlags = 0x80;
+    Struct_140ba3820_r* r = (Struct_140ba3820_r*)hkpSpringAction_ctor(newSpring, *(void**)(infoA->unk00), infoA->unk00->unk08, *(void**)&source->userData);
+    (*(__m128*)&r->unk50) = *(__m128*)(unsigned char(*)[0x10]) & source->positionAinA;
+    (*(__m128*)&r->unk60) = *(__m128*)(unsigned char(*)[0x10]) & source->positionBinB;
+    r->unk70 = *(unsigned int*)&source->restLength;
+    r->unk74 = *(unsigned int*)&source->strength;
+    r->unk78 = *(unsigned int*)&source->damping;
+    r->unk7C = *(unsigned char*)&source->onCompression;
+    r->unk7D = *(unsigned char*)&source->onExtension;
     return (hkpAction*)r;
 }

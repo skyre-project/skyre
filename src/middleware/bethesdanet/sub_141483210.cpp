@@ -20,13 +20,13 @@ struct Guard {
     }
 };
 }
-extern "C" void* sub_141483210(Struct_141483210_a1* self /* src: GUESS (medium) */, void* a2, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
+extern "C" void* sub_141483210(Struct_141483210_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
     void* unk08 = self->unk08;
     void** r = (void**)bnet_std_Functional_ctor_7e820(&g.obj, &unk08, buffer, room);
-    *(void**)a2 = r[0];
-    *((void**)a2 + 1) = r[1];
+    *(void**)out = r[0];
+    *((void**)out + 1) = r[1];
     r[0] = 0;
     r[1] = 0;
-    return a2;
+    return out;
 }

@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 struct Opaque_1400ce890_r;
 extern "C" void* hkbComputeRotationFromAxisAngleModifier_getVtable(void);  // 140ae5f90
-extern "C" void* hkbComputeRotationFromAxisAngleModifier_finishLoadedObject(char* a1);  // 140added0
+extern "C" void* hkbComputeRotationFromAxisAngleModifier_finishLoadedObject(char* self);  // 140added0
 extern "C" void sub_140addf20(char* a);
 extern "C" unsigned long long DAT_14325d9e0[6];
 

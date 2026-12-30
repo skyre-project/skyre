@@ -18,19 +18,20 @@ extern "C" char DAT_141b58020[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" char sub_140136f30(Struct_140136f30_a1* a1, char** a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140136f30(Struct_140136f30_a1* entry /* src: GUESS (medium) */, char** source /* src: GUESS (medium) */) {
     try {
-        char* v5 = str_Empty_19;
-        char* chars = *a2;
+        char* textSource = str_Empty_19;
+        char* chars = *source;
         if (chars)
-            v5 = chars;
-        char result = (char)BSString_Set_0d710((BSStr*)&a1->unk80, v5, 0);
-        char* v7 = *a2;
-        if (v7) {
+            textSource = chars;
+        char result = (char)BSString_Set_0d710((BSStr*)&entry->unk80, textSource, 0);
+        char* ownedChars = *source;
+        if (ownedChars) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(v7, 0);
-            *a2 = nullptr;
+            MemoryManager_Instance_cbuffer.Deallocate(ownedChars, 0);
+            *source = nullptr;
         }
         return result;
     } catch (...) {

@@ -8,8 +8,8 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1413b7c10(void* a1, char flags) {
-    Struct_141328320* self = (Struct_141328320*)a1;
+extern "C" void* sub_1413b7c10(void* requestObj /* src: GUESS (medium) */, char flags) {
+    Struct_141328320* self = (Struct_141328320*)requestObj;
     self->unk00 = bnet_Account_CheckDisplayNameRequest_Base_vftable;
     void (*function)(void*) = *(void (**)(void*))(&self->unk23030);
     if (function)
@@ -18,6 +18,6 @@ extern "C" void* sub_1413b7c10(void* a1, char flags) {
     bnet_TextBuffers_Clear((void**)&self->unk21FB8);
     bnet_Request_dtor_283c0((char*)self);
     if (flags & 1)
-        ((void (*)(void*, unsigned))&operator_delete_sized)(a1, 0x23040u);
-    return a1;
+        ((void (*)(void*, unsigned))&operator_delete_sized)(requestObj, 0x23040u);
+    return requestObj;
 }

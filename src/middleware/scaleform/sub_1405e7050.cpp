@@ -27,6 +27,7 @@ extern "C" char* ActiveEffect_QEffectSetting(char* a);  // 1405bb090
 extern "C" unsigned int ActiveEffect_OnAdd(ActiveEffect* self, char* a2, char* v6);  // 1405baf80
 extern "C" char* DAT_14219dec8;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1405e7050(ValueModifierEffect* self, MagicTarget* apOriginalTarget /* name src: FO4_PDB */) {
     ValueModifierEffect* const self_ = self;
     long long actorValue = (int)self->actorValue;
@@ -39,8 +40,8 @@ extern "C" unsigned int sub_1405e7050(ValueModifierEffect* self, MagicTarget* ap
     }
     if ((valueInfo->unk60 & 0x200) != 0) {
     LABEL_5:
-        float v7 = self_->GetMagnitude();
-        self_->magnitude = -v7;
+        float currentMagnitude = self_->GetMagnitude();
+        self_->magnitude = -currentMagnitude;
     }
     return ActiveEffect_OnAdd(self_, (char*)apOriginalTarget, (char*)valueInfo);
 }

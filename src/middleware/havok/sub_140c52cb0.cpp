@@ -13,6 +13,7 @@ extern "C" float DAT_143272f64;
 extern "C" int DAT_143272f68;
 extern "C" __declspec(thread) int boot_tls2a08;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c52cb0(const __m128* q, uint8_t* out) {
     if (hkaSignedQuaternion_Pack24_guard > boot_tls2a08) {
         crt_Init_thread_header(&hkaSignedQuaternion_Pack24_guard);
@@ -38,18 +39,18 @@ extern "C" void sub_140c52cb0(const __m128* q, uint8_t* out) {
     float scale = DAT_143272f64;
 
     int c = (maxIdx == 0) ? 1 : 0;
-    uint8_t v0 = (int64_t)(scale * qf[c]) + 0x3F;
+    uint8_t packedA = (int64_t)(scale * qf[c]) + 0x3F;
     c++;
     if (c == maxIdx)
         c++;
-    uint8_t v1 = (int64_t)(scale * qf[c]) + 0x3F;
+    uint8_t packedB = (int64_t)(scale * qf[c]) + 0x3F;
     c++;
     int c2 = c + (c == maxIdx ? 1 : 0);
 
-    out[0] = ((uint8_t)maxIdx << 7) | v0;
-    out[1] = (((uint8_t)maxIdx & 0xFE) << 6) | v1;
-    uint8_t v2 = (int64_t)(scale * qf[c2]) + 0x3F;
-    out[2] = v2;
+    out[0] = ((uint8_t)maxIdx << 7) | packedA;
+    out[1] = (((uint8_t)maxIdx & 0xFE) << 6) | packedB;
+    uint8_t packedC = (int64_t)(scale * qf[c2]) + 0x3F;
+    out[2] = packedC;
     uint8_t sign = (0.0f > qf[maxIdx]) ? 1 : 0;
-    out[2] = (sign << 7) | v2;
+    out[2] = (sign << 7) | packedC;
 }

@@ -25,9 +25,10 @@ extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" long long GFxScale9GridInfo_ctor(long long a, long long b, void* c, void* d, float e, void* f);  // 140ded7a0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" GFxScale9GridInfo* sub_140d31ec0(GFxCharacter* self, float pixelScale) {
     float shapeMtx[6];
-    int v8;
+    int statId;
     char bounds[16];
     long long identity[3];
     _mm_storeu_ps(shapeMtx, _mm_loadu_ps((float*)&self->Matrix_1));
@@ -45,8 +46,8 @@ extern "C" GFxScale9GridInfo* sub_140d31ec0(GFxCharacter* self, float pixelScale
 found:
     GFxMatrix2D_SetIdentity(identity);
     (*(void (**)(void*, void*, void*))(*(char**)unk30 + 0x80))(unk30, bounds, identity);
-    v8 = 0x108;
-    long long result = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x180, &v8);
+    statId = 0x108;
+    long long result = (long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x180, &statId);
     if (result) {
         long long scale9Grid = (*(long long (**)(void*))(*(char**)unk30 + 0x98))(unk30);
         return (GFxScale9GridInfo*)GFxScale9GridInfo_ctor(result, scale9Grid, &unk30->unk58, shapeMtx, pixelScale, bounds);

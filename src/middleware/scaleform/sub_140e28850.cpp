@@ -60,9 +60,10 @@ struct Pair16 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e28850(void* self) {
-    int v8 = 2;
-    Struct_140e28850_v2* result = (Struct_140e28850_v2*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0xC0, &v8);
+    int statId = 2;
+    Struct_140e28850_v2* result = (Struct_140e28850_v2*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0xC0, &statId);
     if (!result)
         return 0;
     result->unk00 = GRefCountImplCore_vftable;

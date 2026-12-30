@@ -34,6 +34,7 @@ extern "C" char DAT_141ac9cb8[];
 extern "C" char DAT_1420b80b4[];
 extern "C" void* DAT_1433511b0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400f5650(void) {
     try {
         void* rbx = MovementStateFollowPath_GetStateName();
@@ -50,9 +51,9 @@ extern "C" int sub_1400f5650(void) {
                 crt_Init_thread_footer(&MovementControllerAI_LoadSet_guard_2);
             }
         }
-        void** v3 = (void**)&DAT_1433511b0;
-        char v2;
-        ((unsigned long long (*)(void*, void*, void***, char*))BSTScatterTable_InsertOrAssign_a3560)(MovementControllerAI_LoadSet_static_data_4, rbx, &v3, &v2);
+        void** factorySlot = (void**)&DAT_1433511b0;
+        char inserted;
+        ((unsigned long long (*)(void*, void*, void***, char*))BSTScatterTable_InsertOrAssign_a3560)(MovementControllerAI_LoadSet_static_data_4, rbx, &factorySlot, &inserted);
         DAT_1433511b0 = (void*)AutoRegisterMovementAgentCreator_MovementStateFollowPath_vftable;
         MovementAgent_RegisterSaveType(0, rbx);
         return crt_atexit(sub_1417b78d0);

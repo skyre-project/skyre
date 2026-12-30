@@ -29,33 +29,33 @@ extern "C" void GArrayPagedBase_ClearAndRelease_68f80(void* p);  // 140e68f80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Tears down a sequence of member subobjects and dispatches vtbl+0x60 on the global manager.
-extern "C" long long sub_140e69130(GTessellator* a1) {
-    GArrayPagedBase_ClearAndRelease_68a70(((Struct_140e69130_a1*)a1)->unk338);
-    GArrayPagedBase_ClearAndRelease_68a70(&a1->RightVertices_Size);
-    GArrayPagedBase_ClearAndRelease_68a70(&a1->LeftVertices_Size);
-    GArrayPagedBase_ClearAndRelease_690a0(&a1->Triangles);
-    GArrayPagedBase_ClearAndRelease_68a70(&a1->MonoStack);
-    GArrayPagedBase_ClearAndRelease_68e60(&a1->MonoVertices);
-    GArrayPagedBase_ClearAndRelease_68ef0(((Struct_140e69130_a1*)a1)->unk278);
-    GArrayPagedBase_ClearAndRelease_69010(&a1->PendingEnds);
-    GArrayPagedBase_ClearAndRelease_68b90(&a1->BaseLines);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->ChainsAbove);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->ChainsBelow);
-    GArrayPagedBase_ClearAndRelease_68cb0(&a1->EventVertices);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->SwapEdgesTable);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->StyleCounts);
-    GArrayPagedBase_ClearAndRelease_68d40(&a1->Intersections);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->InteriorOrder);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->ValidChains);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->InteriorChains);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->ActiveChains);
-    GArrayPagedBase_ClearAndRelease_68b00(&a1->Scanbeams);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->MonoChainsSorted);
-    GArrayPagedBase_ClearAndRelease_68dd0(&a1->MonoChains);
-    GArrayPagedBase_ClearAndRelease_68c20(&a1->Edges);
-    GArrayPagedBase_ClearAndRelease_68f80(&a1->Paths);
-    GArrayPagedBase_ClearAndRelease_68cb0(&a1->Vertices);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->VisibleStyles);
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->HistVer);
-    return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, a1->HistHor);
+extern "C" long long sub_140e69130(GTessellator* tessellator /* src: GUESS (medium) */) {
+    GArrayPagedBase_ClearAndRelease_68a70(((Struct_140e69130_a1*)tessellator)->unk338);
+    GArrayPagedBase_ClearAndRelease_68a70(&tessellator->RightVertices_Size);
+    GArrayPagedBase_ClearAndRelease_68a70(&tessellator->LeftVertices_Size);
+    GArrayPagedBase_ClearAndRelease_690a0(&tessellator->Triangles);
+    GArrayPagedBase_ClearAndRelease_68a70(&tessellator->MonoStack);
+    GArrayPagedBase_ClearAndRelease_68e60(&tessellator->MonoVertices);
+    GArrayPagedBase_ClearAndRelease_68ef0(((Struct_140e69130_a1*)tessellator)->unk278);
+    GArrayPagedBase_ClearAndRelease_69010(&tessellator->PendingEnds);
+    GArrayPagedBase_ClearAndRelease_68b90(&tessellator->BaseLines);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, tessellator->ChainsAbove);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, tessellator->ChainsBelow);
+    GArrayPagedBase_ClearAndRelease_68cb0(&tessellator->EventVertices);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, tessellator->SwapEdgesTable);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, tessellator->StyleCounts);
+    GArrayPagedBase_ClearAndRelease_68d40(&tessellator->Intersections);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, tessellator->InteriorOrder);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, tessellator->ValidChains);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, tessellator->InteriorChains);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, tessellator->ActiveChains);
+    GArrayPagedBase_ClearAndRelease_68b00(&tessellator->Scanbeams);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, tessellator->MonoChainsSorted);
+    GArrayPagedBase_ClearAndRelease_68dd0(&tessellator->MonoChains);
+    GArrayPagedBase_ClearAndRelease_68c20(&tessellator->Edges);
+    GArrayPagedBase_ClearAndRelease_68f80(&tessellator->Paths);
+    GArrayPagedBase_ClearAndRelease_68cb0(&tessellator->Vertices);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, tessellator->VisibleStyles);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, tessellator->HistVer);
+    return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, tessellator->HistHor);
 }

@@ -14,6 +14,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GASStringManager_CreateStringNode_09c80(void* a, void* b);  // 140d09c80
 extern "C" char GASEnvironment_IsAvailable(void* a, void* b, long long);  // 140d2b240
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d4b510(GFxMovieRoot* self, void* ppathToVar) {
     GFxSprite* level0Movie = self->pLevel0Movie;
     if (!level0Movie)
@@ -22,9 +23,9 @@ extern "C" char sub_140d4b510(GFxMovieRoot* self, void* ppathToVar) {
     void** varname = (void**)GASStringManager_CreateStringNode_09c80(environment->StringContext_pContext->StringManager, ppathToVar);
     ((int*)varname)[4]++;
     char isAvailable = GASEnvironment_IsAvailable(environment, &varname, 0);
-    void** v7 = varname;
+    void** pathNode = varname;
     char result = isAvailable;
-    if (((int*)v7)[4]-- == 1)
-        GASStringNode_ReleaseNode((Obj*)v7);
+    if (((int*)pathNode)[4]-- == 1)
+        GASStringNode_ReleaseNode((Obj*)pathNode);
     return result;
 }

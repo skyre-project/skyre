@@ -38,19 +38,20 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" void hkpEntity_addEntityListener(char* self, void* p);  // 140b4abb0
 extern "C" long long hkpPhantom_addPhantomListener(void* a, void* b);  // 140b6f5c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140ba1640(Struct_140ba1640_a1* self, hkpCollidable* collidable, ArrData* bodies, ArrData* phantoms) {
     long long result = (unsigned char)(char)collidable->broadPhaseHandle.type;
     char* unk18 = 0;
     char* owner;
-    char* v10;
+    char* phantomPtr;
     if (result == 1)
         owner = (char*)collidable + (signed char)collidable->ownerOffset;
     else
         owner = 0;
     if (result == 2)
-        v10 = (char*)collidable + (signed char)collidable->ownerOffset;
+        phantomPtr = (char*)collidable + (signed char)collidable->ownerOffset;
     else
-        v10 = 0;
+        phantomPtr = 0;
     if (owner) {
         int n = bodies->count;
         if (n > 0) {
@@ -70,12 +71,12 @@ extern "C" long long sub_140ba1640(Struct_140ba1640_a1* self, hkpCollidable* col
         hkpEntity_addEntityListener(owner, self ? (char*)&self->unk10 : 0);
     after1:;
     }
-    if (v10) {
+    if (phantomPtr) {
         int n = phantoms->count;
         if (n > 0) {
             void** p = phantoms->data;
             int i = 0;
-            while (*p != v10) {
+            while (*p != phantomPtr) {
                 ++i;
                 ++p;
                 if (i >= n) goto insert2;
@@ -85,9 +86,9 @@ extern "C" long long sub_140ba1640(Struct_140ba1640_a1* self, hkpCollidable* col
     insert2:
         if (n == (int)(phantoms->flags & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, phantoms, 8);
-        phantoms->data[phantoms->count++] = v10;
+        phantoms->data[phantoms->count++] = phantomPtr;
         if (self) unk18 = (char*)&self->unk18;
-        return hkpPhantom_addPhantomListener(v10, unk18);
+        return hkpPhantom_addPhantomListener(phantomPtr, unk18);
     }
     return result;
 }

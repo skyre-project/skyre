@@ -14,7 +14,7 @@ extern "C" int hkClass_getNumMembers(void* p);  // 140ab1b50
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140c65b60(hkDataObjectNative* self /* src: LE_MAP */, int a2) {
+extern "C" unsigned int sub_140c65b60(hkDataObjectNative* self /* src: LE_MAP */, int index /* src: GUESS (high) */) {
     int r = hkClass_getNumMembers(((Struct_140c65b60_a1*)self)->unk18);
-    return (unsigned int)(bool)(a2 < r);
+    return (unsigned int)(bool)(index < r);
 }

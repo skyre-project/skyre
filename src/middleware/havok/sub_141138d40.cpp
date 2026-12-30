@@ -14,21 +14,21 @@ struct Struct_141138d40_a1 {
 };
 static_assert(sizeof(Struct_141138d40_a1) == 0x18, "Struct_141138d40_a1 layout");
 }
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141a98e78[];
 extern "C" char DAT_141a98e30[];
-extern "C" void** sub_141138d40(Struct_141138d40_a1* a1) {
-    a1->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_AllHitsCollector_vftable;
-    int cap = a1->unk14;
-    a1->unk10 = 0;
+extern "C" void** sub_141138d40(Struct_141138d40_a1* collector /* src: GUESS (medium) */) {
+    collector->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_AllHitsCollector_vftable;
+    int cap = collector->unk14;
+    collector->unk10 = 0;
     if (cap >= 0) {
         unsigned n = (unsigned)cap & 0x3fffffffu;
         n <<= 3;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->unk08, n);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(collector->unk08, n);
     }
-    a1->unk08 = 0;
-    a1->unk14 = 0x80000000u;
-    a1->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_Collector_vftable;
+    collector->unk08 = 0;
+    collector->unk14 = 0x80000000u;
+    collector->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_Collector_vftable;
     return (void**)hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_int_Collector_vftable;
 }

@@ -8,11 +8,12 @@
 
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void* sub_140b04b30(hkbPoseMatchingGenerator* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140b04b30(hkbPoseMatchingGenerator* source /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     unsigned int sz = 0xF0;
-    hkbPoseMatchingGenerator* v3 = (hkbPoseMatchingGenerator*)obj->blockAlloc(sz);
-    v3->memSizeAndFlags = 0xF0;
-    return v3->ctor(a1);
+    hkbPoseMatchingGenerator* generatorMem = (hkbPoseMatchingGenerator*)obj->blockAlloc(sz);
+    generatorMem->memSizeAndFlags = 0xF0;
+    return generatorMem->ctor(source);
 }

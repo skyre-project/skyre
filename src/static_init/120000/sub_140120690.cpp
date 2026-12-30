@@ -14,12 +14,12 @@ struct Struct_140120690_obj {
 static_assert(sizeof(Struct_140120690_obj) == 0xC, "Struct_140120690_obj layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long sub_140120690(void** a1) {
+extern "C" long long sub_140120690(void** taggedRef /* src: GUESS (medium) */) {
     try {
-        Struct_140120690_obj* obj = (Struct_140120690_obj*)((unsigned long long)*a1 & ~3ULL);
+        Struct_140120690_obj* obj = (Struct_140120690_obj*)((unsigned long long)*taggedRef & ~3ULL);
         unsigned int r = (unsigned int)_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);
         if (r == 1)
-            return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)((unsigned long long)*a1 & ~3ULL));
+            return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)((unsigned long long)*taggedRef & ~3ULL));
         return r;
     } catch (...) {
         throw;

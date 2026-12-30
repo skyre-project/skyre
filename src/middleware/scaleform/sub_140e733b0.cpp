@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140e733b0_v24) == 0x18, "Struct_140e733b0_v24 layout
 }
 
 extern "C" long long GHashSetBase_Clear_6e920(long long* table);  // 140e6e920
-extern "C" void BSTHashMap_GrowIfNeeded_6e3c0(long long** pp, long long a2);  // 140e6e3c0
+extern "C" void BSTHashMap_GrowIfNeeded_6e3c0(long long** pp, long long heapOwner);  // 140e6e3c0
 extern "C" float crt_logf(float x);  // 1415a993c: logf
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -35,45 +35,46 @@ inline void CopyData(Ent* dst, const Ent* src) {
 }
 }  // namespace
 
-extern "C" long long* sub_140e733b0(Struct_140e6ed20* a1, long long a2, unsigned long long a3) {
-    if (!a3) return (long long*)GHashSetBase_Clear_6e920((long long*)a1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_140e733b0(Struct_140e6ed20* table /* src: GUESS (medium) */, long long heapOwner /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */) {
+    if (!count) return (long long*)GHashSetBase_Clear_6e920((long long*)table);
     unsigned long long cap;
-    if (a3 >= 8) {
-        float v7 = (float)(long long)(a3 - 1);
-        if ((long long)(a3 - 1) < 0) v7 = v7 + 1.8446744073709552e+19f;
-        cap = 1ULL << (int)((crt_logf(v7) / 0.69314718f) + 1.0f);
+    if (count >= 8) {
+        float logArg = (float)(long long)(count - 1);
+        if ((long long)(count - 1) < 0) logArg = logArg + 1.8446744073709552e+19f;
+        cap = 1ULL << (int)((crt_logf(logArg) / 0.69314718f) + 1.0f);
     } else {
         cap = 8;
     }
     int flags = 0xC2;
     typedef long long* (*PageAlloc)(void* self, long long heap, unsigned long long size, int* f);
-    Struct_140e6e920* v24 = (Struct_140e6e920*)((PageAlloc)(*(void***)GMemory_pGlobalHeap)[0x70 / 8])(GMemory_pGlobalHeap, a2, (cap << 6) + 0x10, &flags);
-    v24->unk00 = 0;
-    v24->unk08 = cap - 1;
+    Struct_140e6e920* newTable = (Struct_140e6e920*)((PageAlloc)(*(void***)GMemory_pGlobalHeap)[0x70 / 8])(GMemory_pGlobalHeap, heapOwner, (cap << 6) + 0x10, &flags);
+    newTable->unk00 = 0;
+    newTable->unk08 = cap - 1;
     {
-        Ent* ents = (Ent*)((Struct_140e733b0_v24*)v24)->unk10;
+        Ent* ents = (Ent*)((Struct_140e733b0_v24*)newTable)->unk10;
         for (unsigned long long i = 0; i < cap; ++i) ents[i].next = -2;
     }
-    if (a1->unk00) {
-        long long cnt = *(long long*)&((Struct_140e6d4d0*)a1->unk00)->unk08 + 1;
+    if (table->unk00) {
+        long long cnt = *(long long*)&((Struct_140e6d4d0*)table->unk00)->unk08 + 1;
         unsigned long long off = 0;
         do {
-            Ent* old = (Ent*)((long long)a1->unk00 + 0x10 + off);
+            Ent* old = (Ent*)((long long)table->unk00 + 0x10 + off);
             if (old->next != -2) {
                 unsigned long long key = old->d[0];
                 unsigned long long h = (unsigned long long)*(unsigned int*)&old->d[1] ^ (key >> 6);
                 h ^= key;
-                BSTHashMap_GrowIfNeeded_6e3c0((long long**)&v24, a2);
-                unsigned long long idx = h & (unsigned long long)v24->unk08;
-                ++*(unsigned long long*)&v24->unk00;
-                Ent* ents = (Ent*)((Struct_140e733b0_v24*)v24)->unk10;
+                BSTHashMap_GrowIfNeeded_6e3c0((long long**)&newTable, heapOwner);
+                unsigned long long idx = h & (unsigned long long)newTable->unk08;
+                ++*(unsigned long long*)&newTable->unk00;
+                Ent* ents = (Ent*)((Struct_140e733b0_v24*)newTable)->unk10;
                 Ent* e = &ents[idx];
                 long long occNext = e->next;
                 if (occNext == -2) {
                     e->next = -1;
                     CopyData(e, old);
                 } else {
-                    unsigned long long mask = v24->unk08;
+                    unsigned long long mask = newTable->unk08;
                     unsigned long long fr = idx;
                     do {
                         fr = (fr + 1) & mask;
@@ -103,8 +104,8 @@ extern "C" long long* sub_140e733b0(Struct_140e6ed20* a1, long long a2, unsigned
             off += 0x40;
             --cnt;
         } while (cnt);
-        ((void (*)(void*, long long))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, (long long)a1->unk00);
+        ((void (*)(void*, long long))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, (long long)table->unk00);
     }
-    a1->unk00 = v24;
-    return (long long*)v24;
+    table->unk00 = newTable;
+    return (long long*)newTable;
 }

@@ -32,7 +32,7 @@ extern "C" unsigned long long hkClassMemberAccessor_getClassMember(char* a);  //
 extern "C" char* hkClassMemberAccessor_asPointer(char* a, char* b);  // 140ab0200
 extern "C" unsigned long long hkClassMember_getClass(char* a);  // 140ab1040
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
-extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* startClass);  // 140ab1720
 extern "C" char* DAT_14325a898;
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_1419e67c0[];
@@ -47,6 +47,7 @@ struct HkArr {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140b32610(hkResourceHandle* self, void*** map) {
     HkArr arr;
     long long result;
@@ -55,12 +56,12 @@ extern "C" long long sub_140b32610(hkResourceHandle* self, void*** map) {
     int n;
     char* data;
     Struct_140b32610_v9* externalLink;
-    unsigned long long* v10;
-    unsigned long long v11;
-    unsigned long long v12;
+    unsigned long long* memberPtr;
+    unsigned long long memberClass;
+    unsigned long long actualName;
     unsigned long long expectedName;
     unsigned long long curResult;
-    unsigned long long v23 = 0;
+    unsigned long long expectedClass = 0;
     void* errorStream;
     void* afterExpected;
     void* afterSeparator;
@@ -79,26 +80,26 @@ extern "C" long long sub_140b32610(hkResourceHandle* self, void*** map) {
         position = 0x20LL * (int)result;
         do {
             data = arr.data;
-            result = ((long long (*)(void***, unsigned long long, unsigned long long*))(**map))(map, ((Struct_140b32610_data*)((char*)data + position))->unk08, &v23);
+            result = ((long long (*)(void***, unsigned long long, unsigned long long*))(**map))(map, ((Struct_140b32610_data*)((char*)data + position))->unk08, &expectedClass);
             curResult = result;
             if (result) {
                 externalLink = (Struct_140b32610_v9*)(data + position);
-                v10 = (unsigned long long*)hkClassMemberAccessor_getClassMember((char*)&externalLink->unk10);
-                v11 = hkClassMember_getClass((char*)v10);
-                if (*hkClass_isSuperClass((char*)v11, &isSubclass, (char*)v23) || v23 == v11) {
+                memberPtr = (unsigned long long*)hkClassMemberAccessor_getClassMember((char*)&externalLink->unk10);
+                memberClass = hkClassMember_getClass((char*)memberPtr);
+                if (*hkClass_isSuperClass((char*)memberClass, &isSubclass, (char*)expectedClass) || expectedClass == memberClass) {
                     result = (long long)self->getObject();
                     if (curResult == (unsigned long long)result)
                         break;
                     *(unsigned long long*)hkClassMemberAccessor_asPointer((char*)&externalLink->unk10, nullptr) = curResult;
-                    result = ((long long (*)(char*, unsigned long long))(*(hkResourceHandle_vtbl**)self)->removeExternalLink)((char*)self, *v10);
+                    result = ((long long (*)(char*, unsigned long long))(*(hkResourceHandle_vtbl**)self)->removeExternalLink)((char*)self, *memberPtr);
                 } else {
                     hkErrStream_ctor(errorStorage, assertBuf, 0x200);
-                    v12 = hkClass_getName((char*)v11);
-                    expectedName = hkClass_getName((char*)v23);
+                    actualName = hkClass_getName((char*)memberClass);
+                    expectedName = hkClass_getName((char*)expectedClass);
                     errorStream = hkOstream_write_char_const((char*)errorStorage, "Class mismatch, cannot resolve link: ");
                     afterExpected = hkOstream_write_char_const((char*)errorStream, (char*)expectedName);
                     afterSeparator = hkOstream_write_char_const((char*)afterExpected, " != ");
-                    hkOstream_write_char_const((char*)afterSeparator, (char*)v12);
+                    hkOstream_write_char_const((char*)afterSeparator, (char*)actualName);
                     ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0xF034ED21u, assertBuf, "ResourceDatabase\\hkResourceHandle.cpp", 0xB2);
                     hkOstream_dtor_aeed0(errorStorage);
                 }

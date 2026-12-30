@@ -48,9 +48,9 @@ static_assert(sizeof(Struct_140d1c150_s) == 0x28, "Struct_140d1c150_s layout");
 }
 extern "C" void GASFunctionRefBase_SetLocalFrame(GFxValueTaggedSlot* v, char* ref, char weak);  // 140d17890
 
-extern "C" void* sub_140d1c150(Struct_140d1c150_d* a1, Struct_140d1c150_s* a2) {
-    Struct_140d1c150_d* d = a1;
-    Struct_140d1c150_s* s = a2;
+extern "C" void* sub_140d1c150(Struct_140d1c150_d* dstSlot /* src: GUESS (medium) */, Struct_140d1c150_s* srcSlot /* src: GUESS (medium) */) {
+    Struct_140d1c150_d* d = dstSlot;
+    Struct_140d1c150_s* s = srcSlot;
     d->unk00 = s->unk00;
     Struct_140d1c150_p* p = (Struct_140d1c150_p*)s->unk08;
     d->unk08 = p;
@@ -64,5 +64,5 @@ extern "C" void* sub_140d1c150(Struct_140d1c150_d* a1, Struct_140d1c150_s* a2) {
     *(char**)&v->value = 0;
     if (s->unk18)
         GASFunctionRefBase_SetLocalFrame(v, (char*)s->unk18, s->unk20 & 1);
-    return a1;
+    return dstSlot;
 }

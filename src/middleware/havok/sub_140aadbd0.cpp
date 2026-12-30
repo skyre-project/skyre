@@ -17,18 +17,19 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" int FindCharInRange(__int64* buf, char ch, int start, int end);  // 140aad7a0
 
 }  // namespace
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned int sub_140aadbd0(hkStringBuf* self, char sep, ArrData* bits) {
     __int64 data = (long long)self->string.data;
     unsigned int count;
     int i;
-    int v9 = 0;
+    int searchFrom = 0;
     __int64 partStart;
     if (bits->count == (int)(bits->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, bits, 8);
     bits->data[bits->count++] = data;
     count = bits->count;
-    for (i = FindCharInRange((__int64*)self, sep, 0, 0x7FFFFFFF); i >= 0; i = FindCharInRange((__int64*)self, sep, v9, 0x7FFFFFFF)) {
-        v9 = i + 1;
+    for (i = FindCharInRange((__int64*)self, sep, 0, 0x7FFFFFFF); i >= 0; i = FindCharInRange((__int64*)self, sep, searchFrom, 0x7FFFFFFF)) {
+        searchFrom = i + 1;
         *(char*)(i + (long long)self->string.data) = 0;
         partStart = (long long)self->string.data + i + 1;
         if (bits->count == (int)(bits->cap & 0x3FFFFFFF))

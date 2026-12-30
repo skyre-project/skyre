@@ -4,14 +4,15 @@ extern "C" int hkClass_retrieveMember(void* self, void* memberIndex, void* out1,
 
 struct Opaque_140ab1d20_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ab1d20_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140ab1d20(Opaque_140ab1d20_a1* self, Opaque_140ab1d20_a2* memberIndex) {
     union {
-        char v3;
+        char memberFlag;
         char v3_room[0x10];
     };  // stackobj: retail rsp0+0x18 next 0x8 room 0x10; sub_140ab23c0 touches 0x8 through it
     union {
-        char v4;
+        char memberValue;
         char v4_room[0x8];
     };  // stackobj: retail rsp0+0x20 next 0x8 room 0x8; sub_140ab23c0 touches 0x8 through it
-    return hkClass_retrieveMember(self, memberIndex, &v4, &v3) == 0;
+    return hkClass_retrieveMember(self, memberIndex, &memberValue, &memberFlag) == 0;
 }

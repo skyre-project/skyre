@@ -22,17 +22,17 @@ struct Pair {
 };
 }
 
-extern "C" __int64 sub_1412d9fb0(__int64* a1, __int64 a2, __int64 a3) {
+extern "C" __int64 sub_1412d9fb0(__int64* sharedRef /* src: GUESS (medium) */, __int64 preferenceQuery /* src: GUESS (medium) */, __int64 callbackRef /* src: GUESS (medium) */) {
     void* obj = iat_143356368(0x23040);
     Pair v;
     v.a = 0;
     v.b = 0;
-    Struct_1412d9fb0_p* p = (Struct_1412d9fb0_p*)a1[1];
+    Struct_1412d9fb0_p* p = (Struct_1412d9fb0_p*)sharedRef[1];
     if (p) {
         _InterlockedIncrement((volatile long*)&p->unk08);
-        p = (Struct_1412d9fb0_p*)a1[1];
+        p = (Struct_1412d9fb0_p*)sharedRef[1];
     }
     v.b = p;
-    v.a = (void*)*a1;
-    return bnet_Mods_UpdateCollectionPreferenceRequest_ctor(obj, &v, a2, a3);
+    v.a = (void*)*sharedRef;
+    return bnet_Mods_UpdateCollectionPreferenceRequest_ctor(obj, &v, preferenceQuery, callbackRef);
 }

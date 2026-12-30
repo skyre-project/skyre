@@ -42,12 +42,13 @@ __forceinline __int64 Wr(char** ar, const void* p, unsigned n) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e67740(GFxMeshSet* self, char** out) {
     Slot v;
     unsigned ebx;
     unsigned long long r14, i;
     __int64 result;
-    unsigned long long remaining, offset, v8, strokes;
+    unsigned long long remaining, offset, strokeOffset, strokes;
     v.f = self->ScreenPixelSize;
     Wr(out, &v, 4);
     v.u = ((*(unsigned int*)&self->Meshes_Size));
@@ -57,20 +58,20 @@ extern "C" __int64 sub_140e67740(GFxMeshSet* self, char** out) {
     Wr(out, &v, 4);
     offset = 0;
     if (ebx) {
-        v8 = 0;
+        strokeOffset = 0;
         remaining = ebx;
         do {
             strokes = (unsigned long long)self->Strokes;
-            v.u = *(unsigned*)(v8 + strokes);
+            v.u = *(unsigned*)(strokeOffset + strokes);
             Wr(out, &v, 4);
-            r14 = ((Struct_140e67740_v8*)((char*)v8 + strokes))->unk10;
+            r14 = ((Struct_140e67740_v8*)((char*)strokeOffset + strokes))->unk10;
             v.u = r14;
             Wr(out, &v, 4);
             for (i = 0; i < r14; ++i) {
-                v.w = ((unsigned short*)(((Struct_140e67740_v8_b*)((char*)v8 + strokes))->unk08))[i];
+                v.w = ((unsigned short*)(((Struct_140e67740_v8_b*)((char*)strokeOffset + strokes))->unk08))[i];
                 Wr(out, &v, 2);
             }
-            v8 += 0x98;
+            strokeOffset += 0x98;
             --remaining;
         } while (remaining);
     }

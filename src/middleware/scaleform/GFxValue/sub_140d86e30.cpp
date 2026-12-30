@@ -21,10 +21,10 @@ extern "C" char DAT_141a2d580[];
 extern "C" char DAT_141a2ed78[];
 typedef long long (*FnTail)(char*, char*);
 typedef char* (*FnRetPtr)(char*);
-extern "C" long long sub_140d86e30(GASLoadVarsProto* a1) {
-    if (!GASFnCall_CheckThisPtr((void**)a1, 0x1b))
-        return ((FnTail)GASFnCall_ThisPtrError)((char*)a1, str_LoadVars);
-    Struct_140d86e30_result* result = (Struct_140d86e30_result*)((FnRetPtr)sub_140d0cfd0)((char*)a1);
+extern "C" long long sub_140d86e30(GASLoadVarsProto* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x1b))
+        return ((FnTail)GASFnCall_ThisPtrError)((char*)fnCall, str_LoadVars);
+    Struct_140d86e30_result* result = (Struct_140d86e30_result*)((FnRetPtr)sub_140d0cfd0)((char*)fnCall);
     if (result)
         return ((FnTail)GFxLogBase_GFxLog_LogScriptError)((char*)&result->unk18, str_LoadVarsSendIsNotImplemented);
     return (long long)result;

@@ -19,15 +19,15 @@ static_assert(sizeof(Struct_140ad7ee0_a1) == 0xA0, "Struct_140ad7ee0_a1 layout")
 extern "C" unsigned long DAT_14325a844;
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a, void* b);  // 140aa3a70
 
-extern "C" void sub_140ad7ee0(Struct_140ad7ee0_a1* self /* src: GUESS (medium) */, void* a2, char a3) {
+extern "C" void sub_140ad7ee0(Struct_140ad7ee0_a1* self /* src: GUESS (medium) */, void* newPtr /* src: GUESS (high) */, char newFlag /* src: GUESS (high) */) {
     if (self->unk9D) {
         void* unk90 = self->unk90;
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator_SizedHeaderFree(Value->heap, unk90);
-        self->unk90 = a2;
-        self->unk9D = a3;
+        self->unk90 = newPtr;
+        self->unk9D = newFlag;
     } else {
-        self->unk90 = a2;
-        self->unk9D = a3;
+        self->unk90 = newPtr;
+        self->unk9D = newFlag;
     }
 }

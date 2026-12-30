@@ -57,37 +57,38 @@ extern "C" bool sub_1412cc340(void* obj, const char* name);
 extern "C" void BSPlatform_ContentQueryParams_AddCategory(char* self, const char* name);  // 141261050
 extern "C" void BSPlatform_LogWarning_Stripped(const char* msg);  // 1412b1d10
 
-extern "C" unsigned char sub_1412c00e0(Struct_1412c00e0_a1* a1, Struct_1412c00e0_a2* query /* src: GUESS (low) */, Struct_1412c00e0_a3* a3) {
-    void* v18[2];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned char sub_1412c00e0(Struct_1412c00e0_a1* owner /* src: GUESS (medium) */, Struct_1412c00e0_a2* query /* src: GUESS (low) */, Struct_1412c00e0_a3* a3) {
+    void* items[2];
     unsigned v19[4];
     BSPlatform_ContentQueryParams_Reset((char*)a3);
-    void* v6 = query->unk00;
-    if (!v6) v6 = (void*)1;
-    a3->unk00 = v6;
+    void* limit = query->unk00;
+    if (!limit) limit = (void*)1;
+    a3->unk00 = limit;
     a3->unk08 = query->unk08;
     a3->unk10 = query->unk10;
     a3->unk14 = query->unk14;
     a3->unk18 = query->unk18;
-    const char* v7 = str_Empty_19;
-    if (query->unk28) v7 = (const char*)query->unk28;
-    BSString_Set_0d710((BSStr*)&a3->unk28, v7, 0);
-    const char* v8 = str_Empty_19;
-    if (query->unk38) v8 = (const char*)query->unk38;
-    BSString_Set_0d710((BSStr*)&a3->unk38, v8, 0);
-    BSTArrayHeapAllocator_ctor((char*)v18);
+    const char* label = str_Empty_19;
+    if (query->unk28) label = (const char*)query->unk28;
+    BSString_Set_0d710((BSStr*)&a3->unk28, label, 0);
+    const char* description = str_Empty_19;
+    if (query->unk38) description = (const char*)query->unk38;
+    BSString_Set_0d710((BSStr*)&a3->unk38, description, 0);
+    BSTArrayHeapAllocator_ctor((char*)items);
     BSTArrayBase_ctor((char*)v19);
-    BSTArray_CopyTo_AtOffset_0x48((char*)query, (char*)v18);
+    BSTArray_CopyTo_AtOffset_0x48((char*)query, (char*)items);
     unsigned n = v19[0];
     unsigned char ok;
     if (n) {
         int cnt = 0;
         unsigned i = 0;
         do {
-            char* base = (char*)v18[0];
+            char* base = (char*)items[0];
             const char* s = str_Empty_19;
             if (*(void**)(base + 0x10 * i)) s = *(const char**)(base + 0x10 * i);
-            if (sub_1412cc340(a1->unk20, s)) {
-                base = (char*)v18[0];
+            if (sub_1412cc340(owner->unk20, s)) {
+                base = (char*)items[0];
                 char* t = str_Empty_19;
                 if (*(void**)(base + 0x10 * i)) t = *(char**)(base + 0x10 * i);
                 BSPlatform_ContentQueryParams_AddCategory((char*)a3, t);
@@ -106,7 +107,7 @@ extern "C" unsigned char sub_1412c00e0(Struct_1412c00e0_a1* a1, Struct_1412c00e0
     } else {
         ok = 1;
     }
-    void** p = (void**)v18[0];
+    void** p = (void**)items[0];
     if (p) {
         if (n) {
             unsigned k = n;
@@ -116,10 +117,10 @@ extern "C" unsigned char sub_1412c00e0(Struct_1412c00e0_a1* a1, Struct_1412c00e0
                 --k;
             } while (k);
         }
-        BSTArrayHeapAllocator_Deallocate(v18);
+        BSTArrayHeapAllocator_Deallocate(items);
         v19[0] = 0;
         BSTArrayBase_dtor_e0ca0((char*)v19);
     }
-    BSTArrayHeapAllocator_dtor((char*)v18);
+    BSTArrayHeapAllocator_dtor((char*)items);
     return ok;
 }

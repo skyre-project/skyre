@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1405fdbd0_a1) == 0x40, "Struct_1405fdbd0_a1 layout")
 }
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
-extern "C" void sub_1405fdbd0(Struct_1405fdbd0_a1* a1) {
-    FreeBlockAndNull((void**)&a1->unk38);
-    FreeBlockAndNull((void**)&a1->unk18);
+extern "C" void sub_1405fdbd0(Struct_1405fdbd0_a1* self /* src: GUESS (medium) */) {
+    FreeBlockAndNull((void**)&self->unk38);
+    FreeBlockAndNull((void**)&self->unk18);
 }

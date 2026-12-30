@@ -5,11 +5,11 @@ extern "C" char* MarketplaceContent_ctor(char* self, const char* src);  // 14011
 struct Vec;
 extern "C" char* vector_Emplace_reallocate_1de30(Vec* v, char* where, const void* val);  // 14011de30
 
-extern "C" char* sub_14011cb40(char* a1, const char* a2) {
-    Struct_14011cb40* const self_ = (Struct_14011cb40*)a1;
+extern "C" char* sub_14011cb40(char* contents /* src: GUESS (medium) */, const char* source /* src: GUESS (medium) */) {
+    Struct_14011cb40* const self_ = (Struct_14011cb40*)contents;
     if (*(char**)&self_->unk10 == *(char**)&self_->unk08)
-        return vector_Emplace_reallocate_1de30((Vec*)a1, *(char**)&self_->unk08, a2);
-    char* result = MarketplaceContent_ctor(*(char**)&self_->unk08, a2);
+        return vector_Emplace_reallocate_1de30((Vec*)contents, *(char**)&self_->unk08, source);
+    char* result = MarketplaceContent_ctor(*(char**)&self_->unk08, source);
     *(char**)&self_->unk08 += 0x170;
     return result;
 }

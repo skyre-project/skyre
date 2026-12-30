@@ -30,8 +30,8 @@ extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void GASActionBufferData_Read_2d1d0(void*, void*, unsigned int);  // 140d2d1d0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140d4f970(GFxSwfEvent* a1p, GFxStreamContext* stream /* src: GUESS (low) */, unsigned int a3) {
-    GFxSwfEvent* a1 = a1p;
+extern "C" long long sub_140d4f970(GFxSwfEvent* swfEvent /* src: GUESS (low) */, GFxStreamContext* stream /* src: GUESS (low) */, unsigned int headerFlags /* src: GUESS (low) */) {
+    GFxSwfEvent* eventCopy = swfEvent;
     GFxStreamContext* streamContext = stream;
     struct Hdr {
         unsigned int a;
@@ -40,56 +40,56 @@ extern "C" long long sub_140d4f970(GFxSwfEvent* a1p, GFxStreamContext* stream /*
         unsigned short d;
     };
     Hdr v;
-    v.a = a3;
+    v.a = headerFlags;
     v.b = 0;
     v.c = 0xFF000000u;
     v.d = 0;
-    *(Hdr*)a1 = v;
+    *(Hdr*)eventCopy = v;
     if (streamContext->CurBitIndex)
         ++((*(int64_t*)&streamContext->CurByteIndex));
     long long pos = *(int64_t*)&streamContext->CurByteIndex;
     streamContext->CurBitIndex = 0;
     char* data = (char*)streamContext->pData;
-    unsigned int v7 = (unsigned char)data[pos + 3];
-    v7 = (v7 << 8) | (unsigned char)data[pos + 2];
-    v7 = (v7 << 8) | (unsigned char)data[pos + 1];
-    v7 = (v7 << 8) | (unsigned char)data[pos];
-    long long p4 = pos + 4;
-    (*(int64_t*)&streamContext->CurByteIndex) = p4;
-    if (((*(unsigned int*)a1) & 0x20000) != 0) {
-        unsigned char cl = data[p4];
-        p4 = p4 + 1;
-        (*(int64_t*)&streamContext->CurByteIndex) = p4;
-        --v7;
-        (((Struct_140d4f970_a1_2*)a1)->unk08) = cl;
+    unsigned int actionLen = (unsigned char)data[pos + 3];
+    actionLen = (actionLen << 8) | (unsigned char)data[pos + 2];
+    actionLen = (actionLen << 8) | (unsigned char)data[pos + 1];
+    actionLen = (actionLen << 8) | (unsigned char)data[pos];
+    long long nextPos = pos + 4;
+    (*(int64_t*)&streamContext->CurByteIndex) = nextPos;
+    if (((*(unsigned int*)eventCopy) & 0x20000) != 0) {
+        unsigned char cl = data[nextPos];
+        nextPos = nextPos + 1;
+        (*(int64_t*)&streamContext->CurByteIndex) = nextPos;
+        --actionLen;
+        (((Struct_140d4f970_a1_2*)eventCopy)->unk08) = cl;
     }
-    GASActionBufferData* v12 = GASActionBufferData_CreateNew();
-    void* old = a1->pActionOpData;
+    GASActionBufferData* actionData = GASActionBufferData_CreateNew();
+    void* old = eventCopy->pActionOpData;
     if (old)
         RefCountImpl_Release(old);
-    a1->pActionOpData = v12;
-    GASActionBufferData_Read_2d1d0(v12, streamContext, v7);
-    GASActionBufferData* obj = a1->pActionOpData;
+    eventCopy->pActionOpData = actionData;
+    GASActionBufferData_Read_2d1d0(actionData, streamContext, actionLen);
+    GASActionBufferData* obj = eventCopy->pActionOpData;
     long long result = (long long)obj;
     unsigned int bufferLen = obj->BufferLen;
-    if (bufferLen != v7) {
+    if (bufferLen != actionLen) {
         long long r = *(int64_t*)&streamContext->CurByteIndex;
-        if (bufferLen >= v7) {
-            r -= (long long)(bufferLen - v7);
+        if (bufferLen >= actionLen) {
+            r -= (long long)(bufferLen - actionLen);
         } else {
-            unsigned int v15 = v7 - bufferLen;
-            if (v15) {
-                unsigned int v16 = (unsigned int)(int32_t)streamContext->CurBitIndex;
-                unsigned long long v17 = v15;
+            unsigned int lengthDiff = actionLen - bufferLen;
+            if (lengthDiff) {
+                unsigned int bitCarry = (unsigned int)(int32_t)streamContext->CurBitIndex;
+                unsigned long long remainingBytes = lengthDiff;
                 do {
-                    bool z = (v16 == 0);
-                    long long v19 = r + 1;
-                    v16 = 0;
+                    bool z = (bitCarry == 0);
+                    long long stepPos = r + 1;
+                    bitCarry = 0;
                     if (z)
-                        v19 = r;
-                    r = v19 + 1;
-                    --v17;
-                } while (v17);
+                        stepPos = r;
+                    r = stepPos + 1;
+                    --remainingBytes;
+                } while (remainingBytes);
                 streamContext->CurBitIndex = 0;
             }
         }

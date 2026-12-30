@@ -57,10 +57,10 @@ extern "C" void hkCollideCapsuleUtilCapsVsTri(
     HitBuffer* hitsOut,
     void* unk40);
 
-extern "C" void sub_140c2f050(ShapeEntry** a1, void* a2, const char* a3, __m128* a4) {
+extern "C" void sub_140c2f050(ShapeEntry** entries /* src: GUESS (medium) */, void* a2, const char* a3, __m128* hitOut /* src: GUESS (medium) */) {
     (void)a2;
-    ShapeEntry* entry0 = a1[0];
-    ShapeEntry* entry1 = a1[1];
+    ShapeEntry* entry0 = entries[0];
+    ShapeEntry* entry1 = entries[1];
 
     Struct_140c2f050_shape0* shape0 = (Struct_140c2f050_shape0*)entry0->shape;
     __m128* xf0 = entry0->transform;
@@ -122,8 +122,8 @@ extern "C" void sub_140c2f050(ShapeEntry** a1, void* a2, const char* a3, __m128*
         nullptr);
 
     if (hits.hitA.m128_f32[3] < hits.hitB.m128_f32[3]) {
-        *a4 = hits.hitA;
+        *hitOut = hits.hitA;
     } else {
-        *a4 = hits.hitB;
+        *hitOut = hits.hitB;
     }
 }

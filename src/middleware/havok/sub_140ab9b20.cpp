@@ -53,19 +53,19 @@ extern "C" long long hkTrackerTypeTreeParser_parseType_b9aa0(char* a, long long 
 extern "C" hkTrackerTypeTreeNode* /* src: FO4_PDB */ sub_140ab9b20(Struct_140ab9b20_typeName* typeName /* name src: FO4_PDB */, long long cache /* name src: FO4_PDB */) {
     int nameLength = typeName->unk08 - typeName->unk00;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v6 = (nameLength + 0x80) & 0xFFFFFF80;
+    int alignedLen = (nameLength + 0x80) & 0xFFFFFF80;
     char* current = (char*)Value->stack.cur;
-    char* newCurrent = current + v6;
-    if (v6 > Value->stack.slabSize || (unsigned long long)newCurrent > (unsigned long long)Value->stack.end)
-        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, v6);
+    char* newCurrent = current + alignedLen;
+    if (alignedLen > Value->stack.slabSize || (unsigned long long)newCurrent > (unsigned long long)Value->stack.end)
+        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, alignedLen);
     else
         Value->stack.cur = newCurrent;
     hkString_strNcpy(current, *(char**)typeName, (char*)(size_t)(unsigned)(typeName->unk08 - typeName->unk00));
     current[typeName->unk08 - typeName->unk00] = 0;
     long long parseType = hkTrackerTypeTreeParser_parseType_b9aa0(current, cache);
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int size = (v6 + 0xF) & 0xFFFFFFF0;
-    if (v6 > memoryRouter->stack.slabSize || current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == current)
+    int size = (alignedLen + 0xF) & 0xFFFFFFF0;
+    if (alignedLen > memoryRouter->stack.slabSize || current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == current)
         hkLifoAllocator_slowBlockFree(memoryRouter, current, size);
     else
         memoryRouter->stack.cur = current;

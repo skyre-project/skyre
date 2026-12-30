@@ -12,7 +12,7 @@ struct Struct_141268810_a4 {
 };
 static_assert(sizeof(Struct_141268810_a4) == 0x21, "Struct_141268810_a4 layout");
 }
-extern "C" void FixedString_Append_70a00(long long* p1, long long from, unsigned long long size);  // 141270a00
+extern "C" void FixedString_Append_70a00(long long* target, long long from, unsigned long long size);  // 141270a00
 extern "C" void std_Destroy_range_64ee0(void* p1, void* p2, void* p3);  // 141264ee0
 
 namespace {
@@ -24,13 +24,13 @@ struct Roll {
 };
 }
 
-extern "C" long long sub_141268810(long long a1, unsigned long long* a2, unsigned long long* a3, unsigned long long* object /* src: GUESS (low) */) {
+extern "C" long long sub_141268810(long long allocator /* src: GUESS (low) */, unsigned long long* sourceFirst /* src: GUESS (low) */, unsigned long long* sourceLast /* src: GUESS (low) */, unsigned long long* object /* src: GUESS (low) */) {
     Roll g;
     g.b = object;
     g.e = object;
-    g.s = a1;
-    if (a2 != a3) {
-        unsigned long long* cursor = a2 + 2;
+    g.s = allocator;
+    if (sourceFirst != sourceLast) {
+        unsigned long long* cursor = sourceFirst + 2;
         do {
             object[0] = 0;
             object[1] = 0;
@@ -45,8 +45,8 @@ extern "C" long long sub_141268810(long long a1, unsigned long long* a2, unsigne
             object += 0xC;
             g.e = object;
             cursor += 0xC;
-        } while (cursor - 2 != a3);
+        } while (cursor - 2 != sourceLast);
     }
-    std_Destroy_range_64ee0(object, object, (void*)a1);
+    std_Destroy_range_64ee0(object, object, (void*)allocator);
     return (long long)object;
 }

@@ -34,9 +34,9 @@ extern "C" char DAT_1419c09c0[];
 
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
-extern "C" void hkpSimulation_collideEntitiesBroadPhaseDiscrete(void* a1, uint32_t a2, hkpWorld* a3);  // 140b6d390
+extern "C" void hkpSimulation_collideEntitiesBroadPhaseDiscrete(void* entities, uint32_t numEntities, hkpWorld* world);  // 140b6d390
 extern "C" void hkAgentNnMachine_ProcessTrack(void* constraintOwner, void* track, void* input);  // 140c066e0
-extern "C" void hkpWorldCallbackUtil_fireIslandPostCollideCallback(hkpWorld* a1, void* a2, void* a3);  // 140b6c110
+extern "C" void hkpWorldCallbackUtil_fireIslandPostCollideCallback(hkpWorld* world, void* island, void* stepInfo);  // 140b6c110
 
 namespace {
 __forceinline void hkTimerBegin(const char* tag) {
@@ -51,25 +51,26 @@ __forceinline void hkTimerBegin(const char* tag) {
 }
 }  // namespace
 
-extern "C" void sub_140b6de30(hkpSimulation* a1, hkStepInfo* a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140b6de30(hkpSimulation* simulation /* src: GUESS (high) */, hkStepInfo* timing /* src: GUESS (high) */) {
     hkTimerBegin(":TtCollide");
 
     int32_t i = 0;
-    *(__m128i*)&a1->world->dynamicsStepInfo.stepInfo.startTime = _mm_load_si128((const __m128i*)a2);
-    *(__m128i*)&a1->world->collisionInput->stepInfo.startTime = _mm_load_si128((const __m128i*)a2);
+    *(__m128i*)&simulation->world->dynamicsStepInfo.stepInfo.startTime = _mm_load_si128((const __m128i*)timing);
+    *(__m128i*)&simulation->world->collisionInput->stepInfo.startTime = _mm_load_si128((const __m128i*)timing);
 
-    hkpWorld* w = a1->world;
-    float v9 = w->dynamicsStepInfo.solverInfo.numSteps;
-    w->dynamicsStepInfo.solverInfo.deltaTime = w->dynamicsStepInfo.solverInfo.invNumSteps * a2->deltaTime;
-    w->dynamicsStepInfo.solverInfo.invDeltaTime = v9 * a2->invDeltaTime;
+    hkpWorld* w = simulation->world;
+    float stepCount = w->dynamicsStepInfo.solverInfo.numSteps;
+    w->dynamicsStepInfo.solverInfo.deltaTime = w->dynamicsStepInfo.solverInfo.invNumSteps * timing->deltaTime;
+    w->dynamicsStepInfo.solverInfo.invDeltaTime = stepCount * timing->invDeltaTime;
 
-    ++a1->world->criticalOperationsLockCount;
-    hkpWorld* w1 = a1->world;
+    ++simulation->world->criticalOperationsLockCount;
+    hkpWorld* w1 = simulation->world;
     if (w1->activeSimulationIslands.size > 0) {
         int64_t off = 0;
         do {
             Struct_140b6de30_island* island = (Struct_140b6de30_island*)*(char**)((char*)w1->activeSimulationIslands.data + off);
-            hkpSimulation_collideEntitiesBroadPhaseDiscrete(island->unk60, island->unk68, a1->world);
+            hkpSimulation_collideEntitiesBroadPhaseDiscrete(island->unk60, island->unk68, simulation->world);
             if (hkOutOfMemoryState == 1)
                 goto unlock_exit;
             ++i;
@@ -78,7 +79,7 @@ extern "C" void sub_140b6de30(hkpSimulation* a1, hkStepInfo* a2) {
     }
 
     {
-        hkpWorld* w2 = a1->world;
+        hkpWorld* w2 = simulation->world;
         if (--w2->criticalOperationsLockCount == 0 && !w2->blockExecutingPendingOperations) {
             if (w2->pendingOperationsCount)
                 hkpWorld_executePendingOperations((char*)w2);
@@ -89,13 +90,13 @@ extern "C" void sub_140b6de30(hkpSimulation* a1, hkStepInfo* a2) {
 
     {
         int32_t j = 0;
-        ++a1->world->criticalOperationsLockCount;
-        hkpWorld* w3 = a1->world;
+        ++simulation->world->criticalOperationsLockCount;
+        hkpWorld* w3 = simulation->world;
         if (w3->activeSimulationIslands.size > 0) {
             int64_t off = 0;
             do {
                 char* island = *(char**)((char*)w3->activeSimulationIslands.data + off);
-                hkpProcessCollisionInput* colInput = (hkpProcessCollisionInput*)*(char**)&a1->world->collisionInput;
+                hkpProcessCollisionInput* colInput = (hkpProcessCollisionInput*)*(char**)&simulation->world->collisionInput;
                 hkTimerBegin(":TtNarrowPhase");
 
                 uint64_t disp = (uint64_t)colInput->dispatcher + 0x2790;
@@ -108,9 +109,9 @@ extern "C" void sub_140b6de30(hkpSimulation* a1, hkStepInfo* a2) {
                 if (hkOutOfMemoryState == 1)
                     break;
 
-                if (a1->world->islandPostCollideListeners.size) {
+                if (simulation->world->islandPostCollideListeners.size) {
                     hkTimerBegin(":TtIslandPostCollideCb");
-                    hkpWorldCallbackUtil_fireIslandPostCollideCallback(a1->world, island, a2);
+                    hkpWorldCallbackUtil_fireIslandPostCollideCallback(simulation->world, island, timing);
                     hkTimerBegin(str_Et);
                 }
                 ++j;
@@ -120,7 +121,7 @@ extern "C" void sub_140b6de30(hkpSimulation* a1, hkStepInfo* a2) {
     }
 
 unlock_exit:
-    hkpWorld* w4 = a1->world;
+    hkpWorld* w4 = simulation->world;
     if (--w4->criticalOperationsLockCount == 0 && !w4->blockExecutingPendingOperations) {
         if (w4->pendingOperationsCount)
             hkpWorld_executePendingOperations((char*)w4);

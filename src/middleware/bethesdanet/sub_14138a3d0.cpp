@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14138a3d0_v10) == 0x1A78, "Struct_14138a3d0_v10 layo
 }
 
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
-extern "C" const char* bnet_User_GetText_Locked_05590(void* a1);  // 141305590
+extern "C" const char* bnet_User_GetText_Locked_05590(void* self);  // 141305590
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void* bnet_DeleteObject_899b0(void* p);  // 1413899b0
 extern "C" unsigned long long* SystemNotificationsRequest_ctor(unsigned long long* self, unsigned long long token, void* systems, unsigned long long* callback);  // 141415e60
@@ -50,9 +50,10 @@ struct UniqueDeleterPair {
 };
 }
 
-extern "C" void* sub_14138a3d0(void* a1, int64_t* a2, __m128i* systemsPtr /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
-    SharedArgGuard argGuard{a2};
-    const char* text = bnet_User_GetText_Locked_05590((void*)a2[0]);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14138a3d0(void* out /* src: GUESS (medium) */, int64_t* sessionPair /* src: GUESS (medium) */, __m128i* systemsPtr /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+    SharedArgGuard argGuard{sessionPair};
+    const char* text = bnet_User_GetText_Locked_05590((void*)sessionPair[0]);
 
     UniqueDeleterPair uniqueDeleterPair;
     unsigned long long* requestCallback = (*(unsigned long long* (**)(void*, UniqueDeleterPair*))(*(uint64_t*)callback + 0x20))(callback, &uniqueDeleterPair);
@@ -66,15 +67,15 @@ extern "C" void* sub_14138a3d0(void* a1, int64_t* a2, __m128i* systemsPtr /* src
     } arg3Obj;
     arg3Obj.v17 = _mm_loadu_si128(systemsPtr);
 
-    UniqueDeleterPair v13;
-    v13.ptr = SystemNotificationsRequest_ctor(memory, (unsigned long long)text, &arg3Obj.v17, requestCallback);
-    v13.deleter = bnet_DeleteObject_899b0;
+    UniqueDeleterPair requestPair;
+    requestPair.ptr = SystemNotificationsRequest_ctor(memory, (unsigned long long)text, &arg3Obj.v17, requestCallback);
+    requestPair.deleter = bnet_DeleteObject_899b0;
 
     arg3Obj.v18 = 0;
     arg3Obj.v19 = 0;
 
     Struct_14138a3d0_v10* globalContext = (Struct_14138a3d0_v10*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(globalContext->unk1A70, a1, &v13);
+    bnet_Network_StartRequest(globalContext->unk1A70, out, &requestPair);
 
-    return a1;
+    return out;
 }

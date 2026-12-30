@@ -7,9 +7,9 @@
 #include "types/hkpBodyVelocity.h"
 #include "types/hkContactPoint.h"
 #include "types/hkpSimpleConstraintContactMgr.h"
-extern "C" long long sub_140b7dd80(hkpSimpleConstraintContactMgr* a1, hkContactPoint* cp /* src: LE_MAP */, float impulseApplied, hkpSimpleConstraintInfoInitInput* inA /* src: LE_MAP */, hkpBodyVelocity* velA /* src: LE_MAP */, hkpSimpleConstraintInfoInitInput* inB /* src: LE_MAP */,
+extern "C" long long sub_140b7dd80(hkpSimpleConstraintContactMgr* self /* src: GUESS (high) */, hkContactPoint* cp /* src: LE_MAP */, float impulseApplied, hkpSimpleConstraintInfoInitInput* inA /* src: LE_MAP */, hkpBodyVelocity* velA /* src: LE_MAP */, hkpSimpleConstraintInfoInitInput* inB /* src: LE_MAP */,
                                    hkpBodyVelocity* velB /* src: LE_MAP */) {
-    char* p = (char*)&a1->contactConstraintData;
+    char* p = (char*)&self->contactConstraintData;
     return (*(long long (**)(char*, void*, float, void*, void*, void*, void*))(*(char**)p + 0xa0))(
         p, cp, impulseApplied, inA, velA, inB, velB);
 }

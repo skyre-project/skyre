@@ -51,10 +51,11 @@ extern "C" void GASPointObject_GetProperties_af2a0(char* p, char* q, double* out
 extern "C" void GFxObject_GetPointProperties_aefc0(char* p, char* q, double* out);  // 140daefc0
 extern "C" void GASPointObject_SetProperties_af960(char* p, char* q, double* out);  // 140daf960
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140dad2b0(GASFnCall* fnCall) {
-    char* v2;
+    char* pointMemory;
     GVClass_141a327d8* pointObject;
-    char* v4;
+    char* argValue;
     long long otherObject = 0;
     char* thisPtr;
     char* thisPoint;
@@ -77,14 +78,14 @@ extern "C" void sub_140dad2b0(GASFnCall* fnCall) {
     GASEnvironment* p = fnCall->Env;
     GASGlobalContext* q = p->StringContext_pContext;
     char* o = (char*)(void*)q->pHeap;
-    v2 = (*(char* (**)(char*, int, void*))(*(char**)o + 0x50))(o, 0x68, 0);
-    if (v2)
-        pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(v2, (char*)fnCall->Env);
+    pointMemory = (*(char* (**)(char*, int, void*))(*(char**)o + 0x50))(o, 0x68, 0);
+    if (pointMemory)
+        pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(pointMemory, (char*)fnCall->Env);
     else
         pointObject = 0;
 
     if (fnCall->NArgs > 0 &&
-        (v4 = GASFnCall_Arg((char*)fnCall, 0), (otherObject = GASValue_ToObject(v4, (long long*)fnCall->Env)) != 0)) {
+        (argValue = GASFnCall_Arg((char*)fnCall, 0), (otherObject = GASValue_ToObject(argValue, (long long*)fnCall->Env)) != 0)) {
         if (!GASFnCall_CheckThisPtr(fnCall, 0x10)) {
             GASFnCall_ThisPtrError((char*)fnCall, "Point", 0, 0);
             goto LABEL_13;

@@ -27,15 +27,16 @@ static_assert(sizeof(Struct_140ba3380_a2) == 0x10, "Struct_140ba3380_a2 layout")
 extern "C" unsigned int DAT_14325a844;
 extern "C" hkpReorientAction* hkpReorientAction_ctor_a2fc0(hkpReorientAction*, void*, void*, void*, float, float);  // 140ba2fc0
 
-// Allocates a 0x70-byte record via the TLS manager and initialises it from a1/a2/a3.
-extern "C" hkpReorientAction* sub_140ba3380(hkpReorientAction* a1, Struct_140ba3380_a2* a2, Struct_140ba3380_a3* a3) {
-    if (a2->unk08 != 1 || a3->unk08)
+// Allocates a 0x70-byte record via the TLS manager and initialises it from source/infoA/infoB.
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpReorientAction* sub_140ba3380(hkpReorientAction* source /* src: GUESS (high) */, Struct_140ba3380_a2* infoA /* src: GUESS (high) */, Struct_140ba3380_a3* infoB /* src: GUESS (high) */) {
+    if (infoA->unk08 != 1 || infoB->unk08)
         return 0;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = tls->heap;
-    hkpReorientAction* v7 = (hkpReorientAction*)mgr->blockAlloc(0x70);
-    v7->memSizeAndFlags = 0x70;
-    hkpReorientAction* result = hkpReorientAction_ctor_a2fc0(v7, *(void**)a2->unk00, &a1->rotationAxis, &a1->upAxis, a1->strength, a1->damping);
-    *(void**)&result->userData = (void*)a1->userData;
+    hkpReorientAction* newAction = (hkpReorientAction*)mgr->blockAlloc(0x70);
+    newAction->memSizeAndFlags = 0x70;
+    hkpReorientAction* result = hkpReorientAction_ctor_a2fc0(newAction, *(void**)infoA->unk00, &source->rotationAxis, &source->upAxis, source->strength, source->damping);
+    *(void**)&result->userData = (void*)source->userData;
     return result;
 }

@@ -12,10 +12,10 @@ static_assert(sizeof(Struct_141343730_a1) == 0x20C, "Struct_141343730_a1 layout"
 // sub_141343730: if vfunc+0x30 returns false, exchange dword at +0x208 with 2, call sub_1413437f0, return true; else false.
 extern "C" void bnet_WinHttpTransport_CloseRequestHandle(void* a1);  // 1413437f0
 
-extern "C" char sub_141343730(Struct_141343730_a1* a1) {
-    if ((*(unsigned char (**)(void*))(*(char**)a1 + 0x30))(a1))
+extern "C" char sub_141343730(Struct_141343730_a1* self /* src: GUESS (medium) */) {
+    if ((*(unsigned char (**)(void*))(*(char**)self + 0x30))(self))
         return 0;
-    _InterlockedExchange((volatile long*)&a1->unk208, 2);
-    bnet_WinHttpTransport_CloseRequestHandle(a1);
+    _InterlockedExchange((volatile long*)&self->unk208, 2);
+    bnet_WinHttpTransport_CloseRequestHandle(self);
     return 1;
 }

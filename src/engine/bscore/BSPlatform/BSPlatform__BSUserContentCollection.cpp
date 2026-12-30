@@ -31,7 +31,7 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" Rec* BSPlatform_ContentVersion_ctor(Rec* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
-extern "C" void BSPlatform_BSUserContent_Reset_75330(char* a1);  // 141275330
+extern "C" void BSPlatform_BSUserContent_Reset_75330(char* self);  // 141275330
 namespace {
 struct CtorGuard {
     char* self;

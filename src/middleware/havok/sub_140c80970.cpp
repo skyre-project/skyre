@@ -9,8 +9,8 @@ struct Obj_sub_140c80970 {
     void* __vftable;
 };
 }
-extern "C" void* sub_140c80970(Obj_sub_140c80970* a1, long long contactMgr /* src: GUESS (medium) */) {
-    hkpBvTreeAgent_ctor(a1, contactMgr);
-    a1->__vftable = hkpMoppAgent_vftable;
-    return a1;
+extern "C" void* sub_140c80970(Obj_sub_140c80970* self /* src: GUESS (medium) */, long long contactMgr /* src: GUESS (medium) */) {
+    hkpBvTreeAgent_ctor(self, contactMgr);
+    self->__vftable = hkpMoppAgent_vftable;
+    return self;
 }

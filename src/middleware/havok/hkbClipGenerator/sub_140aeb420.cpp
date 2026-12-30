@@ -93,8 +93,9 @@ extern "C" void* hkbClipGenerator_sortTriggers(void* self);  // 140aea660
 extern "C" char DAT_1419ba510[];
 extern "C" char DAT_141829440[];
 
-extern "C" void* sub_140aeb420(Struct_140aeb420_self* a1) {
-    Struct_140aeb420_self* self = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140aeb420(Struct_140aeb420_self* clip /* src: GUESS (medium) */) {
+    Struct_140aeb420_self* self = clip;
     Struct_140aeb420_v5* unk88 = (Struct_140aeb420_v5*)self->animationControl;
     float unk58 = self->cropStartAmountLocalTime;
     unk88->unk9C = unk58;
@@ -107,24 +108,24 @@ extern "C" void* sub_140aeb420(Struct_140aeb420_self* a1) {
         if (unk38->unk18) {
             float unk5C = self->cropEndAmountLocalTime;
             animationControl->unkA0 = unk5C;
-            float v8 = unk38->unk18->unk14 - unk5C;
-            if (v8 <= animationControl->unk10)
-                animationControl->unk10 = v8;
+            float remainingGap = unk38->unk18->unk14 - unk5C;
+            if (remainingGap <= animationControl->unk10)
+                animationControl->unk10 = remainingGap;
         }
     }
 
     if (self->mode == 2) {
         float timeRemaining = hkbClipGenerator_getDurationLocalTime(self);
         Struct_140aeb420_v10* heldControl = (Struct_140aeb420_v10*)self->animationControl;
-        float v11 = (float)(timeRemaining * self->userControlledTimeFraction) + self->cropStartAmountLocalTime;
-        self->localTime = v11;
-        heldControl->unk10 = v11;
+        float heldTime = (float)(timeRemaining * self->userControlledTimeFraction) + self->cropStartAmountLocalTime;
+        self->localTime = heldTime;
+        heldControl->unk10 = heldTime;
     } else {
         if (!self->ignoreStartTime) {
-            float v12 = hkbClipGenerator_computeStartTime(self) + self->cropStartAmountLocalTime;
+            float startOffset = hkbClipGenerator_computeStartTime(self) + self->cropStartAmountLocalTime;
             Struct_140aeb420_v13* secondControl = (Struct_140aeb420_v13*)self->animationControl;
-            self->localTime = v12;
-            secondControl->unk10 = v12;
+            self->localTime = startOffset;
+            secondControl->unk10 = startOffset;
         }
         Struct_140aeb420_v5* thirdControl = (Struct_140aeb420_v5*)self->animationControl;
         float unk9C = thirdControl->unk9C;

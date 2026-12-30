@@ -64,29 +64,30 @@ static_assert(sizeof(Struct_140bd02f0_v8) == 0x78, "Struct_140bd02f0_v8 layout")
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
 
-extern "C" void sub_140bd02f0(BShkbAnimationGraph* a1) {
-    BShkbAnimationGraph* const self_ = a1;
-    char* out = (char*)hkbCharacter_accessPoseLocal((char*)&a1->characterInstance);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140bd02f0(BShkbAnimationGraph* self /* src: GUESS (medium) */) {
+    BShkbAnimationGraph* const self_ = self;
+    char* out = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
     for (unsigned i = 0; i < self_->boneNodes.size; i++) {
         Struct_140bd02f0_entry* entry = ((Struct_140bd02f0_data_el*)self_->boneNodes.data)[i].unk00;
         if (!entry)
             continue;
         int idx = ((Struct_140bd02f0_data_el*)self_->boneNodes.data)[i].unk08;
-        float* v10;
+        float* transform;
         if (idx < 0) {
-            v10 = (float*)&entry->unk48;
+            transform = (float*)&entry->unk48;
         } else {
-            Struct_140bd02f0_v8* v8 = (Struct_140bd02f0_v8*)&((Struct_140bd02f0_a1_el*)entry->unk130)[(long long)idx];
-            Struct_140bd02f0_v9* v9 = v8->unk70;
-            v10 = &v9->unk48;
-            if (!v9)
-                v10 = (float*)v8;
+            Struct_140bd02f0_v8* nodeState = (Struct_140bd02f0_v8*)&((Struct_140bd02f0_a1_el*)entry->unk130)[(long long)idx];
+            Struct_140bd02f0_v9* overrideNode = nodeState->unk70;
+            transform = &overrideNode->unk48;
+            if (!overrideNode)
+                transform = (float*)nodeState;
         }
         float q[4];
-        NiQuaternion_FromRotation(q, v10);
+        NiQuaternion_FromRotation(q, transform);
         // (w,x,y,z) -> lanes (x,y,z,w)
-        __m128 v14 = _mm_set_ps(q[0], q[3], q[2], q[1]);
-        __m128 sq = _mm_mul_ps(v14, v14);
+        __m128 quat = _mm_set_ps(q[0], q[3], q[2], q[1]);
+        __m128 sq = _mm_mul_ps(quat, quat);
         __m128 s1 = _mm_add_ps(_mm_shuffle_ps(sq, sq, 0x4E), sq);
         __m128 s2 = _mm_add_ps(_mm_shuffle_ps(s1, s1, 0xB1), s1);
         __m128 s = _mm_shuffle_ps(s2, s2, 0);
@@ -99,25 +100,25 @@ extern "C" void sub_140bd02f0(BShkbAnimationGraph* a1) {
         __m128 f = _mm_andnot_ps(isz, half);
         f = _mm_shuffle_ps(f, f, 0);
         float* dst = (float*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)out)[i];
-        _mm_storeu_ps(dst + 4, _mm_mul_ps(f, v14));
-        dst[0] = v10[9];
-        dst[1] = v10[10];
-        dst[2] = v10[11];
+        _mm_storeu_ps(dst + 4, _mm_mul_ps(f, quat));
+        dst[0] = transform[9];
+        dst[1] = transform[10];
+        dst[2] = transform[11];
         dst[3] = 0.0f;
     }
     BSFadeNode* root = self_->rootNode;
     if (root) {
-        float* o = (float*)a1->characterInstance.unk88;
+        float* o = (float*)self->characterInstance.unk88;
         o[0] = root->world.translate.x;
         o[1] = root->world.translate.y;
         o[2] = root->world.translate.z;
         o[3] = 0.0f;
-        float v32[4];
-        NiQuaternion_FromRotation(v32, &self_->rootNode->world.rotate.entry[0][0]);
-        o = (float*)a1->characterInstance.unk88;
-        o[4] = v32[1];
-        o[5] = v32[2];
-        o[6] = v32[3];
-        o[7] = v32[0];
+        float rootQuat[4];
+        NiQuaternion_FromRotation(rootQuat, &self_->rootNode->world.rotate.entry[0][0]);
+        o = (float*)self->characterInstance.unk88;
+        o[4] = rootQuat[1];
+        o[5] = rootQuat[2];
+        o[6] = rootQuat[3];
+        o[7] = rootQuat[0];
     }
 }

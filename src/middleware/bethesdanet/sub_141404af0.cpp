@@ -14,9 +14,9 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" char* std_vector_0x60_Emplace_reallocate_f4820(char** extra, char* a2);  // 1413f4820
-extern "C" void std_vector_0x60_Emplace_reallocate_f7550(char** a1, char* a2, char* a3);  // 1413f7550
-extern "C" void* FixedString_FixedString_Move_f9910(char* self, char* a2);  // 1413f9910
-extern "C" void bnet_FixedVector_Destroy_Inline_fc6a0(char** a1);  // 1413fc6a0
+extern "C" void std_vector_0x60_Emplace_reallocate_f7550(char** a1, char* place, char* entry);  // 1413f7550
+extern "C" void* FixedString_FixedString_Move_f9910(char* self, char* source);  // 1413f9910
+extern "C" void bnet_FixedVector_Destroy_Inline_fc6a0(char** self);  // 1413fc6a0
 extern "C" char* std_vector_Reallocate_02e10(char** extra, long long a2);  // 141402e10
 extern "C" __declspec(noreturn) void std_vector_Xlen_041a0();
 

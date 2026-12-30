@@ -13,20 +13,20 @@ extern "C" void GStringLH_ctor_fd1b0(void* self);  // 140cfd1b0
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140db4ce0(void* a1, GASEnvironment* a2) {
-    Struct_140d12200* p = (Struct_140d12200*)(*(int64_t*)&a2->StringContext_pContext);
+extern "C" void* sub_140db4ce0(void* a1, GASEnvironment* environment /* src: GUESS (medium) */) {
+    Struct_140d12200* p = (Struct_140d12200*)(*(int64_t*)&environment->StringContext_pContext);
     char* obj = (char*)p->unk520;
     void* result = (*(void* (**)(void*, unsigned int, int))(*(char**)obj + 0x50))(obj, 0x78u, 0);
-    void** v4 = (void**)result;
+    void** numberObject = (void**)result;
     if (result) {
-        GASObject_ctor_10f50(v4, a2);
-        v4[0xd] = 0;
-        *v4 = GASNumberObject_vftable;
-        v4[4] = GASNumberObject_vftable_GASObjectInterface;
-        GStringLH_ctor_fd1b0(v4 + 0xe);
-        unsigned long long prototype = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&a2->StringContext_pContext), 4);
-        (*(void (**)(void*, char*, void*))((char*)v4[4] + 0x68))(v4 + 4, (char*)&a2->StringContext_pContext, (void*)prototype);
-        return v4;
+        GASObject_ctor_10f50(numberObject, environment);
+        numberObject[0xd] = 0;
+        *numberObject = GASNumberObject_vftable;
+        numberObject[4] = GASNumberObject_vftable_GASObjectInterface;
+        GStringLH_ctor_fd1b0(numberObject + 0xe);
+        unsigned long long prototype = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 4);
+        (*(void (**)(void*, char*, void*))((char*)numberObject[4] + 0x68))(numberObject + 4, (char*)&environment->StringContext_pContext, (void*)prototype);
+        return numberObject;
     }
     return result;
 }

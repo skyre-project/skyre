@@ -523,10 +523,10 @@ unsigned BSFile::Read_140ebee50(void* str__p, unsigned byteLimit /* src: GUESS (
     unsigned chunkLen;  // src: GUESS (medium) -- characters in the current chunk
     unsigned got;  // src: GUESS (medium) -- bytes returned by the read call
     unsigned short ch;  // src: GUESS (medium) -- current UTF-16 code unit
-    unsigned long long chunkLength, v15, v19, v20, v21, v22, v24, v23, v13;  // src: GUESS (low) -- scratch lengths/indices
+    unsigned long long chunkLength, oldLength, keptLength, usedLength, textLength, textCount, insertIndex, chunkChars, appendIndex;  // src: GUESS (low) -- scratch lengths/indices
     unsigned short lw;  // src: GUESS (low) -- cached str->len
     wchar_t* text;  // src: GUESS (low) -- cached str->p
-    unsigned capacity, v17, v18;  // src: GUESS (low) -- capacity / combined length scratch
+    unsigned capacity, newLength, clampedLength;  // src: GUESS (low) -- capacity / combined length scratch
     wchar_t chunk[0x104];  // src: GUESS (medium) -- staging buffer for one chunk
     unsigned ioSize;  // src: GUESS (medium) -- in/out size argument for the read
     unsigned short wch;  // src: GUESS (medium) -- raw code unit read from the stream
@@ -556,80 +556,80 @@ unsigned BSFile::Read_140ebee50(void* str__p, unsigned byteLimit /* src: GUESS (
         lw = str->len;
         text = str->p;
         if (lw == 0xffff) {
-            v15 = 0xffffffffffffffffull;
-            do { ++v15; } while (text[v15]);
+            oldLength = 0xffffffffffffffffull;
+            do { ++oldLength; } while (text[oldLength]);
         } else {
-            v15 = lw;
+            oldLength = lw;
         }
         capacity = str->cap;
-        v17 = (unsigned)v15 + (unsigned)chunkLength;
-        if (v17 >= capacity) {
-            WStr_Assign(str, str->p, v17);
+        newLength = (unsigned)oldLength + (unsigned)chunkLength;
+        if (newLength >= capacity) {
+            WStr_Assign(str, str->p, newLength);
             capacity = str->cap;
             lw = str->len;
-            v18 = capacity - 1;
-            if (v17 < capacity - 1) v18 = v17;
-            v17 = v18;
+            clampedLength = capacity - 1;
+            if (newLength < capacity - 1) clampedLength = newLength;
+            newLength = clampedLength;
             text = str->p;
             if (lw == 0xffff) {
-                v19 = 0xffffffffffffffffull;
-                do { ++v19; } while (text[v19]);
+                keptLength = 0xffffffffffffffffull;
+                do { ++keptLength; } while (text[keptLength]);
             } else {
-                v19 = lw;
+                keptLength = lw;
             }
-            chunkLength = (unsigned)(v17 - (unsigned)v19);
+            chunkLength = (unsigned)(newLength - (unsigned)keptLength);
         }
         if (!text) {
         L61:
             WStr_Assign(str, chunk, 0);
             goto L62;
         }
-        v20 = lw;
+        usedLength = lw;
         if (lw == 0xffff) {
-            v21 = 0xffffffffffffffffull;
-            do { ++v21; } while (text[v21]);
+            textLength = 0xffffffffffffffffull;
+            do { ++textLength; } while (text[textLength]);
         } else {
-            v21 = lw;
+            textLength = lw;
         }
-        if (&text[(unsigned)v21] <= chunk) {
+        if (&text[(unsigned)textLength] <= chunk) {
             chunkLength = (unsigned)chunkLength;
             goto L49;
         }
         if (lw == 0xffff) {
-            v22 = 0xffffffffffffffffull;
-            do { ++v22; } while (text[v22]);
+            textCount = 0xffffffffffffffffull;
+            do { ++textCount; } while (text[textCount]);
         } else {
-            v22 = lw;
+            textCount = lw;
         }
         chunkLength = (unsigned)chunkLength;
-        v23 = (unsigned)chunkLength;
-        if (&text[(unsigned)v22] > &chunk[v23]) goto L49;
+        chunkChars = (unsigned)chunkLength;
+        if (&text[(unsigned)textCount] > &chunk[chunkChars]) goto L49;
         if (lw == 0xffff) {
-            v20 = 0xffffffffffffffffull;
-            do { ++v20; } while (text[v20]);
-            v24 = 0xffffffffffffffffull;
-            do { ++v24; } while (text[v24]);
+            usedLength = 0xffffffffffffffffull;
+            do { ++usedLength; } while (text[usedLength]);
+            insertIndex = 0xffffffffffffffffull;
+            do { ++insertIndex; } while (text[insertIndex]);
         } else {
-            v24 = lw;
+            insertIndex = lw;
         }
-        crt_memmove_s_0c1d0(&text[(unsigned)v24], 2ull * (unsigned)((unsigned short)capacity - v20), chunk, v23 * 2);
+        crt_memmove_s_0c1d0(&text[(unsigned)insertIndex], 2ull * (unsigned)((unsigned short)capacity - usedLength), chunk, chunkChars * 2);
         goto L58;
     L49:
         if (text != chunk) {
             if (lw == 0xffff) {
-                v20 = 0xffffffffffffffffull;
-                do { ++v20; } while (text[v20]);
-                v13 = 0xffffffffffffffffull;
-                do { ++v13; } while (text[v13]);
+                usedLength = 0xffffffffffffffffull;
+                do { ++usedLength; } while (text[usedLength]);
+                appendIndex = 0xffffffffffffffffull;
+                do { ++appendIndex; } while (text[appendIndex]);
             } else {
-                v13 = lw;
+                appendIndex = lw;
             }
-            crt_memcpy_s_0c240(&text[(unsigned)v13], 2ull * (unsigned)((unsigned short)capacity - v20), chunk, 2 * chunkLength);
+            crt_memcpy_s_0c240(&text[(unsigned)appendIndex], 2ull * (unsigned)((unsigned short)capacity - usedLength), chunk, 2 * chunkLength);
         }
     L58:
-        str->p[v17] = 0;
-        if (v17 > 0xffff) v17 = 0xffff;
-        str->len = v17;
+        str->p[newLength] = 0;
+        if (newLength > 0xffff) newLength = 0xffff;
+        str->len = newLength;
     L62:
         chunkCount += chunkLen;
     } while (wch);

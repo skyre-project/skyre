@@ -54,6 +54,7 @@ struct Tmp {
 #pragma pack(pop)
 
 }  // namespace
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_140d63e00(void** self, Struct_140d63e00_a2* id, unsigned int* pkeyMask) {
     unsigned char result;
     int textCode;
@@ -64,10 +65,10 @@ extern "C" unsigned char sub_140d63e00(void** self, Struct_140d63e00_a2* id, uns
     // the base handler (vfunc +0x100) takes (this, event): retail keeps a2 in rdx for both calls through r8 (the call
     // at +0x38 and, for events other than 0x40, at +0x155); ours passed this only (vcallarg_audit (fwd) row, 2026-11-22)
     typedef unsigned char (*VF0)(void*, void*);
-    VF0 v6 = *(VF0*)&((Struct_140d63e00_self*)(*self))->unk100[0];
+    VF0 baseHandler = *(VF0*)&((Struct_140d63e00_self*)(*self))->unk100[0];
     if (id->unk00 != 0x40)
-        return v6(self, id);
-    result = v6(self, id);
+        return baseHandler(self, id);
+    result = baseHandler(self, id);
     if ((*pkeyMask & 0x10000) == 0) {
         textCode = sub_140d1edf0(id);
         if (textCode) {

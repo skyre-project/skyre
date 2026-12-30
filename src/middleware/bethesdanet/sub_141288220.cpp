@@ -2,15 +2,15 @@
 // Loop-copies 0x150-byte records [a1,a2) to a3 via sub_141288d20(dst,src); returns advanced dst.
 extern "C" void sub_141288d20(void*, void*);
 
-extern "C" void* sub_141288220(void* a1, void* a2, char* dst /* src: GUESS (medium) */) {
-    char* src = (char*)a1;
+extern "C" void* sub_141288220(void* rangeStart /* src: GUESS (medium) */, void* rangeEnd /* src: GUESS (medium) */, char* dst /* src: GUESS (medium) */) {
+    char* src = (char*)rangeStart;
     try {
-        if (a1 != a2) {
+        if (rangeStart != rangeEnd) {
             do {
                 sub_141288d20(dst, src);
                 dst += 0x150;
                 src += 0x150;
-            } while (src != (char*)a2);
+            } while (src != (char*)rangeEnd);
         }
     } catch (...) {
         throw;

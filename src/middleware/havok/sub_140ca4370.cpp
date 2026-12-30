@@ -69,17 +69,17 @@ extern "C" void hkxMeshSection_appendGeometry(ChildItem* item, MeshBuffers* outB
 extern "C" __int64 hkArrayBase_hkVector4f_insertAt(int self, hkMemoryAllocator* alloc, int index, clib::hkVector4f* src, int numElems);  // 140c3c200
 extern "C" long long hkArrayBase_hkGeometry_Triangle_insertAt(int self, hkMemoryAllocator* alloc, int index, hkGeometry__Triangle* geometryTriangle, int numElems);  // 140ca46e0
 
-extern "C" void sub_140ca4370(ParentContainer* a1, hkGeometry* geometryInOut /* name src: FO4_PDB */, ArrData* materialsInOut /* name src: FO4_PDB */) {
+extern "C" void sub_140ca4370(ParentContainer* container /* src: GUESS (low) */, hkGeometry* geometryInOut /* name src: FO4_PDB */, ArrData* materialsInOut /* name src: FO4_PDB */) {
     unsigned int idx = 0xFFFFFFFF;
     int i = 0;
-    if (a1->numItems > 0) {
+    if (container->numItems > 0) {
         int64_t offset = 0;
         do {
             int baseVertex = geometryInOut->vertices.size;
             if (materialsInOut) {
                 idx = 0;
                 int64_t count = materialsInOut->size;
-                void* target = (*(ChildItem**)((char*)a1->items + offset))->obj28;
+                void* target = (*(ChildItem**)((char*)container->items + offset))->obj28;
                 int64_t j = 0;
                 if ((int)count > 0) {
                     void** ptr = (void**)materialsInOut->data;
@@ -112,7 +112,7 @@ extern "C" void sub_140ca4370(ParentContainer* a1, hkGeometry* geometryInOut /* 
             bufs.iSize = 0;
             bufs.iCap = 0x80000000;
 
-            ChildItem* item = *(ChildItem**)((char*)a1->items + offset);
+            ChildItem* item = *(ChildItem**)((char*)container->items + offset);
             hkxMeshSection_appendGeometry(item, &bufs, idx);
 
             for (int k = 0; k < bufs.iSize; ++k) {
@@ -144,6 +144,6 @@ extern "C" void sub_140ca4370(ParentContainer* a1, hkGeometry* geometryInOut /* 
 
             ++i;
             offset += 8;
-        } while (i < a1->numItems);
+        } while (i < container->numItems);
     }
 }

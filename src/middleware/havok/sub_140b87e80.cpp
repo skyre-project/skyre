@@ -36,12 +36,13 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkpRagdollLimitsData_ctor_775b0(void* p);  // 140b775b0
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
-extern "C" void* sub_140b87e80(Struct_140b87e80_a1* a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b87e80(Struct_140b87e80_a1* src /* src: GUESS (high) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    Struct_140b87e80_v3* v3 = (Struct_140b87e80_v3*)obj->blockAlloc(0xD0);
-    v3->unk08 = 0xD0;
-    Struct_140b87e80_v5* v5 = (Struct_140b87e80_v5*)hkpRagdollLimitsData_ctor_775b0(v3);
-    hkString_memCpy((char*)&v5->unk20, (char*)&a1->unk20, (char*)0xAC);
-    return v5;
+    Struct_140b87e80_v3* limMem = (Struct_140b87e80_v3*)obj->blockAlloc(0xD0);
+    limMem->unk08 = 0xD0;
+    Struct_140b87e80_v5* limRec = (Struct_140b87e80_v5*)hkpRagdollLimitsData_ctor_775b0(limMem);
+    hkString_memCpy((char*)&limRec->unk20, (char*)&src->unk20, (char*)0xAC);
+    return limRec;
 }

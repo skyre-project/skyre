@@ -67,9 +67,9 @@ __forceinline char* GetExporterInfo(char* p) {
 }
 }
 
-extern "C" bool sub_140df5c00(Struct_140d271d0* processInfo /* src: GUESS (low) */, char* a2, GFxLog* log /* src: GUESS (low) */, void* parseControl /* src: GUESS (low) */, GFxParseControl* pparseControl /* src: GUESS (medium) */, bool parseMessages /* src: GUESS (low) */) {
-    char* stream = a2;
-    processInfo->unk270 = ((VFn)(*(void***)a2)[4])(a2);
+extern "C" bool sub_140df5c00(Struct_140d271d0* processInfo /* src: GUESS (low) */, char* inputStream /* src: GUESS (medium) */, GFxLog* log /* src: GUESS (low) */, void* parseControl /* src: GUESS (low) */, GFxParseControl* pparseControl /* src: GUESS (medium) */, bool parseMessages /* src: GUESS (low) */) {
+    char* stream = inputStream;
+    processInfo->unk270 = ((VFn)(*(void***)inputStream)[4])(inputStream);
     unsigned sig = 0;
     ((VFn)(*(void***)stream)[10])(stream, &sig, 4);
     unsigned fileLen = 0;

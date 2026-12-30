@@ -118,8 +118,8 @@ void bhkCharacterController::ProcessHurtfulBody(hkpWorldObject* hurtBody /* src:
 
     volatile float savedX, s1, s2;
     volatile float savedDirY, d1, d2;
-    volatile float a0x, a0y, a0z;
-    volatile float a1x, a1y, a1z;
+    volatile float firstPointX, firstPointY, firstPointZ;
+    volatile float secondPointX, secondPointY, secondPointZ;
 
     float scale = kFloat_69p99125;
 
@@ -181,28 +181,28 @@ void bhkCharacterController::ProcessHurtfulBody(hkpWorldObject* hurtBody /* src:
 
     __m128 firstPoint = impactPoints[0];
     float f0x = _mm_cvtss_f32(firstPoint);
-    a0x = f0x;
+    firstPointX = f0x;
     val.p0x = f0x * scale;
 
     float f0y = _mm_cvtss_f32(_mm_shuffle_ps(firstPoint, firstPoint, 0x55));
-    a0y = f0y;
+    firstPointY = f0y;
     val.p0y = f0y * scale;
 
     float f0z = _mm_cvtss_f32(_mm_shuffle_ps(firstPoint, firstPoint, 0xAA));
-    a0z = f0z;
+    firstPointZ = f0z;
     val.p0z = f0z * scale;
 
     __m128 secondPoint = impactPoints[1];
     float f1x = _mm_cvtss_f32(secondPoint);
-    a1x = f1x;
+    secondPointX = f1x;
     val.p1x = f1x * scale;
 
     float f1y = _mm_cvtss_f32(_mm_shuffle_ps(secondPoint, secondPoint, 0x55));
-    a1y = f1y;
+    secondPointY = f1y;
     val.p1y = f1y * scale;
 
     float f1z = _mm_cvtss_f32(_mm_shuffle_ps(secondPoint, secondPoint, 0xAA));
-    a1z = f1z;
+    secondPointZ = f1z;
     val.p1z = f1z * scale;
 
     val.vx = vx;

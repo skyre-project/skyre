@@ -20,17 +20,17 @@ extern "C" char DAT_1417c8620[];   // MSVCP140.dll ??1?$basic_ios@DU?$char_trait
 typedef void (*sub_1000000000000012f_fn)(char* p);
 #define sub_1000000000000012f ((sub_1000000000000012f_fn)*(void**)import_1_basic_ios_DU_char_traits_D_std_std_UEAA_XZ)
 
-extern "C" char* sub_14013ac50(char* a1, char a2) {
-  char* obj = a1 - 0x98;
+extern "C" char* sub_14013ac50(char* ioBase /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
+  char* obj = ioBase - 0x98;
   long long d = (long long)*(int*)(*(char**)obj + 4);
   *(void**)(obj + d) = (void*)std_basic_stringstream_char_std_char_traits_char_std_allocator_char_vftable_98;
   Struct_14013ac50_vt* vt = (Struct_14013ac50_vt*)*(char**)obj;
   long long d2 = (long long)vt->unk04;
-  *(int*)(a1 + d2 - 0x9c) = (int)(d2 - 0x98);
-  std_basic_stringbuf_char_dtor(a1 - 0x80);
-  sub_10000000000000139(a1 - 0x78);
-  sub_1000000000000012f(a1);
-  if ((a2 & 1) != 0)
+  *(int*)(ioBase + d2 - 0x9c) = (int)(d2 - 0x98);
+  std_basic_stringbuf_char_dtor(ioBase - 0x80);
+  sub_10000000000000139(ioBase - 0x78);
+  sub_1000000000000012f(ioBase);
+  if ((freeFlag & 1) != 0)
     operator_delete_sized(obj, 0xf8);
   return obj;
 }

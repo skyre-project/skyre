@@ -11,8 +11,8 @@ extern "C" char DAT_1419bb100[];
 extern "C" char DAT_1419bb104[];
 extern "C" char DAT_1419bb108[];
 
-extern "C" long long sub_140aa6190(const char* a1, hkStringBuf* buf /* src: GUESS (medium) */) {
-    hkStringBuf_assign((char*)buf, a1);
+extern "C" long long sub_140aa6190(const char* source /* src: GUESS (high) */, hkStringBuf* buf /* src: GUESS (medium) */) {
+    hkStringBuf_assign((char*)buf, source);
     hkStringBuf_replace_ae820((char*)buf, 0x5c, 0x2f, 1);
     hkStringBuf_replace_ae870((char*)buf, DAT_1419bb104, str_Slash_2, 1);
     if (hkStringBuf_startsWith((char*)buf, DAT_1419bb108))

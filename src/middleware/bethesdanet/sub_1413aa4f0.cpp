@@ -28,15 +28,15 @@ struct LockGuard {
 };
 }
 
-extern "C" float sub_1413aa4f0(Struct_1413aa4f0_a1* a1) {
-    LockGuard g((char*)&a1->unk30);
+extern "C" float sub_1413aa4f0(Struct_1413aa4f0_a1* self /* src: GUESS (medium) */) {
+    LockGuard g((char*)&self->unk30);
     float r;
-    if ((*(unsigned char (**)(void*))(*(char**)((char*)a1 - 0x120) + 0x30))((char*)a1 - 0x120)) {
+    if ((*(unsigned char (**)(void*))(*(char**)((char*)self - 0x120) + 0x30))((char*)self - 0x120)) {
         r = 1.0f;
     } else {
         r = 0.99f;
-        if (a1->unk28 <= 0.99f)
-            r = a1->unk28;
+        if (self->unk28 <= 0.99f)
+            r = self->unk28;
     }
     return r;
 }

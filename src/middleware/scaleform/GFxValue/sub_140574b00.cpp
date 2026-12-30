@@ -34,7 +34,7 @@ extern "C" char DAT_141b58020;
 
 extern "C" void ImageLoader_MoveEntryToRemoveList(char* self, const char* name);  // 140577260
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
-extern "C" void ContentMenu_LoadImageForObject(char* a1, char* a2);  // 140570af0
+extern "C" void ContentMenu_LoadImageForObject(char* menu, char* movie);  // 140570af0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 

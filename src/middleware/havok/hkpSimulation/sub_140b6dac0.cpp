@@ -22,7 +22,7 @@ extern "C" float hkpWorld_getCurrentPsiTime(char* a);  // 140b5b3b0
 extern "C" float sub_140b5b3c0(char* a);
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
-extern "C" void hkpSimulation_collideEntitiesBroadPhaseDiscrete(char** a1, unsigned int a2, hkpWorld* a3);  // 140b6d390
+extern "C" void hkpSimulation_collideEntitiesBroadPhaseDiscrete(char** entities, unsigned int numEntities, hkpWorld* world);  // 140b6d390
 extern "C" long long hkpSimulation_collideEntitiesNarrowPhaseDiscrete(int self, int entities, int numEntities, int input, int findExtraContacts);  // 140b6da30
 extern "C" void hkSweptTransformUtil_freezeMotionState_02bd0(float time, __m128* motionState);  // 140c02bd0
 extern "C" void hkRigidMotionUtilStep_833f0(void* info, char** entities, unsigned int numMotions, unsigned int motionOffset);  // 140b833f0
@@ -38,11 +38,11 @@ struct alignas(16) StepTiming {
 };
 }
 
-extern "C" void sub_140b6dac0(hkpSimulation* a1, char** entities /* src: GUESS (medium) */, int a3, hkpWorld* a4, unsigned int a5) {
-    ++a4->criticalOperationsLockCount;
-    int64_t count = a3;
-    float t1 = sub_140b5b3c0((char*)a4);
-    float t0 = hkpWorld_getCurrentPsiTime((char*)a4);
+extern "C" void sub_140b6dac0(hkpSimulation* simulation /* src: GUESS (high) */, char** entities /* src: GUESS (medium) */, int numEntities /* src: GUESS (high) */, hkpWorld* world /* src: GUESS (high) */, unsigned int flags /* src: GUESS (high) */) {
+    ++world->criticalOperationsLockCount;
+    int64_t count = numEntities;
+    float t1 = sub_140b5b3c0((char*)world);
+    float t0 = hkpWorld_getCurrentPsiTime((char*)world);
 
     StepTiming timing;
     timing.t1 = t1;
@@ -53,39 +53,39 @@ extern "C" void sub_140b6dac0(hkpSimulation* a1, char** entities /* src: GUESS (
     if (dt != 0.0f) {
         invDt = kFloat_1_copy10 / dt;
     }
-    hkpProcessCollisionInput* colInput = a4->collisionInput;
+    hkpProcessCollisionInput* colInput = world->collisionInput;
     timing.invDt = invDt;
     *(__m128*)&colInput->stepInfo.startTime = *(__m128*)&timing;
 
-    if (a5 & 1) {
+    if (flags & 1) {
         for (int64_t i = 0; i < count; ++i) {
             Struct_140b6dac0_ent* ent = (Struct_140b6dac0_ent*)entities[i];
             if (ent->unk160 != 5) {
-                float curT = hkpWorld_getCurrentPsiTime((char*)a4);
+                float curT = hkpWorld_getCurrentPsiTime((char*)world);
                 hkSweptTransformUtil_freezeMotionState_02bd0(curT, (__m128*)&ent->unk170);
             }
         }
         hkRigidMotionUtilStep_833f0(&timing, entities, count, 0x150);
-        hkpEntityAabbUtil_entityBatchRecalcAabb(a4->collisionInput, entities, count);
+        hkpEntityAabbUtil_entityBatchRecalcAabb(world->collisionInput, entities, count);
     }
 
-    if (a5 & 2) {
-        hkpSimulation_collideEntitiesBroadPhaseDiscrete(entities, count, a4);
+    if (flags & 2) {
+        hkpSimulation_collideEntitiesBroadPhaseDiscrete(entities, count, world);
     }
 
-    if (a5 & 4) {
+    if (flags & 4) {
         ((long long (*)(char*, char**, unsigned int, char*, int))hkpSimulation_collideEntitiesNarrowPhaseDiscrete)(
-            (char*)a1, entities, count, (char*)a4->collisionInput, 0);
-    } else if (a5 & 1) {
-        a1->resetCollisionInformationForEntities(entities, (unsigned int)count, a4, 2);
+            (char*)simulation, entities, count, (char*)world->collisionInput, 0);
+    } else if (flags & 1) {
+        simulation->resetCollisionInformationForEntities(entities, (unsigned int)count, world, 2);
     }
 
-    if (--a4->criticalOperationsLockCount == 0 && (uint8_t)a4->blockExecutingPendingOperations == 0) {
-        if (a4->pendingOperationsCount != 0) {
-            hkpWorld_executePendingOperations((char*)a4);
+    if (--world->criticalOperationsLockCount == 0 && (uint8_t)world->blockExecutingPendingOperations == 0) {
+        if (world->pendingOperationsCount != 0) {
+            hkpWorld_executePendingOperations((char*)world);
         }
-        if (a4->pendingOperationQueueCount == 1 && a4->pendingBodyOperationsCount != 0) {
-            hkpWorld_executePendingBodyOperations((char*)a4);
+        if (world->pendingOperationQueueCount == 1 && world->pendingBodyOperationsCount != 0) {
+            hkpWorld_executePendingBodyOperations((char*)world);
         }
     }
 }

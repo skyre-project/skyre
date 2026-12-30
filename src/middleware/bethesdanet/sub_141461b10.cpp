@@ -5,13 +5,13 @@ extern "C" void sub_141465ce0(void*);
 extern "C" char DAT_141b1cc50[];
 extern "C" char DAT_141b1cc40[];
 
-extern "C" void* sub_141461b10(void** a1) {
+extern "C" void* sub_141461b10(void** self /* src: GUESS (high) */) {
     try {
-        *a1 = bnet_AsyncOperationHost_vftable;
-        sub_141465ce0(a1);
+        *self = bnet_AsyncOperationHost_vftable;
+        sub_141465ce0(self);
     } catch (...) {
         throw;
     }
-    *a1 = bnet_AsyncOperationHost_Base_vftable;
+    *self = bnet_AsyncOperationHost_Base_vftable;
     return bnet_AsyncOperationHost_Base_vftable;
 }

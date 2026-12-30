@@ -22,20 +22,20 @@ struct Opaque_140c469e0_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140c469e0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c469e0_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __m128* sub_140c469e0(Opaque_140c469e0_a1* a1, Opaque_140c469e0_a2* pointA /* src: GUESS (medium) */, Opaque_140c469e0_a3* pointB /* src: GUESS (medium) */, Opaque_140c469e0_a4* object /* src: GUESS (low) */, Opaque_140c469e0_a5* a5) {
+extern "C" __m128* sub_140c469e0(Opaque_140c469e0_a1* origin /* src: GUESS (low) */, Opaque_140c469e0_a2* pointA /* src: GUESS (medium) */, Opaque_140c469e0_a3* pointB /* src: GUESS (medium) */, Opaque_140c469e0_a4* object /* src: GUESS (low) */, Opaque_140c469e0_a5* diffVec /* src: GUESS (low) */) {
     unsigned long long srcSpan[2];
     unsigned long long dotStorage[2];
     void* factor;
     void* result;
-    hkVectorN_setSub(object, pointA, a1);
+    hkVectorN_setSub(object, pointA, origin);
     hkVectorN_normalize(object, srcSpan);
-    hkVectorN_setSub(a5, pointB, a1);
+    hkVectorN_setSub(diffVec, pointB, origin);
     srcSpan[0] = 0;
     srcSpan[1] = 0;
-    factor = Vector_DotProductSplat(object, dotStorage, a5);
+    factor = Vector_DotProductSplat(object, dotStorage, diffVec);
     hkVectorN_setMul(srcSpan, factor, object);
-    SubtractPackedFloats(a5, srcSpan);
-    result = hkVectorN_normalize(a5, dotStorage);
+    SubtractPackedFloats(diffVec, srcSpan);
+    result = hkVectorN_normalize(diffVec, dotStorage);
     if (((int*)srcSpan)[3] < 0) {
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = value->heap;

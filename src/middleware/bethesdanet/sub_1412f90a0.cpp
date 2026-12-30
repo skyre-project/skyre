@@ -88,14 +88,14 @@ struct Struct_1412f90a0_a4 {
 static_assert(sizeof(Struct_1412f90a0_a4) == 0x168, "Struct_1412f90a0_a4 layout");
 }
 
-extern "C" void* bnet_ServerTable_ServerTable_FromSettings(char* a1, char* a2);  // 141383eb0
-extern "C" void bnet_ServerAddress_dtor(char* a1);  // 1412f9f40
+extern "C" void* bnet_ServerTable_ServerTable_FromSettings(char* dest, char* source);  // 141383eb0
+extern "C" void bnet_ServerAddress_dtor(char* self);  // 1412f9f40
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void sub_141345670(char* self, void* servers, void* product, char* options, void* callable1, void* callable2);
 extern "C" void* bnet_CompositeJob_ctor(void* self);  // 1412f8c30
 extern "C" long long bnet_Thread_Start(void* self, unsigned long long affinity, int priority, const char* name);  // 141385700
-extern "C" bool bnet_Thread_WaitUntilReady_B7C0(char* a1);  // 1412fd640
-extern "C" bool bnet_Thread_WaitUntilReady_D828(char* a1);  // 1412fd520
+extern "C" bool bnet_Thread_WaitUntilReady_B7C0(char* self);  // 1412fd640
+extern "C" bool bnet_Thread_WaitUntilReady_D828(char* self);  // 1412fd520
 extern "C" void* bnet_SharedMutex_ctor(void* lock);  // 1413821d0
 extern "C" char* bnet_Utilities_GenerateUUID(char* self);  // 14133edd0
 extern "C" void bnet_Client_AddEvent(char* self, int unk00, void* error, const void* text);  // 1413486a0
@@ -116,37 +116,37 @@ struct Tmp20 {
 };
 }
 
-extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* a1, Struct_1412f90a0_a2* a2, void* product /* src: GUESS (medium) */, Struct_1412f90a0_a4* options /* src: GUESS (medium) */, void* a5, void* a6) {
+extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* self /* src: GUESS (medium) */, Struct_1412f90a0_a2* settings /* src: GUESS (medium) */, void* product /* src: GUESS (medium) */, Struct_1412f90a0_a4* options /* src: GUESS (medium) */, void* firstCallable /* src: GUESS (medium) */, void* secondCallable /* src: GUESS (medium) */) {
     Tmp20 tmp;
-    sub_141345670((char*)a1, bnet_ServerTable_ServerTable_FromSettings(tmp.raw, (char*)a2), product, (char*)options, a5, a6);
+    sub_141345670((char*)self, bnet_ServerTable_ServerTable_FromSettings(tmp.raw, (char*)settings), product, (char*)options, firstCallable, secondCallable);
     CRT_EHVectorDestructorIterator(tmp.raw, 0x448, 0x14, (void (*)(void*))bnet_ServerAddress_dtor);
 
-    a1->unkB7B8 = options->unk30;
-    bnet_CompositeJob_ctor(&a1->unkB7C0);
-    a1->unkB7C0 = vtbl_141ae65f8;
-    a1->unkB7D8 = vtbl_141ae6648;
+    self->unkB7B8 = options->unk30;
+    bnet_CompositeJob_ctor(&self->unkB7C0);
+    self->unkB7C0 = vtbl_141ae65f8;
+    self->unkB7D8 = vtbl_141ae6648;
 
     int prio1 = options->unk158;
     unsigned long long aff1 = options->unk160;
     void** cb1 = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     cb1[0] = vtbl_141ae6c30;
     cb1[1] = (void*)bnet_Thread_WaitUntilReady_B7C0;
-    cb1[2] = a1;
-    a1->unkB938 = cb1;
-    a1->unkB940 = 0;
-    a1->unkB948 = 0;
-    a1->unkB950 = bnet_Thread_Start(&a1->unkB938, aff1, prio1, str_BDKUserThread);
-    a1->unkB958 = options->unk04;
-    a1->unkB959 = 0;
-    a1->unkB95C = options->unk00;
-    a1->unkB960 = 0;
+    cb1[2] = self;
+    self->unkB938 = cb1;
+    self->unkB940 = 0;
+    self->unkB948 = 0;
+    self->unkB950 = bnet_Thread_Start(&self->unkB938, aff1, prio1, str_BDKUserThread);
+    self->unkB958 = options->unk04;
+    self->unkB959 = 0;
+    self->unkB95C = options->unk00;
+    self->unkB960 = 0;
 
     unsigned int ticks = crt_Xtime_get_ticks();
-    a1->unkCCE8 = -1;
-    a1->unkB968 = ticks;
+    self->unkCCE8 = -1;
+    self->unkB968 = ticks;
     {
         unsigned int i = 1;
-        unsigned int* p = (unsigned int*)&a1->unkB96C;
+        unsigned int* p = (unsigned int*)&self->unkB96C;
         long long n = 0x26F;
         do {
             ticks = i + 0x6C078965u * (ticks ^ (ticks >> 0x1E));
@@ -156,64 +156,64 @@ extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* a1, Struct_1412f90a0_a2* a2,
             --n;
         } while (n);
     }
-    a1->unkB964 = 0x270;
+    self->unkB964 = 0x270;
 
-    a1->unkCCF0 = (char*)a1;
-    a1->unkCCF8 = 1;
-    bnet_SharedMutex_ctor(&a1->unkCD00);
-    a1->unkCD08 = 0;
-    a1->unkCD10 = 0;
-    a1->unkCD18 = 0;
-    a1->unkCD20 = 0;
+    self->unkCCF0 = (char*)self;
+    self->unkCCF8 = 1;
+    bnet_SharedMutex_ctor(&self->unkCD00);
+    self->unkCD08 = 0;
+    self->unkCD10 = 0;
+    self->unkCD18 = 0;
+    self->unkCD20 = 0;
 
-    bnet_CompositeJob_ctor(&a1->unkD828);
-    a1->unkD828 = vtbl_141ae6658;
-    a1->unkD840 = vtbl_141ae66a8;
+    bnet_CompositeJob_ctor(&self->unkD828);
+    self->unkD828 = vtbl_141ae6658;
+    self->unkD840 = vtbl_141ae66a8;
     int prio2 = options->unk148;
     unsigned long long aff2 = options->unk150;
     void** cb2 = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     cb2[0] = vtbl_141ae6c30;
     cb2[1] = (void*)bnet_Thread_WaitUntilReady_D828;
-    cb2[2] = a1;
-    a1->unkD9A0 = cb2;
-    a1->unkD9A8 = 0;
-    a1->unkD9B0 = 0;
-    a1->unkD9B8 = bnet_Thread_Start(&a1->unkD9A0, aff2, prio2, str_BDKQueueThread);
-    a1->unkD9C0 = a2->unkB7C0;
-    a1->unkD9C8 = -1;
-    bnet_Utilities_GenerateUUID((char*)&a1->unkD9D0);
-    a1->unkDA18 = crt_Xtime_get_ticks();
-    a1->unkDA20 = 0;
-    a1->unkDA28 = 0;
+    cb2[2] = self;
+    self->unkD9A0 = cb2;
+    self->unkD9A8 = 0;
+    self->unkD9B0 = 0;
+    self->unkD9B8 = bnet_Thread_Start(&self->unkD9A0, aff2, prio2, str_BDKQueueThread);
+    self->unkD9C0 = settings->unkB7C0;
+    self->unkD9C8 = -1;
+    bnet_Utilities_GenerateUUID((char*)&self->unkD9D0);
+    self->unkDA18 = crt_Xtime_get_ticks();
+    self->unkDA20 = 0;
+    self->unkDA28 = 0;
 
-    void* t1 = (void*)a1->unkB950;
+    void* t1 = (void*)self->unkB950;
     if (t1)
-        bnet_Client_AddEvent((char*)a1, 3, t1, "User Processor thread creation failed");
-    void* t2 = (void*)a1->unkD9B8;
+        bnet_Client_AddEvent((char*)self, 3, t1, "User Processor thread creation failed");
+    void* t2 = (void*)self->unkD9B8;
     if (t2)
-        bnet_Client_AddEvent((char*)a1, 3, t2, "Job Processor thread creation failed");
+        bnet_Client_AddEvent((char*)self, 3, t2, "Job Processor thread creation failed");
 
-    switch (a1->unkD9C0) {
+    switch (self->unkD9C0) {
     case 1:
     case 8:
-        a1->unkD9C8 = -1;
+        self->unkD9C8 = -1;
         break;
     case 2:
     case 6:
-        a1->unkD9C8 = 0x233;
+        self->unkD9C8 = 0x233;
         break;
     case 3:
     case 7:
-        a1->unkD9C8 = 0x230;
+        self->unkD9C8 = 0x230;
         break;
     case 4:
-        a1->unkD9C8 = 0x232;
+        self->unkD9C8 = 0x232;
         break;
     case 5:
-        a1->unkD9C8 = 0x231;
+        self->unkD9C8 = 0x231;
         break;
     default:
         break;
     }
-    return (char*)a1;
+    return (char*)self;
 }

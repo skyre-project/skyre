@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_141295d40_streamReq) == 0x90, "Struct_141295d40_stre
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" void* BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* a1);  // 141293b10
+extern "C" void* BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* self);  // 141293b10
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_dtor(char* self);  // 141293e60
 extern "C" void ParseDelimitedRecord_95180(char* self, char* record);  // 141295180
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
@@ -120,7 +120,8 @@ struct LambdaFunc {
 
 }  // namespace
 
-extern "C" void sub_141295d40(unsigned long long key /* src: GUESS (medium) */, int a2, Struct_141295d40_a3* a3, int a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141295d40(unsigned long long key /* src: GUESS (medium) */, int failCode /* src: GUESS (low) */, Struct_141295d40_a3* record /* src: GUESS (low) */, int extraCode /* src: GUESS (low) */) {
     void* req = BSPlatform_BSAsyncRequestMap_Find(key);
     if (!req)
         return;
@@ -130,31 +131,31 @@ extern "C" void sub_141295d40(unsigned long long key /* src: GUESS (medium) */, 
         streamReq->unk88 = 0;
     }
 
-    const char* rawStr = a3->unk10;
+    const char* rawStr = record->unk10;
     const char* s = str_Empty_19;
     if (rawStr)
         s = rawStr;
 
     LocalString localStr(s);
 
-    FreeBlockAndNull((void**)&a3->unk10);
-    operator_delete_sized(a3, 0x28);
+    FreeBlockAndNull((void**)&record->unk10);
+    operator_delete_sized(record, 0x28);
 
     Struct_141295d40_cbReq* cbReq = (Struct_141295d40_cbReq*)RTDynamicCast_a97da(req, 0, desc_14217baf8, desc_14217e090, 0);
     if (cbReq) {
         void* fn = cbReq->unk80;
         if (fn) {
-            int arg4 = a4;
-            int arg2 = a2;
-            unsigned long long arg1 = key;
+            int eventExtra = extraCode;
+            int eventCode = failCode;
+            unsigned long long eventKey = key;
             unsigned long long zero1 = 0;
             unsigned long long zero2 = 0;
             (*(void (**)(void*, int*, unsigned long long*, int*, unsigned long long*, unsigned long long*))(*(char**)fn + 0x10))(
-                fn, &arg2, &arg1, &arg4, &zero2, &zero1);
+                fn, &eventCode, &eventKey, &eventExtra, &zero2, &zero1);
         }
     }
 
-    if (a2 == 0) {
+    if (failCode == 0) {
         LocalStream stream;
         ParseDelimitedRecord_95180(stream.data, localStr.c_str());
 

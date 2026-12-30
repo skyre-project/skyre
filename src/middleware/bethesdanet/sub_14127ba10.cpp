@@ -41,20 +41,20 @@ struct FuncStorage {
 };
 }
 
-extern "C" int sub_14127ba10(Struct_14127ba10_a1* a1, FuncStorage* a2) {
-    int val = a1->unk28;
+extern "C" int sub_14127ba10(Struct_14127ba10_a1* self /* src: GUESS (medium) */, FuncStorage* source /* src: GUESS (medium) */) {
+    int val = self->unk28;
     if (val != -1) {
-        FuncObj* f = a2->ptr;
+        FuncObj* f = source->ptr;
         if (f) {
             int tmp = val;
             f->vtbl->invoke(f, &tmp);
         }
     }
 
-    FuncStorage* dst = (FuncStorage*)&a1->unk30;
+    FuncStorage* dst = (FuncStorage*)&self->unk30;
     {
         FuncStorage tmp1;
-        FuncObj* srcPtr = a2->ptr;
+        FuncObj* srcPtr = source->ptr;
         FuncObj* cloned = nullptr;
         if (srcPtr) {
             cloned = (FuncObj*)srcPtr->vtbl->clone(srcPtr, &tmp1);
@@ -83,9 +83,9 @@ extern "C" int sub_14127ba10(Struct_14127ba10_a1* a1, FuncStorage* a2) {
         }
     }
 
-    if (a2->ptr) {
-        a2->ptr->vtbl->destroy(a2->ptr, (void*)a2->ptr != (void*)a2);
-        a2->ptr = nullptr;
+    if (source->ptr) {
+        source->ptr->vtbl->destroy(source->ptr, (void*)source->ptr != (void*)source);
+        source->ptr = nullptr;
     }
     return 0;
 }

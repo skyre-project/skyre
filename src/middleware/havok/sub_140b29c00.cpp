@@ -106,12 +106,12 @@ __forceinline void prof_rec(ProfTls* t, const void* tag) {
 }
 }
 
-extern "C" void* sub_140b29c00(hkbBlendingTransitionEffect* self /* src: GUESS (medium) */, float timeOffset /* src: GUESS (medium) */, const void* a3, Struct_140b29c00_a4* outputPair /* src: GUESS (medium) */, __int64* a5) {
+extern "C" void* sub_140b29c00(hkbBlendingTransitionEffect* self /* src: GUESS (medium) */, float timeOffset /* src: GUESS (medium) */, const void* sourcePose /* src: GUESS (medium) */, Struct_140b29c00_a4* outputPair /* src: GUESS (medium) */, __int64* outRec /* src: GUESS (medium) */) {
     ProfTls* tv = (ProfTls*)TlsGetValue(hkMonitorStream_m_instance);
     prof_rec(tv, str_TthkbBlendingTransitionEffectUtils);
     if ((long long)self->fromGenerator == (long long)self->toGenerator) {
-        if (a5 != (long long*)outputPair->unk00)
-            ((void (*)(void*, void*))&CopyRecordDataPlanes_Thunk)(outputPair->unk00, a5);
+        if (outRec != (long long*)outputPair->unk00)
+            ((void (*)(void*, void*))&CopyRecordDataPlanes_Thunk)(outputPair->unk00, outRec);
     } else {
         long long* unk08 = (long long*)outputPair->unk08;
         long long* unk00 = (long long*)outputPair->unk00;
@@ -126,8 +126,8 @@ extern "C" void* sub_140b29c00(hkbBlendingTransitionEffect* self /* src: GUESS (
             if (reloadedToHeader->unk04 > 2)
                 unk32 = reloadedToHeader->unk32;
             if (self->characterPoseAtBeginningOfTransition.size)
-                a3 = self->characterPoseAtBeginningOfTransition.data;
-            hkString_memCpy((char*)((__int64)reloadedToHeader + reloadedToHeader->unk34), (char*)a3,
+                sourcePose = self->characterPoseAtBeginningOfTransition.data;
+            hkString_memCpy((char*)((__int64)reloadedToHeader + reloadedToHeader->unk34), (char*)sourcePose,
                             (char*)(intptr_t)(0x30 * unk32));
             self->initializeCharacterPose = 1;
         }
@@ -140,7 +140,7 @@ extern "C" void* sub_140b29c00(hkbBlendingTransitionEffect* self /* src: GUESS (
         blendParameter = (blendParameter < 1.0f) ? blendParameter : 1.0f;
         __m128 r = hkbBlendCurveUtils_blendParameterToWeight((char)self->blendCurve, blendParameter);
         double blendWeight = _mm_cvtsd_f64(_mm_castps_pd(r));
-        hkbGeneratorOutput_Blend(unk08, unk00, blendWeight, a5);
+        hkbGeneratorOutput_Blend(unk08, unk00, blendWeight, outRec);
         short flags = self->flags;
         Struct_140b29c00_v20* chosenHeader;
         if (flags & 1) {
@@ -152,8 +152,8 @@ extern "C" void* sub_140b29c00(hkbBlendingTransitionEffect* self /* src: GUESS (
         }
         {
             __m128i* chosenTransform = (__m128i*)((__int64)chosenHeader + chosenHeader->unk14);
-            __int64 outputData = *a5;
-            __int64 transformOffset = ((Struct_140b29c00_a5*)(*a5))->unk14;
+            __int64 outputData = *outRec;
+            __int64 transformOffset = ((Struct_140b29c00_a5*)(*outRec))->unk14;
             *(__m128i*)(transformOffset + outputData) = chosenTransform[0];
             *(__m128i*)&((Struct_140b29c00_transformOffset*)((char*)transformOffset + outputData))->unk10[0] = chosenTransform[1];
             *(__m128i*)&((Struct_140b29c00_transformOffset*)((char*)transformOffset + outputData))->unk20[0] = chosenTransform[2];

@@ -10,8 +10,8 @@ struct Struct_1401480f0_a1 {
 };
 static_assert(sizeof(Struct_1401480f0_a1) == 0x10, "Struct_1401480f0_a1 layout");
 }
-extern "C" void sub_1401480f0(Struct_1401480f0_a1* a1, BGSLoadGameBuffer* a2) {
-  a2->LoadDataEndian((void*)a1, 4);
-  a2->LoadDataEndian((char*)&a1->unk08, 4);
-  a2->LoadDataEndian((char*)&a1->unk04, 4);
+extern "C" void sub_1401480f0(Struct_1401480f0_a1* triple /* src: GUESS (medium) */, BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
+  loadBuffer->LoadDataEndian((void*)triple, 4);
+  loadBuffer->LoadDataEndian((char*)&triple->unk08, 4);
+  loadBuffer->LoadDataEndian((char*)&triple->unk04, 4);
 }

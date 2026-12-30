@@ -97,9 +97,9 @@ extern "C" void GFxKeyboardState_SetKeyDown(char* pad, int keyCode, char asciiCo
 extern "C" void GFxKeyboardState_SetKeyToggled(char* pad, int id, char flag);  // 140ded6c0
 extern "C" void GFxKeyboardState_SetKeyUp(char* pad, int keyCode, char asciiCode, char specialKeys);  // 140ded6f0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" int GFxIME_HandleKoreanMessages(GFxMovieRoot* a1, char* a2);  // 140e00fc0
+extern "C" int GFxIME_HandleKoreanMessages(GFxMovieRoot* movieRoot, char* imeEvent);  // 140e00fc0
 extern "C" void GFxMovieRoot_OnMovieFocus(GFxMovieRoot* self, int enable);  // 140d4c8a0
-extern "C" void GFxInputEventsQueue_AddCharTyped(char* a1, int wch, char ctrl);  // 140d417f0
+extern "C" void GFxInputEventsQueue_AddCharTyped(char* eventRing, int wch, char ctrl);  // 140d417f0
 
 namespace {
 typedef char (*Vf1b0)(void* self);
@@ -133,10 +133,11 @@ inline char* qpush(char* a1) {
 }
 }
 
-extern "C" int sub_140d499d0(GFxMovieRoot* a1, Struct_140d499d0_a2* a2) {
-    char v4 = (*(Vf1b0*)(*(char**)a1 + 0x1B0))(a1);
-    int type = a2->unk00;
-    if (!v4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140d499d0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, Struct_140d499d0_a2* inputEvent /* src: GUESS (medium) */) {
+    char isFocused = (*(Vf1b0*)(*(char**)movieRoot + 0x1B0))(movieRoot);
+    int type = inputEvent->unk00;
+    if (!isFocused) {
         if (type != 8)
             return 0;
         goto L5;
@@ -144,19 +145,19 @@ extern "C" int sub_140d499d0(GFxMovieRoot* a1, Struct_140d499d0_a2* a2) {
     if (type != 8)
         goto notEight;
 L5: {
-    unsigned char* v8 = (unsigned char*)&a2->unk04;
-    char* v9 = (char*)&a1->unkA80;
-    for (unsigned v7 = 0; v7 < 4; ++v7) {
-        unsigned char b = *v8;
+    unsigned char* flagCursor = (unsigned char*)&inputEvent->unk04;
+    char* padCursor = (char*)&movieRoot->unkA80;
+    for (unsigned padLoop = 0; padLoop < 4; ++padLoop) {
+        unsigned char b = *flagCursor;
         if (b)
-            padFlags(v9, b);
-        v9 += 0x688;
-        ++v8;
+            padFlags(padCursor, b);
+        padCursor += 0x688;
+        ++flagCursor;
     }
-    a1->Flags |= 0x40000;
-    void* o = (*(VfGet*)((Struct_140d499d0_unk10*)a1->unk10)->unk18)(&a1->unk10, 0x1B);
+    movieRoot->Flags |= 0x40000;
+    void* o = (*(VfGet*)((Struct_140d499d0_unk10*)movieRoot->unk10)->unk18)(&movieRoot->unk10, 0x1B);
     if (o) {
-        (*(Vf88*)(*(char**)o + 0x88))(o, a1);
+        (*(Vf88*)(*(char**)o + 0x88))(o, movieRoot);
         RefCountImpl_Release(o);
     }
     return 1;
@@ -164,38 +165,38 @@ L5: {
 
 notEight:
     if (type == 5 || type == 6) {
-        char* v15 = padOf((char*)a1, a2->unk11);
-        if (v15) {
-            unsigned char b = a2->unk10;
+        char* targetPad = padOf((char*)movieRoot, inputEvent->unk11);
+        if (targetPad) {
+            unsigned char b = inputEvent->unk10;
             if (b)
-                padFlags(v15, b);
+                padFlags(targetPad, b);
         }
     }
 
-    switch (a2->unk00) {
+    switch (inputEvent->unk00) {
     case 1: {
-        unsigned idx = a2->unk14;
-        if (idx >= a1->MouseCursorCount)
+        unsigned idx = inputEvent->unk14;
+        if (idx >= movieRoot->MouseCursorCount)
             return 0;
-        float x = (a1->ViewScaleX * a2->unk04 + a1->ViewOffsetX) * 20.0f;
-        float y = (a1->ViewScaleY * *(float*)&a2->unk08 + a1->ViewOffsetY) * 20.0f;
+        float x = (movieRoot->ViewScaleX * inputEvent->unk04 + movieRoot->ViewOffsetX) * 20.0f;
+        float y = (movieRoot->ViewScaleY * *(float*)&inputEvent->unk08 + movieRoot->ViewOffsetY) * 20.0f;
         if (idx >= 4)
             return 3;
-        a1->InputEventsQueue_LastMousePosMask |= 1u << idx;
-        ARRAY_ELEMENT(Struct_140d499d0_a1_el, &a1->unk978, idx)->unk00 = x;
-        ARRAY_ELEMENT(Struct_140d499d0_a1_el, &a1->unk978, idx)->unk04 = y;
+        movieRoot->InputEventsQueue_LastMousePosMask |= 1u << idx;
+        ARRAY_ELEMENT(Struct_140d499d0_a1_el, &movieRoot->unk978, idx)->unk00 = x;
+        ARRAY_ELEMENT(Struct_140d499d0_a1_el, &movieRoot->unk978, idx)->unk04 = y;
         return 3;
     }
     case 2: {
-        unsigned idx = a2->unk14;
-        if (idx >= a1->MouseCursorCount)
+        unsigned idx = inputEvent->unk14;
+        if (idx >= movieRoot->MouseCursorCount)
             return 0;
-        unsigned short btn = 1u << *(unsigned*)&a2->unk10;
-        float x = (a1->ViewScaleX * a2->unk04 + a1->ViewOffsetX) * 20.0f;
-        float y = (a1->ViewScaleY * *(float*)&a2->unk08 + a1->ViewOffsetY) * 20.0f;
+        unsigned short btn = 1u << *(unsigned*)&inputEvent->unk10;
+        float x = (movieRoot->ViewScaleX * inputEvent->unk04 + movieRoot->ViewOffsetX) * 20.0f;
+        float y = (movieRoot->ViewScaleY * *(float*)&inputEvent->unk08 + movieRoot->ViewOffsetY) * 20.0f;
         if (x != 1.17549435e-38f)
-            a1->InputEventsQueue_LastMousePosMask &= ~(1u << idx);
-        Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)a1);
+            movieRoot->InputEventsQueue_LastMousePosMask &= ~(1u << idx);
+        Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)movieRoot);
         e->unk00 = 0;
         e->unk04 = x;
         *(float*)&e->unk08 = y;
@@ -205,15 +206,15 @@ notEight:
         return 3;
     }
     case 3: {
-        unsigned idx = a2->unk14;
-        if (idx >= a1->MouseCursorCount)
+        unsigned idx = inputEvent->unk14;
+        if (idx >= movieRoot->MouseCursorCount)
             return 0;
-        unsigned short btn = 1u << *(unsigned*)&a2->unk10;
-        float x = (a1->ViewScaleX * a2->unk04 + a1->ViewOffsetX) * 20.0f;
-        float y = (a1->ViewScaleY * *(float*)&a2->unk08 + a1->ViewOffsetY) * 20.0f;
+        unsigned short btn = 1u << *(unsigned*)&inputEvent->unk10;
+        float x = (movieRoot->ViewScaleX * inputEvent->unk04 + movieRoot->ViewOffsetX) * 20.0f;
+        float y = (movieRoot->ViewScaleY * *(float*)&inputEvent->unk08 + movieRoot->ViewOffsetY) * 20.0f;
         if (x != 1.17549435e-38f)
-            a1->InputEventsQueue_LastMousePosMask &= ~(1u << idx);
-        Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)a1);
+            movieRoot->InputEventsQueue_LastMousePosMask &= ~(1u << idx);
+        Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)movieRoot);
         e->unk00 = 0;
         e->unk04 = x;
         *(float*)&e->unk08 = y;
@@ -223,15 +224,15 @@ notEight:
         return 3;
     }
     case 4: {
-        unsigned idx = a2->unk14;
-        if (idx >= a1->MouseCursorCount)
+        unsigned idx = inputEvent->unk14;
+        if (idx >= movieRoot->MouseCursorCount)
             return 0;
-        int wheel = a2->unk0C;
-        float x = (a1->ViewScaleX * a2->unk04 + a1->ViewOffsetX) * 20.0f;
-        float y = (a1->ViewScaleY * *(float*)&a2->unk08 + a1->ViewOffsetY) * 20.0f;
+        int wheel = inputEvent->unk0C;
+        float x = (movieRoot->ViewScaleX * inputEvent->unk04 + movieRoot->ViewOffsetX) * 20.0f;
+        float y = (movieRoot->ViewScaleY * *(float*)&inputEvent->unk08 + movieRoot->ViewOffsetY) * 20.0f;
         if (x != 1.17549435e-38f)
-            a1->InputEventsQueue_LastMousePosMask &= ~(1u << idx);
-        Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)a1);
+            movieRoot->InputEventsQueue_LastMousePosMask &= ~(1u << idx);
+        Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)movieRoot);
         e->unk00 = 0;
         e->unk04 = x;
         *(float*)&e->unk08 = y;
@@ -242,56 +243,56 @@ notEight:
         return 3;
     }
     case 5: {
-        char* pad = padOf((char*)a1, a2->unk11);
+        char* pad = padOf((char*)movieRoot, inputEvent->unk11);
         if (pad)
-            GFxKeyboardState_SetKeyDown(pad, *(int*)&a2->unk04, a2->unk08, a2->unk10);
-        unsigned char v47 = a2->unk11;
-        unsigned char b10 = a2->unk10;
-        unsigned char b8 = a2->unk08;
-        unsigned short w4 = *(unsigned short*)&a2->unk04;
-        Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)a1);
+            GFxKeyboardState_SetKeyDown(pad, *(int*)&inputEvent->unk04, inputEvent->unk08, inputEvent->unk10);
+        unsigned char downPad = inputEvent->unk11;
+        unsigned char b10 = inputEvent->unk10;
+        unsigned char b8 = inputEvent->unk08;
+        unsigned short w4 = *(unsigned short*)&inputEvent->unk04;
+        Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)movieRoot);
         *(unsigned long long*)&e->unk00 = 1;
         e->unk08 = w4;
         e->unk0A = b8;
         e->unk0B = b10;
-        e->unk0C = v47;
+        e->unk0C = downPad;
         e->unk0D = 1;
-        unsigned code = *(unsigned int*)&a2->unk0C;
+        unsigned code = *(unsigned int*)&inputEvent->unk0C;
         if (code >= 0x20 && code != 0x7F)
-            GFxInputEventsQueue_AddCharTyped((char*)&a1->unk198, code, a2->unk11);
+            GFxInputEventsQueue_AddCharTyped((char*)&movieRoot->unk198, code, inputEvent->unk11);
         return 3;
     }
     case 6: {
-        char* pad = padOf((char*)a1, a2->unk11);
+        char* pad = padOf((char*)movieRoot, inputEvent->unk11);
         if (pad)
-            GFxKeyboardState_SetKeyUp(pad, *(int*)&a2->unk04, a2->unk08, a2->unk10);
-        unsigned char v59 = a2->unk11;
-        unsigned char b10 = a2->unk10;
-        unsigned char b8 = a2->unk08;
-        unsigned short w4 = *(unsigned short*)&a2->unk04;
-        Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)a1);
+            GFxKeyboardState_SetKeyUp(pad, *(int*)&inputEvent->unk04, inputEvent->unk08, inputEvent->unk10);
+        unsigned char upPad = inputEvent->unk11;
+        unsigned char b10 = inputEvent->unk10;
+        unsigned char b8 = inputEvent->unk08;
+        unsigned short w4 = *(unsigned short*)&inputEvent->unk04;
+        Struct_140d499d0_e* e = (Struct_140d499d0_e*)qpush((char*)movieRoot);
         *(unsigned long long*)&e->unk00 = 1;
         e->unk0B = b10;
         e->unk08 = w4;
         e->unk0A = b8;
-        e->unk0C = v59;
+        e->unk0C = upPad;
         e->unk0D = 0;
         return 3;
     }
     case 9:
-        GFxMovieRoot_OnMovieFocus(a1, 0);
+        GFxMovieRoot_OnMovieFocus(movieRoot, 0);
         return 0;
     case 0xD:
-        GFxInputEventsQueue_AddCharTyped((char*)&a1->unk198, *(int*)&a2->unk04, a2->unk08);
+        GFxInputEventsQueue_AddCharTyped((char*)&movieRoot->unk198, *(int*)&inputEvent->unk04, inputEvent->unk08);
         return 3;
     case 0xE: {
-        void* o = (*(VfGet*)((Struct_140d499d0_unk10*)a1->unk10)->unk18)(&a1->unk10, 0x1B);
+        void* o = (*(VfGet*)((Struct_140d499d0_unk10*)movieRoot->unk10)->unk18)(&movieRoot->unk10, 0x1B);
         if (o) {
-            int v71 = (*(VfC0*)(*(char**)o + 0xC0))(o, a1, a2);
+            int imeResult = (*(VfC0*)(*(char**)o + 0xC0))(o, movieRoot, inputEvent);
             RefCountImpl_Release(o);
-            return v71;
+            return imeResult;
         }
-        return GFxIME_HandleKoreanMessages(a1, (char*)a2);
+        return GFxIME_HandleKoreanMessages(movieRoot, (char*)inputEvent);
     }
     default:
         return 0;

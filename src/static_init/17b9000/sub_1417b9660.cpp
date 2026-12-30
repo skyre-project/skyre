@@ -13,15 +13,16 @@ struct Struct_1417b9660_v0 {
 static_assert(sizeof(Struct_1417b9660_v0) == 0x10, "Struct_1417b9660_v0 layout");
 }
 extern "C" void* DAT_143359110;
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_1417b9660() {
-  Struct_1417b9660_v0* v0 = (Struct_1417b9660_v0*)DAT_143359110;
+  Struct_1417b9660_v0* refNode = (Struct_1417b9660_v0*)DAT_143359110;
   __int64 result = 0;
-  if (v0) {
-    result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&v0->unk08, -1);
+  if (refNode) {
+    result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refNode->unk08, -1);
     if ((unsigned int)result == 1) {
-      ((PolymorphicObject*)v0)->DeletingDtor(1);
-      if (_InterlockedExchangeAdd((volatile long*)&v0->unk0C, -1) == 1)
-        ((void (*)(void *))(*(StdRefCountBase_vtbl**)v0)->DeleteThis)(v0);  // class: GUESS (confidence: low) (read, not recorded)
+      ((PolymorphicObject*)refNode)->DeletingDtor(1);
+      if (_InterlockedExchangeAdd((volatile long*)&refNode->unk0C, -1) == 1)
+        ((void (*)(void *))(*(StdRefCountBase_vtbl**)refNode)->DeleteThis)(refNode);  // class: GUESS (confidence: low) (read, not recorded)
     }
   }
   return result;

@@ -514,10 +514,10 @@ void BGSLoadGameBuffer::sub_14061efe0(char* self /* src: GUESS (low) */) {
         ((Struct_14061efe0_self*)self)->unk3C = f1;
         ((Struct_14061efe0_self*)self)->unk40 = f2;
 
-        unsigned int v21, v20;
+        unsigned int v21, saveTimeHigh;
         BGSLoadGameBuffer_LoadDataEndian(((char*)this), &v21, 4, 4);
-        BGSLoadGameBuffer_LoadDataEndian(((char*)this), &v20, 4, 4);
-        BGSSaveLoadFileEntry_SetSaveTime(self, (char*)(uintptr_t)v21, (char*)(uintptr_t)v20);
+        BGSLoadGameBuffer_LoadDataEndian(((char*)this), &saveTimeHigh, 4, 4);
+        BGSSaveLoadFileEntry_SetSaveTime(self, (char*)(uintptr_t)v21, (char*)(uintptr_t)saveTimeHigh);
 
         uint64_t headerWord = g_BGSSaveLoadHeader_SaveHeader_qword;
         BGSLoadGameBuffer_LoadDataEndian(((char*)this), &headerWord, 4, 4);

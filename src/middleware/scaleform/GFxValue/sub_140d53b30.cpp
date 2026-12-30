@@ -58,7 +58,7 @@ extern "C" unsigned char sub_140d53b30(GFxMovieRoot* self, void* pathToCharacter
     unsigned long long levelSlot;
     char* rootCharacter;
     Struct_140d53b30_v14* environmentOwner;
-    void* v15;
+    void* charEnv;
     Struct_140d53b30_v25* varname;
     char variable;
     char* targetCharacter;
@@ -100,13 +100,13 @@ extern "C" unsigned char sub_140d53b30(GFxMovieRoot* self, void* pathToCharacter
     }
     environmentOwner = (Struct_140d53b30_v14*)(*(void* (**)(void*, unsigned))(*(char**)rootCharacter + 0xE0))(rootCharacter, levelIndex);
     presult[0] = 0;
-    v15 = environmentOwner;
+    charEnv = environmentOwner;
     varname = (Struct_140d53b30_v25*)GASStringManager_CreateStringNode_09c80(environmentOwner->unkF0->unk4F8, pathToCharacter);
     ++varname->unk10;
-    variable = GASEnvironment_GetVariable(v15, &varname, presult, 0, 0, 0, 0);
+    variable = GASEnvironment_GetVariable(charEnv, &varname, presult, 0, 0, 0, 0);
     if ((varname->unk10)-- == 1)
         GASStringNode_ReleaseNode(varname);
-    if (variable && (targetCharacter = (char*)GASValue_ToASCharacter(presult, v15)) != 0) {
+    if (variable && (targetCharacter = (char*)GASValue_ToASCharacter(presult, charEnv)) != 0) {
         twipsPoint[0] = localPoint[0] * 20.0f;
         twipsPoint[1] = localPoint[1] * 20.0f;
         GFxMatrix2D_SetIdentity(matrix);

@@ -19,13 +19,14 @@ struct Guard {
 };
 }
 
-extern "C" __int64 sub_14133eb90(__int64 a1, __int64 a2, __int64 a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_14133eb90(__int64 out /* src: GUESS (medium) */, __int64 source /* src: GUESS (medium) */, __int64 length /* src: GUESS (medium) */) {
     Guard g;
-    ((void (*)(void*, __int64, __int64))sha256_process_Thunk)(&g, a2, a3);
+    ((void (*)(void*, __int64, __int64))sha256_process_Thunk)(&g, source, length);
     Hash_WriteText(&g);
-    char* v6 = g.v11;
+    char* hashText = g.v11;
     if (g.v10 != g.v9)
-        v6 = g.v9;
-    FixedString_ctor_3e780((void*)a1, v6);
-    return a1;
+        hashText = g.v9;
+    FixedString_ctor_3e780((void*)out, hashText);
+    return out;
 }

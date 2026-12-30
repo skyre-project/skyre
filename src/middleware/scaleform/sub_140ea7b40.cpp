@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_140ea7b40_a1) == 0x30, "Struct_140ea7b40_a1 layout")
 extern "C" long long scePad_LockDeviceTable(void);  // 140ea49b0
 extern "C" void scePad_UnlockDeviceTable();  // 140ea49e0
 extern "C" bool scePad_IsWirelessAdaptor(uint16_t a1, uint16_t a2);  // 140ea4820
-extern "C" bool scePad_IsSupportedDevice(uint16_t a1, uint16_t a2, uint32_t a3);  // 140ea4850
+extern "C" bool scePad_IsSupportedDevice(uint16_t vendorId, uint16_t productId, uint32_t firmwareVersion);  // 140ea4850
 
 extern "C" char DAT_14327f870[];
 extern "C" char DAT_14327f892[];
@@ -91,7 +91,7 @@ struct Block129 {
 };
 }
 
-extern "C" void* sub_140ea7b40(const Struct_140ea7b40_a1* a1, const wchar_t* path /* src: GUESS (low) */, bool isBehindAdapter /* src: GUESS (low) */) {
+extern "C" void* sub_140ea7b40(const Struct_140ea7b40_a1* descriptor /* src: GUESS (medium) */, const wchar_t* path /* src: GUESS (low) */, bool isBehindAdapter /* src: GUESS (low) */) {
     if ((uint32_t)scePad_LockDeviceTable() != 0)
         return nullptr;
 
@@ -130,21 +130,21 @@ extern "C" void* sub_140ea7b40(const Struct_140ea7b40_a1* a1, const wchar_t* pat
                     wcsncpy_s(*(wchar_t**)entry, count, path, -1);
                     result = entry;
                     entry->unk08 = idx + 1;
-                    entry->unk10 = (const uint64_t)a1->unk10;
-                    entry->unk20 = (const uint16_t)a1->unk20;
-                    entry->unk22 = (const uint16_t)a1->unk22;
-                    entry->unk24 = (const uint32_t)a1->unk24;
-                    entry->unk28 = (const uint8_t)a1->unk28;
-                    entry->unk2F = (const uint8_t)a1->unk2F;
-                    entry->unk29 = (const uint8_t)a1->unk29;
-                    entry->unk2A = (const uint8_t)a1->unk2A;
-                    entry->unk2B = (const uint8_t)a1->unk2B;
-                    entry->unk2C = (const uint8_t)a1->unk2C;
-                    entry->unk2D = (const uint8_t)a1->unk2D;
-                    entry->unk2E = (const uint8_t)a1->unk2E;
-                    *(Block129*)entry->unk30 = *(const Block129*)&((Struct_140ea7b40_a0*)a1)->unk30[0];
-                    *(Block129*)entry->unkB1 = *(const Block129*)&((Struct_140ea7b40_a0*)a1)->unkB1[0];
-                    *(Block129*)entry->unk132 = *(const Block129*)&((Struct_140ea7b40_a0*)a1)->unk132[0];
+                    entry->unk10 = (const uint64_t)descriptor->unk10;
+                    entry->unk20 = (const uint16_t)descriptor->unk20;
+                    entry->unk22 = (const uint16_t)descriptor->unk22;
+                    entry->unk24 = (const uint32_t)descriptor->unk24;
+                    entry->unk28 = (const uint8_t)descriptor->unk28;
+                    entry->unk2F = (const uint8_t)descriptor->unk2F;
+                    entry->unk29 = (const uint8_t)descriptor->unk29;
+                    entry->unk2A = (const uint8_t)descriptor->unk2A;
+                    entry->unk2B = (const uint8_t)descriptor->unk2B;
+                    entry->unk2C = (const uint8_t)descriptor->unk2C;
+                    entry->unk2D = (const uint8_t)descriptor->unk2D;
+                    entry->unk2E = (const uint8_t)descriptor->unk2E;
+                    *(Block129*)entry->unk30 = *(const Block129*)&((Struct_140ea7b40_a0*)descriptor)->unk30[0];
+                    *(Block129*)entry->unkB1 = *(const Block129*)&((Struct_140ea7b40_a0*)descriptor)->unkB1[0];
+                    *(Block129*)entry->unk132 = *(const Block129*)&((Struct_140ea7b40_a0*)descriptor)->unk132[0];
                     break;
                 }
             }

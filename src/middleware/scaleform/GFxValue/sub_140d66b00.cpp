@@ -86,6 +86,7 @@ static_assert(sizeof(Struct_140d66b00_v2) == 0x70, "Struct_140d66b00_v2 layout")
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GASStringManager_CreateStringNode_09c80(void* a, int b);  // 140d09c80
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d66b00(Struct_140d66b00_a1* self, void** text /* src: GUESS (medium) */) {
     Struct_140d66b00_v2* unk340 = (Struct_140d66b00_v2*)self->pUserData;
     if (!unk340) {
@@ -116,8 +117,8 @@ extern "C" void* sub_140d66b00(Struct_140d66b00_a1* self, void** text /* src: GU
     Struct_140d66b00_v2* textStack = (Struct_140d66b00_v2*)self->pUserData;
     void** result = (void**)textStack->unk00;
     textStack->unk50 = *(void**)textStack->unk00;
-    Struct_140d66b00_old* v11 = (Struct_140d66b00_old*)*text;
-    if (--v11->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v11);
+    Struct_140d66b00_old* textNode = (Struct_140d66b00_old*)*text;
+    if (--textNode->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)textNode);
     return result;
 }

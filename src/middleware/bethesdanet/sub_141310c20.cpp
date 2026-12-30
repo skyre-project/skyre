@@ -9,11 +9,11 @@ struct SlotClear {
 };
 }
 
-extern "C" void* sub_141310c20(void** a1) {
-    SlotClear g{a1};
-    InvokeFn f = (InvokeFn)a1[1];
+extern "C" void* sub_141310c20(void** self /* src: GUESS (medium) */) {
+    SlotClear g{self};
+    InvokeFn f = (InvokeFn)self[1];
     void* r = 0;
     if (f)
-        r = f(a1[0]);
+        r = f(self[0]);
     return r;
 }

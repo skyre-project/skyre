@@ -26,9 +26,9 @@ extern "C" char DAT_1419f2858[];
 extern "C" char DAT_1419f2870[];
 
 struct Opaque_140b717e0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140b717e0(hkpConstraintCollisionFilter* self, Opaque_140b717e0_a2* a2) {
+extern "C" void* sub_140b717e0(hkpConstraintCollisionFilter* self, Opaque_140b717e0_a2* config /* src: GUESS (medium) */) {
     hkpConstraintCollisionFilter* p = self;
-    hkpConstraintCollisionFilter_ctor_709c0(self, a2);
+    hkpConstraintCollisionFilter_ctor_709c0(self, config);
     p->type = 6;
     (*(void**)p) = hkpConstraintCollisionFilter_vftable;
     ((Struct_140b717e0_p*)p)->unk10 = hkpConstraintCollisionFilter_vftable_10;

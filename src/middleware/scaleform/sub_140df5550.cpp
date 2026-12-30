@@ -135,9 +135,9 @@ extern "C" long long sub_140df5550(GFxMovieImageLoadTask* self) {
         char* o = loadData->unk10->unk20;
         pimage = (*(char* (**)(void*, Req*))(*(char**)o + 8))(o, &r);
         if (pimage) {
-            char* v9 = (*(char* (**)(char*, int, int))(*(char**)pimageHeap + 0x50))(pimageHeap, 0x38, 0);
-            if (v9)
-                imageResource = GFxImageResource_ctor(v9, pimage, 1);
+            char* resourceMemory = (*(char* (**)(char*, int, int))(*(char**)pimageHeap + 0x50))(pimageHeap, 0x38, 0);
+            if (resourceMemory)
+                imageResource = GFxImageResource_ctor(resourceMemory, pimage, 1);
             GFxImageResource* unk40 = self->unk40;
             if (unk40)
                 GFxResource_Release_07fb0((void**)unk40);

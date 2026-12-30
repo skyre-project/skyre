@@ -72,30 +72,30 @@ struct OssFrame {
 
 }  // namespace
 
-extern "C" unsigned int sub_140a81150(char* a1) {
+extern "C" unsigned int sub_140a81150(char* self /* src: GUESS (high) */) {
     OssFrame oss;
-    switch (a1[8]) {
+    switch (self[8]) {
     case 0:
         return 0;
     case 1:
-        if (!Json_Value_isUInt(a1)) {
+        if (!Json_Value_isUInt(self)) {
             oss.fail("LargestInt out of UInt range", 0xBF8u);
         }
-        return *(unsigned int*)a1;
+        return *(unsigned int*)self;
     case 2:
-        if (!Json_Value_isUInt(a1)) {
+        if (!Json_Value_isUInt(self)) {
             oss.fail("LargestUInt out of UInt range", 0xBFBu);
         }
-        return *(unsigned int*)a1;
+        return *(unsigned int*)self;
     case 3: {
-        double v = *(double*)a1;
+        double v = *(double*)self;
         if (v >= 0.0 && v <= 4294967295.0) {
             return (unsigned int)(long long)v;
         }
         oss.fail("double out of UInt range", 0xBFFu);
     }
     case 5:
-        return *(unsigned char*)a1 != 0;
+        return *(unsigned char*)self != 0;
     default:
         oss.fail("Value is not convertible to UInt.", 0xC08u);
     }

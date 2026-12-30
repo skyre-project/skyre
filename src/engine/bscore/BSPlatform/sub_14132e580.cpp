@@ -58,7 +58,7 @@ struct BSPlatform__BSAsyncRequestBase;
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void sub_1412b71c0();
-extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long key, long long filter, char** a4);  // 1412e6950
+extern "C" long long bnet_Mods_SearchPlayerContent(long long self, long long key, long long filter, char** factory);  // 1412e6950
 extern "C" void std_vector_unsigned_long_long_assign_37440(void* self, void* right);  // 141337440
 extern "C" void DestroyObject_3b830(void*** a);  // 14133b830
 extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* self);  // 14133d920

@@ -5,10 +5,10 @@
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" char DAT_1419ddbb0[];
 
-extern "C" hkbExpressionCondition* sub_140b00ee0(hkbExpressionCondition* a1) {
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1FFFF;
-    *(char**)a1 = hkbExpressionCondition_vftable;
-    hkStringPtr_ctor_a76c0((char*)&a1->expression);
-    a1->compiledExpressionSet = 0;
-    return a1;
+extern "C" hkbExpressionCondition* sub_140b00ee0(hkbExpressionCondition* self /* src: GUESS (high) */) {
+    *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
+    *(char**)self = hkbExpressionCondition_vftable;
+    hkStringPtr_ctor_a76c0((char*)&self->expression);
+    self->compiledExpressionSet = 0;
+    return self;
 }

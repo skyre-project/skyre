@@ -74,6 +74,7 @@ extern "C" char DAT_141af4070[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1413540a0(void** self, void** session /* src: GUESS (low) */, Struct_1413540a0_a3* object /* src: GUESS (low) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     unsigned long long frame[0x218];
     char* element = (char*)&frame[16];
@@ -84,10 +85,10 @@ extern "C" void** sub_1413540a0(void** self, void** session /* src: GUESS (low) 
     *st = 1;
     bnet_Url_AppendPath(element, object->unk00);
     if (((char*)object)[9]) {
-        const char* v9 = "false";
+        const char* draftText = "false";
         if (((char*)object)[8])
-            v9 = "true";
-        bnet_Url_AppendParameter(element, "draft", (void*)v9);
+            draftText = "true";
+        bnet_Url_AppendParameter(element, "draft", (void*)draftText);
     }
     if (!bnet_IsNullOrEmpty(object->unk10))
         bnet_Url_AppendParameter(element, "product", object->unk10);
@@ -105,17 +106,17 @@ extern "C" void** sub_1413540a0(void** self, void** session /* src: GUESS (low) 
     *self = DAT_141af4070;
     bnet_Request_AddStandardHeaders(self);
 
-    SP v17;
-    v17.p = 0;
-    v17.rc = 0;
+    SP sessionToken;
+    sessionToken.p = 0;
+    sessionToken.rc = 0;
     Struct_1413540a0_r* r = (Struct_1413540a0_r*)session[1];
     if (r) {
         _InterlockedIncrement((volatile long*)&r->unk08);
         r = (Struct_1413540a0_r*)session[1];
     }
-    v17.p = session[0];
-    v17.rc = (volatile long*)r;
-    bnet_Request_AddSessionToken(self, v17, true);
+    sessionToken.p = session[0];
+    sessionToken.rc = (volatile long*)r;
+    bnet_Request_AddSessionToken(self, sessionToken, true);
 
     if (((char*)object)[0x18]) {
         SP copy;

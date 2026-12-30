@@ -45,16 +45,16 @@ extern "C" void GMutex_Lock(char* self);  // 140e14600
 extern "C" void GWaitConditionImpl_NotifyAll(char** self);  // 140e14720
 extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 
-extern "C" void sub_140d81810(GFxMovieDefImpl__BindTaskData* a1) {
-    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140d81810_a1*)a1)->unk48);
-    a1->ResourceBinding_pOwnerDefRes = 0;
-    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140d81810_a1*)a1)->unk48);
-    EnterCriticalSection((LPCRITICAL_SECTION)&a1->ImportSourceLock);
-    a1->pDefImpl_Unsafe = 0;
-    LeaveCriticalSection((LPCRITICAL_SECTION)&a1->ImportSourceLock);
-    if (((unsigned int)a1->BindState & 0xFu) <= 1)
-        a1->BindingCanceled = 1;
-    Struct_140d81810_rdi* rdi = (Struct_140d81810_rdi*)(*(char**)&a1->pDataDef->pData);
+extern "C" void sub_140d81810(GFxMovieDefImpl__BindTaskData* bindData /* src: GUESS (high) */) {
+    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140d81810_a1*)bindData)->unk48);
+    bindData->ResourceBinding_pOwnerDefRes = 0;
+    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140d81810_a1*)bindData)->unk48);
+    EnterCriticalSection((LPCRITICAL_SECTION)&bindData->ImportSourceLock);
+    bindData->pDefImpl_Unsafe = 0;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&bindData->ImportSourceLock);
+    if (((unsigned int)bindData->BindState & 0xFu) <= 1)
+        bindData->BindingCanceled = 1;
+    Struct_140d81810_rdi* rdi = (Struct_140d81810_rdi*)(*(char**)&bindData->pDataDef->pData);
     Struct_140d81810_rbx* rbx = (Struct_140d81810_rbx*)rdi->unkE8;
     GMutex_Lock((char*)&rbx->unk10);
     GWaitConditionImpl_NotifyAll((char**)&rdi->unkE8->unk38);

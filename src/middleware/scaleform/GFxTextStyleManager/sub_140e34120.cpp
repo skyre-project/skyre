@@ -38,7 +38,7 @@ struct StateObj {
 
 extern "C" bool GFxCSSParser_Parse_wchar_t(StateObj* self, long long text, long long length, CallbackObj* handler, OutBuf* a5);  // 140e36980
 
-extern "C" uint8_t sub_140e34120(Opaque_140e34120_a1* a1, long long text /* src: GUESS (medium) */, s64 length /* src: GUESS (medium) */) {
+extern "C" uint8_t sub_140e34120(Opaque_140e34120_a1* context /* src: GUESS (medium) */, long long text /* src: GUESS (medium) */, s64 length /* src: GUESS (medium) */) {
     CallbackObj cb;
     OutBuf out;
     StateObj st;
@@ -53,7 +53,7 @@ extern "C" uint8_t sub_140e34120(Opaque_140e34120_a1* a1, long long text /* src:
     out.size = 0;
     out.cap = 0;
     cb.vtbl = off_141a3ec30;
-    cb.ctx = a1;
+    cb.ctx = context;
     st.f20 = _mm_setzero_si128();
     st.f30 = _mm_setzero_si128();
 

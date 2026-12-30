@@ -23,7 +23,7 @@ extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, unsigned long long, void*);  // 140d0dd80
 extern "C" char* GASFnCall_Arg(char* self, int id);  // 140d0c7f0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
-extern "C" char* GASNumberUtil_ToString(double a1, char* dst, unsigned long long sizeInBytes, int a4);  // 140d0b270
+extern "C" char* GASNumberUtil_ToString(double number, char* dst, unsigned long long sizeInBytes, int numberBase);  // 140d0b270
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 extern "C" char* GASStringManager_CreateStringNode_09c80(char* a, unsigned long long b);  // 140d09c80
 extern "C" void GASValue_DropRefs(GASValue* self);
@@ -39,8 +39,8 @@ extern "C" long long sub_140db41d0(GASFnCall* fnCall) {
     int radixPrecision = 0xA;
     Struct_140db41d0_v4* thisObject = (Struct_140db41d0_v4*)fnCall->ThisPtr;
     if (fnCall->NArgs > 0) {
-        char* v5 = GASFnCall_Arg((char*)fnCall, 0);
-        radixPrecision = GASValue_ToNumber((Val*)v5, (char*)fnCall->Env);
+        char* argumentValue = GASFnCall_Arg((char*)fnCall, 0);
+        radixPrecision = GASValue_ToNumber((Val*)argumentValue, (char*)fnCall->Env);
     }
     char* unk48 = (char*)&thisObject->unk48;
     if (!thisObject)

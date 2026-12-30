@@ -89,37 +89,38 @@ extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GStringLH_ctor_fd1b0(void* self);  // 140cfd1b0
 extern "C" unsigned long long GString_AppendChar(unsigned long long* self, unsigned int character);  // 140cfdb70
-extern "C" long long sub_140e57540(long long* self, unsigned long long heapOwner, long long** a3, unsigned long long a4);
+extern "C" long long sub_140e57540(long long* self, unsigned long long heapOwner, long long** a3, unsigned long long hashMask);
 extern "C" void BSTArray_Resize_5fb20(char* self, unsigned long long newSize);  // 140e5fb20
 
-extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* a1, void* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* stats /* src: GUESS (low) */, void* stream /* src: GUESS (low) */) {
     typedef void(__fastcall * ReadFn)(void*, void*, uint64_t);
     typedef char*(__fastcall * AllocFn)(void*, void*, uint64_t, int*);
 
     uint32_t count1 = 0;
-    (*(ReadFn*)(*(char**)a2 + 0x50))(a2, &count1, 4);
+    (*(ReadFn*)(*(char**)stream + 0x50))(stream, &count1, 4);
     uint32_t n1 = count1;
     uint64_t loop1 = count1;
-    BSTArray_Resize_5fb20((char*)&a1->unk10, count1);
+    BSTArray_Resize_5fb20((char*)&stats->unk10, count1);
     if (n1) {
         uint64_t offset = 0;
         do {
-            char* base = (char*)a1->unk10;
+            char* base = (char*)stats->unk10;
             uint64_t v38 = 0;
             Struct_140e5d1d0_elem* elem = (Struct_140e5d1d0_elem*)(base + offset);
-            (*(ReadFn*)(*(char**)a2 + 0x50))(a2, &v38, 8);
+            (*(ReadFn*)(*(char**)stream + 0x50))(stream, &v38, 8);
             elem->unk00 = v38;
 
             uint64_t v39 = 0;
-            (*(ReadFn*)(*(char**)a2 + 0x50))(a2, &v39, 8);
+            (*(ReadFn*)(*(char**)stream + 0x50))(stream, &v39, 8);
             elem->unk08 = v39;
 
             uint8_t v44 = 0;
-            (*(ReadFn*)(*(char**)a2 + 0x50))(a2, &v44, 1);
+            (*(ReadFn*)(*(char**)stream + 0x50))(stream, &v44, 1);
             elem->unk10 = v44;
 
             uint64_t v40 = 0;
-            (*(ReadFn*)(*(char**)a2 + 0x50))(a2, &v40, 8);
+            (*(ReadFn*)(*(char**)stream + 0x50))(stream, &v40, 8);
             offset += 0x20;
             elem->unk18 = v40;
             --loop1;
@@ -127,15 +128,15 @@ extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* a1, void* a2) {
     }
 
     uint32_t count2 = 0;
-    (*(ReadFn*)(*(char**)a2 + 0x50))(a2, &count2, 4);
+    (*(ReadFn*)(*(char**)stream + 0x50))(stream, &count2, 4);
     if (count2) {
         uint64_t loop2 = count2;
         do {
-            uint64_t v41 = 0;
-            (*(ReadFn*)(*(char**)a2 + 0x50))(a2, &v41, 8);
-            long long key = v41;
+            uint64_t entryKey = 0;
+            (*(ReadFn*)(*(char**)stream + 0x50))(stream, &entryKey, 8);
+            long long key = entryKey;
             int allocInfo = 2;
-            Struct_140e5d1d0_obj* obj = (Struct_140e5d1d0_obj*)(*(AllocFn*)(*(char**)GMemory_pGlobalHeap + 0x70))(GMemory_pGlobalHeap, a1, 0x28, &allocInfo);
+            Struct_140e5d1d0_obj* obj = (Struct_140e5d1d0_obj*)(*(AllocFn*)(*(char**)GMemory_pGlobalHeap + 0x70))(GMemory_pGlobalHeap, stats, 0x28, &allocInfo);
             if (obj) {
                 obj->unk00 = vtbl_1418ef390;
                 obj->unk08 = 1;
@@ -148,20 +149,20 @@ extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* a1, void* a2) {
             }
 
             uint64_t v42 = 0;
-            (*(ReadFn*)(*(char**)a2 + 0x50))(a2, &v42, 8);
+            (*(ReadFn*)(*(char**)stream + 0x50))(stream, &v42, 8);
             obj->unk10 = v42;
 
             uint32_t v34 = 0;
-            (*(ReadFn*)(*(char**)a2 + 0x50))(a2, &v34, 4);
+            (*(ReadFn*)(*(char**)stream + 0x50))(stream, &v34, 4);
             obj->unk18 = v34;
 
             uint32_t strLen = 0;
-            (*(ReadFn*)(*(char**)a2 + 0x50))(a2, &strLen, 4);
+            (*(ReadFn*)(*(char**)stream + 0x50))(stream, &strLen, 4);
             if (strLen) {
                 uint64_t charLoop = strLen;
                 do {
                     char ch = 0;
-                    (*(ReadFn*)(*(char**)a2 + 0x50))(a2, &ch, 1);
+                    (*(ReadFn*)(*(char**)stream + 0x50))(stream, &ch, 1);
                     GString_AppendChar((unsigned long long*)&obj->unk20, (unsigned int)(int)ch);
                     --charLoop;
                 } while (charLoop);
@@ -175,7 +176,7 @@ extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* a1, void* a2) {
             uint64_t k = key;
             uint64_t hash = (uint8_t)k + 0x5D02F409D62AEE81ULL * (uint8_t)(k >> 48) + 0xD7C3E496A311B1BFULL * (uint8_t)(k >> 56) + 0xFC5D1543EC5F01ULL * (uint8_t)(k >> 32) + 0x9B302C28162C613FULL * (uint8_t)(k >> 40) + 0x1003FULL * ((uint8_t)(k >> 8) + 0x1003FULL * ((uint8_t)(k >> 16) + 0x1003FULL * (uint8_t)(k >> 24))) - 0x514D9AFBC3E934FBULL;
 
-            Struct_140e5d1d0_table* table = (Struct_140e5d1d0_table*)a1->unk28;
+            Struct_140e5d1d0_table* table = (Struct_140e5d1d0_table*)stats->unk28;
             if (!table)
                 goto insert_new;
 
@@ -209,7 +210,7 @@ extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* a1, void* a2) {
                     slot->unk08 = newVal;
                 } else {
                 insert_new:
-                    sub_140e57540((long long*)&a1->unk28, (unsigned long long)&a1->unk28, pair, hash);
+                    sub_140e57540((long long*)&stats->unk28, (unsigned long long)&stats->unk28, pair, hash);
                 }
             }
 

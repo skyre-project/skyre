@@ -41,9 +41,9 @@ static __forceinline void heap_free(void* p, unsigned int n) {
     ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)o)->bufFree)(o, p, n);
 }
 
-extern "C" void* sub_140c07d00(hkReferencedObject* a1) {
-    hkp3AxisSweep* const self_ = (hkp3AxisSweep*)a1;
-    hkp3AxisSweep* self = (hkp3AxisSweep*)a1;
+extern "C" void* sub_140c07d00(hkReferencedObject* sweep /* src: GUESS (high) */) {
+    hkp3AxisSweep* const self_ = (hkp3AxisSweep*)sweep;
+    hkp3AxisSweep* self = (hkp3AxisSweep*)sweep;
     *(void**)self = hkp3AxisSweep_vftable;
     int count = self_->numMarkers;
     int i = 0;
@@ -82,5 +82,5 @@ extern "C" void* sub_140c07d00(hkReferencedObject* a1) {
         heap_free(self_->nodes.data, 0x18 * ((unsigned int)cap2 & 0x3FFFFFFFu));
     self_->nodes.data = 0;
     self_->nodes.capacityAndFlags = 0x80000000;
-    return hkpBroadPhase_dtor_1eed0(a1);
+    return hkpBroadPhase_dtor_1eed0(sweep);
 }

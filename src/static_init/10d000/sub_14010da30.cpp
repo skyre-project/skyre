@@ -31,16 +31,16 @@ extern "C" char DAT_141b58020[];
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
-extern "C" unsigned sub_14010da30(Struct_14010da30_a1* a1, char** a2) {
+extern "C" unsigned sub_14010da30(Struct_14010da30_a1* stringArray /* src: GUESS (medium) */, char** source /* src: GUESS (medium) */) {
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f.owner = (char*)a1;
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)&f, a1->unk08, 0x10);
+    f.owner = (char*)stringArray;
+    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&stringArray->unk10, (IAllocatorFunctor*)&f, stringArray->unk08, 0x10);
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
-    Struct_14010da30_e* e = (Struct_14010da30_e*)(*(char**)a1 + ((unsigned long long)idx << 4));
+    Struct_14010da30_e* e = (Struct_14010da30_e*)(*(char**)stringArray + ((unsigned long long)idx << 4));
     e->unk00 = 0;
     e->unk08 = 0;
-    char* p = *a2;
+    char* p = *source;
     char* d = str_Empty_19;
     char* src = p ? p : d;
     BSString_Set_0d710((BSStr*)e, src, 0);

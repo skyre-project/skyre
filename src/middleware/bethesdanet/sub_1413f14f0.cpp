@@ -24,38 +24,38 @@ extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" int DAT_1420d5024;
 
-extern "C" unsigned sub_1413f14f0(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, unsigned long long* a3) {
+extern "C" unsigned sub_1413f14f0(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, unsigned long long* members /* src: GUESS (medium) */) {
     Struct_1413f14f0_tbl* tbl;
     unsigned long long item;
 
-    if (a3[0] != a3[1])
-        a3[1] = a3[0];
-    a3[3] = 0;
+    if (members[0] != members[1])
+        members[1] = members[0];
+    members[3] = 0;
     unsigned status = FindJsonMember_e6be0(root, path, (void**)&tbl, 2);
     if (status)
         return status;
 
-    unsigned long long base = a3[0];
+    unsigned long long base = members[0];
     long long cur = tbl->unk38;
     unsigned long long count = tbl->unk30;
-    unsigned long long have = (base == a3[1]) ? 8 : (a3[2] - base) >> 3;
-    if (count > have && count > (a3[2] - base) >> 3) {
+    unsigned long long have = (base == members[1]) ? 8 : (members[2] - base) >> 3;
+    if (count > have && count > (members[2] - base) >> 3) {
         if (count > 0x1FFFFFFFFFFFFFFFull)
             std_vector_Xlen_a0400();
-        std_vector_Reallocate_a0260((long long*)a3, count);
+        std_vector_Reallocate_a0260((long long*)members, count);
         count = tbl->unk30;
     }
     long long end = tbl->unk38 + 0x48 * (long long)count;
     if (cur == end)
         return status;
     do {
-        unsigned long long* pos = (unsigned long long*)a3[1];
+        unsigned long long* pos = (unsigned long long*)members[1];
         item = cur;
-        if ((unsigned long long*)a3[0] == pos) {
-            unsigned long long need = a3[3] + 1;
+        if ((unsigned long long*)members[0] == pos) {
+            unsigned long long need = members[3] + 1;
             if (need <= 8) {
-                a3[need + 3] = cur;
-                ++a3[3];
+                members[need + 3] = cur;
+                ++members[3];
                 goto next;
             }
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
@@ -66,48 +66,48 @@ extern "C" unsigned sub_1413f14f0(char* root /* src: GUESS (medium) */, char* pa
                     bnet_ReportLog_bdk_memory((void*)3, "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
                                               "FixedVector size exceeded original capacity, memory will be allocated");
             }
-            unsigned long long* capEnd = (unsigned long long*)a3[2];
-            if (need > ((long long)capEnd - (long long)a3[0]) >> 3) {
+            unsigned long long* capEnd = (unsigned long long*)members[2];
+            if (need > ((long long)capEnd - (long long)members[0]) >> 3) {
                 if (need > 0x1FFFFFFFFFFFFFFFull)
                     std_vector_Xlen_a0400();
-                std_vector_Reallocate_a0260((long long*)a3, need);
-                capEnd = (unsigned long long*)a3[2];
+                std_vector_Reallocate_a0260((long long*)members, need);
+                capEnd = (unsigned long long*)members[2];
             }
             unsigned long long i = 0;
-            if (a3[3]) {
-                unsigned long long* src = a3 + 4;
+            if (members[3]) {
+                unsigned long long* src = members + 4;
                 do {
-                    unsigned long long* p = (unsigned long long*)a3[1];
-                    if ((unsigned long long*)a3[2] == p) {
-                        std_vector_Emplace_reallocate_9ece0(a3, (unsigned long long)p, src);
+                    unsigned long long* p = (unsigned long long*)members[1];
+                    if ((unsigned long long*)members[2] == p) {
+                        std_vector_Emplace_reallocate_9ece0(members, (unsigned long long)p, src);
                     } else {
                         *p = *src;
-                        a3[1] += 8;
+                        members[1] += 8;
                     }
-                    pos = (unsigned long long*)a3[1];
+                    pos = (unsigned long long*)members[1];
                     ++i;
                     ++src;
-                } while (i < a3[3]);
-                capEnd = (unsigned long long*)a3[2];
+                } while (i < members[3]);
+                capEnd = (unsigned long long*)members[2];
             } else {
-                pos = (unsigned long long*)a3[1];
+                pos = (unsigned long long*)members[1];
             }
             if (capEnd == pos) {
-                std_vector_Emplace_reallocate_9ece0(a3, (unsigned long long)pos, &item);
-                a3[3] = (a3[1] - a3[0]) >> 3;
+                std_vector_Emplace_reallocate_9ece0(members, (unsigned long long)pos, &item);
+                members[3] = (members[1] - members[0]) >> 3;
             } else {
                 *pos = cur;
-                a3[1] += 8;
-                a3[3] = (a3[1] - a3[0]) >> 3;
+                members[1] += 8;
+                members[3] = (members[1] - members[0]) >> 3;
             }
         } else {
-            if ((unsigned long long*)a3[2] == pos) {
-                std_vector_Emplace_reallocate_9ece0(a3, (unsigned long long)pos, &item);
-                a3[3] = (a3[1] - a3[0]) >> 3;
+            if ((unsigned long long*)members[2] == pos) {
+                std_vector_Emplace_reallocate_9ece0(members, (unsigned long long)pos, &item);
+                members[3] = (members[1] - members[0]) >> 3;
             } else {
                 *pos = cur;
-                a3[1] += 8;
-                a3[3] = (a3[1] - a3[0]) >> 3;
+                members[1] += 8;
+                members[3] = (members[1] - members[0]) >> 3;
             }
         }
     next:

@@ -23,11 +23,11 @@ extern "C" long long sub_140953450(FxDelegateArgs* self) {
         return FavoritesMenu_ActivateSelectedEntry(handler, 0);
     if (self->_numArgs == 0)
         return FavoritesMenu_ActivateSelectedEntry(handler, 0);
-    GFxValue* v2 = self->_args;
-    unsigned int f = v2->Type;
+    GFxValue* firstArg = self->_args;
+    unsigned int f = firstArg->Type;
     if ((unsigned char)(f & 0x8f) != 3)
         return FavoritesMenu_ActivateSelectedEntry(handler, 0);
-    double d = *(double*)&(*(void**)&v2->Value);
+    double d = *(double*)&(*(void**)&firstArg->Value);
     if (d == 0.0) {
         long long r = ((long long (*)())BGSEquipSlot_GetRightHandSlot)();
         return FavoritesMenu_ActivateSelectedEntry(handler, r);

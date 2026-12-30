@@ -19,13 +19,14 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" long long GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d0f930(GASFnCall* fnCall) {
     char result;
     if (fnCall->NArgs >= 1) {
         long long ctx = (long long)fnCall->Env;
-        char* v3 = (char*)GASFnCall_Arg((char*)fnCall, 0);
+        char* nameSlot = (char*)GASFnCall_Arg((char*)fnCall, 0);
         long long propertyName;
-        GASValue_ToStringImpl(v3, &propertyName, ctx, -1, 0);
+        GASValue_ToStringImpl(nameSlot, &propertyName, ctx, -1, 0);
         void* obj = fnCall->ThisPtr;
         char unwatched = (*(char (**)(void*, long long, long long*))(*(char**)obj + 0xa0))(
             obj, (long long)fnCall->Env + 0xf0, &propertyName);
@@ -34,9 +35,9 @@ extern "C" char sub_140d0f930(GASFnCall* fnCall) {
         GASValue_DropRefs((unsigned char*)object);
         *(uint8_t*)&object->unk08 = unk08;
         object->T = 2;
-        Struct_140d0f930_v8* v8 = (Struct_140d0f930_v8*)propertyName;
-        if ((v8->unk10)-- == 1)
-            GASStringNode_ReleaseNode((Obj*)v8);
+        Struct_140d0f930_v8* nameNode = (Struct_140d0f930_v8*)propertyName;
+        if ((nameNode->unk10)-- == 1)
+            GASStringNode_ReleaseNode((Obj*)nameNode);
         return result;
     }
     GASValue* falseResult = fnCall->Result;

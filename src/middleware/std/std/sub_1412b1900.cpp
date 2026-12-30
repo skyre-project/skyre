@@ -24,10 +24,10 @@ static_assert(sizeof(Struct_1412b1900_dst) == 0x18, "Struct_1412b1900_dst layout
 extern "C" char DAT_141ad84a0[];
 extern "C" void std_function_ctor_abb60(void* dst, void* src);  // 1412abb60
 
-extern "C" void* sub_1412b1900(Struct_1412b1900_src* src, Struct_1412b1900_dst* a2) {
-    Struct_1412b1900_dst* dst = a2;
+extern "C" void* sub_1412b1900(Struct_1412b1900_src* src, Struct_1412b1900_dst* dest /* src: GUESS (medium) */) {
+    Struct_1412b1900_dst* dst = dest;
     dst->unk00 = std_Func_impl_no_alloc_lambda_1459e3345bd16f8390f2a6d7e256b9ad_void_BSPlatform_BNetResult_unsigned_int64_vftab;
     dst->unk08 = src->unk08;
     std_function_ctor_abb60(&dst->unk10, &src->unk10);
-    return a2;
+    return dest;
 }

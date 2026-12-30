@@ -4,29 +4,30 @@
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_140e2b410(Struct_140e279d0* a1, Struct_140e279d0* a2, size_t a3) {
-    void* p = a1->unk00;
-    size_t v5;
-    if (a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e2b410(Struct_140e279d0* self /* src: GUESS (medium) */, Struct_140e279d0* a2, size_t newCount /* src: GUESS (medium) */) {
+    void* p = self->unk00;
+    size_t capacity;
+    if (newCount) {
         void* mm = GMemory_pGlobalHeap;
-        v5 = (a3 + 3) & ~(size_t)3;
+        capacity = (newCount + 3) & ~(size_t)3;
         if (p) {
-            a1->unk00 = ((GMemoryHeap*)mm)->vtbl->Realloc((GMemoryHeap*)mm, p, v5 << 5);
-            a1->unk10 = (void*)v5;
+            self->unk00 = ((GMemoryHeap*)mm)->vtbl->Realloc((GMemoryHeap*)mm, p, capacity << 5);
+            self->unk10 = (void*)capacity;
             return;
         }
         unsigned flag = 0x103;
-        a1->unk00 = ((GMemoryHeap*)mm)->vtbl->Alloc_A((GMemoryHeap*)mm, v5 << 5, &flag);
-        a1->unk10 = (void*)v5;
+        self->unk00 = ((GMemoryHeap*)mm)->vtbl->Alloc_A((GMemoryHeap*)mm, capacity << 5, &flag);
+        self->unk10 = (void*)capacity;
         return;
     }
-    v5 = 0;
+    capacity = 0;
     if (p) {
         void* mm = GMemory_pGlobalHeap;
         ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, p);
-        a1->unk00 = 0;
-        a1->unk10 = 0;
+        self->unk00 = 0;
+        self->unk10 = 0;
         return;
     }
-    a1->unk10 = (void*)v5;
+    self->unk10 = (void*)capacity;
 }

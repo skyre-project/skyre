@@ -10,17 +10,18 @@ extern "C" bool ReturnFalse_74e20();  // 141274e20
 extern "C" long long sub_141253100(void*, void*);
 extern "C" void BNetLogin_NotifyWaiters(int);  // 14060f8d0
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14060fa00() {
     g_BNetLogin_PendingRequestId = -1;
     if (ReturnFalse_74e20()) {
         BNetLogin_NotifyWaiters(0);
         return;
     }
-    s64 v0[9];
-    v0[0] = (unsigned long long)std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
-    v0[1] = (unsigned long long)BNetLogin_OnResult_Thunk;
-    v0[7] = (unsigned long long)v0;
-    s64 r = sub_141253100(g_pBSPlatform_BSBethesdaPlatform, v0);
+    s64 requestSlots[9];
+    requestSlots[0] = (unsigned long long)std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
+    requestSlots[1] = (unsigned long long)BNetLogin_OnResult_Thunk;
+    requestSlots[7] = (unsigned long long)requestSlots;
+    s64 r = sub_141253100(g_pBSPlatform_BSBethesdaPlatform, requestSlots);
     g_BNetLogin_PendingRequestId = r;
     if (r == -1)
         BNetLogin_NotifyWaiters(0x1e);

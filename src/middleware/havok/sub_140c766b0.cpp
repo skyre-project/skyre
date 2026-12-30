@@ -9,6 +9,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkBinaryPackfileWriter* sub_140c766b0(hkBinaryPackfileWriter* self, char flags) {
     hkBinaryPackfileWriter_dtor_75450((void**)self);
     if (!(flags & 1))
@@ -18,13 +19,13 @@ extern "C" hkBinaryPackfileWriter* sub_140c766b0(hkBinaryPackfileWriter* self, c
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int v5;
+    unsigned int allocSize;
     if (memSizeAndFlags == 0xFFFF)
-        v5 = 0x148;
+        allocSize = 0x148;
     else
-        v5 = memSizeAndFlags;
+        allocSize = memSizeAndFlags;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, allocSize);
     return self;
 }

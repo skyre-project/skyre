@@ -25,7 +25,7 @@ extern "C" char* GASFnCall_Arg(char* self, int depth);  // 140d0c7f0
 extern "C" char* GASValue_ToObject(char* self, char* environment);  // 140d0e3b0
 extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" float* GASMatrixObject_GetMatrixTwips(char* self, float* out, char* env);  // 140da2a90
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" void* GFxSprite_AcquirePath(GFxSprite* self, unsigned char newShapeFlag);  // 140d5b600
 extern "C" __int64 GFxDrawingContext_SetBitmapFill(char* self, int fillType, void* pimageRes, void* mtx);  // 140e072d0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
@@ -36,6 +36,7 @@ struct Mat2x3 {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d589f0(GASFnCall* object /* src: GUESS (low) */) {
     GFxSprite* sprite = GFx_SpriteGetTarget((char*)object);
     if (!sprite)
@@ -43,8 +44,8 @@ extern "C" void sub_140d589f0(GASFnCall* object /* src: GUESS (low) */) {
     if (object->NArgs <= 0)
         return;
 
-    char* v4 = GASFnCall_Arg((char*)object, 0);
-    Struct_140d589f0_v5* bitmapObject = (Struct_140d589f0_v5*)GASValue_ToObject(v4, (char*)(void*)object->Env);
+    char* bitmapArgument = GASFnCall_Arg((char*)object, 0);
+    Struct_140d589f0_v5* bitmapObject = (Struct_140d589f0_v5*)GASValue_ToObject(bitmapArgument, (char*)(void*)object->Env);
     if (!bitmapObject)
         return;
 
@@ -74,8 +75,8 @@ extern "C" void sub_140d589f0(GASFnCall* object /* src: GUESS (low) */) {
                     }
                 }
                 if (object->NArgs > 2) {
-                    char* v12 = GASFnCall_Arg((char*)object, 2);
-                    bool isSet = GASValue_ToBool(v12, (long long)(void*)object->Env);
+                    char* setArgument = GASFnCall_Arg((char*)object, 2);
+                    bool isSet = GASValue_ToBool(setArgument, (long long)(void*)object->Env);
                     if (object->NArgs > 3) {
                         char* repeatArgument = GASFnCall_Arg((char*)object, 3);
                         if (GASValue_ToBool(repeatArgument, (long long)(void*)object->Env)) {

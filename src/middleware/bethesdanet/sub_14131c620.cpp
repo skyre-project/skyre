@@ -8,11 +8,11 @@
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void* SessionOperation_ctor_b36a0(void*, void*, void*, void*);  // 1413b36a0
-extern "C" void* bnet_DeleteTask_1d770(void* a1);  // 14131d770
+extern "C" void* bnet_DeleteTask_1d770(void* self);  // 14131d770
 
-extern "C" void** sub_14131c620(void** a1, void* operation /* src: GUESS (medium) */, void* a3, void* callback /* src: GUESS (medium) */) {
+extern "C" void** sub_14131c620(void** out /* src: GUESS (medium) */, void* operation /* src: GUESS (medium) */, void* a3, void* callback /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x168);
-    a1[0] = SessionOperation_ctor_b36a0(memory, operation, a3, callback);
-    a1[1] = (void*)bnet_DeleteTask_1d770;
-    return a1;
+    out[0] = SessionOperation_ctor_b36a0(memory, operation, a3, callback);
+    out[1] = (void*)bnet_DeleteTask_1d770;
+    return out;
 }

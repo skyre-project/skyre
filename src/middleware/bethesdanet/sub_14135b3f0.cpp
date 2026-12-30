@@ -47,63 +47,64 @@ struct P2 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 #pragma strict_gs_check(on)
-extern "C" void* sub_14135b3f0(void* self, long long* a2, unsigned char* a3, const wchar_t* a4) {
+extern "C" void* sub_14135b3f0(void* self, long long* sharedSession /* src: GUESS (medium) */, unsigned char* requestInfo /* src: GUESS (medium) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     P2 tokenSession;
     P2 languageSession;
-    long long v21[506];
+    long long urlBuffer[506];
     Struct_14135b3f0_v8* url;
     const char* s;
     Struct_14135b3f0_rcx* rcx;
 
-    bnet_Url_ctor((char*)v21, str_ugcmodsV2Content_4);
-    url = (Struct_14135b3f0_v8*)bnet_Url_ctor((char*)v21, str_ugcmodsV2Content_4);
-    bnet_Url_AppendPath((char*)v21, *(const char**)a3);
-    bnet_Url_AppendPath((char*)v21, str_releaseNotes);
-    if (a3[9]) {
-        const char* v9 = str_false;
-        if (a3[8])
-            v9 = str_true;
-        bnet_Url_AppendParameter(v21, str_draft, v9);
+    bnet_Url_ctor((char*)urlBuffer, str_ugcmodsV2Content_4);
+    url = (Struct_14135b3f0_v8*)bnet_Url_ctor((char*)urlBuffer, str_ugcmodsV2Content_4);
+    bnet_Url_AppendPath((char*)urlBuffer, *(const char**)requestInfo);
+    bnet_Url_AppendPath((char*)urlBuffer, str_releaseNotes);
+    if (requestInfo[9]) {
+        const char* draftText = str_false;
+        if (requestInfo[8])
+            draftText = str_true;
+        bnet_Url_AppendParameter(urlBuffer, str_draft, draftText);
     }
     if (((long long*)url)[2] == *(long long*)url)
         s = (const char*)&url->unk20;
     else
         s = (const char*)*(long long*)url;
-    bnet_Mods_GetReleaseNotesRequest_Base_ctor(self, 10, s, 0, a4, false, false);
-    if (v21[0]) {
+    bnet_Mods_GetReleaseNotesRequest_Base_ctor(self, 10, s, 0, contentType, false, false);
+    if (urlBuffer[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)v21[0]);
-        v21[0] = 0;
-        v21[1] = 0;
-        v21[2] = 0;
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)urlBuffer[0]);
+        urlBuffer[0] = 0;
+        urlBuffer[1] = 0;
+        urlBuffer[2] = 0;
     }
     *(void**)self = DAT_141af55f8;
     bnet_Request_AddStandardHeaders(self);
     languageSession.a = 0;
     languageSession.b = 0;
-    rcx = (Struct_14135b3f0_rcx*)a2[1];
+    rcx = (Struct_14135b3f0_rcx*)sharedSession[1];
     if (rcx) {
         _InterlockedIncrement((volatile long*)&rcx->unk08);
-        rcx = (Struct_14135b3f0_rcx*)a2[1];
+        rcx = (Struct_14135b3f0_rcx*)sharedSession[1];
     }
-    languageSession.a = *a2;
+    languageSession.a = *sharedSession;
     languageSession.b = (long long)rcx;
     bnet_Request_AddSessionToken(self, &languageSession, true);
-    if (a3[0x18]) {
+    if (requestInfo[0x18]) {
         tokenSession.a = 0;
         tokenSession.b = 0;
-        rcx = (Struct_14135b3f0_rcx*)a2[1];
+        rcx = (Struct_14135b3f0_rcx*)sharedSession[1];
         if (rcx) {
             _InterlockedIncrement((volatile long*)&rcx->unk08);
-            rcx = (Struct_14135b3f0_rcx*)a2[1];
+            rcx = (Struct_14135b3f0_rcx*)sharedSession[1];
         }
-        tokenSession.a = *a2;
+        tokenSession.a = *sharedSession;
         tokenSession.b = (long long)rcx;
         AddLanguageHeader(self, &tokenSession);
     }
     {
-        volatile long* urlStorage = (volatile long*)a2[1];
+        volatile long* urlStorage = (volatile long*)sharedSession[1];
         if (urlStorage) {
             if (_InterlockedExchangeAdd(urlStorage + 2, -1) == 1) {
                 (**(void (***)(volatile long*))urlStorage)(urlStorage);

@@ -5,9 +5,10 @@
 
 extern "C" void sub_1414809a0(void* a, void* b, void* c, void* d, void* e);
 
-extern "C" void* sub_141487800(void** a1, void* a2, __m128i* a3, void* runner /* src: GUESS (medium) */, long long source /* src: GUESS (medium) */) {
-    void* connection = *a1;
-    __m128i v8 = *a3;
-    sub_1414809a0(connection, a2, &v8, runner, (void*)source);
-    return a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141487800(void** socketRef /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, __m128i* argument /* src: GUESS (medium) */, void* runner /* src: GUESS (medium) */, long long source /* src: GUESS (medium) */) {
+    void* connection = *socketRef;
+    __m128i argumentCopy = *argument;
+    sub_1414809a0(connection, out, &argumentCopy, runner, (void*)source);
+    return out;
 }

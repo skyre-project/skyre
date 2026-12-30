@@ -65,7 +65,7 @@ struct TempCdBody {
 };
 }  // namespace
 
-extern "C" void sub_140c8dd90(hkpShapeCollectionAgent* a1, hkpCdBody* a2, uint64_t a3, uint64_t a4, hkpCdBodyPairCollector* a5) {
+extern "C" void sub_140c8dd90(hkpShapeCollectionAgent* self /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, uint64_t ctxA /* src: GUESS (medium) */, uint64_t ctxB /* src: GUESS (medium) */, hkpCdBodyPairCollector* collectorOut /* src: GUESS (medium) */) {
     Struct_140c8dd90_mon* mon = (Struct_140c8dd90_mon*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8dd90_cur* cur = (Struct_140c8dd90_cur*)mon->unk08;
     if ((uint64_t)cur < mon->unk18) {
@@ -74,15 +74,15 @@ extern "C" void sub_140c8dd90(hkpShapeCollectionAgent* a1, hkpCdBody* a2, uint64
         mon->unk08 = (uint64_t)&cur->unk10;
     }
 
-    hkpShape* shape = a2->shape;
+    hkpShape* shape = bodyA->shape;
     void* container = shape->getContainer();
 
-    Struct_140c8dd90_entry* entry = (Struct_140c8dd90_entry*)a1->agents.data;
-    int idx = a1->agents.size - 1;
-    uint64_t motion = (uint64_t)a2->motion;
+    Struct_140c8dd90_entry* entry = (Struct_140c8dd90_entry*)self->agents.data;
+    int idx = self->agents.size - 1;
+    uint64_t motion = (uint64_t)bodyA->motion;
 
     TempCdBody tempBody;
-    tempBody.m_parent = a2;
+    tempBody.m_parent = bodyA;
     tempBody.m_motion = motion;
 
     char shapeBuffer[512];
@@ -97,9 +97,9 @@ extern "C" void sub_140c8dd90(hkpShapeCollectionAgent* a1, hkpCdBody* a2, uint64
 
             void* subAgent = entry->unk08;
             (*(void(__fastcall**)(void*, TempCdBody*, uint64_t, uint64_t, char*))(*(uint64_t*)subAgent + 0x18))(
-                subAgent, &tempBody, a3, a4, (char*)a5);
+                subAgent, &tempBody, ctxA, ctxB, (char*)collectorOut);
 
-            if ((char)a5->earlyOut != 0)
+            if ((char)collectorOut->earlyOut != 0)
                 break;
 
             ++entry;

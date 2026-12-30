@@ -20,23 +20,24 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" hkaMirroredSkeleton* hkaMirroredSkeleton_ctor(void* self, void* skeleton);  // 140bfbdd0
 extern "C" long long hkaMirroredSkeleton_setAllBoneInvariantsFromReferencePose(void* self, void* worldAxis, float tolerance);  // 140bfc170
 extern "C" void hkaMirroredSkeleton_setBonePairMap(char* a, char* b, char* c);  // 140bfc6e0
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140affeb0(hkbCharacterSetup* self) {
     if (self->mirroredSkeleton) return self->mirroredSkeleton;
-    hkbCharacterData* v2 = self->data;
-    if (!v2) return self->mirroredSkeleton;
-    hkbMirroredSkeletonInfo* v3 = v2->mirroredSkeletonInfo;
-    if (!v3) return self->mirroredSkeleton;
+    hkbCharacterData* charData = self->data;
+    if (!charData) return self->mirroredSkeleton;
+    hkbMirroredSkeletonInfo* mirrorInfo = charData->mirroredSkeletonInfo;
+    if (!mirrorInfo) return self->mirroredSkeleton;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    hkaMirroredSkeleton* v5 = (hkaMirroredSkeleton*)obj->blockAlloc(0x50);
-    v5->memSizeAndFlags = 0x50;
-    char* v6 = (char*)hkaMirroredSkeleton_ctor(v5, self->animationSkeleton);
-    char* v7 = (char*)(*(hkaSkeleton**)&self->mirroredSkeleton);
-    if (v7 && v7 != v6) hkReferencedObject_RemoveReference((RefObj*)v7);
-    self->mirroredSkeleton = v6;
-    hkaMirroredSkeleton_setBonePairMap(v6, (char*)v3->bonePairMap.data, (char*)(uintptr_t)*(unsigned int*)&v3->bonePairMap.size);
-    hkaSkeleton* v9 = (hkaSkeleton*)self->mirroredSkeleton;
-    __m128i v11 = (*(const __m128i*)&v3->mirrorAxis.x);
-    hkaMirroredSkeleton_setAllBoneInvariantsFromReferencePose(v9, &v11, kFloat_0p1);
+    hkaMirroredSkeleton* rawMirror = (hkaMirroredSkeleton*)obj->blockAlloc(0x50);
+    rawMirror->memSizeAndFlags = 0x50;
+    char* mirrorSkel = (char*)hkaMirroredSkeleton_ctor(rawMirror, self->animationSkeleton);
+    char* oldMirror = (char*)(*(hkaSkeleton**)&self->mirroredSkeleton);
+    if (oldMirror && oldMirror != mirrorSkel) hkReferencedObject_RemoveReference((RefObj*)oldMirror);
+    self->mirroredSkeleton = mirrorSkel;
+    hkaMirroredSkeleton_setBonePairMap(mirrorSkel, (char*)mirrorInfo->bonePairMap.data, (char*)(uintptr_t)*(unsigned int*)&mirrorInfo->bonePairMap.size);
+    hkaSkeleton* mirrorNow = (hkaSkeleton*)self->mirroredSkeleton;
+    __m128i mirrorAxisVec = (*(const __m128i*)&mirrorInfo->mirrorAxis.x);
+    hkaMirroredSkeleton_setAllBoneInvariantsFromReferencePose(mirrorNow, &mirrorAxisVec, kFloat_0p1);
     return self->mirroredSkeleton;
 }

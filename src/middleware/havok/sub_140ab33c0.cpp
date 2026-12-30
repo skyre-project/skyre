@@ -32,39 +32,39 @@ extern "C" void hkStackTracer_DebugOutput(const char*);  // 140ab31d0
 extern "C" void* DAT_1420be0b0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140ab33c0(Struct_140ab33c0_a1* a1) {
+extern "C" void sub_140ab33c0(Struct_140ab33c0_a1* table /* src: GUESS (medium) */) {
     wchar_t DstBuf[268];
     size_t PtNumOfCharConverted;
     mbstowcs_s(&PtNumOfCharConverted, DstBuf, 0x104, (const char*)DAT_1420be0b0, -1);
     HMODULE h = LoadLibraryW(DstBuf);
-    *(HMODULE*)a1 = h;
+    *(HMODULE*)table = h;
     if (!h)
         hkStackTracer_DebugOutput("Havok StackTracer: hkStackTracer: Unable to load dbghelp.dll\r\n");
     HMODULE k = LoadLibraryW(L"kernel32.dll");
-    *(HMODULE*)a1->unk08 = k;
+    *(HMODULE*)table->unk08 = k;
     if (!k)
         hkStackTracer_DebugOutput("Havok StackTracer: hkStackTracer: Unable to load kernel32.dll\r\n");
-    if (*(HMODULE*)a1) {
-        a1->unk10 = 1;
-        a1->unk18 = (void*)GetProcAddress(*(HMODULE*)a1, "SymInitialize");
-        void* procAddress = (void*)GetProcAddress(*(HMODULE*)a1, "SymRefreshModuleList");
-        a1->unk20 = procAddress;
+    if (*(HMODULE*)table) {
+        table->unk10 = 1;
+        table->unk18 = (void*)GetProcAddress(*(HMODULE*)table, "SymInitialize");
+        void* procAddress = (void*)GetProcAddress(*(HMODULE*)table, "SymRefreshModuleList");
+        table->unk20 = procAddress;
         if (!procAddress)
             hkStackTracer_DebugOutput("Havok StackTracer: Could not load symbol SymRefreshModuleList from dbghelp.dll, version too old, but"
                                       " will continue without it.\r\n");
-        a1->unk28 = (void*)GetProcAddress(*(HMODULE*)a1, "SymGetOptions");
-        a1->unk30 = (void*)GetProcAddress(*(HMODULE*)a1, "SymSetOptions");
-        a1->unk38 = (void*)GetProcAddress(*(HMODULE*)a1, "SymGetSymFromAddr64");
-        a1->unk40 = (void*)GetProcAddress(*(HMODULE*)a1, "StackWalk64");
-        a1->unk48 = (void*)GetProcAddress(*(HMODULE*)a1, "SymFunctionTableAccess64");
-        a1->unk50 = (void*)GetProcAddress(*(HMODULE*)a1, "SymGetModuleBase64");
-        a1->unk58 = (void*)GetProcAddress(*(HMODULE*)a1, "SymGetLineFromAddr64");
-        a1->unk60 = (void*)GetProcAddress(*(HMODULE*)a1, "SymCleanup");
-        a1->unk68 = (void*)GetProcAddress(*(HMODULE*)a1->unk08, "RtlCaptureContext");
-        a1->unk70 = (void*)GetProcAddress(*(HMODULE*)a1->unk08, "RtlCaptureStackBackTrace");
-        int v26 = (*(int (**)(void))(&a1->unk28))();
-        (*(void (**)(unsigned int))(&a1->unk30))(v26 | 0x80000010);
+        table->unk28 = (void*)GetProcAddress(*(HMODULE*)table, "SymGetOptions");
+        table->unk30 = (void*)GetProcAddress(*(HMODULE*)table, "SymSetOptions");
+        table->unk38 = (void*)GetProcAddress(*(HMODULE*)table, "SymGetSymFromAddr64");
+        table->unk40 = (void*)GetProcAddress(*(HMODULE*)table, "StackWalk64");
+        table->unk48 = (void*)GetProcAddress(*(HMODULE*)table, "SymFunctionTableAccess64");
+        table->unk50 = (void*)GetProcAddress(*(HMODULE*)table, "SymGetModuleBase64");
+        table->unk58 = (void*)GetProcAddress(*(HMODULE*)table, "SymGetLineFromAddr64");
+        table->unk60 = (void*)GetProcAddress(*(HMODULE*)table, "SymCleanup");
+        table->unk68 = (void*)GetProcAddress(*(HMODULE*)table->unk08, "RtlCaptureContext");
+        table->unk70 = (void*)GetProcAddress(*(HMODULE*)table->unk08, "RtlCaptureStackBackTrace");
+        int options = (*(int (**)(void))(&table->unk28))();
+        (*(void (**)(unsigned int))(&table->unk30))(options | 0x80000010);
         HANDLE CurrentProcess = GetCurrentProcess();
-        (*(void (**)(HANDLE, void*, int))(&a1->unk18))(CurrentProcess, nullptr, 1);
+        (*(void (**)(HANDLE, void*, int))(&table->unk18))(CurrentProcess, nullptr, 1);
     }
 }

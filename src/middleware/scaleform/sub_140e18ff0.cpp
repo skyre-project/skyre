@@ -28,6 +28,7 @@ struct Obj {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" uint32_t sub_140e18ff0(Obj* self, uint32_t offset) {
     Buffer* buf = self->buf;
     if (buf->size < offset + 15) {
@@ -87,16 +88,16 @@ extern "C" uint32_t sub_140e18ff0(Obj* self, uint32_t offset) {
     self->field50 = v50;
 
     p = self->buf->data;
-    uint32_t v18 = p[cur] | ((p[cur + 1] | ((p[cur + 2] | (static_cast<uint32_t>(p[cur + 3]) << 8)) << 8)) << 8);
+    uint32_t recordCount = p[cur] | ((p[cur + 1] | ((p[cur + 2] | (static_cast<uint32_t>(p[cur + 3]) << 8)) << 8)) << 8);
     cur += 4;
-    self->field18 = v18;
+    self->field18 = recordCount;
 
     p = self->buf->data;
     uint32_t v1C_rel = p[cur] | ((p[cur + 1] | ((p[cur + 2] | (static_cast<uint32_t>(p[cur + 3]) << 8)) << 8)) << 8);
     uint32_t v1C = cur + 4 + v1C_rel;
     self->field1C = v1C;
 
-    uint32_t pos = v1C + 8 * v18;
+    uint32_t pos = v1C + 8 * recordCount;
     p = self->buf->data;
     uint32_t b0 = p[pos];
     uint32_t val;

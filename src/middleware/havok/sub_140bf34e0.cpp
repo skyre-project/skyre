@@ -18,8 +18,9 @@ struct ArrData;
 extern "C" char DAT_141a09e10[];
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" void hkaRagdollInstance_commonInit(hkaRagdollInstance* self, PtrArr* a2, PtrArr* a3, void* a4);  // 140bf51f0
+extern "C" void hkaRagdollInstance_commonInit(hkaRagdollInstance* self, PtrArr* bodyList, PtrArr* constraintList, void* newSkeleton);  // 140bf51f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkaRagdollInstance* sub_140bf34e0(hkaRagdollInstance* self, char* rigidBodies, char* constraints, Struct_140bf34e0_a4* skeleton) {
     *(int*)&self->memSizeAndFlags = 0x1ffff;
     *(void**)self = hkaRagdollInstance_vftable;
@@ -39,10 +40,10 @@ extern "C" hkaRagdollInstance* sub_140bf34e0(hkaRagdollInstance* self, char* rig
     int capacity = self->boneToRigidBodyMap.capacityAndFlags & 0x3fffffff;
     if (capacity < unk30) {
         int doubledCapacity = 2 * capacity;
-        int v10 = skeleton->unk30;
+        int newCapacity = skeleton->unk30;
         if (unk30 < doubledCapacity)
-            v10 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->boneToRigidBodyMap, v10, 4);
+            newCapacity = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->boneToRigidBodyMap, newCapacity, 4);
     }
     self->boneToRigidBodyMap.size = unk30;
     if (skeleton->unk30 > 0) {

@@ -53,19 +53,19 @@ struct CSGuard {
 };
 }
 
-extern "C" void** sub_1412ed720(void** a1, void** out /* src: GUESS (medium) */) {
-    Struct_1412ed720_v4* outerState = (Struct_1412ed720_v4*)a1[1];
+extern "C" void** sub_1412ed720(void** weakRef /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
+    Struct_1412ed720_v4* outerState = (Struct_1412ed720_v4*)weakRef[1];
     if (outerState) {
         CSGuard outer((char*)&outerState->unk10);
-        Struct_1412ed720_v6* innerState = (Struct_1412ed720_v6*)a1[1];
+        Struct_1412ed720_v6* innerState = (Struct_1412ed720_v6*)weakRef[1];
         Struct_1412ed720_v7* sharedObject = 0;
         if (innerState) {
             CSGuard inner((char*)&innerState->unk10);
-            sharedObject = (Struct_1412ed720_v7*)a1[0];
+            sharedObject = (Struct_1412ed720_v7*)weakRef[0];
         }
         if (innerState && sharedObject) {
             Struct_1412ed720_v8* unk18 = (Struct_1412ed720_v8*)sharedObject->unk18;
-            out[0] = a1[0];
+            out[0] = weakRef[0];
             out[1] = unk18;
             if (unk18)
                 cs_enter(&unk18->unk10);

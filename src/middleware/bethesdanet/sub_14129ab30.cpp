@@ -10,10 +10,11 @@ struct CleanupGuard {
     }
 };
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_14129ab30(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CleanupGuard g;
-    void** v9 = out;
-    void** functional = bnet_std_Functional_ctor_991d0(&g.p, (long long)&v9, buffer, room);
+    void** outCopy = out;
+    void** functional = bnet_std_Functional_ctor_991d0(&g.p, (long long)&outCopy, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

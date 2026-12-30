@@ -17,6 +17,7 @@ extern "C" unsigned DAT_1421a3ef8;
 extern "C" void BSSimpleList_Clear_16020(void* a, void* b, void* c, void* d);  // 140216020
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1417423c0() {
   Struct_1417423c0_i* i = (Struct_1417423c0_i*)g_pListNode;
   void** result = 0;
@@ -24,10 +25,10 @@ extern "C" void* sub_1417423c0() {
     result = (void**)&i->unk08;
     i = (Struct_1417423c0_i*)*result;
     *result = 0;
-    void* v2 = g_pListNode;
-    if (v2) {
-      ((void (*)(void*))BSSimpleList_Clear_16020)(v2);
-      result = (void**)((void* (*)(void*, int))operator_delete_sized)(v2, 0x10);
+    void* freedNode = g_pListNode;
+    if (freedNode) {
+      ((void (*)(void*))BSSimpleList_Clear_16020)(freedNode);
+      result = (void**)((void* (*)(void*, int))operator_delete_sized)(freedNode, 0x10);
     }
     g_pListNode = i;
   }

@@ -62,9 +62,10 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_140dbed70(Struct_140dbed70_a1* self, long long* stringContext /* src: GUESS (medium) */, Struct_140dbed70_a3* pprototype /* src: GUESS (medium) */, long long* constructor /* src: GUESS (medium) */) {
     unsigned char buffer[56];
     unsigned char flags;
@@ -72,10 +73,10 @@ extern "C" char* sub_140dbed70(Struct_140dbed70_a1* self, long long* stringConte
     self->__vftable = DAT_141a355d0;
     self->objectInterfaceVtable = DAT_141a35618;
     if (!self->pProto) {
-        long long* v8 = (long long*)(*stringContext + 0x280);
+        long long* memberKey = (long long*)(*stringContext + 0x280);
         flags = 3;
         buffer[0] = 0xA;
-        GASObject_SetMemberRaw((long long*)&self->objectInterfaceVtable, stringContext, v8, (char*)buffer, &flags);
+        GASObject_SetMemberRaw((long long*)&self->objectInterfaceVtable, stringContext, memberKey, (char*)buffer, &flags);
         GASValue_dtor((char*)buffer);
     }
     if (pprototype)

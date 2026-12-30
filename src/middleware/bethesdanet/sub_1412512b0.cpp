@@ -23,33 +23,33 @@ __forceinline void VisitF(char* o, float f) {
     (*(void (**)(void*, float))(*(char**)o + 8))(o, f);
 }
 }
-extern "C" __int64 sub_1412512b0(Struct_1412512b0_a1* a1, PathingStreamSaveGame* a2) {
-    VisitF((char*)a2, a1->unk18);
-    unsigned n = a1->unk10;
-    ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(a2))->DoWrite_4)(a2, n);
+extern "C" __int64 sub_1412512b0(Struct_1412512b0_a1* sampleTrail /* src: GUESS (medium) */, PathingStreamSaveGame* saveStream /* src: GUESS (medium) */) {
+    VisitF((char*)saveStream, sampleTrail->unk18);
+    unsigned n = sampleTrail->unk10;
+    ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(saveStream))->DoWrite_4)(saveStream, n);
     if (n) {
         ptrdiff_t off = 0;
         do {
-            char* b = a1->unk00;
-            VisitF((char*)a2, *(float*)(b + off));
-            VisitF((char*)a2, *(float*)(b + off + 0x4));
-            VisitF((char*)a2, *(float*)(b + off + 0x8));
-            VisitF((char*)a2, *(float*)(b + off + 0xc));
-            VisitF((char*)a2, *(float*)(b + off + 0x10));
-            VisitF((char*)a2, *(float*)(b + off + 0x14));
-            VisitF((char*)a2, *(float*)(b + off + 0x18));
-            VisitF((char*)a2, *(float*)(b + off + 0x1c));
-            VisitF((char*)a2, *(float*)(b + off + 0x20));
-            VisitF((char*)a2, *(float*)(b + off + 0x24));
-            VisitF((char*)a2, *(float*)(b + off + 0x28));
-            VisitF((char*)a2, *(float*)(b + off + 0x2c));
-            VisitF((char*)a2, *(float*)(b + off + 0x30));
+            char* b = sampleTrail->unk00;
+            VisitF((char*)saveStream, *(float*)(b + off));
+            VisitF((char*)saveStream, *(float*)(b + off + 0x4));
+            VisitF((char*)saveStream, *(float*)(b + off + 0x8));
+            VisitF((char*)saveStream, *(float*)(b + off + 0xc));
+            VisitF((char*)saveStream, *(float*)(b + off + 0x10));
+            VisitF((char*)saveStream, *(float*)(b + off + 0x14));
+            VisitF((char*)saveStream, *(float*)(b + off + 0x18));
+            VisitF((char*)saveStream, *(float*)(b + off + 0x1c));
+            VisitF((char*)saveStream, *(float*)(b + off + 0x20));
+            VisitF((char*)saveStream, *(float*)(b + off + 0x24));
+            VisitF((char*)saveStream, *(float*)(b + off + 0x28));
+            VisitF((char*)saveStream, *(float*)(b + off + 0x2c));
+            VisitF((char*)saveStream, *(float*)(b + off + 0x30));
             off += 0x34;
         } while (--n);
     }
-    VisitF((char*)a2, a1->unk1C);
-    VisitF((char*)a2, a1->unk20);
-    VisitF((char*)a2, a1->unk24);
-    VisitF((char*)a2, a1->unk28);
-    return ((__int64 (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(a2))->DoWrite_1)(a2, a1->unk2C);
+    VisitF((char*)saveStream, sampleTrail->unk1C);
+    VisitF((char*)saveStream, sampleTrail->unk20);
+    VisitF((char*)saveStream, sampleTrail->unk24);
+    VisitF((char*)saveStream, sampleTrail->unk28);
+    return ((__int64 (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(saveStream))->DoWrite_1)(saveStream, sampleTrail->unk2C);
 }

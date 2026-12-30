@@ -21,7 +21,7 @@ struct VObj;
 
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** rootHandle, void* arrayObj, int index, void* tag);  // 140cf5820
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 
@@ -57,10 +57,10 @@ struct GFxVal {
 };
 }
 
-extern "C" void sub_140571900(Struct_140571900_a1* a1, const char* a2, GFxVal* a3) {
+extern "C" void sub_140571900(Struct_140571900_a1* menu /* src: GUESS (high) */, const char* fileName /* src: GUESS (high) */, GFxVal* dataObject /* src: GUESS (high) */) {
     unsigned int count;
-    if ((a1->unk88 & 0x8f) == 7)
-        count = GFxValue_ObjectInterface_GetArraySize((char*)a1->unk80, (char*)a1->unk90);
+    if ((menu->unk88 & 0x8f) == 7)
+        count = GFxValue_ObjectInterface_GetArraySize((char*)menu->unk80, (char*)menu->unk90);
     else
         count = 0;
 
@@ -68,13 +68,13 @@ extern "C" void sub_140571900(Struct_140571900_a1* a1, const char* a2, GFxVal* a
         GFxVal elem;
         GFxVal fileVal;
         GFxVal textVal;
-        GFxValue_ObjectInterface_GetElement((void**)a1->unk80, a1->unk90, i, &elem);
+        GFxValue_ObjectInterface_GetElement((void**)menu->unk80, menu->unk90, i, &elem);
         elem.GetMember("filename", &fileVal);
         const char* str = (((uint8_t)(fileVal.type >> 6)) & 1) ? *fileVal.pstr : fileVal.str;
-        if (!_stricmp(a2, str)) {
-            a3->GetMember("text", &textVal);
+        if (!_stricmp(fileName, str)) {
+            dataObject->GetMember("text", &textVal);
             elem.SetMember("text", &textVal);
-            elem.SetMember("dataObj", a3);
+            elem.SetMember("dataObj", dataObject);
         }
     }
 }

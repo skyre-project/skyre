@@ -1,7 +1,7 @@
 #include "global_names.h"
 // name: hkpSetLocalTranslationsConstraintAtom::RegisterType  // src: GUESS (confidence: medium) (static-init wrapper passes a class-name string and size to sub_140ab1660 for registration; the heade)
 // sub_1400e07c0: tail-less wrapper that registers hkpSetLocalTranslationsConstraintAtom via sub_140ab1660.
-extern "C" long long hkClass_ctor(void* self, const char* a2, void* a3, int size, void* a5, int a6, void* a7, int a8, void* a9, int a10, void* a11, void* a12, int a13, int a14);  // 140ab1660
+extern "C" long long hkClass_ctor(void* self, const char* a2, void* a3, int size, void* a5, int numInterfaces, void* enums, int a8, void* members, int a10, void* a11, void* a12, int a13, int version);  // 140ab1660
 extern "C" char DAT_1432710b0[];
 extern "C" char DAT_141a0f6e0[];
 extern "C" char DAT_143270c50[];

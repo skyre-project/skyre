@@ -27,18 +27,18 @@ extern "C" void BSScrapArray_160_byte_named_items_dtor(void* p);  // 140bd7b70
 extern "C" void BSScrapArray_NamedRecord0x48_dtor(void* p);  // 140bd79d0
 extern "C" void BSScrapArray_Record0x28_dtor(Cont23* s);  // 140bd7d50
 extern "C" void BSScrapArray_NamedValue0x10_dtor(void* p);  // 140bd7c70
-extern "C" long long sub_140bd9100(Struct_140bd9100_a1* a1) {
-    BSScrapArray_32_byte_named_items_dtor(&a1->unk160);
-    BSScrapArray_160_byte_named_items_dtor(&a1->unk140);
-    BSTArray_dtor_d7bf0(&a1->unk120);
-    BSScrapArray_NamedValue0x10_dtor(&a1->unk100);
-    BSScrapArray_NamedRecord0x48_dtor(&a1->unkE0);
-    BSScrapArray_16_byte_named_items_dtor(&a1->unkC0);
-    BSScrapArray_16_byte_named_items_dtor(&a1->unkA0);
-    BSScrapArray_Record0x28_dtor((Cont23*)&a1->unk80);
-    BSScrapArray_NamedValue0x10_dtor(&a1->unk60);
-    BSScrapArray_16_byte_named_items_dtor(&a1->unk40);
-    BSScrapArray_16_byte_named_items_dtor(&a1->unk20);
-    BSScrapArray_NamePairRecord0x20_dtor(a1);
+extern "C" long long sub_140bd9100(Struct_140bd9100_a1* self /* src: GUESS (high) */) {
+    BSScrapArray_32_byte_named_items_dtor(&self->unk160);
+    BSScrapArray_160_byte_named_items_dtor(&self->unk140);
+    BSTArray_dtor_d7bf0(&self->unk120);
+    BSScrapArray_NamedValue0x10_dtor(&self->unk100);
+    BSScrapArray_NamedRecord0x48_dtor(&self->unkE0);
+    BSScrapArray_16_byte_named_items_dtor(&self->unkC0);
+    BSScrapArray_16_byte_named_items_dtor(&self->unkA0);
+    BSScrapArray_Record0x28_dtor((Cont23*)&self->unk80);
+    BSScrapArray_NamedValue0x10_dtor(&self->unk60);
+    BSScrapArray_16_byte_named_items_dtor(&self->unk40);
+    BSScrapArray_16_byte_named_items_dtor(&self->unk20);
+    BSScrapArray_NamePairRecord0x20_dtor(self);
     return 0;
 }

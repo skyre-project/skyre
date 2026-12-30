@@ -11,6 +11,7 @@
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* crt_memcpy(void* d, const void* s, long long n);  // 1415a97ec
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c01fc0(Struct_140b83340* self /* src: GUESS (medium) */, int capacity /* src: GUESS (low) */, int elementBytes /* src: GUESS (low) */) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
@@ -18,11 +19,11 @@ extern "C" int sub_140c01fc0(Struct_140b83340* self /* src: GUESS (medium) */, i
     crt_memcpy(unk00, self->unk00, (long long)(int)(self->unk08 * elementBytes));
     short unk0A = self->unk0A;
     if (unk0A >= 0) {
-        unsigned int v9 = (unsigned int)elementBytes * (unsigned int)(self->unk0A & 0x3FFF);
-        const void* v10 = self->unk00;
+        unsigned int oldBytes = (unsigned int)elementBytes * (unsigned int)(self->unk0A & 0x3FFF);
+        const void* oldBuf = self->unk00;
         hkMemoryRouter* Value2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj2 = Value2->heap;
-        obj2->blockFree((void*)v10, v9);
+        obj2->blockFree((void*)oldBuf, oldBytes);
     }
     self->unk0A &= (uint16_t)0x4000;
     self->unk0A |= (uint16_t)capacity;

@@ -11,25 +11,26 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkbClipGeneratorInternalState* sub_140ae23e0(hkbClipGeneratorInternalState* a1, char a2) {
-    int v2 = a1->echos.capacityAndFlags;
-    a1->echos.size = 0;
-    if (v2 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->echos.data, ((unsigned int)v2 & 0x3fffffffu) << 4);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbClipGeneratorInternalState* sub_140ae23e0(hkbClipGeneratorInternalState* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    int capacity = self->echos.capacityAndFlags;
+    self->echos.size = 0;
+    if (capacity >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->echos.data, ((unsigned int)capacity & 0x3fffffffu) << 4);
     }
-    a1->echos.data = 0;
-    a1->echos.capacityAndFlags = 0x80000000u;
-    *(void**)a1 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x70);
-        return a1;
+    self->echos.data = 0;
+    self->echos.capacityAndFlags = 0x80000000u;
+    *(void**)self = hkBaseObject_vftable;
+    if ((deleteFlags & 1) == 0)
+        return self;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x70);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v6 = (w == 0xFFFF) ? 0x70u : (unsigned int)w;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned int allocSize = (w == 0xFFFF) ? 0x70u : (unsigned int)w;
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = v->heap;
-    obj->blockFree(a1, v6);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

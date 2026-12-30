@@ -38,15 +38,15 @@ struct Struct_140c2fbb0_a3 {
 };
 static_assert(sizeof(Struct_140c2fbb0_a3) == 0x10, "Struct_140c2fbb0_a3 layout");
 }
-extern "C" long long hkPredGskAgent3_create(long long** a1, void* out, char* a3);  // 140c2f390
+extern "C" long long hkPredGskAgent3_create(long long** shapePair, void* out, char* a3);  // 140c2f390
 
 struct Opaque_140c2fbb0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c2fbb0(Struct_140c2fbb0_a1* object /* src: GUESS (low) */, Opaque_140c2fbb0_a2* a2, Struct_140c2fbb0_a3* a3) {
-    long long r = hkPredGskAgent3_create((long long**)object, a2, (char*)a3);
-    a3->unk0B &= 0xf0;
+extern "C" long long sub_140c2fbb0(Struct_140c2fbb0_a1* object /* src: GUESS (low) */, Opaque_140c2fbb0_a2* a2, Struct_140c2fbb0_a3* entryRec /* src: GUESS (medium) */) {
+    long long r = hkPredGskAgent3_create((long long**)object, a2, (char*)entryRec);
+    entryRec->unk0B &= 0xf0;
     if (((Struct_140c2fbb0_unk00*)(*(long long*)object->unk00))->unk18 == 2)
-        a3->unk0B |= 5;
+        entryRec->unk0B |= 5;
     if (((Struct_140c2fbb0_unk08*)(*(long long*)object->unk08))->unk18 == 2)
-        a3->unk0B |= 0xa;
+        entryRec->unk0B |= 0xa;
     return r;
 }

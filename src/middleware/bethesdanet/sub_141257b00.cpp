@@ -10,7 +10,7 @@ struct Struct_141257b00_a3 {
 };
 static_assert(sizeof(Struct_141257b00_a3) == 0x40, "Struct_141257b00_a3 layout");
 }
-extern "C" long long sub_141257b00(char* a1, char* fileRequest /* src: GUESS (medium) */, Struct_141257b00_a3* object /* src: GUESS (low) */) {
+extern "C" long long sub_141257b00(char* self /* src: GUESS (medium) */, char* fileRequest /* src: GUESS (medium) */, Struct_141257b00_a3* object /* src: GUESS (low) */) {
     long long result = -1;
     alignas(8) unsigned char v9_ff[0x40];  // frame_fix: retail frame object v9 (v9,v10), class 25
     typedef char v9_ff_t[56];
@@ -18,7 +18,7 @@ extern "C" long long sub_141257b00(char* a1, char* fileRequest /* src: GUESS (me
     typedef volatile long long v10_ff_t;
     v10_ff_t& copy = *reinterpret_cast<v10_ff_t*>(v9_ff + 0x38);
     try {
-        if (a1[9] && fileRequest) {
+        if (self[9] && fileRequest) {
             copy = 0;
             char* obj = object->unk38;
             if (obj)

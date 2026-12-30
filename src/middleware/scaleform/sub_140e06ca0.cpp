@@ -22,7 +22,7 @@ struct Struct_140e06ca0_v2 {
 static_assert(sizeof(Struct_140e06ca0_v2) == 0x18, "Struct_140e06ca0_v2 layout");
 }
 extern "C" void GArrayDataBase_GFxLineStyle_Reserve_07180(void* a, void* b, unsigned long long c);  // 140e07180
-extern "C" void GFxLineStyle_ctor(void* elem, void* a2);  // 140e03940
+extern "C" void GFxLineStyle_ctor(void* elem, void* sourceStyle);  // 140e03940
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140e06ca0(Struct_140e06ca0_a1* self /* src: GUESS (medium) */, void* style /* src: GUESS (low) */) {

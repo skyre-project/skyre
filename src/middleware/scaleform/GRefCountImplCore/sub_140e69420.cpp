@@ -13,14 +13,15 @@ struct Struct_140e69420_a {
 static_assert(sizeof(Struct_140e69420_a) == 0x20, "Struct_140e69420_a layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e69420(Struct_140e69420_a* self) {
     Struct_140e69420_a* a = self;
     if (a->unk08) {
-        long long* v3 = &((long long*)a->unk18)[(a->unk08 - 1)];
+        long long* entryCursor = &((long long*)a->unk18)[(a->unk08 - 1)];
         do {
             --a->unk08;
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)*v3);
-            v3--;
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)*entryCursor);
+            entryCursor--;
         } while (a->unk08);
         char* unk18 = (char*)a->unk18;
         a->unk08 = -1;

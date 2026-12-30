@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_14112d530_state) == 0x28, "Struct_14112d530_state la
 }
 
 // hkMath::hkFloatToInt  // src: LE_MAP
-extern "C" unsigned int hkMath_hkFloatToInt(float a1);  // 140aabd30
+extern "C" unsigned int hkMath_hkFloatToInt(float floatIn);  // 140aabd30
 
 extern "C" void sub_14112d530(Struct_14112d530_assembler* self /* src: GUESS (medium) */,
                               Struct_14112d530_node* node /* src: GUESS (medium) */,

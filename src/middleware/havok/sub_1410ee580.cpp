@@ -10,21 +10,21 @@ extern "C" void** hkpUnaryAction_dtor_50130(void** self);  // 140b50130
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void** sub_1410ee580(hkOrientHingedBodyAction* a1, char a2) {
+extern "C" void** sub_1410ee580(hkOrientHingedBodyAction* self /* src: GUESS (high) */, char freeFlags /* src: GUESS (high) */) {
     try {
-        hkpUnaryAction_dtor_50130((void**)a1);
-        if (!(a2 & 1))
-            return (void**)a1;
-        if (a2 & 4) {
-            ((void (*)(void**, unsigned int))crt_global_delete)((void**)a1, 0x80);
-            return (void**)a1;
+        hkpUnaryAction_dtor_50130((void**)self);
+        if (!(freeFlags & 1))
+            return (void**)self;
+        if (freeFlags & 4) {
+            ((void (*)(void**, unsigned int))crt_global_delete)((void**)self, 0x80);
+            return (void**)self;
         }
-        unsigned short w = a1->memSizeAndFlags;
+        unsigned short w = self->memSizeAndFlags;
         unsigned int n = (w == 0xFFFF) ? 0x80u : (unsigned int)w;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
-        obj->blockFree(a1, n);
-        return (void**)a1;
+        obj->blockFree(self, n);
+        return (void**)self;
     } catch (...) {
         throw;
     }

@@ -22,24 +22,24 @@ static_assert(sizeof(Struct_141374cf0_a1) == 0x21FC8, "Struct_141374cf0_a1 layou
 
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 
-extern "C" void** sub_141374cf0(Struct_141374cf0_a1* a1, void** a2, void* a3) {
+extern "C" void** sub_141374cf0(Struct_141374cf0_a1* self /* src: GUESS (medium) */, void** resultSlot /* src: GUESS (medium) */, void* status /* src: GUESS (medium) */) {
     struct Out {
         Struct_141374cf0_p* p;
         void (*d)(void*);
     };
     Out out;
     try {
-        void* mgr = a1->unk21FC0;
+        void* mgr = self->unk21FC0;
         (*(void (**)(void*, Out*))(*(char**)mgr + 0x18))(mgr, &out);
-        out.p->unk90 = a3;
+        out.p->unk90 = status;
         void* v = out.p;
         out.p = 0;
-        *a2 = v;
-        a2[1] = (void*)&bnet_DeleteObject_09e30;
+        *resultSlot = v;
+        resultSlot[1] = (void*)&bnet_DeleteObject_09e30;
         if (out.d)
             out.d(0);
     } catch (...) {
         throw;
     }
-    return a2;
+    return resultSlot;
 }

@@ -6,10 +6,11 @@
 extern "C" char DAT_141b105b8[];
 extern "C" void* DAT_143356368;
 extern "C" char* sub_141458770(char* a, char* b);
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_141409040() {
-    char* v0 = ((char* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x18);
-    sub_141458770(v0, (char*)2);
-    v0[0x10] = 0;
-    *(void**)v0 = bnet_CustomData_BoolValue_vftable;
-    return v0;
+    char* boolValue = ((char* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x18);
+    sub_141458770(boolValue, (char*)2);
+    boolValue[0x10] = 0;
+    *(void**)boolValue = bnet_CustomData_BoolValue_vftable;
+    return boolValue;
 }

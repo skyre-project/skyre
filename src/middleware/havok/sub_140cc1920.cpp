@@ -11,22 +11,23 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkXmlStreamParser* sub_140cc1920(hkXmlStreamParser* a1, char a2) {
-    hkXmlStreamParser_dtor_6e0e0(a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0xB8);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkXmlStreamParser* sub_140cc1920(hkXmlStreamParser* parserObj /* src: GUESS (high) */, char freeFlags /* src: GUESS (high) */) {
+    hkXmlStreamParser_dtor_6e0e0(parserObj);
+    if ((freeFlags & 1) == 0)
+        return parserObj;
+    if ((freeFlags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(parserObj, 0xB8);
+        return parserObj;
     }
-    unsigned short v4 = a1->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0xB8;
+    unsigned short memSizeRaw = parserObj->memSizeAndFlags;
+    unsigned int allocSize;
+    if (memSizeRaw == 0xFFFF)
+        allocSize = 0xB8;
     else
-        v5 = v4;
+        allocSize = memSizeRaw;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree((void*)((__int64)a1), v5);
-    return a1;
+    obj->blockFree((void*)((__int64)parserObj), allocSize);
+    return parserObj;
 }

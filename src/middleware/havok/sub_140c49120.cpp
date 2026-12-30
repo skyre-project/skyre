@@ -12,6 +12,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
 // Flag-gated dispatch: runs helper, then forwards to TLS object's vtable slot +0x10 with a1 and size (0xFFFF -> 0x38).
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkxTextureInplace* sub_140c49120(hkxTextureInplace* self, unsigned int flags, hkReferencedObject* referencedObject, hkpSimulationIsland* simulationIsland) {
     hkxTextureInplace_dtor_48250(self, flags, referencedObject, simulationIsland);
     if (!(flags & 1))
@@ -21,9 +22,9 @@ extern "C" hkxTextureInplace* sub_140c49120(hkxTextureInplace* self, unsigned in
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int v7 = (memSizeAndFlags == 0xFFFF) ? 0x38u : (unsigned int)memSizeAndFlags;
+    unsigned int blockBytes = (memSizeAndFlags == 0xFFFF) ? 0x38u : (unsigned int)memSizeAndFlags;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v7);
+    obj->blockFree(self, blockBytes);
     return self;
 }

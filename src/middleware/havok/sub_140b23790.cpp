@@ -42,11 +42,11 @@ __forceinline bool testBit(const unsigned* w, int i) { return ((w[(long long)i >
 __forceinline void setBit(unsigned* w, int i) { w[(long long)i >> 5] |= 1u << (i & 31); }
 }
 
-extern "C" void sub_140b23790(__m128* a1, float* a2, unsigned** a3, Struct_140b23790_a4* object /* src: GUESS (low) */, unsigned char* a5, int numInputBones /* src: GUESS (medium) */,
-                              const __m128* src, float weight /* src: GUESS (medium) */, const float* wts, int a10) {
+extern "C" void sub_140b23790(__m128* pose /* src: GUESS (medium) */, float* sums /* src: GUESS (medium) */, unsigned** bitsOut /* src: GUESS (medium) */, Struct_140b23790_a4* object /* src: GUESS (low) */, unsigned char* anyPartial /* src: GUESS (medium) */, int numInputBones /* src: GUESS (medium) */,
+                              const __m128* src, float weight /* src: GUESS (medium) */, const float* wts, int wtCount /* src: GUESS (medium) */) {
     int n = numInputBones;
-    int m = a10;
-    if (numInputBones < a10)
+    int m = wtCount;
+    if (numInputBones < wtCount)
         m = numInputBones;
 
     if (testBit((unsigned int*)object->unk00, n)) {
@@ -54,15 +54,15 @@ extern "C" void sub_140b23790(__m128* a1, float* a2, unsigned** a3, Struct_140b2
         if (m > 0) {
             for (; b < m; ++b) {
                 float s = weight * wts[b];
-                blendBone(a1 + 3 * b, src + 3 * b, s);
-                a2[b] = s + a2[b];
+                blendBone(pose + 3 * b, src + 3 * b, s);
+                sums[b] = s + sums[b];
             }
         }
         for (; b < n; ++b) {
-            blendBone(a1 + 3 * b, src + 3 * b, weight);
-            a2[b] = weight + a2[b];
+            blendBone(pose + 3 * b, src + 3 * b, weight);
+            sums[b] = weight + sums[b];
         }
-        *a5 |= 1;
+        *anyPartial |= 1;
         return;
     }
 
@@ -82,15 +82,15 @@ extern "C" void sub_140b23790(__m128* a1, float* a2, unsigned** a3, Struct_140b2
             if (r == laneMask) {
                 while (offset < m && offset < laneEnd) {
                     float s = weight * wts[offset];
-                    blendBone(a1 + 3 * offset, src + 3 * offset, s);
-                    a2[offset] = s + a2[offset];
-                    setBit(*a3, offset);
+                    blendBone(pose + 3 * offset, src + 3 * offset, s);
+                    sums[offset] = s + sums[offset];
+                    setBit(*bitsOut, offset);
                     ++offset;
                 }
                 while (offset < n && offset < laneEnd) {
-                    blendBone(a1 + 3 * offset, src + 3 * offset, weight);
-                    a2[offset] = weight + a2[offset];
-                    setBit(*a3, offset);
+                    blendBone(pose + 3 * offset, src + 3 * offset, weight);
+                    sums[offset] = weight + sums[offset];
+                    setBit(*bitsOut, offset);
                     ++offset;
                 }
             } else if (r == 0) {
@@ -99,17 +99,17 @@ extern "C" void sub_140b23790(__m128* a1, float* a2, unsigned** a3, Struct_140b2
                 while (offset < m && offset < laneEnd) {
                     if (testBit((unsigned int*)object->unk00, offset)) {
                         float s = weight * wts[offset];
-                        blendBone(a1 + 3 * offset, src + 3 * offset, s);
-                        a2[offset] = s + a2[offset];
-                        setBit(*a3, offset);
+                        blendBone(pose + 3 * offset, src + 3 * offset, s);
+                        sums[offset] = s + sums[offset];
+                        setBit(*bitsOut, offset);
                     }
                     ++offset;
                 }
                 while (offset < n && offset < laneEnd) {
                     if (testBit((unsigned int*)object->unk00, offset)) {
-                        blendBone(a1 + 3 * offset, src + 3 * offset, weight);
-                        a2[offset] = weight + a2[offset];
-                        setBit(*a3, offset);
+                        blendBone(pose + 3 * offset, src + 3 * offset, weight);
+                        sums[offset] = weight + sums[offset];
+                        setBit(*bitsOut, offset);
                     }
                     ++offset;
                 }

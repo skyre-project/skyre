@@ -31,11 +31,11 @@ extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Allo
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" int hkMapBase_findKey(Map* m, unsigned long long key);  // 140aa6700
 
-extern "C" void sub_140ac12e0(void* unusedArg /* src: GUESS (low) */, ArrData* object /* src: GUESS (low) */, ArrData* a3) {
+extern "C" void sub_140ac12e0(void* unusedArg /* src: GUESS (low) */, ArrData* object /* src: GUESS (low) */, ArrData* distinct /* src: GUESS (high) */) {
     int innerIndex = 0;
     Map m;
     m.c = -1;
-    a3->count = 0;
+    distinct->count = 0;
     m.a = 0;
     m.b = 0;
     if (object->count > 0) {
@@ -47,9 +47,9 @@ extern "C" void sub_140ac12e0(void* unusedArg /* src: GUESS (low) */, ArrData* o
                 int index = hkMapBase_findKey(&m, unk28);
                 if (index > m.c) {
                     hkMapBase_insert_a6a60(&m, hkContainerHeapAllocator_s_alloc, unk28, 1);
-                    if (a3->count == (a3->cap & 0x3fffffff))
-                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a3, 8);
-                    a3->data[(long long)(a3->count++)] = (void*)unk28;
+                    if (distinct->count == (distinct->cap & 0x3fffffff))
+                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, distinct, 8);
+                    distinct->data[(long long)(distinct->count++)] = (void*)unk28;
                 }
             }
             ++innerIndex;

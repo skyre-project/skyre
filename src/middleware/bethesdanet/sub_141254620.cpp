@@ -33,21 +33,21 @@ struct Guard {
 };
 }
 
-extern "C" long long sub_141254620(Struct_141254620_a1* self /* src: GUESS (medium) */, void* releaseNote /* src: GUESS (medium) */, Struct_141254620_a3* a3) {
+extern "C" long long sub_141254620(Struct_141254620_a1* self /* src: GUESS (medium) */, void* releaseNote /* src: GUESS (medium) */, Struct_141254620_a3* callbackHolder /* src: GUESS (medium) */) {
     long long result = -1;
     if (self->unk09 && self->unk0A) {
         Guard g;
         g.r = 0;
-        void* obj = a3->unk38;
+        void* obj = callbackHolder->unk38;
         if (obj)
             g.r = (*(long long (**)(void*, void*))(*(char**)obj + 0))(obj, g.d);
         result = bnet_Mods_SubmitReleaseNote(releaseNote, g.d);
     }
-    void* unk38 = a3->unk38;
+    void* unk38 = callbackHolder->unk38;
     if (unk38) {
-        bool nz = unk38 != a3;
+        bool nz = unk38 != callbackHolder;
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, nz);
-        a3->unk38 = 0;
+        callbackHolder->unk38 = 0;
     }
     return result;
 }

@@ -21,7 +21,7 @@ struct ArrData {
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
-extern "C" int sub_140abdc00(__int64 a1, __int64 a2, char isUsed /* src: GUESS (medium) */, __int64 unusedArg /* src: GUESS (low) */, ArrData* object /* src: GUESS (low) */) {
+extern "C" int sub_140abdc00(__int64 a1, __int64 second /* src: GUESS (medium) */, char isUsed /* src: GUESS (medium) */, __int64 unusedArg /* src: GUESS (low) */, ArrData* object /* src: GUESS (low) */) {
     int result;
     if (isUsed) {
         if (object->size == (int)(object->cap & 0x3FFFFFFF))
@@ -31,7 +31,7 @@ extern "C" int sub_140abdc00(__int64 a1, __int64 a2, char isUsed /* src: GUESS (
         result = size + 1;
         object->size = result;
         newBlock->unk00 = a1;
-        newBlock->unk08 = a2;
+        newBlock->unk08 = second;
         newBlock->unk10 = -1;
     }
     return result;

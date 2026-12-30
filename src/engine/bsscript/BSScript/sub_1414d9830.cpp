@@ -173,13 +173,13 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
                 scriptErrorLogger->RecordError(Msg, 2);
                 ok = 0;
             } else {
-                Q functionNameCopy, v42, stateCopy, returnType;
+                Q functionNameCopy, scriptNameCopy, stateCopy, returnType;
                 unsigned char buffer[16];
                 unsigned char unk11;
                 int functionFlags;
                 Q docString;
                 BSFixedString_ctor_b1040(&functionNameCopy, InputEvent_QUserEvent_7eed0());
-                BSFixedString_ctor_b1040(&v42, InputEvent_QUserEvent_7eed0());
+                BSFixedString_ctor_b1040(&scriptNameCopy, InputEvent_QUserEvent_7eed0());
                 BSFixedString_ctor_b1040(&stateCopy, InputEvent_QUserEvent_7eed0());
                 returnType = 0;
                 BSScript_ParameterArray_Init(buffer);
@@ -187,7 +187,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
                 functionFlags = 0;
                 BSFixedString_ctor_b1040(&docString, InputEvent_QUserEvent_7eed0());
                 BSFixedString_assign_b11e0(&functionNameCopy, functionName);
-                BSFixedString_assign_b11e0(&v42, scriptName);
+                BSFixedString_assign_b11e0(&scriptNameCopy, scriptName);
                 BSFixedString_assign_b11e0(&stateCopy, stateName);
                 returnType = outVal[0];
                 BSScript_Internal_VDescTable_Adopt(buffer, &params);
@@ -202,7 +202,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
                     allocatedRecord[2] = 0;
                     *(void**)allocatedRecord = vtbl_141b2d150;
                     BSFixedString_ctor_b1040(allocatedRecord + 4, &functionNameCopy);
-                    BSFixedString_ctor_b1040((int*)object + 6, &v42);
+                    BSFixedString_ctor_b1040((int*)object + 6, &scriptNameCopy);
                     BSFixedString_ctor_b1040((int*)object + 8, &stateCopy);
                     *((Q*)object + 5) = returnType;
                     BSScript_ParameterArray_Init((int*)object + 0xC);
@@ -218,7 +218,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other 
                 BSFixedString_Release(&docString);
                 BSScript_Internal_VDescTable_RemoveTable(buffer);
                 BSFixedString_Release(&stateCopy);
-                BSFixedString_Release(&v42);
+                BSFixedString_Release(&scriptNameCopy);
                 BSFixedString_Release(&functionNameCopy);
             }
         LABEL_24:

@@ -29,15 +29,15 @@ struct SubGuard {
     ~SubGuard() { bnet_Response_dtor(p); }
 };
 }
-extern "C" void* sub_141390980(Struct_141390980_a1* a1) {
+extern "C" void* sub_141390980(Struct_141390980_a1* self /* src: GUESS (medium) */) {
     void* (*fn)(void*) = 0;
     {
-        SubGuard g((char*)&a1->unk78);
+        SubGuard g((char*)&self->unk78);
     }
-    fn = *(void* (**)(void*))((Struct_141390980_a1_2*)a1)->unk10;
+    fn = *(void* (**)(void*))((Struct_141390980_a1_2*)self)->unk10;
     void* result = 0;
     if (fn)
-        result = fn(a1->unk08);
-    a1->unk08 = 0;
+        result = fn(self->unk08);
+    self->unk08 = 0;
     return result;
 }

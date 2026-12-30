@@ -9,21 +9,21 @@ extern "C" void crt_global_delete(__int64 aw1);  // 141177a80
 extern "C" void* off_141A2CB90;
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void** sub_140d6df20(GRenderer* a1, unsigned int a2) {
-    void** cur = (void**)((void**)a1)[3];
-    ((void**)a1)[0] = &off_141A2CB90;
+extern "C" void** sub_140d6df20(GRenderer* renderer /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */) {
+    void** cur = (void**)((void**)renderer)[3];
+    ((void**)renderer)[0] = &off_141A2CB90;
     if (cur) {
-        void** headRef = (void**)a1 + 2;
+        void** headRef = (void**)renderer + 2;
         void** sentinel = headRef ? (headRef - 1) : nullptr;
         while (cur != sentinel) {
             void** node = cur;
             cur = (void**)cur[2];
-            (*(void (**)(void**, void**, unsigned int))(*(char**)node + 8))(node, (void**)a1, 1);
+            (*(void (**)(void**, void**, unsigned int))(*(char**)node + 8))(node, (void**)renderer, 1);
         }
 
-        void** cur2 = (void**)((void**)a1)[3];
+        void** cur2 = (void**)((void**)renderer)[3];
         if (cur2) {
-            void** headRef2 = (void**)a1 + 2;
+            void** headRef2 = (void**)renderer + 2;
             void** sentinel2 = headRef2 ? (headRef2 - 1) : nullptr;
             while (cur2 != sentinel2) {
                 void** nextSlot = cur2 + 2;
@@ -43,14 +43,14 @@ extern "C" void** sub_140d6df20(GRenderer* a1, unsigned int a2) {
         }
     }
 
-    GRefCountImplCore_dtor_f3100((void**)a1);
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    GRefCountImplCore_dtor_f3100((void**)renderer);
+    if ((deleteFlags & 1) != 0) {
+        if ((deleteFlags & 4) == 0) {
             GMemoryHeap* heap = GMemory_pGlobalHeap;
-            heap->vtbl->Free(heap, a1);
-            return (void**)a1;
+            heap->vtbl->Free(heap, renderer);
+            return (void**)renderer;
         }
-        crt_global_delete((__int64)a1);
+        crt_global_delete((__int64)renderer);
     }
-    return (void**)a1;
+    return (void**)renderer;
 }

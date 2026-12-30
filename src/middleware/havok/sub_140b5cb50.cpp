@@ -9,6 +9,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 // hkBaseObject ctor/dtor: set vptrs, optional free-or-dispatch by flags bit 0/2.
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkpNullContactMgrFactory* sub_140b5cb50(hkpNullContactMgrFactory* self, char flags) {
     *(void**)&self->contactMgr = hkBaseObject_vftable;
     *(void**)self = hkBaseObject_vftable;
@@ -18,10 +19,10 @@ extern "C" hkpNullContactMgrFactory* sub_140b5cb50(hkpNullContactMgrFactory* sel
         ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x28);
         return self;
     }
-    unsigned short v3 = self->memSizeAndFlags;
-    unsigned int v4 = (v3 == 0xFFFF) ? 0x28u : (unsigned int)v3;
+    unsigned short sizeField = self->memSizeAndFlags;
+    unsigned int allocSize = (sizeField == 0xFFFF) ? 0x28u : (unsigned int)sizeField;
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = tv->heap;
-    mgr->blockFree(self, v4);
+    mgr->blockFree(self, allocSize);
     return self;
 }

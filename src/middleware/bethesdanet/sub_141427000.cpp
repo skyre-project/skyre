@@ -8,10 +8,10 @@ struct Pair16 {
 };
 }
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" Pair16* sub_141427000(Pair16* a1) {
+extern "C" Pair16* sub_141427000(Pair16* source /* src: GUESS (high) */) {
     Pair16* r = (Pair16*)(*g_bnet_ModDetails_dtor_pItem)(16u);
-    uint64_t v = a1->hi;
-    r->lo = a1->lo;
+    uint64_t v = source->hi;
+    r->lo = source->lo;
     r->hi = v;
     return r;
 }

@@ -47,12 +47,13 @@ static_assert(sizeof(Struct_140c54d80_p) == 0x3B8, "Struct_140c54d80_p layout");
 // Copies a 0x3C0-strided record window into a 12-slot local array and runs sub_140c54f40 over the remaining elements.
 extern "C" __m128i* hkPoweredChain_ComputeLuDecompositionForOneRow(bool, char*, char*, __m128i*, __m128i**);  // 140c54f40
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __m128i* sub_140c54d80(int numDone /* src: GUESS (medium) */, int numConstraints /* src: GUESS (medium) */, char* motorsState /* src: GUESS (medium) */, char* schemas /* src: GUESS (medium) */) {
     int startIndex = numDone - 1;
     if (startIndex < 0)
         startIndex = 0;
     __m128i arr[12];
-    __m128i* v21;
+    __m128i* lastRow;
     __m128i* result;
     if (startIndex) {
         Struct_140c54d80_p* p = (Struct_140c54d80_p*)&((Struct_hkpCdBody_motion_el*)schemas)[(__int64)(startIndex - 1)];
@@ -84,7 +85,7 @@ extern "C" __m128i* sub_140c54d80(int numDone /* src: GUESS (medium) */, int num
         arr[11] = _mm_setzero_si128();
         result = &arr[0];
     }
-    v21 = result;
+    lastRow = result;
     if (startIndex < numConstraints) {
         char* cursor = (char*)&((Struct_hkpCdBody_motion_el*)schemas)[(__int64)startIndex];
         char* srcCursor = (char*)&((Struct_140c54d80_motorsState_el*)motorsState)[(__int64)startIndex];
@@ -92,7 +93,7 @@ extern "C" __m128i* sub_140c54d80(int numDone /* src: GUESS (medium) */, int num
         __int64 loopCount = linksLeft;
         unsigned int remaining = linksLeft - 1;
         do {
-            result = hkPoweredChain_ComputeLuDecompositionForOneRow(remaining != 0, cursor, srcCursor, &arr[0], &v21);
+            result = hkPoweredChain_ComputeLuDecompositionForOneRow(remaining != 0, cursor, srcCursor, &arr[0], &lastRow);
             --remaining;
             srcCursor += 0x40;
             cursor += 0x3C0;

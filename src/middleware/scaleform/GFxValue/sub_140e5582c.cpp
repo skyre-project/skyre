@@ -5,6 +5,6 @@ struct GVClass_141a3f640;
 
 extern "C" GVClass_141a3f640* GASPrototype_GASStyleSheetObject_GASEnvironment_delete(GVClass_141a3f640* self, char flags);  // 140e55870
 
-extern "C" GVClass_141a3f640* sub_140e5582c(char* a1 /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
-    return GASPrototype_GASStyleSheetObject_GASEnvironment_delete(reinterpret_cast<GVClass_141a3f640*>(a1 - 0x88), flags);
+extern "C" GVClass_141a3f640* sub_140e5582c(char* styleSheetBase /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+    return GASPrototype_GASStyleSheetObject_GASEnvironment_delete(reinterpret_cast<GVClass_141a3f640*>(styleSheetBase - 0x88), flags);
 }

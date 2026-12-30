@@ -8,13 +8,14 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14174ce80() {
   try {
-    Opaque_14174ce80_v0* v0 = (Opaque_14174ce80_v0*)(DAT_1431e0a20);
-    if (v0) {
+    Opaque_14174ce80_v0* cellBuf = (Opaque_14174ce80_v0*)(DAT_1431e0a20);
+    if (cellBuf) {
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(v0, false);
+      MemoryManager_Instance_cbuffer.Deallocate(cellBuf, false);
       DAT_1431e0a20 = 0;
     }
   } catch (...) {

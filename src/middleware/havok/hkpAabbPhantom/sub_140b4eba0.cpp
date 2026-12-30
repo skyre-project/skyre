@@ -18,17 +18,17 @@ extern "C" unsigned int hkpPhantom_fireCollidableAdded(hkpPhantom* self, void*);
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" unsigned long long sub_140b4eba0(hkpAabbPhantom* a1, hkpCollidable* a2 /* src: LE_MAP */) {
-    hkpAabbPhantom* const self_ = (hkpAabbPhantom*)a1;
-    unsigned int r = hkpPhantom_fireCollidableAdded((hkpPhantom*)self_, a2);
+extern "C" unsigned long long sub_140b4eba0(hkpAabbPhantom* phantom /* src: GUESS (medium) */, hkpCollidable* collidable /* src: LE_MAP */) {
+    hkpAabbPhantom* const self_ = (hkpAabbPhantom*)phantom;
+    unsigned int r = hkpPhantom_fireCollidableAdded((hkpPhantom*)self_, collidable);
     if (r)
         return r;
-    Struct_140b4eba0_rbx* rbx = (Struct_140b4eba0_rbx*)&a1->overlappingCollidables;
+    Struct_140b4eba0_rbx* rbx = (Struct_140b4eba0_rbx*)&phantom->overlappingCollidables;
     if (rbx->unk08 == (rbx->unk0C & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, rbx, 8);
     int idx = rbx->unk08;
     void** data = (void**)rbx->unk00;
-    data[idx] = a2;
+    data[idx] = collidable;
     ++rbx->unk08;
     *(char*)&self_->orderDirty = 1;
     return (unsigned long long)data;

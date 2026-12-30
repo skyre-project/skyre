@@ -21,6 +21,7 @@ struct Restore {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_1400f58e0(__int64 unusedArg /* src: GUESS (low) */) {
     int savedID = MovementMessagePathComplete_GetClassType_icrc;
     if (!MovementMessagePathComplete_GetClassType_icrc) {
@@ -29,12 +30,12 @@ extern "C" __int64 sub_1400f58e0(__int64 unusedArg /* src: GUESS (low) */) {
     }
     {
         Restore r;
-        unsigned v5 = (unsigned)savedID;
+        unsigned typeID = (unsigned)savedID;
         char inserted;
         DAT_1433511d0 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessagePathComplete_MovementMessage_BSTSmartPointerPathingFactor;
         void** factory = (void**)&DAT_1433511d0;
         Struct_1407a6be0* factoryTable = (Struct_1407a6be0*)((char*)BSTSingletonImplicit_QInstance_a6e20() + 8);  // src: GUESS (confidence: low) (read off the code: v2 -> Struct_1407a6be0)
-        BSTScatterTable_Insert_a6be0(factoryTable, &v5, &factory, &inserted);
+        BSTScatterTable_Insert_a6be0(factoryTable, &typeID, &factory, &inserted);
     }
     return crt_atexit(sub_1417b79a0);
 }

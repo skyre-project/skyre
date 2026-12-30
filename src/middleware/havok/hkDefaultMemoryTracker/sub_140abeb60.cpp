@@ -4,8 +4,8 @@
 #include "types/hkDefaultMemoryTracker.h"
 
 
-extern "C" void sub_140abeb60(hkDefaultMemoryTracker* a1, void* alloc /* name src: FO4_PDB */) {
-    EnterCriticalSection((LPCRITICAL_SECTION)&a1->criticalSection);
-    a1->assertOnRemove = (hkDefaultMemoryTracker__ClassAlloc*)alloc;
-    LeaveCriticalSection((LPCRITICAL_SECTION)&a1->criticalSection);
+extern "C" void sub_140abeb60(hkDefaultMemoryTracker* tracker /* src: GUESS (high) */, void* alloc /* name src: FO4_PDB */) {
+    EnterCriticalSection((LPCRITICAL_SECTION)&tracker->criticalSection);
+    tracker->assertOnRemove = (hkDefaultMemoryTracker__ClassAlloc*)alloc;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&tracker->criticalSection);
 }

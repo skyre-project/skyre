@@ -6,8 +6,8 @@
 extern "C" void hkQsTransform_copyToTransform_Thunk();  // 140aa82e0
 extern "C" void* hkTransform_setMul(void*, void*, void*);  // 140aa43a0
 
-extern "C" __m128* sub_140aa4410(__m128* self, __int64 inverseSource /* src: GUESS (medium) */, __m128* a3) {
+extern "C" __m128* sub_140aa4410(__m128* self, __int64 inverseSource /* src: GUESS (medium) */, __m128* transform /* src: GUESS (medium) */) {
     __m128 inverse[4];
     ((void (*)(__int64, __m128*))hkQsTransform_copyToTransform_Thunk)(inverseSource, inverse);
-    return (__m128*)hkTransform_setMul(self, inverse, a3);
+    return (__m128*)hkTransform_setMul(self, inverse, transform);
 }

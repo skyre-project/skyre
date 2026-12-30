@@ -42,8 +42,8 @@ __forceinline char* hkNewHandler(void* vt) {
 }
 }
 
-extern "C" void* sub_140ac3660(hkTrackerLayoutCalculator* a1, hkTrackerTypeTreeCache* typeCache /* name src: FO4_PDB */ /* src: FO4_PDB */) {
-    hkTrackerLayoutCalculator* self = a1;
+extern "C" void* sub_140ac3660(hkTrackerLayoutCalculator* calc /* src: GUESS (high) */, hkTrackerTypeTreeCache* typeCache /* name src: FO4_PDB */ /* src: FO4_PDB */) {
+    hkTrackerLayoutCalculator* self = calc;
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
     *(void**)self = hkTrackerLayoutCalculator_vftable;
     self->layoutMap.elem = 0;
@@ -81,5 +81,5 @@ extern "C" void* sub_140ac3660(hkTrackerLayoutCalculator* a1, hkTrackerTypeTreeC
     hkTrackerLayoutCalculator_addHandler(self, "hkStringMap", h);
     hkTrackerLayoutCalculator_addHandler(self, "hkStorageStringMap", h);
     hkReferencedObject_RemoveReference((RefObj*)h);
-    return a1;
+    return calc;
 }

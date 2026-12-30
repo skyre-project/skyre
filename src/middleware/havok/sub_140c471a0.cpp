@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_140c471a0_a1) == 0x10, "Struct_140c471a0_a1 layout")
 }
 extern "C" void* hkStringPtr_dtor(void* p);  // 140aa77d0
 
-extern "C" void* sub_140c471a0(Struct_140c471a0_a1* a1) {
-    hkStringPtr_dtor(&a1->unk08);
-    return hkStringPtr_dtor(a1);
+extern "C" void* sub_140c471a0(Struct_140c471a0_a1* str /* src: GUESS (medium) */) {
+    hkStringPtr_dtor(&str->unk08);
+    return hkStringPtr_dtor(str);
 }

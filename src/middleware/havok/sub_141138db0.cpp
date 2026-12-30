@@ -24,14 +24,15 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141a98d88[];
 extern "C" char DAT_141a98718[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141138db0(Struct_141138db0_self* self) {
     self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_AllHitsCollector_vftable;
-    int v2 = self->unk14;
+    int capCount = self->unk14;
     self->unk10 = 0;
-    if (v2 >= 0) {
+    if (capCount >= 0) {
         typedef void (*FreeFn)(void*, void*, unsigned int);
         FreeFn fn = *(FreeFn*)&((Struct_141138db0_hkContainerHeapAllocator_s_alloc*)(*(char**)hkContainerHeapAllocator_s_alloc))->unk20[0];
-        fn(hkContainerHeapAllocator_s_alloc, self->unk08, 8 * v2);
+        fn(hkContainerHeapAllocator_s_alloc, self->unk08, 8 * capCount);
     }
     self->unk08 = 0;
     self->unk14 = 0x80000000u;

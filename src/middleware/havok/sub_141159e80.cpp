@@ -116,23 +116,24 @@ extern "C" char DAT_1419c09c0[];
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
-extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
-extern "C" void* hkSerializeUtil_loadOnHeap_2b2f0(void* a1, unsigned int memSize, void* errorOut, void* classReg, void* typeReg, int options);  // 140c2b2f0
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* startClass);  // 140ab1720
+extern "C" void* hkSerializeUtil_loadOnHeap_2b2f0(void* source, unsigned int memSize, void* errorOut, void* classReg, void* typeReg, int options);  // 140c2b2f0
 extern "C" void hkIArchive_readArrayGeneric(char* self, unsigned char* p, int size, unsigned count);  // 140cc05c0
 extern "C" void hkIArchive_readRaw(char* a, void* buf, int size);  // 140cc06e0
 extern "C" hkReferencedObject* hkResource_getContents_hkReferencedObject(long long* self);  // 14115a1b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkReferencedObject* sub_141159e80(hkDisplaySerializeIStream* stream /* name src: FO4_PDB */, hkSerializeUtil__ErrorDetails* errorDetails /* name src: FO4_PDB */) {
     Struct_141159e80_tls1* tls1 = (Struct_141159e80_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159e80_p1* p1 = (Struct_141159e80_p1*)tls1->unk08;
-    if ((uint64_t)p1 < tls1->unk18) {
-        p1->unk00 = "Ttread obj";
-        p1->unk08 = __rdtsc();
-        tls1->unk08 = (uint64_t)&p1->unk10;
+    Struct_141159e80_p1* beginRec = (Struct_141159e80_p1*)tls1->unk08;
+    if ((uint64_t)beginRec < tls1->unk18) {
+        beginRec->unk00 = "Ttread obj";
+        beginRec->unk08 = __rdtsc();
+        tls1->unk08 = (uint64_t)&beginRec->unk10;
     }
 
     ArrData arr;
@@ -154,11 +155,11 @@ extern "C" hkReferencedObject* sub_141159e80(hkDisplaySerializeIStream* stream /
     hkIArchive_readRaw((char*)stream, arr.data, n);
 
     Struct_141159e80_tls2* tls2 = (Struct_141159e80_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159e80_p2* p2 = (Struct_141159e80_p2*)tls2->unk08;
-    if ((uint64_t)p2 < tls2->unk18) {
-        p2->unk00 = "Mibytes";
-        p2->unk08 = n;
-        tls2->unk08 = (uint64_t)&p2->unk10;
+    Struct_141159e80_p2* lenRec = (Struct_141159e80_p2*)tls2->unk08;
+    if ((uint64_t)lenRec < tls2->unk18) {
+        lenRec->unk00 = "Mibytes";
+        lenRec->unk08 = n;
+        tls2->unk08 = (uint64_t)&lenRec->unk10;
     }
 
     RefObj* obj = (RefObj*)hkSerializeUtil_loadOnHeap_2b2f0(arr.data, arr.size, errorDetails, nullptr, nullptr, 1);
@@ -197,11 +198,11 @@ extern "C" hkReferencedObject* sub_141159e80(hkDisplaySerializeIStream* stream /
 
 done:
     Struct_141159e80_tls3* tls3 = (Struct_141159e80_tls3*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141159e80_p3* p3 = (Struct_141159e80_p3*)tls3->unk08;
-    if ((uint64_t)p3 < tls3->unk18) {
-        p3->unk00 = str_Et;
-        p3->unk08 = __rdtsc();
-        tls3->unk08 = (uint64_t)&p3->unk10;
+    Struct_141159e80_p3* endRec = (Struct_141159e80_p3*)tls3->unk08;
+    if ((uint64_t)endRec < tls3->unk18) {
+        endRec->unk00 = str_Et;
+        endRec->unk08 = __rdtsc();
+        tls3->unk08 = (uint64_t)&endRec->unk10;
     }
 
     arr.size = 0;

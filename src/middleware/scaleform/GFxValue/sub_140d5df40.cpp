@@ -26,28 +26,29 @@ struct Rec16 {
 };
 }
 
-extern "C" __int64 sub_140d5df40(GFxSprite* a1) {
-    __int64 result = a1->unk348;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140d5df40(GFxSprite* sprite /* src: GUESS (medium) */) {
+    __int64 result = sprite->unk348;
     if ((result & 8) == 0) {
-        a1->unk348 = result | 8;
-        GFxSprite_ExecuteFrameTags(a1, 0);
-        Rec16 v6;
-        v6.a = 1;
-        v6.b = 0xFF000000u;
-        v6.c = 0;
-        char* heap = (char*)&a1->pRoot->ActionQueue;
+        sprite->unk348 = result | 8;
+        GFxSprite_ExecuteFrameTags(sprite, 0);
+        Rec16 actionRecord;
+        actionRecord.a = 1;
+        actionRecord.b = 0xFF000000u;
+        actionRecord.c = 0;
+        char* heap = (char*)&sprite->pRoot->ActionQueue;
         Struct_140d5df40* rec = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry(heap, 5);
         rec->unk08 = 2;
-        ++*(unsigned int*)&a1->RefCount;
+        ++*(unsigned int*)&sprite->RefCount;
         char* old1 = (char*)rec->unk10;
         if (old1)
             result = GRefCountNTSImpl_Release(old1);
-        rec->unk10 = a1;
+        rec->unk10 = sprite;
         char* old2 = (char*)rec->unk18;
         if (old2)
             result = GRefCountNTSImpl_Release(old2);
         rec->unk18 = 0;
-        *(Rec16*)((Struct_140d5df40_rec*)rec)->unk20 = v6;
+        *(Rec16*)((Struct_140d5df40_rec*)rec)->unk20 = actionRecord;
     }
     return result;
 }

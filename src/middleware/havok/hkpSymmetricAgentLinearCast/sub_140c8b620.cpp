@@ -33,6 +33,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 extern "C" DWORD DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_140c8b620(Struct_140c8b620_a1* self, char flags) {
     int unk2C = self->unk2C;
     self->unk28 = 0;
@@ -51,9 +52,9 @@ extern "C" char* sub_140c8b620(Struct_140c8b620_a1* self, char flags) {
         return (char*)self;
     }
     unsigned short unk08 = self->unk08;
-    unsigned int v6 = (unk08 == 0xFFFF) ? 0x30u : (unsigned int)unk08;
+    unsigned int allocSize = (unk08 == 0xFFFF) ? 0x30u : (unsigned int)unk08;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v6);
+    obj->blockFree(self, allocSize);
     return (char*)self;
 }

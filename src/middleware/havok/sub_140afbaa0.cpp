@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_140afbaa0_v8) == 0x38, "Struct_140afbaa0_v8 layout")
 
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
 extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
-extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* from, __m128* a3, float fraction);  // 140aa4ee0
+extern "C" void hkQuaternion_setSlerp(__m128* outQuat, __m128* from, __m128* toQuat, float fraction);  // 140aa4ee0
 extern "C" void hkbHandle_getWorldFromHandleTransform(char* self, char* worldFromHandle, __m128* worldFromModel, char* pose, int numBones);  // 140b1e440
 extern "C" void hkbHandle_getExtrapolatedWorldFromHandle(Struct_140afbaa0* a1, char* a2, float t);  // 140b1e810
 extern "C" unsigned char hkbHandle_areHandlesSame(char* a, char* b);  // 140b1e980
@@ -73,14 +73,15 @@ struct Transform64 {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140afbaa0(
     void* a1,
-    uint64_t* a2,
-    char** a3,
+    uint64_t* ctxKey /* src: GUESS (low) */,
+    char** nodeSlot /* src: GUESS (low) */,
     void* a4,
     const Struct_140afbaa0_a5* a5,
-    Struct_140afbaa0_a6* a6,
-    float a7) {
+    Struct_140afbaa0_a6* outState /* src: GUESS (low) */,
+    float timeStep /* src: GUESS (low) */) {
     (void)a1;
     (void)a4;
 
@@ -89,27 +90,27 @@ extern "C" void sub_140afbaa0(
     __m128 qCurr;
     Transform64 localTransform;
 
-    Struct_140afbaa0* v7 = (Struct_140afbaa0*)a5->unk30;
-    if (v7->unk18 != nullptr && a5->unk48 > 0.0f) {
-        hkbHandle_getExtrapolatedWorldFromHandle(v7, (char*)&localTransform, a5->unk48);
+    Struct_140afbaa0* handle = (Struct_140afbaa0*)a5->unk30;
+    if (handle->unk18 != nullptr && a5->unk48 > 0.0f) {
+        hkbHandle_getExtrapolatedWorldFromHandle(handle, (char*)&localTransform, a5->unk48);
     } else {
-        int v9;
-        char* v10;
-        __m128* v11;
-        if ((uint64_t)v7->unk20 == *a2) {
-            Struct_140afbaa0_v8* v8 = (Struct_140afbaa0_v8*)*a3;
-            if (v8->unk04 > 2)
-                v9 = (int16_t)v8->unk32;
+        int boneCount;
+        char* poseBase;
+        __m128* poseVecs;
+        if ((uint64_t)handle->unk20 == *ctxKey) {
+            Struct_140afbaa0_v8* poseData = (Struct_140afbaa0_v8*)*nodeSlot;
+            if (poseData->unk04 > 2)
+                boneCount = (int16_t)poseData->unk32;
             else
-                v9 = 0;
-            v10 = (char*)v8 + (int16_t)v8->unk34;
-            v11 = (__m128*)((char*)v8 + (int16_t)v8->unk14);
+                boneCount = 0;
+            poseBase = (char*)poseData + (int16_t)poseData->unk34;
+            poseVecs = (__m128*)((char*)poseData + (int16_t)poseData->unk14);
         } else {
-            v9 = 0;
-            v10 = nullptr;
-            v11 = nullptr;
+            boneCount = 0;
+            poseBase = nullptr;
+            poseVecs = nullptr;
         }
-        hkbHandle_getWorldFromHandleTransform((char*)v7, (char*)&localTransform, v11, v10, v9);
+        hkbHandle_getWorldFromHandleTransform((char*)handle, (char*)&localTransform, poseVecs, poseBase, boneCount);
     }
 
     bool isZero = (a5->unk50 == 0);
@@ -118,28 +119,28 @@ extern "C" void sub_140afbaa0(
 
     if (isZero) {
         newTrans = localTransform.trans;
-        a6->unkE4 = 0;
-        Struct_140afbaa0* v15 = (Struct_140afbaa0*)a5->unk30;
-        a6->unk40 = (uint64_t)v15->unk10;
-        a6->unk48 = (uint64_t)v15->unk18;
-        a6->unk50 = (uint64_t)v15->unk20;
-        a6->unk58 = v15->unk28;
+        outState->unkE4 = 0;
+        Struct_140afbaa0* paramRef = (Struct_140afbaa0*)a5->unk30;
+        outState->unk40 = (uint64_t)paramRef->unk10;
+        outState->unk48 = (uint64_t)paramRef->unk18;
+        outState->unk50 = (uint64_t)paramRef->unk20;
+        outState->unk58 = paramRef->unk28;
         hkQuaternion_set((unsigned*)&qOut, localTransform.rot);
     } else {
-        if (a6->unk48 == 0 && a6->unk50 == 0) {
-            Struct_140afbaa0* v16 = (Struct_140afbaa0*)a5->unk30;
-            a6->unk40 = (uint64_t)v16->unk10;
-            a6->unk48 = (uint64_t)v16->unk18;
-            a6->unk50 = (uint64_t)v16->unk20;
-            a6->unk58 = v16->unk28;
+        if (outState->unk48 == 0 && outState->unk50 == 0) {
+            Struct_140afbaa0* targetRef = (Struct_140afbaa0*)a5->unk30;
+            outState->unk40 = (uint64_t)targetRef->unk10;
+            outState->unk48 = (uint64_t)targetRef->unk18;
+            outState->unk50 = (uint64_t)targetRef->unk20;
+            outState->unk58 = targetRef->unk28;
         }
-        if (hkbHandle_areHandlesSame((char*)&a6->unk30, a5->unk30) && a6->unkE4 == 0) {
+        if (hkbHandle_areHandlesSame((char*)&outState->unk30, a5->unk30) && outState->unkE4 == 0) {
             newTrans = localTransform.trans;
             hkQuaternion_set((unsigned*)&qOut, localTransform.rot);
         } else {
             newTrans = localTransform.trans;
-            __m128 diff = _mm_sub_ps(newTrans, *(__m128*)&a6->unk90);
-            float step = a7 * a5->unk4C;
+            __m128 diff = _mm_sub_ps(newTrans, *(__m128*)&outState->unk90);
+            float step = timeStep * a5->unk4C;
             __m128 sq = _mm_mul_ps(diff, diff);
             __m128 sumXY = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
             __m128 sumXYZ = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xAA), sumXY);
@@ -170,25 +171,25 @@ extern "C" void sub_140afbaa0(
                 invDist = _mm_shuffle_ps(invDist, invDist, 0);
                 __m128 stepSplat = _mm_shuffle_ps(stepVec, stepVec, 0);
 
-                newTrans = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(invDist, diff), stepSplat), *(__m128*)&a6->unk90);
+                newTrans = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(invDist, diff), stepSplat), *(__m128*)&outState->unk90);
 
                 hkQuaternion_set((unsigned*)&qTarget, localTransform.rot);
-                hkQuaternion_set((unsigned*)&qCurr, &a6->unk60);
+                hkQuaternion_set((unsigned*)&qCurr, &outState->unk60);
                 hkQuaternion_setSlerp(&qOut, &qCurr, &qTarget, clampedStep / dist);
-                a6->unkE4 = 1;
+                outState->unkE4 = 1;
             } else {
                 hkQuaternion_set((unsigned*)&qOut, localTransform.rot);
-                a6->unkE4 = 0;
+                outState->unkE4 = 0;
             }
 
-            Struct_140afbaa0* v28 = (Struct_140afbaa0*)a5->unk30;
-            a6->unk40 = (uint64_t)v28->unk10;
-            a6->unk48 = (uint64_t)v28->unk18;
-            a6->unk50 = (uint64_t)v28->unk20;
-            a6->unk58 = v28->unk28;
+            Struct_140afbaa0* srcRef = (Struct_140afbaa0*)a5->unk30;
+            outState->unk40 = (uint64_t)srcRef->unk10;
+            outState->unk48 = (uint64_t)srcRef->unk18;
+            outState->unk50 = (uint64_t)srcRef->unk20;
+            outState->unk58 = srcRef->unk28;
         }
     }
 
-    *(__m128*)&a6->unk90 = newTrans;
-    hkRotation_set(&a6->unk60, (const float*)&qOut);
+    *(__m128*)&outState->unk90 = newTrans;
+    hkRotation_set(&outState->unk60, (const float*)&qOut);
 }

@@ -6,14 +6,14 @@
 
 extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(char* a);  // 140b4a980
 
-extern "C" unsigned long long sub_140b4a890(hkpTriSampledHeightFieldCollection* self, unsigned long long a2, float value /* src: GUESS (low) */, __m128* a4) {
+extern "C" unsigned long long sub_140b4a890(hkpTriSampledHeightFieldCollection* self, unsigned long long queryKey /* src: GUESS (medium) */, float value /* src: GUESS (low) */, __m128* outCorners /* src: GUESS (medium) */) {
     char* obj = (char*)hkpTriSampledHeightFieldCollection_GetHeightfield((char*)self);
     float f = value + self->radius;
     __m128 t[2];
     unsigned long long result =
-        (*(unsigned long long (**)(char*, unsigned long long, float, __m128*))(*(char**)obj + 0x38))(obj, a2, f, t);
+        (*(unsigned long long (**)(char*, unsigned long long, float, __m128*))(*(char**)obj + 0x38))(obj, queryKey, f, t);
     __m128 minCorner = _mm_min_ps(t[0], _mm_add_ps((*(__m128*)&self->triangleExtrusion.x), t[0]));
-    a4[1] = _mm_max_ps(t[1], _mm_add_ps((*(__m128*)&self->triangleExtrusion.x), t[1]));
-    a4[0] = minCorner;
+    outCorners[1] = _mm_max_ps(t[1], _mm_add_ps((*(__m128*)&self->triangleExtrusion.x), t[1]));
+    outCorners[0] = minCorner;
     return result;
 }

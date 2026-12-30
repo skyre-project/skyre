@@ -16,10 +16,11 @@ extern "C" void FixedString_WarnUnless_5a2a0(void* self, unsigned char flag, con
 extern "C" void FixedString_Append_59dd0(void* self, const char* p, unsigned long long n);  // 141259dd0
 extern "C" void crt_memcpy_s_06000(void* dst, unsigned long long n1, const void* src, unsigned long long n2);  // 141406000
 
-extern "C" long long sub_1413f34b0(char* a1, long long textLength /* src: GUESS (medium) */, Struct_1413f34b0_a3* object /* src: GUESS (low) */) {
-    char* textEnd = a1 + textLength;
-    char* cursor = a1;
-    if (a1 == textEnd) return textLength;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1413f34b0(char* text /* src: GUESS (medium) */, long long textLength /* src: GUESS (medium) */, Struct_1413f34b0_a3* object /* src: GUESS (low) */) {
+    char* textEnd = text + textLength;
+    char* cursor = text;
+    if (text == textEnd) return textLength;
     for (;;) {
         if (*cursor != 0x5C || (unsigned long long)(textEnd - cursor) < 6 || cursor[1] != 0x75) {
             FixedString_Append_59dd0(object, cursor, 1);
@@ -39,10 +40,10 @@ extern "C" long long sub_1413f34b0(char* a1, long long textLength /* src: GUESS 
                 terminator = 0;
                 FixedString_WarnUnless_5a2a0(object, 1, "Source is bigger than available space on buffer");
                 unsigned long long unk08 = object->unk08;
-                unsigned long long v10 = 0xFF - unk08;
-                if (v10 > 1) v10 = 1;
-                crt_memcpy_s_06000((char*)object + unk08 + 0x10, v10, &v15, v10);
-                object->unk08 += v10;
+                unsigned long long copyCount = 0xFF - unk08;
+                if (copyCount > 1) copyCount = 1;
+                crt_memcpy_s_06000((char*)object + unk08 + 0x10, copyCount, &v15, copyCount);
+                object->unk08 += copyCount;
                 ((char*)object)[object->unk08 + 0x10] = 0;
             } else if (hex < 0x800) {
                 char tmp[3];
@@ -51,10 +52,10 @@ extern "C" long long sub_1413f34b0(char* a1, long long textLength /* src: GUESS 
                 tmp[0] = (hex >> 6) | 0xC0;
                 FixedString_WarnUnless_5a2a0(object, 1, "Source is bigger than available space on buffer");
                 unsigned long long unk08 = object->unk08;
-                unsigned long long v10 = 0xFF - unk08;
-                if (v10 > 2) v10 = 2;
-                crt_memcpy_s_06000((char*)object + unk08 + 0x10, v10, tmp, v10);
-                object->unk08 += v10;
+                unsigned long long copyCount = 0xFF - unk08;
+                if (copyCount > 2) copyCount = 2;
+                crt_memcpy_s_06000((char*)object + unk08 + 0x10, copyCount, tmp, copyCount);
+                object->unk08 += copyCount;
                 ((char*)object)[object->unk08 + 0x10] = 0;
             } else if ((unsigned short)(hex + 0x2800) > 0x7FF) {
                 char tmp[4];
@@ -64,10 +65,10 @@ extern "C" long long sub_1413f34b0(char* a1, long long textLength /* src: GUESS 
                 tmp[1] = ((hex >> 6) & 0x3F) | 0x80;
                 FixedString_WarnUnless_5a2a0(object, 1, "Source is bigger than available space on buffer");
                 unsigned long long unk08 = object->unk08;
-                unsigned long long v10 = 0xFF - unk08;
-                if (v10 > 3) v10 = 3;
-                crt_memcpy_s_06000((char*)object + unk08 + 0x10, v10, tmp, v10);
-                object->unk08 += v10;
+                unsigned long long copyCount = 0xFF - unk08;
+                if (copyCount > 3) copyCount = 3;
+                crt_memcpy_s_06000((char*)object + unk08 + 0x10, copyCount, tmp, copyCount);
+                object->unk08 += copyCount;
                 ((char*)object)[object->unk08 + 0x10] = 0;
             }
             cursor = hexDigits + 3;

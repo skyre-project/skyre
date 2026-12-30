@@ -16,10 +16,11 @@ struct Guard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64* sub_1412c9f00(void* unusedArg /* src: GUESS (low) */, __int64* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Guard g;
-    __int64 v9 = (__int64)out;
-    __int64* functional = bnet_std_Functional_ctor_c73a0(&g.v, &v9, buffer, room);
+    __int64 source = (__int64)out;
+    __int64* functional = bnet_std_Functional_ctor_c73a0(&g.v, &source, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

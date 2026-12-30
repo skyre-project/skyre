@@ -44,6 +44,7 @@ __forceinline void pool_free(void* ptr, unsigned size) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b4a990(hkpEntity* self) {
     char* contactUtil = (char*)self->limitContactImpulseUtilAndFlag;
     *(void**)self = hkpEntity_vftable;
@@ -54,14 +55,14 @@ extern "C" void* sub_140b4a990(hkpEntity* self) {
         self->limitContactImpulseUtilAndFlag = 0;
     }
     hkpEntityCallbackUtil_fireEntityDeleted(self);
-    char* v4 = (char*)self->extendedListeners;
-    if (v4) {
-        hkpEntity_ExtendedListeners_dtor(v4);
-        tls_free(v4, 0x20);
+    char* listeners = (char*)self->extendedListeners;
+    if (listeners) {
+        hkpEntity_ExtendedListeners_dtor(listeners);
+        tls_free(listeners, 0x20);
     }
-    void* v6 = self->localFrame;
-    if (v6)
-        hkReferencedObject_RemoveReference((RefObj*)v6);
+    void* frameRef = self->localFrame;
+    if (frameRef)
+        hkReferencedObject_RemoveReference((RefObj*)frameRef);
     self->localFrame = nullptr;
     unsigned short capacityAndFlags = self->actions.capacityAndFlags;
     if ((capacityAndFlags & 0x8000) == 0) {

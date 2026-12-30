@@ -35,6 +35,7 @@ struct HdrRelease {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14139fa10(char* self /* src: GUESS (medium) */) {
     struct Frame {
         char p0[0x30];
@@ -48,7 +49,7 @@ extern "C" void sub_14139fa10(char* self /* src: GUESS (medium) */) {
     };
     Frame fr;
     fr.ck = security_cookie ^ (unsigned long long)(&fr.ck);
-    WOut* v2 = bnet_Request_BuildAgentText((WOut*)fr.v9);
+    WOut* agentText = bnet_Request_BuildAgentText((WOut*)fr.v9);
     {
         HdrRelease g = {fr.v5, &fr.v6};
         fr.v5[0] = 0;
@@ -56,9 +57,9 @@ extern "C" void sub_14139fa10(char* self /* src: GUESS (medium) */) {
         fr.v6 = 0;
         fr.v7 = 0;
         fr.v8 = 0;
-        uint64_t v3 = wcslen16(wstr_XBNETAgent);
-        FixedStringW_48_Append((int64_t*)fr.v5, wstr_XBNETAgent, v3);
-        bnet_Request_AddHeader_49860(self, fr.v5, v2);
+        uint64_t nameLength = wcslen16(wstr_XBNETAgent);
+        FixedStringW_48_Append((int64_t*)fr.v5, wstr_XBNETAgent, nameLength);
+        bnet_Request_AddHeader_49860(self, fr.v5, agentText);
     }
     if (fr.v9[0] && g_bnet_ModDetails_dtor_pItem) {
         if (g_bnet_ModDetails_dtor_ptr) {

@@ -23,18 +23,18 @@ struct ArrData {
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140bac450(ArrData* object /* src: GUESS (low) */, long long a2, ArrData* a3, ArrData* constraintsOut /* src: GUESS (medium) */) {
+extern "C" void sub_140bac450(ArrData* object /* src: GUESS (low) */, long long entityKey /* src: GUESS (medium) */, ArrData* outEntities /* src: GUESS (medium) */, ArrData* constraintsOut /* src: GUESS (medium) */) {
     int i = 0;
     if (object->count > 0) {
         long long off = 0;
         do {
             Struct_140bac450_obj* obj = (Struct_140bac450_obj*)*(char**)((char*)object->data + off);
             long long f28 = obj->unk28;
-            if (f28 == a2 || obj->unk30 == a2) {
-                long long otherEntity = a2 ^ f28 ^ obj->unk30;
-                if (a3->count == (a3->cap & 0x3fffffff))
-                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a3, 8);
-                ((void**)a3->data)[a3->count++] = (void*)otherEntity;
+            if (f28 == entityKey || obj->unk30 == entityKey) {
+                long long otherEntity = entityKey ^ f28 ^ obj->unk30;
+                if (outEntities->count == (outEntities->cap & 0x3fffffff))
+                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, outEntities, 8);
+                ((void**)outEntities->data)[outEntities->count++] = (void*)otherEntity;
                 if (constraintsOut->count == (constraintsOut->cap & 0x3fffffff))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, constraintsOut, 8);
                 ((void**)constraintsOut->data)[constraintsOut->count++] = obj;

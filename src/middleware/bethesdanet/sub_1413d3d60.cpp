@@ -11,6 +11,7 @@ static_assert(sizeof(Struct_1413d3d60_a2) == 0x28, "Struct_1413d3d60_a2 layout")
 }
 extern "C" void* bnet_Request_AddHeader_WidePair(void* self, void* rec, void* sub);  // 1413d33e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413d3d60(void* self /* src: GUESS (medium) */, Struct_1413d3d60_a2* a2) {
     char** hdr = (char**)a2;
     char* result = hdr[0];
@@ -19,12 +20,12 @@ extern "C" void* sub_1413d3d60(void* self /* src: GUESS (medium) */, Struct_1413
     if (result == r8)
         rbx = (char*)&a2->unk20;
     long long cnt = ((long long*)a2)[3];
-    long long v6 = cnt * 0x2040;
+    long long byteSize = cnt * 0x2040;
     char* rdi;
     if (result == r8)
-        rdi = (char*)&a2->unk20 + v6;
+        rdi = (char*)&a2->unk20 + byteSize;
     else
-        rdi = result + v6;
+        rdi = result + byteSize;
     while (rbx != rdi) {
         result = (char*)bnet_Request_AddHeader_WidePair(self, rbx, rbx + 0x80);
         rbx += 0x2040;

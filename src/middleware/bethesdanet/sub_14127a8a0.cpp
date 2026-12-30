@@ -9,11 +9,11 @@ extern "C" char DAT_141acd2e8[];
 extern "C" char DAT_141acd260[];
 extern "C" char bnet_ReportAssert(void* a, void* b, void* c, unsigned d);  // 14128e9d0
 
-extern "C" void* sub_14127a8a0(void* a1) {
-    char* p = (char*)a1;
+extern "C" void* sub_14127a8a0(void* self /* src: GUESS (medium) */) {
+    char* p = (char*)self;
     if (!p[4] && bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe, str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x164))
         __debugbreak();
     if (!p[4] && bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe, str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x16A))
         __debugbreak();
-    return a1;
+    return self;
 }

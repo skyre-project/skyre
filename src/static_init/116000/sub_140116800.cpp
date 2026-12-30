@@ -28,7 +28,7 @@ extern "C" void   BSString_Free(void*, void*);  // 1401163d0
 // key comparison: a < b
 static inline bool less(unsigned long long a, unsigned long long b) { return a < b; }
 
-extern "C" IterBool* sub_140116800(Opaque_140116800_a1* a1, IterBool* out, Opaque_140116800_unusedArg*, u64* key, Node* nn)
+extern "C" IterBool* sub_140116800(Opaque_140116800_a1* treeRoot /* src: GUESS (medium) */, IterBool* out, Opaque_140116800_unusedArg*, u64* key, Node* nn)
 {
     try {
         Node* head = g_pNode_3;
@@ -44,7 +44,7 @@ extern "C" IterBool* sub_140116800(Opaque_140116800_a1* a1, IterBool* out, Opaqu
         if (addleft) {
             if (y == g_pNode_3->left) {
                 Node* tmp;
-                Node* r = *RBTree_InsertNode(a1, &tmp, 1, y, 0, nn);
+                Node* r = *RBTree_InsertNode(treeRoot, &tmp, 1, y, 0, nn);
                 out->it = r;
                 out->ok = 1;
                 return out;
@@ -75,7 +75,7 @@ extern "C" IterBool* sub_140116800(Opaque_140116800_a1* a1, IterBool* out, Opaqu
         }
         if (less(where->key, *key)) {
             Node* tmp;
-            Node* r = *RBTree_InsertNode(a1, &tmp, addleft, y, 0, nn);
+            Node* r = *RBTree_InsertNode(treeRoot, &tmp, addleft, y, 0, nn);
             out->it = r;
             out->ok = 1;
             return out;

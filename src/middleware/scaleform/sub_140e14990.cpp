@@ -4,12 +4,12 @@
 #include "types/GWaitConditionImpl.h"
 #include <windows.h>
 
-extern "C" long long sub_140e14990(GWaitConditionImpl* a1, Struct_140e143b0* a2) {
-    HANDLE h = (HANDLE)a2->unk00;
+extern "C" long long sub_140e14990(GWaitConditionImpl* self /* src: GUESS (high) */, Struct_140e143b0* eventEntry /* src: GUESS (high) */) {
+    HANDLE h = (HANDLE)eventEntry->unk00;
     ResetEvent(h);
-    s64 result = (long long)a1->unk28;
-    *(long long*)&a2->unk08 = result;
-    a2->unk10 = 0;
-    a1->unk28 = a2;
+    s64 result = (long long)self->unk28;
+    *(long long*)&eventEntry->unk08 = result;
+    eventEntry->unk10 = 0;
+    self->unk28 = eventEntry;
     return result;
 }

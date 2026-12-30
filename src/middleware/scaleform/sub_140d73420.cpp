@@ -21,7 +21,7 @@ struct StrView {
 
 extern "C" void* GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(size_t size, void* heap);  // 140d6fa40
 extern "C" int G_ReadInteger(StrView* text, int defaultValue, char separator);  // 140d72690
-extern "C" void GNumericBase_ReadPrintFormat(void* a1, const StrView* a2);  // 140d73eb0
+extern "C" void GNumericBase_ReadPrintFormat(void* flagsFmt, const StrView* a2);  // 140d73eb0
 extern "C" char GMsgFormat_ReplaceFormatter(char* self, unsigned long long oldf, unsigned long long newf, unsigned char allocated);  // 140d74140
 extern "C" int isdigit(int c);
 
@@ -92,8 +92,8 @@ __forceinline StrView sub_slice(const StrView& s, size_t pos) {
 
 }  // namespace
 
-extern "C" void sub_140d73420(GLongFormatter* a1, const StrView* a2) {
-    StrView cur = *a2;
+extern "C" void sub_140d73420(GLongFormatter* longFmt /* src: GUESS (medium) */, const StrView* spec /* src: GUESS (medium) */) {
+    StrView cur = *spec;
     void* fmt = nullptr;
     if (!cur.size)
         return;
@@ -114,7 +114,7 @@ extern "C" void sub_140d73420(GLongFormatter* a1, const StrView* a2) {
 
         if (isdigit(*tok)) {
             StrView sv = {tok, i};
-            GNumericBase_ReadPrintFormat(&a1->unk20, &sv);
+            GNumericBase_ReadPrintFormat(&longFmt->unk20, &sv);
         } else {
             switch (*tok) {
             case ' ':
@@ -123,39 +123,39 @@ extern "C" void sub_140d73420(GLongFormatter* a1, const StrView* a2) {
             case '-':
             case '.': {
                 StrView sv = {tok, i};
-                GNumericBase_ReadPrintFormat(&a1->unk20, &sv);
+                GNumericBase_ReadPrintFormat(&longFmt->unk20, &sv);
                 break;
             }
             case 'b':
                 if (strncmp(tok, "base", 4) == 0) {
                     int v = G_ReadInteger(&cur, 10, ':');
-                    a1->unk30 &= 0xFFFFFFE0u;
-                    a1->unk30 |= (v & 0x1F);
+                    longFmt->unk30 &= 0xFFFFFFE0u;
+                    longFmt->unk30 |= (v & 0x1F);
                 }
                 break;
             case 'o': {
-                a1->unk30 &= 0xFFFFFFE8u;
-                a1->unk30 |= 8u;
+                longFmt->unk30 &= 0xFFFFFFE8u;
+                longFmt->unk30 |= 8u;
                 size_t len = find_colon(cur.data, cur.size);
                 StrView sv = {cur.data, len};
-                GNumericBase_ReadPrintFormat(&a1->unk20, &sv);
+                GNumericBase_ReadPrintFormat(&longFmt->unk20, &sv);
                 break;
             }
             case 'x':
-                a1->unk26 &= ~1u;
+                longFmt->unk26 &= ~1u;
                 // fallthrough
             case 'X': {
-                a1->unk30 &= 0xFFFFFFF0u;
-                a1->unk30 |= 0x10u;
+                longFmt->unk30 &= 0xFFFFFFF0u;
+                longFmt->unk30 |= 0x10u;
                 size_t len = find_colon(cur.data, cur.size);
                 StrView sv = {cur.data, len};
-                GNumericBase_ReadPrintFormat(&a1->unk20, &sv);
+                GNumericBase_ReadPrintFormat(&longFmt->unk20, &sv);
                 break;
             }
             case 's':
                 if (tok[1] == 'w') {
-                    char* owner = (char*)a1->pParentFmt;
-                    fmt = new (owner + 0x1E0) SwFormatter(owner, *(int*)&a1->Value);
+                    char* owner = (char*)longFmt->pParentFmt;
+                    fmt = new (owner + 0x1E0) SwFormatter(owner, *(int*)&longFmt->Value);
                     cur.data += cur.size;
                     cur.size = 0;
                     goto done;
@@ -172,8 +172,8 @@ extern "C" void sub_140d73420(GLongFormatter* a1, const StrView* a2) {
                             ++len;
                         } while (len < rem_len);
                         if (len) {
-                            uint8_t diff = ((uint8_t)a1->unk25 ^ (uint8_t)*rem_ptr) & 0x7F;
-                            *(uint8_t*)&a1->unk25 ^= diff;
+                            uint8_t diff = ((uint8_t)longFmt->unk25 ^ (uint8_t)*rem_ptr) & 0x7F;
+                            *(uint8_t*)&longFmt->unk25 ^= diff;
                         }
                     }
                     if (rem_len < len)
@@ -183,7 +183,7 @@ extern "C" void sub_140d73420(GLongFormatter* a1, const StrView* a2) {
                 }
                 break;
             default: {
-                Struct_140d73420_owner* owner = (Struct_140d73420_owner*)a1->pParentFmt;
+                Struct_140d73420_owner* owner = (Struct_140d73420_owner*)longFmt->pParentFmt;
                 void* factory = owner->unk20;
                 if (factory) {
                     char dummy;
@@ -201,10 +201,10 @@ extern "C" void sub_140d73420(GLongFormatter* a1, const StrView* a2) {
 
 done:
     if (fmt) {
-        StrView tail = sub_slice(*a2, next_pos);
+        StrView tail = sub_slice(*spec, next_pos);
         if (tail.size) {
             (*(void (**)(void*, StrView*))(*(char**)fmt + 0x10))(fmt, &tail);
         }
-        GMsgFormat_ReplaceFormatter((char*)a1->pParentFmt, (unsigned long long)a1, (unsigned long long)fmt, 1);
+        GMsgFormat_ReplaceFormatter((char*)longFmt->pParentFmt, (unsigned long long)longFmt, (unsigned long long)fmt, 1);
     }
 }

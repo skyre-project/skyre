@@ -17,12 +17,13 @@ extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14322fec0;
 
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141794120() {
-  Opaque_141794120_v0* v0 = (Opaque_141794120_v0*)(g_BGSSaveLoadManager_data_2);
-  if (v0) {
+  Opaque_141794120_v0* saveBuf = (Opaque_141794120_v0*)(g_BGSSaveLoadManager_data_2);
+  if (saveBuf) {
     ClearOnExit g = {&g_BGSSaveLoadManager_data_2};
     if (MemoryManager_Instance_uiinitFence != 2)
       MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(v0, false);
+    MemoryManager_Instance_cbuffer.Deallocate(saveBuf, false);
   }
 }

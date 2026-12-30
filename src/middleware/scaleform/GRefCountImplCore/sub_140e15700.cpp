@@ -24,6 +24,7 @@ extern "C" char DAT_141a3ddb0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e15700(GBufferedFile* bufferedFile, void* object /* src: GUESS (low) */) {
     Struct_140e15700_self* self = (Struct_140e15700_self*)bufferedFile;
     self->unk00 = GRefCountImplCore_vftable;
@@ -33,9 +34,9 @@ extern "C" void* sub_140e15700(GBufferedFile* bufferedFile, void* object /* src:
         RefCountImpl_AddRef(object);
     self->unk10 = object;
     self->unk00 = GBufferedFile_vftable;
-    void* v4 = GMemory_pGlobalHeap->vtbl->Alloc(GMemory_pGlobalHeap, 0x1ff8, 0x20, 0);
+    void* bufferStorage = GMemory_pGlobalHeap->vtbl->Alloc(GMemory_pGlobalHeap, 0x1ff8, 0x20, 0);
     self->unk20 = 0;
-    self->unk18 = v4;
+    self->unk18 = bufferStorage;
     self->unk30 = (*(void* (**)(void*))(*(char**)object + 0x28))(object);
     *(unsigned long long*)&((GBufferedFile*)self)->Pos = 0;
     return bufferedFile;

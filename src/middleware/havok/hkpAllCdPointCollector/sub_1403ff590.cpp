@@ -59,7 +59,7 @@ struct Derived : Base {
 };
 }  // namespace
 
-extern "C" void** sub_1403ff590(char* a1) {
-    ((Derived*)a1)->Derived::~Derived();
-    return (void**)a1;
+extern "C" void** sub_1403ff590(char* self /* src: GUESS (high) */) {
+    ((Derived*)self)->Derived::~Derived();
+    return (void**)self;
 }

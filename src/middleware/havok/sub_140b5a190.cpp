@@ -127,15 +127,15 @@ struct HkInplaceArray128 {
 
 }  // namespace
 
-extern "C" void sub_140b5a190(hkpWorld* a1, hkpCollidable* collidable /* src: GUESS (low) */, hkpCollisionInput* castInput /* src: GUESS (low) */, hkpCdPointCollector* collector /* src: GUESS (low) */) {
-    void* world = a1;
+extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpCollidable* collidable /* src: GUESS (low) */, hkpCollisionInput* castInput /* src: GUESS (low) */, hkpCdPointCollector* collector /* src: GUESS (low) */) {
+    void* world = worldRef;
     char aabb[32];
 
-    float tol = castInput->tolerance - (a1->collisionInput->tolerance * kFloat_0p5_copy3);
+    float tol = castInput->tolerance - (worldRef->collisionInput->tolerance * kFloat_0p5_copy3);
     hkpShape* shape = collidable->shape;
     shape->getAabbImpl(collidable->motion, tol, aabb);
 
-    hkpTreeWorldManager* treeMgr = a1->kdTreeManager;
+    hkpTreeWorldManager* treeMgr = worldRef->kdTreeManager;
     if (treeMgr && (*(unsigned char(__fastcall**)(void*))(*(char**)treeMgr + 0x20))(treeMgr)) {
         uint64_t* tls = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b5a190_cur* cur = (Struct_140b5a190_cur*)tls[1];
@@ -146,7 +146,7 @@ extern "C" void sub_140b5a190(hkpWorld* a1, hkpCollidable* collidable /* src: GU
             tls[1] = (uint64_t)cur + 0x18;
         }
 
-        hkpTreeWorldManager* tm = a1->kdTreeManager;
+        hkpTreeWorldManager* tm = worldRef->kdTreeManager;
         void* aabbTree = tm->inactiveTree;
         hkKdTree* kdTree = tm->kdTree;
 
@@ -173,7 +173,7 @@ extern "C" void sub_140b5a190(hkpWorld* a1, hkpCollidable* collidable /* src: GU
                 do {
                     void* colB = *(void**)((char*)hits.data + offset);
                     if (collidable != colB) {
-                        void* filter = ((Struct_140b5a190_collisionFilter*)a1->collisionFilter)->unk10;
+                        void* filter = ((Struct_140b5a190_collisionFilter*)worldRef->collisionFilter)->unk10;
                         unsigned char* allow = (*(unsigned char*(__fastcall**)(void*, void**, void*, void*))(*(char**)filter + 0x8))(
                             filter, &world, collidable, colB);
                         if (*allow) {
@@ -229,7 +229,7 @@ extern "C" void sub_140b5a190(hkpWorld* a1, hkpCollidable* collidable /* src: GU
                 do {
                     void* colB = *(void**)((char*)kdHits.data + offset);
                     if (collidable != colB) {
-                        void* filter = ((Struct_140b5a190_collisionFilter*)a1->collisionFilter)->unk10;
+                        void* filter = ((Struct_140b5a190_collisionFilter*)worldRef->collisionFilter)->unk10;
                         unsigned char* allow = (*(unsigned char*(__fastcall**)(void*, void**, void*, void*))(*(char**)filter + 0x8))(
                             filter, &world, collidable, colB);
                         if (*allow) {
@@ -271,7 +271,7 @@ extern "C" void sub_140b5a190(hkpWorld* a1, hkpCollidable* collidable /* src: GU
             tls[1] = (uint64_t)cur + 0x18;
         }
 
-        hkpBroadPhase* bp = a1->broadPhase;
+        hkpBroadPhase* bp = worldRef->broadPhase;
         HkInplaceArray128 pairs;
         pairs.data = pairs.storage;
         pairs.capacityAndFlags = 0x80000080;

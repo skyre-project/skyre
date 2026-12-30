@@ -18,9 +18,9 @@ struct ArrData;
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
-extern "C" void sub_140b073e0(hkbModifierWrapper* self, char a2, char** a3) {
-    if ((a2 & 2) == 0) {
-        Struct_140b073e0_v4* object = (Struct_140b073e0_v4*)*a3;
+extern "C" void sub_140b073e0(hkbModifierWrapper* self, char flags /* src: GUESS (high) */, char** outArr /* src: GUESS (high) */) {
+    if ((flags & 2) == 0) {
+        Struct_140b073e0_v4* object = (Struct_140b073e0_v4*)*outArr;
         int e = object->unk0C & 0x3FFFFFFF;
         if (e < 1) {
             e = e + e;
@@ -29,6 +29,6 @@ extern "C" void sub_140b073e0(hkbModifierWrapper* self, char a2, char** a3) {
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, c, 0x10);
         }
         object->unk08 = 1;
-        *(char**)(*(char**)*a3) = (char*)self->modifier;
+        *(char**)(*(char**)*outArr) = (char*)self->modifier;
     }
 }

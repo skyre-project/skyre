@@ -24,6 +24,7 @@ extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" Obj* sub_140ae4fe0(Obj* self, unsigned char flags) {
     Struct_140ae4fe0_p* p = (Struct_140ae4fe0_p*)self;
     if (p->unk90)
@@ -37,14 +38,14 @@ extern "C" Obj* sub_140ae4fe0(Obj* self, unsigned char flags) {
         crt_global_delete(self, 0xA0);
         return self;
     }
-    unsigned int v8;
+    unsigned int allocSize;
     unsigned short w = p->unk08;
     if (w == 0xFFFF)
-        v8 = 0xA0;
+        allocSize = 0xA0;
     else
-        v8 = w;
+        allocSize = w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, v8);
+    obj->blockFree(self, allocSize);
     return self;
 }

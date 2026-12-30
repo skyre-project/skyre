@@ -6,7 +6,7 @@ extern "C" char DAT_1432049c0[];
 extern "C" long long BSPlatform_BSBethesdaPlatform_AcceptLegalDocument(char* self, unsigned int document, char* onResult);  // 141253e00
 extern "C" long long BNETRequester_StartRequest_f4170(void* a, int b, int c, void* d, void* e);  // 1405f4170
 
-extern "C" long long sub_140572020(s64 a1, int a2) {
+extern "C" long long sub_140572020(s64 a1, int documentId /* src: GUESS (low) */) {
     struct Rec {
         void* fn;
         int v;
@@ -14,5 +14,5 @@ extern "C" long long sub_140572020(s64 a1, int a2) {
     Rec r;
     r.fn = (void*)BSPlatform_BSBethesdaPlatform_AcceptLegalDocument;
     r.v = 0;
-    return BNETRequester_StartRequest_f4170(*(void**)g_pRequester, 0x6D, a2, &r, nullptr);
+    return BNETRequester_StartRequest_f4170(*(void**)g_pRequester, 0x6D, documentId, &r, nullptr);
 }

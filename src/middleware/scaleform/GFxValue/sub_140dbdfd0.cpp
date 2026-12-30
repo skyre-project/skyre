@@ -41,11 +41,12 @@ extern "C" unsigned int GASValue_ToInt32(void* a, char* b);  // 140d0dfc0
 extern "C" void GASEnvironment_LogScriptError(char* obj, const char* msg, void*, void*);  // 140d2b910
 extern "C" char sub_140ded420(char* a, unsigned int k);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dbdfd0(GASFnCall* fnCall, GASFnCall* unusedArg /* src: GUESS (low) */, void* pfmt, void* formatArgs /* src: GUESS (medium) */) {
     char* environment = (char*)fnCall->Env;
     if (fnCall->NArgs >= 1) {
-        void* v3 = GASFnCall_Arg((char*)fnCall, 0);
-        unsigned int keyCode = GASValue_ToInt32(v3, environment);
+        void* codeArgument = GASFnCall_Arg((char*)fnCall, 0);
+        unsigned int keyCode = GASValue_ToInt32(codeArgument, environment);
         GASEnvironment* reloadedEnvironment = fnCall->Env;
         unsigned int savedKeyCode = keyCode;
         unsigned int keyboardIndex = 0;

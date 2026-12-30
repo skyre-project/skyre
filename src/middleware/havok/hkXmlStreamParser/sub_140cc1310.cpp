@@ -12,18 +12,19 @@ extern "C" void hkString_strNcpy(char* a, char* b, char* c);  // 140aa5a70
 extern "C" void hkString_atoi(char* a, char* b);  // 140aa5ab0
 
 }  // namespace
-extern "C" int sub_140cc1310(Span* a1, unsigned int* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140cc1310(Span* span /* src: GUESS (medium) */, unsigned int* result /* src: GUESS (medium) */) {
     char buf[40];
     char* p;
     char* q;
     unsigned long long end;
     unsigned int len;
 
-    if ((int)((unsigned)a1->end - (unsigned)(uintptr_t)a1->begin) <= 0)
+    if ((int)((unsigned)span->end - (unsigned)(uintptr_t)span->begin) <= 0)
         return 1;
 
-    end = a1->end;
-    p = a1->begin;
+    end = span->end;
+    p = span->begin;
     q = p;
     if (*p == '-')
         q = p + 1;
@@ -33,11 +34,11 @@ extern "C" int sub_140cc1310(Span* a1, unsigned int* a2) {
     if ((unsigned char)(*q - 0x30) > 9)
         return 1;
 
-    char* v7 = q + 1;
-    if ((unsigned long long)v7 >= end)
+    char* digitPtr = q + 1;
+    if ((unsigned long long)digitPtr >= end)
         goto fin;
-    while ((unsigned char)(*v7 - 0x30) <= 9) {
-        if (++v7 >= (char*)end)
+    while ((unsigned char)(*digitPtr - 0x30) <= 9) {
+        if (++digitPtr >= (char*)end)
             goto fin;
     }
     return 1;
@@ -46,6 +47,6 @@ fin:
     len = (unsigned)end - (unsigned)(uintptr_t)p;
     ((void (*)(char*, char*, unsigned int))hkString_strNcpy)(buf, p, len);
     buf[end - (unsigned long long)p] = 0;
-    *a2 = ((int (*)(char*, char*))hkString_atoi)(buf, 0);
+    *result = ((int (*)(char*, char*))hkString_atoi)(buf, 0);
     return 0;
 }

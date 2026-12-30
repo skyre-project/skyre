@@ -37,7 +37,7 @@ struct V18 {
 };
 }
 
-extern "C" void** sub_1413c95c0(void** a1, void** a2, void** a3, void* token /* src: GUESS (medium) */, unsigned int* providerPtr /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+extern "C" void** sub_1413c95c0(void** out /* src: GUESS (medium) */, void** account /* src: GUESS (medium) */, void** session /* src: GUESS (medium) */, void* token /* src: GUESS (medium) */, unsigned int* providerPtr /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* h = g_bnet_ModDetails_dtor_pItem(0x23048);
     Pair pair;
     V18 providerCopy;
@@ -45,25 +45,25 @@ extern "C" void** sub_1413c95c0(void** a1, void** a2, void** a3, void* token /* 
     providerCopy.d = *providerPtr;
     pair.x = 0;
     pair.y = 0;
-    Struct_1413c95c0_c3* c3 = (Struct_1413c95c0_c3*)a3[1];
+    Struct_1413c95c0_c3* c3 = (Struct_1413c95c0_c3*)session[1];
     if (c3) {
         _InterlockedIncrement((volatile long*)&c3->unk08);
-        c3 = (Struct_1413c95c0_c3*)a3[1];
+        c3 = (Struct_1413c95c0_c3*)session[1];
     }
-    void* t3 = a3[0];
+    void* t3 = session[0];
     pair.y = c3;
     pair.x = t3;
     Pair copy;
     copy.x = 0;
     copy.y = 0;
-    Struct_1413c95c0_c2* c2 = (Struct_1413c95c0_c2*)a2[1];
+    Struct_1413c95c0_c2* c2 = (Struct_1413c95c0_c2*)account[1];
     if (c2) {
         _InterlockedIncrement((volatile long*)&c2->unk08);
-        c2 = (Struct_1413c95c0_c2*)a2[1];
+        c2 = (Struct_1413c95c0_c2*)account[1];
     }
-    copy.x = a2[0];
+    copy.x = account[0];
     copy.y = c2;
-    a1[0] = bnet_Session_GameAccountExternalLinkRequest_ctor(h, &copy, &pair, token, &providerCopy, callback);
-    a1[1] = (void*)DeleteRequest_c9790;
-    return a1;
+    out[0] = bnet_Session_GameAccountExternalLinkRequest_ctor(h, &copy, &pair, token, &providerCopy, callback);
+    out[1] = (void*)DeleteRequest_c9790;
+    return out;
 }

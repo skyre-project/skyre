@@ -30,14 +30,14 @@ struct Struct_140b87fa0_a1 {
 };
 static_assert(sizeof(Struct_140b87fa0_a1) == 0xE0, "Struct_140b87fa0_a1 layout");
 }
-extern "C" char* sub_140b87fa0(Struct_140b87fa0_a1* a1, const char* a2) {
-    memcpy(a1, a2, 2);
-    memcpy(&a1->transforms_transformA, (char*)&((Struct_140b87fa0_a2*)a2)->unk10[0], 0xA0);
-    memcpy(&a1->angMotor_motor, (char*)&((Struct_140b87fa0_a2*)a2)->unkB0[0], 8);
-    memcpy(&a1->angFriction, (char*)&((Struct_140b87fa0_a2*)a2)->unkB8[0], 8);
-    memcpy(&a1->angFriction_maxFrictionTorque, (char*)&((Struct_140b87fa0_a2*)a2)->unkC0[0], 4);
-    memcpy(&a1->angLimit, (char*)&((Struct_140b87fa0_a2*)a2)->unkC4[0], 16);
-    memcpy(&a1->_2dAng, (char*)&((Struct_140b87fa0_a2*)a2)->unkD4[0], 4);
-    memcpy(&a1->ballSocket, (char*)&((Struct_140b87fa0_a2*)a2)->unkD8[0], 16);
-    return (char*)a1;
+extern "C" char* sub_140b87fa0(Struct_140b87fa0_a1* dst /* src: GUESS (high) */, const char* src /* src: GUESS (high) */) {
+    memcpy(dst, src, 2);
+    memcpy(&dst->transforms_transformA, (char*)&((Struct_140b87fa0_a2*)src)->unk10[0], 0xA0);
+    memcpy(&dst->angMotor_motor, (char*)&((Struct_140b87fa0_a2*)src)->unkB0[0], 8);
+    memcpy(&dst->angFriction, (char*)&((Struct_140b87fa0_a2*)src)->unkB8[0], 8);
+    memcpy(&dst->angFriction_maxFrictionTorque, (char*)&((Struct_140b87fa0_a2*)src)->unkC0[0], 4);
+    memcpy(&dst->angLimit, (char*)&((Struct_140b87fa0_a2*)src)->unkC4[0], 16);
+    memcpy(&dst->_2dAng, (char*)&((Struct_140b87fa0_a2*)src)->unkD4[0], 4);
+    memcpy(&dst->ballSocket, (char*)&((Struct_140b87fa0_a2*)src)->unkD8[0], 16);
+    return (char*)dst;
 }

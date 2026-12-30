@@ -3,20 +3,21 @@
 extern "C" unsigned short bnet_ParseHex4(const char* hex4);  // 14128edf0
 extern "C" void FixedString_append(void* out, const char* p, unsigned long long);  // 1412718b0
 
-extern "C" void sub_141439170(const char** text /* src: GUESS (medium) */, void* a2) {
-    const char* v2 = text[0];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141439170(const char** text /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */) {
+    const char* cursor = text[0];
     bool esc = false;
-    const char* end = v2 + (long long)text[1];
+    const char* end = cursor + (long long)text[1];
     const char* limit = end;
-    if (v2 == end)
+    if (cursor == end)
         return;
-    const char* i = v2 + 5;
+    const char* i = cursor + 5;
     for (;; ++i) {
-        char c = *v2;
+        char c = *cursor;
         char outc;
         if (esc) {
             if (c == 'u') {
-                const char* p = v2 - 1;
+                const char* p = cursor - 1;
                 if (p != i) {
                     do {
                         if (*p == 0x5C && (unsigned long long)(i - p) >= 6 && p[1] == 'u') {
@@ -29,7 +30,7 @@ extern "C" void sub_141439170(const char** text /* src: GUESS (medium) */, void*
                                         b[0] = (char)((u >> 12) | 0xE0);
                                         b[2] = (char)((u & 0x3F) | 0x80);
                                         b[1] = (char)(((u >> 6) & 0x3F) | 0x80);
-                                        FixedString_append(a2, b, 3);
+                                        FixedString_append(out, b, 3);
                                     }
                                     p += 5;
                                 } else {
@@ -37,24 +38,24 @@ extern "C" void sub_141439170(const char** text /* src: GUESS (medium) */, void*
                                     b[2] = 0;
                                     b[1] = (char)((u & 0x3F) | 0x80);
                                     b[0] = (char)((u >> 6) | 0xC0);
-                                    FixedString_append(a2, b, 2);
+                                    FixedString_append(out, b, 2);
                                     p += 5;
                                 }
                             } else {
                                 char b[4];
                                 b[0] = (char)u;
                                 b[1] = 0;
-                                FixedString_append(a2, b, 1);
+                                FixedString_append(out, b, 1);
                                 p += 5;
                             }
                         } else {
-                            FixedString_append(a2, p, 1);
+                            FixedString_append(out, p, 1);
                         }
                         ++p;
                     } while (p != i);
                     end = limit;
                 }
-                v2 += 4;
+                cursor += 4;
                 i += 4;
                 esc = false;
                 goto next;
@@ -79,10 +80,10 @@ extern "C" void sub_141439170(const char** text /* src: GUESS (medium) */, void*
         }
         {
             char b = outc;
-            FixedString_append(a2, &b, 1);
+            FixedString_append(out, &b, 1);
         }
     next:
-        if (++v2 == end)
+        if (++cursor == end)
             return;
     }
 }

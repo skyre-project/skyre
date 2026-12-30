@@ -16,14 +16,14 @@ static_assert(sizeof(Struct_140e250e0_a1) == 0x10, "Struct_140e250e0_a1 layout")
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" __int64 sub_140e250e0(Struct_140e279d0* a1) {
-    __int64 n = a1->unk08;
-    char* p = (char*)a1->unk00 + n * 0x20 - 0x20;
+extern "C" __int64 sub_140e250e0(Struct_140e279d0* self /* src: GUESS (medium) */) {
+    __int64 n = self->unk08;
+    char* p = (char*)self->unk00 + n * 0x20 - 0x20;
     for (; n; --n) {
         void* e = p;
         (*(void (**)(void*, unsigned))(*(char**)e))(e, 0);
         p -= 0x20;
     }
     GMemoryHeap* g = GMemory_pGlobalHeap;
-    return ((__int64 (*)(GMemoryHeap*, void*))g->vtbl->Free)(g, a1->unk00);
+    return ((__int64 (*)(GMemoryHeap*, void*))g->vtbl->Free)(g, self->unk00);
 }

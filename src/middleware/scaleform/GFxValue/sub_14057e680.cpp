@@ -28,6 +28,7 @@ struct Rec {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_14057e680(void* a1, char* src /* src: GUESS (medium) */) {
     (void)a1;
     long long result = 0;
@@ -37,13 +38,13 @@ extern "C" long long sub_14057e680(void* a1, char* src /* src: GUESS (medium) */
         if ((unsigned)result >= 2) {
             ControlMap_SetTextEntryMode(ControlMap_pInstance, 0);
             BSString_Set_0d710((BSStr*)&g_LoginMenu_ResetGlobals_pBSStr, src, 0);
-            const char* v4 = str_Empty_19;
+            const char* text = str_Empty_19;
             if (g_LoginMenu_ResetGlobals_pBSStr)
-                v4 = (const char*)g_LoginMenu_ResetGlobals_pBSStr;
+                text = (const char*)g_LoginMenu_ResetGlobals_pBSStr;
             Rec rec;
             rec.v5 = 0;
             rec.v6 = 4;
-            rec.v7 = v4;
+            rec.v7 = text;
             bool resolve = (unsigned char)(g_LoginMenu_ResetGlobals_int_2 & 0x8f) == 8;
             GFxValue_ObjectInterface_Invoke((void**)g_LoginMenu_ResetGlobals_pGFxValue_2, (char*)g_BNetAccountMenu_InitState_ptr, 0,
                                             str_onVKBTextEntered, (char*)&rec, 1, resolve);

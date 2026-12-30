@@ -15,15 +15,16 @@ static_assert(sizeof(Struct_140e96490_p) == 0x20, "Struct_140e96490_p layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e96490(Struct_140e96490_p* self) {
     Struct_140e96490_p* p = self;
     if (p->unk08) {
-        void** v3 = (void**)(&((unsigned long long*)p->unk18)[p->unk08 - 1]);
+        void** pagePtr = (void**)(&((unsigned long long*)p->unk18)[p->unk08 - 1]);
         do {
             --p->unk08;
             GMemoryHeap* m = GMemory_pGlobalHeap;
-            m->vtbl->Free(m, *v3);
-            v3--;
+            m->vtbl->Free(m, *pagePtr);
+            pagePtr--;
         } while (p->unk08);
         void* d = p->unk18;
         p->unk08 = -1;

@@ -16,13 +16,13 @@ struct MemberGuard {
 };
 }
 
-extern "C" void* sub_14014d840(EffectSettingCollection* self, char a2) {
+extern "C" void* sub_14014d840(EffectSettingCollection* self, char freeFlag /* src: GUESS (medium) */) {
     *((void**)self) = (void*)EffectSettingCollection_vftable;
     EffectSettingCollection_ClearData((void*)((void**)self));
     {
         MemberGuard g{((void**)self)};
     }
-    if ((a2 & 1) != 0)
+    if ((freeFlag & 1) != 0)
         operator_delete_sized((void*)((void**)self), 0x18);
     return ((void**)self);
 }

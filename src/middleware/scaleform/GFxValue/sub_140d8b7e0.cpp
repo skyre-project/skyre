@@ -42,39 +42,40 @@ struct Struct_140d8b7e0_rax {
 static_assert(sizeof(Struct_140d8b7e0_rax) == 0x48, "Struct_140d8b7e0_rax layout");
 }
 extern "C" char* GASFnCall_Arg(GASFnCall* p, int idx);
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" unsigned long long GASValue_ToUInt32(char* v);  // 140d0eff0
-extern "C" unsigned long long GFxTextEditorKit_PasteFromClipboard(GFxTextEditorKit* self, unsigned long long a2, unsigned long long a3, bool a4);  // 140e53160
+extern "C" unsigned long long GFxTextEditorKit_PasteFromClipboard(GFxTextEditorKit* self, unsigned long long a2, unsigned long long a3, bool useStyled);  // 140e53160
 
-extern "C" void sub_140d8b7e0(GASFnCall* a1) {
-    char* v2 = (char*)(void*)a1->ThisPtr;
-    if (v2 && (*(unsigned int (**)(char*))(*(char**)v2 + 0x10))(v2) == 4) {
-        char* v3 = (char*)(void*)a1->ThisPtr;
-        Struct_140d8b7e0_rdi* rdi = (Struct_140d8b7e0_rdi*)(v3 ? v3 - 0x98 : 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d8b7e0(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    char* thisValue = (char*)(void*)fnCall->ThisPtr;
+    if (thisValue && (*(unsigned int (**)(char*))(*(char**)thisValue + 0x10))(thisValue) == 4) {
+        char* thisObject = (char*)(void*)fnCall->ThisPtr;
+        Struct_140d8b7e0_rdi* rdi = (Struct_140d8b7e0_rdi*)(thisObject ? thisObject - 0x98 : 0);
         GFxTextEditorKit* rsi = (GFxTextEditorKit*)(rdi->unk118)->unk180;
         if (rsi) {
             Struct_140e51400* rax = *(Struct_140e51400**)&rsi->pDocView;
             unsigned long long rbp = rax->unk40;
             unsigned long long rcx = rax->unk38;
-            int eax = (a1->NArgs);
+            int eax = (fnCall->NArgs);
             unsigned char r14 = (rsi->Flags >> 2) & 1;
             unsigned int ebp = rbp;
             unsigned int r15 = rbp;
             if (rcx < rbp) r15 = rcx;
             if (rcx > rbp) ebp = rcx;
             if (eax >= 1) {
-                char* t = GASFnCall_Arg(a1, 0);
-                r14 = GASValue_ToBool(t, (long long)(Struct_140d192f0*)a1->Env);
-                eax = (a1->NArgs);
+                char* t = GASFnCall_Arg(fnCall, 0);
+                r14 = GASValue_ToBool(t, (long long)(Struct_140d192f0*)fnCall->Env);
+                eax = (fnCall->NArgs);
             }
             if (eax >= 2) {
-                char* t = GASFnCall_Arg(a1, 1);
-                r15 = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(t, (long long)(Struct_140d192f0*)a1->Env);
-                eax = (a1->NArgs);
+                char* t = GASFnCall_Arg(fnCall, 1);
+                r15 = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(t, (long long)(Struct_140d192f0*)fnCall->Env);
+                eax = (fnCall->NArgs);
             }
             if (eax >= 3) {
-                char* t = GASFnCall_Arg(a1, 2);
-                ebp = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(t, (long long)(Struct_140d192f0*)a1->Env);
+                char* t = GASFnCall_Arg(fnCall, 2);
+                ebp = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(t, (long long)(Struct_140d192f0*)fnCall->Env);
             }
             GFxTextEditorKit_PasteFromClipboard(rsi, r15, ebp, r14 != 0);
             Struct_140d8b7e0_r* r = (Struct_140d8b7e0_r*)(*(char* (**)(char*))(*(char**)rdi + 0xa8))((char*)rdi);

@@ -48,9 +48,9 @@ struct Struct_140d827e0_src {
 static_assert(sizeof(Struct_140d827e0_src) == 0x10, "Struct_140d827e0_src layout");
 }
 
-extern "C" void sub_140d827e0(GFxMovieDataDef__LoadTaskData* a1, GFxTimelineDef__Frame* a2) {
-    GFxMovieDataDef__LoadTaskData* self = a1;
-    GFxTimelineDef__Frame* src = a2;
+extern "C" void sub_140d827e0(GFxMovieDataDef__LoadTaskData* loadTask /* src: GUESS (medium) */, GFxTimelineDef__Frame* frameSrc /* src: GUESS (medium) */) {
+    GFxMovieDataDef__LoadTaskData* self = loadTask;
+    GFxTimelineDef__Frame* src = frameSrc;
     EnterCriticalSection((LPCRITICAL_SECTION) & (*(unsigned char(*)[64])(&self->PlaylistLock)));
     Struct_140d827e0_rec* rec = &((Struct_140d827e0_rec*)(*(Struct_140d827e0_self_unk1B8**)&self->InitActionList))[self->LoadingFrame];
     rec->unk00 = (unsigned long long)src->pTagPtrList;

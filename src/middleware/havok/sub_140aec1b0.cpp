@@ -41,11 +41,11 @@ extern "C" void* hkLifoAllocator_slowBlockFree(void* self, void* buf, int n);  /
 extern "C" void* sub_140aec1b0(short** trackIn /* name src: FO4_PDB */, void* trackInOut /* name src: FO4_PDB */) {
     int boneCount = **trackIn;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v7 = (4 * boneCount + 0x7F) & 0xFFFFFF80;
+    int sparseBytes = (4 * boneCount + 0x7F) & 0xFFFFFF80;
     char* sparseTrackWeights = (char*)value->stack.cur;
-    char* newCurrent = sparseTrackWeights + v7;
-    if (v7 > value->stack.slabSize || (unsigned long long)newCurrent > (unsigned long long)value->stack.end)
-        sparseTrackWeights = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)value, v7);
+    char* newCurrent = sparseTrackWeights + sparseBytes;
+    if (sparseBytes > value->stack.slabSize || (unsigned long long)newCurrent > (unsigned long long)value->stack.end)
+        sparseTrackWeights = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)value, sparseBytes);
     else
         value->stack.cur = newCurrent;
 
@@ -53,8 +53,8 @@ extern "C" void* sub_140aec1b0(short** trackIn /* name src: FO4_PDB */, void* tr
     hkbGeneratorOutputUtils_blendInPaletteTrack(trackIn, 1.0f, &trackCopy, sparseTrackWeights, true);  // retail movss xmm1,[0x141b5be28] = 1.0f (weight), not edx=0
 
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int size = (v7 + 0xF) & 0xFFFFFFF0;
-    if (v7 > r->stack.slabSize || sparseTrackWeights + size != (char*)r->stack.cur || (char*)r->stack.firstNonLifoEnd == sparseTrackWeights)
+    int size = (sparseBytes + 0xF) & 0xFFFFFFF0;
+    if (sparseBytes > r->stack.slabSize || sparseTrackWeights + size != (char*)r->stack.cur || (char*)r->stack.firstNonLifoEnd == sparseTrackWeights)
         return hkLifoAllocator_slowBlockFree(r, sparseTrackWeights, size);
     r->stack.cur = sparseTrackWeights;
     return r;

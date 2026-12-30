@@ -11,6 +11,7 @@ extern "C" void hkbStateMachine_dtor_f1fb0();  // 140af1fb0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140af9690(hkbStateMachine* self, unsigned flags) {
     unsigned char savedFlags = flags;
     ((void (*)(void*, unsigned))hkbStateMachine_dtor_f1fb0)(self, flags);
@@ -21,13 +22,13 @@ extern "C" void* sub_140af9690(hkbStateMachine* self, unsigned flags) {
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned v7;
+    unsigned allocSize;
     if (memSizeAndFlags == 0xFFFF)
-        v7 = 0x108;
+        allocSize = 0x108;
     else
-        v7 = memSizeAndFlags;
+        allocSize = memSizeAndFlags;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(self, v7);
+    obj->blockFree(self, allocSize);
     return self;
 }

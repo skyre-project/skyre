@@ -44,22 +44,23 @@ extern "C" char DAT_141b10480[];
 extern "C" char DAT_141b106d8[];
 extern "C" void FixedString_Append_71510(void* self, void* data, unsigned long long len);  // 141271510
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141409a10(void* a1, Struct_141409a10_src* src) {
     Struct_141409a10_self* self = (Struct_141409a10_self*)a1;
     self->unk00 = bnet_CustomData_Value_vftable;
     self->unk08 = src->unk08;
     self->unk00 = DAT_141b106d8;
-    Struct_141409a10_v4* v4 = (Struct_141409a10_v4*)&self->unk10;
-    v4->unk00 = 0;
-    v4->unk08 = 0;
-    v4->unk10 = 0;
-    v4->unk18 = 0;
-    v4->unk20 = 0;
-    v4->unk08 = v4->unk00;
+    Struct_141409a10_v4* buffer = (Struct_141409a10_v4*)&self->unk10;
+    buffer->unk00 = 0;
+    buffer->unk08 = 0;
+    buffer->unk10 = 0;
+    buffer->unk18 = 0;
+    buffer->unk20 = 0;
+    buffer->unk08 = buffer->unk00;
     unsigned long long len = src->unk28;
     char* data = src->unk10;
     if (src->unk20 == data)
         data = (char*)&src->unk30;
-    FixedString_Append_71510(v4, data, len);
+    FixedString_Append_71510(buffer, data, len);
     return a1;
 }

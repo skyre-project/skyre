@@ -7,10 +7,11 @@
 extern "C" void hkpWorld_lock(hkpWorld* a);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" int sub_140b5b150(hkpWorld* a, float f) {
-    unsigned int v2;
+    unsigned int result;
     hkpWorld_lock(a);
-    v2 = a->simulation->integrate(f);
+    result = a->simulation->integrate(f);
     hkpWorld_unlock((char*)a);
-    return v2;
+    return result;
 }

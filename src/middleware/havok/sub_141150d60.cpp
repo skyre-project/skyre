@@ -19,15 +19,16 @@ struct Struct_141150d60_a1 {
 static_assert(sizeof(Struct_141150d60_a1) == 0x68, "Struct_141150d60_a1 layout");
 }
 extern "C" char DAT_1420bce08[];
-extern "C" long long sub_141150d60(Struct_141150d60_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141150d60(Struct_141150d60_a1* arrSet /* src: GUESS (medium) */) {
     typedef long long (*Fn)(void*, void*, unsigned int);
-    long long v1 = 2;
-    char* b = (char*)&a1->unk64;
+    long long passLeft = 2;
+    char* b = (char*)&arrSet->unk64;
     long long result = 0;
     do {
         int r8 = *(int*)(b - 0x28);
         b -= 0x28;
-        --v1;
+        --passLeft;
         *(int*)(b - 4) = 0;
         if (r8 >= 0) {
             Fn f = *(Fn*)&((Struct_141150d60_hkContainerHeapAllocator_s_alloc*)(*(char**)hkContainerHeapAllocator_s_alloc))->unk20[0];
@@ -35,6 +36,6 @@ extern "C" long long sub_141150d60(Struct_141150d60_a1* a1) {
         }
         *(void**)(b - 0xc) = 0;
         *(int*)b = 0x80000000;
-    } while (v1);
+    } while (passLeft);
     return result;
 }

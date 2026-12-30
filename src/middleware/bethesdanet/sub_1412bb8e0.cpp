@@ -21,10 +21,10 @@ static_assert(sizeof(Struct_1412bb8e0_a2) == 0x21, "Struct_1412bb8e0_a2 layout")
 }
 extern "C" void FixedString_Append_71380(unsigned long long* self, const char* src, unsigned long long n);  // 141271380
 
-extern "C" void* sub_1412bb8e0(void* p1, void* p2) {
+extern "C" void* sub_1412bb8e0(void* dest /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
     try {
-        Struct_1412bb8e0_a1* fixedString = (Struct_1412bb8e0_a1*)p1;
-        Struct_1412bb8e0_a2* savedP2 = (Struct_1412bb8e0_a2*)p2;
+        Struct_1412bb8e0_a1* fixedString = (Struct_1412bb8e0_a1*)dest;
+        Struct_1412bb8e0_a2* savedP2 = (Struct_1412bb8e0_a2*)source;
         ((unsigned long long*)fixedString)[0] = 0;
         ((unsigned long long*)fixedString)[1] = 0;
         ((unsigned long long*)fixedString)[2] = 0;

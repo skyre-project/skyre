@@ -28,7 +28,7 @@ struct Struct_141259ee0_a1 {
 };
 static_assert(sizeof(Struct_141259ee0_a1) == 0x10, "Struct_141259ee0_a1 layout");
 }
-extern "C" void FixedString_WarnUnless_5a320(void* a1, char a2, const char* a3);  // 14125a320
+extern "C" void FixedString_WarnUnless_5a320(void* a1, char condition, const char* message);  // 14125a320
 extern "C" int crt_memcpy_s_5ab80(void* to, size_t room, const void* from, size_t size);  // 14125ab80
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380

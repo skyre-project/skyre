@@ -47,9 +47,9 @@ struct Cinfo {
 };
 }
 
-extern "C" void* sub_1410cf960(int a1) {
+extern "C" void* sub_1410cf960(int cinfoType /* src: GUESS (medium) */) {
     TagScope tag(0x32);
-    switch (a1) {
+    switch (cinfoType) {
     case 0: return new Cinfo<vtbl_141a7db48>();
     case 1: return new Cinfo<vtbl_141941550>();
     case 2: return new Cinfo<vtbl_141a82c08>();

@@ -19,22 +19,23 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void* DAT_143230788;
 extern "C" unsigned int DAT_143230798;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141794a10() {
   try {
-    void** v0 = (void**)g_Main_UpdateComplexCount_data;
-    if (v0) {
+    void** entryBase = (void**)g_Main_UpdateComplexCount_data;
+    if (entryBase) {
       unsigned int n = g_Main_UpdateComplexCount_BSTArrayBase;
       if (n) {
         unsigned int c = n;
         do {
-          Struct_141794a10_obj* obj = (Struct_141794a10_obj*)*v0;
+          Struct_141794a10_obj* obj = (Struct_141794a10_obj*)*entryBase;
           if (obj) {
             char* p = (char*)&obj->unk20;
             long r = _InterlockedExchangeAdd((volatile long*)&obj->unk28, -1) - 1;
             if ((r & 0x3ff) == 0)
               ((NiRefObject*)p)->DeleteThis();
           }
-          v0++;
+          entryBase++;
           c--;
         } while (c);
       }

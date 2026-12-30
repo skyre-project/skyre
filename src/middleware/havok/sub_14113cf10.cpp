@@ -30,7 +30,7 @@ extern "C" void*** DAT_1420bce08;
 extern "C" float DAT_141867468;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" unsigned long long hkAabbTreeNodeManager_getNode_Aabb16_35e50(char* a, char* b);  // 141135e50
 
 struct ArrData {
@@ -59,8 +59,8 @@ __forceinline __m128 unpackPoint(uint16_t x, uint16_t y, uint16_t z, __m128 zero
 
 }  // namespace
 
-extern "C" void __fastcall sub_14113cf10(__m128* a1, __m128* a2, QueryCallback* a3) {
-    int* root = (int*)((Struct_14113cf10_a1*)a1)->unk10;
+extern "C" void __fastcall sub_14113cf10(__m128* tree /* src: GUESS (medium) */, __m128* queryPt /* src: GUESS (medium) */, QueryCallback* visitor /* src: GUESS (medium) */) {
+    int* root = (int*)((Struct_14113cf10_a1*)tree)->unk10;
     if (!root) {
         return;
     }
@@ -83,24 +83,24 @@ extern "C" void __fastcall sub_14113cf10(__m128* a1, __m128* a2, QueryCallback* 
             stack.size = count;
 
             if (node[6] < 0) {
-                maxDistSq = a3->vtbl->processLeaf(a3, node);
+                maxDistSq = visitor->vtbl->processLeaf(visitor, node);
                 if (maxDistSq == 0.0f) {
                     break;
                 }
                 count = stack.size;
             } else {
-                uint16_t* child0 = (uint16_t*)hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)((Struct_14113cf10_a1*)a1)->unk20, (char*)(uintptr_t)(uint32_t)node[4]);
-                uint16_t* child1 = (uint16_t*)hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)((Struct_14113cf10_a1*)a1)->unk20, (char*)(uintptr_t)(uint32_t)node[5]);
+                uint16_t* child0 = (uint16_t*)hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)((Struct_14113cf10_a1*)tree)->unk20, (char*)(uintptr_t)(uint32_t)node[4]);
+                uint16_t* child1 = (uint16_t*)hkAabbTreeNodeManager_getNode_Aabb16_35e50((char*)((Struct_14113cf10_a1*)tree)->unk20, (char*)(uintptr_t)(uint32_t)node[5]);
 
-                __m128 scale = a1[7];
-                __m128 offset = a1[4];
+                __m128 scale = tree[7];
+                __m128 offset = tree[4];
 
                 __m128 max0 = _mm_sub_ps(_mm_mul_ps(unpackPoint(child0[0], child0[1], child0[2], zero), scale), offset);
                 __m128 min0 = _mm_sub_ps(_mm_mul_ps(unpackPoint(child0[3], child0[4], child0[5], zero), scale), offset);
                 __m128 max1 = _mm_sub_ps(_mm_mul_ps(unpackPoint(child1[0], child1[1], child1[2], zero), scale), offset);
                 __m128 min1 = _mm_sub_ps(_mm_mul_ps(unpackPoint(child1[3], child1[4], child1[5], zero), scale), offset);
 
-                __m128 pt = *a2;
+                __m128 pt = *queryPt;
                 float dist0;
                 if ((_mm_movemask_ps(_mm_and_ps(_mm_cmple_ps(pt, max0), _mm_cmple_ps(min0, pt))) & 7) == 7) {
                     dist0 = 0.0f;
@@ -183,7 +183,7 @@ extern "C" void __fastcall sub_14113cf10(__m128* a1, __m128* a2, QueryCallback* 
             }
         }
     } else {
-        a3->vtbl->processLeaf(a3, root);
+        visitor->vtbl->processLeaf(visitor, root);
     }
 
     stack.size = 0;

@@ -44,7 +44,7 @@ struct Holder {
 typedef Holder*(__fastcall* CallHolderFn)(void*, void*, void*, unsigned int);
 }
 
-extern "C" __int64 sub_1412a0b90(__int64* a1) {
+extern "C" __int64 sub_1412a0b90(__int64* source /* src: GUESS (medium) */) {
     Holder h8;
     Holder h10;
     unsigned char cleanupFlags;
@@ -53,7 +53,7 @@ extern "C" __int64 sub_1412a0b90(__int64* a1) {
 
     Struct_1412a0b90_v2* result = (Struct_1412a0b90_v2*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     result->unk00 = vtbl_141ad61c8;
-    __int64 callable = a1[1];
+    __int64 callable = source[1];
     if (callable) {
         CallHolderFn f = *(CallHolderFn*)(*(char**)callable + 0x10);
         holder = f((void*)callable, &h10, &result->unk18, 0x60);
@@ -87,8 +87,8 @@ extern "C" __int64 sub_1412a0b90(__int64* a1) {
     result->unk2C0 = 0;
     result->unk4C0 = 0;
     result->unk4C8 = 0;
-    result->unk78 = a1[0xF];
-    result->unk4C0 = a1[0x98];
+    result->unk78 = source[0xF];
+    result->unk4C0 = source[0x98];
     result->unk00 = vtbl_141ad61e8;
     return (__int64)result;
 }

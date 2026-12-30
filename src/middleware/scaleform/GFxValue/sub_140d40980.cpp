@@ -29,22 +29,23 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, char flags /* src: GUESS (medium) */) {
     GArray_GASValue_2_GArrayDefaultPolicy_dtor(((Struct_140d40980_self*)self)->unk50);
-    unsigned char v4 = self->unk40;
-    if ((v4 & 2) == 0) {
+    unsigned char ownFlags = self->unk40;
+    if ((ownFlags & 2) == 0) {
         Struct_140d42df0* p = (Struct_140d42df0*)self->unk30;
         if (p) {
             unsigned int v = p->unk10;
             if ((v & 0x3ffffff) != 0) {
                 p->unk10 = v - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
-                v4 = self->unk40;
+                ownFlags = self->unk40;
             }
         }
     }
     self->unk30 = 0;
-    if ((v4 & 1) == 0) {
+    if ((ownFlags & 1) == 0) {
         Struct_140d40980_q* q = (Struct_140d40980_q*)self->unk38;
         if (q) {
             unsigned int w = q->unk10;

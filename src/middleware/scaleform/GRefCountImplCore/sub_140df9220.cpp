@@ -28,10 +28,11 @@ struct Frame {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140df9220(GFxImageResourceCreator* self, long long hdata, void** pbindData, GFxLoadStates* plp, void** pbindHeap) {
     Frame f;
     void* pimage = 0;
-    void* v10 = 0;
+    void* imageMemory = 0;
     GFxImageResource* imageResource = 0;
     void* resource = 0;
     unsigned char result;
@@ -55,7 +56,7 @@ extern "C" unsigned int sub_140df9220(GFxImageResourceCreator* self, long long h
     GFxMovieDefBindStates* bindStates = plp->pBindStates;
     f.v23 = pbindHeap;
     void* unk20 = (void*)bindStates->pImageCreator;
-    if (unk20 && (pimage = (*(void* (**)(void*, void*))(*(char**)unk20 + 8))(unk20, f.v15)) != 0 && (v10 = (*(void* (**)(void*, int, int))(*(char**)pbindHeap + 0x50))(pbindHeap, 0x38, 0)) != 0 && (imageResource = GFxImageResource_ctor(v10, pimage, 1)) != 0) {
+    if (unk20 && (pimage = (*(void* (**)(void*, void*))(*(char**)unk20 + 8))(unk20, f.v15)) != 0 && (imageMemory = (*(void* (**)(void*, int, int))(*(char**)pbindHeap + 0x50))(pbindHeap, 0x38, 0)) != 0 && (imageResource = GFxImageResource_ctor(imageMemory, pimage, 1)) != 0) {
         resource = imageResource;
         GFxResource_AddRef_077d0(imageResource);
         if (*pbindData)

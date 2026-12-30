@@ -2,6 +2,6 @@
 // sub_141382230: bool wrapper around TryAcquireSRWLockShared (IAT call, result normalised to bool)
 #include <windows.h>
 
-extern "C" bool sub_141382230(RTL_SRWLOCK* a1) {
-    return TryAcquireSRWLockShared(a1) != 0;
+extern "C" bool sub_141382230(RTL_SRWLOCK* srwLock /* src: GUESS (medium) */) {
+    return TryAcquireSRWLockShared(srwLock) != 0;
 }

@@ -149,7 +149,7 @@ extern "C" bool SetContentVersion(unsigned int* a1, int a2, const char* a3, __in
 extern "C" bool sub_140ce8220(char* a);
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
-extern "C" __int64 std_Destroy_range_std_shared_ptr(__int64 a1, __int64 a2);  // 1412652d0
+extern "C" __int64 std_Destroy_range_std_shared_ptr(__int64 rangeStart, __int64 rangeEnd);  // 1412652d0
 extern "C" void ReallocInsertElem16(void* vec, void* pos, void* val);  // 141265350
 extern "C" void std_Sort_unchecked_681b0(void* first, void* last, int64_t diff, uint8_t flag);  // 1412681b0
 extern "C" void sub_1412698d0(void* self, void* record);
@@ -167,7 +167,7 @@ extern "C" void GetDownloadInfo_920f0(void* entry, void* options, int* version, 
 extern "C" void** BSPlatform_ContentVersion_Make(void** a1, Rec* src, void* argument);  // 141296e60
 extern "C" void sub_141298320(void* self, void* a2);
 extern "C" unsigned BSPlatform_GetPlatformFlag(uint64_t typeCode);  // 1412b4530
-extern "C" void** BSTSmartPointer_assign_MakeShared(void** a1, long long source);  // 1412ea760
+extern "C" void** BSTSmartPointer_assign_MakeShared(void** dest, long long source);  // 1412ea760
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 

@@ -2,18 +2,18 @@
 // sub_14146f260: iterate [a2,a3) in 0x68-byte-output steps, calling sub_14146ef90 per element; returns advanced out pointer.
 extern "C" void CopyConstructPairObj(void* dest, void* elem);  // 14146ef90
 
-extern "C" long long sub_14146f260(long long unusedArg /* src: GUESS (low) */, unsigned short* a2, unsigned short* a3, char* a4) {
-    unsigned short* i = a2;
+extern "C" long long sub_14146f260(long long unusedArg /* src: GUESS (low) */, unsigned short* begin /* src: GUESS (medium) */, unsigned short* end /* src: GUESS (medium) */, char* destination /* src: GUESS (medium) */) {
+    unsigned short* i = begin;
     try {
-        if (a2 != a3) {
+        if (begin != end) {
             do {
-                CopyConstructPairObj(a4, i);
-                a4 += 0x68;
+                CopyConstructPairObj(destination, i);
+                destination += 0x68;
                 i += 0x34;
-            } while (i != a3);
+            } while (i != end);
         }
     } catch (...) {
         throw;
     }
-    return (long long)a4;
+    return (long long)destination;
 }

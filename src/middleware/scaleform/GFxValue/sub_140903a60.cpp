@@ -80,14 +80,14 @@ struct Container {
 
 }  // namespace
 
-extern "C" void sub_140903a60(Container* a1) {
-    uint32_t sz = a1->size;
+extern "C" void sub_140903a60(Container* container /* src: GUESS (high) */) {
+    uint32_t sz = container->size;
     Owner** it = nullptr;
     if (sz) {
-        it = a1->data;
+        it = container->data;
     }
     while (true) {
-        Owner** end = sz ? (a1->data + sz) : nullptr;
+        Owner** end = sz ? (container->data + sz) : nullptr;
         if (it == end) {
             break;
         }
@@ -103,28 +103,28 @@ extern "C" void sub_140903a60(Container* a1) {
         }
         if (sub_140940f40((char*)(uintptr_t)flag)) {
             delete *it;
-            Owner** base = a1->data;
+            Owner** base = container->data;
             int idx = it - base;
-            uint32_t curSize = a1->size;
+            uint32_t curSize = container->size;
             if (curSize == 1) {
                 sz = 1;
                 if (base) {
-                    a1->size = 0;
+                    container->size = 0;
                     sz = 0;
                 }
             } else {
-                BSTArrayBase_MoveItems(&a1->size, (char*)base, idx, idx + 1, curSize - idx - 1, 8);
-                sz = --a1->size;
+                BSTArrayBase_MoveItems(&container->size, (char*)base, idx, idx + 1, curSize - idx - 1, 8);
+                sz = --container->size;
             }
             if (sz) {
-                it = a1->data + (uint32_t)idx;
+                it = container->data + (uint32_t)idx;
             } else {
                 sz = 0;
                 it = nullptr;
             }
         } else {
             ++it;
-            sz = a1->size;
+            sz = container->size;
         }
     }
 }

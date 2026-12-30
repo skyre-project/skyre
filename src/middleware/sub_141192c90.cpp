@@ -14,16 +14,16 @@ static_assert(sizeof(Struct_141192c90_v4) == 0x40, "Struct_141192c90_v4 layout")
 }
 extern "C" __int64 GHeapFreeBin_VisitMem(void* rcx, void* rdx, __int64 r8, int r9);  // 141192410
 
-extern "C" __int64 sub_141192c90(__int64* a1, void* visitor, int flags /* src: GUESS (low) */) {
+extern "C" __int64 sub_141192c90(__int64* heapBins /* src: GUESS (low) */, void* visitor, int flags /* src: GUESS (low) */) {
     __int64 result;
     if (flags & 4) {
-        Struct_141192c90_v4* unk08 = (Struct_141192c90_v4*)a1[3];
-        __int64* i = a1 + 2;
+        Struct_141192c90_v4* unk08 = (Struct_141192c90_v4*)heapBins[3];
+        __int64* i = heapBins + 2;
         for (; (__int64*)unk08 != i; unk08 = (Struct_141192c90_v4*)unk08->unk08) {
             result = (*(__int64 (**)(void*, void*, __int64, __int64, int))(*(char**)visitor + 8))(visitor, unk08, unk08->unk38, unk08->unk30, 4);
         }
         if (flags & 8)
-            return GHeapFreeBin_VisitMem(a1 + 6, visitor, a1[4], 5);
+            return GHeapFreeBin_VisitMem(heapBins + 6, visitor, heapBins[4], 5);
     }
     return result;
 }

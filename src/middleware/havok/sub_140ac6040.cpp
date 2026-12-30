@@ -51,28 +51,29 @@ struct Member {
 };
 }
 
-extern "C" hkTrackerTypeLayout* sub_140ac6040(hkTrackerRefPtrLayoutHandler* a1, Struct_140ac6040_a2* a2, hkTrackerLayoutCalculator* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkTrackerTypeLayout* sub_140ac6040(hkTrackerRefPtrLayoutHandler* a1, Struct_140ac6040_a2* info /* src: GUESS (medium) */, hkTrackerLayoutCalculator* calc /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* allocObj = tls->heap;
-    hkTrackerTypeLayout* v6 = (hkTrackerTypeLayout*)(char*)allocObj->blockAlloc(0x40);
+    hkTrackerTypeLayout* layout = (hkTrackerTypeLayout*)(char*)allocObj->blockAlloc(0x40);
 
-    *(uint32_t*)&v6->memSizeAndFlags = 0x1FFFF;
-    *(void***)v6 = vtbl_1419c0528;
-    *(char**)&v6->type = (char*)a2;
-    v6->members.data = 0;
-    v6->members.size = 0;
-    v6->members.capacityAndFlags = 0x80000000u;
-    v6->nameBuffer.data = 0;
-    v6->nameBuffer.size = 0;
-    v6->nameBuffer.capacityAndFlags = 0x80000000u;
-    v6->alignment = 8;
-    *(uint32_t*)&v6->size = 8;
-    v6->hasReferenceInfo = 0;
+    *(uint32_t*)&layout->memSizeAndFlags = 0x1FFFF;
+    *(void***)layout = vtbl_1419c0528;
+    *(char**)&layout->type = (char*)info;
+    layout->members.data = 0;
+    layout->members.size = 0;
+    layout->members.capacityAndFlags = 0x80000000u;
+    layout->nameBuffer.data = 0;
+    layout->nameBuffer.size = 0;
+    layout->nameBuffer.capacityAndFlags = 0x80000000u;
+    layout->alignment = 8;
+    *(uint32_t*)&layout->size = 8;
+    layout->hasReferenceInfo = 0;
 
-    Struct_140ac6040_v7* v7 = (Struct_140ac6040_v7*)hkTrackerTypeTreeCache_newNode((char*)a3->typeCache, 1);
-    v7->unk20 = a2->unk20;
+    Struct_140ac6040_v7* node = (Struct_140ac6040_v7*)hkTrackerTypeTreeCache_newNode((char*)calc->typeCache, 1);
+    node->unk20 = info->unk20;
 
-    ArrData* arr = (ArrData*)&v6->members;
+    ArrData* arr = (ArrData*)&layout->members;
     if (arr->size == (arr->capacityAndFlags & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 0x20);
     }
@@ -81,8 +82,8 @@ extern "C" hkTrackerTypeLayout* sub_140ac6040(hkTrackerRefPtrLayoutHandler* a1, 
     Member* m = &((Member*)arr->data)[(int64_t)idx];
     arr->size = idx + 1;
     m->name = "m_ptr";
-    m->type = (long long)v7;
+    m->type = (long long)node;
     m->size = 0;
     m->offsetAndFlags = 0x80000;
-    return v6;
+    return layout;
 }

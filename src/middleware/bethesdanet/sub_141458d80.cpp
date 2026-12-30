@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141458d80_a1) == 0x18, "Struct_141458d80_a1 layout")
 }
 
 extern "C" void FixedString_Append_58f90(long long* self, long long text);  // 141458f90
-extern "C" void bnet_FixedVector_bnet_CustomData_Entry_128_push_back(void* a1, void* a2);  // 141459d00
+extern "C" void bnet_FixedVector_bnet_CustomData_Entry_128_push_back(void* items, void* entry);  // 141459d00
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(long long);
 
@@ -53,8 +53,8 @@ struct TempEntry {
 };
 }
 
-extern "C" long long sub_141458d80(Struct_141458d80_a1* self /* src: GUESS (medium) */, long long a2, long long* ownedValue /* src: GUESS (medium) */) {
-    TempEntry entry(a2, ownedValue);
+extern "C" long long sub_141458d80(Struct_141458d80_a1* self /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */, long long* ownedValue /* src: GUESS (medium) */) {
+    TempEntry entry(key, ownedValue);
     bnet_FixedVector_bnet_CustomData_Entry_128_push_back(&self->unk10, &entry);
     return (long long)self;
 }

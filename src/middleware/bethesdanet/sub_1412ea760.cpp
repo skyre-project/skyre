@@ -13,21 +13,21 @@ struct Ctl {
 };
 }
 extern "C" void** std_make_shared_BSPlatform_BSMarketplaceImage(void* out, long long);  // 1412eb8f0
-extern "C" void** sub_1412ea760(void** a1, long long source /* src: GUESS (medium) */) {
+extern "C" void** sub_1412ea760(void** dest /* src: GUESS (high) */, long long source /* src: GUESS (medium) */) {
     Pair tmp;
     void** newShared = std_make_shared_BSPlatform_BSMarketplaceImage(&tmp, source);
-    *a1 = newShared[0];
+    *dest = newShared[0];
     void* newBlock = newShared[1];
     newShared[1] = 0;
     newShared[0] = 0;
     Ctl* c = (Ctl*)tmp.c;
-    a1[1] = newBlock;
+    dest[1] = newBlock;
     if (!c)
-        return a1;
+        return dest;
     if (_InterlockedExchangeAdd(&c->strong, -1) == 1) {
         (*(void (**)(void*))(*(char**)c + 0))(c);
         if (_InterlockedExchangeAdd(&c->weak, -1) == 1)
             (*(void (**)(void*))(*(char**)c + 8))(c);
     }
-    return a1;
+    return dest;
 }

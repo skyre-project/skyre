@@ -230,15 +230,15 @@ struct Struct_140ac8590_tls2 {
 static_assert(sizeof(Struct_140ac8590_tls2) == 0x28, "Struct_140ac8590_tls2 layout");
 }
 
-extern "C" void hkbRagdollDriver_addRagdollToWorld(char* self, long long a2, long long a3, float a4);  // 140aca320
+extern "C" void hkbRagdollDriver_addRagdollToWorld(char* self, long long context, long long output, float dt);  // 140aca320
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n);  // 140aa31a0
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" void hkString_memCpy(void* a, void* b, unsigned c);  // 140aa5f70
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* self, void* text);  // 140aa3a70
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const void* table, unsigned long long key, unsigned long long defaultVal);  // 140aa6960
-extern "C" long long hkpRigidBody_setMotionType(char* entity, int newMotionType, int a3, int a4);  // 140b4d3f0
+extern "C" long long hkpRigidBody_setMotionType(char* entity, int newMotionType, int extraFlag, int a4);  // 140b4d3f0
 extern "C" void* hkpWorld_addConstraint(void* self, char* item);  // 140b55940
-extern "C" char* hkpConstraintInstance_isEnabled(hkpConstraintInstance* p1, void* p2);  // 140b642c0
+extern "C" char* hkpConstraintInstance_isEnabled(hkpConstraintInstance* constr, void* outFlag);  // 140b642c0
 extern "C" long long hkpConstraintInstance_setEnabled(void* self, bool flag);  // 140b64290
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* ptr, int size);  // 140aa3430
 extern "C" void sub_140acb120(void* a3);
@@ -279,46 +279,47 @@ long long FindSlot(char* w, char* con) {
 }
 }
 
-extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* a1, float a2, char* a3, Struct_140ad84b0** a4) {
-    long long result = (long long)((((Struct_140ac8590_a1_3*)a1)->unk88));
-    if (!result || !((char*)a1)[0xc6]) return result;
-    if (!(a2 > 0.0f)) {
-        Struct_140ad84b0* p = *a4;
-        bool v8 = p->unk04 > 6 && !(0.0f >= (((Struct_140ac8590_p*)p)->unk78));
-        ((char*)a1)[0xc7] = v8;
-        ((char*)a1)[0xc8] = 0;
-        hkbRagdollDriver_addRagdollToWorld((char*)a1, (long long)a3, (long long)a4, a2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* self /* src: GUESS (medium) */, float dt /* src: GUESS (medium) */, char* context /* src: GUESS (medium) */, Struct_140ad84b0** pose /* src: GUESS (medium) */) {
+    long long result = (long long)((((Struct_140ac8590_a1_3*)self)->unk88));
+    if (!result || !((char*)self)[0xc6]) return result;
+    if (!(dt > 0.0f)) {
+        Struct_140ad84b0* p = *pose;
+        bool keyframed = p->unk04 > 6 && !(0.0f >= (((Struct_140ac8590_p*)p)->unk78));
+        ((char*)self)[0xc7] = keyframed;
+        ((char*)self)[0xc8] = 0;
+        hkbRagdollDriver_addRagdollToWorld((char*)self, (long long)context, (long long)pose, dt);
         return 0;
     }
-    unsigned v9 = *(unsigned*)&((Struct_140ac8590_x40*)(((Struct_140ac8590_unk88*)(((Struct_140ac8590_a1_3*)a1)->unk88))->unk40))->unk30;
+    unsigned boneCount = *(unsigned*)&((Struct_140ac8590_x40*)(((Struct_140ac8590_unk88*)(((Struct_140ac8590_a1_3*)self)->unk88))->unk40))->unk30;
     DefaultArr arr;
     arr.data = 0;
     arr.size = 0;
     arr.capFlags = 0x80000000;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int sz = (4 * v9 + 0x7F) & 0xFFFFFF80u;
-    char* v12 = (char*)tls->stack.cur;
-    char* nxt = v12 + sz;
+    int sz = (4 * boneCount + 0x7F) & 0xFFFFFF80u;
+    char* indexBuf = (char*)tls->stack.cur;
+    char* nxt = indexBuf + sz;
     if (sz > tls->stack.slabSize || (unsigned long long)nxt > (unsigned long long)tls->stack.end)
-        v12 = (char*)hkLifoAllocator_allocateFromNewSlab(tls, sz);
+        indexBuf = (char*)hkLifoAllocator_allocateFromNewSlab(tls, sz);
     else
         tls->stack.cur = nxt;
-    if ((int)(v9 - 1) >= 0) {
-        unsigned* q = (unsigned*)v12;
-        for (unsigned n = v9; n; --n) *q++ = 0xFFFFFFFFu;
+    if ((int)(boneCount - 1) >= 0) {
+        unsigned* q = (unsigned*)indexBuf;
+        for (unsigned n = boneCount; n; --n) *q++ = 0xFFFFFFFFu;
     }
     hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    char* v62 = (char*)tls2->stack.cur;
-    nxt = v62 + sz;
+    char* scratchBuf = (char*)tls2->stack.cur;
+    nxt = scratchBuf + sz;
     if (sz > tls2->stack.slabSize || (unsigned long long)nxt > (unsigned long long)tls2->stack.end)
-        v62 = (char*)hkLifoAllocator_allocateFromNewSlab(tls2, sz);
+        scratchBuf = (char*)hkLifoAllocator_allocateFromNewSlab(tls2, sz);
     else
         tls2->stack.cur = nxt;
-    Struct_140ad84b0* hdr = *a4;
+    Struct_140ad84b0* hdr = *pose;
     if (hdr->unk04 > 6 && !(0.0f >= (((Struct_140ac8590_p*)hdr)->unk78))) {
-        ((char*)a1)[0xc7] = 1;
+        ((char*)self)[0xc7] = 1;
         int cap = arr.capFlags & 0x3FFFFFFF;
-        Struct_140ac8590* h = (Struct_140ac8590*)*a4;
+        Struct_140ac8590* h = (Struct_140ac8590*)*pose;
         long long cnt = (short)h->unk72;
         char* src = (char*)h + (short)h->unk74;
         if (cap < (int)cnt) {
@@ -350,45 +351,45 @@ extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* a1, float a2, char* a3
         long long n3 = (short)h->unk70;
         int k = (int)(short)h->unk76 * (int)n3;
         const signed char* bytes = (const signed char*)(src + (((long long)(k + 0xF)) & -16LL));
-        for (long long i = 0; i < n3; ++i) ((int*)v12)[i] = bytes[i];
+        for (long long i = 0; i < n3; ++i) ((int*)indexBuf)[i] = bytes[i];
     }
-    Struct_140ad84b0* h2 = *a4;
+    Struct_140ad84b0* h2 = *pose;
     if (h2->unk04 > 7 && !(0.0f >= (((Struct_140ac8590_h2*)h2)->unk88)))
-        hkString_memCpy(&a1->unk50, (char*)h2 + (short)(((Struct_140ac8590_h2*)h2)->unk84), 8);
+        hkString_memCpy(&self->unk50, (char*)h2 + (short)(((Struct_140ac8590_h2*)h2)->unk84), 8);
     else
-        a1->unk50 = *(unsigned long long*)a1->unk14;
-    char* old = ((((Struct_140ac8590_a1_3*)a1)->unkA0));
-    (((Struct_140ac8590_a1_3*)a1)->unkC0) = 0;
+        self->unk50 = *(unsigned long long*)self->unk14;
+    char* old = ((((Struct_140ac8590_a1_3*)self)->unkA0));
+    (((Struct_140ac8590_a1_3*)self)->unkC0) = 0;
     if (old) {
         hkMemoryRouter* t3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator_SizedHeaderFree(t3->heap, old);
-        (((Struct_140ac8590_a1_3*)a1)->unkA0) = nullptr;
+        (((Struct_140ac8590_a1_3*)self)->unkA0) = nullptr;
     }
-    hkbRagdollDriver_addRagdollToWorld((char*)a1, (long long)a3, (long long)a4, a2);
-    (((Struct_140ac8590_a1_3*)a1)->unkC8) = 0;
-    ((char*)a1)[0xc5] = 1;
-    if (((Struct_140ac8590_a0*)(((Struct_140ac8590_a1_3*)a1)->unk88))->unk18 > 0) {
+    hkbRagdollDriver_addRagdollToWorld((char*)self, (long long)context, (long long)pose, dt);
+    (((Struct_140ac8590_a1_3*)self)->unkC8) = 0;
+    ((char*)self)[0xc5] = 1;
+    if (((Struct_140ac8590_a0*)(((Struct_140ac8590_a1_3*)self)->unk88))->unk18 > 0) {
         int i = 0;
         long long off = 0;
         do {
-            Struct_140ac8590_body* body = (Struct_140ac8590_body*)*(char**)(off + *(char**)&((Struct_140ac8590_a0*)(((Struct_140ac8590_a1_3*)a1)->unk88))->unk10);
+            Struct_140ac8590_body* body = (Struct_140ac8590_body*)*(char**)(off + *(char**)&((Struct_140ac8590_a0*)(((Struct_140ac8590_a1_3*)self)->unk88))->unk10);
             unsigned type = body->unk160;
-            sub_140acb120(a3);
-            unsigned r = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(a1->unk70, (unsigned long long)body, 0);
+            sub_140acb120(context);
+            unsigned r = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->unk70, (unsigned long long)body, 0);
             if (r == 0 && type == 4) hkpRigidBody_setMotionType((char*)body, 1, 1, 0);
-            sub_140acb120(a3);
+            sub_140acb120(context);
             ++i;
             off += 8;
-        } while (i < ((Struct_140ac8590_a0*)(((Struct_140ac8590_a1_3*)a1)->unk88))->unk18);
+        } while (i < ((Struct_140ac8590_a0*)(((Struct_140ac8590_a1_3*)self)->unk88))->unk18);
     }
-    Struct_140ac8590_cw* w = (Struct_140ac8590_cw*)((((Struct_140ac8590_a1_3*)a1)->unk88));
+    Struct_140ac8590_cw* w = (Struct_140ac8590_cw*)((((Struct_140ac8590_a1_3*)self)->unk88));
     Struct_140ac8590_first* first = (Struct_140ac8590_first*)*(char**)w->unk10;
     if (first && first->unk10) {
         if (w->unk28 > 0) {
             int j = 0;
             long long off = 0;
             do {
-                Struct_140ac8590_cw* cw = (Struct_140ac8590_cw*)((((Struct_140ac8590_a1_3*)a1)->unk88));
+                Struct_140ac8590_cw* cw = (Struct_140ac8590_cw*)((((Struct_140ac8590_a1_3*)self)->unk88));
                 hkpConstraintInstance* con = (hkpConstraintInstance*)*(char**)(off + (char*)cw->unk20);
                 if (!con->owner) {
                     Struct_140ac8590_b0* b0 = (Struct_140ac8590_b0*)*(char**)cw->unk10;
@@ -398,33 +399,33 @@ extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* a1, float a2, char* a3
                 char tmp[8];
                 if ((unsigned char)(*(unsigned char*)&((hkpEntity*)con->entities[0])->motion.type - 4) > 1 ||
                     (unsigned char)(*(unsigned char*)&((hkpEntity*)con->entities[1])->motion.type - 4) > 1) {
-                    sub_140acb120(a3);
-                    long long found = FindSlot(((((Struct_140ac8590_a1_3*)a1)->unk88)), (char*)con);
+                    sub_140acb120(context);
+                    long long found = FindSlot(((((Struct_140ac8590_a1_3*)self)->unk88)), (char*)con);
                     if (*hkpConstraintInstance_isEnabled(con, tmp) == 0 && found != -1 &&
-                        *(char*)&((Struct_140ac8590_x28_el*)(((Struct_140ac8590_x40_b*)(*(char**)(((((Struct_140ac8590_a1_3*)a1)->unk88)) + 0x40)))->unk28))[found].unk08 != 0)
+                        *(char*)&((Struct_140ac8590_x28_el*)(((Struct_140ac8590_x40_b*)(*(char**)(((((Struct_140ac8590_a1_3*)self)->unk88)) + 0x40)))->unk28))[found].unk08 != 0)
                         hkpConstraintInstance_setEnabled(con, true);
                 } else {
-                    sub_140acb120(a3);
+                    sub_140acb120(context);
                     if (*hkpConstraintInstance_isEnabled(con, tmp) != 0) hkpConstraintInstance_setEnabled(con, false);
                 }
-                sub_140acb120(a3);
+                sub_140acb120(context);
                 ++j;
                 off += 8;
-            } while (j < ((Struct_140ac8590_a0*)(((Struct_140ac8590_a1_3*)a1)->unk88))->unk28);
+            } while (j < ((Struct_140ac8590_a0*)(((Struct_140ac8590_a1_3*)self)->unk88))->unk28);
         }
     }
     hkMemoryRouter* t4 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int r8 = (sz + 0xF) & 0xFFFFFFF0;
-    if (sz > t4->stack.slabSize || v62 + r8 != (char*)t4->stack.cur || (char*)t4->stack.firstNonLifoEnd == v62)
-        hkLifoAllocator_slowBlockFree(t4, v62, r8);
+    if (sz > t4->stack.slabSize || scratchBuf + r8 != (char*)t4->stack.cur || (char*)t4->stack.firstNonLifoEnd == scratchBuf)
+        hkLifoAllocator_slowBlockFree(t4, scratchBuf, r8);
     else
-        t4->stack.cur = v62;
+        t4->stack.cur = scratchBuf;
     hkMemoryRouter* t5 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     r8 = (sz + 0xF) & 0xFFFFFFF0;
-    if (sz > t5->stack.slabSize || v12 + r8 != (char*)t5->stack.cur || (char*)t5->stack.firstNonLifoEnd == v12)
-        hkLifoAllocator_slowBlockFree(t5, v12, r8);
+    if (sz > t5->stack.slabSize || indexBuf + r8 != (char*)t5->stack.cur || (char*)t5->stack.firstNonLifoEnd == indexBuf)
+        hkLifoAllocator_slowBlockFree(t5, indexBuf, r8);
     else
-        t5->stack.cur = v12;
+        t5->stack.cur = indexBuf;
     arr.size = 0;
     if (arr.capFlags >= 0) {
         Struct_140ac8590_vt* vt = (Struct_140ac8590_vt*)*(void**)hkContainerHeapAllocator_s_alloc;

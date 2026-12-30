@@ -58,7 +58,7 @@ extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
 extern "C" void DestroyObject_6b700(void*** a);  // 14146b700
-extern "C" void* bnet_WebSocketJobFull_StartWriting(char* a1, void* a2, StrView* a3, unsigned char opcode, void* a5, long long* a6);  // 14146d930
+extern "C" void* bnet_WebSocketJobFull_StartWriting(char* self, void* out, StrView* view, unsigned char opcode, void* payload, long long* onDone);  // 14146d930
 
 extern "C" char vtbl_141ae7b00[];
 extern "C" char vtbl_141b1d8e0[];
@@ -136,57 +136,58 @@ struct CloseCallback {
 
 }  // namespace
 
-extern "C" void sub_14146ced0(Struct_14146ced0_a1_2* a1) {
-    if (_InterlockedExchange8((char*)&(*(unsigned char(*)[94])((Struct_14146ced0_a1_3*)a1)->unk2222), 1) != 0)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14146ced0(Struct_14146ced0_a1_2* self /* src: GUESS (medium) */) {
+    if (_InterlockedExchange8((char*)&(*(unsigned char(*)[94])((Struct_14146ced0_a1_3*)self)->unk2222), 1) != 0)
         return;
 
-    CsLock lock((char*)&(*(unsigned char(*)[8320])((Struct_14146ced0_a1_3*)a1)->unk1A0));
+    CsLock lock((char*)&(*(unsigned char(*)[8320])((Struct_14146ced0_a1_3*)self)->unk1A0));
 
-    void* ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)a1)->unk2280);
+    void* ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)self)->unk2280);
     if (ws) {
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
             if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_WebSocketJob_CheckReceiveFrame_index)))) <= 1) {
-                bnet_Log_BDK_Network_f8170(reinterpret_cast<void*>(1), "WebSocket - Terminating (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)a1->unk180));
+                bnet_Log_BDK_Network_f8170(reinterpret_cast<void*>(1), "WebSocket - Terminating (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)self->unk180));
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                bnet_ReportLog_bdk_network_f81e0(reinterpret_cast<void*>(1), "WebSocket - Terminating (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)a1->unk180));
+                bnet_ReportLog_bdk_network_f81e0(reinterpret_cast<void*>(1), "WebSocket - Terminating (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)self->unk180));
             }
         }
 
-        ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)a1)->unk2280);
+        ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)self)->unk2280);
         auto vtbl = *reinterpret_cast<void***>(ws);
         auto isConnected = reinterpret_cast<bool (*)(void*)>(vtbl[2]);
-        if (isConnected(ws) && *(uint8_t*)&(*(unsigned char(*)[2])((Struct_14146ced0_a1_3*)a1)->unk2220) != 0) {
-            ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)a1)->unk2280);
+        if (isConnected(ws) && *(uint8_t*)&(*(unsigned char(*)[2])((Struct_14146ced0_a1_3*)self)->unk2220) != 0) {
+            ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)self)->unk2280);
             vtbl = *reinterpret_cast<void***>(ws);
             auto isClosing = reinterpret_cast<bool (*)(void*)>(vtbl[4]);
             if (!isClosing(ws)) {
-                CloseCallback cb(((char*)a1));
+                CloseCallback cb(((char*)self));
                 StrView emptyView = {nullptr, 0};
-                uint64_t arg5 = 0;
+                uint64_t extraArg = 0;
                 SendResult res;
-                bnet_WebSocketJobFull_StartWriting((char*)a1, &res, &emptyView, 8, &arg5, reinterpret_cast<long long*>(&cb));
+                bnet_WebSocketJobFull_StartWriting((char*)self, &res, &emptyView, 8, &extraArg, reinterpret_cast<long long*>(&cb));
                 return;
             }
         } else {
-            ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)a1)->unk2280);
+            ws = *(void**)&(*(unsigned char(*)[8])((Struct_14146ced0_a1_3*)self)->unk2280);
             vtbl = *reinterpret_cast<void***>(ws);
             auto abortWs = reinterpret_cast<void (*)(void*)>(vtbl[3]);
             abortWs(ws);
         }
 
-        if (_InterlockedExchange8((char*)&(*(unsigned char(*)[367])((Struct_14146ced0_a1_3*)a1)->unk11), 1) == 0) {
-            auto selfVtbl = *reinterpret_cast<void***>(a1);
+        if (_InterlockedExchange8((char*)&(*(unsigned char(*)[367])((Struct_14146ced0_a1_3*)self)->unk11), 1) == 0) {
+            auto selfVtbl = *reinterpret_cast<void***>(self);
             auto onComplete = reinterpret_cast<void (*)(char*)>(selfVtbl[4]);
-            onComplete((char*)a1);
+            onComplete((char*)self);
         }
     } else {
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
             if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_WebSocketJob_CheckReceiveFrame_index)))) <= 1) {
-                bnet_Log_BDK_Network_f8170(reinterpret_cast<void*>(1), "WebSocket - Already Terminated (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)a1->unk180));
+                bnet_Log_BDK_Network_f8170(reinterpret_cast<void*>(1), "WebSocket - Already Terminated (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)self->unk180));
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                bnet_ReportLog_bdk_network_f81e0(reinterpret_cast<void*>(1), "WebSocket - Already Terminated (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)a1->unk180));
+                bnet_ReportLog_bdk_network_f81e0(reinterpret_cast<void*>(1), "WebSocket - Already Terminated (WebSocketJob OperationId: %llu)", *reinterpret_cast<uint64_t*>((char*)self->unk180));
             }
         }
     }

@@ -11,7 +11,7 @@ extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" int hkString_strCmp(unsigned char* a, void* b);  // 140aa58f0
-extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* startClass);  // 140ab1720
 extern "C" char DAT_1420bce00[];
 extern "C" void* DAT_14325a898;
 
@@ -25,6 +25,7 @@ struct Buf {
 }
 typedef void* (*Fn2)(char*, void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __declspec(safebuffers) void* sub_140b334a0(hkMemoryResourceContainer* self, unsigned char* objectName /* name src: FO4_PDB */, hkClass* klass /* name src: FO4_PDB */ /* src: LE_MAP */, hkResourceHandle* prevObject /* name src: FO4_PDB */ /* src: LE_MAP */) {
     void* errorStream[4];
     char buffer[552];
@@ -44,7 +45,7 @@ extern "C" __declspec(safebuffers) void* sub_140b334a0(hkMemoryResourceContainer
     for (long long i = 8LL * index;; i += 8) {
         void* result;
         void* resourceName;
-        void* v15;
+        void* resourceClass;
         void* resourceType;
         int nameOrder;
         result = *(void**)(i + (char*)self->resourceHandles.data);
@@ -69,10 +70,10 @@ extern "C" __declspec(safebuffers) void* sub_140b334a0(hkMemoryResourceContainer
             }
         }
         if (!klass) return result;
-        v15 = (*(void* (**)(void*))(*(char**)result + 0x38))(result);
-        resourceType = v15;
-        if (klass == v15) return result;
-        if (*hkClass_isSuperClass((char*)klass, &isSubclass, (char*)v15)) return result;
+        resourceClass = (*(void* (**)(void*))(*(char**)result + 0x38))(result);
+        resourceType = resourceClass;
+        if (klass == resourceClass) return result;
+        if (*hkClass_isSuperClass((char*)klass, &isSubclass, (char*)resourceClass)) return result;
         if (objectName) {
             hkErrStream_ctor(errorStream, buffer, 0x200);
             Fn2 f = (Fn2)hkOstream_write_char_const;

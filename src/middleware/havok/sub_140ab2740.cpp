@@ -32,21 +32,22 @@ static_assert(sizeof(Struct_140ab2740_a2) == 0x20, "Struct_140ab2740_a2 layout")
 
 extern "C" void hkArrayBase_hkStackTracer_CallTree_Node_insertAt(void* self, void* src, int zero, void* data, unsigned int count);  // 140ab32a0
 
-extern "C" unsigned int sub_140ab2740(hkStackTracer__CallTree* a1, hkStackTracer__CallTree* rhs /* name src: FO4_PDB */) {
-    hkMemoryAllocator* alloc = a1->allocator;
-    unsigned int cnt = a1->nodes.capacityAndFlags;
-    a1->nodes.size = 0;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" unsigned int sub_140ab2740(hkStackTracer__CallTree* self /* src: GUESS (high) */, hkStackTracer__CallTree* rhs /* name src: FO4_PDB */) {
+    hkMemoryAllocator* alloc = self->allocator;
+    unsigned int cnt = self->nodes.capacityAndFlags;
+    self->nodes.size = 0;
     if ((int)cnt >= 0) {
         ((void (*)(void*, void*, unsigned int))(*(hkMemoryAllocator_vtbl**)alloc)->bufFree)(
-            alloc, a1->nodes.data, (cnt & 0x3fffffffu) * 24u);
+            alloc, self->nodes.data, (cnt & 0x3fffffffu) * 24u);
     }
-    a1->nodes.data = 0;
-    a1->nodes.capacityAndFlags = 0x80000000u;
-    hkMemoryAllocator* v6 = rhs->allocator;
-    a1->allocator = v6;
-    hkArrayBase_hkStackTracer_CallTree_Node_insertAt(a1, v6, 0, rhs->nodes.data, rhs->nodes.size);
-    a1->rootNode = (unsigned int)rhs->rootNode;
+    self->nodes.data = 0;
+    self->nodes.capacityAndFlags = 0x80000000u;
+    hkMemoryAllocator* newAlloc = rhs->allocator;
+    self->allocator = newAlloc;
+    hkArrayBase_hkStackTracer_CallTree_Node_insertAt(self, newAlloc, 0, rhs->nodes.data, rhs->nodes.size);
+    self->rootNode = (unsigned int)rhs->rootNode;
     unsigned int result = rhs->firstFreeNode;
-    a1->firstFreeNode = result;
+    self->firstFreeNode = result;
     return result;
 }

@@ -24,9 +24,9 @@ extern "C" void RefCountedObject_Release(void* p);  // 140aa2890
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void* DAT_14325b9b0;
 
-extern "C" void sub_140c77070(Struct_140c77070_a1* self, void* a2, void* output /* src: GUESS (medium) */, void* outputUserData /* src: GUESS (medium) */) {
-    self->child = a2;
-    self->callTree_allocator = a2;
+extern "C" void sub_140c77070(Struct_140c77070_a1* self, void* allocator /* src: GUESS (medium) */, void* output /* src: GUESS (medium) */, void* outputUserData /* src: GUESS (medium) */) {
+    self->child = allocator;
+    self->callTree_allocator = allocator;
     self->outputFunc = output;
     self->outputFuncArg = outputUserData;
     void* v = hkSingleton_hkStackTracer_s_instance;

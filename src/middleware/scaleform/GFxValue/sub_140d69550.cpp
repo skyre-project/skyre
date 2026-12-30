@@ -21,9 +21,10 @@ extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, unsigned long long, void*);  // 140d0dd80
 extern "C" unsigned long long GASArrayObject_InsertEmpty(char* self, int start, int count);  // 140d6c840
-extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* src);  // 140d6d860
+extern "C" void GASArrayObject_SetElement(char* self, int a2, unsigned char* src);  // 140d6d860
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d69550(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 7)) {
         GASFnCall_ThisPtrError((char*)fnCall, "Array", 0, 0);
@@ -38,8 +39,8 @@ extern "C" void sub_140d69550(GASFnCall* fnCall) {
         GASArrayObject_InsertEmpty((char*)thisArray, 0, n);
         if (fnCall->NArgs > 0) {
             do {
-                char* v6 = GASFnCall_Arg((char*)fnCall, index);
-                GASArrayObject_SetElement((char*)thisArray, index, (unsigned char*)v6);
+                char* elementArgument = GASFnCall_Arg((char*)fnCall, index);
+                GASArrayObject_SetElement((char*)thisArray, index, (unsigned char*)elementArgument);
                 ++index;
             } while (index < fnCall->NArgs);
         }

@@ -69,12 +69,12 @@ struct Holder {
 };
 }
 
-extern "C" void** sub_14147c000(void*** a1, void** object /* src: GUESS (low) */, void* a3, void** a4, void* a5) {
+extern "C" void** sub_14147c000(void*** state /* src: GUESS (low) */, void** object /* src: GUESS (low) */, void* argument /* src: GUESS (low) */, void** callbackRef /* src: GUESS (low) */, void* factory /* src: GUESS (low) */) {
     try {
-        Struct_14147c000_v8* openSocket = (Struct_14147c000_v8*)**a1;
+        Struct_14147c000_v8* openSocket = (Struct_14147c000_v8*)**state;
         if (openSocket) {
             (void)*(volatile unsigned char*)&openSocket->unk1D0;
-            openSocket = (Struct_14147c000_v8*)**a1;
+            openSocket = (Struct_14147c000_v8*)**state;
         }
         (void)*(volatile unsigned char*)&openSocket->unk1D1;
         Struct_14147c000_v12* ptr = (Struct_14147c000_v12*)g_bnet_ModDetails_dtor_pItem(0x80);
@@ -86,10 +86,10 @@ extern "C" void** sub_14147c000(void*** a1, void** object /* src: GUESS (low) */
         ptr->unk00 = bnet_Socket_SendOperation_vftable;
         ptr->unk18 = bnet_Socket_SendOperation_vftable_for_Observable;
         ptr->unk40 = unk1A0;
-        (*(void (**)(void*, void*))(*(char**)a5 + 0x20))(a5, &ptr->unk48);
-        ptr->unk58 = *a4;
+        (*(void (**)(void*, void*))(*(char**)factory + 0x20))(factory, &ptr->unk48);
+        ptr->unk58 = *callbackRef;
         ptr->unk60 = 0;
-        _mm_storeu_ps((float*)&ptr->unk68, _mm_loadu_ps((float*)a3));
+        _mm_storeu_ps((float*)&ptr->unk68, _mm_loadu_ps((float*)argument));
         ptr->unk78 = 0;
         ptr->unk48->unk78 = ptr->unk20;
         Holder h1;

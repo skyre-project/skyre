@@ -60,27 +60,27 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
 }  // namespace
-extern "C" char* sub_1412c0fe0(Struct_1412c0fe0_a1* a1, Struct_1412c0fe0_a2* a2, int a3, uint64_t a4, const char* src /* src: GUESS (medium) */) {
-    a1->unk38 = nullptr;
-    void* impl = a2->unk38;
+extern "C" char* sub_1412c0fe0(Struct_1412c0fe0_a1* self /* src: GUESS (low) */, Struct_1412c0fe0_a2* source /* src: GUESS (low) */, int kind /* src: GUESS (low) */, uint64_t timestamp /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */) {
+    self->unk38 = nullptr;
+    void* impl = source->unk38;
     if (impl) {
-        a1->unk38 = (*(void* (**)(void*, char*))(*(char**)impl))(impl, (char*)a1);
+        self->unk38 = (*(void* (**)(void*, char*))(*(char**)impl))(impl, (char*)self);
     }
 
-    a1->unk40 = a3;
-    a1->unk48 = a4;
-    a1->unk50 = 0;
-    a1->unk58 = 0xFFFFFFFFFFFFFFFFull;
+    self->unk40 = kind;
+    self->unk48 = timestamp;
+    self->unk50 = 0;
+    self->unk58 = 0xFFFFFFFFFFFFFFFFull;
 
-    Struct_1412c0fe0_arr1* arr1 = (Struct_1412c0fe0_arr1*)&a1->unk60;
+    Struct_1412c0fe0_arr1* arr1 = (Struct_1412c0fe0_arr1*)&self->unk60;
     BSTArrayHeapAllocator_ctor((char*)arr1);
     BSTArrayBase_ctor((char*)&arr1->unk10);
 
-    Struct_1412c0fe0_arr2* arr2 = (Struct_1412c0fe0_arr2*)&a1->unk78;
+    Struct_1412c0fe0_arr2* arr2 = (Struct_1412c0fe0_arr2*)&self->unk78;
     BSTArrayHeapAllocator_ctor((char*)arr2);
     BSTArrayBase_ctor((char*)&arr2->unk10);
 
-    BSStr* desc = (BSStr*)&a1->unk90;
+    BSStr* desc = (BSStr*)&self->unk90;
     desc->data = nullptr;
     *(uint32_t*)&desc->len = 0;
     BSString_Set_0d710(desc, "No Description", 0);
@@ -88,11 +88,11 @@ extern "C" char* sub_1412c0fe0(Struct_1412c0fe0_a1* a1, Struct_1412c0fe0_a2* a2,
         BSString_Set_0d710(desc, src, 0);
     }
 
-    void* origImpl = a2->unk38;
+    void* origImpl = source->unk38;
     if (origImpl) {
-        (*(void (**)(void*, bool))(*(char**)origImpl + 0x20))(origImpl, origImpl != (void*)a2);
-        a2->unk38 = nullptr;
+        (*(void (**)(void*, bool))(*(char**)origImpl + 0x20))(origImpl, origImpl != (void*)source);
+        source->unk38 = nullptr;
     }
 
-    return (char*)a1;
+    return (char*)self;
 }

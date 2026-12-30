@@ -119,23 +119,24 @@ static_assert(sizeof(Struct_141145c00_obj) == 0xE20, "Struct_141145c00_obj layou
 extern "C" void hkgpMesh_invalidateConvexHull(void* self);  // 141143b40
 extern "C" char DAT_1420bce08[];
 
-extern "C" unsigned int sub_141145c00(Struct_141145c00_a1* a1) {
-    Struct_141145c00_v1* v1 = (Struct_141145c00_v1*)a1->unk18;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_141145c00(Struct_141145c00_a1* mesh /* src: GUESS (medium) */) {
+    Struct_141145c00_v1* vertRec = (Struct_141145c00_v1*)mesh->unk18;
     unsigned int i = 0;
-    for (; v1; v1 = (Struct_141145c00_v1*)v1->unk00)
-        v1->unk40 = i;
-    Struct_141145c00_j* j = (Struct_141145c00_j*)a1->unk30;
+    for (; vertRec; vertRec = (Struct_141145c00_v1*)vertRec->unk00)
+        vertRec->unk40 = i;
+    Struct_141145c00_j* j = (Struct_141145c00_j*)mesh->unk30;
     while (j) {
         j->unk10->unk40 = 0x3F800000;
         j->unk18->unk40 = 0x3F800000;
         j->unk20->unk40 = 0x3F800000;
         j = (Struct_141145c00_j*)j->unk00;
     }
-    char* v6 = (char*)a1->unk18;
-    if (v6) {
+    char* nodeCursor = (char*)mesh->unk18;
+    if (nodeCursor) {
         do {
-            Struct_141145c00_node* node = (Struct_141145c00_node*)v6;
-            v6 = (char*)node->unk00;
+            Struct_141145c00_node* node = (Struct_141145c00_node*)nodeCursor;
+            nodeCursor = (char*)node->unk00;
             if (node->unk40 == 0.0f) {
                 Struct_141145c00_nx* nx = (Struct_141145c00_nx*)node->unk00;
                 char* pv = (char*)node->unk08;
@@ -144,8 +145,8 @@ extern "C" unsigned int sub_141145c00(Struct_141145c00_a1* a1) {
                 if (pv)
                     *(char**)pv = (char*)nx;
                 else
-                    a1->unk18 = nx;
-                --a1->unk20;
+                    mesh->unk18 = nx;
+                --mesh->unk20;
                 Struct_141145c00_obj* obj = (Struct_141145c00_obj*)node->unk60;
                 if (--obj->unkE18 == 0) {
                     Struct_141145c00_p* p = (Struct_141145c00_p*)obj->unkE08;
@@ -153,7 +154,7 @@ extern "C" unsigned int sub_141145c00(Struct_141145c00_a1* a1) {
                     if (p)
                         p->unkE10 = q;
                     else
-                        a1->unk10 = q;
+                        mesh->unk10 = q;
                     Struct_141145c00_r* r = (Struct_141145c00_r*)obj->unkE10;
                     if (r)
                         r->unkE08 = (char*)obj->unkE08;
@@ -161,9 +162,9 @@ extern "C" unsigned int sub_141145c00(Struct_141145c00_a1* a1) {
                 }
                 ++i;
             }
-        } while (v6);
+        } while (nodeCursor);
         if (i)
-            hkgpMesh_invalidateConvexHull(a1);
+            hkgpMesh_invalidateConvexHull(mesh);
     }
     return i;
 }

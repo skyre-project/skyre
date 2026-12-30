@@ -59,18 +59,18 @@ struct Arr16 {
 };
 
 extern "C" void* DAT_1420bce08[];
-extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
+extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* dest);  // 140c03870
 extern "C" void hkSweptTransformUtil_lerp2(__m128* swept, float time, __m128* transform);  // 140c023c0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 }  // namespace
-extern "C" void sub_1410d95f0(hkpRigidBody* a1, int a2, float time /* src: GUESS (medium) */, char** a4, ArrData* a5) {
+extern "C" void sub_1410d95f0(hkpRigidBody* body /* src: GUESS (medium) */, int minStamp /* src: GUESS (medium) */, float time /* src: GUESS (medium) */, char** flagMap /* src: GUESS (medium) */, ArrData* output /* src: GUESS (medium) */) {
     Arr16 localArr;
     localArr.data = nullptr;
     localArr.size = 0;
     localArr.capAndFlags = 0x80000000u;
 
-    hkpLinkedCollidable_getCollisionEntriesSorted((char*)&a1->collidable, &localArr);
+    hkpLinkedCollidable_getCollisionEntriesSorted((char*)&body->collidable, &localArr);
     int count = localArr.size;
     int i = 0;
     if (count > 0) {
@@ -78,23 +78,23 @@ extern "C" void sub_1410d95f0(hkpRigidBody* a1, int a2, float time /* src: GUESS
         do {
             char* base = (char*)localArr.data;
             Struct_1410d95f0_item* item = (Struct_1410d95f0_item*)*(char**)(base + offset);
-            if (a2 <= (int)item->unk10) {
+            if (minStamp <= (int)item->unk10) {
                 Struct_1410d95f0_ptr2* ptr2 = (Struct_1410d95f0_ptr2*)((Struct_1410d95f0_base*)((char*)base + offset))->unk08;
                 Struct_1410d95f0_node* node = (Struct_1410d95f0_node*)((char*)ptr2 + (int8_t)ptr2->unk20);
                 uint8_t type = node->unk160;
-                if (type == 5 || (uint8_t)(*a4)[node->unkFC] < 8u) {
+                if (type == 5 || (uint8_t)(*flagMap)[node->unkFC] < 8u) {
                     if (type != 5) {
                         uint16_t idx = node->unkFC;
-                        char* flags = *a4;
+                        char* flags = *flagMap;
                         if (flags[idx] == 0) {
                             flags[idx] = 1;
                             hkSweptTransformUtil_lerp2((__m128*)&node->unk1B0, time, (__m128*)&node->unk170);
                         }
                     }
-                    if (a5->size == (int)(a5->capAndFlags & 0x3FFFFFFFu)) {
-                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a5, 8);
+                    if (output->size == (int)(output->capAndFlags & 0x3FFFFFFFu)) {
+                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, output, 8);
                     }
-                    *((void**)a5->data + a5->size++) = *(void**)(base + offset);
+                    *((void**)output->data + output->size++) = *(void**)(base + offset);
                     count = localArr.size;
                 }
             }

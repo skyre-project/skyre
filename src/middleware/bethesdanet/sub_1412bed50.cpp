@@ -22,21 +22,22 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
 extern "C" void sub_1412c0980(void** a, void* out, void* b, void* fn);
 
-extern "C" unsigned sub_1412bed50(void** a1, void* query /* src: GUESS (medium) */, Struct_1412bed50_a3* a3) {
-    char* p = a3->unk00;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned sub_1412bed50(void** owner /* src: GUESS (medium) */, void* query /* src: GUESS (medium) */, Struct_1412bed50_a3* requests /* src: GUESS (medium) */) {
+    char* p = requests->unk00;
     if (p) {
-        unsigned n = a3->unk10;
+        unsigned n = requests->unk10;
         if (n) {
             do {
                 (*(void (**)(void*, unsigned))(*(char**)p))(p, 0);
                 p += 0x2a8;
             } while (--n);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)a3);
-        a3->unk10 = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)requests);
+        requests->unk10 = 0;
     }
-    char* a1p = (char*)*a1;
-    if (!a1p || !a1p[0xa])
+    char* platform = (char*)*owner;
+    if (!platform || !platform[0xa])
         return 2;
     struct Lam {
         void* vt;
@@ -45,27 +46,27 @@ extern "C" unsigned sub_1412bed50(void** a1, void* query /* src: GUESS (medium) 
         void** self;
     } lam;
     lam.vt = std_Func_impl_no_alloc_lambda_04f36db2968287a0c0d9e7d195a436aa_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
-    lam.a3 = a3;
+    lam.a3 = requests;
     lam.self = (void**)&lam;
     struct Out {
         char* obj;
         volatile long* ctl;
     } out;
-    sub_1412c0980(a1, &out, query, &lam);
-    Struct_1412bdab0* v10 = (Struct_1412bdab0*)out.obj;
-    if (v10->unk70) {
+    sub_1412c0980(owner, &out, query, &lam);
+    Struct_1412bdab0* queryResult = (Struct_1412bdab0*)out.obj;
+    if (queryResult->unk70) {
         unsigned i = 0;
         do {
-            BSPlatform_BSAsyncRequestMap_Wait(*(unsigned long long*)(v10->unk60 + 8 * (unsigned long long)i));
+            BSPlatform_BSAsyncRequestMap_Wait(*(unsigned long long*)(queryResult->unk60 + 8 * (unsigned long long)i));
             i = i + 1;
-        } while (i < v10->unk70);
+        } while (i < queryResult->unk70);
     }
-    unsigned v11 = v10->unk50;
-    volatile long* v12 = out.ctl;
-    if (v12 && _InterlockedExchangeAdd(v12 + 2, -1) == 1) {
-        (*(void (**)(volatile long*))(*(char**)v12))(v12);
-        if (_InterlockedExchangeAdd(v12 + 3, -1) == 1)
-            (*(void (**)(volatile long*))(*(char**)v12 + 8))(v12);
+    unsigned status = queryResult->unk50;
+    volatile long* controlBlock = out.ctl;
+    if (controlBlock && _InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
+        (*(void (**)(volatile long*))(*(char**)controlBlock))(controlBlock);
+        if (_InterlockedExchangeAdd(controlBlock + 3, -1) == 1)
+            (*(void (**)(volatile long*))(*(char**)controlBlock + 8))(controlBlock);
     }
-    return v11;
+    return status;
 }

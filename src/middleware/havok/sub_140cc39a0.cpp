@@ -46,21 +46,21 @@ struct __declspec(align(16)) OutRec {
 };
 }
 
-extern "C" unsigned __int64 sub_140cc39a0(__m128* a1, __m128* a2) {
-    __m128 x = _mm_xor_ps(*(const __m128*)kMask_SSS0, a2[1]);
-    __m128 m = _mm_mul_ps(_mm_shuffle_ps(a2[1], a2[1], 0xFF), a1[1]);
-    unsigned long long t = ((Struct_140cc39a0_a2*)a2)->unk38;
-    unsigned long long u = ((Struct_140cc39a0_a2*)a2)->unk30;
+extern "C" unsigned __int64 sub_140cc39a0(__m128* flipOuter /* src: GUESS (medium) */, __m128* flipInput /* src: GUESS (medium) */) {
+    __m128 x = _mm_xor_ps(*(const __m128*)kMask_SSS0, flipInput[1]);
+    __m128 m = _mm_mul_ps(_mm_shuffle_ps(flipInput[1], flipInput[1], 0xFF), flipOuter[1]);
+    unsigned long long t = ((Struct_140cc39a0_a2*)flipInput)->unk38;
+    unsigned long long u = ((Struct_140cc39a0_a2*)flipInput)->unk30;
     OutRec o;
     o.v[1] = x;
-    __m128 s = _mm_add_ps(m, a2[0]);
+    __m128 s = _mm_add_ps(m, flipInput[0]);
     o.a = t;
     o.v[2] = x;
     o.v[0] = s;
     o.b = u;
-    hkpCdPointCollector* obj = (hkpCdPointCollector*)((Struct_140cc39a0_a1*)a1)->unk20;
+    hkpCdPointCollector* obj = (hkpCdPointCollector*)((Struct_140cc39a0_a1*)flipOuter)->unk20;
     obj->addCdPoint(&o);
-    Struct_140cc39a0_result* result = (Struct_140cc39a0_result*)*(unsigned long long*)&((Struct_140cc39a0_a1*)a1)->unk20;
-    ((Struct_140cc39a0_a1*)a1)->unk08 = result->unk08;
+    Struct_140cc39a0_result* result = (Struct_140cc39a0_result*)*(unsigned long long*)&((Struct_140cc39a0_a1*)flipOuter)->unk20;
+    ((Struct_140cc39a0_a1*)flipOuter)->unk08 = result->unk08;
     return (unsigned long long)result;
 }

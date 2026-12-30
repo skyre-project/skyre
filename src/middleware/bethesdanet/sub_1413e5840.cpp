@@ -37,33 +37,33 @@ static_assert(sizeof(Struct_1413e5840_a2) == 0xFC8, "Struct_1413e5840_a2 layout"
 
 extern "C" void FixedString_Append_e5ca0(void* self, void* text, long long n);  // 1413e5ca0
 
-extern "C" long long sub_1413e5840(Struct_1413e5840_a1* a1, Struct_1413e5840_a2* a2) {
+extern "C" long long sub_1413e5840(Struct_1413e5840_a1* dest /* src: GUESS (high) */, Struct_1413e5840_a2* source /* src: GUESS (high) */) {
     try {
-        a1->unk00 = 0;
-        a1->unk08 = 0;
-        a1->unk10 = 0;
-        a1->unk18 = 0;
-        a1->unk20 = 0;
-        a1->unk08 = a1->unk00;
-        if (a2->unk10 == a2->unk00) {
-            FixedString_Append_e5ca0(a1, &a2->unk20, a2->unk18);
+        dest->unk00 = 0;
+        dest->unk08 = 0;
+        dest->unk10 = 0;
+        dest->unk18 = 0;
+        dest->unk20 = 0;
+        dest->unk08 = dest->unk00;
+        if (source->unk10 == source->unk00) {
+            FixedString_Append_e5ca0(dest, &source->unk20, source->unk18);
         } else {
-            if ((char*)a1 != (char*)a2) {
-                a1->unk00 = a2->unk00;
-                a1->unk08 = a2->unk08;
-                a1->unk10 = a2->unk10;
-                a2->unk00 = 0;
-                a2->unk08 = 0;
-                a2->unk10 = 0;
+            if ((char*)dest != (char*)source) {
+                dest->unk00 = source->unk00;
+                dest->unk08 = source->unk08;
+                dest->unk10 = source->unk10;
+                source->unk00 = 0;
+                source->unk08 = 0;
+                source->unk10 = 0;
             }
-            a1->unk18 = a2->unk18;
+            dest->unk18 = source->unk18;
         }
-        a2->unk18 = 0;
-        a2->unk20 = 0;
-        a2->unk08 = a2->unk00;
-        a1->unkFC0 = a2->unkFC0;
-        a1->unkFC1 = a2->unkFC1;
-        return (long long)a1;
+        source->unk18 = 0;
+        source->unk20 = 0;
+        source->unk08 = source->unk00;
+        dest->unkFC0 = source->unkFC0;
+        dest->unkFC1 = source->unkFC1;
+        return (long long)dest;
     } catch (...) {
         throw;
     }

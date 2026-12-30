@@ -18,12 +18,12 @@ extern "C" long long* std_write_82b80(long long* stream, char* text);  // 140382
 extern "C" long long* std_write_78a60(long long* stream, unsigned char a2);  // 140a78a60
 extern "C" std::ostream* std_Insert_string(std::ostream* os, const char* s, size_t n);  // 140a7a870
 extern "C" long long Json_Value_at_7da10(long long** a1, unsigned int idx);  // 140a7da10
-extern "C" bool Json_StyledStreamWriter_isMultineArray_87210(void* self, void* a2);  // 140a87210
+extern "C" bool Json_StyledStreamWriter_isMultineArray_87210(void* self, void* container);  // 140a87210
 extern "C" unsigned int Json_Value_size(void* self);  // 140a8ef90
 extern "C" void Json_BuiltStyledStreamWriter_unindent(void* self);  // 140a8f7a0
 extern "C" void Json_BuiltStyledStreamWriter_writeValue_92680(void* self, long long a2);  // 140a92680
 extern "C" void Json_BuiltStyledStreamWriter_writeCommentBeforeValue(void* a1, void* valueParam);  // 140a92fa0
-extern "C" void Json_BuiltStyledStreamWriter_writeValue_93840(void* self, long long a2);  // 140a93840
+extern "C" void Json_BuiltStyledStreamWriter_writeValue_93840(void* self, long long node);  // 140a93840
 extern "C" void* Json_BuiltStyledStreamWriter_writeWithIndent(char* self, unsigned long long* a2);  // 140a95510
 extern "C" void operator_delete_sized(void* ptr);  // 1415a743c
 

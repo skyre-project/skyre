@@ -17,18 +17,18 @@ extern "C" char DAT_141a8d948[];
 extern "C" unsigned DAT_14369a278;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkpMoppBvTreeShape_dtor_41370(char* p);  // 140b41370
-extern "C" void* sub_1410ec570(Struct_1410ec570_a1* a1) {
-    a1->unk00 = hkScaledMoppBvTreeShape_vftable;
+extern "C" void* sub_1410ec570(Struct_1410ec570_a1* self /* src: GUESS (high) */) {
+    self->unk00 = hkScaledMoppBvTreeShape_vftable;
     try {
         int* slot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
         int old = *slot;
         *slot = 0x39;
-        RefObj* obj = (RefObj*)a1->unk70;
+        RefObj* obj = (RefObj*)self->unk70;
         if (obj)
             hkReferencedObject_RemoveReference(obj);
         *slot = old;
     } catch (...) {
         throw;
     }
-    return hkpMoppBvTreeShape_dtor_41370((char*)a1);
+    return hkpMoppBvTreeShape_dtor_41370((char*)self);
 }

@@ -383,10 +383,10 @@ extern "C" char str_1419ba240[];
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkReferencedObject_addReferences(char** objects, unsigned int count, int stride);  // 140aa28b0
-extern "C" void hkReferencedObject_removeReferences(char* a1, int a2, int a3);  // 140aa29b0
+extern "C" void hkReferencedObject_removeReferences(char* a1, int a2, int elemStride);  // 140aa29b0
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" float sub_140b5b3c0(char* a);
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
@@ -395,8 +395,9 @@ extern "C" __int64 hkpConstraintSolverSetup_internalInitializeConstraintSolverRe
 extern "C" void EmptyFunction_89650(void* a1);  // 140b89650
 extern "C" void hkpToiEvent_assign(void* dst, void* src);  // 1410d9d10
 extern "C" int hkLs_localizedSolveToi(void* limits, void* resources, Struct_1410d70c0* event, __int64 resourceManager, hkpWorld* world, void* activeEntities, void* states, float rotateNormal);  // 1410d7a70
-extern "C" void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(__int64 a1, void* a2, unsigned int a3, hkpWorld* a4, void* a5);  // 1410d4790
+extern "C" void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(__int64 a1, void* entities, unsigned int entityCount, hkpWorld* world, void* exportFlag);  // 1410d4790
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, Struct_1410d70c0* event, float physicsDeltaTime, float rotateNormal) {
     ToiConfig cfg;
     cfg.v0 = _mm_load_si128(&DAT_141a96420);
@@ -479,28 +480,28 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     hkpConstraintSolverSetup_internalInitializeConstraintSolverResources((__int64)&ts, (__int64)&sinfo, (__int64)&sp, cfg.v18, cfg.v20, (const void*)v28_ptr->unk00, (float*)v28_ptr->unk08, solverBuf);
 
     Struct_1410d70c0_tls1* tls1 = (Struct_1410d70c0_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d70c0_p1* p1 = (Struct_1410d70c0_p1*)tls1->unk08;
-    if ((uint64_t)p1 < tls1->unk18) {
-        p1->unk00 = str_LtTOI;
-        p1->unk10 = str_StSolveToi;
-        p1->unk08 = __rdtsc();
-        tls1->unk08 = (uint64_t)&p1->unk18;
+    Struct_1410d70c0_p1* profileOpen = (Struct_1410d70c0_p1*)tls1->unk08;
+    if ((uint64_t)profileOpen < tls1->unk18) {
+        profileOpen->unk00 = str_LtTOI;
+        profileOpen->unk10 = str_StSolveToi;
+        profileOpen->unk08 = __rdtsc();
+        tls1->unk08 = (uint64_t)&profileOpen->unk18;
     }
 
     Struct_1410d70c0_v15* unk10 = (Struct_1410d70c0_v15*)event->unk10;
-    Struct_1410d70c0_v16* v16;
+    Struct_1410d70c0_v16* eventIsland;
     if (unk10->unk160 == 5)
-        v16 = (Struct_1410d70c0_v16*)*(__int64*)&((Struct_1410d70c0_unk18_b*)event->unk18)->unk130;
+        eventIsland = (Struct_1410d70c0_v16*)*(__int64*)&((Struct_1410d70c0_unk18_b*)event->unk18)->unk130;
     else
-        v16 = unk10->unk130;
+        eventIsland = unk10->unk130;
 
-    uint32_t unk68 = v16->unk68;
+    uint32_t unk68 = eventIsland->unk68;
     hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v19 = (unk68 + 0x7F) & ~0x7F;
+    int bitfieldBytes = (unk68 + 0x7F) & ~0x7F;
     char* current = (char*)lifo1->stack.cur;
-    char* newCurrent = current + v19;
-    if (v19 > lifo1->stack.slabSize || (void*)newCurrent > lifo1->stack.end)
-        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo1, v19);
+    char* newCurrent = current + bitfieldBytes;
+    if (bitfieldBytes > lifo1->stack.slabSize || (void*)newCurrent > lifo1->stack.end)
+        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo1, bitfieldBytes);
     else
         lifo1->stack.cur = newCurrent;
 
@@ -532,8 +533,8 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
             do {
                 __int64 unk00 = toiEvents->unk00;
                 Struct_1410d70c0_v29* eventBody = (Struct_1410d70c0_v29*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->unk10;
-                if ((eventBody->unk130 == (__int64)v16 && current[eventBody->unkFC] == 0x10) ||
-                    ((eventBody = (Struct_1410d70c0_v29*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->unk18), eventBody->unk130 == (__int64)v16 && current[eventBody->unkFC] == 0x10)) {
+                if ((eventBody->unk130 == (__int64)eventIsland && current[eventBody->unkFC] == 0x10) ||
+                    ((eventBody = (Struct_1410d70c0_v29*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->unk18), eventBody->unk130 == (__int64)eventIsland && current[eventBody->unkFC] == 0x10)) {
                     Struct_1410d70c0_v31* islandBody = (Struct_1410d70c0_v31*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->unk10;
                     if (islandBody->unk160 == 5)
                         islandBody = (Struct_1410d70c0_v31*)*(__int64*)&((Struct_1410d70c0_position*)((char*)position + unk00))->unk18;
@@ -561,9 +562,9 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     }
 
     hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v37 = (v19 + 0xF) & ~0xF;
-    if (v19 > lifo2->stack.slabSize || current + v37 != (char*)lifo2->stack.cur || (char*)lifo2->stack.firstNonLifoEnd == current)
-        hkLifoAllocator_slowBlockFree((Lifo*)lifo2, current, v37);
+    int releaseBytes = (bitfieldBytes + 0xF) & ~0xF;
+    if (bitfieldBytes > lifo2->stack.slabSize || current + releaseBytes != (char*)lifo2->stack.cur || (char*)lifo2->stack.firstNonLifoEnd == current)
+        hkLifoAllocator_slowBlockFree((Lifo*)lifo2, current, releaseBytes);
     else
         lifo2->stack.cur = current;
 
@@ -572,19 +573,19 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
         v6_after, (__int64)event, (__int64)toiEvents, &cfg);
 
     Struct_1410d70c0_tls2* tls2 = (Struct_1410d70c0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d70c0_p2* p2 = (Struct_1410d70c0_p2*)tls2->unk08;
-    if ((uint64_t)p2 < tls2->unk18) {
-        p2->unk00 = str_StPendingOperations;
-        p2->unk08 = __rdtsc();
-        tls2->unk08 = (uint64_t)&p2->unk10;
+    Struct_1410d70c0_p2* profilePending = (Struct_1410d70c0_p2*)tls2->unk08;
+    if ((uint64_t)profilePending < tls2->unk18) {
+        profilePending->unk00 = str_StPendingOperations;
+        profilePending->unk08 = __rdtsc();
+        tls2->unk08 = (uint64_t)&profilePending->unk10;
     }
 
     Struct_1410d70c0_tls3* tls3 = (Struct_1410d70c0_tls3*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d70c0_p3* p3 = (Struct_1410d70c0_p3*)tls3->unk08;
-    if ((uint64_t)p3 < tls3->unk18) {
-        p3->unk00 = str_StCollide;
-        p3->unk08 = __rdtsc();
-        tls3->unk08 = (uint64_t)&p3->unk10;
+    Struct_1410d70c0_p3* profileCollide = (Struct_1410d70c0_p3*)tls3->unk08;
+    if ((uint64_t)profileCollide < tls3->unk18) {
+        profileCollide->unk00 = str_StCollide;
+        profileCollide->unk08 = __rdtsc();
+        tls3->unk08 = (uint64_t)&profileCollide->unk10;
     }
 
     uint32_t numEntities = arr.size;
@@ -592,13 +593,13 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
         uint64_t* entities = arr.data;
         int remaining = numEntities - 1;
         for (__int64 i = (int)(numEntities - 1); i >= 0; --i) {
-            Struct_1410d70c0_v48* v48 = (Struct_1410d70c0_v48*)entities[i];
-            if (!v48->unk10) {
+            Struct_1410d70c0_v48* entityRec = (Struct_1410d70c0_v48*)entities[i];
+            if (!entityRec->unk10) {
                 uint32_t newEntityCount = numEntities - 1;
                 arr.size = newEntityCount;
                 if ((int)newEntityCount != remaining)
                     entities[i] = entities[(int)newEntityCount];
-                hkReferencedObject_RemoveReference((RefObj*)v48);
+                hkReferencedObject_RemoveReference((RefObj*)entityRec);
                 numEntities = arr.size;
                 entities = arr.data;
             }

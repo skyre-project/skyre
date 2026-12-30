@@ -39,17 +39,17 @@ extern "C" unsigned int sub_141305310(char* self);
 extern "C" unsigned int bnet_UserHandle_GetLanguage(char* self);  // 141305530
 extern "C" char* sub_141305600(char* a);
 extern "C" char* bnet_GetCountryCode(unsigned int country);  // 141317430
-extern "C" void* FixedStringW_FixedStringW_Copy_1d140(void* self, void* a2);  // 14141d140
+extern "C" void* FixedStringW_FixedStringW_Copy_1d140(void* self, void* source);  // 14141d140
 extern "C" void* FixedStringW_FixedStringW_FromChar(void* self, void* a2);  // 14141d1f0
-extern "C" void std_vector_dtor_1d710(long long* a1);  // 14141d710
-extern "C" unsigned long long FixedStringW_AssignFromChar(WFixed* a1, void* text, unsigned long long length);  // 14141ffa0
-extern "C" unsigned long long bnet_HeaderArray_Add(unsigned long long* a1, unsigned long long* a2);  // 141420e60
+extern "C" void std_vector_dtor_1d710(long long* self);  // 14141d710
+extern "C" unsigned long long FixedStringW_AssignFromChar(WFixed* self, void* text, unsigned long long length);  // 14141ffa0
+extern "C" unsigned long long bnet_HeaderArray_Add(unsigned long long* table, unsigned long long* source);  // 141420e60
 extern "C" const char* bnet_GetShortPlatformName(int platform);  // 14146ed40
 
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" HeaderList* sub_14141ef00(HeaderList* a1, char* a2) {
+extern "C" HeaderList* sub_14141ef00(HeaderList* a1, char* user /* src: GUESS (medium) */) {
     a1->count = 0;
 
     {
@@ -115,7 +115,7 @@ extern "C" HeaderList* sub_14141ef00(HeaderList* a1, char* a2) {
     }
 
     {
-        char* tokenStr = sub_141305600(a2);
+        char* tokenStr = sub_141305600(user);
 
         HeaderEntry entry;
         entry.key = reinterpret_cast<const unsigned short*>(L"x-session-token");
@@ -143,7 +143,7 @@ extern "C" HeaderList* sub_14141ef00(HeaderList* a1, char* a2) {
     }
 
     {
-        unsigned int countryCode = sub_141305310(a2);
+        unsigned int countryCode = sub_141305310(user);
         char* countryStr = bnet_GetCountryCode(countryCode);
 
         HeaderEntry entry;
@@ -172,7 +172,7 @@ extern "C" HeaderList* sub_14141ef00(HeaderList* a1, char* a2) {
     }
 
     {
-        unsigned int langCode = bnet_UserHandle_GetLanguage(a2);
+        unsigned int langCode = bnet_UserHandle_GetLanguage(user);
         void* langStr = reinterpret_cast<void* (*)(unsigned int)>(bnet_GetLanguageTag_Thunk)(langCode);
 
         HeaderEntry entry;

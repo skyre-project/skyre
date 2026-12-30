@@ -141,14 +141,14 @@ struct EntitlementArray : ArrayAlloc, ArrayBase {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1412a6de0(void* unusedArg /* src: GUESS (low) */, uint64_t* a2) {
-    uint64_t* currentAnswer = a2;
-    uint64_t v3 = a2[0];
-    uint64_t copy = v3;
-    uint64_t* entitlements = (uint64_t*)a2[1];
-    uint64_t key = a2[3];
-    BSPlatform_LogOperationResult_Stripped(v3, key, a2 + 4);
-    void* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find(v3);
+extern "C" void sub_1412a6de0(void* unusedArg /* src: GUESS (low) */, uint64_t* answer /* src: GUESS (medium) */) {
+    uint64_t* currentAnswer = answer;
+    uint64_t operationId = answer[0];
+    uint64_t copy = operationId;
+    uint64_t* entitlements = (uint64_t*)answer[1];
+    uint64_t key = answer[3];
+    BSPlatform_LogOperationResult_Stripped(operationId, key, answer + 4);
+    void* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find(operationId);
     if (asyncRequestMap) {
         Struct_1412a6de0_v21* typedRequest = (Struct_1412a6de0_v21*)RTDynamicCast_a97da(asyncRequestMap, 0, desc_14217baf8, desc_1421816e0, 0);
         if (typedRequest) {
@@ -171,19 +171,19 @@ extern "C" void sub_1412a6de0(void* unusedArg /* src: GUESS (low) */, uint64_t* 
                         new (dst) Entitlement(*src);
                         cur += 0x530;
                     } while (cur != (char*)entitlements[1]);
-                    currentAnswer = a2;
-                    v3 = copy;
+                    currentAnswer = answer;
+                    operationId = copy;
                     status = curStatus;
                 }
             }
             void* fn = typedRequest->unk80;
             if (fn) {
-                copy = v3;
+                copy = operationId;
                 curStatus = status;
                 (*(void (**)(void*, int*, uint64_t*, EntitlementArray*))(*(uint64_t*)fn + 0x10))(fn, &curStatus, &copy, &arr);
             }
         }
-        BSPlatform_BSAsyncRequestMap_Remove(v3);
+        BSPlatform_BSAsyncRequestMap_Remove(operationId);
     }
     void (*cb)(uint64_t) = (void (*)(uint64_t))currentAnswer[2];
     if (cb) {

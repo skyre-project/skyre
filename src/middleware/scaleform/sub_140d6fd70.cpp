@@ -32,8 +32,8 @@ extern "C" char vtbl_141a2cf60[];
 extern "C" char vtbl_141a2d0e0[];
 extern "C" char vtbl_141a2d160[];
 
-extern "C" void* sub_140d6fd70(Struct_140d6fd70_a1* self, void* a2, int a3) {
-    self->pParentFmt = a2;
+extern "C" void* sub_140d6fd70(Struct_140d6fd70_a1* self, void* parentFmt /* src: GUESS (medium) */, int initialNumber /* src: GUESS (medium) */) {
+    self->pParentFmt = parentFmt;
     self->unk00 = vtbl_141a2cf60;
     self->IsConverted = 0;
 
@@ -55,7 +55,7 @@ extern "C" void* sub_140d6fd70(Struct_140d6fd70_a1* self, void* a2, int a3) {
     self->unk00 = vtbl_141a2d0e0;
     self->unk18 = vtbl_141a2d160;
     self->unk34 = (self->unk34 & 0xFDu) | 0x01u;
-    self->Value = (int64_t)a3;
+    self->Value = (int64_t)initialNumber;
 
     _ReadWriteBarrier();
 

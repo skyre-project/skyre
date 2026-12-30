@@ -25,31 +25,32 @@ struct ScopeGuard {
 };
 }
 
-extern "C" long long sub_1414689d0(Struct_1414689d0_a1* a1, long long* a2) {
-    // splitlocal_fix: retail stack record rsp+0x28..0x48 {v5 +0x0, v6 +0x8, v7 +0x18} as ONE object (were separate locals)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1414689d0(Struct_1414689d0_a1* self /* src: GUESS (medium) */, long long* record /* src: GUESS (medium) */) {
+    // splitlocal_fix: retail stack record rsp+0x28..0x48 {headerA +0x0, headerB +0x8, headerC +0x18} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v5[0x8 + 0x20];
     using slf_v5_t0 = long long;
-    slf_v5_t0& v5 = *reinterpret_cast<slf_v5_t0*>(slf_v5 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v5_t0) <= 0x8, "splitlocal_fix: v5 overruns its retail slot");
+    slf_v5_t0& headerA = *reinterpret_cast<slf_v5_t0*>(slf_v5 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v5_t0) <= 0x8, "splitlocal_fix: headerA overruns its retail slot");
     using slf_v5_t1 = __m128i;
-    slf_v5_t1& v6 = *reinterpret_cast<slf_v5_t1*>(slf_v5 + 0x8 + 0x8);
-    static_assert(sizeof(slf_v5_t1) <= 0x10, "splitlocal_fix: v6 overruns its retail slot");
+    slf_v5_t1& headerB = *reinterpret_cast<slf_v5_t1*>(slf_v5 + 0x8 + 0x8);
+    static_assert(sizeof(slf_v5_t1) <= 0x10, "splitlocal_fix: headerB overruns its retail slot");
     using slf_v5_t2 = long long;
-    slf_v5_t2& v7 = *reinterpret_cast<slf_v5_t2*>(slf_v5 + 0x8 + 0x18);
-    static_assert(sizeof(slf_v5_t2) <= 0x8, "splitlocal_fix: v7 overruns its retail slot");
-    v5 = a2[0];
-    v6 = _mm_loadu_si128((__m128i*)(a2 + 1));
-    v7 = a2[3];
-    long long v8[70];
-    ScopeGuard g = {v8};
-    FixedString_FixedString_Move_60320(v8, a2 + 4);
-    v8[0x44] = a2[0x48];
-    long long result = WebSocketJob_OnHandshakeReceived(a1->unk08, &v5);
+    slf_v5_t2& headerC = *reinterpret_cast<slf_v5_t2*>(slf_v5 + 0x8 + 0x18);
+    static_assert(sizeof(slf_v5_t2) <= 0x8, "splitlocal_fix: headerC overruns its retail slot");
+    headerA = record[0];
+    headerB = _mm_loadu_si128((__m128i*)(record + 1));
+    headerC = record[3];
+    long long reasonText[70];
+    ScopeGuard g = {reasonText};
+    FixedString_FixedString_Move_60320(reasonText, record + 4);
+    reasonText[0x44] = record[0x48];
+    long long result = WebSocketJob_OnHandshakeReceived(self->unk08, &headerA);
     _ReadWriteBarrier();
-    if (v8[0] && g_bnet_ModDetails_dtor_pItem) {
+    if (reasonText[0] && g_bnet_ModDetails_dtor_pItem) {
         result = (long long)g_bnet_ModDetails_dtor_ptr;
         if (g_bnet_ModDetails_dtor_ptr)
-            return ((long long (*)(long long))g_bnet_ModDetails_dtor_ptr)(v8[0]);
+            return ((long long (*)(long long))g_bnet_ModDetails_dtor_ptr)(reasonText[0]);
     }
     return result;
 }

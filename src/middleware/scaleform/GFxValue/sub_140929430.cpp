@@ -27,35 +27,35 @@ struct GFxValue {
 
 }  // namespace
 
-extern "C" void sub_140929430(CreditsMenu* a1) {
-    void* view = a1->uiMovie;
+extern "C" void sub_140929430(CreditsMenu* menu /* src: GUESS (medium) */) {
+    void* view = menu->uiMovie;
     if ((*(bool (**)(void*, const char*))(*(char**)view + 0x50))(view, "_root.CodeObj")) {
         GFxValue codeObj;
-        view = a1->uiMovie;
+        view = menu->uiMovie;
         (*(void (**)(void*, GFxValue*, const char*))(*(char**)view + 0x88))(view, &codeObj, "_root.CodeObj");
 
         {
             GFxValue fn;
-            view = a1->uiMovie;
-            (*(void (**)(void*, GFxValue*, char*, void*))(*(char**)view + 0x78))(view, &fn, (char*)&a1->__vftable_GFxFunctionHandler_, nullptr);
+            view = menu->uiMovie;
+            (*(void (**)(void*, GFxValue*, char*, void*))(*(char**)view + 0x78))(view, &fn, (char*)&menu->__vftable_GFxFunctionHandler_, nullptr);
             codeObj.SetMember("requestCredits", &fn);
         }
         {
             GFxValue fn;
-            view = a1->uiMovie;
-            (*(void (**)(void*, GFxValue*, char*, void*))(*(char**)view + 0x78))(view, &fn, (char*)&a1->__vftable_GFxFunctionHandler_, (void*)1);
+            view = menu->uiMovie;
+            (*(void (**)(void*, GFxValue*, char*, void*))(*(char**)view + 0x78))(view, &fn, (char*)&menu->__vftable_GFxFunctionHandler_, (void*)1);
             codeObj.SetMember("getScrollSpeed", &fn);
         }
         {
             GFxValue fn;
-            view = a1->uiMovie;
-            (*(void (**)(void*, GFxValue*, char*, void*))(*(char**)view + 0x78))(view, &fn, (char*)&a1->__vftable_GFxFunctionHandler_, (void*)2);
+            view = menu->uiMovie;
+            (*(void (**)(void*, GFxValue*, char*, void*))(*(char**)view + 0x78))(view, &fn, (char*)&menu->__vftable_GFxFunctionHandler_, (void*)2);
             codeObj.SetMember("closeMenu", &fn);
         }
 
-        view = a1->uiMovie;
+        view = menu->uiMovie;
         if ((*(bool (**)(void*, const char*))(*(char**)view + 0x50))(view, "_root.onCodeObjectInit")) {
-            view = a1->uiMovie;
+            view = menu->uiMovie;
             (*(void (**)(void*, const char*, void*, void*, unsigned int))(*(char**)view + 0xb8))(
                 view, "_root.onCodeObjectInit", 0, 0, 0);
         }

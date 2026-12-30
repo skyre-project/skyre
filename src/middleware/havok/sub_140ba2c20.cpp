@@ -73,18 +73,19 @@ static_assert(sizeof(Struct_140ba2c20_a2) == 0x10, "Struct_140ba2c20_a2 layout")
 extern "C" void* hkpDashpotAction_ctor(void*, void*, void*, void*);  // 140ba2a60
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkpAction* /* src: LE_MAP */ sub_140ba2c20(Struct_140ba2c20_a1* a1, Struct_140ba2c20_a2* a2, Struct_140ba2c20_a3* a3) {
-    if (a2->unk08 != 2 || a3->unk08)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkpAction* /* src: LE_MAP */ sub_140ba2c20(Struct_140ba2c20_a1* srcCfg /* src: GUESS (medium) */, Struct_140ba2c20_a2* pairIn /* src: GUESS (medium) */, Struct_140ba2c20_a3* optsIn /* src: GUESS (medium) */) {
+    if (pairIn->unk08 != 2 || optsIn->unk08)
         return nullptr;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    hkpDashpotAction* v6 = (hkpDashpotAction*)obj->blockAlloc(0x80);
-    v6->memSizeAndFlags = 0x80;
-    Struct_140ba2c20_res* res = (Struct_140ba2c20_res*)hkpDashpotAction_ctor(v6, a2->unk00->unk00, a2->unk00->unk08, a1->unk20);
-    (*(__m128*)&res->unk40) = *(__m128*)a1->point;
-    (*(__m128*)&res->unk50) = *(__m128*)a1->unk50;
-    res->unk60 = a1->strength;
-    res->unk64 = a1->damping;
-    *(__m128*)&res->unk70 = *(__m128*)a1->impulse;
+    hkpDashpotAction* rotRec = (hkpDashpotAction*)obj->blockAlloc(0x80);
+    rotRec->memSizeAndFlags = 0x80;
+    Struct_140ba2c20_res* res = (Struct_140ba2c20_res*)hkpDashpotAction_ctor(rotRec, pairIn->unk00->unk00, pairIn->unk00->unk08, srcCfg->unk20);
+    (*(__m128*)&res->unk40) = *(__m128*)srcCfg->point;
+    (*(__m128*)&res->unk50) = *(__m128*)srcCfg->unk50;
+    res->unk60 = srcCfg->strength;
+    res->unk64 = srcCfg->damping;
+    *(__m128*)&res->unk70 = *(__m128*)srcCfg->impulse;
     return (hkpAction*)res;
 }

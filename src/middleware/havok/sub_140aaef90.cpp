@@ -5,10 +5,11 @@
 
 extern "C" void hkOstream_write_hkStringBuf_const(void** sb, const char* p2);  // 140aaf830
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140aaef90(hkOstream* self /* src: GUESS (medium) */, bool b /* name src: FO4_PDB */) {
-    const char* v3 = "false";
+    const char* boolText = "false";
     if (b)
-        v3 = "true";
-    hkOstream_write_hkStringBuf_const((void**)self->writer, v3);
+        boolText = "true";
+    hkOstream_write_hkStringBuf_const((void**)self->writer, boolText);
     return self;
 }

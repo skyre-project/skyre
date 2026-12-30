@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_140dcc5b0_t) == 0x10, "Struct_140dcc5b0_t layout");
 
 extern "C" void* GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(void** self, long long heapOwner, unsigned long long count);  // 140dcea60
 
-extern "C" void sub_140dcc5b0(void** a1, long long heapOwner /* src: GUESS (medium) */, uint64_t** a3, uint64_t a4) {
-    Struct_140dcc5b0_t* t = (Struct_140dcc5b0_t*)*a1;
+extern "C" void sub_140dcc5b0(void** tableHandle /* src: GUESS (medium) */, long long heapOwner /* src: GUESS (medium) */, uint64_t** keyValuePair /* src: GUESS (medium) */, uint64_t hashMask /* src: GUESS (medium) */) {
+    Struct_140dcc5b0_t* t = (Struct_140dcc5b0_t*)*tableHandle;
     uint64_t new_cap;
     if (t) {
         uint64_t mask = t->unk08;
@@ -41,19 +41,19 @@ extern "C" void sub_140dcc5b0(void** a1, long long heapOwner /* src: GUESS (medi
     } else {
         new_cap = 8;
     }
-    GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(a1, heapOwner, new_cap);
+    GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(tableHandle, heapOwner, new_cap);
 
 insert:
-    Struct_140dcc5b0_t* table = (Struct_140dcc5b0_t*)*a1;
-    uint64_t idx = table->unk08 & a4;
+    Struct_140dcc5b0_t* table = (Struct_140dcc5b0_t*)*tableHandle;
+    uint64_t idx = table->unk08 & hashMask;
     ++table->unk00;
-    Struct_140dcc5b0_base* base = (Struct_140dcc5b0_base*)*a1;
+    Struct_140dcc5b0_base* base = (Struct_140dcc5b0_base*)*tableHandle;
     uint64_t* entry = (uint64_t*)&((Struct_140dcc5b0_base_el*)base)[idx];
     uint64_t next = entry[2];
     if (next == 0xFFFFFFFFFFFFFFFEULL) {
         entry[2] = 0xFFFFFFFFFFFFFFFFULL;
-        entry[3] = *a3[0];
-        entry[4] = *a3[1];
+        entry[3] = *keyValuePair[0];
+        entry[4] = *keyValuePair[1];
     } else {
         uint64_t mask = base->unk08;
         uint64_t free_idx = idx;
@@ -67,8 +67,8 @@ insert:
             free_entry[2] = next;
             free_entry[3] = entry[3];
             free_entry[4] = entry[4];
-            entry[3] = *a3[0];
-            entry[4] = *a3[1];
+            entry[3] = *keyValuePair[0];
+            entry[4] = *keyValuePair[1];
             entry[2] = free_idx;
         } else {
             unsigned long long* prev_next = &((unsigned long long*)base)[(natural + 2 * (natural + 1))];
@@ -79,8 +79,8 @@ insert:
             free_entry[3] = entry[3];
             free_entry[4] = entry[4];
             *prev_next = free_idx;
-            entry[3] = *a3[0];
-            entry[4] = *a3[1];
+            entry[3] = *keyValuePair[0];
+            entry[4] = *keyValuePair[1];
             entry[2] = 0xFFFFFFFFFFFFFFFFULL;
         }
     }

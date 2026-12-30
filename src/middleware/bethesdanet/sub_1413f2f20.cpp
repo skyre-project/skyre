@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_1413f2f20_p) == 0xC0, "Struct_1413f2f20_p layout");
 
 extern "C" void* crt_memset(void*, int, size_t);  // 1415a97f8
 
-extern "C" void* sub_1413f2f20(void* a1) {
-    Struct_1413f2f20_p* p = (Struct_1413f2f20_p*)a1;
+extern "C" void* sub_1413f2f20(void* self /* src: GUESS (high) */) {
+    Struct_1413f2f20_p* p = (Struct_1413f2f20_p*)self;
     crt_memset(&p->unk21, 0, 0x9Fu);
     p->unk00 = 0;
     p->unk08 = 0;
@@ -45,5 +45,5 @@ extern "C" void* sub_1413f2f20(void* a1) {
     p->unk58 = *(volatile uint64_t*)&p->unk50;
     p->unkB0 = 0;
     p->unkB8 = 0;
-    return a1;
+    return self;
 }

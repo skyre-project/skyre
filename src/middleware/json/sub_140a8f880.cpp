@@ -34,14 +34,14 @@ extern "C" __declspec(dllimport) void _wassert(const wchar_t* message, const wch
 extern "C" wchar_t str_1419b5b30[];
 extern "C" wchar_t DAT_1419b6830[];
 
-extern "C" Str14013a310* sub_140a8f880(Struct_140a8f880_a1* a1) {
-    int indentSize = a1->unk64;
-    if (a1->unk50 < indentSize) {
+extern "C" Str14013a310* sub_140a8f880(Struct_140a8f880_a1* self /* src: GUESS (high) */) {
+    int indentSize = self->unk64;
+    if (self->unk50 < indentSize) {
         _wassert(wstr_intIndentStringSizeIndentSize, wstr_eSkyrim10Sdk10JsoncppSrcLibJsonJsoncpp, 0x1175u);
     }
-    int step = a1->unk64;
-    uint64_t newSize = *(uint64_t*)&a1->unk50 - (int64_t)step;
-    Struct_140a8f880_str* str = (Struct_140a8f880_str*)&a1->unk40;
+    int step = self->unk64;
+    uint64_t newSize = *(uint64_t*)&self->unk50 - (int64_t)step;
+    Struct_140a8f880_str* str = (Struct_140a8f880_str*)&self->unk40;
     uint64_t curSize = str->unk10;
     if (newSize > curSize) {
         return std_string_append_3a310((Str14013a310*)str, newSize - curSize, 0);

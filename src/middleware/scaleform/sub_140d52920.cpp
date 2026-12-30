@@ -18,6 +18,7 @@ __forceinline void rel(int* rc) {
 }
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" bool sub_140d52920(GFxMouseState* state /* src: GUESS (low) */, GFxASCharacter* topmostCharacter /* src: GUESS (low) */) {
     if (state->TopmostEntity)
         ++*(int*)state->TopmostEntity;
@@ -28,9 +29,9 @@ extern "C" bool sub_140d52920(GFxMouseState* state /* src: GUESS (low) */, GFxAS
     unsigned char t = state->unk2C;
     unsigned char c = (unsigned char)((((unsigned char)(t + t)) ^ t) & 2) ^ t;
     state->unk2C = c;
-    void* v8;
+    void* weakProxy;
     if (topmostCharacter) {
-        v8 = GRefCountWeakSupportImpl_CreateWeakProxy(topmostCharacter);
+        weakProxy = GRefCountWeakSupportImpl_CreateWeakProxy(topmostCharacter);
         int* o = (int*)state->TopmostEntity;
         if (o)
             rel(o);
@@ -38,9 +39,9 @@ extern "C" bool sub_140d52920(GFxMouseState* state /* src: GUESS (low) */, GFxAS
         int* o = (int*)state->TopmostEntity;
         if (o)
             rel(o);
-        v8 = 0;
+        weakProxy = 0;
     }
-    state->TopmostEntity = v8;
+    state->TopmostEntity = weakProxy;
     state->unk2C &= 0xfe;
     bool z = (topmostCharacter == 0);
     state->unk2C |= (unsigned char)z;

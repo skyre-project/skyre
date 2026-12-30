@@ -32,26 +32,26 @@ static_assert(sizeof(Struct_140ea4520_a1) == 0x23B8, "Struct_140ea4520_a1 layout
 }
 extern "C" long long scePad_WriteOutputReport(unsigned int, void*, unsigned int);  // 140ea6580
 
-extern "C" void sub_140ea4520(Struct_140ea4520_a1* a1) {
+extern "C" void sub_140ea4520(Struct_140ea4520_a1* padState /* src: GUESS (medium) */) {
     unsigned long long v[4];
-    if (a1->unk00 == 1) {
+    if (padState->unk00 == 1) {
         v[0] = 0;
         v[1] = 0;
         v[2] = 0;
         v[3] = 0;
         ((Struct_140ea4520_v*)v)->unk00 = 0x105;
         ((Struct_140ea4520_v*)v)->unk04 = 0;
-        scePad_WriteOutputReport(a1->unk08, v, 0x20);
+        scePad_WriteOutputReport(padState->unk08, v, 0x20);
     }
-    if (a1->unk0C != 0 && a1->unk00 == 1) {
+    if (padState->unk0C != 0 && padState->unk00 == 1) {
         v[0] = 0;
         v[1] = 0;
         v[2] = 0;
         v[3] = 0;
-        *((unsigned char*)((Struct_140ea4520_v*)v)->unk06) = a1->unk23B0;
-        *((unsigned char*)((Struct_140ea4520_v*)v)->unk07) = a1->unk23B1;
-        *((unsigned char*)((Struct_140ea4520_v*)v)->unk08) = a1->unk23B2;
+        *((unsigned char*)((Struct_140ea4520_v*)v)->unk06) = padState->unk23B0;
+        *((unsigned char*)((Struct_140ea4520_v*)v)->unk07) = padState->unk23B1;
+        *((unsigned char*)((Struct_140ea4520_v*)v)->unk08) = padState->unk23B2;
         ((Struct_140ea4520_v*)v)->unk00 = 0x205;
-        scePad_WriteOutputReport(a1->unk08, v, 0x20);
+        scePad_WriteOutputReport(padState->unk08, v, 0x20);
     }
 }

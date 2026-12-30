@@ -16,11 +16,11 @@ static_assert(sizeof(Struct_14147a550_a1) == 0x1D8, "Struct_14147a550_a1 layout"
 
 extern "C" __declspec(dllimport) int __stdcall closesocket(uint64_t s);
 
-extern "C" void sub_14147a550(Struct_14147a550_a1* a1) {
-    uint64_t s = a1->unk1A0;
+extern "C" void sub_14147a550(Struct_14147a550_a1* self /* src: GUESS (high) */) {
+    uint64_t s = self->unk1A0;
     if (s != ~0ULL) {
         closesocket(s);
-        a1->unk1A0 = ~0ULL;
-        _InterlockedExchange8((volatile char*)&a1->unk1D0, 1);
+        self->unk1A0 = ~0ULL;
+        _InterlockedExchange8((volatile char*)&self->unk1D0, 1);
     }
 }

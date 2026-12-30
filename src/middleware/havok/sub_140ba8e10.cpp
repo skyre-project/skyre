@@ -23,12 +23,12 @@ static_assert(sizeof(Struct_140ba8e10_a1) == 0x58, "Struct_140ba8e10_a1 layout")
 }
 extern "C" void hkpGunProjectile_destroy(void* p);  // 140ba87b0
 
-extern "C" void sub_140ba8e10(hkpProjectileGun* a1, float a2) {
-    long long n = a1->projectiles.size;
+extern "C" void sub_140ba8e10(hkpProjectileGun* self /* src: GUESS (high) */, float dt /* src: GUESS (high) */) {
+    long long n = self->projectiles.size;
     for (long long i = 0; i < n; ++i) {
-        char* arr = (char*)a1->projectiles.data;
+        char* arr = (char*)self->projectiles.data;
         Struct_140ba8e10_v* v = (Struct_140ba8e10_v*)((char**)arr)[i];
-        if (a2 < v->unk28)
+        if (dt < v->unk28)
             hkpGunProjectile_destroy(v);
     }
 }

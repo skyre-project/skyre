@@ -73,6 +73,7 @@ extern "C" void hkQsTransform_SetMulArray(unsigned int n, void* a, void* b, void
 struct Opaque_140ac9510_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ac9510_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ac9510_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int* sub_140ac9510(Struct_140ac6ce0* self, Opaque_140ac9510_a2* highResPoseLocal, Opaque_140ac9510_a3* worldFromModel, Opaque_140ac9510_a4* lowResPoseWorld) {
     Struct_140ac9510_p* p = (Struct_140ac9510_p*)self->unk80;
     p = (Struct_140ac9510_p*)p->unk50;
@@ -84,10 +85,10 @@ extern "C" unsigned int* sub_140ac9510(Struct_140ac6ce0* self, Opaque_140ac9510_
 
     hkMemoryRouter* lf = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     char* current = (char*)lf->stack.cur;
-    int v10 = (0x30 * size + 0x7F) & 0xFFFFFF80;
-    char* newCurrent = current + v10;
-    if (v10 > lf->stack.slabSize || (unsigned long long)newCurrent > (unsigned long long)lf->stack.end)
-        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lf, v10);
+    int allocBytes = (0x30 * size + 0x7F) & 0xFFFFFF80;
+    char* newCurrent = current + allocBytes;
+    if (allocBytes > lf->stack.slabSize || (unsigned long long)newCurrent > (unsigned long long)lf->stack.end)
+        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lf, allocBytes);
     else
         lf->stack.cur = newCurrent;
 
@@ -106,15 +107,15 @@ extern "C" unsigned int* sub_140ac9510(Struct_140ac6ce0* self, Opaque_140ac9510_
     hkQsTransform_SetMulArray(reloadedSize, worldFromModel, reloadedCurrent, lowResPoseWorld);
 
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v17 = (alignedSize + 0xF) & 0xFFFFFFF0;
-    if (alignedSize > memoryRouter->stack.slabSize || reloadedCurrent + v17 != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == reloadedCurrent)
-        hkLifoAllocator_slowBlockFree((Lifo*)memoryRouter, reloadedCurrent, v17);
+    int trimBytes = (alignedSize + 0xF) & 0xFFFFFFF0;
+    if (alignedSize > memoryRouter->stack.slabSize || reloadedCurrent + trimBytes != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == reloadedCurrent)
+        hkLifoAllocator_slowBlockFree((Lifo*)memoryRouter, reloadedCurrent, trimBytes);
     else
         memoryRouter->stack.cur = reloadedCurrent;
 
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int maskedBits = (v10 + 0xF) & 0xFFFFFFF0;
-    if (v10 > result->stack.slabSize || current + maskedBits != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == current)
+    int maskedBits = (allocBytes + 0xF) & 0xFFFFFFF0;
+    if (allocBytes > result->stack.slabSize || current + maskedBits != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == current)
         return (unsigned int*)hkLifoAllocator_slowBlockFree((Lifo*)result, current, maskedBits);
     result->stack.cur = current;
     return (unsigned int*)result;

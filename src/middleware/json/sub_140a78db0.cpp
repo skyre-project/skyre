@@ -14,9 +14,10 @@ extern "C" char* std_Tree_Json_Value_CZString_Json_Value_Buynode0(char* a1);  //
 extern "C" void Json_Value_CZString_ctor(char* a, void* b);  // 140a7b050
 extern "C" void sub_140a7ef70(char* a, char* b);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Struct_140a78d50* sub_140a78db0(char* object /* src: GUESS (low) */, void* unusedArg1 /* src: GUESS (low) */, void** valuePtr /* src: GUESS (medium) */, void* unusedArg3 /* src: GUESS (low) */) {
     Struct_140a78d50* v = (Struct_140a78d50*)std_Tree_Json_Value_CZString_Json_Value_Buynode0(object);
-    char* volatile v5 = (char*)v;
+    char* volatile nodeCopy = (char*)v;
     v->unk18 = 0;
     void* b = *valuePtr;
     try {
@@ -27,7 +28,7 @@ extern "C" Struct_140a78d50* sub_140a78db0(char* object /* src: GUESS (low) */, 
         v->unk48 = 0;
         v->unk50 = 0;
     } catch (...) {
-        sub_140a7ef70(object, v5);
+        sub_140a7ef70(object, nodeCopy);
         throw;
     }
     return v;

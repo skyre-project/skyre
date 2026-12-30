@@ -47,6 +47,7 @@ struct UniqueDeleterPair {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14127fb90(Struct_14127fb90_a1* self /* src: GUESS (medium) */) {
     Struct_14127fb90_v2* result = (Struct_14127fb90_v2*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     result->unk00 = vtbl_141ad1698;
@@ -58,9 +59,9 @@ extern "C" void* sub_14127fb90(Struct_14127fb90_a1* self /* src: GUESS (medium) 
         long long sourceCallable = *rbx;
         if (sourceCallable && sourceCallable == (long long)(rbx + 2)) {
             UniqueDeleterPair tmp;
-            long long* v5 = (*(long long* (**)(long long, UniqueDeleterPair*, char*, unsigned int))(*(long long*)sourceCallable + 0x18))(
+            long long* movedPair = (*(long long* (**)(long long, UniqueDeleterPair*, char*, unsigned int))(*(long long*)sourceCallable + 0x18))(
                 sourceCallable, &tmp, (char*)(rsi + 2), 0x60u);
-            bnet_OwnedPointer_assign_82540(rsi, v5);
+            bnet_OwnedPointer_assign_82540(rsi, movedPair);
             if (tmp.deleter) {
                 tmp.deleter(tmp.ptr);
             }

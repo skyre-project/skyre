@@ -27,22 +27,23 @@ extern "C" void bnet_FreeLessHeap_ctor(void*, unsigned long long);  // 1413e35f0
 extern "C" void bnet_JsonDocument_ctor(void*, void*, void*, void**);  // 1414465e0
 extern "C" void bnet_JsonDocument_Parse(void*);  // 141446710
 extern "C" void* JsonValue_Create(void*);  // 141426d60
-extern "C" void* bnet_JsonValue_DeleteList_260b0(char* a1);  // 1414260b0
+extern "C" void* bnet_JsonValue_DeleteList_260b0(char* self);  // 1414260b0
 extern "C" void bnet_JsonValue_DeleteDocument_26110(void* self);  // 141426110
 
-extern "C" void** sub_1414280f0(void** a1, void* object /* src: GUESS (low) */, void* length /* src: GUESS (medium) */) {
-    Struct_1414280f0_v6* v6 = (Struct_1414280f0_v6*)g_bnet_ModDetails_dtor_pItem(0x1810);
-    void* slot = v6;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_1414280f0(void** out /* src: GUESS (medium) */, void* object /* src: GUESS (low) */, void* length /* src: GUESS (medium) */) {
+    Struct_1414280f0_v6* document = (Struct_1414280f0_v6*)g_bnet_ModDetails_dtor_pItem(0x1810);
+    void* slot = document;
     unsigned long long n = (unsigned long long)json_CountValues(object, length);
-    bnet_FreeLessHeap_ctor(v6, 0x48 * n);
-    slot = v6;
-    bnet_JsonDocument_ctor(&v6->unk20, object, length, &slot);
-    bnet_JsonDocument_Parse(&v6->unk20);
-    void* r = JsonValue_Create(&v6->unk17B0);
-    slot = &v6->unk1800;
-    *(void**)&v6->unk1800 = r;
-    ((void**)&((Struct_1414280f0_v6_2*)v6)->unk1800)[1] = (void*)bnet_JsonValue_DeleteList_260b0;
-    *a1 = v6;
-    a1[1] = (void*)bnet_JsonValue_DeleteDocument_26110;
-    return a1;
+    bnet_FreeLessHeap_ctor(document, 0x48 * n);
+    slot = document;
+    bnet_JsonDocument_ctor(&document->unk20, object, length, &slot);
+    bnet_JsonDocument_Parse(&document->unk20);
+    void* r = JsonValue_Create(&document->unk17B0);
+    slot = &document->unk1800;
+    *(void**)&document->unk1800 = r;
+    ((void**)&((Struct_1414280f0_v6_2*)document)->unk1800)[1] = (void*)bnet_JsonValue_DeleteList_260b0;
+    *out = document;
+    out[1] = (void*)bnet_JsonValue_DeleteDocument_26110;
+    return out;
 }

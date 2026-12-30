@@ -51,9 +51,10 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned lo
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* TargetObj_ctor_ff1b0(void* obj, long long a1, void* ref, void* out, void* a4);  // 1405ff1b0
 
-extern "C" long long sub_1405fec90(long long a1, Struct_1405fec90_a2* object /* src: GUESS (low) */, Struct_1405fec90_a3* a3, void* a4) {
-    void* v18[5];
-    long long v17[2];
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_1405fec90(long long requestId /* src: GUESS (low) */, Struct_1405fec90_a2* object /* src: GUESS (low) */, Struct_1405fec90_a3* functorSource /* src: GUESS (low) */, void* targetArg /* src: GUESS (low) */) {
+    void* functorRecord[5];
+    long long refPair[2];
     alignas(8) unsigned char v19_ff[0x40];  // frame_fix: retail frame object v19 (v19,v20), class 25
     typedef char v19_ff_t[56];
     v19_ff_t& functionCopy = *reinterpret_cast<v19_ff_t*>(v19_ff + 0x0);
@@ -67,33 +68,33 @@ extern "C" long long sub_1405fec90(long long a1, Struct_1405fec90_a2* object /* 
     void** unk38;
     void* unk00;
 
-    v18[2] = (void*)0xFFFFFFFFFFFFFFFEull;
+    functorRecord[2] = (void*)0xFFFFFFFFFFFFFFFEull;
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0xB8, 0, false);
-    v18[3] = memory;
+    functorRecord[3] = memory;
     if (memory) {
-        v18[4] = functionCopy;
+        functorRecord[4] = functionCopy;
         copy = 0;
-        unk38 = (void**)a3->unk38;
+        unk38 = (void**)functorSource->unk38;
         if (unk38)
             copy = (long long)(*(void* (**)(void*, void*))(*unk38))(unk38, functionCopy);
-        v17[0] = 0;
-        v17[1] = 0;
+        refPair[0] = 0;
+        refPair[1] = 0;
         Struct_1405fec90_t* t = (Struct_1405fec90_t*)object->unk08;
         if (t) {
             _InterlockedIncrement((volatile long*)&t->unk08);
             t = (Struct_1405fec90_t*)object->unk08;
         }
-        v17[0] = (long long)object->unk00;
-        v17[1] = (long long)t;
-        targetObj = (long long)TargetObj_ctor_ff1b0(memory, a1, v17, functionCopy, a4);
+        refPair[0] = (long long)object->unk00;
+        refPair[1] = (long long)t;
+        targetObj = (long long)TargetObj_ctor_ff1b0(memory, requestId, refPair, functionCopy, targetArg);
     } else {
         targetObj = 0;
     }
-    v18[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    v18[1] = &g_FileStreamRequests_DestroyAll_BSTArrayHeapAllocator;
-    slotIndex = BSTArrayBase_AddUninitialized((unsigned*)g_FileStreamRequests_DestroyAll_BSTArrayBase, (IAllocatorFunctor*)v18, DAT_143211b08, 8);
+    functorRecord[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functorRecord[1] = &g_FileStreamRequests_DestroyAll_BSTArrayHeapAllocator;
+    slotIndex = BSTArrayBase_AddUninitialized((unsigned*)g_FileStreamRequests_DestroyAll_BSTArrayBase, (IAllocatorFunctor*)functorRecord, DAT_143211b08, 8);
     result = (long long)g_FileStreamRequests_DestroyAll_BSTArrayHeapAllocator;
     ((long long*)g_FileStreamRequests_DestroyAll_BSTArrayHeapAllocator)[slotIndex] = targetObj;
     unk08 = (volatile long*)object->unk08;
@@ -105,11 +106,11 @@ extern "C" long long sub_1405fec90(long long a1, Struct_1405fec90_a2* object /* 
                 result = (*(long long (**)(volatile long*))(*(char**)unk08 + 8))(unk08);
         }
     }
-    unk00 = ((Struct_1405fec90_a3_2*)a3)->unk00;
-    unk00 = a3->unk38;
+    unk00 = ((Struct_1405fec90_a3_2*)functorSource)->unk00;
+    unk00 = functorSource->unk38;
     if (unk00) {
-        result = (*(long long (**)(void*, bool))(*(char**)unk00 + 0x20))(unk00, unk00 != (void*)a3);
-        a3->unk38 = 0;
+        result = (*(long long (**)(void*, bool))(*(char**)unk00 + 0x20))(unk00, unk00 != (void*)functorSource);
+        functorSource->unk38 = 0;
     }
     return result;
 }

@@ -907,37 +907,37 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
     if (auiCObjHandle == (long long)emptyHandle) return;
     if (!InAvail((char*)in)) return;
 
-    unsigned short scriptCount = 0, v11 = 0, v46 = 0;
+    unsigned short scriptCount = 0, fileVersion = 0, savedVersion = 0;
     unsigned short rawVersion;
     if (!InRead((char*)in, 2, &rawVersion)) {
-        v11 = rawVersion;
-        v46 = rawVersion;
+        fileVersion = rawVersion;
+        savedVersion = rawVersion;
         if (in->swapBytes) {
-            v46 = Swap16(rawVersion);
-            v11 = v46;
+            savedVersion = Swap16(rawVersion);
+            fileVersion = savedVersion;
         }
     }
-    unsigned short auxField = 0, v47 = 0;
-    if (v11 < 2) return;
+    unsigned short auxField = 0, savedAux = 0;
+    if (fileVersion < 2) return;
 
     TagScope tag(0x18);
     unsigned short rawAux;
     if (!InRead((char*)in, 2, &rawAux)) {
         auxField = rawAux;
-        v47 = rawAux;
+        savedAux = rawAux;
         if (in->swapBytes) {
-            v47 = Swap16(rawAux);
-            auxField = v47;
-            v11 = v46;
+            savedAux = Swap16(rawAux);
+            auxField = savedAux;
+            fileVersion = savedVersion;
         }
     }
     int rawCount;
     if (!InRead((char*)in, 2, &rawCount)) {
         scriptCount = rawCount;
         if (in->swapBytes) {
-            auxField = v47;
+            auxField = savedAux;
             scriptCount = Swap16(rawCount);
-            v11 = v46;
+            fileVersion = savedVersion;
         }
     }
     ScrapArr arr62;
@@ -962,7 +962,7 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
     if (scriptCount) {
         unsigned off = 0;
         unsigned cntOuter = scriptCount;
-        unsigned short version = v46;
+        unsigned short version = savedVersion;
         do {
             void* nameBuf = 0;
             BSScript_ObjectBindPolicy_ReadString(in, &nameBuf);
@@ -986,9 +986,9 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
             if (!InRead((char*)in, 2, &rawSubCount)) {
                 nSub = rawSubCount;
                 if (in->swapBytes) {
-                    auxField = v47;
+                    auxField = savedAux;
                     nSub = Swap16(rawSubCount);
-                    version = v46;
+                    version = savedVersion;
                 }
             }
             void* propName = 0;  // src: GUESS (high) (printed as property name in the unknown-type log)
@@ -1059,7 +1059,7 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
                                 n = arrayCount;
                                 if (in->swapBytes) {
                                     n = _byteswap_ulong(n);
-                                    auxField = v47;
+                                    auxField = savedAux;
                                 }
                             }
                             BSTArrayBase_ctor((char*)&arr57.size);
@@ -1133,7 +1133,7 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
                                 }
                             }
                             BSTArrayBase_dtor_e0ca0(&arr57.size);
-                            version = v46;
+                            version = savedVersion;
                         } else {
                             BSScript_ObjectBindPolicy_ReadSingleValue(this, typeCode, akHandleReaderWriter, auxField, in, &prop);
                         }
@@ -1154,9 +1154,9 @@ void BSScript__ObjectBindPolicy::LoadObjectScriptProperties(long long auiCObjHan
             off += 8;
             --cntOuter;
         } while (cntOuter);
-        v11 = v46;
+        fileVersion = savedVersion;
     }
-    if (v11 >= 3) {
+    if (fileVersion >= 3) {
         unsigned pos = InPos((char*)in);
         bool lt = pos < (unsigned)InAvail((char*)in);
         if (lt) ((void (*)(void*, long long, long long, long long, void*, void*))(*(const BSScript__ObjectBindPolicy_vtbl**)this)->ReadExtraInfo)(this, auiCObjHandle, auxField, (long long)akHandleReaderWriter, in, &arr62);

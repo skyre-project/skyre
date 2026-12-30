@@ -32,33 +32,34 @@ static_assert(sizeof(Struct_140d64780_v5) == 0xF0, "Struct_140d64780_v5 layout")
 extern "C" void GFxASCharacter_RemoveFromOptimizedPlayList(void* self, void* p);  // 140d36b00
 extern "C" void GFxASCharacter_AddToOptimizedPlayList(GFxSprite* self, void* p);  // 140d310b0
 
-extern "C" void sub_140d64780(GFxSprite* a1) {
-    GFxSprite* self = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d64780(GFxSprite* sprite /* src: GUESS (medium) */) {
+    GFxSprite* self = sprite;
     unsigned long long i = 0;
     unsigned long long n = self->DisplayList_DisplayObjectArray_Size;
-    bool v4 = ((self->unkE8) >> 3) & 1;
+    bool parentFlag = ((self->unkE8) >> 3) & 1;
     if (n) {
         do {
-            GFxSprite* v5 = 0;
+            GFxSprite* childSprite = 0;
             char* obj = ((char**)(self->DisplayList_DisplayObjectArray))[i];
             if ((((unsigned char)obj[0x96]) >> 7) & 1)
-                v5 = (GFxSprite*)obj;
-            if (v5) {
-                bool v6 = (((self->unkE8) >> 3) & 1) || v4;
-                unsigned v7 = v5->unkE8;
-                if (v6)
-                    v7 = v7 | 8;
+                childSprite = (GFxSprite*)obj;
+            if (childSprite) {
+                bool inheritFlag = (((self->unkE8) >> 3) & 1) || parentFlag;
+                unsigned childFlags = childSprite->unkE8;
+                if (inheritFlag)
+                    childFlags = childFlags | 8;
                 else
-                    v7 = v7 & 0xfffffff7;
-                v5->unkE8 = v7;
-                ((void (*)(GFxSprite*))v5->vtbl->vf4A)(v5);
+                    childFlags = childFlags & 0xfffffff7;
+                childSprite->unkE8 = childFlags;
+                ((void (*)(GFxSprite*))childSprite->vtbl->vf4A)(childSprite);
                 char* p = (char*)self->pRoot;
-                bool b = ((v5->unkE8) >> 0x13) & 1;
-                int r = ((int (*)(GFxSprite*, bool))v5->vtbl->vf49)(v5, b);
+                bool b = ((childSprite->unkE8) >> 0x13) & 1;
+                int r = ((int (*)(GFxSprite*, bool))childSprite->vtbl->vf49)(childSprite, b);
                 if (r == -1)
-                    GFxASCharacter_RemoveFromOptimizedPlayList(v5, p);
+                    GFxASCharacter_RemoveFromOptimizedPlayList(childSprite, p);
                 else if (r == 1)
-                    GFxASCharacter_AddToOptimizedPlayList(v5, p);
+                    GFxASCharacter_AddToOptimizedPlayList(childSprite, p);
             }
             ++i;
         } while (i < n);

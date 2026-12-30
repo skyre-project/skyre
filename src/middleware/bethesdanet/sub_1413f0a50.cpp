@@ -5,9 +5,10 @@
 extern "C" unsigned short bnet_ParseHex4(const char* p);  // 14128edf0
 extern "C" void FixedString_Append_70e50(void* out, const void* src, unsigned long long n);  // 141270e50
 
-extern "C" void sub_1413f0a50(long long* a1, void* a2) {
-    const char* p = (const char*)a1[0];
-    const char* endp = p + a1[1];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1413f0a50(long long* source /* src: GUESS (medium) */, void* dest /* src: GUESS (medium) */) {
+    const char* p = (const char*)source[0];
+    const char* endp = p + source[1];
     bool esc = false;
     if (p == endp) return;
     for (; p != endp; ++p) {
@@ -16,11 +17,11 @@ extern "C" void sub_1413f0a50(long long* a1, void* a2) {
         if (esc) {
             if (ch == 'u') {
                 const char* i = p + 5;
-                const char* v8 = p - 1;
-                if (v8 != i) {
+                const char* cursor = p - 1;
+                if (cursor != i) {
                     do {
-                        if (*v8 == '\\' && (unsigned long long)(i - v8) >= 6 && v8[1] == 'u') {
-                            unsigned short u = bnet_ParseHex4(v8 + 2);
+                        if (*cursor == '\\' && (unsigned long long)(i - cursor) >= 6 && cursor[1] == 'u') {
+                            unsigned short u = bnet_ParseHex4(cursor + 2);
                             if (u >= 0x80) {
                                 if (u >= 0x800) {
                                     if ((unsigned short)(u + 0x2800) > 0x7ff) {
@@ -29,27 +30,27 @@ extern "C" void sub_1413f0a50(long long* a1, void* a2) {
                                         b[0] = (u >> 12) | 0xe0;
                                         b[2] = (u & 0x3f) | 0x80;
                                         b[1] = ((u >> 6) & 0x3f) | 0x80;
-                                        FixedString_Append_70e50(a2, b, 3);
+                                        FixedString_Append_70e50(dest, b, 3);
                                     }
                                 } else {
                                     char b[3];
                                     b[2] = 0;
                                     b[1] = (u & 0x3f) | 0x80;
                                     b[0] = (u >> 6) | 0xc0;
-                                    FixedString_Append_70e50(a2, b, 2);
+                                    FixedString_Append_70e50(dest, b, 2);
                                 }
                             } else {
                                 char b[2];
                                 b[0] = u;
                                 b[1] = 0;
-                                FixedString_Append_70e50(a2, b, 1);
+                                FixedString_Append_70e50(dest, b, 1);
                             }
-                            v8 += 5;
+                            cursor += 5;
                         } else {
-                            FixedString_Append_70e50(a2, v8, 1);
+                            FixedString_Append_70e50(dest, cursor, 1);
                         }
-                        ++v8;
-                    } while (v8 != i);
+                        ++cursor;
+                    } while (cursor != i);
                 }
                 p += 4;
                 esc = false;
@@ -72,6 +73,6 @@ extern "C" void sub_1413f0a50(long long* a1, void* a2) {
             }
             outCh = ch;
         }
-        FixedString_Append_70e50(a2, &outCh, 1);
+        FixedString_Append_70e50(dest, &outCh, 1);
     }
 }

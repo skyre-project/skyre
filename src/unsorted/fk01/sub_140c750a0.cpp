@@ -36,7 +36,7 @@ struct Node {
 
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const void* table, unsigned long long key, unsigned long long defaultVal);  // 140aa6960
 extern "C" uint64_t sub_140c73700(char* a, __int64 aw2, __int64 aw3);
-extern "C" void* HeapArray_UidItem_insert(void* a, void* a2);  // 140c74e60
+extern "C" void* HeapArray_UidItem_insert(void* a, void* newEntry);  // 140c74e60
 
 extern "C" void sub_140c750a0(Arr* uidList /* src: GUESS (low) */, __int64 className /* src: GUESS (low) */, uint32_t classVersion /* src: GUESS (low) */, hkDataWorld* worldRef /* src: GUESS (low) */, hkVersionPatchManager* patchMgr /* src: GUESS (low) */, const HashTable* indexMap /* src: GUESS (low) */, const HashTable* stateMap /* src: GUESS (low) */) {
     uint64_t key = sub_140c73700((char*)patchMgr, className, classVersion);

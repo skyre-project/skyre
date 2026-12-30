@@ -8,7 +8,8 @@ extern "C" void hkpBoxBoxCollisionDetection_addAdditionalEdgeHelper(void*, void*
 
 struct Opaque_140c929d0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c929d0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140c929d0(Opaque_140c929d0_a1* self, Opaque_140c929d0_a2* manifold, int a3, int a4, int a5, int a6, __m128* a7, __m128* a8, float closestPointDist) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140c929d0(Opaque_140c929d0_a1* self, Opaque_140c929d0_a2* manifold, int axisA /* src: GUESS (low) */, int axisB /* src: GUESS (low) */, int sideA /* src: GUESS (low) */, int sideB /* src: GUESS (low) */, __m128* vecA /* src: GUESS (low) */, __m128* vecB /* src: GUESS (low) */, float closestPointDist) {
     struct Pk {
         unsigned char v17;
         unsigned char v18;
@@ -17,20 +18,20 @@ extern "C" void sub_140c929d0(Opaque_140c929d0_a1* self, Opaque_140c929d0_a2* ma
     Pk pk;
     unsigned char flagsB = 0;
     pk.v19 = 0;
-    __m128 v15 = *a7;
-    __m128 normalCopy = *a8;
-    v15.m128_i32[a3] = 0x3F800000;
-    __m128 negativeMask = _mm_cmplt_ps(v15, _mm_setzero_ps());
-    normalCopy.m128_i32[a4] = 0x3F800000;
-    pk.v17 = (unsigned char)(a3 | (0x10 * (_mm_movemask_ps(negativeMask) | 0xF8)));
-    pk.v18 = (unsigned char)(a4 + 0x10 * ((~(unsigned char)_mm_movemask_ps(_mm_cmplt_ps(normalCopy, _mm_setzero_ps()))) & 7));
+    __m128 vecCopy = *vecA;
+    __m128 normalCopy = *vecB;
+    vecCopy.m128_i32[axisA] = 0x3F800000;
+    __m128 negativeMask = _mm_cmplt_ps(vecCopy, _mm_setzero_ps());
+    normalCopy.m128_i32[axisB] = 0x3F800000;
+    pk.v17 = (unsigned char)(axisA | (0x10 * (_mm_movemask_ps(negativeMask) | 0xF8)));
+    pk.v18 = (unsigned char)(axisB + 0x10 * ((~(unsigned char)_mm_movemask_ps(_mm_cmplt_ps(normalCopy, _mm_setzero_ps()))) & 7));
     hkpBoxBoxCollisionDetection_addAdditionalEdgeHelper(self, manifold, &pk.v17, closestPointDist);
     unsigned char flagsA = 0;
-    if (a5)
-        flagsA = (unsigned char)((a5 != 1) + 1);
+    if (sideA)
+        flagsA = (unsigned char)((sideA != 1) + 1);
     int flagBit = 1 << (flagsA + 4);
-    if (a6)
-        flagsB = (unsigned char)((a6 != 1) + 1);
+    if (sideB)
+        flagsB = (unsigned char)((sideB != 1) + 1);
     pk.v17 ^= (unsigned char)flagBit;
     hkpBoxBoxCollisionDetection_addAdditionalEdgeHelper(self, manifold, &pk.v17, closestPointDist);
     pk.v18 ^= (unsigned char)(1 << (flagsB + 4));

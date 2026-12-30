@@ -28,6 +28,7 @@ extern "C" char DAT_14369a810[];
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418f49d0[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_1405b49f0(char* src /* src: GUESS (medium) */) {
     Rec rec;
     unsigned valueType;
@@ -42,17 +43,17 @@ extern "C" long long sub_1405b49f0(char* src /* src: GUESS (medium) */) {
     text.len = 0;
     BSString_Set_0d710(&text, src, 0);
     const char* data = str_Empty_19;
-    const char* v2 = text.data;
+    const char* textData = text.data;
     if (text.data)
         data = text.data;
     GFxMovieView_CreateString(g_pMovieView, &rec, data);
     GFxValue_ObjectInterface_Invoke((void**)g_ModManagerMenu_Call_pGFxVal, g_ModManagerMenu_Call_ptr, 0,
                                     "ShowDetailsPageError", (char*)&rec, 1,
                                     (g_ModManagerMenu_Call_int_2 & 0x8F) == 8);
-    if (v2) {
+    if (textData) {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate((void*)v2, 0);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate((void*)textData, 0);
     }
     valueType = rec.b;
     long long result = valueType >> 6;

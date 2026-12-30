@@ -69,10 +69,10 @@ struct JStr {
 };
 }
 
-extern "C" u64* sub_140a848d0(Struct_140a848d0_a1* self /* src: GUESS (medium) */, u64* a2) {
-    a2[2] = 0;
-    a2[3] = 0xF;
-    *(char*)a2 = 0;
+extern "C" u64* sub_140a848d0(Struct_140a848d0_a1* self /* src: GUESS (medium) */, u64* message /* src: GUESS (high) */) {
+    message[2] = 0;
+    message[3] = 0xF;
+    *(char*)message = 0;
     u64 idx = self->unk40;
     u64** proxy = (u64**)self->unk28;
     for (;;) {
@@ -83,25 +83,25 @@ extern "C" u64* sub_140a848d0(Struct_140a848d0_a1* self /* src: GUESS (medium) *
         {
             JStr loc;
             Json_OurReader_getLocationLineAndColumn_85a70((char*)self, (long long*)&loc, err[1]);
-            std_string_append_14530(a2, "* ", 2);
-            std_string_append_14530(a2, loc.data(), loc.size);
-            std_string_append_14530(a2, "\n", 1);
+            std_string_append_14530(message, "* ", 2);
+            std_string_append_14530(message, loc.data(), loc.size);
+            std_string_append_14530(message, "\n", 1);
         }
         {
             const char* mp = (const char*)(err + 3);
             if (err[6] >= 0x10) mp = ((Struct_140a848d0_err*)err)->unk18;
-            std_string_append_14530(a2, "  ", 2);
-            std_string_append_14530(a2, mp, err[5]);
-            std_string_append_14530(a2, "\n", 1);
+            std_string_append_14530(message, "  ", 2);
+            std_string_append_14530(message, mp, err[5]);
+            std_string_append_14530(message, "\n", 1);
         }
         if (err[7]) {
             JStr loc;
             Json_OurReader_getLocationLineAndColumn_85a70((char*)self, (long long*)&loc, err[7]);
-            std_string_append_14530(a2, "See ", 4);
-            std_string_append_14530(a2, loc.data(), loc.size);
-            std_string_append_14530(a2, " for detail.\n", 0xD);
+            std_string_append_14530(message, "See ", 4);
+            std_string_append_14530(message, loc.data(), loc.size);
+            std_string_append_14530(message, " for detail.\n", 0xD);
         }
         ++idx;
     }
-    return a2;
+    return message;
 }

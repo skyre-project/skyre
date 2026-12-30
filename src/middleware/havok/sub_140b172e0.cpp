@@ -17,10 +17,11 @@ static_assert(sizeof(Struct_140b172e0_v3) == 0xA, "Struct_140b172e0_v3 layout");
 extern "C" unsigned int DAT_14325a844;
 extern "C" __int64 hkbRotateCharacterModifier_ctor_17240(void* a, __int64 b);  // 140b17240
 
-extern "C" __int64 sub_140b172e0(__int64 a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" __int64 sub_140b172e0(__int64 source /* src: GUESS (high) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    Struct_140b172e0_v3* v3 = (Struct_140b172e0_v3*)obj->blockAlloc(0x80);
-    v3->unk08 = 0x80;
-    return hkbRotateCharacterModifier_ctor_17240(v3, a1);
+    Struct_140b172e0_v3* clone = (Struct_140b172e0_v3*)obj->blockAlloc(0x80);
+    clone->unk08 = 0x80;
+    return hkbRotateCharacterModifier_ctor_17240(clone, source);
 }

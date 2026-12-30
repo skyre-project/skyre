@@ -4,7 +4,7 @@
 extern "C" void* (*DAT_143356368)(unsigned __int64);
 extern "C" long long sub_14130a000(void* obj, long long unk158, long long source);
 
-extern "C" long long sub_141290b10(long long a1, long long source /* src: GUESS (medium) */) {
+extern "C" long long sub_141290b10(long long eventKey /* src: GUESS (low) */, long long source /* src: GUESS (medium) */) {
     void* v = g_bnet_ModDetails_dtor_pItem(0x160);
-    return sub_14130a000(v, a1, source);
+    return sub_14130a000(v, eventKey, source);
 }

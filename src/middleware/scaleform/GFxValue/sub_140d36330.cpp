@@ -27,6 +27,7 @@ extern "C" void GFxASCharacter_RemoveFromPlaylist(void*, GFxMovieRoot*);  // 140
 extern "C" void GFxMovieRoot_RemoveTopmostLevelCharacter(void*, void*);  // 140d4ffc0
 extern "C" void GFxMovieRoot_ResetFocusForChar(void*, void*);  // 140d50680
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140d36330(Struct_140d36330_self* object /* src: GUESS (low) */) {
     Struct_140d36330_self* self = object;
     __int64 unk00 = object->unk00;
@@ -38,8 +39,8 @@ extern "C" __int64 sub_140d36330(Struct_140d36330_self* object /* src: GUESS (lo
     unsigned short unk96 = self->unk96 | 0x100;
     self->unk96 = unk96;
     if (unk96 & 2) {
-        void* v5 = (*(void* (**)(void*))(object->unk00 + 0xa8))(object);
-        GFxMovieRoot_RemoveTopmostLevelCharacter(v5, object);
+        void* topRoot = (*(void* (**)(void*))(object->unk00 + 0xa8))(object);
+        GFxMovieRoot_RemoveTopmostLevelCharacter(topRoot, object);
         unk96 = self->unk96;
     }
     if (!(unk96 & 0x10)) {

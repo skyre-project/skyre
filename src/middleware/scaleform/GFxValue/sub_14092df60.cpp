@@ -50,7 +50,7 @@ struct Frame {
 };
 }
 
-extern "C" long long sub_14092df60(FavoritesMenu* self, long long a2) {
+extern "C" long long sub_14092df60(FavoritesMenu* self, long long equipContext /* src: GUESS (medium) */) {
     Frame f;
     f.v.p = 0;
     f.v.flags = 0;
@@ -67,12 +67,12 @@ extern "C" long long sub_14092df60(FavoritesMenu* self, long long a2) {
             if (boundObject) {
                 unsigned char t = boundObject->formType;
                 if (t == 0x16) {
-                    ActorEquipManager_ToggleEquipSpell((char*)ActorEquipManager_pInstance, (char*)g_pPlayer, boundObject, (char*)a2);
+                    ActorEquipManager_ToggleEquipSpell((char*)ActorEquipManager_pInstance, (char*)g_pPlayer, boundObject, (char*)equipContext);
                 } else if (t == 0x77) {
                     if (!Actor_GetCurrentVoiceState((char*)g_pPlayer))
                         ActorEquipManager_ToggleEquipShout((char*)ActorEquipManager_pInstance, (char*)g_pPlayer, boundObject);
                 } else {
-                    ActorEquipManager_ToggleEquipItem(ActorEquipManager_pInstance, g_pPlayer, ((char**)data)[k + 1], a2, true);
+                    ActorEquipManager_ToggleEquipItem(ActorEquipManager_pInstance, g_pPlayer, ((char**)data)[k + 1], equipContext, true);
                     long long unkF8 = ((Struct_14092df60_DAT_143230778*)g_pPlayer)->unkF8;
                     if (unkF8) {
                         AIProcess_Update3DModel_Impl(unkF8, (long long*)g_pPlayer);

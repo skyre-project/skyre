@@ -30,6 +30,7 @@ struct Pair {
 
 extern "C" void* bnet_FindHttpMessageEnd(void* p);  // 141467870
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141467010(Struct_141467010_a1* self /* src: GUESS (medium) */) {
     void** vtable = (void**)self->unk08->unk150;
     void* a = vtable[0x3B];
@@ -39,6 +40,6 @@ extern "C" bool sub_141467010(Struct_141467010_a1* self /* src: GUESS (medium) *
     Pair pair;
     pair.a = a;
     pair.b = b;
-    Pair v4 = pair;
-    return bnet_FindHttpMessageEnd(&v4) != 0;
+    Pair pairCopy = pair;
+    return bnet_FindHttpMessageEnd(&pairCopy) != 0;
 }

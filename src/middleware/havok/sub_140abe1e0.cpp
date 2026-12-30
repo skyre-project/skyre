@@ -34,26 +34,26 @@ struct Lifo;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkString_strNcpy(char* a, char* b, char* c);  // 140aa5a70
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, char* b, int c);  // 140aa3430
-extern "C" __int64 hkTrackerTypeTreeCache_newNamedNode_be2d0(void* a1, unsigned int type, char* name, bool allocName);  // 140abe2d0
+extern "C" __int64 hkTrackerTypeTreeCache_newNamedNode_be2d0(void* cache, unsigned int type, char* name, bool allocName);  // 140abe2d0
 extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkTrackerTypeTreeNode* sub_140abe1e0(hkTrackerTypeTreeCache* self, unsigned int type, Struct_140abe1e0_a3* name) {
-    int v4 = name->unk08 - name->unk00;
+    int nameLen = name->unk08 - name->unk00;
     LPVOID Value = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v8 = (v4 + 0x80) & 0xFFFFFF80;
+    int alignedLen = (nameLen + 0x80) & 0xFFFFFF80;
     char* unk18 = (char*)((hkMemoryRouter*)Value)->stack.cur;
-    char* newCurrent = unk18 + v8;
-    if (v8 > ((hkMemoryRouter*)Value)->stack.slabSize || (unsigned long long)newCurrent > (unsigned long long)((hkMemoryRouter*)Value)->stack.end)
-        unk18 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, v8);
+    char* newCurrent = unk18 + alignedLen;
+    if (alignedLen > ((hkMemoryRouter*)Value)->stack.slabSize || (unsigned long long)newCurrent > (unsigned long long)((hkMemoryRouter*)Value)->stack.end)
+        unk18 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, alignedLen);
     else
         ((hkMemoryRouter*)Value)->stack.cur = newCurrent;
-    hkString_strNcpy(unk18, *(char**)name, (char*)(unsigned long long)(unsigned int)v4);
-    unk18[v4] = 0;
+    hkString_strNcpy(unk18, *(char**)name, (char*)(unsigned long long)(unsigned int)nameLen);
+    unk18[nameLen] = 0;
     __int64 result = hkTrackerTypeTreeCache_newNamedNode_be2d0(self, type, unk18, true);
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int size = (v8 + 0xF) & 0xFFFFFFF0;
-    if (v8 > memoryRouter->stack.slabSize || (char*)memoryRouter->stack.cur != unk18 + size || (char*)memoryRouter->stack.firstNonLifoEnd == unk18)
+    int size = (alignedLen + 0xF) & 0xFFFFFFF0;
+    if (alignedLen > memoryRouter->stack.slabSize || (char*)memoryRouter->stack.cur != unk18 + size || (char*)memoryRouter->stack.firstNonLifoEnd == unk18)
         hkLifoAllocator_slowBlockFree(memoryRouter, unk18, size);
     else
         memoryRouter->stack.cur = unk18;

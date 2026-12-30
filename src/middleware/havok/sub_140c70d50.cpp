@@ -11,12 +11,13 @@ extern "C" char hkDataObject_differs(void* a, void* b);  // 140c5a9f0
 extern "C" void hkRefPtr_Release(void* a);  // 140c5aa10
 extern "C" void hkRefPtr_hkStreamReader_setAndDontIncrementRefCount(void* a, void* b);  // 140c5a930
 
-extern "C" char* sub_140c70d50(Struct_140c70d50* self /* src: GUESS (medium) */, char* out /* src: GUESS (low) */, char* a3) {
-    void* v11;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_140c70d50(Struct_140c70d50* self /* src: GUESS (medium) */, char* out /* src: GUESS (low) */, char* valueIn /* src: GUESS (medium) */) {
+    void* objHandle;
     char* unk20 = (char*)self->unk20;
     if (unk20) {
-        (*(void (**)(void*, void*))(*(char**)unk20 + 0x18))(unk20, &v11);
-        if (hkDataObject_differs(&v11, a3)) {
+        (*(void (**)(void*, void*))(*(char**)unk20 + 0x18))(unk20, &objHandle);
+        if (hkDataObject_differs(&objHandle, valueIn)) {
             if (self->unk30 == (int)(self->unk34 & 0x3fffffffu))
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &self->unk28, 8);
             char* newObject = (char*)&((unsigned long long*)self->unk28)[(long long)self->unk30];
@@ -25,13 +26,13 @@ extern "C" char* sub_140c70d50(Struct_140c70d50* self /* src: GUESS (medium) */,
             int idx = self->unk30;
             char* slot = (char*)&((unsigned long long*)self->unk28)[(long long)idx];
             self->unk30 = idx + 1;
-            hkRefPtr_hkStreamReader_setAndDontIncrementRefCount(slot, &v11);
-            hkDataObject_ctor_5a910(out, (char*)&v11);
-            hkRefPtr_Release(&v11);
+            hkRefPtr_hkStreamReader_setAndDontIncrementRefCount(slot, &objHandle);
+            hkDataObject_ctor_5a910(out, (char*)&objHandle);
+            hkRefPtr_Release(&objHandle);
             return out;
         }
-        hkRefPtr_Release(&v11);
+        hkRefPtr_Release(&objHandle);
     }
-    hkDataObject_ctor_5a910(out, a3);
+    hkDataObject_ctor_5a910(out, valueIn);
     return out;
 }

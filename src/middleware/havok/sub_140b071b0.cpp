@@ -54,7 +54,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419e4498[];
 extern "C" char DAT_1419c09c0[];
 
-extern "C" void sub_140b071b0(hkbDampingModifier* a1) {
+extern "C" void sub_140b071b0(hkbDampingModifier* self /* src: GUESS (high) */) {
     Struct_140b071b0_p* p = (Struct_140b071b0_p*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b071b0_c* c = (Struct_140b071b0_c*)p->unk08;
     if ((unsigned long long)c < p->unk18) {
@@ -63,7 +63,7 @@ extern "C" void sub_140b071b0(hkbDampingModifier* a1) {
         c->unk08 = t;
         p->unk08 = (unsigned long long)&c->unk10;
     }
-    hkbDampingModifierUtils_modifyInternal(a1);
+    hkbDampingModifierUtils_modifyInternal(self);
     Struct_140b071b0_q* q = (Struct_140b071b0_q*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b071b0_d* d = (Struct_140b071b0_d*)q->unk08;
     if ((unsigned long long)d < q->unk18) {

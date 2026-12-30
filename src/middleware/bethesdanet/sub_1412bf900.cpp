@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_1412bf900_v8) == 0x10, "Struct_1412bf900_v8 layout")
 // sub_1412bf900: conditionally resolves a ref-counted result via sub_1412c0be0, releases it, then detaches a3+0x38.
 extern "C" void UserContentManager_StartSearch(void*, void*, void*, void*, long long);  // 1412c0be0
 
-extern "C" unsigned long long sub_1412bf900(void* object /* src: GUESS (low) */, void* searchText /* src: GUESS (medium) */, Struct_1412bf900_a3* a3) {
+extern "C" unsigned long long sub_1412bf900(void* object /* src: GUESS (low) */, void* searchText /* src: GUESS (medium) */, Struct_1412bf900_a3* callback /* src: GUESS (medium) */) {
     unsigned long long unk58 = 0xFFFFFFFFFFFFFFFFull;
     if (*(void**)object && *((char*)*(void**)object + 0xA)) {
         alignas(8) unsigned char v13_ff[0x40];  // frame_fix: retail frame object v13 (v13,v14), class 25
@@ -47,7 +47,7 @@ extern "C" unsigned long long sub_1412bf900(void* object /* src: GUESS (low) */,
         out.obj = 0;
         out.rc = 0;
         copy = 0;
-        void* unk38 = a3->unk38;
+        void* unk38 = callback->unk38;
         if (unk38)
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
         UserContentManager_StartSearch(object, &out, searchText, buffer, 0xFFFFFFFFFFFFFFFELL);
@@ -61,11 +61,11 @@ extern "C" unsigned long long sub_1412bf900(void* object /* src: GUESS (low) */,
             }
         }
     }
-    void* function = a3->unk38;
+    void* function = callback->unk38;
     if (function) {
-        bool b = (function != a3);
+        bool b = (function != callback);
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, b);
-        a3->unk38 = 0;
+        callback->unk38 = 0;
     }
     return unk58;
 }

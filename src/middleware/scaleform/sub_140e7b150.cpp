@@ -56,21 +56,22 @@ extern "C" int crt_libpadCheckValidHandle(unsigned int);  // 140ea3c80
 extern "C" int scePad_FindHandle(unsigned int, void*, int);  // 140ea4380
 extern "C" void libpadGiantUnlock();  // 140ea4a30
 
-extern "C" int sub_140e7b150(unsigned int a1, void* a2) {
-    Struct_140e7b150_out* out = (Struct_140e7b150_out*)a2;
-    void* v5;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140e7b150(unsigned int handle /* src: GUESS (medium) */, void* stateOut /* src: GUESS (medium) */) {
+    Struct_140e7b150_out* out = (Struct_140e7b150_out*)stateOut;
+    void* padRecord;
     if (!g_bScePadInitialized[0])
         return 0x80920005;
-    if (!a2)
+    if (!stateOut)
         return 0x80920001;
     if (libpadGiantLock())
         return 0x809200FF;
-    if (crt_libpadCheckValidHandle(a1) < 0 || scePad_FindHandle(a1, &v5, 0)) {
+    if (crt_libpadCheckValidHandle(handle) < 0 || scePad_FindHandle(handle, &padRecord, 0)) {
         libpadGiantUnlock();
         return 0x80920003;
     }
     {
-        Struct_140e7b150_rec* rec = (Struct_140e7b150_rec*)v5;
+        Struct_140e7b150_rec* rec = (Struct_140e7b150_rec*)padRecord;
         out->unk00 = 0;
         out->unk08 = 0;
         out->unk10 = 0;

@@ -42,9 +42,10 @@ typedef unsigned char (*PredFn)(char*);
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1413cb8a0(Struct_1413cb8a0_a1* self /* src: GUESS (medium) */) {
     SPRef r;
-    char* v2 = *(char**)bnet_unknown_GetShared((char*)&self->unk148, &r);
-    bool result = !reinterpret_cast<PredFn>(&bnet_SharedState_IsFinished_AtOffset_0x40)(v2) && bnet_Task_IsFinished((char*)self) && !self->unk170;
+    char* sharedState = *(char**)bnet_unknown_GetShared((char*)&self->unk148, &r);
+    bool result = !reinterpret_cast<PredFn>(&bnet_SharedState_IsFinished_AtOffset_0x40)(sharedState) && bnet_Task_IsFinished((char*)self) && !self->unk170;
     return (unsigned int)(bool)(result);
 }

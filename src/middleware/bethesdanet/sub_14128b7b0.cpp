@@ -4,8 +4,8 @@
 extern "C" __int64 bnet_StringLength(__int64 a);  // 14128eb90
 extern "C" void bnet_FixedString_Assign(__int64 a, __int64 b, __int64 c);  // 14128d480
 
-extern "C" __int64 sub_14128b7b0(__int64 a1, __int64 a2) {
-    __int64 stringLength = bnet_StringLength(a2);
-    bnet_FixedString_Assign(a1, a2, stringLength + 1);
-    return a1;
+extern "C" __int64 sub_14128b7b0(__int64 dest /* src: GUESS (medium) */, __int64 source /* src: GUESS (medium) */) {
+    __int64 stringLength = bnet_StringLength(source);
+    bnet_FixedString_Assign(dest, source, stringLength + 1);
+    return dest;
 }

@@ -7,8 +7,8 @@
 extern "C" void hkpLimitedHingeConstraintData_Atoms_ctor_64db0(void* p);  // 140b64db0
 extern "C" char DAT_1419f2d88[];
 
-extern "C" void* sub_140b64410(hkpLimitedHingeConstraintData* a1) {
-    hkpLimitedHingeConstraintData* p = a1;
+extern "C" void* sub_140b64410(hkpLimitedHingeConstraintData* self /* src: GUESS (high) */) {
+    hkpLimitedHingeConstraintData* p = self;
     *(int*)&p->memSizeAndFlags = 0x1ffff;
     *(void**)&p->userData = 0;
     *(void**)p = hkpLimitedHingeConstraintData_vftable;
@@ -40,5 +40,5 @@ extern "C" void* sub_140b64410(hkpLimitedHingeConstraintData* a1) {
     *(unsigned short*)&p->atoms.angMotor.isEnabled = 0;
     *(int*)&p->atoms.angMotor.targetAngle = 0;
     p->atoms.angMotor.motor = 0;
-    return a1;
+    return self;
 }

@@ -18,7 +18,7 @@ extern "C" unsigned int BuildFirstTetrahedron(Struct_140cc5310* search, void* re
 extern "C" void hkGskPolytope_InitTetrahedron(void* a1);  // 140cc8d50
 extern "C" long long GetSupportingVertex_c6280(Struct_140cc5310* pair, __m128* direction, __m128* result);  // 140cc6280
 extern "C" unsigned int hkGskPenetration_AddVertex(void* a1, void* a2, void* a3, void* a4, unsigned int* a5);  // 140cc6130
-extern "C" void hkGskPenetration_CalcContactFromFace(Struct_140cc5310* a1, void* a2, void* a3, void* a4);  // 140cc5f90
+extern "C" void hkGskPenetration_CalcContactFromFace(Struct_140cc5310* a1, void* a2, void* a3, void* contactOut);  // 140cc5f90
 extern "C" float HashSeedToUnitFloat(int seed);  // 140cc65e0
 
 namespace {
@@ -59,41 +59,42 @@ static_assert(sizeof(EPAWorkspace) == 0x4300, "size");
 }  // namespace
 
 struct Opaque_140cc5310_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_140cc5310(Struct_140cc5310* a1, Opaque_140cc5310_a2* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned int sub_140cc5310(Struct_140cc5310* a1, Opaque_140cc5310_a2* contactOut /* src: GUESS (low) */) {
     EPAWorkspace ws;
     unsigned int status;
 
     for (;;) {
         for (;;) {
             status = 0;
-            if (BuildFirstTetrahedron(a1, a2, &status) == 1) {
+            if (BuildFirstTetrahedron(a1, contactOut, &status) == 1) {
                 if (status != 3)
                     return status;
             } else {
-                const __m128* p78 = (const __m128*)a1->unk78;
-                const __m128* p70 = (const __m128*)a1->unk70;
-                const __m128* p80 = (const __m128*)a1->unk80;
+                const __m128* pointsB = (const __m128*)a1->unk78;
+                const __m128* pointsA = (const __m128*)a1->unk70;
+                const __m128* pointsC = (const __m128*)a1->unk80;
 
                 ws.numVerts = 4;
 
-                ws.verts[0].v1 = p70[0];
-                ws.verts[0].v2 = p78[0];
-                ws.verts[0].v0 = p80[0];
+                ws.verts[0].v1 = pointsA[0];
+                ws.verts[0].v2 = pointsB[0];
+                ws.verts[0].v0 = pointsC[0];
                 ws.verts[0].pad0 = 0;
 
-                ws.verts[1].v1 = p70[1];
-                ws.verts[1].v2 = p78[1];
-                ws.verts[1].v0 = p80[1];
+                ws.verts[1].v1 = pointsA[1];
+                ws.verts[1].v2 = pointsB[1];
+                ws.verts[1].v0 = pointsC[1];
                 ws.verts[1].pad0 = 0;
 
-                ws.verts[2].v1 = p70[2];
-                ws.verts[2].v2 = p78[2];
-                ws.verts[2].v0 = p80[2];
+                ws.verts[2].v1 = pointsA[2];
+                ws.verts[2].v2 = pointsB[2];
+                ws.verts[2].v0 = pointsC[2];
                 ws.verts[2].pad0 = 0;
 
-                ws.verts[3].v1 = p70[3];
-                ws.verts[3].v2 = p78[3];
-                ws.verts[3].v0 = p80[3];
+                ws.verts[3].v1 = pointsA[3];
+                ws.verts[3].v2 = pointsB[3];
+                ws.verts[3].v0 = pointsC[3];
                 ws.verts[3].pad0 = 0;
 
                 hkGskPolytope_InitTetrahedron(&ws);
@@ -126,13 +127,13 @@ extern "C" unsigned int sub_140cc5310(Struct_140cc5310* a1, Opaque_140cc5310_a2*
                     count = ws.numVerts;
                     if (count >= 0x37) {
                         status = 2;
-                        hkGskPenetration_CalcContactFromFace(a1, &ws, bestFace, a2);
+                        hkGskPenetration_CalcContactFromFace(a1, &ws, bestFace, contactOut);
                         return status;
                     }
                 }
 
                 if (status != 3) {
-                    hkGskPenetration_CalcContactFromFace(a1, &ws, bestFace, a2);
+                    hkGskPenetration_CalcContactFromFace(a1, &ws, bestFace, contactOut);
                     return status;
                 }
             }

@@ -17,14 +17,14 @@ struct ListNode {
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140df69b0(GFxLoaderImpl* a1, GFxLoaderTask* a2) {
-    LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)&a1->LoadProcessesLock_cs;
+extern "C" void sub_140df69b0(GFxLoaderImpl* loader /* src: GUESS (medium) */, GFxLoaderTask* loaderTask /* src: GUESS (medium) */) {
+    LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)&loader->LoadProcessesLock_cs;
     EnterCriticalSection(cs);
 
-    ListNode* cur = (ListNode*)a1->unk40;
-    ListNode* sentinel = (ListNode*)&a1->LoadProcesses;
+    ListNode* cur = (ListNode*)loader->unk40;
+    ListNode* sentinel = (ListNode*)&loader->LoadProcesses;
     if (cur != sentinel) {
-        while (cur->payload != a2) {
+        while (cur->payload != loaderTask) {
             cur = cur->next;
             if (cur == sentinel)
                 goto done;

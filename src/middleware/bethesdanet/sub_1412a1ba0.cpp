@@ -16,27 +16,28 @@ extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void _invalid_parameter_noinfo_noreturn();
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1412a1ba0(Struct_1412a1ba0_self* self) {
-    char* v1 = self->unk00;
-    if (v1) {
-        char* v3 = self->unk08;
-        if (v1 != v3) {
+    char* cursor = self->unk00;
+    if (cursor) {
+        char* end = self->unk08;
+        if (cursor != end) {
             do {
-                FreeBlockAndNull((void**)(v1 + 0x50));
-                FreeBlockAndNull((void**)(v1 + 0x40));
-                FreeBlockAndNull((void**)(v1 + 0x8));
-                v1 += 0x60;
-            } while (v1 != v3);
-            v1 = self->unk00;
+                FreeBlockAndNull((void**)(cursor + 0x50));
+                FreeBlockAndNull((void**)(cursor + 0x40));
+                FreeBlockAndNull((void**)(cursor + 0x8));
+                cursor += 0x60;
+            } while (cursor != end);
+            cursor = self->unk00;
         }
-        ptrdiff_t diff = self->unk10 - v1;
+        ptrdiff_t diff = self->unk10 - cursor;
         unsigned long long sz = 0x60 * (diff / 0x60);
         if (sz >= 0x1000) {
-            if ((unsigned long long)v1 - *(unsigned long long*)(v1 - 8) - 8 > 0x1f)
+            if ((unsigned long long)cursor - *(unsigned long long*)(cursor - 8) - 8 > 0x1f)
                 _invalid_parameter_noinfo_noreturn();
-            v1 = *(char**)(v1 - 8);
+            cursor = *(char**)(cursor - 8);
         }
-        ((void (*)(void*))operator_delete_sized)(v1);
+        ((void (*)(void*))operator_delete_sized)(cursor);
         self->unk00 = 0;
         self->unk08 = 0;
         self->unk10 = 0;

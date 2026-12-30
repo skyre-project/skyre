@@ -41,8 +41,8 @@ extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_BSBNETFile_download_Clear(void* self);  // 141292e50
 extern "C" void sub_1412948f0(void* self);
 
-extern "C" void* sub_141293b10(void* a1) {
-    Struct_141293b10_p* p = (Struct_141293b10_p*)a1;
+extern "C" void* sub_141293b10(void* self /* src: GUESS (medium) */) {
+    Struct_141293b10_p* p = (Struct_141293b10_p*)self;
     p->unk00 = BSPlatform_BSBNETFile_download_vftable;
     p->unk08 = 0;
     p->unk10 = 0;
@@ -61,5 +61,5 @@ extern "C" void* sub_141293b10(void* a1) {
     p->unkA0 = 0;
     p->unkA8 = 0;
     sub_1412948f0(p);
-    return a1;
+    return self;
 }

@@ -2,9 +2,9 @@
 // sub_140a6c770: forwards (this+8, *a2, *a3, a4) to sub_140a6bf00 and returns its result.
 extern "C" __int64 sub_140a6bf00(void* self, int v, __int64 p, __int64 a4);
 
-extern "C" __int64 sub_140a6c770(__int64 a1, int* a2, __int64* records /* src: GUESS (medium) */, __int64 a4) {
+extern "C" __int64 sub_140a6c770(__int64 owner /* src: GUESS (low) */, int* keyId /* src: GUESS (low) */, __int64* records /* src: GUESS (medium) */, __int64 extraArg /* src: GUESS (low) */) {
     try {
-        return sub_140a6bf00((void*)(a1 + 8), *a2, *records, a4);
+        return sub_140a6bf00((void*)(owner + 8), *keyId, *records, extraArg);
     } catch (...) {
         throw;
     }

@@ -12,6 +12,7 @@ extern "C" void png_set_gAMA_fixed(void* png, Struct_1411a3740* info, unsigned g
 extern "C" void* crt_acrt_iob_func(unsigned idx);  // 1415a9912
 extern "C" int fprintf_0f160(void* f, const char* fmt, ...);  // 14090f160
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411a9360(Struct_141196a30* png, Struct_1411a3740* info, unsigned length) {
     unsigned flags = png->flags;
     if (flags & 1) {
@@ -38,19 +39,19 @@ extern "C" void sub_1411a9360(Struct_141196a30* png, Struct_1411a3740* info, uns
     png_read_data_a18c0(png, buf, 4);
     png_calculate_crc(png, buf, 4);
     if (png_crc_finish(png, 0)) return;
-    unsigned v8 = buf[3] + ((buf[2] + ((buf[1] + (buf[0] << 8)) << 8)) << 8);
-    if (!v8) {
+    unsigned gammaRaw = buf[3] + ((buf[2] + ((buf[1] + (buf[0] << 8)) << 8)) << 8);
+    if (!gammaRaw) {
         png_warning_a16f0(png, "Ignoring gAMA chunk with gamma=0");
         return;
     }
-    if (info && (info->unk08 & 0x800) && (v8 - 0xafc8) > 0x3e8) {
+    if (info && (info->unk08 & 0x800) && (gammaRaw - 0xafc8) > 0x3e8) {
         png_warning_a16f0(png, "Ignoring incorrect gAMA value when sRGB is also present");
         void* f = crt_acrt_iob_func(2);
-        fprintf_0f160(f, "gamma = (%d/100000)\n", v8);
+        fprintf_0f160(f, "gamma = (%d/100000)\n", gammaRaw);
         return;
     }
-    float g = (float)(int)v8 / 100000.0f;
+    float g = (float)(int)gammaRaw / 100000.0f;
     png->unk294 = g;
     png_set_gAMA(png, info, g);
-    png_set_gAMA_fixed(png, info, v8);
+    png_set_gAMA_fixed(png, info, gammaRaw);
 }

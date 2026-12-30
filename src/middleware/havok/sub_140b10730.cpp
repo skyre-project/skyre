@@ -8,12 +8,12 @@ extern "C" char DAT_1419e0990[];
 extern "C" char DAT_1419ba670[];
 extern "C" char DAT_1419ba810[];
 // hkbGetWorldFromModelModifier copy constructor
-extern "C" char* sub_140b10730(hkbGetWorldFromModelModifier* a1, hkbGetWorldFromModelModifier* that /* name src: FO4_PDB */) {
-    hkbNode_ctor((void**)a1, (char*)that);
-    *(void**)a1 = hkbModifier_vftable;
-    a1->enable = (unsigned char)that->enable;
-    *(void**)a1 = hkbGetWorldFromModelModifier_vftable;
-    _mm_store_ps((float*)&a1->translationOut, _mm_load_ps((float*)kVec4_Zero_copy2));
-    _mm_store_ps((float*)&a1->rotationOut, _mm_load_ps((float*)kVec4_0_0_0_1_copy3));
-    return (char*)a1;
+extern "C" char* sub_140b10730(hkbGetWorldFromModelModifier* self /* src: GUESS (high) */, hkbGetWorldFromModelModifier* that /* name src: FO4_PDB */) {
+    hkbNode_ctor((void**)self, (char*)that);
+    *(void**)self = hkbModifier_vftable;
+    self->enable = (unsigned char)that->enable;
+    *(void**)self = hkbGetWorldFromModelModifier_vftable;
+    _mm_store_ps((float*)&self->translationOut, _mm_load_ps((float*)kVec4_Zero_copy2));
+    _mm_store_ps((float*)&self->rotationOut, _mm_load_ps((float*)kVec4_0_0_0_1_copy3));
+    return (char*)self;
 }

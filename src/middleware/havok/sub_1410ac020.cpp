@@ -23,13 +23,14 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
-extern "C" __int64 sub_1410ac020(Struct_1410ac020_a1* self /* src: GUESS (medium) */, __int64 a2, __int64 a3, __int64 a4) {
-    char flags = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1410ac020(Struct_1410ac020_a1* self /* src: GUESS (medium) */, __int64 freeFlags /* src: GUESS (medium) */, __int64 ctxA /* src: GUESS (medium) */, __int64 ctxB /* src: GUESS (medium) */) {
+    char flags = freeFlags;
     try {
         volatile long* p = (volatile long*)self->unk130;
         if (p && _InterlockedExchangeAdd(p + 2, -1) == 1)
             ((NiRefObject*)p)->DeleteThis();
-        hkpCompressedMeshShapeData_dtor(self, a2, a3, a4);
+        hkpCompressedMeshShapeData_dtor(self, freeFlags, ctxA, ctxB);
         if ((flags & 1) == 0)
             return (__int64)self;
         if ((flags & 4) != 0) {
@@ -37,10 +38,10 @@ extern "C" __int64 sub_1410ac020(Struct_1410ac020_a1* self /* src: GUESS (medium
             return (__int64)self;
         }
         unsigned short w = self->unk08;
-        unsigned int v8 = (w == 0xFFFF) ? 0x140u : (unsigned int)w;
+        unsigned int allocSize = (w == 0xFFFF) ? 0x140u : (unsigned int)w;
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = Value->heap;
-        obj->blockFree(self, v8);
+        obj->blockFree(self, allocSize);
         return (__int64)self;
     } catch (...) {
         throw;

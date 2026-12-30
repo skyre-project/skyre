@@ -30,18 +30,19 @@ struct Ex {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned int sub_1405b3f40(Struct_1405b3f40_a1* movieObject /* src: GUESS (medium) */) {
     Ex e;
     e.a = 0;
     e.flags = 0;
     GFxValue_ObjectInterface_GetMember((void**)movieObject->unk00, (VObj*)movieObject->unk10, str_filename,
                                        (char*)&e, ((unsigned char)movieObject->unk08 & 0x8f) == 8);
-    char* v1;
+    char* fileName;
     if ((e.flags >> 6) & 1)
-        v1 = *(char**)e.p;
+        fileName = *(char**)e.p;
     else
-        v1 = e.p;
-    char* listFile = TESDataHandler_GetListFile(g_pTESDataHandler, v1);
+        fileName = e.p;
+    char* listFile = TESDataHandler_GetListFile(g_pTESDataHandler, fileName);
     if (listFile)
         TESFile_SetChecked(listFile, (char*)1);
     ModManager_SaveLoadOrder(true);

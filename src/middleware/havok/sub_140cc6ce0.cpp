@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140cc6ce0_v8) == 0x18, "Struct_140cc6ce0_v8 layout")
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* text);  // 140aaf270
+extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
 extern "C" void sub_140cc6fd0(char* a, char* b);
 
 extern "C" void* DAT_14325a898;

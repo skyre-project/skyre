@@ -114,8 +114,8 @@ extern "C" void sub_140ff8130(char* self, BSOcclusionPlane* o) {
     n->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&fr);
     BSOcclusionPlane_GetVertices(n, corners);
     float* q = (float*)NiPlane_ctor_f74f0(pq, corners, ((Struct_140ff8130_corners*)corners)->unk0C, ((Struct_140ff8130_corners*)corners)->unk18);
-    float normalX = q[0], a1 = q[1], a2 = q[2];
-    float secondDistance = (a1 * pos[1] + normalX * pos[0] + a2 * pos[2]) - q[3];
+    float normalX = q[0], frustum = q[1], occlusionPlane = q[2];
+    float secondDistance = (frustum * pos[1] + normalX * pos[0] + occlusionPlane * pos[2]) - q[3];
     char sideSecond = 2;
     if (0.0f <= secondDistance) sideSecond = 0.0f < secondDistance;
     if (*(int*)&n->cullResult == 1 && sideFirst == sideSecond) {

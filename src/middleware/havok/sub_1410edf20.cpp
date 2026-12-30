@@ -55,10 +55,10 @@ struct TagScope {
 };
 }
 
-extern "C" hkLiquidAction* sub_1410edf20(hkLiquidAction* self, Struct_1410edf20_a2* object /* src: GUESS (low) */, Struct_1410edf20_a3* a3) {
+extern "C" hkLiquidAction* sub_1410edf20(hkLiquidAction* self, Struct_1410edf20_a2* object /* src: GUESS (low) */, Struct_1410edf20_a3* flagRec /* src: GUESS (medium) */) {
     TagScope tag;
     hkLiquidAction* result = 0;
-    if (object->unk08 != 2 || a3->unk08) {
+    if (object->unk08 != 2 || flagRec->unk08) {
         result = 0;
     } else {
         hkMemoryAllocator* allocator = (hkMemoryAllocator*)(*(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));

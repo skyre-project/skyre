@@ -12,25 +12,26 @@ struct Struct_140c10a60_a1 {
 static_assert(sizeof(Struct_140c10a60_a1) == 0x10, "Struct_140c10a60_a1 layout");
 }
 
-extern "C" __int64 sub_140c10a60(Struct_140c10a60_a1* arr /* src: GUESS (low) */, int a2, int a3) {
-    int* p4 = (int*)arr->unk00 + a2;
-    int* p5 = (int*)arr->unk00 + (a3 - 1);
-    if (p4 < p5) {
-        int* src = p4 + 1;
-        int* dst = p4;
-        uintptr_t n = ((uintptr_t)((char*)p5 - (char*)p4) - 1 >> 2) + 1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140c10a60(Struct_140c10a60_a1* arr /* src: GUESS (low) */, int startIdx /* src: GUESS (medium) */, int endIdx /* src: GUESS (medium) */) {
+    int* gapStart = (int*)arr->unk00 + startIdx;
+    int* gapEnd = (int*)arr->unk00 + (endIdx - 1);
+    if (gapStart < gapEnd) {
+        int* src = gapStart + 1;
+        int* dst = gapStart;
+        uintptr_t n = ((uintptr_t)((char*)gapEnd - (char*)gapStart) - 1 >> 2) + 1;
         for (uintptr_t i = n; i; --i)
             *dst++ = *src++;
-        p4 += n;
+        gapStart += n;
     }
     __int64 result = arr->unk00;
-    int v11 = arr->unk08 - 2;
-    arr->unk08 = v11;
-    int* p12 = (int*)result + v11;
-    if (p4 < p12) {
-        int* src = p4 + 2;
-        int* dst = p4;
-        for (uintptr_t j = ((uintptr_t)((char*)p12 - (char*)p4) - 1 >> 2) + 1; j; --j)
+    int newCount = arr->unk08 - 2;
+    arr->unk08 = newCount;
+    int* tailPtr = (int*)result + newCount;
+    if (gapStart < tailPtr) {
+        int* src = gapStart + 2;
+        int* dst = gapStart;
+        for (uintptr_t j = ((uintptr_t)((char*)tailPtr - (char*)gapStart) - 1 >> 2) + 1; j; --j)
             *dst++ = *src++;
     }
     return result;

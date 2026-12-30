@@ -11,14 +11,15 @@ extern "C" int DAT_14369ac98;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void Sizing_mpSizer_DeleteAllChildren(char* self);  // 1415e6ae0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1401407b0(SearchResultsPage* self, char flags) {
     *(void**)self = (void*)SearchResultsPage_vftable;
     Sizing_mpSizer_DeleteAllChildren((char*)self->unk58);
-    Opaque_1401407b0_v4* v4 = (Opaque_1401407b0_v4*)(*(void**)&self->unkB8);
-    if (v4) {
+    Opaque_1401407b0_v4* extraBuffer = (Opaque_1401407b0_v4*)(*(void**)&self->unkB8);
+    if (extraBuffer) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(v4, false);
+        MemoryManager_Instance_cbuffer.Deallocate(extraBuffer, false);
         *(void**)&self->unkB8 = 0;
     }
     self->UI_element::Destruct();

@@ -38,9 +38,10 @@ extern "C" void BSPlatform_OnUserContentListed_Filtered(unsigned char a, int b, 
 extern "C" char DAT_141af0280[];
 extern "C" char DAT_141b58020[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __declspec(safebuffers) void* sub_14133a960(Struct_14133a960_self* self, __int64 other /* src: GUESS (medium) */) {
-    char v6[1120];
-    void** v3 = (void**)bnet_CallbackParams_ctor_81040(v6, (char*)other);
+    char paramsBuf[1120];
+    void** v3 = (void**)bnet_CallbackParams_ctor_81040(paramsBuf, (char*)other);
     unsigned long long len;
     if (self->unk18 == 0xFFFF) {
         len = 0xFFFFFFFFFFFFFFFFull;

@@ -66,14 +66,14 @@ struct hkpMultiThreadedSimulation : public hkpContinuousSimulation {
     SKD_METHOD void sub_1410dc390(void* a2, char* map /* src: GUESS (medium) */);  // sub_1410dc390
     SKD_METHOD long long addCollisionPair(long long* newPair); // sub_1410dcb20
     SKD_METHOD void* removeCollisionPair(void** pair);  // sub_1410dcc30
-    SKD_METHOD long long addCollisionPair_1410dcd10(long long* a2); // sub_1410dcd10
-    SKD_METHOD long long removeCollisionPair_1410dcd90(void** a2); // sub_1410dcd90
-    SKD_METHOD __int64 addCollisionPair_1410dce10(__int64* a2); // sub_1410dce10
-    SKD_METHOD void* removeCollisionPair_1410dcea0(void** a2); // sub_1410dcea0
-    SKD_METHOD void* Destruct_1410dd230(char a2);       // sub_1410dd230
+    SKD_METHOD long long addCollisionPair_1410dcd10(long long* pairIn /* src: GUESS (medium) */); // sub_1410dcd10
+    SKD_METHOD long long removeCollisionPair_1410dcd90(void** pairIn /* src: GUESS (medium) */); // sub_1410dcd90
+    SKD_METHOD __int64 addCollisionPair_1410dce10(__int64* pairIn /* src: GUESS (medium) */); // sub_1410dce10
+    SKD_METHOD void* removeCollisionPair_1410dcea0(void** pairIn /* src: GUESS (medium) */); // sub_1410dcea0
+    SKD_METHOD void* Destruct_1410dd230(char freeFlags /* src: GUESS (high) */);       // sub_1410dd230
     SKD_METHOD void* Destruct_1410dd290(char flags);    // sub_1410dd290
-    SKD_METHOD void* Destruct_1410dd2f0(char a2);       // sub_1410dd2f0
-    SKD_METHOD __int64 stepBeginSt_1410da2e0(void* a2__p, float a3); // sub_1410da2e0
+    SKD_METHOD void* Destruct_1410dd2f0(char freeFlags /* src: GUESS (high) */);       // sub_1410dd2f0
+    SKD_METHOD __int64 stepBeginSt_1410da2e0(void* a2__p, float stepLength /* src: GUESS (medium) */); // sub_1410da2e0
     void* unk40;                              // 40
     int32_t unk48;                            // 48
     int32_t unk4C;                            // 4C

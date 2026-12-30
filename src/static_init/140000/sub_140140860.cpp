@@ -16,11 +16,11 @@ __forceinline void free_mem(void* p) {
 }
 }
 
-extern "C" void* sub_140140860(InfiniteList* a1, char a2) {
-    *(void**)a1 = (void*)InfiniteList_vftable;
-    void* v = a1->unk58;
+extern "C" void* sub_140140860(InfiniteList* self /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
+    *(void**)self = (void*)InfiniteList_vftable;
+    void* v = self->unk58;
     if (v) {
-        unsigned long long d = (*(unsigned long long*)&a1->unk68 - (unsigned long long)v) & 0xFFFFFFFFFFFFFFF8ULL;
+        unsigned long long d = (*(unsigned long long*)&self->unk68 - (unsigned long long)v) & 0xFFFFFFFFFFFFFFF8ULL;
         if (d >= 0x1000) {
             unsigned long long t = (unsigned long long)v - *(unsigned long long*)((char*)v - 8) - 8;
             if (t > 0x1F)
@@ -28,12 +28,12 @@ extern "C" void* sub_140140860(InfiniteList* a1, char a2) {
             v = *(void**)((char*)v - 8);
         }
         free_mem(v);
-        a1->unk58 = 0;
-        a1->unk60 = 0;
-        a1->unk68 = 0;
+        self->unk58 = 0;
+        self->unk60 = 0;
+        self->unk68 = 0;
     }
-    a1->UI_element::Destruct();
-    if (a2 & 1)
-        free_mem((void*)a1);
-    return ((void*)a1);
+    self->UI_element::Destruct();
+    if (freeFlag & 1)
+        free_mem((void*)self);
+    return ((void*)self);
 }

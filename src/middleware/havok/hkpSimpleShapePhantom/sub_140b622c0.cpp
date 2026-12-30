@@ -13,18 +13,19 @@ struct Struct_140b622c0_hkContainerHeapAllocator_s_alloc {
 extern "C" char DAT_1419f4778[];
 extern "C" char DAT_1420bce08[];
 extern "C" void* hkpPhantom_dtor_6f4f0(void* p);  // 140b6f4f0
-extern "C" void* sub_140b622c0(hkpSimpleShapePhantom* a1) {
-    hkpSimpleShapePhantom* const self_ = a1;
-    hkpSimpleShapePhantom* self = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b622c0(hkpSimpleShapePhantom* phantom /* src: GUESS (medium) */) {
+    hkpSimpleShapePhantom* const self_ = phantom;
+    hkpSimpleShapePhantom* self = phantom;
     *(void**)self = hkpSimpleShapePhantom_vftable;
-    int v2 = self_->collisionDetails.capacityAndFlags;
+    int capacity = self_->collisionDetails.capacityAndFlags;
     self_->collisionDetails.size = 0;
-    if (v2 >= 0) {
+    if (capacity >= 0) {
         typedef void (*FreeFn)(void*, void*, unsigned int);
         FreeFn fn = *(FreeFn*)&((Struct_140b622c0_hkContainerHeapAllocator_s_alloc*)(*(char**)hkContainerHeapAllocator_s_alloc))->unk20[0];
-        fn(hkContainerHeapAllocator_s_alloc, self_->collisionDetails.data, 8 * v2);
+        fn(hkContainerHeapAllocator_s_alloc, self_->collisionDetails.data, 8 * capacity);
     }
     self_->collisionDetails.data = 0;
     self_->collisionDetails.capacityAndFlags = 0x80000000u;
-    return hkpPhantom_dtor_6f4f0(a1);
+    return hkpPhantom_dtor_6f4f0(phantom);
 }

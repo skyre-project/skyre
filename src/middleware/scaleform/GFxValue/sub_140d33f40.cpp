@@ -11,19 +11,19 @@ struct Struct_140d33f40_a1 {
 }
 extern "C" long long GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
 
-extern "C" long long sub_140d33f40(GFxASCharacter* a1) {
+extern "C" long long sub_140d33f40(GFxASCharacter* character /* src: GUESS (high) */) {
     long long v;
-    v = (long long)a1->pNameHandle;
+    v = (long long)character->pNameHandle;
     if (v)
         return v + 0x20;
-    v = GFxASCharacter_CreateCharacterHandle(a1);
+    v = GFxASCharacter_CreateCharacterHandle(character);
     if (v)
         return v + 0x20;
-    v = (long long)a1->pNameHandle;
+    v = (long long)character->pNameHandle;
     if (!v) {
-        v = GFxASCharacter_CreateCharacterHandle(a1);
+        v = GFxASCharacter_CreateCharacterHandle(character);
         if (!v)
-            v = ((Struct_140d33f40_a1*)(((long long (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf1B)(a1)))->unkF0;
+            v = ((Struct_140d33f40_a1*)(((long long (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)character)->vf1B)(character)))->unkF0;
     }
     return v + 0x10;
 }

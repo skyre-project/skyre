@@ -30,8 +30,8 @@ struct Guard158 {
 };
 }
 
-extern "C" Elem158* sub_1413f5940(Vec158* alloc /* src: GUESS (medium) */, Elem158* a2) {
-    intptr_t idx = a2 - alloc->first;
+extern "C" Elem158* sub_1413f5940(Vec158* alloc /* src: GUESS (medium) */, Elem158* place /* src: GUESS (high) */) {
+    intptr_t idx = place - alloc->first;
     intptr_t old_size = alloc->last - alloc->first;
     if (old_size == 0xBE82FA0BE82FA0LL) {
         std_vector_Xlen_04260();
@@ -60,11 +60,11 @@ extern "C" Elem158* sub_1413f5940(Vec158* alloc /* src: GUESS (medium) */, Elem1
     Elem158* move_last = alloc->last;
     Elem158* move_first = alloc->first;
     Elem158* move_dest = new_vec;
-    if (a2 != move_last) {
-        std_Uninitialized_move_Element_f8910(move_first, a2, new_vec, alloc);
+    if (place != move_last) {
+        std_Uninitialized_move_Element_f8910(move_first, place, new_vec, alloc);
         move_dest = next_elem;
         move_last = alloc->last;
-        move_first = a2;
+        move_first = place;
     }
     std_Uninitialized_move_Element_f8910(move_first, move_last, move_dest, alloc);
     std_vector_Change_array_021e0((char**)alloc, (char*)new_vec, new_size, new_cap);

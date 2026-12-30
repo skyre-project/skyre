@@ -43,20 +43,20 @@ static_assert(sizeof(Struct_141383eb0_p) == 0x930, "Struct_141383eb0_p layout");
 
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void bnet_ServerAddress_ctor(char* self);  // 141384130
-extern "C" void bnet_ServerAddress_dtor(char* a1);  // 1412f9f40
+extern "C" void bnet_ServerAddress_dtor(char* self);  // 1412f9f40
 extern "C" unsigned long long bnet_StringLength(void* str);  // 14128eb90
-extern "C" void FixedStringW_Assign_84e20(void* a1, void* text, unsigned long long length);  // 141384e20
+extern "C" void FixedStringW_Assign_84e20(void* dest, void* text, unsigned long long length);  // 141384e20
 extern "C" char bnet_Endpoint_Set(const void* address, short port, int kind, char* endpoint);  // 141385380
 extern "C" char bnet_ServerAddress_Set(void* Buf1, unsigned short port, char* self);  // 1413851e0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_141383eb0(char* a1, Struct_141383eb0_a2* a2) {
+extern "C" void* sub_141383eb0(char* dest /* src: GUESS (medium) */, Struct_141383eb0_a2* source /* src: GUESS (medium) */) {
     try {
-        EHVectorConstructorIterator(a1, 0x448, 0x14, (void(__cdecl*)(void*))bnet_ServerAddress_ctor, (void(__cdecl*)(void*))bnet_ServerAddress_dtor);
-        Struct_141383eb0_p* p = (Struct_141383eb0_p*)&a2->unk820;
+        EHVectorConstructorIterator(dest, 0x448, 0x14, (void(__cdecl*)(void*))bnet_ServerAddress_ctor, (void(__cdecl*)(void*))bnet_ServerAddress_dtor);
+        Struct_141383eb0_p* p = (Struct_141383eb0_p*)&source->unk820;
         unsigned long long i = 0;
         do {
-            Struct_141383eb0_v6* endpoint = (Struct_141383eb0_v6*)(a1 + 0x448LL * (int)i);
+            Struct_141383eb0_v6* endpoint = (Struct_141383eb0_v6*)(dest + 0x448LL * (int)i);
             if (*((char*)((Struct_141383eb0_p_2*)p)->unk108)) {
                 unsigned int ebp = p->unk104;
                 unsigned short r14 = p->unk100;
@@ -72,7 +72,7 @@ extern "C" void* sub_141383eb0(char* a1, Struct_141383eb0_a2* a2) {
             ++i;
             ++p;
         } while (i < 0x14);
-        return a1;
+        return dest;
     } catch (...) {
         throw;
     }

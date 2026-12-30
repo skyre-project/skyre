@@ -555,8 +555,8 @@ extern "C" int DAT_143355c58;
 extern "C" char DAT_1420d5dc0[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" const char* sub_1412b6070(int a1) {
-    long long code = a1;
+extern "C" const char* sub_1412b6070(int errorCode /* src: GUESS (medium) */) {
+    long long code = errorCode;
     int epoch = boot_tls2a08;
 
     if (BSPlatform_GetErrorDescription_table_guard > epoch) {

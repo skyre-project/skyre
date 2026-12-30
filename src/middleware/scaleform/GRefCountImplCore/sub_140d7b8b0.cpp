@@ -51,6 +51,7 @@ extern "C" void GFxResource_Release_07fb0(long long p);  // 140d07fb0
 
 typedef void* (*AllocFn)(void*, unsigned, int);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxMovieDataDef__LoadTaskData* sub_140d7b8b0(GFxMovieDataDef__LoadTaskData* self, long long pdataDef, char* purl, char* pheap) {
     long long editTextCharacterDef = 0;
     *(void**)self = vtbl_1418ef390;
@@ -127,8 +128,8 @@ extern "C" GFxMovieDataDef__LoadTaskData* sub_140d7b8b0(GFxMovieDataDef__LoadTas
     } else {
         frameUpdate = 0;
     }
-    char* v13 = (char*)(*(void**)&self->pFrameUpdate);
-    if (v13) RefCountImpl_Release(v13);
+    char* oldUpdate = (char*)(*(void**)&self->pFrameUpdate);
+    if (oldUpdate) RefCountImpl_Release(oldUpdate);
     *(void**)&self->pFrameUpdate = frameUpdate;
     void* spriteMemory = (*(AllocFn*)(*(char**)(*(void**)&self->pHeap) + 0x50))(self->pHeap, 0x60, 0);
     long long pres = 0;

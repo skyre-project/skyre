@@ -46,35 +46,36 @@ static __forceinline unsigned SwapRB(unsigned c) {
     return (c & 0xFF000000u) | ((c >> 16) & 0xFFu) | ((((c & 0xFFu) << 8) | ((c >> 8) & 0xFFu)) << 8);
 }
 
-extern "C" GImage* sub_140e04710(GFxGradientData* gradientSrc /* src: GUESS (medium) */, GFxGradientParams* a2, GMemoryHeap* a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" GImage* sub_140e04710(GFxGradientData* gradientSrc /* src: GUESS (medium) */, GFxGradientParams* gradientParams /* src: GUESS (low) */, GMemoryHeap* allocHeap /* src: GUESS (low) */) {
     unsigned ramp[256];
-    unsigned v3 = 0;
-    Struct_140e04710_v7* v7 = 0;
+    unsigned pixelIndex = 0;
+    Struct_140e04710_v7* imageOut = 0;
     float gamma = 1.0f;
     if (gradientSrc->LinearRGB)
         gamma = 2.17f;
     GFx_MakeGradientRamp(ramp, (long long)gradientSrc->pRecords, gradientSrc->RecordCount, gamma);
     switch (gradientSrc->Type) {
     case 0x10: {
-        v7 = (Struct_140e04710_v7*)GImage_CreateImage(1, 0x100, 1, (long long)a3);
-        if (v7 && v7->unk14) {
+        imageOut = (Struct_140e04710_v7*)GImage_CreateImage(1, 0x100, 1, (long long)allocHeap);
+        if (imageOut && imageOut->unk14) {
             do {
                 unsigned idx = 0xFF;
-                if (v3 < 0x100)
-                    idx = v3;
-                GImage_SetPixelRGBA((char*)&v7->unk10, v3++, 0, SwapRB(ramp[idx]));
-            } while (v3 < v7->unk14);
+                if (pixelIndex < 0x100)
+                    idx = pixelIndex;
+                GImage_SetPixelRGBA((char*)&imageOut->unk10, pixelIndex++, 0, SwapRB(ramp[idx]));
+            } while (pixelIndex < imageOut->unk14);
         }
         break;
     }
     case 0x12: {
-        unsigned n = sub_140e041b0((char*)gradientSrc, (long long)a2);
-        unsigned v32 = 1;
-        v7 = (Struct_140e04710_v7*)GImage_CreateImage(1, n, n, (long long)a3);
-        if (v7) {
+        unsigned n = sub_140e041b0((char*)gradientSrc, (long long)gradientParams);
+        unsigned borderStep = 1;
+        imageOut = (Struct_140e04710_v7*)GImage_CreateImage(1, n, n, (long long)allocHeap);
+        if (imageOut) {
             unsigned lim = n - 1;
             int y = 1;
-            float c = (float)v7->unk18 * 0.5f;
+            float c = (float)imageOut->unk18 * 0.5f;
             for (; (unsigned)y < lim; ++y) {
                 int x = 1;
                 do {
@@ -87,28 +88,28 @@ extern "C" GImage* sub_140e04710(GFxGradientData* gradientSrc /* src: GUESS (med
                         k = 0xFF;
                     if ((unsigned)k < 0x100)
                         idx = k;
-                    GImage_SetPixelRGBA((char*)&v7->unk10, x++, y, SwapRB(ramp[idx]));
+                    GImage_SetPixelRGBA((char*)&imageOut->unk10, x++, y, SwapRB(ramp[idx]));
                 } while ((unsigned)x < lim);
             }
             if (n > 1) {
                 unsigned border = SwapRB(ramp[255]);
                 do {
-                    GImage_SetPixelRGBA((char*)&v7->unk10, v32, 0, border);
-                    GImage_SetPixelRGBA((char*)&v7->unk10, v7->unk14 - 1, v32, border);
-                    GImage_SetPixelRGBA((char*)&v7->unk10, v7->unk14 - v32 - 1, v7->unk18 - 1, border);
-                    GImage_SetPixelRGBA((char*)&v7->unk10, 0, v7->unk18 - v32++ - 1, border);
-                } while (v32 < n);
+                    GImage_SetPixelRGBA((char*)&imageOut->unk10, borderStep, 0, border);
+                    GImage_SetPixelRGBA((char*)&imageOut->unk10, imageOut->unk14 - 1, borderStep, border);
+                    GImage_SetPixelRGBA((char*)&imageOut->unk10, imageOut->unk14 - borderStep - 1, imageOut->unk18 - 1, border);
+                    GImage_SetPixelRGBA((char*)&imageOut->unk10, 0, imageOut->unk18 - borderStep++ - 1, border);
+                } while (borderStep < n);
             }
         }
         break;
     }
     case 0x13: {
-        unsigned n = sub_140e041b0((char*)gradientSrc, (long long)a2);
-        unsigned v10 = 1;
-        v7 = (Struct_140e04710_v7*)GImage_CreateImage(1, n, n, (long long)a3);
-        if (v7) {
+        unsigned n = sub_140e041b0((char*)gradientSrc, (long long)gradientParams);
+        unsigned borderStepFocal = 1;
+        imageOut = (Struct_140e04710_v7*)GImage_CreateImage(1, n, n, (long long)allocHeap);
+        if (imageOut) {
             unsigned lim = n - 1;
-            float c = (float)v7->unk18 * 0.5f;
+            float c = (float)imageOut->unk18 * 0.5f;
             float r = c - 1.0f;
             float fx = r * gradientSrc->FocalRatio;
             float r2 = r * r;
@@ -139,21 +140,21 @@ extern "C" GImage* sub_140e04710(GFxGradientData* gradientSrc /* src: GUESS (med
                         k = 0xFF;
                     if ((unsigned)k < 0x100)
                         idx = k;
-                    GImage_SetPixelRGBA((char*)&v7->unk10, i++, j, SwapRB(ramp[idx]));
+                    GImage_SetPixelRGBA((char*)&imageOut->unk10, i++, j, SwapRB(ramp[idx]));
                 } while (i < lim);
             }
             if (n > 1) {
                 unsigned border = SwapRB(ramp[255]);
                 do {
-                    GImage_SetPixelRGBA((char*)&v7->unk10, v10, 0, border);
-                    GImage_SetPixelRGBA((char*)&v7->unk10, v7->unk14 - 1, v10, border);
-                    GImage_SetPixelRGBA((char*)&v7->unk10, v7->unk14 - v10 - 1, v7->unk18 - 1, border);
-                    GImage_SetPixelRGBA((char*)&v7->unk10, 0, v7->unk18 - v10++ - 1, border);
-                } while (v10 < n);
+                    GImage_SetPixelRGBA((char*)&imageOut->unk10, borderStepFocal, 0, border);
+                    GImage_SetPixelRGBA((char*)&imageOut->unk10, imageOut->unk14 - 1, borderStepFocal, border);
+                    GImage_SetPixelRGBA((char*)&imageOut->unk10, imageOut->unk14 - borderStepFocal - 1, imageOut->unk18 - 1, border);
+                    GImage_SetPixelRGBA((char*)&imageOut->unk10, 0, imageOut->unk18 - borderStepFocal++ - 1, border);
+                } while (borderStepFocal < n);
             }
         }
         break;
     }
     }
-    return (GImage*)v7;
+    return (GImage*)imageOut;
 }

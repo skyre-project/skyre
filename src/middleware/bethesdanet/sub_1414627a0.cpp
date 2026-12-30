@@ -31,14 +31,14 @@ extern "C" void FixedString_512_Append(long long* str, long long from, unsigned 
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" long long sub_1414627a0(long long a1, long long a2) {
-    Struct_1414627a0_self* self = (Struct_1414627a0_self*)a1;
-    Struct_1414627a0_src* src = (Struct_1414627a0_src*)a2;
+extern "C" long long sub_1414627a0(long long dest /* src: GUESS (medium) */, long long source /* src: GUESS (medium) */) {
+    Struct_1414627a0_self* self = (Struct_1414627a0_self*)dest;
+    Struct_1414627a0_src* src = (Struct_1414627a0_src*)source;
     self->unk18 = 0;
     self->unk20 = 0;
     self->unk08 = self->unk00;
     if (src->unk10 == src->unk00) {
-        FixedString_512_Append((long long*)self, a2 + 0x20, src->unk18);
+        FixedString_512_Append((long long*)self, source + 0x20, src->unk18);
     } else {
         if ((char*)self != (char*)src) {
             void* v = (void*)self->unk00;
@@ -61,5 +61,5 @@ extern "C" long long sub_1414627a0(long long a1, long long a2) {
     src->unk18 = 0;
     src->unk20 = 0;
     src->unk08 = src->unk00;
-    return a1;
+    return dest;
 }

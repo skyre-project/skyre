@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140d76d10_v4) == 0x14, "Struct_140d76d10_v4 layout")
 }
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
 
-extern "C" GASIntervalTimer* sub_140d76d10(GASIntervalTimer* self, GASFunctionRef* functionRef, char* a3) {
+extern "C" GASIntervalTimer* sub_140d76d10(GASIntervalTimer* self, GASFunctionRef* functionRef, char* methodNameRef /* src: GUESS (medium) */) {
     self->Function_Flags = 0;
     Struct_140d76d10_v4* function = (Struct_140d76d10_v4*)functionRef->Function;
     self->Function_Function = (long long)function;
@@ -43,7 +43,7 @@ extern "C" GASIntervalTimer* sub_140d76d10(GASIntervalTimer* self, GASFunctionRe
     }
     self->Object = 0;
     self->Character = 0;
-    Struct_140d76d10_v6* methodName = (Struct_140d76d10_v6*)((Struct_140d76d10_a3*)(*(char**)a3))->unk10;
+    Struct_140d76d10_v6* methodName = (Struct_140d76d10_v6*)((Struct_140d76d10_a3*)(*(char**)methodNameRef))->unk10;
     self->MethodName = (long long)methodName;
     ++methodName->unk10;
     self->Params = 0;

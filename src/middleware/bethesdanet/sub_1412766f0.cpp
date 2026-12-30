@@ -84,14 +84,14 @@ struct HeapFunctor {  // retail BSTArrayAllocatorFunctor pair: {vtable, array} (
 };
 }
 
-extern "C" void sub_1412766f0(Struct_1412766f0_a1* a1, Struct_1412766f0_a2* a2) {
+extern "C" void sub_1412766f0(Struct_1412766f0_a1* source /* src: GUESS (medium) */, Struct_1412766f0_a2* dest /* src: GUESS (medium) */) {
     BSStr* it = nullptr;
-    if (a1->unk190)
-        it = (BSStr*)a1->unk180;
+    if (source->unk190)
+        it = (BSStr*)source->unk180;
 
     for (;;) {
-        uint32_t count = a1->unk190;
-        BSStr* end = count ? ((BSStr*)a1->unk180 + count) : nullptr;
+        uint32_t count = source->unk190;
+        BSStr* end = count ? ((BSStr*)source->unk180 + count) : nullptr;
         if (it == end)
             break;
 
@@ -103,11 +103,11 @@ extern "C" void sub_1412766f0(Struct_1412766f0_a1* a1, Struct_1412766f0_a2* a2) 
 
         unsigned idx;
         {
-            HeapFunctor func(((char*)a2));
-            idx = BSTArrayBase_AddUninitialized((unsigned*)&a2->unk10, (IAllocatorFunctor*)&func, a2->unk08, 0x20u);
+            HeapFunctor func(((char*)dest));
+            idx = BSTArrayBase_AddUninitialized((unsigned*)&dest->unk10, (IAllocatorFunctor*)&func, dest->unk08, 0x20u);
         }
 
-        PairElem* dst = (PairElem*)(*(char**)a2 + (size_t)idx * 0x20);
+        PairElem* dst = (PairElem*)(*(char**)dest + (size_t)idx * 0x20);
         new (dst) PairElem(str1, str2);
 
         ++it;

@@ -430,8 +430,8 @@ extern "C" unsigned char BGSWaterCollisionManager_BGSWaterUpdateI_Add(BGSWaterCo
 extern "C" unsigned char BGSWaterCollisionManager_BGSWaterUpdateI_Remove(BGSWaterCollisionManager__BGSWaterUpdateI* self, char* entry);  // 140525b10
 extern "C" void sub_1405276f0(void* a1, void* a2);
 extern "C" void BSScrapArray_ctor_27820(void* self, unsigned int count, void* flag);  // 140527820
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
-extern "C" void hkpWorld_getPenetrations(hkpWorld* self, char* a2, hkpCollisionInput* a3, void* a4);  // 140b5a960
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
+extern "C" void hkpWorld_getPenetrations(hkpWorld* self, char* a2, hkpCollisionInput* cdInput, void* a4);  // 140b5a960
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0

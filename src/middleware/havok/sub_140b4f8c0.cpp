@@ -41,7 +41,7 @@ __forceinline __m128 cross3(__m128 a, __m128 b_d2, __m128 b_c9) {
 
 }  // namespace
 
-extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* a1, const __m128* bodyA /* src: GUESS (low) */, const __m128* bodyB /* src: GUESS (low) */, const __m128* pivot /* src: GUESS (low) */, const __m128* axis /* src: GUESS (low) */) {
+extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* frames /* src: GUESS (medium) */, const __m128* bodyA /* src: GUESS (low) */, const __m128* bodyB /* src: GUESS (low) */, const __m128* pivot /* src: GUESS (low) */, const __m128* axis /* src: GUESS (low) */) {
     __m128 v_in = *axis;
     __m128 len_sq = dot3_splat(v_in);
     __m128 zero = _mm_setzero_ps();
@@ -92,7 +92,7 @@ extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* a1, const __m128* bodyA /* sr
         __m128 col1 = _mm_shuffle_ps(_mm_movehl_ps(col0, lo), r2, 0xD4);
         __m128 col2 = _mm_shuffle_ps(hi, r2, 0xE4);
 
-        __m128* dst1 = reinterpret_cast<__m128*>((char*)&a1->atoms_transforms_transformA);
+        __m128* dst1 = reinterpret_cast<__m128*>((char*)&frames->atoms_transforms_transformA);
         for (int i = 0; i < 3; ++i) {
             __m128 v = basis[i];
             __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), col0);
@@ -112,7 +112,7 @@ extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* a1, const __m128* bodyA /* sr
         __m128 col1 = _mm_shuffle_ps(_mm_movehl_ps(col0, lo), r2, 0xD4);
         __m128 col2 = _mm_shuffle_ps(hi, r2, 0xE4);
 
-        __m128* dst2 = reinterpret_cast<__m128*>((char*)&a1->atoms_transforms_transformB);
+        __m128* dst2 = reinterpret_cast<__m128*>((char*)&frames->atoms_transforms_transformB);
         for (int i = 0; i < 3; ++i) {
             __m128 v = basis[i];
             __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), col0);
@@ -122,6 +122,6 @@ extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* a1, const __m128* bodyA /* sr
         }
     }
 
-    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&a1->unk60), bodyA, pivot);
-    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&a1->unkA0), bodyB, pivot);
+    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&frames->unk60), bodyA, pivot);
+    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&frames->unkA0), bodyB, pivot);
 }

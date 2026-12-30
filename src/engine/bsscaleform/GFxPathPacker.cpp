@@ -2,7 +2,7 @@
 // Layout: types/GFxPathPacker.h
 #include "types/GFxPathPacker.h"
 #include "types/Struct_140e260f0.h"
-extern "C" void GFxPathPacker_AddLineTo(Struct_140e260f0* a1, int a2, int a3, unsigned int a4);
+extern "C" void GFxPathPacker_AddLineTo(Struct_140e260f0* self, int deltaX, int deltaY, unsigned int numBits);
 
 // sub_140e27050  name: GFxPathPacker::ClosePath  // src: GUESS (confidence: high) (adds a line back to the start point when the current point differs, right before Pack)
 // sub_140e27050: updates position by delta if target (0x0C, 0x10) differs from current (0x14, 0x18)

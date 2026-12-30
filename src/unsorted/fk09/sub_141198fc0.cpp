@@ -54,7 +54,7 @@ extern "C" void png_set_filter_heuristics(void* png_ptr, int heuristic_method, i
 extern "C" void png_error(PngReadContext* obj, const char* s);  // 1411a14b0
 extern "C" void sub_1411a16b0(void* a, void* b, void* c, void* d);
 extern "C" int png_warning_a16f0(PngReadContext* obj, const char* s);  // 1411a16f0
-extern "C" void png_set_write_fn(void* readContext, void* a2, void* writeDataFn, void* outputFlushFn);  // 1411a17d0
+extern "C" void png_set_write_fn(void* readContext, void* ioState, void* writeDataFn, void* outputFlushFn);  // 1411a17d0
 extern "C" void* png_create_struct_2(int type, void* (*malloc_fn)(void*, size_t), void* mem_ptr);  // 1411a6dc0
 extern "C" void sub_1411a6e60(void* a);
 extern "C" void png_free(void* ctx, void* ptr);  // 1411a6ee0

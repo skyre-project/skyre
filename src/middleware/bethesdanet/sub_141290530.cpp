@@ -24,13 +24,14 @@ struct SPGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_141290530(void* a) {
     SPGuard g;
     bnet_UserRegistry_FindSession(&g, a);
-    unsigned char v0;
+    unsigned char sessionFlag;
     if (g.obj)
-        v0 = bnet_Session_IsNotificationConnected(g.obj);
+        sessionFlag = bnet_Session_IsNotificationConnected(g.obj);
     else
-        v0 = 0;
-    return v0;
+        sessionFlag = 0;
+    return sessionFlag;
 }

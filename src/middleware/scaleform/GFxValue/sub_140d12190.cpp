@@ -6,10 +6,11 @@ struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
-extern "C" void sub_140d12190(Struct_140d12190* a1) {
-    GASValue_dtor((char*)&a1->unk10);
-    Struct_140d10e80* v3 = a1->unk08;
-    if ((*(unsigned int*)&v3->unk10)-- == 1)
-        GASStringNode_ReleaseNode((Obj*)v3);
-    *(long long*)&a1->unk00 = -2;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140d12190(Struct_140d12190* node /* src: GUESS (high) */) {
+    GASValue_dtor((char*)&node->unk10);
+    Struct_140d10e80* nameNode = node->unk08;
+    if ((*(unsigned int*)&nameNode->unk10)-- == 1)
+        GASStringNode_ReleaseNode((Obj*)nameNode);
+    *(long long*)&node->unk00 = -2;
 }

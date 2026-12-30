@@ -23,18 +23,18 @@ extern "C" char DAT_143351380[];
 extern "C" char DAT_1420d4ff0[];
 extern "C" char DAT_143351350[];
 
-extern "C" void* sub_14128c390(void* other /* src: GUESS (medium) */, int a2) {
+extern "C" void* sub_14128c390(void* other /* src: GUESS (medium) */, int level /* src: GUESS (medium) */) {
     void* result = bnet_std_Functional_assign_Move(g_bnet_Logger_pCallback, other);
-    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk00 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk04 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk08 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk0C = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk10 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk14 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk18 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk1C = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk20 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk24 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk00 = level;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk04 = level;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk08 = level;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk0C = level;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk10 = level;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk14 = level;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk18 = level;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk1C = level;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk20 = level;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk24 = level;
     *(unsigned char*)g_bnet_Logger_Start_flag = 1;
     return result;
 }

@@ -7,9 +7,9 @@
 
 extern "C" unsigned int DAT_14325a844;
 
-// Fetches the TLS object (+0x58 sub-object) and tail-calls its vtable slot 1 with a2.
-extern "C" long long sub_140aa3be0(hkContainerHeapAllocator__Allocator* a1, unsigned int a2) {
+// Fetches the TLS object (+0x58 sub-object) and tail-calls its vtable slot 1 with bytes.
+extern "C" long long sub_140aa3be0(hkContainerHeapAllocator__Allocator* a1, unsigned int bytes /* src: GUESS (high) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    return (long long)obj->blockAlloc(a2);
+    return (long long)obj->blockAlloc(bytes);
 }

@@ -17,13 +17,14 @@ struct ClosestQuery {
 }
 
 // sub_141123f80  name: hkGeometryProcessingInternals::NearestFeaturePolicy::addLeaf  // src: LE_MAP (?addLeaf@NearestFeaturePolicy@hkGeometryProcessingInternals@@UAEMPBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z, matched by vtable slot 0x1 of hkGeometryProcessingInternals::NearestFeaturePolicy)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141123f80: updates closest squared distance to AABB midpoint
 float hkGeometryProcessingInternals__NearestFeaturePolicy::addLeaf(void* a2__p) {
     SKD_FN(141123f80);
-    ClosestQuery* a1 = (ClosestQuery*)this;
-    __m128* a2 = (__m128*)a2__p;
-    __m128 mid = _mm_mul_ps(_mm_add_ps(a2[1], a2[0]), hkQuadRealHalf);
-    __m128 diff = _mm_sub_ps(a1->pos, mid);
+    ClosestQuery* query = (ClosestQuery*)this;
+    __m128* leafBox = (__m128*)a2__p;
+    __m128 mid = _mm_mul_ps(_mm_add_ps(leafBox[1], leafBox[0]), hkQuadRealHalf);
+    __m128 diff = _mm_sub_ps(query->pos, mid);
     __m128 sq = _mm_mul_ps(diff, diff);
     __m128 y = _mm_shuffle_ps(sq, sq, 0x55);
     __m128 xy = _mm_add_ss(y, sq);
@@ -32,9 +33,9 @@ float hkGeometryProcessingInternals__NearestFeaturePolicy::addLeaf(void* a2__p) 
 
     volatile float distSqTmp = _mm_cvtss_f32(sum);
     float distSq = distSqTmp;
-    if (distSq < a1->minDistSq) {
-        a1->minDistSq = distSq;
-        a1->closest = a2;
+    if (distSq < query->minDistSq) {
+        query->minDistSq = distSq;
+        query->closest = leafBox;
     }
     return kFloat_1_copy10;
 }

@@ -64,37 +64,38 @@ struct Epilogue {
 
 }  // namespace
 
-extern "C" unsigned long long sub_1412a60a0(char* a1, char* src /* src: GUESS (medium) */) {
-    unsigned long long v4 = 0xFFFFFFFFFFFFFFFFull;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_1412a60a0(char* credentials /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */) {
+    unsigned long long handle = 0xFFFFFFFFFFFFFFFFull;
     Out2 out;
     out.v11 = nullptr;
     out.v12 = nullptr;
     Epilogue ep = {src, &out.v12};
 
-    BSPlatform_MakeSteamAuthInfo(a1, (void**)&out);
+    BSPlatform_MakeSteamAuthInfo(credentials, (void**)&out);
     if (out.v11) {
-        // splitlocal_fix: retail stack record rsp+0x78..0x109 {v20 +0x0, v21 +0x90} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x78..0x109 {callbackSlots +0x0, callbackFlag +0x90} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v20[0x8 + 0xa0];
         using slf_v20_t0 = void* [18];
-        slf_v20_t0& v20 = *reinterpret_cast<slf_v20_t0*>(slf_v20 + 0x8 + 0x0);
-        static_assert(sizeof(slf_v20_t0) <= 0x90, "splitlocal_fix: v20 overruns its retail slot");
+        slf_v20_t0& callbackSlots = *reinterpret_cast<slf_v20_t0*>(slf_v20 + 0x8 + 0x0);
+        static_assert(sizeof(slf_v20_t0) <= 0x90, "splitlocal_fix: callbackSlots overruns its retail slot");
         using slf_v20_t1 = bool;
-        slf_v20_t1& v21 = *reinterpret_cast<slf_v20_t1*>(slf_v20 + 0x8 + 0x90);
-        static_assert(sizeof(slf_v20_t1) <= 0x1, "splitlocal_fix: v21 overruns its retail slot");
-        v20[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_3;
-        v20[1] = a1;
-        v20[0xC] = (void*)0xFFFFFFFFFFFFFFFFull;
-        v20[0xE] = nullptr;
-        v20[0xF] = (void*)0xFFFFFFFFFFFFFFFFull;
-        v20[0x11] = nullptr;
-        v21 = false;
+        slf_v20_t1& callbackFlag = *reinterpret_cast<slf_v20_t1*>(slf_v20 + 0x8 + 0x90);
+        static_assert(sizeof(slf_v20_t1) <= 0x1, "splitlocal_fix: callbackFlag overruns its retail slot");
+        callbackSlots[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_3;
+        callbackSlots[1] = credentials;
+        callbackSlots[0xC] = (void*)0xFFFFFFFFFFFFFFFFull;
+        callbackSlots[0xE] = nullptr;
+        callbackSlots[0xF] = (void*)0xFFFFFFFFFFFFFFFFull;
+        callbackSlots[0x11] = nullptr;
+        callbackFlag = false;
         unsigned long long v22 = 0;
         bool v23 = false;
         unsigned long long v24 = 0;
         bool v25 = false;
 
         CbObj cb;
-        cb.obj = v20;
+        cb.obj = callbackSlots;
         cb.fn = DestroyObject_b1150;
         cb.vptr = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
 
@@ -103,8 +104,8 @@ extern "C" unsigned long long sub_1412a60a0(char* a1, char* src /* src: GUESS (m
         if (cb.fn)
             cb.fn((void***)cb.obj);
         cb.obj = nullptr;
-        v4 = blk.buf[1];
-        if (v4 != 0xFFFFFFFFFFFFFFFFull) {
+        handle = blk.buf[1];
+        if (handle != 0xFFFFFFFFFFFFFFFFull) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* p = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
@@ -113,10 +114,10 @@ extern "C" unsigned long long sub_1412a60a0(char* a1, char* src /* src: GUESS (m
                 r = BSPlatform_BSAsyncRequest_ctor_99a70((void**)p, blk.buf, (void**)src);
             else
                 r = nullptr;
-            BSPlatform_BSAsyncRequestMap_Add(v4, (unsigned long long)r);
-            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)v4, "bnet::Mods::UpdateFirstPartyEntitlements", 0, 0);
+            BSPlatform_BSAsyncRequestMap_Add(handle, (unsigned long long)r);
+            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)handle, "bnet::Mods::UpdateFirstPartyEntitlements", 0, 0);
         }
         std_shared_ptr_dtor_84e80(blk.v16);
     }
-    return v4;
+    return handle;
 }

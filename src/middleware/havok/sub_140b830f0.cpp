@@ -52,6 +52,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 extern "C" unsigned short DAT_1419f6470[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140b830f0(hkpConstraintInstance* instance, hkpConstraintOwner* constraintOwner, int type) {
     __int64 result = ((__int64 (*)(hkpConstraintOwner*))(*(const hkpConstraintOwner_vtbl**)constraintOwner)->checkAccessRw)(constraintOwner);
     Struct_140b830f0_v7* constraintModifiers = (Struct_140b830f0_v7*)instance->constraintModifiers;
@@ -106,8 +107,8 @@ extern "C" __int64 sub_140b830f0(hkpConstraintInstance* instance, hkpConstraintO
             unk60->numSolverResults -= (unsigned short)z;
         }
     }
-    unsigned int v18 = ((unsigned short*)constraintModifiers)[8];
+    unsigned int modBytes = ((unsigned short*)constraintModifiers)[8];
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* o = Value->heap;
-    return ((__int64 (*)(hkMemoryAllocator*, unsigned short*, unsigned int))(*(const hkMemoryAllocator_vtbl**)o)->blockFree)(o, (unsigned short*)constraintModifiers, v18);
+    return ((__int64 (*)(hkMemoryAllocator*, unsigned short*, unsigned int))(*(const hkMemoryAllocator_vtbl**)o)->blockFree)(o, (unsigned short*)constraintModifiers, modBytes);
 }

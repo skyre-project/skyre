@@ -1,4 +1,5 @@
 // name: SegmentSegmentIntersect2D  // src: GUESS (confidence: low) (2D orientation tests on two segments with epsilon tolerance, interpolates a 3D hit point; no callers)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411fbb50: 2D segment intersection test with tolerance and 3D point interpolation
 #include <math.h>
 
@@ -7,14 +8,14 @@ extern "C" bool sub_1411fbb50(const float* segA0 /* src: GUESS (medium) */, cons
     float b0y = segB0[1];  // src: GUESS (high)
     float b1x = segB1[0];  // src: GUESS (high)
     float b0x = segB0[0];  // src: GUESS (high)
-    float a1x = segA1[0];  // src: GUESS (high)
-    float a1y = segA1[1];  // src: GUESS (high)
-    float a0x = segA0[0];  // src: GUESS (high)
-    float a0y = segA0[1];  // src: GUESS (high)
+    float aEndX = segA1[0];  // src: GUESS (high)
+    float aEndY = segA1[1];  // src: GUESS (high)
+    float aStartX = segA0[0];  // src: GUESS (high)
+    float aStartY = segA0[1];  // src: GUESS (high)
 
-    float side0 = (a0x - b1x) * (a1y - b1y) - (a1x - b1x) * (a0y - b1y);  // src: GUESS (medium)
-    float side1 = (a0x - b0x) * (a1y - b0y) - (a1x - b0x) * (a0y - b0y);  // src: GUESS (medium)
-    float side2 = (b0x - a0x) * (b1y - a0y) - (b0y - a0y) * (b1x - a0x);  // src: GUESS (medium)
+    float side0 = (aStartX - b1x) * (aEndY - b1y) - (aEndX - b1x) * (aStartY - b1y);  // src: GUESS (medium)
+    float side1 = (aStartX - b0x) * (aEndY - b0y) - (aEndX - b0x) * (aStartY - b0y);  // src: GUESS (medium)
+    float side2 = (b0x - aStartX) * (b1y - aStartY) - (b0y - aStartY) * (b1x - aStartX);  // src: GUESS (medium)
 
     float sideDiff = (side2 + side1) - side0;  // src: GUESS (medium)
     float prod = side1 * side0;  // src: GUESS (medium)
@@ -25,8 +26,8 @@ extern "C" bool sub_1411fbb50(const float* segA0 /* src: GUESS (medium) */, cons
     // Proper crossing: both tests change sign beyond tolerance, interpolate the hit point
     if (prod < negEpsSq && (sideDiff * side2) < negEpsSq) {
         float t = side2 / (side2 - sideDiff);  // src: GUESS (medium)
-        hitPoint[0] = (a1x - a0x) * t + a0x;
-        hitPoint[1] = (a1y - a0y) * t + a0y;
+        hitPoint[0] = (aEndX - aStartX) * t + aStartX;
+        hitPoint[1] = (aEndY - aStartY) * t + aStartY;
         hitPoint[2] = (segA1[2] - segA0[2]) * t + segA0[2];
         *flagA = false;
         *flagB = false;

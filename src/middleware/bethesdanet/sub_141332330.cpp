@@ -43,10 +43,11 @@ extern "C" char DAT_141acd8d0[];
 extern "C" unsigned int DAT_1420d5024;
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void** sub_141332330(void** self, char** functionPtr /* src: GUESS (medium) */, Struct_141332330_a3* object /* src: GUESS (low) */, size_t a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_141332330(void** self, char** functionPtr /* src: GUESS (medium) */, Struct_141332330_a3* object /* src: GUESS (low) */, size_t payloadSize /* src: GUESS (medium) */) {
     Struct_141332330_v4* curObject = (Struct_141332330_v4*)object;
     void (*function)();
-    if (a4 < 0x18) {
+    if (payloadSize < 0x18) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)g_bnet_LogCategory_BdkMemory) <= 0)
                 bnet_Logger_Log_bnet_BdkMemoryLogT(0, str_bnetStdFunctionalAllocation, 0x18u);
@@ -57,8 +58,8 @@ extern "C" void** sub_141332330(void** self, char** functionPtr /* src: GUESS (m
         curObject->unk00 = bnet_ICopyableCallable_lambda_0a19a9583547489a643c1d25b09011dc_vftable;
         curObject->unk08 = 0;
         curObject->unk10 = 0;
-        char* v10 = *functionPtr ? *functionPtr : str_Empty_19;
-        BSString_Set_0d710((BSStr*)&curObject->unk08, v10, 0);
+        char* nameText = *functionPtr ? *functionPtr : str_Empty_19;
+        BSString_Set_0d710((BSStr*)&curObject->unk08, nameText, 0);
         curObject->unk00 = bnet_CopyableCallable_lambda_0a19a9583547489a643c1d25b09011dc_vftable;
         function = (void (*)())bnet_DeleteObject_31e30;
     } else {
@@ -66,10 +67,10 @@ extern "C" void** sub_141332330(void** self, char** functionPtr /* src: GUESS (m
         object->unk08 = 0;
         object->unk10 = 0;
         char* copy = *functionPtr;
-        char* v8 = str_Empty_19;
+        char* textOrEmpty = str_Empty_19;
         if (copy)
-            v8 = copy;
-        BSString_Set_0d710((BSStr*)&object->unk08, v8, 0);
+            textOrEmpty = copy;
+        BSString_Set_0d710((BSStr*)&object->unk08, textOrEmpty, 0);
         curObject->unk00 = bnet_CopyableCallable_lambda_0a19a9583547489a643c1d25b09011dc_vftable;
         function = (void (*)())DestroyObject_3b740;
     }

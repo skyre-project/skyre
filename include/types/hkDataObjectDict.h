@@ -85,7 +85,7 @@ struct hkDataObjectDict : public hkDataObjectImpl {
 
     // ---- class methods ----
     SKD_METHOD unsigned int _hasMember(long long key /* src: GUESS (medium) */); // sub_140c5ed20
-    SKD_METHOD unsigned int isValid_140c61a30(int a2);  // sub_140c61a30
+    SKD_METHOD unsigned int isValid_140c61a30(int index /* src: GUESS (high) */);  // sub_140c61a30
     SKD_METHOD __int64 selfDestruct();                  // sub_140c62ae0
 };
 

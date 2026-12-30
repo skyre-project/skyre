@@ -71,6 +71,7 @@ static_assert(sizeof(Struct_140da9f90_v7) == 0x20, "Struct_140da9f90_v7 layout")
 }
 extern "C" void GASTransformObject_ForEachChild_GC_aa090(void* p, void*);  // 140daa090
 extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* p, void* q);  // 140d15c20
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140da9f90(Struct_140da9f90* object /* src: GUESS (low) */, Struct_140da9f90_a2c* prcc) {
     Struct_140da9f90* self = object;
     Struct_140da9f90_a2c* savedPrcc = prcc;
@@ -83,19 +84,19 @@ extern "C" void sub_140da9f90(Struct_140da9f90* object /* src: GUESS (low) */, S
         unsigned long long i = 0;
         if (n) {
             do {
-                Struct_140da9f90_v7* v7 = (Struct_140da9f90_v7*)((char**)(*(char**)(self->unkC8)))[i];
-                if (v7) {
-                    unsigned int newRefCount = ++v7->unk10;
+                Struct_140da9f90_v7* childNode = (Struct_140da9f90_v7*)((char**)(*(char**)(self->unkC8)))[i];
+                if (childNode) {
+                    unsigned int newRefCount = ++childNode->unk10;
                     if (newRefCount & 0x70000000) {
                         unsigned int unk10 = newRefCount & 0x8fffffff;
-                        v7->unk10 = unk10;
+                        childNode->unk10 = unk10;
                         if (unk10 & 0x8000000) {
-                            ((Struct_140da9f90_unk18*)v7->unk18)->unk08 = (char*)v7->unk08;
-                            ((Struct_140da9f90_unk08*)v7->unk08)->unk18 = (char*)v7->unk18;
-                            v7->unk18 = ((Struct_140da9f90_unk08_2*)savedPrcc->unk58->unk08)->unk18;
-                            v7->unk08 = savedPrcc->unk58->unk08;
-                            ((Struct_140da9f90_unk08_2*)savedPrcc->unk58->unk08)->unk18 = (char*)v7;
-                            savedPrcc->unk58->unk08 = (char*)v7;
+                            ((Struct_140da9f90_unk18*)childNode->unk18)->unk08 = (char*)childNode->unk08;
+                            ((Struct_140da9f90_unk08*)childNode->unk08)->unk18 = (char*)childNode->unk18;
+                            childNode->unk18 = ((Struct_140da9f90_unk08_2*)savedPrcc->unk58->unk08)->unk18;
+                            childNode->unk08 = savedPrcc->unk58->unk08;
+                            ((Struct_140da9f90_unk08_2*)savedPrcc->unk58->unk08)->unk18 = (char*)childNode;
+                            savedPrcc->unk58->unk08 = (char*)childNode;
                         }
                     }
                 }

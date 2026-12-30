@@ -58,7 +58,8 @@ extern "C" char DAT_141a3dc40[];
 extern "C" char DAT_141a3dc58[];
 extern "C" char DAT_141a3dce0[];
 
-extern "C" long long sub_140e13d50(Opaque_140e13d50_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140e13d50(Opaque_140e13d50_a1* thread /* src: GUESS (medium) */) {
     Struct_140e13d50_p* newList;
     if (!GThreadList_pRunningThreads) {
         Struct_140e13d50_p* p = (Struct_140e13d50_p*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
@@ -99,10 +100,10 @@ extern "C" long long sub_140e13d50(Opaque_140e13d50_a1* a1) {
         GThreadList_pRunningThreads = newList;
     }
     Struct_140e13d50_p* object = (Struct_140e13d50_p*)GThreadList_pRunningThreads;
-    Opaque_140e13d50_v11* v11 = (Opaque_140e13d50_v11*)((void*)a1);
+    Opaque_140e13d50_v11* threadRef = (Opaque_140e13d50_v11*)((void*)thread);
     Struct_140e13d50_v5* unk28 = (Struct_140e13d50_v5*)(char*)object->unk28;
     if (!WaitForSingleObject((HANDLE)unk28->unk00, 0xFFFFFFFF))
         ++unk28->unk0C;
-    GHashSetBase_GThread_Set(object, object, &v11);
+    GHashSetBase_GThread_Set(object, object, &threadRef);
     return GMutexImpl_Unlock(object->unk28, (char*)&object->unk08);
 }

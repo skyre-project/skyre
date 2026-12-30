@@ -107,15 +107,16 @@ struct GFxParams {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409a6bb0(GFxParams* params) {
-    GFxVal v34(params->args[0]);
-    GFxVal v29(params->args[1]);
-    GFxVal v26(params->args[2]);
+    GFxVal indexVal(params->args[0]);
+    GFxVal titleField(params->args[1]);
+    GFxVal textField(params->args[2]);
 
     bool isGamepad = BSInputManager_IsGamepadConnected(g_Main_ctor_ptr);
     char* list1 = (char*)BGSDefaultObjectManager_GetDefaultObject((int)isGamepad + 0xBA);
-    if (list1 && (v34.type & 0x8F) == 3 && (v29.type & 0x8F) != 0 && (v26.type & 0x8F) != 0) {
-        unsigned int idx = v34.num;
+    if (list1 && (indexVal.type & 0x8F) == 3 && (titleField.type & 0x8F) != 0 && (textField.type & 0x8F) != 0) {
+        unsigned int idx = indexVal.num;
         char* list2 = nullptr;
         Struct_1409a6bb0_item* item = nullptr;
         if (idx < BGSListForm_QSizeOfArray(list1) ||
@@ -176,7 +177,7 @@ extern "C" void sub_1409a6bb0(GFxParams* params) {
             descVal.SetString(cstr);
         }
 
-        GFxValue_ObjectInterface_Invoke((void**)v29.pInterface, v29.cobj, 0, "SetText", (char*)&titleVal, 1, (v29.type & 0x8F) == 8);
-        GFxValue_ObjectInterface_SetMember((void**)v26.pInterface, v26.cobj, "text", &descVal, (v26.type & 0x8F) == 8);
+        GFxValue_ObjectInterface_Invoke((void**)titleField.pInterface, titleField.cobj, 0, "SetText", (char*)&titleVal, 1, (titleField.type & 0x8F) == 8);
+        GFxValue_ObjectInterface_SetMember((void**)textField.pInterface, textField.cobj, "text", &descVal, (textField.type & 0x8F) == 8);
     }
 }

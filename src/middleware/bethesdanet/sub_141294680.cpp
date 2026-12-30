@@ -7,12 +7,13 @@ extern "C" char DAT_14369a810[];
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void operator_delete_sized();  // 1415a743c
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141294680(void** self, char flags) {
-    void* v4 = self[3];
-    if (v4) {
+    void* bufferBlock = self[3];
+    if (bufferBlock) {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v4, false);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(bufferBlock, false);
     }
     if (*self) {
         void** obj = (void**)*self;

@@ -6,9 +6,9 @@ extern "C" void* DAT_143356368;
 extern "C" void* bnet_Telemetry_EventOperation_ctor(void*, void*, void*);  // 14130c810
 extern "C" void* bnet_DeleteObject_90a50(void* p);  // 141290a50
 
-extern "C" void** sub_1412908b0(void** a1, void* eventPtr /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+extern "C" void** sub_1412908b0(void** outSlot /* src: GUESS (medium) */, void* eventPtr /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* memory = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x170);
-    *a1 = bnet_Telemetry_EventOperation_ctor(memory, eventPtr, callback);
-    a1[1] = (void*)bnet_DeleteObject_90a50;
-    return a1;
+    *outSlot = bnet_Telemetry_EventOperation_ctor(memory, eventPtr, callback);
+    outSlot[1] = (void*)bnet_DeleteObject_90a50;
+    return outSlot;
 }

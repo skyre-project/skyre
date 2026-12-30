@@ -20,29 +20,30 @@ extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void GArrayDataBase_Reserve_daf10(void*, void*, int);  // 140ddaf10
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140dd6980(Struct_140dd6980_a1* a1) {
-    unsigned long long n = a1->unk10;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140dd6980(Struct_140dd6980_a1* arrayState /* src: GUESS (medium) */) {
+    unsigned long long n = arrayState->unk10;
     unsigned long long i = 0;
     if (n) {
         do {
-            RefCountImpl_Release(((void**)a1->unk08)[i]);
+            RefCountImpl_Release(((void**)arrayState->unk08)[i]);
             ++i;
         } while (i < n);
     }
-    unsigned long long v4 = a1->unk18;
-    if (a1->unk10) {
-        if ((v4 & 0xFFFFFFFFFFFFFFFEULL) != 0) {
-            if (a1->unk08) {
+    unsigned long long pendingFlags = arrayState->unk18;
+    if (arrayState->unk10) {
+        if ((pendingFlags & 0xFFFFFFFFFFFFFFFEULL) != 0) {
+            if (arrayState->unk08) {
                 void* g = GMemory_pGlobalHeap;
-                ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)(a1->unk08));
-                a1->unk08 = 0;
+                ((GMemoryHeap*)g)->vtbl->Free((GMemoryHeap*)g, (void*)(arrayState->unk08));
+                arrayState->unk08 = 0;
             }
-            a1->unk18 = 0;
+            arrayState->unk18 = 0;
         }
-    } else if (!v4) {
-        GArrayDataBase_Reserve_daf10(&a1->unk08, &a1->unk08, 0);
+    } else if (!pendingFlags) {
+        GArrayDataBase_Reserve_daf10(&arrayState->unk08, &arrayState->unk08, 0);
     }
-    a1->unk10 = 0;
+    arrayState->unk10 = 0;
     void* g = GMemory_pGlobalHeap;
-    return ((long long (*)(GMemoryHeap*, void*))((GMemoryHeap*)g)->vtbl->Free)((GMemoryHeap*)g, (void*)a1->unk08);
+    return ((long long (*)(GMemoryHeap*, void*))((GMemoryHeap*)g)->vtbl->Free)((GMemoryHeap*)g, (void*)arrayState->unk08);
 }

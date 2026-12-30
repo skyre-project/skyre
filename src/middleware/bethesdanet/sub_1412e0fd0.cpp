@@ -112,14 +112,14 @@ struct RawAllocHolder {
 
 }  // namespace
 
-extern "C" void* sub_1412e0fd0(void* a1, unsigned long long key /* src: GUESS (medium) */, const char** query /* src: GUESS (medium) */, void* a4) {
-    if (!bnet_Library_IsRunning(a1)) {
+extern "C" void* sub_1412e0fd0(void* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, const char** query /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
+    if (!bnet_Library_IsRunning(self)) {
         UniquePtr tmp;
-        UniquePtr* res = (*(UniquePtr * (**)(void*, UniquePtr*))(*(char**)a4 + 0x18))(a4, &tmp);
-        bnet_MakeOperation_AndQueueCallback_da3f0(a1, 0x1000000000006ULL, res);
+        UniquePtr* res = (*(UniquePtr * (**)(void*, UniquePtr*))(*(char**)factory + 0x18))(factory, &tmp);
+        bnet_MakeOperation_AndQueueCallback_da3f0(self, 0x1000000000006ULL, res);
     } else {
         UniquePtr req;
-        (*(UniquePtr * (**)(void*, UniquePtr*))(*(char**)a4 + 0x18))(a4, &req);
+        (*(UniquePtr * (**)(void*, UniquePtr*))(*(char**)factory + 0x18))(factory, &req);
         ((Struct_1412e0fd0_ptr*)req.ptr)->unk4C0 = key;
 
         Out sp;
@@ -134,7 +134,7 @@ extern "C" void* sub_1412e0fd0(void* a1, unsigned long long key /* src: GUESS (m
                 char* task = bnet_Mods_GetStatsTimeSeriesRequest_ctor(mem, &spCopy2, query, &req);
                 UniquePtr taskPtr(task, &bnet_DeleteObject_d70c0);
                 Struct_1412e0fd0_ctx* ctx = (Struct_1412e0fd0_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->unk1A70, a1, &taskPtr);
+                bnet_Network_StartRequest(ctx->unk1A70, self, &taskPtr);
                 taskPtr.reset();
             } else {
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {
@@ -145,11 +145,11 @@ extern "C" void* sub_1412e0fd0(void* a1, unsigned long long key /* src: GUESS (m
                         bnet_ReportLog_bdk_internal((void*)4, "info.contentId cannot be null or empty.");
                     }
                 }
-                bnet_MakeOperation_AndQueueCallback_da3f0(a1, 0x1000000000001ULL, &req);
+                bnet_MakeOperation_AndQueueCallback_da3f0(self, 0x1000000000001ULL, &req);
             }
         } else {
-            bnet_MakeOperation_AndQueueCallback_da3f0(a1, 0x3000000000000ULL, &req);
+            bnet_MakeOperation_AndQueueCallback_da3f0(self, 0x3000000000000ULL, &req);
         }
     }
-    return a1;
+    return self;
 }

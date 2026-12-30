@@ -107,10 +107,11 @@ extern "C" void hkQueue_hkJobQueue_JobQueueEntry_enqueue(void* blk, void* src); 
 extern "C" void hkQueue_hkJobQueue_JobQueueEntry_setCapacity(void* blk, unsigned int cap);  // 140bfa940
 extern "C" int hkJobQueue_findJobInternal(void* self, int idx, void* list, int waitStatus, void* jobOut);  // 140bfa570
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140bf9980(hkJobQueue* lpCriticalSection, unsigned char* oldJob /* name src: FO4_PDB */, Struct_1410db0c0* jobOut /* name src: FO4_PDB */, int waitStatus /* name src: FO4_PDB */) {
-    int v26[4];
-    char v27[256];
-    char v28[688];
+    int jobStatus[4];
+    char jobScratch[256];
+    char lockStorage[688];
     Struct_140bf9980_tv* tv = (Struct_140bf9980_tv*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bf9980_cur* cur = (Struct_140bf9980_cur*)tv->unk08;
     if ((char*)cur < (char*)tv->unk18) {
@@ -118,28 +119,28 @@ extern "C" unsigned int sub_140bf9980(hkJobQueue* lpCriticalSection, unsigned ch
         cur->unk08 = __rdtsc();
         tv->unk08 = &cur->unk10;
     }
-    unsigned int v21;
+    unsigned int jobResult;
     do {
-        char* v12 = (char*)hkJobQueue_lockQueue(lpCriticalSection, v28);
+        char* lockedQueue = (char*)hkJobQueue_lockQueue(lpCriticalSection, lockStorage);
         int idx = -1;
         if (oldJob) {
-            if (!((int (*)(void*, void*, unsigned char*, int*))(lpCriticalSection->finishJobFunc))(lpCriticalSection, v12, oldJob, v26)) {
-                int v13 = hkJobQueue_getQueueIndexForJob(lpCriticalSection, v27);
-                idx = v13;
-                Struct_140bf9980_v14* v14 = (Struct_140bf9980_v14*)&((Struct_140bf9980_v12_el*)v12)[(v13 + 2 * (v13 + 4LL))];
-                if (v26[0]) {
-                    hkQueue_hkJobQueue_JobQueueEntry_enqueue(v14, v27);
+            if (!((int (*)(void*, void*, unsigned char*, int*))(lpCriticalSection->finishJobFunc))(lpCriticalSection, lockedQueue, oldJob, jobStatus)) {
+                int queueIdx = hkJobQueue_getQueueIndexForJob(lpCriticalSection, jobScratch);
+                idx = queueIdx;
+                Struct_140bf9980_v14* queueEntry = (Struct_140bf9980_v14*)&((Struct_140bf9980_v12_el*)lockedQueue)[(queueIdx + 2 * (queueIdx + 4LL))];
+                if (jobStatus[0]) {
+                    hkQueue_hkJobQueue_JobQueueEntry_enqueue(queueEntry, jobScratch);
                 } else {
-                    unsigned int v15 = v14->unk08;
-                    if (v14->unk14 >= (int)v15) {
-                        unsigned int cap = v15 ? 2 * v15 : 8;
-                        hkQueue_hkJobQueue_JobQueueEntry_setCapacity(v14, cap);
+                    unsigned int entryCount = queueEntry->unk08;
+                    if (queueEntry->unk14 >= (int)entryCount) {
+                        unsigned int cap = entryCount ? 2 * entryCount : 8;
+                        hkQueue_hkJobQueue_JobQueueEntry_setCapacity(queueEntry, cap);
                     }
-                    if (!v14->unk0C)
-                        v14->unk0C = v14->unk08;
-                    --v14->unk0C;
-                    char* p = (char*)&((Struct_140bf9980_unk00_el*)v14->unk00)[(long long)v14->unk0C];
-                    const char* s = v27;
+                    if (!queueEntry->unk0C)
+                        queueEntry->unk0C = queueEntry->unk08;
+                    --queueEntry->unk0C;
+                    char* p = (char*)&((Struct_140bf9980_unk00_el*)queueEntry->unk00)[(long long)queueEntry->unk0C];
+                    const char* s = jobScratch;
                     int c = 2;
                     do {
                         _mm_storeu_ps((float*)(p + 0x00), _mm_loadu_ps((const float*)(s + 0x00)));
@@ -153,14 +154,14 @@ extern "C" unsigned int sub_140bf9980(hkJobQueue* lpCriticalSection, unsigned ch
                         p += 0x80;
                         s += 0x80;
                     } while (--c != 0);
-                    ++v14->unk14;
+                    ++queueEntry->unk14;
                 }
             }
-            --((unsigned short*)v12)[oldJob[1]];
+            --((unsigned short*)lockedQueue)[oldJob[1]];
             oldJob = 0;
         }
-        v21 = hkJobQueue_findJobInternal(lpCriticalSection, idx, v12, waitStatus, jobOut);
-    } while (v21 == 0xFFFFFFFFu);
+        jobResult = hkJobQueue_findJobInternal(lpCriticalSection, idx, lockedQueue, waitStatus, jobOut);
+    } while (jobResult == 0xFFFFFFFFu);
     Struct_140bf9980_tv2* tv2 = (Struct_140bf9980_tv2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bf9980_cur2* cur2 = (Struct_140bf9980_cur2*)tv2->unk08;
     if ((char*)cur2 < (char*)tv2->unk18) {
@@ -168,5 +169,5 @@ extern "C" unsigned int sub_140bf9980(hkJobQueue* lpCriticalSection, unsigned ch
         cur2->unk08 = __rdtsc();
         tv2->unk08 = &cur2->unk10;
     }
-    return v21;
+    return jobResult;
 }

@@ -28,16 +28,16 @@ static_assert(sizeof(Struct_140126790_v7) == 0x10, "Struct_140126790_v7 layout")
 struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
-extern "C" void* sub_140126790(void* a1, int a2, const char* text /* src: GUESS (low) */, void* a4, void* a5, void* a6) {
-    Struct_140126790_p* p = (Struct_140126790_p*)a1;
-    p->unk00 = a2;
+extern "C" void* sub_140126790(void* dest /* src: GUESS (medium) */, int kind /* src: GUESS (medium) */, const char* text /* src: GUESS (low) */, void* a4, void* firstLink /* src: GUESS (medium) */, void* secondLink /* src: GUESS (medium) */) {
+    Struct_140126790_p* p = (Struct_140126790_p*)dest;
+    p->unk00 = kind;
     Struct_140126790_v7* name = (Struct_140126790_v7*)&p->unk08;
     name->unk00 = 0;
     name->unk08 = 0;
     BSString_Set_0d710((BSStr*)name, text, 0);
-    p->unk20 = a5;
-    p->unk28 = a6;
+    p->unk20 = firstLink;
+    p->unk28 = secondLink;
     p->unk18 = a4;
     p->unk30 = 0;
-    return a1;
+    return dest;
 }

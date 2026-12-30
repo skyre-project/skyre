@@ -25,12 +25,13 @@ struct Pair {
 };
 }
 
-extern "C" int sub_140d73c90(GVClass_141a2d290* self /* src: GUESS (medium) */, const char** a2) {
-    const char* cursor = *a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140d73c90(GVClass_141a2d290* self /* src: GUESS (medium) */, const char** cursorPair /* src: GUESS (medium) */) {
+    const char* cursor = *cursorPair;
     int parseState = 0;
-    size_t remaining = (size_t)a2[1];
+    size_t remaining = (size_t)cursorPair[1];
     unsigned char copy = 0;
-    int v17 = 0;
+    int parsedNumber = 0;
     Pair pair = {0, 0};
     size_t index;
     const char* i;
@@ -52,13 +53,13 @@ extern "C" int sub_140d73c90(GVClass_141a2d290* self /* src: GUESS (medium) */, 
         cursor += curRemaining;
         remaining -= curRemaining;
         if (parseState) {
-            const unsigned char* vb = (const unsigned char*)&v17;
+            const unsigned char* vb = (const unsigned char*)&parsedNumber;
             void* r16[2];
-            r16[0] = &v17;
+            r16[0] = &parsedNumber;
             r16[1] = &pair;
             unsigned long long h = (unsigned long long)copy + 0x1003FULL * ((unsigned long long)vb[1] + 0x1003FULL * ((unsigned long long)vb[2] + 0x1003FULL * (unsigned long long)vb[3])) + 0xB8908FFCB768F005ULL;
             index = (size_t)(unsigned int)BSTScatterTable_Insert_6fac0(&self->unk20, &self->unk20, r16, h);
-            copy = v17;
+            copy = parsedNumber;
             parseState = 0;
         } else {
             if (!index || !i) {
@@ -72,7 +73,7 @@ extern "C" int sub_140d73c90(GVClass_141a2d290* self /* src: GUESS (medium) */, 
             }
             index = (size_t)(unsigned int)crt_atoi_a98be(textStart);
             copy = index;
-            v17 = index;
+            parsedNumber = index;
             parseState = 1;
         }
         if (!remaining) return index;

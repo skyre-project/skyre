@@ -334,7 +334,7 @@ static_assert(__builtin_offsetof(Proc, queues) == 0x301d8, "queues");
 }
 extern "C" void BSCompoundFrustum_GetActivePlaneState(BSCompoundFrustum* a, void* buf, unsigned n);  // 140ff91e0
 extern "C" void BSCompoundFrustum_SetActivePlaneState(BSCompoundFrustum* a, void* buf, unsigned n);  // 140ff9230
-extern "C" long long NiCullingProcess_DoCulling(NiCullingProcess* self, void* a2p, unsigned int a3);  // 140f049c0
+extern "C" long long NiCullingProcess_DoCulling(NiCullingProcess* self, void* node, unsigned int a3);  // 140f049c0
 namespace {
 typedef void (*ProcFn)(char* self, char* e, unsigned a3);  // owner vtable +0xc0
 typedef unsigned char (*TestFn)(char* self, char* data);  // owner vtable +0xe0

@@ -28,7 +28,7 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 extern "C" void GFxAmpViewStats_AddMarker(void* a, void* b);  // 140de7f50
-extern "C" char GASObject_SetMember(char* a1, char* environment, long long* a3, char* a4, char* a5);  // 140d13d30
+extern "C" char GASObject_SetMember(char* owner, char* environment, long long* a3, char* newVal, char* propFlags);  // 140d13d30
 extern "C" char DAT_141a36d28[];
 
 extern "C" char sub_140dc7180(char* self, char* environment, long long* name, char* value, char* flags) {

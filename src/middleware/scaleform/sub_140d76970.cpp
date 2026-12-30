@@ -5,12 +5,12 @@
 extern "C" void GMutex_Lock(char* self);  // 140e14600
 extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 
-extern "C" char sub_140d76970(GEvent* a1) {
-    GMutex_Lock((char*)&a1->unk10);
-    if (a1->unk09) {
-        a1->unk09 = 0;
-        a1->RefCount = 0;
+extern "C" char sub_140d76970(GEvent* resetEvent /* src: GUESS (high) */) {
+    GMutex_Lock((char*)&resetEvent->unk10);
+    if (resetEvent->unk09) {
+        resetEvent->unk09 = 0;
+        resetEvent->RefCount = 0;
     }
-    GMutex_Unlock((char*)&a1->unk10);
+    GMutex_Unlock((char*)&resetEvent->unk10);
     return 1;
 }

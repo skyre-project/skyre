@@ -41,16 +41,17 @@ struct Pending {
 };
 }
 
-extern "C" Ret sub_14131f790(void* a2, Pending* object /* src: GUESS (low) */) {
-    Ret r(a2);
-    object->target->unk90 = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" Ret sub_14131f790(void* result /* src: GUESS (medium) */, Pending* object /* src: GUESS (low) */) {
+    Ret r(result);
+    object->target->unk90 = result;
     object->target->unk78 = r.f8;
-    Rec v8;
-    v8.obj = object->target;
-    v8.hook = object->hook;
+    Rec record;
+    record.obj = object->target;
+    record.hook = object->hook;
     object->target = 0;
     object->hook = 0;
     char queueStorage[8];
-    bnet_JobQueueSet_Push_dd9e0(bnet_GetCallbackQueue(queueStorage), &v8);
+    bnet_JobQueueSet_Push_dd9e0(bnet_GetCallbackQueue(queueStorage), &record);
     return r;
 }

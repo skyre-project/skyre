@@ -39,25 +39,26 @@ unsigned char classify_rec(const char* rec) {
 }
 }
 
-extern "C" void sub_140af83e0(void* p1, hkbStateMachine__TransitionInfoArray* transitionInfoArray, unsigned char** a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140af83e0(void* p1, hkbStateMachine__TransitionInfoArray* transitionInfoArray, unsigned char** outClasses /* src: GUESS (medium) */) {
     (void)p1;
     if (transitionInfoArray != nullptr) {
         long long offset = 0;
         long long size = transitionInfoArray->transitions.size;
         if (size >= 4) {
-            long long v7 = 0;
+            long long recOffset = 0;
             do {
                 // the record array pointer and the output pointer are re-read for every element (stores may alias them)
                 unsigned char r;
-                r = classify_rec(*(char**)&transitionInfoArray->transitions + v7);
-                (*a3)[offset] = r;
-                r = classify_rec(*(char**)&transitionInfoArray->transitions + v7 + 0x48);
-                (*a3)[offset + 1] = r;
-                r = classify_rec(*(char**)&transitionInfoArray->transitions + v7 + 0x90);
-                (*a3)[offset + 2] = r;
-                r = classify_rec(*(char**)&transitionInfoArray->transitions + v7 + 0xd8);
-                v7 += 0x120;
-                (*a3)[offset + 3] = r;
+                r = classify_rec(*(char**)&transitionInfoArray->transitions + recOffset);
+                (*outClasses)[offset] = r;
+                r = classify_rec(*(char**)&transitionInfoArray->transitions + recOffset + 0x48);
+                (*outClasses)[offset + 1] = r;
+                r = classify_rec(*(char**)&transitionInfoArray->transitions + recOffset + 0x90);
+                (*outClasses)[offset + 2] = r;
+                r = classify_rec(*(char**)&transitionInfoArray->transitions + recOffset + 0xd8);
+                recOffset += 0x120;
+                (*outClasses)[offset + 3] = r;
                 offset += 4;
             } while (offset < size - 3);
         }
@@ -66,7 +67,7 @@ extern "C" void sub_140af83e0(void* p1, hkbStateMachine__TransitionInfoArray* tr
             do {
                 unsigned char r = classify_rec(*(char**)&transitionInfoArray->transitions + position);
                 position += 0x48;
-                (*a3)[offset] = r;
+                (*outClasses)[offset] = r;
                 ++offset;
             } while (offset < size);
         }

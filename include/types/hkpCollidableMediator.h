@@ -39,7 +39,7 @@ struct hkpCollidableMediator : public hkKdTreeBuildInput__Mediator {
     void* collidables;                        // 10
 
     // ---- class methods ----
-    SKD_METHOD void projectPrimitive_141160d80(void* a2__p, uint16_t* a3); // sub_141160d80
+    SKD_METHOD void projectPrimitive_141160d80(void* a2__p, uint16_t* quantized /* src: GUESS (medium) */); // sub_141160d80
 };
 
 static_assert(sizeof(hkpCollidableMediator) == 0x18, "hkpCollidableMediator layout");

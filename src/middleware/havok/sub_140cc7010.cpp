@@ -2,14 +2,15 @@
 #include "types/hkxAttributeGroup.h"
 #include <windows.h>
 extern "C" int hkString_strCasecmp(const char* a, const char* b);  // 140aa5930
-extern "C" int sub_140cc7010(hkxAttributeGroup* a1, const char* name /* name src: FO4_PDB */) {
-    unsigned int v2 = 0;
-    if (a1->attributes.size <= 0)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140cc7010(hkxAttributeGroup* attrGroup /* src: GUESS (medium) */, const char* name /* name src: FO4_PDB */) {
+    unsigned int matchIdx = 0;
+    if (attrGroup->attributes.size <= 0)
         return -1;
     size_t i = 0;
-    for (i = 0; hkString_strCasecmp((const char*)(*(unsigned long long*)((char*)a1->attributes.data + i) & 0xFFFFFFFFFFFFFFFEULL), name); i += 0x10) {
-        if ((int)++v2 >= a1->attributes.size)
+    for (i = 0; hkString_strCasecmp((const char*)(*(unsigned long long*)((char*)attrGroup->attributes.data + i) & 0xFFFFFFFFFFFFFFFEULL), name); i += 0x10) {
+        if ((int)++matchIdx >= attrGroup->attributes.size)
             return -1;
     }
-    return v2;
+    return matchIdx;
 }

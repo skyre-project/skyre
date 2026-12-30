@@ -106,7 +106,7 @@ extern "C" bool bnet_Library_IsRunning(char* self);  // 1412fce70
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" void* bnet_Mods_UpdateContentPreferenceRequest_ctor(char* self, unsigned long long* a2, char* a3, unsigned long long* a4);  // 14136f390
+extern "C" void* bnet_Mods_UpdateContentPreferenceRequest_ctor(char* self, unsigned long long* a2, char* preferenceQuery, unsigned long long* callbackRef);  // 14136f390
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" char* (*DAT_143356368)(size_t);
@@ -128,28 +128,29 @@ struct TaskWrap {
 
 }  // namespace
 
-extern "C" char* sub_1412e8b90(char* a1, unsigned long long key /* src: GUESS (medium) */, Struct_1412e8b90_a3* a3, Factory* a4) {
-    if (!bnet_Library_IsRunning(a1)) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_1412e8b90(char* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, Struct_1412e8b90_a3* info /* src: GUESS (medium) */, Factory* factory /* src: GUESS (medium) */) {
+    if (!bnet_Library_IsRunning(self)) {
         Holder hTemp;
-        Holder* hRes = a4->vtbl->create(a4, &hTemp);
-        bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000006ULL, hRes);
+        Holder* hRes = factory->vtbl->create(factory, &hTemp);
+        bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x1000000000006ULL, hRes);
     } else {
         Holder h19;
-        a4->vtbl->create(a4, &h19);
+        factory->vtbl->create(factory, &h19);
         ((Struct_1412e8b90_ptr*)h19.ptr)->unk4B8 = key;
 
-        Out v21;
-        bnet_UserRegistry_Find(&v21, key);
+        Out registryOut;
+        bnet_UserRegistry_Find(&registryOut, key);
 
-        if (std_shared_ptr_ReleaseAndTest(&SP(v21))) {
-            char* contentId = a3->unk20;
+        if (std_shared_ptr_ReleaseAndTest(&SP(registryOut))) {
+            char* contentId = info->unk20;
             if (contentId && *contentId) {
                 char* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
-                Out v22(v21);
-                char* task = (char*)bnet_Mods_UpdateContentPreferenceRequest_ctor(mem, (unsigned long long*)&v22, (char*)a3, (unsigned long long*)&h19);
+                Out requestRef(registryOut);
+                char* task = (char*)bnet_Mods_UpdateContentPreferenceRequest_ctor(mem, (unsigned long long*)&requestRef, (char*)info, (unsigned long long*)&h19);
                 Holder hTask(task, (void (*)(char*))&bnet_DeleteObject_d7b40);
                 Struct_1412e8b90_ctx* ctx = (Struct_1412e8b90_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->unk1A70, a1, &hTask);
+                bnet_Network_StartRequest(ctx->unk1A70, self, &hTask);
                 if (hTask.deleter) {
                     hTask.deleter(hTask.ptr);
                 }
@@ -164,11 +165,11 @@ extern "C" char* sub_1412e8b90(char* a1, unsigned long long key /* src: GUESS (m
                         bnet_ReportLog_bdk_internal((void*)4, "info.contentId cannot be null or empty.");
                     }
                 }
-                bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000001ULL, &h19);
+                bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x1000000000001ULL, &h19);
             }
         } else {
-            bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, &h19);
+            bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x3000000000000ULL, &h19);
         }
     }
-    return a1;
+    return self;
 }

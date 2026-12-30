@@ -16,9 +16,9 @@ extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsign
 extern "C" int hkaRagdollInstance_FindBoneIndexForRigidBody(void* p, unsigned long long);  // 140acad50
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140ac8f70(Struct_140ac8f70_a1* a1, unsigned long long a2) {
-    if (a1->ragdoll) {
-        if (hkaRagdollInstance_FindBoneIndexForRigidBody(a1->ragdoll, a2) != -1)
-            hkMapBase_insert_a6a60((Map*)&a1->unk70, hkContainerHeapAllocator_s_alloc, a2, 1);
+extern "C" void sub_140ac8f70(Struct_140ac8f70_a1* driver /* src: GUESS (high) */, unsigned long long rigidBody /* src: GUESS (high) */) {
+    if (driver->ragdoll) {
+        if (hkaRagdollInstance_FindBoneIndexForRigidBody(driver->ragdoll, rigidBody) != -1)
+            hkMapBase_insert_a6a60((Map*)&driver->unk70, hkContainerHeapAllocator_s_alloc, rigidBody, 1);
     }
 }

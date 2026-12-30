@@ -31,19 +31,20 @@ struct HEnt {
 };
 }
 
-extern "C" unsigned int sub_140c67410(Struct_140c67410_a1* a1, __int64 allocator /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (low) */, unsigned long long* a4) {
-    unsigned int v8;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140c67410(Struct_140c67410_a1* table /* src: GUESS (medium) */, __int64 allocator /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (low) */, unsigned long long* valueIn /* src: GUESS (medium) */) {
+    unsigned int isNewKey;
     int cap, c2, mask;
     unsigned int idx;
     HEnt* ent;
     HEnt* e;
-    cap = a1->unk0C;
-    c2 = (a1->unk08 & 0x7fffffffu) * 2u;
+    cap = table->unk0C;
+    c2 = (table->unk08 & 0x7fffffffu) * 2u;
     if (c2 > cap)
-        hkMapBase_hkDataObject_Handle_resizeTable(a1, (void*)allocator, 2 * cap + 2);
-    v8 = 1;
-    mask = a1->unk0C;
-    ent = (HEnt*)((__int64*)a1)[0];
+        hkMapBase_hkDataObject_Handle_resizeTable(table, (void*)allocator, 2 * cap + 2);
+    isNewKey = 1;
+    mask = table->unk0C;
+    ent = (HEnt*)((__int64*)table)[0];
     idx = (unsigned int)mask & (0x9E3779B1u * (unsigned int)(key[0] >> 4));
     e = &ent[idx];
     if (e->k0 != 0xFFFFFFFFFFFFFFFFull) {
@@ -53,17 +54,17 @@ extern "C" unsigned int sub_140c67410(Struct_140c67410_a1* a1, __int64 allocator
             if (e->k0 == 0xFFFFFFFFFFFFFFFFull)
                 goto LABEL_9;
         }
-        v8 = 0;
+        isNewKey = 0;
     }
 LABEL_9:
-    a1->unk08 += v8;
+    table->unk08 += isNewKey;
     {
-        HEnt* dst = (HEnt*)((__int64*)a1)[0];
+        HEnt* dst = (HEnt*)((__int64*)table)[0];
         __m128i k = _mm_loadu_si128((const __m128i*)key);
-        __m128i v = _mm_loadu_si128((const __m128i*)a4);
+        __m128i v = _mm_loadu_si128((const __m128i*)valueIn);
         _mm_storeu_si128((__m128i*)&ent[idx], k);
         _mm_storeu_si128((__m128i*)&((Struct_140c67410_idx*)(&dst[idx]))->unk10[0], v);
-        ((unsigned long long*)&((Struct_140c67410_idx*)(&dst[idx]))->unk20[0])[0] = a4[2];
+        ((unsigned long long*)&((Struct_140c67410_idx*)(&dst[idx]))->unk20[0])[0] = valueIn[2];
     }
-    return v8;
+    return isNewKey;
 }

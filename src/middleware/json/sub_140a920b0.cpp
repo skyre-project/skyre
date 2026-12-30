@@ -19,13 +19,13 @@ extern "C" void** std_string_Reallocate_grow_by(void** Src, unsigned long long e
 extern "C" const void** std_string_Reallocate_grow_by_append(const void** Src, unsigned long long extraSize, long long a3, const void* text, size_t Size);  // 140115830
 extern "C" long long Json_Value_at_7da10(long long** a1, unsigned int idx);  // 140a7da10
 extern "C" void Json_StyledWriter_indent(void* self);  // 140a86c50
-extern "C" bool Json_StyledWriter_isMultineArray(void* self, void* a2);  // 140a87520
+extern "C" bool Json_StyledWriter_isMultineArray(void* self, void* container);  // 140a87520
 extern "C" unsigned int Json_Value_size(void* self);  // 140a8ef90
-extern "C" void Json_StyledWriter_unindent(void* a1);  // 140a8f880
+extern "C" void Json_StyledWriter_unindent(void* self);  // 140a8f880
 extern "C" void* Json_StyledWriter_writeCommentAfterValueOnSameLine(char* writer, char* a2);  // 140a92bd0
-extern "C" void Json_StyledWriter_writeCommentBeforeValue(Writer* self, char* a2);  // 140a93320
+extern "C" void Json_StyledWriter_writeCommentBeforeValue(Writer* self, char* comment);  // 140a93320
 extern "C" const void** Json_StyledWriter_writeIndent(char* self);  // 140a93630
-extern "C" void Json_StyledWriter_writeValue(void* self, void* a2);  // 140a94cc0
+extern "C" void Json_StyledWriter_writeValue(void* self, void* node);  // 140a94cc0
 extern "C" void operator_delete_sized(void* p, size_t n);  // 1415a743c
 
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
@@ -138,15 +138,15 @@ __forceinline void pushValue(StyledWriterLayout* self, const StdString& val) {
 
 }  // namespace
 
-extern "C" void sub_140a920b0(StyledWriterLayout* self /* src: GUESS (medium) */, long long** a2) {
-    unsigned int size = Json_Value_size(a2);
+extern "C" void sub_140a920b0(StyledWriterLayout* self /* src: GUESS (medium) */, long long** array /* src: GUESS (high) */) {
+    unsigned int size = Json_Value_size(array);
     if (!size) {
         StdString s("[]", 2);
         pushValue(self, s);
         return;
     }
 
-    if (Json_StyledWriter_isMultineArray(self, a2)) {
+    if (Json_StyledWriter_isMultineArray(self, array)) {
         {
             StdString s("[", 1);
             Json_StyledWriter_writeIndent((char*)self);
@@ -157,7 +157,7 @@ extern "C" void sub_140a920b0(StyledWriterLayout* self /* src: GUESS (medium) */
         StdString* end = self->end;
         unsigned int i = 0;
         while (true) {
-            char* elem = (char*)Json_Value_at_7da10(a2, i);
+            char* elem = (char*)Json_Value_at_7da10(array, i);
             Json_StyledWriter_writeCommentBeforeValue((Writer*)self, elem);
             if (beg != end) {
                 StdString* item = &self->begin[i];

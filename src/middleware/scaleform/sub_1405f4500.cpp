@@ -56,7 +56,8 @@ struct Guard {
 };
 }
 
-extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, long long srcName /* src: GUESS (medium) */, unsigned a4, Struct_1405f4500_a5* requestFunction /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, long long srcName /* src: GUESS (medium) */, unsigned requestFlags /* src: GUESS (low) */, Struct_1405f4500_a5* requestFunction /* src: GUESS (medium) */) {
     if (((unsigned char*)BSWin32SystemUtility_func())[0x11f]) {
         union {
             char tmp[0x20];
@@ -77,11 +78,11 @@ extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GU
             } v15_s = {};  // BSString {data, len|cap}: one object (callee reads +8..+0xb)
             long long& titleText = v15_s.a;
             int& titleSize = v15_s.b;
-            char* v11 = str_Empty_19;
+            char* fallbackTitle = str_Empty_19;
             char* unk08 = ((Struct_1405f4500_tmp*)tmp)->unk08;
             if (unk08)
-                v11 = unk08;
-            BSString_Set_0d710((BSStr*)&titleText, v11, 0);
+                fallbackTitle = unk08;
+            BSString_Set_0d710((BSStr*)&titleText, fallbackTitle, 0);
             struct {
                 long long a;
                 int b;
@@ -95,7 +96,7 @@ extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GU
             BSString_Set_0d710((BSStr*)&bodyText, bodyChars, 0);
 
             long long r = (*(long long (**)(char*, long long*, unsigned, void*))(requestFunction->unk00))(
-                (char*)(g_pBSPlatform_BSBethesdaPlatform + requestFunction->unk08), &requestCopy, a4, fobj);
+                (char*)(g_pBSPlatform_BSBethesdaPlatform + requestFunction->unk08), &requestCopy, requestFlags, fobj);
             long long result = r;
             if (r == -1)
                 BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 2);

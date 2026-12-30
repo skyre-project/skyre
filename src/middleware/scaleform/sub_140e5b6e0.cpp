@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_140e5b6e0_v10) == 0x18, "Struct_140e5b6e0_v10 layout
 extern "C" long long GHashSetBase_Add_57740(void* a, long long* b, void* c, unsigned long long d);  // 140e57740
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140e5b6e0(void* p1, long long* a2) {
-    Struct_140e5b6e0_a1* ampFunctionTreeStats = (Struct_140e5b6e0_a1*)p1;
+extern "C" long long sub_140e5b6e0(void* treeNode /* src: GUESS (medium) */, long long* tableRef /* src: GUESS (medium) */) {
+    Struct_140e5b6e0_a1* ampFunctionTreeStats = (Struct_140e5b6e0_a1*)treeNode;
     long long* table;
     unsigned long long hash, slotIndex, i;
     Struct_140e5b6e0_v10* entry;
@@ -53,7 +53,7 @@ extern "C" long long sub_140e5b6e0(void* p1, long long* a2) {
     t += ampFunctionTreeStats->unk16 * 0x5D02F409D62AEE81ULL;
     hash = t + ampFunctionTreeStats->unk10 - 0x514D9AFBC3E934FBLL;
 
-    table = (long long*)*a2;
+    table = (long long*)*tableRef;
     if (!table)
         goto nolookup;
     slotIndex = hash & (unsigned long long)table[1];
@@ -76,9 +76,9 @@ extern "C" long long sub_140e5b6e0(void* p1, long long* a2) {
         table[3 * result + 4] = newRoot;
     } else {
     nolookup:
-        result = GHashSetBase_Add_57740(a2, a2, (void*)&ampFunctionTreeStats->unk10, hash);
+        result = GHashSetBase_Add_57740(tableRef, tableRef, (void*)&ampFunctionTreeStats->unk10, hash);
     }
     for (i = 0; i < ampFunctionTreeStats->unk38; ++i)
-        result = sub_140e5b6e0(((void**)ampFunctionTreeStats->unk30)[i], a2);
+        result = sub_140e5b6e0(((void**)ampFunctionTreeStats->unk30)[i], tableRef);
     return result;
 }

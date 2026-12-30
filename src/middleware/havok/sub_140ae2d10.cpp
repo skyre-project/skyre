@@ -15,13 +15,14 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void hkStringPtr_dtor(void* p, __int64 a2, __int64 a3, __int64 a4);  // 140aa77d0
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkbDetectCloseToGroundModifier* sub_140ae2d10(hkbDetectCloseToGroundModifier* self, __int64 a2, __int64 a3, __int64 a4) {
-    char flags = a2;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbDetectCloseToGroundModifier* sub_140ae2d10(hkbDetectCloseToGroundModifier* self, __int64 deleteFlags /* src: GUESS (high) */, __int64 a3, __int64 a4) {
+    char flags = deleteFlags;
     hkbEventPayload* payload = self->closeToGroundEvent.payload;
     if (payload)
         hkReferencedObject_RemoveReference((RefObj*)payload);
     self->closeToGroundEvent.payload = 0;
-    hkStringPtr_dtor(&self->name, a2, a3, a4);
+    hkStringPtr_dtor(&self->name, deleteFlags, a3, a4);
     hkbNode_dtor_d1a70((Obj*)self);
     if ((flags & 1) == 0)
         return self;
@@ -30,13 +31,13 @@ extern "C" hkbDetectCloseToGroundModifier* sub_140ae2d10(hkbDetectCloseToGroundM
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int v8;
+    unsigned int allocSize;
     if (memSizeAndFlags == 0xFFFF)
-        v8 = 0x78;
+        allocSize = 0x78;
     else
-        v8 = memSizeAndFlags;
+        allocSize = memSizeAndFlags;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(self, v8);
+    obj->blockFree(self, allocSize);
     return self;
 }

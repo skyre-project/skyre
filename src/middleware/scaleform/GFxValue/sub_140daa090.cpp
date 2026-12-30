@@ -68,7 +68,7 @@ struct Struct_RelinkNode_result {
     long long unk08;  // 08
 };
 }
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long owner, long long p2);  // 140d10210
 
 namespace {
 __forceinline long long RelinkNode(char* node, char* a2) {
@@ -93,18 +93,18 @@ __forceinline long long RelinkNode(char* node, char* a2) {
 }
 }
 
-extern "C" long long sub_140daa090(Struct_140da9f90* a1, long long a2) {
+extern "C" long long sub_140daa090(Struct_140da9f90* objectBase /* src: GUESS (medium) */, long long scanContext /* src: GUESS (medium) */) {
     long long result;
     char* n;
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)a1, a2);
-    n = (char*)a1->unk78;
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)objectBase, scanContext);
+    n = (char*)objectBase->unk78;
     if (n)
-        result = RelinkNode(n, (char*)a2);
-    n = (char*)a1->unk80;
+        result = RelinkNode(n, (char*)scanContext);
+    n = (char*)objectBase->unk80;
     if (n)
-        result = RelinkNode(n, (char*)a2);
-    n = (char*)a1->unk88;
+        result = RelinkNode(n, (char*)scanContext);
+    n = (char*)objectBase->unk88;
     if (n)
-        result = RelinkNode(n, (char*)a2);
+        result = RelinkNode(n, (char*)scanContext);
     return result;
 }

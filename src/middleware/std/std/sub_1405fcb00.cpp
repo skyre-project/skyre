@@ -2,8 +2,8 @@
 // Scalar deleting-dtor thunk: if (flags & 1) free(this, 0x48); return this.
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" long long sub_1405fcb00(long long a1, char flags /* src: GUESS (medium) */) {
+extern "C" long long sub_1405fcb00(long long self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     if (flags & 1)
-        ((void (*)(long long, unsigned int))operator_delete_sized)(a1, 0x48u);
-    return a1;
+        ((void (*)(long long, unsigned int))operator_delete_sized)(self, 0x48u);
+    return self;
 }

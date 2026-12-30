@@ -7,15 +7,16 @@
 
 extern "C" void* DAT_14325a8f8;
 
-extern "C" void sub_140aa9a40(clib::hkMultiThreadCheck* a1) {
-    if (!(a1->markCount & 0x8000)) {
-        void* v2 = hkMultiThreadCheck_m_criticalSection;
-        if (v2) {
-            EnterCriticalSection((LPCRITICAL_SECTION)v2);
-            a1->markBitStack >>= 1;
-            if (--a1->markCount == 0)
-                a1->threadId = 0xFFFFFFF1;
-            LeaveCriticalSection((LPCRITICAL_SECTION)v2);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140aa9a40(clib::hkMultiThreadCheck* check /* src: GUESS (high) */) {
+    if (!(check->markCount & 0x8000)) {
+        void* criticalSection = hkMultiThreadCheck_m_criticalSection;
+        if (criticalSection) {
+            EnterCriticalSection((LPCRITICAL_SECTION)criticalSection);
+            check->markBitStack >>= 1;
+            if (--check->markCount == 0)
+                check->threadId = 0xFFFFFFF1;
+            LeaveCriticalSection((LPCRITICAL_SECTION)criticalSection);
         }
     }
 }

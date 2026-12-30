@@ -10,10 +10,10 @@ static_assert(sizeof(Struct_140d75f20_a1) == 0x10, "Struct_140d75f20_a1 layout")
 }
 extern "C" __int64 GEvent_PulseEvent(void* p);  // 140d761f0
 
-extern "C" __int64 sub_140d75f20(Struct_140d75f20_a1* a1) {
-    void* obj = a1->unk00;
+extern "C" __int64 sub_140d75f20(Struct_140d75f20_a1* pulseOwner /* src: GUESS (medium) */) {
+    void* obj = pulseOwner->unk00;
     __int64 result = (*(__int64 (**)(void*))(*(char**)obj + 8))(obj);
     if ((char)result)
-        return GEvent_PulseEvent(a1->unk08);
+        return GEvent_PulseEvent(pulseOwner->unk08);
     return result;
 }

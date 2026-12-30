@@ -5,12 +5,12 @@
 
 extern "C" unsigned int WaitForHandleInfinite(void* p);  // 140c03c10
 
-extern "C" unsigned int sub_1410e4f40(hkCpuJobThreadPool* a1) {
+extern "C" unsigned int sub_1410e4f40(hkCpuJobThreadPool* threadPool /* src: GUESS (high) */) {
     unsigned int result;
-    if (a1->isRunning) {
-        for (int i = 0; i < a1->sharedThreadData.numThreads; ++i)
-            result = WaitForHandleInfinite(&a1->sharedThreadData.workerThreadFinished.semaphore);
-        a1->isRunning = 0;
+    if (threadPool->isRunning) {
+        for (int i = 0; i < threadPool->sharedThreadData.numThreads; ++i)
+            result = WaitForHandleInfinite(&threadPool->sharedThreadData.workerThreadFinished.semaphore);
+        threadPool->isRunning = 0;
     }
     return result;
 }

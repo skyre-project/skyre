@@ -5,8 +5,9 @@
 
 extern "C" hkMemoryResourceHandle* hkMemoryResourceHandle_ctor_32ba0(void* out, int flag);  // 140b32ba0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140b2f410(void) {
-    unsigned long long v1[7];
-    hkMemoryResourceHandle_ctor_32ba0(v1, 0);
-    return (long long)v1[0];
+    unsigned long long handle[7];
+    hkMemoryResourceHandle_ctor_32ba0(handle, 0);
+    return (long long)handle[0];
 }

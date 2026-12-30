@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1414810d0_self) == 0x198, "Struct_1414810d0_self lay
 extern "C" char DAT_141b20ca8[];
 extern "C" char DAT_141b20cf8[];
 extern "C" char DAT_141b20d08[];
-extern "C" void* bnet_StepsOperation_ctor(void* a1);  // 1413a4710
+extern "C" void* bnet_StepsOperation_ctor(void* self);  // 1413a4710
 extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 
 namespace {
@@ -51,24 +51,24 @@ struct EhGuard {
 };
 }
 
-extern "C" void* sub_1414810d0(Struct_1414810d0_self* self, void* a2, void* a3, void* a4, void* a5, void* a6,
-                               __m128i* bufferPtr /* src: GUESS (medium) */, void** a8, void* onDone /* src: GUESS (medium) */, void** a10) {
+extern "C" void* sub_1414810d0(Struct_1414810d0_self* self, void* socket /* src: GUESS (low) */, void* host /* src: GUESS (low) */, void* port /* src: GUESS (low) */, void* service /* src: GUESS (low) */, void* flags /* src: GUESS (low) */,
+                               __m128i* bufferPtr /* src: GUESS (medium) */, void** timeoutRef /* src: GUESS (low) */, void* onDone /* src: GUESS (medium) */, void** objRef /* src: GUESS (low) */) {
     EhGuard g(((char*)self));
     bnet_StepsOperation_ctor(self);
     bnet_Subscription_ctor(&self->unk120);
     self->unk00 = bnet_SecureSocket_ReceiveOp_vftable;
     self->unk18 = bnet_SecureSocket_ReceiveOp_vftable_for_IJobCollection;
     self->unk120 = bnet_SecureSocket_ReceiveOp_vftable_for_Observable;
-    self->unk148 = a2;
-    self->unk150 = a3;
-    self->unk158 = a4;
-    self->unk160 = a5;
-    self->unk168 = a6;
+    self->unk148 = socket;
+    self->unk150 = host;
+    self->unk158 = port;
+    self->unk160 = service;
+    self->unk168 = flags;
     _mm_storeu_si128((__m128i*)&self->unk170, _mm_loadu_si128(bufferPtr));
     self->unk180 = 0;
-    self->unk188 = *a8;
+    self->unk188 = *timeoutRef;
     ((void (*)(void*, void*))(*(void***)onDone)[3])(onDone, &self->unk190);
-    void* obj = *a10;
+    void* obj = *objRef;
     ((void (*)(void*))(*(void***)obj)[2])(obj);
     self->unk190->unk78 = self->unk128;
     return self;

@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140a86890_a1) == 0x10, "Struct_140a86890_a1 layout")
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void* std_Tree_std_string_Json_Value_Insert_nohint(void** a1, void* a2, bool a3, void* a4);  // 140a7a6a0
-extern "C" void std_Tree_std_string_Json_Value_Erase(void* a1, void* a2);  // 140a7e7f0
+extern "C" void std_Tree_std_string_Json_Value_Erase(void* a1, void* root);  // 140a7e7f0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 extern "C" __m128i DAT_141b5c0d0;
@@ -57,29 +57,29 @@ struct StdString {
 
 }  // namespace
 
-extern "C" void sub_140a86890(Struct_140a86890_a1* a1) {
-    void** head = (void**)a1->unk00;
-    std_Tree_std_string_Json_Value_Erase(a1, head[1]);
-    *((void***)a1->unk00 + 1) = head;
-    *(void***)a1->unk00 = head;
-    *((void***)a1->unk00 + 2) = head;
-    a1->unk08 = 0;
+extern "C" void sub_140a86890(Struct_140a86890_a1* self /* src: GUESS (high) */) {
+    void** head = (void**)self->unk00;
+    std_Tree_std_string_Json_Value_Erase(self, head[1]);
+    *((void***)self->unk00 + 1) = head;
+    *(void***)self->unk00 = head;
+    *((void***)self->unk00 + 2) = head;
+    self->unk08 = 0;
 
     char pad[16];
     {
         StdString s("indentation", 0xB);
-        std_Tree_std_string_Json_Value_Insert_nohint((void**)a1, pad, false, &s);
+        std_Tree_std_string_Json_Value_Insert_nohint((void**)self, pad, false, &s);
     }
     {
         StdString s("commentStyle", 0xC);
-        std_Tree_std_string_Json_Value_Insert_nohint((void**)a1, pad, false, &s);
+        std_Tree_std_string_Json_Value_Insert_nohint((void**)self, pad, false, &s);
     }
     {
         StdString s("enableYAMLCompatibility", 0x17);
-        std_Tree_std_string_Json_Value_Insert_nohint((void**)a1, pad, false, &s);
+        std_Tree_std_string_Json_Value_Insert_nohint((void**)self, pad, false, &s);
     }
     {
         StdString s("dropNullPlaceholders", 0x14);
-        std_Tree_std_string_Json_Value_Insert_nohint((void**)a1, pad, false, &s);
+        std_Tree_std_string_Json_Value_Insert_nohint((void**)self, pad, false, &s);
     }
 }

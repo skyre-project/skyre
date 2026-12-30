@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_140ca5020_a1) == 0x18, "Struct_140ca5020_a1 layout")
 }
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 
-extern "C" char* sub_140ca5020(Struct_140ca5020_a1* a1) {
-    hkStringPtr_ctor_a76c0((char*)a1);
-    a1->unk14 = 0x80000000u;
-    a1->unk08 = 0;
-    a1->unk10 = 0;
-    return (char*)a1;
+extern "C" char* sub_140ca5020(Struct_140ca5020_a1* strBuf /* src: GUESS (medium) */) {
+    hkStringPtr_ctor_a76c0((char*)strBuf);
+    strBuf->unk14 = 0x80000000u;
+    strBuf->unk08 = 0;
+    strBuf->unk10 = 0;
+    return (char*)strBuf;
 }

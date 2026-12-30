@@ -15,17 +15,17 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_14012c220(Struct_14012c220_a1* a1) {
+extern "C" void sub_14012c220(Struct_14012c220_a1* arrayStorage /* src: GUESS (medium) */) {
   try {
-    if (a1->unk00) {
-      BSTArrayHeapAllocator_Deallocate((void**)a1);
-      a1->unk10 = 0;
-      BSTArrayBase_dtor_e0ca0((char*)&a1->unk10);
+    if (arrayStorage->unk00) {
+      BSTArrayHeapAllocator_Deallocate((void**)arrayStorage);
+      arrayStorage->unk10 = 0;
+      BSTArrayBase_dtor_e0ca0((char*)&arrayStorage->unk10);
     } else {
-      BSTArrayBase_dtor_e0ca0((char*)&a1->unk10);
+      BSTArrayBase_dtor_e0ca0((char*)&arrayStorage->unk10);
     }
   } catch (...) {
     throw;
   }
-  BSTArrayHeapAllocator_dtor(a1);
+  BSTArrayHeapAllocator_dtor(arrayStorage);
 }

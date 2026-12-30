@@ -152,14 +152,14 @@ struct Q;
 }
 
 extern "C" long long* std_vector_ctor_6cc70(long long* self, long long* other);  // 14126cc70
-extern "C" void* bnet_Buffer_dtor_6e050(void** a1);  // 14126e050
+extern "C" void* bnet_Buffer_dtor_6e050(void** self);  // 14126e050
 extern "C" Vec32* std_vector_int_assign_6fae0(Vec32* self, const Vec32* right);  // 14126fae0
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);  // 14128b8d0
 extern "C" const char* bnet_GetLanguageTag_Thunk(__int64 aw1);  // 14128f360
 extern "C" void* JsonText_FromUInt64(void* a1, unsigned long long a2, void* a3, void* a4);  // 1413003d0
 extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
-extern "C" void JsonWriter_WriteKeyAndText(char* self, void* a2, void* text);  // 1413005f0
+extern "C" void JsonWriter_WriteKeyAndText(char* self, void* key, void* text);  // 1413005f0
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
 extern "C" char JsonWriter_BeginArray_Named(char* self, const char* text);  // 141300c80
 extern "C" long long JsonWriter_EndArray(long long* writer);  // 141300d40

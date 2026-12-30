@@ -57,7 +57,7 @@ extern "C" void FindContentFileByFullName(void* out, const char* s);  // 1405889
 extern "C" unsigned long long BNETRequester_StartRequest_f63a0(long long self, unsigned requestCode, unsigned char* srcName, unsigned a4, unsigned a5, void** a6);  // 1405f63a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" unsigned DownloadQueue_Add(void* a1, void* a2);  // 14059df30
+extern "C" unsigned DownloadQueue_Add(void* arrayOwner, void* sourceEntry);  // 14059df30
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" char DAT_141b58020[];
@@ -66,6 +66,7 @@ extern "C" void* DAT_143211008;
 extern "C" int DAT_143211018;
 extern "C" long long DAT_1432049c0;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14059bc40() {
     for (unsigned i = 0; i < (unsigned)g_MarketplaceDataProducer_Shutdown_BSTArrayBase_2; ++i) {
         char* base = (char*)g_DownloadQueue_Update_BSTArrayHeapAllocator;
@@ -73,28 +74,28 @@ extern "C" void sub_14059bc40() {
         PairGuard g;
         FindContentFileByFullName(&g.p, r->name ? r->name : (char*)str_Empty_19);
         if (g.p.a) {
-            Pair v12;
-            v12.a = 0;
-            v12.b = 0;
+            Pair ownerPair;
+            ownerPair.a = 0;
+            ownerPair.b = 0;
             if (g.p.b)
                 _InterlockedIncrement(&g.p.b->rc1);
-            v12 = g.p;
+            ownerPair = g.p;
             BNETRequester_StartRequest_f63a0(g_pRequester, 0x12d,
                                              (unsigned char*)(r->name ? r->name : (char*)str_Empty_19),
-                                             r->i14, r->i18, (void**)&v12);
+                                             r->i14, r->i18, (void**)&ownerPair);
             char* n2 = r->name ? r->name : (char*)str_Empty_19;
-            int v7 = r->i18;
-            int v8 = r->i14;
-            unsigned char v9 = r->b10;
-            Ctx v13;
-            v13.s = 0;
-            v13.n = 0;
-            BSString_Set_0d710((BSStr*)&v13, n2, 0);
-            v13.c = v9;
-            v13.i1 = v8;
-            v13.i2 = v7;
-            DownloadQueue_Add(g_pSourceEntry, &v13);
-            FreeBlockAndNull((void**)&v13);
+            int extraSize = r->i18;
+            int extraCount = r->i14;
+            unsigned char contentFlag = r->b10;
+            Ctx contextRec;
+            contextRec.s = 0;
+            contextRec.n = 0;
+            BSString_Set_0d710((BSStr*)&contextRec, n2, 0);
+            contextRec.c = contentFlag;
+            contextRec.i1 = extraCount;
+            contextRec.i2 = extraSize;
+            DownloadQueue_Add(g_pSourceEntry, &contextRec);
+            FreeBlockAndNull((void**)&contextRec);
             if (g_MarketplaceDataProducer_Shutdown_BSTArrayBase_2 == 1) {
                 if (g_DownloadQueue_Update_BSTArrayHeapAllocator) {
                     FreeBlockAndNull((void**)g_DownloadQueue_Update_BSTArrayHeapAllocator);

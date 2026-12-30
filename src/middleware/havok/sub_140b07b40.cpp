@@ -98,6 +98,7 @@ extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 extern "C" float DAT_141867468;
 extern "C" __m128 xmmword_141B5C730;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** context, char** output) {
     void* physicsInterface = hkbCharacter_getRaycastInterface(*context);
     Struct_140b07b40_v7* attachedBody = nullptr;
@@ -114,10 +115,10 @@ extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** conte
         float dist = kFloat_3p40282e38;
         Struct_140b07b40_v12* character = (Struct_140b07b40_v12*)*context;
 
-        __m128 v23;
+        __m128 castEnd;
         __m128 castStart;
         __m128 hitNormal;
-        __m128 v26[6];
+        __m128 modelBones[6];
         char castResult;
 
         __m128 bonePosition;
@@ -131,24 +132,24 @@ extern "C" void sub_140b07b40(hkbDetectCloseToGroundModifier* self, void** conte
             castStart = bonePosition;
         } else {
             void* r8_ptr = character->unk50->unk20;
-            hkbGeneratorOutputUtils_calcBoneModelSpace(animBoneIndex, output, r8_ptr, v26);
+            hkbGeneratorOutputUtils_calcBoneModelSpace(animBoneIndex, output, r8_ptr, modelBones);
             Struct_140b07b40_rax_ptr* rax_ptr = (Struct_140b07b40_rax_ptr*)*output;
-            hkVector4_setTransformedPos_a7390(&castStart, (__m128*)((char*)rax_ptr + (int16_t)rax_ptr->unk14), v26);
+            hkVector4_setTransformedPos_a7390(&castStart, (__m128*)((char*)rax_ptr + (int16_t)rax_ptr->unk14), modelBones);
             bonePosition = castStart;
         }
 
         __m128 negatedDistance = _mm_xor_ps(_mm_set_ss(self->raycastDistanceDown), xmmword_141B5C730);
-        v23 = bonePosition;
+        castEnd = bonePosition;
         __m128* dir = hkbContext_getWorldUpWS(context);
         __m128 shuf = _mm_shuffle_ps(negatedDistance, negatedDistance, 0);
-        v23 = _mm_add_ps(v23, _mm_mul_ps(shuf, *dir));
+        castEnd = _mm_add_ps(castEnd, _mm_mul_ps(shuf, *dir));
 
         char* lock1 = hkbContext_getWorld(context);
         hkpWorld_lock((__int64)lock1);
 
         typedef char*(__fastcall * VFunc8)(void*, char*, __m128*, __m128*, uint32_t, float*, __m128*);
         VFunc8 fn = *(VFunc8*)&((Struct_140b07b40_physicsInterface*)(*(char**)physicsInterface))->unk08[0];
-        char* hit_res = fn(physicsInterface, &castResult, &castStart, &v23, self->collisionFilterInfo, &dist, &hitNormal);
+        char* hit_res = fn(physicsInterface, &castResult, &castStart, &castEnd, self->collisionFilterInfo, &dist, &hitNormal);
         bool hit = (*hit_res != 0);
 
         char* lock2 = hkbContext_getWorld(context);

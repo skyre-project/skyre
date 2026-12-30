@@ -89,7 +89,7 @@ static_assert(sizeof(Struct_140ea0510_a1) == 0xD0, "Struct_140ea0510_a1 layout")
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140ea0510(Struct_140ea0510_a1* self, unsigned short* band /* src: GUESS (medium) */, short a3, short a4) {
+extern "C" void* sub_140ea0510(Struct_140ea0510_a1* self, unsigned short* band /* src: GUESS (medium) */, short startX /* src: GUESS (medium) */, short startY /* src: GUESS (medium) */) {
     Struct_140ea0510_v4* unk38 = (Struct_140ea0510_v4*)self->unk38;
     if (unk38) {
         self->unk38 = unk38->unk00;
@@ -137,8 +137,8 @@ extern "C" void* sub_140ea0510(Struct_140ea0510_a1* self, unsigned short* band /
     unk38->unk10 = unkC0;
     unk38->unk38 = band;
     unk38->unk40 = band[0];
-    unk38->unk42 = a3;
-    unk38->unk44 = a4;
+    unk38->unk42 = startX;
+    unk38->unk44 = startY;
     unk38->unk46 = 0;
     unkC0->unk00 = 0;
     unkC0->unk08 = 0;

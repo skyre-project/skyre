@@ -82,6 +82,7 @@ extern "C" char DAT_1419c09c0[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
 extern "C" void hkbRotateCharacterModifierUtils_modifyInternal(void* a, void* b, void* c, void* d);  // 140b29250
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b17330(hkbRotateCharacterModifier* modifier /* src: GUESS (medium) */, void** context /* name src: FO4_PDB */, void** inOut /* name src: FO4_PDB */) {
     Struct_140b17330_value* value = (Struct_140b17330_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b17330_cur* cur = (Struct_140b17330_cur*)value->unk08;
@@ -99,13 +100,13 @@ extern "C" void* sub_140b17330(hkbRotateCharacterModifier* modifier /* src: GUES
                                                    p->unk40 + 0x30,
                                                    (char*)obj + obj->unk14);
     void* result = TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b17330_v10* v10 = (Struct_140b17330_v10*)result;
-    Struct_140b17330_v11* v11 = (Struct_140b17330_v11*)v10->unk08;
-    if ((unsigned long long)v11 < v10->unk18) {
-        v11->unk00 = str_Et;
+    Struct_140b17330_v10* monitorStream = (Struct_140b17330_v10*)result;
+    Struct_140b17330_v11* record = (Struct_140b17330_v11*)monitorStream->unk08;
+    if ((unsigned long long)record < monitorStream->unk18) {
+        record->unk00 = str_Et;
         unsigned long long t = __rdtsc();
-        v11->unk08 = t;
-        v10->unk08 = (unsigned long long)&v11->unk10;
+        record->unk08 = t;
+        monitorStream->unk08 = (unsigned long long)&record->unk10;
     }
     return result;
 }

@@ -110,7 +110,7 @@ struct TagfileWriteOpts {
 
 }  // namespace
 
-extern "C" void sub_141159c20(char* a1, void* a2, bool a3, bool a4, int a5) {
+extern "C" void sub_141159c20(char* archive /* src: GUESS (medium) */, void* sourceObj /* src: GUESS (medium) */, bool writeLength /* src: GUESS (medium) */, bool usePackfile /* src: GUESS (medium) */, int packOptions /* src: GUESS (medium) */) {
     Struct_141159c20_tls* tls = (Struct_141159c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141159c20_cur* cur = (Struct_141159c20_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -129,16 +129,16 @@ extern "C" void sub_141159c20(char* a1, void* a2, bool a3, bool a4, int a5) {
     hkOstream_ctor_aedb0(&writer, &buf);
 
     void* reg = (*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
-    void* klass = (*(void* (**)(void*, void*))(*(char**)reg + 0x20))(reg, a2);
+    void* klass = (*(void* (**)(void*, void*))(*(char**)reg + 0x20))(reg, sourceObj);
 
     TagfileWriterOrOpts u;
     char serializer[0x88];
     void* topObj;
     TagfileWriteOpts tagOpts;
 
-    if (!a4) {
+    if (!usePackfile) {
         hkDataWorldNative_ctor(serializer, 0);
-        hkDataWorldNative_setContents(serializer, a2, klass);
+        hkDataWorldNative_setContents(serializer, sourceObj, klass);
         void* streamTarget = writer.arr;
         tagOpts.flags = 0x100;
         u.field8 = 0x1ffff;
@@ -151,15 +151,15 @@ extern "C" void sub_141159c20(char* a1, void* a2, bool a3, bool a4, int a5) {
     } else {
         *(uint32_t*)&u.vftable = 0;
         sub_140b2f430((char*)&u.vftable + 4);
-        *((int*)&u.vftable + 1) = a5;
+        *((int*)&u.vftable + 1) = packOptions;
         *(uint16_t*)&u.field8 = 0;
         u.field10 = 0;
-        hkSerializeUtil_savePackfile(a2, klass, writer.arr, &u, nullptr, 0);
+        hkSerializeUtil_savePackfile(sourceObj, klass, writer.arr, &u, nullptr, 0);
     }
 
     int totalBytes = buf.size + 5;
-    if (a3) {
-        hkOArchive_write32u(a1, totalBytes);
+    if (writeLength) {
+        hkOArchive_write32u(archive, totalBytes);
     }
 
     Struct_141159c20_tls* tls2 = (Struct_141159c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
@@ -170,9 +170,9 @@ extern "C" void sub_141159c20(char* a1, void* a2, bool a3, bool a4, int a5) {
         tls2->unk08 = (uint64_t)&cur2->unk10;
     }
 
-    hkOArchive_write8u(a1, 0x40);
-    hkOArchive_write32((long long)a1, buf.size);
-    hkOArchive_writeRaw(a1, buf.data, buf.size);
+    hkOArchive_write8u(archive, 0x40);
+    hkOArchive_write32((long long)archive, buf.size);
+    hkOArchive_writeRaw(archive, buf.data, buf.size);
 
     Struct_141159c20_tls* tls3 = (Struct_141159c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141159c20_cur3* cur3 = (Struct_141159c20_cur3*)tls3->unk08;

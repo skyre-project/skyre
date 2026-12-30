@@ -5,7 +5,7 @@
 extern "C" void GArrayData_Resize_ce290(void* self, unsigned long long n);  // 140dce290
 extern "C" long long GArrayData_PushBack(void* a, void* b);  // 140dcdcc0
 
-extern "C" long long sub_140dcd410(GASSharedObjectLoader* a1) {
-    GArrayData_Resize_ce290(&a1->unk20, 0);
-    return GArrayData_PushBack(&a1->unk20, &a1->unk18);
+extern "C" long long sub_140dcd410(GASSharedObjectLoader* loaderObject /* src: GUESS (high) */) {
+    GArrayData_Resize_ce290(&loaderObject->unk20, 0);
+    return GArrayData_PushBack(&loaderObject->unk20, &loaderObject->unk18);
 }

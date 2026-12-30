@@ -6,15 +6,15 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141b00cd8[];
 extern "C" char DAT_141b00cf8[];
 
-extern "C" void** sub_14138d0f0(void** a1) {
+extern "C" void** sub_14138d0f0(void** source /* src: GUESS (high) */) {
     void** r = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     r[0] = bnet_std_Functional_CloseConnection_Base_vftable;
     r[1] = 0;
     r[2] = 0;
-    r[1] = a1[0];
-    r[2] = a1[1];
-    a1[0] = 0;
-    a1[1] = 0;
+    r[1] = source[0];
+    r[2] = source[1];
+    source[0] = 0;
+    source[1] = 0;
     r[0] = bnet_std_Functional_CloseConnection_vftable;
     return r;
 }

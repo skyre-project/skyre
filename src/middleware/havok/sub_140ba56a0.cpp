@@ -17,21 +17,21 @@ extern "C" char DAT_1419e68e0[];
 extern "C" char DAT_1419e68b0[];
 extern "C" char DAT_141820b98[];
 
-extern "C" void** sub_140ba56a0(hkpConstrainedSystemFilter* a1) {
-    *(void**)a1 = hkpConstrainedSystemFilter_vftable;
-    *(void**)&static_cast<hkpCollidableCollidableFilter&>(*a1) = hkpConstrainedSystemFilter_vftable_10;
-    *(void**)&static_cast<hkpShapeCollectionFilter&>(*a1) = hkpConstrainedSystemFilter_vftable_18;
-    *(void**)&static_cast<hkpRayShapeCollectionFilter&>(*a1) = hkpConstrainedSystemFilter_vftable_20;
-    *(void**)&static_cast<hkpRayCollidableFilter&>(*a1) = hkpConstrainedSystemFilter_vftable_28;
-    *(void**)&static_cast<hkpConstraintListener&>(*a1) = hkpConstrainedSystemFilter_vftable_48;
-    hkpCollisionFilter* v2 = a1->otherFilter;
+extern "C" void** sub_140ba56a0(hkpConstrainedSystemFilter* self /* src: GUESS (high) */) {
+    *(void**)self = hkpConstrainedSystemFilter_vftable;
+    *(void**)&static_cast<hkpCollidableCollidableFilter&>(*self) = hkpConstrainedSystemFilter_vftable_10;
+    *(void**)&static_cast<hkpShapeCollectionFilter&>(*self) = hkpConstrainedSystemFilter_vftable_18;
+    *(void**)&static_cast<hkpRayShapeCollectionFilter&>(*self) = hkpConstrainedSystemFilter_vftable_20;
+    *(void**)&static_cast<hkpRayCollidableFilter&>(*self) = hkpConstrainedSystemFilter_vftable_28;
+    *(void**)&static_cast<hkpConstraintListener&>(*self) = hkpConstrainedSystemFilter_vftable_48;
+    hkpCollisionFilter* v2 = self->otherFilter;
     if (v2)
         hkReferencedObject_RemoveReference((RefObj*)v2);
-    *(void**)&static_cast<hkpConstraintListener&>(*a1) = hkpConstraintListener_vftable;
-    *(void**)&static_cast<hkpRayCollidableFilter&>(*a1) = hkpRayCollidableFilter_vftable;
-    *(void**)&static_cast<hkpRayShapeCollectionFilter&>(*a1) = hkpRayShapeCollectionFilter_vftable;
-    *(void**)&static_cast<hkpShapeCollectionFilter&>(*a1) = hkpShapeCollectionFilter_vftable;
-    *(void**)&static_cast<hkpCollidableCollidableFilter&>(*a1) = hkpCollidableCollidableFilter_vftable;
-    *(void**)a1 = hkBaseObject_vftable;
+    *(void**)&static_cast<hkpConstraintListener&>(*self) = hkpConstraintListener_vftable;
+    *(void**)&static_cast<hkpRayCollidableFilter&>(*self) = hkpRayCollidableFilter_vftable;
+    *(void**)&static_cast<hkpRayShapeCollectionFilter&>(*self) = hkpRayShapeCollectionFilter_vftable;
+    *(void**)&static_cast<hkpShapeCollectionFilter&>(*self) = hkpShapeCollectionFilter_vftable;
+    *(void**)&static_cast<hkpCollidableCollidableFilter&>(*self) = hkpCollidableCollidableFilter_vftable;
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

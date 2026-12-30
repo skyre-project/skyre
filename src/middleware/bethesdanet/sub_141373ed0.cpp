@@ -19,20 +19,21 @@ extern "C" void bnet_Request_AddHeader_d4890(void* self, void* token);  // 1413d
 extern "C" void bnet_Request_AddHeader_d41b0(void* self, void* a2);  // 1413d41b0
 extern "C" void* bnet_GetPlatformName(int id);  // 141309ae0
 
-extern "C" void* sub_141373ed0(Struct_14134dc00* self, void* token /* src: GUESS (medium) */, void** a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141373ed0(Struct_14134dc00* self, void* token /* src: GUESS (medium) */, void** callbackRef /* src: GUESS (medium) */) {
     unsigned char b = 1;
     unsigned char a = 0;
     bnet_Request_ctor_d39a0(self, 0xA, "/ugcmods/v2/update_first_party_entitlements", 1, a, b);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
-    self->unk23028 = a3[0];
-    self->unk23030 = a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    self->unk23028 = callbackRef[0];
+    self->unk23030 = callbackRef[1];
+    callbackRef[0] = 0;
+    callbackRef[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4a520(self);
-    void* v9 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, L"Accept", &v9);
+    void* acceptType = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, L"Accept", &acceptType);
     self->unk00 = DAT_141afa9d8;
     bnet_Request_AddStandardHeaders(self);
     bnet_Request_AddHeader_d4890(self, token);

@@ -1,7 +1,7 @@
 // name: bnet::Mods::DeleteUploadStatusResponse_14135c0a0  // src: GUESS (confidence: medium) (runs the destructor bnet::Mods::UploadStatusResponse::~UploadStatusResponse and frees the object)
 // sub_14135c0a0: null-guarded call to sub_14135c560, then optional hook dispatch via DAT_143356370.
 #include "global_names.h"  // global names
-extern "C" void* bnet_Mods_UploadStatusResponse_dtor(void* a1);  // 14135c560
+extern "C" void* bnet_Mods_UploadStatusResponse_dtor(void* self);  // 14135c560
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 

@@ -137,20 +137,21 @@ extern "C" char DAT_143262a70[];
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" unsigned hkJobQueue_processAllJobs(char* a1);  // 140bf9330
+extern "C" unsigned hkJobQueue_processAllJobs(char* queue);  // 140bf9330
 extern "C" unsigned long long* hkpContinuousSimulation_processAgentNnEntries(void* self, void** entries, int numEntries, char* collisionInput, void* island, int collisionQualityOverride);  // 1410d7820
 extern "C" int* hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(hkpMultiThreadedSimulation* self, __int64 entries, __int64 collisionInput, int* info, char collisionQualityOverride, __int64 postCollideJobOut);  // 1410dba50
 extern "C" long long hkCpuPostCollideJob(long long* threads, void* queue, char* job);  // 14110c490
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410db630(
-    hkpMultiThreadedSimulation* a1,
+    hkpMultiThreadedSimulation* sim /* src: GUESS (medium) */,
     void** entries /* src: GUESS (medium) */,
     int totalCount /* src: GUESS (low) */,
     Entry* groups /* src: GUESS (low) */,
     int numGroups /* src: GUESS (low) */,
-    char* a6,
+    char* collisionIn /* src: GUESS (medium) */,
     int collisionQualityOverride /* src: GUESS (medium) */) {
-    if (a1->unk128 != nullptr && totalCount > ((hkpWorld*)((void*)a1->world))->maxNumToiCollisionPairsSinglethreaded) {
+    if (sim->unk128 != nullptr && totalCount > ((hkpWorld*)((void*)sim->world))->maxNumToiCollisionPairsSinglethreaded) {
         Entry* special = nullptr;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int allocSize = ((numGroups << 6) + 0x7F) & ~0x7F;
@@ -167,10 +168,10 @@ extern "C" void sub_1410db630(
             char* curOut = buf;
             Entry* curIn = groups;
             do {
-                if (curIn->ptr == (void*)((hkpWorld*)((void*)a1->world))->fixedIsland) {
+                if (curIn->ptr == (void*)((hkpWorld*)((void*)sim->world))->fixedIsland) {
                     special = curIn;
                 } else {
-                    hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(a1, (__int64)entries, (__int64)a6, (int*)curIn, collisionQualityOverride, (__int64)curOut);
+                    hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(sim, (__int64)entries, (__int64)collisionIn, (int*)curIn, collisionQualityOverride, (__int64)curOut);
                 }
                 curOut += 0x40;
                 curIn += 1;
@@ -178,9 +179,9 @@ extern "C" void sub_1410db630(
             } while (count);
         }
 
-        hkJobQueue_processAllJobs((char*)a1->unk128);
+        hkJobQueue_processAllJobs((char*)sim->unk128);
 
-        hkpWorld* v18 = (hkpWorld*)(void*)a1->world;
+        hkpWorld* v18 = (hkpWorld*)(void*)sim->world;
         BatchContext ctx;
         ctx.sub.f0C = 0;
         ctx.sub.f78 = 0;
@@ -206,28 +207,28 @@ extern "C" void sub_1410db630(
         ctx.sub.f89 = src->f89;
         ctx.sub.f90 = src->f90;
 
-        uint64_t v20 = (uint64_t)v18->violatedConstraintArray;
+        uint64_t violatedArr = (uint64_t)v18->violatedConstraintArray;
         ctx.f10 = v18->dynamicsStepInfo.solverInfo.deltaTime;
         ctx.f14 = v18->dynamicsStepInfo.solverInfo.deltaTime * v18->dynamicsStepInfo.solverInfo.invNumMicroSteps;
         ctx.f18 = v18->dynamicsStepInfo.solverInfo.invDeltaTime;
         ctx.f24 = v18->dynamicsStepInfo.solverInfo.invNumSteps;
         ctx.f28 = v18->dynamicsStepInfo.solverInfo.invNumMicroSteps * v18->dynamicsStepInfo.solverInfo.invNumSteps;
         ctx.f60 = v18->dynamicsStepInfo.solverInfo.tau;
-        float v21 = v18->dynamicsStepInfo.solverInfo.damping;
-        ctx.f90 = v20;
-        ctx.f64 = v21;
+        float dampingVal = v18->dynamicsStepInfo.solverInfo.damping;
+        ctx.f90 = violatedArr;
+        ctx.f64 = dampingVal;
         ctx.f30 = v18->dynamicsStepInfo.solverInfo.tauDivDamp * v18->dynamicsStepInfo.solverInfo.invDeltaTime;
         ctx.f34 = v18->dynamicsStepInfo.solverInfo.damping;
         ctx.f38 = v18->dynamicsStepInfo.solverInfo.frictionTauDivDamp * v18->dynamicsStepInfo.solverInfo.invDeltaTime;
         ctx.f1C = v18_2b0->unk08;
         ctx.f20 = v18_2b0->unk0C;
 
-        __m128 v43 = _mm_load_ss((float*)&((hkpWorld*)v18)->dynamicsStepInfo.solverInfo.maxConstraintViolationSqrd);
-        ctx.f70 = _mm_shuffle_ps(v43, v43, 0);
-        ctx.f150 = (uint64_t)a1;
-        float v22 = ((SubStruct*)(void*)v18->collisionInput)->f10;
+        __m128 violSqrd = _mm_load_ss((float*)&((hkpWorld*)v18)->dynamicsStepInfo.solverInfo.maxConstraintViolationSqrd);
+        ctx.f70 = _mm_shuffle_ps(violSqrd, violSqrd, 0);
+        ctx.f150 = (uint64_t)sim;
+        float tolerance = ((SubStruct*)(void*)v18->collisionInput)->f10;
         ctx.f168 = hkpWeldingUtility_m_sinCosTable;
-        ctx.f160 = v22;
+        ctx.f160 = tolerance;
         ctx.f00 = (uint64_t)v18;
 
         if (numGroups > 0) {
@@ -247,7 +248,7 @@ extern "C" void sub_1410db630(
         }
 
         if (special != nullptr) {
-            hkpContinuousSimulation_processAgentNnEntries(a1, entries + special->offset, special->c0 + special->c1, a6, special->ptr, collisionQualityOverride);
+            hkpContinuousSimulation_processAgentNnEntries(sim, entries + special->offset, special->c0 + special->c1, collisionIn, special->ptr, collisionQualityOverride);
         }
 
         hkMemoryRouter* tls3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -262,7 +263,7 @@ extern "C" void sub_1410db630(
         if (count > 0) {
             Entry* cur = groups;
             do {
-                hkpContinuousSimulation_processAgentNnEntries(a1, entries + cur->offset, cur->c0 + cur->c1, a6, cur->ptr, collisionQualityOverride);
+                hkpContinuousSimulation_processAgentNnEntries(sim, entries + cur->offset, cur->c0 + cur->c1, collisionIn, cur->ptr, collisionQualityOverride);
                 cur += 1;
                 --count;
             } while (count);

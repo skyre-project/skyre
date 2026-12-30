@@ -14,18 +14,18 @@ static_assert(sizeof(Struct_14137e9c0_a1) == 0x28, "Struct_14137e9c0_a1 layout")
 }
 extern "C" void bnet_Messages_MessagePart_dtor(void** item);  // 14137d4a0
 
-extern "C" void sub_14137e9c0(Struct_14137e9c0_a1* a1) {
-    char* begin = a1->unk00;
-    char* end = a1->unk08;
+extern "C" void sub_14137e9c0(Struct_14137e9c0_a1* self /* src: GUESS (medium) */) {
+    char* begin = self->unk00;
+    char* end = self->unk08;
     if (begin == end) {
         unsigned long long i = 0;
-        if (a1->unk18 != 0) {
-            char* p = (char*)&a1->unk20;
+        if (self->unk18 != 0) {
+            char* p = (char*)&self->unk20;
             do {
                 bnet_Messages_MessagePart_dtor((void**)p);
                 ++i;
                 p += 0x968;
-            } while (i < a1->unk18);
+            } while (i < self->unk18);
         }
     } else {
         char* p = begin;
@@ -34,7 +34,7 @@ extern "C" void sub_14137e9c0(Struct_14137e9c0_a1* a1) {
                 bnet_Messages_MessagePart_dtor((void**)p);
             p += 0x968;
         } while (p != end);
-        a1->unk08 = a1->unk00;
+        self->unk08 = self->unk00;
     }
-    a1->unk18 = 0;
+    self->unk18 = 0;
 }

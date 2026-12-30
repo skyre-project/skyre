@@ -25,9 +25,9 @@ extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" long long* sub_1412b71c0();
-extern "C" void bnet_Mods_UpdateContentParameters_dtor(char* a1);  // 1412c8d60
+extern "C" void bnet_Mods_UpdateContentParameters_dtor(char* self);  // 1412c8d60
 extern "C" void DestroyObject_cbb40(void*** a);  // 1412cbb40
-extern "C" void* bnet_Mods_StartUpdateContentRequest(void* a1, unsigned long long a2, const char** change, ObjA4* a4);  // 1412e85b0
+extern "C" void* bnet_Mods_StartUpdateContentRequest(void* a1, unsigned long long key, const char** change, ObjA4* factory);  // 1412e85b0
 
 extern "C" void* vtbl_141adfcd8[];
 extern "C" void* vtbl_141ae0390[];
@@ -118,10 +118,10 @@ struct ReqResult {
 };
 }  // namespace
 
-extern "C" long long sub_1412c54f0(Struct_1412c54f0_a1* a1, char* update /* src: GUESS (low) */, char* src /* src: GUESS (medium) */) {
+extern "C" long long sub_1412c54f0(Struct_1412c54f0_a1* owner /* src: GUESS (medium) */, char* update /* src: GUESS (low) */, char* src /* src: GUESS (medium) */) {
     FuncArgGuard g3{src};
     long long res = -1;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->unk08)) {
         ContentData content(update);
         ReqResult req;
         {

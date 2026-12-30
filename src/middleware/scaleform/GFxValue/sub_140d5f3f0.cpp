@@ -7,16 +7,16 @@
 extern "C" long long GASObject_Finalize_GC(Struct_140d125c0* self);
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140d5f3f0(Struct_140d125c0* a1) {
-    Struct_140d5f3f0* p = a1->unkB0;
+extern "C" long long sub_140d5f3f0(Struct_140d125c0* self /* src: GUESS (medium) */) {
+    Struct_140d5f3f0* p = self->unkB0;
     if (p) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p->unk00);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->unkB0);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unkB0);
     }
-    int* rc = (int*)a1->unk68;
+    int* rc = (int*)self->unk68;
     if (rc) {
         if ((*rc)-- == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, rc);
     }
-    return GASObject_Finalize_GC(a1);
+    return GASObject_Finalize_GC(self);
 }

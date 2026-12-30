@@ -4,18 +4,19 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1420bce08[];
-extern "C" __int64 sub_141054e30(clib::hkArray* a1) {
-    a1->size = 0;
-    int v2 = a1->capacityAndFlags;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" __int64 sub_141054e30(clib::hkArray* arr /* src: GUESS (high) */) {
+    arr->size = 0;
+    int capFlag = arr->capacityAndFlags;
     __int64 result;
-    if (v2 < 0) {
-        a1->data = 0;
-        a1->capacityAndFlags = 0x80000000;
+    if (capFlag < 0) {
+        arr->data = 0;
+        arr->capacityAndFlags = 0x80000000;
     } else {
-        unsigned n = ((unsigned)v2 & 0x3fffffff) << 4;
-        result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->data, n);
-        a1->data = 0;
-        a1->capacityAndFlags = 0x80000000;
+        unsigned n = ((unsigned)capFlag & 0x3fffffff) << 4;
+        result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, arr->data, n);
+        arr->data = 0;
+        arr->capacityAndFlags = 0x80000000;
     }
     return result;
 }

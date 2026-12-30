@@ -47,17 +47,18 @@ extern "C" void WaitForHandleInfinite(char* a);  // 140c03c10
 extern "C" void hkMonitorStream_resize(void* a, int n);  // 140aa8760
 extern "C" void hkJobQueue_processAllJobs(char* a);  // 140bf9330
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1410e52b0(Struct_1410e52b0_a1* threadData /* src: GUESS (medium) */) {
-    unsigned long long v10[16];
+    unsigned long long routerBuf[16];
     Struct_1410e52b0_v1* unk00 = (Struct_1410e52b0_v1*)threadData->unk00;
     TlsSetValue(hkThreadNumber, (LPVOID)(long long)threadData->unk18);
     _mm_setcsr(_mm_getcsr() | 0x8000);
     HANDLE cur = GetCurrentThread();
     SetThreadIdealProcessor(cur, threadData->unk1C);
-    hkMemoryRouter_ctor(v10);
+    hkMemoryRouter_ctor(routerBuf);
     char* obj = (char*)hkMemorySystem_getInstance();
-    (*(void (**)(void*, void*, const char*, int))(*(char**)obj + 0x18))(obj, v10, str_hkCpuJobThreadPool, 3);
-    hkBaseSystem_initThread(v10);
+    (*(void (**)(void*, void*, const char*, int))(*(char**)obj + 0x18))(obj, routerBuf, str_hkCpuJobThreadPool, 3);
+    hkBaseSystem_initThread(routerBuf);
     if (unk00->unk14 > 0) {
         char* val = (char*)TlsGetValue(hkMonitorStream_m_instance);
         hkMonitorStream_resize(val, unk00->unk14);
@@ -79,8 +80,8 @@ extern "C" unsigned long long sub_1410e52b0(Struct_1410e52b0_a1* threadData /* s
     }
     hkBaseSystem_quitThread();
     char* obj2 = (char*)hkMemorySystem_getInstance();
-    (*(void (**)(void*, void*, int))(*(char**)obj2 + 0x20))(obj2, v10, 3);
+    (*(void (**)(void*, void*, int))(*(char**)obj2 + 0x20))(obj2, routerBuf, 3);
     hkSemaphoreBusyWait_release((char*)&unk00->unk08, (char*)1);
-    hkMemoryAllocator_dtor_aa700((void**)v10);
+    hkMemoryAllocator_dtor_aa700((void**)routerBuf);
     return 0;
 }

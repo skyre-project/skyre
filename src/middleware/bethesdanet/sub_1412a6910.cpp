@@ -55,7 +55,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void BSPlatform_BSAsyncRequestMap_Remove_Thunk(char* a, char* b);  // 141257f80
 extern "C" void* BSPlatform_LegalDocument_LegalDocument_Copy(void* self, void* a2);  // 14125c6d0
-extern "C" void BSPlatform_LegalDocument_dtor(__int64* a1);  // 1412ac7e0
+extern "C" void BSPlatform_LegalDocument_dtor(__int64* block);  // 1412ac7e0
 extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 
@@ -72,7 +72,7 @@ extern "C" char desc_1421811c0[];
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_1412a6910(char** a1, char* operationId /* src: GUESS (medium) */, char** answer /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* response /* src: GUESS (medium) */) {
+extern "C" void sub_1412a6910(char** owner /* src: GUESS (medium) */, char* operationId /* src: GUESS (medium) */, char** answer /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* response /* src: GUESS (medium) */) {
     EhGuard eh;
     (void)eh;
 
@@ -83,7 +83,7 @@ extern "C" void sub_1412a6910(char** a1, char* operationId /* src: GUESS (medium
 
     Struct_1412a6910_req* req = (Struct_1412a6910_req*)RTDynamicCast_a97da(reqBase, 0, desc_14217baf8, desc_1421811c0, 0);
     if (!req) {
-        BSPlatform_BSAsyncRequestMap_Remove_Thunk(*a1, operationId);
+        BSPlatform_BSAsyncRequestMap_Remove_Thunk(*owner, operationId);
         return;
     }
 
@@ -155,5 +155,5 @@ extern "C" void sub_1412a6910(char** a1, char* operationId /* src: GUESS (medium
 
     ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&arr.size);
     ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&arr.data);
-    BSPlatform_BSAsyncRequestMap_Remove_Thunk(*a1, operationId);
+    BSPlatform_BSAsyncRequestMap_Remove_Thunk(*owner, operationId);
 }

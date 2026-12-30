@@ -86,11 +86,11 @@ static_assert(sizeof(Struct_140e6ed20_a3) == 0xFE8, "Struct_140e6ed20_a3 layout"
 extern "C" __declspec(dllimport) void EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void* cs);
 extern "C" long long GFxFontCacheManagerImpl_setRenderer(char* self, char* renderer);  // 140e73970
-extern "C" void* GFxBatchPackageData_delete(void* a1, char flags);  // 140e6df20
+extern "C" void* GFxBatchPackageData_delete(void* target, char flags);  // 140e6df20
 extern "C" void GArrayData_Resize_70440(char* self, unsigned long long n);  // 140e70440
 extern "C" void GArrayData_Resize_704e0(unsigned long long* self, unsigned long long size);  // 140e704e0
 extern "C" void GFxGlyphRasterCache_UpdateTextures(unsigned int* self, void* ren);  // 140e9f7c0
-extern "C" void GFxFontCacheManagerImpl_fillBatchPackage(GFxFontCacheManagerImpl* a1, char* pmemAddr, long long a3, GFxDisplayContext* a4, long long a5, long long a6, long long a7, int a8);
+extern "C" void GFxFontCacheManagerImpl_fillBatchPackage(GFxFontCacheManagerImpl* cache, char* pmemAddr, long long a3, GFxDisplayContext* a4, long long a5, long long a6, long long a7, int a8);
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 namespace {
@@ -119,11 +119,12 @@ inline char* NewPayload(char* heap) {
 }
 }  // namespace
 
-extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS (low) */, GMemoryHeap* a2, Struct_140e6ed20_a3* pkg /* src: GUESS (low) */, GFxTextLineBuffer__Iterator* linesIt /* src: GUESS (low) */, GFxDisplayContext* a5, long long offset /* src: GUESS (low) */, GFxLineBufferGeometry* geom /* src: GUESS (low) */,
-                                    GFxTextFieldParam* a8, int numGlyphs /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS (low) */, GMemoryHeap* a2, Struct_140e6ed20_a3* pkg /* src: GUESS (low) */, GFxTextLineBuffer__Iterator* linesIt /* src: GUESS (low) */, GFxDisplayContext* displayCtx /* src: GUESS (medium) */, long long offset /* src: GUESS (low) */, GFxLineBufferGeometry* geom /* src: GUESS (low) */,
+                                    GFxTextFieldParam* fieldParam /* src: GUESS (medium) */, int numGlyphs /* src: GUESS (low) */) {
     EnterCriticalSection(&cache->unkEB0);
     if (!a2) a2 = (GMemoryHeap*)(int64_t)cache->pHeap;
-    GFxFontCacheManagerImpl_setRenderer((char*)cache, ((Struct_140e6ed20_unk68*)(void*)a5->pRenderConfig)->unk18);
+    GFxFontCacheManagerImpl_setRenderer((char*)cache, ((Struct_140e6ed20_unk68*)(void*)displayCtx->pRenderConfig)->unk18);
     bool fresh = false;
     if (!pkg) {
         fresh = true;
@@ -166,8 +167,8 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
         Struct_140e6ed20* payload = (Struct_140e6ed20*)pkg->unk10;
         if (payload) {
             if (numGlyphs) {
-                void* v15 = payload->unk38;
-                if (v15) ((void (*)(void*, void*, long long))(*(void***)v15)[0xE8 / 8])(v15, &payload->unk38, 3);
+                void* oldChild = payload->unk38;
+                if (oldChild) ((void (*)(void*, void*, long long))(*(void***)oldChild)[0xE8 / 8])(oldChild, &payload->unk38, 3);
                 payload->unk38 = 0;
                 payload->unk40 = 0;
                 if (payload->unk00) {
@@ -190,8 +191,8 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
             pkg->unk10 = (long long)NewPayload((char*)a2);
         }
     }
-    GFxFontCacheManagerImpl_fillBatchPackage(cache, (char*)pkg->unk10, (long long)linesIt, a5, offset, (long long)geom, (long long)a8, numGlyphs);
-    GFxGlyphRasterCache_UpdateTextures((unsigned int*)((long long*)cache + 0x12), ((Struct_140e6ed20_unk68*)(void*)a5->pRenderConfig)->unk18);
+    GFxFontCacheManagerImpl_fillBatchPackage(cache, (char*)pkg->unk10, (long long)linesIt, displayCtx, offset, (long long)geom, (long long)fieldParam, numGlyphs);
+    GFxGlyphRasterCache_UpdateTextures((unsigned int*)((long long*)cache + 0x12), ((Struct_140e6ed20_unk68*)(void*)displayCtx->pRenderConfig)->unk18);
     LeaveCriticalSection(&cache->unkEB0);
     return (long long*)pkg;
 }

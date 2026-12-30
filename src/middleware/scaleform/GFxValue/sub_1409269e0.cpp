@@ -16,7 +16,7 @@ struct Struct_1409269e0_data_el {
 static_assert(sizeof(Struct_1409269e0_data_el) == 0x10, "Struct_1409269e0_data_el layout");
 }
 
-extern "C" __int64 CraftingSubMenu_SetItemInfo_Entry(char* a1, __int64 a2);  // 1409174d0
+extern "C" __int64 CraftingSubMenu_SetItemInfo_Entry(char* subMenu, __int64 item);  // 1409174d0
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" char GFxValue_ObjectInterface_SetElement(__int64* self, __int64 arrayHandle, unsigned int index, __int64 value);  // 140cf8100

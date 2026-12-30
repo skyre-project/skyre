@@ -10,6 +10,6 @@ struct ClearFlagGuard {
 };
 }
 
-extern "C" void sub_1412592c0(__int64 a1) {
-    ClearFlagGuard g{(char*)a1};
+extern "C" void sub_1412592c0(__int64 flagOwner /* src: GUESS (medium) */) {
+    ClearFlagGuard g{(char*)flagOwner};
 }

@@ -62,19 +62,20 @@ extern "C" char str_141b0d650[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14136eb50(Struct_14134b2f0* self, unsigned long long* session /* src: GUESS (low) */, Struct_14136eb50_a3* parameter /* src: GUESS (low) */, unsigned long long* callback /* src: GUESS (low) */) {
-    unsigned long long v20[506];
+    unsigned long long urlBuffer[506];
     unsigned long long tokenSession[2];
     unsigned long long userSession[2];
-    void* v15;
+    void* acceptType;
     Struct_14136eb50_v8* url;
     void* arg;
     volatile long* controlBlock;
     Struct_14136eb50_v10p* sessionBlock;
 
-    url = (Struct_14136eb50_v8*)bnet_Url_ctor(v20, str_ugcmodsV2Bundle_2);
-    bnet_Url_AppendPath(v20, parameter->unk20);
-    bnet_Url_AppendPath(v20, str_preference);
+    url = (Struct_14136eb50_v8*)bnet_Url_ctor(urlBuffer, str_ugcmodsV2Bundle_2);
+    bnet_Url_AppendPath(urlBuffer, parameter->unk20);
+    bnet_Url_AppendPath(urlBuffer, str_preference);
     if (url->unk10 == url->unk00)
         arg = &url->unk20;
     else
@@ -88,14 +89,14 @@ extern "C" void* sub_14136eb50(Struct_14134b2f0* self, unsigned long long* sessi
     callback[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4a520(self);
-    v15 = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v15);
-    if (v20[0]) {
+    acceptType = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
+    if (urlBuffer[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)v20[0]);
-        v20[0] = 0;
-        v20[1] = 0;
-        v20[2] = 0;
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)urlBuffer[0]);
+        urlBuffer[0] = 0;
+        urlBuffer[1] = 0;
+        urlBuffer[2] = 0;
     }
     self->unk00 = DAT_141af9758;
     bnet_Request_AddStandardHeaders(self);

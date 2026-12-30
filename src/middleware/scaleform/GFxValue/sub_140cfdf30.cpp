@@ -6,15 +6,15 @@
 struct Opaque_140cfdf30_p2;
 extern "C" void GStringBuffer_Resize(void*, unsigned long long);  // 140cff340
 extern "C" void* crt_memcpy(void*, const void*, unsigned long long);  // 1415a97ec
-extern "C" void sub_140cfdf30(GStringBuffer* buffer /* src: GUESS (medium) */, Opaque_140cfdf30_p2* src /* src: GUESS (medium) */, u64 p3) {
-    if (src != 0 && p3 != 0) {
-        if (p3 == 0xffffffffffffffffull) {
+extern "C" void sub_140cfdf30(GStringBuffer* buffer /* src: GUESS (medium) */, Opaque_140cfdf30_p2* src /* src: GUESS (medium) */, u64 byteCount /* src: GUESS (medium) */) {
+    if (src != 0 && byteCount != 0) {
+        if (byteCount == 0xffffffffffffffffull) {
             do {
-                p3 = p3 + 1;
-            } while (((const char*)src)[p3] != 0);
+                byteCount = byteCount + 1;
+            } while (((const char*)src)[byteCount] != 0);
         }
         s64 l1 = buffer->Size;
-        GStringBuffer_Resize(buffer, l1 + p3);
-        crt_memcpy((void*)((long long)(int64_t)buffer->pData + l1), src, p3);
+        GStringBuffer_Resize(buffer, l1 + byteCount);
+        crt_memcpy((void*)((long long)(int64_t)buffer->pData + l1), src, byteCount);
     }
 }

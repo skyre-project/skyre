@@ -165,6 +165,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkpWorld_findWorldExtension(void* obj, uint32_t id);  // 140b597b0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140b547d0(hkpWorld* world /* src: GUESS (medium) */, Struct_140b547d0_a2* off /* src: GUESS (low) */) {
     (*(__m128*)&off->unk10) = *(__m128*)&world->gravity;
     off->unk20 = *(uint32_t*)&world->broadPhaseQuerySize;
@@ -188,8 +189,8 @@ extern "C" void sub_140b547d0(hkpWorld* world /* src: GUESS (medium) */, Struct_
         hkReferencedObject_RemoveReference(old60);
     off->unk60 = pE0;
 
-    Struct_140b547d0_p290* p290 = (Struct_140b547d0_p290*)*(void**)&world->broadPhaseBorder;
-    off->unk28 = p290 ? (uint8_t)(p290->unk60) : 3;
+    Struct_140b547d0_p290* border = (Struct_140b547d0_p290*)*(void**)&world->broadPhaseBorder;
+    off->unk28 = border ? (uint8_t)(border->unk60) : 3;
 
     volatile uint8_t tmp29;
     Struct_140b547d0_p290* p290_b = (Struct_140b547d0_p290*)*(void**)&world->broadPhaseBorder;
@@ -199,8 +200,8 @@ extern "C" void sub_140b547d0(hkpWorld* world /* src: GUESS (medium) */, Struct_
         tmp29 = 0;
     off->unk29 = tmp29;
 
-    Struct_140b547d0_p90* p90 = (Struct_140b547d0_p90*)*(void**)&world->kdTreeManager;
-    off->unk50 = p90 && (p90->unk10 == 0);
+    Struct_140b547d0_p90* treeManager = (Struct_140b547d0_p90*)*(void**)&world->kdTreeManager;
+    off->unk50 = treeManager && (treeManager->unk10 == 0);
 
     Struct_140b547d0_p90_b* p90_b = (Struct_140b547d0_p90_b*)*(void**)&world->kdTreeManager;
     off->unk51 = p90_b && (p90_b->unk10 == 1);
@@ -214,9 +215,9 @@ extern "C" void sub_140b547d0(hkpWorld* world /* src: GUESS (medium) */, Struct_
     off->unkA0 = *(uint32_t*)&world->snapCollisionToConcaveEdgeThreshold;
     off->unkA8 = *(uint8_t*)&world->enableToiWeldRejection;
 
-    char* p78 = (char*)*(void**)&world->memoryWatchDog;
-    if (p78)
-        hkReferencedObject_AddReference(p78);
+    char* watchDog = (char*)*(void**)&world->memoryWatchDog;
+    if (watchDog)
+        hkReferencedObject_AddReference(watchDog);
     RefObj* old78 = (RefObj*)off->unk78;
     if (old78)
         hkReferencedObject_RemoveReference(old78);

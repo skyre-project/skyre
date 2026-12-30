@@ -7,7 +7,7 @@ struct BSStr;
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void BNetAccountMenu_OnLoginError(unsigned error);  // 14057bcb0
-extern "C" void BNetAccountMenu_ShowSpinner(long long a1);  // 14057ce90
+extern "C" void BNetAccountMenu_ShowSpinner(long long text);  // 14057ce90
 extern "C" long long BNetAccountMenu_OnLoginEvent(int code);  // 14057d410
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890

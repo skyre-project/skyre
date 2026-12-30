@@ -103,15 +103,15 @@ extern "C" long long* GString_ctor_fc5b0(long long* outStr, void* a2, long long 
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void** GString_ctor_fc900(void** outStr, const void* src, size_t len);  // 140cfc900
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void sub_140d6fd00(void* self, double a2);
 extern "C" void sub_140d70770(void** a);
-extern "C" void GDoubleFormatter_Convert(void* a1);  // 140d71090
+extern "C" void GDoubleFormatter_Convert(void* doubleFormatter);  // 140d71090
 extern "C" unsigned long long sub_140d729a0(char* a);
-extern "C" void* GHashSetBase_add(void* a1, void* heapOwner, void* a3, long long a4);  // 140dcc5b0
+extern "C" void* GHashSetBase_add(void* tableHandle, void* heapOwner, void* keyValuePair, long long hashMask);  // 140dcc5b0
 
 namespace {
 
@@ -131,16 +131,16 @@ __forceinline void ReleaseGFxString(void* strPtr) {
 
 }  // namespace
 
-extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* a1, const void*** a2, char* a3) {
+extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* sinkHolder /* src: GUESS (low) */, const void*** keyDesc /* src: GUESS (low) */, char* valueSource /* src: GUESS (low) */) {
     void* keyStr;
-    const void** desc = *a2;
+    const void** desc = *keyDesc;
     GString_ctor_fc900(&keyStr, *desc, ((Struct_140dce5e0_a2*)desc)->unk18);
 
-    switch ((unsigned char)*a3) {
+    switch ((unsigned char)*valueSource) {
     case 0: {
         void* valStr;
         GString_ctor_fc860(&valStr, "");
-        void* sink = a1->unk18;
+        void* sink = sinkHolder->unk18;
         (*(void (**)(void*, void**, void**, unsigned int))(*(char**)sink + 0x20))(sink, &keyStr, &valStr, 0);
         ReleaseGFxString(valStr);
         break;
@@ -148,30 +148,30 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* a1, const void*** a2, char* a
     case 1: {
         void* valStr;
         GString_ctor_fc860(&valStr, "");
-        void* sink = a1->unk18;
+        void* sink = sinkHolder->unk18;
         (*(void (**)(void*, void**, void**, unsigned int))(*(char**)sink + 0x20))(sink, &keyStr, &valStr, 1);
         ReleaseGFxString(valStr);
         break;
     }
     case 2: {
-        bool b = GASValue_ToBool(a3, (long long)a1->unk10);
+        bool b = GASValue_ToBool(valueSource, (long long)sinkHolder->unk10);
         void* valStr;
         GString_ctor_fc860(&valStr, b ? "true" : "false");
-        void* sink = a1->unk18;
+        void* sink = sinkHolder->unk18;
         (*(void (**)(void*, void**, void**, unsigned int))(*(char**)sink + 0x20))(sink, &keyStr, &valStr, 2);
         ReleaseGFxString(valStr);
         break;
     }
     case 3:
     case 4: {
-        double d = GASValue_ToNumber((Val*)a3, (char*)a1->unk10);
+        double d = GASValue_ToNumber((Val*)valueSource, (char*)sinkHolder->unk10);
         DoubleFormatter fmt;
         sub_140d6fd00(&fmt, d);
         GDoubleFormatter_Convert(&fmt);
         unsigned long long len = sub_140d729a0((char*)&fmt);
         long long valStr;
         GString_ctor_fc5b0(&valStr, &fmt.vtbl2, len);
-        void* sink = a1->unk18;
+        void* sink = sinkHolder->unk18;
         (*(void (**)(void*, void**, long long*, unsigned int))(*(char**)sink + 0x20))(sink, &keyStr, &valStr, 3);
         ReleaseGFxString((void*)valStr);
         fmt.vtbl2 = vtbl_141a279a8;
@@ -180,21 +180,21 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* a1, const void*** a2, char* a
     }
     case 5: {
         long long strNode;
-        GASValue_ToStringImpl(a3, &strNode, (long long)a1->unk10, -1, 0);
+        GASValue_ToStringImpl(valueSource, &strNode, (long long)sinkHolder->unk10, -1, 0);
         void* valStr;
         GString_ctor_fc860(&valStr, *(const char**)strNode);
         Obj* nodeObj = (Obj*)strNode;
         if ((((Struct_140dce5e0_nodeObj*)nodeObj)->unk10)-- == 1) {
             GASStringNode_ReleaseNode(nodeObj);
         }
-        void* sink = a1->unk18;
+        void* sink = sinkHolder->unk18;
         (*(void (**)(void*, void**, void**, unsigned int))(*(char**)sink + 0x20))(sink, &keyStr, &valStr, 4);
         ReleaseGFxString(valStr);
         break;
     }
     case 6: {
-        long long objPtr = GASValue_ToObject(a3, (long long*)a1->unk10);
-        Struct_140dce5e0_table* table = (Struct_140dce5e0_table*)a1->unk08;
+        long long objPtr = GASValue_ToObject(valueSource, (long long*)sinkHolder->unk10);
+        Struct_140dce5e0_table* table = (Struct_140dce5e0_table*)sinkHolder->unk08;
         Struct_140dce5e0_objKey* objKey = (Struct_140dce5e0_objKey*)objPtr;
         long long foundEntry = 0;
         if (table) {
@@ -224,24 +224,24 @@ extern "C" void sub_140dce5e0(Struct_140dce5e0_a1* a1, const void*** a2, char* a
             long long* pair[2];
             pair[0] = (long long*)&objKey;
             pair[1] = (long long*)&objKey;
-            GHashSetBase_add(&a1->unk08, &a1->unk08, pair, objPtr);
+            GHashSetBase_add(&sinkHolder->unk08, &sinkHolder->unk08, pair, objPtr);
             char* innerObj = (char*)&objKey->unk20;
             int kind = (*(int (**)(void*))(*(char**)innerObj + 0x10))(innerObj);
-            void* sink = a1->unk18;
+            void* sink = sinkHolder->unk18;
             Struct_140dce5e0_sinkVtbl* sinkVtbl = (Struct_140dce5e0_sinkVtbl*)*(void**)sink;
             if (kind == 7) {
                 (*(void (**)(void*, void**))sinkVtbl->unk18)(sink, &keyStr);
                 char* inner = (char*)&objKey->unk20;
                 (*(void (**)(void*, long long, char*, long long, long long))(*(char**)inner + 0x40))(
-                    inner, (long long)a1->unk10 + 0xF0, (char*)a1, 0, 0);
-                void* sinkAfter = a1->unk18;
+                    inner, (long long)sinkHolder->unk10 + 0xF0, (char*)sinkHolder, 0, 0);
+                void* sinkAfter = sinkHolder->unk18;
                 (*(void (**)(void*))(*(char**)sinkAfter + 0x30))(sinkAfter);
             } else {
                 (*(void (**)(void*, void**))sinkVtbl->unk10)(sink, &keyStr);
                 char* inner = (char*)&objKey->unk20;
                 (*(void (**)(void*, long long, char*, long long, long long))(*(char**)inner + 0x40))(
-                    inner, (long long)a1->unk10 + 0xF0, (char*)a1, 0, 0);
-                void* sinkAfter = a1->unk18;
+                    inner, (long long)sinkHolder->unk10 + 0xF0, (char*)sinkHolder, 0, 0);
+                void* sinkAfter = sinkHolder->unk18;
                 (*(void (**)(void*))(*(char**)sinkAfter + 0x28))(sinkAfter);
             }
         }

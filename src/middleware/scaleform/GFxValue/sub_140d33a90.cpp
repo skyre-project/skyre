@@ -10,7 +10,7 @@ struct Struct_140d33a90_r {
 };
 static_assert(sizeof(Struct_140d33a90_r) == 0x24A8, "Struct_140d33a90_r layout");
 }
-extern "C" long long sub_140d33a90(GFxASCharacter* a1) {
-    Struct_140d33a90_r* r = (Struct_140d33a90_r*)((void* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf15)(a1);
+extern "C" long long sub_140d33a90(GFxASCharacter* character /* src: GUESS (high) */) {
+    Struct_140d33a90_r* r = (Struct_140d33a90_r*)((void* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)character)->vf15)(character);
     return r->unk24A0;
 }

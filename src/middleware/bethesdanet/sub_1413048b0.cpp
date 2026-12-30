@@ -54,32 +54,33 @@ __forceinline void acq(void* p) { ((void (*)(void*))bnet_SharedMutex_lock)(p); }
 __forceinline void rel(void* p) { ((void (*)(void*))bnet_SharedMutex_unlock)(p); }
 }
 
-extern "C" void** sub_1413048b0(Struct_1413048b0_a1* srw /* src: GUESS (low) */, void** a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_1413048b0(Struct_1413048b0_a1* srw /* src: GUESS (low) */, void** out /* src: GUESS (medium) */) {
     void* lk = &srw->unk08;
     if (lk)
         acq(lk);
     void* p = srw->unk10;
     if (p && bnet_Session_IsLoggedIn_Locked(p)) {
-        a2[0] = 0;
-        a2[1] = 0;
+        out[0] = 0;
+        out[1] = 0;
         if (lk)
             rel(lk);
     } else {
         {
             TmpSP t;
-            void* v6 = sub_141308520(&t);
-            std_shared_ptr_assign_040a0(&srw->unk10, v6);
+            void* session = sub_141308520(&t);
+            std_shared_ptr_assign_040a0(&srw->unk10, session);
         }
-        a2[0] = 0;
-        a2[1] = 0;
+        out[0] = 0;
+        out[1] = 0;
         Struct_1413048b0_ctl* ctl = (Struct_1413048b0_ctl*)srw->unk18;
         if (ctl)
             _InterlockedIncrement((volatile long*)&ctl->unk08);
         ctl = (Struct_1413048b0_ctl*)srw->unk18;
-        a2[0] = srw->unk10;
-        a2[1] = ctl;
+        out[0] = srw->unk10;
+        out[1] = ctl;
         if (lk)
             rel(lk);
     }
-    return a2;
+    return out;
 }

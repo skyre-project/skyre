@@ -43,7 +43,7 @@ struct TempArray {
 };
 }
 
-extern "C" void* sub_140e16700(void* a1, Struct_140e16700_a2* a2) {
+extern "C" void* sub_140e16700(void* stringOut /* src: GUESS (medium) */, Struct_140e16700_a2* rangeSource /* src: GUESS (medium) */) {
     TempArray arr;
     arr.data = nullptr;
     arr.size = 0;
@@ -57,10 +57,10 @@ extern "C" void* sub_140e16700(void* a1, Struct_140e16700_a2* a2) {
     uint32_t i = 0;
 
     typedef uint32_t(__fastcall * GetCountFn)(void*);
-    if ((*(GetCountFn*)(a2->unk00)->unk70)(a2) != 0) {
+    if ((*(GetCountFn*)(rangeSource->unk00)->unk70)(rangeSource) != 0) {
         do {
-            uint32_t offset = a2->unk5C + 8 * i;
-            uint8_t* base = *(uint8_t**)a2->unk50;
+            uint32_t offset = rangeSource->unk5C + 8 * i;
+            uint8_t* base = *(uint8_t**)rangeSource->unk50;
             uint32_t offset1 = offset + 1;
 
             if (!hasRange) {
@@ -92,7 +92,7 @@ extern "C" void* sub_140e16700(void* a1, Struct_140e16700_a2* a2) {
             last = base[offset] | (base[offset1] << 8);
             ++i;
         next_iter:;
-        } while (i < (*(GetCountFn*)(a2->unk00)->unk70)(a2));
+        } while (i < (*(GetCountFn*)(rangeSource->unk00)->unk70)(rangeSource));
 
         if (hasRange) {
             uint64_t newSize = count + 1;
@@ -113,9 +113,9 @@ extern "C" void* sub_140e16700(void* a1, Struct_140e16700_a2* a2) {
     }
 
     G_QuickSortSliced_GArray_CharRange(&arr, 0, count);
-    BuildStringFromRanges(a1, &arr);
+    BuildStringFromRanges(stringOut, &arr);
 
     GMemoryHeap* heap = GMemory_pGlobalHeap;
     heap->vtbl->Free(heap, arr.data);
-    return a1;
+    return stringOut;
 }

@@ -14,13 +14,13 @@ static_assert(sizeof(Struct_140119700_o) == 0xD8, "Struct_140119700_o layout");
 }
 extern "C" void UI_Button3_SetText(char* self, const char* text);  // 1415f2210
 
-extern "C" char* sub_140119700(char** a1) {
-    Struct_140119700_o* o = (Struct_140119700_o*)*a1;
+extern "C" char* sub_140119700(char** buttonList /* src: GUESS (medium) */) {
+    Struct_140119700_o* o = (Struct_140119700_o*)*buttonList;
     UI_Button3_SetText(((char**)o->unk70)[o->unkD4], 0);
-    o = (Struct_140119700_o*)*a1;
+    o = (Struct_140119700_o*)*buttonList;
     char* button = ((char**)o->unk70)[o->unkD4];
     (*(void (**)(void*, int))(*(char**)button + 0x30))(button, 0);
-    char* result = *a1;
-    ++*(unsigned int*)(*a1 + 0xd4);
+    char* result = *buttonList;
+    ++*(unsigned int*)(*buttonList + 0xd4);
     return result;
 }

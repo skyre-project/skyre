@@ -53,9 +53,10 @@ extern "C" void* GFxGlyphSlotQueue_findSpaceInSlots(unsigned int* self, unsigned
 extern "C" GFxGlyphNode* GFxGlyphSlotQueue_allocateNewSlot(unsigned int* self, unsigned int glyphWidth, unsigned int slot);  // 140e9fc80
 extern "C" void* GFxGlyphSlotQueue_extrudeOldSlot(unsigned int* self, unsigned int glyphWidth, unsigned int glyphHeight);  // 140e9ff40
 extern "C" void* GFxGlyphRasterCache_GlyphTable_Get(void* self, void* glyph);  // 140e9efb0
-extern "C" void GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(void* self, void* pheapAddr, void* a3, unsigned long long h);  // 140e9d440
+extern "C" void GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(void* self, void* pheapAddr, void* entrySource, unsigned long long h);  // 140e9d440
 
 // Allocates/links a record from pool a1 for key a2 with size bounds a3/glyphHeight.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxGlyphNode* sub_140e9e430(unsigned int* self, GFxGlyphParam* glyphParam, unsigned int width /* src: GUESS (medium) */, unsigned int glyphHeight /* src: GUESS (medium) */) {
     void* result;
     if (glyphHeight > self[5] || !width || !glyphHeight)
@@ -101,10 +102,10 @@ extern "C" GFxGlyphNode* sub_140e9e430(unsigned int* self, GFxGlyphParam* glyphP
             h ^= sourceParam->GlyphIndex;
             h ^= (unsigned long long)sourceParam->pFont >> 6;
             h ^= (unsigned long long)sourceParam->pFont;
-            void* v16[2];
-            v16[0] = glyphParam;
-            v16[1] = &result;
-            GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(unkE8, unkE8, v16, h);
+            void* lookupKey[2];
+            lookupKey[0] = glyphParam;
+            lookupKey[1] = &result;
+            GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(unkE8, unkE8, lookupKey, h);
         }
         return (GFxGlyphNode*)result;
     }

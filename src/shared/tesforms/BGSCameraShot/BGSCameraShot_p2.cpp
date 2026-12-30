@@ -303,7 +303,7 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
     using slf_v41_t1 = int;
     slf_v41_t1& updateFlag = *reinterpret_cast<slf_v41_t1*>(slf_v41 + 0x8 + 0x4);
     static_assert(sizeof(slf_v41_t1) <= 0x4, "splitlocal_fix: updateFlag overruns its retail slot");
-    int refHandleKey, v26, v43, v27;
+    int refHandleKey, modeIndex, refHandleOut, v27;
     // splitlocal_fix: retail stack record rsp+0x20..0x2c {modelLoadParams +0x0, modelPriority +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v33[0x0 + 0x10];
     using slf_v33_t0 = long long;
@@ -438,8 +438,8 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
     }
 
     if (!targetRef || (targetRef->_refCount & 0x3ff) != 0) {
-        CreateRefHandle((unsigned*)&v43, targetRef);
-        refHandleKey = v43;
+        CreateRefHandle((unsigned*)&refHandleOut, targetRef);
+        refHandleKey = refHandleOut;
     } else {
         refHandleKey = BSUntypedPointerHandle_16_10_hNull;
     }
@@ -450,12 +450,12 @@ long long BGSCameraShot::InitCamera(TESObjectREFR* targetRef /* src: GUESS (medi
         fv = *(float*)fVATSCameraDollyTime;
         goto L58_store;
     }
-    v26 = mode - 1;
-    if (!v26) {
+    modeIndex = mode - 1;
+    if (!modeIndex) {
         g_BGSCameraShot_flag = 0;
         goto L58;
     }
-    if (v26 == 1 && (int)this->data.cameraAction == 3) {
+    if (modeIndex == 1 && (int)this->data.cameraAction == 3) {
         g_BGSCameraShot_flag = 1;
         if (this->data.minTime > 0.0f) {
             fv = this->data.minTime;

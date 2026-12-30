@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140b15490_a1) == 0x118, "Struct_140b15490_a1 layout"
 extern "C" void hkpCharacterProxy_setLinearVelocity(void* self, void* a2);  // 140b9dde0
 extern "C" char* sub_140b9dd80(char* a);
 extern "C" char* hkbContext_getWorld(void* a);  // 140acae70
-extern "C" void hkpCharacterProxy_integrate(int a1, int a2, int a3);  // 140b9d140
+extern "C" void hkpCharacterProxy_integrate(int self, int stepInfo, int velocityOut);  // 140b9d140
 extern "C" __m128* hkbContext_getWorldUpWS(void* a);  // 140acaea0
 
 extern "C" float DAT_141b5be28;
@@ -46,14 +46,14 @@ struct StepInfo {
 }  // namespace
 
 struct Opaque_140b15490_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140b15490(__m128* self /* src: GUESS (medium) */, Opaque_140b15490_a2* a2, __m128* a3) {
+extern "C" char* sub_140b15490(__m128* self /* src: GUESS (medium) */, Opaque_140b15490_a2* context /* src: GUESS (medium) */, __m128* velIn /* src: GUESS (medium) */) {
     __m128 vel;
     StepInfo step;
 
     __m128 gravityStep = _mm_div_ss(_mm_set_ss(((Struct_140b15490_a1*)self)->unkB0), _mm_set_ss(((Struct_140b15490_a1*)self)->unk114));
     __m128 gravityVector = _mm_mul_ps(_mm_shuffle_ps(gravityStep, gravityStep, 0x00), self[0x10]);
     void* unkE8 = ((Struct_140b15490_a1*)self)->unkE8;
-    vel = _mm_add_ps(gravityVector, *a3);
+    vel = _mm_add_ps(gravityVector, *velIn);
     hkpCharacterProxy_setLinearVelocity(unkE8, &vel);
 
     __m128 splatTimestep = _mm_set_ss(((Struct_140b15490_a1*)self)->unk114);
@@ -65,10 +65,10 @@ extern "C" char* sub_140b15490(__m128* self /* src: GUESS (medium) */, Opaque_14
     step.invDt = kFloat_1_copy10 / dt;
     step.dt = dt;
 
-    Struct_140b15490_v11* worldNode = (Struct_140b15490_v11*)hkbContext_getWorld(a2);
+    Struct_140b15490_v11* worldNode = (Struct_140b15490_v11*)hkbContext_getWorld(context);
     ((void (*)(void*, void*, void*))hkpCharacterProxy_integrate)(((Struct_140b15490_a1*)self)->unkE8, &step, &worldNode->unk20);
 
-    __m128* alignedOwnerBlock = hkbContext_getWorldUpWS(a2);
+    __m128* alignedOwnerBlock = hkbContext_getWorldUpWS(context);
     char* result = sub_140b9dd80((char*)((Struct_140b15490_a1*)self)->unkE8);
 
     __m128 upVector = *alignedOwnerBlock;

@@ -39,7 +39,8 @@ struct Tmp {
 };
 }
 
-extern "C" bool sub_14129c020(Struct_14129c020_a1* self /* src: GUESS (medium) */, const char* other /* src: GUESS (medium) */, char* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_14129c020(Struct_14129c020_a1* self /* src: GUESS (medium) */, const char* other /* src: GUESS (medium) */, char* labelOut /* src: GUESS (medium) */) {
     char** labelPtr = nullptr;
     if (!AsyncResult_Wait((char*)self) && other) {
         unsigned long long position = ~0ull;
@@ -62,8 +63,8 @@ extern "C" bool sub_14129c020(Struct_14129c020_a1* self /* src: GUESS (medium) *
     }
     if (labelPtr) {
         Tmp t;
-        char** v10 = BSFixedString_ctor_b0f90((char**)&t, *labelPtr);
-        BSFixedString_MoveAssign(a3, (char*)v10);
+        char** labelCopy = BSFixedString_ctor_b0f90((char**)&t, *labelPtr);
+        BSFixedString_MoveAssign(labelOut, (char*)labelCopy);
     }
     return labelPtr != nullptr;
 }

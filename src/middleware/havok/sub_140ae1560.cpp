@@ -17,6 +17,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
 extern "C" void sub_140af37a0(char* a);
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140ae1560(hkbStateMachineInternalState* self) {
     int capacityAndFlags = self->delayedTransitions.capacityAndFlags;
     self->delayedTransitions.size = 0;
@@ -49,10 +50,10 @@ extern "C" void* sub_140ae1560(hkbStateMachineInternalState* self) {
         } while (remaining >= 0);
     }
 
-    int v7 = self->activeTransitions.capacityAndFlags;
+    int capacity = self->activeTransitions.capacityAndFlags;
     self->activeTransitions.size = 0;
-    if (v7 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->activeTransitions.data, 0x28 * (v7 & 0x3FFFFFFF));
+    if (capacity >= 0)
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->activeTransitions.data, 0x28 * (capacity & 0x3FFFFFFF));
     self->activeTransitions.data = 0;
     self->activeTransitions.capacityAndFlags = 0x80000000;
 

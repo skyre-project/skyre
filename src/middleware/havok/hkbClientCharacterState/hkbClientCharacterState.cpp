@@ -25,6 +25,7 @@ extern "C" void hkMapBase_clearAndDeallocate_a66b0(void* arr, void* alloc);
 extern "C" void hkStringPtr_dtor(void* self, unsigned int a2, long long a3);
 
 // sub_141104330  name: hkbClientCharacterState::~hkbClientCharacterState  // src: EXE (RTTI hkbClientCharacterState; destructor stores vtbl_141a97e40)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // hkbClientCharacterState::~hkbClientCharacterState
 void hkbClientCharacterState::Destruct_141104330() {
     SKD_FN(141104330);
@@ -54,15 +55,15 @@ void hkbClientCharacterState::Destruct_141104330() {
     this->poseModelSpace.data = 0;
     this->poseModelSpace.capacityAndFlags = 0x80000000u;
 
-    RefObj* p98 = (RefObj*)this->behaviorInternalState;
-    if (p98) {
-        hkReferencedObject_RemoveReference((hkReferencedObject*)p98);
+    RefObj* internalStateRef = (RefObj*)this->behaviorInternalState;
+    if (internalStateRef) {
+        hkReferencedObject_RemoveReference((hkReferencedObject*)internalStateRef);
     }
     this->behaviorInternalState = 0;
 
-    RefObj* p90 = (RefObj*)this->behaviorData;
-    if (p90) {
-        hkReferencedObject_RemoveReference((hkReferencedObject*)p90);
+    RefObj* behaviorDataRef = (RefObj*)this->behaviorData;
+    if (behaviorDataRef) {
+        hkReferencedObject_RemoveReference((hkReferencedObject*)behaviorDataRef);
     }
     this->behaviorData = 0;
 

@@ -16,9 +16,9 @@ extern "C" void hkgpAbstractMeshDefinitions_List_reset_58160(void* p);  // 14115
 extern "C" long long hkgpAbstractMeshDefinitions_List_reset_58040(void* p);  // 141158040
 
 // sub_141140120: call three helpers on this+0x10/+0x28, then clear word at +0x108; returns helper result.
-extern "C" long long sub_141140120(hkgpMesh* a1) {
-    Struct_141140120_self* self = (Struct_141140120_self*)a1;
-    hkgpMesh_invalidateConvexHull(a1);
+extern "C" long long sub_141140120(hkgpMesh* mesh /* src: GUESS (high) */) {
+    Struct_141140120_self* self = (Struct_141140120_self*)mesh;
+    hkgpMesh_invalidateConvexHull(mesh);
     hkgpAbstractMeshDefinitions_List_reset_58160(&self->unk10);
     long long r = hkgpAbstractMeshDefinitions_List_reset_58040(&self->unk28);
     self->unk108 = 0;

@@ -37,13 +37,13 @@ struct Key {
 };
 }
 
-extern "C" bool sub_140d79e50(void* self, Struct_140d79e50_a2* a2, Key* key) {
+extern "C" bool sub_140d79e50(void* self, Struct_140d79e50_a2* lookupRec /* src: GUESS (medium) */, Key* key) {
     if (self != key->obj) return false;
     Struct_140d79e50_o* o = (Struct_140d79e50_o*)key->arg;
-    if (a2->unk18 != o->unk18) return false;
-    if (a2->unk28 != o->unk28) return false;
-    if (a2->unk20 != o->unk20) return false;
-    const unsigned char* s = (const unsigned char*)((GString__DataDesc*)(a2->unk10 & ~3ull))->Data;
+    if (lookupRec->unk18 != o->unk18) return false;
+    if (lookupRec->unk28 != o->unk28) return false;
+    if (lookupRec->unk20 != o->unk20) return false;
+    const unsigned char* s = (const unsigned char*)((GString__DataDesc*)(lookupRec->unk10 & ~3ull))->Data;
     const unsigned char* t = (const unsigned char*)((GString__DataDesc*)(o->unk10 & ~3ull))->Data;
     int d;
     for (;;) {
@@ -55,5 +55,5 @@ extern "C" bool sub_140d79e50(void* self, Struct_140d79e50_a2* a2, Key* key) {
         if (!c) break;
     }
     if (d) return false;
-    return a2->unk30 == o->unk30;
+    return lookupRec->unk30 == o->unk30;
 }

@@ -82,6 +82,7 @@ extern "C" char DAT_141a1b240[];
 extern "C" char DAT_1419c09c0[];
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140ca0b40(Struct_140ca0b40_a1* self, int numShapeKeys) {
     Struct_140ca0b40_value* value = (Struct_140ca0b40_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ca0b40_cur* cur = (Struct_140ca0b40_cur*)value->unk08;
@@ -93,11 +94,11 @@ extern "C" void* sub_140ca0b40(Struct_140ca0b40_a1* self, int numShapeKeys) {
     self->unk14 = numShapeKeys;
 
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v8 = (4 * numShapeKeys + 0x87) & (int)0xFFFFFF80;
+    int allocBytes = (4 * numShapeKeys + 0x87) & (int)0xFFFFFF80;
     char* current = (char*)memoryRouter->stack.cur;
-    char* newCurrent = current + (long long)v8;
-    if (v8 > memoryRouter->stack.slabSize || newCurrent > (char*)memoryRouter->stack.end)
-        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)memoryRouter, v8);
+    char* newCurrent = current + (long long)allocBytes;
+    if (allocBytes > memoryRouter->stack.slabSize || newCurrent > (char*)memoryRouter->stack.end)
+        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)memoryRouter, allocBytes);
     else
         memoryRouter->stack.cur = newCurrent;
 
@@ -113,7 +114,7 @@ extern "C" void* sub_140ca0b40(Struct_140ca0b40_a1* self, int numShapeKeys) {
             self->unk10 = 0;
         }
         long long unk10 = self->unk10;
-        char* v16 = (char*)self->unk08;
+        char* srcBase = (char*)self->unk08;
         int unk14 = 0x7E - (int)unk10;
         if (self->unk14 < 0x7E - (int)unk10)
             unk14 = self->unk14;
@@ -122,7 +123,7 @@ extern "C" void* sub_140ca0b40(Struct_140ca0b40_a1* self, int numShapeKeys) {
         if (unk14 <= 0)
             break;
         int* cursor = &((int*)current)[i];
-        long long sourceOffset = (long long)v16 + 4 * unk10 + 8 - (long long)cursor;
+        long long sourceOffset = (long long)srcBase + 4 * unk10 + 8 - (long long)cursor;
         unsigned long long remaining = (unsigned int)unk14;
         do {
             *cursor = *(int*)((char*)cursor + sourceOffset);

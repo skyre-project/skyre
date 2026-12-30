@@ -44,24 +44,24 @@ static inline unsigned cmp(const Str* a, const Str* b)
     return (unsigned)r >> 31;
 }
 
-extern "C" Node** sub_1401129d0(Opaque_1401129d0_a1* a1, Node** out, Node* where, Str* key, Node* nn)
+extern "C" Node** sub_1401129d0(Opaque_1401129d0_a1* treeRoot /* src: GUESS (medium) */, Node** out, Node* where, Str* key, Node* nn)
 {
     try {
         if (g_std_Tree_clear_10680_ptr == 0) {
-            std_Tree_Insert_at_130d0(a1, out, 1, g_pNode_2, 0, nn);
+            std_Tree_Insert_at_130d0(treeRoot, out, 1, g_pNode_2, 0, nn);
             return out;
         }
         if (where == g_pNode_2->left) {
             // hint is begin()
             if (cmp(key, &where->key)) {
-                std_Tree_Insert_at_130d0(a1, out, 1, where, 0, nn);
+                std_Tree_Insert_at_130d0(treeRoot, out, 1, where, 0, nn);
                 return out;
             }
         } else if (where == g_pNode_2) {
             // hint is end(): compare against the rightmost element
             Node* last = g_pNode_2->right;
             if (cmp(&last->key, key)) {
-                std_Tree_Insert_at_130d0(a1, out, 0, last, 0, nn);
+                std_Tree_Insert_at_130d0(treeRoot, out, 0, last, 0, nn);
                 return out;
             }
         } else {
@@ -91,10 +91,10 @@ extern "C" Node** sub_1401129d0(Opaque_1401129d0_a1* a1, Node** out, Node* where
                 }
                 if (cmp(&prev->key, key)) {
                     if (prev->right->isnil != 0) {
-                        std_Tree_Insert_at_130d0(a1, out, 0, prev, 0, nn);
+                        std_Tree_Insert_at_130d0(treeRoot, out, 0, prev, 0, nn);
                         return out;
                     }
-                    std_Tree_Insert_at_130d0(a1, out, 1, where, 0, nn);
+                    std_Tree_Insert_at_130d0(treeRoot, out, 1, where, 0, nn);
                     return out;
                 }
             }
@@ -120,16 +120,16 @@ extern "C" Node** sub_1401129d0(Opaque_1401129d0_a1* a1, Node** out, Node* where
                 }
                 if (next == g_pNode_2 || cmp(key, &next->key)) {
                     if (rightNil) {
-                        std_Tree_Insert_at_130d0(a1, out, 0, where, 0, nn);
+                        std_Tree_Insert_at_130d0(treeRoot, out, 0, where, 0, nn);
                         return out;
                     }
-                    std_Tree_Insert_at_130d0(a1, out, 1, next, 0, nn);
+                    std_Tree_Insert_at_130d0(treeRoot, out, 1, next, 0, nn);
                     return out;
                 }
             }
         }
         IterBool tmp;
-        IterBool* r = crt_Tree_InsertUnique(a1, &tmp, 0, key, nn);
+        IterBool* r = crt_Tree_InsertUnique(treeRoot, &tmp, 0, key, nn);
         *out = r->it;
         return out;
     } catch (...) {

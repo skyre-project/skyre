@@ -29,11 +29,11 @@ struct Cmd {
 };
 }
 
-extern "C" void sub_141104a50(Struct_141104a50_a1* display /* src: GUESS (medium) */, char* a2, int variableId /* src: GUESS (medium) */, __m128i* quadPtr /* src: GUESS (medium) */, char variableType /* src: GUESS (medium) */) {
+extern "C" void sub_141104a50(Struct_141104a50_a1* display /* src: GUESS (medium) */, char* nameStr /* src: GUESS (medium) */, int variableId /* src: GUESS (medium) */, __m128i* quadPtr /* src: GUESS (medium) */, char variableType /* src: GUESS (medium) */) {
     Cmd c;
     c.vt = hkbSetWordVariableCommand_vftable;
     c.val = *quadPtr;
-    c.a2 = a2;
+    c.a2 = nameStr;
     c.flag = 0x1FFFF;
     c.a5 = variableType;
     c.zero = 0;

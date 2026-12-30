@@ -18,8 +18,8 @@ struct Struct_14012a9a0_src {
 };
 static_assert(sizeof(Struct_14012a9a0_src) == 0x40, "Struct_14012a9a0_src layout");
 }
-extern "C" void sub_14012a9a0(void* a1, void* other /* src: GUESS (medium) */) {
-    Struct_14012a9a0_dst* dst = (Struct_14012a9a0_dst*)a1;
+extern "C" void sub_14012a9a0(void* dest /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
+    Struct_14012a9a0_dst* dst = (Struct_14012a9a0_dst*)dest;
     Struct_14012a9a0_src* src = (Struct_14012a9a0_src*)other;
     char* v = src->unk38;
     if (v) {

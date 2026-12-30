@@ -2,7 +2,7 @@
 // Adjustor thunk (-0x28) forwarding to deleting destructor sub_140b3c530
 #include "types/hkpGroupFilter.h"
 #include "skd_derived.h"
-extern "C" __int64 hkpGroupFilter_dtor(hkpGroupFilter* a1, char a2);  // 140b3c530
+extern "C" __int64 hkpGroupFilter_dtor(hkpGroupFilter* self, char flags);  // 140b3c530
 
 extern "C" __int64 sub_140b3c518(hkpRayCollidableFilter* self, char flags) {
     return hkpGroupFilter_dtor(SKD_DERIVED(hkpGroupFilter, self), flags);

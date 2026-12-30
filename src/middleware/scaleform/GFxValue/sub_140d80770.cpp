@@ -30,7 +30,7 @@ extern "C" void GFxResource_AddRef_077d0(void*);  // 140d077d0
 extern "C" void RefCountImpl_AddRef(void*);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 
-extern "C" long long sub_140d80770(GFxMovieDefImpl* self, long long a2) {
+extern "C" long long sub_140d80770(GFxMovieDefImpl* self, long long keyOut /* src: GUESS (medium) */) {
     char* rsi = (char*)self->pBindStates;
     char* rbp = ((char*)self->pBindData->pDataDef);
     GMemoryHeap* mm = GMemory_pGlobalHeap;
@@ -48,8 +48,8 @@ extern "C" long long sub_140d80770(GFxMovieDefImpl* self, long long a2) {
     } else {
         object = 0;
     }
-    GFxResourceKey_ctor_06930((unsigned long long*)a2, (long long*)DAT_1420cdd90, (unsigned long long)object);
+    GFxResourceKey_ctor_06930((unsigned long long*)keyOut, (long long*)DAT_1420cdd90, (unsigned long long)object);
     if (object)
         RefCountImpl_Release(object);
-    return a2;
+    return keyOut;
 }

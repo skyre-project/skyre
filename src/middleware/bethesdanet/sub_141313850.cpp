@@ -58,7 +58,7 @@ struct MainObj {
 };
 }
 
-extern "C" void* sub_141313850(void* self, uint64_t a2, const char** names /* src: GUESS (medium) */, uint64_t count /* src: GUESS (low) */, int a5, const char* a6) {
+extern "C" void* sub_141313850(void* self, uint64_t a2, const char** names /* src: GUESS (medium) */, uint64_t count /* src: GUESS (low) */, int flags /* src: GUESS (low) */, const char* text /* src: GUESS (low) */) {
     __assume(self != nullptr);
-    return ::new (self) MainObj(a2, names, count, (uint32_t)a5, a6);
+    return ::new (self) MainObj(a2, names, count, (uint32_t)flags, text);
 }

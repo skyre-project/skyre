@@ -35,18 +35,18 @@ static_assert(sizeof(Struct_140a8c4e0_a1) == 0xD0, "Struct_140a8c4e0_a1 layout")
 }
 typedef unsigned long long u64;
 
-extern "C" char Json_OurReader_readToken(char* a1, char* a2);  // 140a8bb80
+extern "C" char Json_OurReader_readToken(char* self, char* token);  // 140a8bb80
 extern "C" char* Deque_Back(char* a1);  // 140a819c0
 extern "C" void* Json_Value_setComment(char* self, char* text, u64 length, int placement);  // 140a8eab0
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, u64 n);  // 14010d1b0
 extern "C" long long* std_string_ctor_0cb60(long long* self, const char* s);  // 14010cb60
 extern "C" char Json_OurReader_readObject(char* self, char* tok);  // 140a8a7f0
 extern "C" char Json_OurReader_readArray(char* self, char* tok);  // 140a899b0
-extern "C" char Json_OurReader_decodeString_82b60(char* a1, char* tok, void* decoded);  // 140a82b60
+extern "C" char Json_OurReader_decodeString_82b60(char* self, char* tok, void* decoded);  // 140a82b60
 extern "C" char Json_Reader_decodeNumber_82690(char* self, char* tok, void* decoded);  // 140a82690
 extern "C" unsigned int* Json_Value_duplicateAndPrefixStringValue(void* Src, unsigned int Size);  // 140a83e70
 extern "C" void Json_Value_dtor(char* v);  // 140a7cbd0
-extern "C" char Json_OurReader_addError(char* a1, void* msg, void* tok, long long a4);  // 140a7fca0
+extern "C" char Json_OurReader_addError(char* self, void* msg, void* tok, long long a4);  // 140a7fca0
 extern "C" void Json_throwLogicError(void* msg);  // 140a8f520
 extern "C" void operator_delete_sized(void* p, u64 size);  // 1415a743c
 extern "C" char DAT_141b58020[];

@@ -73,17 +73,17 @@ extern "C" void** DAT_1420bce08;
 
 extern "C" void ComputeAABBFromPoints(void* pts, int count, __m128* outAabb);  // 140aa7bb0
 extern "C" void hkgpConvexHull_BuildConfig_ctor(void* self);  // 1410f0e20
-extern "C" void* hkgpConvexHull_ctor(void* a1);  // 1410f0e90
-extern "C" void** hkgpConvexHull_dtor_f0f00(void** a1);  // 1410f0f00
-extern "C" unsigned int hkgpConvexHull_build_f1130(void* a1, ArrSrc* points, void* config);  // 1410f1130
+extern "C" void* hkgpConvexHull_ctor(void* self);  // 1410f0e90
+extern "C" void** hkgpConvexHull_dtor_f0f00(void** self);  // 1410f0f00
+extern "C" unsigned int hkgpConvexHull_build_f1130(void* hull, ArrSrc* points, void* config);  // 1410f1130
 extern "C" void sub_1410f52b0(void* a1, int a2, void* a3, void* a4, char a5);
 extern "C" void hkgpConvexHull_fetchPositions(char* a1, int a2, char* a3);  // 1410f5070
-extern "C" void hkpCompressedMeshShapeBuilder_snapVertex(__m128* a1, float a2);  // 1410e95c0
+extern "C" void hkpCompressedMeshShapeBuilder_snapVertex(__m128* a1, float quantScale);  // 1410e95c0
 extern "C" long long hkpCompressedMeshShapeBuilder_quantizeVertices(float quantization, __m128* offset, char* verticesIn, char* verticesOut);  // 1410e9700
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" char* hkpCompressedMeshShape_ConvexPiece_ctor(char* a1, char* a2);  // 1410eb4e0
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
+extern "C" char* hkpCompressedMeshShape_ConvexPiece_ctor(char* copyDst, char* copySrc);  // 1410eb4e0
 
 namespace {
 __forceinline void FreeArr(ArrData& a, int elemShift) {
@@ -100,18 +100,18 @@ __forceinline void FreeArr(ArrData& a, int elemShift) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_1410e7460(Struct_1410e7460_a1* a1, Struct_1410e7460* a2, Struct_1410e7460_a3* a3) {
+extern "C" bool sub_1410e7460(Struct_1410e7460_a1* quantCfg /* src: GUESS (medium) */, Struct_1410e7460* pointSet /* src: GUESS (medium) */, Struct_1410e7460_a3* pieceList /* src: GUESS (medium) */) {
     __m128 bounds[2];
-    ComputeAABBFromPoints((void*)a2->unk00, a2->unk08, bounds);
+    ComputeAABBFromPoints((void*)pointSet->unk00, pointSet->unk08, bounds);
 
     __m128 diff = _mm_sub_ps(bounds[1], bounds[0]);
-    __m128 v6 = _mm_and_ps(_mm_and_ps(diff, kMask_AllA_copy2), kMask_FFF0_copy2);
-    __m128 v7 = _mm_max_ps(_mm_shuffle_ps(v6, v6, 0x4E), v6);
-    __m128 v8 = _mm_max_ps(v7, _mm_shuffle_ps(v7, v7, 0xB1));
-    int mask = _mm_movemask_ps(_mm_cmple_ps(v8, v6));
+    __m128 spanAbs = _mm_and_ps(_mm_and_ps(diff, kMask_AllA_copy2), kMask_FFF0_copy2);
+    __m128 spanPair = _mm_max_ps(_mm_shuffle_ps(spanAbs, spanAbs, 0x4E), spanAbs);
+    __m128 spanMax = _mm_max_ps(spanPair, _mm_shuffle_ps(spanPair, spanPair, 0xB1));
+    int mask = _mm_movemask_ps(_mm_cmple_ps(spanMax, spanAbs));
     int idx = (0xAA50LL >> (unsigned char)(mask * 2)) & 3;
 
-    float thresh = (*(float*)a1 * kFloat_65535) - kFloat_1_copy10;
+    float thresh = (*(float*)quantCfg * kFloat_65535) - kFloat_1_copy10;
     if (thresh <= ((float*)&diff)[idx]) {
         return false;
     }
@@ -120,14 +120,14 @@ extern "C" bool sub_1410e7460(Struct_1410e7460_a1* a1, Struct_1410e7460* a2, Str
     hkgpConvexHull_BuildConfig_ctor(config);
     config[0] = 1;
 
-    void* v45[6];
-    hkgpConvexHull_ctor(v45);
+    void* hullObj[6];
+    hkgpConvexHull_ctor(hullObj);
 
     ArrSrc src;
-    src.ptr = a2->unk00;
-    src.count = a2->unk08;
+    src.ptr = pointSet->unk00;
+    src.count = pointSet->unk08;
     src.stride = 0x10;
-    hkgpConvexHull_build_f1130(v45, &src, config);
+    hkgpConvexHull_build_f1130(hullObj, &src, config);
 
     ArrData arr23;
     arr23.data = nullptr;
@@ -139,7 +139,7 @@ extern "C" bool sub_1410e7460(Struct_1410e7460_a1* a1, Struct_1410e7460* a2, Str
     arr26.size = 0;
     arr26.capAndFlags = 0x80000000;
 
-    sub_1410f52b0(v45, 1, &arr23, &arr26, 1);
+    sub_1410f52b0(hullObj, 1, &arr23, &arr26, 1);
 
     bool res;
     if (arr23.size <= 0x40) {
@@ -148,10 +148,10 @@ extern "C" bool sub_1410e7460(Struct_1410e7460_a1* a1, Struct_1410e7460* a2, Str
         arr29.size = 0;
         arr29.capAndFlags = 0x80000000;
 
-        hkgpConvexHull_fetchPositions((char*)v45, 1, (char*)&arr29);
+        hkgpConvexHull_fetchPositions((char*)hullObj, 1, (char*)&arr29);
 
         if (arr29.size <= 0x20) {
-            a1->unk58 += arr29.size;
+            quantCfg->unk58 += arr29.size;
 
             Obj50 obj;
             obj.vec = bounds[0];
@@ -165,8 +165,8 @@ extern "C" bool sub_1410e7460(Struct_1410e7460_a1* a1, Struct_1410e7460* a2, Str
             obj.a2.size = 0;
             *(uint64_t*)&obj.a2.capAndFlags = 0xFFFFFFFF80000000ULL;
 
-            hkpCompressedMeshShapeBuilder_snapVertex(&obj.vec, *(float*)a1);
-            hkpCompressedMeshShapeBuilder_quantizeVertices(*(float*)a1, &obj.vec, (char*)&arr29, (char*)&obj.a0);
+            hkpCompressedMeshShapeBuilder_snapVertex(&obj.vec, *(float*)quantCfg);
+            hkpCompressedMeshShapeBuilder_quantizeVertices(*(float*)quantCfg, &obj.vec, (char*)&arr29, (char*)&obj.a0);
 
             int n24 = arr23.size;
             int cap2 = obj.a2.capAndFlags & 0x3FFFFFFF;
@@ -200,7 +200,7 @@ extern "C" bool sub_1410e7460(Struct_1410e7460_a1* a1, Struct_1410e7460* a2, Str
                 sum += ((Struct_1410e7460_data_el*)arr23.data)[i].unk00;
             }
 
-            ArrData* dstArr = (ArrData*)&a3->unkB8;
+            ArrData* dstArr = (ArrData*)&pieceList->unkB8;
             if (dstArr->size == (dstArr->capAndFlags & 0x3FFFFFFF)) {
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, dstArr, 0x50);
             }
@@ -224,6 +224,6 @@ extern "C" bool sub_1410e7460(Struct_1410e7460_a1* a1, Struct_1410e7460* a2, Str
 
     FreeArr(arr26, 2);
     FreeArr(arr23, 2);
-    hkgpConvexHull_dtor_f0f00(v45);
+    hkgpConvexHull_dtor_f0f00(hullObj);
     return res;
 }

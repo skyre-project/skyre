@@ -52,20 +52,20 @@ extern "C" char DAT_141b20bb0[];
 extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
 
-extern "C" void* sub_14147fa30(long long a1, long long a2, long long a3, long long a4,
-                               __m128i* a5, long long* timeoutPtr /* src: GUESS (medium) */, void* onDone /* src: GUESS (medium) */) {
+extern "C" void* sub_14147fa30(long long socket /* src: GUESS (low) */, long long session /* src: GUESS (low) */, long long scope /* src: GUESS (low) */, long long flags /* src: GUESS (low) */,
+                               __m128i* bufferArg /* src: GUESS (low) */, long long* timeoutPtr /* src: GUESS (medium) */, void* onDone /* src: GUESS (medium) */) {
     Struct_14147fa30_c* c = (Struct_14147fa30_c*)g_bnet_ModDetails_dtor_pItem(0x10D8);
-    __m128i bufferCopy = *a5;
+    __m128i bufferCopy = *bufferArg;
     c->unk00 = bnet_Job_vftable;
     c->unk08 = 0;
     c->unk10 = 0;
     bnet_Subscription_ctor(&c->unk18);
     c->unk00 = bnet_SecureSocket_SendOp_vftable;
     c->unk18 = bnet_SecureSocket_SendOp_vftable_for_Observable;
-    c->unk40 = a1;
-    c->unk48 = a2;
-    c->unk50 = a3;
-    c->unk58 = a4;
+    c->unk40 = socket;
+    c->unk48 = session;
+    c->unk50 = scope;
+    c->unk58 = flags;
     *(__m128i*)&c->unk60 = bufferCopy;
     c->unk70 = 0;
     c->unk78 = 0;

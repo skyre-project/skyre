@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_14138db70_s) == 0x18, "Struct_14138db70_s layout");
 
 extern "C" void bnet_SmallVector_assign(void* dst, const void* src);  // 1413916e0
 
-extern "C" void* sub_14138db70(void* a1, const Struct_14138db70_s* s) {
-    Struct_14138db70_d* d = (Struct_14138db70_d*)a1;
+extern "C" void* sub_14138db70(void* dest /* src: GUESS (medium) */, const Struct_14138db70_s* s) {
+    Struct_14138db70_d* d = (Struct_14138db70_d*)dest;
     d->unk00 = s->unk00;
     d->unk02 = s->unk02;
     d->unk04 = s->unk04;
@@ -41,5 +41,5 @@ extern "C" void* sub_14138db70(void* a1, const Struct_14138db70_s* s) {
     v[2] = 0;
     v[3] = 0;
     bnet_SmallVector_assign(v, &s->unk10);
-    return a1;
+    return dest;
 }

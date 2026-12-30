@@ -9,14 +9,15 @@ struct Struct_1414799b0_a1 {
 };
 static_assert(sizeof(Struct_1414799b0_a1) == 0x10, "Struct_1414799b0_a1 layout");
 }
-extern "C" void* sub_1414799b0(Struct_1414799b0_a1* a1) {
-    void* v2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1414799b0(Struct_1414799b0_a1* self /* src: GUESS (medium) */) {
+    void* payload;
     try {
-        v2 = a1->unk08;
-        if (v2)
-            return (*(void* (**)(void*))a1)(v2);
+        payload = self->unk08;
+        if (payload)
+            return (*(void* (**)(void*))self)(payload);
     } catch (...) {
         throw;
     }
-    return a1;
+    return self;
 }

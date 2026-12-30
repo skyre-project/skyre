@@ -53,10 +53,10 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_14133a830(Struct_14133a830_a1* a1, void* other /* src: GUESS (medium) */) {
+extern "C" void* sub_14133a830(Struct_14133a830_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     Guard g;
     Struct_14133a830_v3* v3 = (Struct_14133a830_v3*)bnet_CallbackParams_ctor_81040(g.buf, other);
-    Struct_14133a830_rcx* rcx = (Struct_14133a830_rcx*)a1->unk08;
+    Struct_14133a830_rcx* rcx = (Struct_14133a830_rcx*)self->unk08;
     Struct_14133a830_rdx* rdx = (Struct_14133a830_rdx*)rcx->unk08;
     unsigned char b = rdx->unk0B;
     BSPlatform_OnUserContentListed_Filtered(b, 0, v3->unk00, v3->unk08, v3->unk18, &v3->unk20, str_GetSubscribedContentListAsync);

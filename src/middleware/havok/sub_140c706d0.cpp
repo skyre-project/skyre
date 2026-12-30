@@ -13,11 +13,11 @@ static_assert(sizeof(Struct_140c706d0_a1) == 0x10, "Struct_140c706d0_a1 layout")
 extern "C" void* sub_140c71790(void* self, void* table, unsigned int count);
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_140c706d0(Struct_140c706d0_a1* a1, unsigned int a2) {
-    a1->unk0C = 0xFFFFFFFFu;
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    if (a2)
-        sub_140c71790(a1, hkContainerHeapAllocator_s_alloc, a2);
-    return a1;
+extern "C" void* sub_140c706d0(Struct_140c706d0_a1* table /* src: GUESS (medium) */, unsigned int bucketCount /* src: GUESS (medium) */) {
+    table->unk0C = 0xFFFFFFFFu;
+    table->unk00 = 0;
+    table->unk08 = 0;
+    if (bucketCount)
+        sub_140c71790(table, hkContainerHeapAllocator_s_alloc, bucketCount);
+    return table;
 }

@@ -22,7 +22,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void ReleaseEntryArray_0bf00(void* holder);  // 14010bf00
 extern "C" void operator_delete_sized(void* self, unsigned size);  // 1415a743c
 
-extern "C" void* sub_140122050(OfflineLoadOrder* self, char a2) {
+extern "C" void* sub_140122050(OfflineLoadOrder* self, char freeFlag /* src: GUESS (medium) */) {
     *(void**)self = OfflineLoadOrder_vftable;
     Sizing_mpSizer_DeleteAllChildren((char*)self->unk58);
     Struct_140122050_base* base = (Struct_140122050_base*)self->unk98.data;
@@ -42,7 +42,7 @@ extern "C" void* sub_140122050(OfflineLoadOrder* self, char a2) {
     }
     ReleaseEntryArray_0bf00((char*)&self->unk98);
     self->UI_element::Destruct();
-    if (a2 & 1)
+    if (freeFlag & 1)
         operator_delete_sized((char*)self, 0xb0);
     return (char*)self;
 }

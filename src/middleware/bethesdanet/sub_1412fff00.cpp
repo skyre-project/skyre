@@ -14,19 +14,19 @@ extern "C" char DAT_1419b67d0[];
 extern "C" unsigned long long bnet_StringLength(const char*);  // 14128eb90
 extern "C" void FixedString_Append_008e0(void*, const char*, unsigned long long);  // 1413008e0
 
-extern "C" void* sub_1412fff00(Struct_1412fff00_a1* a1) {
+extern "C" void* sub_1412fff00(Struct_1412fff00_a1* self /* src: GUESS (medium) */) {
     try {
-        unsigned long long* p = (unsigned long long*)a1;
+        unsigned long long* p = (unsigned long long*)self;
         p[0] = 0;
         p[1] = 0;
         p[2] = 0;
         p[3] = 0;
-        *(unsigned char*)&a1->unk20 = 0;
+        *(unsigned char*)&self->unk20 = 0;
         p[1] = *(volatile unsigned long long*)p;
         unsigned long long n = bnet_StringLength(str_null);
-        FixedString_Append_008e0(a1, str_null, n);
+        FixedString_Append_008e0(self, str_null, n);
     } catch (...) {
         throw;
     }
-    return a1;
+    return self;
 }

@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 struct Opaque_1400cff30_r;
 extern "C" void* hkbExtractRagdollPoseModifier_getVtable(void);  // 140ae6330
-extern "C" void** hkbExtractRagdollPoseModifier_ctor_dee80(char* a1);  // 140adee80
+extern "C" void** hkbExtractRagdollPoseModifier_ctor_dee80(char* self);  // 140adee80
 extern "C" void sub_140adeed0(char* a);
 extern "C" unsigned long long DAT_14325ef20[6];
 

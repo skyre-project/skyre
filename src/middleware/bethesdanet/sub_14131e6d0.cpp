@@ -4,16 +4,16 @@
 #include "global_names.h"  // global names
 extern "C" long long bnet_GameCodeLoginOperation_ctor(void*, void*, unsigned long long, unsigned long long, long long, long long);  // 1413b2530
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" long long sub_14131e6d0(long long* a1, long long* a2, long long* a3, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+extern "C" long long sub_14131e6d0(long long* sharedSession /* src: GUESS (medium) */, long long* serviceRef /* src: GUESS (medium) */, long long* parentRef /* src: GUESS (medium) */, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* p = g_bnet_ModDetails_dtor_pItem(0x1b8);
-    long long r9 = a3[0] ? a3[0] + 8 : 0;
+    long long r9 = parentRef[0] ? parentRef[0] + 8 : 0;
     long long copy[2] = {0, 0};
-    long long rc = a1[1];
+    long long rc = sharedSession[1];
     if (rc) {
         _InterlockedIncrement((volatile long*)(rc + 8));
-        rc = a1[1];
+        rc = sharedSession[1];
     }
-    copy[0] = a1[0];
+    copy[0] = sharedSession[0];
     copy[1] = rc;
-    return bnet_GameCodeLoginOperation_ctor(p, copy, a2[0], r9, list, callback);
+    return bnet_GameCodeLoginOperation_ctor(p, copy, serviceRef[0], r9, list, callback);
 }

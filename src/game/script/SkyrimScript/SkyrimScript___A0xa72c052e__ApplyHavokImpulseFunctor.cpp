@@ -85,7 +85,7 @@ extern "C" void SkyrimScript_LogFormError(BGSScene* item, void* a2, VObj* obj, i
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* ptr, unsigned int size);  // 140aa3430
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void CollectHavokRefObjectsRecursive_53330(NiAVObject* self, char* a2);  // 141053330
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 namespace {

@@ -3,7 +3,7 @@
 extern "C" void hkbStateMachine_updateTransitionIntervalsForEvent_f8850(long long, unsigned int);  // 140af8850
 extern "C" void hkbStateMachine_updateTransitions(long long, long long, unsigned int, int);  // 140af7a90
 
-extern "C" void sub_140af7a40(long long a1, long long context, unsigned int eventId) {
-    hkbStateMachine_updateTransitionIntervalsForEvent_f8850(a1, eventId);
-    hkbStateMachine_updateTransitions(a1, context, eventId, 0);
+extern "C" void sub_140af7a40(long long machine /* src: GUESS (high) */, long long context, unsigned int eventId) {
+    hkbStateMachine_updateTransitionIntervalsForEvent_f8850(machine, eventId);
+    hkbStateMachine_updateTransitions(machine, context, eventId, 0);
 }

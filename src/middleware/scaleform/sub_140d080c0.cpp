@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_140d080c0_a1) == 0x18, "Struct_140d080c0_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d080c0(Struct_140d080c0_a1* self /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, unsigned long long a3) {
+extern "C" void sub_140d080c0(Struct_140d080c0_a1* self /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, unsigned long long newSize /* src: GUESS (high) */) {
     long long unk00 = self->unk00;
-    if (a3 == 0) {
+    if (newSize == 0) {
         if (unk00) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)unk00);
             self->unk00 = 0;
@@ -27,7 +27,7 @@ extern "C" void sub_140d080c0(Struct_140d080c0_a1* self /* src: GUESS (medium) *
         self->unk10 = 0;
         return;
     }
-    unsigned long long unk10 = (a3 + 3) & ~3ULL;
+    unsigned long long unk10 = (newSize + 3) & ~3ULL;
     if (unk00) {
         self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk00, 8 * unk10);
         self->unk10 = unk10;

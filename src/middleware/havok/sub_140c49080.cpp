@@ -11,23 +11,23 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkxTextureFile* sub_140c49080(hkxTextureFile* a1, unsigned char flags) {
-    hkStringPtr_dtor(&a1->originalFilename);
-    hkStringPtr_dtor(&a1->name);
-    hkStringPtr_dtor(&a1->filename);
-    *(void**)a1 = hkBaseObject_vftable;
+extern "C" hkxTextureFile* sub_140c49080(hkxTextureFile* self /* src: GUESS (high) */, unsigned char flags) {
+    hkStringPtr_dtor(&self->originalFilename);
+    hkStringPtr_dtor(&self->name);
+    hkStringPtr_dtor(&self->filename);
+    *(void**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
-        return a1;
+        return self;
     if (flags & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x28);
-        return a1;
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x28);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
+    unsigned short w = self->memSizeAndFlags;
     unsigned int n = (w == 0xFFFF) ? 0x28u : (unsigned int)w;
     hkMemoryRouter* mgr = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* obj = *(void**)mgr->heap;
     (void)obj;
     hkMemoryAllocator* m = mgr->heap;
-    m->blockFree(a1, n);
-    return a1;
+    m->blockFree(self, n);
+    return self;
 }

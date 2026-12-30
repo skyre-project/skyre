@@ -28,7 +28,7 @@ struct GStringBuffer {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long* Construct_140cfca50(unsigned long long* handle /* src: GUESS (medium) */, size_t capacity /* src: GUESS (medium) */); // sub_140cfca50
     SKD_METHOD GStringBuffer* Construct_140cfcac0(const char* name /* src: GUESS (medium) */, size_t capacity /* src: GUESS (low) */); // sub_140cfcac0
-    SKD_METHOD void fk05_ComputeRoundedCapacity(unsigned long long a2); // sub_140cff3c0
+    SKD_METHOD void fk05_ComputeRoundedCapacity(unsigned long long requestedSize /* src: GUESS (medium) */); // sub_140cff3c0
 };
 
 static_assert(sizeof(GStringBuffer) == 0x30, "GStringBuffer layout");

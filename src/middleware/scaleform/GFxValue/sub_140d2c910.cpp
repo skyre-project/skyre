@@ -12,11 +12,12 @@ struct Struct_140d2c910_v4 {
 static_assert(sizeof(Struct_140d2c910_v4) == 0x8, "Struct_140d2c910_v4 layout");
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140d2c910(GASEnvironment* self, char* out) {
     long long n = *(int64_t*)&self->TryBlocks_Size;
-    Struct_140d2c910_v4* v4 = (Struct_140d2c910_v4*)&self->TryBlocks;
-    __m128 x = _mm_loadu_ps((float*)((char*)v4->unk00 + n * 16 - 16));
+    Struct_140d2c910_v4* tryStack = (Struct_140d2c910_v4*)&self->TryBlocks;
+    __m128 x = _mm_loadu_ps((float*)((char*)tryStack->unk00 + n * 16 - 16));
     _mm_storeu_ps((float*)out, x);
-    GArrayData_Resize_2dc40(v4, n - 1);
+    GArrayData_Resize_2dc40(tryStack, n - 1);
     return out;
 }

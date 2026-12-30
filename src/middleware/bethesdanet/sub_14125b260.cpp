@@ -28,18 +28,19 @@ struct ReleaseGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_14125b260(Struct_14125b260_self* self) {
     ReleaseGuard g{(char*)self};
     char* r8 = self->unk08;
     const char* rdx = r8 ? r8 : str_Empty_19;
-    unsigned long long v5 = 0xFFFFFFFFFFFFFFFFull;
+    unsigned long long textLength = 0xFFFFFFFFFFFFFFFFull;
     do {
-        ++v5;
-    } while (rdx[v5]);
-    if (v5 - 1 <= 0x1E) {
-        const char* v3 = r8 ? r8 : str_Empty_19;
-        unsigned long long v6 = std_stoull(v3);
-        return v6;
+        ++textLength;
+    } while (rdx[textLength]);
+    if (textLength - 1 <= 0x1E) {
+        const char* numberText = r8 ? r8 : str_Empty_19;
+        unsigned long long parsedNumber = std_stoull(numberText);
+        return parsedNumber;
     }
     return 0;
 }

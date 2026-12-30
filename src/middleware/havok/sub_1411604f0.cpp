@@ -15,19 +15,19 @@ static_assert(sizeof(Struct_1411604f0_a1) == 0x10, "Struct_1411604f0_a1 layout")
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" long long sub_1411604f0(Struct_1411604f0_a1* a1, int a2) {
-    if (a2 <= 0) {
-        a1->unk00 = 0;
-        a1->unk08 = 0;
+extern "C" long long sub_1411604f0(Struct_1411604f0_a1* bufPair /* src: GUESS (medium) */, int elemCount /* src: GUESS (medium) */) {
+    if (elemCount <= 0) {
+        bufPair->unk00 = 0;
+        bufPair->unk08 = 0;
         return 0;
     }
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    unsigned int n = (unsigned int)a2 << 5;
+    unsigned int n = (unsigned int)elemCount << 5;
     hkMemoryAllocator* obj = tls->temp;
-    a1->unk00 = obj->blockAlloc(n);
+    bufPair->unk00 = obj->blockAlloc(n);
     tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     obj = tls->temp;
     void* r = obj->blockAlloc(n);
-    a1->unk08 = r;
+    bufPair->unk08 = r;
     return (long long)r;
 }

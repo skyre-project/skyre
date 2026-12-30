@@ -95,7 +95,7 @@ extern "C" char* GASObject_ctor_10ff0(char* self, void* src);  // 140d10ff0
 extern "C" unsigned char GASObject_SetMemberRaw(char* objectInterface, void* strings, char* name, void* value, void* propertyFlags);  // 140d14300
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, void* strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(char* self, char* p2, void* stringContext, void* tbl, void* flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(char* self, char* owner, void* stringContext, void* tbl, void* flag);  // 140d13360
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(char* pt, char* ctx, void* kv, unsigned long long hash);  // 140d1bc20
 extern "C" unsigned char* GASValue_ctor_0baa0(void* self, GASFunctionRef* src);  // 140d0baa0
 
@@ -129,6 +129,7 @@ inline void relRef(char* p) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_140dc2dc0(GASFunctionRef* functionRef, Struct_140dc2dc0_a2* object /* src: GUESS (low) */) {
     CtxRef ref;
     ref.ctx = (char*)object;
@@ -143,25 +144,25 @@ extern "C" long long* sub_140dc2dc0(GASFunctionRef* functionRef, Struct_140dc2dc
         unsigned char b;
     } flagsOrName;  // rbp+0x28
     void* heap = object->pHeap;
-    GVClass_141a36470* v6 = (GVClass_141a36470*)((char* (*)(void*, long long, long long))(*(void***)heap)[0xa])(heap, 0x70, 0);
-    if (v6) {
-        GASCFunctionObject_ctor_16080(v6, &ref, (void*)GASExternalInterfaceCtorFunction_GlobalCtor);
+    GVClass_141a36470* ctorFunctionObject = (GVClass_141a36470*)((char* (*)(void*, long long, long long))(*(void***)heap)[0xa])(heap, 0x70, 0);
+    if (ctorFunctionObject) {
+        GASCFunctionObject_ctor_16080(ctorFunctionObject, &ref, (void*)GASExternalInterfaceCtorFunction_GlobalCtor);
         *(unsigned char*)vals = 0xa;
-        *(char**)v6 = vtbl_141a36470;
+        *(char**)ctorFunctionObject = vtbl_141a36470;
         flags.b = 0;
-        v6->unk20 = vtbl_141a364f8;
+        ctorFunctionObject->unk20 = vtbl_141a364f8;
         flagsOrName.p = (char*)GASStringManager_CreateConstStringNode(((Struct_140dc2dc0_ctx*)ref.ctx)->unk4F8, "available", 9, 0);
         ++((Struct_140dc2dc0_p*)flagsOrName.p)->unk10;
-        ((void (*)(char*, void*, void*, void*, void*))((void**)v6->unk20)[0xa])((char*)&v6->unk20, &ref, &flagsOrName, vals, &flags);
+        ((void (*)(char*, void*, void*, void*, void*))((void**)ctorFunctionObject->unk20)[0xa])((char*)&ctorFunctionObject->unk20, &ref, &flagsOrName, vals, &flags);
         if (--((Struct_140dc2dc0_p*)flagsOrName.p)->unk10 == 0)
             GASStringNode_ReleaseNode(flagsOrName.p);
         GASValue_dtor(vals);
-        GASNameFunction_AddConstMembers((char*)&v6->unk20, &ref, DAT_141a36140, 7);
+        GASNameFunction_AddConstMembers((char*)&ctorFunctionObject->unk20, &ref, DAT_141a36140, 7);
     } else {
-        v6 = 0;
+        ctorFunctionObject = 0;
     }
     functionRef->Flags = 0;
-    *(long long*)&functionRef->Function = (long long)v6;
+    *(long long*)&functionRef->Function = (long long)ctorFunctionObject;
     functionRef->LocalFrame = 0;
 
     void* heap2 = object->pHeap;

@@ -18,25 +18,26 @@ struct Buf {
 };
 
 }  // namespace
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned int sub_140ab60b0(Buf* track /* src: GUESS (low) */) {
     int i = 0;
     if (track->count > 0) {
         long long off = 0;
         do {
             unsigned int v4 = track->tag;
-            char* v5 = (char*)(*(void**)((char*)track->arr + off));
+            char* block = (char*)(*(void**)((char*)track->arr + off));
             hkMemoryRouter* val = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = val->heap;
-            obj->blockFree(v5, v4);
+            obj->blockFree(block, v4);
             ++i;
             off += 8;
         } while (i < track->count);
     }
-    int v7 = track->cap;
+    int capacity = track->cap;
     track->count = 0;
-    if (v7 >= 0) {
+    if (capacity >= 0) {
         hkMemoryAllocator* g = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)g)->bufFree)(g, track->arr, 8 * (v7 & 0x3fffffff));
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)g)->bufFree)(g, track->arr, 8 * (capacity & 0x3fffffff));
     }
     track->arr = 0;
     track->cap = 0x80000000u;

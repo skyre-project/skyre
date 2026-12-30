@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(unsigned long long);
-extern "C" void std_vector_bnet_StringView_Change_array(void** a1, char* newBuffer, unsigned long long a3, unsigned long long a4);  // 1413e7760
+extern "C" void std_vector_bnet_StringView_Change_array(void** self, char* newBuffer, unsigned long long size, unsigned long long capacity);  // 1413e7760
 extern "C" __declspec(noreturn) void std_vector_Xlen_e78b0();
 
 namespace {

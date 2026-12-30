@@ -6,7 +6,7 @@
 #include <new>
 #include "global_names.h"  // global names
 
-extern "C" void* std_Uninitialized_move_0x970(void* self, void* a2, void* a3);  // 1414103a0
+extern "C" void* std_Uninitialized_move_0x970(void* self, void* source, void* dest);  // 1414103a0
 extern "C" void* bnet_Messages_MessagePart_ctor(void* self);  // 141410540
 extern "C" void std_vector_Change_array_11c80(void* self, void* items, unsigned long long size, unsigned long long capacity);  // 141411c80
 extern "C" __declspec(noreturn) void std_vector_Xlen_12200();

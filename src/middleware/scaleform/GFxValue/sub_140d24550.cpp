@@ -146,25 +146,25 @@ __forceinline void ReleaseRefPair(RefPair& r) {
 
 }  // namespace
 
-extern "C" long long* sub_140d24550(GASGlobalContext* a1, GASEnvironment* a2, GASEnvironment* environment /* src: GUESS (medium) */, char* a4) {
+extern "C" long long* sub_140d24550(GASGlobalContext* global /* src: GUESS (medium) */, GASEnvironment* outRef /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, char* iface /* src: GUESS (medium) */) {
     int flags = 0;
-    if (!a4) {
-        Struct_140d24550_v* v = (Struct_140d24550_v*)((Struct_140d24550_a1*)a1)->unk180;
-        a2->__vftable = v;
+    if (!iface) {
+        Struct_140d24550_v* v = (Struct_140d24550_v*)((Struct_140d24550_a1*)global)->unk180;
+        outRef->__vftable = v;
         ++v->unk10;
-        return (long long*)a2;
+        return (long long*)outRef;
     }
 
-    unsigned int t = (*(unsigned int (**)(char*))(*(char**)a4 + 0x10))(a4);
+    unsigned int t = (*(unsigned int (**)(char*))(*(char**)iface + 0x10))(iface);
     long long target;
     if (t - 2 <= 3) {
-        char* adj = a4 - 0x98;
+        char* adj = iface - 0x98;
         target = (*(long long (**)(char*))(*(char**)adj + 0x208))(adj);
     } else {
-        target = (long long)(a4 - 0x20);
+        target = (long long)(iface - 0x20);
     }
 
-    void** tablePtr = &a1->pGlobal->Members;
+    void** tablePtr = &global->pGlobal->Members;
     Struct_140d24550_table* table = (Struct_140d24550_table*)*tablePtr;
     long long idx;
     if (table) {
@@ -188,10 +188,10 @@ extern "C" long long* sub_140d24550(GASGlobalContext* a1, GASEnvironment* a2, GA
     while (true) {
         Struct_140d24550_curTable* curTable;
         if (!tablePtr || (curTable = (Struct_140d24550_curTable*)*tablePtr) == 0 || idx > curTable->unk08) {
-            Struct_140d24550_v* v = (Struct_140d24550_v*)((Struct_140d24550_a1*)a1)->unk180;
-            a2->__vftable = v;
+            Struct_140d24550_v* v = (Struct_140d24550_v*)((Struct_140d24550_a1*)global)->unk180;
+            outRef->__vftable = v;
             ++v->unk10;
-            return (long long*)a2;
+            return (long long*)outRef;
         }
 
         char* entryVal = (char*)&((Struct_140d24550_unk20_el*)(&curTable->unk20))[idx];
@@ -215,16 +215,16 @@ extern "C" long long* sub_140d24550(GASGlobalContext* a1, GASEnvironment* a2, GA
             }
             if (matched) {
                 Struct_140d24550_v* v = (Struct_140d24550_v*)entryBase->unk18;
-                a2->__vftable = v;
+                outRef->__vftable = v;
                 ++v->unk10;
-                return (long long*)a2;
+                return (long long*)outRef;
             }
         } else {
             if (vt == 6 && GASValue_ToObject(entryVal, (long long*)environment) == target) {
                 Struct_140d24550_v* v = (Struct_140d24550_v*)entryBase->unk18;
-                a2->__vftable = v;
+                outRef->__vftable = v;
                 ++v->unk10;
-                return (long long*)a2;
+                return (long long*)outRef;
             }
             unsigned char vt2 = *(unsigned char*)entryVal;
             if (vt2 == 8 || vt2 == 0xB) {
@@ -232,12 +232,12 @@ extern "C" long long* sub_140d24550(GASGlobalContext* a1, GASEnvironment* a2, GA
                 char* obj = ref.p0 + 0x20;
                 val[0] = 0;
                 if ((*(unsigned char (**)(char*, char*, char*, char*))(*(char**)obj + 0x58))(
-                        obj, (char*)&(void*)environment->StringContext_pContext, (char*)((Struct_140d24550_a1*)a1)->unk278, val) &&
+                        obj, (char*)&(void*)environment->StringContext_pContext, (char*)((Struct_140d24550_a1*)global)->unk278, val) &&
                     val[0] == 6 && GASValue_ToObject(val, (long long*)environment) == target) {
-                    GASString_plus_08f80(&entryBase->unk18, (long long*)a2, ".prototype");
+                    GASString_plus_08f80(&entryBase->unk18, (long long*)outRef, ".prototype");
                     GASValue_dtor(val);
                     ReleaseRefPair(ref);
-                    return (long long*)a2;
+                    return (long long*)outRef;
                 }
                 GASValue_dtor(val);
                 ReleaseRefPair(ref);

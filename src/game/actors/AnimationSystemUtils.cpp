@@ -76,7 +76,7 @@ extern "C" void BShkbHkxDB_QueuedHandles_AddRequest_c5800(BShkbHkxDB__QueuedHand
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(void* a, void* b);  // 140eb1250
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, void* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, void* outPath);  // 140ec0e50
 extern "C" unsigned short SplitPathAtLastSeparator(void* src, void* p2, void* p3);  // 140ec0f70
 extern "C" bool SplitPathExtension(const char* path, void* out1, void* out2);  // 140ec10e0
 extern "C" bool BSResource_NormalizePath(const char* src, void* dst, char flag);  // 140ec1280
@@ -461,10 +461,10 @@ bool AnimationSystemUtils::QueueAnimationsForProject(const char* path, BSAutoQue
                 const char* directoryName = compD.data ? compD.data : str_Empty_19;  // src: GUESS (medium) (second path component)
                 const Opaque_1405466d0_elem* elem = (Opaque_1405466d0_elem*)((const void* const*)(*(const uintptr_t*)arr))[i];  // src: GUESS (medium) (current array entry)
                 if (BShkbUtils_BuildResourcePath(directoryName, elem, compB.buf)) {
-                    const char* p2a = compB.data ? compB.data : str_Empty_19;  // src: GUESS (medium) (match name)
-                    if (!BSResource_NormalizePath(p2a, compC.buf, 1)) {
-                        const char* p2b = compB.data ? compB.data : str_Empty_19;  // src: GUESS (medium) (name to initialise)
-                        BSString_Assign_9ebc0(compC.buf, p2b, 0);
+                    const char* resourcePath = compB.data ? compB.data : str_Empty_19;  // src: GUESS (medium) (match name)
+                    if (!BSResource_NormalizePath(resourcePath, compC.buf, 1)) {
+                        const char* rawResourcePath = compB.data ? compB.data : str_Empty_19;  // src: GUESS (medium) (name to initialise)
+                        BSString_Assign_9ebc0(compC.buf, rawResourcePath, 0);
                     }
                     const char* normalizedPath = compC.data ? compC.data : str_Empty_19;  // src: GUESS (medium) (name to register)
                     Struct_1405466d0* mgr2 = (Struct_1405466d0*)sub_14019b980(ctx);  // src: GUESS (medium)

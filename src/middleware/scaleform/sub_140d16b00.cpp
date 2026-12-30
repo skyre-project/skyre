@@ -4,13 +4,13 @@
 #include "skd_ints.h"
 extern "C" void GASSuperObject_ForEachChild_GC_15af0(long long self, long long prcc);  // 140d15af0
 extern "C" void GASSuperObject_ForEachChild_GC_15900(long long self, long long prcc);  // 140d15900
-extern "C" void GASSuperObject_ForEachChild_GC_15d10(long long a1, long long a2);  // 140d15d10
+extern "C" void GASSuperObject_ForEachChild_GC_15d10(long long owner, long long collector);  // 140d15d10
 
-extern "C" void sub_140d16b00(s64 a1, s64 prcc, int op) {
+extern "C" void sub_140d16b00(s64 childObj /* src: GUESS (medium) */, s64 prcc, int op) {
     switch (op) {
-    case 0: GASSuperObject_ForEachChild_GC_15af0(a1, prcc); return;
-    case 1: GASSuperObject_ForEachChild_GC_15900(a1, prcc); return;
-    case 2: GASSuperObject_ForEachChild_GC_15d10(a1, prcc); return;
+    case 0: GASSuperObject_ForEachChild_GC_15af0(childObj, prcc); return;
+    case 1: GASSuperObject_ForEachChild_GC_15900(childObj, prcc); return;
+    case 2: GASSuperObject_ForEachChild_GC_15d10(childObj, prcc); return;
     default: return;
     }
 }

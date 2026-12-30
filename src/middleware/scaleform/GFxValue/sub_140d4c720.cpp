@@ -37,6 +37,7 @@ extern "C" bool GFxTextAllocator_PurgeUnreferenced(char* self, bool noShrink);  
 extern "C" bool GFxTextAllocator_PurgeUnreferencedEntries(char* self, bool noShrink);  // 140dfe870
 extern "C" void GASRefCountCollector_ForceEmergencyCollect(void* self);  // 140d256f0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d4c720(GVClass_141a2e128* self, Struct_140d4c720_a2* heap, unsigned long long overLimit) {
     long long footprint = (*(long long (**)(void*))(heap->unk00)->unkA0)(heap);
     unsigned long long unk60 = heap->unk60;
@@ -68,15 +69,15 @@ extern "C" char sub_140d4c720(GVClass_141a2e128* self, Struct_140d4c720_a2* heap
         p = (GVClass_141a2e140*)self->unk08;
     }
     GASRefCountCollector_ForceEmergencyCollect(p->unk18);
-    long long v20 = (*(long long (**)(void*))(heap->unk00)->unkA0)(heap);
+    long long footprintAfter = (*(long long (**)(void*))(heap->unk00)->unkA0)(heap);
     unsigned long long userLimit = self->unk10;
-    self->unk18 = v20;
+    self->unk18 = footprintAfter;
     if (userLimit && newLimit > userLimit) {
         unsigned long long unk20;
-        if (overLimit <= (unsigned long long)(footprintBytes - v20)) {
+        if (overLimit <= (unsigned long long)(footprintBytes - footprintAfter)) {
             unk20 = self->unk20;
         } else {
-            unk20 = overLimit + unk60 + (unsigned long long)v20 - (unsigned long long)footprintBytes;
+            unk20 = overLimit + unk60 + (unsigned long long)footprintAfter - (unsigned long long)footprintBytes;
             self->unk20 = unk20;
         }
         (*(void (**)(void*, unsigned long long))(heap->unk00)->unk30)(heap, unk20);

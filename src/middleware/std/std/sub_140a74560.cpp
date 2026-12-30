@@ -47,6 +47,6 @@ struct Filebuf : std::basic_streambuf<char, std::char_traits<char>> {
 };
 }  // namespace
 
-extern "C" void sub_140a74560(basic_filebuf* a1) {
-    ((Filebuf*)a1)->Filebuf::~Filebuf();
+extern "C" void sub_140a74560(basic_filebuf* self /* src: GUESS (medium) */) {
+    ((Filebuf*)self)->Filebuf::~Filebuf();
 }

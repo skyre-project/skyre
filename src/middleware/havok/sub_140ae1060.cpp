@@ -43,16 +43,16 @@ __forceinline void ReleaseArr(char* a1) {
 }
 }
 
-extern "C" void** sub_140ae1060(hkbProjectStringData* a1) {
-    hkStringPtr_dtor(&a1->rootPath);
-    hkStringPtr_dtor(&a1->fullPathToSource);
-    hkStringPtr_dtor(&a1->characterPath);
-    hkStringPtr_dtor(&a1->behaviorPath);
-    hkStringPtr_dtor(&a1->animationPath);
-    ReleaseArr<0x48, 0x40, 0x4c>((char*)a1);
-    ReleaseArr<0x38, 0x30, 0x3c>((char*)a1);
-    ReleaseArr<0x28, 0x20, 0x2c>((char*)a1);
-    ReleaseArr<0x18, 0x10, 0x1c>((char*)a1);
-    *(void**)a1 = hkBaseObject_vftable;
+extern "C" void** sub_140ae1060(hkbProjectStringData* self /* src: GUESS (high) */) {
+    hkStringPtr_dtor(&self->rootPath);
+    hkStringPtr_dtor(&self->fullPathToSource);
+    hkStringPtr_dtor(&self->characterPath);
+    hkStringPtr_dtor(&self->behaviorPath);
+    hkStringPtr_dtor(&self->animationPath);
+    ReleaseArr<0x48, 0x40, 0x4c>((char*)self);
+    ReleaseArr<0x38, 0x30, 0x3c>((char*)self);
+    ReleaseArr<0x28, 0x20, 0x2c>((char*)self);
+    ReleaseArr<0x18, 0x10, 0x1c>((char*)self);
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

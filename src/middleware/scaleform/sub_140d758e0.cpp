@@ -20,11 +20,11 @@ struct LockedVec {
 
 extern "C" void GArrayDataBase_Reserve_76650(PairVec* self, PairVec* alloc, unsigned long long n);  // 140d76650
 
-extern "C" char sub_140d758e0(GWaitable* a1, unsigned long long a2, unsigned long long a3) {
-    LockedVec* obj = (LockedVec*)a1->pHandlers;
+extern "C" char sub_140d758e0(GWaitable* waitable /* src: GUESS (medium) */, unsigned long long handlerFn /* src: GUESS (medium) */, unsigned long long handlerCtx /* src: GUESS (medium) */) {
+    LockedVec* obj = (LockedVec*)waitable->pHandlers;
     if (obj) {
         EnterCriticalSection(&obj->cs);
-        PairVec* v = &(((LockedVec*)a1->pHandlers))->vec;
+        PairVec* v = &(((LockedVec*)waitable->pHandlers))->vec;
         unsigned long long n = v->size + 1;
         if (n >= v->size) {
             if (n >= v->cap)
@@ -34,8 +34,8 @@ extern "C" char sub_140d758e0(GWaitable* a1, unsigned long long a2, unsigned lon
         }
         QPair* d = v->data;
         v->size = n;
-        d[n - 1].a = a2;
-        d[n - 1].b = a3;
+        d[n - 1].a = handlerFn;
+        d[n - 1].b = handlerCtx;
         LeaveCriticalSection(&obj->cs);
         return 1;
     }

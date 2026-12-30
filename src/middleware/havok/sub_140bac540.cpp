@@ -8,18 +8,19 @@
 
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_140bac540(clib::hkArray* a1) {
-    int v1 = a1->capacityAndFlags;
-    a1->size = 0;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_140bac540(clib::hkArray* self /* src: GUESS (high) */) {
+    int capFlags = self->capacityAndFlags;
+    self->size = 0;
     long long result;
-    if (v1 < 0) {
-        a1->data = 0;
-        a1->capacityAndFlags = 0x80000000u;
+    if (capFlags < 0) {
+        self->data = 0;
+        self->capacityAndFlags = 0x80000000u;
     } else {
-        unsigned n = (unsigned)(v1 & 0x3fffffff) << 2;
-        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->data, n);
-        a1->data = 0;
-        a1->capacityAndFlags = 0x80000000u;
+        unsigned n = (unsigned)(capFlags & 0x3fffffff) << 2;
+        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->data, n);
+        self->data = 0;
+        self->capacityAndFlags = 0x80000000u;
     }
     return result;
 }

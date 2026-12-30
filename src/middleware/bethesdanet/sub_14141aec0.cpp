@@ -10,14 +10,14 @@ struct Struct_14141aec0_a1 {
 };
 static_assert(sizeof(Struct_14141aec0_a1) == 0x20, "Struct_14141aec0_a1 layout");
 }
-extern "C" void* sub_14141aec0(Struct_14141aec0_a1* a1) {
+extern "C" void* sub_14141aec0(Struct_14141aec0_a1* self /* src: GUESS (high) */) {
     try {
-        void* r = a1->unk18;
+        void* r = self->unk18;
         if (r) {
-            r = ((void* (*)(void*))r)(a1->unk10);
-            a1->unk10 = 0;
+            r = ((void* (*)(void*))r)(self->unk10);
+            self->unk10 = 0;
         } else {
-            a1->unk10 = 0;
+            self->unk10 = 0;
         }
         return r;
     } catch (...) {

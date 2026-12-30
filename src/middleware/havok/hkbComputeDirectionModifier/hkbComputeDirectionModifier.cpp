@@ -53,15 +53,16 @@ static_assert(sizeof(Struct_140b06b80_src) == 0x30, "Struct_140b06b80_src layout
 }
 
 // sub_140b06b50  name: hkbComputeDirectionModifier::getInternalState  // src: LE_MAP (?getInternalState@hkbComputeDirectionModifier@@UBEXAAVhkReferencedObject@@@Z, matched by vtable slot 0xe of hkbComputeDirectionModifier)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b06b50: copies a 16-byte aligned field, two dwords, and a byte from src to dst.
 void hkbComputeDirectionModifier::getInternalState_140b06b50(void* a2__p) {
     SKD_FN(140b06b50);
-    const Struct_140b06b50_a1* a1 = (const Struct_140b06b50_a1*)this;
-    Struct_140b06b50_a2* a2 = (Struct_140b06b50_a2*)a2__p;
-    _mm_store_ps(reinterpret_cast<float*>((char*)&a2->unk10), _mm_load_ps(reinterpret_cast<const float*>((const char*)a1 + 0x60)));
-    a2->unk20 = a1->groundAngleOut;
-    a2->unk24 = a1->upAngleOut;
-    a2->unk28 = a1->computedOutput;
+    const Struct_140b06b50_a1* self = (const Struct_140b06b50_a1*)this;
+    Struct_140b06b50_a2* state = (Struct_140b06b50_a2*)a2__p;
+    _mm_store_ps(reinterpret_cast<float*>((char*)&state->unk10), _mm_load_ps(reinterpret_cast<const float*>((const char*)self + 0x60)));
+    state->unk20 = self->groundAngleOut;
+    state->unk24 = self->upAngleOut;
+    state->unk28 = self->computedOutput;
 }
 
 // sub_140b06b80  name: hkbComputeDirectionModifier::setInternalState  // src: LE_MAP (?setInternalState@hkbComputeDirectionModifier@@UAEXABVhkReferencedObject@@@Z, matched by vtable slot 0x10 of hkbComputeDirectionModifier)

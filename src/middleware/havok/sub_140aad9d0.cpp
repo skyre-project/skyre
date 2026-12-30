@@ -2,6 +2,6 @@
 // sub_140aad9d0: forwards (a1,a2) to sub_140aad980 and returns (result == 0).
 extern "C" void sub_140aad980(char* a);
 
-extern "C" unsigned int sub_140aad9d0(unsigned char** a1, long long other /* name src: FO4_PDB */) {
-    return ((unsigned int (*)(unsigned char**, long long))sub_140aad980)(a1, other) == 0;
+extern "C" unsigned int sub_140aad9d0(unsigned char** stringRef /* src: GUESS (medium) */, long long other /* name src: FO4_PDB */) {
+    return ((unsigned int (*)(unsigned char**, long long))sub_140aad980)(stringRef, other) == 0;
 }

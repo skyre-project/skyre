@@ -31,41 +31,42 @@ struct Holder { char d[0x1A]; };
 extern "C" Holder* TESFileChunkBuffer_ctor(Holder* self, TESFile* rec);  // 1401ceac0
 extern "C" void TESFileChunkBuffer_dtor(void** p) noexcept;  // 1401cec10
 
-extern "C" void sub_140146160(Struct_140146160_a1* a1, TESFile* rec /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140146160(Struct_140146160_a1* record /* src: GUESS (medium) */, TESFile* rec /* src: GUESS (medium) */) {
     Holder h;
     TESFileChunkBuffer_ctor(&h, rec);
     Struct_140146160_hp* hp = (Struct_140146160_hp*)&h;
     unsigned int** pc = (unsigned int**)&hp->unk08;
     unsigned long long end = *(unsigned long long*)hp + hp->unk10;
-    unsigned int v1, v2;
+    unsigned int firstWord, secondWord;
     unsigned int* rd = *pc;
     if ((unsigned long long)(rd + 1) <= end) {
-        v1 = *rd;
+        firstWord = *rd;
         if (((char*)hp)[0x19])
-            v1 = _byteswap_ulong(v1);
+            firstWord = _byteswap_ulong(firstWord);
         rd = ++*pc;
     }
     if ((unsigned long long)(rd + 1) <= end) {
-        v2 = *rd;
+        secondWord = *rd;
         if (((char*)hp)[0x19])
-            v2 = _byteswap_ulong(v2);
+            secondWord = _byteswap_ulong(secondWord);
         ++rd;
         *pc = rd;
     }
-    a1->unk00 = v1;
-    a1->unk04 = v2;
+    record->unk00 = firstWord;
+    record->unk04 = secondWord;
     if ((unsigned long long)(rd + 1) <= end) {
         unsigned int t = *rd;
         if (((char*)hp)[0x19])
             t = _byteswap_ulong(*rd);
         ++rd;
-        a1->unk08 = t;
+        record->unk08 = t;
         *pc = rd;
     }
     if ((unsigned long long)(rd + 1) <= end) {
-        a1->unk10 = *rd;
+        record->unk10 = *rd;
         if (((char*)hp)[0x19])
-            a1->unk10 = _byteswap_ulong(a1->unk10);
+            record->unk10 = _byteswap_ulong(record->unk10);
         ++rd;
         *pc = rd;
     }
@@ -73,7 +74,7 @@ extern "C" void sub_140146160(Struct_140146160_a1* a1, TESFile* rec /* src: GUES
         unsigned int t = *rd;
         if (((char*)hp)[0x19])
             t = _byteswap_ulong(t);
-        a1->unk18 = t;
+        record->unk18 = t;
         *pc = rd + 1;
     }
     TESFileChunkBuffer_dtor((void**)&h);

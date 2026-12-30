@@ -37,14 +37,14 @@ struct ArrData {
 };
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
-extern "C" long long sub_140cbfde0(Struct_140cbfde0_a1* resource /* src: GUESS (medium) */, long long a2, long long a3) {
+extern "C" long long sub_140cbfde0(Struct_140cbfde0_a1* resource /* src: GUESS (medium) */, long long slotKey /* src: GUESS (medium) */, long long slotValue /* src: GUESS (medium) */) {
     Struct_140cbfde0_p* p = (Struct_140cbfde0_p*)&resource->unk88;
     if (p->unk08 == (p->unk0C & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)p, 0x10);
     Struct_140cbfde0_slot* slot = &((Struct_140cbfde0_slot*)(*(char**)p))[(long long)p->unk08];
     unsigned result = p->unk08 + 1;
     p->unk08 = result;
-    slot->unk00 = a2;
-    slot->unk08 = a3;
+    slot->unk00 = slotKey;
+    slot->unk08 = slotValue;
     return result;
 }

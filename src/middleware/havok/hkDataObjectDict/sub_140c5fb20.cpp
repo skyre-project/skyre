@@ -13,12 +13,12 @@ struct Struct_140c5fb20_tbl_el {
 extern "C" void hkDataObjectDict_readAccess(void* self, void* out, void* key, int n);  // 140c5edb0
 
 struct Opaque_140c5fb20_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c5fb20(hkDataObjectDict* a1 /* src: LE_MAP */, Opaque_140c5fb20_a2* handle /* name src: FO4_PDB */) {
+extern "C" long long sub_140c5fb20(hkDataObjectDict* self /* src: LE_MAP */, Opaque_140c5fb20_a2* handle /* name src: FO4_PDB */) {
     struct {
         long long a;
         int b;
     } o;
-    hkDataObjectDict_readAccess(a1, &o, handle, 10);
-    char* tbl = (char*)a1->unk18;
+    hkDataObjectDict_readAccess(self, &o, handle, 10);
+    char* tbl = (char*)self->unk18;
     return ((Struct_140c5fb20_tbl_el*)tbl)[(long long)o.b].unk08;
 }

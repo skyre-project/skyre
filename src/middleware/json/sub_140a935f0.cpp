@@ -24,11 +24,12 @@ static_assert(sizeof(Struct_140a935f0_v1) == 0x20, "Struct_140a935f0_v1 layout")
 extern "C" void* std_write_78a60(void* p, unsigned char c);  // 140a78a60
 extern "C" void* std_Insert_string(void* p, char* s, unsigned long long n);  // 140a7a870
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140a935f0(Struct_140a935f0_a1* self /* src: GUESS (medium) */) {
-    Struct_140a935f0_v1* v1 = (Struct_140a935f0_v1*)&self->unk20;
+    Struct_140a935f0_v1* comment = (Struct_140a935f0_v1*)&self->unk20;
     void* stream = std_write_78a60(self->unk18, 0xA);
-    unsigned long long unk10 = v1->unk10;
-    if (v1->unk18 >= 0x10)
-        v1 = (Struct_140a935f0_v1*)v1->unk00;
-    return std_Insert_string(stream, (char*)v1, unk10);
+    unsigned long long unk10 = comment->unk10;
+    if (comment->unk18 >= 0x10)
+        comment = (Struct_140a935f0_v1*)comment->unk00;
+    return std_Insert_string(stream, (char*)comment, unk10);
 }

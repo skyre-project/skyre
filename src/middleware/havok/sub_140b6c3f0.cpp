@@ -53,6 +53,7 @@ extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419f57d8[];
 extern "C" char DAT_1419c09c0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_140b6c3f0(hkpWorld* self) {
     uint64_t result = (unsigned int)(self->worldDeletionListeners.size - 1);
     int64_t i = (int)result;
@@ -60,44 +61,44 @@ extern "C" uint64_t sub_140b6c3f0(hkpWorld* self) {
         result = (uint64_t)self->worldDeletionListeners.data;
         if (((char**)result)[i]) {
             Struct_140b6c3f0_Value* Value = (Struct_140b6c3f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b6c3f0_v5* v5 = (Struct_140b6c3f0_v5*)Value->unk08;
-            if ((uint64_t)v5 < Value->unk18) {
-                v5->unk00 = str_TtworldDelCb;
+            Struct_140b6c3f0_v5* recPtr = (Struct_140b6c3f0_v5*)Value->unk08;
+            if ((uint64_t)recPtr < Value->unk18) {
+                recPtr->unk00 = str_TtworldDelCb;
                 uint64_t t = __rdtsc();
-                v5->unk08 = t;
-                Value->unk08 = (uint64_t)&v5->unk10;
+                recPtr->unk08 = t;
+                Value->unk08 = (uint64_t)&recPtr->unk10;
             }
-            char* v7 = ((char**)self->worldDeletionListeners.data)[i];
-            (*(void (**)(void*, void*, void*))(*(char**)v7 + 0x10))(v7, self, Value);
+            char* listener = ((char**)self->worldDeletionListeners.data)[i];
+            (*(void (**)(void*, void*, void*))(*(char**)listener + 0x10))(listener, self, Value);
             Struct_140b6c3f0_V2* V2 = (Struct_140b6c3f0_V2*)TlsGetValue(hkMonitorStream_m_instance);
             result = (uint64_t)V2;
-            Struct_140b6c3f0_v9* v9 = (Struct_140b6c3f0_v9*)V2->unk08;
-            if ((uint64_t)v9 < V2->unk18) {
-                v9->unk00 = str_Et;
+            Struct_140b6c3f0_v9* endRec = (Struct_140b6c3f0_v9*)V2->unk08;
+            if ((uint64_t)endRec < V2->unk18) {
+                endRec->unk00 = str_Et;
                 result = __rdtsc();
-                v9->unk08 = result;
-                V2->unk08 = (uint64_t)&v9->unk10;
+                endRec->unk08 = result;
+                V2->unk08 = (uint64_t)&endRec->unk10;
             }
         }
     }
-    int v10 = self->worldDeletionListeners.size - 1;
-    for (int64_t j = v10; j >= 0; --j) {
+    int lastIdx = self->worldDeletionListeners.size - 1;
+    for (int64_t j = lastIdx; j >= 0; --j) {
         char** arr = (char**)self->worldDeletionListeners.data;
         result = (uint64_t)(arr + j);
         if (arr[j] == 0) {
-            int v14 = 8 * (--self->worldDeletionListeners.size - v10);
-            if (v14 > 0) {
-                uint64_t v15 = ((unsigned int)(v14 - 1) >> 3) + 1;
+            int moveBytes = 8 * (--self->worldDeletionListeners.size - lastIdx);
+            if (moveBytes > 0) {
+                uint64_t moveCount = ((unsigned int)(moveBytes - 1) >> 3) + 1;
                 char** p = (char**)result;
                 do {
                     *p = p[1];
                     p++;
-                    --v15;
-                } while (v15);
+                    --moveCount;
+                } while (moveCount);
                 result = (uint64_t)p;
             }
         }
-        --v10;
+        --lastIdx;
     }
     return result;
 }

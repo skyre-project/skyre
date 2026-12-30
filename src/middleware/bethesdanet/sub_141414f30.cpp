@@ -21,6 +21,7 @@ extern "C" char DAT_141b06fb0[];
 extern "C" char DAT_141b116e8[];
 extern "C" char DAT_141b116f0[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_141414f30(Struct_14134dc00* self, void* token /* src: GUESS (medium) */, void** callback /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 0x10, "/upgrade-token", 1, 0, 0);
     self->unk00 = bnet_SessionUpgradeRequest_Base_vftable;
@@ -31,8 +32,8 @@ extern "C" char* sub_141414f30(Struct_14134dc00* self, void* token /* src: GUESS
     callback[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_15060(self);
-    void* v7 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, L"Accept", &v7);
+    void* contentType = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, L"Accept", &contentType);
     self->unk00 = DAT_141b11660;
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070();

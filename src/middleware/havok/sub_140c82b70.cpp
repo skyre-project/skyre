@@ -71,11 +71,11 @@ extern "C" float DAT_141b5be14;
 extern "C" void hkLineSegmentUtil_ClosestPointLineSeg(const __m128* p, const __m128* a, const __m128* b, __m128* closestOut);  // 140c01ac0
 
 extern "C" void sub_140c82b70(
-    hkpSphereCapsuleAgent* a1,
-    hkpCdBody* a2,
-    __m128** a3,
-    hkpProcessCollisionInput* a4,
-    hkpProcessCollisionOutput* a5) {
+    hkpSphereCapsuleAgent* agent /* src: GUESS (medium) */,
+    hkpCdBody* bodyA /* src: GUESS (medium) */,
+    __m128** bodyB /* src: GUESS (medium) */,
+    hkpProcessCollisionInput* input /* src: GUESS (medium) */,
+    hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
     Struct_140c82b70_tls* tls = (Struct_140c82b70_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c82b70_cur* cur = (Struct_140c82b70_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -84,11 +84,11 @@ extern "C" void sub_140c82b70(
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
-    Struct_140c82b70_shapeA* shapeA = (Struct_140c82b70_shapeA*)a2->shape;
-    __m128* shapeB = a3[0];
-    __m128* tfA = (__m128*)a2->motion;
-    __m128* tfB = a3[2];
-    __m128* outEntry = (__m128*)a5->firstFreeContactPoint;
+    Struct_140c82b70_shapeA* shapeA = (Struct_140c82b70_shapeA*)bodyA->shape;
+    __m128* shapeB = bodyB[0];
+    __m128* tfA = (__m128*)bodyA->motion;
+    __m128* tfB = bodyB[2];
+    __m128* outEntry = (__m128*)output->firstFreeContactPoint;
 
     __m128 c0 = tfB[0];
     __m128 c1 = tfB[1];
@@ -112,7 +112,7 @@ extern "C" void sub_140c82b70(
     __m128 diff = _mm_sub_ps(tfA[3], closest);
     float radSum = shapeA->unk20 + _mm_cvtss_f32(shapeB[2]);
     __m128 diffSq = _mm_mul_ps(diff, diff);
-    float maxDist = radSum + a4->tolerance;
+    float maxDist = radSum + input->tolerance;
     float maxDistSq = maxDist * maxDist;
     float distSq = _mm_cvtss_f32(_mm_shuffle_ps(diffSq, diffSq, 0xAA)) +
                    (_mm_cvtss_f32(_mm_shuffle_ps(diffSq, diffSq, 0x55)) + _mm_cvtss_f32(diffSq));
@@ -177,25 +177,25 @@ extern "C" void sub_140c82b70(
         outEntry[0] = _mm_add_ps(_mm_mul_ps(scale, norm), tfA[3]);
         ((float*)&outEntry[1])[3] = dist - radSum;
 
-        if (a1->unk18 == 0xFFFF) {
-            uintptr_t mgr = *(uintptr_t*)&a1->contactMgr;
+        if (agent->unk18 == 0xFFFF) {
+            uintptr_t mgr = *(uintptr_t*)&agent->contactMgr;
             typedef uint16_t(__fastcall * AddFn)(uintptr_t, uintptr_t*, __m128**, uintptr_t, uintptr_t, uint64_t, __m128*);
             AddFn fn = *(AddFn*)&((Struct_140c82b70_mgr*)(*(uintptr_t*)mgr))->unk18[0];
-            a1->unk18 = fn(mgr, (uintptr_t*)a2, a3, (uintptr_t)a4, (uintptr_t)a5, 0, outEntry);
+            agent->unk18 = fn(mgr, (uintptr_t*)bodyA, bodyB, (uintptr_t)input, (uintptr_t)output, 0, outEntry);
         }
-        uint16_t id = a1->unk18;
+        uint16_t id = agent->unk18;
         if (id != 0xFFFF) {
             *(uint32_t*)&outEntry[2] = id;
-            *(uintptr_t*)&a5->firstFreeContactPoint += 0x30;
+            *(uintptr_t*)&output->firstFreeContactPoint += 0x30;
         }
     } else {
-        uint16_t id = a1->unk18;
+        uint16_t id = agent->unk18;
         if (id != 0xFFFF) {
-            uintptr_t mgr = *(uintptr_t*)&a1->contactMgr;
+            uintptr_t mgr = *(uintptr_t*)&agent->contactMgr;
             typedef void(__fastcall * RemFn)(uintptr_t, uint16_t, uintptr_t);
             RemFn fn = *(RemFn*)&((Struct_140c82b70_mgr*)(*(uintptr_t*)mgr))->unk28[0];
-            fn(mgr, id, (uintptr_t)a5->constraintOwner);
-            a1->unk18 = 0xFFFF;
+            fn(mgr, id, (uintptr_t)output->constraintOwner);
+            agent->unk18 = 0xFFFF;
         }
     }
 

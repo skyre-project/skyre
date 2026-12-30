@@ -131,6 +131,7 @@ inline __m128 normalize3(__m128 v) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ad4560(void* self, long long* context, Struct_140ad84b0** output, Struct_140aa0a10* pose, const __m128* upVector, Struct_140ad4560_a6* gains) {
     (void)self;
     Struct_140ad4560_v9* footIkInfo = (Struct_140ad4560_v9*)((Struct_140ad4560_x50*)(((Struct_140ad4560_context*)(*context))->unk50))->unk40;
@@ -139,22 +140,22 @@ extern "C" void sub_140ad4560(void* self, long long* context, Struct_140ad84b0**
     if (!(0.0f < gains->unk24))
         return;
     Struct_140ad84b0* qo = *output;
-    __m128 v12 = *(const __m128*)&footIkInfo->unk30;
+    __m128 footDir = *(const __m128*)&footIkInfo->unk30;
     __m128 worldRotation = *(const __m128*)&((Struct_140ad4560_qo*)((char*)qo + (short)(int16_t)qo->unk14))->unk10[0];
-    // note: argument order of the first rotation is (v13 applied on v12) with the plain cross a x b
+    // note: argument order of the first rotation is (v13 applied on footDir) with the plain cross a x b
     __m128 w13 = sh<0xff>(worldRotation);
-    __m128 c1 = _mm_sub_ps(_mm_mul_ps(sh<0xc9>(worldRotation), sh<0xd2>(v12)), _mm_mul_ps(sh<0xd2>(worldRotation), sh<0xc9>(v12)));
-    __m128 d1 = _mm_set1_ps(sum3(_mm_mul_ps(worldRotation, v12)));
+    __m128 c1 = _mm_sub_ps(_mm_mul_ps(sh<0xc9>(worldRotation), sh<0xd2>(footDir)), _mm_mul_ps(sh<0xd2>(worldRotation), sh<0xc9>(footDir)));
+    __m128 d1 = _mm_set1_ps(sum3(_mm_mul_ps(worldRotation, footDir)));
     __m128 rotatedPartial = _mm_add_ps(_mm_mul_ps(c1, w13),
-                                       _mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_mul_ps(w13, w13), V(kVec4_Neg0p5)), v12),
+                                       _mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_mul_ps(w13, w13), V(kVec4_Neg0p5)), footDir),
                                                   _mm_mul_ps(d1, worldRotation)));
     __m128 rotatedUp = _mm_add_ps(rotatedPartial, rotatedPartial);
-    __m128 v67 = normalize3(rotatedUp);
+    __m128 upAxis = normalize3(rotatedUp);
     __m128 tiltRotation;
-    unsigned m = (unsigned)_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(v67, *upVector), V(kMask_AllA_copy2)), V(kVec4_0p001))) & 7;
+    unsigned m = (unsigned)_mm_movemask_ps(_mm_cmple_ps(_mm_and_ps(_mm_sub_ps(upAxis, *upVector), V(kMask_AllA_copy2)), V(kVec4_0p001))) & 7;
     if ((unsigned char)m == 7)
         return;
-    hkQuaternionf_setShortestRotation(&tiltRotation, &v67, upVector);
+    hkQuaternionf_setShortestRotation(&tiltRotation, &upAxis, upVector);
     long long cnt = unk18;
     long long off = 0;
     for (; cnt > 0; --cnt, off += 0x60) {

@@ -10,17 +10,17 @@ struct Struct_141299bd0_a1 {
 };
 static_assert(sizeof(Struct_141299bd0_a1) == 0x18, "Struct_141299bd0_a1 layout");
 }
-extern "C" void* sub_141299bd0(Struct_141299bd0* a1) {
+extern "C" void* sub_141299bd0(Struct_141299bd0* holder /* src: GUESS (medium) */) {
     try {
-        void (*f)(void*) = *(void (**)(void*))(&a1->unk88);
+        void (*f)(void*) = *(void (**)(void*))(&holder->unk88);
         if (f)
-            f(a1->unk80);
-        a1->unk80 = 0;
-        void* (*g)(void*) = *(void* (**)(void*))((Struct_141299bd0_a1*)a1)->unk10;
+            f(holder->unk80);
+        holder->unk80 = 0;
+        void* (*g)(void*) = *(void* (**)(void*))((Struct_141299bd0_a1*)holder)->unk10;
         void* r = 0;
         if (g)
-            r = g(a1->unk08);
-        a1->unk08 = 0;
+            r = g(holder->unk08);
+        holder->unk08 = 0;
         return r;
     } catch (...) {
         throw;

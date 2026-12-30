@@ -9,9 +9,9 @@ struct SV_140d71020 {
     unsigned long long n;
 };
 
-extern "C" void sub_140d71020(GBoolFormatter* a1) {
-    if (!a1->IsConverted) {
-        unsigned char v = ((char*)a1)[0x18];
+extern "C" void sub_140d71020(GBoolFormatter* boolFormatter /* src: GUESS (high) */) {
+    if (!boolFormatter->IsConverted) {
+        unsigned char v = ((char*)boolFormatter)[0x18];
         if (!(v & 2)) {
             unsigned char b = v & 1;
             SV_140d71020 f, t;
@@ -23,8 +23,8 @@ extern "C" void sub_140d71020(GBoolFormatter* a1) {
                 f.p = str_false;
             }
             SV_140d71020* src = b ? &t : &f;
-            *(SV_140d71020*)&a1->result = *src;
+            *(SV_140d71020*)&boolFormatter->result = *src;
         }
-        a1->IsConverted = 1;
+        boolFormatter->IsConverted = 1;
     }
 }

@@ -48,7 +48,7 @@ extern "C" unsigned char DAT_1420c5d40[];
 extern "C" __m128 DAT_14325b810[];
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void sub_140bf84b0(char* a, char* b);
 
 namespace {
@@ -65,9 +65,10 @@ __forceinline void FreeArr(ArrData& a, int elemShift) {
 }
 }  // namespace
 
-extern "C" unsigned int sub_140bf73a0(Struct_140bf73a0_a1* a1) {
-    int stride = (a1->unk10 + 3) & ~3;
-    intptr_t n = a1->unk14;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140bf73a0(Struct_140bf73a0_a1* matrix /* src: GUESS (medium) */) {
+    int stride = (matrix->unk10 + 3) & ~3;
+    intptr_t n = matrix->unk14;
     int vecsPerRow = ((int)n + 3) >> 2;
 
     InplaceArr<int, 32> colPerm;
@@ -117,7 +118,7 @@ extern "C" unsigned int sub_140bf73a0(Struct_140bf73a0_a1* a1) {
     }
     rowPtrs.size = n;
 
-    char* basePtr = *(char**)a1;
+    char* basePtr = *(char**)matrix;
     intptr_t nCopy = n;
     for (intptr_t i = 0; i < n; ++i) {
         ((char**)rowPtrs.data)[i] = basePtr;
@@ -255,8 +256,8 @@ extern "C" unsigned int sub_140bf73a0(Struct_140bf73a0_a1* a1) {
         intptr_t c1 = ((int*)rowPerm.data)[k];
         intptr_t c2 = ((int*)colPerm.data)[k];
         if ((int)c1 != (int)c2) {
-            char* p1 = (char*)&((Struct_140bf73a0_a1_el*)(*(char**)a1))[c1];
-            char* p2 = (char*)&((Struct_140bf73a0_a1_el*)(*(char**)a1))[c2];
+            char* colA = (char*)&((Struct_140bf73a0_a1_el*)(*(char**)matrix))[c1];
+            char* colB = (char*)&((Struct_140bf73a0_a1_el*)(*(char**)matrix))[c2];
             int done = 0;
             intptr_t byteStride = (intptr_t)stride * 4;
             if ((int)n >= 4) {
@@ -264,22 +265,22 @@ extern "C" unsigned int sub_140bf73a0(Struct_140bf73a0_a1* a1) {
                 done = blocks * 4;
                 for (unsigned int b = 0; b < blocks; ++b) {
                     for (int u = 0; u < 4; ++u) {
-                        float t = *(float*)p1;
-                        *(int*)p1 = *(int*)p2;
-                        *(float*)p2 = t;
-                        p1 += byteStride;
-                        p2 += byteStride;
+                        float t = *(float*)colA;
+                        *(int*)colA = *(int*)colB;
+                        *(float*)colB = t;
+                        colA += byteStride;
+                        colB += byteStride;
                     }
                 }
             }
             if (done < (int)n) {
-                intptr_t diff = p2 - p1;
+                intptr_t diff = colB - colA;
                 int rem = (int)n - done;
                 do {
-                    float t = *(float*)p1;
-                    *(int*)p1 = *(int*)(p1 + diff);
-                    *(float*)(p1 + diff) = t;
-                    p1 += byteStride;
+                    float t = *(float*)colA;
+                    *(int*)colA = *(int*)(colA + diff);
+                    *(float*)(colA + diff) = t;
+                    colA += byteStride;
                 } while (--rem);
             }
         }
@@ -290,7 +291,7 @@ extern "C" unsigned int sub_140bf73a0(Struct_140bf73a0_a1* a1) {
         outArr.data = nullptr;
         outArr.size = 0;
         outArr.capAndFlags = 0x80000000;
-        int outCap = a1->unk08;
+        int outCap = matrix->unk08;
         if (outCap > 0) {
             hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, &outArr, outCap, 0x10);
         }
@@ -303,7 +304,7 @@ extern "C" unsigned int sub_140bf73a0(Struct_140bf73a0_a1* a1) {
             }
             dst += vecCount;
         }
-        sub_140bf84b0((char*)a1, (char*)&outArr);
+        sub_140bf84b0((char*)matrix, (char*)&outArr);
         outArr.size = 0;
         if (outArr.capAndFlags >= 0) {
             void*** alloc = (void***)&hkContainerHeapAllocator_s_alloc;

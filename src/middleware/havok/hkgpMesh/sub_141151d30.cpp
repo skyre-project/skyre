@@ -53,8 +53,8 @@ static_assert(sizeof(Struct_141151d30_v2) == 0x28, "Struct_141151d30_v2 layout")
 
 extern "C" float hkGeometryProcessing_squaredDistanceFromPointToTriangle(void* out, void* a, void* b, void* c, void* o1, void* o2);  // 141121ec0
 
-extern "C" float sub_141151d30(hkgpMesh__NearestFeaturePolicy* s, Struct_141151d30_a2* a2) {
-    Struct_141151d30_v2* unk20 = (Struct_141151d30_v2*)a2->unk20;
+extern "C" float sub_141151d30(hkgpMesh__NearestFeaturePolicy* s, Struct_141151d30_a2* query /* src: GUESS (medium) */) {
+    Struct_141151d30_v2* unk20 = (Struct_141151d30_v2*)query->unk20;
     __m128 normalOut, baryOut;
     float distanceSquared = hkGeometryProcessing_squaredDistanceFromPointToTriangle(&s->unk10,
                                                                                     &unk20->unk10->unk20,

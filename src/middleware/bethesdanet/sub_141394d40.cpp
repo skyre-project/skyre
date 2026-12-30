@@ -53,39 +53,40 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_141394d40(Struct_141394d40_a1* a1, void** a2, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141394d40(Struct_141394d40_a1* self /* src: GUESS (medium) */, void** resultPair /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Blk b;
     b.f[0] = 0;
     b.f[1] = 0;
-    Struct_141394d40_t* t = (Struct_141394d40_t*)a1->unk10;
+    Struct_141394d40_t* t = (Struct_141394d40_t*)self->unk10;
     if (t) {
         _InterlockedIncrement((volatile long*)&t->unk08);
-        t = (Struct_141394d40_t*)a1->unk10;
+        t = (Struct_141394d40_t*)self->unk10;
     }
-    b.f[0] = a1->unk08;
+    b.f[0] = self->unk08;
     b.f[1] = t;
     b.f[2] = 0;
     b.f[3] = 0;
-    Struct_141394d40_u* u = (Struct_141394d40_u*)a1->unk20;
+    Struct_141394d40_u* u = (Struct_141394d40_u*)self->unk20;
     if (u) {
         _InterlockedIncrement((volatile long*)&u->unk0C);
-        u = (Struct_141394d40_u*)a1->unk20;
+        u = (Struct_141394d40_u*)self->unk20;
     }
-    b.f[2] = a1->unk18;
+    b.f[2] = self->unk18;
     b.f[3] = u;
-    b.f[4] = a1->unk28;
+    b.f[4] = self->unk28;
     Guard g = {&b};
-    void* obj = a1->unk30;
-    char v16[16];
-    (*(void (**)(void*, void*))(*(char**)obj + 0x18))(obj, v16);
+    void* obj = self->unk30;
+    char scratch[16];
+    (*(void (**)(void*, void*))(*(char**)obj + 0x18))(obj, scratch);
     Fn out;
     void** r = (void**)bnet_std_Functional_ctor_8c3b0(&out, &b, buffer, room);
-    a2[0] = r[0];
-    a2[1] = r[1];
+    resultPair[0] = r[0];
+    resultPair[1] = r[1];
     r[0] = 0;
     r[1] = 0;
     if (out.f)
         out.f(out.a);
     out.a = 0;
-    return a2;
+    return resultPair;
 }

@@ -52,65 +52,66 @@ static_assert(sizeof(Struct_1412dbfa0_v4) == 0x28, "Struct_1412dbfa0_v4 layout")
 extern "C" void FixedStringW_48_Append(int64_t* self, const uint16_t* src, uint64_t n);  // 1412ddcc0
 extern "C" void FixedStringW_Append(int64_t* self, const uint16_t* src, uint64_t n);  // 1412ddef0
 
-extern "C" void* sub_1412dbfa0(void* a1v, void* other /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412dbfa0(void* dest /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     try {
-        Struct_1412dbfa0_a1* a1 = (Struct_1412dbfa0_a1*)a1v;
-        Struct_1412dbfa0_a2* a2 = (Struct_1412dbfa0_a2*)other;
-        Struct_1412dbfa0_v4* v4;
-        char* v5;
+        Struct_1412dbfa0_a1* destString = (Struct_1412dbfa0_a1*)dest;
+        Struct_1412dbfa0_a2* source = (Struct_1412dbfa0_a2*)other;
+        Struct_1412dbfa0_v4* sourceTail;
+        char* destTail;
 
-        a1->unk00 = 0;
-        a1->unk08 = 0;
-        a1->unk10 = 0;
-        a1->unk18 = 0;
-        a1->unk20 = 0;
+        destString->unk00 = 0;
+        destString->unk08 = 0;
+        destString->unk10 = 0;
+        destString->unk18 = 0;
+        destString->unk20 = 0;
         _ReadWriteBarrier();
-        a1->unk08 = a1->unk00;
+        destString->unk08 = destString->unk00;
         _ReadWriteBarrier();
-        if (((int64_t)(a2->unk10 - a2->unk00)) >> 1) {
-            if ((char*)a1 != (char*)a2) {
-                a1->unk00 = a2->unk00;
-                a1->unk08 = a2->unk08;
-                a1->unk10 = a2->unk10;
-                a2->unk00 = 0;
-                a2->unk08 = 0;
-                a2->unk10 = 0;
+        if (((int64_t)(source->unk10 - source->unk00)) >> 1) {
+            if ((char*)destString != (char*)source) {
+                destString->unk00 = source->unk00;
+                destString->unk08 = source->unk08;
+                destString->unk10 = source->unk10;
+                source->unk00 = 0;
+                source->unk08 = 0;
+                source->unk10 = 0;
             }
-            a1->unk18 = a2->unk18;
+            destString->unk18 = source->unk18;
         } else {
-            FixedStringW_48_Append((int64_t*)a1, &a2->unk20, a2->unk18);
+            FixedStringW_48_Append((int64_t*)destString, &source->unk20, source->unk18);
         }
-        a2->unk18 = 0;
-        a2->unk20 = 0;
-        a2->unk08 = a2->unk00;
+        source->unk18 = 0;
+        source->unk20 = 0;
+        source->unk08 = source->unk00;
 
-        v4 = (Struct_1412dbfa0_v4*)&a2->unk80;
-        v5 = (char*)&a1->unk80;
-        a1->unk80 = 0;
-        a1->unk88 = 0;
-        a1->unk90 = 0;
-        a1->unk98 = 0;
-        a1->unkA0 = 0;
+        sourceTail = (Struct_1412dbfa0_v4*)&source->unk80;
+        destTail = (char*)&destString->unk80;
+        destString->unk80 = 0;
+        destString->unk88 = 0;
+        destString->unk90 = 0;
+        destString->unk98 = 0;
+        destString->unkA0 = 0;
         _ReadWriteBarrier();
-        a1->unk88 = a1->unk80;
+        destString->unk88 = destString->unk80;
         _ReadWriteBarrier();
-        if (((int64_t)(v4->unk10 - v4->unk00)) >> 1) {
-            if (v5 != (char*)v4) {
-                *(uint64_t*)v5 = v4->unk00;
-                a1->unk88 = v4->unk08;
-                a1->unk90 = v4->unk10;
-                v4->unk00 = 0;
-                v4->unk08 = 0;
-                v4->unk10 = 0;
+        if (((int64_t)(sourceTail->unk10 - sourceTail->unk00)) >> 1) {
+            if (destTail != (char*)sourceTail) {
+                *(uint64_t*)destTail = sourceTail->unk00;
+                destString->unk88 = sourceTail->unk08;
+                destString->unk90 = sourceTail->unk10;
+                sourceTail->unk00 = 0;
+                sourceTail->unk08 = 0;
+                sourceTail->unk10 = 0;
             }
-            a1->unk98 = v4->unk18;
+            destString->unk98 = sourceTail->unk18;
         } else {
-            FixedStringW_Append((int64_t*)&a1->unk80, &v4->unk20, v4->unk18);
+            FixedStringW_Append((int64_t*)&destString->unk80, &sourceTail->unk20, sourceTail->unk18);
         }
-        v4->unk18 = 0;
-        v4->unk20 = 0;
-        v4->unk08 = v4->unk00;
-        return a1;
+        sourceTail->unk18 = 0;
+        sourceTail->unk20 = 0;
+        sourceTail->unk08 = sourceTail->unk00;
+        return destString;
     } catch (...) {
         throw;
     }

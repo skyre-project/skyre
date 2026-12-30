@@ -50,9 +50,9 @@ struct HidCaps {
 };
 }
 
-extern "C" int sub_140ea6320(int a1, const uint8_t* a2, uint16_t size /* src: GUESS (low) */) {
+extern "C" int sub_140ea6320(int deviceId /* src: GUESS (medium) */, const uint8_t* inputBytes /* src: GUESS (medium) */, uint16_t size /* src: GUESS (low) */) {
     Struct_140ea6320_cur* cur = (Struct_140ea6320_cur*)g_PadDevices;
-    while (*(uint64_t*)cur == 0 || cur->unk08 != a1) {
+    while (*(uint64_t*)cur == 0 || cur->unk08 != deviceId) {
         ++cur;
         if ((char*)cur >= g_PadDeviceThreads)
             return 0x8001002D;
@@ -88,10 +88,10 @@ extern "C" int sub_140ea6320(int a1, const uint8_t* a2, uint16_t size /* src: GU
 
     bool isBt = caps.InputReportByteLength > 0x40;
     memset(buf, 0, featLen);
-    memcpy(buf, a2, size);
+    memcpy(buf, inputBytes, size);
 
     if (isBt) {
-        if (*a2 == 0xE0 || reqLen <= 4) {
+        if (*inputBytes == 0xE0 || reqLen <= 4) {
             if (g_scePad_Shutdown_data)
                 g_scePad_Shutdown_data(buf);
             else

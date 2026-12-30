@@ -77,9 +77,9 @@ static_assert(sizeof(Struct_140bbd520_pose) == 0x38, "Struct_140bbd520_pose layo
 
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_140bbd520(BSBoneSwitchGenerator* self, char* a2, long long* a3) {
+extern "C" long long sub_140bbd520(BSBoneSwitchGenerator* self, char* childPoses /* src: GUESS (medium) */, long long* outputSlot /* src: GUESS (medium) */) {
     int nBones;
-    Struct_140bbd520_pose* pose = (Struct_140bbd520_pose*)*a3;
+    Struct_140bbd520_pose* pose = (Struct_140bbd520_pose*)*outputSlot;
     if (pose->unk04 <= 2)
         nBones = 0;
     else
@@ -95,7 +95,7 @@ extern "C" long long sub_140bbd520(BSBoneSwitchGenerator* self, char* a2, long l
         if (self->childrenASize > 0) {
             long long koff = 0;
             do {
-                char* layerPose = ((Struct_140bbd520_a2*)((char*)a2 + koff))->unk08;
+                char* layerPose = ((Struct_140bbd520_a2*)((char*)childPoses + koff))->unk08;
                 if (layerPose) {
                     Struct_140bbd520_lp* lp = (Struct_140bbd520_lp*)*(char**)layerPose;
                     char* src = (char*)lp + lp->unk34;

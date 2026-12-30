@@ -23,21 +23,22 @@ struct Rd {
 
 extern "C" void GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(void*, unsigned int);  // 140e1d6e0
 
-extern "C" float sub_140e1a4b0(Struct_140e1a4b0_a1* self, int a2) {
-    Struct_140e1a4b0_a1* a1 = self;
-    if (a2 == -1)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" float sub_140e1a4b0(Struct_140e1a4b0_a1* self, int glyphIndex /* src: GUESS (medium) */) {
+    Struct_140e1a4b0_a1* fontData = self;
+    if (glyphIndex == -1)
         return 1024.0f;
-    unsigned idx = a1->unk5C + 8 * a2 + 4;
+    unsigned idx = fontData->unk5C + 8 * glyphIndex + 4;
     Rd r;
-    r.p = a1->unk50;
+    r.p = fontData->unk50;
     unsigned char* d = *(unsigned char**)r.p;
     unsigned v = (((unsigned)d[idx + 3] << 8 | d[idx + 2]) << 8 | d[idx + 1]) << 8 | d[idx];
     GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(&r, v);
-    short v5, v6;
-    if (r.s0 >= r.s2 || (v5 = r.s1, v6 = r.s3, r.s1 >= r.s3)) {
-        v6 = 0;
-        v5 = 0;
+    short minY, maxY;
+    if (r.s0 >= r.s2 || (minY = r.s1, maxY = r.s3, r.s1 >= r.s3)) {
+        maxY = 0;
+        minY = 0;
     }
-    float num = (float)((int)v6 - (int)v5) * 1024.0f;
-    return num / (float)a1->unk84;
+    float num = (float)((int)maxY - (int)minY) * 1024.0f;
+    return num / (float)fontData->unk84;
 }

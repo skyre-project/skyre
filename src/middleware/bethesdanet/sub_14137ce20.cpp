@@ -36,9 +36,9 @@ struct Struct_14137ce20_a2 {
 static_assert(sizeof(Struct_14137ce20_a2) == 0x968, "Struct_14137ce20_a2 layout");
 }
 
-extern "C" void FixedString_2047_Append(long long* p1, long long from, unsigned long long size);  // 1412716a0
-extern "C" __int64 FixedString_FixedString_Move_7c310(__int64 a1, __int64 a2);  // 14137c310
-extern "C" char* FixedString_FixedString_Move_7c470(char* dst, char* a2);  // 14137c470
+extern "C" void FixedString_2047_Append(long long* target, long long from, unsigned long long size);  // 1412716a0
+extern "C" __int64 FixedString_FixedString_Move_7c310(__int64 dest, __int64 a2);  // 14137c310
+extern "C" char* FixedString_FixedString_Move_7c470(char* dst, char* source);  // 14137c470
 extern "C" void* FixedString_FixedString_Move_7c520(void* self, void* a2);  // 14137c520
 
 extern "C" __int64 sub_14137ce20(Struct_14137ce20_a1* dst /* src: GUESS (medium) */, Struct_14137ce20_a2* src /* src: GUESS (medium) */) {

@@ -250,19 +250,20 @@ __forceinline static void relPlain(long long p) {
         GASStringNode_ReleaseNode((void*)p);
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) */, long long actionBuffer /* src: GUESS (medium) */) {
     SPair constructor;
-    alignas(8) unsigned char v60_ff[0x20];  // frame_fix: retail frame object v61 (v60), class 20
+    alignas(8) unsigned char v60_ff[0x20];  // frame_fix: retail frame object hashKey (ctorVal), class 20
     typedef Val v60_ff_t;
-    v60_ff_t& v60 = *reinterpret_cast<v60_ff_t*>(v60_ff + 0x0);
-    int v61;
+    v60_ff_t& ctorVal = *reinterpret_cast<v60_ff_t*>(v60_ff + 0x0);
+    int hashKey;
     Struct_140d25c80_v62* stringNode;
     Struct_140d25c80_ctx* ctx = (Struct_140d25c80_ctx*)self->unk00;
     void* heap = ctx->unkF0->unk520;
-    void* v5 = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0xd0, 0);
+    void* asFnMem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0xd0, 0);
     Struct_140d25c80_v6* asFunctionObject;
-    if (v5)
-        asFunctionObject = (Struct_140d25c80_v6*)GASAsFunctionObject_ctor(v5, self->unk00, actionBuffer, self->unk24, 0, self->unk38, 2);
+    if (asFnMem)
+        asFunctionObject = (Struct_140d25c80_v6*)GASAsFunctionObject_ctor(asFnMem, self->unk00, actionBuffer, self->unk24, 0, self->unk38, 2);
     else
         asFunctionObject = 0;
     int namePosition = self->unk28 + 3;
@@ -273,7 +274,7 @@ extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) *
     int argumentPosition = namePosition + stringNode->unk18;
     int sum = argumentPosition + 6;
     unsigned argumentCount = *(unsigned short*)&((Struct_140d25c80_unk10*)((char*)unk10 + argumentPosition))->unk01;
-    v61 = sum;
+    hashKey = sum;
     asFunctionObject->unkCB = *(unsigned char*)(argumentPosition + 3 + unk10);
     asFunctionObject->unkC8 = ((Struct_140d25c80_unk10_b*)((char*)self->unk10 + argumentPosition))->unk04;
     if (argumentCount != 0) {
@@ -287,16 +288,16 @@ extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) *
             do
                 ++ln;
             while (nm[ln]);
-            GASStringNode* v15 = (GASStringNode*)GASStringManager_CreateStringNode_0a130(self->unk00->unkF0->unk4F8, nm, (unsigned)ln);
-            ++v15->RefCount;
+            GASStringNode* argNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(self->unk00->unkF0->unk4F8, nm, (unsigned)ln);
+            ++argNode->RefCount;
             unsigned long long unk08 = object->unk08;
-            unsigned long long v17 = asFunctionObject->unkA8 + 1;
-            if (v17 >= unk08) {
-                if (v17 >= object->unk10)
-                    GArrayDataBase_GASAsFunctionObject_ArgSpec_Reserve(object, object, v17 + (v17 >> 2));
+            unsigned long long newArgCount = asFunctionObject->unkA8 + 1;
+            if (newArgCount >= unk08) {
+                if (newArgCount >= object->unk10)
+                    GArrayDataBase_GASAsFunctionObject_ArgSpec_Reserve(object, object, newArgCount + (newArgCount >> 2));
             } else {
-                unsigned long long releasedCount = unk08 - v17;
-                if (unk08 != v17) {
+                unsigned long long releasedCount = unk08 - newArgCount;
+                if (unk08 != newArgCount) {
                     long long releasedSlot = object->unk00 + 0x10 * unk08 - 8;
                     do {
                         relPlain(*(long long*)releasedSlot);
@@ -304,14 +305,14 @@ extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) *
                         --releasedCount;
                     } while (releasedCount);
                 }
-                if (v17 < (object->unk10 >> 1))
-                    GArrayDataBase_GASAsFunctionObject_ArgSpec_Reserve(object, object, v17);
+                if (newArgCount < (object->unk10 >> 1))
+                    GArrayDataBase_GASAsFunctionObject_ArgSpec_Reserve(object, object, newArgCount);
                 asFunctionObject = (Struct_140d25c80_v6*)v6save;
             }
-            object->unk08 = v17;
-            if (v17 > unk08) {
+            object->unk08 = newArgCount;
+            if (newArgCount > unk08) {
                 int* cursor = (int*)&((Struct_140d25c80_unk18_el*)object->unk00)[unk08];
-                unsigned long long addedCount = v17 - unk08;
+                unsigned long long addedCount = newArgCount - unk08;
                 do {
                     *cursor = object->unk18;
                     cursor += 4;
@@ -320,19 +321,19 @@ extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) *
                     ++unk20->unk10;
                     --addedCount;
                 } while (addedCount);
-                v17 = object->unk08;
+                newArgCount = object->unk08;
             }
-            long long argumentEnd = object->unk00 + 0x10 * v17;
+            long long argumentEnd = object->unk00 + 0x10 * newArgCount;
             *(int*)(argumentEnd - 0x10) = registerNumber;
-            ++v15->RefCount;
+            ++argNode->RefCount;
             relPlain(*(long long*)(argumentEnd - 8));
-            *(long long*)(argumentEnd - 8) = (long long)v15;
-            sum += (int)v15->Size + 2;
-            bool z = (--v15->RefCount) == 0;
-            v61 = sum;
+            *(long long*)(argumentEnd - 8) = (long long)argNode;
+            sum += (int)argNode->Size + 2;
+            bool z = (--argNode->RefCount) == 0;
+            hashKey = sum;
             if (z) {
-                GASStringNode_ReleaseNode(v15);
-                sum = v61;
+                GASStringNode_ReleaseNode(argNode);
+                sum = hashKey;
             }
             --remaining;
         } while (remaining);
@@ -352,28 +353,28 @@ extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) *
         if (localFrame)
             GASFunctionRefBase_SetLocalFrame(&constructor, localFrame, 0);
     }
-    GASValue_ctor_0baa0(&v60, &constructor);
+    GASValue_ctor_0baa0(&ctorVal, &constructor);
     if (stringNode->unk18) {
         Struct_140d25c80_v45* c2 = (Struct_140d25c80_v45*)self->unk00;
         void* unk98 = &c2->unkE8->unk98;
         unsigned char fl = 0;
-        v61 = 0;
-        (*(MemberFn*)(*(char**)unk98 + 0x50))(unk98, &c2->unkF0, &stringNode, &v60, &fl);
+        hashKey = 0;
+        (*(MemberFn*)(*(char**)unk98 + 0x50))(unk98, &c2->unkF0, &stringNode, &ctorVal, &fl);
     }
     void* heap2 = self->unk00->unkF0->unk520;
     void* protoMemory = (*(AllocFn*)(*(char**)heap2 + 0x50))(heap2, 0xa8, 0);
     long long pprototype;
     if (protoMemory) {
         Struct_140d25c80_v35* unk00 = (Struct_140d25c80_v35*)self->unk00;
-        v61 = 1;
+        hashKey = 1;
         Struct_140d25c80_v36* unkF0 = unk00->unkF0;
-        long long* hash = GHash_int_Get(&unkF0->Prototypes, &v61);
+        long long* hash = GHash_int_Get(&unkF0->Prototypes, &hashKey);
         long long prototype;
         if (hash) {
             prototype = *hash;
         } else {
             GASGlobalContext_ResolveFunctionName(unkF0, &unkF0->unk18);
-            hash = GHash_int_Get(&unkF0->Prototypes, &v61);
+            hash = GHash_int_Get(&unkF0->Prototypes, &hashKey);
             unk00 = (Struct_140d25c80_v35*)self->unk00;
             prototype = 0;
             if (hash)
@@ -383,31 +384,31 @@ extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) *
     } else {
         pprototype = 0;
     }
-    Struct_140d25c80_v40* v40 = (Struct_140d25c80_v40*)self->unk00;
-    v61 = 7;
-    Struct_140d25c80_v41* globalContext = v40->unkF0;
-    long long* prototypePtr = GHash_int_Get(&globalContext->unk500, &v61);
+    Struct_140d25c80_v40* envRef = (Struct_140d25c80_v40*)self->unk00;
+    hashKey = 7;
+    Struct_140d25c80_v41* globalContext = envRef->unkF0;
+    long long* prototypePtr = GHash_int_Get(&globalContext->unk500, &hashKey);
     if (!prototypePtr) {
         GASGlobalContext_ResolveFunctionName(globalContext, &globalContext->unk48);
-        prototypePtr = GHash_int_Get(&globalContext->unk500, &v61);
-        v40 = (Struct_140d25c80_v40*)self->unk00;
+        prototypePtr = GHash_int_Get(&globalContext->unk500, &hashKey);
+        envRef = (Struct_140d25c80_v40*)self->unk00;
     }
-    long long v43 = prototypePtr ? *prototypePtr : 0;
-    GASFunctionObject_SetProtoAndCtor(constructor.a, &v40->unkF0, v43);
+    long long protoPtr = prototypePtr ? *prototypePtr : 0;
+    GASFunctionObject_SetProtoAndCtor(constructor.a, &envRef->unkF0, protoPtr);
     long long functionObject = v6save;
     GASFunctionObject_SetPrototype(v6save, &self->unk00->unkF0, pprototype);
     if (!stringNode->unk18) {
         GASEnvironment* unk00 = (GASEnvironment*)self->unk00;
         *(long long*)&unk00->Stack += 0x20;
-        unsigned long long v46 = (unsigned long long)(*(void**)&unk00->Stack);
-        if (v46 >= (unsigned long long)(*(void**)&unk00->Stack_pPageEnd)) {
+        unsigned long long stackSlot = (unsigned long long)(*(void**)&unk00->Stack);
+        if (stackSlot >= (unsigned long long)(*(void**)&unk00->Stack_pPageEnd)) {
             GASPagedStack_GASValue_32_PushPage(&unk00->Stack);
-            v46 = (unsigned long long)(*(void**)&unk00->Stack);
+            stackSlot = (unsigned long long)(*(void**)&unk00->Stack);
         }
-        GASValue_ctor_0b700((void*)v46, &v60);
+        GASValue_ctor_0b700((void*)stackSlot, &ctorVal);
     }
     relRef(pprototype);
-    GASValue_dtor(&v60);
+    GASValue_dtor(&ctorVal);
     unsigned char flags = constructor.flags;
     if (!(flags & 2)) {
         relRef(constructor.a);

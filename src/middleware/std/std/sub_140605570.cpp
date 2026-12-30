@@ -14,12 +14,13 @@ struct Rec {
 };
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" void sub_140605140(void* self, int a, __int64 b, void* c);
-extern "C" void sub_140605570(Struct_140605570_a1* a1, int* a2, __int64* records /* src: GUESS (medium) */, Rec* src /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140605570(Struct_140605570_a1* owner /* src: GUESS (low) */, int* keyId /* src: GUESS (low) */, __int64* records /* src: GUESS (medium) */, Rec* src /* src: GUESS (medium) */) {
     try {
-        char* self = (char*)&a1->unk08;
-        Rec v9;
-        Rec* r = BSPlatform_ContentId_ContentId_Copy(&v9, src);
-        sub_140605140(self, *a2, *records, r);
+        char* self = (char*)&owner->unk08;
+        Rec copyRec;
+        Rec* r = BSPlatform_ContentId_ContentId_Copy(&copyRec, src);
+        sub_140605140(self, *keyId, *records, r);
     } catch (...) {
         throw;
     }

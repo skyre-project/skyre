@@ -76,14 +76,14 @@ struct EntryArray {
 
 }  // namespace
 
-extern "C" void sub_1409180d0(CraftingSubMenus__ConstructibleObjectMenu* a1, EntryArray* a2) {
-    unsigned int t = a1->itemList.type & 0x8F;
+extern "C" void sub_1409180d0(CraftingSubMenus__ConstructibleObjectMenu* menu /* src: GUESS (medium) */, EntryArray* entries /* src: GUESS (medium) */) {
+    unsigned int t = menu->itemList.type & 0x8F;
     if (t - 6 <= 2) {
-        GFxValue_ObjectInterface_GetMember((void**)a1->itemList.objectInterface, (VObj*)a1->itemList.value, "entryList", (char*)&a1->entryList, t == 8);
-        GFxValue_ObjectInterface_SetArraySize((long long)a1->entryList.objectInterface, a1->entryList.value, 0);
-        for (EntryItem* it = a2->begin(); it != a2->end(); ++it) {
+        GFxValue_ObjectInterface_GetMember((void**)menu->itemList.objectInterface, (VObj*)menu->itemList.value, "entryList", (char*)&menu->entryList, t == 8);
+        GFxValue_ObjectInterface_SetArraySize((long long)menu->entryList.objectInterface, menu->entryList.value, 0);
+        for (EntryItem* it = entries->begin(); it != entries->end(); ++it) {
             GFxValue elem;
-            void* view = a1->view;
+            void* view = menu->view;
             (*(void(__fastcall**)(void*, GFxValue*, void*, void*, int))(*(char**)view + 0x68))(
                 view, &elem, nullptr, nullptr, 0);
 
@@ -95,7 +95,7 @@ extern "C" void sub_1409180d0(CraftingSubMenus__ConstructibleObjectMenu* a1, Ent
 
             elem.SetMember("filterFlag", GFxValue((double)it->filterFlag));
 
-            GFxValue_ObjectInterface_PushBack((void**)a1->entryList.objectInterface, (char*)a1->entryList.value, &elem);
+            GFxValue_ObjectInterface_PushBack((void**)menu->entryList.objectInterface, (char*)menu->entryList.value, &elem);
         }
     }
 }

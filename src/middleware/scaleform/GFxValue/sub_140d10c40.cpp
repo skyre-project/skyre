@@ -72,26 +72,27 @@ static_assert(sizeof(Struct_140d10c40_v2) == 0x10, "Struct_140d10c40_v2 layout")
 }
 typedef unsigned long long u64;
 extern "C" void GASString_ResolveLowercase_Impl(u64* self);  // 140d0aa20
-extern "C" u64 sub_140d10c40(u64* members /* src: GUESS (medium) */, u64* a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" u64 sub_140d10c40(u64* members /* src: GUESS (medium) */, u64* searchKey /* src: GUESS (high) */) {
     Struct_140d10c40_v2* hashTable = (Struct_140d10c40_v2*)*members;
     if (!hashTable)
         return 0xFFFFFFFFFFFFFFFFull;
     u64 unk08 = hashTable->unk08;
-    u64 homeSlot = (u64) * (unsigned*)&((Struct_140d10c40_a2*)(*(char**)*a2))->unk14 & unk08;
+    u64 homeSlot = (u64) * (unsigned*)&((Struct_140d10c40_a2*)(*(char**)*searchKey))->unk14 & unk08;
     u64 result = homeSlot;
     u64* entry = (u64*)&((Struct_140d10c40_unk10_el*)(((Struct_140d10c40_v2_2*)hashTable)->unk10))[homeSlot];
     if (entry[0] == 0xFFFFFFFFFFFFFFFEull ||
         ((u64) * (unsigned*)&((Struct_140d10c40_unk08*)(((Struct_140d10c40_v9*)entry)->unk08))->unk14 & unk08) != homeSlot)
         return 0xFFFFFFFFFFFFFFFFull;
     for (;;) {
-        u64 v10 = entry[1];
-        if (((u64)((Struct_140d10c40_v10*)v10)->unk14 & (u64)hashTable->unk08) == homeSlot) {
-            u64 searchedNode = *a2;
-            if (!((Struct_140d10c40_v10*)v10)->unk08) {
-                GASString_ResolveLowercase_Impl((u64*)v10);
-                v10 = entry[1];
+        u64 candidate = entry[1];
+        if (((u64)((Struct_140d10c40_v10*)candidate)->unk14 & (u64)hashTable->unk08) == homeSlot) {
+            u64 searchedNode = *searchKey;
+            if (!((Struct_140d10c40_v10*)candidate)->unk08) {
+                GASString_ResolveLowercase_Impl((u64*)candidate);
+                candidate = entry[1];
             }
-            if (*(u64*)&((Struct_140d10c40_searchedNode*)(*(u64*)searchedNode))->unk08 == ((Struct_140d10c40_v10*)v10)->unk08)
+            if (*(u64*)&((Struct_140d10c40_searchedNode*)(*(u64*)searchedNode))->unk08 == ((Struct_140d10c40_v10*)candidate)->unk08)
                 break;
         }
         result = entry[0];

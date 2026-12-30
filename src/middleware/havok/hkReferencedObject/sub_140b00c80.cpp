@@ -12,11 +12,11 @@ static_assert(sizeof(Struct_140b00c80_self) == 0xA0, "Struct_140b00c80_self layo
 struct RefObj;
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void sub_140b00c80(Struct_140b00c80_self* self, char* a2) {
-    if (a2)
-        hkReferencedObject_AddReference(a2);
+extern "C" void sub_140b00c80(Struct_140b00c80_self* self, char* newRef /* src: GUESS (medium) */) {
+    if (newRef)
+        hkReferencedObject_AddReference(newRef);
     RefObj* v = (RefObj*)self->unk98;
     if (v)
         hkReferencedObject_RemoveReference(v);
-    self->unk98 = a2;
+    self->unk98 = newRef;
 }

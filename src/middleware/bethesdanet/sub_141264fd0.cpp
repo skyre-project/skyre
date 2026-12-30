@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_141264fd0_a1) == 0x100, "Struct_141264fd0_a1 layout"
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141264fd0(Struct_141264fd0_a1* a1, void* a2) {
-    if (a1 == a2) return a1;
-    char* p = (char*)&a1->unkF8;
+extern "C" void* sub_141264fd0(Struct_141264fd0_a1* self /* src: GUESS (medium) */, void* rangeEnd /* src: GUESS (medium) */) {
+    if (self == rangeEnd) return self;
+    char* p = (char*)&self->unkF8;
     do {
         if ((p - 0xF8) != nullptr) {
             void* v = *(void**)(p - 8);
@@ -50,6 +50,6 @@ extern "C" void* sub_141264fd0(Struct_141264fd0_a1* a1, void* a2) {
             }
         }
         p += 0x910;
-    } while ((p - 0xF8) != (char*)a2);
+    } while ((p - 0xF8) != (char*)rangeEnd);
     return p - 0xF8;
 }

@@ -12,17 +12,18 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141741600() {
   try {
-    void** v0 = (void**)BSTArray_BSFixedString_BSTArrayHeapAllocator_BGSParticleArrayAttach_ExcludeListA;
-    if (v0) {
+    void** entryCursor = (void**)BSTArray_BSFixedString_BSTArrayHeapAllocator_BGSParticleArrayAttach_ExcludeListA;
+    if (entryCursor) {
       if (g_BGSParticleArrayAttach_Init_BSTArrayBase) {
-        unsigned int v1 = g_BGSParticleArrayAttach_Init_BSTArrayBase;
+        unsigned int entryCount = g_BGSParticleArrayAttach_Init_BSTArrayBase;
         do {
-          BSFixedString_Release((clib::BSFixedString*)v0);
-          v0 += 1;
-          --v1;
-        } while (v1);
+          BSFixedString_Release((clib::BSFixedString*)entryCursor);
+          entryCursor += 1;
+          --entryCount;
+        } while (entryCount);
       }
       BSTArrayHeapAllocator_Deallocate(&BSTArray_BSFixedString_BSTArrayHeapAllocator_BGSParticleArrayAttach_ExcludeListA);
       g_BGSParticleArrayAttach_Init_BSTArrayBase = 0;

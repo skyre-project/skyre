@@ -390,7 +390,7 @@ extern "C" const float DAT_141b5beec;
 extern "C" const float DAT_141b5bf04;
 extern "C" const float DAT_141b5c084;
 extern "C" int DAT_1420db890[4];
-extern "C" int* std_vector_int_Emplace_reallocate_361d0(long long* a1, char* a2, int* a3);  // 1401361d0
+extern "C" int* std_vector_int_Emplace_reallocate_361d0(long long* a1, char* insertPos, int* a3);  // 1401361d0
 extern "C" char AnimatedFloat_Update(char* p, float dt);  // 1415ed0f0
 extern "C" void* vtbl_141b59880[];
 extern "C" int DAT_1420db8a0[4];

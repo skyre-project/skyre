@@ -74,22 +74,22 @@ struct Elem {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140e5dea0(Struct_140e5dea0_a1* a1, Stream* a2) {
+extern "C" void sub_140e5dea0(Struct_140e5dea0_a1* container /* src: GUESS (low) */, Stream* stream /* src: GUESS (low) */) {
     uint32_t count = 0;
-    a2->Read(&count, 4);
+    stream->Read(&count, 4);
 
     uint64_t newSize = count;
-    uint64_t oldSize = a1->unk18;
-    BSTArray_Resize_5fe30(&a1->unk10, &a1->unk10, newSize);
+    uint64_t oldSize = container->unk18;
+    BSTArray_Resize_5fe30(&container->unk10, &container->unk10, newSize);
     if (newSize > oldSize) {
-        void* base = a1->unk10;
+        void* base = container->unk10;
         memset(&((unsigned long long*)base)[oldSize], 0, (newSize - oldSize) * 8);
     }
 
-    for (uint64_t i = 0; i < a1->unk18; ++i) {
+    for (uint64_t i = 0; i < container->unk18; ++i) {
         int tag = 2;
         GMemoryHeap* heap = GMemory_pGlobalHeap;
-        Elem* obj = (Elem*)heap->vtbl->AllocAutoHeap_E(heap, a1, 0x38, &tag);
+        Elem* obj = (Elem*)heap->vtbl->AllocAutoHeap_E(heap, container, 0x38, &tag);
         if (obj) {
             ((Struct_140e5dea0_obj*)obj)->unk08 = 0;
             ((Struct_140e5dea0_obj*)obj)->unk10 = 0;
@@ -107,36 +107,36 @@ extern "C" void sub_140e5dea0(Struct_140e5dea0_a1* a1, Stream* a2) {
             obj = nullptr;
         }
 
-        Elem** slot = &((Elem**)a1->unk10)[i];
+        Elem** slot = &((Elem**)container->unk10)[i];
         if (*slot)
             RefCountImpl_Release((RefObj*)*slot);
         *slot = obj;
 
-        Elem* cur = ((Elem**)a1->unk10)[i];
+        Elem* cur = ((Elem**)container->unk10)[i];
 
         int32_t v31 = 0;
-        a2->Read(&v31, 4);
+        stream->Read(&v31, 4);
         cur->f10 = v31;
 
         int32_t v32 = 0;
-        a2->Read(&v32, 4);
+        stream->Read(&v32, 4);
         cur->f14 = v32;
 
         int32_t v25 = 0;
-        a2->Read(&v25, 4);
+        stream->Read(&v25, 4);
         cur->f18 = v25;
 
         uint32_t newCapacity = 0;
-        a2->Read(&newCapacity, 4);
+        stream->Read(&newCapacity, 4);
         GArrayData_Resize(&cur->arrData, newCapacity);
 
         for (uint64_t j = 0; j < cur->arrSize; ++j) {
             int32_t v27 = 0;
-            a2->Read(&v27, 4);
+            stream->Read(&v27, 4);
             ((Struct_140e5dea0_arrData_el*)cur->arrData)[j].unk00 = v27;
 
             int64_t v29 = 0;
-            a2->Read(&v29, 8);
+            stream->Read(&v29, 8);
             ((Struct_140e5dea0_arrData_el*)cur->arrData)[j].unk08 = v29;
         }
     }

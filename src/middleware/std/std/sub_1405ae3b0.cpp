@@ -36,13 +36,13 @@ struct StrGuard {
 };
 }
 
-extern "C" long long sub_1405ae3b0(Struct_1405ae3b0_a1* self /* src: GUESS (medium) */, const int* a2, void* a3) {
-    void** element = (void**)a3;
+extern "C" long long sub_1405ae3b0(Struct_1405ae3b0_a1* self /* src: GUESS (medium) */, const int* flagArg /* src: GUESS (low) */, void* eventArg /* src: GUESS (low) */) {
+    void** element = (void**)eventArg;
     PtrVec ptrVec;
     ptrVec.begin = 0;
     ptrVec.end = 0;
     ptrVec.cap = 0;
-    unsigned mask = *a2 ? 0xfffffff8u : 0u;
+    unsigned mask = *flagArg ? 0xfffffff8u : 0u;
     const char* src = (const char*)self->unk20;
     if (!src)
         src = str_Empty_19;

@@ -13,32 +13,33 @@ extern "C" DWORD DAT_14325a844;
 
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140c8b6f0(hkpListAgent* a1, char a2) {
-    hkpListAgent* self = a1;
-    int v2 = self->agentTrack.sectors.capacityAndFlags;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140c8b6f0(hkpListAgent* agent /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    hkpListAgent* self = agent;
+    int sectorCap = self->agentTrack.sectors.capacityAndFlags;
     self->agentTrack.sectors.size = 0;
-    if (v2 >= 0) {
+    if (sectorCap >= 0) {
         hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
         void* ptr = self->agentTrack.sectors.data;
-        alloc->bufFree(ptr, (v2 & 0x3fffffff) << 3);
+        alloc->bufFree(ptr, (sectorCap & 0x3fffffff) << 3);
     }
     self->agentTrack.sectors.data = 0;
     self->agentTrack.sectors.capacityAndFlags = 0x80000000;
     *(void**)self = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x30);
-        return a1;
+    if ((flags & 1) == 0)
+        return agent;
+    if ((flags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(agent, 0x30);
+        return agent;
     }
-    unsigned short v5 = self->memSizeAndFlags;
-    unsigned int v6;
-    if (v5 == 0xFFFF)
-        v6 = 0x30;
+    unsigned short memSizeRaw = self->memSizeAndFlags;
+    unsigned int allocSize;
+    if (memSizeRaw == 0xFFFF)
+        allocSize = 0x30;
     else
-        v6 = v5;
+        allocSize = memSizeRaw;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = tls->heap;
-    mgr->blockFree(a1, v6);
-    return a1;
+    mgr->blockFree(agent, allocSize);
+    return agent;
 }

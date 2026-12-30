@@ -21,12 +21,12 @@ static_assert(sizeof(Struct_14133e400_p) == 0x70, "Struct_14133e400_p layout");
 }
 extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
 
-extern "C" void* sub_14133e400(void* self, void* a2, void* a3, void* a4) {
+extern "C" void* sub_14133e400(void* self, void* callback /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */, void* waiter /* src: GUESS (medium) */) {
     Struct_14133e400_p* p = (Struct_14133e400_p*)self;
-    p->unk00 = a2;
+    p->unk00 = callback;
     bnet_CriticalSection_ctor(&p->unk08);
-    p->unk30 = a3;
-    p->unk38 = a4;
+    p->unk30 = context;
+    p->unk38 = waiter;
     p->unk40 = 0;
     p->unk48 = 0;
     p->unk50 = 0;

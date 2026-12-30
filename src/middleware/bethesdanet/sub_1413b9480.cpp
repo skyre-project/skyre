@@ -34,24 +34,25 @@ extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void*
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void sub_1413d4070();
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 
-extern "C" void* sub_1413b9480(Struct_14134dc00* self, Struct_1413b9480_a2* object /* src: GUESS (low) */, void** a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413b9480(Struct_14134dc00* self, Struct_1413b9480_a2* object /* src: GUESS (low) */, void** ownedSlot /* src: GUESS (medium) */) {
     try {
         bnet_Request_ctor_d39a0(self, 4, str_v1DeviceAuth, 1, 0, 1);
         self->unk00 = bnet_Account_DeviceAuthRequest_Base_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
-        self->unk23028 = a3[0];
-        self->unk23030 = a3[1];
-        a3[0] = 0;
-        a3[1] = 0;
+        self->unk23028 = ownedSlot[0];
+        self->unk23030 = ownedSlot[1];
+        ownedSlot[0] = 0;
+        ownedSlot[1] = 0;
         self->unk23038 = 0;
         bnet_Request_AddAgentHeader_b9750((char*)self);
-        void* v9 = wstr_ApplicationJson;
-        bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v9);
+        void* contentType = wstr_ApplicationJson;
+        bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &contentType);
         self->unk00 = DAT_141b06458;
         bnet_Request_AddStandardHeaders(self);
         ((void (*)(void*))sub_1413d4070)(self);

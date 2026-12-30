@@ -95,6 +95,7 @@ __forceinline void SetBit(unsigned short* w, unsigned short mask, bool on) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, Struct_140d91b00* object /* src: GUESS (low) */) {
     char* unk3E8 = (char*)object->unk3E8;
     if (!unk3E8)
@@ -148,9 +149,9 @@ extern "C" void sub_140d982a0(Struct_140d982a0_a1* self, Struct_140d91b00* objec
         GFxLogBase_LogParse_634c0(unk3E8, "  HasColor\n");
     }
     if (hasTextColor) {
-        unsigned v59 = ReadU16(unk3E8);
-        self->MaxLength = v59;
-        GFxLogBase_LogParse_634c0(unk3E8, "  HasMaxLength: len = %d\n", v59);
+        unsigned maxChars = ReadU16(unk3E8);
+        self->MaxLength = maxChars;
+        GFxLogBase_LogParse_634c0(unk3E8, "  HasMaxLength: len = %d\n", maxChars);
     }
     if (hasLayout) {
         *flags |= 0x200;

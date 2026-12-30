@@ -15,10 +15,10 @@ struct AllocF {
 };
 }
 
-extern "C" unsigned sub_14091e9c0(unsigned* a1) {
+extern "C" unsigned sub_14091e9c0(unsigned* array /* src: GUESS (high) */) {
     try {
-        AllocF f(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_vftable, a1);
-        return BSTArrayBase_AddUninitialized(a1 + 6, (IAllocatorFunctor*)&f, *a1 & 0x7FFFFFFFu, 4u);
+        AllocF f(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_12_vftable, array);
+        return BSTArrayBase_AddUninitialized(array + 6, (IAllocatorFunctor*)&f, *array & 0x7FFFFFFFu, 4u);
     } catch (...) {
         throw;
     }

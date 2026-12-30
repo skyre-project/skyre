@@ -11,8 +11,8 @@ static_assert(sizeof(Struct_14146d540_a1) == 0x18, "Struct_14146d540_a1 layout")
 
 extern "C" void sub_14147c140(char* a, long long b, void* c, long long d, long long e);
 
-extern "C" long long sub_14146d540(Struct_14146d540_a1* a1, long long a2, void* a3, long long a4, long long callback /* src: GUESS (medium) */) {
-    __m128 v = _mm_loadu_ps((float*)a3);
-    sub_14147c140((char*)&a1->unk10, a2, &v, a4, callback);
-    return a2;
+extern "C" long long sub_14146d540(Struct_14146d540_a1* self /* src: GUESS (medium) */, long long out /* src: GUESS (medium) */, void* argument /* src: GUESS (medium) */, long long extra /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+    __m128 v = _mm_loadu_ps((float*)argument);
+    sub_14147c140((char*)&self->unk10, out, &v, extra, callback);
+    return out;
 }

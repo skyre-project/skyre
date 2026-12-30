@@ -15,9 +15,9 @@ extern "C" void BGSSaveLoadFileEntry_PopulateFileEntryData(void* p);  // 1406149
 extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
 extern "C" char DAT_1419852e8[];
 
-extern "C" char sub_140990c60(void* a1, Struct_140990c60_a2* a2, void* a3) {
-    BGSSaveLoadFileEntry_PopulateFileEntryData(a2);
-    FILETIME ft = *(FILETIME*)a2->saveTime;
+extern "C" char sub_140990c60(void* a1, Struct_140990c60_a2* entry /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */) {
+    BGSSaveLoadFileEntry_PopulateFileEntryData(entry);
+    FILETIME ft = *(FILETIME*)entry->saveTime;
     if (ft.dwHighDateTime == 0 && ft.dwLowDateTime == 0)
         return 0;
     FILETIME local;
@@ -25,6 +25,6 @@ extern "C" char sub_140990c60(void* a1, Struct_140990c60_a2* a2, void* a3) {
     FileTimeToLocalFileTime(&ft, &local);
     FileTimeToSystemTime(&local, &st);
     typedef void (*Fmt5)(void*, void*, unsigned int, unsigned int, unsigned int);
-    ((Fmt5)FormatString_27190)(a3, DAT_1419852e8, st.wMonth, st.wDay, st.wYear % 0x64u);
+    ((Fmt5)FormatString_27190)(buffer, DAT_1419852e8, st.wMonth, st.wDay, st.wYear % 0x64u);
     return 1;
 }

@@ -41,8 +41,8 @@ extern "C" void bnet_Log_BDK_User(long long level, char* format, ...);  // 14131
 extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_ReportLog_bdk_user(void* a1, const char* format, ...);  // 14131a580
 extern "C" void bnet_Library_AddEvent(unsigned int a1, unsigned long long error, const char* a3);  // 1412fd760
-extern "C" void bnet_User_SessionRefresh_Start(char* a1, void* a2, long long a3);  // 141388810
-extern "C" void std_shared_ptr_dtor_8f770(void* a1);  // 14128f770
+extern "C" void bnet_User_SessionRefresh_Start(char* self, void* session, long long now);  // 141388810
+extern "C" void std_shared_ptr_dtor_8f770(void* holder);  // 14128f770
 
 namespace {
 struct RefBlock {
@@ -78,7 +78,7 @@ struct LockGuard {
 };
 }  // namespace
 
-extern "C" void sub_141388310(Struct_141388310_a1* a1, SharedPair* session /* src: GUESS (low) */, long long now /* src: GUESS (low) */) {
+extern "C" void sub_141388310(Struct_141388310_a1* self /* src: GUESS (medium) */, SharedPair* session /* src: GUESS (low) */, long long now /* src: GUESS (low) */) {
     Struct_141388310_ctx* ctx = (Struct_141388310_ctx*)*(char**)(bnet_GetGlobalContext() + 0x1A70);
     if (ctx->unkDA20) {
         RefBlock* r = session->ref;
@@ -96,12 +96,12 @@ extern "C" void sub_141388310(Struct_141388310_a1* a1, SharedPair* session /* sr
     ArgHolder holder{session};
     bnet_Session_Touch(session->ptr);
     if (bnet_Session_IsLoggedIn_Locked(session->ptr)) {
-        LockGuard guard((char*)&a1->unk58);
-        if (a1->unk60) {
+        LockGuard guard((char*)&self->unk58);
+        if (self->unk60) {
             return;
         }
-        if (a1->unk70 < now) {
-            a1->unk60 = 1;
+        if (self->unk70 < now) {
+            self->unk60 = 1;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkUser, 4)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkUser) <= 4) {
                     bnet_Log_BDK_User(4, "User - SessionRefresh: Session refresh failed since session token has expired. Auto-refresh has been canceled");
@@ -113,7 +113,7 @@ extern "C" void sub_141388310(Struct_141388310_a1* a1, SharedPair* session /* sr
             bnet_Library_AddEvent(4, 0x2000000030000ULL, "Session was expired before it could refresh");
             return;
         }
-        if (!a1->unk00 && now >= a1->unk68) {
+        if (!self->unk00 && now >= self->unk68) {
             SharedPair copy{nullptr, nullptr};
             RefBlock* r = session->ref;
             if (r) {
@@ -122,7 +122,7 @@ extern "C" void sub_141388310(Struct_141388310_a1* a1, SharedPair* session /* sr
             }
             copy.ptr = session->ptr;
             copy.ref = r;
-            bnet_User_SessionRefresh_Start((char*)a1, &copy, now);
+            bnet_User_SessionRefresh_Start((char*)self, &copy, now);
         }
     }
     holder.p = nullptr;

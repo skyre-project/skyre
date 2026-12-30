@@ -41,8 +41,8 @@ struct Obj {
 };
 }  // namespace
 
-extern "C" char* sub_14125c310(char* a1, char* arLegalDocument /* name src: FO4_PDB */) {
-    __assume(a1 != nullptr);
-    new (a1) Obj(arLegalDocument);
-    return a1;
+extern "C" char* sub_14125c310(char* dest /* src: GUESS (medium) */, char* arLegalDocument /* name src: FO4_PDB */) {
+    __assume(dest != nullptr);
+    new (dest) Obj(arLegalDocument);
+    return dest;
 }

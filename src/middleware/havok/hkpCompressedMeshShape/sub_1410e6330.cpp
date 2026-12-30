@@ -62,7 +62,7 @@ struct Transform3x4 {
 };
 }
 
-extern "C" void sub_1410e6330(Struct_1410e6330_a1* a1, Struct_1410e6330_a2* chunk /* src: GUESS (low) */, __m128* outAabb /* src: GUESS (medium) */) {
+extern "C" void sub_1410e6330(Struct_1410e6330_a1* shape /* src: GUESS (medium) */, Struct_1410e6330_a2* chunk /* src: GUESS (low) */, __m128* outAabb /* src: GUESS (medium) */) {
     uint16_t tIdx = chunk->unk56;
     Transform3x4 xf;
     xf.row0 = _mm_setzero_ps();
@@ -70,10 +70,10 @@ extern "C" void sub_1410e6330(Struct_1410e6330_a1* a1, Struct_1410e6330_a2* chun
     xf.row1 = kVec4_0_0_0_1_copy2;
 
     if (tIdx != 0xFFFF) {
-        const __m128* src = (const __m128*)&((Struct_1410e6330_x78_el*)(*(uintptr_t*)&a1->unk78[0]))[(uint64_t)tIdx];
+        const __m128* src = (const __m128*)&((Struct_1410e6330_x78_el*)(*(uintptr_t*)&shape->unk78[0]))[(uint64_t)tIdx];
         xf.row0 = src[0];
         __m128 r1 = src[1];
-        __m128 r2 = *(__m128*)&a1->unk120[0];
+        __m128 r2 = *(__m128*)&shape->unk120[0];
         xf.row1 = r1;
         xf.row2 = r2;
     }
@@ -86,9 +86,9 @@ extern "C" void sub_1410e6330(Struct_1410e6330_a1* a1, Struct_1410e6330_a2* chun
 
     void* part = (pIdx == 0xFFFF)
                      ? (void*)chunk
-                     : (void*)&((Struct_1410e6330_xA8_el*)(*(uintptr_t*)&a1->unkA8[0]))[(uint64_t)pIdx];
+                     : (void*)&((Struct_1410e6330_xA8_el*)(*(uintptr_t*)&shape->unkA8[0]))[(uint64_t)pIdx];
 
-    UnpackQuantizedVertices(part, a1->unkC8, &xf, &arr);
+    UnpackQuantizedVertices(part, shape->unkC8, &xf, &arr);
     ComputeAABBFromPoints(arr.data, arr.size, outAabb);
 
     int cap = arr.capacityAndFlags;

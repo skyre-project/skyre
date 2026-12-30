@@ -51,6 +51,7 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e54e50(Struct_140e54e50_a1* fnCall /* src: GUESS (medium) */) {
     char r;
     if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x1F)) {
@@ -71,18 +72,18 @@ extern "C" char sub_140e54e50(Struct_140e54e50_a1* fnCall /* src: GUESS (medium)
         return r;
     }
     char buffer[40];
-    Struct_140e54e50_v13* v13;
-    char* v5 = GASFnCall_Arg((void**)fnCall, 0);
-    GASValue_ctor_0b700(buffer, v5);
-    GASValue_ToStringImpl(buffer, (long long*)&v13, fnCall->Env, -1, 0);
-    char css = GFxTextStyleManager_ParseCSS(styleSheet + 0x68, (char*)v13->unk00, v13->unk18);
-    Struct_140e54e50_v4* v7 = (Struct_140e54e50_v4*)fnCall->Result;
-    GASValue_DropRefs((unsigned char*)v7);
-    v7->unk00 = 2;
-    v7->unk08 = css;
-    Struct_140e54e50_v13* v9 = v13;
-    if ((v9->unk10)-- == 1)
-        GASStringNode_ReleaseNode((Obj*)v9);
+    Struct_140e54e50_v13* cssNode;
+    char* cssArg = GASFnCall_Arg((void**)fnCall, 0);
+    GASValue_ctor_0b700(buffer, cssArg);
+    GASValue_ToStringImpl(buffer, (long long*)&cssNode, fnCall->Env, -1, 0);
+    char css = GFxTextStyleManager_ParseCSS(styleSheet + 0x68, (char*)cssNode->unk00, cssNode->unk18);
+    Struct_140e54e50_v4* resultValue = (Struct_140e54e50_v4*)fnCall->Result;
+    GASValue_DropRefs((unsigned char*)resultValue);
+    resultValue->unk00 = 2;
+    resultValue->unk08 = css;
+    Struct_140e54e50_v13* cssCopy = cssNode;
+    if ((cssCopy->unk10)-- == 1)
+        GASStringNode_ReleaseNode((Obj*)cssCopy);
     GASValue_dtor(buffer);
     return r;
 }

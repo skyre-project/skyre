@@ -10,22 +10,23 @@ extern "C" void hkaDefaultAnimationControlMapperData_dtor_f67b0(hkaDefaultAnimat
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" hkaDefaultAnimationControlMapperData* sub_140bf6910(hkaDefaultAnimationControlMapperData* a1, char a2) {
-    hkaDefaultAnimationControlMapperData_dtor_f67b0(a1);
-    if (!(a2 & 1))
-        return a1;
-    if (a2 & 4) {
-        ((void (*)(__int64, unsigned int))crt_global_delete)((__int64)a1, 0x48);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkaDefaultAnimationControlMapperData* sub_140bf6910(hkaDefaultAnimationControlMapperData* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkaDefaultAnimationControlMapperData_dtor_f67b0(self);
+    if (!(deleteFlags & 1))
+        return self;
+    if (deleteFlags & 4) {
+        ((void (*)(__int64, unsigned int))crt_global_delete)((__int64)self, 0x48);
+        return self;
     }
-    unsigned short v4 = a1->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0x48;
+    unsigned short storedSize = self->memSizeAndFlags;
+    unsigned int blockSize;
+    if (storedSize == 0xFFFF)
+        blockSize = 0x48;
     else
-        v5 = v4;
+        blockSize = storedSize;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree((void*)((__int64)a1), v5);
-    return a1;
+    obj->blockFree((void*)((__int64)self), blockSize);
+    return self;
 }

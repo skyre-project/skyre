@@ -16,14 +16,15 @@ static_assert(sizeof(Struct_140ac6160_a4) == 0x10, "Struct_140ac6160_a4 layout")
 }
 
 // sub_140ac6160  name: hkTrackerRefPtrLayoutHandler::calcTypeInfo  // src: LE_MAP (?calcTypeInfo@hkTrackerRefPtrLayoutHandler@@UAE?AW4hkResult@@PBVhkTrackerTypeTreeNode@@PAVhkTrackerLayoutCalculator@@AAUhkTrackerLayoutTypeInfo@@@Z, matched by vtable slot 0x5 of hkTrackerRefPtrLayoutHandler)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140ac6160: initializes fields at +0x0, +0x8, and +0xC of the 4th parameter and returns 0.
 uint64_t hkTrackerRefPtrLayoutHandler::calcTypeInfo_140ac6160(void* a2__p, void* a3__p, void* a4__p) {
     SKD_FN(140ac6160);
     Opaque_140ac6160_a2* a2 = (Opaque_140ac6160_a2*)a2__p;
     Opaque_140ac6160_a3* a3 = (Opaque_140ac6160_a3*)a3__p;
-    Struct_140ac6160_a4* a4 = (Struct_140ac6160_a4*)a4__p;
-    a4->unk00 = 8;
-    a4->unk08 = 8;
-    a4->unk0C = 1;
+    Struct_140ac6160_a4* typeInfo = (Struct_140ac6160_a4*)a4__p;
+    typeInfo->unk00 = 8;
+    typeInfo->unk08 = 8;
+    typeInfo->unk0C = 1;
     return 0;
 }

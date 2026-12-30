@@ -25,7 +25,7 @@ struct Struct_140d67440_q {
 static_assert(sizeof(Struct_140d67440_q) == 0x8, "Struct_140d67440_q layout");
 }
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" unsigned short GASMovieClipObject_GetButtonEventNameMask(void* a2, void* a3);  // 140d60db0
+extern "C" unsigned short GASMovieClipObject_GetButtonEventNameMask(void* a2, void* nameKey);  // 140d60db0
 
 extern "C" void sub_140d67440(GASMovieClipObject* self, GASStringContext* stringContext, char** name, char deleteFlag) {
     char buffer[40];

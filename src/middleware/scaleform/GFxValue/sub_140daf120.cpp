@@ -19,22 +19,23 @@ extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASObjectInterface_GetMember(char* a, char* b);  // 140d12890
 
-extern "C" char sub_140daf120(GASPointObject* a1, GASEnvironment* environment /* src: GUESS (medium) */, GASString* a3, GASValue* dst /* src: GUESS (medium) */) {
-    if ((unsigned long long)a3->pNode != ((Struct_140daf120_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk4F0) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140daf120(GASPointObject* pointObject /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, GASString* nameString /* src: GUESS (medium) */, GASValue* dst /* src: GUESS (medium) */) {
+    if ((unsigned long long)nameString->pNode != ((Struct_140daf120_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk4F0) {
         typedef char (*tailfn)(char*, char*);
-        return ((tailfn)&GASObjectInterface_GetMember)((char*)a1, (char*)environment);
+        return ((tailfn)&GASObjectInterface_GetMember)((char*)pointObject, (char*)environment);
     }
     double v[2];
-    GASPointObject_GetProperties_af2a0((char*)a1 - 0x20, (char*)environment, &v[0]);
-    alignas(8) unsigned char v8_ff[0x20];  // frame_fix: retail frame object v8 (v8,v9), class 20
+    GASPointObject_GetProperties_af2a0((char*)pointObject - 0x20, (char*)environment, &v[0]);
+    alignas(8) unsigned char v8_ff[0x20];  // frame_fix: retail frame object lengthValue (lengthValue,lengthNumber), class 20
     typedef unsigned char v8_ff_t[8];
-    v8_ff_t& v8 = *reinterpret_cast<v8_ff_t*>(v8_ff + 0x0);
+    v8_ff_t& lengthValue = *reinterpret_cast<v8_ff_t*>(v8_ff + 0x0);
     typedef double v9_ff_t;
-    v9_ff_t& v9 = *reinterpret_cast<v9_ff_t*>(v8_ff + 0x8);
-    v8[0] = 3;
-    v9 = crt_sqrt(v[0] * v[0] + v[1] * v[1]);
-    (void)v9;
-    GASValue_assign((unsigned char*)dst, v8);
-    GASValue_dtor((char*)v8);
+    v9_ff_t& lengthNumber = *reinterpret_cast<v9_ff_t*>(v8_ff + 0x8);
+    lengthValue[0] = 3;
+    lengthNumber = crt_sqrt(v[0] * v[0] + v[1] * v[1]);
+    (void)lengthNumber;
+    GASValue_assign((unsigned char*)dst, lengthValue);
+    GASValue_dtor((char*)lengthValue);
     return 1;
 }

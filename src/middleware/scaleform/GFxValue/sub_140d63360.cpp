@@ -11,22 +11,22 @@ extern "C" float DAT_141b5be8c;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140d63360(GFxSprite* a, float x, float y) {
-    char* v1 = (char*)a->pDrawingAPI;
-    if (!v1) {
+    char* drawingContext = (char*)a->pDrawingAPI;
+    if (!drawingContext) {
         GFxMovieRoot* o = a->pRoot;
-        char* v3 = ((char* (*)(char*))(*(const GFxMovieRoot_vtbl**)o)->vf3D)((char*)o);
-        char* v4 = (*(char* (**)(char*, unsigned int, int))(*(char**)v3 + 0x50))(v3, 0xC0, 0);
-        if (v4)
-            v1 = GFxDrawingContext_ctor(v4);
+        char* heap = ((char* (*)(char*))(*(const GFxMovieRoot_vtbl**)o)->vf3D)((char*)o);
+        char* contextMemory = (*(char* (**)(char*, unsigned int, int))(*(char**)heap + 0x50))(heap, 0xC0, 0);
+        if (contextMemory)
+            drawingContext = GFxDrawingContext_ctor(contextMemory);
         else
-            v1 = 0;
+            drawingContext = 0;
         char* drawingAPI = (char*)a->pDrawingAPI;
         if (drawingAPI)
             GRefCountNTSImpl_Release(drawingAPI);
-        *(void**)&a->pDrawingAPI = v1;
+        *(void**)&a->pDrawingAPI = drawingContext;
     }
     float sx = x * kFloat_20;
     float sy = y * kFloat_20;
-    GFxDrawingContext_LineTo(v1, sx, sy);
+    GFxDrawingContext_LineTo(drawingContext, sx, sy);
     return sub_140d35d50((char*)a);
 }

@@ -25,6 +25,7 @@ extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5c
 extern "C" char* hkCachedHashMap_getIterator_b59a0(char* a);  // 140ab59a0
 extern "C" char* hkCachedHashMap_hkStringMapOperations_getNext(char* a, char* b);  // 140ab59e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool* sub_140c60610(Struct_140c60610_a1* self /* src: GUESS (medium) */, ArrData* classesOut /* name src: FO4_PDB */) {
     int cap = self->unk10;
     int n = classesOut->flags & 0x3fffffff;
@@ -35,15 +36,15 @@ extern "C" bool* sub_140c60610(Struct_140c60610_a1* self /* src: GUESS (medium) 
         hkArrayUtil_reserve((void***)hkContainerTempAllocator_s_alloc, classesOut, cap, 8);
     }
     char* unk08 = (char*)&self->classes;
-    char* v8 = hkCachedHashMap_getIterator_b59a0(unk08);
-    bool v10;
-    bool* result = (bool*)hkCachedHashMap_isValid(unk08, (char*)&v10, v8);
-    while (v10) {
-        char* val = hkCachedHashMap_getValue(unk08, v8);
+    char* iterPos = hkCachedHashMap_getIterator_b59a0(unk08);
+    bool hasNext;
+    bool* result = (bool*)hkCachedHashMap_isValid(unk08, (char*)&hasNext, iterPos);
+    while (hasNext) {
+        char* val = hkCachedHashMap_getValue(unk08, iterPos);
         classesOut->data[classesOut->count] = val;
         classesOut->count++;
-        v8 = hkCachedHashMap_hkStringMapOperations_getNext(unk08, v8);
-        result = (bool*)hkCachedHashMap_isValid(unk08, (char*)&v10, v8);
+        iterPos = hkCachedHashMap_hkStringMapOperations_getNext(unk08, iterPos);
+        result = (bool*)hkCachedHashMap_isValid(unk08, (char*)&hasNext, iterPos);
     }
     return result;
 }

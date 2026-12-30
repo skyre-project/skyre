@@ -77,21 +77,22 @@ extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
 // Hash-table insert/update (linear probing, 0x20-byte slots, -2 = empty), returns the stored ptr.
-extern "C" long long sub_140e57540(Struct_140e5b0c0* self /* src: GUESS (medium) */, unsigned long long heapOwner /* src: GUESS (medium) */, Struct_140e57540_a3* object /* src: GUESS (low) */, unsigned long long a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140e57540(Struct_140e5b0c0* self /* src: GUESS (medium) */, unsigned long long heapOwner /* src: GUESS (medium) */, Struct_140e57540_a3* object /* src: GUESS (low) */, unsigned long long hashMask /* src: GUESS (medium) */) {
     long long result;
-    unsigned long long v8;
+    unsigned long long newCapacity;
     Struct_140e57540_v4* unk00 = (Struct_140e57540_v4*)self->unk00;
     if (unk00) {
         unsigned long long unk08 = unk00->unk08;
         if (5ULL * (unsigned long long)unk00->unk00 <= (unsigned long long)(4 * unk08 + 4))
             goto L6;
-        v8 = 2 * unk08 + 2;
+        newCapacity = 2 * unk08 + 2;
     } else {
-        v8 = 8;
+        newCapacity = 8;
     }
-    GHashSetBase_setRawCapacity_62250(self, heapOwner, v8);
+    GHashSetBase_setRawCapacity_62250(self, heapOwner, newCapacity);
 L6: {
-    unsigned long long homeSlot = ((Struct_140e57540_unk00*)self->unk00)->unk08 & a4;
+    unsigned long long homeSlot = ((Struct_140e57540_unk00*)self->unk00)->unk08 & hashMask;
     ++*(unsigned long long*)self->unk00;
     Struct_140e57540_tbl* tbl = (Struct_140e57540_tbl*)self->unk00;
     Struct_140e57540_ent* ent = (Struct_140e57540_ent*)&((Struct_140e5b0c0_unk00_el*)tbl)[homeSlot];
@@ -147,9 +148,9 @@ L6: {
             long long* unk08 = (long long*)object->unk08;
             if (*unk08)
                 RefCountImpl_AddRef((void*)*unk08);
-            long long v25 = ent->unk28;
-            if (v25)
-                RefCountImpl_Release((void*)v25);
+            long long oldRef = ent->unk28;
+            if (oldRef)
+                RefCountImpl_Release((void*)oldRef);
             result = *unk08;
             ent->unk28 = *unk08;
             ent->unk10 = 0xFFFFFFFFFFFFFFFFULL;

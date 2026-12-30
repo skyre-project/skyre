@@ -55,7 +55,7 @@ extern "C" long long hkbContext_getWorld(void* a);  // 140acae70
 extern "C" long long* hkpWorld_addEntity(long long self, long long* entity, unsigned int param_3);  // 140b54b70
 extern "C" bool sub_140bda2c0(void* a, unsigned int b);
 extern "C" void hkbRagdollDriver_driveToPose_PoweredController(char* a, float b, void* c, void* d);  // 140ac8590
-extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* self, char* character, unsigned long long behaviorGraph, char* a4);  // 140bd72c0
+extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* self, char* character, unsigned long long behaviorGraph, char* outputBuf);  // 140bd72c0
 extern "C" void BShkbAnimationGraph_BlendPoses(BShkbAnimationGraph* a, float b, void* c, unsigned int d);  // 140bccd60
 extern "C" void hkbRagdollDriver_driveToPose(char* a, float b, void* c, void* d);  // 140ac6fb0
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a, void* b);  // 140aa3a70

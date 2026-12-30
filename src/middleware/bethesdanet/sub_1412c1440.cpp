@@ -109,48 +109,48 @@ struct SubItem {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1412c1440(Struct_1412c1440_a1_2* a1, Struct_1412c1440_a2_2* item /* src: GUESS (medium) */) {
+extern "C" void sub_1412c1440(Struct_1412c1440_a1_2* list /* src: GUESS (medium) */, Struct_1412c1440_a2_2* item /* src: GUESS (medium) */) {
     unsigned int index = 0;
-    unsigned int v5 = 0;
-    unsigned int v6 = *(unsigned int*)&(*(unsigned char(*)[8])((Struct_1412c1440_a1_3*)a1)->unk88);
-    if (v6) {
+    unsigned int i = 0;
+    unsigned int count = *(unsigned int*)&(*(unsigned char(*)[8])((Struct_1412c1440_a1_3*)list)->unk88);
+    if (count) {
         for (;;) {
-            SubItem v35(*reinterpret_cast<const SubItem*>((char*)item->unkD0));
+            SubItem candidate(*reinterpret_cast<const SubItem*>((char*)item->unkD0));
             const SubItem* elem = reinterpret_cast<const SubItem*>(
-                *reinterpret_cast<char**>((char*)a1->unk78) + 0x2A8ULL * v5 + 0xD0);
-            SubItem v30(*elem);
+                *reinterpret_cast<char**>((char*)list->unk78) + 0x2A8ULL * i + 0xD0);
+            SubItem existing(*elem);
 
-            const char* s2_cstr = c_str(v30.s1);
-            const char* s1_cstr = c_str(v35.s1);
-            bool eq_str = s2_cstr ? (_stricmp(s1_cstr, s2_cstr) == 0) : (v35.s1.data == nullptr);
-            bool match = eq_str && (v35.f0 == v30.f0);
+            const char* s2_cstr = c_str(existing.s1);
+            const char* s1_cstr = c_str(candidate.s1);
+            bool eq_str = s2_cstr ? (_stricmp(s1_cstr, s2_cstr) == 0) : (candidate.s1.data == nullptr);
+            bool match = eq_str && (candidate.f0 == existing.f0);
             if (match) {
                 return;
             }
-            ++v5;
-            v6 = *(unsigned int*)&(*(unsigned char(*)[8])((Struct_1412c1440_a1_3*)a1)->unk88);
-            if (v5 >= v6) {
+            ++i;
+            count = *(unsigned int*)&(*(unsigned char(*)[8])((Struct_1412c1440_a1_3*)list)->unk88);
+            if (i >= count) {
                 break;
             }
         }
     }
 
-    switch (*(int*)&(*(unsigned char(*)[56])((Struct_1412c1440_a1_3*)a1)->unk40)) {
+    switch (*(int*)&(*(unsigned char(*)[56])((Struct_1412c1440_a1_3*)list)->unk40)) {
     case 1: {
         const char* target = *reinterpret_cast<const char**>((char*)item->unk08)
                                  ? *reinterpret_cast<const char**>((char*)item->unk08)
                                  : str_Empty_19;
-        if (v6) {
-            char* base = *reinterpret_cast<char**>((char*)a1->unk78);
+        if (count) {
+            char* base = *reinterpret_cast<char**>((char*)list->unk78);
             for (;;) {
                 const char* cur = *reinterpret_cast<const char**>(base + 0x2A8ULL * index + 8)
                                       ? *reinterpret_cast<const char**>(base + 0x2A8ULL * index + 8)
                                       : str_Empty_19;
                 if (strcmp(cur, target) > 0) {
-                    BSTArray_UserContent_Insert((char*)&(*(unsigned char(*)[16])(&a1->unk78)), index, item);
+                    BSTArray_UserContent_Insert((char*)&(*(unsigned char(*)[16])(&list->unk78)), index, item);
                     return;
                 }
-                if (++index >= v6) {
+                if (++index >= count) {
                     break;
                 }
             }
@@ -158,8 +158,8 @@ extern "C" void sub_1412c1440(Struct_1412c1440_a1_2* a1, Struct_1412c1440_a2_2* 
         break;
     }
     case 2:
-        if (v6) {
-            char* base = *reinterpret_cast<char**>((char*)a1->unk78);
+        if (count) {
+            char* base = *reinterpret_cast<char**>((char*)list->unk78);
             const char* raw_target = *reinterpret_cast<const char**>((char*)item->unk08);
             for (;;) {
                 const char* target = raw_target ? raw_target : str_Empty_19;
@@ -167,40 +167,40 @@ extern "C" void sub_1412c1440(Struct_1412c1440_a1_2* a1, Struct_1412c1440_a2_2* 
                                       ? *reinterpret_cast<const char**>(base + 0x2A8ULL * index + 8)
                                       : str_Empty_19;
                 if (strcmp(cur, target) <= 0) {
-                    BSTArray_UserContent_Insert((char*)&(*(unsigned char(*)[16])(&a1->unk78)), index, item);
+                    BSTArray_UserContent_Insert((char*)&(*(unsigned char(*)[16])(&list->unk78)), index, item);
                     return;
                 }
-                if (++index >= v6) {
+                if (++index >= count) {
                     break;
                 }
             }
         }
         break;
     case 3:
-        if (v6) {
-            char* base = *reinterpret_cast<char**>((char*)a1->unk78);
+        if (count) {
+            char* base = *reinterpret_cast<char**>((char*)list->unk78);
             int64_t target = *(int64_t*)&(*(unsigned char(*)[8])((Struct_1412c1440_a2_3*)item)->unk188);
             for (;;) {
                 if (*reinterpret_cast<int64_t*>(base + 0x2A8ULL * index + 0x188) < target) {
-                    BSTArray_UserContent_Insert((char*)&(*(unsigned char(*)[16])(&a1->unk78)), index, item);
+                    BSTArray_UserContent_Insert((char*)&(*(unsigned char(*)[16])(&list->unk78)), index, item);
                     return;
                 }
-                if (++index >= v6) {
+                if (++index >= count) {
                     break;
                 }
             }
         }
         break;
     case 4:
-        if (v6) {
-            char* base = *reinterpret_cast<char**>((char*)a1->unk78);
+        if (count) {
+            char* base = *reinterpret_cast<char**>((char*)list->unk78);
             int64_t target = *(int64_t*)&(*(unsigned char(*)[8])((Struct_1412c1440_a2_3*)item)->unk180);
             for (;;) {
                 if (*reinterpret_cast<int64_t*>(base + 0x2A8ULL * index + 0x180) < target) {
-                    BSTArray_UserContent_Insert((char*)&(*(unsigned char(*)[16])(&a1->unk78)), index, item);
+                    BSTArray_UserContent_Insert((char*)&(*(unsigned char(*)[16])(&list->unk78)), index, item);
                     return;
                 }
-                if (++index >= v6) {
+                if (++index >= count) {
                     break;
                 }
             }
@@ -210,5 +210,5 @@ extern "C" void sub_1412c1440(Struct_1412c1440_a1_2* a1, Struct_1412c1440_a2_2* 
         break;
     }
 
-    BSTArray_AppendAndInitElement((char*)&(*(unsigned char(*)[16])(&a1->unk78)), item);
+    BSTArray_AppendAndInitElement((char*)&(*(unsigned char(*)[16])(&list->unk78)), item);
 }

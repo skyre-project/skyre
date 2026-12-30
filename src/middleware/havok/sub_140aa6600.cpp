@@ -6,10 +6,10 @@
 
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void sub_140aa6600(void* a1) {
-    if (a1) {
+extern "C" void sub_140aa6600(void* freedBlock /* src: GUESS (high) */) {
+    if (freedBlock) {
         hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = v->heap;
-        obj->blockFree(a1, 0x10);
+        obj->blockFree(freedBlock, 0x10);
     }
 }

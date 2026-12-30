@@ -95,7 +95,7 @@ extern "C" void* FixedString_Append_8b8d0(void* self, const char* s);  // 14128b
 extern "C" void JsonWriter_BeginArray_Named(char* self, const char* s);  // 141300c80
 extern "C" long long JsonWriter_EndArray(char* self);  // 141300d40
 extern "C" void JsonWriter_EndObject(void* self);  // 1413010b0
-extern "C" char* bnet_UgcModsStatsRequest_ctor(char* self, void** a2, void** pair, void** a4);  // 1413d7540
+extern "C" char* bnet_UgcModsStatsRequest_ctor(char* self, void** session, void** pair, void** callback);  // 1413d7540
 extern "C" void bnet_DeleteObject_27d30(void* p);  // 141327d30
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
@@ -111,9 +111,9 @@ __forceinline const char* TextData(long long* t) {
 }
 }
 
-extern "C" void* sub_141329fa0(void* a1, unsigned long long key /* src: GUESS (medium) */, Struct_141329fa0_a3* a3, void** a4) {
+extern "C" void* sub_141329fa0(void* out /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, Struct_141329fa0_a3* info /* src: GUESS (medium) */, void** factory /* src: GUESS (medium) */) {
     FnPair cb;
-    (*(void* (**)(void*, FnPair*))(*(char**)a4 + 0x18))(a4, &cb);
+    (*(void* (**)(void*, FnPair*))(*(char**)factory + 0x18))(factory, &cb);
     ((Struct_141329fa0_p*)cb.p)->unk4B8 = key;
     SP sp;
     bnet_UserRegistry_Find(&sp, key);
@@ -122,15 +122,15 @@ extern "C" void* sub_141329fa0(void* a1, unsigned long long key /* src: GUESS (m
         _InterlockedIncrement((volatile long*)(sp.ctrl)->unk08);
     spCopy = sp;
     if (!std_shared_ptr_ReleaseAndTest(&spCopy)) {
-        bnet_MakeErrorResult_0003000000000000_db5d0(a1, &cb);
+        bnet_MakeErrorResult_0003000000000000_db5d0(out, &cb);
         Release(sp.ctrl);
         if (cb.fn)
             cb.fn(cb.p);
-        return a1;
+        return out;
     }
 
     Ctx ctx;
-    ctx.a3_0 = a3->unk00;
+    ctx.a3_0 = info->unk00;
     ctx.f08 = (void*)bnet_User_GetText_Locked_051c0(sp.obj);
     ctx.f10 = bnet_User_GetPersistentUuid(sp.obj);
     ctx.f18 = 0;
@@ -140,7 +140,7 @@ extern "C" void* sub_141329fa0(void* a1, unsigned long long key /* src: GUESS (m
     JsonWriter_ctor_ffec0((char*)json);
     JsonWriter_BeginObject((char*)json);
     bnet_Telemetry_WriteCommonFields((char**)&ctx, json);
-    unsigned char midSession = a3->unk08;
+    unsigned char midSession = info->unk08;
     JsonWriter_BeginMember((char*)json);
     JsonWriter_WriteKey(json, "is_mid_session");
     {
@@ -150,7 +150,7 @@ extern "C" void* sub_141329fa0(void* a1, unsigned long long key /* src: GUESS (m
         FreeText(tmp);
     }
     JsonWriter_BeginArray_Named((char*)json, "content_ids");
-    for (const char **it = (const char**)a3->unk10, **end = (const char**)a3->unk18; it != end; ++it) {
+    for (const char **it = (const char**)info->unk10, **end = (const char**)info->unk18; it != end; ++it) {
         const char* id = *it;
         JsonWriter_BeginMember((char*)json);
         unsigned long long tmp[230];
@@ -162,7 +162,7 @@ extern "C" void* sub_141329fa0(void* a1, unsigned long long key /* src: GUESS (m
     JsonWriter_BeginArray_Named((char*)json, "legacy_content_ids");
     JsonWriter_EndArray((char*)json);
     JsonWriter_BeginArray_Named((char*)json, "non_bnet_mods");
-    for (char *it = a3->unk28, *end = a3->unk30; it != end; it += 0x88) {
+    for (char *it = info->unk28, *end = info->unk30; it != end; it += 0x88) {
         const char* name = TextData((long long*)it);
         JsonWriter_BeginMember((char*)json);
         unsigned long long tmp[230];
@@ -184,7 +184,7 @@ extern "C" void* sub_141329fa0(void* a1, unsigned long long key /* src: GUESS (m
     task.p = bnet_UgcModsStatsRequest_ctor(mem, (void**)&spArg, req3, (void**)&cb);
     task.fn = &bnet_DeleteObject_27d30;
     char* mgr = (char*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70);
-    bnet_Network_StartRequest(mgr, a1, &task);
+    bnet_Network_StartRequest(mgr, out, &task);
     if (task.fn)
         task.fn(task.p);
     task.p = 0;
@@ -192,5 +192,5 @@ extern "C" void* sub_141329fa0(void* a1, unsigned long long key /* src: GUESS (m
     Release(sp.ctrl);
     if (cb.fn)
         cb.fn(cb.p);
-    return a1;
+    return out;
 }

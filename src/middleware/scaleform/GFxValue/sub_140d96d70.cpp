@@ -190,14 +190,14 @@ __forceinline bool GetMemberBuiltin(char* obj20, char* env, const char* name, si
 }
 }
 
-extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* call /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, GASValue* description /* src: GUESS (low) */) {
+extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (medium) */, GASFnCall* call /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, GASValue* description /* src: GUESS (low) */) {
     if (!description || description->T != 6)
         return;
 
     long long obj = GASValue_ToObject((char*)description, (long long*)(void*)call->Env);
     char val[32];
     val[0] = 0;
-    void* docView = GFxTextDocView_CreateImageSubstitutor((char*)a1->unk118);
+    void* docView = GFxTextDocView_CreateImageSubstitutor((char*)textField->unk118);
     if (!docView) {
         GASValue_dtor(val);
         return;
@@ -210,9 +210,9 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* call /* src: 
     unsigned long long* sSubString;
     if (!GetMemberBuiltin(obj20, (char*)(void*)call->Env, "subString", 9, &sSubString, val)) {
         GFxLogBase_GFxCharacter_LogScriptWarning(
-            &a1->__vftable_GFxLogBase,
+            &textField->__vftable_GFxLogBase,
             "%s.setImageSubstitutions() failed for #%d element - subString should be specified\n",
-            GetPathStr((long long*)a1),
+            GetPathStr((long long*)textField),
             index);
         if (substDef.pImageDesc)
             GRefCountNTSImpl_Release(substDef.pImageDesc);
@@ -231,9 +231,9 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* call /* src: 
 
     if ((unsigned char)copyLen > 0xFu) {
         GFxLogBase_GFxCharacter_LogScriptWarning(
-            &a1->__vftable_GFxLogBase,
+            &textField->__vftable_GFxLogBase,
             "%s.setImageSubstitutions() failed for #%d element - length of subString should not exceed 15 characters\n",
-            GetPathStr((long long*)a1),
+            GetPathStr((long long*)textField),
             index);
         ReleaseGASString((unsigned long long*)subStrObj);
         if (substDef.pImageDesc)
@@ -268,9 +268,9 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* call /* src: 
             screenH = (rect[3] - rect[1]) * 20;
             if (screenW == 0.0f || screenH == 0.0f) {
                 GFxLogBase_GFxCharacter_LogScriptWarning(
-                    &a1->__vftable_GFxLogBase,
+                    &textField->__vftable_GFxLogBase,
                     "%s.setImageSubstitutions() failed for #%d element - image has one zero dimension\n",
-                    GetPathStr((long long*)a1),
+                    GetPathStr((long long*)textField),
                     index);
                 if (imgRes)
                     GFxResource_Release_2b2b0(imgRes);
@@ -286,9 +286,9 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* call /* src: 
     float origW = screenW;
     if (!imgRes) {
         GFxLogBase_GFxCharacter_LogScriptWarning(
-            &a1->__vftable_GFxLogBase,
+            &textField->__vftable_GFxLogBase,
             "%s.setImageSubstitutions() failed for #%d element - 'image' is not specified or not a BitmapData\n",
-            GetPathStr((long long*)a1),
+            GetPathStr((long long*)textField),
             index);
         if (substDef.pImageDesc)
             GRefCountNTSImpl_Release(substDef.pImageDesc);
@@ -353,7 +353,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* call /* src: 
     ((Struct_140d96d70_pImageDesc*)substDef.pImageDesc)->unk2C = (int)(long long)screenH;
 
     if (idStr)
-        sub_140d8ed70((char*)a1, idStr, substDef.pImageDesc);
+        sub_140d8ed70((char*)textField, idStr, substDef.pImageDesc);
 
     Struct_140d96d70_d* d = (Struct_140d96d70_d*)substDef.pImageDesc;
     float scaleX = screenW / origW;
@@ -370,8 +370,8 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* call /* src: 
     d->unk44 *= scaleY;
 
     Scaleform_Render_Text_DocView_ImageSubstitutor_AddImageDesc(docView, &substDef);
-    ((Struct_140d96d70_unk118*)a1->unk118)->unk1C8 |= 2;
-    Struct_140d96d70_r* r = (Struct_140d96d70_r*)((long long (*)(long long*))((const GFxEditTextCharacter_vtbl*)a1->__vftable)->GetMovieRoot)((long long*)a1);
+    ((Struct_140d96d70_unk118*)textField->unk118)->unk1C8 |= 2;
+    Struct_140d96d70_r* r = (Struct_140d96d70_r*)((long long (*)(long long*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)((long long*)textField);
     if (r)
         r->unk25E0 |= 0x400;
 

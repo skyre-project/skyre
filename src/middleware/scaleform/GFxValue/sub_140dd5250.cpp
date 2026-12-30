@@ -47,19 +47,20 @@ static_assert(sizeof(Struct_140dd5250_v6) == 0x10, "Struct_140dd5250_v6 layout")
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140dd5250(GFxIMEManager* self, GFxASCharacter* asCharacter) {
     Struct_140dd5250_v3* movieRoot = (Struct_140dd5250_v3*)*(char**)self->pImpl;
     if (!movieRoot) {
         return false;
     }
     Struct_140dd5250_v4* focusedCharacter = nullptr;
-    char** v5 = (char**)((Struct_140dd5250_v3_el*)movieRoot)[movieRoot->unk2B4C + 0x7BULL].unk00;
-    Struct_140dd5250_v6* v6 = (Struct_140dd5250_v6*)*v5;
+    char** slotPtr = (char**)((Struct_140dd5250_v3_el*)movieRoot)[movieRoot->unk2B4C + 0x7BULL].unk00;
+    Struct_140dd5250_v6* slotNode = (Struct_140dd5250_v6*)*slotPtr;
     bool result;
-    if (v6) {
-        char* v7 = v6->unk08;
-        if (v7) {
-            focusedCharacter = (Struct_140dd5250_v4*)v7;
+    if (slotNode) {
+        char* candidateRaw = slotNode->unk08;
+        if (candidateRaw) {
+            focusedCharacter = (Struct_140dd5250_v4*)candidateRaw;
             (focusedCharacter->unk08)++;
             (focusedCharacter->unk08)++;
             GRefCountNTSImpl_Release(focusedCharacter);
@@ -71,11 +72,11 @@ extern "C" bool sub_140dd5250(GFxIMEManager* self, GFxASCharacter* asCharacter) 
                 result = false;
             }
         } else {
-            if (--(v6->unk00) == 0) {
+            if (--(slotNode->unk00) == 0) {
                 GMemoryHeap* heap = GMemory_pGlobalHeap;
-                heap->vtbl->Free(heap, v6);
+                heap->vtbl->Free(heap, slotNode);
             }
-            *v5 = (char*)focusedCharacter;
+            *slotPtr = (char*)focusedCharacter;
             result = false;
         }
     } else {

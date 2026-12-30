@@ -4,9 +4,9 @@
 #include "types/UI_page.h"
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" long long sub_140132650(UI_page* a1, char a2) {
-  a1->Destruct();
-  if ((a2 & 1) != 0)
-    operator_delete_sized((void*)a1, 0x60);
-  return ((long long)a1);
+extern "C" long long sub_140132650(UI_page* self /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
+  self->Destruct();
+  if ((freeFlag & 1) != 0)
+    operator_delete_sized((void*)self, 0x60);
+  return ((long long)self);
 }

@@ -26,7 +26,7 @@ struct TreeNode {
 };
 }
 
-extern "C" void std_Tree_std_string_Json_Value_clear(void** a1);  // 140a815b0
+extern "C" void std_Tree_std_string_Json_Value_clear(void** self);  // 140a815b0
 extern "C" TreeNode* std_Tree_Extract_7ec10(Tree* tree, TreeNode* erased);  // 140a7ec10
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);

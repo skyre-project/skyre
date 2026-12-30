@@ -103,8 +103,8 @@ extern "C" void bnet_SharedMutex_lock();  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock();  // 141382250
 extern "C" void bnet_TaskList_TakeNewTasks_Thunk();  // 141382d40
 extern "C" void DestroyObject_6b710(void*** a);  // 14146b710
-extern "C" void* bnet_WebSocketJobFull_StartWriting(char* a1, void* a2, StrView* a3, unsigned char opcode, void* a5, long long* a6);  // 14146d930
-extern "C" void* bnet_WebSocketJobFull_SendControlFrame(char* a1, void* a2, StrView* a3);  // 14146dc10
+extern "C" void* bnet_WebSocketJobFull_StartWriting(char* self, void* out, StrView* view, unsigned char opcode, void* payload, long long* onDone);  // 14146d930
+extern "C" void* bnet_WebSocketJobFull_SendControlFrame(char* self, void* out, StrView* argument);  // 14146dc10
 extern "C" int64_t crt_Query_perf_counter();  // 1415a6ee4
 extern "C" int64_t crt_Query_perf_frequency();  // 1415a6eea
 
@@ -133,23 +133,23 @@ struct CSGuard {
 };
 }  // namespace
 
-extern "C" void sub_1414661a0(Struct_1414661a0_a1* a1) {
+extern "C" void sub_1414661a0(Struct_1414661a0_a1* self /* src: GUESS (medium) */) {
     {
-        char* lock = (char*)&a1->unkE0;
+        char* lock = (char*)&self->unkE0;
         if (lock) {
             reinterpret_cast<void (*)(void*)>(bnet_SharedMutex_lock)(lock);
         }
-        reinterpret_cast<void (*)(void*)>(bnet_TaskList_TakeNewTasks_Thunk)(a1);
+        reinterpret_cast<void (*)(void*)>(bnet_TaskList_TakeNewTasks_Thunk)(self);
         if (lock) {
             reinterpret_cast<void (*)(void*)>(bnet_SharedMutex_unlock)(lock);
         }
     }
 
-    void** it = *(void***)&a1->unk20;
-    if (it == *reinterpret_cast<void***>((char*)((Struct_1414661a0_a1_2*)a1)->unk28)) {
-        it = reinterpret_cast<void**>((char*)&a1->unk40);
+    void** it = *(void***)&self->unk20;
+    if (it == *reinterpret_cast<void***>((char*)((Struct_1414661a0_a1_2*)self)->unk28)) {
+        it = reinterpret_cast<void**>((char*)&self->unk40);
     }
-    for (; it != bnet_FixedVector_end(a1); it += 2) {
+    for (; it != bnet_FixedVector_end(self); it += 2) {
         Struct_1414661a0_item* item = (Struct_1414661a0_item*)(*it);
         if (!(*reinterpret_cast<bool (**)(void*)>(*reinterpret_cast<char**>(item) + 0x30))(item)) {
             if (!*(unsigned char*)&item->unk10) {
@@ -161,12 +161,12 @@ extern "C" void sub_1414661a0(Struct_1414661a0_a1* a1) {
         (*reinterpret_cast<void (**)(void*)>(*reinterpret_cast<char**>(item) + 0x30))(item);
     }
 
-    (*reinterpret_cast<void (**)(void*)>(*reinterpret_cast<char**>(a1) + 0x38))(a1);
+    (*reinterpret_cast<void (**)(void*)>(*reinterpret_cast<char**>(self) + 0x38))(self);
 
-    if (*(unsigned char*)&a1->unk2222) {
+    if (*(unsigned char*)&self->unk2222) {
         return;
     }
-    void* obj = *(void**)&a1->unk2280;
+    void* obj = *(void**)&self->unk2280;
     if (!obj) {
         return;
     }
@@ -174,19 +174,19 @@ extern "C" void sub_1414661a0(Struct_1414661a0_a1* a1) {
         return;
     }
 
-    if (*(int32_t*)&a1->unk1CC != 0 && *(int64_t*)&a1->unk2270 != 0) {
+    if (*(int32_t*)&self->unk1CC != 0 && *(int64_t*)&self->unk2270 != 0) {
         int64_t freq = crt_Query_perf_frequency();
         int64_t cnt = crt_Query_perf_counter();
         int64_t now = (cnt / freq) * 1000000000LL + ((cnt % freq) * 1000000000LL) / freq;
-        int64_t deadline = static_cast<int64_t>(*(int32_t*)&a1->unk1CC) * 1000000000LL + *(int64_t*)&a1->unk2270;
+        int64_t deadline = static_cast<int64_t>(*(int32_t*)&self->unk1CC) * 1000000000LL + *(int64_t*)&self->unk2270;
         if (deadline < now) {
-            *(int64_t*)&a1->unk2270 = now;
+            *(int64_t*)&self->unk2270 = now;
             StrView sv0 = {nullptr, nullptr};
             ResultObj res1;
             {
-                CSGuard cs((char*)&a1->unk1A0);
+                CSGuard cs((char*)&self->unk1A0);
                 VisitorObj vis;
-                vis.ctx = *reinterpret_cast<void**>((char*)((Struct_1414661a0_a1_2*)a1)->unk180);
+                vis.ctx = *reinterpret_cast<void**>((char*)((Struct_1414661a0_a1_2*)self)->unk180);
                 vis.inner_vtbl = vtbl_141b1d920;
                 vis.target = &vis.inner_vtbl;
                 vis.fn = DestroyObject_6b710;
@@ -203,7 +203,7 @@ extern "C" void sub_1414661a0(Struct_1414661a0_a1* a1) {
 
                 StrView sv_copy = sv0;
                 sv0.p0 = nullptr;
-                bnet_WebSocketJobFull_StartWriting((char*)a1, &res1, &sv_copy, 9, &sv0, reinterpret_cast<long long*>(&vis.vtbl));
+                bnet_WebSocketJobFull_StartWriting((char*)self, &res1, &sv_copy, 9, &sv0, reinterpret_cast<long long*>(&vis.vtbl));
 
                 if (vis.buf) {
                     if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
@@ -222,16 +222,16 @@ extern "C" void sub_1414661a0(Struct_1414661a0_a1* a1) {
         }
     }
 
-    if (*(int32_t*)&a1->unk1D0 != 0 && *(int64_t*)&a1->unk2278 != 0) {
+    if (*(int32_t*)&self->unk1D0 != 0 && *(int64_t*)&self->unk2278 != 0) {
         int64_t freq = crt_Query_perf_frequency();
         int64_t cnt = crt_Query_perf_counter();
         int64_t now = (cnt / freq) * 1000000000LL + ((cnt % freq) * 1000000000LL) / freq;
-        int64_t deadline = static_cast<int64_t>(*(int32_t*)&a1->unk1D0) * 1000000000LL + *(int64_t*)&a1->unk2278;
+        int64_t deadline = static_cast<int64_t>(*(int32_t*)&self->unk1D0) * 1000000000LL + *(int64_t*)&self->unk2278;
         if (deadline < now) {
-            *(int64_t*)&a1->unk2278 = now;
+            *(int64_t*)&self->unk2278 = now;
             StrView sv1 = {nullptr, nullptr};
             ResultObj res2;
-            bnet_WebSocketJobFull_SendControlFrame((char*)a1, &res2, &sv1);
+            bnet_WebSocketJobFull_SendControlFrame((char*)self, &res2, &sv1);
         }
     }
 }

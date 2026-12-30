@@ -11,12 +11,12 @@ struct Rec {
 };
 }
 
-extern "C" int sub_140c380c0(void* a1, int a2, int numPoints /* src: GUESS (medium) */, float value /* src: GUESS (low) */, void* object /* src: GUESS (low) */) {
+extern "C" int sub_140c380c0(void* pointBuf /* src: GUESS (low) */, int a2, int numPoints /* src: GUESS (medium) */, float value /* src: GUESS (low) */, void* object /* src: GUESS (low) */) {
     Rec v;
     if (!(value > 0.0f) || numPoints < 1)
         return 1;
     v.n = numPoints;
-    v.p = a1;
+    v.p = pointBuf;
     v.m = a2;
     DAT_1420c7958(&v, 0.0f, object);
     sub_140c363e0(object, value);

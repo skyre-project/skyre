@@ -3,6 +3,6 @@
 // sub_1412f7a60: returns (a1 >= (int)sub_14128c340(dword DAT_143351354)) as bool
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" unsigned int DAT_143351354;
-extern "C" bool sub_1412f7a60(int a1) {
-    return a1 >= (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_LogCategory_BdkEngineState);
+extern "C" bool sub_1412f7a60(int minLevel /* src: GUESS (medium) */) {
+    return minLevel >= (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_LogCategory_BdkEngineState);
 }

@@ -58,34 +58,35 @@ struct Struct_140da24c0_v7 {
 };
 static_assert(sizeof(Struct_140da24c0_v7) == 0x20, "Struct_140da24c0_v7 layout");
 }
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long owner, long long p2);  // 140d10210
 extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* pair, long long ctx);  // 140d15c20
 
-extern "C" void sub_140da24c0(void* a1, long long a2) {
-    Struct_140d0fdd0* self = (Struct_140d0fdd0*)a1;
-    Struct_140da24c0_rdi* rdi = (Struct_140da24c0_rdi*)a2;
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)a1, a2);
-    GASFunctionRefBase_ForEachChild_GC_15c20(&self->unk70, a2);
-    GASFunctionRefBase_ForEachChild_GC_15c20(&self->unk88, a2);
-    Struct_140da24c0_v4* v4 = (Struct_140da24c0_v4*)self->unkA0;
-    if (v4) {
-        unsigned long long r9 = v4->unk08;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140da24c0(void* objectBase /* src: GUESS (medium) */, long long scanContext /* src: GUESS (medium) */) {
+    Struct_140d0fdd0* self = (Struct_140d0fdd0*)objectBase;
+    Struct_140da24c0_rdi* rdi = (Struct_140da24c0_rdi*)scanContext;
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)objectBase, scanContext);
+    GASFunctionRefBase_ForEachChild_GC_15c20(&self->unk70, scanContext);
+    GASFunctionRefBase_ForEachChild_GC_15c20(&self->unk88, scanContext);
+    Struct_140da24c0_v4* nodeArray = (Struct_140da24c0_v4*)self->unkA0;
+    if (nodeArray) {
+        unsigned long long r9 = nodeArray->unk08;
         if (r9 != 0) {
             unsigned long long i = 0;
             do {
-                Struct_140da24c0_v7* v7 = (Struct_140da24c0_v7*)((char**)(*(char**)(self->unkA0)))[i];
-                if (v7) {
-                    unsigned ecx = ++v7->unk10;
+                Struct_140da24c0_v7* childNode = (Struct_140da24c0_v7*)((char**)(*(char**)(self->unkA0)))[i];
+                if (childNode) {
+                    unsigned ecx = ++childNode->unk10;
                     if (ecx & 0x70000000) {
                         ecx &= 0x8fffffff;
-                        v7->unk10 = ecx;
+                        childNode->unk10 = ecx;
                         if ((ecx >> 27) & 1) {
-                            ((Struct_140da24c0_unk18*)v7->unk18)->unk08 = (char*)v7->unk08;
-                            ((Struct_140da24c0_unk08*)v7->unk08)->unk18 = (char*)v7->unk18;
-                            v7->unk18 = ((Struct_140da24c0_unk08_2*)rdi->unk58->unk08)->unk18;
-                            v7->unk08 = rdi->unk58->unk08;
-                            ((Struct_140da24c0_unk08_2*)rdi->unk58->unk08)->unk18 = (char*)v7;
-                            rdi->unk58->unk08 = (char*)v7;
+                            ((Struct_140da24c0_unk18*)childNode->unk18)->unk08 = (char*)childNode->unk08;
+                            ((Struct_140da24c0_unk08*)childNode->unk08)->unk18 = (char*)childNode->unk18;
+                            childNode->unk18 = ((Struct_140da24c0_unk08_2*)rdi->unk58->unk08)->unk18;
+                            childNode->unk08 = rdi->unk58->unk08;
+                            ((Struct_140da24c0_unk08_2*)rdi->unk58->unk08)->unk18 = (char*)childNode;
+                            rdi->unk58->unk08 = (char*)childNode;
                         }
                     }
                 }

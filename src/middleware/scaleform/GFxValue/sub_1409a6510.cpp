@@ -77,37 +77,38 @@ struct ControlData {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1409a6510(Struct_1409a6510_self* self) {
     ControlData** pData = (ControlData**)&self->unk28;
-    GFxValue v0((*pData)->controls[0]);
-    GFxValue v1((*pData)->controls[1]);
-    GFxValue v2((*pData)->controls[2]);
-    GFxValue v3((*pData)->controls[3]);
-    GFxValue v4((*pData)->controls[4]);
-    GFxValue v5((*pData)->controls[5]);
+    GFxValue firstControl((*pData)->controls[0]);
+    GFxValue secondControl((*pData)->controls[1]);
+    GFxValue thirdControl((*pData)->controls[2]);
+    GFxValue fourthControl((*pData)->controls[3]);
+    GFxValue fifthControl((*pData)->controls[4]);
+    GFxValue sixthControl((*pData)->controls[5]);
     uint8_t flag = (*pData)->byteA0;
 
     {
         GFxValue tmp;
         bool b = !((BGSSaveLoadManager*)pSaveLoadManager)->CanSaveGame();
         tmp.SetBoolean(b);
-        v1.SetMember("disabled", &tmp);
-        v0.SetMember("disabled", &tmp);
+        secondControl.SetMember("disabled", &tmp);
+        firstControl.SetMember("disabled", &tmp);
     }
 
     {
         GFxValue tmp;
         bool b = !BGSSaveLoadManager_IsLoadingAllowed() || BGSSaveLoadManager_TestSize(pSaveLoadManager);
         tmp.SetBoolean(b);
-        v2.SetMember("disabled", &tmp);
+        thirdControl.SetMember("disabled", &tmp);
     }
 
     {
         GFxValue tmp;
         bool b = !flag && *(uint32_t*)&((Struct_1409a6510_GetSingleton*)(BSWin32SaveDataSystemUtility::GetSingleton()))->unk210 != 0;
         tmp.SetBoolean(b);
-        v3.SetMember("disabled", &tmp);
-        v4.SetMember("disabled", &tmp);
-        v5.SetMember("disabled", &tmp);
+        fourthControl.SetMember("disabled", &tmp);
+        fifthControl.SetMember("disabled", &tmp);
+        sixthControl.SetMember("disabled", &tmp);
     }
 }

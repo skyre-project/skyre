@@ -15,16 +15,16 @@ extern "C" long long sub_141461210(void* obj, void* pair, void* src, unsigned ch
 typedef void* (*AllocFn498)(unsigned int);
 extern "C" AllocFn498 DAT_143356368;
 
-extern "C" long long sub_14145f4d0(long long* a1, Pair16* a2, unsigned char* a3, long long a4, long long a5) {
+extern "C" long long sub_14145f4d0(long long* source /* src: GUESS (low) */, Pair16* handle /* src: GUESS (low) */, unsigned char* flagByte /* src: GUESS (low) */, long long timeout /* src: GUESS (low) */, long long context /* src: GUESS (low) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x498);
-    Pair16 pair = *a2;
+    Pair16 pair = *handle;
     Pair16 copy;
     copy.lo = 0;
     copy.hi = 0;
-    if (a1[1]) {
-        _InterlockedIncrement((volatile long*)(a1[1] + 8));
+    if (source[1]) {
+        _InterlockedIncrement((volatile long*)(source[1] + 8));
     }
-    copy.lo = a1[0];
-    copy.hi = a1[1];
-    return sub_141461210(obj, &copy, &pair, *a3, a4, a5);
+    copy.lo = source[0];
+    copy.hi = source[1];
+    return sub_141461210(obj, &copy, &pair, *flagByte, timeout, context);
 }

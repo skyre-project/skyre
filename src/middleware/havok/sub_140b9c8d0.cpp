@@ -2,8 +2,9 @@
 // sub_140b9c8d0: zero-arg call filling a 17-qword local buffer, returns buf[0]
 extern "C" void hkpGravityGun_ctor_a77e0(void* p, int n);  // 140ba77e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140b9c8d0() {
-    long long v1[17];
-    hkpGravityGun_ctor_a77e0(v1, 0);
-    return v1[0];
+    long long gravBuf[17];
+    hkpGravityGun_ctor_a77e0(gravBuf, 0);
+    return gravBuf[0];
 }

@@ -121,34 +121,35 @@ extern "C" void* bnet_ReviewContentRequest_ctor(char* self, long long* session, 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
 
-extern "C" char* sub_1412e7410(char* a1, unsigned long long key /* src: GUESS (medium) */, const char** contentId /* src: GUESS (medium) */, void* a4) {
-    bool ok = bnet_Library_IsRunning(a1);
-    Struct_1412e7410_vtbl* vtbl = (Struct_1412e7410_vtbl*)*(void**)a4;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_1412e7410(char* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, const char** contentId /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
+    bool ok = bnet_Library_IsRunning(self);
+    Struct_1412e7410_vtbl* vtbl = (Struct_1412e7410_vtbl*)*(void**)factory;
     if (!ok) {
         Holder h25;
-        Holder* p = (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(a4, &h25);
-        bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000006ULL, p);
+        Holder* p = (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(factory, &h25);
+        bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x1000000000006ULL, p);
     } else {
         Holder h18;
-        (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(a4, &h18);
+        (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(factory, &h18);
         ((Struct_1412e7410_ptr*)h18.ptr)->unk4B8 = key;
 
-        Out v20;
-        bnet_UserRegistry_Find(&v20, key);
+        Out registryOut;
+        bnet_UserRegistry_Find(&registryOut, key);
 
-        SP v24(v20);
-        if (std_shared_ptr_ReleaseAndTest(&v24)) {
+        SP refCheck(registryOut);
+        if (std_shared_ptr_ReleaseAndTest(&refCheck)) {
             if (*contentId && **contentId != 0) {
                 char* raw = (char*)g_bnet_ModDetails_dtor_pItem(0x23040);
-                SP v21(v20);
-                char* built = (char*)bnet_ReviewContentRequest_ctor(raw, (long long*)&v21, contentId, (long long*)&h18);
+                SP requestRef(registryOut);
+                char* built = (char*)bnet_ReviewContentRequest_ctor(raw, (long long*)&requestRef, contentId, (long long*)&h18);
 
                 Holder h22;
                 h22.ptr = built;
                 h22.deleter = &bnet_DeleteObject_d78c0;
 
                 Struct_1412e7410_ctx* ctx = (Struct_1412e7410_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->unk1A70, a1, &h22);
+                bnet_Network_StartRequest(ctx->unk1A70, self, &h22);
                 if (h22.deleter)
                     h22.deleter(h22.ptr);
                 h22.ptr = 0;
@@ -160,11 +161,11 @@ extern "C" char* sub_1412e7410(char* a1, unsigned long long key /* src: GUESS (m
                     if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkInternal))
                         bnet_ReportLog_bdk_internal((void*)4, "info.contentId cannot be null or empty.");
                 }
-                bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000001ULL, &h18);
+                bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x1000000000001ULL, &h18);
             }
         } else {
-            bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, &h18);
+            bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x3000000000000ULL, &h18);
         }
     }
-    return a1;
+    return self;
 }

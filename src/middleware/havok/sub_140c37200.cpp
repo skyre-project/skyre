@@ -50,13 +50,13 @@ extern "C" void ApplyParallelAxisInertia(const float* center, float mass, float 
 extern "C" void hkpInertiaTensorComputer_computeGeometryVolumeMassProperties(const Geometry* geometry, float mass, havok::MassProperties* result);  // 140c38c30: hkpInertiaTensorComputer::computeGeometryVolumeMassProperties  src: GUESS (confidence: high) (HAVOK_SDK signature)
 extern "C" long long hkArrayPair_Free(Geometry* geometry);  // 140aaa250: frees the two arrays of a geometry
 
-extern "C" int sub_140c37200(const __m128* v0 /* src: HAVOK_SDK */, const __m128* v1 /* src: HAVOK_SDK */, const __m128* v2 /* src: HAVOK_SDK */,
+extern "C" int sub_140c37200(const __m128* vertA /* src: HAVOK_SDK */, const __m128* vertB /* src: HAVOK_SDK */, const __m128* vertC /* src: HAVOK_SDK */,
                              float mass /* src: HAVOK_SDK */, float surfaceThickness /* src: HAVOK_SDK */, havok::MassProperties* result /* src: HAVOK_SDK */) {
     if (!(mass > 0.0f)) return 1;
     if (!(surfaceThickness >= 0.0f)) return 1;
-    const __m128 a = *v0;
-    const __m128 b = *v1;
-    const __m128 c = *v2;
+    const __m128 a = *vertA;
+    const __m128 b = *vertB;
+    const __m128 c = *vertC;
     const __m128 normal = Cross(_mm_sub_ps(c, b), _mm_sub_ps(a, b));
     const __m128 squares = _mm_mul_ps(normal, normal);
     const float twiceArea = Sqrt(Z(squares) + (Y(squares) + X(squares)));
@@ -126,9 +126,9 @@ extern "C" int sub_140c37200(const __m128* v0 /* src: HAVOK_SDK */, const __m128
     } else {
         // flat: the inertia of the triangle about the origin, then moved to its centroid
         center = _mm_mul_ps(_mm_add_ps(_mm_add_ps(a, b), c), _mm_set1_ps(1.0f / 3.0f));
-        const float* p = (const float*)v0;
-        const float* q = (const float*)v1;
-        const float* r = (const float*)v2;
+        const float* p = (const float*)vertA;
+        const float* q = (const float*)vertB;
+        const float* r = (const float*)vertC;
         const float twelfth = mass * (1.0f / 12.0f);
         const float x9 = X(center) * 9.0f, y9 = Y(center) * 9.0f;
         const float x = X(center), y = Y(center), z = Z(center);

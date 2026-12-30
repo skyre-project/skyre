@@ -72,18 +72,19 @@ static_assert(offsetof(PlaceRec, m18) == 0x18 && offsetof(PlaceRec, depth) == 0x
 static_assert(offsetof(NameRec, id) == 8, "layout");
 }  // namespace
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d56880(GASFnCall* fnCall) {
-    GASValue* v1 = fnCall->Result;
-    GASValue_DropRefs((unsigned char*)v1);
-    v1->T = 0;
+    GASValue* resultValue = fnCall->Result;
+    GASValue_DropRefs((unsigned char*)resultValue);
+    resultValue->T = 0;
     long long result = GFx_SpriteGetTarget(fnCall);
-    long long v4 = result;
+    long long targetSprite = result;
     if (result && fnCall->NArgs >= 2) {
         NameRec nm;
         nm.id = 0x10001;
-        char* v5 = GASFnCall_Arg((char*)fnCall, 1);
-        double depthNumber = GASValue_ToNumber((Val*)v5, (char*)fnCall->Env);
-        char* v7 = 0;
+        char* depthArgument = GASFnCall_Arg((char*)fnCall, 1);
+        double depthNumber = GASValue_ToNumber((Val*)depthArgument, (char*)fnCall->Env);
+        char* attachedClip = 0;
         alignas(16) PlaceRec rec;
         rec.flags5c = 0xC000000;
         int depth = depthNumber;
@@ -103,7 +104,7 @@ extern "C" long long sub_140d56880(GASFnCall* fnCall) {
             long long environment = (long long)fnCall->Env;
             char* nameArgument = GASFnCall_Arg((char*)fnCall, 0);
             GASValue_ToStringImpl(nameArgument, &nm.name, environment, -1, 0);
-            Struct_140d56880_v11* newClip = (Struct_140d56880_v11*)GFxSprite_AddDisplayObject(v4, &rec, &nm, 0, 0, -1, 1, 0, 0);
+            Struct_140d56880_v11* newClip = (Struct_140d56880_v11*)GFxSprite_AddDisplayObject(targetSprite, &rec, &nm, 0, 0, -1, 1, 0, 0);
             if (newClip)
                 ++newClip->unk08;
             Struct_140d56880_v12* name = (Struct_140d56880_v12*)nm.name;
@@ -112,8 +113,8 @@ extern "C" long long sub_140d56880(GASFnCall* fnCall) {
             if (newClip) {
                 (*(void (**)(char*, long long))(*(char**)newClip + 0x40))((char*)newClip, 0);
                 if (((char*)newClip)[0x96] < 0)
-                    v7 = (char*)newClip;
-                GASValue_SetAsCharacter((long long)fnCall->Result, v7);
+                    attachedClip = (char*)newClip;
+                GASValue_SetAsCharacter((long long)fnCall->Result, attachedClip);
                 GRefCountNTSImpl_Release((char*)newClip);
             }
         }

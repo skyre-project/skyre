@@ -31,7 +31,7 @@ extern "C" char DAT_141a39560[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd9ac0(Struct_140dd9ac0_a1* self, Struct_140d271d0* object /* src: GUESS (low) */, int tagType, unsigned actionLength) {
     if (actionLength) {
-        unsigned v4 = actionLength;
+        unsigned bytesLeft = actionLength;
         int unk00;
         if (tagType == 7) {
             unk00 = 8;
@@ -44,7 +44,7 @@ extern "C" void sub_140dd9ac0(Struct_140dd9ac0_a1* self, Struct_140d271d0* objec
                 unk4C = object->unk4C;
             }
             char* unk60 = (char*)object->unk60;
-            v4 -= 2;
+            bytesLeft -= 2;
             int highByte = (unsigned)(unsigned char)unk60[unk4C + 1] << 8;
             int lowByte = (unsigned char)unk60[unk4C];
             object->unk4C = unk4C + 2;
@@ -54,7 +54,7 @@ extern "C" void sub_140dd9ac0(Struct_140dd9ac0_a1* self, Struct_140d271d0* objec
         GFxLogBase_LogParse_634c0((char*)object, str_actionConditions);
         GFxLogBase_LogParseAction_2b8f0((char*)object, str_actionsInButton);
         GASActionBufferData* actionBufferData = GASActionBufferData_CreateNew();
-        GASActionBufferData_Read_2d260(actionBufferData, (char*)object, v4);
+        GASActionBufferData_Read_2d260(actionBufferData, (char*)object, bytesLeft);
         unsigned long long unk10 = self->unk10;
         unsigned long long unk18 = self->unk18;
         unsigned long long newCapacity = unk10 + 1;

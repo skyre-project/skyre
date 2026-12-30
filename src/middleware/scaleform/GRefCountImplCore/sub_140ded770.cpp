@@ -4,12 +4,12 @@
 
 typedef void* (*sub_140ded770_vf)(void*, int, void*, void*, unsigned char);
 
-extern "C" void* sub_140ded770(GFxKeyboardState* self, short a2, void* a3, void* a4) {
+extern "C" void* sub_140ded770(GFxKeyboardState* self, short keyCode /* src: GUESS (low) */, void* eventData /* src: GUESS (low) */, void* eventFlags /* src: GUESS (low) */) {
     GFxKeyboardState* result = self;
     char* unk10 = (char*)(void*)self->pListener;
     if (unk10) {
         unsigned char b = self->KeyboardIndex;
-        return (*(sub_140ded770_vf*)(*(char**)unk10 + 0x18))(unk10, a2, a3, a4, b);
+        return (*(sub_140ded770_vf*)(*(char**)unk10 + 0x18))(unk10, keyCode, eventData, eventFlags, b);
     }
     return result;
 }

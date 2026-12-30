@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_140ba6700_p) == 0x78, "Struct_140ba6700_p layout");
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
-extern "C" void sub_140ba6700(Struct_140ba6700_p* self, int a2) {
+extern "C" void sub_140ba6700(Struct_140ba6700_p* self, int index /* src: GUESS (high) */) {
     Struct_140ba6700_p* p = self;
-    long long i = a2;
+    long long i = index;
     hkReferencedObject_RemoveReference(((RefObj**)p->unk68)[i]);
     long long n = --p->unk70;
     if (n != i) {

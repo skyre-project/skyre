@@ -5,9 +5,9 @@
 #include "types/GVClass_141ab7768.h"
 // Opaque_14118fe70_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14118fe70_data;
-extern "C" void sub_14118fe70(GVClass_141ab7768* self, Opaque_14118fe70_data* data, int a3, int type) {
+extern "C" void sub_14118fe70(GVClass_141ab7768* self, Opaque_14118fe70_data* data, int bufferStride /* src: GUESS (low) */, int type) {
     self->unk6A8 = data;
-    self->unk6C0 = a3;
+    self->unk6C0 = bufferStride;
     self->unk6E9 = 0;
     if (type == 0)
         self->unk6B8 = 0;

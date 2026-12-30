@@ -105,21 +105,22 @@ extern "C" char* sub_140ba4430(char* a, char* b, char* c);
 extern "C" void hkAlgorithm_quickSortRecursive_a4450(char** arr, int lo, int hi, char* (*cmp)(char*, char*, char*));  // 140ba4450
 extern "C" void sub_140ba4990(char* a, char* b);
 
-extern "C" void sub_140ba39f0(hkpTriggerVolume* a1) {
-    intptr_t count = a1->eventQueue.size;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ba39f0(hkpTriggerVolume* trigger /* src: GUESS (medium) */) {
+    intptr_t count = trigger->eventQueue.size;
     if (count > 0) {
         intptr_t offset = 0;
         do {
-            char* base = (char*)a1->eventQueue.data;
+            char* base = (char*)trigger->eventQueue.data;
             hkReferencedObject_RemoveReference(*(RefObj**)&((Struct_140ba39f0_base*)((char*)base + offset))->unk08);
             offset += 0x18;
             --count;
         } while (count);
     }
-    a1->eventQueue.size = 0;
+    trigger->eventQueue.size = 0;
 
     char** data = nullptr;
-    hkpRigidBody* v5 = a1->triggerBody;
+    hkpRigidBody* bodyPtr = trigger->triggerBody;
     int size = 0;
     unsigned int cap = 0x80000000;
 
@@ -128,11 +129,11 @@ extern "C" void sub_140ba39f0(hkpTriggerVolume* a1) {
     arr.size = 0;
     arr.capacity = 0x80000000;
 
-    intptr_t count2 = v5->collidable.collisionEntries.size;
+    intptr_t count2 = bodyPtr->collidable.collisionEntries.size;
     if (count2 > 0) {
         intptr_t offset2 = 0;
         do {
-            char* arrBase = (char*)v5->collidable.collisionEntries.data;
+            char* arrBase = (char*)bodyPtr->collidable.collisionEntries.data;
             Struct_140ba39f0_item* item = (Struct_140ba39f0_item*)*(char**)(arrBase + offset2);
             Struct_140ba39f0_subItem* subItem = (Struct_140ba39f0_subItem*)item->unk08;
             if (subItem->unk10 == 0) {
@@ -168,23 +169,23 @@ extern "C" void sub_140ba39f0(hkpTriggerVolume* a1) {
         }
     }
 
-    char** cur = (char**)a1->overlappingBodies.data;
+    char** cur = (char**)trigger->overlappingBodies.data;
     char** dataEnd = data + size;
-    char** curEnd = cur + a1->overlappingBodies.size;
+    char** curEnd = cur + trigger->overlappingBodies.size;
 
-    char v27;
-    char v28;
+    char ltFlag;
+    char gtFlag;
 
     while (data < dataEnd && cur < curEnd) {
         char* cItem = *cur;
         char* dItem = *data;
-        if (*sub_140ba4430(&v27, dItem, cItem)) {
+        if (*sub_140ba4430(&ltFlag, dItem, cItem)) {
             hkReferencedObject_AddReference(dItem);
-            ((void (*)(hkpTriggerVolume*, char*, int))(*(const hkpTriggerVolume_vtbl**)a1)->triggerEventCallback_4)(a1, *data, 1);
+            ((void (*)(hkpTriggerVolume*, char*, int))(*(const hkpTriggerVolume_vtbl**)trigger)->triggerEventCallback_4)(trigger, *data, 1);
             ++data;
         } else {
-            if (*sub_140ba4430(&v28, cItem, dItem)) {
-                ((void (*)(hkpTriggerVolume*, char*, int))(*(const hkpTriggerVolume_vtbl**)a1)->triggerEventCallback_4)(a1, cItem, 2);
+            if (*sub_140ba4430(&gtFlag, cItem, dItem)) {
+                ((void (*)(hkpTriggerVolume*, char*, int))(*(const hkpTriggerVolume_vtbl**)trigger)->triggerEventCallback_4)(trigger, cItem, 2);
                 hkReferencedObject_RemoveReference((RefObj*)*cur);
             } else {
                 ++data;
@@ -195,15 +196,15 @@ extern "C" void sub_140ba39f0(hkpTriggerVolume* a1) {
 
     for (; data < dataEnd; ++data) {
         hkReferencedObject_AddReference(*data);
-        ((void (*)(hkpTriggerVolume*, char*, int))(*(const hkpTriggerVolume_vtbl**)a1)->triggerEventCallback_4)(a1, *data, 1);
+        ((void (*)(hkpTriggerVolume*, char*, int))(*(const hkpTriggerVolume_vtbl**)trigger)->triggerEventCallback_4)(trigger, *data, 1);
     }
 
     for (; cur < curEnd; ++cur) {
-        ((void (*)(hkpTriggerVolume*, char*, int))(*(const hkpTriggerVolume_vtbl**)a1)->triggerEventCallback_4)(a1, *cur, 2);
+        ((void (*)(hkpTriggerVolume*, char*, int))(*(const hkpTriggerVolume_vtbl**)trigger)->triggerEventCallback_4)(trigger, *cur, 2);
         hkReferencedObject_RemoveReference((RefObj*)*cur);
     }
 
-    sub_140ba4990((char*)&a1->overlappingBodies.data, (char*)&arr);
+    sub_140ba4990((char*)&trigger->overlappingBodies.data, (char*)&arr);
     arr.size = 0;
     if ((int)arr.capacity >= 0) {
         (*(void (**)(void*, char**, unsigned int))((char*)hkContainerHeapAllocator_s_alloc + 0x20))(

@@ -59,9 +59,9 @@ struct LockGuard {
 };
 }  // namespace
 
-extern "C" void sub_141387040(Struct_141387040_a1* a1) {
+extern "C" void sub_141387040(Struct_141387040_a1* self /* src: GUESS (medium) */) {
     SharedPtr sp;
-    WeakPtr_Lock_132d0(&a1->unk28, &sp);
+    WeakPtr_Lock_132d0(&self->unk28, &sp);
     if (sp.ptr) {
         SharedPtr sp2 = {nullptr, nullptr};
         if (sp.rep) {
@@ -71,12 +71,12 @@ extern "C" void sub_141387040(Struct_141387040_a1* a1) {
         sp2.rep = sp.rep;
 
         {
-            LockGuard guard((char*)&a1->unk90);
-            a1->unk98 = 0;
+            LockGuard guard((char*)&self->unk90);
+            self->unk98 = 0;
             unsigned long long tmp1;
-            a1->unkA0 = *bnet_Session_GetTime800_Locked(sp2.ptr, &tmp1);
+            self->unkA0 = *bnet_Session_GetTime800_Locked(sp2.ptr, &tmp1);
             void* tmp2;
-            a1->unkA8 = *(void**)bnet_Session_GetTime7F8_Locked(sp2.ptr, &tmp2);
+            self->unkA8 = *(void**)bnet_Session_GetTime7F8_Locked(sp2.ptr, &tmp2);
         }
     }
 }

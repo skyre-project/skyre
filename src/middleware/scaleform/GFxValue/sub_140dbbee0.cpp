@@ -53,17 +53,18 @@ extern "C" void GMsgFormat_FormatD1_int(char* self, const int* val);  // 140dbc9
 extern "C" void GMsgFormat_FormatD1_char_const(long long self, unsigned long long* param_2);  // 140dbca00
 extern "C" Obj* GASStringManager_CreateStringNode_09c80(void* mgr, const char* str);  // 140d09c80
 
-extern "C" void sub_140dbbee0(void** a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0x23)) {
-        GASFnCall_ThisPtrError((char*)a1, "Date", nullptr, nullptr);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140dbbee0(void** fnFrame /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(fnFrame, 0x23)) {
+        GASFnCall_ThisPtrError((char*)fnFrame, "Date", nullptr, nullptr);
         return;
     }
 
-    Struct_140dbbee0_v4* v4 = (Struct_140dbbee0_v4*)a1[2];
+    Struct_140dbbee0_v4* dateObject = (Struct_140dbbee0_v4*)fnFrame[2];
     int day = 0;
     int month = 0;
-    const int* pYear = v4 ? (const int*)&v4->unk6C : (const int*)0x8C;
-    const int* pDayOfYear = v4 ? (const int*)&v4->unk70 : (const int*)0x90;
+    const int* pYear = dateObject ? (const int*)&dateObject->unk6C : (const int*)0x8C;
+    const int* pDayOfYear = dateObject ? (const int*)&dateObject->unk70 : (const int*)0x90;
 
     int year = *pYear;
     int dayOfYear = *pDayOfYear;
@@ -87,7 +88,7 @@ extern "C" void sub_140dbbee0(void** a1) {
             break;
     }
 
-    const int64_t* pTime = v4 ? (const int64_t*)&v4->unk60 : (const int64_t*)0x80;
+    const int64_t* pTime = dateObject ? (const int64_t*)&dateObject->unk60 : (const int64_t*)0x80;
     int64_t t = *pTime;
     int64_t wday;
     if (t < 0) {
@@ -102,12 +103,12 @@ extern "C" void sub_140dbbee0(void** a1) {
     init.size = 0x80;
     unsigned long long wdayStr = DAT_1420cde60[wday % 7];
 
-    const int* pTZA = v4 ? (const int*)&v4->unk74 : (const int*)0x94;
+    const int* pTZA = dateObject ? (const int*)&dateObject->unk74 : (const int*)0x94;
     int tza = *pTZA;
     int tzHours = tza / 3600000;
     int tzMins = (tza - 3600000 * tzHours) / 60000;
 
-    const int* pTimeOfDay = v4 ? (const int*)&v4->unk68 : (const int*)0x88;
+    const int* pTimeOfDay = dateObject ? (const int*)&dateObject->unk68 : (const int*)0x88;
     int tod = *pTimeOfDay;
     int secs = (tod % 60000) / 1000;
     int hours = tod / 3600000;
@@ -131,13 +132,13 @@ extern "C" void sub_140dbbee0(void** a1) {
     GMsgFormat_FinishFormatD(fmtObj);
     GMsgFormat_dtor(fmtObj);
 
-    GASEnvironment* v6 = (GASEnvironment*)a1[6];
+    GASEnvironment* v6 = (GASEnvironment*)fnFrame[6];
     GASGlobalContext* f0 = v6->StringContext_pContext;
     void* mgr = (void*)f0->StringManager;
     Obj* strObj = GASStringManager_CreateStringNode_09c80(mgr, outBuf);
     ++strObj->refCount;
 
-    GASValue* retVal = (GASValue*)a1[1];
+    GASValue* retVal = (GASValue*)fnFrame[1];
     if (retVal->T >= 5u)
         GASValue_DropRefs((unsigned char*)retVal);
     retVal->T = 5;

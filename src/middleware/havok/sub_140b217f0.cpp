@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140b217f0_a3) == 0x8, "Struct_140b217f0_a3 layout");
 }
 
 extern "C" void hkString_strStr();  // 140aa5af0
-extern "C" char* hkStringBuf_ctor_ad4d0(char* self, const void* a2, int length);  // 140aad4d0
+extern "C" char* hkStringBuf_ctor_ad4d0(char* self, const void* source, int length);  // 140aad4d0
 extern "C" float hkString_atof(const char* in);  // 140aa5ad0
 extern "C" char* DAT_1420c25b8;
 extern "C" char* DAT_1420c25b0;

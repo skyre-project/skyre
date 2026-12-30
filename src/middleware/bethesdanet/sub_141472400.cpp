@@ -20,14 +20,14 @@ extern "C" long long std_vector_Reallocate_72300(long long* self, long long capa
 extern "C" __declspec(noreturn) void std_vector_Xlen_723c0();
 extern "C" void bnet_FixedVector_bnet_OwnedPointer_Destroy(void* p);  // 141432350
 
-extern "C" void sub_141472400(long long* vec /* src: GUESS (medium) */, void* a2) {
+extern "C" void sub_141472400(long long* vec /* src: GUESS (medium) */, void* document /* src: GUESS (medium) */) {
     char* cur = (char*)vec[1];
     if ((char*)vec[0] != cur) {
         if ((char*)vec[2] != cur) {
-            bnet_Legal_Document_Document_Move(cur, a2);
+            bnet_Legal_Document_Document_Move(cur, document);
             vec[1] += 0x948;
         } else {
-            std_vector_Emplace_reallocate_71500(vec, cur, a2);
+            std_vector_Emplace_reallocate_71500(vec, cur, document);
         }
         vec[3] = (vec[1] - vec[0]) / 0x948;
         return;
@@ -35,7 +35,7 @@ extern "C" void sub_141472400(long long* vec /* src: GUESS (medium) */, void* a2
 
     unsigned long long new_size = (unsigned long long)vec[3] + 1;
     if (new_size <= 5) {
-        bnet_Legal_Document_Document_Move((char*)vec - 0x928 + new_size * 0x948, a2);
+        bnet_Legal_Document_Document_Move((char*)vec - 0x928 + new_size * 0x948, document);
         ++vec[3];
         return;
     }
@@ -86,10 +86,10 @@ extern "C" void sub_141472400(long long* vec /* src: GUESS (medium) */, void* a2
 
     char* end = (char*)vec[1];
     if ((char*)vec[2] != end) {
-        bnet_Legal_Document_Document_Move(end, a2);
+        bnet_Legal_Document_Document_Move(end, document);
         vec[1] += 0x948;
     } else {
-        std_vector_Emplace_reallocate_71500(vec, end, a2);
+        std_vector_Emplace_reallocate_71500(vec, end, document);
     }
     vec[3] = (vec[1] - vec[0]) / 0x948;
 }

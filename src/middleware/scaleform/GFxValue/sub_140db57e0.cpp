@@ -25,6 +25,7 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, unsigned long long, void*);  // 140d0dd80
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140db57e0(GASFnCall* fnCall) {
     char buffer[40];
     Struct_140db57e0_v11* unk08;
@@ -42,8 +43,8 @@ extern "C" void sub_140db57e0(GASFnCall* fnCall) {
     resultValue->T = 5;
     *(long long*)&resultValue->unk08 = (long long)unk08;
     ++unk08->unk10;
-    Obj* v8 = (Obj*)unk08;
+    Obj* resultNode = (Obj*)unk08;
     if (--unk08->unk10 == 0)
-        GASStringNode_ReleaseNode(v8);
+        GASStringNode_ReleaseNode(resultNode);
     GASValue_dtor(buffer);
 }

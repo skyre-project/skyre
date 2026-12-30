@@ -2,6 +2,6 @@
 // sub_140a87850: returns (a2 < sub_140a8ef90(a1)) as unsigned compare
 extern "C" unsigned int Json_Value_size(__int64 self);  // 140a8ef90
 
-extern "C" bool sub_140a87850(__int64 self /* src: GUESS (medium) */, unsigned int a2) {
-    return a2 < (unsigned int)Json_Value_size(self);
+extern "C" bool sub_140a87850(__int64 self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (high) */) {
+    return index < (unsigned int)Json_Value_size(self);
 }

@@ -3,13 +3,14 @@
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
 extern "C" void GFxMovieRoot_DoActions(void*);  // 140d46b60
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d65180(GFxSprite* self, long long poldChar, void* pnewChar) {
     (void)poldChar;
     char r = ((char (*)(void*))self->vtbl->vf4E)(self);
     if (r) {
         (*(void (**)(void*))(*(char**)pnewChar + 0x108))(pnewChar);
-        void* v6 = ((void* (*)(void*))self->vtbl->vf15)(self);
-        GFxMovieRoot_DoActions(v6);
+        void* movieRoot = ((void* (*)(void*))self->vtbl->vf15)(self);
+        GFxMovieRoot_DoActions(movieRoot);
         self->pRoot->Flags |= 0x400u;
         return 1;
     }

@@ -68,6 +68,7 @@ extern "C" void GFxMovieRoot_AddStickyVariable(GFxMovieRoot* self, char** a, cha
 extern "C" void GASArrayObject_Resize(char* node, unsigned v);  // 140d6d6a0
 extern "C" char* GASStringManager_CreateStringNode_09c80(char* node, void* str);  // 140d09c80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d52f60(GFxMovieRoot* self, void* ppathToVar, unsigned count, int setType) {
     char buffer[32];
     char presult[32];
@@ -87,18 +88,18 @@ extern "C" char sub_140d52f60(GFxMovieRoot* self, void* ppathToVar, unsigned cou
             GASArrayObject_Resize((char*)arrayObject, count);
         result = 1;
     } else {
-        char* v14 = (char*)self->pHeap->vtbl->Alloc_A(self->pHeap, 0x98, 0);
-        if (v14) {
-            char* v15 = ((char* (*)(GFxSprite*))self->pLevel0Movie->vtbl->vf1C)(self->pLevel0Movie);
-            arrayObject = (Struct_140d52f60_v12*)GASArrayObject_ctor_6aaf0(v14, v15);
+        char* arrayMem = (char*)self->pHeap->vtbl->Alloc_A(self->pHeap, 0x98, 0);
+        if (arrayMem) {
+            char* ownerEnv = ((char* (*)(GFxSprite*))self->pLevel0Movie->vtbl->vf1C)(self->pLevel0Movie);
+            arrayObject = (Struct_140d52f60_v12*)GASArrayObject_ctor_6aaf0(arrayMem, ownerEnv);
         } else {
             arrayObject = 0;
         }
         GASArrayObject_Resize((char*)arrayObject, count);
         buffer[0] = 0;
         GASValue_SetAsObject(buffer, (char*)arrayObject);
-        char* v16 = ((char* (*)(GFxSprite*))self->pLevel0Movie->vtbl->vf1C)(self->pLevel0Movie);
-        result = GASEnvironment_SetVariable(v16, (char**)&varname, buffer, 0, setType == 0);
+        char* targetEnv = ((char* (*)(GFxSprite*))self->pLevel0Movie->vtbl->vf1C)(self->pLevel0Movie);
+        result = GASEnvironment_SetVariable(targetEnv, (char**)&varname, buffer, 0, setType == 0);
         if ((!result && setType) || setType == 2)
             GFxMovieRoot_AddStickyVariable(self, (char**)&varname, buffer, setType);
         GASValue_dtor(buffer);

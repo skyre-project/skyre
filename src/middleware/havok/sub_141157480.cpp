@@ -86,17 +86,17 @@ static Edge* InvalidEdge() {
     return (Edge*)hkgpTriangulatorType_Edge_null_e;
 }
 
-extern "C" LocResult* sub_141157480(Struct_141157480_a1* a1, LocResult* a2, int a3, int a4) {
-    unsigned long long hint = ((unsigned long long*)((Struct_141157480_a1_h*)a1)->unk470)[(((long long)a3 >> 11) + (((long long)a4 >> 7) & ~0xFLL))];
+extern "C" LocResult* sub_141157480(Struct_141157480_a1* locator /* src: GUESS (medium) */, LocResult* locResult /* src: GUESS (medium) */, int a3, int a4) {
+    unsigned long long hint = ((unsigned long long*)((Struct_141157480_a1_h*)locator)->unk470)[(((long long)a3 >> 11) + (((long long)a4 >> 7) & ~0xFLL))];
     if (!hint)
-        hint = (unsigned long long)a1->unk40;
-    unsigned long long* list = (unsigned long long*)a1->unk40;
+        hint = (unsigned long long)locator->unk40;
+    unsigned long long* list = (unsigned long long*)locator->unk40;
     Edge cur;
     cur.tri = hint;
     cur.idx = 0;
     cur.hi = 0;
     if (list) {
-        int budget = a1->unk48;
+        int budget = locator->unk48;
         int steps = budget;
         for (;; steps = budget) {
             unsigned long long tri = cur.tri;
@@ -135,37 +135,37 @@ extern "C" LocResult* sub_141157480(Struct_141157480_a1* a1, LocResult* a2, int 
                             d = 2;
                         switch (((o == 0) + d + c) & 7) {
                         case 0:
-                            a2->kind = 0;
-                            a2->edge = cur;
-                            return a2;
+                            locResult->kind = 0;
+                            locResult->edge = cur;
+                            return locResult;
                         case 1:
-                            a2->kind = 1;
-                            a2->edge = cur;
-                            return a2;
+                            locResult->kind = 1;
+                            locResult->edge = cur;
+                            return locResult;
                         case 2:
-                            a2->kind = 1;
-                            a2->edge = e[0];
-                            return a2;
+                            locResult->kind = 1;
+                            locResult->edge = e[0];
+                            return locResult;
                         case 3:
-                            a2->kind = 2;
-                            a2->edge = e[0];
-                            return a2;
+                            locResult->kind = 2;
+                            locResult->edge = e[0];
+                            return locResult;
                         case 4:
-                            a2->kind = 1;
-                            a2->edge = e[1];
-                            return a2;
+                            locResult->kind = 1;
+                            locResult->edge = e[1];
+                            return locResult;
                         case 5:
-                            a2->kind = 2;
-                            a2->edge = cur;
-                            return a2;
+                            locResult->kind = 2;
+                            locResult->edge = cur;
+                            return locResult;
                         case 6:
-                            a2->kind = 2;
-                            a2->edge = e[1];
-                            return a2;
+                            locResult->kind = 2;
+                            locResult->edge = e[1];
+                            return locResult;
                         default:
-                            a2->edge = *InvalidEdge();
-                            a2->kind = 3;
-                            return a2;
+                            locResult->edge = *InvalidEdge();
+                            locResult->kind = 3;
+                            return locResult;
                         }
                     }
                     o = -pv;
@@ -198,7 +198,7 @@ extern "C" LocResult* sub_141157480(Struct_141157480_a1* a1, LocResult* a2, int 
             __debugbreak();
         hkOstream_dtor_aeed0(sb);
     }
-    a2->kind = 4;
-    a2->edge = *InvalidEdge();
-    return a2;
+    locResult->kind = 4;
+    locResult->edge = *InvalidEdge();
+    return locResult;
 }

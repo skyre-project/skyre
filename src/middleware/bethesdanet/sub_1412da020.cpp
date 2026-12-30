@@ -15,25 +15,25 @@ static_assert(sizeof(Struct_1412da020_v7) == 0xC, "Struct_1412da020_v7 layout");
 }
 
 extern "C" void* DAT_143356368;
-extern "C" long long bnet_Mods_UpdateContentPreferenceRequest_ctor(void* self, void* rec, long long a2, long long a3);  // 14136f390
+extern "C" long long bnet_Mods_UpdateContentPreferenceRequest_ctor(void* self, void* rec, long long preferenceQuery, long long callbackRef);  // 14136f390
 
 struct RecPair {
     long long a;
     long long b;
 };
 
-extern "C" long long sub_1412da020(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_1412da020(long long* sharedRef /* src: GUESS (medium) */, long long preferenceQuery /* src: GUESS (medium) */, long long callbackRef /* src: GUESS (medium) */) {
     void* memory = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
-    Struct_1412da020_v7* controlBlock = (Struct_1412da020_v7*)a1[1];
+    Struct_1412da020_v7* controlBlock = (Struct_1412da020_v7*)sharedRef[1];
     RecPair recPair;
     recPair.a = 0;
     recPair.b = 0;
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->unk08);
-        controlBlock = (Struct_1412da020_v7*)a1[1];
+        controlBlock = (Struct_1412da020_v7*)sharedRef[1];
     }
-    long long sessionObject = *a1;
+    long long sessionObject = *sharedRef;
     recPair.b = (long long)controlBlock;
     recPair.a = sessionObject;
-    return bnet_Mods_UpdateContentPreferenceRequest_ctor(memory, &recPair, a2, a3);
+    return bnet_Mods_UpdateContentPreferenceRequest_ctor(memory, &recPair, preferenceQuery, callbackRef);
 }

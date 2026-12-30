@@ -47,6 +47,7 @@ extern "C" char DAT_1419ead18[];
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b48b90(hkpStorageSampledHeightFieldShape* p, Struct_140b48b90_s* src) {
     hkpStorageSampledHeightFieldShape* self = p;
     Struct_140b48b90_s* s = src;
@@ -62,21 +63,21 @@ extern "C" void* sub_140b48b90(hkpStorageSampledHeightFieldShape* p, Struct_140b
     self->zRes = s->unk24;
     unsigned char flag;
     (*(void (**)(void*, unsigned char*))(s->unk00)->unk70)(s, &flag);
-    int v4 = self->zRes * self->xRes;
+    int cellCount = self->zRes * self->xRes;
     *(char*)&self->triangleFlip = flag;
     *(int*)&self->heightCenter = s->unk28;
     (*(__m128*)&self->intToFloatScale.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk30;
     (*(__m128*)&self->floatToIntScale.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk40;
     (*(__m128*)&self->floatToIntOffsetFloorCorrected.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk50;
     (*(__m128*)&self->extents.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk60;
-    int v5 = self->storage.capacityAndFlags & 0x3FFFFFFF;
-    if (v5 < v4) {
-        int v6 = 2 * v5;
-        int v7 = v4;
-        if (v4 < v6) v7 = v6;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->storage, v7, 4);
+    int curCap = self->storage.capacityAndFlags & 0x3FFFFFFF;
+    if (curCap < cellCount) {
+        int doubleCap = 2 * curCap;
+        int targetCap = cellCount;
+        if (cellCount < doubleCap) targetCap = doubleCap;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->storage, targetCap, 4);
     }
-    self->storage.size = v4;
+    self->storage.size = cellCount;
     for (int j = 0; j < self->zRes; ++j) {
         for (int i = 0; i < self->xRes; ++i) {
             float v = (*(float (**)(void*, int, int))(s->unk00)->unk68)(s, i, j);

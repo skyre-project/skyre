@@ -81,36 +81,37 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_1419ba670[];
 
-extern "C" void* sub_140c560e0(hkpMeshShape* a1, Struct_140c560e0_src* src) {
-    Struct_140c560e0_rbx* rbx = (Struct_140c560e0_rbx*)&a1->subparts;
-    if (a1->subparts.size == (int)((unsigned int)a1->subparts.capacityAndFlags & 0x3fffffff))
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140c560e0(hkpMeshShape* self /* src: GUESS (medium) */, Struct_140c560e0_src* src) {
+    Struct_140c560e0_rbx* rbx = (Struct_140c560e0_rbx*)&self->subparts;
+    if (self->subparts.size == (int)((unsigned int)self->subparts.capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)rbx, 0x50);
     long long idx = rbx->unk08;
-    Struct_140c560e0_v4* v4 = &((Struct_140c560e0_v4*)rbx->unk00)[idx];
-    if (v4) {
-        v4->unk19 = 1;
-        v4->unk30 = 0;
-        v4->unk40 = 0;
-        v4->unk38 = 0;
-        v4->unk28 = 0;
-        v4->unk20 = 0;
-        v4->unk44 = 1;
-        v4->unk48 = -1;
+    Struct_140c560e0_v4* newSubpart = &((Struct_140c560e0_v4*)rbx->unk00)[idx];
+    if (newSubpart) {
+        newSubpart->unk19 = 1;
+        newSubpart->unk30 = 0;
+        newSubpart->unk40 = 0;
+        newSubpart->unk38 = 0;
+        newSubpart->unk28 = 0;
+        newSubpart->unk20 = 0;
+        newSubpart->unk44 = 1;
+        newSubpart->unk48 = -1;
     }
-    long long v5 = rbx->unk08;
-    unsigned newc = v5 + 1;
+    long long subIdx = rbx->unk08;
+    unsigned newc = subIdx + 1;
     void* result = (void*)(uintptr_t)newc;
-    Struct_140c560e0_v7* v7 = (Struct_140c560e0_v7*)((Struct_140c560e0_unk00_el*)rbx->unk00)[v5].unk00;
+    Struct_140c560e0_v7* subpartData = (Struct_140c560e0_v7*)((Struct_140c560e0_unk00_el*)rbx->unk00)[subIdx].unk00;
     rbx->unk08 = newc;
-    _mm_storeu_ps((float*)(v7), _mm_loadu_ps((const float*)(src)));
-    _mm_storeu_ps((float*)&v7->unk10, _mm_loadu_ps(&src->unk10));
-    _mm_storeu_ps((float*)&v7->unk20, _mm_loadu_ps(&src->unk20));
-    _mm_storeu_ps((float*)&v7->unk30, _mm_loadu_ps(&src->unk30));
-    _mm_storeu_ps((float*)&v7->unk40, _mm_loadu_ps(&src->unk40));
-    if (!v7->unk28) {
-        v7->unk44 = 1;
-        v7->unk38 = kVec4_Zero_copy2;
-        *(char**)&v7->unk28 = kVec4_Zero_copy2;
+    _mm_storeu_ps((float*)(subpartData), _mm_loadu_ps((const float*)(src)));
+    _mm_storeu_ps((float*)&subpartData->unk10, _mm_loadu_ps(&src->unk10));
+    _mm_storeu_ps((float*)&subpartData->unk20, _mm_loadu_ps(&src->unk20));
+    _mm_storeu_ps((float*)&subpartData->unk30, _mm_loadu_ps(&src->unk30));
+    _mm_storeu_ps((float*)&subpartData->unk40, _mm_loadu_ps(&src->unk40));
+    if (!subpartData->unk28) {
+        subpartData->unk44 = 1;
+        subpartData->unk38 = kVec4_Zero_copy2;
+        *(char**)&subpartData->unk28 = kVec4_Zero_copy2;
         return kVec4_Zero_copy2;
     }
     return result;

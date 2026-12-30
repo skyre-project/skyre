@@ -51,25 +51,26 @@ struct GFxVal {
 };
 }
 
-extern "C" void sub_140917ba0(CraftingSubMenus__SmithingMenu* a1, Struct_1409217e0* a2) {
-    unsigned int v4 = a1->itemList.type & 0x8Fu;
-    if (v4 - 6 <= 2) {
-        GFxValue_ObjectInterface_GetMember((void**)a1->itemList.objectInterface, (VObj*)a1->itemList.value, "entryList", (char*)&a1->entryList, v4 == 8);
-        GFxValue_ObjectInterface_SetArraySize((long long)a1->entryList.objectInterface, a1->entryList.value, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140917ba0(CraftingSubMenus__SmithingMenu* menu /* src: GUESS (medium) */, Struct_1409217e0* snapshot /* src: GUESS (medium) */) {
+    unsigned int listType = menu->itemList.type & 0x8Fu;
+    if (listType - 6 <= 2) {
+        GFxValue_ObjectInterface_GetMember((void**)menu->itemList.objectInterface, (VObj*)menu->itemList.value, "entryList", (char*)&menu->entryList, listType == 8);
+        GFxValue_ObjectInterface_SetArraySize((long long)menu->entryList.objectInterface, menu->entryList.value, 0);
 
         char* cur = nullptr;
-        if (a2->unk10 != 0) {
-            cur = (char*)a2->unk00;
+        if (snapshot->unk10 != 0) {
+            cur = (char*)snapshot->unk00;
         }
         double one = kDouble_1;
         while (true) {
-            unsigned int count = a2->unk10;
-            char* end = count ? ((char*)((Struct_140917ba0_unk00_el*)a2->unk00)[count].unk00) : nullptr;
+            unsigned int count = snapshot->unk10;
+            char* end = count ? ((char*)((Struct_140917ba0_unk00_el*)snapshot->unk00)[count].unk00) : nullptr;
             if (cur == end)
                 break;
 
             GFxVal elem;
-            void* mgr = a1->view;
+            void* mgr = menu->view;
             (*(void (**)(void*, GFxVal*, void*, void*, unsigned int))(*(char**)mgr + 0x68))(mgr, &elem, nullptr, nullptr, 0);
 
             {
@@ -87,7 +88,7 @@ extern "C" void sub_140917ba0(CraftingSubMenus__SmithingMenu* a1, Struct_1409217
                 GFxValue_ObjectInterface_SetMember(elem.pInterface, (char*)elem.ptrVal, "filterFlag", &vFilter, (elem.type & 0x8F) == 8);
             }
 
-            GFxValue_ObjectInterface_PushBack((void**)a1->entryList.objectInterface, (char*)a1->entryList.value, &elem);
+            GFxValue_ObjectInterface_PushBack((void**)menu->entryList.objectInterface, (char*)menu->entryList.value, &elem);
             cur += 0x30;
         }
     }

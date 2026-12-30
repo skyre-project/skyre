@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 
-extern "C" void GBufferedFile_FlushBuffer(void* a1);  // 140e15b00
+extern "C" void GBufferedFile_FlushBuffer(void* bufferedFile);  // 140e15b00
 
 extern "C" int sub_140e15e50(GBufferedFile* self, char* dst, int size) {
     intptr_t req = size;

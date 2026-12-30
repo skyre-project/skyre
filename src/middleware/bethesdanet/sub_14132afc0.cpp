@@ -51,11 +51,11 @@ struct TempFunc {
 };
 }  // namespace
 
-extern "C" unsigned int sub_14132afc0(Struct_14132afc0_a1* self /* src: GUESS (medium) */, Struct_14132afc0_a2* a2) {
+extern "C" unsigned int sub_14132afc0(Struct_14132afc0_a1* self /* src: GUESS (medium) */, Struct_14132afc0_a2* entries /* src: GUESS (medium) */) {
     unsigned int res = 2;
-    char* cur = a2->unk00;
+    char* cur = entries->unk00;
     if (cur) {
-        unsigned int count = a2->unk10;
+        unsigned int count = entries->unk10;
         if (count) {
             uint64_t rem = count;
             do {
@@ -65,8 +65,8 @@ extern "C" unsigned int sub_14132afc0(Struct_14132afc0_a1* self /* src: GUESS (m
                 --rem;
             } while (rem);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)a2);
-        a2->unk10 = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)entries);
+        entries->unk10 = 0;
     }
 
     if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
@@ -75,7 +75,7 @@ extern "C" unsigned int sub_14132afc0(Struct_14132afc0_a1* self /* src: GUESS (m
 
     FuncStorage fn;
     fn.vptr = vtbl_141aefa58;
-    fn.cap0 = a2;
+    fn.cap0 = entries;
     fn.cap1 = &res;
     fn.impl = &fn.vptr;
 

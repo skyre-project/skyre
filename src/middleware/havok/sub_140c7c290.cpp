@@ -70,7 +70,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1420bce08[];  // global allocator object (vtbl +0x20 = free)
 
-extern "C" void hkpBvTreeAgent_staticCalcAabb(void* a1, void* a2, void* a3, void* out);  // 140c7e470
+extern "C" void hkpBvTreeAgent_staticCalcAabb(void* bodyA, void* bodyB, void* input, void* out);  // 140c7e470
 
 namespace {
 struct InplaceInts128 {
@@ -98,6 +98,7 @@ struct HitRef {
 static_assert(sizeof(HitRef) == 0x20, "hkpCdBody");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c7c290(char* bodyA /* src: GUESS (medium) */, Struct_140c7c290_a2* bodyB /* src: GUESS (medium) */, Struct_140c7c290_a3* input /* src: GUESS (medium) */, void* collector /* src: GUESS (medium) */) noexcept {
     {
         Struct_140c7c290_tl* tl = (Struct_140c7c290_tl*)TlsGetValue(hkMonitorStream_m_instance);
@@ -130,7 +131,7 @@ extern "C" void sub_140c7c290(char* bodyA /* src: GUESS (medium) */, Struct_140c
     unsigned* data = arr.data;
     int shapeType = ((Struct_140c7c290_bodyA*)(*(char**)bodyA))->unk18;
     unsigned* keysEnd = arr.data + arr.size;
-    char* v19 = (char*)unk00->getContainer();
+    char* container = (char*)unk00->getContainer();
     unsigned long long keyCount = (unsigned long long)((char*)keysEnd - (char*)data + 3) >> 2;
     if (data > keysEnd)
         keyCount = 0;
@@ -140,9 +141,9 @@ extern "C" void sub_140c7c290(char* bodyA /* src: GUESS (medium) */, Struct_140c
         do {
             char* sink = input->unk18 + 0x18;
             char* ok = (*(char* (**)(char*, int*, char*, char*, char*, char*, unsigned))(*(char**)sink + 8))(
-                sink, &shapeType, (char*)input, bodyA, (char*)bodyB, v19, *data);
+                sink, &shapeType, (char*)input, bodyA, (char*)bodyB, container, *data);
             if (*ok) {
-                Struct_140c7c290_child* child = (Struct_140c7c290_child*)(*(void* (**)(char*, unsigned, void*))(*(char**)v19 + 0x28))(v19, *data, shapeBuffer);
+                Struct_140c7c290_child* child = (Struct_140c7c290_child*)(*(void* (**)(char*, unsigned, void*))(*(char**)container + 0x28))(container, *data, shapeBuffer);
                 char* table = input->unk00;
                 HitRef ref;
                 ref.parent = bodyB;

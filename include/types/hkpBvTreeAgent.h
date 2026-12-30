@@ -65,7 +65,7 @@ struct hkpBvTreeAgent : public hkpCollisionAgent {
     hkAabb cachedAabb;                        // 30
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void calcContentStatistics_140c7d960(char* a2); // sub_140c7d960
+    SKD_METHOD void calcContentStatistics_140c7d960(char* archive /* src: GUESS (medium) */); // sub_140c7d960
 };
 
 static_assert(sizeof(hkpBvTreeAgent) == 0x50, "hkpBvTreeAgent layout");

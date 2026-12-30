@@ -34,8 +34,8 @@ extern "C" char DAT_141a2de38[];
 extern "C" char DAT_141a2dc28[];
 extern "C" char DAT_141a2b938[];
 
-extern "C" void* sub_140d7c330(GFxMovieDataDef* a1) {
-    GFxMovieDataDef* p = a1;
+extern "C" void* sub_140d7c330(GFxMovieDataDef* dataDef /* src: GUESS (high) */) {
+    GFxMovieDataDef* p = dataDef;
     (*(void**)p) = GFxMovieDataDef_vftable;
     (((Struct_140d7c330_p_2*)p)->unk20) = GFxMovieDataDef_vftable_GFxResourceReport;
     GFxMovieDataDef__LoadTaskData* q = p->pData;

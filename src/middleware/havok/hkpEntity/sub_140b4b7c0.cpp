@@ -57,8 +57,8 @@ extern "C" char vtbl_1419eb610[];
 extern "C" void hkpWorldObject_ctor_5db20(void*, void*, int);  // 140b5db20
 extern "C" void hkpMotion_ctor_4f2f0(void*);  // 140b4f2f0
 
-extern "C" char* sub_140b4b7c0(Struct_140b4b7c0_self* self, hkpShape* a2) {
-    hkpWorldObject_ctor_5db20(self, a2, 1);
+extern "C" char* sub_140b4b7c0(Struct_140b4b7c0_self* self, hkpShape* shape /* src: GUESS (medium) */) {
+    hkpWorldObject_ctor_5db20(self, shape, 1);
     self->unk00 = vtbl_1419eb6f8;
     volatile float z = 0.0f;
     int bits = *(volatile int*)&z;

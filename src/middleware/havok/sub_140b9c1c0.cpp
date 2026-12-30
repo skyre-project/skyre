@@ -26,6 +26,7 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkpGroupCollisionFilter* sub_140b9c1c0(hkpGroupCollisionFilter* self, char flags) {
     ((Struct_140b9c1c0_self*)self)->unk28 = hkpRayCollidableFilter_vftable;
     ((Struct_140b9c1c0_self*)self)->unk20 = hkpRayShapeCollectionFilter_vftable;
@@ -38,10 +39,10 @@ extern "C" hkpGroupCollisionFilter* sub_140b9c1c0(hkpGroupCollisionFilter* self,
         ((void (*)(char*, unsigned int))crt_global_delete)((char*)self, 0xD0);
         return self;
     }
-    unsigned short v3 = self->memSizeAndFlags;
-    unsigned int v4 = (v3 == 0xFFFF) ? 0xD0u : (unsigned int)v3;
+    unsigned short sizeField = self->memSizeAndFlags;
+    unsigned int allocSize = (sizeField == 0xFFFF) ? 0xD0u : (unsigned int)sizeField;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, allocSize);
     return self;
 }

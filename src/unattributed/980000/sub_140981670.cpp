@@ -164,10 +164,10 @@ extern "C" _A0xd9af04ff__StatsStarSelector* sub_140981670(Struct_140981670_self*
     float xySquared = xPart * xPart + yPart * yPart;  // src: GUESS (medium)
     ((_A0xd9af04ff__StatsStarSelector*)self)->unk58 = xySquared;
     char* s = (char*)star->unk00;  // src: GUESS (medium)
-    float anchorY = pos[1], p0 = pos[0], p2 = pos[2];  // src: GUESS (medium)
-    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.x = (anchorY * ((_A0xd9af04ff__StatsStarSelector*)self)->unk3C + p0 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk38) + p2 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk40;
-    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.y = (p0 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk44 + anchorY * ((_A0xd9af04ff__StatsStarSelector*)self)->unk48) + p2 * ((_A0xd9af04ff__StatsStarSelector*)self)->unk4C;
-    *(float*)&self->unk34 = (p0 * xzTerm + anchorY * yzTerm) + p2 * xySquared;
+    float anchorY = pos[1], originX = pos[0], originZ = pos[2];  // src: GUESS (medium)
+    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.x = (anchorY * ((_A0xd9af04ff__StatsStarSelector*)self)->unk3C + originX * ((_A0xd9af04ff__StatsStarSelector*)self)->unk38) + originZ * ((_A0xd9af04ff__StatsStarSelector*)self)->unk40;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.y = (originX * ((_A0xd9af04ff__StatsStarSelector*)self)->unk44 + anchorY * ((_A0xd9af04ff__StatsStarSelector*)self)->unk48) + originZ * ((_A0xd9af04ff__StatsStarSelector*)self)->unk4C;
+    *(float*)&self->unk34 = (originX * xzTerm + anchorY * yzTerm) + originZ * xySquared;
     if (s && _InterlockedExchangeAdd((volatile long*)&((Struct_140981670_s_b*)s)->unk20[0], -1) == 1)
         ((PolymorphicObject*)s)->DeletingDtor(1);
     return (_A0xd9af04ff__StatsStarSelector*)self;

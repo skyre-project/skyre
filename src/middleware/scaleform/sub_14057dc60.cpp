@@ -4,9 +4,9 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" long long BNetAccountMenu_OnLoginAnswer(long long a1, unsigned int a2);  // 14057c510
-extern "C" void BNetAccountMenu_ShowSpinner(long long a1);  // 14057ce90
-extern "C" void BNetAccountMenu_ShowLoginPage(int a1);  // 14057d2a0
+extern "C" long long BNetAccountMenu_OnLoginAnswer(long long a1, unsigned int errorCode);  // 14057c510
+extern "C" void BNetAccountMenu_ShowSpinner(long long text);  // 14057ce90
+extern "C" void BNetAccountMenu_ShowLoginPage(int newAccount);  // 14057d2a0
 extern "C" void BNetLogin_Start(void* callback, void* a2);  // 14060f560
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
@@ -54,35 +54,35 @@ struct FuncStorage {
 
 }  // namespace
 
-extern "C" void sub_14057dc60(GFxValue* a1, GFxValue* a2) {
+extern "C" void sub_14057dc60(GFxValue* firstHandle /* src: GUESS (low) */, GFxValue* secondHandle /* src: GUESS (low) */) {
     g_BNetAccountMenu_ShowEULA_flag = 0;
     g_BNetAccountMenu_OnLoginAnswer_flag = 1;
 
-    if ((GFxValue*)&g_LoginMenu_ResetGlobals_pGFxValue_2 != a1) {
+    if ((GFxValue*)&g_LoginMenu_ResetGlobals_pGFxValue_2 != firstHandle) {
         if ((g_LoginMenu_ResetGlobals_int_2 >> 6) & 1) {
             GFxValue_ObjectInterface_ObjectRelease(g_LoginMenu_ResetGlobals_pGFxValue_2, (char*)&g_LoginMenu_ResetGlobals_pGFxValue_2, (int*)g_BNetAccountMenu_InitState_ptr);
             g_LoginMenu_ResetGlobals_pGFxValue_2 = 0;
         }
-        g_LoginMenu_ResetGlobals_int_2 = a1->type;
-        char* v = a1->value;
+        g_LoginMenu_ResetGlobals_int_2 = firstHandle->type;
+        char* v = firstHandle->value;
         g_BNetAccountMenu_InitState_ptr = v;
-        if ((a1->type >> 6) & 1) {
-            void** p = a1->pInterface;
+        if ((firstHandle->type >> 6) & 1) {
+            void** p = firstHandle->pInterface;
             g_LoginMenu_ResetGlobals_pGFxValue_2 = p;
             GFxValue_ObjectInterface_ObjectAddRef(p, (char*)&g_LoginMenu_ResetGlobals_pGFxValue_2, (int*)v);
         }
     }
 
-    if ((GFxValue*)&g_LoginMenu_ResetGlobals_pGFxValue != a2) {
+    if ((GFxValue*)&g_LoginMenu_ResetGlobals_pGFxValue != secondHandle) {
         if ((g_LoginMenu_ResetGlobals_int >> 6) & 1) {
             GFxValue_ObjectInterface_ObjectRelease(g_LoginMenu_ResetGlobals_pGFxValue, (char*)&g_LoginMenu_ResetGlobals_pGFxValue, (int*)g_pVObj);
             g_LoginMenu_ResetGlobals_pGFxValue = 0;
         }
-        g_LoginMenu_ResetGlobals_int = a2->type;
-        char* v = a2->value;
+        g_LoginMenu_ResetGlobals_int = secondHandle->type;
+        char* v = secondHandle->value;
         g_pVObj = v;
-        if ((a2->type >> 6) & 1) {
-            void** p = a2->pInterface;
+        if ((secondHandle->type >> 6) & 1) {
+            void** p = secondHandle->pInterface;
             g_LoginMenu_ResetGlobals_pGFxValue = p;
             GFxValue_ObjectInterface_ObjectAddRef(p, (char*)&g_LoginMenu_ResetGlobals_pGFxValue, (int*)v);
         }

@@ -33,6 +33,7 @@ extern "C" void std_vector_dtor_73040(void*);  // 141473040
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141442c80(void* a1, Struct_141442c80_first* first, char* last) {
     if ((char*)first != last) {
         Struct_141442c80_p* p = (Struct_141442c80_p*)&first->unk10;
@@ -41,11 +42,11 @@ extern "C" void sub_141442c80(void* a1, Struct_141442c80_first* first, char* las
                 if (((char*)p)[0x280])
                     ((char*)p)[0x280] = 0;
                 std_vector_dtor_73040(((Struct_141442c80_p_2*)p)->unk28);
-                void* v5 = *(void**)((char*)p - 8);
-                if (v5) {
+                void* payload = *(void**)((char*)p - 8);
+                if (payload) {
                     if (g_bnet_ModDetails_dtor_pItem) {
                         if (g_bnet_ModDetails_dtor_ptr)
-                            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v5);
+                            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(payload);
                     }
                     *(void**)((char*)p - 8) = 0;
                     *(void**)p = 0;

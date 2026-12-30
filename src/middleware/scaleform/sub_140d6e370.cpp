@@ -19,17 +19,17 @@ struct Struct_140d6e370_node {
 };
 static_assert(sizeof(Struct_140d6e370_node) == 0x18, "Struct_140d6e370_node layout");
 }
-extern "C" void sub_140d6e370(GRenderer* a1, unsigned int a2) {
-    GRenderer* self = a1;
+extern "C" void sub_140d6e370(GRenderer* renderer /* src: GUESS (medium) */, unsigned int visitArg /* src: GUESS (medium) */) {
+    GRenderer* self = renderer;
     Struct_140d6e370_node* node = (Struct_140d6e370_node*)self->unk18;
     if (!node)
         return;
     char* end = (char*)&(*(unsigned char(*)[16])((unsigned char*)&self->unk08));
-    if ((unsigned long long)a1 == 0xFFFFFFFFFFFFFFF0ULL)
+    if ((unsigned long long)renderer == 0xFFFFFFFFFFFFFFF0ULL)
         end = 0;
     while ((char*)node != end) {
         char* cur = (char*)node;
         node = (Struct_140d6e370_node*)node->unk10;
-        (*(void (**)(void*, void*, unsigned int))(*(char**)cur + 0x8))(cur, self, a2);
+        (*(void (**)(void*, void*, unsigned int))(*(char**)cur + 0x8))(cur, self, visitArg);
     }
 }

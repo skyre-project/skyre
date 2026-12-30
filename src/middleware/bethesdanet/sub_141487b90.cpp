@@ -24,19 +24,20 @@ extern "C" void bnet_Request_AddHeader_d4890(void* a, void* b);  // 1413d4890
 extern "C" void bnet_Request_AddHeader_d41b0(void* a, void* b);  // 1413d41b0
 extern "C" void* bnet_GetPlatformName(int v);  // 141309ae0
 
-extern "C" void* sub_141487b90(Struct_14134dc00* self, void* token /* src: GUESS (medium) */, void** a3) {
-    void* v8;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141487b90(Struct_14134dc00* self, void* token /* src: GUESS (medium) */, void** tokenArgs /* src: GUESS (medium) */) {
+    void* headerValue;
     bnet_Request_ctor_d39a0(self, 0x13, "/fulfillment/update_first_party_entitlements", 1, 0, 1);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = a3[0];
-    self->unk23030 = a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    self->unk23028 = tokenArgs[0];
+    self->unk23030 = tokenArgs[1];
+    tokenArgs[0] = 0;
+    tokenArgs[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4a520(self);
-    v8 = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v8);
+    headerValue = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &headerValue);
     self->unk00 = DAT_141b214f8;
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070();

@@ -5,7 +5,7 @@
 #include "global_names.h"
 extern "C" char DAT_141a97fc0[];
 
-extern "C" void* sub_1411076f0(hkpDefaultToiResourceMgr* a1, hkStatisticsCollector* a2) {
-    a2->pushDir(str_hkpDefaultToiResourceMgr);
-    return (void*)((long long (*)(hkStatisticsCollector*))(*(const hkStatisticsCollector_vtbl**)a2)->popDir)(a2);
+extern "C" void* sub_1411076f0(hkpDefaultToiResourceMgr* a1, hkStatisticsCollector* stats /* src: GUESS (medium) */) {
+    stats->pushDir(str_hkpDefaultToiResourceMgr);
+    return (void*)((long long (*)(hkStatisticsCollector*))(*(const hkStatisticsCollector_vtbl**)stats)->popDir)(stats);
 }

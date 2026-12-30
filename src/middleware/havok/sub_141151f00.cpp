@@ -23,9 +23,9 @@ struct ArrData {
 };
 
 }  // namespace
-extern "C" long long sub_141151f00(hkgpMeshInternals__SimpleCollector* self /* src: GUESS (medium) */, Struct_141151f00_a2* a2) {
+extern "C" long long sub_141151f00(hkgpMeshInternals__SimpleCollector* self /* src: GUESS (medium) */, Struct_141151f00_a2* entry /* src: GUESS (medium) */) {
     ArrData* unk08 = (ArrData*)&self->trianglesSize;
-    void* unk20 = a2->unk20;
+    void* unk20 = entry->unk20;
     if (unk08->count == (int)(unk08->cap & 0x3fffffffu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unk08, 8);
     long long result = (long long)unk08->data;

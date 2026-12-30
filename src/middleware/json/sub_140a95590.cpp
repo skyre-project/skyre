@@ -37,23 +37,24 @@ static_assert(sizeof(Struct_140a95590_s) == 0x20, "Struct_140a95590_s layout");
 extern "C" void* std_write_78a60(void* p, unsigned char c);  // 140a78a60
 extern "C" void* std_Insert_string(void* dst, void* src, unsigned long long n);  // 140a7a870
 
-extern "C" void* sub_140a95590(Struct_140a95590_a1* a1p, Struct_140a95590_a2* a2p) {
-    Struct_140a95590_a1* a1 = a1p;
-    Struct_140a95590_a2* a2 = a2p;
-    if ((a1->unk68 & 2) == 0) {
-        Struct_140a95590_s* s = (Struct_140a95590_s*)&a1->unk20;
-        void* v5 = std_write_78a60(a1->unk18, 0xA);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140a95590(Struct_140a95590_a1* passedWriter /* src: GUESS (high) */, Struct_140a95590_a2* passedPiece /* src: GUESS (high) */) {
+    Struct_140a95590_a1* writer = passedWriter;
+    Struct_140a95590_a2* piece = passedPiece;
+    if ((writer->unk68 & 2) == 0) {
+        Struct_140a95590_s* s = (Struct_140a95590_s*)&writer->unk20;
+        void* stream = std_write_78a60(writer->unk18, 0xA);
         unsigned long long n = s->unk10;
         char* src = (char*)s;
         if (s->unk18 >= 0x10)
             src = (char*)s->unk00;
-        std_Insert_string(v5, src, n);
+        std_Insert_string(stream, src, n);
     }
-    unsigned long long n2 = a2->unk10;
-    char* src2 = (char*)a2;
-    if (a2->unk18 >= 0x10)
-        src2 = (char*)a2->unk00;
-    void* result = std_Insert_string(a1->unk18, src2, n2);
-    a1->unk68 &= 0xFD;
+    unsigned long long n2 = piece->unk10;
+    char* src2 = (char*)piece;
+    if (piece->unk18 >= 0x10)
+        src2 = (char*)piece->unk00;
+    void* result = std_Insert_string(writer->unk18, src2, n2);
+    writer->unk68 &= 0xFD;
     return result;
 }

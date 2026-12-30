@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14145fc60_self) == 0x18, "Struct_14145fc60_self layo
 }
 
 extern "C" void* std_uninitialized_copy_5fe30(const void* begin, const void* end, void* target);  // 14145fe30
-extern "C" unsigned long long* FixedString_60_FixedString_Move(void* a1, const void* other);  // 1414603d0
+extern "C" unsigned long long* FixedString_60_FixedString_Move(void* dest, const void* other);  // 1414603d0
 extern "C" long long std_vector_bnet_SocketPeer_Change_array(void* self, void* buf, long long n, long long cap);  // 14146dd90
 extern "C" __declspec(noreturn) void std_vector_Xlen_6e0d0();
 extern "C" void* (*DAT_143356368)(size_t);

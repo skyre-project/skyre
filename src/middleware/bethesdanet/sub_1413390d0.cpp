@@ -42,10 +42,10 @@ struct Hold {
 };
 }
 
-extern "C" long long* sub_1413390d0(unsigned long long* a1, long long* out /* src: GUESS (medium) */) {
+extern "C" long long* sub_1413390d0(unsigned long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Struct_1413390d0_v4* newCallback = (Struct_1413390d0_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
-    long long callable = a1[1];
+    long long callable = source[1];
     Hold hold;
     Hold copySlot;
     unsigned char cleanupFlags;
@@ -84,8 +84,8 @@ extern "C" long long* sub_1413390d0(unsigned long long* a1, long long* out /* sr
     newCallback->unk2C0 = 0;
     newCallback->unk4C0 = 0;
     newCallback->unk4C8 = 0;
-    newCallback->unk78 = a1[0xF];
-    newCallback->unk4C0 = a1[0x98];
+    newCallback->unk78 = source[0xF];
+    newCallback->unk4C0 = source[0x98];
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
     *out = (long long)newCallback;
     out[1] = (long long)bnet_DeleteObject_31d70;

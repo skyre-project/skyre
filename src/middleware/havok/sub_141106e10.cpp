@@ -12,6 +12,7 @@ extern "C" void* hkbClientCharacterState_dtor_04330(hkbClientCharacterState*, un
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" DWORD DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkbClientCharacterState* sub_141106e10(hkbClientCharacterState* self, unsigned int flags, hkReferencedObject* referencedObject, hkpSimulationIsland* simulationIsland) {
     hkbClientCharacterState_dtor_04330(self, flags, referencedObject, simulationIsland);
     if (!(flags & 1))
@@ -21,9 +22,9 @@ extern "C" hkbClientCharacterState* sub_141106e10(hkbClientCharacterState* self,
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int v7 = (memSizeAndFlags == 0xFFFF) ? 0x110u : (unsigned int)memSizeAndFlags;
+    unsigned int allocSize = (memSizeAndFlags == 0xFFFF) ? 0x110u : (unsigned int)memSizeAndFlags;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, v7);
+    obj->blockFree(self, allocSize);
     return self;
 }

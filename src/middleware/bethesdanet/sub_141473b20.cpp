@@ -14,46 +14,46 @@ struct Rec {
 };
 }
 
-extern "C" int sub_141473b20(Rec* a1, Rec* a2, Rec* a3) {
+extern "C" int sub_141473b20(Rec* a1, Rec* second /* src: GUESS (medium) */, Rec* third /* src: GUESS (medium) */) {
     size_t n1 = a1->size;
-    if (n1 >= a2->size)
-        n1 = a2->size;
-    int c1 = bnet_MemCompare(a2->data, a1->data, n1);
+    if (n1 >= second->size)
+        n1 = second->size;
+    int c1 = bnet_MemCompare(second->data, a1->data, n1);
     int neg1 = -1;
     if (!c1) {
-        size_t s2 = a2->size;
+        size_t s2 = second->size;
         if (s2 != a1->size)
             c1 = (s2 > a1->size) ? 1 : -1;
     }
     if (c1 < 0)
-        std_swap_bnet_JsonNode(a2, a1);
+        std_swap_bnet_JsonNode(second, a1);
 
-    size_t n2 = a2->size;
-    if (n2 >= a3->size)
-        n2 = a3->size;
-    int c2 = bnet_MemCompare(a3->data, a2->data, n2);
+    size_t n2 = second->size;
+    if (n2 >= third->size)
+        n2 = third->size;
+    int c2 = bnet_MemCompare(third->data, second->data, n2);
     if (!c2) {
-        size_t s3 = a3->size;
-        if (s3 != a2->size)
-            c2 = (s3 > a2->size) ? 1 : -1;
+        size_t s3 = third->size;
+        if (s3 != second->size)
+            c2 = (s3 > second->size) ? 1 : -1;
     }
     if (c2 < 0) {
-        std_swap_bnet_JsonNode(a3, a2);
+        std_swap_bnet_JsonNode(third, second);
         size_t n3 = a1->size;
-        if (n3 >= a2->size)
-            n3 = a2->size;
-        c2 = bnet_MemCompare(a2->data, a1->data, n3);
+        if (n3 >= second->size)
+            n3 = second->size;
+        c2 = bnet_MemCompare(second->data, a1->data, n3);
         if (c2) {
             neg1 = c2;
         } else {
-            size_t s2 = a2->size;
+            size_t s2 = second->size;
             if (s2 > a1->size)
                 neg1 = 1;
             if (s2 == a1->size)
                 neg1 = c2;
         }
         if (neg1 < 0)
-            return (int)std_swap_bnet_JsonNode(a2, a1);
+            return (int)std_swap_bnet_JsonNode(second, a1);
     }
     return c2;
 }

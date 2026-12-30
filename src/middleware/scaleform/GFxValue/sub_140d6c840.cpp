@@ -14,6 +14,7 @@ static_assert(sizeof(Struct_140d6c840_a1) == 0x80, "Struct_140d6c840_a1 layout")
 }
 extern "C" void GArrayData_Resize_6d620(long long* self, unsigned long long newSize);  // 140d6d620
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140d6c840(Struct_140d6c840_a1* self, int start, int count) {
     int cnt = self->unk78;
     long long savedCount = count;
@@ -22,11 +23,11 @@ extern "C" unsigned long long sub_140d6c840(Struct_140d6c840_a1* self, int start
     GArrayData_Resize_6d620((long long*)&self->unk70, (unsigned long long)(long long)(cnt + count));
     long long remaining = savedCount;
     if (cnt) {
-        long long v9 = self->unk78 - 1;
+        long long lastIndex = self->unk78 - 1;
         long long i = (long long)(int)(start + count);
-        for (; v9 >= i; v9--) {
+        for (; lastIndex >= i; lastIndex--) {
             char* d = (char*)self->unk70;
-            ((unsigned long long*)d)[v9] = *(unsigned long long*)(d + 8 * v9 - 8 * savedCount);
+            ((unsigned long long*)d)[lastIndex] = *(unsigned long long*)(d + 8 * lastIndex - 8 * savedCount);
         }
     }
     if ((int)savedCount > 0) {

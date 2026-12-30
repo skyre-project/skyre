@@ -93,7 +93,8 @@ struct PairLinearCastCommand {
 
 }  // namespace
 
-extern "C" void sub_141125730(const uint32_t* a1, const Struct_141125730_a2* a2, PairLinearCastCommand* a3, int a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141125730(const uint32_t* xformData /* src: GUESS (low) */, const Struct_141125730_a2* pairSetup /* src: GUESS (low) */, PairLinearCastCommand* castCmds /* src: GUESS (low) */, int cmdCount /* src: GUESS (low) */) {
     uint32_t cfg[4];
     FixedBufferCollector colA;
     FixedBufferCollector colB;
@@ -101,16 +102,16 @@ extern "C" void sub_141125730(const uint32_t* a1, const Struct_141125730_a2* a2,
     alignas(16) uint32_t bufA[256];
     alignas(16) uint32_t bufB[256];
 
-    float f38 = *(const float*)&a1[14];
-    float f30 = *(const float*)&a1[12];
+    float f38 = *(const float*)&xformData[14];
+    float f30 = *(const float*)&xformData[12];
 
     colA.points = bufA;
     cfg[0] = *(const uint32_t*)&f38;
     colB.points = bufB;
-    cfg[1] = a1[15];
+    cfg[1] = xformData[15];
 
-    input.dispatcher = a2->unk00;
-    input.filter = a2->unk18;
+    input.dispatcher = pairSetup->unk00;
+    input.filter = pairSetup->unk18;
     input.config = cfg;
     input.maxExtraPenetration = kFloat_1p192093em7;
     input.tolerance = f30;
@@ -125,9 +126,9 @@ extern "C" void sub_141125730(const uint32_t* a1, const Struct_141125730_a2* a2,
 
     input.field0C = 0;
 
-    if (a4 > 0) {
-        Struct_141125730_cmdPtr* cmdPtr = (Struct_141125730_cmdPtr*)&a3->capacityA;
-        uint64_t count = (unsigned int)a4;
+    if (cmdCount > 0) {
+        Struct_141125730_cmdPtr* cmdPtr = (Struct_141125730_cmdPtr*)&castCmds->capacityA;
+        uint64_t count = (unsigned int)cmdCount;
         do {
             uint64_t* col1 = *(uint64_t**)((char*)cmdPtr - 0x18);
             uint64_t* col2 = *(uint64_t**)((char*)cmdPtr - 0x10);
@@ -155,9 +156,9 @@ extern "C" void sub_141125730(const uint32_t* a1, const Struct_141125730_a2* a2,
             volatile float len_spill = _mm_cvtss_f32(len_vec);
             float len = len_spill;
 
-            float tol = *(const float*)&a1[12];
+            float tol = *(const float*)&xformData[12];
             input.cachedPathLength = len;
-            input.maxExtraPenetration = *(const float*)&a1[13];
+            input.maxExtraPenetration = *(const float*)&xformData[13];
             input.tolerance = tol;
 
             if (resB) {
@@ -170,7 +171,7 @@ extern "C" void sub_141125730(const uint32_t* a1, const Struct_141125730_a2* a2,
 
             int64_t type1 = shape1->unk18;
             int64_t type2 = shape2->unk18;
-            uint64_t disp = a2->unk00;
+            uint64_t disp = pairSetup->unk00;
             uint64_t idx = *(uint8_t*)(disp + (type1 << 5) + type2 + 0x2B0) + 0x45;
 
             FixedBufferCollector* pColB = resB ? &colB : nullptr;
@@ -188,17 +189,17 @@ extern "C" void sub_141125730(const uint32_t* a1, const Struct_141125730_a2* a2,
                 int qwords = numA * 4;
                 uint32_t* src = &bufA[2];
                 do {
-                    uint32_t v1 = src[-1];
+                    uint32_t wordPrev = src[-1];
                     dst += 4;
-                    uint32_t v2 = src[0];
+                    uint32_t wordMid = src[0];
                     --qwords;
-                    uint32_t v3 = src[1];
-                    uint32_t v0 = src[-2];
+                    uint32_t wordLast = src[1];
+                    uint32_t wordFirst = src[-2];
                     src += 4;
-                    dst[-4] = v0;
-                    dst[-3] = v1;
-                    dst[-2] = v2;
-                    dst[-1] = v3;
+                    dst[-4] = wordFirst;
+                    dst[-3] = wordPrev;
+                    dst[-2] = wordMid;
+                    dst[-1] = wordLast;
                 } while (qwords > 0);
             }
 
@@ -209,17 +210,17 @@ extern "C" void sub_141125730(const uint32_t* a1, const Struct_141125730_a2* a2,
                     int qwords = countB * 4;
                     uint32_t* src = &bufB[2];
                     do {
-                        uint32_t v1 = src[-1];
+                        uint32_t wordPrev = src[-1];
                         dstB += 4;
-                        uint32_t v2 = src[0];
+                        uint32_t wordMid = src[0];
                         --qwords;
-                        uint32_t v3 = src[1];
-                        uint32_t v0 = src[-2];
+                        uint32_t wordLast = src[1];
+                        uint32_t wordFirst = src[-2];
                         src += 4;
-                        dstB[-4] = v0;
-                        dstB[-3] = v1;
-                        dstB[-2] = v2;
-                        dstB[-1] = v3;
+                        dstB[-4] = wordFirst;
+                        dstB[-3] = wordPrev;
+                        dstB[-2] = wordMid;
+                        dstB[-1] = wordLast;
                     } while (qwords > 0);
                 }
             }

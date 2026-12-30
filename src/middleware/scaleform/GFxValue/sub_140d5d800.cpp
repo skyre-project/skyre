@@ -35,17 +35,17 @@ extern "C" void* sub_140d5d800(GASMovieClipObject* a1, void** environment /* src
     Struct_140d16ab0* f0 = (Struct_140d16ab0*)(*(int64_t*)&p->StringContext_pContext);
     void* o = f0->unk520;
     void* result = (*(void* (**)(void*, unsigned int, unsigned int))(*(char**)o + 0x50))(o, 0x78u, 0u);
-    Struct_140d5d800_v4* v4 = (Struct_140d5d800_v4*)result;
+    Struct_140d5d800_v4* clipObject = (Struct_140d5d800_v4*)result;
     if (result) {
-        GASObject_ctor_10f50((void**)v4, (char*)environment);
-        v4->__vftable = DAT_141a2bf30;
-        v4->objectInterfaceVtable = DAT_141a2bf78;
-        v4->unk68 = 0;
-        v4->unk70 = 0;
-        v4->unk72 = 0;
+        GASObject_ctor_10f50((void**)clipObject, (char*)environment);
+        clipObject->__vftable = DAT_141a2bf30;
+        clipObject->objectInterfaceVtable = DAT_141a2bf78;
+        clipObject->unk68 = 0;
+        clipObject->unk70 = 0;
+        clipObject->unk72 = 0;
         GASObject* protoObj = GASGlobalContext_GetActualPrototype((void*)(*(int64_t*)&p->StringContext_pContext), environment, 6u);
-        GASMovieClipObject_Set_proto(&v4->objectInterfaceVtable, &p->StringContext_pContext, protoObj);
-        return v4;
+        GASMovieClipObject_Set_proto(&clipObject->objectInterfaceVtable, &p->StringContext_pContext, protoObj);
+        return clipObject;
     }
     return result;
 }

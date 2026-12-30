@@ -33,25 +33,26 @@ extern "C" char DAT_1419ba7e0[];
 extern "C" float DAT_1419ba8c0[];
 extern "C" __m128 DAT_14325a850[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __m128* sub_140c22d10(
-    Struct_140c22d10_a1* a1,
-    __m128* a2,
-    __m128* a3,
-    __m128* a4,
-    __m128* a5,
-    __m128* a6,
+    Struct_140c22d10_a1* config /* src: GUESS (medium) */,
+    __m128* jacobian /* src: GUESS (medium) */,
+    __m128* transformA /* src: GUESS (medium) */,
+    __m128* transformB /* src: GUESS (medium) */,
+    __m128* dirA /* src: GUESS (medium) */,
+    __m128* dirB /* src: GUESS (medium) */,
     int a7,
-    __m128* a8,
-    __m128** a9) {
+    __m128* pairInfo /* src: GUESS (medium) */,
+    __m128** outCursor /* src: GUESS (medium) */) {
     (void)a7;
-    if (a1->unk02 != 1) {
+    if (config->unk02 != 1) {
         __m128 eps = _mm_castsi128_ps(_mm_set1_epi32(0x34000000));
-        __m128* out = *a9;
-        __m128 v5 = *a5;
-        __m128 v4 = *a6;
+        __m128* out = *outCursor;
+        __m128 dirVecA = *dirA;
+        __m128 dirVecB = *dirB;
 
-        __m128 sq5 = _mm_mul_ps(v5, v5);
-        __m128 sq6 = _mm_mul_ps(v4, v4);
+        __m128 sq5 = _mm_mul_ps(dirVecA, dirVecA);
+        __m128 sq6 = _mm_mul_ps(dirVecB, dirVecB);
 
         __m128 sum5 = _mm_add_ss(_mm_add_ss(_mm_shuffle_ps(sq5, sq5, 0x55), sq5), _mm_shuffle_ps(sq5, sq5, 0xAA));
         __m128 sum6 = _mm_add_ss(_mm_add_ss(_mm_shuffle_ps(sq6, sq6, 0x55), sq6), _mm_shuffle_ps(sq6, sq6, 0xAA));
@@ -73,19 +74,19 @@ extern "C" __m128* sub_140c22d10(
         __m128 nr5 = _mm_sub_ps(_mm_add_ps(rcp5, rcp5), _mm_mul_ps(_mm_mul_ps(len5, rcp5), rcp5));
         __m128 nr6 = _mm_sub_ps(_mm_add_ps(rcp6, rcp6), _mm_mul_ps(_mm_mul_ps(len6, rcp6), rcp6));
 
-        __m128 norm5 = _mm_or_ps(_mm_and_ps(_mm_mul_ps(nr5, v5), mask5), _mm_andnot_ps(mask5, _mm_load_ps((const float*)kVec4_1_0_0_0_copy2)));
+        __m128 norm5 = _mm_or_ps(_mm_and_ps(_mm_mul_ps(nr5, dirVecA), mask5), _mm_andnot_ps(mask5, _mm_load_ps((const float*)kVec4_1_0_0_0_copy2)));
         __m128 res5 = _mm_shuffle_ps(norm5, _mm_unpackhi_ps(norm5, len5), 0xC4);
         __m128 w5 = _mm_shuffle_ps(res5, res5, 0xFF);
         out[1] = res5;
 
-        __m128 norm6 = _mm_or_ps(_mm_and_ps(_mm_mul_ps(nr6, v4), mask6), _mm_andnot_ps(mask6, _mm_load_ps((const float*)kVec4_1_0_0_0_copy2)));
+        __m128 norm6 = _mm_or_ps(_mm_and_ps(_mm_mul_ps(nr6, dirVecB), mask6), _mm_andnot_ps(mask6, _mm_load_ps((const float*)kVec4_1_0_0_0_copy2)));
         __m128 res6 = _mm_shuffle_ps(norm6, _mm_unpackhi_ps(norm6, len6), 0xC4);
         out[2] = res6;
         __m128 w6 = _mm_shuffle_ps(res6, res6, 0xFF);
 
-        __m128* bodyA = (__m128*)a2[3].m128_u64[0];
-        __m128* bodyB = (__m128*)a2[3].m128_u64[1];
-        __m128 c12 = _mm_set_ss(a1->unk0C);
+        __m128* bodyA = (__m128*)jacobian[3].m128_u64[0];
+        __m128* bodyB = (__m128*)jacobian[3].m128_u64[1];
+        __m128 c12 = _mm_set_ss(config->unk0C);
         c12 = _mm_shuffle_ps(c12, c12, 0);
 
         __m128 bA3 = bodyA[3];
@@ -111,10 +112,10 @@ extern "C" __m128* sub_140c22d10(
         __m128 nrA = _mm_mul_ps(_mm_sub_ps(_mm_add_ps(rA, rA), _mm_mul_ps(_mm_mul_ps(rA, pA), rA)), _mm_shuffle_ps(bA3, bA3, 0xFF));
         __m128 nrB = _mm_mul_ps(_mm_sub_ps(_mm_add_ps(rB, rB), _mm_mul_ps(_mm_mul_ps(rB, pB), rB)), _mm_shuffle_ps(bB3, bB3, 0xFF));
 
-        __m128 c8 = _mm_set_ss(a1->unk08);
+        __m128 c8 = _mm_set_ss(config->unk08);
         c8 = _mm_shuffle_ps(c8, c8, 0);
 
-        __m128 f50 = _mm_set_ss(a2[5].m128_f32[0] * a2[0].m128_f32[2]);
+        __m128 f50 = _mm_set_ss(jacobian[5].m128_f32[0] * jacobian[0].m128_f32[2]);
 
         __m128 cap = _mm_castsi128_ps(_mm_load_si128((const __m128i*)kVec4_1_copy3));
 
@@ -130,49 +131,49 @@ extern "C" __m128* sub_140c22d10(
         out[0] = _mm_shuffle_ps(sel8, sel8, 0);
 
         __m128 pairAB = _mm_shuffle_ps(_mm_shuffle_ps(finA, finA, 0), _mm_shuffle_ps(finB, finB, 0), 0x44);
-        __m128 pair50 = _mm_shuffle_ps(_mm_shuffle_ps(f50, f50, 0), *a8, 0x44);
+        __m128 pair50 = _mm_shuffle_ps(_mm_shuffle_ps(f50, f50, 0), *pairInfo, 0x44);
         out[3] = _mm_shuffle_ps(pair50, pairAB, 0x88);
 
-        volatile long* counter = (volatile long*)a2[8].m128_u64[0];
-        __m128 diff = _mm_sub_ps(a3[3], a4[3]);
+        volatile long* counter = (volatile long*)jacobian[8].m128_u64[0];
+        __m128 diff = _mm_sub_ps(transformA[3], transformB[3]);
         if (counter) {
             __m128 dsq = _mm_mul_ps(diff, diff);
             __m128 dsum = _mm_add_ss(_mm_add_ss(_mm_shuffle_ps(dsq, dsq, 0x55), dsq), _mm_shuffle_ps(dsq, dsq, 0xAA));
-            __m128 dchk = _mm_sub_ps(a2[6], _mm_shuffle_ps(dsum, dsum, 0));
+            __m128 dchk = _mm_sub_ps(jacobian[6], _mm_shuffle_ps(dsum, dsum, 0));
             if ((_mm_movemask_ps(_mm_shuffle_ps(dchk, dchk, 0)) & 1) != 0) {
                 uint32_t idx = _InterlockedExchangeAdd(counter, 1);
                 if (idx < 0x80)
-                    *&((uint64_t*)((Struct_140c22d10_m128_u64_h*)a2[8].m128_u64[0])->unk08)[idx] = a2[7].m128_u64[0];
+                    *&((uint64_t*)((Struct_140c22d10_m128_u64_h*)jacobian[8].m128_u64[0])->unk08)[idx] = jacobian[7].m128_u64[0];
             }
         }
 
         out[0].m128_f32[0] = out[0].m128_f32[0] + kFloat_1p192093em7;
         out[0].m128_i8[0] = 0x10;
-        *a9 = out + 4;
+        *outCursor = out + 4;
         return out + 4;
     } else {
-        __m128* bodyA = (__m128*)a2[3].m128_u64[0];
-        __m128* bodyB = (__m128*)a2[3].m128_u64[1];
-        uint8_t idx4 = a1->unk04;
+        __m128* bodyA = (__m128*)jacobian[3].m128_u64[0];
+        __m128* bodyB = (__m128*)jacobian[3].m128_u64[1];
+        uint8_t idx4 = config->unk04;
 
-        __m128 posB = a4[3];
+        __m128 posB = transformB[3];
         __m128 angA = bodyA[2];
         __m128 relB = _mm_sub_ps(posB, bodyB[7]);
-        __m128 posA = a3[3];
+        __m128 posA = transformA[3];
         __m128 relA = _mm_sub_ps(posA, bodyA[7]);
         __m128 diffBA = _mm_sub_ps(posB, posA);
 
         __m128 a45_lo = _mm_unpacklo_ps(bodyA[4], bodyA[5]);
         __m128 a45_hi = _mm_unpackhi_ps(bodyA[4], bodyA[5]);
-        __m128 a6 = bodyA[6];
-        __m128 colA2 = _mm_shuffle_ps(a45_hi, a6, 0xE4);
-        __m128 colA0 = _mm_movelh_ps(a45_lo, a6);
-        __m128 colA1 = _mm_shuffle_ps(_mm_movehl_ps(colA0, a45_lo), a6, 0xD4);
+        __m128 dirB = bodyA[6];
+        __m128 colA2 = _mm_shuffle_ps(a45_hi, dirB, 0xE4);
+        __m128 colA0 = _mm_movelh_ps(a45_lo, dirB);
+        __m128 colA1 = _mm_shuffle_ps(_mm_movehl_ps(colA0, a45_lo), dirB, 0xD4);
 
-        __m128* out = *a9;
-        float limit = a1->unk08;
+        __m128* out = *outCursor;
+        float limit = config->unk08;
 
-        __m128 scale = _mm_set_ss(str_Empty_11[idx4] / a2[2].m128_f32[0]);
+        __m128 scale = _mm_set_ss(str_Empty_11[idx4] / jacobian[2].m128_f32[0]);
         scale = _mm_shuffle_ps(scale, scale, 0);
 
         __m128 wA = _mm_add_ps(
@@ -202,26 +203,26 @@ extern "C" __m128* sub_140c22d10(
         __m128 velErr = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(crossB, scale), diffBA), _mm_mul_ps(crossA, scale));
         __m128 savedErr = velErr;
 
-        volatile long* counter = (volatile long*)a2[8].m128_u64[0];
+        volatile long* counter = (volatile long*)jacobian[8].m128_u64[0];
         if (counter) {
             __m128 esq = _mm_mul_ps(velErr, velErr);
             __m128 esum = _mm_add_ss(_mm_add_ss(_mm_shuffle_ps(esq, esq, 0x55), esq), _mm_shuffle_ps(esq, esq, 0xAA));
-            __m128 echk = _mm_sub_ps(a2[6], _mm_shuffle_ps(esum, esum, 0));
+            __m128 echk = _mm_sub_ps(jacobian[6], _mm_shuffle_ps(esum, esum, 0));
             if ((_mm_movemask_ps(_mm_shuffle_ps(echk, echk, 0)) & 1) != 0) {
                 uint32_t idx = _InterlockedExchangeAdd(counter, 1);
                 if (idx < 0x80)
-                    *&((uint64_t*)((Struct_140c22d10_m128_u64_h*)a2[8].m128_u64[0])->unk08)[idx] = a2[7].m128_u64[0];
+                    *&((uint64_t*)((Struct_140c22d10_m128_u64_h*)jacobian[8].m128_u64[0])->unk08)[idx] = jacobian[7].m128_u64[0];
             }
         }
 
         __m128* axis = hkTransformIdentity;
         for (int64_t i = 0; i < 3; ++i) {
-            float f24 = a2[2].m128_f32[1];
-            float f20 = a2[2].m128_f32[0];
+            float f24 = jacobian[2].m128_f32[1];
+            float f20 = jacobian[2].m128_f32[0];
             *out = *axis;
             __m128 ax = *axis;
-            __m128 rA = _mm_sub_ps(a3[3], bodyA[7]);
-            __m128 rB = _mm_sub_ps(a4[3], bodyB[7]);
+            __m128 rA = _mm_sub_ps(transformA[3], bodyA[7]);
+            __m128 rB = _mm_sub_ps(transformB[3], bodyB[7]);
 
             __m128 ax_d2 = _mm_shuffle_ps(ax, ax, 0xD2);
             __m128 ax_c9 = _mm_shuffle_ps(ax, ax, 0xC9);
@@ -254,11 +255,11 @@ extern "C" __m128* sub_140c22d10(
             out[2].m128_f32[3] = diag;
             out[1].m128_f32[3] = f24 / diag;
 
-            __m128 dproj = _mm_mul_ps(_mm_sub_ps(a4[3], a3[3]), *axis);
+            __m128 dproj = _mm_mul_ps(_mm_sub_ps(transformB[3], transformA[3]), *axis);
             __m128 dsum = _mm_add_ss(_mm_add_ss(_mm_shuffle_ps(dproj, dproj, 0x55), dproj), _mm_shuffle_ps(dproj, dproj, 0xAA));
             float sp4 = _mm_cvtss_f32(dsum);
             out[0].m128_f32[3] = sp4 * f20;
-            out[0].m128_f32[3] = savedErr.m128_f32[i] * a2[2].m128_f32[0];
+            out[0].m128_f32[3] = savedErr.m128_f32[i] * jacobian[2].m128_f32[0];
             out[0].m128_f32[0] = out[0].m128_f32[0] + kFloat_1p192093em7;
 
             if (limit == kFloat_3p40282e38) {
@@ -271,7 +272,7 @@ extern "C" __m128* sub_140c22d10(
             out += 3;
             ++axis;
         }
-        *a9 = out;
+        *outCursor = out;
         return axis;
     }
 }

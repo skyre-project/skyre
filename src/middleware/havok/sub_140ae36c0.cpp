@@ -11,23 +11,24 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkbFootIkControlsModifier* sub_140ae36c0(hkbFootIkControlsModifier* a1, unsigned int a2, hkReferencedObject* a3, hkpSimulationIsland* a4) {
-    unsigned char f = a2;
-    hkbFootIkControlsModifier_dtor_e0d50(a1, a2, a3, a4);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbFootIkControlsModifier* sub_140ae36c0(hkbFootIkControlsModifier* self /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */, hkReferencedObject* a3, hkpSimulationIsland* a4) {
+    unsigned char f = deleteFlags;
+    hkbFootIkControlsModifier_dtor_e0d50(self, deleteFlags, a3, a4);
     if ((f & 1) == 0)
-        return a1;
+        return self;
     if ((f & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0xB0);
-        return a1;
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0xB0);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v7;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v7 = 0xB0;
+        allocSize = 0xB0;
     else
-        v7 = w;
+        allocSize = w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(a1, v7);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

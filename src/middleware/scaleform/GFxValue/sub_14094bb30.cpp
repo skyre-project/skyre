@@ -66,23 +66,24 @@ inline void pushArg(Args& a, GFxVal& t) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14094bb30(FxDelegateArgs* self) {
     Args args;
     args.vt = vtbl_141978dd0;
     EHVectorConstructorIterator(args.v, 0x18, 4, (void*)GFxValue_ctor_75550, (void*)GFxValue_Release);
     args.count = 1;
-    unsigned v5 = 0;
-    float v30 = 0.0f;
-    float v29 = 0.0f;
+    unsigned level = 0;
+    float currentXp = 0.0f;
+    float totalXp = 0.0f;
     if (g_noCreationsDownloadedCallback_Run_int == -1) {
         if (g_pPlayer) {
-            v5 = Actor_GetLevel(g_pPlayer);
-            CharacterProgression_GetLevelInfo((unsigned int**)((Struct_14094bb30_DAT_143230778*)g_pPlayer)->unk9C0, &v30, &v29);
+            level = Actor_GetLevel(g_pPlayer);
+            CharacterProgression_GetLevelInfo((unsigned int**)((Struct_14094bb30_DAT_143230778*)g_pPlayer)->unk9C0, &currentXp, &totalXp);
         }
     } else {
-        v5 = g_noCreationsDownloadedCallback_Run_int;
-        v30 = g_noCreationsDownloadedCallback_Run_float;
-        v29 = g_noCreationsDownloadedCallback_Run_float_2;
+        level = g_noCreationsDownloadedCallback_Run_int;
+        currentXp = g_noCreationsDownloadedCallback_Run_float;
+        totalXp = g_noCreationsDownloadedCallback_Run_float_2;
         g_noCreationsDownloadedCallback_Run_int = -1;
         *(unsigned*)&g_noCreationsDownloadedCallback_Run_float = 0x7f7fffff;
         *(unsigned*)&g_noCreationsDownloadedCallback_Run_float_2 = 0x7f7fffff;
@@ -90,15 +91,15 @@ extern "C" void sub_14094bb30(FxDelegateArgs* self) {
     GFxVal t;
     t.obj = 0;
     t.type = 3;
-    *(double*)&t.value = v5;
+    *(double*)&t.value = level;
     pushArg(args, t);
 
-    float v6 = 0.0f;
-    if (v29 != 0.0f)
-        v6 = (v30 / v29) * 100.0f;
+    float percent = 0.0f;
+    if (totalXp != 0.0f)
+        percent = (currentXp / totalXp) * 100.0f;
     t.obj = 0;
     t.type = 3;
-    *(double*)&t.value = v6;
+    *(double*)&t.value = percent;
     pushArg(args, t);
 
     bool b = false;

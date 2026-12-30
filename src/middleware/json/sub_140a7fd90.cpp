@@ -44,7 +44,7 @@ struct Rec {
 };
 }
 
-extern "C" char sub_140a7fd90(Struct_140a7fd90_a1* parser /* src: GUESS (low) */, Struct_140a7fd90_a2* msg /* src: GUESS (medium) */, unsigned long long* tok /* src: GUESS (medium) */, long long a4) {
+extern "C" char sub_140a7fd90(Struct_140a7fd90_a1* parser /* src: GUESS (low) */, Struct_140a7fd90_a2* msg /* src: GUESS (medium) */, unsigned long long* tok /* src: GUESS (medium) */, long long extraLocation /* src: GUESS (medium) */) {
     Rec r;
     r.s.size = 0;
     r.s.cap = 0xF;
@@ -58,7 +58,7 @@ extern "C" char sub_140a7fd90(Struct_140a7fd90_a1* parser /* src: GUESS (low) */
             src = msg->unk00;
         std_string_assign_0d1b0(&r.s, src, (size_t)msg->unk10);
     }
-    r.c = a4;
+    r.c = extraLocation;
     std_deque_Json_Reader_ErrorInfo_push_back((char*)&parser->errors, &r);
     if (r.s.cap >= 0x10) {
         size_t n = r.s.cap + 1;

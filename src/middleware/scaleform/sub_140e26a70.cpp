@@ -9,6 +9,7 @@ extern "C" unsigned char GFxShape_CheckMonotonicCurveCrossing(
     float x2, float y2,
     float px, float py);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_140e26a70(
     float x0, float y0,
     float x1, float y1,
@@ -46,18 +47,18 @@ extern "C" unsigned char sub_140e26a70(
         b0y = ry;
     }
 
-    float a0x = x2;
-    float a0y = y2;
-    float a2x = rx;
-    float a2y = ry;
+    float startX = x2;
+    float startY = y2;
+    float endX = rx;
+    float endY = ry;
     if (ry > y2) {
-        a0x = rx;
-        a0y = ry;
-        a2x = x2;
-        a2y = y2;
+        startX = rx;
+        startY = ry;
+        endX = x2;
+        endY = y2;
     }
 
-    unsigned char r1 = GFxShape_CheckMonotonicCurveCrossing(a0x, a0y, q1x, q1y, a2x, a2y, px, py);
+    unsigned char r1 = GFxShape_CheckMonotonicCurveCrossing(startX, startY, q1x, q1y, endX, endY, px, py);
     unsigned char r2 = GFxShape_CheckMonotonicCurveCrossing(b0x, b0y, q0x, q0y, b2x, b2y, px, py);
     return r1 ^ r2;
 }

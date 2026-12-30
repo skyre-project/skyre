@@ -23,17 +23,17 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_DeleteObject_aee00(void* p);  // 1413aee00
 extern "C" unsigned long long* bnet_Session_CreateAnonymousRequest_ctor(unsigned long long* self, void** session, long long callback);  // 141434a00
 
-extern "C" unsigned long long* sub_1413aece0(unsigned long long* a1, void** a2, long long callback /* src: GUESS (medium) */) {
+extern "C" unsigned long long* sub_1413aece0(unsigned long long* out /* src: GUESS (medium) */, void** sessionPair /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* r = g_bnet_ModDetails_dtor_pItem(0x23048);
-    Struct_1413aece0_p* p = (Struct_1413aece0_p*)a2[1];
+    Struct_1413aece0_p* p = (Struct_1413aece0_p*)sessionPair[1];
     Pair v = {0, 0};
     if (p) {
         _InterlockedIncrement((volatile long*)&p->unk08);
-        p = (Struct_1413aece0_p*)a2[1];
+        p = (Struct_1413aece0_p*)sessionPair[1];
     }
-    v.a = a2[0];
+    v.a = sessionPair[0];
     v.b = p;
-    a1[0] = (unsigned long long)bnet_Session_CreateAnonymousRequest_ctor((unsigned long long*)r, (void**)&v, callback);
-    a1[1] = (unsigned long long)&bnet_DeleteObject_aee00;
-    return a1;
+    out[0] = (unsigned long long)bnet_Session_CreateAnonymousRequest_ctor((unsigned long long*)r, (void**)&v, callback);
+    out[1] = (unsigned long long)&bnet_DeleteObject_aee00;
+    return out;
 }

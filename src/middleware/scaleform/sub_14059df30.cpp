@@ -63,9 +63,10 @@ struct ArrFunctor {
 };
 }
 
-extern "C" unsigned sub_14059df30(Struct_14059df30_self* a1, Struct_14059df30_src* a2) {
-    Struct_14059df30_self* self = a1;
-    Struct_14059df30_src* src = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned sub_14059df30(Struct_14059df30_self* arrayOwner /* src: GUESS (medium) */, Struct_14059df30_src* sourceEntry /* src: GUESS (medium) */) {
+    Struct_14059df30_self* self = arrayOwner;
+    Struct_14059df30_src* src = sourceEntry;
     ArrFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.owner = self;
@@ -74,10 +75,10 @@ extern "C" unsigned sub_14059df30(Struct_14059df30_self* a1, Struct_14059df30_sr
     Struct_14059df30_e* e = &self->unk00[(size_t)idx];
     e->unk00 = 0;
     e->unk08 = 0;
-    const char* v6 = str_Empty_19;
+    const char* fallbackName = str_Empty_19;
     if (src->unk00)
-        v6 = (const char*)src->unk00;
-    BSString_Set_0d710((BSStr*)e, v6, 0);
+        fallbackName = (const char*)src->unk00;
+    BSString_Set_0d710((BSStr*)e, fallbackName, 0);
     e->unk10 = src->unk10;
     e->unk14 = src->unk14;
     e->unk18 = src->unk18;

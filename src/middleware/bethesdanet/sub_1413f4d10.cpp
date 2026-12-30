@@ -12,15 +12,15 @@ extern "C" void* sub_1414040e0(void* self, char* first, char* last, char* dst);
 extern "C" void* sub_141404140(void* self, char* first, char* last, char* dst);
 extern "C" __declspec(noreturn) void std_vector_Xlen_041c0();
 
-extern "C" char* sub_1413f4d10(char** a1, char* a2) {
-    char* old_begin = a1[0];
-    ptrdiff_t idx = (a2 - old_begin) / 0x68;
-    ptrdiff_t old_size = (a1[1] - old_begin) / 0x68;
+extern "C" char* sub_1413f4d10(char** items /* src: GUESS (medium) */, char* place /* src: GUESS (medium) */) {
+    char* old_begin = items[0];
+    ptrdiff_t idx = (place - old_begin) / 0x68;
+    ptrdiff_t old_size = (items[1] - old_begin) / 0x68;
     if (old_size == 0x276276276276276LL)
         std_vector_Xlen_041c0();
 
     size_t new_size = (size_t)old_size + 1;
-    size_t old_cap = (a1[2] - old_begin) / 0x68;
+    size_t old_cap = (items[2] - old_begin) / 0x68;
     size_t new_cap;
     if (old_cap <= 0x276276276276276ULL - (old_cap >> 1)) {
         new_cap = old_cap + (old_cap >> 1);
@@ -50,23 +50,23 @@ extern "C" char* sub_1413f4d10(char** a1, char* a2) {
         elem[11] = 0;
         elem[12] = 0;
 
-        char* old_end = a1[1];
-        char* cur_begin = a1[0];
-        if (a2 == old_end) {
-            sub_141404140(a1, cur_begin, old_end, new_vec);
+        char* old_end = items[1];
+        char* cur_begin = items[0];
+        if (place == old_end) {
+            sub_141404140(items, cur_begin, old_end, new_vec);
         } else {
-            sub_1414040e0(a1, cur_begin, a2, new_vec);
-            sub_1414040e0(a1, a2, a1[1], new_vec + off_bytes + 0x68);
+            sub_1414040e0(items, cur_begin, place, new_vec);
+            sub_1414040e0(items, place, items[1], new_vec + off_bytes + 0x68);
         }
     } catch (...) {
         throw;
     }
 
-    if (a1[0] && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-        g_bnet_ModDetails_dtor_ptr(a1[0]);
+    if (items[0] && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
+        g_bnet_ModDetails_dtor_ptr(items[0]);
 
-    a1[0] = new_vec;
-    a1[1] = new_vec + new_size * 0x68;
-    a1[2] = new_vec + cap_bytes;
-    return a1[0] + off_bytes;
+    items[0] = new_vec;
+    items[1] = new_vec + new_size * 0x68;
+    items[2] = new_vec + cap_bytes;
+    return items[0] + off_bytes;
 }

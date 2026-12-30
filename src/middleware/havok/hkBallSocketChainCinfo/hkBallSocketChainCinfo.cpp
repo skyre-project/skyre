@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1410b66c0_a1) == 0x10, "Struct_1410b66c0_a1 layout")
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_14325a844;
-extern "C" char* hkpBallSocketChainData_ctor_76830(char* a1);
+extern "C" char* hkpBallSocketChainData_ctor_76830(char* self);
 // 140b76830
 namespace {
 
@@ -58,13 +58,14 @@ struct HkAllocObj {
 }
 
 // sub_1410b66c0  name: hkBallSocketChainCinfo::CreateData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
-// Lazily allocates and constructs an 0x50-byte object at [a1 + 8] under TLS tag 0x32, returning 0x50.
+// locals: src: GUESS (confidence: high) (named from their use)
+// Lazily allocates and constructs an 0x50-byte object at [self + 8] under TLS tag 0x32, returning 0x50.
 __int64 hkBallSocketChainCinfo::CreateData_1410b66c0() {
     SKD_FN(1410b66c0);
-    Struct_1410b66c0_a1* a1 = (Struct_1410b66c0_a1*)this;
+    Struct_1410b66c0_a1* self = (Struct_1410b66c0_a1*)this;
     TagScope scope(0x32);
-    if (!a1->unk08) {
-        a1->unk08 = new HkAllocObj();
+    if (!self->unk08) {
+        self->unk08 = new HkAllocObj();
     }
     return 0x50;
 }

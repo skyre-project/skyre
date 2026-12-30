@@ -36,13 +36,13 @@ extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long lon
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_14013b230(Struct_14013b230_self* self, unsigned long long* a2) {
+extern "C" void* sub_14013b230(Struct_14013b230_self* self, unsigned long long* source /* src: GUESS (medium) */) {
     sub_1417c85a8(self);
     self->__vftable = (void*)std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
-    unsigned long long size = a2[2];
-    char* src = (char*)a2;
-    if (a2[3] >= 0x10u)
-        src = (char*)*a2;
+    unsigned long long size = source[2];
+    char* src = (char*)source;
+    if (source[3] >= 0x10u)
+        src = (char*)*source;
     int unk70 = 0;
     if (size > 0x7FFFFFFFull) {
         sub_10000000000000144();

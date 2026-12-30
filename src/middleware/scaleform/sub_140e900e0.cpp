@@ -222,6 +222,7 @@ inline void ensureNode(char* a1, char** slot, unsigned id) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChainType* chain /* src: GUESS (medium) */, Struct_140e900e0_a3* upperBase /* src: GUESS (medium) */) {
     Struct_140e8fc30* pendingMonotone = (Struct_140e8fc30*)(void*)chain->monotone;
     Struct_140e900e0_v53* curChain = (Struct_140e900e0_v53*)chain;
@@ -236,16 +237,16 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
     unsigned lowerStart = upperBase->unk08;
     unsigned unk0C = unk18->unk0C;
     unsigned leftStyle = unk18->unk04;
-    unsigned v15 = leftStyle;
+    unsigned currentStyle = leftStyle;
     unsigned chainCount = upperBase->unk14;
     char* const pendingStart = (char*)unk18;
-    unsigned v13 = unk08;
+    unsigned prevVertex = unk08;
     unsigned lowerEnd = recFirst((char*)self, unk10);
     unsigned lastUpper = upperBase->unk0C;
     unsigned unk04 = upperBase->unk04;
     unsigned upperNext = *(unsigned*)&((Struct_140e900e0_ret*)(entryAt((char*)self, position)))->unk10;
     Rec16 loc;
-    loc.first = v13;
+    loc.first = prevVertex;
     loc.p = (char*)pendingMonotone;
     Rec16* chainEntry = &loc;
     unsigned chainsLeft = chainCount;
@@ -253,16 +254,16 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
     unsigned isBefore = isBeforeEnd;
     unsigned curRemaining = remaining;
     while (true) {
-        if ((v13 != lowerEnd || (lowerStart != 0xffffffffu && upperNext != 0xffffffffu)) &&
-            (lowerStart != upperNext || (v13 != 0xffffffffu && lowerEnd != 0xffffffffu)) && (v13 != lowerEnd || lowerStart != upperNext)) {
-            if (v15 != unk14) {
+        if ((prevVertex != lowerEnd || (lowerStart != 0xffffffffu && upperNext != 0xffffffffu)) &&
+            (lowerStart != upperNext || (prevVertex != 0xffffffffu && lowerEnd != 0xffffffffu)) && (prevVertex != lowerEnd || lowerStart != upperNext)) {
+            if (currentStyle != unk14) {
                 if (*(unsigned char*)(self->VisibleStyles + unk14))
                     ensureNode((char*)self, &chainEntry->p, unk14);
-                char* v26 = chainEntry->p;
-                if (v13 != 0xffffffffu)
-                    link((char*)self, v26, v13, true);
+                char* linkMonotone = chainEntry->p;
+                if (prevVertex != 0xffffffffu)
+                    link((char*)self, linkMonotone, prevVertex, true);
                 if (lowerEnd != 0xffffffffu)
-                    link((char*)self, v26, lowerEnd, false);
+                    link((char*)self, linkMonotone, lowerEnd, false);
             }
             char* secondMonotone = chainEntry->p;
             if (lowerStart != 0xffffffffu)
@@ -277,11 +278,11 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
         if (unk04 != unk14 || !curChain->unk08) {
             if (*(unsigned char*)(self->VisibleStyles + unk04)) {
                 ensureNode((char*)self, (char**)&curChain->unk08, unk04);
-                char* v35 = (char*)curChain->unk08;
+                char* upperMonotone = (char*)curChain->unk08;
                 if (lowerStart != 0xffffffffu)
-                    link((char*)self, v35, lowerStart, true);
+                    link((char*)self, upperMonotone, lowerStart, true);
                 if (upperNext != 0xffffffffu)
-                    link((char*)self, v35, upperNext, false);
+                    link((char*)self, upperMonotone, upperNext, false);
                 remaining = curRemaining;
                 unk14 = style;
             } else {
@@ -294,7 +295,7 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
         if (remaining) {
             --remaining;
             curRemaining = remaining;
-            v13 = lowerEnd;
+            prevVertex = lowerEnd;
             unk08 = lowerEnd;
             chainEntry = (Rec16*)recAt((char*)self, unk10);
             ++unk10;
@@ -304,17 +305,17 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
                 lowerEnd = unk0C;
             Struct_140e900e0_v42* chainMonotone = (Struct_140e900e0_v42*)chainEntry->p;
             if (chainMonotone) {
-                v15 = chainMonotone->unk14;
+                currentStyle = chainMonotone->unk14;
                 isBefore = isBeforeEnd;
-                leftStyle = v15;
+                leftStyle = currentStyle;
             } else {
                 isBefore = isBeforeEnd;
-                v15 = 0;
+                currentStyle = 0;
                 leftStyle = 0;
             }
         } else {
-            v13 = unk08;
-            v15 = leftStyle;
+            prevVertex = unk08;
+            currentStyle = leftStyle;
         }
         if (chainsLeft) {
             bool isSet = chainsLeft == 1;
@@ -360,12 +361,12 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
         unsigned upperStyle = *(unsigned*)&((Struct_140e900e0_upperEntry*)(*(void**)upperEntry))->unk2C;
         Struct_140e900e0_v56* nextMonotone = (Struct_140e900e0_v56*)chainEntry->p;
         if (nextMonotone && nextMonotone->unk14 == style) {
-            char* v57 = GTessellator_startMonotone_92f80((char*)self, style);
+            char* splitMonotone = GTessellator_startMonotone_92f80((char*)self, style);
             char* copiedMonotone = chainEntry->p;
-            movedMonotone = v57;
+            movedMonotone = splitMonotone;
             chainsAfter = savedChainsAfter;
-            copy = v57;
-            *(B32*)v57 = *(B32*)copiedMonotone;
+            copy = splitMonotone;
+            *(B32*)splitMonotone = *(B32*)copiedMonotone;
             Struct_140e900e0_v59* clearedMonotone = (Struct_140e900e0_v59*)chainEntry->p;
             clearedMonotone->unk00 = 0;
             clearedMonotone->unk08 = 0xffffffffffffffffULL;
@@ -375,27 +376,27 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
         }
         while (true) {
             bool relink = true;
-            char* v60 = 0;
+            char* relinkMonotone = 0;
             if (chainsAfter) {
                 if (upperNext == upperVertex) {
                     relink = false;
                 } else {
                     GTessellator_replaceMonotone_92900((char*)self, upperEntry, style);
-                    v60 = (char*)(void*)upperEntry->monotone;
-                    link((char*)self, v60, currentLower, true);
-                    link((char*)self, v60, currentLower, false);
+                    relinkMonotone = (char*)(void*)upperEntry->monotone;
+                    link((char*)self, relinkMonotone, currentLower, true);
+                    link((char*)self, relinkMonotone, currentLower, false);
                 }
             } else {
                 *(void**)&upperEntry->monotone = movedMonotone;
                 if (movedMonotone) {
                     // straight to the side-id links
                 } else {
-                    v60 = GTessellator_startMonotone_92f80((char*)self, style);
-                    *(void**)&upperEntry->monotone = v60;
+                    relinkMonotone = GTessellator_startMonotone_92f80((char*)self, style);
+                    *(void**)&upperEntry->monotone = relinkMonotone;
                     if (unk08 != 0xffffffffu)
-                        link((char*)self, v60, unk08, true);
+                        link((char*)self, relinkMonotone, unk08, true);
                     if (lowerEnd != 0xffffffffu)
-                        link((char*)self, v60, lowerEnd, false);
+                        link((char*)self, relinkMonotone, lowerEnd, false);
                 }
             }
             if (relink) {
@@ -438,9 +439,9 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
     unsigned long long cnt = self->BaseLines;
     char* last = (char*)&((Struct_140e900e0_unk250_el*)(((char**)self->unk250)[((cnt - 1) >> 4)]))[((cnt - 1) & 0xf)];
     if (pendingStart == last) {
-        unsigned long long v74 = ((Struct_140e900e0_v86*)pendingStart)->unk10;
-        if (v74 < self->PendingEnds)
-            self->PendingEnds = v74;
+        unsigned long long endIndex = ((Struct_140e900e0_v86*)pendingStart)->unk10;
+        if (endIndex < self->PendingEnds)
+            self->PendingEnds = endIndex;
         unsigned long long unk238 = self->BaseLines;
         if (unk238)
             self->BaseLines = unk238 - 1;

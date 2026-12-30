@@ -14,33 +14,34 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void crt_global_delete(void*);  // 141177a80
 
-extern "C" void* sub_140c80b40(hkpMoppAgent* a1, char a2) {
-    hkpMoppAgent* self = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140c80b40(hkpMoppAgent* agent /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    hkpMoppAgent* self = agent;
     *(void**)self = hkpBvTreeAgent_vftable;
-    int v4 = self->collisionPartners.capacityAndFlags;
+    int capFlags = self->collisionPartners.capacityAndFlags;
     self->collisionPartners.size = 0;
-    if (v4 >= 0) {
-        unsigned int n = (unsigned int)v4 & 0x3fffffff;
+    if (capFlags >= 0) {
+        unsigned int n = (unsigned int)capFlags & 0x3fffffff;
         n <<= 4;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->collisionPartners.data, n);
     }
     self->collisionPartners.data = 0;
     self->collisionPartners.capacityAndFlags = 0x80000000;
     *(void**)self = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        crt_global_delete(a1);
-        return a1;
+    if ((flags & 1) == 0)
+        return agent;
+    if ((flags & 4) != 0) {
+        crt_global_delete(agent);
+        return agent;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v6;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v6 = 0x50;
+        allocSize = 0x50;
     else
-        v6 = w;
+        allocSize = w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(a1, v6);
-    return a1;
+    obj->blockFree(agent, allocSize);
+    return agent;
 }

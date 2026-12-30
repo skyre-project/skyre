@@ -14,12 +14,12 @@ typedef void* (*ReleaseFn)(void*);
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14141e510(Struct_14141e510_a1* a1) {
+extern "C" void* sub_14141e510(Struct_14141e510_a1* self /* src: GUESS (high) */) {
     void* result = 0;
     try {
         unsigned long long i = 0;
-        if (*(unsigned long long*)a1) {
-            char* p = (char*)&a1->unk18;
+        if (*(unsigned long long*)self) {
+            char* p = (char*)&self->unk18;
             do {
                 if (*(void**)p) {
                     if (g_bnet_ModDetails_dtor_pItem) {
@@ -33,7 +33,7 @@ extern "C" void* sub_14141e510(Struct_14141e510_a1* a1) {
                 }
                 ++i;
                 p += 0x160;
-            } while (i < *(unsigned long long*)a1);
+            } while (i < *(unsigned long long*)self);
         }
     } catch (...) {
         throw;

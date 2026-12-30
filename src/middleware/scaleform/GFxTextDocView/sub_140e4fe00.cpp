@@ -8,11 +8,11 @@
 extern "C" void sub_140e45510(char* self, void* a2, unsigned long long pos, long long end);
 
 extern "C" void sub_140e4fe00(GFxTextDocView* self /* src: GUESS (medium) */,
-                              GFxTextParagraphFormat* arg2 /* src: GUESS (low) */,
+                              GFxTextParagraphFormat* paragraphFormat /* src: GUESS (low) */,
                               unsigned long long pos /* src: GUESS (low) */,
                               long long end /* src: GUESS (low) */) {
     // +0x10 is a stored pointer (unk10 is typed as uint64 in the header), so it is read as raw bytes
-    sub_140e45510((char*)self->pDocument, arg2, pos, end);
+    sub_140e45510((char*)self->pDocument, paragraphFormat, pos, end);
     // slot 1 (+8) is Run, but it is called here with an int argument, so it is cast to a matching function type
     ((void (*)(GFxTextDocView*, int))self->vtbl->vf1)(self, 1);
 }

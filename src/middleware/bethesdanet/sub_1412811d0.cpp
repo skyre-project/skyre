@@ -26,7 +26,7 @@ typedef unsigned long long u64;
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" void FixedString_WarnUnless_83470(void* a1, char a2, const char* a3);  // 141283470
+extern "C" void FixedString_WarnUnless_83470(void* a1, char condition, const char* message);  // 141283470
 extern "C" int crt_memcpy_s_85e00(void* to, size_t room, const void* from, size_t size);  // 141285e00
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380

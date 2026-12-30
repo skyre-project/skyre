@@ -4,17 +4,17 @@
 #include "global_names.h"  // global names
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
-extern "C" void sub_1413369e0(void** a1) {
+extern "C" void sub_1413369e0(void** self /* src: GUESS (high) */) {
     try {
-        void* v = *a1;
+        void* v = *self;
         if (v) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
                     ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v);
             }
-            *a1 = 0;
-            a1[1] = 0;
-            a1[2] = 0;
+            *self = 0;
+            self[1] = 0;
+            self[2] = 0;
         }
     } catch (...) {
         throw;

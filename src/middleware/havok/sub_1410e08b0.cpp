@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_1410e08b0_a1) == 0x448, "Struct_1410e08b0_a1 layout"
 extern "C" char DAT_141a96c08[];
 extern "C" void hkMemoryAllocator_dtor_aa700(void** a);  // 140aaa700
 
-extern "C" void sub_1410e08b0(Struct_1410e08b0_a1* a1) {
-    *(void**)a1 = hkSolverAllocator_vftable;
-    DeleteCriticalSection((LPCRITICAL_SECTION)&a1->unk440);
-    hkMemoryAllocator_dtor_aa700((void**)a1);
+extern "C" void sub_1410e08b0(Struct_1410e08b0_a1* self /* src: GUESS (high) */) {
+    *(void**)self = hkSolverAllocator_vftable;
+    DeleteCriticalSection((LPCRITICAL_SECTION)&self->unk440);
+    hkMemoryAllocator_dtor_aa700((void**)self);
 }

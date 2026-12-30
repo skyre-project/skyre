@@ -34,6 +34,7 @@ extern "C" float DAT_14186746c;
 extern "C" __m128 DAT_1419ba4b0;
 extern "C" void* DAT_14325a898;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint8_t* sub_1410f4bb0(hkgpConvexHull* self, uint8_t* out /* src: GUESS (medium) */, const __m128* origin, const __m128* direction, float* minFractionInOut, int* planeOut) {
     if (hkgpConvexHull_getDimensions((char*)self) == 3) {
         Struct_1410f4bb0_v10* data = (Struct_1410f4bb0_v10*)self->data;
@@ -70,7 +71,7 @@ extern "C" uint8_t* sub_1410f4bb0(hkgpConvexHull* self, uint8_t* out /* src: GUE
             do {
                 __m128 p = *unk60;
                 __m128 pw = _mm_shuffle_ps(p, p, 0xFF);
-                __m128 v21 = _mm_mul_ps(p, v_a4);
+                __m128 dirScaled = _mm_mul_ps(p, v_a4);
                 __m128 originProducts = _mm_mul_ps(p, v_a3);
 
                 __m128 originPartial = _mm_add_ss(_mm_shuffle_ps(originProducts, originProducts, 0xAA), pw);
@@ -78,8 +79,8 @@ extern "C" uint8_t* sub_1410f4bb0(hkgpConvexHull* self, uint8_t* out /* src: GUE
                 __m128 originDistance = _mm_add_ps(originPartial, originSum);
                 __m128 splatDistance = _mm_shuffle_ps(originDistance, originDistance, 0x00);
 
-                __m128 v24_b = _mm_add_ss(_mm_shuffle_ps(v21, v21, 0x55), v21);
-                __m128 directionDistance = _mm_add_ss(_mm_shuffle_ps(v21, v21, 0xAA), v24_b);
+                __m128 v24_b = _mm_add_ss(_mm_shuffle_ps(dirScaled, dirScaled, 0x55), dirScaled);
+                __m128 directionDistance = _mm_add_ss(_mm_shuffle_ps(dirScaled, dirScaled, 0xAA), v24_b);
                 __m128 v28_vec = _mm_shuffle_ps(directionDistance, directionDistance, 0x00);
 
                 __m128 v28_sq_vec = _mm_mul_ps(v28_vec, v28_vec);

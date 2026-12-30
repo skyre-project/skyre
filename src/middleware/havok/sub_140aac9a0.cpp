@@ -15,16 +15,17 @@ extern "C" void hkBufferedStreamWriter_flush(hkBufferedStreamWriter* self);  // 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkMemoryRouter_alignedFree(void* a, void* b);  // 140aa39e0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140aac9a0(hkBufferedStreamWriter* self) {
     *(void**)self = hkBufferedStreamWriter_vftable;
     hkBufferedStreamWriter_flush(self);
-    hkStreamWriter* v2 = self->stream;
-    if (v2)
-        hkReferencedObject_RemoveReference((RefObj*)v2);
+    hkStreamWriter* innerStream = self->stream;
+    if (innerStream)
+        hkReferencedObject_RemoveReference((RefObj*)innerStream);
     if (self->ownBuffer) {
-        void* v3 = self->buf;
+        void* bufMem = self->buf;
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryRouter_alignedFree(Value->heap, v3);
+        hkMemoryRouter_alignedFree(Value->heap, bufMem);
     }
     *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

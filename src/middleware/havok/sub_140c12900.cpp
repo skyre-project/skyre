@@ -20,11 +20,11 @@ extern "C" void hkContainerTempAllocator_Allocator_bufFree(void* vt, void* p, un
 extern "C" char PTR_vftable_1420bce00[];
 extern "C" char PTR_vftable_1420bce08[];
 
-extern "C" void sub_140c12900(Struct_140c126f0* p1, long long* p2, int n, Struct_140c12900_p4* p4) {
-    int* src = (int*)p1->unk00;
-    int cnt1 = p1->unk08;
+extern "C" void sub_140c12900(Struct_140c126f0* indexList /* src: GUESS (medium) */, long long* permMap /* src: GUESS (medium) */, int n, Struct_140c12900_p4* outArr /* src: GUESS (medium) */) {
+    int* src = (int*)indexList->unk00;
+    int cnt1 = indexList->unk08;
     for (int i = 0; i < cnt1; ++i) {
-        src[i] = ((int*)(*p2))[(long long)src[i]];
+        src[i] = ((int*)(*permMap))[(long long)src[i]];
     }
     unsigned int* w = nullptr;
     int cap = 0;
@@ -37,24 +37,24 @@ extern "C" void sub_140c12900(Struct_140c126f0* p1, long long* p2, int n, Struct
     if (n > 0) {
         for (int k = 0; k < n; ++k) w[k] = 0;
     }
-    int cnt4 = ((long long*)p4)[1];
+    int cnt4 = ((long long*)outArr)[1];
     for (int k = 0; k < cnt4; ++k) {
-        int* idx = (int*)*p2;
-        int key = *(int*)(*p2 + 0);
+        int* idx = (int*)*permMap;
+        int key = *(int*)(*permMap + 0);
         (void)idx;
         (void)key;
-        w[((int*)*p2)[k]] = w[((int*)*p2)[k]] + ((int*)*(long long*)p4)[k];
+        w[((int*)*permMap)[k]] = w[((int*)*permMap)[k]] + ((int*)*(long long*)outArr)[k];
     }
-    unsigned int uVar9 = p4->unk0C & 0x3FFFFFFFu;
+    unsigned int uVar9 = outArr->unk0C & 0x3FFFFFFFu;
     if ((int)uVar9 < n) {
         int iVar1 = uVar9 * 2;
         int iVar2 = n;
         if (n < iVar1) iVar2 = iVar1;
-        hkArrayUtil_reserve(PTR_vftable_1420bce08, p4, iVar2, 4);
+        hkArrayUtil_reserve(PTR_vftable_1420bce08, outArr, iVar2, 4);
     }
-    p4->unk08 = n;
+    outArr->unk08 = n;
     for (int k = 0; k < n; ++k) {
-        ((int*)*(long long*)p4)[k] = w[k];
+        ((int*)*(long long*)outArr)[k] = w[k];
     }
     if (capv >= 0) {
         hkContainerTempAllocator_Allocator_bufFree(PTR_vftable_1420bce00, w, (unsigned int)capv << 2);

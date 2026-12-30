@@ -36,22 +36,22 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 
-extern "C" void sub_141479b90(Struct_141479b90_a1* a1) {
-    *(void**)(a1) = DAT_141b1f460;
-    a1->secondVtbl = DAT_141b1f4b0;
-    a1->async_vtbl = DAT_141b1f4c0;
-    bnet_Subscription_Detach((char*)&a1->async_vtbl);
-    if (a1->event)
-        (*(void (**)(void*))(&a1->unk1D8))(a1->event);
-    if (*(void (**)(void*))(&a1->unk1C0))
-        (*(void (**)(void*))(&a1->unk1C0))(a1->callback_object);
-    a1->callback_object = nullptr;
-    if (*(void (**)(void*))(&a1->unk1B0))
-        (*(void (**)(void*))(&a1->unk1B0))(a1->unk1A8);
-    a1->unk1A8 = nullptr;
-    a1->async_vtbl = bnet_impl_Observable_AsyncOperation_vftable;
-    bnet_Subscription_Detach((char*)&a1->async_vtbl);
-    CRT_EHVectorDestructorIterator(&a1->queues, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    a1->queuesVtbl = bnet_IProducerConsumerQueue_Job_vftable;
-    bnet_TaskList_dtor((void**)a1);
+extern "C" void sub_141479b90(Struct_141479b90_a1* self /* src: GUESS (high) */) {
+    *(void**)(self) = DAT_141b1f460;
+    self->secondVtbl = DAT_141b1f4b0;
+    self->async_vtbl = DAT_141b1f4c0;
+    bnet_Subscription_Detach((char*)&self->async_vtbl);
+    if (self->event)
+        (*(void (**)(void*))(&self->unk1D8))(self->event);
+    if (*(void (**)(void*))(&self->unk1C0))
+        (*(void (**)(void*))(&self->unk1C0))(self->callback_object);
+    self->callback_object = nullptr;
+    if (*(void (**)(void*))(&self->unk1B0))
+        (*(void (**)(void*))(&self->unk1B0))(self->unk1A8);
+    self->unk1A8 = nullptr;
+    self->async_vtbl = bnet_impl_Observable_AsyncOperation_vftable;
+    bnet_Subscription_Detach((char*)&self->async_vtbl);
+    CRT_EHVectorDestructorIterator(&self->queues, 0x40, 2, bnet_JobShard_dtor_f9f20);
+    self->queuesVtbl = bnet_IProducerConsumerQueue_Job_vftable;
+    bnet_TaskList_dtor((void**)self);
 }

@@ -25,6 +25,7 @@ extern "C" void GASRectangleObject_GetProperties_a8cf0(char* self, char* env, do
 extern "C" char DAT_141a2d4e8[];
 extern "C" double DAT_141b5be38;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140da5ec0(GASFnCall* fnCall) {
     if (fnCall->NArgs <= 1) {
         Struct_140d18bb0* result = (Struct_140d18bb0*)fnCall->Result;
@@ -33,28 +34,28 @@ extern "C" char sub_140da5ec0(GASFnCall* fnCall) {
         result->unk08 = 0;
     } else {
         char buffer[32];
-        char v17[32];
+        char pointArgument[32];
         void* p = GASFnCall_Arg(fnCall, 0);
-        GASValue_ctor_0b700(v17, (char*)p);
+        GASValue_ctor_0b700(pointArgument, (char*)p);
         p = GASFnCall_Arg(fnCall, 1);
         GASValue_ctor_0b700(buffer, (char*)p);
         if (GASFnCall_CheckThisPtr((void**)fnCall, 0x11)) {
             char* thisPtr = (char*)fnCall->ThisPtr;
-            char* v6 = thisPtr - 0x20;
+            char* rectBase = thisPtr - 0x20;
             if (!thisPtr)
-                v6 = 0;
-            // splitlocal_fix: retail stack record rsp+0x20..0x40 {v14 +0x0, v15 +0x10} as ONE object (were separate locals)
+                rectBase = 0;
+            // splitlocal_fix: retail stack record rsp+0x20..0x40 {lowerCorner +0x0, v15 +0x10} as ONE object (were separate locals)
             alignas(16) unsigned char slf_v14[0x0 + 0x20];
             using slf_v14_t0 = __m128d;
-            slf_v14_t0& v14 = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x0 + 0x0);
-            static_assert(sizeof(slf_v14_t0) <= 0x10, "splitlocal_fix: v14 overruns its retail slot");
+            slf_v14_t0& lowerCorner = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x0 + 0x0);
+            static_assert(sizeof(slf_v14_t0) <= 0x10, "splitlocal_fix: lowerCorner overruns its retail slot");
             using slf_v14_t1 = __m128d;
             slf_v14_t1& upperCorner = *reinterpret_cast<slf_v14_t1*>(slf_v14 + 0x0 + 0x10);
             static_assert(sizeof(slf_v14_t1) <= 0x10, "splitlocal_fix: v15 overruns its retail slot");
-            v14 = _mm_setzero_pd();
+            lowerCorner = _mm_setzero_pd();
             upperCorner = _mm_setzero_pd();
-            GASRectangleObject_GetProperties_a8cf0(v6, (char*)fnCall->Env, (double*)&v14);
-            double pointX = GASValue_ToNumber((Val*)v17, (char*)fnCall->Env);
+            GASRectangleObject_GetProperties_a8cf0(rectBase, (char*)fnCall->Env, (double*)&lowerCorner);
+            double pointX = GASValue_ToNumber((Val*)pointArgument, (char*)fnCall->Env);
             double pointY = GASValue_ToNumber((Val*)buffer, (char*)fnCall->Env);
             double v15lo = _mm_cvtsd_f64(upperCorner);
             if (pointX == v15lo)
@@ -62,19 +63,19 @@ extern "C" char sub_140da5ec0(GASFnCall* fnCall) {
             double upperY = _mm_cvtsd_f64(_mm_unpackhi_pd(upperCorner, upperCorner));
             if (pointY == upperY)
                 pointY = pointY + kDouble_1;
-            double v14lo = _mm_cvtsd_f64(v14);
-            double v14hi = _mm_cvtsd_f64(_mm_unpackhi_pd(v14, v14));
+            double v14lo = _mm_cvtsd_f64(lowerCorner);
+            double v14hi = _mm_cvtsd_f64(_mm_unpackhi_pd(lowerCorner, lowerCorner));
             bool unk08 = v15lo >= pointX && pointX >= v14lo && upperY >= pointY && pointY >= v14hi;
             Struct_140d18bb0* result = (Struct_140d18bb0*)fnCall->Result;
             GASValue_DropRefs((unsigned char*)result);
             result->unk00 = 2;
             result->unk08 = unk08;
             GASValue_dtor(buffer);
-            GASValue_dtor(v17);
+            GASValue_dtor(pointArgument);
         } else {
             GASFnCall_ThisPtrError((char*)fnCall, str_Rectangle, 0, 0);
             GASValue_dtor(buffer);
-            GASValue_dtor(v17);
+            GASValue_dtor(pointArgument);
         }
     }
     __assume(0);

@@ -98,13 +98,14 @@ struct ParamGuard {
 
 }  // namespace
 
-extern "C" long long sub_140599550(char* a1) {
-    ParamGuard pg{a1};
-    long long v2 = 0;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_140599550(char* contentRef /* src: GUESS (low) */) {
+    ParamGuard pg{contentRef};
+    long long missingCount = 0;
 
-    MarketplaceContent* v3 = (MarketplaceContent*)FindMarketplaceContent(a1);
-    if (!v3) {
-        return v2;
+    MarketplaceContent* contentObj = (MarketplaceContent*)FindMarketplaceContent(contentRef);
+    if (!contentObj) {
+        return missingCount;
     }
 
     Node* cur = (Node*)g_MissingContent_CancelAndClear_pNode;
@@ -119,15 +120,15 @@ extern "C" long long sub_140599550(char* a1) {
     g_MissingContent_CancelAndClear_pNode = nullptr;
 
     uint32_t i = 0;
-    if (v3->unkE0.size > 0) {
+    if (contentObj->unkE0.size > 0) {
         do {
-            const Entry* src = (const Entry*)&((Struct_140599550_unkE0_data_el*)v3->unkE0.data)[i];
+            const Entry* src = (const Entry*)&((Struct_140599550_unkE0_data_el*)contentObj->unkE0.data)[i];
             Entry temp(*src);
 
-            MarketplaceContent* v10 = (MarketplaceContent*)FindMarketplaceContent((char*)&temp);
-            if (v10) {
+            MarketplaceContent* dependencyContent = (MarketplaceContent*)FindMarketplaceContent((char*)&temp);
+            if (dependencyContent) {
                 Rec rec;
-                BSPlatform_ContentId_ContentId_Copy(&rec, (const Rec*)&v10->unk08[0]);
+                BSPlatform_ContentId_ContentId_Copy(&rec, (const Rec*)&dependencyContent->unk08[0]);
                 if (!InstalledContent_HasEntry(g_pInstalledContent, (char*)&rec)) {
                     Node* head = (Node*)g_MissingContent_CancelAndClear_pNode;
                     Node* n = new Node(temp);
@@ -153,21 +154,21 @@ extern "C" long long sub_140599550(char* a1) {
                 }
             }
             ++i;
-        } while (i < v3->unkE0.size);
+        } while (i < contentObj->unkE0.size);
 
         Node* it = (Node*)g_MissingContent_CancelAndClear_pNode;
         if (it) {
             do {
-                ++v2;
+                ++missingCount;
                 it = it->next;
             } while (it);
-            sub_1405983c0(a1, v2);
-            v2 = MissingContent_LoadNext();
-            return v2;
+            sub_1405983c0(contentRef, missingCount);
+            missingCount = MissingContent_LoadNext();
+            return missingCount;
         }
     }
 
-    SetMarketplaceContentInstalled(a1, 1, 1);
+    SetMarketplaceContentInstalled(contentRef, 1, 1);
     BSPlatform_NotifyCreationsAllDownloaded();
-    return v2;
+    return missingCount;
 }

@@ -22,12 +22,12 @@ struct Functor {
 };
 }
 
-extern "C" char sub_14011fc70(Struct_14011fc70_a1* a1, unsigned int a2) {
+extern "C" char sub_14011fc70(Struct_14011fc70_a1* arrayRoot /* src: GUESS (medium) */, unsigned int reserveCount /* src: GUESS (medium) */) {
     try {
         Functor f;
         f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.self = (char*)a1;
-        return BSTArrayBase_InitialReserve((char*)&a1->unk10, (void***)&f, a2, 0x28);
+        f.self = (char*)arrayRoot;
+        return BSTArrayBase_InitialReserve((char*)&arrayRoot->unk10, (void***)&f, reserveCount, 0x28);
     } catch (...) {
         throw;
     }

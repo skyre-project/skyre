@@ -85,7 +85,7 @@ struct ObjRef {
 
 }
 
-extern "C" __int64 sub_14099a680(Struct_14099a680_a1* object /* src: GUESS (low) */, int* handlePtr /* src: GUESS (medium) */, int a3, int a4, const char* str /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14099a680(Struct_14099a680_a1* object /* src: GUESS (low) */, int* handlePtr /* src: GUESS (medium) */, int kind /* src: GUESS (medium) */, int a4, const char* str /* src: GUESS (medium) */) {
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = (char*)object;
@@ -98,14 +98,14 @@ extern "C" __int64 sub_14099a680(Struct_14099a680_a1* object /* src: GUESS (low)
         rec->unk08 = unk08;
         char** unk10 = (char**)&rec->unk10;
         BGSLocalizedString_ctor(&rec->unk10);
-        rec->unk18 = a3;
+        rec->unk18 = kind;
         rec->unk1C = a4;
         rec->unk20 = -1;
         rec->unk28 = 0;
         rec->unk30 = 1;
         if (str && *str) {
             UpdateTaggedString(unk10, str);
-        } else if (!a3 && a4 == 1) {
+        } else if (!kind && a4 == 1) {
             Struct_14099a680_v19* targetRef = 0;
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&rec->unk08, (char**)&targetRef);
             ObjRef g;

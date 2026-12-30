@@ -18,32 +18,33 @@ struct Struct_140e620d0_a1 {
 };
 static_assert(sizeof(Struct_140e620d0_a1) == 0x30, "Struct_140e620d0_a1 layout");
 }
-extern "C" long long sub_140e620d0(GFxAmpMovieInstructionStats__ScriptBufferStats* a1, char** a2);
+extern "C" long long sub_140e620d0(GFxAmpMovieInstructionStats__ScriptBufferStats* bufferStats, char** stream);
 
 typedef long long (*WriteFn)(void*, void*, unsigned long long);
 
-extern "C" long long sub_140e620d0(GFxAmpMovieInstructionStats__ScriptBufferStats* a1, char** a2) {
-    unsigned int v9;
-    v9 = a1->SwdHandle;
-    (*(WriteFn*)(*a2 + 0x48))(a2, &v9, 4);
-    v9 = a1->BufferOffset;
-    (*(WriteFn*)(*a2 + 0x48))(a2, &v9, 4);
-    v9 = a1->BufferLength;
-    (*(WriteFn*)(*a2 + 0x48))(a2, &v9, 4);
-    v9 = *(unsigned int*)&((Struct_140e620d0_a1*)a1)->unk28;
-    long long result = (*(WriteFn*)(*a2 + 0x48))(a2, &v9, 4);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140e620d0(GFxAmpMovieInstructionStats__ScriptBufferStats* bufferStats /* src: GUESS (medium) */, char** stream /* src: GUESS (medium) */) {
+    unsigned int fieldValue;
+    fieldValue = bufferStats->SwdHandle;
+    (*(WriteFn*)(*stream + 0x48))(stream, &fieldValue, 4);
+    fieldValue = bufferStats->BufferOffset;
+    (*(WriteFn*)(*stream + 0x48))(stream, &fieldValue, 4);
+    fieldValue = bufferStats->BufferLength;
+    (*(WriteFn*)(*stream + 0x48))(stream, &fieldValue, 4);
+    fieldValue = *(unsigned int*)&((Struct_140e620d0_a1*)bufferStats)->unk28;
+    long long result = (*(WriteFn*)(*stream + 0x48))(stream, &fieldValue, 4);
     unsigned long long i = 0;
-    if (((Struct_140e620d0_a1*)a1)->unk28) {
+    if (((Struct_140e620d0_a1*)bufferStats)->unk28) {
         unsigned long long off = 0;
         do {
-            unsigned int e = *(unsigned int*)(*(char**)&a1->InstructionTimesArray + off);
-            v9 = e;
-            (*(WriteFn*)(*a2 + 0x48))(a2, &v9, 4);
-            unsigned long long q = ((Struct_140e620d0_InstructionTimesArray*)((char*)(*(char**)&a1->InstructionTimesArray) + off))->unk08;
-            result = (*(WriteFn*)(*a2 + 0x48))(a2, &q, 8);
+            unsigned int e = *(unsigned int*)(*(char**)&bufferStats->InstructionTimesArray + off);
+            fieldValue = e;
+            (*(WriteFn*)(*stream + 0x48))(stream, &fieldValue, 4);
+            unsigned long long q = ((Struct_140e620d0_InstructionTimesArray*)((char*)(*(char**)&bufferStats->InstructionTimesArray) + off))->unk08;
+            result = (*(WriteFn*)(*stream + 0x48))(stream, &q, 8);
             ++i;
             off += 0x10;
-        } while (i < ((Struct_140e620d0_a1*)a1)->unk28);
+        } while (i < ((Struct_140e620d0_a1*)bufferStats)->unk28);
     }
     return result;
 }

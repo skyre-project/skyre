@@ -38,24 +38,24 @@ extern "C" void FixedString_FixedString_Move_4aca0(void*, void*);  // 14144aca0
 extern "C" void* FixedString_ctor_52650(void*, void*);  // 141452650
 extern "C" void move_constructor_72d10(void*, void*);  // 141472d10
 
-extern "C" void* sub_141473060(void* a1, void* other /* src: GUESS (medium) */) {
-    CopyGuard g = {(char*)a1};
-    Struct_141473060_self* self = (Struct_141473060_self*)a1;
+extern "C" void* sub_141473060(void* dest /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
+    CopyGuard g = {(char*)dest};
+    Struct_141473060_self* self = (Struct_141473060_self*)dest;
     Struct_141473060_src* src = (Struct_141473060_src*)other;
-    bnet_Catalog_Fulfillment_dtor(a1);
+    bnet_Catalog_Fulfillment_dtor(dest);
     int v = src->unk238;
     self->unk238 = v;
     if (v != 0x7fffffff) {
         if (v) {
             if (v == 1) {
-                FixedString_FixedString_Move_4aca0(a1, other);
+                FixedString_FixedString_Move_4aca0(dest, other);
                 FixedString_FixedString_Move_4aca0(&self->unk30, &src->unk30);
                 self->unk60 = src->unk60;
                 FixedString_ctor_52650(&self->unk68, &src->unk68);
             }
         } else {
-            move_constructor_72d10(a1, other);
+            move_constructor_72d10(dest, other);
         }
     }
-    return a1;
+    return dest;
 }

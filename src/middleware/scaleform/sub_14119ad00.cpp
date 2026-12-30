@@ -30,7 +30,7 @@ struct JmpBufWrap {
 
 extern "C" void png_set_filter_heuristics(PngFilterCtx* png_ptr, int heuristic_method, int num_weights, const double* filter_weights, const double* filter_costs);  // 1411995c0
 extern "C" void png_warning_a16f0(void* png_ptr, const char* msg);  // 1411a16f0
-extern "C" void png_set_write_fn(void* readContext, void* a2, void* writeDataFn, void* outputFlushFn);  // 1411a17d0
+extern "C" void png_set_write_fn(void* readContext, void* ioState, void* writeDataFn, void* outputFlushFn);  // 1411a17d0
 extern "C" char* sub_1411a6db0(int type);
 extern "C" void sub_1411a6e60(char* a);
 extern "C" void* png_malloc(char* ctx, unsigned size);  // 1411a6f40

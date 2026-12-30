@@ -25,10 +25,11 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140ae4f40(Obj* self, unsigned char flags) {
-    void* v4 = ((Struct_140ae4f40_self*)self)->unk30;
-    if (v4)
-        hkReferencedObject_RemoveReference((RefObj*)v4);
+    void* payload = ((Struct_140ae4f40_self*)self)->unk30;
+    if (payload)
+        hkReferencedObject_RemoveReference((RefObj*)payload);
     ((Struct_140ae4f40_self*)self)->unk30 = 0;
     hkbNode_dtor_d1a70(self);
     if ((flags & 1) == 0)
@@ -37,14 +38,14 @@ extern "C" void* sub_140ae4f40(Obj* self, unsigned char flags) {
         ((void (*)(void*, unsigned))crt_global_delete)(self, 0x60);
         return self;
     }
-    unsigned short v5 = ((Struct_140ae4f40_self*)self)->unk08;
-    unsigned v6;
-    if (v5 == 0xFFFF)
-        v6 = 0x60;
+    unsigned short memSize = ((Struct_140ae4f40_self*)self)->unk08;
+    unsigned allocSize;
+    if (memSize == 0xFFFF)
+        allocSize = 0x60;
     else
-        v6 = v5;
+        allocSize = memSize;
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = v->heap;
-    obj->blockFree(self, v6);
+    obj->blockFree(self, allocSize);
     return self;
 }

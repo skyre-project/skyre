@@ -20,14 +20,15 @@ struct StrGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400ef3a0(void) {
     {
         StrGuard g;
         char* key = (char*)BSFixedString_ctor_b0f90((char**)&g, str_BSUIScaleformData);
         DAT_14333b040 = (void*)AutoRegisterFactory_BSTDerivedCreator_BSUIScaleformData_IUIMessageData_BSTCreateFactoryManager_BSFixedString_I;
-        void* v5 = (void*)&DAT_14333b040;
+        void* factoryRef = (void*)&DAT_14333b040;
         char inserted;
-        BSTScatterTable_Insert_8e860((char*)MessageDataFactoryManager_GetSingleton() + 8, key, (void**)&v5, &inserted, 0xFFFFFFFFFFFFFFFEull);
+        BSTScatterTable_Insert_8e860((char*)MessageDataFactoryManager_GetSingleton() + 8, key, (void**)&factoryRef, &inserted, 0xFFFFFFFFFFFFFFFEull);
         DAT_14333b040 = (void*)AutoRegisterCreator_BSUIScaleformData_BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_vftable;
     }
     return crt_atexit(sub_1417b5290);

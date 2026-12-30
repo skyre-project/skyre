@@ -29,12 +29,13 @@ extern "C" char DAT_141a28190[];
 extern "C" char DAT_141a28238[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" GVClass_141a28240* sub_140d11d70(GVClass_141a28240* self, char flags) {
     *(void**)self = GASPrototype_GASObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASObject_GASEnvironment_vftable_20;
-    Struct_140d11d70_v4* v4 = (Struct_140d11d70_v4*)((Struct_140d11d70_self*)self)->unk68;
-    v4->unk00 = GASPrototype_GASObject_GASEnvironment_vftable_68;
-    GASPrototypeBase_dtor((Rec*)v4);
+    Struct_140d11d70_v4* subObject = (Struct_140d11d70_v4*)((Struct_140d11d70_self*)self)->unk68;
+    subObject->unk00 = GASPrototype_GASObject_GASEnvironment_vftable_68;
+    GASPrototypeBase_dtor((Rec*)subObject);
     GASObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

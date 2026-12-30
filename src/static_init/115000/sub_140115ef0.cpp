@@ -11,12 +11,12 @@ static_assert(sizeof(Struct_140115ef0_v7) == 0x28, "Struct_140115ef0_v7 layout")
 }
 struct Node;
 extern "C" char* StringInternMap_CreateNode(void* a, void* b, long long** c);  // 140116010
-extern "C" Node** MapU64_InsertHint(void* a1, Node** out, Node* where, unsigned long long* key, Node* nn);  // 140116050
+extern "C" Node** MapU64_InsertHint(void* treeRoot, Node** out, Node* where, unsigned long long* key, Node* nn);  // 140116050
 
 // Calls sub_140116010 then sub_140116050 on the result; returns the second argument.
-extern "C" void* sub_140115ef0(void* a1, void* a2, Node* a3, void* unusedArg /* src: GUESS (low) */, long long** keyArgs /* src: GUESS (medium) */) {
-    Struct_140115ef0_v7* newNode = (Struct_140115ef0_v7*)StringInternMap_CreateNode(a1, a2, keyArgs);
+extern "C" void* sub_140115ef0(void* internMap /* src: GUESS (medium) */, void* insertOut /* src: GUESS (medium) */, Node* hintNode /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, long long** keyArgs /* src: GUESS (medium) */) {
+    Struct_140115ef0_v7* newNode = (Struct_140115ef0_v7*)StringInternMap_CreateNode(internMap, insertOut, keyArgs);
     void* unusedMap = nullptr;    // HARMLESS: rcx is the dead this of a std::map over a fixed global (callee re-derives the tree from DAT_14369ad38; rcx only forwarded/home-spilled)
-    MapU64_InsertHint(unusedMap, (Node**)a2, a3, (unsigned long long*)&newNode->unk20, (Node*)newNode);
-    return a2;
+    MapU64_InsertHint(unusedMap, (Node**)insertOut, hintNode, (unsigned long long*)&newNode->unk20, (Node*)newNode);
+    return insertOut;
 }

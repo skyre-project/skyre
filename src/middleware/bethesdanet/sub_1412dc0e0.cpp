@@ -27,23 +27,23 @@ extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14
 extern "C" unsigned long long wcslen16(void* a);  // 14128ebf0
 extern "C" void FixedStringW_48_Append(long long* self, const unsigned short* src, unsigned long long n);  // 1412ddcc0
 
-extern "C" void* sub_1412dc0e0(void* a1, void* a2) {
-    Struct_1412dc0e0_p* p = (Struct_1412dc0e0_p*)a1;
-    unsigned long long ai = (unsigned long long)a2;
+extern "C" void* sub_1412dc0e0(void* dest /* src: GUESS (medium) */, void* wideText /* src: GUESS (medium) */) {
+    Struct_1412dc0e0_p* p = (Struct_1412dc0e0_p*)dest;
+    unsigned long long ai = (unsigned long long)wideText;
     p->unk00 = 0;
     p->unk08 = 0;
     p->unk10 = 0;
     p->unk18 = 0;
     p->unk20 = 0;
     p->unk08 = p->unk00;
-    if (a2) {
-        unsigned long long n = wcslen16(a2);
-        FixedStringW_48_Append((long long*)a1, (const unsigned short*)a2, n);
+    if (wideText) {
+        unsigned long long n = wcslen16(wideText);
+        FixedStringW_48_Append((long long*)dest, (const unsigned short*)wideText, n);
     } else if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, ai + 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)(unsigned long long)(unsigned)(ai + 3), str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
         if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
             bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
     }
-    return a1;
+    return dest;
 }

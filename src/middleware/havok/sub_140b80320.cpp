@@ -34,7 +34,8 @@ extern "C" void hkAlgorithm_quickSortRecursive_Struct_entry(void* p, unsigned lo
 extern "C" void sub_140b804c0(void);
 extern "C" void RefCountedObject_Release(void* p);  // 140aa2890
 
-extern "C" void sub_140b80320(Struct_140b80320_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b80320(Struct_140b80320_a1* pending /* src: GUESS (medium) */) {
     struct Hold {
         void** p;
         int n;
@@ -43,18 +44,18 @@ extern "C" void sub_140b80320(Struct_140b80320_a1* a1) {
     h.p = nullptr;
     h.n = 0;
     h.cap = 0x80000000;
-    while (a1->unk30) {
+    while (pending->unk30) {
         h.p = nullptr;
         h.n = 0;
         h.cap = 0x80000000;
-        sub_140b80a00((char*)&h, (char*)&a1->unk28);
-        a1->unk10->unkF4 = 0;
-        int cnt = a1->unk34 & 0x3fffffff;
+        sub_140b80a00((char*)&h, (char*)&pending->unk28);
+        pending->unk10->unkF4 = 0;
+        int cnt = pending->unk34 & 0x3fffffff;
         if (cnt < 0x10) {
-            int v2 = 0x10;
+            int newCap = 0x10;
             if (cnt * 2 > 0x10)
-                v2 = cnt * 2;
-            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->unk28, v2, 0x18);
+                newCap = cnt * 2;
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&pending->unk28, newCap, 0x18);
         }
         int n = h.n;
         void** arr = h.p;

@@ -25,20 +25,21 @@ extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_140ad1e00(Obj* a1, unsigned a2, hkReferencedObject* a3, hkpSimulationIsland* a4) {
-    unsigned char f = a2;
-    hkStringPtr_dtor(((Struct_140ad1e00_a1*)a1)->unk38, a2, a3, a4);
-    hkbNode_dtor_d1a70(a1);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140ad1e00(Obj* self /* src: GUESS (high) */, unsigned deleteFlags /* src: GUESS (high) */, hkReferencedObject* a3, hkpSimulationIsland* a4) {
+    unsigned char f = deleteFlags;
+    hkStringPtr_dtor(((Struct_140ad1e00_a1*)self)->unk38, deleteFlags, a3, a4);
+    hkbNode_dtor_d1a70(self);
     if (!(f & 1))
-        return a1;
+        return self;
     if (f & 4) {
-        ((void (*)(void*, unsigned))crt_global_delete)(a1, 0x48);
-        return a1;
+        ((void (*)(void*, unsigned))crt_global_delete)(self, 0x48);
+        return self;
     }
-    unsigned short w = ((Struct_140ad1e00_a1*)a1)->unk08;
-    unsigned v7 = (w == 0xFFFF) ? 0x48u : (unsigned)w;
+    unsigned short w = ((Struct_140ad1e00_a1*)self)->unk08;
+    unsigned allocSize = (w == 0xFFFF) ? 0x48u : (unsigned)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v7);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

@@ -23,10 +23,10 @@ static_assert(sizeof(Struct_141343b40_p) == 0x31A0, "Struct_141343b40_p layout")
 
 extern "C" void bnet_WinHttpTransport_CloseRequestHandle(void* self);  // 1413437f0
 
-extern "C" void sub_141343b40(void* self, Struct_141343b40_a2* a2) {
+extern "C" void sub_141343b40(void* self, Struct_141343b40_a2* result /* src: GUESS (medium) */) {
     Struct_141343b40_p* p = (Struct_141343b40_p*)self;
     if (p->unk319C == 0) {
-        unsigned v = a2->unk08;
+        unsigned v = result->unk08;
         if (v) {
             p->unk319C = v;
             if (!(*(unsigned char (**)(void*))(*(char**)self + 0x30))(self)) {

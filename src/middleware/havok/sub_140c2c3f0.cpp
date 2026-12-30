@@ -57,25 +57,25 @@ extern "C" void* sub_140c2c3f0(Opaque_140c2c3f0_a1* object /* src: GUESS (low) *
     void* result = 0;
     tab.n = 0;
     tab.m = 1;
-    char* v11 = hkCachedHashMap_getIterator_b59a0((char*)&savedTypeReg->unk10);
-    hkCachedHashMap_isValid((char*)&savedTypeReg->unk10, (char*)&typeReg, v11);
+    char* iter = hkCachedHashMap_getIterator_b59a0((char*)&savedTypeReg->unk10);
+    hkCachedHashMap_isValid((char*)&savedTypeReg->unk10, (char*)&typeReg, iter);
     while ((char)typeReg) {
-        char* typeValue = hkCachedHashMap_getValue((char*)&savedTypeReg->unk10, v11);
-        char* key = hkCachedHashMap_getKey((char*)&savedTypeReg->unk10, v11);
+        char* typeValue = hkCachedHashMap_getValue((char*)&savedTypeReg->unk10, iter);
+        char* key = hkCachedHashMap_getKey((char*)&savedTypeReg->unk10, iter);
         hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&tab, key, typeValue);
-        v11 = hkCachedHashMap_hkStringMapOperations_getNext((char*)&savedTypeReg->unk10, v11);
-        hkCachedHashMap_isValid((char*)&savedTypeReg->unk10, (char*)&typeReg, v11);
+        iter = hkCachedHashMap_hkStringMapOperations_getNext((char*)&savedTypeReg->unk10, iter);
+        hkCachedHashMap_isValid((char*)&savedTypeReg->unk10, (char*)&typeReg, iter);
     }
     void* packfileData = loadPackfile(object, details, errorOut, &reg, options);
     if (packfileData) {
         hkDataWorldNative_ctor(worldStorage, 0);
         SetReferencedObject_At0x10(worldStorage, classReg);
-        void* v16 = (*(void* (**)(void*))(*(char**)packfileData + 0x38))(packfileData);
-        hkClass* klass = classReg->getClassByName((const char*)v16);
+        void* rootName = (*(void* (**)(void*))(*(char**)packfileData + 0x38))(packfileData);
+        hkClass* klass = classReg->getClassByName((const char*)rootName);
         if (klass) {
             void* contentObject = (*(void* (**)(void*, long long, void*))(*(char**)packfileData + 0x30))(packfileData, 0, savedTypeReg);
-            void* v19 = hkDataWorldNative_wrapObject(worldStorage, contentObject, klass);
-            hkRefPtr_ctor((char*)&typeReg, (char*)v19);
+            void* wrapped = hkDataWorldNative_wrapObject(worldStorage, contentObject, klass);
+            hkRefPtr_ctor((char*)&typeReg, (char*)wrapped);
             result = hkDataObjectUtil_toObjectWithRegistry(&typeReg, classReg, savedTypeReg);
             hkRefPtr_Release(&typeReg);
         }

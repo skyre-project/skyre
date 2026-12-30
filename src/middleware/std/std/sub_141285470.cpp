@@ -37,11 +37,11 @@ struct Guard {
 };
 }
 
-extern "C" void sub_141285470(Struct_141285470_a1* self /* src: GUESS (medium) */, int* a2, Sp* s) {
+extern "C" void sub_141285470(Struct_141285470_a1* self /* src: GUESS (medium) */, int* keyId /* src: GUESS (low) */, Sp* s) {
     Guard g;
     char* statusRecord = s->p;
     g.c = s->c;
     s->p = 0;
     s->c = 0;
-    BSPlatform_BSTitleStorage_ParseStatus(self->unk08, *a2, statusRecord);
+    BSPlatform_BSTitleStorage_ParseStatus(self->unk08, *keyId, statusRecord);
 }

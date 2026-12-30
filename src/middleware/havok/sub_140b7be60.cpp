@@ -132,7 +132,7 @@ __forceinline void release(SmallArr& a) {
 }
 }
 
-extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* a2) {
+extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* unionFind /* src: GUESS (medium) */) {
     unsigned i = 0;
     if (self->entities.unk08 > 0) {
         long long o = 0;
@@ -145,8 +145,8 @@ extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* a2) {
                     Struct_140b7be60_e* e = (Struct_140b7be60_e*)((Struct_140b7be60_unk90*)((char*)g->unk90 + q))->unk08;
                     Struct_140b7be60_t* t = (Struct_140b7be60_t*)((char*)e + e->unk20);
                     if (t->unk160 != 5) {
-                        hkUnionFind_addEdge((char*)a2, i, t->unkFC);
-                        if (done((char*)a2)) return true;
+                        hkUnionFind_addEdge((char*)unionFind, i, t->unkFC);
+                        if (done((char*)unionFind)) return true;
                     }
                     ++j;
                     q += 0x10;
@@ -170,8 +170,8 @@ extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* a2) {
                     if (x->unk160 != 5) {
                         Struct_140b7be60_y* y = (Struct_140b7be60_y*)((Struct_140b7be60_base*)((char*)base + q))->unk10;
                         if (y->unk160 != 5) {
-                            hkUnionFind_addEdge((char*)a2, x->unkFC, y->unkFC);
-                            if (done((char*)a2)) return true;
+                            hkUnionFind_addEdge((char*)unionFind, x->unkFC, y->unkFC);
+                            if (done((char*)unionFind)) return true;
                         }
                     }
                     ++j;
@@ -221,8 +221,8 @@ extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* a2) {
         for (;;) {
             Struct_140b7be60_z* z = (Struct_140b7be60_z*)*(char**)((char*)pb + s2);
             if (z->unk160 != 5) {
-                hkUnionFind_addEdge((char*)a2, ((Struct_140b7be60_first*)pb[first])->unkFC, z->unkFC);
-                if (done((char*)a2)) {
+                hkUnionFind_addEdge((char*)unionFind, ((Struct_140b7be60_first*)pb[first])->unkFC, z->unkFC);
+                if (done((char*)unionFind)) {
                     release(arr);
                     return true;
                 }
@@ -236,5 +236,5 @@ extern "C" bool sub_140b7be60(hkpSimulationIsland* self, hkUnionFind* a2) {
     }
 fin:
     release(arr);
-    return done((char*)a2);
+    return done((char*)unionFind);
 }

@@ -254,52 +254,52 @@ done:
 
 // sub_140b4cff0  name: hkpRigidBody::setLinearVelocityAsCriticalOperation  // src: HAVOK_SDK (declared in hkpRigidBody.h; does it at once or queues operation 0x1A when the world is locked)
 // sub_140b4cff0: if a1->+0x10 is set with flag +0xf8, send a 0x1a message to it; else call sub_140b4aff0 and vcall +0x80 on a1+0x150.
-long long hkpRigidBody::setLinearVelocityAsCriticalOperation(float* a2) {
+long long hkpRigidBody::setLinearVelocityAsCriticalOperation(float* linVel /* src: GUESS (high) */) {
     SKD_FN(140b4cff0);
     hkpWorld* v4 = this->world;
     if (v4 && v4->criticalOperationsLockCount) {
         Msg m;
-        m.x = a2[0];
-        m.y = a2[1];
-        m.z = a2[2];
+        m.x = linVel[0];
+        m.y = linVel[1];
+        m.z = linVel[2];
         m.tag = 0x1a;
         m.self = this;
         return hkpWorld_queueOperation((char*)v4, &m);
     }
     this->Activate();
-    return (*(long long (**)(char*, float*))(*(char**)&this->motion + 0x80))((char*)&this->motion, a2);
+    return (*(long long (**)(char*, float*))(*(char**)&this->motion + 0x80))((char*)&this->motion, linVel);
 }
 
 // sub_140b4d080  name: hkpRigidBody::setAngularVelocityAsCriticalOperation  // src: HAVOK_SDK (declared in hkpRigidBody.h; does it at once or queues operation 0x1B when the world is locked)
 // sub_140b4d080: if this->+0x10 is non-null and its +0xF8 dword is set, post a 0x1b event {self, xyz} to it via sub_140b5c280; else call sub_140b4aff0 and tail-dispatch vslot 0x88 on this+0x150.
-void hkpRigidBody::setAngularVelocityAsCriticalOperation(float* a2) {
+void hkpRigidBody::setAngularVelocityAsCriticalOperation(float* angVel /* src: GUESS (high) */) {
     SKD_FN(140b4d080);
     hkpWorld* v4 = this->world;
     if (v4 && (unsigned int)v4->criticalOperationsLockCount) {
         Ev e;
-        e.x = a2[0];
-        e.y = a2[1];
-        e.z = a2[2];
+        e.x = angVel[0];
+        e.y = angVel[1];
+        e.z = angVel[2];
         e.tag = 0x1B;
         e.self = (char*)this;
         ((void (*)(char*, Ev*))hkpWorld_queueOperation)((char*)v4, &e);
     } else {
         this->Activate();
-        (*(void (**)(char*, float*))(*(char**)&this->motion + 0x88))((char*)&this->motion, a2);
+        (*(void (**)(char*, float*))(*(char**)&this->motion + 0x88))((char*)&this->motion, angVel);
     }
 }
 
 // sub_140b4d110  name: hkpRigidBody::applyLinearImpulseAsCriticalOperation  // src: HAVOK_SDK (declared in hkpRigidBody.h; does it at once or queues operation 0x1C when the world is locked)
-// sub_140b4d110: if this->+0x10 has nonzero +0xF8, post a 0x1C event (pos from a2) to it; else call sub_140b4aff0 and dispatch via this->+0x150 vtable slot 0x98.
-void* hkpRigidBody::applyLinearImpulseAsCriticalOperation(float* a2) {
+// sub_140b4d110: if this->+0x10 has nonzero +0xF8, post a 0x1C event (pos from impulse) to it; else call sub_140b4aff0 and dispatch via this->+0x150 vtable slot 0x98.
+void* hkpRigidBody::applyLinearImpulseAsCriticalOperation(float* impulse /* src: GUESS (high) */) {
     SKD_FN(140b4d110);
     hkpWorld* v4 = this->world;
     if (v4 && v4->criticalOperationsLockCount) {
         EvRec ev;
-        float x = a2[0];
-        float y = a2[1];
+        float x = impulse[0];
+        float y = impulse[1];
         ev.x = x;
-        float z = a2[2];
+        float z = impulse[2];
         ev.z = z;
         ev.y = y;
         ev.type = 0x1C;
@@ -308,32 +308,33 @@ void* hkpRigidBody::applyLinearImpulseAsCriticalOperation(float* a2) {
     } else {
         this->Activate();
         hkpMaxSizeMotion* obj = &this->motion;
-        return ((void* (*)(hkpMaxSizeMotion*, void*))(*(const hkpMaxSizeMotion_vtbl**)obj)->applyLinearImpulse)(obj, a2);
+        return ((void* (*)(hkpMaxSizeMotion*, void*))(*(const hkpMaxSizeMotion_vtbl**)obj)->applyLinearImpulse)(obj, impulse);
     }
 }
 
 // sub_140b4d1a0  name: hkpRigidBody::applyPointImpulseAsCriticalOperation  // src: HAVOK_SDK (declared in hkpRigidBody.h; does it at once or queues operation 0x1D when the world is locked)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b4d1a0: if this->+0x10 has a nonzero +0xF8 flag, build a tagged 32-byte record and forward to sub_140b5c280; else call sub_140b4aff0 and tail-dispatch via vtable slot 0xA0 of this+0x150.
-long long hkpRigidBody::applyPointImpulseAsCriticalOperation(void* a2, void* a3) {
+long long hkpRigidBody::applyPointImpulseAsCriticalOperation(void* pointIn /* src: GUESS (medium) */, void* impulseVec /* src: GUESS (medium) */) {
     SKD_FN(140b4d1a0);
     hkpWorld* v3 = this->world;
     if (v3 && (unsigned int)v3->criticalOperationsLockCount) {
         struct {
             unsigned char tag;
             char* owner;
-        } v11;
-        v11.tag = 0x1d;
-        v11.owner = (char*)this;
+        } queueRec;
+        queueRec.tag = 0x1d;
+        queueRec.owner = (char*)this;
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = value->heap;
-        char* v8 = (char*)obj->blockAlloc(0x20);
-        __m128 v9 = *(__m128*)a3;
-        *(__m128*)v8 = v9;
-        *((__m128*)v8 + 1) = *(__m128*)a2;
-        return ((long long (*)(char*, void*))hkpWorld_queueOperation)((char*)this->world, &v11);
+        char* blockPtr = (char*)obj->blockAlloc(0x20);
+        __m128 vecCopy = *(__m128*)impulseVec;
+        *(__m128*)blockPtr = vecCopy;
+        *((__m128*)blockPtr + 1) = *(__m128*)pointIn;
+        return ((long long (*)(char*, void*))hkpWorld_queueOperation)((char*)this->world, &queueRec);
     } else {
         this->Activate();
-        return (*(long long (**)(void*, void*, void*))(*(char**)&this->motion + 0xa0))((char*)&this->motion, a2, a3);
+        return (*(long long (**)(void*, void*, void*))(*(char**)&this->motion + 0xa0))((char*)&this->motion, pointIn, impulseVec);
     }
 }
 
@@ -419,12 +420,13 @@ NiCollisionObject* hkpRigidBody::Getbhk() {
 }
 
 // sub_140b4d460  name: hkpRigidBody::getStoredDynamicMotion  // src: LE_MAP (matched by hand, confidence: medium: body, callers; hkpRigidBody::getStoredDynamicMotion: gives the motion kept beside a fixed or keyframed one (types 4 and 5), else null; stands with the functions of hkpRigidBody.obj)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b4d460: returns qword at +0x278 if byte at +0x160 is 4 or 5, else 0
 hkpMotion* hkpRigidBody::getStoredDynamicMotion() {
     SKD_FN(140b4d460);
-    const Struct_140b4d460_a1* a1 = (const Struct_140b4d460_a1*)this;
-    uint8_t v = static_cast<uint8_t>((const char)a1->unk160);
+    const Struct_140b4d460_a1* self = (const Struct_140b4d460_a1*)this;
+    uint8_t v = static_cast<uint8_t>((const char)self->unk160);
     if (static_cast<uint8_t>(v - 4) > 1u)
         return nullptr;
-    return (hkpMotion*)a1->unk278;
+    return (hkpMotion*)self->unk278;
 }

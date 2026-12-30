@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 extern "C" __int64* bnet_SmallVector_assign(__int64* self, __int64* other);  // 1413916e0
-extern "C" void bnet_SmallVector_bnet_OwnedPointer_dtor(__int64* a1);  // 141390c40
+extern "C" void bnet_SmallVector_bnet_OwnedPointer_dtor(__int64* self);  // 141390c40
 
 namespace {
 struct Elem130 {

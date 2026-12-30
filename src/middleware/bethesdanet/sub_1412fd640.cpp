@@ -36,32 +36,33 @@ extern "C" void crt_Thrd_sleep(const xtime*);  // 1415a6ef0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" unsigned long long __security_cookie;
 
-extern "C" bool sub_1412fd640(Struct_1412fd640_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_1412fd640(Struct_1412fd640_a1* self /* src: GUESS (medium) */) {
     unsigned long long cookie = __security_cookie ^ (unsigned long long)_AddressOfReturnAddress();
-    Struct_1412fd640_v2* v2 = (Struct_1412fd640_v2*)&a1->unkB7C0;
+    Struct_1412fd640_v2* waiter = (Struct_1412fd640_v2*)&self->unkB7C0;
     while (true) {
-        if (!(*(bool (**)(void*))(*(char**)v2 + 0x30))(v2)) {
-            if (!*(volatile char*)&v2->unk10) {
-                (*(void (**)(void*))(*(char**)v2 + 0x10))(v2);
-                _InterlockedExchange8((volatile char*)&v2->unk10, 1);
+        if (!(*(bool (**)(void*))(*(char**)waiter + 0x30))(waiter)) {
+            if (!*(volatile char*)&waiter->unk10) {
+                (*(void (**)(void*))(*(char**)waiter + 0x10))(waiter);
+                _InterlockedExchange8((volatile char*)&waiter->unk10, 1);
             }
-            (*(void (**)(void*))(*(char**)v2 + 0x18))(v2);
+            (*(void (**)(void*))(*(char**)waiter + 0x18))(waiter);
         }
-        if ((*(bool (**)(void*))(*(char**)v2 + 0x30))(v2))
+        if ((*(bool (**)(void*))(*(char**)waiter + 0x30))(waiter))
             break;
-        int64_t v4 = a1->unkB7B8;
-        xtime v6;
-        if (v4 > 0) {
+        int64_t timeoutMs = self->unkB7B8;
+        xtime wakeTime;
+        if (timeoutMs > 0) {
             volatile int64_t ticks = crt_Xtime_get_ticks();
-            int64_t ns = (ticks + v4 * 10000) * 100;
-            v6.sec = ns / 1000000000LL;
-            v6.nsec = ns % 1000000000LL;
+            int64_t ns = (ticks + timeoutMs * 10000) * 100;
+            wakeTime.sec = ns / 1000000000LL;
+            wakeTime.nsec = ns % 1000000000LL;
         } else {
-            v6.sec = 0;
-            v6.nsec = 0;
+            wakeTime.sec = 0;
+            wakeTime.nsec = 0;
         }
-        xtime v7 = v6;
-        crt_Thrd_sleep(&v7);
+        xtime sleepTime = wakeTime;
+        crt_Thrd_sleep(&sleepTime);
     }
     crt_security_check_cookie(cookie);
     return true;

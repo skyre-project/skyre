@@ -20,11 +20,11 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // MemoryManager (a UI_image3 at +0x58, and a labelled element at +0x60 built from an
 // empty string + a 1x1 rect). self+0x50 = 0x10. The -2 EH frame comes from the throwing
 // child constructors / string build.
-void* Likes::Construct(void* param_2) {
+void* Likes::Construct(void* parentWidget /* src: GUESS (medium) */) {
     SKD_FN(140119320);
     try {
         V4 rect = { 0.0f, 0.0f, 250.0f, 80.0f };
-        this->UI_element::Construct(param_2, 0, (const float*)&rect);
+        this->UI_element::Construct(parentWidget, 0, (const float*)&rect);
 
         *(void**)this = &Likes_vftable;
 

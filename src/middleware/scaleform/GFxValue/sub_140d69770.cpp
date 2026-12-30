@@ -16,20 +16,21 @@ struct Struct_140d69770_p {
 static_assert(sizeof(Struct_140d69770_p) == 0xC0, "Struct_140d69770_p layout");
 }
 
-extern "C" void GASObject_ForEachChild_GC(long long p1, long long collector);  // 140d0fbb0
-extern "C" void GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(void* p1, long long p2);  // 140d0b530
+extern "C" void GASObject_ForEachChild_GC(long long owner, long long collector);  // 140d0fbb0
+extern "C" void GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(void* entry, long long p2);  // 140d0b530
 extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* pair, long long ctx);  // 140d15850
 
 // Walks owned child arrays, then re-links refcounted entries into the intrusive list at a2+0x58.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d69770(Struct_140d69770* p, long long prcc) {
     GRefCountCollector_323* s = (GRefCountCollector_323*)prcc;
     GASObject_ForEachChild_GC((long long)p, prcc);
     unsigned long long unk78 = p->unk78;
     unsigned long long i;
     for (i = 0; i < unk78; ++i) {
-        char* v7 = ((char**)p->unk70)[i];
-        if (v7)
-            GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(v7, prcc);
+        char* childElement = ((char**)p->unk70)[i];
+        if (childElement)
+            GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(childElement, prcc);
     }
     GASFunctionRefBase_ForEachChild_GC_15850(((Struct_140d69770_p*)p)->unkA0, prcc);
     long long result = GASFunctionRefBase_ForEachChild_GC_15850(((Struct_140d69770_p*)p)->unkB8, prcc);

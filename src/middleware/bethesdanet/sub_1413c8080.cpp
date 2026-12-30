@@ -17,17 +17,17 @@ struct Pair16 {
     long long lo;
     long long hi;
 };
-// Constructs a 2-slot object: a1[0] = sub_1414378b0(alloc, &pair(a2), *a3, *a4, callback); a1[1] = sub_1413c8200.
-extern "C" long long* sub_1413c8080(long long* a1, long long* a2, long long* a3, long long* a4, long long callback /* src: GUESS (medium) */) {
+// Constructs a 2-slot object: out[0] = sub_1414378b0(alloc, &pair(account), *a3, *a4, callback); out[1] = sub_1413c8200.
+extern "C" long long* sub_1413c8080(long long* out /* src: GUESS (medium) */, long long* account /* src: GUESS (medium) */, long long* a3, long long* a4, long long callback /* src: GUESS (medium) */) {
     void* h = g_bnet_ModDetails_dtor_pItem(0x23048);
-    Struct_1413c8080_r9* r9 = (Struct_1413c8080_r9*)a2[1];
+    Struct_1413c8080_r9* r9 = (Struct_1413c8080_r9*)account[1];
     Pair16 v = {0, 0};
     if (r9) {
         _InterlockedIncrement((volatile long*)&r9->unk08);
     }
-    v.lo = a2[0];
-    v.hi = a2[1];
-    a1[0] = (long long)bnet_Session_GameAccountAuthRequest_ctor(h, &v, *a3, *a4, callback);
-    a1[1] = (long long)bnet_DeleteSessionTokenRequest_c8200;
-    return a1;
+    v.lo = account[0];
+    v.hi = account[1];
+    out[0] = (long long)bnet_Session_GameAccountAuthRequest_ctor(h, &v, *a3, *a4, callback);
+    out[1] = (long long)bnet_DeleteSessionTokenRequest_c8200;
+    return out;
 }

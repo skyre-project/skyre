@@ -32,7 +32,7 @@ extern "C" __int64 sub_1410d4420(hkpContinuousSimulation* self, void** entityBat
     ++world->criticalOperationsLockCount;
     float currentTime = self->currentTime;
     hkpProcessCollisionInput* collisionInput = world->collisionInput;
-    int v10 = numEntities;
+    int batchCount = numEntities;
     __m128 oldTolerance = *(__m128*)&collisionInput->stepInfo.startTime;
     float info[4];
     info[1] = self->currentPsiTime;
@@ -52,18 +52,18 @@ extern "C" __int64 sub_1410d4420(hkpContinuousSimulation* self, void** entityBat
                 if (entity->unk160 != 5)
                     hkSweptTransformUtil_freezeMotionState_02bd0(self->currentTime, &entity->unk170);
                 ++i;
-            } while (i < v10);
+            } while (i < batchCount);
         }
-        hkRigidMotionUtilStep_833f0(info, entityBatch, v10, 0x150);
-        hkpEntityAabbUtil_entityBatchRecalcAabb(world->collisionInput, entityBatch, v10);
+        hkRigidMotionUtilStep_833f0(info, entityBatch, batchCount, 0x150);
+        hkpEntityAabbUtil_entityBatchRecalcAabb(world->collisionInput, entityBatch, batchCount);
     }
-    self->resetCollisionInformationForEntities(entityBatch, v10, world, 1);
+    self->resetCollisionInformationForEntities(entityBatch, batchCount, world, 1);
     if ((reintegrateRecollideMode & 2) != 0)
-        hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous((char*)self, entityBatch, v10, world, 0);
+        hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous((char*)self, entityBatch, batchCount, world, 0);
     if ((reintegrateRecollideMode & 4) != 0) {
-        hkpContinuousSimulation_collideEntitiesNarrowPhaseContinuous((char*)self, entityBatch, v10, world->collisionInput);
+        hkpContinuousSimulation_collideEntitiesNarrowPhaseContinuous((char*)self, entityBatch, batchCount, world->collisionInput);
     } else if ((reintegrateRecollideMode & 1) != 0) {
-        self->resetCollisionInformationForEntities(entityBatch, v10, world, 2);
+        self->resetCollisionInformationForEntities(entityBatch, batchCount, world, 2);
     }
     if (--world->criticalOperationsLockCount == 0 && !world->blockExecutingPendingOperations) {
         if (world->pendingOperationsCount != 0)

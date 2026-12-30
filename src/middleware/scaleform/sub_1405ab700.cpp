@@ -28,7 +28,7 @@ extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" long long BNETRequester_StartRequest_f55d0(void* mgr, unsigned id, void* key, const char* a, const char* b, unsigned c);  // 1405f55d0
 extern "C" long long BNETRequester_StartRequest_f54f0(void* mgr, unsigned id, void* key, void* h);  // 1405f54f0
 extern "C" long long BNETRequester_StartRequest_f4380(void* mgr, unsigned id, const char* s, void* clo);  // 1405f4380
-extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_54e20(char* self, char* a2, char* a3);  // 141254e20
+extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_54e20(char* self, char* a2, char* callbackHolder);  // 141254e20
 extern "C" void* DAT_1432049c0;
 extern "C" char DAT_141b58020[];
 

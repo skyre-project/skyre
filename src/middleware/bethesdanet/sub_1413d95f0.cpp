@@ -77,20 +77,20 @@ extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 14
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void* bnet_DeleteObject_d7ef0(void* p);  // 1413d7ef0
 extern "C" long long* bnet_client_MakeErrorResult_d86b0(long long* result, long long error, long long* callback);  // 1413d86b0
-extern "C" void* bnet_Catalog_ItemRequest_ctor(char* self, void** a2, char* a3, bool includeDetails, uint64_t* a5);  // 141442f70
+extern "C" void* bnet_Catalog_ItemRequest_ctor(char* self, void** a2, char* a3, bool includeDetails, uint64_t* body);  // 141442f70
 
 extern "C" char* (*DAT_143356368)(size_t);
 extern "C" uint64_t DAT_143359f80;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long* sub_1413d95f0(long long* outResult /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, char* reqParams /* src: GUESS (low) */, void* a4) {
+extern "C" long long* sub_1413d95f0(long long* outResult /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, char* reqParams /* src: GUESS (low) */, void* factory /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning()) {
         UniqueGuard g2;
-        long long* callback = (*(long long* (**)(void*, UniqueGuard*))(*(uint64_t*)a4 + 0x18))(a4, &g2);
+        long long* callback = (*(long long* (**)(void*, UniqueGuard*))(*(uint64_t*)factory + 0x18))(factory, &g2);
         bnet_client_MakeErrorResult_d86b0(outResult, 0x1000000000006LL, callback);
     } else {
         UniqueGuard g1;
-        (*(void (**)(void*, UniqueGuard*))(*(uint64_t*)a4 + 0x18))(a4, &g1);
+        (*(void (**)(void*, UniqueGuard*))(*(uint64_t*)factory + 0x18))(factory, &g1);
         ((Struct_1413d95f0_ptr*)g1.ptr)->unk4C0 = key;
         OutGuard og;
         bnet_UserRegistry_Find(&og.val, key);

@@ -37,16 +37,16 @@ extern "C" char DAT_141867590[];
 extern "C" float DAT_141b5be80;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* a1, BSStream* stream /* src: GUESS (medium) */) {
+extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* cinfo /* src: GUESS (medium) */, BSStream* stream /* src: GUESS (medium) */) {
     Struct_14108f3e0_rdi* rdi;
     BSStream* rsi = stream;
-    int v17;
+    int readBytes;
     int r;
     NiBinaryStream* obj;
 
-    hkConstraintCinfo_LoadBinary(a1, (NiStream*)stream);
-    // retail loads a1->+8 AFTER sub_141091110 (which creates/sets it); reading it first used a stale/null pointer
-    rdi = (Struct_14108f3e0_rdi*)a1->unk08;
+    hkConstraintCinfo_LoadBinary(cinfo, (NiStream*)stream);
+    // retail loads cinfo->+8 AFTER sub_141091110 (which creates/sets it); reading it first used a stale/null pointer
+    rdi = (Struct_14108f3e0_rdi*)cinfo->unk08;
 
     obj = rsi->iStr;
     r = (((int (*)(void*, void*, int, void*, int))obj->_readFn))(obj, (char*)&rdi->unk30, 0x40, 0, 0);
@@ -54,21 +54,21 @@ extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* a1, BSStream* strea
 
     obj = rsi->iStr;
     r = (((int (*)(void*, void*, int, void*, int))obj->_readFn))(obj, (char*)&rdi->unk70, 0x40, 0, 0);
-    v17 = 4;
+    readBytes = 4;
     *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = rsi->iStr;
-    r = (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkE8, 4, &v17, 1);
-    v17 = 4;
+    r = (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkE8, 4, &readBytes, 1);
+    readBytes = 4;
     *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = rsi->iStr;
-    r = (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkEC, 4, &v17, 1);
-    v17 = 4;
+    r = (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkEC, 4, &readBytes, 1);
+    readBytes = 4;
     *(int*)&obj->_absoluteCurrentPos += r;
 
     obj = rsi->iStr;
-    *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkE0, 4, &v17, 1);
+    *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkE0, 4, &readBytes, 1);
 
     if (rsi->sourceIsLittleEndian != 1) {
         SwapTransformBytes((char*)&rdi->unk30);
@@ -76,12 +76,12 @@ extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* a1, BSStream* strea
     }
 
     if (rsi->header.version > 0x1d) {
-        void* motor = hkConstraintCinfo_LoadMotor(a1, (NiStream*)stream);
+        void* motor = hkConstraintCinfo_LoadMotor(cinfo, (NiStream*)stream);
         hkpLimitedHingeConstraintData_setMotor(rdi, motor);
         if (motor) {
             obj = rsi->iStr;
-            v17 = 1;
-            *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkC2, 1, &v17, 1);
+            readBytes = 1;
+            *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkC2, 1, &readBytes, 1);
             hkReferencedObject_RemoveReference((RefObj*)motor);
         }
     }

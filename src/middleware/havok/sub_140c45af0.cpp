@@ -46,7 +46,7 @@ struct Struct_140c45af0_self {
 static_assert(sizeof(Struct_140c45af0_self) == 0x1F8, "Struct_140c45af0_self layout");
 }
 
-extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* from, __m128* a3, float fraction);  // 140aa4ee0
+extern "C" void hkQuaternion_setSlerp(__m128* outQuat, __m128* from, __m128* toQuat, float fraction);  // 140aa4ee0
 
 namespace {
 

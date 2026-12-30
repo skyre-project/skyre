@@ -128,7 +128,7 @@ extern "C" float ActorValueOwner_GetClampedActorValue(char* self, int idx);  // 
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" long long BarterMenu_SetCategoriesList(IMenu* self);  // 140901d20
-extern "C" void BarterMenu_UpdateList(char* a1);  // 140902270
+extern "C" void BarterMenu_UpdateList(char* menu);  // 140902270
 extern "C" void ItemList_ClearItems(char* self);  // 140904f70
 extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
 extern "C" bool Inventory3DManager_ToggleItemZoom(char* self);  // 14093e2a0

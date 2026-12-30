@@ -23,15 +23,15 @@ static_assert(sizeof(Struct_140e57880_a2) == 0x20, "Struct_140e57880_a2 layout")
 }
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 
-extern "C" unsigned long long* sub_140e57880(Struct_140e57880_a1* a1, Struct_140e57880_a2* a2) {
-    a1->unk00 = a2->unk00;
-    a1->unk08 = a2->unk08;
-    a1->unk10 = a2->unk10;
-    if (a2->unk18) {
-        RefCountImpl_AddRef((void*)a2->unk18);
-        a1->unk18 = a2->unk18;
-        return (unsigned long long*)a1;
+extern "C" unsigned long long* sub_140e57880(Struct_140e57880_a1* dest /* src: GUESS (high) */, Struct_140e57880_a2* source /* src: GUESS (high) */) {
+    dest->unk00 = source->unk00;
+    dest->unk08 = source->unk08;
+    dest->unk10 = source->unk10;
+    if (source->unk18) {
+        RefCountImpl_AddRef((void*)source->unk18);
+        dest->unk18 = source->unk18;
+        return (unsigned long long*)dest;
     }
-    a1->unk18 = 0;
-    return (unsigned long long*)a1;
+    dest->unk18 = 0;
+    return (unsigned long long*)dest;
 }

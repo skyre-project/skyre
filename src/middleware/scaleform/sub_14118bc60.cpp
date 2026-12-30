@@ -2,12 +2,12 @@
 // sub_14118bc60: Scaleform renderer vtable slot (IDA-only) -- if enabled (+0xC0), fill the caller's 4-dword
 // capability record ({0xC8F384, 0x1B, 0x36B, 0x800}) and return true; else return false.
 #include "types/GVClass_141ab7768.h"
-extern "C" bool sub_14118bc60(GVClass_141ab7768* a1, unsigned* a2) {
-    if (!a1->unkC0)
+extern "C" bool sub_14118bc60(GVClass_141ab7768* renderer /* src: GUESS (medium) */, unsigned* caps /* src: GUESS (medium) */) {
+    if (!renderer->unkC0)
         return false;
-    a2[0] = 0xc8f384;
-    a2[2] = 0x36b;
-    a2[1] = 0x1b;
-    a2[3] = 0x800;
+    caps[0] = 0xc8f384;
+    caps[2] = 0x36b;
+    caps[1] = 0x1b;
+    caps[3] = 0x800;
     return true;
 }

@@ -32,23 +32,24 @@ extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b
 extern "C" char DAT_143276690[];
 extern "C" char DAT_1432766b0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dae1e0(GASFnCall* fnCall) {
     char* contextHeap = *(char**)&fnCall->Env->StringContext_pContext->pHeap;
-    char* v3 = (*(char* (**)(char*, int))(*(char**)contextHeap + 0x50))(contextHeap, 0x68);
+    char* pointMemory = (*(char* (**)(char*, int))(*(char**)contextHeap + 0x50))(contextHeap, 0x68);
     GVClass_141a327d8* pointObject;
-    if (v3)
-        pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(v3, (char*)fnCall->Env);
+    if (pointMemory)
+        pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(pointMemory, (char*)fnCall->Env);
     else
         pointObject = 0;
     char isDone = 0;
     if (fnCall->NArgs > 2) {
-        char* v6 = GASFnCall_Arg((char*)fnCall, 0);
-        long long firstPoint = GASValue_ToObject(v6, (long long*)fnCall->Env);
+        char* firstArg = GASFnCall_Arg((char*)fnCall, 0);
+        long long firstPoint = GASValue_ToObject(firstArg, (long long*)fnCall->Env);
         char* secondArgument = GASFnCall_Arg((char*)fnCall, 1);
         long long secondPoint = GASValue_ToObject(secondArgument, (long long*)fnCall->Env);
-        char* v10 = GASFnCall_Arg((char*)fnCall, 2);
+        char* fractionArg = GASFnCall_Arg((char*)fnCall, 2);
         char buffer[32];
-        GASValue_ctor_0b700(buffer, v10);
+        GASValue_ctor_0b700(buffer, fractionArg);
         if (firstPoint && secondPoint) {
             double firstCoordinates[2];
             // splitlocal_fix: retail stack record rsp+0x40..0x50 {v19 +0x0, v20 +0x8} as ONE object (were separate locals)

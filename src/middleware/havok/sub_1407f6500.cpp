@@ -80,6 +80,7 @@ struct RelGuard {
 }
 
 struct Opaque_1407f6500_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" ProjectilePickCache* sub_1407f6500(ProjectilePickCache* self, Opaque_1407f6500_a2* pts /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, char* collision /* src: GUESS (medium) */) {
     *(void**)self = NiRefObject_vftable;
     self->_refCount = 0;
@@ -105,11 +106,11 @@ extern "C" ProjectilePickCache* sub_1407f6500(ProjectilePickCache* self, Opaque_
         int unk18 = (*(int (**)(void*))(*(char**)o + 0xd0))(o);
         self->unk18 = unk18;
         hkMemoryRouter* V = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v13 = (unk18 + 0x7f) & ~0x7f;
+        int roundedBytes = (unk18 + 0x7f) & ~0x7f;
         char* current = (char*)V->stack.cur;
-        unsigned long long newCurrent = (unsigned long long)current + (long long)v13;
-        if (v13 > V->stack.slabSize || newCurrent > (unsigned long long)V->stack.end) {
-            current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)V, v13);
+        unsigned long long newCurrent = (unsigned long long)current + (long long)roundedBytes;
+        if (roundedBytes > V->stack.slabSize || newCurrent > (unsigned long long)V->stack.end) {
+            current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)V, roundedBytes);
         } else {
             *(unsigned long long*)&V->stack.cur = newCurrent;
         }

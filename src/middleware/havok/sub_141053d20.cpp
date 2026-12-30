@@ -198,15 +198,15 @@ struct BallAndSocketCinfo {
 
 }  // namespace
 
-extern "C" bool sub_141053d20(int a1, long long* a2, long long* a3, NiAVObject* a4, NiAVObject* a5, const float* a6, const float* a7, char* a8, char a9) {
-    char* objA = *(char**)&a4->collisionObject;
+extern "C" bool sub_141053d20(int useGroup /* src: GUESS (low) */, long long* rootsA /* src: GUESS (low) */, long long* rootsB /* src: GUESS (low) */, NiAVObject* avA /* src: GUESS (low) */, NiAVObject* avB /* src: GUESS (low) */, const float* pivotInA /* src: GUESS (low) */, const float* pivotInB /* src: GUESS (low) */, char* worldObj /* src: GUESS (low) */, char createNew /* src: GUESS (low) */) {
+    char* objA = *(char**)&avA->collisionObject;
     char* nodeA = nullptr;
     if (objA) {
         if (IsKindOf(objA, fBS2HkScaleSC))
             nodeA = objA;
     }
 
-    char* objB = (char*)a5->collisionObject;
+    char* objB = (char*)avB->collisionObject;
     char* nodeB = nullptr;
     if (objB) {
         if (IsKindOf(objB, fBS2HkScaleSC))
@@ -250,11 +250,11 @@ extern "C" bool sub_141053d20(int a1, long long* a2, long long* a3, NiAVObject* 
             }
         }
 
-        if (!a9) {
+        if (!createNew) {
             uint32_t pair[2];
             pair[0] = 0;
             pair[1] = foundConstraint->unk20;
-            NiAVObject_SetCollisionFilterInfoRecursive(a3, pair);
+            NiAVObject_SetCollisionFilterInfoRecursive(rootsB, pair);
             Struct_141053d20_world* world = (Struct_141053d20_world*)(*(char* (**)(char*))(*(uintptr_t*)foundConstraint + 0x138))((char*)foundConstraint);
             char* world430 = world ? world->unk430 : nullptr;
             if (world430)
@@ -266,7 +266,7 @@ extern "C" bool sub_141053d20(int a1, long long* a2, long long* a3, NiAVObject* 
     }
 
 create_path:
-    if (!a9)
+    if (!createNew)
         return false;
 
     Struct_141053d20_hkA* hkA = (Struct_141053d20_hkA*)*(char**)&rbA->referencedObject;
@@ -280,11 +280,11 @@ create_path:
     uint32_t groupA = infoA >> 16;
 
     typedef void (*VCall1A8)(char*, long long*, bool, void*, uint32_t, bool);
-    (*(VCall1A8*)(*(uintptr_t*)a8 + 0x1A8))(a8, a2, true, nullptr, groupA, true);
-    (*(VCall1A8*)(*(uintptr_t*)a8 + 0x1A8))(a8, a3, true, nullptr, groupA, true);
+    (*(VCall1A8*)(*(uintptr_t*)worldObj + 0x1A8))(worldObj, rootsA, true, nullptr, groupA, true);
+    (*(VCall1A8*)(*(uintptr_t*)worldObj + 0x1A8))(worldObj, rootsB, true, nullptr, groupA, true);
 
     bhkConstraint* created = nullptr;
-    if (a1) {
+    if (useGroup) {
         FixedCinfo cinfo;
         cinfo.bodyA = *(void**)&rbA->referencedObject;
         cinfo.bodyB = *(void**)&rbB->referencedObject;
@@ -316,14 +316,14 @@ create_path:
         BallAndSocketCinfo cinfo;
         float scale = kFloat_0p0142875;
         alignas(16) float pivotA[4];
-        pivotA[0] = a6[0] * scale;
-        pivotA[1] = a6[1] * scale;
-        pivotA[2] = a6[2] * scale;
+        pivotA[0] = pivotInA[0] * scale;
+        pivotA[1] = pivotInA[1] * scale;
+        pivotA[2] = pivotInA[2] * scale;
         pivotA[3] = 0.0f;
         alignas(16) float pivotB[4];
-        pivotB[0] = a7[0] * scale;
-        pivotB[1] = a7[1] * scale;
-        pivotB[2] = a7[2] * scale;
+        pivotB[0] = pivotInB[0] * scale;
+        pivotB[1] = pivotInB[1] * scale;
+        pivotB[2] = pivotInB[2] * scale;
         pivotB[3] = 0.0f;
 
         hkBallAndSocketConstraintCinfo_CreateData((char*)&cinfo);
@@ -345,6 +345,6 @@ create_path:
 
     *(uint32_t*)&((Struct_141053d20_created*)created)->unk20 = infoB >> 16;
     rbA->AddLinkedObject(created);
-    bhkWorld_Add_49ef0(a8, (char*)created->referencedObject);
+    bhkWorld_Add_49ef0(worldObj, (char*)created->referencedObject);
     return true;
 }

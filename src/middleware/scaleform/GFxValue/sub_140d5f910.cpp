@@ -23,12 +23,13 @@ extern "C" char* GASFnCall_Arg(char* self, int flag);  // 140d0c7f0
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
 extern "C" void* GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d5f910(GASFnCall* fnCall) {
     GFxSprite* sprite = GASObjectInterface_ToSprite_14810((void**)fnCall->ThisPtr);
     if (sprite)
         ++*(unsigned int*)&sprite->RefCount;
-    char* v4 = GASFnCall_Arg((char*)fnCall, 0);
-    char* initObject = (char*)GASValue_ToObjectInterface(v4, (long long)fnCall->Env);
+    char* initArgument = GASFnCall_Arg((char*)fnCall, 0);
+    char* initObject = (char*)GASValue_ToObjectInterface(initArgument, (long long)fnCall->Env);
     GASEnvironment* environment = fnCall->Env;
     void* visitorStorage[5];
     visitorStorage[0] = DAT_141a2c3a8;

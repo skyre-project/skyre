@@ -5,13 +5,14 @@
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_14010f330(void* a1, void** a2) {
-    void* v3 = *a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14010f330(void* a1, void** pointerSlot /* src: GUESS (medium) */) {
+    void* storage = *pointerSlot;
     try {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(v3, false);
-        *a2 = 0;
+        MemoryManager_Instance_cbuffer.Deallocate(storage, false);
+        *pointerSlot = 0;
     } catch (...) {
         throw;
     }

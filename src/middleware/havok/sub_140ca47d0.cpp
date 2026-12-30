@@ -5,6 +5,7 @@
 extern "C" char DAT_141a15ca8[];
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" void* GetHkTransformIdentity();  // 140aaaa40
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkxScene* sub_140ca47d0(hkxScene* a) {
     *(unsigned int*)&a->memSizeAndFlags = 0x1ffff;
     *(void**)a = hkxScene_vftable;
@@ -36,9 +37,9 @@ extern "C" hkxScene* sub_140ca47d0(hkxScene* a) {
     a->skinBindings.data = 0;
     a->skinBindings.size = 0;
     a->skinBindings.capacityAndFlags = 0x80000000;
-    __m128* v2 = (__m128*)GetHkTransformIdentity();
-    (*(__m128*)&a->appliedTransform.col0.x) = v2[0];
-    (*(__m128*)&a->appliedTransform.col1.x) = v2[1];
-    (*(__m128*)&a->appliedTransform.col2.x) = v2[2];
+    __m128* identityXf = (__m128*)GetHkTransformIdentity();
+    (*(__m128*)&a->appliedTransform.col0.x) = identityXf[0];
+    (*(__m128*)&a->appliedTransform.col1.x) = identityXf[1];
+    (*(__m128*)&a->appliedTransform.col2.x) = identityXf[2];
     return a;
 }

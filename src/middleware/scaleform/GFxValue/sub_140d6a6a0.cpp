@@ -24,12 +24,12 @@ static_assert(sizeof(Struct_140d6a6a0_p) == 0x10, "Struct_140d6a6a0_p layout");
 extern "C" long long GArray_GASArraySortFunctor_dtor(long long* a1);  // 140d6b060
 extern "C" unsigned int GASArraySortOnFunctor_Compare(unsigned long long* self, char* value, char* right);  // 140d6b8e0
 
-extern "C" bool sub_140d6a6a0(char*** view /* src: GUESS (low) */, long long a2, long long a3, Struct_140d6a6a0_a4* less /* src: GUESS (low) */) {
-    long long hi = a3;
-    long long lo = a2;
+extern "C" bool sub_140d6a6a0(char*** view /* src: GUESS (low) */, long long lowIndex /* src: GUESS (medium) */, long long highIndex /* src: GUESS (medium) */, Struct_140d6a6a0_a4* less /* src: GUESS (low) */) {
+    long long hi = highIndex;
+    long long lo = lowIndex;
     long long stack[80];
 
-    if ((unsigned long long)(a3 - a2) >= 2) {
+    if ((unsigned long long)(highIndex - lowIndex) >= 2) {
         long long* sp = stack;
         for (;;) {
             long long i = lo + 1;

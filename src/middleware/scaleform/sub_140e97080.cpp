@@ -213,6 +213,7 @@ __forceinline void CopyStyle(char* out, unsigned to, unsigned from) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e97080_out* out, PodArr* meshes, float scale) {
     unsigned nVerts = shape->unk00;
     RemapArr remap;
@@ -295,9 +296,9 @@ extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e9708
         char anyEdge = (m2 == kEdge) | (m1 == kEdge);
         if (m0 == kEdge) anyEdge = 1;
         unsigned i0 = f0 & kIdx;
-        unsigned p0i = prev0 & kIdx;
+        unsigned prevIdx = prev0 & kIdx;
 
-        bool open = (p0i != i0 && m0 == kEdge) || (((f1 ^ prev1) & kIdx) != 0 && m1 == kEdge) ||
+        bool open = (prevIdx != i0 && m0 == kEdge) || (((f1 ^ prev1) & kIdx) != 0 && m1 == kEdge) ||
                     (((f2 ^ prev2) & kIdx) != 0 && m2 == kEdge) || t == 0;
         if (open) {
             unsigned n = 0;
@@ -313,7 +314,7 @@ extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e9708
                 unsigned i2 = f2 & kIdx;
                 if ((prev2 & kIdx) == i2) {
                     bool test = false;
-                    if (p0i == i0 || i0 == i2) {
+                    if (prevIdx == i0 || i0 == i2) {
                         test = true;
                     } else if (n == 2) {
                         if (m0 != kEdge || pm0 != kEdge) test = true;
@@ -330,7 +331,7 @@ extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e9708
                                 }
                             }
                         } else if (pm0 != kEdge) {
-                            merge = p0i == (prev2 & kIdx);
+                            merge = prevIdx == (prev2 & kIdx);
                         }
                     }
                 }
@@ -393,12 +394,12 @@ extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e9708
             PushIdx(idx, c);
             continue;
         }
-        unsigned v0 = tri[0];
-        unsigned v1 = tri[1];
-        unsigned v2 = tri[2];
-        unsigned c0 = GetColor((char*)out, v0) & 0xff000000u;
-        unsigned c1 = GetColor((char*)out, v1) & 0xff000000u;
-        unsigned c2 = GetColor((char*)out, v2) & 0xff000000u;
+        unsigned firstVertex = tri[0];
+        unsigned secondVertex = tri[1];
+        unsigned thirdVertex = tri[2];
+        unsigned c0 = GetColor((char*)out, firstVertex) & 0xff000000u;
+        unsigned c1 = GetColor((char*)out, secondVertex) & 0xff000000u;
+        unsigned c2 = GetColor((char*)out, thirdVertex) & 0xff000000u;
         if (m2 == kEdge) {
             c2 |= kIdx;
             unsigned g2 = e2[2] & kIdx;
@@ -417,27 +418,27 @@ extern "C" unsigned sub_140e97080(Struct_140e97080_shape* shape, Struct_140e9708
             if (same || (int)r0 < 0) c0 |= kIdx;
         }
         if (m0 == kEdge) {
-            v0 = Resolve((char*)out, remap, v0, c0, xy0, tmp0);
+            firstVertex = Resolve((char*)out, remap, firstVertex, c0, xy0, tmp0);
         } else {
-            if (m1 == kEdge) CopyStyle((char*)out, v1, v0);
-            if (m2 == kEdge) CopyStyle((char*)out, v2, v0);
+            if (m1 == kEdge) CopyStyle((char*)out, secondVertex, firstVertex);
+            if (m2 == kEdge) CopyStyle((char*)out, thirdVertex, firstVertex);
         }
         if (m1 == kEdge) {
-            v1 = Resolve((char*)out, remap, v1, c1, xy1, tmp1);
+            secondVertex = Resolve((char*)out, remap, secondVertex, c1, xy1, tmp1);
         } else {
-            if (m0 == kEdge) CopyStyle((char*)out, v0, v1);
-            if (m2 == kEdge) CopyStyle((char*)out, v2, v1);
+            if (m0 == kEdge) CopyStyle((char*)out, firstVertex, secondVertex);
+            if (m2 == kEdge) CopyStyle((char*)out, thirdVertex, secondVertex);
         }
         if (m2 == kEdge) {
-            v2 = Resolve((char*)out, remap, v2, c2, xy2, tmp2);
+            thirdVertex = Resolve((char*)out, remap, thirdVertex, c2, xy2, tmp2);
         } else {
-            if (m0 == kEdge) CopyStyle((char*)out, v0, v2);
-            if (m1 == kEdge) CopyStyle((char*)out, v1, v2);
+            if (m0 == kEdge) CopyStyle((char*)out, firstVertex, thirdVertex);
+            if (m1 == kEdge) CopyStyle((char*)out, secondVertex, thirdVertex);
         }
         PodArr* idx = LastIdx(meshes);
-        PushIdx(idx, v0);
-        PushIdx(idx, v1);
-        PushIdx(idx, v2);
+        PushIdx(idx, firstVertex);
+        PushIdx(idx, secondVertex);
+        PushIdx(idx, thirdVertex);
     }
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, remap.data);
     return nMeshes;

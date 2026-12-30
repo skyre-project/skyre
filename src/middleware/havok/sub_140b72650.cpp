@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140b72650_item) == 0x68, "Struct_140b72650_item layo
 
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 
-extern "C" void sub_140b72650(Struct_140b72650_a1* motor /* src: GUESS (medium) */, int whichLimit /* src: GUESS (medium) */, float value /* src: GUESS (low) */, char** a4, int numItems /* src: GUESS (medium) */) {
+extern "C" void sub_140b72650(Struct_140b72650_a1* motor /* src: GUESS (medium) */, int whichLimit /* src: GUESS (medium) */, float value /* src: GUESS (low) */, char** items /* src: GUESS (medium) */, int numItems /* src: GUESS (medium) */) {
     float* target = &motor->unkB8;
     if (!whichLimit) {
         target = &motor->unkB4;
@@ -44,12 +44,12 @@ extern "C" void sub_140b72650(Struct_140b72650_a1* motor /* src: GUESS (medium) 
     if (numItems > 0) {
         uintptr_t count = (unsigned int)numItems;
         do {
-            Struct_140b72650_item* item = (Struct_140b72650_item*)*a4;
+            Struct_140b72650_item* item = (Struct_140b72650_item*)*items;
             if ((char*)item->unk18 == (char*)motor) {
                 Struct_140b72650_sub* sub = (Struct_140b72650_sub*)item->unk60;
                 hkString_memSet(sub->unk30, nullptr, (char*)0x20);
             }
-            ++a4;
+            ++items;
             --count;
         } while (count);
     }

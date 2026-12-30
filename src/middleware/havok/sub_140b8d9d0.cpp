@@ -7,6 +7,7 @@
 extern "C" char DAT_1420bce08[];
 extern "C" char vtbl_141820b98[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140b8d9d0(hkpConvexPieceStreamData* self) {
     int capacityAndFlags = self->convexPieceSingleTriangles.capacityAndFlags;
     self->convexPieceSingleTriangles.size = 0;
@@ -20,10 +21,10 @@ extern "C" void** sub_140b8d9d0(hkpConvexPieceStreamData* self) {
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->convexPieceOffsets.data, (unsigned)((storageFlags & 0x3fffffff) << 2));
     self->convexPieceOffsets.data = 0;
     self->convexPieceOffsets.capacityAndFlags = 0x80000000;
-    int v4 = self->convexPieceStream.capacityAndFlags;
+    int streamCap = self->convexPieceStream.capacityAndFlags;
     self->convexPieceStream.size = 0;
-    if (v4 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->convexPieceStream.data, (unsigned)((v4 & 0x3fffffff) << 2));
+    if (streamCap >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->convexPieceStream.data, (unsigned)((streamCap & 0x3fffffff) << 2));
     self->convexPieceStream.data = 0;
     self->convexPieceStream.capacityAndFlags = 0x80000000;
     *(void**)self = vtbl_141820b98;

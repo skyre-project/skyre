@@ -49,12 +49,12 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" void* FindEntryById(void* id, bool f);  // 140ea47c0
 extern "C" int scePad_SetFeatureReport(unsigned int id, void* buf, unsigned int size);  // 140ea6320
 
-extern "C" int sub_140ea3620(void* a1, const unsigned char* a2) {
+extern "C" int sub_140ea3620(void* deviceId /* src: GUESS (medium) */, const unsigned char* inputBytes /* src: GUESS (medium) */) {
     unsigned char buf[0x40];
-    Struct_140ea3620_p* p = (Struct_140ea3620_p*)FindEntryById(a1, true);
+    Struct_140ea3620_p* p = (Struct_140ea3620_p*)FindEntryById(deviceId, true);
     if (!p)
         return 0x80920007;
-    __m128i v = _mm_loadu_si128((const __m128i*)&((Struct_140ea3620_a1*)a2)->unk08[0]);
+    __m128i v = _mm_loadu_si128((const __m128i*)&((Struct_140ea3620_a1*)inputBytes)->unk08[0]);
     ((Struct_140ea3620_buf*)buf)->unk00 = 0;
     ((Struct_140ea3620_buf*)buf)->unk10 = 0;
     ((Struct_140ea3620_buf*)buf)->unk18 = 0;
@@ -62,12 +62,12 @@ extern "C" int sub_140ea3620(void* a1, const unsigned char* a2) {
     ((Struct_140ea3620_buf*)buf)->unk28 = 0;
     ((Struct_140ea3620_buf*)buf)->unk30 = 0;
     ((Struct_140ea3620_buf*)buf)->unk38 = 0;
-    buf[6] = a2[0];
-    buf[5] = a2[1];
-    buf[4] = a2[2];
-    buf[3] = a2[3];
-    buf[2] = a2[4];
-    buf[1] = a2[5];
+    buf[6] = inputBytes[0];
+    buf[5] = inputBytes[1];
+    buf[4] = inputBytes[2];
+    buf[3] = inputBytes[3];
+    buf[2] = inputBytes[4];
+    buf[1] = inputBytes[5];
     buf[0] = 0x13;
     _mm_storeu_si128((__m128i*)&((Struct_140ea3620_buf_b*)buf)->unk07[0], v);
     int r = scePad_SetFeatureReport(p->unk08, buf, 0x17);

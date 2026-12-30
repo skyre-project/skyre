@@ -374,23 +374,23 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void* hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* alloc, void* p);  // 140aa3a70
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" uint64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const void* table, uint64_t key, uint64_t defaultVal);  // 140aa6960
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
-extern "C" void hkbRagdollDriver_scalePose(unsigned char param_1, int count, void* param_3, void* arr, float param_5);  // 140ac9010
+extern "C" void hkbRagdollDriver_scalePose(unsigned char toAnim, int count, void* source, void* arr, float param_5);  // 140ac9010
 extern "C" void hkbRagdollDriver_scaleTransf(unsigned char a1, void* a2, void* a3);  // 140ac9090
-extern "C" int sub_140ac90e0(char* self, void* a2, void* a3, void* a4);
+extern "C" int sub_140ac90e0(char* self, void* pose, void* selectors, void* weights);
 extern "C" void* hkbRagdollDriver_mapHighResPoseLocalToLowResPoseLocal(char* self, void* poseLocal, void* poseLocalOut);  // 140ac9350
-extern "C" void hkbRagdollDriver_addRagdollToWorld(char* self, long long a2, long long a3, float a4);  // 140aca320
+extern "C" void hkbRagdollDriver_addRagdollToWorld(char* self, long long context, long long output, float dt);  // 140aca320
 extern "C" void sub_140acb120(int64_t* a);  // empty in retail (nullsub); retail passes a3
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
 extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(long long* output, void* skeleton, void* transforms);  // 140ad87b0
-extern "C" __int64 hkpRigidBody_setMotionType(char* entity, int newMotionType, int a3, int a4);  // 140b4d3f0
+extern "C" __int64 hkpRigidBody_setMotionType(char* entity, int newMotionType, int extraFlag, int a4);  // 140b4d3f0
 extern "C" void* hkpWorld_addConstraint(char* self, char* item);  // 140b55940
 extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* self, char* obj, int p3, int flag);  // 140b56fd0
 extern "C" __int64 hkpConstraintInstance_setEnabled(void* self, bool flag);  // 140b64290
-extern "C" void* hkpConstraintInstance_isEnabled(hkpConstraintInstance* p1, unsigned char* p2);  // 140b642c0
+extern "C" void* hkpConstraintInstance_isEnabled(hkpConstraintInstance* constr, unsigned char* outFlag);  // 140b642c0
 extern "C" void hkpKeyFrameUtility_applyHardKeyFrame(void* nextPos, void* nextOrient, float invDt, void* body);  // 140b9a9c0
 extern "C" void sub_140bf07e0(void* self, void* pose);
 extern "C" void hkaRagdollRigidBodyController_driveToPose(void* self, float a2, void* poseLocalSpace, void* worldFromModel, uint64_t stressOut);  // 140bf0fe0
@@ -398,8 +398,8 @@ extern "C" void sub_140bf1210(char* a);
 extern "C" void sub_140bf1240(char* a, unsigned long long b);
 extern "C" void hkaSkeletonUtils_transformLocalPoseToWorldPose(int numTransforms, void* parentIndices, void* worldFromModel, void* poseLocal, void* poseWorldOut);  // 140bf17b0
 extern "C" void hkaSkeletonUtils_transformWorldPoseToLocalPose(int numTransforms, void* parentIndices, void* worldFromModel, void* poseWorld, void* poseLocalOut);  // 140bf1930
-extern "C" void hkaSkeletonUtils_blendPoses(unsigned int n, long long a2, long long a3, float t, __m128* out);  // 140bf1d70
-extern "C" int hkaRagdollInstance_removeFromWorld(long long param_1);  // 140bf4cf0
+extern "C" void hkaSkeletonUtils_blendPoses(unsigned int n, long long poseA, long long poseB, float t, __m128* out);  // 140bf1d70
+extern "C" int hkaRagdollInstance_removeFromWorld(long long ragdoll);  // 140bf4cf0
 
 namespace {
 __forceinline void* LifoAlloc(int32_t alignedSize) {

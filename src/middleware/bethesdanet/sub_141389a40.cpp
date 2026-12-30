@@ -49,14 +49,15 @@ struct BigStream {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141389a40(Buf* object /* src: GUESS (low) */, unsigned short number /* src: GUESS (medium) */) {
-    int v2 = number;
+    int rawNumber = number;
     JsonWriter_BeginMember((char*)object);
     TempStr str;
     {
         BigStream stream;
-        void* v4 = FixedString_FixedString_Format_fff60(&stream, v2, 0, 0);
-        FixedString_assign_Move_28600((unsigned long long*)&str, (unsigned long long*)v4);
+        void* formattedText = FixedString_FixedString_Format_fff60(&stream, rawNumber, 0, 0);
+        FixedString_assign_Move_28600((unsigned long long*)&str, (unsigned long long*)formattedText);
     }
     const char* s = str.buf;
     if (str.inline_ptr != str.ptr) {

@@ -16,9 +16,9 @@ extern "C" float DAT_141b5bdd0;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
 }  // namespace
-extern "C" void sub_141119190(float weldTolerance /* src: GUESS (medium) */, ArrData* a2, int* a3) {
-    int rem = a2->size - 1;
-    __m128* readPtr = a2->data;
+extern "C" void sub_141119190(float weldTolerance /* src: GUESS (medium) */, ArrData* vertArr /* src: GUESS (medium) */, int* outCount /* src: GUESS (medium) */) {
+    int rem = vertArr->size - 1;
+    __m128* readPtr = vertArr->data;
     __m128* writePtr = readPtr;
     volatile float distTmp;
 
@@ -26,7 +26,7 @@ extern "C" void sub_141119190(float weldTolerance /* src: GUESS (medium) */, Arr
         float eps = kFloat_0p01_copy3;
         __m128* prevPtr = readPtr - 1;
         do {
-            __m128* base = a2->data;
+            __m128* base = vertArr->data;
             __m128* scan = prevPtr;
             if ((uintptr_t)prevPtr >= (uintptr_t)base) {
                 while ((*(const float*)readPtr - eps) <= *(const float*)scan) {
@@ -76,15 +76,15 @@ extern "C" void sub_141119190(float weldTolerance /* src: GUESS (medium) */, Arr
         } while (rem >= 0);
     }
 
-    int newCount = ((intptr_t)writePtr - (intptr_t)a2->data) >> 4;
-    *a3 = newCount;
-    int cap = a2->capAndFlags & 0x3FFFFFFF;
+    int newCount = ((intptr_t)writePtr - (intptr_t)vertArr->data) >> 4;
+    *outCount = newCount;
+    int cap = vertArr->capAndFlags & 0x3FFFFFFF;
     if (cap < newCount) {
         int dbl = cap * 2;
         int req = newCount;
         if (newCount < dbl)
             req = dbl;
-        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, a2, req, 0x10);
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, vertArr, req, 0x10);
     }
-    a2->size = newCount;
+    vertArr->size = newCount;
 }

@@ -12,9 +12,9 @@ struct Struct_1403ffbb0_p {
 static_assert(sizeof(Struct_1403ffbb0_p) == 0xC, "Struct_1403ffbb0_p layout");
 }
 
-extern "C" void sub_1403ffbb0(void** a1) {
+extern "C" void sub_1403ffbb0(void** holder /* src: GUESS (medium) */) {
     try {
-        Struct_1403ffbb0_p* p = (Struct_1403ffbb0_p*)*a1;
+        Struct_1403ffbb0_p* p = (Struct_1403ffbb0_p*)*holder;
         if (p) {
             long r = _InterlockedExchangeAdd((volatile long*)&p->unk08, -1);
             if (r == 1) {

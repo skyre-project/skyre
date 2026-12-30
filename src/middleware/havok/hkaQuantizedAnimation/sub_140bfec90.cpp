@@ -28,50 +28,51 @@ extern "C" unsigned long long hkaQuantizedAnimation_QuantizedAnimationHeader_swi
 extern "C" void hkaQuantizedAnimation_swizzleEndian16(void* rcx, uint32_t rdx);  // 140bfee70
 extern "C" void hkaQuantizedAnimation_swizzleEndian32(void* rcx, uint32_t rdx);  // 140bfeeb0
 
-extern "C" int64_t sub_140bfec90(Struct_140bfec90_a1* a1) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int64_t sub_140bfec90(Struct_140bfec90_a1* swizzleState /* src: GUESS (low) */) {
     Struct_140bfec90_result* result = 0;
-    if (a1->endian != 0) {
-        hkaQuantizedAnimation_QuantizedAnimationHeader_swizzleEndian(a1->data);
+    if (swizzleState->endian != 0) {
+        hkaQuantizedAnimation_QuantizedAnimationHeader_swizzleEndian(swizzleState->data);
 
-        uint16_t* v2 = (uint16_t*)a1->data;
+        uint16_t* v2 = (uint16_t*)swizzleState->data;
         hkaQuantizedAnimation_swizzleEndian16((char*)v2 + v2[15], (uint32_t)v2[9] + v2[8] + v2[7] + v2[6]);
 
-        uint16_t* v3 = (uint16_t*)a1->data;
-        hkaQuantizedAnimation_swizzleEndian16((char*)v2 + v3[16], (uint32_t)v3[13] + v3[12] + v3[11] + v3[10]);
+        uint16_t* headerAgain = (uint16_t*)swizzleState->data;
+        hkaQuantizedAnimation_swizzleEndian16((char*)v2 + headerAgain[16], (uint32_t)headerAgain[13] + headerAgain[12] + headerAgain[11] + headerAgain[10]);
 
-        uint16_t* p3 = (uint16_t*)a1->data;
-        hkaQuantizedAnimation_swizzleEndian16((char*)v2 + p3[17], 3u * p3[7] + p3[8] + p3[6]);
+        uint16_t* boneTable = (uint16_t*)swizzleState->data;
+        hkaQuantizedAnimation_swizzleEndian16((char*)v2 + boneTable[17], 3u * boneTable[7] + boneTable[8] + boneTable[6]);
 
-        uint16_t* v4 = (uint16_t*)a1->data;
-        int64_t off4 = ((int64_t)(int32_t)(3 * v4[7] + v4[8] + v4[6]) + 15) & ~15LL;
-        hkaQuantizedAnimation_swizzleEndian16((char*)v2 + off4 + v4[17], v4[9]);
+        uint16_t* sizeHeader = (uint16_t*)swizzleState->data;
+        int64_t off4 = ((int64_t)(int32_t)(3 * sizeHeader[7] + sizeHeader[8] + sizeHeader[6]) + 15) & ~15LL;
+        hkaQuantizedAnimation_swizzleEndian16((char*)v2 + off4 + sizeHeader[17], sizeHeader[9]);
 
-        uint16_t* p5 = (uint16_t*)a1->data;
-        hkaQuantizedAnimation_swizzleEndian32((char*)v2 + p5[18], (uint32_t)p5[12] + p5[10]);
+        uint16_t* blockTable = (uint16_t*)swizzleState->data;
+        hkaQuantizedAnimation_swizzleEndian32((char*)v2 + blockTable[18], (uint32_t)blockTable[12] + blockTable[10]);
 
-        uint16_t* p6 = (uint16_t*)a1->data;
-        int64_t off6 = ((int64_t)(int32_t)(p6[10] + p6[12]) + 15) & ~15LL;
-        hkaQuantizedAnimation_swizzleEndian32((char*)v2 + off6 + p6[18], p6[13]);
+        uint16_t* rangeTable = (uint16_t*)swizzleState->data;
+        int64_t off6 = ((int64_t)(int32_t)(rangeTable[10] + rangeTable[12]) + 15) & ~15LL;
+        hkaQuantizedAnimation_swizzleEndian32((char*)v2 + off6 + rangeTable[18], rangeTable[13]);
 
-        uint16_t* p7 = (uint16_t*)a1->data;
-        hkaQuantizedAnimation_swizzleEndian32((char*)v2 + p7[19], (uint32_t)p7[12] + p7[10]);
+        uint16_t* sampleTable = (uint16_t*)swizzleState->data;
+        hkaQuantizedAnimation_swizzleEndian32((char*)v2 + sampleTable[19], (uint32_t)sampleTable[12] + sampleTable[10]);
 
-        uint16_t* p8 = (uint16_t*)a1->data;
-        int64_t off8 = ((int64_t)(int32_t)(p8[10] + p8[12]) + 15) & ~15LL;
-        hkaQuantizedAnimation_swizzleEndian32((char*)v2 + off8 + p8[19], p8[13]);
+        uint16_t* frameTable = (uint16_t*)swizzleState->data;
+        int64_t off8 = ((int64_t)(int32_t)(frameTable[10] + frameTable[12]) + 15) & ~15LL;
+        hkaQuantizedAnimation_swizzleEndian32((char*)v2 + off8 + frameTable[19], frameTable[13]);
 
-        result = (Struct_140bfec90_result*)a1->data;
-        int v6 = 0;
+        result = (Struct_140bfec90_result*)swizzleState->data;
+        int i = 0;
         if (result->unk06 != 0) {
             do {
-                uint16_t* v7 = (uint16_t*)a1->data;
-                int64_t step = (int64_t)(int32_t)(v6 * (int32_t)v7[14]);
-                hkaQuantizedAnimation_swizzleEndian16((char*)v7 + step + v7[0], 3u * v7[11] + v7[13] + v7[12] + v7[10]);
-                result = (Struct_140bfec90_result*)a1->data;
-                ++v6;
-            } while (v6 < result->unk06);
+                uint16_t* trackHeader = (uint16_t*)swizzleState->data;
+                int64_t step = (int64_t)(int32_t)(i * (int32_t)trackHeader[14]);
+                hkaQuantizedAnimation_swizzleEndian16((char*)trackHeader + step + trackHeader[0], 3u * trackHeader[11] + trackHeader[13] + trackHeader[12] + trackHeader[10]);
+                result = (Struct_140bfec90_result*)swizzleState->data;
+                ++i;
+            } while (i < result->unk06);
         }
-        a1->endian = 0;
+        swizzleState->endian = 0;
     }
     return (int64_t)result;
 }

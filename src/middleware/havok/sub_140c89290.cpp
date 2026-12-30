@@ -15,13 +15,13 @@ struct Struct_140c89290_a1 {
 };
 static_assert(sizeof(Struct_140c89290_a1) == 0x28, "Struct_140c89290_a1 layout");
 }
-extern "C" __int64 sub_140c89290(hkpMultiRayConvexAgent* a1, __int64 a2) {
-    __int64 n = a1->contactInfo.size;
+extern "C" __int64 sub_140c89290(hkpMultiRayConvexAgent* agent /* src: GUESS (medium) */, __int64 owner /* src: GUESS (medium) */) {
+    __int64 n = agent->contactInfo.size;
     __int64 i = 0;
     for (; i < n; ++i) {
-        unsigned short v = ((unsigned short*)a1->contactInfo.data)[i];
+        unsigned short v = ((unsigned short*)agent->contactInfo.data)[i];
         if (v != 0xFFFF)
-            ((void (*)(hkpContactMgr*, __int64, __int64))(*(const hkpContactMgr_vtbl**)a1->contactMgr)->removeContactPointImpl)(a1->contactMgr, v, a2);
+            ((void (*)(hkpContactMgr*, __int64, __int64))(*(const hkpContactMgr_vtbl**)agent->contactMgr)->removeContactPointImpl)(agent->contactMgr, v, owner);
     }
-    return ((__int64 (*)(hkpMultiRayConvexAgent*, int))(*(const hkpMultiRayConvexAgent_vtbl**)a1)->__vecDelDtor)(a1, 1);
+    return ((__int64 (*)(hkpMultiRayConvexAgent*, int))(*(const hkpMultiRayConvexAgent_vtbl**)agent)->__vecDelDtor)(agent, 1);
 }

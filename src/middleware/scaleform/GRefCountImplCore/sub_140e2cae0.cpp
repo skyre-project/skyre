@@ -74,9 +74,10 @@ struct Arr {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140e2cae0(GlyphTextureCache* glyphTextureCache, Arr* object /* src: GUESS (low) */) {
     GlyphTextureCache* self = glyphTextureCache;
-    unsigned int v2 = 0;
+    unsigned int packedTotal = 0;
     unsigned int index = 0;
     unsigned int sum = 0;
     if (object->n) {
@@ -91,7 +92,7 @@ extern "C" long long sub_140e2cae0(GlyphTextureCache* glyphTextureCache, Arr* ob
     }
     unsigned long long loc[3];
     loc[0] = 0;
-    char* v11 = 0;
+    char* glyphRecords = 0;
     loc[1] = 0;
     unsigned long long glyphCount = 0;
     loc[2] = 0;
@@ -99,7 +100,7 @@ extern "C" long long sub_140e2cae0(GlyphTextureCache* glyphTextureCache, Arr* ob
     if (sum) {
         ArrayData_Resize(loc, loc, sum);
         glyphCount = loc[1];
-        v11 = (char*)loc[0];
+        glyphRecords = (char*)loc[0];
     }
     Struct_140e2cfb0* unk218 = self->unk218;
     if (unk218) {
@@ -125,26 +126,26 @@ extern "C" long long sub_140e2cae0(GlyphTextureCache* glyphTextureCache, Arr* ob
             ++fontIndex;
         } while ((unsigned long long)fontIndex < object->n);
         glyphCount = loc[1];
-        v11 = (char*)loc[0];
+        glyphRecords = (char*)loc[0];
     }
     if (((Struct_140e2cae0_unk10*)self->unk10)->unk28) {
         unsigned int innerIndex = 1;
-        unsigned int v23 = 0;
+        unsigned int runStart = 0;
         if (glyphCount > 1) {
             unsigned long long scanIndex = 1;
             do {
-                if (((Struct_140e2cae0_v11_el*)v11)[(unsigned long long)(innerIndex - 1)].unk00 != ((Struct_140e2cae0_v11_el*)v11)[scanIndex].unk00) {
-                    v2 = GFxFontGlyphPacker_packGlyphRects(self, loc, v23, innerIndex, v2);
-                    v23 = innerIndex;
+                if (((Struct_140e2cae0_v11_el*)glyphRecords)[(unsigned long long)(innerIndex - 1)].unk00 != ((Struct_140e2cae0_v11_el*)glyphRecords)[scanIndex].unk00) {
+                    packedTotal = GFxFontGlyphPacker_packGlyphRects(self, loc, runStart, innerIndex, packedTotal);
+                    runStart = innerIndex;
                 }
                 scanIndex = ++innerIndex;
             } while (innerIndex < glyphCount);
         }
-        unsigned int packResult = GFxFontGlyphPacker_packGlyphRects(self, loc, v23, glyphCount, v2);
+        unsigned int packResult = GFxFontGlyphPacker_packGlyphRects(self, loc, runStart, glyphCount, packedTotal);
         BuildGlyphTexturePages(self, loc, packResult);
     } else {
-        unsigned int packResult = GFxFontGlyphPacker_packGlyphRects(self, loc, 0, glyphCount, v2);
+        unsigned int packResult = GFxFontGlyphPacker_packGlyphRects(self, loc, 0, glyphCount, packedTotal);
         BuildGlyphTexturePages(self, loc, packResult);
     }
-    return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, v11);
+    return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, glyphRecords);
 }

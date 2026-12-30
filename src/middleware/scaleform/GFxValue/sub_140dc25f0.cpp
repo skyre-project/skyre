@@ -51,6 +51,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void GASNameFunction_AddConstMembers(void** reg, long long* ctx, long long* list, unsigned char flag);  // 140d1d920
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140dc25f0(GVClass_141a36470* self, void** stringContext) {
     char buffer[40];
     char propertyFlags;
@@ -63,9 +64,9 @@ extern "C" void** sub_140dc25f0(GVClass_141a36470* self, void** stringContext) {
     constStringNode = (Struct_140dc25f0_v9*)GASStringManager_CreateConstStringNode(((Struct_140dc25f0_stringContext*)(*stringContext))->unk4F8, "available", 9, 0);
     ++constStringNode->unk10;
     (*(void (**)(void*, void*, void*, char*, char*))((Struct_140dc25f0_unk20*)self->unk20)->unk50)(&self->unk20, stringContext, &constStringNode, buffer, &propertyFlags);
-    Struct_140dc25f0_v4* v4 = (Struct_140dc25f0_v4*)constStringNode;
-    if ((v4->unk10)-- == 1)
-        GASStringNode_ReleaseNode((Obj*)v4);
+    Struct_140dc25f0_v4* stringNodeRef = (Struct_140dc25f0_v4*)constStringNode;
+    if ((stringNodeRef->unk10)-- == 1)
+        GASStringNode_ReleaseNode((Obj*)stringNodeRef);
     GASValue_dtor(buffer);
     GASNameFunction_AddConstMembers(&self->unk20, (long long*)stringContext, (long long*)DAT_141a36140, 7);
     return (void**)self;

@@ -6,13 +6,13 @@ struct Holder {
     void* obj;
     FnT fn;
 };
-extern "C" void sub_1413869c0(Holder* a1) {
+extern "C" void sub_1413869c0(Holder* ownedSlot /* src: GUESS (medium) */) {
     try {
-        if (a1->fn) {
-            a1->fn(a1->obj);
-            a1->obj = 0;
+        if (ownedSlot->fn) {
+            ownedSlot->fn(ownedSlot->obj);
+            ownedSlot->obj = 0;
         } else {
-            a1->obj = 0;
+            ownedSlot->obj = 0;
         }
     } catch (...) {
         throw;

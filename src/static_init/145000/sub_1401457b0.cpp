@@ -4,9 +4,9 @@
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1417df350[];
 // IFormFactory scalar deleting dtor: set vptr, free-if-flag(size 8), return this
-extern "C" void* sub_1401457b0(IFormFactory* self, char a2) {
+extern "C" void* sub_1401457b0(IFormFactory* self, char freeFlag /* src: GUESS (medium) */) {
   *((void**)self) = IFormFactory_vftable;
-  if ((a2 & 1) != 0)
+  if ((freeFlag & 1) != 0)
     operator_delete_sized((void**)self, 8);
   return ((void**)self);
 }

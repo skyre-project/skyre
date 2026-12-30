@@ -82,6 +82,7 @@ struct Rec {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_141286bc0(Struct_141286bc0_a1* self, Struct_141286bc0_a2* object /* src: GUESS (low) */) {
     self->unk00 = object->unk10;
     self->unk08 = object->unk00;
@@ -116,19 +117,19 @@ extern "C" char* sub_141286bc0(Struct_141286bc0_a1* self, Struct_141286bc0_a2* o
         do {
             Rec r;
             r.key = *(long long*)(unk108 - 0x90);
-            char* v12;
+            char* textSource;
             if (*(int*)(unk108 - 0x38) == 2) {
-                v12 = unk108;
+                textSource = unk108;
                 if (*(char**)(unk108 - 0x10) != *(char**)(unk108 - 0x20))
-                    v12 = *(char**)(unk108 - 0x20);
+                    textSource = *(char**)(unk108 - 0x20);
             } else {
-                v12 = *(char**)(unk108 - 0x108);
-                if (*(char**)(unk108 - 0xf8) == v12)
-                    v12 = unk108 - 0xe8;
+                textSource = *(char**)(unk108 - 0x108);
+                if (*(char**)(unk108 - 0xf8) == textSource)
+                    textSource = unk108 - 0xe8;
             }
             r.sp = 0;
             r.sn = 0;
-            BSString_Set_0d710((BSStr*)&r.sp, v12, 0);
+            BSString_Set_0d710((BSStr*)&r.sp, textSource, 0);
             r.a = sub_1412b4a80(*(unsigned*)(unk108 - 0x38));
             r.b = sub_1412b4ab0(*(unsigned*)(unk108 - 0x98));
             r.c = *(unsigned char*)(unk108 - 0x28);

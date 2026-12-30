@@ -39,38 +39,39 @@ extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsign
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(void* m, void* alloc, int n);  // 140aa6d10
 extern "C" void hkbStateMachine_setCurrentStateID(hkbStateMachine* self, unsigned int v);  // 140af94f0
 
-extern "C" unsigned int sub_140af9290(hkbStateMachine* a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" unsigned int sub_140af9290(hkbStateMachine* self /* src: GUESS (high) */) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    Struct_140af1980* v3 = (Struct_140af1980*)obj->blockAlloc(0x10);
-    if (v3) {
-        v3->unk00 = 0;
-        v3->unk08 = 0;
-        v3->unk0C = -1;
+    Struct_140af1980* idMap = (Struct_140af1980*)obj->blockAlloc(0x10);
+    if (idMap) {
+        idMap->unk00 = 0;
+        idMap->unk08 = 0;
+        idMap->unk0C = -1;
     }
-    int n = a1->states.size;
-    a1->stateIdToIndexMap = v3;
+    int n = self->states.size;
+    self->stateIdToIndexMap = idMap;
     if (n) {
-        hkMapBase_unsigned_long_long_unsigned_long_long_reserve(v3, hkContainerHeapAllocator_s_alloc, n);
-        long long k = ((Struct_140af9290_data_b*)(*(char**)a1->states.data))->unk68;
+        hkMapBase_unsigned_long_long_unsigned_long_long_reserve(idMap, hkContainerHeapAllocator_s_alloc, n);
+        long long k = ((Struct_140af9290_data_b*)(*(char**)self->states.data))->unk68;
         if (k)
-            hkMapBase_insert_a6a60((Map*)a1->stateIdToIndexMap, hkContainerHeapAllocator_s_alloc, k, 0);
-        int v6 = 1;
-        if (a1->states.size > 1) {
-            long long v7 = 8;
+            hkMapBase_insert_a6a60((Map*)self->stateIdToIndexMap, hkContainerHeapAllocator_s_alloc, k, 0);
+        int stateIdx = 1;
+        if (self->states.size > 1) {
+            long long stateOff = 8;
             do {
-                Struct_140af9290_item* item = (Struct_140af9290_item*)*(char**)(v7 + (char*)a1->states.data);
+                Struct_140af9290_item* item = (Struct_140af9290_item*)*(char**)(stateOff + (char*)self->states.data);
                 if (!item->unk68)
-                    item->unk68 = v6;
-                hkMapBase_insert_a6a60((Map*)a1->stateIdToIndexMap, hkContainerHeapAllocator_s_alloc,
-                                       (unsigned long long)(long long)((Struct_140af9290_data*)(*(char**)(v7 + (char*)a1->states.data)))->unk68,
-                                       (unsigned long long)(long long)v6++);
-                v7 += 8;
-            } while (v6 < a1->states.size);
+                    item->unk68 = stateIdx;
+                hkMapBase_insert_a6a60((Map*)self->stateIdToIndexMap, hkContainerHeapAllocator_s_alloc,
+                                       (unsigned long long)(long long)((Struct_140af9290_data*)(*(char**)(stateOff + (char*)self->states.data)))->unk68,
+                                       (unsigned long long)(long long)stateIdx++);
+                stateOff += 8;
+            } while (stateIdx < self->states.size);
         }
     }
-    hkbStateMachine_setCurrentStateID(a1, a1->startStateID);
-    unsigned int result = a1->startStateID;
-    a1->previousStateID = result;
+    hkbStateMachine_setCurrentStateID(self, self->startStateID);
+    unsigned int result = self->startStateID;
+    self->previousStateID = result;
     return result;
 }

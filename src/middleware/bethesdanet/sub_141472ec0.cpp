@@ -106,59 +106,59 @@ struct Guard {
 
 }  // namespace
 
-extern "C" void* sub_141472ec0(Struct_141472ec0_a1* a1, const Struct_141472ec0_a2* a2) {
+extern "C" void* sub_141472ec0(Struct_141472ec0_a1* dest /* src: GUESS (medium) */, const Struct_141472ec0_a2* source /* src: GUESS (medium) */) {
     Guard g(nullptr);
 
-    a1->unk00 = a2->unk00;
+    dest->unk00 = source->unk00;
 
-    Struct_141472ec0_b1* b1 = (Struct_141472ec0_b1*)&a1->unk08;
+    Struct_141472ec0_b1* b1 = (Struct_141472ec0_b1*)&dest->unk08;
     ((uint64_t*)b1)[0] = 0;
     ((uint64_t*)b1)[1] = 0;
     ((uint64_t*)b1)[2] = 0;
     ((uint64_t*)b1)[3] = 0;
     b1->unk20 = 0;
     ((uint64_t*)b1)[1] = ((uint64_t*)b1)[0];
-    const char* s1 = *(const char* const*)((const char*)a2 + 8);
-    if (*(const char* const*)&a2->unk18 == s1) {
-        s1 = (const char*)&a2->unk28;
+    const char* s1 = *(const char* const*)((const char*)source + 8);
+    if (*(const char* const*)&source->unk18 == s1) {
+        s1 = (const char*)&source->unk28;
     }
-    FixedString_Append_8f7c0((unsigned long long*)b1, s1, a2->unk20);
+    FixedString_Append_8f7c0((unsigned long long*)b1, s1, source->unk20);
 
-    a1->unk60 = a2->unk60;
+    dest->unk60 = source->unk60;
 
-    Struct_141472ec0_c1* c1 = (Struct_141472ec0_c1*)&a1->unk68;
+    Struct_141472ec0_c1* c1 = (Struct_141472ec0_c1*)&dest->unk68;
     ((uint64_t*)c1)[0] = 0;
     ((uint64_t*)c1)[1] = 0;
     ((uint64_t*)c1)[2] = 0;
     ((uint64_t*)c1)[3] = 0;
     c1->unk20 = 0;
     ((uint64_t*)c1)[1] = ((uint64_t*)c1)[0];
-    const char* s2 = *(const char* const*)((const char*)a2 + 0x68);
-    if (*(const char* const*)&a2->unk78 == s2) {
-        s2 = (const char*)&a2->unk88;
+    const char* s2 = *(const char* const*)((const char*)source + 0x68);
+    if (*(const char* const*)&source->unk78 == s2) {
+        s2 = (const char*)&source->unk88;
     }
-    FixedString_Append_71060((long long*)c1, s2, a2->unk80);
+    FixedString_Append_71060((long long*)c1, s2, source->unk80);
 
-    Struct_141472ec0_d1* d1 = (Struct_141472ec0_d1*)&a1->unkD8;
+    Struct_141472ec0_d1* d1 = (Struct_141472ec0_d1*)&dest->unkD8;
     d1->unk08 = 0;
     d1->unk10 = 0;
-    FixedString_Append_faf40((char*)d1, (const char*)&a2->unkE8, a2->unkE0);
+    FixedString_Append_faf40((char*)d1, (const char*)&source->unkE8, source->unkE0);
 
-    Struct_141472ec0_e1* e1 = (Struct_141472ec0_e1*)&a1->unk1E8;
+    Struct_141472ec0_e1* e1 = (Struct_141472ec0_e1*)&dest->unk1E8;
     ((uint64_t*)e1)[0] = 0;
     ((uint64_t*)e1)[1] = 0;
     ((uint64_t*)e1)[2] = 0;
     ((uint64_t*)e1)[3] = 0;
     e1->unk20 = 0;
     ((uint64_t*)e1)[1] = ((uint64_t*)e1)[0];
-    const char* s3 = *(const char* const*)((const char*)a2 + 0x1E8);
-    if (*(const char* const*)&a2->unk1F8 == s3) {
-        s3 = (const char*)&a2->unk208;
+    const char* s3 = *(const char* const*)((const char*)source + 0x1E8);
+    if (*(const char* const*)&source->unk1F8 == s3) {
+        s3 = (const char*)&source->unk208;
     }
-    FixedString_39_Append((Buf*)e1, s3, a2->unk200);
+    FixedString_39_Append((Buf*)e1, s3, source->unk200);
 
-    a1->unk230 = a2->unk230;
-    a1->unk231 = a2->unk231;
+    dest->unk230 = source->unk230;
+    dest->unk231 = source->unk231;
 
-    return a1;
+    return dest;
 }

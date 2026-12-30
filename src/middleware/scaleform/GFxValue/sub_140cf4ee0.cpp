@@ -63,8 +63,9 @@ static __forceinline void StoreStringNode(unsigned char* a3, char* node) {
         GASStringNode_ReleaseNode(node);
 }
 
-extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxValue* a2, GASValue* scratch /* src: GUESS (medium) */) {
-    unsigned flags = a2->Type;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxValue* source /* src: GUESS (medium) */, GASValue* scratch /* src: GUESS (medium) */) {
+    unsigned flags = source->Type;
     switch (flags & 0x8f) {
     case 0:
         GASValue_DropRefs(scratch);
@@ -75,14 +76,14 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
         *(unsigned char*)scratch = 1;
         break;
     case 2: {
-        unsigned char b = ((char*)a2)[0x10];
+        unsigned char b = ((char*)source)[0x10];
         GASValue_DropRefs(scratch);
         *(unsigned char*)scratch = 2;
         ((unsigned char*)scratch)[8] = b;
         break;
     }
     case 3: {
-        double d = (*(double*)&a2->Value);
+        double d = (*(double*)&source->Value);
         if (*(unsigned char*)scratch >= 5)
             GASValue_DropRefs(scratch);
         *(double*)&scratch->unk08 = d;
@@ -90,16 +91,16 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
         break;
     }
     case 4: {
-        Struct_140cf4ee0_v10* v10 = (Struct_140cf4ee0_v10*)(*(char**)&a2->Value);
+        Struct_140cf4ee0_v10* stringData = (Struct_140cf4ee0_v10*)(*(char**)&source->Value);
         if ((unsigned char)(flags >> 6) & 1) {
-            ++v10->unk10;
-            StoreStringNode((unsigned char*)scratch, (char*)v10);
+            ++stringData->unk10;
+            StoreStringNode((unsigned char*)scratch, (char*)stringData);
             break;
         }
         unsigned char wide = 0;
-        char* cur = (char*)v10;
-        if (v10) {
-            unsigned char first = *(char*)v10;
+        char* cur = (char*)stringData;
+        if (stringData) {
+            unsigned char first = *(char*)stringData;
             int cp = Scaleform_UTF8Util_DecodeNextChar_Advance0(&cur);
             if (cp != 0 || first == 0) {
                 while (cp != 0) {
@@ -118,9 +119,9 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
                 wide = 1;
             }
         }
-        char* src = (*(char**)&a2->Value);
+        char* src = (*(char**)&source->Value);
         if (wide) {
-            if ((unsigned char)(a2->Type >> 6) & 1)
+            if ((unsigned char)(source->Type >> 6) & 1)
                 src = *(char**)src;
             cur = src;
             unsigned long long len;
@@ -138,9 +139,9 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
             if (hi)
                 bytes = 0xFFFFFFFFFFFFFFFFull;
             wchar_t* wbuf = (wchar_t*)MemoryManager_Allocate_0ba30(bytes);
-            const char* s2 = (*(const char**)&a2->Value);
+            const char* s2 = (*(const char**)&source->Value);
             unsigned long long conv = 0;
-            if ((unsigned char)(a2->Type >> 6) & 1)
+            if ((unsigned char)(source->Type >> 6) & 1)
                 s2 = *(const char**)s2;
             mbstowcs_s_a997e(&conv, wbuf, n, s2, 0xFFFFFFFFFFFFFFFFull);
             Struct_140cf4ee0_node* node = (Struct_140cf4ee0_node*)GASStringManager_CreateStringNode_0a300(StrMgr((char*)root), wbuf);
@@ -148,7 +149,7 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
             StoreStringNode((unsigned char*)scratch, (char*)node);
             MemoryManager_Free_0bac0(wbuf);
         } else {
-            if ((unsigned char)(a2->Type >> 6) & 1)
+            if ((unsigned char)(source->Type >> 6) & 1)
                 src = *(char**)src;
             Struct_140cf4ee0_node* node = (Struct_140cf4ee0_node*)GASStringManager_CreateStringNode_09c80(StrMgr((char*)root), src);
             ++node->unk10;
@@ -157,7 +158,7 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
         break;
     }
     case 5: {
-        char* p = (*(char**)&a2->Value);
+        char* p = (*(char**)&source->Value);
         Struct_140cf4ee0_node* node;
         if ((unsigned char)(flags >> 6) & 1)
             node = (Struct_140cf4ee0_node*)*(char**)(p - 8);
@@ -169,7 +170,7 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
     }
     case 6:
     case 7: {
-        char* p = (*(char**)&a2->Value);
+        char* p = (*(char**)&source->Value);
         char* obj = p - 0x20;
         if (!p)
             obj = 0;
@@ -177,7 +178,7 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
         break;
     }
     case 8:
-        GASValue_SetAsCharacterHandle(scratch, (*(void**)&a2->Value));
+        GASValue_SetAsCharacterHandle(scratch, (*(void**)&source->Value));
         break;
     default:
         break;

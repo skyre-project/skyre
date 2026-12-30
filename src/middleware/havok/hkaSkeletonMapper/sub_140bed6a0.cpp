@@ -176,7 +176,7 @@ __forceinline __m128 QMulInvLike(__m128 c, __m128 r) {
 }
 }  // namespace
 
-extern "C" void* sub_140bed6a0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseB, short* remapA, short* remapB, char convert) {
+extern "C" void* sub_140bed6a0(hkaSkeletonMapper* mapper /* src: GUESS (high) */, QsT* poseA, QsT* poseB, short* remapA, short* remapB, char convert) {
     {
         Struct_140bed6a0_s* s = (Struct_140bed6a0_s*)Tls(hkMonitorStream_m_instance);
         Struct_140bed6a0_cur* cur = (Struct_140bed6a0_cur*)s->unk08;
@@ -195,7 +195,7 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseB, sh
     int bytes;
     char* buf;
     {
-        int nA = a1->mapping.skeletonA->bones.size;
+        int nA = mapper->mapping.skeletonA->bones.size;
         hkLifoAllocator* lifo = (hkLifoAllocator*)Tls(hkMemoryRouter_s_memoryRouter);
         bytes = (nA * 0x30 + 0x7F) & 0xFFFFFF80;
         buf = (char*)lifo->cur;
@@ -206,17 +206,17 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseB, sh
             lifo->cur = next;
     }
     if (convert) {
-        hkaSkeleton* skA = a1->mapping.skeletonA;
+        hkaSkeleton* skA = mapper->mapping.skeletonA;
         sub_140bee3b0(poseA, skA->referencePose.data, remapA, skA->bones.size, (QsT*)buf);
         poseA = (QsT*)buf;
     }
 
     // simple mappings: B[boneB] = map(A[boneA], aFromB)
     {
-        long long n = a1->mapping.simpleMappings.size;
+        long long n = mapper->mapping.simpleMappings.size;
         int i = 0;
         for (long long off = 0; n > 0; --n, off += 0x40, ++i) {
-            char* base = (char*)a1->mapping.simpleMappings.data;
+            char* base = (char*)mapper->mapping.simpleMappings.data;
             _mm_prefetch((char*)&((Struct_140bed6a0_base_el*)base)[((long long)i + 2)], _MM_HINT_NTA);
             int a = *(short*)(base + off);
             int b = ((Struct_140bed6a0_base*)((char*)base + off))->unk02;
@@ -228,7 +228,7 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseB, sh
             }
             QsT* in = &poseA[a];
             QsT* out = &poseB[b];
-            hkaSkeletonMapper_mapSimpleBone(a1->mapping.mappingType, out, (QsT*)(base + off + 0x10), in);
+            hkaSkeletonMapper_mapSimpleBone(mapper->mapping.mappingType, out, (QsT*)(base + off + 0x10), in);
             _mm_prefetch((char*)((Struct_140bed6a0_in*)in)->unk80, _MM_HINT_NTA);
             _mm_prefetch((char*)((Struct_140bed6a0_in*)out)->unk80, _MM_HINT_NTA);
         }
@@ -236,9 +236,9 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseB, sh
 
     Profile("StchainMappings");
     {
-        long long nChains = a1->mapping.chainMappings.size;
+        long long nChains = mapper->mapping.chainMappings.size;
         for (long long off = 0; nChains > 0; --nChains, off += 0x70) {
-            char* c = (char*)a1->mapping.chainMappings.data + off;
+            char* c = (char*)mapper->mapping.chainMappings.data + off;
             __m128 posA = _mm_setzero_ps();  // end of chain A in startA's frame
             __m128 posB = _mm_setzero_ps();  // end of chain B in startB's frame
             __m128 lenA = _mm_setzero_ps();
@@ -254,7 +254,7 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseB, sh
                 QsT* t = &poseA[idx];
                 __m128 tr = t->t;
                 posA = _mm_add_ps(RotDir(t->q, posA), tr);
-                bone = ((short*)a1->mapping.skeletonA->parentIndices.data)[bone];
+                bone = ((short*)mapper->mapping.skeletonA->parentIndices.data)[bone];
                 __m128 sq = _mm_mul_ps(tr, tr);
                 __m128 d = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xAA), _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq));
                 d = _mm_shuffle_ps(d, d, 0);
@@ -277,7 +277,7 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseB, sh
                 QsT* t = &poseB[idx];
                 t->t = _mm_mul_ps(scale, t->t);
                 posB = _mm_add_ps(RotDir(t->q, posB), t->t);
-                b = ((short*)a1->mapping.skeletonB->parentIndices.data)[b];
+                b = ((short*)mapper->mapping.skeletonB->parentIndices.data)[b];
             }
 
             int sA = *(short*)c;
@@ -291,7 +291,7 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseB, sh
                 eB = remapB[((Struct_140bed6a0_c*)c)->unk06];
             }
             QsT* startOut = &poseB[sB];
-            hkaSkeletonMapper_mapSimpleBone(a1->mapping.mappingType, startOut, (QsT*)&((Struct_140bed6a0_c*)c)->unk10[0], &poseA[sA]);
+            hkaSkeletonMapper_mapSimpleBone(mapper->mapping.mappingType, startOut, (QsT*)&((Struct_140bed6a0_c*)c)->unk10[0], &poseA[sA]);
             sub_140bef780(&posA, &posB);
             __m128 rot;
             hkQuaternionf_setShortestRotation(&rot, &posB, &posA);
@@ -303,7 +303,7 @@ extern "C" void* sub_140bed6a0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseB, sh
     }
 
     if (convert) {
-        hkaSkeleton* skB = a1->mapping.skeletonB;
+        hkaSkeleton* skB = mapper->mapping.skeletonB;
         sub_140bee3c0(poseB, (__m128*)skB->referencePose.data, remapB, skB->bones.size, poseB);
     }
     Profile("lt");

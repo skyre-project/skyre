@@ -13,12 +13,12 @@ extern "C" char* DAT_14325a898;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bfbcb0() {
-    void* v1[4];
+    void* errStream[4];
     char buf[520];
-    hkErrStream_ctor(v1, buf, 0x200);
-    ((void* (*)(char*, const char*))(void*)hkOstream_write_char_const)((char*)v1, "samplePartialPose not implemented for this type of animation");
+    hkErrStream_ctor(errStream, buf, 0x200);
+    ((void* (*)(char*, const char*))(void*)hkOstream_write_char_const)((char*)errStream, "samplePartialPose not implemented for this type of animation");
     if (((hkError*)hkSingleton_hkError_s_instance)->message(3, 0x54E32123, buf, "C:\\Projects\\TESV\\Havok\\Source\\Animation/Animation/Animation/hkaAnimation.inl", 0x19)) {
         __debugbreak();
     }
-    hkOstream_dtor_aeed0(v1);
+    hkOstream_dtor_aeed0(errStream);
 }

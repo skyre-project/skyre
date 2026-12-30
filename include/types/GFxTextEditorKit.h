@@ -55,7 +55,7 @@ struct GFxTextEditorKit {
     unsigned char _pad_89[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void Advance(double a2);                 // sub_140e50d20
+    SKD_METHOD void Advance(double now /* src: GUESS (high) */);                 // sub_140e50d20
     SKD_METHOD void* GFxLineBuffer_FindGlyphAtTextPos(unsigned long long textPos /* src: GUESS (medium) */, unsigned long long* outPos /* src: GUESS (medium) */); // sub_140e51dd0
     SKD_METHOD void OnMouseDown(float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, char buttons /* src: GUESS (medium) */); // sub_140e52cb0
     SKD_METHOD char UpdateGridCellFromPosition(float cursorX /* src: GUESS (medium) */, float cursorY /* src: GUESS (medium) */); // sub_140e53010

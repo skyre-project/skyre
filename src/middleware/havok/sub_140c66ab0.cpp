@@ -27,17 +27,17 @@ struct Struct_140c66ab0_a2 {
 static_assert(sizeof(Struct_140c66ab0_a2) == 0x10, "Struct_140c66ab0_a2 layout");
 }
 
-extern "C" long long sub_140c66ab0(Struct_140c66ab0_a1* a1, Struct_140c66ab0_a2* a2) {
-    int cnt = a1->unk0C;
+extern "C" long long sub_140c66ab0(Struct_140c66ab0_a1* table /* src: GUESS (medium) */, Struct_140c66ab0_a2* keyIn /* src: GUESS (medium) */) {
+    int cnt = table->unk0C;
     if (cnt <= 0)
         return cnt + 1;
-    unsigned long long k0 = a2->unk00;
-    char* base = (char*)a1->unk00;
+    unsigned long long k0 = keyIn->unk00;
+    char* base = (char*)table->unk00;
     unsigned int idx = (unsigned int)cnt & (0x9E3779B1u * (unsigned int)(k0 >> 4));
     unsigned long long* e = (unsigned long long*)&((Struct_140c66ab0_base_el*)base)[(unsigned long long)idx];
     if (e[0] == 0xFFFFFFFFFFFFFFFFull)
         return cnt + 1;
-    while (e[0] != k0 || e[1] != a2->unk08) {
+    while (e[0] != k0 || e[1] != keyIn->unk08) {
         idx = (unsigned int)cnt & (idx + 1);
         e = (unsigned long long*)&((Struct_140c66ab0_base_el*)base)[(unsigned long long)idx];
         if (e[0] == 0xFFFFFFFFFFFFFFFFull)

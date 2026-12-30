@@ -42,8 +42,9 @@ __forceinline float maxItem(Struct_14014e0a0_maxItem_item* item, float v) {
     return v;
 }
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_14014e0a0(EnchantmentItem* self) {
-    float v2 = 0.0f;
+    float maxCharge = 0.0f;
     if (((MagicItem*)self)->GetSpellType() != 0xC)
         return 0.0f;
     float chargeTime = self->data.chargeTime;
@@ -57,10 +58,10 @@ extern "C" float sub_14014e0a0(EnchantmentItem* self) {
         unsigned int remaining = blockCount;
         index = 4 * blockCount;
         do {
-            v2 = maxItem((Struct_14014e0a0_maxItem_item*)unk10[-2], v2);
-            v2 = maxItem((Struct_14014e0a0_maxItem_item*)unk10[-1], v2);
-            v2 = maxItem((Struct_14014e0a0_maxItem_item*)unk10[0], v2);
-            v2 = maxItem((Struct_14014e0a0_maxItem_item*)unk10[1], v2);
+            maxCharge = maxItem((Struct_14014e0a0_maxItem_item*)unk10[-2], maxCharge);
+            maxCharge = maxItem((Struct_14014e0a0_maxItem_item*)unk10[-1], maxCharge);
+            maxCharge = maxItem((Struct_14014e0a0_maxItem_item*)unk10[0], maxCharge);
+            maxCharge = maxItem((Struct_14014e0a0_maxItem_item*)unk10[1], maxCharge);
             unk10 += 4;
             --remaining;
         } while (remaining);
@@ -69,10 +70,10 @@ extern "C" float sub_14014e0a0(EnchantmentItem* self) {
         unsigned int remaining = size - index;
         void** cursor = (void**)self->effects.data + index;
         do {
-            v2 = maxItem((Struct_14014e0a0_maxItem_item*)*cursor, v2);
+            maxCharge = maxItem((Struct_14014e0a0_maxItem_item*)*cursor, maxCharge);
             ++cursor;
             --remaining;
         } while (remaining);
     }
-    return v2;
+    return maxCharge;
 }

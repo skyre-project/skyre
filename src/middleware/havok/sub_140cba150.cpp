@@ -27,6 +27,7 @@ struct Rec {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140cba150(hkPlatformObjectWriter* self, char* writer, unsigned long long data, unsigned long long klass, unsigned long long reloc) {
     hkPlatformObjectWriter__Cache* cache = self->cache;
     char* layoutClass;
@@ -49,23 +50,23 @@ extern "C" unsigned int sub_140cba150(hkPlatformObjectWriter* self, char* writer
             int offset = (*(int (**)(char*))(*(char**)writer + 0x40))(writer);
             hkOffsetOnlyStreamWriter_seek(storage, offset, 0);
             char* copier = (char*)self->copier;
-            Rec v21[4];
-            v21[0].p = 0;
-            v21[0].a = 0;
-            v21[0].b = 0x80000000u;
-            v21[1].p = 0;
-            v21[1].a = 0;
-            v21[1].b = 0x80000000u;
-            v21[2].p = 0;
-            v21[2].a = 0;
-            v21[2].b = 0x80000000u;
-            v21[3].p = 0;
-            v21[3].a = 0;
-            v21[3].b = 0x80000000u;
+            Rec relocRecs[4];
+            relocRecs[0].p = 0;
+            relocRecs[0].a = 0;
+            relocRecs[0].b = 0x80000000u;
+            relocRecs[1].p = 0;
+            relocRecs[1].a = 0;
+            relocRecs[1].b = 0x80000000u;
+            relocRecs[2].p = 0;
+            relocRecs[2].a = 0;
+            relocRecs[2].b = 0x80000000u;
+            relocRecs[3].p = 0;
+            relocRecs[3].a = 0;
+            relocRecs[3].b = 0x80000000u;
             (*(void (**)(char*, char*, unsigned long long, char*, char*, Rec*))(*(char**)copier + 0x18))(
-                copier, copiedClass, klass, writer, layoutClass, v21);
+                copier, copiedClass, klass, writer, layoutClass, relocRecs);
             writer = storage;
-            hkRelocationInfo_dtor(v21);
+            hkRelocationInfo_dtor(relocRecs);
         }
     }
     (*(void (**)(char*, unsigned long long, unsigned long long, char*, char*, unsigned long long))(

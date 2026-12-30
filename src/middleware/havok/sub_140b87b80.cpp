@@ -28,14 +28,14 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkpHingeConstraintData_ctor(void* p);  // 140b62cf0
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
-// Allocates a 0xE0-byte record via the TLS context allocator, tags it, initialises it, and copies 0xB4 bytes from a1+0x20 into its +0x20 field.
-extern "C" void* sub_140b87b80(Struct_140b87b80_a1* a1) {
+// Allocates a 0xE0-byte record via the TLS context allocator, tags it, initialises it, and copies 0xB4 bytes from src+0x20 into its +0x20 field.
+extern "C" void* sub_140b87b80(Struct_140b87b80_a1* src /* src: GUESS (high) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
     unsigned int sz = 0xE0;
     Struct_140b87b80_blk* blk = (Struct_140b87b80_blk*)obj->blockAlloc(sz);
     blk->unk08 = sz;
     hkpHingeConstraintData* r = (hkpHingeConstraintData*)hkpHingeConstraintData_ctor(blk);
-    hkString_memCpy((char*)&r->atoms, (char*)&a1->unk20, (char*)(uintptr_t)0xB4);
+    hkString_memCpy((char*)&r->atoms, (char*)&src->unk20, (char*)(uintptr_t)0xB4);
     return r;
 }

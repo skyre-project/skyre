@@ -13,13 +13,14 @@ struct Lock {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412ed840(long long* proxy /* src: GUESS (low) */) {
     long long owner = proxy[3];
     if (owner) {
         long long pending;
         {
-            char* v3 = (char*)(owner + 0x10);
-            Lock g(v3);
+            char* firstLock = (char*)(owner + 0x10);
+            Lock g(firstLock);
             pending = proxy[2];
         }
         if (pending)
@@ -27,8 +28,8 @@ extern "C" long long sub_1412ed840(long long* proxy /* src: GUESS (low) */) {
     }
     long long o2 = proxy[3];
     if (o2) {
-        char* v7 = (char*)(o2 + 0x10);
-        Lock g(v7);
+        char* secondLock = (char*)(o2 + 0x10);
+        Lock g(secondLock);
     }
     return proxy[4];
 }

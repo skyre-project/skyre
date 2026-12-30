@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14014b1e0_p) == 0x82, "Struct_14014b1e0_p layout");
 extern "C" void BSSimpleList_Clear_4c970(void*, long long, long long);  // 14014c970
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" void sub_14014b1e0(EffectSetting* self, long long* param_2) {
+extern "C" void sub_14014b1e0(EffectSetting* self, long long* chain /* src: GUESS (low) */) {
     Struct_14014b1e0_p* p = (Struct_14014b1e0_p*)((long long)self);
     try {
         long long node = *(long long*)&self->counterEffects.next;
@@ -37,8 +37,8 @@ extern "C" void sub_14014b1e0(EffectSetting* self, long long* param_2) {
         *(long long*)&self->counterEffects.item = 0;
         p->unk80 = 0;
 
-        for (; param_2 != 0; param_2 = (long long*)param_2[1]) {
-            long long v = *param_2;
+        for (; chain != 0; chain = (long long*)chain[1]) {
+            long long v = *chain;
             if (v == 0) break;
             if (*(long long*)&self->counterEffects.item != 0) {
                 void* mem = MMAlloc(0x10);

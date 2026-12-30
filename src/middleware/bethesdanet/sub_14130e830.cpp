@@ -35,7 +35,7 @@ struct Guard {
 };
 }
 
-extern "C" __declspec(safebuffers) long long sub_14130e830(Struct_14130e830_a1* a1, unsigned long long* a2) {
+extern "C" __declspec(safebuffers) long long sub_14130e830(Struct_14130e830_a1* self /* src: GUESS (medium) */, unsigned long long* source /* src: GUESS (medium) */) {
     struct L {
         unsigned long long k;
         unsigned long long v5[68];
@@ -44,14 +44,14 @@ extern "C" __declspec(safebuffers) long long sub_14130e830(Struct_14130e830_a1* 
     };
     Guard g;
     L f;
-    f.k = a2[0];
-    FixedString_FixedString_Move_8b220(f.v5, a2 + 1);
-    f.v5[67] = a2[0x44];
-    bnet_DownloadParams_DownloadParams_Move(f.v6, (char*)(a2 + 0x45));
-    f.v7 = a2[0xCA];
-    Struct_14130e830_p* p = (Struct_14130e830_p*)a1->unk08;
+    f.k = source[0];
+    FixedString_FixedString_Move_8b220(f.v5, source + 1);
+    f.v5[67] = source[0x44];
+    bnet_DownloadParams_DownloadParams_Move(f.v6, (char*)(source + 0x45));
+    f.v7 = source[0xCA];
+    Struct_14130e830_p* p = (Struct_14130e830_p*)self->unk08;
     p->unk160 = p->unk164 + p->unk160;
-    long long result = (unsigned)_InterlockedExchangeAdd((volatile long*)(a1->unk08 + 0x168), -1);
+    long long result = (unsigned)_InterlockedExchangeAdd((volatile long*)(self->unk08 + 0x168), -1);
     if (f.v5[0] && g_bnet_ModDetails_dtor_pItem) {
         void* fn = g_bnet_ModDetails_dtor_ptr;
         if (fn)

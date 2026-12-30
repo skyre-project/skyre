@@ -9,6 +9,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkErrStream* sub_140aa70c0(hkErrStream* self, char flags) {
     hkOstream_dtor_aeed0((void**)self);
     if (!(flags & 1))
@@ -17,10 +18,10 @@ extern "C" hkErrStream* sub_140aa70c0(hkErrStream* self, char flags) {
         ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x18);
         return self;
     }
-    unsigned short v4 = self->memSizeAndFlags;
-    unsigned int v5 = (v4 == 0xFFFF) ? 0x18u : (unsigned int)v4;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned int allocSize = (memSize == 0xFFFF) ? 0x18u : (unsigned int)memSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, allocSize);
     return self;
 }

@@ -70,6 +70,7 @@ extern "C" unsigned char GASLoadVarsProto_LoadVariables(char* a1, void* a2, unsi
 extern "C" char* GASLoadVarsObject_NotifyOnData(char* self, char* environment, char** a3);  // 140d88200
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d4c0a0(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxLoadStates* pls, GString* data, int fileLen) {
     if (GASValue_ToObject((char*)&pentry->unk50, nullptr)) {
         GASLoadVarsObject* object = (GASLoadVarsObject*)GASValue_ToObject((char*)&pentry->unk50, nullptr);
@@ -144,7 +145,7 @@ extern "C" void sub_140d4c0a0(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxL
     }
 
     void* obj58 = self->pLevel0Movie;
-    char* v25 = ((char* (*)(GFxSprite*))((GFxSprite*)obj58)->vtbl->vf1C)((GFxSprite*)obj58);
-    GASLoadVarsProto_LoadVariables(v25, &character->unk98, (unsigned long long*)data);
+    char* levelEnvironment = ((char* (*)(GFxSprite*))((GFxSprite*)obj58)->vtbl->vf1C)((GFxSprite*)obj58);
+    GASLoadVarsProto_LoadVariables(levelEnvironment, &character->unk98, (unsigned long long*)data);
     GRefCountNTSImpl_Release(character);
 }

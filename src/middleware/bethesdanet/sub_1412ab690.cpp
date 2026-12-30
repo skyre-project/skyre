@@ -33,28 +33,28 @@ static_assert(sizeof(Struct_1412ab690_d) == 0x40, "Struct_1412ab690_d layout");
 extern "C" void** BSAsyncRequestBase_ctor(void** self, void*);  // 1412b1fc0
 extern "C" char DAT_141ad81b8[];
 
-extern "C" void** sub_1412ab690(void** object /* src: GUESS (low) */, void* a2, Struct_1412ab690_a3* a3) {
-    (void)a2;
+extern "C" void** sub_1412ab690(void** object /* src: GUESS (low) */, void* owner /* src: GUESS (medium) */, Struct_1412ab690_a3* source /* src: GUESS (medium) */) {
+    (void)owner;
     Struct_1412ab690_self* self = (Struct_1412ab690_self*)object;
     try {
-        BSAsyncRequestBase_ctor(object, a2);
+        BSAsyncRequestBase_ctor(object, owner);
         self->unk00 = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_vftable;
         Struct_1412ab690_d* d = (Struct_1412ab690_d*)&self->unk48;
         d->unk38 = 0;
-        char* unk38 = a3->unk38;
+        char* unk38 = source->unk38;
         if (unk38) {
-            if (unk38 != (char*)a3) {
+            if (unk38 != (char*)source) {
                 d->unk38 = unk38;
             } else {
                 d->unk38 = (*(void* (**)(char*, char*))(*(char**)unk38 + 8))(unk38, (char*)d);
-                char* function = a3->unk38;
+                char* function = source->unk38;
                 if (function) {
-                    (*(void (**)(char*, char))(*(char**)function + 0x20))(function, function != (char*)a3);
-                    a3->unk38 = 0;
+                    (*(void (**)(char*, char))(*(char**)function + 0x20))(function, function != (char*)source);
+                    source->unk38 = 0;
                 }
                 return object;
             }
-            a3->unk38 = 0;
+            source->unk38 = 0;
         }
     } catch (...) {
         throw;

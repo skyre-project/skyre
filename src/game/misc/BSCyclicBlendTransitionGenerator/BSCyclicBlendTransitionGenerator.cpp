@@ -253,7 +253,7 @@ struct Struct_140b1bff0;
 extern "C" char DAT_1419c09c0[];
 extern "C" void* BSCyclicBlendTransitionGenerator_GetActiveBlenderFromTemplate(BSCyclicBlendTransitionGenerator* self, Struct_140b1bff0* owner, BGSGamebryoSequenceGenerator* other);  // 140bb44d0
 extern "C" void hkbBlendingTransitionEffect_update(void*, void*, float, void*);  // 140b1bff0
-extern "C" int hkString_strCmp(const char* a1, const char* a2);  // 140aa58f0
+extern "C" int hkString_strCmp(const char* a1, const char* second);  // 140aa58f0
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
 extern "C" unsigned char DAT_1419c07c9;
 extern "C" void* DAT_14325a898;

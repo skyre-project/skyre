@@ -44,9 +44,10 @@ extern "C" unsigned int GASString_GetCharAt(long long* p, int k);  // 140d0a410
 extern "C" void GASString_ToLower(long long* p, long long* out);  // 140d0ac40
 extern "C" void GASStringHash_GetCaseCheck_33780(void* self, long long* a, unsigned char* out, bool flag);  // 140d33780
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" int sub_140d35390(GFxASCharacter* self, GASString* newname) {
     unsigned char result;
-    unsigned char v13;
+    unsigned char caseFlag;
     Struct_140d35390_v14* object;
     Struct_140d35390_v6* unk10;
     Struct_140d35390_v6* lowercaseNode;
@@ -54,7 +55,7 @@ extern "C" int sub_140d35390(GFxASCharacter* self, GASString* newname) {
     Struct_140d35390_v14* nameNode;
 
     result = 0xFF;
-    v13 = 0xFF;
+    caseFlag = 0xFF;
     o = (Struct_140d35390_o*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf34)(self);
     unk10 = (Struct_140d35390_v6*)o->unk10;
     lowercaseNode = unk10;
@@ -82,8 +83,8 @@ R14:
     goto L10;
 L9:
     o = (Struct_140d35390_o*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf34)(self);
-    GASStringHash_GetCaseCheck_33780(&o->unk560, (long long*)newname, &v13, unk10->unk18 == 0);
-    result = v13;
+    GASStringHash_GetCaseCheck_33780(&o->unk560, (long long*)newname, &caseFlag, unk10->unk18 == 0);
+    result = caseFlag;
 L10:
     if (--unk10->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)unk10);

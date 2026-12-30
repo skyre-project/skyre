@@ -38,6 +38,7 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140c467a0(Struct_140c467a0_a1* self /* src: GUESS (medium) */, Struct_140c467a0_a2* object /* src: GUESS (low) */) {
     self->unk08 = object->unk08;
     self->unk0C = 0;
@@ -50,10 +51,10 @@ extern "C" char* sub_140c467a0(Struct_140c467a0_a1* self /* src: GUESS (medium) 
         char* dstEnd = (char*)ARRAY_ELEMENT(Struct_140c467a0_cursor_el, cursor, numQuads);
         self->unk00 = cursor;
         __m128* i = (__m128*)object->unk00;
-        __m128 v10;
+        __m128 quad;
         char* dstQuad;
-        for (; cursor != dstEnd; *(__m128*)dstQuad = v10) {
-            v10 = *i++;
+        for (; cursor != dstEnd; *(__m128*)dstQuad = quad) {
+            quad = *i++;
             dstQuad = cursor;
             cursor += 0x10;
         }

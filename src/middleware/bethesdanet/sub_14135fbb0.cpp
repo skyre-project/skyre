@@ -70,11 +70,12 @@ extern "C" unsigned long long GetPlatformName_d2850(void* a);  // 1413d2850
 extern "C" unsigned long long bnet_StringLength(char* a);  // 14128eb90
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 
-extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* object /* src: GUESS (low) */, Struct_14135fbb0_a3* a3) {
-    void* v12[3];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* object /* src: GUESS (low) */, Struct_14135fbb0_a3* callbackRef /* src: GUESS (medium) */) {
+    void* acceptType[3];
     void* destination[506];
-    v12[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
-    v12[2] = self;
+    acceptType[1] = (void*)0xFFFFFFFFFFFFFFFEULL;
+    acceptType[2] = self;
     Struct_14135fbb0_v6* url = (Struct_14135fbb0_v6*)((char* (*)(void*, const char*))bnet_Url_ctor)(destination, str_ugcmodsV2Categories);
     bnet_Url_AppendParameter(destination, str_product, object->unk00);
     if (((char*)object)[0x10]) {
@@ -87,14 +88,14 @@ extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* obje
     bnet_Request_ctor_d39a0(self, 0xA, unk00, 0, 0, 0);
     self->unk00 = bnet_Mods_ListCategoriesRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
-    self->unk23028 = a3->unk00;
-    self->unk23030 = a3->unk08;
-    a3->unk00 = 0;
-    a3->unk08 = 0;
+    self->unk23028 = callbackRef->unk00;
+    self->unk23030 = callbackRef->unk08;
+    callbackRef->unk00 = 0;
+    callbackRef->unk08 = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_5ff40((char*)self);
-    v12[0] = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, v12);
+    acceptType[0] = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, acceptType);
     if (destination[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(destination[0]);

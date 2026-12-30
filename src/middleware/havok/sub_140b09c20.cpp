@@ -6,13 +6,13 @@ struct Map;
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_140b09c20(hkbEventDrivenModifier* a1, Map* activeEvents /* name src: FO4_PDB */) {
-    if (a1->activateEventId >= 0)
+extern "C" long long sub_140b09c20(hkbEventDrivenModifier* modifier /* src: GUESS (high) */, Map* activeEvents /* name src: FO4_PDB */) {
+    if (modifier->activateEventId >= 0)
         hkMapBase_insert_a6a60(activeEvents, hkContainerHeapAllocator_s_alloc,
-                               (unsigned long long)(long long)a1->activateEventId, 1);
-    long long result = a1->deactivateEventId;
+                               (unsigned long long)(long long)modifier->activateEventId, 1);
+    long long result = modifier->deactivateEventId;
     if ((int)result >= 0)
         return hkMapBase_insert_a6a60(activeEvents, hkContainerHeapAllocator_s_alloc,
-                                      (unsigned long long)(long long)a1->deactivateEventId, 1);
+                                      (unsigned long long)(long long)modifier->deactivateEventId, 1);
     return result;
 }

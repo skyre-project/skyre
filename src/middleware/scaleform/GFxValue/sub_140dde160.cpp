@@ -24,18 +24,19 @@ struct Struct_140dde160_e {
 };
 static_assert(sizeof(Struct_140dde160_e) == 0x20, "Struct_140dde160_e layout");
 }
-extern "C" void GASObject_ForEachChild_GC(long long p1, GRefCountCollector_323* collector);  // 140d0fbb0
+extern "C" void GASObject_ForEachChild_GC(long long owner, GRefCountCollector_323* collector);  // 140d0fbb0
 extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* pair, long long ctx);  // 140d15850
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140dde160(Struct_140ddd240* self, GRefCountCollector_323* collector /* src: GUESS (medium) */) {
     GASObject_ForEachChild_GC((long long)self, collector);
     GASFunctionRefBase_ForEachChild_GC_15850(&self->unk110, (long long)collector);
     long long result = GASFunctionRefBase_ForEachChild_GC_15850(&self->unk128, (long long)collector);
-    Struct_140dde160_v5* v5 = (Struct_140dde160_v5*)self->unk140;
-    if (v5) {
-        unsigned long long v6 = v5->unk08;
-        if (v6) {
-            for (unsigned long long i = 0; i < v6; ++i) {
+    Struct_140dde160_v5* childArray = (Struct_140dde160_v5*)self->unk140;
+    if (childArray) {
+        unsigned long long childCount = childArray->unk08;
+        if (childCount) {
+            for (unsigned long long i = 0; i < childCount; ++i) {
                 result = ((long long*)(*(char**)(self->unk140)))[i];
                 if (result) {
                     Struct_140dde160_e* e = (Struct_140dde160_e*)result;

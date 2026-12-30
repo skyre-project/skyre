@@ -23,18 +23,19 @@ static_assert(sizeof(Struct_140ea4730_a1) == 0x10, "Struct_140ea4730_a1 layout")
 extern "C" void scePad_WriteOutputReport(unsigned int id, void* rec, int size);  // 140ea6580
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ea4730(Struct_140ea4730_a1* controller /* src: GUESS (medium) */) {
     if (controller) {
         if (controller->unk00 == 1) {
             unsigned int unk08 = controller->unk08;
-            unsigned long long v3[4];
-            v3[0] = 0;
-            v3[1] = 0;
-            v3[2] = 0;
-            v3[3] = 0;
-            *(unsigned char*)&v3[0] = 5;
-            *((unsigned char*)((Struct_140ea4730_v3*)v3)->unk02) = 3;
-            scePad_WriteOutputReport(unk08, v3, 0x20);
+            unsigned long long outReport[4];
+            outReport[0] = 0;
+            outReport[1] = 0;
+            outReport[2] = 0;
+            outReport[3] = 0;
+            *(unsigned char*)&outReport[0] = 5;
+            *((unsigned char*)((Struct_140ea4730_v3*)outReport)->unk02) = 3;
+            scePad_WriteOutputReport(unk08, outReport, 0x20);
         }
     }
 }

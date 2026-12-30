@@ -73,8 +73,8 @@ static_assert(sizeof(Struct_140d088d0_t) == 0x10, "Struct_140d088d0_t layout");
 }
 extern "C" void* GHashSetBase_GASStringNode_SetRawCapacity(void** table, void* heapOwner, unsigned long long count);  // 140d0ad50
 
-extern "C" void* sub_140d088d0(void** table /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (medium) */, void** a3) {
-    unsigned long long h = ((Struct_140d088d0_a3*)(*a3))->unk14;
+extern "C" void* sub_140d088d0(void** table /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (medium) */, void** keyHandle /* src: GUESS (high) */) {
+    unsigned long long h = ((Struct_140d088d0_a3*)(*keyHandle))->unk14;
     Struct_140d088d0_t* t = (Struct_140d088d0_t*)*table;
     if (t == 0) {
         GHashSetBase_GASStringNode_SetRawCapacity(table, heapOwner, 8);
@@ -92,7 +92,7 @@ extern "C" void* sub_140d088d0(void** table /* src: GUESS (medium) */, void* hea
     void* result;
     if ((unsigned long long)key == 0xFFFFFFFFFFFFFFFEULL) {
         *(unsigned long long*)&node->unk10 = 0xFFFFFFFFFFFFFFFFULL;
-        result = *a3;
+        result = *keyHandle;
     } else {
         unsigned long long mask = base->unk08;
         unsigned long long j = idx;
@@ -104,7 +104,7 @@ extern "C" void* sub_140d088d0(void** table /* src: GUESS (medium) */, void* hea
         if (home == idx) {
             dst->unk00 = key;
             dst->unk08 = node->unk18;
-            result = *a3;
+            result = *keyHandle;
             *(unsigned long long*)&node->unk10 = j;
         } else {
             unsigned long long* p = &((Struct_140d088d0_base_el*)base)[home + 1].unk00;
@@ -116,7 +116,7 @@ extern "C" void* sub_140d088d0(void** table /* src: GUESS (medium) */, void* hea
             dst->unk00 = key;
             dst->unk08 = node->unk18;
             *p = j;
-            result = *a3;
+            result = *keyHandle;
             *(unsigned long long*)&node->unk10 = 0xFFFFFFFFFFFFFFFFULL;
         }
     }

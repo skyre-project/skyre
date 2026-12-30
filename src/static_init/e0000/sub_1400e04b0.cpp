@@ -1,6 +1,6 @@
 #include "global_names.h"
 // name: Register_hkpMovingSurfaceModifierConstraintAtom  // src: GUESS (confidence: medium) (static initializer passing class-name string and size 0x40 to a 14-arg type registration call)
-extern "C" long long hkClass_ctor(void* self, const char* a2, void* a3, int size, long long a5, int a6, long long a7, int a8, void* a9, int a10, long long a11, long long a12, int a13, int a14);  // 140ab1660
+extern "C" long long hkClass_ctor(void* self, const char* a2, void* a3, int size, long long a5, int numInterfaces, long long enums, int a8, void* members, int a10, long long a11, long long a12, int a13, int version);  // 140ab1660
 extern "C" char DAT_143270cf0[];
 extern "C" char DAT_143270fc0[];
 extern "C" char DAT_141a0e230[];

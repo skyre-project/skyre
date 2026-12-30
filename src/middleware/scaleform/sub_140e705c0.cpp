@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_140e705c0_a1) == 0xEB8, "Struct_140e705c0_a1 layout"
 
 extern "C" void sub_140e9f780(char* a, char* b);
 
-extern "C" void sub_140e705c0(Struct_140e705c0_a1* a1, char* a2) {
-    EnterCriticalSection((CRITICAL_SECTION*)&a1->unkEB0);
-    sub_140e9f780((char*)&a1->unk90, a2);
-    LeaveCriticalSection((CRITICAL_SECTION*)&a1->unkEB0);
+extern "C" void sub_140e705c0(Struct_140e705c0_a1* cache /* src: GUESS (medium) */, char* source /* src: GUESS (medium) */) {
+    EnterCriticalSection((CRITICAL_SECTION*)&cache->unkEB0);
+    sub_140e9f780((char*)&cache->unk90, source);
+    LeaveCriticalSection((CRITICAL_SECTION*)&cache->unkEB0);
 }

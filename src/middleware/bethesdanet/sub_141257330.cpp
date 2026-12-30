@@ -17,9 +17,9 @@ struct Guard3 {
 }
 
 // Looks up a func slot via sub_14125b070; on success clears the result to 0 and always runs sub_14125ad10.
-extern "C" unsigned int sub_141257330(char* a1, char* contentId /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_141257330(char* self /* src: GUESS (medium) */, char* contentId /* src: GUESS (medium) */) {
     unsigned int result = 4;
-    if (a1[9]) {
+    if (self[9]) {
         Guard3 g = {0, 0, 0};
         void* callbackStorage[8];
         g.a = BSPlatform_ContentId_GetText(contentId);

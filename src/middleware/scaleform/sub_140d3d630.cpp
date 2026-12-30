@@ -56,26 +56,27 @@ extern "C" void sub_140d3d7f0(void* dst, void* src, __int64 key, __int64 a4);
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_140d3d630(long long* self, __int64 heapOwner /* src: GUESS (medium) */, long long* state /* src: GUESS (medium) */, __int64 hash /* src: GUESS (medium) */) {
     Struct_140d3d630_h* h = (Struct_140d3d630_h*)*self;
-    __int64 v9;
+    __int64 newCapacity;
     if (h) {
         unsigned __int64 unk08 = h->unk08;
         if ((unsigned __int64)(5 * h->unk00) <= (unsigned __int64)(4 * unk08 + 4))
             goto L6;
-        v9 = 2 * unk08 + 2;
+        newCapacity = 2 * unk08 + 2;
     } else {
-        v9 = 8;
+        newCapacity = 8;
     }
-    GHashSet_GPtr_GRefCountImpl_SetRawCapacity(self, heapOwner, v9, heapOwner);
+    GHashSet_GPtr_GRefCountImpl_SetRawCapacity(self, heapOwner, newCapacity, heapOwner);
 L6: {
     unsigned __int64 homeSlot = *(__int64*)&((Struct_140d3d630_self*)(*self))->unk08 & hash;
     ++*(__int64*)*self;
     char* d = (char*)*self;
-    __int64 v13 = *(__int64*)&((Struct_140d3d630_140d3d630_el*)d)[homeSlot].unk10;
+    __int64 movedKey = *(__int64*)&((Struct_140d3d630_140d3d630_el*)d)[homeSlot].unk10;
     Struct_140d3d630_e* e = (Struct_140d3d630_e*)&((Struct_140d3d630_140d3d630_el*)d)[homeSlot];
     __int64 result;
-    if (v13 == -2) {
+    if (movedKey == -2) {
         e->unk10 = -1;
         result = *state;
         if (result) {
@@ -91,7 +92,7 @@ L6: {
         Struct_140d3d630_v17* entry = (Struct_140d3d630_v17*)&((Struct_140d3d630_140d3d630_el*)d)[unk10];
         __int64 unk18 = e->unk18;
         if (unk18 == (__int64)homeSlot) {
-            sub_140d3d7f0(&entry->unk10, &e->unk10, v13, heapOwner);
+            sub_140d3d7f0(&entry->unk10, &e->unk10, movedKey, heapOwner);
             if (*state)
                 RefCountImpl_AddRef((void*)*state);
             __int64 unk20 = e->unk20;
@@ -107,7 +108,7 @@ L6: {
                 previousLink = &((long long*)d)[(3 * i + 2)];
                 i = *previousLink;
             }
-            entry->unk10 = v13;
+            entry->unk10 = movedKey;
             entry->unk18 = e->unk18;
             __int64 unk20 = e->unk20;
             if (unk20) {
@@ -118,9 +119,9 @@ L6: {
             *previousLink = unk10;
             if (*state)
                 RefCountImpl_AddRef((void*)*state);
-            __int64 v23 = e->unk20;
-            if (v23)
-                RefCountImpl_Release((void*)v23);
+            __int64 replacedRef = e->unk20;
+            if (replacedRef)
+                RefCountImpl_Release((void*)replacedRef);
             result = *state;
             e->unk20 = *state;
             e->unk10 = -1;

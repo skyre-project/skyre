@@ -9,7 +9,7 @@ struct Rec {
     void* p[4];
     unsigned short w;
 };
-extern "C" void hkpCollisionDispatcher_registerCollisionAgent(long long self, Rec* rec, unsigned p3, unsigned p4);  // 140b34770
+extern "C" void hkpCollisionDispatcher_registerCollisionAgent(long long self, Rec* rec, unsigned typeA, unsigned typeB);  // 140b34770
 extern "C" void* hkpHeightFieldAgent_createHeightFieldAAgent(void* a1, void* bodyB, void* input, void* contactMgr);  // 1410d3470
 extern "C" void* hkpSymmetricAgentLinearCast_staticGetPenetrations_d3ff0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector);  // 1410d3ff0
 extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_d3fb0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector);  // 1410d3fb0
@@ -19,18 +19,18 @@ extern "C" void hkpHeightFieldAgent_staticGetPenetrations();  // 1410d26f0
 extern "C" void hkpHeightFieldAgent_staticGetClosestPoints();  // 1410d2a60
 extern "C" void hkpHeightFieldAgent_staticLinearCast();  // 1410d2f20
 
-extern "C" void sub_1410d2620(hkpCollisionDispatcher* a1) {
+extern "C" void sub_1410d2620(hkpCollisionDispatcher* dispatcher /* src: GUESS (medium) */) {
     Rec r;
     r.w = 0x101;
     r.p[0] = (void*)hkpHeightFieldAgent_createHeightFieldAAgent;
     r.p[1] = (void*)hkpSymmetricAgentLinearCast_staticGetPenetrations_d3ff0;
     r.p[2] = (void*)hkpSymmetricAgentLinearCast_staticGetClosestPoints_d3fb0;
     r.p[3] = (void*)hkpSymmetricAgent_hkpHeightFieldAgent_staticLinearCast;
-    hkpCollisionDispatcher_registerCollisionAgent((long long)a1, &r, 0x1a, 0x1b);
+    hkpCollisionDispatcher_registerCollisionAgent((long long)dispatcher, &r, 0x1a, 0x1b);
     r.w = 0x100;
     r.p[0] = (void*)hkpHeightFieldAgent_createHeightFieldAgent;
     r.p[1] = (void*)hkpHeightFieldAgent_staticGetPenetrations;
     r.p[2] = (void*)hkpHeightFieldAgent_staticGetClosestPoints;
     r.p[3] = (void*)hkpHeightFieldAgent_staticLinearCast;
-    hkpCollisionDispatcher_registerCollisionAgent((long long)a1, &r, 0x1b, 0x1a);
+    hkpCollisionDispatcher_registerCollisionAgent((long long)dispatcher, &r, 0x1b, 0x1a);
 }

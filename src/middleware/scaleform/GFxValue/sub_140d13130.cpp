@@ -36,18 +36,19 @@ extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned int sub_140d13130(GASObject* self, __int64 stringContext, void* name, bool inclPrototypes) {
     char* unk18 = (char*)&self->unk18;
-    unsigned int v17[10];
+    unsigned int copiedValue[10];
     unsigned char result;
     __int64 index;
     Struct_140d13130_e* e;
-    *(unsigned short*)v17 = 0;
+    *(unsigned short*)copiedValue = 0;
     index = GHashSetBase_GHashNode_GASString_GASMember_findIndex(unk18, name);
     if (index >= 0 && (e = (Struct_140d13130_e*)&((Struct_140d13130_unk18_el*)(*(char**)unk18))[index].unk18[0]) != 0) {
         char* unk08 = (char*)&e->unk08;
-        GASValue_assign((unsigned char*)v17, (unsigned char*)unk08);
-        ((unsigned char*)v17)[1] = unk08[1];
+        GASValue_assign((unsigned char*)copiedValue, (unsigned char*)unk08);
+        ((unsigned char*)copiedValue)[1] = unk08[1];
         result = 1;
     } else if (inclPrototypes) {
         Struct_140d13130_v15* unk10 = (Struct_140d13130_v15*)*(char**)&self->RefCount;
@@ -60,6 +61,6 @@ extern "C" unsigned int sub_140d13130(GASObject* self, __int64 stringContext, vo
     } else {
         result = 0;
     }
-    GASValue_dtor((char*)v17);
+    GASValue_dtor((char*)copiedValue);
     return (unsigned int)(unsigned char)(result);
 }

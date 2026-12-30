@@ -93,24 +93,24 @@ static __forceinline bool BeforeOrEqual(char* x, char* p) {
 }
 }
 
-extern "C" unsigned int sub_140914130(char*** a1, long long compare /* src: GUESS (low) */, unsigned int lo, unsigned int hi) {
+extern "C" unsigned int sub_140914130(char*** entries /* src: GUESS (high) */, long long compare /* src: GUESS (low) */, unsigned int lo, unsigned int hi) {
     (void)compare;
-    char** base = *a1;
+    char** base = *entries;
     unsigned i = lo;
     if (lo < hi) {
         for (;;) {
             // right scan: entries at hi that sort after the pivot stay right
-            if (!BeforeOrEqual((*a1)[hi], base[lo])) {
+            if (!BeforeOrEqual((*entries)[hi], base[lo])) {
                 if (i < --hi) continue;
                 break;
             }
             // left scan from i
             bool swapped = false;
             for (;;) {
-                if (BeforeOrEqual((*a1)[i], base[lo])) {
+                if (BeforeOrEqual((*entries)[i], base[lo])) {
                     if (++i >= hi) break;
                 } else {
-                    char** arr = *a1;
+                    char** arr = *entries;
                     char* t = arr[i];
                     arr[i] = arr[hi];
                     arr[hi] = t;
@@ -120,7 +120,7 @@ extern "C" unsigned int sub_140914130(char*** a1, long long compare /* src: GUES
             }
             if (!swapped) break;
         }
-        base = *a1;
+        base = *entries;
     }
     char* t = base[lo];
     base[lo] = base[hi];

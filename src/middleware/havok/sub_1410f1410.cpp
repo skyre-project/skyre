@@ -83,7 +83,7 @@ extern "C" char DAT_1419c09c0[];
 
 struct Opaque_1410f1410_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1410f1410_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_1410f1410(Opaque_1410f1410_a1* a1, __m128* points /* src: GUESS (low) */, int numPoints /* src: GUESS (low) */, Opaque_1410f1410_a4* config /* src: GUESS (medium) */) {
+extern "C" __int64 sub_1410f1410(Opaque_1410f1410_a1* hull /* src: GUESS (medium) */, __m128* points /* src: GUESS (low) */, int numPoints /* src: GUESS (low) */, Opaque_1410f1410_a4* config /* src: GUESS (medium) */) {
     ArrData arr;
     arr.data = nullptr;
     arr.size = 0;
@@ -202,7 +202,7 @@ extern "C" __int64 sub_1410f1410(Opaque_1410f1410_a1* a1, __m128* points /* src:
     if (arr.size <= 3)
         result = 0xFFFFFFFF;
     else
-        result = hkgpConvexHull_build_f1100(a1, arr.data, arr.size, config);
+        result = hkgpConvexHull_build_f1100(hull, arr.data, arr.size, config);
 
     int finalCap = arr.capacityAndFlags;
     arr.size = 0;

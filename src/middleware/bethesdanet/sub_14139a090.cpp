@@ -43,8 +43,8 @@ struct Hold {
 };
 }
 
-extern "C" void* sub_14139a090(Struct_14139a090_a1* self /* src: GUESS (medium) */, void* a2, unsigned short system /* src: GUESS (medium) */, unsigned short message /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
-    crt_Lock_shared_ptr_spin_lock(self, a2);
+extern "C" void* sub_14139a090(Struct_14139a090_a1* self /* src: GUESS (medium) */, void* proxyOut /* src: GUESS (medium) */, unsigned short system /* src: GUESS (medium) */, unsigned short message /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+    crt_Lock_shared_ptr_spin_lock(self, proxyOut);
     Struct_14139a090_v13* unk28 = (Struct_14139a090_v13*)self->unk28;
     if (unk28) {
         _InterlockedIncrement((volatile long*)&unk28->unk08);
@@ -55,9 +55,9 @@ extern "C" void* sub_14139a090(Struct_14139a090_a1* self /* src: GUESS (medium) 
         Hold g(unk20, (char*)unk28);
         crt_Unlock_shared_ptr_spin_lock();
         if (unk20)
-            bnet_Connection_SendNotification(unk20, a2, system, message, payload, callback);
+            bnet_Connection_SendNotification(unk20, proxyOut, system, message, payload, callback);
         else
-            bnet_MakeSocketTerminatedError(self, a2, payload, callback);
+            bnet_MakeSocketTerminatedError(self, proxyOut, payload, callback);
     }
-    return a2;
+    return proxyOut;
 }

@@ -46,60 +46,61 @@ extern "C" char DAT_1419eabc0[];
 extern "C" float DAT_1418350a8;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b48490(hkpCompressedSampledHeightFieldShape* self, Struct_140b48490_a2* src) {
-    hkpCompressedSampledHeightFieldShape* a1 = self;
-    Struct_140b48490_a2* a2 = src;
+    hkpCompressedSampledHeightFieldShape* heightField = self;
+    Struct_140b48490_a2* srcData = src;
     unsigned char flag;
-    *(int*)&a1->memSizeAndFlags = 0x1FFFF;
-    *(void**)a1 = hkpCompressedSampledHeightFieldShape_vftable;
-    a1->userData = 0;
-    a1->type = 0xD;
-    a1->storage.data = nullptr;
-    a1->storage.size = 0;
-    a1->storage.capacityAndFlags = 0x80000000u;
-    a1->heightfieldType = 1;
-    a1->xRes = a2->unk20;
-    a1->zRes = a2->unk24;
-    (*(void (**)(void*, unsigned char*))(a2->unk00)->unk70)(a2, &flag);
-    int v4 = a1->zRes * a1->xRes;
-    *(unsigned char*)&a1->triangleFlip = flag;
-    *(int*)&a1->heightCenter = a2->unk28;
-    (*(__m128*)&a1->intToFloatScale.x) = *(__m128*)((Struct_140b48490_a2_2*)a2)->unk30;
-    (*(__m128*)&a1->floatToIntScale.x) = *(__m128*)((Struct_140b48490_a2_2*)a2)->unk40;
-    (*(__m128*)&a1->floatToIntOffsetFloorCorrected.x) = *(__m128*)((Struct_140b48490_a2_2*)a2)->unk50;
-    (*(__m128*)&a1->extents.x) = *(__m128*)((Struct_140b48490_a2_2*)a2)->unk60;
-    int eax = a1->storage.capacityAndFlags & 0x3FFFFFFF;
-    if (eax < v4) {
-        int v6 = 2 * eax;
-        int v7 = v4;
-        if (v4 < v6)
-            v7 = v6;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->storage, v7, 2);
+    *(int*)&heightField->memSizeAndFlags = 0x1FFFF;
+    *(void**)heightField = hkpCompressedSampledHeightFieldShape_vftable;
+    heightField->userData = 0;
+    heightField->type = 0xD;
+    heightField->storage.data = nullptr;
+    heightField->storage.size = 0;
+    heightField->storage.capacityAndFlags = 0x80000000u;
+    heightField->heightfieldType = 1;
+    heightField->xRes = srcData->unk20;
+    heightField->zRes = srcData->unk24;
+    (*(void (**)(void*, unsigned char*))(srcData->unk00)->unk70)(srcData, &flag);
+    int cellCount = heightField->zRes * heightField->xRes;
+    *(unsigned char*)&heightField->triangleFlip = flag;
+    *(int*)&heightField->heightCenter = srcData->unk28;
+    (*(__m128*)&heightField->intToFloatScale.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->unk30;
+    (*(__m128*)&heightField->floatToIntScale.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->unk40;
+    (*(__m128*)&heightField->floatToIntOffsetFloorCorrected.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->unk50;
+    (*(__m128*)&heightField->extents.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->unk60;
+    int eax = heightField->storage.capacityAndFlags & 0x3FFFFFFF;
+    if (eax < cellCount) {
+        int doubleCap = 2 * eax;
+        int targetCap = cellCount;
+        if (cellCount < doubleCap)
+            targetCap = doubleCap;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&heightField->storage, targetCap, 2);
     }
     unsigned bmax = 0x7F7FFFEEu;
     unsigned bmin = 0xFF7FFFEEu;
-    float v8 = *(float*)&bmax;
-    float v10 = *(float*)&bmin;
-    int v9 = 0;
-    a1->storage.size = v4;
-    for (; v9 < a1->zRes; ++v9) {
-        for (int i = 0; i < a1->xRes;) {
-            float x = (*(float (**)(void*, int, int))(a2->unk00)->unk68)(a2, i, v9);
+    float minHeight = *(float*)&bmax;
+    float maxHeight = *(float*)&bmin;
+    int rowIdx = 0;
+    heightField->storage.size = cellCount;
+    for (; rowIdx < heightField->zRes; ++rowIdx) {
+        for (int i = 0; i < heightField->xRes;) {
+            float x = (*(float (**)(void*, int, int))(srcData->unk00)->unk68)(srcData, i, rowIdx);
             ++i;
-            v8 = x < v8 ? x : v8;
-            v10 = x > v10 ? x : v10;
+            minHeight = x < minHeight ? x : minHeight;
+            maxHeight = x > maxHeight ? x : maxHeight;
         }
     }
-    a1->offset = v8;
-    a1->scale = (v10 - v8) * kFloat_1p525902em5;
-    int v13 = 0;
-    for (; v13 < a1->zRes; ++v13) {
-        for (int j = 0; j < a1->xRes;) {
-            float x = (*(float (**)(void*, int, int))(a2->unk00)->unk68)(a2, j, v13);
-            int idx = a1->xRes * v13 + j;
+    heightField->offset = minHeight;
+    heightField->scale = (maxHeight - minHeight) * kFloat_1p525902em5;
+    int encRow = 0;
+    for (; encRow < heightField->zRes; ++encRow) {
+        for (int j = 0; j < heightField->xRes;) {
+            float x = (*(float (**)(void*, int, int))(srcData->unk00)->unk68)(srcData, j, encRow);
+            int idx = heightField->xRes * encRow + j;
             ++j;
-            float q = (x - a1->offset) / a1->scale;
-            ((short*)a1->storage.data)[(long long)idx] = (short)(long long)q;
+            float q = (x - heightField->offset) / heightField->scale;
+            ((short*)heightField->storage.data)[(long long)idx] = (short)(long long)q;
         }
     }
     return self;

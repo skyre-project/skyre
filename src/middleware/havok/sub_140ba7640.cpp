@@ -41,26 +41,27 @@ struct Alloc {
 inline Alloc* threadAlloc() { return *(Alloc**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58); }
 }
 
-extern "C" void sub_140ba7640(Struct_140ba7640_p* a1, int a2) {
-    Struct_140ba7640_p* p = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ba7640(Struct_140ba7640_p* self /* src: GUESS (medium) */, int newCap /* src: GUESS (medium) */) {
+    Struct_140ba7640_p* p = self;
     int cap = p->unk08;
-    int v3 = a2;
-    if (cap < a2) {
+    int targetCap = newCap;
+    if (cap < newCap) {
         int dbl = 2 * cap;
-        if (dbl >= a2)
-            v3 = dbl;
+        if (dbl >= newCap)
+            targetCap = dbl;
         Alloc* al = threadAlloc();
-        char* nb = (char*)(*(void* (*)(Alloc*, unsigned))al->vt[1])(al, 8 * v3);
-        if (a1->unk00) {
+        char* nb = (char*)(*(void* (*)(Alloc*, unsigned))al->vt[1])(al, 8 * targetCap);
+        if (self->unk00) {
             int cnt = p->unk14;
             if (cnt) {
                 long long head = p->unk0C;
                 int tail = p->unk10;
-                char* src = (char*)&((Struct_140ba7640_unk00_el*)a1->unk00)[head];
+                char* src = (char*)&((Struct_140ba7640_unk00_el*)self->unk00)[head];
                 if (tail <= (int)head) {
                     int first = p->unk08 - (int)head;
                     hkString_memCpy(nb, src, 8 * first);
-                    hkString_memCpy((char*)&((Struct_140ba7640_nb_el*)nb)[first], (char*)a1->unk00, 8 * tail);
+                    hkString_memCpy((char*)&((Struct_140ba7640_nb_el*)nb)[first], (char*)self->unk00, 8 * tail);
                 } else {
                     hkString_memCpy(nb, src, 8 * cnt);
                 }
@@ -70,11 +71,11 @@ extern "C" void sub_140ba7640(Struct_140ba7640_p* a1, int a2) {
         }
         int oldCap = p->unk08;
         if (oldCap) {
-            char* old = (char*)a1->unk00;
+            char* old = (char*)self->unk00;
             Alloc* al2 = threadAlloc();
             (*(void (*)(Alloc*, char*, unsigned))al2->vt[2])(al2, old, 8 * oldCap);
         }
-        a1->unk00 = (long long)nb;
-        p->unk08 = v3;
+        self->unk00 = (long long)nb;
+        p->unk08 = targetCap;
     }
 }

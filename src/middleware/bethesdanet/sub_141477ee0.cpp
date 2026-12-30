@@ -26,25 +26,25 @@ static_assert(sizeof(Struct_141477ee0_a1) == 0x90, "Struct_141477ee0_a1 layout")
 }
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 
-extern "C" void* sub_141477ee0(Struct_141477ee0_a1* a1) {
-    crt_memset(&a1->unk21, 0, 0xB7);
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    a1->unk10 = 0;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
-    a1->unk08 = *(volatile unsigned long long*)&a1->unk00;
-    a1->unk30 = 0;
-    a1->unk38 = 0;
-    a1->unk40 = 0;
-    a1->unk48 = 0;
-    a1->unk50 = 0;
-    a1->unk38 = *(volatile unsigned long long*)&a1->unk30;
-    a1->unk68 = 0;
-    a1->unk70 = 0;
-    a1->unk78 = 0;
-    a1->unk80 = 0;
-    a1->unk88 = 0;
-    a1->unk70 = *(volatile unsigned long long*)&a1->unk68;
-    return a1;
+extern "C" void* sub_141477ee0(Struct_141477ee0_a1* self /* src: GUESS (high) */) {
+    crt_memset(&self->unk21, 0, 0xB7);
+    self->unk00 = 0;
+    self->unk08 = 0;
+    self->unk10 = 0;
+    self->unk18 = 0;
+    self->unk20 = 0;
+    self->unk08 = *(volatile unsigned long long*)&self->unk00;
+    self->unk30 = 0;
+    self->unk38 = 0;
+    self->unk40 = 0;
+    self->unk48 = 0;
+    self->unk50 = 0;
+    self->unk38 = *(volatile unsigned long long*)&self->unk30;
+    self->unk68 = 0;
+    self->unk70 = 0;
+    self->unk78 = 0;
+    self->unk80 = 0;
+    self->unk88 = 0;
+    self->unk70 = *(volatile unsigned long long*)&self->unk68;
+    return self;
 }

@@ -40,10 +40,10 @@ struct Rec {
 
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 
-extern "C" void sub_1412cbe60(Struct_1412cbe60_a1* self /* src: GUESS (medium) */, int* a2, __int64 unusedArg /* src: GUESS (low) */, const Rec* src /* src: GUESS (medium) */) {
+extern "C" void sub_1412cbe60(Struct_1412cbe60_a1* self /* src: GUESS (medium) */, int* keyId /* src: GUESS (low) */, __int64 unusedArg /* src: GUESS (low) */, const Rec* src /* src: GUESS (medium) */) {
     Rec tmp;
     Rec* recordCopy = BSPlatform_ContentId_ContentId_Copy(&tmp, src);
-    int errorCode = *a2;
+    int errorCode = *keyId;
     *(int*)self->unk08 = errorCode;
     if (!errorCode) {
         int* unk10 = (int*)self->unk10;

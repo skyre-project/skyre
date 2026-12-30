@@ -5,7 +5,7 @@
 // (sub_140a8e340(settings, key, key + strlen)) and swaps the temporary into the slot (sub_140a7cd50).
 // Defaults: collectComments=true, allowComments=true, strictRoot=false, allowDroppedNullPlaceholders=false,
 // allowNumericKeys=false, allowSingleQuotes=false, stackLimit=1000, failIfExtra=false, rejectDupKeys=false.
-extern "C" void* Json_Value_resolveReference_8e340(void** dst, const char* a2, const char* end);  // 140a8e340
+extern "C" void* Json_Value_resolveReference_8e340(void** dst, const char* keyBegin, const char* end);  // 140a8e340
 extern "C" void* Json_Value_assign(char* dst, char* other);  // 140a7cd50
 
 namespace {

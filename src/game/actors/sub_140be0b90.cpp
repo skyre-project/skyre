@@ -68,7 +68,7 @@ extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* node, unsigne
 extern "C" void* BSResourceAssetLoader_dtor(void* self);  // 140be14e0
 extern "C" void hkbHandlePointer_assign(void* dst, void* src);  // 140be24f0
 extern "C" _A0x3d37f7d5__BSResourceAssetLoader* BSResourceAssetLoader_ctor_e2d50(_A0x3d37f7d5__BSResourceAssetLoader* self);  // 140be2d50
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, void* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, void* outPath);  // 140ec0e50
 
 extern "C" char* DAT_1432045f0;
 extern "C" char DAT_141b58020[];

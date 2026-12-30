@@ -12,11 +12,11 @@ static_assert(sizeof(Struct_140aaa6b0_a1) == 0x18, "Struct_140aaa6b0_a1 layout")
 }
 extern "C" int hkString_strCmp(const char* a, const char* b);  // 140aa58f0
 
-extern "C" long long* sub_140aaa6b0(Struct_140aaa6b0_a1* a1, const char* name /* name src: FO4_PDB */) {
-    while (!a1->name || hkString_strCmp(name, a1->name)) {
-        a1 = (Struct_140aaa6b0_a1*)a1->next;
-        if (!a1)
+extern "C" long long* sub_140aaa6b0(Struct_140aaa6b0_a1* node /* src: GUESS (high) */, const char* name /* name src: FO4_PDB */) {
+    while (!node->name || hkString_strCmp(name, node->name)) {
+        node = (Struct_140aaa6b0_a1*)node->next;
+        if (!node)
             return nullptr;
     }
-    return (long long*)a1;
+    return (long long*)node;
 }

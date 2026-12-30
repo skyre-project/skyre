@@ -15,10 +15,10 @@ struct Vec;
 extern "C" u64* std_string_ctor_0cbc0(u64* self, u64* other);  // 14010cbc0
 extern "C" char* std_vector_std_string_Emplace_reallocate_0e7e0(Vec* v, char* where, const void* val);  // 14010e7e0
 
-extern "C" char* sub_14010c9a0(Vec* a1, const void* val /* src: GUESS (medium) */) {
-  Struct_14010c9a0_base* base = (Struct_14010c9a0_base*)a1;
+extern "C" char* sub_14010c9a0(Vec* strings /* src: GUESS (medium) */, const void* val /* src: GUESS (medium) */) {
+  Struct_14010c9a0_base* base = (Struct_14010c9a0_base*)strings;
   if ((u64)base->unk10 == (u64)base->unk08)
-    return std_vector_std_string_Emplace_reallocate_0e7e0(a1, (char*)base->unk08, val);
+    return std_vector_std_string_Emplace_reallocate_0e7e0(strings, (char*)base->unk08, val);
   u64* result = ((u64* (*)(u64*))std_string_ctor_0cbc0)((u64*)base->unk08);
   *(u64*)&base->unk08 += 0x20;
   return (char*)result;

@@ -190,10 +190,11 @@ inline void assignFrom(char* target, char* obj, const char* key) {
 inline bool unusable(char* v) { return Json_Value_isNull(v) || Json_Value_empty(v); }
 }
 
-extern "C" bool sub_140a6f1c0(Struct_140a6eb30* a1, char* a2, char* dst /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140a6f1c0(Struct_140a6eb30* catalog /* src: GUESS (medium) */, char* contentKey /* src: GUESS (medium) */, char* dst /* src: GUESS (medium) */) {
     const char* Default = str_Empty_19;
-    bool v4 = false;
-    if (Json_Value_isNull(dst)) return v4;
+    bool changed = false;
+    if (Json_Value_isNull(dst)) return changed;
 
     char version[0x28];
     Json_Value_ctor_7bad0(version, Json_Value_at_7d8b0(dst, "Version"));
@@ -262,11 +263,11 @@ extern "C" bool sub_140a6f1c0(Struct_140a6eb30* a1, char* a2, char* dst /* src: 
             if (((Struct_140a6f1c0_fobj*)fobj)->unk108) path2 = ((Struct_140a6f1c0_fobj*)fobj)->unk108;
             if (!_stat64i32(path2, &st)) st_mtime = st.st_mtime;
         }
-        v4 = st_mtime != 0;
+        changed = st_mtime != 0;
     }
 
     {
-        KOwn key(a2);
+        KOwn key(contentKey);
         bool good;
         {
             KPod tmp;
@@ -275,12 +276,12 @@ extern "C" bool sub_140a6f1c0(Struct_140a6eb30* a1, char* a2, char* dst /* src: 
             BSPlatform_ContentId_dtor((char*)&tmp);
         }
         if (good) {
-            sub_14125af80((char*)&key, 0, a2);
-            v4 = true;
+            sub_14125af80((char*)&key, 0, contentKey);
+            changed = true;
         }
         KPod k2;
         kcopy(&k2, &key);
-        Struct_140a6d280* entry = (Struct_140a6d280*)BSPlatform_FindEntryByNameAndKey((char*)a1, &k2);  // by-value key: destroyed by the callee
+        Struct_140a6d280* entry = (Struct_140a6d280*)BSPlatform_FindEntryByNameAndKey((char*)catalog, &k2);  // by-value key: destroyed by the callee
         if (entry) {
             entry->unk28 = *(unsigned*)ver.d;
             BSString_Set_0d710(entry->unk30, ((Struct_140a6f1c0_d*)ver.d)->unk08 ? ((Struct_140a6f1c0_d*)ver.d)->unk08 : Default, 0);
@@ -297,10 +298,10 @@ extern "C" bool sub_140a6f1c0(Struct_140a6eb30* a1, char* a2, char* dst /* src: 
             char ent[0x80];
             InitContentCatalogEntry(ent, &kc, recCopy, title.data ? title.data : Default, (char*)&files, (void*)filesSize,
                           (void*)st_mtime, ach);
-            char* arr = (char*)&a1->unk118;
+            char* arr = (char*)&catalog->unk118;
             {
                 HeapFunctor f(arr);
-                unsigned idx = BSTArrayBase_AddUninitialized(&a1->unk128, &f, a1->unk120, 0x80);
+                unsigned idx = BSTArrayBase_AddUninitialized(&catalog->unk128, &f, catalog->unk120, 0x80);
                 if (idx != 0xFFFFFFFFu) sub_140a70130((unsigned __int64*)arr, idx, 1, (__int64)ent);
             }
             BSTArray_BSFixedString_dtor((char**)(ent + 0x50));
@@ -309,5 +310,5 @@ extern "C" bool sub_140a6f1c0(Struct_140a6eb30* a1, char* a2, char* dst /* src: 
             BSPlatform_ContentId_dtor(ent);
         }
     }
-    return v4;
+    return changed;
 }

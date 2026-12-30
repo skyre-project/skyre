@@ -46,14 +46,14 @@ extern "C" void** BSAsyncRequestBase_ctor(void** self);  // 1412b1fc0
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void sub_1412b71c0();
 extern "C" void* std_Destroy_range_bb990(void** first, void** last);  // 1412bb990
-extern "C" __int64 std_vector_0x88_Emplace_reallocate_bba10(__int64* a1, __int64 a2, __int64 source);  // 1412bba10
+extern "C" __int64 std_vector_0x88_Emplace_reallocate_bba10(__int64* a1, __int64 insertAt, __int64 source);  // 1412bba10
 extern "C" void DestroyObject_bd540(void*** a);  // 1412bd540
 
 extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" void std_allocator_construct(void* a1, unsigned long long dest, void* source);  // 1412bbc60
-extern "C" void bnet_UGC_SendContentUsed(void* a1, unsigned long long key, void* a3, void* a4);  // 141329fa0
+extern "C" void bnet_UGC_SendContentUsed(void* out, unsigned long long key, void* info, void* factory);  // 141329fa0
 
 extern "C" char vtbl_141ad47d8[];
 extern "C" char vtbl_141ad4928[];
@@ -107,6 +107,7 @@ struct ContentUsedFrame {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medium) */, Struct_1412b9850_a2* object /* src: GUESS (low) */) {
     long long res_id = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform)) {
@@ -132,15 +133,15 @@ extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medi
                 const char** vec1_end = f.vec1_end;
                 do {
                     const char* itemText = *unk08;
-                    unsigned long long v52;
+                    unsigned long long itemName;
                     if (itemText) {
-                        v52 = (unsigned long long)itemText;
+                        itemName = (unsigned long long)itemText;
                     } else {
-                        v52 = (unsigned long long)str_Empty_19;
+                        itemName = (unsigned long long)str_Empty_19;
                         itemText = str_Empty_19;
                     }
                     if (f.vec1_cap == vec1_end) {
-                        std_vector_Emplace_reallocate_80b30((unsigned long long*)&f.vec1_begin, (unsigned long long)vec1_end, &v52);
+                        std_vector_Emplace_reallocate_80b30((unsigned long long*)&f.vec1_begin, (unsigned long long)vec1_end, &itemName);
                         vec1_end = f.vec1_end;
                     } else {
                         *vec1_end = itemText;
@@ -157,17 +158,17 @@ extern "C" long long sub_1412b9850(Struct_1412b9850_a1* self /* src: GUESS (medi
             const char** unk38 = (const char**)self->unk38;
             const char** i = unk38 + 2 * (size_t)unk48;
             for (; unk38 != i; unk38 += 2) {
-                const char* v14 = str_Empty_19;
+                const char* entryText = str_Empty_19;
                 if (*unk38)
-                    v14 = *unk38;
+                    entryText = *unk38;
                 f.temp_str[0] = 0;
                 f.temp_str[2] = 0;
                 f.temp_str[3] = 0;
                 f.temp_b0 = 0;
                 f.temp_str[1] = 0;
-                if (v14) {
-                    unsigned long long stringLength = bnet_StringLength(v14);
-                    FixedString_Append_71380(&f.temp_str[0], v14, stringLength);
+                if (entryText) {
+                    unsigned long long stringLength = bnet_StringLength(entryText);
+                    FixedString_Append_71380(&f.temp_str[0], entryText, stringLength);
                 } else {
                     if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
                         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {

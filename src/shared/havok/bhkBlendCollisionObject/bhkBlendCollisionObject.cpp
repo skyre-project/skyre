@@ -228,7 +228,7 @@ extern "C" void bhkCollisionObject_SaveBinary(char*, char*);  // 14105cd90
 extern "C" char DAT_141a85198[];
 extern "C" __declspec(thread) int boot_tls9e8;
 extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
-extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* from, __m128* a3, float fraction);  // 140aa4ee0
+extern "C" void hkQuaternion_setSlerp(__m128* outQuat, __m128* from, __m128* toQuat, float fraction);  // 140aa4ee0
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
 extern "C" void bhkNiCollisionObject_SetTransform(bhkNiCollisionObject* self, char* a2);  // 14106b160
 extern "C" void sub_14108d610(bhkBlendCollisionObject* self);

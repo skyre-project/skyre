@@ -269,10 +269,11 @@ extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 1
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" long long hkLocalArray_void_dtor_d1920(char* self);  // 140ad1920
-extern "C" unsigned hkJobQueue_processAllJobs(char* a1);  // 140bf9330
-extern "C" void hkJobQueue_addJob_f9700(void* cs, __int64 job, unsigned a3, __int64 a4);  // 140bf9700
+extern "C" unsigned hkJobQueue_processAllJobs(char* queue);  // 140bf9330
+extern "C" void hkJobQueue_addJob_f9700(void* cs, __int64 job, unsigned priority, __int64 a4);  // 140bf9700
 
-extern "C" void* sub_140afe130(Struct_140afe130_a1* a1, void* a2, void* a3, char a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_140afe130(Struct_140afe130_a1* jobSet /* src: GUESS (low) */, void* jobQueue /* src: GUESS (low) */, void* waiter /* src: GUESS (low) */, char flagValue /* src: GUESS (low) */) {
     Struct_140afe130_mon* mon = (Struct_140afe130_mon*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140afe130_monCur* monCur = (Struct_140afe130_monCur*)mon->unk08;
     if ((uintptr_t)monCur < (uintptr_t)mon->unk18) {
@@ -283,7 +284,7 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* a1, void* a2, void* a3, char
         mon->unk08 = (void*)((uintptr_t)monCur + 0x18);
     }
 
-    unsigned int count = a1->unk08 & 0x7FFFFFFFu;
+    unsigned int count = jobSet->unk08 & 0x7FFFFFFFu;
     hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     char* buf = (char*)lifo->stack.cur;
     int allocSize = ((count << 7) + 0x7F) & ~0x7F;
@@ -294,11 +295,11 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* a1, void* a2, void* a3, char
         lifo->stack.cur = nextCur;
     }
 
-    __int64 hashMod = a1->unk0C;
+    __int64 hashMod = jobSet->unk0C;
     int jobIdx = 0;
     int idx = 0;
     if ((int)hashMod >= 0) {
-        __int64* p = *(__int64**)a1;
+        __int64* p = *(__int64**)jobSet;
         for (__int64 i = 0; i <= hashMod; ++i) {
             if (*p != -1)
                 break;
@@ -312,57 +313,57 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* a1, void* a2, void* a3, char
         Struct_140afe130_cursor* cursor = (Struct_140afe130_cursor*)(buf + 0x2C);
         do {
             char* item = (char*)cursor - 0x2C;
-            Struct_140afe130_val* val = (Struct_140afe130_val*)*(__int64**)&((Struct_140afe130_a1_el*)(*(__int64*)a1))[curIdx].unk08;
+            Struct_140afe130_val* val = (Struct_140afe130_val*)*(__int64**)&((Struct_140afe130_a1_el*)(*(__int64*)jobSet))[curIdx].unk08;
             if (item != nullptr) {
-                __int64 v24 = val->unk00;
-                __int64 v25 = val->unk08;
-                Struct_140afe130_v26* v26 = (Struct_140afe130_v26*)*(__int64*)&((Struct_140afe130_curIdx*)(*(__int64*)&((Struct_140afe130_a1_el_b*)(*(__int64*)a1))[curIdx].unk00))->unk58;
+                __int64 valFirst = val->unk00;
+                __int64 valSecond = val->unk08;
+                Struct_140afe130_v26* nodeRef = (Struct_140afe130_v26*)*(__int64*)&((Struct_140afe130_curIdx*)(*(__int64*)&((Struct_140afe130_a1_el_b*)(*(__int64*)jobSet))[curIdx].unk00))->unk58;
                 *(void**)item = nullptr;
                 *(unsigned*)((char*)cursor - 0x24) = 0;
                 *(unsigned*)((char*)cursor - 0x20) = 0x80000000u;
                 *(unsigned*)((char*)cursor - 0x14) = 0xA;
 
                 hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                Struct_140afe130_p1* p1 = (Struct_140afe130_p1*)lifo1->stack.cur;
-                char* next1 = (char*)&p1->unk80;
+                Struct_140afe130_p1* jobState = (Struct_140afe130_p1*)lifo1->stack.cur;
+                char* next1 = (char*)&jobState->unk80;
                 if (lifo1->stack.slabSize < 0x80 || (uintptr_t)next1 > (uintptr_t)lifo1->stack.end)
-                    p1 = (Struct_140afe130_p1*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo1, 0x80);
+                    jobState = (Struct_140afe130_p1*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo1, 0x80);
                 else
                     lifo1->stack.cur = next1;
 
-                *(void**)item = p1;
+                *(void**)item = jobState;
                 *(unsigned*)((char*)cursor - 0x20) = 0x8000000Au;
-                *(void**)((char*)cursor - 0x1C) = p1;
+                *(void**)((char*)cursor - 0x1C) = jobState;
 
-                int subCount = ((Struct_140afe130_unk98*)v26->unk98)->unk08;
+                int subCount = ((Struct_140afe130_unk98*)nodeRef->unk98)->unk08;
                 *(void**)((char*)cursor - 0xC) = nullptr;
                 *(unsigned*)((char*)cursor - 4) = 0;
                 *(unsigned*)cursor = 0x80000000u;
                 cursor->unk0C = subCount;
 
-                char* p2 = nullptr;
+                char* subSlots = nullptr;
                 if (subCount != 0) {
                     hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     int sz2 = (8 * subCount + 0x7F) & ~0x7F;
-                    p2 = (char*)lifo2->stack.cur;
-                    char* next2 = p2 + sz2;
+                    subSlots = (char*)lifo2->stack.cur;
+                    char* next2 = subSlots + sz2;
                     if (sz2 > lifo2->stack.slabSize || (uintptr_t)next2 > (uintptr_t)lifo2->stack.end)
-                        p2 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo2, sz2);
+                        subSlots = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo2, sz2);
                     else
                         lifo2->stack.cur = next2;
                 }
 
-                *(void**)((char*)cursor - 0xC) = p2;
+                *(void**)((char*)cursor - 0xC) = subSlots;
                 *(unsigned*)cursor = (unsigned)subCount | 0x80000000u;
-                *(void**)cursor->unk04 = p2;
+                *(void**)cursor->unk04 = subSlots;
                 int reqCount = cursor->unk0C;
                 *(__int64*)cursor->unk2C = 0;
                 *(__int64*)cursor->unk34 = 0;
                 *(__int64*)cursor->unk3C = 0;
                 cursor->unk4C = 0xFFFFu;
-                *(__int64*)cursor->unk14 = (__int64)v26;
-                *(__int64*)cursor->unk1C = v25;
-                *(__int64*)cursor->unk24 = v24;
+                *(__int64*)cursor->unk14 = (__int64)nodeRef;
+                *(__int64*)cursor->unk1C = valSecond;
+                *(__int64*)cursor->unk24 = valFirst;
                 *(__int64*)cursor->unk44 = 0;
                 cursor->unk4E = 0x0101u;
 
@@ -376,10 +377,10 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* a1, void* a2, void* a3, char
                 hkString_memSet(
                     *(char**)cursor->unk04,
                     nullptr,
-                    (char*)(uintptr_t)(unsigned)(8 * ((Struct_140afe130_unk98*)v26->unk98)->unk08));
+                    (char*)(uintptr_t)(unsigned)(8 * ((Struct_140afe130_unk98*)nodeRef->unk98)->unk08));
             }
 
-            *(char*)&cursor->unk4E = a4;
+            *(char*)&cursor->unk4E = flagValue;
 
             HkJob job;
             job.size = 0x20;
@@ -387,15 +388,15 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* a1, void* a2, void* a3, char
             job.typeAndSubType = 0x0700u;
             job.jobData = (char*)&((Struct_hkLifoAllocator_cur_el_5*)buf)[(__int64)jobIdx];
             job.threadAffinity = 2;
-            hkJobQueue_addJob_f9700(a2, (__int64)&job, 1, 0);
+            hkJobQueue_addJob_f9700(jobQueue, (__int64)&job, 1, 0);
 
-            __int64 mod = a1->unk0C;
+            __int64 mod = jobSet->unk0C;
             int nextIdx = curIdx + 1;
             ++jobIdx;
             ++cursor;
             if (nextIdx <= (int)mod) {
                 __int64 k = nextIdx;
-                __int64* p = (__int64*)&((Struct_140afe130_a1_el*)(*(__int64*)a1))[nextIdx];
+                __int64* p = (__int64*)&((Struct_140afe130_a1_el*)(*(__int64*)jobSet))[nextIdx];
                 do {
                     if (*p != -1)
                         break;
@@ -417,9 +418,9 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* a1, void* a2, void* a3, char
         mon2->unk08 = &monCur2->unk10;
     }
 
-    (*(void (**)(void*, void*, unsigned))(*(char**)a3 + 0x18))(a3, a2, 0x15u);
-    hkJobQueue_processAllJobs((char*)a2);
-    (*(void (**)(void*))(*(char**)a3 + 0x20))(a3);
+    (*(void (**)(void*, void*, unsigned))(*(char**)waiter + 0x18))(waiter, jobQueue, 0x15u);
+    hkJobQueue_processAllJobs((char*)jobQueue);
+    (*(void (**)(void*))(*(char**)waiter + 0x20))(waiter);
 
     if ((int)count > 0) {
         char* p = buf;
@@ -431,10 +432,10 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* a1, void* a2, void* a3, char
         } while (rem != 0);
     }
 
-    __int64 mod2 = a1->unk0C;
+    __int64 mod2 = jobSet->unk0C;
     int idx2 = 0;
     if ((int)mod2 >= 0) {
-        __int64* p = *(__int64**)a1;
+        __int64* p = *(__int64**)jobSet;
         for (__int64 j = 0; j <= mod2; ++j) {
             if (*p != -1)
                 break;
@@ -447,25 +448,25 @@ extern "C" void* sub_140afe130(Struct_140afe130_a1* a1, void* a2, void* a3, char
     if (idx2 <= (int)mod2) {
         do {
             int k = 0;
-            __int64 v53 = *(__int64*)&((Struct_140afe130_cur2*)(*(__int64*)&((Struct_140afe130_a1_el_b*)(*(__int64*)a1))[cur2].unk08))->unk08;
-            Struct_140afe130_v54* v54 = (Struct_140afe130_v54*)*(__int64*)&((Struct_140afe130_cur2_b*)(*(__int64*)&((Struct_140afe130_a1_el_b*)(*(__int64*)a1))[cur2].unk00))->unk58;
-            if (v54->unk110 > 0) {
+            __int64 dstRoot = *(__int64*)&((Struct_140afe130_cur2*)(*(__int64*)&((Struct_140afe130_a1_el_b*)(*(__int64*)jobSet))[cur2].unk08))->unk08;
+            Struct_140afe130_v54* elemRef = (Struct_140afe130_v54*)*(__int64*)&((Struct_140afe130_cur2_b*)(*(__int64*)&((Struct_140afe130_a1_el_b*)(*(__int64*)jobSet))[cur2].unk00))->unk58;
+            if (elemRef->unk110 > 0) {
                 __int64 off = 0;
                 do {
-                    Struct_140afe130_dst* dst = (Struct_140afe130_dst*)*(__int64*)&((Struct_140afe130_v53*)(*(__int64*)v53))->unk58;
+                    Struct_140afe130_dst* dst = (Struct_140afe130_dst*)*(__int64*)&((Struct_140afe130_v53*)(*(__int64*)dstRoot))->unk58;
                     off += 8;
                     bool curFlag = dst->unk12E != 0;
-                    Struct_140afe130_elem* elem = (Struct_140afe130_elem*)*(__int64*)(v54->unk108 + off - 8);
+                    Struct_140afe130_elem* elem = (Struct_140afe130_elem*)*(__int64*)(elemRef->unk108 + off - 8);
                     ++k;
                     unsigned char srcFlag = ((Struct_140afe130_unk58*)elem->unk58)->unk5C;
                     dst->unk12E = srcFlag | (unsigned char)curFlag;
-                } while (k < v54->unk110);
+                } while (k < elemRef->unk110);
             }
-            __int64 mod3 = a1->unk0C;
+            __int64 mod3 = jobSet->unk0C;
             int next2 = cur2 + 1;
             if (next2 <= (int)mod3) {
                 __int64 m = next2;
-                __int64* p = (__int64*)&((Struct_140afe130_a1_el*)(*(__int64*)a1))[next2];
+                __int64* p = (__int64*)&((Struct_140afe130_a1_el*)(*(__int64*)jobSet))[next2];
                 do {
                     if (*p != -1)
                         break;

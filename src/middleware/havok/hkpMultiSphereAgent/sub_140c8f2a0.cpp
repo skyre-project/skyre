@@ -60,9 +60,9 @@ struct SphereEntry {
 };
 }  // namespace
 
-extern "C" void sub_140c8f2a0(void* a1, void** a2, hkpCdBody* a3, hkpCollisionInput* a4, hkpCdBodyPairCollector* a5) {
-    const MotionBlock* srcMotion = static_cast<const MotionBlock*>(a2[2]);
-    const __m128* spheres = static_cast<const __m128*>(a2[0]);
+extern "C" void sub_140c8f2a0(void* owner /* src: GUESS (medium) */, void** pairIn /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* collisionIn /* src: GUESS (medium) */, hkpCdBodyPairCollector* collectorOut /* src: GUESS (medium) */) {
+    const MotionBlock* srcMotion = static_cast<const MotionBlock*>(pairIn[2]);
+    const __m128* spheres = static_cast<const __m128*>(pairIn[0]);
 
     MotionBlock localMotion;
     __m128 c0 = srcMotion->col0;
@@ -90,11 +90,11 @@ extern "C" void sub_140c8f2a0(void* a1, void** a2, hkpCdBody* a3, hkpCollisionIn
     TempSphereShape sphereShape;
     hkpSphereShape_ctor(reinterpret_cast<char*>(&sphereShape), 0.0f);
 
-    SphereEntry* entry = *(SphereEntry**)&((Struct_140c8f2a0_a0*)a1)->unk18;
-    int count = ((Struct_140c8f2a0_a0*)a1)->unk20 - 1;
+    SphereEntry* entry = *(SphereEntry**)&((Struct_140c8f2a0_a0*)owner)->unk18;
+    int count = ((Struct_140c8f2a0_a0*)owner)->unk20 - 1;
 
     TempCdBody cdBody;
-    cdBody.parent = a2;
+    cdBody.parent = pairIn;
     cdBody.motion = &localMotion;
 
     for (; count >= 0; --count, ++entry) {
@@ -103,7 +103,7 @@ extern "C" void sub_140c8f2a0(void* a1, void** a2, hkpCdBody* a3, hkpCollisionIn
         __m128 x = _mm_mul_ps(_mm_shuffle_ps(sph, sph, 0x00), localMotion.col0);
         __m128 y = _mm_mul_ps(_mm_shuffle_ps(sph, sph, 0x55), localMotion.col1);
         __m128 z = _mm_mul_ps(_mm_shuffle_ps(sph, sph, 0xAA), localMotion.col2);
-        const MotionBlock* curMotion = static_cast<const MotionBlock*>(a2[2]);
+        const MotionBlock* curMotion = static_cast<const MotionBlock*>(pairIn[2]);
         localMotion.pos = _mm_add_ps(_mm_add_ps(_mm_add_ps(x, y), z), curMotion->pos);
 
         sphereShape.radius = reinterpret_cast<const float*>(&spheres[idx])[3];
@@ -112,9 +112,9 @@ extern "C" void sub_140c8f2a0(void* a1, void** a2, hkpCdBody* a3, hkpCollisionIn
 
         void* agent = entry->agent;
         using Fn = void (*)(void*, TempCdBody*, void*, void*, char*);
-        (*reinterpret_cast<Fn*>(*static_cast<char**>(agent) + 0x18))(agent, &cdBody, a3, a4, (char*)a5);
+        (*reinterpret_cast<Fn*>(*static_cast<char**>(agent) + 0x18))(agent, &cdBody, bodyB, collisionIn, (char*)collectorOut);
 
-        if ((char)a5->earlyOut != 0) {
+        if ((char)collectorOut->earlyOut != 0) {
             break;
         }
     }

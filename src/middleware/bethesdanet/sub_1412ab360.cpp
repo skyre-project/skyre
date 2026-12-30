@@ -64,13 +64,14 @@ struct TempPtr {
 };
 }
 
-extern "C" void* sub_1412ab360(Struct_1412ab360_a1* a1) {
-    Struct_1412ab360_v2* v2 = (Struct_1412ab360_v2*)g_bnet_ModDetails_dtor_pItem(0x4C8);
-    v2->unk00 = vtbl_141ad7f90;
-    Struct_1412ab360_rsi* rsi = (Struct_1412ab360_rsi*)&v2->unk08;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412ab360(Struct_1412ab360_a1* source /* src: GUESS (medium) */) {
+    Struct_1412ab360_v2* result = (Struct_1412ab360_v2*)g_bnet_ModDetails_dtor_pItem(0x4C8);
+    result->unk00 = vtbl_141ad7f90;
+    Struct_1412ab360_rsi* rsi = (Struct_1412ab360_rsi*)&result->unk08;
     ((long long*)rsi)[0] = 0;
     ((long long*)rsi)[1] = 0;
-    Struct_1412ab360_rbx* rbx = (Struct_1412ab360_rbx*)&a1->unk08;
+    Struct_1412ab360_rbx* rbx = (Struct_1412ab360_rbx*)&source->unk08;
     if ((long long*)rsi != (long long*)rbx) {
         long long rcx = ((long long*)rbx)[0];
         if (rcx && (char*)rcx == (char*)&rbx->unk10) {
@@ -84,20 +85,20 @@ extern "C" void* sub_1412ab360(Struct_1412ab360_a1* a1) {
             }
             tmp.ptr = nullptr;
             tmp.del = nullptr;
-            void (*v6)(void*) = (void (*)(void*))((long long*)rbx)[1];
+            void (*dropFn)(void*) = (void (*)(void*))((long long*)rbx)[1];
             ((long long*)rbx)[1] = 0;
-            void* v7 = (void*)((long long*)rbx)[0];
+            void* dropArg = (void*)((long long*)rbx)[0];
             ((long long*)rbx)[0] = 0;
-            if (v6) {
-                v6(v7);
-                v6(nullptr);
+            if (dropFn) {
+                dropFn(dropArg);
+                dropFn(nullptr);
             }
         } else {
             bnet_OwnedPointer_assign_acdb0((long long*)rsi, (long long*)rbx);
         }
     }
-    bnet_CallbackParams_ctor_abaf0((char*)&v2->unk78, (char*)&a1->unk78);
-    v2->unk4C0 = a1->unk4C0;
-    v2->unk00 = vtbl_141ad7fb0;
-    return v2;
+    bnet_CallbackParams_ctor_abaf0((char*)&result->unk78, (char*)&source->unk78);
+    result->unk4C0 = source->unk4C0;
+    result->unk00 = vtbl_141ad7fb0;
+    return result;
 }

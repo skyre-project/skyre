@@ -27,6 +27,7 @@ extern "C" char str_1417e1858[];
 extern "C" char* DAT_14219ded8;
 extern "C" char* DAT_14219dee0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14014d550() {
     long long result = (long long)TESForm_GetFormByNumericID(0x14B);
     if (result) {
@@ -34,25 +35,25 @@ extern "C" long long sub_14014d550() {
     } else {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        char* v1 = (char*)MemoryManager_Allocate_size_align_aligned((char*)&MemoryManager_Instance_cbuffer, 0x198ull, 0u, false);
-        EffectSetting* /* src: FO4_PDB */ v3;
-        if (v1)
-            v3 = (EffectSetting*)EffectSetting_ctor(v1);
+        char* rawEffect = (char*)MemoryManager_Allocate_size_align_aligned((char*)&MemoryManager_Instance_cbuffer, 0x198ull, 0u, false);
+        EffectSetting* /* src: FO4_PDB */ effectSetting;
+        if (rawEffect)
+            effectSetting = (EffectSetting*)EffectSetting_ctor(rawEffect);
         else
-            v3 = 0;
-        v3->SetFormID(0x14B, true);
-        v3->SetFormEditorID(str_UMON);
-        *(int*)&(*(clib::EffectSetting__EffectSettingData*)&v3->data).flags = 2;
-        EffectSetting_SetEffectName((char*)v3, str_UsageMonitorEffect);
-        *(int*)&(*(clib::EffectSetting__EffectSettingData*)&v3->data).baseCost = 0;
-        *(int*)&(*(clib::EffectSetting__EffectSettingData*)&v3->data).primaryAV = -1;
-        ((Struct_14014d550_v3*)v3)->unkE0 = -1;
-        *(int*)&(*(clib::EffectSetting__EffectSettingData*)&v3->data).secondAVWeight = 0;
-        *(long long*)&(*(clib::EffectSetting__EffectSettingData*)&v3->data).associatedSkill = -1;
-        *(int*)&(*(clib::EffectSetting__EffectSettingData*)&v3->data).archetype = 1;
-        *(long long*)&(*(clib::EffectSetting__EffectSettingData*)&v3->data).castingType = 1;
-        result = (long long)TESDataHandler_AddFormToDataHandler(g_pTESDataHandler, (char*)v3);
-        DAT_14219dee0 = (char*)v3;
+            effectSetting = 0;
+        effectSetting->SetFormID(0x14B, true);
+        effectSetting->SetFormEditorID(str_UMON);
+        *(int*)&(*(clib::EffectSetting__EffectSettingData*)&effectSetting->data).flags = 2;
+        EffectSetting_SetEffectName((char*)effectSetting, str_UsageMonitorEffect);
+        *(int*)&(*(clib::EffectSetting__EffectSettingData*)&effectSetting->data).baseCost = 0;
+        *(int*)&(*(clib::EffectSetting__EffectSettingData*)&effectSetting->data).primaryAV = -1;
+        ((Struct_14014d550_v3*)effectSetting)->unkE0 = -1;
+        *(int*)&(*(clib::EffectSetting__EffectSettingData*)&effectSetting->data).secondAVWeight = 0;
+        *(long long*)&(*(clib::EffectSetting__EffectSettingData*)&effectSetting->data).associatedSkill = -1;
+        *(int*)&(*(clib::EffectSetting__EffectSettingData*)&effectSetting->data).archetype = 1;
+        *(long long*)&(*(clib::EffectSetting__EffectSettingData*)&effectSetting->data).castingType = 1;
+        result = (long long)TESDataHandler_AddFormToDataHandler(g_pTESDataHandler, (char*)effectSetting);
+        DAT_14219dee0 = (char*)effectSetting;
     }
     return result;
 }

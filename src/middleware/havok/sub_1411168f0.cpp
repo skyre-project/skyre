@@ -7,31 +7,31 @@
 
 extern "C" char DAT_141864da0[];
 
-extern "C" float* sub_1411168f0(hkpMoppShapeMediator* self, __m128* a2, void* unusedArg /* src: GUESS (low) */, unsigned int* a4, int a5, float* out /* src: GUESS (medium) */, float* a7) {
+extern "C" float* sub_1411168f0(hkpMoppShapeMediator* self, __m128* direction /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, unsigned int* idxRecs /* src: GUESS (medium) */, int primCount /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */, float* maxOut /* src: GUESS (medium) */) {
     char buf[0x230];
     char* obj = (char*)self->unk10;
-    char* p = (char*)(*(void* (**)(void*, unsigned int, void*))(*(char**)obj + 0x28))(obj, *a4, buf);
+    char* p = (char*)(*(void* (**)(void*, unsigned int, void*))(*(char**)obj + 0x28))(obj, *idxRecs, buf);
     float firstMaximum;
     float firstMinimum;
     if (p) {
-        firstMaximum = (*(float (**)(void*, void*))(*(char**)p + 0x18))(p, a2);
-        __m128 t = _mm_xor_ps(*a2, *(__m128*)kMask_AllS);
+        firstMaximum = (*(float (**)(void*, void*))(*(char**)p + 0x18))(p, direction);
+        __m128 t = _mm_xor_ps(*direction, *(__m128*)kMask_AllS);
         firstMinimum = -(*(float (**)(void*, void*))(*(char**)p + 0x18))(p, &t);
     } else {
         firstMinimum = 0.0f;
         firstMaximum = 0.0f;
     }
-    if (a5 > 1) {
-        unsigned int* q = a4 + 5;
-        int n = a5 - 1;
+    if (primCount > 1) {
+        unsigned int* q = idxRecs + 5;
+        int n = primCount - 1;
         do {
             char* o = (char*)self->unk10;
             char* r = (char*)(*(void* (**)(void*, unsigned int, void*))(*(char**)o + 0x28))(o, *q, buf);
             float minimum;
             float maximum;
             if (r) {
-                maximum = (*(float (**)(void*, void*))(*(char**)r + 0x18))(r, a2);
-                __m128 t = _mm_xor_ps(*a2, *(__m128*)kMask_AllS);
+                maximum = (*(float (**)(void*, void*))(*(char**)r + 0x18))(r, direction);
+                __m128 t = _mm_xor_ps(*direction, *(__m128*)kMask_AllS);
                 minimum = -(*(float (**)(void*, void*))(*(char**)r + 0x18))(r, &t);
             } else {
                 minimum = 0.0f;
@@ -46,6 +46,6 @@ extern "C" float* sub_1411168f0(hkpMoppShapeMediator* self, __m128* a2, void* un
         } while (n);
     }
     *out = firstMinimum;
-    *a7 = firstMaximum;
-    return a7;
+    *maxOut = firstMaximum;
+    return maxOut;
 }

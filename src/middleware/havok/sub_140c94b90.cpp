@@ -101,6 +101,7 @@ struct SegOut {  // sub_140c01870 output (rbp-0x40)
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140c94b90(
     __m128* seg,  // rcx: capsule end points
     float segRadius,  // xmm1
@@ -187,9 +188,9 @@ extern "C" void sub_140c94b90(
 
     float nlim = _mm_cvtss_f32(_mm_xor_ps(lim, negS));
     __m128 P0w = _mm_shuffle_ps(P0, P0, 0xFF);  // xmm14
-    float p0w = _mm_cvtss_f32(P0w);
-    float p1w = P[1].m128_f32[3];
-    if (!(p0w >= nlim) && !(p1w >= nlim))
+    float endDistA = _mm_cvtss_f32(P0w);
+    float endDistB = P[1].m128_f32[3];
+    if (!(endDistA >= nlim) && !(endDistB >= nlim))
         return;
 
     int masks[2];  // home of arg 5 (rbp+0x100)
@@ -198,7 +199,7 @@ extern "C" void sub_140c94b90(
 
     if (((masks[0] ^ masks[1]) & 8) != 0) {
         // segment crosses the triangle plane
-        __m128 t = splat(_mm_div_ss(P0w, _mm_sub_ss(P0w, _mm_set_ss(p1w))));
+        __m128 t = splat(_mm_div_ss(P0w, _mm_sub_ss(P0w, _mm_set_ss(endDistB))));
         __m128 hit = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(V(kVec4_1_copy2), t), P0), _mm_mul_ps(t, P1));
         if ((_mm_movemask_ps(_mm_cmplt_ps(hit, V(kVec4_Zero_copy2))) & 7) == 7) {
             __m128 absS = _mm_load_ss((const float*)kMask_AllA);
@@ -231,12 +232,12 @@ extern "C" void sub_140c94b90(
                 float dj = D.m128_f32[j];
                 float pj = P0.m128_f32[j];
                 float inv = F(kFloat_1_copy10) / (dj * dj + dw2);
-                float num = p0w * dj - pj * dw;
+                float num = endDistA * dj - pj * dw;
                 float d2 = (num * num) * inv;
                 float thr = rs + ((Struct_140c94b90_a4*)out)->unk3C;
                 if (d2 >= thr * thr)
                     continue;
-                float nt = -((pj * dj + dw * p0w) * inv);
+                float nt = -((pj * dj + dw * endDistA) * inv);
                 if (!(nt > F(DAT_1419ea694)))
                     continue;
                 if (nt >= bitsf(0x3f800347))

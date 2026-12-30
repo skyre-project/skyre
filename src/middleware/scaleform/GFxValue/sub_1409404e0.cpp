@@ -49,47 +49,47 @@ __forceinline void PushBack(char* arr, const GFxValue& v) {
 }
 }
 
-extern "C" void sub_1409404e0(char* a1, const char* a2, bool flag /* src: GUESS (medium) */) {
-    if (!a2 || !*a2)
-        a2 = sAllItems;
+extern "C" void sub_1409404e0(char* list /* src: GUESS (medium) */, const char* filterName /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */) {
+    if (!filterName || !*filterName)
+        filterName = sAllItems;
 
-    PushBack(a1, GFxValue(a2));
-    PushBack(a1, GFxValue((double)(flag ? 0xFFC00 : 0x3FF)));
-    PushBack(a1, GFxValue(true));
+    PushBack(list, GFxValue(filterName));
+    PushBack(list, GFxValue((double)(flag ? 0xFFC00 : 0x3FF)));
+    PushBack(list, GFxValue(true));
 
-    PushBack(a1, GFxValue((const char*)sWeapons));
-    PushBack(a1, GFxValue((double)(flag ? 0x800 : 2)));
-    PushBack(a1, GFxValue(false));
+    PushBack(list, GFxValue((const char*)sWeapons));
+    PushBack(list, GFxValue((double)(flag ? 0x800 : 2)));
+    PushBack(list, GFxValue(false));
 
-    PushBack(a1, GFxValue((const char*)sApparel));
-    PushBack(a1, GFxValue((double)(flag ? 0x1000 : 4)));
-    PushBack(a1, GFxValue(false));
+    PushBack(list, GFxValue((const char*)sApparel));
+    PushBack(list, GFxValue((double)(flag ? 0x1000 : 4)));
+    PushBack(list, GFxValue(false));
 
-    PushBack(a1, GFxValue((const char*)sPotions));
-    PushBack(a1, GFxValue((double)(flag ? 0x2000 : 8)));
-    PushBack(a1, GFxValue(false));
+    PushBack(list, GFxValue((const char*)sPotions));
+    PushBack(list, GFxValue((double)(flag ? 0x2000 : 8)));
+    PushBack(list, GFxValue(false));
 
-    PushBack(a1, GFxValue((const char*)sScrolls));
-    PushBack(a1, GFxValue((double)(flag ? 0x4000 : 0x10)));
-    PushBack(a1, GFxValue(false));
+    PushBack(list, GFxValue((const char*)sScrolls));
+    PushBack(list, GFxValue((double)(flag ? 0x4000 : 0x10)));
+    PushBack(list, GFxValue(false));
 
-    PushBack(a1, GFxValue((const char*)sFood));
-    PushBack(a1, GFxValue((double)(flag ? 0x8000 : 0x20)));
-    PushBack(a1, GFxValue(false));
+    PushBack(list, GFxValue((const char*)sFood));
+    PushBack(list, GFxValue((double)(flag ? 0x8000 : 0x20)));
+    PushBack(list, GFxValue(false));
 
-    PushBack(a1, GFxValue((const char*)sIngredients));
-    PushBack(a1, GFxValue((double)(flag ? 0x10000 : 0x40)));
-    PushBack(a1, GFxValue(false));
+    PushBack(list, GFxValue((const char*)sIngredients));
+    PushBack(list, GFxValue((double)(flag ? 0x10000 : 0x40)));
+    PushBack(list, GFxValue(false));
 
-    PushBack(a1, GFxValue((const char*)sBooks));
-    PushBack(a1, GFxValue((double)(flag ? 0x20000 : 0x80)));
-    PushBack(a1, GFxValue(false));
+    PushBack(list, GFxValue((const char*)sBooks));
+    PushBack(list, GFxValue((double)(flag ? 0x20000 : 0x80)));
+    PushBack(list, GFxValue(false));
 
-    PushBack(a1, GFxValue((const char*)sKeys));
-    PushBack(a1, GFxValue((double)(flag ? 0x40000 : 0x100)));
-    PushBack(a1, GFxValue(false));
+    PushBack(list, GFxValue((const char*)sKeys));
+    PushBack(list, GFxValue((double)(flag ? 0x40000 : 0x100)));
+    PushBack(list, GFxValue(false));
 
-    PushBack(a1, GFxValue((const char*)sMisc));
-    PushBack(a1, GFxValue((double)(flag ? 0x80000 : 0x200)));
-    PushBack(a1, GFxValue(false));
+    PushBack(list, GFxValue((const char*)sMisc));
+    PushBack(list, GFxValue((double)(flag ? 0x80000 : 0x200)));
+    PushBack(list, GFxValue(false));
 }

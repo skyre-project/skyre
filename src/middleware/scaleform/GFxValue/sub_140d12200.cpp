@@ -13,12 +13,12 @@ static_assert(sizeof(Struct_140d12200_p) == 0x528, "Struct_140d12200_p layout");
 }
 extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 
-extern "C" GASObject* sub_140d12200(GASObjectCtorFunction* a1, GASEnvironment* a2) {
+extern "C" GASObject* sub_140d12200(GASObjectCtorFunction* a1, GASEnvironment* environment /* src: GUESS (high) */) {
     (void)(void*)a1;
-    Struct_140d12200_p* p = (Struct_140d12200_p*)(*(int64_t*)&a2->StringContext_pContext);
+    Struct_140d12200_p* p = (Struct_140d12200_p*)(*(int64_t*)&environment->StringContext_pContext);
     void* obj = p->unk520;
     void** r = (void**)(*(void* (**)(void*, unsigned, int))(*(char**)obj + 0x50))(obj, 0x68, 0);
     if (r)
-        return (GASObject*)GASObject_ctor_10f50(r, (char*)a2);
+        return (GASObject*)GASObject_ctor_10f50(r, (char*)environment);
     return (GASObject*)r;
 }

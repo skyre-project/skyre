@@ -44,8 +44,9 @@ struct ArrData;
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_141110890(Struct_141110890_p* a1, int endpointIndex /* name src: FO4_PDB */, Struct_141110890_triangle* triangle /* name src: FO4_PDB */, int triangleIndex /* name src: FO4_PDB */) {
-    Struct_141110890_p* p = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141110890(Struct_141110890_p* edgeRec /* src: GUESS (medium) */, int endpointIndex /* name src: FO4_PDB */, Struct_141110890_triangle* triangle /* name src: FO4_PDB */, int triangleIndex /* name src: FO4_PDB */) {
+    Struct_141110890_p* p = edgeRec;
     p->unk00 = endpointIndex;
     p->unk08 = 0;
     p->unk10 = 0;
@@ -58,15 +59,15 @@ extern "C" void* sub_141110890(Struct_141110890_p* a1, int endpointIndex /* name
     p->unk32 = 0;
     if (p->unk10 == (p->unk14 & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&p->unk08, 0x18);
-    Struct_141110890_v7* v7 = &((Struct_141110890_v7*)p->unk08)[p->unk10];
-    if (v7) {
-        _mm_storeu_si128((__m128i*)v7, _mm_loadu_si128((const __m128i*)triangle));
-        v7->unk10 = triangle->unk10;
+    Struct_141110890_v7* triSlot = &((Struct_141110890_v7*)p->unk08)[p->unk10];
+    if (triSlot) {
+        _mm_storeu_si128((__m128i*)triSlot, _mm_loadu_si128((const __m128i*)triangle));
+        triSlot->unk10 = triangle->unk10;
     }
     ++p->unk10;
     if (p->unk20 == (p->unk24 & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&p->unk18, 4);
     ((int*)p->unk18)[p->unk20] = triangleIndex;
     ++p->unk20;
-    return a1;
+    return edgeRec;
 }

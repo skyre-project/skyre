@@ -15,11 +15,11 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" bool sub_14010fda0(char** a1, unsigned a2, unsigned count /* src: GUESS (medium) */) {
+extern "C" bool sub_14010fda0(char** arrayBase /* src: GUESS (medium) */, unsigned startIndex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     bool result;
     try {
         if (count) {
-            Struct_14010fda0_p* p = (Struct_14010fda0_p*)(*a1 + ((unsigned long long)a2 << 4));
+            Struct_14010fda0_p* p = (Struct_14010fda0_p*)(*arrayBase + ((unsigned long long)startIndex << 4));
             unsigned n = count;
             do {
                 *(unsigned long long*)p = 0;

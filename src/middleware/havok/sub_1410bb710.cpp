@@ -30,10 +30,10 @@ struct HkObj170 {
 };
 }
 
-extern "C" __int64 sub_1410bb710(void** a1) {
+extern "C" __int64 sub_1410bb710(void** slots /* src: GUESS (high) */) {
     TagScope scope(0x32);
-    if (!a1[1]) {
-        a1[1] = new HkObj170();
+    if (!slots[1]) {
+        slots[1] = new HkObj170();
     }
     return 0x170;
 }

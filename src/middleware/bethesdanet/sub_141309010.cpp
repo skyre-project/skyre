@@ -27,30 +27,31 @@ extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" long long sub_141309010(void** a1) {
-    long long result = (long long)a1[1];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141309010(void** self /* src: GUESS (medium) */) {
+    long long result = (long long)self[1];
     if (result) {
         void* cs = ((Struct_141309010_result*)result)->unk10;
         ((void (*)(void*))bnet_CriticalSection_Lock)(cs);
-        void* obj = a1[0];
+        void* obj = self[0];
         if (obj)
             (*(void (**)(void*))(*(char**)obj + 0x38))(obj);
-        a1[0] = 0;
+        self[0] = 0;
         ((void (*)(void*))bnet_CriticalSection_Unlock)(cs);
-        Struct_141309010_v4* v4 = (Struct_141309010_v4*)a1[1];
-        long old = _InterlockedExchangeAdd((volatile long*)&v4->unk08, -1);
+        Struct_141309010_v4* control = (Struct_141309010_v4*)self[1];
+        long old = _InterlockedExchangeAdd((volatile long*)&control->unk08, -1);
         result = (unsigned int)(old - 1);
         if (old <= 1) {
-            if (v4) {
-                result = ((long long (*)(void*, long long))(((void**)v4->unk00)[0]))(v4, 0);
+            if (control) {
+                result = ((long long (*)(void*, long long))(((void**)control->unk00)[0]))(control, 0);
                 if (g_bnet_ModDetails_dtor_pItem) {
                     result = (long long)g_bnet_ModDetails_dtor_ptr;
                     if (g_bnet_ModDetails_dtor_ptr)
-                        result = ((long long (*)(void*))g_bnet_ModDetails_dtor_ptr)(v4);
+                        result = ((long long (*)(void*))g_bnet_ModDetails_dtor_ptr)(control);
                 }
             }
         }
-        a1[1] = 0;
+        self[1] = 0;
     }
     return result;
 }

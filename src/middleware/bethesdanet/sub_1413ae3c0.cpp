@@ -124,8 +124,8 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(unsigned int a);  // 14128c
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
 extern "C" void bnet_Log_BDK_Internal(int level, const char* text, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(int level, const char* text, ...);  // 1412d7cb0
-extern "C" void bnet_Account_ConvertInfoResult(char* a1, void* a2, uint64_t* a3, char* buf);  // 14142f3a0
-extern "C" void* bnet_Account_DeleteAccountInfoResponse_adba0(void* a1);  // 1413adba0
+extern "C" void bnet_Account_ConvertInfoResult(char* root, void* info, uint64_t* error, char* buf);  // 14142f3a0
+extern "C" void* bnet_Account_DeleteAccountInfoResponse_adba0(void* self);  // 1413adba0
 
 extern "C" void* (*DAT_143356368)(unsigned long long size);  // bnet allocator
 extern "C" unsigned int DAT_1420d5040;  // log channel

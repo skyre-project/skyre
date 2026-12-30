@@ -25,8 +25,8 @@ struct Rec {
 extern "C" void hkMapBase_get_781a0(void* self, long long a2, void* key);  // 140c781a0
 extern "C" unsigned int hkStackTracer_CallTree_insertCallStack_b2850(void* self, long long v);  // 140ab2850
 extern "C" int HashTable_LookupWithDefault(void* self, unsigned int key, unsigned int m);  // 140c782e0
-extern "C" void hkMapBase_int_int_insert_WithAllocator(void* self, long long base, unsigned int v7, unsigned int v8);  // 140c784b0
-extern "C" void hkMapBase_insert_78550(void* self, long long base, unsigned int v7, void* key);  // 140c78550
+extern "C" void hkMapBase_int_int_insert_WithAllocator(void* self, long long base, unsigned int v7, unsigned int payload);  // 140c784b0
+extern "C" void hkMapBase_insert_78550(void* self, long long base, unsigned int hashKey, void* key);  // 140c78550
 extern "C" long long hkThread_getMyThreadId(void);  // 140ab37b0
 extern "C" int hkMapBase_findKey_77f50(void* self, unsigned int key);  // 140c77f50
 extern "C" void hkMapBase_remove_ByKey_78810(void* self, unsigned int key);  // 140c78810
@@ -58,26 +58,26 @@ void* hkTempDetectAllocator::ctor() {
 // sub_140c77890  name: hkTempDetectAllocator::internalFree  // src: LE_MAP (?internalFree@hkTempDetectAllocator@@IAEXPAXH@Z, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140c77890: keyed interval-record update (range merge into a record table), tail-calls sub_140c78ab0.
 // locals: src: GUESS (confidence: medium) (named from their use)
-long long hkTempDetectAllocator::internalFree(long long a2, int a3) {
+long long hkTempDetectAllocator::internalFree(long long address /* src: GUESS (low) */, int freedSize /* src: GUESS (low) */) {
     SKD_FN(140c77890);
-    long long copy = a3;
+    long long copy = freedSize;
     Key key;
     *(long long*)&key = -1;
     *(int*)&key.c = -1;
-    hkMapBase_get_781a0(&this->allocs, a2, &key);
-    unsigned int v8 = hkStackTracer_CallTree_insertCallStack_b2850(&this->callTree, (long long)this->tracer);
+    hkMapBase_get_781a0(&this->allocs, address, &key);
+    unsigned int stackId = hkStackTracer_CallTree_insertCallStack_b2850(&this->callTree, (long long)this->tracer);
     unsigned int blockSize = key.c;
     int foundSize = HashTable_LookupWithDefault(&this->freeFromAlloc, blockSize, 0xFFFFFFFFu);
     if (foundSize) {
         if (foundSize == -1) {
-            hkMapBase_int_int_insert_WithAllocator(&this->freeFromAlloc, (long long)this->child, blockSize, v8);
+            hkMapBase_int_int_insert_WithAllocator(&this->freeFromAlloc, (long long)this->child, blockSize, stackId);
             key.a = copy;
             key.b = copy;
             key.c = copy;
             key.n = 1;
             Key k2 = key;
             hkMapBase_insert_78550(&this->sizeFromAlloc, (long long)this->child, blockSize, &k2);
-        } else if ((unsigned int)foundSize == v8 && *(long long*)&key == hkThread_getMyThreadId()) {
+        } else if ((unsigned int)foundSize == stackId && *(long long*)&key == hkThread_getMyThreadId()) {
             int idx = hkMapBase_findKey_77f50(&this->sizeFromAlloc, blockSize);
             Rec* r = &((Rec*)this->sizeFromAlloc.elem)[(long long)idx];
             key = r->k;
@@ -95,5 +95,5 @@ long long hkTempDetectAllocator::internalFree(long long a2, int a3) {
             hkMapBase_remove_ByKey_78810(&this->sizeFromAlloc, blockSize);
         }
     }
-    return hkMapBase_remove_ByKey_78ab0(&this->allocs, a2);
+    return hkMapBase_remove_ByKey_78ab0(&this->allocs, address);
 }

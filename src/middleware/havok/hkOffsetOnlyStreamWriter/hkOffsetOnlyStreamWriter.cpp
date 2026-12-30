@@ -22,14 +22,15 @@ struct SeekBuffer {
 }
 
 // sub_140cb9c80  name: hkOffsetOnlyStreamWriter::hkOffsetOnlyStreamWriter  // src: EXE (RTTI hkOffsetOnlyStreamWriter; constructor stores vtbl_141a1b858)
+// locals: src: GUESS (confidence: high) (named from their use)
 // hkOffsetOnlyStreamWriter::hkOffsetOnlyStreamWriter constructor
 void* hkOffsetOnlyStreamWriter::Construct_140cb9c80() {
     SKD_FN(140cb9c80);
-    Struct_140cb9c80_a1* a1 = (Struct_140cb9c80_a1*)this;
-    a1->unk08 = 0x1FFFF;
-    a1->unk00 = vtbl_141a1b858;
-    a1->unk10 = 0;
-    return a1;
+    Struct_140cb9c80_a1* self = (Struct_140cb9c80_a1*)this;
+    self->unk08 = 0x1FFFF;
+    self->unk00 = vtbl_141a1b858;
+    self->unk10 = 0;
+    return self;
 }
 
 // sub_140cb9cf0  name: hkOffsetOnlyStreamWriter::seek  // src: LE_MAP (?seek@hkOffsetOnlyStreamWriter@@UAE?AW4hkResult@@HW4SeekWhence@hkStreamWriter@@@Z, matched by vtable slot 0x7 of hkOffsetOnlyStreamWriter)

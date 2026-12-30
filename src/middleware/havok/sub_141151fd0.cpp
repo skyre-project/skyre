@@ -42,35 +42,36 @@ static_assert(sizeof(Struct_141151fd0_p2) == 0x48, "Struct_141151fd0_p2 layout")
 }
 extern "C" Struct_141151fd0* hkGeometryProcessing_PoolAllocator_allocateNewPool_52370(void*);  // 141152370
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141151fd0(Struct_141151fd0_p1* object /* src: GUESS (low) */, Struct_141151fd0_p2* init /* src: GUESS (low) */) {
-    Struct_141151fd0_p1* p1 = object;
-    Struct_141151fd0_p2* p2 = init;
-    Struct_141151fd0* unk00 = (Struct_141151fd0*)p1->unk00;
+    Struct_141151fd0_p1* poolRoot = object;
+    Struct_141151fd0_p2* nodeSrc = init;
+    Struct_141151fd0* unk00 = (Struct_141151fd0*)poolRoot->unk00;
     if (!unk00 || !unk00->unkC00)
         unk00 = hkGeometryProcessing_PoolAllocator_allocateNewPool_52370(object);
     Struct_141152370* unkC00 = (Struct_141152370*)unk00->unkC00;
     unk00->unkC00 = unkC00->unk00;
     unkC00->unk50 = unk00;
     ++unk00->unkC18;
-    unkC00->unk10 = p2->unk10;
-    unkC00->unk18 = p2->unk18;
-    unkC00->unk20 = p2->unk20;
-    unkC00->unk28 = p2->unk28;
-    unkC00->unk30 = p2->unk30;
-    unkC00->unk38 = p2->unk38;
-    unkC00->unk42 ^= (unkC00->unk42 ^ p2->unk42) & 7;
-    unsigned short unk42 = unkC00->unk42 ^ ((unkC00->unk42 ^ p2->unk42) & 8);
+    unkC00->unk10 = nodeSrc->unk10;
+    unkC00->unk18 = nodeSrc->unk18;
+    unkC00->unk20 = nodeSrc->unk20;
+    unkC00->unk28 = nodeSrc->unk28;
+    unkC00->unk30 = nodeSrc->unk30;
+    unkC00->unk38 = nodeSrc->unk38;
+    unkC00->unk42 ^= (unkC00->unk42 ^ nodeSrc->unk42) & 7;
+    unsigned short unk42 = unkC00->unk42 ^ ((unkC00->unk42 ^ nodeSrc->unk42) & 8);
     unkC00->unk42 = unk42;
-    unsigned short mergedFlags = unk42 ^ (((unsigned char)unk42 ^ (unsigned char)p2->unk42) & 0x10);
+    unsigned short mergedFlags = unk42 ^ (((unsigned char)unk42 ^ (unsigned char)nodeSrc->unk42) & 0x10);
     unkC00->unk42 = mergedFlags;
-    unkC00->unk42 = p2->unk42 ^ (((unsigned char)mergedFlags ^ (unsigned char)p2->unk42) & 0x1F);
-    unkC00->unk44 = p2->unk44;
+    unkC00->unk42 = nodeSrc->unk42 ^ (((unsigned char)mergedFlags ^ (unsigned char)nodeSrc->unk42) & 0x1F);
+    unkC00->unk44 = nodeSrc->unk44;
     unkC00->unk08 = 0;
-    *(char**)&unkC00->unk00 = (char*)p1->unk08;
-    Struct_141151fd0_v8* unk08 = (Struct_141151fd0_v8*)p1->unk08;
+    *(char**)&unkC00->unk00 = (char*)poolRoot->unk08;
+    Struct_141151fd0_v8* unk08 = (Struct_141151fd0_v8*)poolRoot->unk08;
     if (unk08)
         unk08->unk08 = (char*)unkC00;
-    ++p1->unk10;
-    p1->unk08 = unkC00;
+    ++poolRoot->unk10;
+    poolRoot->unk08 = unkC00;
     return unkC00;
 }

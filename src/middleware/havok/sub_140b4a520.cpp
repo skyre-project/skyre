@@ -48,6 +48,7 @@ static_assert(sizeof(Struct_140b4a520_p) == 0x58, "Struct_140b4a520_p layout");
 extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(char* a);  // 140b4a980
 extern "C" char DAT_1419ea130[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkpTriangleShape* sub_140b4a520(Struct_140b4a520_a1* self, unsigned int key, hkpTriangleShape* buffer) {
     __m128 quadVertices[4];
     Struct_140b4a520_p* p = (Struct_140b4a520_p*)((char*)self - 0x20);
@@ -69,12 +70,12 @@ extern "C" hkpTriangleShape* sub_140b4a520(Struct_140b4a520_a1* self, unsigned i
 
     for (int i = 0; i < 4; i++) {
         int y = (int)row + (i & 1);
-        __m128 v14 = _mm_set_ss(column + (i >> 1));
+        __m128 colVec = _mm_set_ss(column + (i >> 1));
         float r = sampledHeightFieldShape->getHeightAtImpl(column + (i >> 1), y);
         __m128 heightVector = _mm_unpacklo_ps(_mm_set_ss(r), _mm_setzero_ps());
         __m128 yv = _mm_set_ss(y);
         quadVertices[i] = _mm_mul_ps(
-            _mm_unpacklo_ps(_mm_unpacklo_ps(v14, yv), heightVector),
+            _mm_unpacklo_ps(_mm_unpacklo_ps(colVec, yv), heightVector),
             *(__m128*)&sampledHeightFieldShape->intToFloatScale);
     }
 

@@ -42,12 +42,13 @@ extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b);  // 140d0dd80
 extern "C" char DAT_14183dd78[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140db28a0(GASFnCall* fnCall) {
     if (GASFnCall_CheckThisPtr(fnCall, 8)) {
         Struct_140db28a0_p* p = (Struct_140db28a0_p*)fnCall->ThisPtr;
-        char* v4 = p ? (char*)&p->unk48 : (char*)0x68;
+        char* stringBase = p ? (char*)&p->unk48 : (char*)0x68;
         long long upperStorage;
-        long long* upperText = GASString_ToUpper((char***)v4, &upperStorage);
+        long long* upperText = GASString_ToUpper((char***)stringBase, &upperStorage);
         GASValue* rb = fnCall->Result;
         if (rb->T >= 5)
             GASValue_DropRefs(rb);
@@ -55,9 +56,9 @@ extern "C" long long sub_140db28a0(GASFnCall* fnCall) {
         Struct_140db28a0_result* result = (Struct_140db28a0_result*)*upperText;
         rb->unk08 = result;
         ++result->unk10;
-        Struct_140db28a0_v8* v8 = (Struct_140db28a0_v8*)upperStorage;
-        if ((v8->unk10)-- == 1)
-            GASStringNode_ReleaseNode((Obj*)v8);
+        Struct_140db28a0_v8* upperHolder = (Struct_140db28a0_v8*)upperStorage;
+        if ((upperHolder->unk10)-- == 1)
+            GASStringNode_ReleaseNode((Obj*)upperHolder);
         return (long long)result;
     } else {
         typedef long long (*tail_fn)(char*, char*, long long, long long);

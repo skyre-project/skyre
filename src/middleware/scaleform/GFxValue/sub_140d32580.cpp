@@ -15,26 +15,26 @@ extern "C" char DAT_14183f3d0[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d32580(GFxEditTextCharacter* self) {
     if (self->unkD8 == nullptr) {
-        alignas(16) unsigned char v3_ff[0x60];  // frame_fix: retail frame object v3 (v3,v4,v5,matrix,v7), class 14, object at +0x8
+        alignas(16) unsigned char v3_ff[0x60];  // frame_fix: retail frame object geomKey (geomKey,scaleVec,zeroFlags,matrix,zeroVec), class 14, object at +0x8
         typedef long long v3_ff_t;
-        v3_ff_t& v3 = *reinterpret_cast<v3_ff_t*>(v3_ff + 0x8);
+        v3_ff_t& geomKey = *reinterpret_cast<v3_ff_t*>(v3_ff + 0x8);
         typedef __m128 v4_ff_t;
-        v4_ff_t& v4 = *reinterpret_cast<v4_ff_t*>(v3_ff + 0x10);
+        v4_ff_t& scaleVec = *reinterpret_cast<v4_ff_t*>(v3_ff + 0x10);
         typedef long long v5_ff_t;
-        v5_ff_t& v5 = *reinterpret_cast<v5_ff_t*>(v3_ff + 0x20);
+        v5_ff_t& zeroFlags = *reinterpret_cast<v5_ff_t*>(v3_ff + 0x20);
         typedef unsigned long long v6_ff_t[5];
         v6_ff_t& matrix = *reinterpret_cast<v6_ff_t*>(v3_ff + 0x28);
         typedef __m128 v7_ff_t;
-        v7_ff_t& v7 = *reinterpret_cast<v7_ff_t*>(v3_ff + 0x50);
+        v7_ff_t& zeroVec = *reinterpret_cast<v7_ff_t*>(v3_ff + 0x50);
         __m128 k = *(const __m128*)kDefaultScalePercentXY;
         GFxMatrix2D_SetIdentity(matrix);
         matrix[4] = ((const unsigned long long*)kDefaultScalePercentXY)[0];
-        v5 = 0;
+        zeroFlags = 0;
         matrix[3] = 0;
-        v3 = 0;
-        v4 = k;
-        v7 = _mm_setzero_ps();
-        void* r = GFxASCharacter_GetGeomData((char*)self, (char*)&v3);
+        geomKey = 0;
+        scaleVec = k;
+        zeroVec = _mm_setzero_ps();
+        void* r = GFxASCharacter_GetGeomData((char*)self, (char*)&geomKey);
         GFxASCharacter_SetGeomData(self, (char*)r);
     }
 }

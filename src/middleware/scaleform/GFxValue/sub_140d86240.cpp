@@ -42,6 +42,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_ctor_0bc90(char* a, char* b);  // 140d0bc90
 extern "C" void GASAsBroadcaster_BroadcastMessage(char* self, char* p, void* ref, int one, int firstArgBottomIndex);  // 140db8f50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140d86240(GASMovieClipLoader* self, GASEnvironment* environment, char* asCharacter /* src: GUESS (medium) */) {
     ScopeGuard g(((char*)environment));
     *(long long*)&environment->Stack += 0x20;
@@ -58,9 +59,9 @@ extern "C" char* sub_140d86240(GASMovieClipLoader* self, GASEnvironment* environ
     char* pthis = (char*)&self->__vftable_GASObjectInterface;
     if (!self) pthis = 0;
     GASAsBroadcaster_BroadcastMessage((char*)environment, pthis, &constStringNode, 1, firstArgBottomIndex);
-    Struct_140d86240_v9* v9 = (Struct_140d86240_v9*)constStringNode;
-    if (--v9->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v9);
+    Struct_140d86240_v9* nameNode = (Struct_140d86240_v9*)constStringNode;
+    if (--nameNode->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)nameNode);
     GASValue_dtor((char*)environment->Stack);
     *(long long*)&environment->Stack -= 0x20;
     char* result = (char*)environment->Stack;

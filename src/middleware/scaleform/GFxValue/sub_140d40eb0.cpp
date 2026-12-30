@@ -17,8 +17,8 @@ extern "C" char DAT_141a2ad10[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Vtable reset + member releases + conditional virtual-release / free of this object.
-extern "C" void* sub_140d40eb0(GFxLoadQueueEntryMT_LoadVars* a1, char flags) {
-    GFxLoadQueueEntryMT_LoadVars* self = a1;
+extern "C" void* sub_140d40eb0(GFxLoadQueueEntryMT_LoadVars* loadEntry /* src: GUESS (high) */, char flags) {
+    GFxLoadQueueEntryMT_LoadVars* self = loadEntry;
     (*(void**)self) = GFxLoadQueueEntryMT_LoadVars_vftable;
     Opaque_140d40eb0_v4* unk30 = (Opaque_140d40eb0_v4*)((void*)self->pLoadStates);
     if (unk30)
@@ -33,10 +33,10 @@ extern "C" void* sub_140d40eb0(GFxLoadQueueEntryMT_LoadVars* a1, char flags) {
     if (flags & 1) {
         if (!(flags & 4)) {
             GMemoryHeap* mgr = GMemory_pGlobalHeap;
-            mgr->vtbl->Free(mgr, a1);
-            return a1;
+            mgr->vtbl->Free(mgr, loadEntry);
+            return loadEntry;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x38);
+        ((void (*)(void*, int))crt_global_delete)(loadEntry, 0x38);
     }
-    return a1;
+    return loadEntry;
 }

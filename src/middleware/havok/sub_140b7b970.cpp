@@ -18,7 +18,7 @@ extern "C" uint32_t DAT_14325a844;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" void hkUnionFind_ctor(void* self, void* parents, unsigned int numElements);  // 140c12570
-extern "C" bool hkpSimulationIsland_isFullyConnected_7be60(hkpSimulationIsland* self, char* a2);  // 140b7be60
+extern "C" bool hkpSimulationIsland_isFullyConnected_7be60(hkpSimulationIsland* self, char* unionFind);  // 140b7be60
 
 namespace {
 struct BufDesc {

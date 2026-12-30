@@ -11,6 +11,7 @@ extern "C" char DAT_141820b98[];
 extern "C" void* DAT_1420bce08;
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140c485d0(hkxAnimatedVector* self, unsigned char flags) {
     hkxAnimatedVector* p = self;
     int v = p->vectors.capacityAndFlags;
@@ -28,14 +29,14 @@ extern "C" void* sub_140c485d0(hkxAnimatedVector* self, unsigned char flags) {
         ((void (*)(void*, unsigned))crt_global_delete)(self, 0x28);
         return self;
     }
-    unsigned short v5 = p->memSizeAndFlags;
-    unsigned int v6;
-    if (v5 == 0xFFFF)
-        v6 = 0x28;
+    unsigned short memSize = p->memSizeAndFlags;
+    unsigned int blockBytes;
+    if (memSize == 0xFFFF)
+        blockBytes = 0x28;
     else
-        v6 = v5;
+        blockBytes = memSize;
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* o = tv->heap;
-    o->blockFree(self, v6);
+    o->blockFree(self, blockBytes);
     return self;
 }

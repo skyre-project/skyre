@@ -67,7 +67,7 @@ extern "C" void bnet_Request_KeepResponse_55ca0(void* self, void* response);  //
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" unsigned long long bnet_Mods_ConvertGetCollectionIdFromLegacyIdResponse(const char* a1, unsigned long long* collectionId, unsigned long long* out, const char* a4);  // 1413ff9b0
+extern "C" unsigned long long bnet_Mods_ConvertGetCollectionIdFromLegacyIdResponse(const char* json, unsigned long long* collectionId, unsigned long long* out, const char* request);  // 1413ff9b0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
@@ -95,23 +95,23 @@ struct MsgBuf {
 
 }  // namespace
 
-extern "C" void** sub_141355900(uint64_t* a1, void** a2, Struct_14134a900* response /* src: GUESS (medium) */) {
-    const char* jsonNode = (const char*)a2;
-    bnet_Request_KeepResponse_55ca0(a1, response);
+extern "C" void** sub_141355900(uint64_t* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* response /* src: GUESS (medium) */) {
+    const char* jsonNode = (const char*)out;
+    bnet_Request_KeepResponse_55ca0(self, response);
     long long err = bnet_Mods_MapError(response->unk0C, response->unk10, response->unk1E30);
     if (bnet_HttpResponse_HasError((char*)response)) {
-        (*(void (**)(uint64_t*, void**, long long))(*a1 + 0x20))(a1, a2, err);
+        (*(void (**)(uint64_t*, void**, long long))(*self + 0x20))(self, out, err);
     } else {
         char* root = bnet_HttpResponse_GetJson((char*)response);
         if (FindJsonNode(root, "platform.response", (char*)&jsonNode)) {
-            (*(void (**)(uint64_t*, const char*))(*a1 + 0x30))(a1, "\"platform.response\" not found in Json");
+            (*(void (**)(uint64_t*, const char*))(*self + 0x30))(self, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1)
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in SearchCollectionRequest: \"platform.response\" not found");
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in SearchCollectionRequest: \"platform.response\" not found");
             }
-            (*(void (**)(uint64_t*, void**, long long))(*a1 + 0x20))(a1, a2, 0x1000000010001LL);
+            (*(void (**)(uint64_t*, void**, long long))(*self + 0x20))(self, out, 0x1000000010001LL);
         } else {
             Struct_141355900_obj* obj = (Struct_141355900_obj*)g_bnet_ModDetails_dtor_pItem(0x48);
             *(uint64_t*)((Struct_141355900_obj_2*)obj)->unk21 = 0;
@@ -135,10 +135,10 @@ extern "C" void** sub_141355900(uint64_t* a1, void** a2, Struct_14134a900* respo
             unsigned long long parseErr;
             bnet_Mods_ConvertGetCollectionIdFromLegacyIdResponse(jsonNode, (unsigned long long*)obj, &parseErr, (const char*)&msg);
             if (parseErr) {
-                (*(void (**)(uint64_t*, char*))(*a1 + 0x30))(a1, msg.str);
-                (*(void (**)(uint64_t*, void**, unsigned long long))(*a1 + 0x20))(a1, a2, parseErr);
+                (*(void (**)(uint64_t*, char*))(*self + 0x30))(self, msg.str);
+                (*(void (**)(uint64_t*, void**, unsigned long long))(*self + 0x20))(self, out, parseErr);
             } else {
-                Struct_141355900_target* target = (Struct_141355900_target*)a1[0x4605];
+                Struct_141355900_target* target = (Struct_141355900_target*)self[0x4605];
                 void* (*oldDel)(void**) = *(void* (**)(void**))((Struct_141355900_target_2*)target)->unk88;
                 *(void* (**)(void**))((Struct_141355900_target_2*)target)->unk88 = Delete_551f0;
                 guard.del = oldDel;
@@ -149,14 +149,14 @@ extern "C" void** sub_141355900(uint64_t* a1, void** a2, Struct_14134a900* respo
                     oldDel(oldPtr);
                 }
                 target->unk4C8 = 1;
-                *(uint64_t*)(a1[0x4605] + 0x90) = 0;
-                void* res = (void*)a1[0x4605];
-                a1[0x4605] = 0;
-                a2[0] = res;
-                a2[1] = (void*)bnet_DeleteObject_09e30;
+                *(uint64_t*)(self[0x4605] + 0x90) = 0;
+                void* res = (void*)self[0x4605];
+                self[0x4605] = 0;
+                out[0] = res;
+                out[1] = (void*)bnet_DeleteObject_09e30;
                 guard.p = nullptr;
             }
         }
     }
-    return a2;
+    return out;
 }

@@ -200,17 +200,17 @@ finish:
 }
 }
 
-extern "C" void sub_140949980(BSStr* a1) {
+extern "C" void sub_140949980(BSStr* textOut /* src: GUESS (medium) */) {
     const char* def = str_Empty_19;
-    const char* str = a1->data ? a1->data : def;
+    const char* str = textOut->data ? textOut->data : def;
     if (!crt_strchr_a97e0(str, '['))
         return;
 
-    unsigned int len = StrLen(a1);
+    unsigned int len = StrLen(textOut);
     ScrapBuf buf(len + 1);
-    strcpy_s(buf.p, len + 1, a1->data ? a1->data : def);
+    strcpy_s(buf.p, len + 1, textOut->data ? textOut->data : def);
 
-    ClearStr(a1);
+    ClearStr(textOut);
 
     char* cur = buf.p;
     char* openBrk = crt_strchr_a97e0(buf.p, '[');
@@ -229,19 +229,19 @@ extern "C" void sub_140949980(BSStr* a1) {
                 }
             }
             *openBrk = 0;
-            BSString_Append_497e0(a1, cur);
+            BSString_Append_497e0(textOut, cur);
             if (_stricmp(openBrk + 1, "SURV") == 0 && IsSurvivalModeEnabled()) {
-                BSString_Append_497e0(a1, val);
+                BSString_Append_497e0(textOut, val);
             }
         } else {
             *openBrk = 0;
-            BSString_Append_497e0(a1, cur);
-            AppendBracket(a1, "[");
+            BSString_Append_497e0(textOut, cur);
+            AppendBracket(textOut, "[");
             closeBrk = openBrk;
         }
         cur = closeBrk + 1;
         openBrk = crt_strchr_a97e0(cur, '[');
     }
 
-    BSString_Append_497e0(a1, cur);
+    BSString_Append_497e0(textOut, cur);
 }

@@ -61,19 +61,19 @@ static inline unsigned int smear_shr(unsigned int x) {
 // (stack) arg. Both were dropped.
 typedef void (*AgentDestroyFn)(long long, long long, long long, void*, long long);
 
-extern "C" long long sub_140c058e0(long long a1, hkpAgentNnEntry* agentNnEntry, long long a3, hkpSimulationIsland* simulationIsland) {
+extern "C" long long sub_140c058e0(long long machine /* src: GUESS (medium) */, hkpAgentNnEntry* agentNnEntry, long long dispatcher /* src: GUESS (medium) */, hkpSimulationIsland* simulationIsland) {
     switch (agentNnEntry->streamCommand) {
     case 2:
     case 6:
     case 10:
     case 14:
-        (*(AgentDestroyFn*)(a3 + 0x90 * (long long)agentNnEntry->agentType + 0x1CC8))(
-            (long long)agentNnEntry, (long long)agentNnEntry + 0x30, (long long)agentNnEntry->contactMgr, simulationIsland, a3);
+        (*(AgentDestroyFn*)(dispatcher + 0x90 * (long long)agentNnEntry->agentType + 0x1CC8))(
+            (long long)agentNnEntry, (long long)agentNnEntry + 0x30, (long long)agentNnEntry->contactMgr, simulationIsland, dispatcher);
         break;
     case 4:
     case 12:
-        (*(AgentDestroyFn*)(a3 + 0x90 * (long long)agentNnEntry->agentType + 0x1CC8))(
-            (long long)agentNnEntry, (long long)agentNnEntry + 0x40, (long long)agentNnEntry->contactMgr, simulationIsland, a3);
+        (*(AgentDestroyFn*)(dispatcher + 0x90 * (long long)agentNnEntry->agentType + 0x1CC8))(
+            (long long)agentNnEntry, (long long)agentNnEntry + 0x40, (long long)agentNnEntry->contactMgr, simulationIsland, dispatcher);
         break;
     default:
         break;
@@ -107,5 +107,5 @@ extern "C" long long sub_140c058e0(long long a1, hkpAgentNnEntry* agentNnEntry, 
         ++cursor;
         --remaining;
     } while (remaining);
-    return hkAgentNnMachine_InternalDeallocateEntry(a1, agentNnEntry);
+    return hkAgentNnMachine_InternalDeallocateEntry(machine, agentNnEntry);
 }

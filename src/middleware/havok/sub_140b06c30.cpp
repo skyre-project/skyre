@@ -22,13 +22,13 @@ extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
 extern "C" char DAT_1419de6c8[];
 extern "C" char DAT_1419df3c8[];
 
-extern "C" void* sub_140b06c30(hkbComputeRotationFromAxisAngleModifier* a1, Struct_140b06c30_mod* mod /* name src: FO4_PDB */) {
-    hkbNode_ctor((void**)a1, (char*)mod);
-    (*(void**)a1) = hkbModifier_vftable;
-    *(unsigned char*)&a1->enable = mod->unk48;
-    (*(void**)a1) = hkbComputeRotationFromAxisAngleModifier_vftable;
-    (*(__m128*)(unsigned char*)&a1->rotationOut) = *(__m128*)mod->unk50;
-    (*(__m128*)(unsigned char*)&a1->axis) = *(__m128*)mod->unk60;
-    *(unsigned int*)&a1->angleDegrees = mod->unk70;
-    return a1;
+extern "C" void* sub_140b06c30(hkbComputeRotationFromAxisAngleModifier* self /* src: GUESS (high) */, Struct_140b06c30_mod* mod /* name src: FO4_PDB */) {
+    hkbNode_ctor((void**)self, (char*)mod);
+    (*(void**)self) = hkbModifier_vftable;
+    *(unsigned char*)&self->enable = mod->unk48;
+    (*(void**)self) = hkbComputeRotationFromAxisAngleModifier_vftable;
+    (*(__m128*)(unsigned char*)&self->rotationOut) = *(__m128*)mod->unk50;
+    (*(__m128*)(unsigned char*)&self->axis) = *(__m128*)mod->unk60;
+    *(unsigned int*)&self->angleDegrees = mod->unk70;
+    return self;
 }

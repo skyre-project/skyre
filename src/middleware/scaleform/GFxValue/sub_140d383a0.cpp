@@ -72,11 +72,11 @@ __forceinline void* allocMatrix(void* self) {
 }
 }  // namespace
 
-extern "C" void sub_140d383a0(GFxCharacter* a1, float a2) {
-    GFxCharacter* self = a1;
-    Struct_140d383a0_root* root = (Struct_140d383a0_root*)rootOf(a1);
+extern "C" void sub_140d383a0(GFxCharacter* character /* src: GUESS (high) */, float perspFov /* src: GUESS (high) */) {
+    GFxCharacter* self = character;
+    Struct_140d383a0_root* root = (Struct_140d383a0_root*)rootOf(character);
     bool have = false;
-    if (a2 != self->PerspFOV && root) {
+    if (perspFov != self->PerspFOV && root) {
         Struct_140d383a0_state* state = (Struct_140d383a0_state*)getState(root);
         void* obj;
         if (state) {
@@ -95,7 +95,7 @@ extern "C" void sub_140d383a0(GFxCharacter* a1, float a2) {
     if (!have)
         return;
 
-    self->PerspFOV = a2;
+    self->PerspFOV = perspFov;
     __declspec(align(16)) char second[0x40];  // rsp+0x80
     __declspec(align(16)) char first[0x40];  // rsp+0x40
     NiMatrix4_SetIdentity(second);
@@ -115,9 +115,9 @@ extern "C" void sub_140d383a0(GFxCharacter* a1, float a2) {
     RefCountImpl_Release(obj);
 
     if (!self->pPerspectiveMatrix3D)
-        *(void**)&self->pPerspectiveMatrix3D = allocMatrix(a1);
+        *(void**)&self->pPerspectiveMatrix3D = allocMatrix(character);
     memcpy(self->pPerspectiveMatrix3D, first, 0x40);
     if (!self->pViewMatrix3D)
-        *(void**)&self->pViewMatrix3D = allocMatrix(a1);
+        *(void**)&self->pViewMatrix3D = allocMatrix(character);
     memcpy(self->pViewMatrix3D, second, 0x40);
 }

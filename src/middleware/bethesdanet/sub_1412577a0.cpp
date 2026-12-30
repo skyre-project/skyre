@@ -21,32 +21,33 @@ static_assert(sizeof(Struct_1412577a0_a2) == 0x40, "Struct_1412577a0_a2 layout")
 }
 extern "C" long long sub_1412bea20(void* obj, void* buf);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412577a0(Struct_1412577a0_a1* mgr /* src: GUESS (low) */, Struct_1412577a0_a2* func /* src: GUESS (low) */) {
-    long long v4 = -1;
+    long long status = -1;
     if (*(char*)&mgr->unk09) {
         void* c = mgr->unkC8;
         if (c) {
-            // splitlocal_fix: retail stack record rsp+0x28..0x68 {buf (retail v9) +0x0, v10 +0x38} as ONE object (were separate locals)
+            // splitlocal_fix: retail stack record rsp+0x28..0x68 {buf (retail v9) +0x0, callbackResult +0x38} as ONE object (were separate locals)
             alignas(16) unsigned char slf_buf[0x8 + 0x40];
             using slf_buf_t0 = char[56];
             slf_buf_t0& buf = *reinterpret_cast<slf_buf_t0*>(slf_buf + 0x8 + 0x0);
             static_assert(sizeof(slf_buf_t0) <= 0x38, "splitlocal_fix: buf overruns its retail slot");
             using slf_buf_t1 = volatile long long;
-            slf_buf_t1& v10 = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
-            static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
-            v10 = 0;
+            slf_buf_t1& callbackResult = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
+            static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: callbackResult overruns its retail slot");
+            callbackResult = 0;
             void* o = func->unk38;
             if (o) {
-                v10 = (*(long long (**)(void*, void*))(*(char**)o + 0))(o, buf);
+                callbackResult = (*(long long (**)(void*, void*))(*(char**)o + 0))(o, buf);
                 c = mgr->unkC8;
             }
-            v4 = sub_1412bea20(c, buf);
+            status = sub_1412bea20(c, buf);
         }
     }
-    void* v7 = func->unk38;
-    if (v7) {
-        (*(void (**)(void*, char))(*(char**)v7 + 0x20))(v7, v7 != func);
+    void* pendingCallback = func->unk38;
+    if (pendingCallback) {
+        (*(void (**)(void*, char))(*(char**)pendingCallback + 0x20))(pendingCallback, pendingCallback != func);
         func->unk38 = 0;
     }
-    return v4;
+    return status;
 }

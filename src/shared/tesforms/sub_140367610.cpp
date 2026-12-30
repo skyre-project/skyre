@@ -37,7 +37,7 @@ extern "C" void NiPoint3_Unitize(NiPoint3* vec);  // 1402b6540
 extern "C" float TESHavokUtilities_ScaleGameplayImpulseForce(float x, bhkRigidBody* a2, bool a3);  // 1404047c0
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
-extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void CollectHavokRefObjectsRecursive_53330(void* self, void* a2);  // 141053330
 
 extern "C" float DAT_1417fde5c;

@@ -41,20 +41,21 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void std_Ref_count_obj_ctor(void* self, void* p);  // 1413074d0
 extern "C" void sub_1413094c0(char* a, char* b);
 
-extern "C" void** sub_141307a70(void** a1, void* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_141307a70(void** out /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */) {
     _Ref_count_obj* obj = (_Ref_count_obj*)g_bnet_ModDetails_dtor_pItem(0xD8);
     void* newBlock = obj;
     try {
-        std_Ref_count_obj_ctor(obj, a2);
+        std_Ref_count_obj_ctor(obj, payload);
         Struct_141307a70_v4* unk10 = (Struct_141307a70_v4*)&obj->unk10;
-        a1[0] = unk10;
-        a1[1] = obj;
+        out[0] = unk10;
+        out[1] = obj;
         if (unk10) {
-            Struct_141307a70_v5* v5 = (Struct_141307a70_v5*)unk10->unk10;
-            if (!v5 || v5->unk08 == 0) {
+            Struct_141307a70_v5* weakBlock = (Struct_141307a70_v5*)unk10->unk10;
+            if (!weakBlock || weakBlock->unk08 == 0) {
                 if (obj) {
                     _InterlockedIncrement((volatile long*)&obj->unk08);
-                    obj = (_Ref_count_obj*)a1[1];
+                    obj = (_Ref_count_obj*)out[1];
                     if (obj)
                         _InterlockedIncrement((volatile long*)&obj->unk0C);
                 }
@@ -76,5 +77,5 @@ extern "C" void** sub_141307a70(void** a1, void* a2) {
         sub_1413094c0((char*)&newBlock, (char*)newBlock);
         throw;
     }
-    return a1;
+    return out;
 }

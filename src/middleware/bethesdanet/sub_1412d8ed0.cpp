@@ -15,17 +15,17 @@ struct Pair {
 };
 }
 
-extern "C" long long sub_1412d8ed0(void** a1, long long* a2, int options /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+extern "C" long long sub_1412d8ed0(void** sharedRef /* src: GUESS (medium) */, long long* a2, int options /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = (*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23088);
     Pair v;
     _mm_storeu_si128((__m128i*)&v, _mm_setzero_si128());
-    void* r10 = a1[1];
+    void* r10 = sharedRef[1];
     if (r10) {
-        _InterlockedIncrement((volatile long*)((char*)a1[1] + 8));
-        r10 = a1[1];
+        _InterlockedIncrement((volatile long*)((char*)sharedRef[1] + 8));
+        r10 = sharedRef[1];
     }
     long long r8 = *a2;
-    v.first = a1[0];
+    v.first = sharedRef[0];
     v.second = r10;
     return bnet_Mods_DownloadCollectionRequest_ctor(obj, &v, r8, options, callback);
 }

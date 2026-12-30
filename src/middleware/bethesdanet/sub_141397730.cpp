@@ -27,18 +27,19 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141397730(Struct_141397730_self* self /* src: GUESS (medium) */, long long error /* src: GUESS (low) */, void* text /* src: GUESS (medium) */) {
     long long result = self->unk08;
     if (result)
         return result;
     if (self->unk328) {
-        void* v6[68];
-        FixedString_ctor_90280(v6, text);
-        FixedString_FixedString_Copy_91af0(&self->unk328->unk90, v6);
-        if (v6[0]) {
+        void* textBuffer[68];
+        FixedString_ctor_90280(textBuffer, text);
+        FixedString_FixedString_Copy_91af0(&self->unk328->unk90, textBuffer);
+        if (textBuffer[0]) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
-                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v6[0]);
+                    ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(textBuffer[0]);
             }
         }
     }

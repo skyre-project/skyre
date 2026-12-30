@@ -6,7 +6,8 @@
 
 extern "C" long long hkOArchive_writeArrayGeneric(void* a, void* p, int n, int flag);  // 140ab7c30
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140ab79a0(hkOArchive* self, short number /* src: GUESS (medium) */) {
-    short v3 = number;
-    return hkOArchive_writeArrayGeneric(self, &v3, 2, 1);
+    short copy = number;
+    return hkOArchive_writeArrayGeneric(self, &copy, 2, 1);
 }

@@ -44,8 +44,8 @@ extern "C" char DAT_141a35ac0[];
 extern "C" void sub_140dbe0c0(GASFnCall* fnCall) {
     GASEnvironment* environment = fnCall->Env;
     if (fnCall->NArgs >= 1) {
-        void* v3 = GASFnCall_Arg(fnCall, 0);
-        unsigned int keyCode = GASValue_ToInt32(v3, environment);
+        void* keyArgument = GASFnCall_Arg(fnCall, 0);
+        unsigned int keyCode = GASValue_ToInt32(keyArgument, environment);
         GASEnvironment* reloadedEnvironment = fnCall->Env;
         unsigned int typeId = keyCode;
         unsigned int keyboardIndex = 0;
@@ -59,9 +59,9 @@ extern "C" void sub_140dbe0c0(GASFnCall* fnCall) {
             char* unk118 = (char*)&thisPtr->unk118;
             if (!thisPtr)
                 unk118 = (char*)0x138;
-            char* v11 = (char*)&((Struct_140dbe0c0_unk118_el*)((Struct_140dbe0c0_unk118_h*)(*(char**)unk118))->unkA80)[(unsigned long long)keyboardIndex];
-            if (v11)
-                passedTypeFlagByID = sub_140ded460(v11, typeId);
+            char* keyboardState = (char*)&((Struct_140dbe0c0_unk118_el*)((Struct_140dbe0c0_unk118_h*)(*(char**)unk118))->unkA80)[(unsigned long long)keyboardIndex];
+            if (keyboardState)
+                passedTypeFlagByID = sub_140ded460(keyboardState, typeId);
         }
         GASValue* result = fnCall->Result;
         GASValue_DropRefs((unsigned char*)result);

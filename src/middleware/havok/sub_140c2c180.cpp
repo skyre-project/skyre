@@ -39,6 +39,7 @@ extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
 extern "C" void* DAT_1420c8bd8;
 extern "C" void* DAT_143260f70;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140c2c180(char* packfileHeader /* name src: FO4_PDB */, Struct_140c2c180_classReg* classReg /* name src: FO4_PDB */) {
     int ebp = 0;
     Struct_140c2c180_rbx* rbx = (Struct_140c2c180_rbx*)&classReg->unk40;
@@ -58,21 +59,21 @@ extern "C" char* sub_140c2c180(char* packfileHeader /* name src: FO4_PDB */, Str
     }
     if (rbx->unk18 - 6 > 0) {
         do {
-            int v8 = ebp + rbx->unk14;
-            Struct_140c2c180_p* p = (Struct_140c2c180_p*)((char*)classReg + v8);
-            int v10 = p->unk00;
+            int entryOffset = ebp + rbx->unk14;
+            Struct_140c2c180_p* p = (Struct_140c2c180_p*)((char*)classReg + entryOffset);
+            int storedSig = p->unk00;
             if ((unsigned char)*(char*)&p->unk05 == 0xFF)
                 break;
             if (((char*)p)[4] != 9) {
                 *packfileHeader = 0;
                 return packfileHeader;
             }
-            void* v11 = (*(void* (**)(void*, void*))(*(char**)r12 + 0x20))(r12, &p->unk05);
-            if (v11 == 0) {
+            void* klass = (*(void* (**)(void*, void*))(*(char**)r12 + 0x20))(r12, &p->unk05);
+            if (klass == 0) {
                 *packfileHeader = 0;
                 return packfileHeader;
             }
-            if (v10 != (int)hkClass_getSignature(v11, 0)) {
+            if (storedSig != (int)hkClass_getSignature(klass, 0)) {
                 *packfileHeader = 0;
                 return packfileHeader;
             }

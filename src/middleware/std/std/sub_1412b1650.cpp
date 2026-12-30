@@ -12,11 +12,11 @@ struct Struct_1412b1650_self {
 static_assert(sizeof(Struct_1412b1650_self) == 0x50, "Struct_1412b1650_self layout");
 }
 
-extern "C" void sub_1412b1650(Struct_1412b1650_self* self, uint64_t a2, int a3) {
+extern "C" void sub_1412b1650(Struct_1412b1650_self* self, uint64_t keyArg /* src: GUESS (low) */, int countArg /* src: GUESS (low) */) {
     void* fn = self->unk48;
     if (fn) {
-        a2 = self->unk08;
-        a3 = 0;
-        (*(void (**)(void*, int*, uint64_t*))(*(char**)fn + 0x10))(fn, &a3, &a2);
+        keyArg = self->unk08;
+        countArg = 0;
+        (*(void (**)(void*, int*, uint64_t*))(*(char**)fn + 0x10))(fn, &countArg, &keyArg);
     }
 }

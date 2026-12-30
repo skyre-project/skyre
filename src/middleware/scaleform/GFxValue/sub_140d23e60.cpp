@@ -36,6 +36,7 @@ extern "C" GASActionBuffer* GASActionBuffer_ctor(void* rcx, void* rdx, void* r8)
 extern "C" long long GFxSprite_AddActionBuffer(void* rcx, void* rdx, int r8);  // 140d5b920
 extern "C" long long GRefCountNTSImpl_Release(void* rcx);  // 140cf3270
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d23e60(GASDoAction* self, GFxSprite* sprite) {
     char* result = (char*)((long long (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite);
     Struct_140d23e60_v5* unk08 = (Struct_140d23e60_v5*)self->unk08;
@@ -43,10 +44,10 @@ extern "C" long long sub_140d23e60(GASDoAction* self, GFxSprite* sprite) {
         Struct_140d23e60_r* r = (Struct_140d23e60_r*)result;
         Struct_140d23e60_p* p = (Struct_140d23e60_p*)r->unkF0;
         void* o = p->unk520;
-        void* v7 = (*(void* (**)(void*, int))(*(char**)o + 0x50))(o, 0x40);
+        void* allocMem = (*(void* (**)(void*, int))(*(char**)o + 0x50))(o, 0x40);
         GASActionBuffer* actionBuffer;
-        if (v7)
-            actionBuffer = GASActionBuffer_ctor(v7, &r->unkF0, self->unk08);
+        if (allocMem)
+            actionBuffer = GASActionBuffer_ctor(allocMem, &r->unkF0, self->unk08);
         else
             actionBuffer = 0;
         result = (char*)(GFxSprite_AddActionBuffer(sprite, actionBuffer, 4));

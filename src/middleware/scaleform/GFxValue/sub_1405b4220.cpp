@@ -90,14 +90,14 @@ struct ObjB {
 
 }
 
-extern "C" unsigned int sub_1405b4220(char* a1) {
+extern "C" unsigned int sub_1405b4220(char* mod /* src: GUESS (medium) */) {
     Struct_1405b4220_v3* messageData = (Struct_1405b4220_v3*)new ObjA();
     BSString_Set_0d710((BSStr*)&messageData->unk10, sDeleteLibraryModConfirm, 0);
     BSTArray_AppendStringSlot(&messageData->unk20, sNo);
     BSTArray_AppendStringSlot(&messageData->unk20, sYes);
     messageData->unk38 = 0x19;
 
-    ObjB* objB = new ObjB(a1);
+    ObjB* objB = new ObjB(mod);
     ObjB* unk40 = (ObjB*)messageData->unk40;
     if (objB != unk40) {
         if (objB)

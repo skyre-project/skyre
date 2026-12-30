@@ -28,38 +28,39 @@ extern "C" void hkpConstraintCallbackUtil_fireConstraintDeleted(char* self);  //
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkStringPtr_dtor(char* obj);  // 140aa77d0
 
-extern "C" void** sub_140b63740(hkpConstraintInstance* a1) {
-    hkpConstraintInstance* const self_ = a1;
-    *(void**)a1 = hkpConstraintInstance_vftable;
-    hkpConstraintCallbackUtil_fireConstraintDeleted((char*)a1);
-    void* v5 = self_->entities[0];
-    if (v5)
-        hkReferencedObject_RemoveReference((RefObj*)v5);
-    void* v6 = self_->entities[1];
-    if (v6)
-        hkReferencedObject_RemoveReference((RefObj*)v6);
-    Struct_140b63740_v7* v7 = (Struct_140b63740_v7*)*(char**)&self_->constraintModifiers;
-    if (v7 && v7->unk00 >= 0x1a) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_140b63740(hkpConstraintInstance* inst /* src: GUESS (medium) */) {
+    hkpConstraintInstance* const self_ = inst;
+    *(void**)inst = hkpConstraintInstance_vftable;
+    hkpConstraintCallbackUtil_fireConstraintDeleted((char*)inst);
+    void* entAref = self_->entities[0];
+    if (entAref)
+        hkReferencedObject_RemoveReference((RefObj*)entAref);
+    void* entBref = self_->entities[1];
+    if (entBref)
+        hkReferencedObject_RemoveReference((RefObj*)entBref);
+    Struct_140b63740_v7* modNode = (Struct_140b63740_v7*)*(char**)&self_->constraintModifiers;
+    if (modNode && modNode->unk00 >= 0x1a) {
         do {
-            Struct_140b63740_v7* v8 = v7;
-            v7 = (Struct_140b63740_v7*)v7->unk18;
-            unsigned v9 = v8->unk10;
+            Struct_140b63740_v7* modCur = modNode;
+            modNode = (Struct_140b63740_v7*)modNode->unk18;
+            unsigned modBytes = modCur->unk10;
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* m = tls->heap;
-            m->blockFree(v8, v9);
-        } while (v7->unk00 >= 0x1a);
+            m->blockFree(modCur, modBytes);
+        } while (modNode->unk00 >= 0x1a);
     }
-    void* v11 = self_->data;
-    if (v11)
-        hkReferencedObject_RemoveReference((RefObj*)v11);
-    hkStringPtr_dtor((char*)&a1->name);
-    unsigned short flags = a1->listeners.capacityAndFlags;
+    void* dataRef = self_->data;
+    if (dataRef)
+        hkReferencedObject_RemoveReference((RefObj*)dataRef);
+    hkStringPtr_dtor((char*)&inst->name);
+    unsigned short flags = inst->listeners.capacityAndFlags;
     if (!(flags & 0x8000)) {
-        char* obj = (char*)a1->listeners.data;
+        char* obj = (char*)inst->listeners.data;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* m = tls->heap;
         m->blockFree(obj, 8u * (flags & 0x3fffu));
     }
-    *(void**)a1 = hkBaseObject_vftable;
+    *(void**)inst = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

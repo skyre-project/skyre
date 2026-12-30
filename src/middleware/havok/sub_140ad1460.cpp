@@ -43,6 +43,7 @@ __forceinline void tlsRelease(void* p) {
 }
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140ad1460(hkbBehaviorGraph* self) {
     hkbBehaviorGraph* behaviorGraph = self;
     Tbl* unk00 = (Tbl*)behaviorGraph->nodeTemplateToCloneMap.unk00;
@@ -95,12 +96,12 @@ extern "C" void sub_140ad1460(hkbBehaviorGraph* self) {
         tlsRelease(activeNodes);
     }
 
-    Tbl* v13 = (Tbl*)behaviorGraph->activeNodeTemplateToIndexMap.unk00;
+    Tbl* idxMap = (Tbl*)behaviorGraph->activeNodeTemplateToIndexMap.unk00;
     self->activeNodes = 0;
-    if (v13) {
-        hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)v13, (Alloc140aa66b0*)(&hkContainerHeapAllocator_s_alloc));
-        ((void (*)(void*))hkMapBase_dtor)(v13);
-        tlsRelease(v13);
+    if (idxMap) {
+        hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)idxMap, (Alloc140aa66b0*)(&hkContainerHeapAllocator_s_alloc));
+        ((void (*)(void*))hkMapBase_dtor)(idxMap);
+        tlsRelease(idxMap);
     }
 
     Tbl* object = (Tbl*)behaviorGraph->activeNodesChildrenIndices.unk00;

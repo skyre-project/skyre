@@ -68,28 +68,29 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GArray_GASValue_assign(void* a, void* b);  // 140d5afc0
 extern "C" void sub_140dd5880(char* self);
 // sub_140dd41b0: build a 0x48-byte refcounted record from a1+0x18 chain and release temp
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140dd41b0(GFxIMEManager* self, void* string) {
     Struct_140dd3dc0* impl = (Struct_140dd3dc0*)self->pImpl;
     Vec vec;
     vec.cap = 0;
     vec.data = 0;
     vec.n = 0;
-    alignas(8) unsigned char v16_ff[0x20];  // frame_fix: retail frame object v16 (v16,v17), class 20
+    alignas(8) unsigned char v16_ff[0x20];  // frame_fix: retail frame object frameBuffer (frameBuffer,v17), class 20
     typedef char v16_ff_t[8];
-    v16_ff_t& v16 = *reinterpret_cast<v16_ff_t*>(v16_ff + 0x0);
+    v16_ff_t& frameBuffer = *reinterpret_cast<v16_ff_t*>(v16_ff + 0x0);
     typedef long long v17_ff_t;
     v17_ff_t& copy = *reinterpret_cast<v17_ff_t*>(v16_ff + 0x8);
     if (impl->unk00) {
         char* o = ((Struct_140dd41b0_unk00*)impl->unk00)->unk58;
         Struct_140dd41b0_v4* environment = (Struct_140dd41b0_v4*)(*(void* (**)(void*))(*(char**)o + 0xe0))(o);
         void* stringNode = GASStringManager_CreateStringNode_09c80(environment->unkF0->unk4F8, string);
-        v16[0] = 5;
+        frameBuffer[0] = 5;
         copy = (long long)stringNode;
         Struct_140dd41b0_v6* object = (Struct_140dd41b0_v6*)stringNode;
         object->unk10 += 2;
         GArrayDataBase_GASValue_ResizeNoConstruct(&vec, &vec, 1);
-        GASValue_ctor_0b700((char*)vec.data - 0x20 + (vec.n << 5), v16);
-        GASValue_dtor(v16);
+        GASValue_ctor_0b700((char*)vec.data - 0x20 + (vec.n << 5), frameBuffer);
+        GASValue_dtor(frameBuffer);
         Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd41b0_unk00*)impl->unk00)->unk2510, 4);
         Struct_140d4aca0* actionData = actionEntry;
         Struct_140dd41b0_v9* unk58 = (Struct_140dd41b0_v9*)((Struct_140dd41b0_unk00*)impl->unk00)->unk58;

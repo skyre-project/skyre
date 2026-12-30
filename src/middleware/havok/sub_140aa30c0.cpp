@@ -6,6 +6,7 @@
 
 extern "C" void hkMemUtil_memCpy(char* a, char* b, char* c);  // 140aaa8a0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_140aa30c0(hkLifoAllocator* self, char* pold /* name src: FO4_PDB */, int oldNumBytes /* name src: FO4_PDB */, int* reqNumBytesInOut /* name src: FO4_PDB */) {
     int oldSize = (oldNumBytes + 0xF) & 0xFFFFFFF0;
     int newSize = (*reqNumBytesInOut + 0xF) & 0xFFFFFFF0;
@@ -17,12 +18,12 @@ extern "C" char* sub_140aa30c0(hkLifoAllocator* self, char* pold /* name src: FO
             return pold;
         }
     }
-    char* v11 = ((char* (*)(void*, int))(*(hkLifoAllocator_vtbl**)self)->blockAlloc)(self, newSize);
-    int v12 = *reqNumBytesInOut;
-    char* result = v11;
-    if (oldSize < v12)
-        v12 = oldSize;
-    hkMemUtil_memCpy(v11, pold, (char*)(uintptr_t)(unsigned int)v12);
+    char* newBlock = ((char* (*)(void*, int))(*(hkLifoAllocator_vtbl**)self)->blockAlloc)(self, newSize);
+    int copyBytes = *reqNumBytesInOut;
+    char* result = newBlock;
+    if (oldSize < copyBytes)
+        copyBytes = oldSize;
+    hkMemUtil_memCpy(newBlock, pold, (char*)(uintptr_t)(unsigned int)copyBytes);
     self->blockFree((void*)pold, oldSize);
     return result;
 }

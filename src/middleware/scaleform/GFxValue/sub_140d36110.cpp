@@ -12,7 +12,7 @@ struct Struct_140d36110_o {
 };
 static_assert(sizeof(Struct_140d36110_o) == 0x25E8, "Struct_140d36110_o layout");
 }
-extern "C" unsigned int sub_140d36110(void* a1) {
-    Struct_140d36110_o* o = (Struct_140d36110_o*)(*(char* (**)(void*))(*(char**)a1 + 0xA8))(a1);
+extern "C" unsigned int sub_140d36110(void* character /* src: GUESS (high) */) {
+    Struct_140d36110_o* o = (Struct_140d36110_o*)(*(char* (**)(void*))(*(char**)character + 0xA8))(character);
     return (unsigned int)(bool)((o->unk25E0 >> 2) & 1);
 }

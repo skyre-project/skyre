@@ -11,14 +11,14 @@ extern "C" void* MemoryManager_Allocate_0b9f0(u64 size);  // 14010b9f0
 extern "C" void operator_delete_sized(void* p, u64 size);  // 1415a743c
 extern "C" void std_deque_Xlen_7f960(void* self);  // 140a7f960
 
-extern "C" void sub_140a7ef90(u64* deque /* src: GUESS (medium) */, u64 a2) {
+extern "C" void sub_140a7ef90(u64* deque /* src: GUESS (medium) */, u64 minGrow /* src: GUESS (medium) */) {
     u64 oldsz = deque[2];
     u64 n = 1;
     if (oldsz) n = oldsz;
     u64 grow;
     for (;;) {
         grow = n - oldsz;
-        if (grow >= a2 && n >= 8) break;
+        if (grow >= minGrow && n >= 8) break;
         if (0xFFFFFFFFFFFFFFFULL - n < n)
             std_deque_Xlen_7f960(deque);
         n *= 2;

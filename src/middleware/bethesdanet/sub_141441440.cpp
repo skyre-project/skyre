@@ -30,7 +30,7 @@ struct Struct_141441440_r {
 static_assert(sizeof(Struct_141441440_r) == 0x8D8, "Struct_141441440_r layout");
 }
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" void* sub_141441440(__m128* a1) {
+extern "C" void* sub_141441440(__m128* source /* src: GUESS (low) */) {
     Struct_141441440_r* r = (Struct_141441440_r*)g_bnet_ModDetails_dtor_pItem(0x8d8);
     r->unk00 = 0;
     r->unk08 = 0;
@@ -50,7 +50,7 @@ extern "C" void* sub_141441440(__m128* a1) {
     r->unk8A8 = 0;
     r->unk8B0 = 0;
     r->unk8B8 = 0;
-    _mm_storeu_ps((float*)&r->unk8C0, _mm_loadu_ps((const float*)a1));
+    _mm_storeu_ps((float*)&r->unk8C0, _mm_loadu_ps((const float*)source));
     r->unk8D0 = 0;
     return r;
 }

@@ -30,22 +30,22 @@ extern "C" float DAT_141b5be14;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufAlloc(void* a1, void* reqNumBytesInOut);  // 140aa3c50
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkAabbUtil_convertAabbToUint32(void* outIntAabb, const Aabb* aabb, unsigned int key);  // 140ca0d00
 extern "C" void hk1AxisSweep_sortAabbs(void* aabbs, int count);  // 140ca1330
 
-extern "C" void sub_141111540(const ArrData* a1, ArrData* a2, ArrData* a3, float a4) {
-    intptr_t numVerts = a1->size;
-    int cap = a3->capAndFlags & 0x3FFFFFFF;
+extern "C" void sub_141111540(const ArrData* verts /* src: GUESS (medium) */, ArrData* uniqueVerts /* src: GUESS (medium) */, ArrData* remapTable /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */) {
+    intptr_t numVerts = verts->size;
+    int cap = remapTable->capAndFlags & 0x3FFFFFFF;
     if (cap < (int)numVerts) {
         int doubleCap = 2 * cap;
         int newCap = numVerts;
         if ((int)numVerts < doubleCap)
             newCap = doubleCap;
-        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, a3, newCap, 4);
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, remapTable, newCap, 4);
     }
     int allocCount = (int)numVerts + 4;
-    a3->size = numVerts;
+    remapTable->size = numVerts;
     int idx = 0;
     IntAabb* sortedAabbs;
     if (allocCount == 0) {
@@ -64,16 +64,16 @@ extern "C" void sub_141111540(const ArrData* a1, ArrData* a2, ArrData* a3, float
     intptr_t count = numVerts;
     int savedCap = finalCap;
 
-    __m128 halfTol = _mm_set_ss(a4 * kFloat_0p5_copy3);
+    __m128 halfTol = _mm_set_ss(tolerance * kFloat_0p5_copy3);
     halfTol = _mm_shuffle_ps(halfTol, halfTol, 0);
 
     Aabb aabb;
     if ((int)numVerts > 0) {
-        const char* vertsPtr = (const char*)a1->data;
+        const char* vertsPtr = (const char*)verts->data;
         intptr_t offset = 0;
         intptr_t rem = numVerts;
         do {
-            const __m128* vPtr = (const __m128*)((const char*)a1->data + offset);
+            const __m128* vPtr = (const __m128*)((const char*)verts->data + offset);
             aabb.min = _mm_sub_ps(*vPtr, halfTol);
             aabb.max = _mm_add_ps(*vPtr, halfTol);
             hkAabbUtil_convertAabbToUint32(&sortedAabbs[idx], &aabb, idx);
@@ -99,7 +99,7 @@ extern "C" void sub_141111540(const ArrData* a1, ArrData* a2, ArrData* a3, float
 
     hk1AxisSweep_sortAabbs(sortedAabbs, numVerts);
 
-    float tolSq = a4 * a4;
+    float tolSq = tolerance * tolerance;
     if (count > 0) {
         intptr_t nextIdx = 1;
         int* curIdxPtr = &sortedAabbs[0].index;
@@ -108,15 +108,15 @@ extern "C" void sub_141111540(const ArrData* a1, ArrData* a2, ArrData* a3, float
             intptr_t vIdx = *curIdxPtr;
             if ((int)vIdx != -1) {
                 intptr_t origIdx = vIdx;
-                __m128 vPos = *((const __m128*)a1->data + vIdx);
-                int outIdx = a2->size;
-                *((int*)a3->data + origIdx) = outIdx;
-                if (a2->size == (a2->capAndFlags & 0x3FFFFFFF)) {
-                    hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, a2, 16);
+                __m128 vPos = *((const __m128*)verts->data + vIdx);
+                int outIdx = uniqueVerts->size;
+                *((int*)remapTable->data + origIdx) = outIdx;
+                if (uniqueVerts->size == (uniqueVerts->capAndFlags & 0x3FFFFFFF)) {
+                    hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, uniqueVerts, 16);
                 }
                 intptr_t innerIdx = nextIdx;
-                *((__m128*)a2->data + a2->size) = vPos;
-                a2->size++;
+                *((__m128*)uniqueVerts->data + uniqueVerts->size) = vPos;
+                uniqueVerts->size++;
                 if (nextIdx < count) {
                     int* otherIdxPtr = curIdxPtr + 8;
                     do {
@@ -127,7 +127,7 @@ extern "C" void sub_141111540(const ArrData* a1, ArrData* a2, ArrData* a3, float
                         intptr_t otherVIdx = *otherIdxPtr;
                         if ((int)otherVIdx != -1) {
                             volatile float threshSq = tolSq;
-                            __m128 diff = _mm_sub_ps(vPos, *((const __m128*)a1->data + otherVIdx));
+                            __m128 diff = _mm_sub_ps(vPos, *((const __m128*)verts->data + otherVIdx));
                             __m128 diffSq = _mm_mul_ps(diff, diff);
                             __m128 y = _mm_shuffle_ps(diffSq, diffSq, 0x55);
                             __m128 xy = _mm_add_ss(y, diffSq);
@@ -135,7 +135,7 @@ extern "C" void sub_141111540(const ArrData* a1, ArrData* a2, ArrData* a3, float
                             __m128 distSqVec = _mm_add_ss(z, xy);
                             volatile float distSq = _mm_cvtss_f32(distSqVec);
                             if (distSq <= threshSq) {
-                                int* remap = (int*)a3->data;
+                                int* remap = (int*)remapTable->data;
                                 remap[otherVIdx] = remap[origIdx];
                                 *otherIdxPtr = -1;
                             }

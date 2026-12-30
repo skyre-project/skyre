@@ -105,7 +105,8 @@ struct alignas(16) Cinfo {
 };
 }  // namespace
 
-extern "C" void sub_140b0d360(hkbFootIkModifier* a1, void* a2, hkaSkeleton* skeleton /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b0d360(hkbFootIkModifier* self /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */, hkaSkeleton* skeleton /* src: GUESS (low) */) {
     float scale = 1.0f;
     if (BSIFootIkRaycastInterfaceDB_pInstanceS) {
         scale = (*(float (**)(void*))(*(char**)BSIFootIkRaycastInterfaceDB_pInstanceS + 0x10))(BSIFootIkRaycastInterfaceDB_pInstanceS);
@@ -115,30 +116,30 @@ extern "C" void sub_140b0d360(hkbFootIkModifier* a1, void* a2, hkaSkeleton* skel
     hkaFootPlacementIkSolver_Setup_ctor(&cinfo);
 
     int i = 0;
-    if (a1->legs.size > 0) {
+    if (self->legs.size > 0) {
         size_t offA0 = 0;
         size_t off20 = 0;
         do {
-            char* base = (char*)a1->legs.data;
-            int16_t v0 = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk90;
-            cinfo.idx0 = v0;
-            int16_t v1 = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk92;
-            cinfo.idx1 = v1;
-            int16_t v2 = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk94;
-            cinfo.idx2 = v2;
+            char* base = (char*)self->legs.data;
+            int16_t idxA = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk90;
+            cinfo.idx0 = idxA;
+            int16_t idxB = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk92;
+            cinfo.idx1 = idxB;
+            int16_t idxC = *(int16_t*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk94;
+            cinfo.idx2 = idxC;
 
-            if (v0 >= 0 && v1 >= 0 && v2 >= 0) {
+            if (idxA >= 0 && idxB >= 0 && idxC >= 0) {
                 cinfo.ptr0 = skeleton;
                 cinfo.vec10 = *(__m128*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk40[0];
                 cinfo.vec20 = *(__m128*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk50[0];
 
-                __m128* pVec = hkbContext_getWorldUpWS(a2);
-                char* base2 = (char*)a1->legs.data;
-                float f98 = a1->originalGroundHeightMS;
+                __m128* pVec = hkbContext_getWorldUpWS(context);
+                char* base2 = (char*)self->legs.data;
+                float f98 = self->originalGroundHeightMS;
                 cinfo.vec30 = *pVec;
 
-                Struct_140b0d360_v19* v19 = (Struct_140b0d360_v19*)*(char**)a2;
-                Struct_140b0d360_v19_50* v19_50 = (Struct_140b0d360_v19_50*)v19->unk50;
+                Struct_140b0d360_v19* charData = (Struct_140b0d360_v19*)*(char**)context;
+                Struct_140b0d360_v19_50* v19_50 = (Struct_140b0d360_v19_50*)charData->unk50;
                 Struct_140b0d360_v19_40* v19_40 = (Struct_140b0d360_v19_40*)v19_50->unk40;
                 cinfo.vec40 = *(__m128*)&v19_40->unk30;
                 cinfo.f50 = f98;
@@ -154,10 +155,10 @@ extern "C" void sub_140b0d360(hkbFootIkModifier* a1, void* a2, hkaSkeleton* skel
                 cinfo.f64 = cosf(((Struct_140b0d360_base2*)((char*)base2 + offA0))->unk80 * 0.017453292f);
                 cinfo.f68 = cosf(((Struct_140b0d360_base2*)((char*)base2 + offA0))->unk84 * 0.017453292f);
 
-                bool bD5 = (char)a1->lockFeetWhenPlanted != 0;
-                float f94 = scale * a1->raycastDistanceDown;
+                bool bD5 = (char)self->lockFeetWhenPlanted != 0;
+                float f94 = scale * self->raycastDistanceDown;
                 cinfo.b74 = bD5;
-                float f90 = scale * a1->raycastDistanceUp;
+                float f90 = scale * self->raycastDistanceUp;
                 cinfo.f70 = f94;
                 cinfo.f6C = f90;
 
@@ -167,13 +168,13 @@ extern "C" void sub_140b0d360(hkbFootIkModifier* a1, void* a2, hkaSkeleton* skel
                 mem->memSizeAndFlags = 0xF0;
 
                 void* res = hkaFootPlacementIkSolver_ctor(mem, &cinfo);
-                ((Struct_140b0d360_data*)((char*)a1->internalLegData.data + off20))->unk10 = res;
-                *(__m128*)((char*)a1->internalLegData.data + off20) = _mm_setzero_ps();
+                ((Struct_140b0d360_data*)((char*)self->internalLegData.data + off20))->unk10 = res;
+                *(__m128*)((char*)self->internalLegData.data + off20) = _mm_setzero_ps();
             }
             ++i;
             offA0 += 0xA0;
             off20 += 0x20;
-        } while (i < a1->legs.size);
+        } while (i < self->legs.size);
     }
-    a1->isSetUp = 1;
+    self->isSetUp = 1;
 }

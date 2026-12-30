@@ -23,12 +23,13 @@ static_assert(sizeof(Struct_140c66e90_a1) == 0x10, "Struct_140c66e90_a1 layout")
 
 extern "C" int hkMapBase_hkDataObject_Handle_hkDataObject_Handle_findKey(void* self, void* key);  // 140c66a30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c66e90(Struct_140c66e90_a1* self, void* keyPtr /* src: GUESS (medium) */, void* out /* src: GUESS (low) */) {
-    __m128i v8 = _mm_loadu_si128((const __m128i*)keyPtr);
-    int idx = hkMapBase_hkDataObject_Handle_hkDataObject_Handle_findKey(self, &v8);
+    __m128i keyVec = _mm_loadu_si128((const __m128i*)keyPtr);
+    int idx = hkMapBase_hkDataObject_Handle_hkDataObject_Handle_findKey(self, &keyVec);
     if (idx > self->unk0C)
         return 1;
-    __m128i v6 = _mm_loadu_si128((const __m128i*)&((Struct_140c66e90_self_el*)(*(void**)self))[idx].unk10[0]);
-    _mm_storeu_si128((__m128i*)out, v6);
+    __m128i valueVec = _mm_loadu_si128((const __m128i*)&((Struct_140c66e90_self_el*)(*(void**)self))[idx].unk10[0]);
+    _mm_storeu_si128((__m128i*)out, valueVec);
     return 0;
 }

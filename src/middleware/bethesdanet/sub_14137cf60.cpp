@@ -6,18 +6,18 @@
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" __int64 sub_14137cf60(__int64* a1) {
+extern "C" __int64 sub_14137cf60(__int64* ownedSlot /* src: GUESS (medium) */) {
     __int64 result;
     try {
-        __int64 v = *a1;
+        __int64 v = *ownedSlot;
         if (v) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
                     ((void (*)(__int64))g_bnet_ModDetails_dtor_ptr)(v);
             }
-            a1[0] = 0;
-            a1[1] = 0;
-            a1[2] = 0;
+            ownedSlot[0] = 0;
+            ownedSlot[1] = 0;
+            ownedSlot[2] = 0;
             return 0;
         }
         return result;

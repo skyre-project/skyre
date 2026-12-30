@@ -61,8 +61,8 @@ struct Pair32 {
 }  // namespace
 
 extern "C" unsigned long long GArrayPagedBase_GRectPacker_RectType_allocatePage(unsigned long long* self, unsigned long long pageIndex);  // 140e2cf10
-extern "C" void* GArrayPagedBase_GRectPacker_NodeType_allocatePage(Arr* a1, unsigned long long a2);  // 140e84b30
-extern "C" void* GArrayPagedBase_GRectPacker_PackType_allocatePage(char* a1, unsigned long long a2);  // 140e84bd0
+extern "C" void* GArrayPagedBase_GRectPacker_NodeType_allocatePage(Arr* pageArray, unsigned long long a2);  // 140e84b30
+extern "C" void* GArrayPagedBase_GRectPacker_PackType_allocatePage(char* container, unsigned long long page);  // 140e84bd0
 extern "C" void G_QuickSortSliced_84300(void* array, uint64_t start, uint64_t end, uint8_t (*less)(const void*, const void*));  // 140e84300
 extern "C" uint8_t SortKeyGreater(const void* left, const void* right);  // 140e84c70
 extern "C" void GRectPacker_packRects(void* self, uint64_t nodeIdx, uint64_t start);  // 140e84d50

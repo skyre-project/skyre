@@ -26,19 +26,20 @@ static_assert(sizeof(Struct_140ab8d40_a2) == 0x28, "Struct_140ab8d40_a2 layout")
 }
 
 // sub_140ab8d40  name: hkTrackerScanSnapshot::findReferenceIndex  // src: FO4_PDB (hkTrackerScanSnapshot::findReferenceIndex, Diaphora partial match (Local affinity, ratio 0.923), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ab8d40: linear search for a 64-bit entry in a slice of an array at [rcx+0x40]
 int hkTrackerScanSnapshot::findReferenceIndex(void* a2__p, void* a3__p) {
     SKD_FN(140ab8d40);
-    Struct_140ab8d40_a1* a1 = (Struct_140ab8d40_a1*)this;
-    Struct_140ab8d40_a2* a2 = (Struct_140ab8d40_a2*)a2__p;
-    Opaque_140ab8d40_a3* a3 = (Opaque_140ab8d40_a3*)a3__p;
-    int count = a2->unk20;
+    Struct_140ab8d40_a1* self = (Struct_140ab8d40_a1*)this;
+    Struct_140ab8d40_a2* slice = (Struct_140ab8d40_a2*)a2__p;
+    Opaque_140ab8d40_a3* target = (Opaque_140ab8d40_a3*)a3__p;
+    int count = slice->unk20;
     if (count > 0) {
-        void** base = (void**)a1->references + a2->unk1C;
+        void** base = (void**)self->references + slice->unk1C;
         int i = 0;
         _ReadWriteBarrier();
         for (s64 idx = 0; idx < count; ++idx, ++i) {
-            if (base[idx] == a3)
+            if (base[idx] == target)
                 return i;
         }
     }

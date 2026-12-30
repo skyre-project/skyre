@@ -12,22 +12,23 @@ static_assert(sizeof(Struct_140d79ac0_a1) == 0x1C, "Struct_140d79ac0_a1 layout")
 }
 extern "C" unsigned char DAT_141a2db40[];
 
-extern "C" unsigned int sub_140d79ac0(Struct_140d79ac0_a1* a1, unsigned int a2) {
-    int bp = a1->unk18;
-    unsigned int n = bp + a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140d79ac0(Struct_140d79ac0_a1* bitReader /* src: GUESS (medium) */, unsigned int bitCount /* src: GUESS (medium) */) {
+    int bp = bitReader->unk18;
+    unsigned int n = bp + bitCount;
     int mask = (1 << (8 - bp)) - 1;
-    unsigned int t = DAT_141a2db40[a2];
-    unsigned int v6;
+    unsigned int t = DAT_141a2db40[bitCount];
+    unsigned int extractedBits;
     unsigned int total;
     switch (t) {
     case 0:
         return 0;
     case 1: {
-        unsigned char* p = (unsigned char*)((long long*)a1)[0] + ((long long*)a1)[2];
-        v6 = mask & p[0];
+        unsigned char* p = (unsigned char*)((long long*)bitReader)[0] + ((long long*)bitReader)[2];
+        extractedBits = mask & p[0];
         if (n > 8) {
-            v6 = p[1] | (v6 << 8);
-            ((long long*)a1)[2] = ((long long*)a1)[2] + 1;
+            extractedBits = p[1] | (extractedBits << 8);
+            ((long long*)bitReader)[2] = ((long long*)bitReader)[2] + 1;
             total = 16;
         } else {
             total = 8;
@@ -35,56 +36,56 @@ extern "C" unsigned int sub_140d79ac0(Struct_140d79ac0_a1* a1, unsigned int a2) 
         break;
     }
     case 2: {
-        unsigned char* p = (unsigned char*)((long long*)a1)[0] + ((long long*)a1)[2];
-        v6 = p[1] | ((unsigned int)(mask & p[0]) << 8);
+        unsigned char* p = (unsigned char*)((long long*)bitReader)[0] + ((long long*)bitReader)[2];
+        extractedBits = p[1] | ((unsigned int)(mask & p[0]) << 8);
         if (n > 16) {
-            v6 = p[2] | (v6 << 8);
-            ((long long*)a1)[2] = ((long long*)a1)[2] + 2;
+            extractedBits = p[2] | (extractedBits << 8);
+            ((long long*)bitReader)[2] = ((long long*)bitReader)[2] + 2;
             total = 24;
         } else {
-            ((long long*)a1)[2] = ((long long*)a1)[2] + 1;
+            ((long long*)bitReader)[2] = ((long long*)bitReader)[2] + 1;
             total = 16;
         }
         break;
     }
     case 3: {
-        unsigned char* p = (unsigned char*)((long long*)a1)[0] + ((long long*)a1)[2];
-        v6 = p[2] | ((p[1] | ((unsigned int)(mask & p[0]) << 8)) << 8);
+        unsigned char* p = (unsigned char*)((long long*)bitReader)[0] + ((long long*)bitReader)[2];
+        extractedBits = p[2] | ((p[1] | ((unsigned int)(mask & p[0]) << 8)) << 8);
         if (n > 24) {
-            v6 = p[3] | (v6 << 8);
-            ((long long*)a1)[2] = ((long long*)a1)[2] + 3;
+            extractedBits = p[3] | (extractedBits << 8);
+            ((long long*)bitReader)[2] = ((long long*)bitReader)[2] + 3;
             total = 32;
         } else {
-            ((long long*)a1)[2] = ((long long*)a1)[2] + 2;
+            ((long long*)bitReader)[2] = ((long long*)bitReader)[2] + 2;
             total = 24;
         }
         break;
     }
     case 4: {
-        unsigned char* p = (unsigned char*)((long long*)a1)[0] + ((long long*)a1)[2];
-        v6 = p[3] | ((p[2] | ((p[1] | ((unsigned int)(mask & p[0]) << 8)) << 8)) << 8);
+        unsigned char* p = (unsigned char*)((long long*)bitReader)[0] + ((long long*)bitReader)[2];
+        extractedBits = p[3] | ((p[2] | ((p[1] | ((unsigned int)(mask & p[0]) << 8)) << 8)) << 8);
         if (n > 32) {
             unsigned int d = n - 32;
-            ((long long*)a1)[2] = ((long long*)a1)[2] + 4;
-            a1->unk18 = d;
-            unsigned int v12 = p[4];
-            return (v6 << d) | (v12 >> (8 - d));
+            ((long long*)bitReader)[2] = ((long long*)bitReader)[2] + 4;
+            bitReader->unk18 = d;
+            unsigned int highBits = p[4];
+            return (extractedBits << d) | (highBits >> (8 - d));
         }
-        ((long long*)a1)[2] = ((long long*)a1)[2] + 3;
+        ((long long*)bitReader)[2] = ((long long*)bitReader)[2] + 3;
         total = 32;
         break;
     }
     default:
-        v6 = 0;
+        extractedBits = 0;
         total = n;
         break;
     }
     unsigned int shift = total - n;
     if (shift) {
-        a1->unk18 = 8 - shift;
-        return v6 >> shift;
+        bitReader->unk18 = 8 - shift;
+        return extractedBits >> shift;
     }
-    ((long long*)a1)[2]++;
-    a1->unk18 = 0;
-    return v6;
+    ((long long*)bitReader)[2]++;
+    bitReader->unk18 = 0;
+    return extractedBits;
 }

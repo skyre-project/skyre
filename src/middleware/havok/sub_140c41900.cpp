@@ -209,21 +209,22 @@ __forceinline void MonitorPush1(const char* s1) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */) {
-    Struct_140c41900_v1* v1 = (Struct_140c41900_v1*)data->unk40;
+    Struct_140c41900_v1* graph = (Struct_140c41900_v1*)data->unk40;
     int64_t idx = data->unk74;
-    int32_t* v3 = (int32_t*)v1->unkF8;
-    int32_t** v4 = (int32_t**)v1->unkA8;
-    Struct_140c41900_v6* v6 = (Struct_140c41900_v6*)&((Struct_140c41900_unk98_el*)(*(char**)v1->unk98))[idx];
+    int32_t* outIdxTable = (int32_t*)graph->unkF8;
+    int32_t** childTable = (int32_t**)graph->unkA8;
+    Struct_140c41900_v6* nodeRec = (Struct_140c41900_v6*)&((Struct_140c41900_unk98_el*)(*(char**)graph->unk98))[idx];
 
-    if (v6->unk85 == 0) {
+    if (nodeRec->unk85 == 0) {
         data->unk74 += 1;
         return;
     }
 
     MonitorPush2(str_LtgenerateANodeOnCPU, str_StprepareChildrenOutputs);
 
-    int32_t numChildren = v6->unk70;
+    int32_t numChildren = nodeRec->unk70;
 
     hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t size1 = (numChildren * 8 + 0x7F) & ~0x7F;
@@ -251,11 +252,11 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
         OutputSlot** outPtr = childrenOutputs;
         OutputSlot* slotPtr = slots;
         do {
-            int64_t childIdx = (*v4)[v6->unk74 + i];
+            int64_t childIdx = (*childTable)[nodeRec->unk74 + i];
             Struct_140c41900_graphData* graphData = (Struct_140c41900_graphData*)data->unk40;
             char* nodes = *(char**)graphData->unk98;
             if (*(uint8_t*)&((Struct_140c41900_nodes_el*)nodes)[childIdx].unk85 != 0) {
-                int32_t outIdx = v3[childIdx * 3];
+                int32_t outIdx = outIdxTable[childIdx * 3];
                 OutputSlot* chosen;
                 if (outIdx == -1) {
                     chosen = (OutputSlot*)data->unk50;
@@ -278,7 +279,7 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
 
     MonitorPush1(str_StprepareMainOutput);
 
-    int32_t mainOutIdx = v3[data->unk74 * 3];
+    int32_t mainOutIdx = outIdxTable[data->unk74 * 3];
     char* mainTracks = *(char**)data->unk50;
     if (mainOutIdx != -1) {
         int32_t stride = (*(int32_t*)mainTracks) >> 4;
@@ -311,8 +312,8 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
         }
     }
 
-    data->unk48->unk08 = v6->unk60;
-    char* nodeClone = (char*)v6->unk58;
+    data->unk48->unk08 = nodeRec->unk60;
+    char* nodeClone = (char*)nodeRec->unk58;
 
     MonitorPush1(str_StsyncVariables);
 
@@ -336,7 +337,7 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
         if (listener != nullptr) {
             typedef void(__fastcall * ListenerFn)(char*, void*, OutputSlot*);
             ListenerFn lFn = *(ListenerFn*)&((Struct_140c41900_listener*)(*(char**)listener))->unk18[0];
-            lFn(listener, v6->unk50, &mainOut);
+            lFn(listener, nodeRec->unk50, &mainOut);
         }
     }
 

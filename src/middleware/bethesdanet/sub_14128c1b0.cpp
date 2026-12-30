@@ -42,22 +42,23 @@ extern "C" char DAT_141addbf8[];
 extern "C" void* bnet_DeleteObject_8ae50(void* p);  // 14128ae50
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" long long* sub_14128c1b0(long long* a1, long long* out /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_14128c1b0(long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Struct_14128c1b0_v4* newCallback = (Struct_14128c1b0_v4*)g_bnet_ModDetails_dtor_pItem(0x6d8);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     Pair* pair;
     unsigned char cleanupFlags;
     long long unk08;
-    Pair p1 = {0, 0};
-    Pair p2 = {0, 0};
-    if (a1[1]) {
-        void* r = (*(void* (**)(void*, void*, void*, int, int))(*(char**)a1[1] + 0x10))((void*)a1[1], &p2, &newCallback->unk18, 0x60, 0);
+    Pair emptyPair = {0, 0};
+    Pair tempPair = {0, 0};
+    if (source[1]) {
+        void* r = (*(void* (**)(void*, void*, void*, int, int))(*(char**)source[1] + 0x10))((void*)source[1], &tempPair, &newCallback->unk18, 0x60, 0);
         pair = (Pair*)r;
         cleanupFlags = 4;
         unk08 = pair->a;
     } else {
-        p1.b = 0;
-        pair = &p1;
+        emptyPair.b = 0;
+        pair = &emptyPair;
         cleanupFlags = 8;
         unk08 = 0;
     }
@@ -67,11 +68,11 @@ extern "C" long long* sub_14128c1b0(long long* a1, long long* out /* src: GUESS 
     pair->b = 0;
     if ((cleanupFlags & 8) != 0) {
         cleanupFlags &= ~8u;
-        if (p1.b)
-            ((void (*)(long long))p1.b)(p1.a);
+        if (emptyPair.b)
+            ((void (*)(long long))emptyPair.b)(emptyPair.a);
     }
-    if ((cleanupFlags & 4) != 0 && p2.b)
-        ((void (*)(long long))p2.b)(p2.a);
+    if ((cleanupFlags & 4) != 0 && tempPair.b)
+        ((void (*)(long long))tempPair.b)(tempPair.a);
     newCallback->unk78 = -1;
     newCallback->unk80 = 0;
     newCallback->unk88 = 0;
@@ -87,8 +88,8 @@ extern "C" long long* sub_14128c1b0(long long* a1, long long* out /* src: GUESS 
     newCallback->unk4C8 = 0;
     newCallback->unk6C8 = 0;
     newCallback->unk6D0 = 0;
-    newCallback->unk78 = a1[0xF];
-    newCallback->unk6C8 = a1[0xD9];
+    newCallback->unk78 = source[0xF];
+    newCallback->unk6C8 = source[0xD9];
     newCallback->unk00 = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     *out = (long long)newCallback;
     out[1] = (long long)bnet_DeleteObject_8ae50;

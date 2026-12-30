@@ -24,17 +24,18 @@ struct Pair {
 };
 }
 
-extern "C" long long sub_14131e3a0(void** a1, long long* a2, long long* a3, void* list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14131e3a0(void** sharedSession /* src: GUESS (medium) */, long long* serviceRef /* src: GUESS (medium) */, long long* parentRef /* src: GUESS (medium) */, void* list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x1B8);
-    Struct_14131e3a0_v10* v10 = (Struct_14131e3a0_v10*)a1[1];
-    long long r9 = *a3 ? *a3 + 8 : 0;
+    Struct_14131e3a0_v10* sessionBlock = (Struct_14131e3a0_v10*)sharedSession[1];
+    long long r9 = *parentRef ? *parentRef + 8 : 0;
     Pair pair = {0, 0};
-    if (v10) {
-        _InterlockedIncrement((volatile long*)&v10->unk08);
-        v10 = (Struct_14131e3a0_v10*)a1[1];
+    if (sessionBlock) {
+        _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
+        sessionBlock = (Struct_14131e3a0_v10*)sharedSession[1];
     }
-    long long r8 = *a2;
-    pair.lo = a1[0];
-    pair.hi = v10;
+    long long r8 = *serviceRef;
+    pair.lo = sharedSession[0];
+    pair.hi = sessionBlock;
     return bnet_GameAccountGameCodeLoginOperation_ctor(obj, &pair, r8, r9, list, callback);
 }

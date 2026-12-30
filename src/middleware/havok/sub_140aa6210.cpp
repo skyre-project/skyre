@@ -35,7 +35,7 @@ extern "C" void* hkStdioStreamReader_ctor(void* self, void* p);  // 140aacdf0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" hkStreamReader* /* src: LE_MAP */ sub_140aa6210(hkNativeFileSystem* a1, void* a2) {
+extern "C" hkStreamReader* /* src: LE_MAP */ sub_140aa6210(hkNativeFileSystem* a1, void* path /* src: GUESS (high) */) {
     Buf buf;
     char flag;
     buf.p = buf.inl;
@@ -45,28 +45,28 @@ extern "C" hkStreamReader* /* src: LE_MAP */ sub_140aa6210(hkNativeFileSystem* a
 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
-    Struct_140aa6210_v4* v4 = (Struct_140aa6210_v4*)mm->blockAlloc(0x28);
-    v4->unk08 = 0x28;
+    Struct_140aa6210_v4* stdioReader = (Struct_140aa6210_v4*)mm->blockAlloc(0x28);
+    stdioReader->unk08 = 0x28;
 
-    void* handle = off_1420BCEE8(a2, &buf);
-    void* v6 = hkStdioStreamReader_ctor(v4, handle);
+    void* handle = off_1420BCEE8(path, &buf);
+    void* rawReader = hkStdioStreamReader_ctor(stdioReader, handle);
 
-    char* r = ((char* (*)(void*, char*))((*(void***)v6)[6]))(v6, &flag);
-    void* v9;
+    char* r = ((char* (*)(void*, char*))((*(void***)rawReader)[6]))(rawReader, &flag);
+    void* reader;
     if (*r) {
-        v9 = v6;
+        reader = rawReader;
     } else {
         hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mm2 = tls2->heap;
-        hkBufferedStreamReader* v8 = (hkBufferedStreamReader*)mm2->blockAlloc(0x38);
-        v8->memSizeAndFlags = 0x38;
-        v9 = v8->ctor((BShkbHkxDB__StreamAdaptor*)v6, 0x1000);
-        hkReferencedObject_RemoveReference((RefObj*)v6);
+        hkBufferedStreamReader* bufferedReader = (hkBufferedStreamReader*)mm2->blockAlloc(0x38);
+        bufferedReader->memSizeAndFlags = 0x38;
+        reader = bufferedReader->ctor((BShkbHkxDB__StreamAdaptor*)rawReader, 0x1000);
+        hkReferencedObject_RemoveReference((RefObj*)rawReader);
     }
 
     buf.n = 0;
     if (buf.cap >= 0) {
         ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(buf.p, buf.cap & 0x3fffffff);
     }
-    return (hkStreamReader*)v9;
+    return (hkStreamReader*)reader;
 }

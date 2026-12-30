@@ -16,10 +16,11 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
-extern "C" void** sub_140ae0b90(hkbEventRangeDataArray* a1) {
-    char* data = (char*)a1->eventData.data;
-    int i = a1->eventData.size - 1;
-    long long v4 = i;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void** sub_140ae0b90(hkbEventRangeDataArray* self /* src: GUESS (high) */) {
+    char* data = (char*)self->eventData.data;
+    int i = self->eventData.size - 1;
+    long long lastIdx = i;
     if (i >= 0) {
         char* p = (char*)&((Struct_hkbEventRangeDataArray_eventData_data_el*)data)[(long long)i].unk10[0];
         do {
@@ -28,17 +29,17 @@ extern "C" void** sub_140ae0b90(hkbEventRangeDataArray* a1) {
                 hkReferencedObject_RemoveReference((RefObj*)*slot);
             *slot = 0;
             p -= 0x20;
-            --v4;
-        } while (v4 >= 0);
+            --lastIdx;
+        } while (lastIdx >= 0);
     }
-    int cap = a1->eventData.capacityAndFlags;
-    a1->eventData.size = 0;
+    int cap = self->eventData.capacityAndFlags;
+    self->eventData.size = 0;
     if (cap >= 0) {
         unsigned size = ((unsigned)cap & 0x3fffffffu) << 5;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->eventData.data, size);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->eventData.data, size);
     }
-    a1->eventData.data = 0;
-    a1->eventData.capacityAndFlags = 0x80000000u;
-    *(void**)a1 = hkBaseObject_vftable;
+    self->eventData.data = 0;
+    self->eventData.capacityAndFlags = 0x80000000u;
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

@@ -24,8 +24,8 @@ extern "C" long long sub_1412f4900(Struct_1412f4900_a1* self /* src: GUESS (medi
     try {
         std_uninitialized_copy_f3e80((void*)self->unk00, (void*)self->unk08, (void*)block, (char*)self);
     } catch (...) {
-        char* v12 = ReturnArgument_f4790((char*)self);
-        std_allocator_0x38_deallocate(v12, (void*)block, capacity);
+        char* allocator = ReturnArgument_f4790((char*)self);
+        std_allocator_0x38_deallocate(allocator, (void*)block, capacity);
         throw;
     }
     return std_vector_Change_array_f45d0(self, (void*)block, size, capacity);

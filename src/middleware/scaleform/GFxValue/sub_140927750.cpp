@@ -32,7 +32,7 @@ struct GFxVal {
 };
 }
 
-extern "C" void sub_140927750(CraftingSubMenus__EnchantConstructMenu* self /* src: GUESS (medium) */, int filterFlags /* src: GUESS (medium) */, char a3) {
+extern "C" void sub_140927750(CraftingSubMenus__EnchantConstructMenu* self /* src: GUESS (medium) */, int filterFlags /* src: GUESS (medium) */, char refreshFlag /* src: GUESS (high) */) {
     unsigned int i = 0;
     if (i < self->listEntries.size) {
         do {
@@ -61,7 +61,7 @@ extern "C" void sub_140927750(CraftingSubMenus__EnchantConstructMenu* self /* sr
         GFxVal v;
         v.obj = 0;
         v.type = 2;
-        *(char*)&v.data = a3;
+        *(char*)&v.data = refreshFlag;
         GFxValue_ObjectInterface_Invoke((void**)self->craftingMenu.objectInterface, (char*)self->craftingMenu.value, 0, "UpdateItemList", &v, 1,
                                         (self->craftingMenu.type & 0x8f) == 8);
     }

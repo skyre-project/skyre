@@ -21,14 +21,15 @@ struct Rec210 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140d63cf0(GFxSprite* self) {
     char result = GFxSprite_ActsAsButton(self);
     if (result) {
-        unsigned int v3 = ((Struct_140d63cf0_self*)(((void* (*)(GFxSprite*))self->vtbl->vf15)(self)))->unk25E0;
-        int v4 = (v3 >> 0x1c) & 3;
-        if (v4 == 3)
-            v4 = -1;
-        if (v4 != 1) {
+        unsigned int rootFlags = ((Struct_140d63cf0_self*)(((void* (*)(GFxSprite*))self->vtbl->vf15)(self)))->unk25E0;
+        int focusRectMode = (rootFlags >> 0x1c) & 3;
+        if (focusRectMode == 3)
+            focusRectMode = -1;
+        if (focusRectMode != 1) {
             Rec210 s;
             s.a = 0x2000LL;
             s.b = 0xff000000u;

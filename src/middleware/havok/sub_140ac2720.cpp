@@ -11,15 +11,16 @@ extern "C" long long hkTrackerLayoutCalculator_createLayout(long long self, unsi
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 
-extern "C" hkTrackerTypeLayout* sub_140ac2720(hkTrackerLayoutCalculator* a1, hkTrackerTypeTreeNode* type /* name src: FO4_PDB */) {
-    hkTrackerLayoutCalculator* self = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkTrackerTypeLayout* sub_140ac2720(hkTrackerLayoutCalculator* calc /* src: GUESS (high) */, hkTrackerTypeTreeNode* type /* name src: FO4_PDB */) {
+    hkTrackerLayoutCalculator* self = calc;
     long long result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&self->layoutMap.elem, (unsigned long long)type, 0);
     if (!result) {
-        result = hkTrackerLayoutCalculator_createLayout((long long)a1, (unsigned long long)type);
-        long long v6 = result;
+        result = hkTrackerLayoutCalculator_createLayout((long long)calc, (unsigned long long)type);
+        long long created = result;
         if (result) {
             hkMapBase_insert_a6a60((Map*)&self->layoutMap.elem, hkContainerHeapAllocator_s_alloc, (unsigned long long)type, result);
-            return (hkTrackerTypeLayout*)v6;
+            return (hkTrackerTypeLayout*)created;
         }
     }
     return (hkTrackerTypeLayout*)result;

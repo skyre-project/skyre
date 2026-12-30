@@ -110,24 +110,25 @@ struct Val {
 };
 }
 
-extern "C" long long sub_140d26aa0(long long a1, unsigned char* resultOut /* src: GUESS (medium) */, long long a3, GASEnvironment* environment, char* a5, long long a6, long long methodName /* src: GUESS (medium) */) {
-    int v7 = 0;
-    if (a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_140d26aa0(long long callee /* src: GUESS (low) */, unsigned char* resultOut /* src: GUESS (medium) */, long long targetRef /* src: GUESS (low) */, GASEnvironment* environment, char* formatStr /* src: GUESS (low) */, long long argsBase /* src: GUESS (low) */, long long methodName /* src: GUESS (medium) */) {
+    int argCount = 0;
+    if (formatStr) {
         int stackPages = *(uint64_t*)&environment->Stack_Pages_Size;
         Struct_140d26aa0_v11* stack = (Struct_140d26aa0_v11*)&environment->Stack;
         long long unk18 = (long long)environment->Stack_pPageStart;
-        char formatChar = *a5;
-        char* cursor = a5 + 1;
+        char formatChar = *formatStr;
+        char* cursor = formatStr + 1;
         int oldStackTop = ((stack->unk00 - unk18) >> 5) + 0x20 * stackPages - 0x20;
         int saved = oldStackTop;
         if (formatChar) {
             unsigned long long separatorMask = 0x100100000200ull;
-            long long* srcCursor = (long long*)(a6 - 8);
+            long long* srcCursor = (long long*)(argsBase - 8);
             for (;;) {
                 const char* errorFormat = 0;
-                int v18 = 0;
+                int badChar = 0;
                 if (formatChar != 0x25) {
-                    v18 = formatChar;
+                    badChar = formatChar;
                     errorFormat = "Error: InvokeParsed('%s','%s') - invalid char '%c'\n";
                 } else {
                     char c = *cursor++;
@@ -141,11 +142,11 @@ extern "C" long long sub_140d26aa0(long long a1, unsigned char* resultOut /* src
                         break;
                     }
                     case 'u': {
-                        char* v21 = Push((long long)stack);
-                        Val v44;
-                        v44.b[0] = 0;
-                        GASValue_ctor_0b700(v21, &v44);
-                        GASValue_dtor(&v44);
+                        char* pushedSlot = Push((long long)stack);
+                        Val swapVal;
+                        swapVal.b[0] = 0;
+                        GASValue_ctor_0b700(pushedSlot, &swapVal);
+                        GASValue_dtor(&swapVal);
                         break;
                     }
                     case 'n': {
@@ -179,7 +180,7 @@ extern "C" long long sub_140d26aa0(long long a1, unsigned char* resultOut /* src
                             long long stringNode = GASStringManager_CreateStringNode_0a300(*(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager, *++srcCursor);
                             PushString((long long)stack, stringNode);
                         } else {
-                            v18 = c2;
+                            badChar = c2;
                             errorFormat = "Error: InvokeParsed('%s','%s') - invalid format '%%l%c'\n";
                         }
                         break;
@@ -187,7 +188,7 @@ extern "C" long long sub_140d26aa0(long long a1, unsigned char* resultOut /* src
                     case 'h': {
                         char c2 = *cursor++;
                         if (c2 != 'f') {
-                            v18 = c2;
+                            badChar = c2;
                             errorFormat = "Error: InvokeParsed('%s','%s') - invalid format '%%h%c'\n";
                         } else {
                             double unk08 = *(double*)&srcCursor[1];
@@ -199,13 +200,13 @@ extern "C" long long sub_140d26aa0(long long a1, unsigned char* resultOut /* src
                         break;
                     }
                     default:
-                        v18 = c;
+                        badChar = c;
                         errorFormat = "Error: InvokeParsed('%s','%s') - invalid format '%%%c'\n";
                         break;
                     }
                 }
                 if (errorFormat)
-                    GASEnvironment_LogScriptError((long long)environment, errorFormat, methodName, a5, v18);
+                    GASEnvironment_LogScriptError((long long)environment, errorFormat, methodName, formatStr, badChar);
                 {
                     unsigned char separatorChar = *(unsigned char*)cursor;
                     if (separatorChar) {
@@ -228,38 +229,38 @@ extern "C" long long sub_140d26aa0(long long a1, unsigned char* resultOut /* src
             }
         }
         int index = 0;
-        v7 = 0x20 * stackPages + (int)((stack->unk00 - unk18) >> 5) - oldStackTop - 0x20;
-        if (v7 >> 1 > 0) {
+        argCount = 0x20 * stackPages + (int)((stack->unk00 - unk18) >> 5) - oldStackTop - 0x20;
+        if (argCount >> 1 > 0) {
             int firstArgument = oldStackTop + 1;
             do {
-                unsigned mirroredIndex = v7 + oldStackTop - index;
-                long long v37 = 0;
+                unsigned mirroredIndex = argCount + oldStackTop - index;
+                long long srcSlot = 0;
                 unsigned stackTopIndex = ((long long)(stack->unk00 - stack->unk08) >> 5) + 0x20 * stack->unk28 - 0x20;
                 if (mirroredIndex <= stackTopIndex)
-                    v37 = ((long long*)stack->unk20)[((unsigned long long)mirroredIndex >> 5)] + 0x20LL * (mirroredIndex & 0x1F);
-                long long v39 = 0;
+                    srcSlot = ((long long*)stack->unk20)[((unsigned long long)mirroredIndex >> 5)] + 0x20LL * (mirroredIndex & 0x1F);
+                long long dstSlot = 0;
                 if (firstArgument + index <= stackTopIndex)
-                    v39 = ((long long*)environment->Stack_Pages_Data)[((unsigned long long)(unsigned)(firstArgument + index) >> 5)] +
+                    dstSlot = ((long long*)environment->Stack_Pages_Data)[((unsigned long long)(unsigned)(firstArgument + index) >> 5)] +
                           0x20LL * (((char)firstArgument + (char)index) & 0x1F);
-                Val v44;
-                GASValue_ctor_0b700(&v44, (void*)v39);
-                GASValue_assign((void*)v39, (void*)v37);
-                GASValue_assign((void*)v37, &v44);
-                GASValue_dtor(&v44);
+                Val swapVal;
+                GASValue_ctor_0b700(&swapVal, (void*)dstSlot);
+                GASValue_assign((void*)dstSlot, (void*)srcSlot);
+                GASValue_assign((void*)srcSlot, &swapVal);
+                GASValue_dtor(&swapVal);
                 oldStackTop = saved;
                 ++index;
-            } while (index < (v7 >> 1));
+            } while (index < (argCount >> 1));
         }
     }
-    long long* v40 = (long long*)&environment->Stack;
-    unsigned char i = GAS_Invoke_26750(a1, resultOut, a3, (long long)environment, v7,
+    long long* stackRef = (long long*)&environment->Stack;
+    unsigned char i = GAS_Invoke_26750(callee, resultOut, targetRef, (long long)environment, argCount,
                                        0x20 * *(uint64_t*)&environment->Stack_Pages_Size - 0x20 + (unsigned)(((long long)(*(void**)&environment->Stack) - (long long)environment->Stack_pPageStart) >> 5),
                                        methodName);
-    for (; v7; --v7) {
-        GASValue_dtor((void*)*v40);
-        *v40 -= 0x20;
+    for (; argCount; --argCount) {
+        GASValue_dtor((void*)*stackRef);
+        *stackRef -= 0x20;
         if ((unsigned long long)(*(void**)&environment->Stack) < (unsigned long long)environment->Stack_pPageStart)
-            GASPagedStack_GASValue_32_PopPage(v40);
+            GASPagedStack_GASValue_32_PopPage(stackRef);
     }
     return i;
 }

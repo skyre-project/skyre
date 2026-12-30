@@ -129,7 +129,8 @@ struct Holder {
 };
 }
 
-extern "C" void* sub_1413b6370(Struct_1413b6370_self* self, void* req /* src: GUESS (medium) */, void* a3, long long* a4, long long* callback /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_1413b6370(Struct_1413b6370_self* self, void* req /* src: GUESS (medium) */, void* a3, long long* initialValue /* src: GUESS (low) */, long long* callback /* src: GUESS (low) */) {
     bnet_TaskList_ctor(self);
     char* unk18 = (char*)&self->unk18;
     self->unk00 = vtbl_141ae8860;
@@ -158,7 +159,7 @@ extern "C" void* sub_1413b6370(Struct_1413b6370_self* self, void* req /* src: GU
     callback[1] = 0;
     self->unk158 = 0;
     self->unk160 = 0;
-    self->unk168 = *a4;
+    self->unk168 = *initialValue;
     self->unk170 = 0;
     ((Struct_1413b6370_unk148*)self->unk148)->unk78 = self->unk128;
     self->unk174 = 0x3f800000u;
@@ -182,16 +183,16 @@ extern "C" void* sub_1413b6370(Struct_1413b6370_self* self, void* req /* src: GU
     q->unk00 = vtbl_141ad7ed8;
     FnOwner callbackHolder = {(char*)q, bnet_DeleteObject_a8fe0};
     void* r = g_bnet_ModDetails_dtor_pItem(0x23040);
-    FnOwner v14 = {bnet_Account_RetrieveExternalAccountRequest_ctor(r, req, a3, &callbackHolder), bnet_DeleteObject_b61e0};
+    FnOwner requestOwner = {bnet_Account_RetrieveExternalAccountRequest_ctor(r, req, a3, &callbackHolder), bnet_DeleteObject_b61e0};
     Holder holder;
     holder.a = 0;
     holder.b = 0;
-    long long* httpTask = bnet_MakeHttpTask(&holder, &v14, 0);
-    long long v18[2];
-    v18[0] = httpTask[0];
-    v18[1] = httpTask[1];
+    long long* httpTask = bnet_MakeHttpTask(&holder, &requestOwner, 0);
+    long long taskPair[2];
+    taskPair[0] = httpTask[0];
+    taskPair[1] = httpTask[1];
     httpTask[0] = 0;
     httpTask[1] = 0;
-    bnet_TaskList_AddTask(unk18, v18);
+    bnet_TaskList_AddTask(unk18, taskPair);
     return self;
 }

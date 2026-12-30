@@ -55,9 +55,10 @@ struct Node {
 };
 }
 
-extern "C" char sub_140e14f00(LPCRITICAL_SECTION lpCriticalSection, Struct_140e14f00_a2* a2, DWORD a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140e14f00(LPCRITICAL_SECTION lpCriticalSection, Struct_140e14f00_a2* waiter /* src: GUESS (medium) */, DWORD timeoutMs /* src: GUESS (medium) */) {
     char r;
-    unsigned long long v7;
+    unsigned long long releaseCount;
     Struct_140e14f00_lc* lc;
     Struct_140e14f00_obj* obj;
     Node* di;
@@ -67,14 +68,14 @@ extern "C" char sub_140e14f00(LPCRITICAL_SECTION lpCriticalSection, Struct_140e1
     Node* fl;
     Node* nx2;
     Node* fl2;
-    DWORD v14;
-    unsigned long long v13;
-    unsigned long long v20;
-    Struct_140e14f00_obj* v21;
+    DWORD waitResult;
+    unsigned long long remaining;
+    unsigned long long pendingWaits;
+    Struct_140e14f00_obj* waitTarget;
 
     r = 0;
-    v7 = a2->unk20->unk0C;
-    if (!(unsigned)v7)
+    releaseCount = waiter->unk20->unk0C;
+    if (!(unsigned)releaseCount)
         return 0;
     lc = (Struct_140e14f00_lc*)lpCriticalSection;
     EnterCriticalSection(lpCriticalSection);
@@ -101,22 +102,22 @@ extern "C" char sub_140e14f00(LPCRITICAL_SECTION lpCriticalSection, Struct_140e1
     lc->unk38 = di;
     LeaveCriticalSection(lpCriticalSection);
 
-    obj = (Struct_140e14f00_obj*)a2->unk20;
+    obj = (Struct_140e14f00_obj*)waiter->unk20;
     obj->unk0C = 0;
     if (obj->unk08 == 0) {
         ReleaseSemaphore((HANDLE)obj->unk00, 1, nullptr);
     } else {
-        v13 = v7;
+        remaining = releaseCount;
         do {
-            ReleaseMutex(*(HANDLE*)(a2->unk20));
-            --v13;
-        } while (v13);
+            ReleaseMutex(*(HANDLE*)(waiter->unk20));
+            --remaining;
+        } while (remaining);
     }
-    sub_140d759a0((char*)a2);
-    a3 = (a3 == 0xFFFFFFFFu) ? 0xFFFFFFFFu : a3;
-    v14 = WaitForSingleObject(di->ev, a3);
+    sub_140d759a0((char*)waiter);
+    timeoutMs = (timeoutMs == 0xFFFFFFFFu) ? 0xFFFFFFFFu : timeoutMs;
+    waitResult = WaitForSingleObject(di->ev, timeoutMs);
     EnterCriticalSection(lpCriticalSection);
-    if (v14 & 0xFFFFFF7Fu) {
+    if (waitResult & 0xFFFFFF7Fu) {
         n = (Node*)lc->unk30;
         if (n) {
             while (n != di) {
@@ -147,12 +148,12 @@ LABEL_28:
     lc->unk28 = di;
     LeaveCriticalSection(lpCriticalSection);
 
-    v20 = v7;
+    pendingWaits = releaseCount;
     do {
-        v21 = (Struct_140e14f00_obj*)a2->unk20;
-        if (!WaitForSingleObject((HANDLE)v21->unk00, 0xFFFFFFFFu))
-            ++v21->unk0C;
-        --v20;
-    } while (v20);
+        waitTarget = (Struct_140e14f00_obj*)waiter->unk20;
+        if (!WaitForSingleObject((HANDLE)waitTarget->unk00, 0xFFFFFFFFu))
+            ++waitTarget->unk0C;
+        --pendingWaits;
+    } while (pendingWaits);
     return r;
 }

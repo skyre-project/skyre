@@ -8,14 +8,14 @@ extern "C" void bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long lon
 extern "C" void bnet_JsonValue_FreeCallback(char* a);  // 1414261c0
 extern "C" void* (*DAT_143356368)(unsigned long long);
 
-extern "C" void* sub_14142a9b0(long long** a1, void** out /* src: GUESS (medium) */, char* a3) {
+extern "C" void* sub_14142a9b0(long long** context /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */) {
     // FIX (audit constlocal): one 16-byte out record -- retail zeroes [rsp+0x28] and
     // [rsp+0x30], passes lea r8,[rsp+0x28] and copies both qwords out after the call. Two separate locals let the
     // compiler fold the second to 0.
     struct {
         unsigned long long a, b;
     } rec = {0, 0};
-    bnet_JsonNode_ReadStringView((void*)**a1, a3, &rec.a);
+    bnet_JsonNode_ReadStringView((void*)**context, path, &rec.a);
     unsigned long long& textStart = rec.a;
     unsigned long long& textLength = rec.b;
     unsigned long long* newValue = (unsigned long long*)g_bnet_ModDetails_dtor_pItem(0x10);

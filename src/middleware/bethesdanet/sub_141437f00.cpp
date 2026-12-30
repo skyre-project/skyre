@@ -16,7 +16,7 @@ extern "C" char DAT_141b16e58[];
 extern "C" char DAT_141b16ea0[];
 extern "C" char str_141b0cb74[];
 extern "C" void SessionTokenRequest_ctor(void* self, const char* s, int z, void* p, unsigned int n);  // 14145a330
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0

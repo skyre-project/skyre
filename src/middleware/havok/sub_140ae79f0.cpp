@@ -12,35 +12,36 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140ae79f0(Obj* self) {
     hkbClipGenerator* a = (hkbClipGenerator*)self;
     *(void**)a = hkbClipGenerator_vftable;
-    void* v5 = a->mirroredAnimation;
-    if (v5)
-        hkReferencedObject_RemoveReference((RefObj*)v5);
-    unsigned int v6 = a->echos.capacityAndFlags;
+    void* mirrorRef = a->mirroredAnimation;
+    if (mirrorRef)
+        hkReferencedObject_RemoveReference((RefObj*)mirrorRef);
+    unsigned int echoCapacity = a->echos.capacityAndFlags;
     a->echos.size = 0;
-    if ((int)v6 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a->echos.data, (v6 & 0x3fffffffu) << 4);
+    if ((int)echoCapacity >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a->echos.data, (echoCapacity & 0x3fffffffu) << 4);
     a->echos.data = 0;
     a->echos.capacityAndFlags = 0x80000000u;
-    hkbClipTriggerArray* v7 = a->originalTriggers;
-    if (v7)
-        hkReferencedObject_RemoveReference((RefObj*)v7);
+    hkbClipTriggerArray* originalRef = a->originalTriggers;
+    if (originalRef)
+        hkReferencedObject_RemoveReference((RefObj*)originalRef);
     a->originalTriggers = 0;
-    hkaDefaultAnimationControl* v8 = a->animationControl;
-    if (v8)
-        hkReferencedObject_RemoveReference((RefObj*)v8);
+    hkaDefaultAnimationControl* controlRef = a->animationControl;
+    if (controlRef)
+        hkReferencedObject_RemoveReference((RefObj*)controlRef);
     a->animationControl = 0;
-    unsigned int v9 = a->animDatas.capacityAndFlags;
+    unsigned int animCapacity = a->animDatas.capacityAndFlags;
     a->animDatas.size = 0;
-    if ((int)v9 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a->animDatas.data, 0xE0u * (v9 & 0x3fffffffu));
+    if ((int)animCapacity >= 0)
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a->animDatas.data, 0xE0u * (animCapacity & 0x3fffffffu));
     a->animDatas.data = 0;
     a->animDatas.capacityAndFlags = 0x80000000u;
-    hkbClipTriggerArray* v10 = a->triggers;
-    if (v10)
-        hkReferencedObject_RemoveReference((RefObj*)v10);
+    hkbClipTriggerArray* triggersRef = a->triggers;
+    if (triggersRef)
+        hkReferencedObject_RemoveReference((RefObj*)triggersRef);
     a->triggers = 0;
     hkStringPtr_dtor(&a->animationName);
     hkStringPtr_dtor(&a->name);

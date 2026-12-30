@@ -17,17 +17,18 @@ extern "C" void hkMapBase_dtor();  // 140aa6510
 extern "C" void* DAT_1420bce08;
 extern "C" char DAT_141820b98[];
 
-extern "C" void** sub_140ab4f80(hkTrackerTypeTreeTextCache* a1) {
-    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&a1->map, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void** sub_140ab4f80(hkTrackerTypeTreeTextCache* self /* src: GUESS (high) */) {
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&self->map, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor();
-    int v2 = a1->typeNames.capacityAndFlags;
-    a1->typeNames.size = 0;
-    if (v2 >= 0) {
+    int capacity = self->typeNames.capacityAndFlags;
+    self->typeNames.size = 0;
+    if (capacity >= 0) {
         (*(void (**)(void*, void*, unsigned int))((Struct_140ab4f80_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
-            &hkContainerHeapAllocator_s_alloc, a1->typeNames.data, v2 & 0x3fffffff);
+            &hkContainerHeapAllocator_s_alloc, self->typeNames.data, capacity & 0x3fffffff);
     }
-    a1->typeNames.data = 0;
-    a1->typeNames.capacityAndFlags = 0x80000000;
-    *(void**)a1 = hkBaseObject_vftable;
+    self->typeNames.data = 0;
+    self->typeNames.capacityAndFlags = 0x80000000;
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

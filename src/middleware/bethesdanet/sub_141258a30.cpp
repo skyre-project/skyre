@@ -38,8 +38,8 @@ extern "C" char str_141acd350[];
 extern "C" char DAT_141acd328[];
 extern "C" char DAT_141acd380[];
 
-extern "C" void* sub_141258a30(void* a1, Struct_141258a30_src* src) {
-    Struct_141258a30_self* self = (Struct_141258a30_self*)a1;
+extern "C" void* sub_141258a30(void* dest /* src: GUESS (medium) */, Struct_141258a30_src* src) {
+    Struct_141258a30_self* self = (Struct_141258a30_self*)dest;
     self->unk08 = 0;
     self->unk10 = 0;
     char* p = (char*)&src->unk10;
@@ -51,10 +51,10 @@ extern "C" void* sub_141258a30(void* a1, Struct_141258a30_src* src) {
             if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
                 bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
         }
-        return a1;
+        return dest;
     }
     if (n == 0)
-        return a1;
+        return dest;
     unsigned long long used = self->unk08;
     bool fits = (used + n) <= 0x7ffULL;
     FixedString_WarnUnless_5a420(self, fits, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
@@ -64,5 +64,5 @@ extern "C" void* sub_141258a30(void* a1, Struct_141258a30_src* src) {
     crt_memcpy_s_5ab80((char*)&self->unk10 + self->unk08, n, p, n);
     self->unk08 += n;
     ((char*)self)[0x10 + self->unk08] = 0;
-    return a1;
+    return dest;
 }

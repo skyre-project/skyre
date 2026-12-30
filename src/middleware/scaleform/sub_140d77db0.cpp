@@ -13,13 +13,13 @@ static_assert(sizeof(Struct_140d77db0_o) == 0x18, "Struct_140d77db0_o layout");
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
-extern "C" void sub_140d77db0(void** a1) {
+extern "C" void sub_140d77db0(void** nodeSlots /* src: GUESS (high) */) {
     int n = 0x9d;
     do {
-        Struct_140d77db0_o* o = (Struct_140d77db0_o*)*a1;
+        Struct_140d77db0_o* o = (Struct_140d77db0_o*)*nodeSlots;
         if (--o->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)o);
-        *a1++ = 0;
+        *nodeSlots++ = 0;
         --n;
     } while (n);
 }

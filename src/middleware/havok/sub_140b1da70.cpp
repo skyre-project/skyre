@@ -27,12 +27,12 @@ struct IndexTable {
 
 extern "C" void sub_140b1da70(
     int a1,
-    const float* a2,
-    int a3,
-    const IndexTable* a4,
-    float a5,
-    float* a6) {
-    bool no_map = (a4->count == 0);
+    const float* source /* src: GUESS (medium) */,
+    int boundCount /* src: GUESS (medium) */,
+    const IndexTable* indexTable /* src: GUESS (medium) */,
+    float weight /* src: GUESS (medium) */,
+    float* dest /* src: GUESS (medium) */) {
+    bool no_map = (indexTable->count == 0);
     int i = 0;
     float magic = kFloat_3p40282e38;
     __m128 one = _mm_set_ss(kFloat_1_copy10);
@@ -40,39 +40,39 @@ extern "C" void sub_140b1da70(
     if (a1 >= 4) {
         int i2 = 2;
         int64_t byte_off = 0;
-        const float* src = a2 + 2;
+        const float* src = source + 2;
         int limit = a1 - 3;
         do {
-            int idx0 = no_map ? i : *(const int16_t*)((const char*)a4->indices + byte_off);
-            if (idx0 < a3) {
-                float cur = a6[idx0];
+            int idx0 = no_map ? i : *(const int16_t*)((const char*)indexTable->indices + byte_off);
+            if (idx0 < boundCount) {
+                float cur = dest[idx0];
                 int neq = (cur != magic) ? 1 : 0;
                 float factor = _mm_cvtss_f32(_mm_min_ss(_mm_cvtsi32_ss(_mm_setzero_ps(), neq), one));
-                a6[idx0] = (factor * cur) + (a5 * src[-2]);
+                dest[idx0] = (factor * cur) + (weight * src[-2]);
             }
 
-            int idx1 = no_map ? (i2 - 1) : *(const int16_t*)&((Struct_140b1da70_indices*)((char*)a4->indices + byte_off))->unk02;
-            if (idx1 < a3) {
-                float cur = a6[idx1];
+            int idx1 = no_map ? (i2 - 1) : *(const int16_t*)&((Struct_140b1da70_indices*)((char*)indexTable->indices + byte_off))->unk02;
+            if (idx1 < boundCount) {
+                float cur = dest[idx1];
                 int neq = (cur != magic) ? 1 : 0;
                 float factor = _mm_cvtss_f32(_mm_min_ss(_mm_cvtsi32_ss(_mm_setzero_ps(), neq), one));
-                a6[idx1] = (factor * cur) + (a5 * src[-1]);
+                dest[idx1] = (factor * cur) + (weight * src[-1]);
             }
 
-            int idx2 = no_map ? i2 : *(const int16_t*)&((Struct_140b1da70_indices*)((char*)a4->indices + byte_off))->unk04;
-            if (idx2 < a3) {
-                float cur = a6[idx2];
+            int idx2 = no_map ? i2 : *(const int16_t*)&((Struct_140b1da70_indices*)((char*)indexTable->indices + byte_off))->unk04;
+            if (idx2 < boundCount) {
+                float cur = dest[idx2];
                 int neq = (cur != magic) ? 1 : 0;
                 float factor = _mm_cvtss_f32(_mm_min_ss(_mm_cvtsi32_ss(_mm_setzero_ps(), neq), one));
-                a6[idx2] = (factor * cur) + (a5 * src[0]);
+                dest[idx2] = (factor * cur) + (weight * src[0]);
             }
 
-            int idx3 = no_map ? (i2 + 1) : *(const int16_t*)&((Struct_140b1da70_indices*)((char*)a4->indices + byte_off))->unk06;
-            if (idx3 < a3) {
-                float cur = a6[idx3];
+            int idx3 = no_map ? (i2 + 1) : *(const int16_t*)&((Struct_140b1da70_indices*)((char*)indexTable->indices + byte_off))->unk06;
+            if (idx3 < boundCount) {
+                float cur = dest[idx3];
                 int neq = (cur != magic) ? 1 : 0;
                 float factor = _mm_cvtss_f32(_mm_min_ss(_mm_cvtsi32_ss(_mm_setzero_ps(), neq), one));
-                a6[idx3] = (factor * cur) + (a5 * src[1]);
+                dest[idx3] = (factor * cur) + (weight * src[1]);
             }
 
             byte_off += 8;
@@ -84,14 +84,14 @@ extern "C" void sub_140b1da70(
 
     if (i < a1) {
         int64_t byte_off = 2LL * i;
-        const float* src = a2 + i;
+        const float* src = source + i;
         do {
-            int idx = no_map ? i : *(const int16_t*)((const char*)a4->indices + byte_off);
-            if (idx < a3) {
-                float cur = a6[idx];
+            int idx = no_map ? i : *(const int16_t*)((const char*)indexTable->indices + byte_off);
+            if (idx < boundCount) {
+                float cur = dest[idx];
                 int neq = (cur != magic) ? 1 : 0;
                 float factor = _mm_cvtss_f32(_mm_min_ss(_mm_cvtsi32_ss(_mm_setzero_ps(), neq), one));
-                a6[idx] = (factor * cur) + (a5 * (*src));
+                dest[idx] = (factor * cur) + (weight * (*src));
             }
             byte_off += 2;
             ++src;

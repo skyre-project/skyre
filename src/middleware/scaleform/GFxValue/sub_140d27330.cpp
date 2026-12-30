@@ -46,29 +46,30 @@ struct Struct_140d27330_v7 {
 };
 static_assert(sizeof(Struct_140d27330_v7) == 0x10, "Struct_140d27330_v7 layout");
 }
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d27330(long long* self, long long* key /* src: GUESS (medium) */) {
     long long foundEntry = 0;
     Struct_140d27330_v2* tableData = (Struct_140d27330_v2*)*self;
-    long long searchedNode, unk08, slotIndex, v6;
+    long long searchedNode, unk08, slotIndex, nextSlot;
     Struct_140d27330_v7* entry;
     if (!tableData) goto L10;
     searchedNode = *key;
     unk08 = tableData->unk08;
-    v6 = (unsigned long long)((Struct_140d27330_v3*)searchedNode)->unk14 & (unsigned long long)unk08;
-    slotIndex = v6;
-    entry = (Struct_140d27330_v7*)&((Struct_140d27330_tableData_el*)tableData)[v6].unk10[0];
-    if (entry->unk00 == -2 || ((unsigned long long)((Struct_140d27330_v3*)entry->unk08)->unk14 & (unsigned long long)unk08) != (unsigned long long)v6)
+    nextSlot = (unsigned long long)((Struct_140d27330_v3*)searchedNode)->unk14 & (unsigned long long)unk08;
+    slotIndex = nextSlot;
+    entry = (Struct_140d27330_v7*)&((Struct_140d27330_tableData_el*)tableData)[nextSlot].unk10[0];
+    if (entry->unk00 == -2 || ((unsigned long long)((Struct_140d27330_v3*)entry->unk08)->unk14 & (unsigned long long)unk08) != (unsigned long long)nextSlot)
         goto L10;
     for (;;) {
         Struct_140d27330_v8* entryNode = (Struct_140d27330_v8*)entry->unk08;
         if (((unsigned long long)entryNode->unk14 & (unsigned long long)unk08) == (unsigned long long)slotIndex && (long long)entryNode == searchedNode)
             break;
-        v6 = entry->unk00;
-        if (v6 == -1) goto L10;
-        entry = (Struct_140d27330_v7*)&((Struct_140d27330_tableData_el*)tableData)[v6].unk10[0];
+        nextSlot = entry->unk00;
+        if (nextSlot == -1) goto L10;
+        entry = (Struct_140d27330_v7*)&((Struct_140d27330_tableData_el*)tableData)[nextSlot].unk10[0];
     }
-    if (v6 >= 0)
-        foundEntry = (unsigned long long)&((Struct_140d27330_tableData_el*)tableData)[v6].unk18[0];
+    if (nextSlot >= 0)
+        foundEntry = (unsigned long long)&((Struct_140d27330_tableData_el*)tableData)[nextSlot].unk18[0];
 L10:
     return foundEntry ? foundEntry + 8 : 0;
 }

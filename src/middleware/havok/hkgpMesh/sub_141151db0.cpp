@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_141151db0_caster) == 0x40, "Struct_141151db0_caster 
 }
 
 // checkPointInsideTriangle: src: GUESS (medium) (name from matching code, , hkGeometryProcessing::checkPointInsideTriangle; no declaration in the project)
-extern "C" bool hkGeometryProcessing_checkPointInsideTriangle(void* point, void* v0, void* v1, void* v2, float epsilon /* src: GUESS (medium) */);  // 141122640
+extern "C" bool hkGeometryProcessing_checkPointInsideTriangle(void* point, void* triA, void* triB, void* triC, float epsilon /* src: GUESS (medium) */);  // 141122640
 
 // src: GUESS (medium) (lane 0 of a 16-byte constant; the numerator of the plane distance)
 extern "C" float DAT_1419ba4b0;

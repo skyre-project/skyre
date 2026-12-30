@@ -136,18 +136,18 @@ struct StrView {
 
 }  // namespace
 
-extern "C" bool sub_141330670(void* a1, unsigned long long* a2) {
+extern "C" bool sub_141330670(void* a1, unsigned long long* record /* src: GUESS (medium) */) {
     (void)a1;
-    BSPlatform_LogOperationResult_Stripped(a2[0], a2[3], &a2[4]);
-    void* reqBase = BSPlatform_BSAsyncRequestMap_Find(a2[0]);
+    BSPlatform_LogOperationResult_Stripped(record[0], record[3], &record[4]);
+    void* reqBase = BSPlatform_BSAsyncRequestMap_Find(record[0]);
     if (!reqBase)
         return false;
 
     Struct_141330670_req* req = (Struct_141330670_req*)RTDynamicCast_a97da(reqBase, 0, desc_14217baf8, desc_14217be20, 0);
     if (req) {
-        int status = BSPlatform_GetBNetResultFromError(a2[3]);
+        int status = BSPlatform_GetBNetResultFromError(record[3]);
         UserContentArray arr;
-        Struct_141330670_listObj* listObj = (Struct_141330670_listObj*)a2[1];
+        Struct_141330670_listObj* listObj = (Struct_141330670_listObj*)record[1];
         if (!status && listObj) {
             char* cur = listObj->unk28;
             char* end = cur + 0x5768 * ((listObj->unk30 - cur) / 0x5768);
@@ -179,11 +179,11 @@ extern "C" bool sub_141330670(void* a1, unsigned long long* a2) {
 
         void* callable = req->unk80;
         if (callable) {
-            unsigned long long keyCopy = a2[0];
+            unsigned long long keyCopy = record[0];
             int statusCopy = status;
             (*(void (**)(void*, int*, unsigned long long*, UserContentArray*))(*(char**)callable + 0x10))(
                 callable, &statusCopy, &keyCopy, &arr);
         }
     }
-    return BSPlatform_BSAsyncRequestMap_Remove(a2[0]);
+    return BSPlatform_BSAsyncRequestMap_Remove(record[0]);
 }

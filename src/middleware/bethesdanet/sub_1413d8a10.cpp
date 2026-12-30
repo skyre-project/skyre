@@ -14,11 +14,11 @@ struct ClearOnExit {
 };
 }
 
-// sub_1413d8a10: if (a1[1]) a1[1](*a1); then *a1 = 0
-extern "C" void sub_1413d8a10(void** a1) {
+// sub_1413d8a10: if (self[1]) self[1](*self); then *self = 0
+extern "C" void sub_1413d8a10(void** self /* src: GUESS (medium) */) {
     ClearOnExit g;
-    g.p = a1;
-    void (*fn)(void*) = (void (*)(void*))a1[1];
+    g.p = self;
+    void (*fn)(void*) = (void (*)(void*))self[1];
     if (fn)
-        fn(*a1);
+        fn(*self);
 }

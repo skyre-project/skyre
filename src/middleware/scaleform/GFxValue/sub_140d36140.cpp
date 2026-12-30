@@ -13,8 +13,8 @@ struct Struct_140d36140_p {
 };
 static_assert(sizeof(Struct_140d36140_p) == 0x25E8, "Struct_140d36140_p layout");
 }
-extern "C" unsigned int sub_140d36140(GFxCharacter* a1) {
-    char* self = (char*)a1 - 0x18;
+extern "C" unsigned int sub_140d36140(GFxCharacter* character /* src: GUESS (high) */) {
+    char* self = (char*)character - 0x18;
     Struct_140d36140_p* p = (Struct_140d36140_p*)(*(char* (**)(void*))(*(char**)self + 0xA8))(self);
     return (unsigned int)(bool)(((p->unk25E0) & 0x40) == 0);
 }

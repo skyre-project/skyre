@@ -26,16 +26,17 @@ struct TagScope {
 }
 
 struct Opaque_1410c3600_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_1410c3600(hkGenericConstraintCinfo* self, void* oldData /* src: GUESS (medium) */, Opaque_1410c3600_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1410c3600(hkGenericConstraintCinfo* self, void* oldData /* src: GUESS (medium) */, Opaque_1410c3600_a3* cloneOpts /* src: GUESS (medium) */) {
     void* genericConstraintData = oldData;
     char* tls = ((char**)__readgsqword(0x58))[g_tls_index];
-    int* v4 = (int*)(tls + 0x768);
-    TagScope g(v4, 0x32);
+    int* tagSlot = (int*)(tls + 0x768);
+    TagScope g(tagSlot, 0x32);
     if (!oldData) {
         hkMemoryAllocator* allocator = (hkMemoryAllocator*)(*(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));
         hkpGenericConstraintData* memory = (hkpGenericConstraintData*)allocator->blockAlloc(0x80);
         memory->memSizeAndFlags = 0x80;
         genericConstraintData = hkpGenericConstraintData_ctor_78760(memory);
     }
-    hkConstraintCinfo_CloneData(self, genericConstraintData, a3);
+    hkConstraintCinfo_CloneData(self, genericConstraintData, cloneOpts);
 }

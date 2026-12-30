@@ -31,6 +31,7 @@ typedef unsigned long long (*Fn0EFF)(char*, char*);
 typedef char* (*Fn27D70)(char*);
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140dbf670(GASFnCall* fnCall) {
     GASValue* resultValue = fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultValue);
@@ -40,8 +41,8 @@ extern "C" void sub_140dbf670(GASFnCall* fnCall) {
     if (unk150) {
         int mouseIndex = 0;
         if (fnCall->NArgs >= 1) {
-            char* v6 = GASFnCall_Arg((char*)fnCall, 0);
-            mouseIndex = ((Fn0EFF)GASValue_ToUInt32)(v6, (char*)fnCall->Env);
+            char* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
+            mouseIndex = ((Fn0EFF)GASValue_ToUInt32)(argumentSlot, (char*)fnCall->Env);
             unk150 = (char*)movieRoot->unk150;
         }
         EventArgs s;

@@ -12,7 +12,7 @@ struct Struct_14144cc80_a1 {
 static_assert(sizeof(Struct_14144cc80_a1) == 0x18, "Struct_14144cc80_a1 layout");
 }
 
-extern "C" char* std_vector_Reallocate_4c510(void* a1, long long a2);  // 14144c510
+extern "C" char* std_vector_Reallocate_4c510(void* allocator, long long count);  // 14144c510
 extern "C" __declspec(noreturn) void std_vector_Xlen_74160();
 
 extern "C" void sub_14144cc80(Struct_14144cc80_a1* object /* src: GUESS (low) */, unsigned long long newCount /* src: GUESS (medium) */) {

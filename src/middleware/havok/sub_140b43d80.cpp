@@ -40,35 +40,36 @@ inline float sum3(__m128 p) {
 inline __m128 bc(float f) { return _mm_shuffle_ps(_mm_set_ss(f), _mm_set_ss(f), 0); }
 }
 
-extern "C" int sub_140b43d80(__m128* a1, unsigned short* a2, unsigned char* a3, __m128* a4, __m128* columns /* src: GUESS (medium) */,
-                             void* a6, __m128* mat /* src: GUESS (medium) */, __m128* a8) {
-    int type = a1[2].m128_u8[0xA];
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int sub_140b43d80(__m128* shapeData /* src: GUESS (low) */, unsigned short* vertIdx /* src: GUESS (low) */, unsigned char* vertCount /* src: GUESS (low) */, __m128* vertPos /* src: GUESS (low) */, __m128* columns /* src: GUESS (medium) */,
+                             void* shapeRef /* src: GUESS (low) */, __m128* mat /* src: GUESS (medium) */, __m128* outHit /* src: GUESS (low) */) {
+    int type = shapeData[2].m128_u8[0xA];
     if (type == 6) return 2;
-    unsigned int cnt = *a3;
-    int i0 = *a2;
+    unsigned int cnt = *vertCount;
+    int i0 = *vertIdx;
     int e = kNext[i0];
     if (cnt > 1) {
-        int i1 = a2[1];
-        int v17 = kNext[i1];
+        int i1 = vertIdx[1];
+        int nextIdx = kNext[i1];
         if (cnt == 3) {
-            int i2 = a2[2];
+            int i2 = vertIdx[2];
             if (i0 + i2 + i1 == 3) return 2;
-            if (v17 == e) v17 = kNext[i2];
-            *a3 = 2;
-            *a2 = e;
-            a2[1] = v17;
+            if (nextIdx == e) nextIdx = kNext[i2];
+            *vertCount = 2;
+            *vertIdx = e;
+            vertIdx[1] = nextIdx;
         }
-        if (kNext[e + 1] != v17) e = v17;
+        if (kNext[e + 1] != nextIdx) e = nextIdx;
     }
     __m128 r2 = columns[2];
-    __m128 n = *a8;
+    __m128 n = *outHit;
     __m128 lo = _mm_unpacklo_ps(columns[0], columns[1]);
-    __m128 e1 = _mm_sub_ps(a1[5], a1[4]);
+    __m128 e1 = _mm_sub_ps(shapeData[5], shapeData[4]);
     __m128 hi = _mm_unpackhi_ps(columns[0], columns[1]);
     __m128 c0 = _mm_movelh_ps(lo, r2);
     __m128 c1 = _mm_movehl_ps(c0, lo);
     __m128 t0 = _mm_mul_ps(_mm_shuffle_ps(n, n, 0), c0);
-    __m128 e0 = _mm_sub_ps(a1[4], a1[3]);
+    __m128 e0 = _mm_sub_ps(shapeData[4], shapeData[3]);
     __m128 res = n;  // v92
     __m128 nl = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(c1, r2, 0xD4), _mm_shuffle_ps(n, n, 0x55)), t0),
                            _mm_mul_ps(_mm_shuffle_ps(n, n, 0xAA), _mm_shuffle_ps(hi, r2, 0xE4)));  // v28
@@ -76,10 +77,10 @@ extern "C" int sub_140b43d80(__m128* a1, unsigned short* a2, unsigned char* a3, 
     __m128 fn = nrm(cross(e1, e0));  // v39 (face normal)
     __m128 p = _mm_mul_ps(fn, nl);
     float dist = fabsf(sum3(p)) * _mm_cvtss_f32(_mm_shuffle_ps(n, n, 0xFF));  // v41
-    __m128 ed = _mm_sub_ps(a1[kNext[e + 1] + 3], a1[e + 3]);
-    int sel = (a1[2].m128_u16[4] >> (5 * e)) & 0x1F;  // v44
+    __m128 ed = _mm_sub_ps(shapeData[kNext[e + 1] + 3], shapeData[e + 3]);
+    int sel = (shapeData[2].m128_u16[4] >> (5 * e)) & 0x1F;  // v44
     __m128 en = nrm(ed);  // v52 (edge dir)
-    __m128 v93;
+    __m128 transPos;
 
     if (type == 5) {
         float* t = hkpWeldingUtility_m_sinCosTable + 6 * sel;
@@ -93,19 +94,19 @@ extern "C" int sub_140b43d80(__m128* a1, unsigned short* a2, unsigned char* a3, 
         } else {
             k = 0;
         }
-        if (*a3 != 1) {
-            __m128 v72 = _mm_mul_ps(cross(fn, en), bc(t[k + 1]));
-            __m128 v74 = _mm_add_ps(v72, _mm_mul_ps(bc(t[k]), fn));
-            __m128 v82 = nrm(v74);
-            __m128 v83 = _mm_mul_ps(en, nl);
-            __m128 v84 = _mm_mul_ps(v82, nl);
-            float s84 = sum3(v84);
-            float s83 = sum3(v83);
-            __m128 v87 = _mm_add_ps(_mm_mul_ps(bc(s83), en), _mm_mul_ps(bc(s84), v82));
-            tmp = nrm(v87);
+        if (*vertCount != 1) {
+            __m128 crossTerm = _mm_mul_ps(cross(fn, en), bc(t[k + 1]));
+            __m128 blendDir = _mm_add_ps(crossTerm, _mm_mul_ps(bc(t[k]), fn));
+            __m128 unitBlend = nrm(blendDir);
+            __m128 edgeProj = _mm_mul_ps(en, nl);
+            __m128 normalProj = _mm_mul_ps(unitBlend, nl);
+            float s84 = sum3(normalProj);
+            float s83 = sum3(edgeProj);
+            __m128 tangentDir = _mm_add_ps(_mm_mul_ps(bc(s83), en), _mm_mul_ps(bc(s84), unitBlend));
+            tmp = nrm(tangentDir);
             hkVector4_setRotatedDir(&res, columns, &tmp);
-            *a8 = res;
-            ((float*)a8)[3] = dist;
+            *outHit = res;
+            ((float*)outHit)[3] = dist;
             return 1;
         }
         return 0;
@@ -115,25 +116,25 @@ extern "C" int sub_140b43d80(__m128* a1, unsigned short* a2, unsigned char* a3, 
         float s = sum3(p);
         bool hit = type ? (s > t[type]) : !(s >= t[0]);
         if (hit) {
-            __m128 v58 = _mm_add_ps(_mm_mul_ps(cross(fn, en), bc(t[type + 1])), _mm_mul_ps(bc(t[type]), fn));
-            res = nrm(v58);
+            __m128 hitNormal = _mm_add_ps(_mm_mul_ps(cross(fn, en), bc(t[type + 1])), _mm_mul_ps(bc(t[type]), fn));
+            res = nrm(hitNormal);
             hkVector4_setRotatedDir(&res, columns, &res);
-            if (a1[2].m128_i8[0xB]) {
+            if (shapeData[2].m128_i8[0xB]) {
                 __m128 sg = bc(*(const float*)&kSign[type]);
-                hkVector4_setTransformedInversePos(&v93, columns, a4);
-                __m128 v64 = _mm_mul_ps(_mm_sub_ps(v93, a1[3]), _mm_mul_ps(sg, fn));
-                dist = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(sum3(v64)), _mm_set_ss(dist)));
-                *a8 = res;
-                ((float*)a8)[3] = dist;
+                hkVector4_setTransformedInversePos(&transPos, columns, vertPos);
+                __m128 penetration = _mm_mul_ps(_mm_sub_ps(transPos, shapeData[3]), _mm_mul_ps(sg, fn));
+                dist = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(sum3(penetration)), _mm_set_ss(dist)));
+                *outHit = res;
+                ((float*)outHit)[3] = dist;
                 return 1;
             }
-            (*(void (**)(void*, __m128*))(*(char**)a6 + 0x88))(a6, &v93);
-            hkVector4_setTransformedPos_a71c0(&v93, mat, &v93);
-            __m128 v65 = _mm_mul_ps(_mm_sub_ps(*a4, v93), res);
-            float d = sum3(v65);
+            (*(void (**)(void*, __m128*))(*(char**)shapeRef + 0x88))(shapeRef, &transPos);
+            hkVector4_setTransformedPos_a71c0(&transPos, mat, &transPos);
+            __m128 edgeOff = _mm_mul_ps(_mm_sub_ps(*vertPos, transPos), res);
+            float d = sum3(edgeOff);
             if (_mm_movemask_ps(bc(d)) & 1) {
-                *a8 = res;
-                ((float*)a8)[3] = dist;
+                *outHit = res;
+                ((float*)outHit)[3] = dist;
                 return 1;
             }
             return 0;

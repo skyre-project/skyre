@@ -5,10 +5,10 @@
 
 extern "C" void* (*DAT_143356368)(int);
 
-extern "C" unsigned char* sub_1413b79b0(unsigned char* a1, unsigned char* a2) {
+extern "C" unsigned char* sub_1413b79b0(unsigned char* firstByte /* src: GUESS (low) */, unsigned char* secondByte /* src: GUESS (low) */) {
     unsigned char* result = (unsigned char*)g_bnet_ModDetails_dtor_pItem(2);
-    unsigned char ch = *a2;
-    *result = *a1;
+    unsigned char ch = *secondByte;
+    *result = *firstByte;
     result[1] = ch;
     return result;
 }

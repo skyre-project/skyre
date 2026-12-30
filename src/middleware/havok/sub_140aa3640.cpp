@@ -4,9 +4,9 @@
 extern "C" void hkMemoryAllocator_dtor_aa700(void** a);  // 140aaa700
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140aa3640(hkLifoAllocator* a1, char a2) {
-    hkMemoryAllocator_dtor_aa700((void**)a1);
-    if ((a2 & 5) == 5)
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x50);
-    return a1;
+extern "C" void* sub_140aa3640(hkLifoAllocator* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkMemoryAllocator_dtor_aa700((void**)self);
+    if ((deleteFlags & 5) == 5)
+        ((void (*)(void*, int))crt_global_delete)(self, 0x50);
+    return self;
 }

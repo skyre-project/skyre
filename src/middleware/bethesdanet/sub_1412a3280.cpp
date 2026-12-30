@@ -12,17 +12,17 @@ static_assert(sizeof(Struct_1412a3280_a2) == 0x48, "Struct_1412a3280_a2 layout")
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
-extern "C" __int64* sub_1412a3280(__int64 unusedArg /* src: GUESS (low) */, Struct_1412a3280_a2* a2, __int64* a3) {
-    __int64* result = a3;
-    if ((__int64*)a2 != a3) {
-        char* b = (char*)&a2->unk40;
+extern "C" __int64* sub_1412a3280(__int64 unusedArg /* src: GUESS (low) */, Struct_1412a3280_a2* begin /* src: GUESS (medium) */, __int64* end /* src: GUESS (medium) */) {
+    __int64* result = end;
+    if ((__int64*)begin != end) {
+        char* b = (char*)&begin->unk40;
         do {
             FreeBlockAndNull((void**)(b + 0x10));
             FreeBlockAndNull((void**)b);
             FreeBlockAndNull((void**)(b - 0x38));
             b += 0x60;
             result = (__int64*)(b - 0x40);
-        } while ((__int64*)(b - 0x40) != a3);
+        } while ((__int64*)(b - 0x40) != end);
     }
     return result;
 }

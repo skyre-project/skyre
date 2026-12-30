@@ -85,7 +85,7 @@ extern "C" long long bnet_CommerceResultFromHttpStatus(unsigned int status, unsi
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" void* bnet_Catalog_DeleteItemDetails_42e60(void* a1);  // 141442e60
+extern "C" void* bnet_Catalog_DeleteItemDetails_42e60(void* self);  // 141442e60
 extern "C" void* bnet_Catalog_ItemDetails_ctor(void* record);  // 141443200
 extern "C" void JSONParser_EmitStringToken(void* client, Struct_141443fe0* reply);
 extern "C" void CatalogItem_ParseFromJson(void* a1, void* a2, uint64_t* a3, void* a4, uint32_t a5);  // 141454ec0

@@ -73,7 +73,7 @@ extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" void* bnet_DeleteObject_d7500(void* a1);  // 1412d7500
+extern "C" void* bnet_DeleteObject_d7500(void* self);  // 1412d7500
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* bnet_MakeErrorResult_AndQueueCallback_da290(char* self, void* arg, Holder* h);  // 1412da290
@@ -87,14 +87,14 @@ extern "C" char* bnet_Mods_UpdateMediaRequest_ctor(void* mem, SP* sp, const char
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
 
-extern "C" char* sub_1412e4010(char* a1, unsigned long long key /* src: GUESS (medium) */, const char** media /* src: GUESS (medium) */, void* a4) {
+extern "C" char* sub_1412e4010(char* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, const char** media /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning()) {
         Holder h;
-        Holder* res = (*(Holder * (**)(void*, Holder*))(*(char**)a4 + 0x18))(a4, &h);
-        bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000006ULL, res);
+        Holder* res = (*(Holder * (**)(void*, Holder*))(*(char**)factory + 0x18))(factory, &h);
+        bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x1000000000006ULL, res);
     } else {
         Holder h;
-        (*(Holder * (**)(void*, Holder*))(*(char**)a4 + 0x18))(a4, &h);
+        (*(Holder * (**)(void*, Holder*))(*(char**)factory + 0x18))(factory, &h);
         ((Struct_1412e4010_ptr*)h.ptr)->unk4B8 = key;
 
         Out sp;
@@ -106,7 +106,7 @@ extern "C" char* sub_1412e4010(char* a1, unsigned long long key /* src: GUESS (m
                 char* obj = bnet_Mods_UpdateMediaRequest_ctor(mem, &SP(sp), media, &h);
                 Holder h2(obj, &bnet_DeleteObject_d7500);
                 Struct_1412e4010_ctx* ctx = (Struct_1412e4010_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(ctx->unk1A70, a1, &h2);
+                bnet_Network_StartRequest(ctx->unk1A70, self, &h2);
                 if (h2.deleter)
                     h2.deleter(h2.ptr);
                 h2.ptr = nullptr;
@@ -118,11 +118,11 @@ extern "C" char* sub_1412e4010(char* a1, unsigned long long key /* src: GUESS (m
                     if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkInternal))
                         bnet_ReportLog_bdk_internal((void*)4, "info.mediaId cannot be null or empty.");
                 }
-                bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000001ULL, &h);
+                bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x1000000000001ULL, &h);
             }
         } else {
-            bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, &h);
+            bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x3000000000000ULL, &h);
         }
     }
-    return a1;
+    return self;
 }

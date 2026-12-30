@@ -54,9 +54,10 @@ struct Obj3 : Rec {
 static_assert(sizeof(Obj3) == 0x40, "");
 }
 
-extern "C" void sub_141277cd0(void* unusedArg /* src: GUESS (low) */, Rec* object /* src: GUESS (low) */, void* a3, const char* src /* src: GUESS (medium) */, Arr* array /* src: GUESS (medium) */) {
-    Rec v18;
-    Obj3 v23;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141277cd0(void* unusedArg /* src: GUESS (low) */, Rec* object /* src: GUESS (low) */, void* extraPtr /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */, Arr* array /* src: GUESS (medium) */) {
+    Rec ownedRec;
+    Obj3 newEntry;
     unsigned index = 0;
     bool found = false;
 
@@ -77,12 +78,12 @@ extern "C" void sub_141277cd0(void* unusedArg /* src: GUESS (low) */, Rec* objec
             if (tmp.r.name)
                 name = tmp.r.name;
             char* reloadedName = object->name;
-            const char* v14 = str_Empty_19;
+            const char* comparedName = str_Empty_19;
             if (reloadedName)
-                v14 = reloadedName;
-            bool nameMatches = name ? (_stricmp(v14, name) == 0) : (reloadedName == 0);
+                comparedName = reloadedName;
+            bool nameMatches = name ? (_stricmp(comparedName, name) == 0) : (reloadedName == 0);
             if (nameMatches && object->id == tmp.r.id) {
-                tmp.p28 = a3;
+                tmp.p28 = extraPtr;
                 found = true;
                 break;
             }
@@ -96,16 +97,16 @@ extern "C" void sub_141277cd0(void* unusedArg /* src: GUESS (low) */, Rec* objec
         return;
     }
 
-    Rec* copy = BSPlatform_ContentId_ContentId_Copy(&v18, object);
-    BSPlatform_ContentId_ContentId_Copy(&v23, copy);
-    v23.p28 = a3;
-    v23.s30.data = 0;
-    v23.s30.len = 0;
-    v23.s30.cap = 0;
-    BSString_Set_0d710(&v23.s30, src, 0);
+    Rec* copy = BSPlatform_ContentId_ContentId_Copy(&ownedRec, object);
+    BSPlatform_ContentId_ContentId_Copy(&newEntry, copy);
+    newEntry.p28 = extraPtr;
+    newEntry.s30.data = 0;
+    newEntry.s30.len = 0;
+    newEntry.s30.cap = 0;
+    BSString_Set_0d710(&newEntry.s30, src, 0);
     BSPlatform_ContentId_dtor((char*)copy);
-    BSTArray_Entry_push_back(array, &v23);
-    FreeBlockAndNull((void**)&v23.s30);
-    BSPlatform_ContentId_dtor((char*)&v23);
+    BSTArray_Entry_push_back(array, &newEntry);
+    FreeBlockAndNull((void**)&newEntry.s30);
+    BSPlatform_ContentId_dtor((char*)&newEntry);
     BSPlatform_ContentId_dtor((char*)object);
 }

@@ -41,11 +41,12 @@ extern "C" char DAT_141af55f8[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" char* sub_14135b2b0(char* self, Struct_14135b2b0_a2* object /* src: GUESS (low) */, const wchar_t* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_14135b2b0(char* self, Struct_14135b2b0_a2* object /* src: GUESS (low) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     volatile int st = 0;
     unsigned long long urlStorage[506];
     Struct_14135b2b0_v6* url;
-    const char* v7;
+    const char* draftText;
     long long unk20;
 
     url = (Struct_14135b2b0_v6*)((char* (*)(char*, const char*))bnet_Url_ctor)((char*)urlStorage, str_ugcmodsV2Content_4);
@@ -53,15 +54,15 @@ extern "C" char* sub_14135b2b0(char* self, Struct_14135b2b0_a2* object /* src: G
     bnet_Url_AppendPath((char*)urlStorage, object->unk00);
     bnet_Url_AppendPath((char*)urlStorage, str_releaseNotes);
     if (object->unk09) {
-        v7 = str_false;
+        draftText = str_false;
         if (object->unk08)
-            v7 = str_true;
-        bnet_Url_AppendParameter(urlStorage, str_draft, (void*)v7);
+            draftText = str_true;
+        bnet_Url_AppendParameter(urlStorage, str_draft, (void*)draftText);
     }
     unk20 = *(long long*)url;
     if (((long long*)url)[2] == *(long long*)url)
         unk20 = (long long)&url->unk20;
-    bnet_Mods_GetReleaseNotesRequest_Base_ctor(self, 0xA, (void*)unk20, 0, a3, false, false);
+    bnet_Mods_GetReleaseNotesRequest_Base_ctor(self, 0xA, (void*)unk20, 0, contentType, false, false);
     if (urlStorage[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)urlStorage[0]);

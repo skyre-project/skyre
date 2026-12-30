@@ -55,7 +55,7 @@ struct Vec64 {
 };
 }
 
-extern "C" void sub_1405ae220(Struct_1405ae220_a1* a1) {
-    Vec64 tmp(*(const Vec64*)&a1->unk08);
+extern "C" void sub_1405ae220(Struct_1405ae220_a1* source /* src: GUESS (low) */) {
+    Vec64 tmp(*(const Vec64*)&source->unk08);
     ((void (*)(int, Vec64*))sub_1415c1ca0)(0x32, &tmp);
 }

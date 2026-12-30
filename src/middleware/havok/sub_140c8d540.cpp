@@ -12,13 +12,13 @@ struct Rec {
 };
 }  // namespace
 
-extern "C" void hkpCollisionDispatcher_registerCollisionAgent(long long self, Rec* rec, unsigned p3, unsigned p4);  // 140b34770
-extern "C" hkpShapeCollectionAgent* hkpShapeCollectionAgent_createListBAgent(void* a1, void* a2, void* a3, void* a4);  // 140c8e6e0
+extern "C" void hkpCollisionDispatcher_registerCollisionAgent(long long self, Rec* rec, unsigned typeA, unsigned typeB);  // 140b34770
+extern "C" hkpShapeCollectionAgent* hkpShapeCollectionAgent_createListBAgent(void* bodyA, void* pairIn, void* contactSrc, void* dispCtx);  // 140c8e6e0
 extern "C" __int64 hkpSymmetricAgentLinearCast_staticGetPenetrations_8baa0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector);  // 140c8baa0
 extern "C" long long hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpAllCdPointTempCollector* collector);  // 140c8ba60
 extern "C" void* hkpSymmetricAgent_staticLinearCast_8bae0(void* a1, void* a2, void* a3, void* a4);  // 140c8bae0
 extern "C" long long hkpShapeCollectionAgent_createListAAgent(long long bodyA, long long bodyB, long long input, long long mgr);  // 140c8e650
-extern "C" void* hkpShapeCollectionAgent_staticGetPenetrations(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4);  // 140c8df00
+extern "C" void* hkpShapeCollectionAgent_staticGetPenetrations(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector);  // 140c8df00
 extern "C" unsigned long long* hkpShapeCollectionAgent_staticGetClosestPoints(long long* bodyA, long long* bodyB, long long* input, long long collector);  // 140c8dc00
 extern "C" void* hkpShapeCollectionAgent_staticLinearCast(void* bodyA, void* bodyB, void* input, void* collector, void* startCollector);  // 140c8d8d0
 

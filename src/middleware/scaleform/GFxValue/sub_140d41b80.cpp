@@ -90,7 +90,7 @@ static_assert(sizeof(Struct_140d41b80_v17) == 0x10, "Struct_140d41b80_v17 layout
 struct Obj;
 extern "C" char DAT_143275ae0[];
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 extern "C" void GHashSetBase_GPtr_GFxVideoProvider_add(long long* a, long long* b, long long** c, long long);  // 140d3d460
 extern "C" void GFxMovieRoot_InvokeAliasInfo_assign(long long* a, long long* b);  // 140d404f0
 extern "C" char GFxMovieRoot_InvokeAliasInfo_dtor(long long* p);  // 140d40430

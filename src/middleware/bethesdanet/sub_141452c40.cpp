@@ -33,14 +33,14 @@ static_assert(sizeof(Struct_141452c40_a2) == 0x120, "Struct_141452c40_a2 layout"
 
 extern "C" void FixedString_ctor_4ad50(void* dst, void* src);  // 14144ad50
 
-extern "C" void* sub_141452c40(Struct_141452c40_a1* a1, Struct_141452c40_a2* other /* src: GUESS (medium) */) {
-    a1->unk00 = other->unk00;
-    a1->unk08 = other->unk08;
-    a1->unk10 = other->unk10;
-    a1->unk18 = other->unk18;
-    FixedString_ctor_4ad50(&a1->unk20, &other->unk20);
-    a1->unk108 = other->unk108;
-    a1->unk110 = other->unk110;
-    a1->unk118 = other->unk118;
-    return a1;
+extern "C" void* sub_141452c40(Struct_141452c40_a1* dest /* src: GUESS (high) */, Struct_141452c40_a2* other /* src: GUESS (medium) */) {
+    dest->unk00 = other->unk00;
+    dest->unk08 = other->unk08;
+    dest->unk10 = other->unk10;
+    dest->unk18 = other->unk18;
+    FixedString_ctor_4ad50(&dest->unk20, &other->unk20);
+    dest->unk108 = other->unk108;
+    dest->unk110 = other->unk110;
+    dest->unk118 = other->unk118;
+    return dest;
 }

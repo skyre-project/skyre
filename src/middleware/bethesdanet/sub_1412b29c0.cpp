@@ -54,7 +54,7 @@ struct UploadProgressReq : MidPart {
 };
 }  // namespace
 
-extern "C" void* sub_1412b29c0(void* self, uint64_t size /* src: GUESS (low) */, void** req /* src: GUESS (low) */, char* a4) {
+extern "C" void* sub_1412b29c0(void* self, uint64_t size /* src: GUESS (low) */, void** req /* src: GUESS (low) */, char* extraBuffer /* src: GUESS (medium) */) {
     __assume(self != nullptr);
-    return new (self) UploadProgressReq(size, req, a4);
+    return new (self) UploadProgressReq(size, req, extraBuffer);
 }

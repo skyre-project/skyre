@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1412a4600_a2) == 0x40, "Struct_1412a4600_a2 layout")
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" void** BSPlatform_MakeSteamAuthInfo(char* a1, void** a2);  // 1412a6b80
+extern "C" void** BSPlatform_MakeSteamAuthInfo(char* a1, void** authOut);  // 1412a6b80
 extern "C" void DestroyObject_b11b0(void*** a);  // 1412b11b0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" void** BSAsyncRequestBase_ctor(void** self, void** a2);  // 1412b1fc0
@@ -100,13 +100,13 @@ struct CallbackFrame {
 
 }  // namespace
 
-extern "C" uint64_t sub_1412a4600(char* a1, Struct_1412a4600_a2* a2) {
-    StdFuncArgGuard arg_guard{(uint64_t)a2};
+extern "C" uint64_t sub_1412a4600(char* accountKey /* src: GUESS (medium) */, Struct_1412a4600_a2* callback /* src: GUESS (medium) */) {
+    StdFuncArgGuard arg_guard{(uint64_t)callback};
     uint64_t handle = 0xFFFFFFFFFFFFFFFFULL;
-    SharedPtrPair sp(a1);
+    SharedPtrPair sp(accountKey);
     if (sp.ptr) {
         CallbackFrame cb;
-        cb.a1 = a1;
+        cb.a1 = accountKey;
         cb.callable_vtbl = vtbl_141ad8900;
         cb.fn_arg = &cb.callable_vtbl;
         cb.fn_ptr = (void(__fastcall*)(void*))DestroyObject_b11b0;
@@ -147,18 +147,18 @@ extern "C" uint64_t sub_1412a4600(char* a1, Struct_1412a4600_a2* a2) {
                 v7[0] = (uint64_t)vtbl_141ad7e58;
                 uint64_t* r15 = v7 + 9;
                 r15[7] = 0;
-                uint64_t unk38 = a2->unk38;
+                uint64_t unk38 = callback->unk38;
                 if (unk38) {
-                    if (unk38 != (uint64_t)a2) {
+                    if (unk38 != (uint64_t)callback) {
                         r15[7] = unk38;
-                        a2->unk38 = 0;
+                        callback->unk38 = 0;
                     } else {
                         r15[7] = (*(uint64_t(__fastcall**)(uint64_t, uint64_t*))(*(uint64_t*)unk38 + 8))(unk38, r15);
-                        uint64_t function = a2->unk38;
+                        uint64_t function = callback->unk38;
                         if (function) {
-                            bool dl = (function != (uint64_t)a2);
+                            bool dl = (function != (uint64_t)callback);
                             (*(void(__fastcall**)(uint64_t, bool))(*(uint64_t*)function + 0x20))(function, dl);
-                            a2->unk38 = 0;
+                            callback->unk38 = 0;
                         }
                     }
                 }

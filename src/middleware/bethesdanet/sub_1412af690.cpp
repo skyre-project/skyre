@@ -44,12 +44,13 @@ extern "C" int BSPlatform_GetBNetResultFromError(unsigned long long key);  // 14
 extern "C" char DAT_14217e940[];
 extern "C" char DAT_14217baf8[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1412af690(Struct_1412af690_a1* self /* src: GUESS (medium) */, Struct_1412af690_a2* object /* src: GUESS (low) */) {
     unsigned long long unk00 = object->unk00;
     unsigned long long unk10 = object->unk10;
-    int v10[2];
-    v10[0] = object->unk18;
-    v10[1] = object->unk1C;
+    int errorPair[2];
+    errorPair[0] = object->unk18;
+    errorPair[1] = object->unk1C;
     char firstText[528];
     // splitlocal_fix: retail stack record rsp+0x260..0x478 {v12 +0x0, v13 +0x210} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x0 + 0x220];
@@ -62,7 +63,7 @@ extern "C" void sub_1412af690(Struct_1412af690_a1* self /* src: GUESS (medium) *
     FixedString_511_FixedString_Move(firstText, (char*)&object->unk20);
     FixedString_511_FixedString_Move(secondText, (char*)&object->unk230);
     unk440 = object->unk440;
-    ((void (*)(unsigned long long, unsigned long long, int*))BSPlatform_LogOperationResult_Stripped)(unk00, unk10, v10);
+    ((void (*)(unsigned long long, unsigned long long, int*))BSPlatform_LogOperationResult_Stripped)(unk00, unk10, errorPair);
     void* result = BSPlatform_BSAsyncRequestMap_Find(unk00);
     if (!result) return;
     Struct_1412af690_v5* typedRequest = (Struct_1412af690_v5*)RTDynamicCast_a97da(result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);

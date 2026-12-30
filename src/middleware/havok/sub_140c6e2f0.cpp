@@ -14,10 +14,10 @@ struct Span {
 extern "C" unsigned hkXmlStreamParser_getValue(__int64 a, __int64 b, void* out);  // 140cc0d80
 extern "C" __int64 Reader_getString(__int64 a, void* span);  // 140c6e3f0
 
-extern "C" __int64 sub_140c6e2f0(__int64 a1, __int64 key /* src: GUESS (medium) */) {
+extern "C" __int64 sub_140c6e2f0(__int64 parser /* src: GUESS (medium) */, __int64 key /* src: GUESS (medium) */) {
     Span s;
     _mm_storeu_si128((__m128i*)&s, _mm_setzero_si128());
-    if (hkXmlStreamParser_getValue(a1, key, &s))
+    if (hkXmlStreamParser_getValue(parser, key, &s))
         return 0;
     int d = (unsigned)(uintptr_t)s.e - (unsigned)(uintptr_t)s.b;
     if (d < 2)
@@ -28,5 +28,5 @@ extern "C" __int64 sub_140c6e2f0(__int64 a1, __int64 key /* src: GUESS (medium) 
         return 0;
     s.e = s.e - 1;
     s.b = s.b + 1;
-    return Reader_getString(a1, &s);
+    return Reader_getString(parser, &s);
 }

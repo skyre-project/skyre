@@ -14,13 +14,13 @@ static_assert(sizeof(Struct_140ea2910_result) == 0x30, "Struct_140ea2910_result 
 
 extern "C" void* GFxGlyphSlotQueue_initNewSlot(void* self, void* p, short a, short b);  // 140ea0510
 
-extern "C" long long sub_140ea2910(GFxGlyphSlotQueue* glyphSlotQueue, Struct_140ea0ae0* slot, short a3) {
+extern "C" long long sub_140ea2910(GFxGlyphSlotQueue* glyphSlotQueue, Struct_140ea0ae0* slot, short splitAt /* src: GUESS (medium) */) {
     GFxGlyphSlotQueue* self = glyphSlotQueue;
     Struct_140ea0ae0* n = slot;
-    Struct_140ea0ae0* r = (Struct_140ea0ae0*)GFxGlyphSlotQueue_initNewSlot(glyphSlotQueue, n->unk38, a3 + (short)n->unk42, (short)n->unk44 - a3);
+    Struct_140ea0ae0* r = (Struct_140ea0ae0*)GFxGlyphSlotQueue_initNewSlot(glyphSlotQueue, n->unk38, splitAt + (short)n->unk42, (short)n->unk44 - splitAt);
     Struct_140ea2820* unk10 = n->unk10;
-    n->unk44 = a3;
-    unk10->unk2C = a3;
+    n->unk44 = splitAt;
+    unk10->unk2C = splitAt;
     *(void**)&r->unk08 = self->unk50;
     *(void**)&r->unk00 = &self->SlotQueue;
     Struct_140ea0ae0* p = (Struct_140ea0ae0*)self->unk50;

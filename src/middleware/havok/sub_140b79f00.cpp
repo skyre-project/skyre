@@ -10,20 +10,20 @@ extern "C" char DAT_1419f3e28[];
 extern "C" char DAT_1419f3e50[];
 extern "C" char DAT_1419f3f10[];
 
-extern "C" hkpPositionConstraintMotor* sub_140b79f00(hkpPositionConstraintMotor* a1 /* src: LE_MAP */) {
+extern "C" hkpPositionConstraintMotor* sub_140b79f00(hkpPositionConstraintMotor* src /* src: LE_MAP */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = value->heap;
     hkpPositionConstraintMotor* result = (hkpPositionConstraintMotor*)mm->blockAlloc(0x30);
     *(unsigned int*)&result->memSizeAndFlags = 0x1FFFF;
     *(void**)result = hkpConstraintMotor_vftable;
     *(void**)result = hkpLimitedForceConstraintMotor_vftable;
-    result->type = (unsigned char)a1->type;
-    result->minForce = a1->minForce;
+    result->type = (unsigned char)src->type;
+    result->minForce = src->minForce;
     *(void**)result = hkpPositionConstraintMotor_vftable;
-    result->maxForce = a1->maxForce;
-    result->tau = a1->tau;
-    result->damping = a1->damping;
-    result->proportionalRecoveryVelocity = a1->proportionalRecoveryVelocity;
-    result->constantRecoveryVelocity = a1->constantRecoveryVelocity;
+    result->maxForce = src->maxForce;
+    result->tau = src->tau;
+    result->damping = src->damping;
+    result->proportionalRecoveryVelocity = src->proportionalRecoveryVelocity;
+    result->constantRecoveryVelocity = src->constantRecoveryVelocity;
     return result;
 }

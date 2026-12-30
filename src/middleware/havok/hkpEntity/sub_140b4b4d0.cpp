@@ -12,30 +12,31 @@ extern "C" void hkStatisticsCollectorUtil_addClassContents(void*, void*, hkStati
 extern "C" char DAT_1432647b0[];
 extern "C" char DAT_1432651c0[];
 
-extern "C" __int64 sub_140b4b4d0(hkpEntity* a1, hkStatisticsCollector* collector /* src: GUESS (medium) */) {
-    collector->addChunk(3, "constraintsSlave", a1->constraintsSlave.data, 8 * a1->constraintsSlave.size, 8 * (int)((unsigned int)a1->constraintsSlave.capacityAndFlags & 0x3fffffffu));
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140b4b4d0(hkpEntity* entity /* src: GUESS (medium) */, hkStatisticsCollector* collector /* src: GUESS (medium) */) {
+    collector->addChunk(3, "constraintsSlave", entity->constraintsSlave.data, 8 * entity->constraintsSlave.size, 8 * (int)((unsigned int)entity->constraintsSlave.capacityAndFlags & 0x3fffffffu));
 
-    hkStatisticsCollectorUtil_addClassContents(a1, hkpEntityClass, collector);
+    hkStatisticsCollectorUtil_addClassContents(entity, hkpEntityClass, collector);
 
-    unsigned short cx = a1->contactListeners.capacityAndFlags;
+    unsigned short cx = entity->contactListeners.capacityAndFlags;
     if (!(cx & 0x8000) || (char)collector->includeUnmanagedArrayMemory) {
-        collector->addChunk(3, "CollisionListnr", a1->contactListeners.data, 8 * (int)a1->contactListeners.size, 8 * (int)(cx & 0x3fff));
+        collector->addChunk(3, "CollisionListnr", entity->contactListeners.data, 8 * (int)entity->contactListeners.size, 8 * (int)(cx & 0x3fff));
     }
 
-    Struct_140b4abb0* v5 = (Struct_140b4abb0*)a1->extendedListeners;
-    if (v5) {
-        unsigned short c6 = v5->unk1A;
+    Struct_140b4abb0* listeners = (Struct_140b4abb0*)entity->extendedListeners;
+    if (listeners) {
+        unsigned short c6 = listeners->unk1A;
         if (!(c6 & 0x8000) || (char)collector->includeUnmanagedArrayMemory) {
-            collector->addChunk(3, "EntityListeners", (void*)v5->unk10, 8 * (int)v5->unk18, 8 * (int)(c6 & 0x3fff));
+            collector->addChunk(3, "EntityListeners", (void*)listeners->unk10, 8 * (int)listeners->unk18, 8 * (int)(c6 & 0x3fff));
         }
-        hkpWorldObject* v7 = (hkpWorldObject*)(char*)a1->extendedListeners;
-        unsigned short c8 = (unsigned short)v7->referenceCount;
+        hkpWorldObject* activatorList = (hkpWorldObject*)(char*)entity->extendedListeners;
+        unsigned short c8 = (unsigned short)activatorList->referenceCount;
         if (!(c8 & 0x8000) || (char)collector->includeUnmanagedArrayMemory) {
-            collector->addChunk(3, "ActivatonListners", *(void**)v7, 8 * (int)v7->memSizeAndFlags, 8 * (int)(c8 & 0x3fff));
+            collector->addChunk(3, "ActivatonListners", *(void**)activatorList, 8 * (int)activatorList->memSizeAndFlags, 8 * (int)(c8 & 0x3fff));
         }
     }
 
-    collector->addReferencedObject("SavedMotion", (hkReferencedObject*)(a1->motion.savedMotion), 0);
+    collector->addReferencedObject("SavedMotion", (hkReferencedObject*)(entity->motion.savedMotion), 0);
 
-    return hkpWorldObject_calcContentStatistics(a1, collector, hkpWorldObjectClass);
+    return hkpWorldObject_calcContentStatistics(entity, collector, hkpWorldObjectClass);
 }

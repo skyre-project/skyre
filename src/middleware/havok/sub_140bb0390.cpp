@@ -4,8 +4,9 @@
 
 extern "C" void BSLimbIKModifier_ctor_b87f0(void*, unsigned int);  // 140bb87f0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140bb0390() {
-    unsigned long long v1[17];
-    BSLimbIKModifier_ctor_b87f0(v1, 0);
-    return (long long)v1[0];
+    unsigned long long modifier[17];
+    BSLimbIKModifier_ctor_b87f0(modifier, 0);
+    return (long long)modifier[0];
 }

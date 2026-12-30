@@ -13,11 +13,12 @@ struct ArrData;
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140ab6180(hkMemoryTrack* self, char* data, int numBytes) {
     if (numBytes > 0) {
         int count = numBytes;
         long long position = 8LL * (self->sectors.size - 1);
-        char* v11 = 0;
+        char* writePos = 0;
         for (;;) {
             unsigned numBytesPerSector = self->numBytesPerSector;
             int reloadedNumBytesPerSector = self->numBytesPerSector - self->numBytesLastSector;
@@ -34,15 +35,15 @@ extern "C" void sub_140ab6180(hkMemoryTrack* self, char* data, int numBytes) {
                 position += 8;
                 self->numBytesLastSector = 0;
             }
-            v11 = (char*)(*(long long*)(position + (char*)self->sectors.data) + self->numBytesLastSector);
+            writePos = (char*)(*(long long*)(position + (char*)self->sectors.data) + self->numBytesLastSector);
             if (count <= reloadedNumBytesPerSector) break;
-            hkString_memCpy(v11, data, (char*)(size_t)(unsigned)reloadedNumBytesPerSector);
+            hkString_memCpy(writePos, data, (char*)(size_t)(unsigned)reloadedNumBytesPerSector);
             count -= reloadedNumBytesPerSector;
             data += reloadedNumBytesPerSector;
             self->numBytesLastSector = self->numBytesPerSector;
             if (count <= 0) return;
         }
-        hkString_memCpy(v11, data, (char*)(size_t)(unsigned)count);
+        hkString_memCpy(writePos, data, (char*)(size_t)(unsigned)count);
         self->numBytesLastSector += count;
     }
 }

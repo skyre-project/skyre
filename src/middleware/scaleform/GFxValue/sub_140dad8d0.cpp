@@ -27,6 +27,7 @@ extern "C" void* GASFnCall_Arg(void* self, int idx);  // 140d0c7f0
 extern "C" void GASPointObject_GetProperties_af2a0(char* a, char* env, double* out);  // 140daf2a0
 extern "C" void GASPointObject_SetProperties_af960(char* a, char* env, double* out);  // 140daf960
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dad8d0(GASFnCall* fnCall) {
     char* thisPtr;
     char* thisPoint;
@@ -39,7 +40,7 @@ extern "C" void sub_140dad8d0(GASFnCall* fnCall) {
     slf_v10_t1& pointY = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x0 + 0x8);
     static_assert(sizeof(slf_v10_t1) <= 0x8, "splitlocal_fix: v11 overruns its retail slot");
     char buffer[32];
-    char v13[32];
+    char argValue[32];
     double deltaY;
     double deltaX;
 
@@ -48,23 +49,23 @@ extern "C" void sub_140dad8d0(GASFnCall* fnCall) {
         return;
     }
     thisPtr = (char*)fnCall->ThisPtr;
-    v13[0] = 0;
+    argValue[0] = 0;
     thisPoint = thisPtr - 0x20;
     buffer[0] = 0;
     if (!thisPtr)
         thisPoint = 0;
     if (fnCall->NArgs > 0) {
-        GASValue_assign((unsigned char*)v13, (unsigned char*)GASFnCall_Arg(fnCall, 0));
+        GASValue_assign((unsigned char*)argValue, (unsigned char*)GASFnCall_Arg(fnCall, 0));
         if (fnCall->NArgs > 1) {
             GASValue_assign((unsigned char*)buffer, (unsigned char*)GASFnCall_Arg(fnCall, 1));
         }
     }
     GASPointObject_GetProperties_af2a0(thisPoint, (char*)fnCall->Env, &pointX);
     deltaY = GASValue_ToNumber((Val*)buffer, (char*)fnCall->Env);
-    deltaX = GASValue_ToNumber((Val*)v13, (char*)fnCall->Env);
+    deltaX = GASValue_ToNumber((Val*)argValue, (char*)fnCall->Env);
     pointX = pointX + deltaX;
     pointY = pointY + deltaY;
     GASPointObject_SetProperties_af960(thisPoint, (char*)fnCall->Env, &pointX);
     GASValue_dtor(buffer);
-    GASValue_dtor(v13);
+    GASValue_dtor(argValue);
 }

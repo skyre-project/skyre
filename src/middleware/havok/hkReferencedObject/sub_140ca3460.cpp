@@ -26,6 +26,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkAlgorithm_siftDown(char* a, int idx, int n, unsigned char flag);  // 140ca32b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ca3460(Struct_140ca3460_a1* self, int lastIndex /* src: GUESS (medium) */, unsigned char flag) {
     volatile unsigned char* pf = &flag;
     int copy = lastIndex;
@@ -42,12 +43,12 @@ extern "C" void sub_140ca3460(Struct_140ca3460_a1* self, int lastIndex /* src: G
             int unk08 = self->unk08;
             int unk0C = self->unk0C;
             if ((char*)self != (char*)candidate) {
-                void* v10 = candidate->unk00;
-                if (v10)
-                    hkReferencedObject_AddReference((char*)v10);
+                void* candidateRef = candidate->unk00;
+                if (candidateRef)
+                    hkReferencedObject_AddReference((char*)candidateRef);
                 if (self->unk00)
                     hkReferencedObject_RemoveReference((RefObj*)self->unk00);
-                self->unk00 = v10;
+                self->unk00 = candidateRef;
             }
             self->unk08 = candidate->unk08;
             self->unk0C = candidate->unk0C;

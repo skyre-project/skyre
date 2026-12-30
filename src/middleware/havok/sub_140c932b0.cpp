@@ -31,19 +31,20 @@ inline int codeA(int b) {  // low nibble form
 }
 }
 
-extern "C" void sub_140c932b0(long long a1, Struct_140c932b0_a2* manifold /* src: GUESS (low) */, int a3, int a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140c932b0(long long a1, Struct_140c932b0_a2* manifold /* src: GUESS (low) */, int featA /* src: GUESS (low) */, int featB /* src: GUESS (low) */) {
     unsigned char cnt = manifold->unk21;
     if (cnt < 3) return;
     if (manifold->unk20 >= 4) {
         manifold->unk22 = 1;
         return;
     }
-    int h3 = a3 >> 4;
-    int v8 = (h3 & 1) ? 0 : 2 - ((h3 & 2) != 0);
-    int h4 = a4 >> 4;
-    int v10 = (h4 & 1) ? 0 : 2 - ((h4 & 2) != 0);
+    int h3 = featA >> 4;
+    int orderA = (h3 & 1) ? 0 : 2 - ((h3 & 2) != 0);
+    int h4 = featB >> 4;
+    int orderB = (h4 & 1) ? 0 : 2 - ((h4 & 2) != 0);
     int m0 = 0, m1 = 0;
-    long long v14 = v10, v15 = v8;
+    long long orderBWide = orderB, orderAWide = orderA;
     unsigned char* p = (unsigned char*)manifold;
     long long n = cnt;
     do {
@@ -58,18 +59,18 @@ extern "C" void sub_140c932b0(long long a1, Struct_140c932b0_a2* manifold /* src
                 int x0 = (hi & 2) == 0;  // 0x20 bit
                 int x1 = (hi & 1) == 0;  // 0x10 bit
                 int x2 = (hi & 4) == 0;  // 0x40 bit
-                if (v15) addBit(m0, 1 << (2 * (x0 + 2 * x2)));
-                if (v15 != 1) addBit(m0, 1 << (2 * (x1 + 2 * (x2 + 2))));
-                if (v15 != 2) addBit(m0, 1 << (2 * (x1 + 2 * (x0 + 4))));
+                if (orderAWide) addBit(m0, 1 << (2 * (x0 + 2 * x2)));
+                if (orderAWide != 1) addBit(m0, 1 << (2 * (x1 + 2 * (x2 + 2))));
+                if (orderAWide != 2) addBit(m0, 1 << (2 * (x1 + 2 * (x0 + 4))));
             }
         } else {
             int hi = p[1] >> 4;
             int x0 = (hi & 2) == 0;
             int x1 = (hi & 1) == 0;
             int x2 = (hi & 4) == 0;
-            if (v14) addBit(m1, 1 << (2 * (x0 + 2 * x2)));
-            if (v14 != 1) addBit(m1, 1 << (2 * (x1 + 2 * (x2 + 2))));
-            if (v14 != 2) addBit(m1, 1 << (2 * (x1 + 2 * (x0 + 4))));
+            if (orderBWide) addBit(m1, 1 << (2 * (x0 + 2 * x2)));
+            if (orderBWide != 1) addBit(m1, 1 << (2 * (x1 + 2 * (x2 + 2))));
+            if (orderBWide != 2) addBit(m1, 1 << (2 * (x1 + 2 * (x0 + 4))));
         }
         p += 4;
         --n;

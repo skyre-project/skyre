@@ -70,15 +70,15 @@ extern "C" unsigned sub_140bbc660(hkbCharacter* self, BSSynchronizedClipGenerato
     if (!e2) return 0;
     hkaAnimationBinding* animationBinding = (hkaAnimationBinding*)((Struct_140bbc660_s1*)arr[s1])->unk10;
     if (!animationBinding) return 0;
-    Struct_140bbc660_v1* v2 = (Struct_140bbc660_v1*)e2->unk10;
-    if (!v2) {
+    Struct_140bbc660_v1* cachedBinding = (Struct_140bbc660_v1*)e2->unk10;
+    if (!cachedBinding) {
         Struct_140bbc660_x* x = (Struct_140bbc660_x*)self->setup;
         if (x) *(void**)&e2->unk10 = hkaMirroredAnimation_createMirroredBinding(x->unk20, animationBinding, other->syncAnimPrefix);
         hkaAnimationBinding_ctor(*ARRAY_ELEMENT(void*, tbl->bindings.data, s2), other->syncAnimPrefix, arg);
     } else {
         if (animationBinding->animation) hkReferencedObject_AddReference((hkReferencedObject*)animationBinding->animation, self, &arr[s1]);
-        if (v2->unk18) hkReferencedObject_RemoveReference(v2->unk18);
-        v2->unk18 = animationBinding->animation;
+        if (cachedBinding->unk18) hkReferencedObject_RemoveReference(cachedBinding->unk18);
+        cachedBinding->unk18 = animationBinding->animation;
     }
     return 1;
 }

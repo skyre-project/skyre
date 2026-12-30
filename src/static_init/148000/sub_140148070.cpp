@@ -4,8 +4,8 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, uns
 
 typedef long long (*Fn5)(char*, const void*, unsigned, unsigned, unsigned);
 
-extern "C" long long sub_140148070(const void* a1, char* a2) {
-    ((Fn5)&BGSSaveGameBuffer_SaveDataEndian)(a2, a1, 4, 4, 0);
-    ((Fn5)&BGSSaveGameBuffer_SaveDataEndian)(a2, (const char*)a1 + 8, 4, 4, 0);
-    return ((Fn5)&BGSSaveGameBuffer_SaveDataEndian)(a2, (const char*)a1 + 4, 4, 4, 0);
+extern "C" long long sub_140148070(const void* source /* src: GUESS (medium) */, char* buffer /* src: GUESS (medium) */) {
+    ((Fn5)&BGSSaveGameBuffer_SaveDataEndian)(buffer, source, 4, 4, 0);
+    ((Fn5)&BGSSaveGameBuffer_SaveDataEndian)(buffer, (const char*)source + 8, 4, 4, 0);
+    return ((Fn5)&BGSSaveGameBuffer_SaveDataEndian)(buffer, (const char*)source + 4, 4, 4, 0);
 }

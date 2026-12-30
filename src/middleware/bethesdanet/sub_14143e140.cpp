@@ -17,14 +17,14 @@ extern "C" char* bnet_Url_ctor(char* self, const char* path);  // 1413e5980: URL
 extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
 extern "C" char DAT_141b179c0[];
 
-extern "C" long long* sub_14143e140(long long unusedArg /* src: GUESS (low) */, long long* urlOut /* src: GUESS (medium) */, Struct_14143e140_a3* a3) {
+extern "C" long long* sub_14143e140(long long unusedArg /* src: GUESS (low) */, long long* urlOut /* src: GUESS (medium) */, Struct_14143e140_a3* options /* src: GUESS (medium) */) {
     try {
         volatile int st = 0;
         bnet_Url_ctor((char*)urlOut, "/catalog/category/paths");  // retail: rdx = str 0x141b17478
         st = 1;
-        char* v = a3->unk00;
-        if (a3->unk10 == v)
-            v = (char*)&a3->unk20;
+        char* v = options->unk00;
+        if (options->unk10 == v)
+            v = (char*)&options->unk20;
         bnet_Url_AppendParameter(urlOut, str_categoryAlias, v);
         return urlOut;
     } catch (...) {

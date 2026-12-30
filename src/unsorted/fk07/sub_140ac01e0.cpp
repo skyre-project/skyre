@@ -63,9 +63,9 @@ extern "C" char DAT_1420bce08[];
 extern "C" long long hkMapBase_findKey(const void* self, unsigned long long key);  // 140aa6700
 extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char* sub_140ac1e40(void* a);
-extern "C" void hkQueue_hkTrackerScanSnapshot_Block_const_releaseMemory(void* a1);  // 140ac1e60
+extern "C" void hkQueue_hkTrackerScanSnapshot_Block_const_releaseMemory(void* list);  // 140ac1e60
 extern "C" long long hkQueue_hkTrackerScanSnapshot_Block_const_setCapacity(void* self, int newCapacity);  // 140ac1fa0
-extern "C" long long hkTrackerLayoutCalculator_getLayout(long long a1, unsigned long long type);  // 140ac2720
+extern "C" long long hkTrackerLayoutCalculator_getLayout(long long calc, unsigned long long type);  // 140ac2720
 
 extern "C" void sub_140ac01e0(Struct_140ac01e0_a1* scanState /* src: GUESS (low) */, uint64_t startKey /* src: GUESS (low) */, const Table* excludeTable /* src: GUESS (low) */, u64* keyFilter /* src: GUESS (low) */, Map* visitedMap /* src: GUESS (low) */) {
     hkMapBase_insert_a6a60(visitedMap, hkContainerHeapAllocator_s_alloc, startKey, 0);

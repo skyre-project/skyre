@@ -36,16 +36,16 @@ __forceinline BvhNode* getNodeB(char* base, uint16_t idx) {
 }
 }  // namespace
 
-extern "C" void sub_141132560(Struct_141131a70* a1, uint16_t a2, uint16_t a3, uint16_t a4) {
-    char* tree = (char*)((Struct_141132560_a1*)a1)->unk20;
-    BvhNode* newLeaf = getNodeA(tree, a3);
-    BvhNode* newInternal = getNodeA(tree, a4);
+extern "C" void sub_141132560(Struct_141131a70* bvh /* src: GUESS (medium) */, uint16_t curIdx /* src: GUESS (medium) */, uint16_t leafIdx /* src: GUESS (medium) */, uint16_t splitIdx /* src: GUESS (medium) */) {
+    char* tree = (char*)((Struct_141132560_a1*)bvh)->unk20;
+    BvhNode* newLeaf = getNodeA(tree, leafIdx);
+    BvhNode* newInternal = getNodeA(tree, splitIdx);
 
     __m128 leafMax = newLeaf->max;
     __m128 leafMin = newLeaf->min;
     __m128 leafCenter2 = _mm_add_ps(leafMax, leafMin);
 
-    BvhNode* cur = getNodeA(tree, a2);
+    BvhNode* cur = getNodeA(tree, curIdx);
     BvhNode* parentNode = nullptr;
     int childSlot = 0;
 
@@ -65,8 +65,8 @@ extern "C" void sub_141132560(Struct_141131a70* a1, uint16_t a2, uint16_t a3, ui
             __m128 bcast = _mm_shuffle_ps(sumXYZ, sumXYZ, 0x00);
 
             childSlot = (~_mm_movemask_ps(bcast)) & 1;
-            a2 = cur->children[childSlot];
-            cur = getNodeB(tree, a2);
+            curIdx = cur->children[childSlot];
+            cur = getNodeB(tree, curIdx);
         } while ((cur->parent & 0x8000u) == 0);
     }
 
@@ -77,27 +77,27 @@ extern "C" void sub_141132560(Struct_141131a70* a1, uint16_t a2, uint16_t a3, ui
 
     newInternal->min = _mm_min_ps(leafMin, cur->min);
     newInternal->max = _mm_max_ps(newLeaf->max, cur->max);
-    newInternal->children[0] = a2;
-    newInternal->children[1] = a3;
+    newInternal->children[0] = curIdx;
+    newInternal->children[1] = leafIdx;
 
-    cur->parent = (cur->parent & 0x8000u) | a4;
-    newLeaf->parent = (newLeaf->parent & 0x8000u) | a4;
+    cur->parent = (cur->parent & 0x8000u) | splitIdx;
+    newLeaf->parent = (newLeaf->parent & 0x8000u) | splitIdx;
 
     uint16_t oldSkip = cur->skip;
-    cur->skip = a3;
+    cur->skip = leafIdx;
     newLeaf->skip = oldSkip;
     newInternal->skip = oldSkip;
 
     if (parentNode != nullptr) {
-        parentNode->children[childSlot] = a4;
+        parentNode->children[childSlot] = splitIdx;
         newInternal->parent = (newInternal->parent & 0x8000u) | parentIdx;
 
         if (childSlot == 1) {
             BvhNode* leftSub = getNodeB(tree, parentNode->children[0]);
-            leftSub->skip = a4;
+            leftSub->skip = splitIdx;
             while ((leftSub->parent & 0x8000u) == 0) {
                 leftSub = getNodeB(tree, leftSub->children[1]);
-                leftSub->skip = a4;
+                leftSub->skip = splitIdx;
             }
         }
 
@@ -120,8 +120,8 @@ extern "C" void sub_141132560(Struct_141131a70* a1, uint16_t a2, uint16_t a3, ui
             parentNode = getNodeB(tree, nextParent);
         } while (parentNode != nullptr);
     } else {
-        a1->unk10 = newInternal;
+        bvh->unk10 = newInternal;
         newInternal->parent |= 0x7FFFu;
-        a1->unk18 = a4;
+        bvh->unk18 = splitIdx;
     }
 }

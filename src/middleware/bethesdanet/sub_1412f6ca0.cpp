@@ -17,7 +17,7 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void bnet_SharedOperation_GetUser(long long a, void* out);  // 141305700
-extern "C" void bnet_StartSessionRequest_f5e40(long long a1, long long, long long session, void* v13, long long ticks, void* a3);  // 1412f5e40
+extern "C" void bnet_StartSessionRequest_f5e40(long long self, long long, long long session, void* payload, long long ticks, void* callback);  // 1412f5e40
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede
 
 namespace {
@@ -36,7 +36,7 @@ struct Blob {
 };
 }
 
-extern "C" long long sub_1412f6ca0(long long a1, long long a2, void* a3) {
+extern "C" long long sub_1412f6ca0(long long self /* src: GUESS (medium) */, long long a2, void* callback /* src: GUESS (medium) */) {
     unsigned long long cookie = (unsigned long long)security_cookie ^ (unsigned long long)&cookie;
     volatile int st;
     SP sp;
@@ -50,7 +50,7 @@ extern "C" long long sub_1412f6ca0(long long a1, long long a2, void* a3) {
     b.v16 = 0;
     b.v14 = 1;
     long long ticks = crt_Xtime_get_ticks();
-    bnet_StartSessionRequest_f5e40(a1, 1, sp.p, b.v13, ticks, a3);
+    bnet_StartSessionRequest_f5e40(self, 1, sp.p, b.v13, ticks, callback);
     st = 2;
     if (b.v15 && g_bnet_ModDetails_dtor_pItem) {
         void* fn = g_bnet_ModDetails_dtor_ptr;
@@ -66,5 +66,5 @@ extern "C" long long sub_1412f6ca0(long long a1, long long a2, void* a3) {
         }
     }
     crt_security_check_cookie(cookie ^ (unsigned long long)&cookie);
-    return a1;
+    return self;
 }

@@ -25,18 +25,18 @@ struct Pair {
 };
 }
 
-extern "C" void* sub_1413c8380(void** a1, void** a2, void** a3, void* callback /* src: GUESS (medium) */) {
+extern "C" void* sub_1413c8380(void** account /* src: GUESS (medium) */, void** a2, void** a3, void* callback /* src: GUESS (medium) */) {
     void* mgr = g_bnet_ModDetails_dtor_pItem(0x23048);
     Pair pair;
     _mm_storeu_si128((__m128i*)&pair, _mm_setzero_si128());
-    Struct_1413c8380_r10* r10 = (Struct_1413c8380_r10*)a1[1];
+    Struct_1413c8380_r10* r10 = (Struct_1413c8380_r10*)account[1];
     if (r10) {
         _InterlockedIncrement((volatile long*)&r10->unk08);
     }
-    r10 = (Struct_1413c8380_r10*)a1[1];
+    r10 = (Struct_1413c8380_r10*)account[1];
     void* p3 = *a3;
     void* p2 = *a2;
-    pair.a = a1[0];
+    pair.a = account[0];
     pair.b = r10;
     return bnet_Session_GameAccountAuthRequest_ctor(mgr, &pair, p2, p3, callback);
 }

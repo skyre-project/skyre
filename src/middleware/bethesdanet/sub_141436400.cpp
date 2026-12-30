@@ -42,12 +42,12 @@ __forceinline void relBlk(void** s) {
 }
 }
 
-extern "C" void sub_141436400(Struct_141436400_a1* a1) {
-    relBlk((void**)&a1->unk270);
-    if (a1->unk264)
-        a1->unk264 = 0;
-    relBlk((void**)&a1->unk140);
-    relBlk((void**)&a1->unkD0);
-    relBlk((void**)&a1->unk60);
-    relBlk((void**)((Struct_141436400_a1_2*)a1)->unk00);
+extern "C" void sub_141436400(Struct_141436400_a1* self /* src: GUESS (high) */) {
+    relBlk((void**)&self->unk270);
+    if (self->unk264)
+        self->unk264 = 0;
+    relBlk((void**)&self->unk140);
+    relBlk((void**)&self->unkD0);
+    relBlk((void**)&self->unk60);
+    relBlk((void**)((Struct_141436400_a1_2*)self)->unk00);
 }

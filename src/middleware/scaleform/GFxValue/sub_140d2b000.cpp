@@ -60,6 +60,7 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Struct_140d2b000* sub_140d2b000(GASExecutionContext* self) {
     Struct_140d2b000_st* unk00 = (Struct_140d2b000_st*)self->environment;
     char* unk10 = (char*)unk00->unk10;
@@ -109,9 +110,9 @@ extern "C" Struct_140d2b000* sub_140d2b000(GASExecutionContext* self) {
         }
     }
     GASEnvironment* st = (GASEnvironment*)self->environment;
-    char* v17 = (char*)(*(void**)&st->Stack);
-    if ((unsigned long long)(v17 - 0x40) >= (unsigned long long)st->Stack_pPageStart) {
-        GASValue_dtor(v17);
+    char* stackTop = (char*)(*(void**)&st->Stack);
+    if ((unsigned long long)(stackTop - 0x40) >= (unsigned long long)st->Stack_pPageStart) {
+        GASValue_dtor(stackTop);
         *(long long*)&st->Stack -= 0x20;
         GASValue_dtor((char*)(*(void**)&st->Stack));
         *(long long*)&st->Stack -= 0x20;

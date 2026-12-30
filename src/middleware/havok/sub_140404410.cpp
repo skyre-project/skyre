@@ -9,10 +9,10 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_1417fde30[];
 extern "C" DWORD DAT_14325a844;
 
-extern "C" void* sub_140404410(char* p, unsigned char a2) {
+extern "C" void* sub_140404410(char* p, unsigned char deleteFlags /* src: GUESS (high) */) {
     *(void**)p = hkpRayHitCollector_vftable;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    if ((deleteFlags & 1) != 0) {
+        if ((deleteFlags & 4) == 0) {
             hkMemoryAllocator* obj = *(hkMemoryAllocator**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
             obj->blockFree(p, 0x70);
             return p;

@@ -13,13 +13,13 @@ extern "C" char DAT_141a99020[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141153fd0() {
-    void* v1[4];
+    void* errStream[4];
     char buf[0x200];
-    hkErrStream_ctor(v1, buf, 0x200);
-    hkOstream_write_char_const((char*)v1, str_NotImplemented);
+    hkErrStream_ctor(errStream, buf, 0x200);
+    hkOstream_write_char_const((char*)errStream, str_NotImplemented);
     if (((hkError*)hkSingleton_hkError_s_instance)->message(3, 0xcfa7dfccu, buf, str_PP4OtherDevRelClientsBethesdaTESV20102_2, 0x114)) {
         __debugbreak();
     }
-    hkOstream_dtor_aeed0(v1);
+    hkOstream_dtor_aeed0(errStream);
     return 0;
 }

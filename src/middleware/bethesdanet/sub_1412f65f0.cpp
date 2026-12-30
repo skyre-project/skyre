@@ -49,7 +49,7 @@ struct Thunk {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_1412f65f0(__int64 a1, __int64 a2, __int64 eventType /* src: GUESS (medium) */, __int64 a4, __int64 unusedArg /* src: GUESS (low) */, __int64 a6, __int64 a7) {
+extern "C" __int64 sub_1412f65f0(__int64 self /* src: GUESS (medium) */, __int64 source /* src: GUESS (medium) */, __int64 eventType /* src: GUESS (medium) */, __int64 a4, __int64 unusedArg /* src: GUESS (low) */, __int64 a6, __int64 factory /* src: GUESS (medium) */) {
     SP s26;
     SP s28;
     SpRef g28{&s28};
@@ -58,7 +58,7 @@ extern "C" __int64 sub_1412f65f0(__int64 a1, __int64 a2, __int64 eventType /* sr
     Thunk t24;
 
     unsigned long long ticks = crt_Xtime_get_ticks();
-    bnet_SharedOperation_GetUser((void*)a2, &s28);
+    bnet_SharedOperation_GetUser((void*)source, &s28);
     void* user = (void*)s28.p;
     bnet_User_GetSharedSession_Locked((void*)s28.p, &s26);
     void* text;
@@ -66,19 +66,19 @@ extern "C" __int64 sub_1412f65f0(__int64 a1, __int64 a2, __int64 eventType /* sr
         text = bnet_Session_GetText_Locked_08c10((void*)s26.p);
     else
         text = 0;
-    void* v13 = bnet_User_GetText_Locked_051c0(user);
+    void* userText = bnet_User_GetText_Locked_051c0(user);
     void* persistentUuid = bnet_User_GetPersistentUuid(user);
-    __int64 v15 = (*(__int64 (**)(void*, void*))(*(char**)a7 + 0x18))((void*)a7, &t24);
+    __int64 callback = (*(__int64 (**)(void*, void*))(*(char**)factory + 0x18))((void*)factory, &t24);
     void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
-    t22.arg = (__int64)bnet_SessionRequest_ctor_811a0(mem, eventType, a4, a6, 0, ticks, 0u, persistentUuid, v13, text, v15);
+    t22.arg = (__int64)bnet_SessionRequest_ctor_811a0(mem, eventType, a4, a6, 0, ticks, 0u, persistentUuid, userText, text, callback);
     t22.fn = bnet_DeleteObject_ede90;
     Struct_1412f65f0_obj* obj = (Struct_1412f65f0_obj*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(obj->unk1A70, (void*)a1, &t22);
+    bnet_Network_StartRequest(obj->unk1A70, (void*)self, &t22);
     if (t22.fn)
         t22.fn(t22.arg);
     t22.arg = 0;
     if (t24.fn)
         t24.fn(t24.arg);
     t24.arg = 0;
-    return a1;
+    return self;
 }

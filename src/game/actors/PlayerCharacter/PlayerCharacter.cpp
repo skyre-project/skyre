@@ -4183,7 +4183,7 @@ void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* faction /* src: GUESS (hi
     TESFaction* key = faction;  // src: GUESS (medium) map key copy
     int vals[4] = {0, 0, 0, 0};  // src: GUESS (medium) crime-gold pair values
     char* crimeMap = (char*)SCATTER_BODY(&this->crimeGoldMap);  // src: GUESS (medium) crime-gold map
-    int violentGold = 0, v1 = 0, v2 = 0;  // src: GUESS (low) cached pair values
+    int violentGold = 0, nonViolentGold = 0, nonViolentCount = 0;  // src: GUESS (low) cached pair values
     unsigned hash;  // src: GUESS (low) hash of faction key
     char inserted;  // src: GUESS (low) out flag from map insert
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)faction);
@@ -4197,8 +4197,8 @@ void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* faction /* src: GUESS (hi
                     vals[1] = entry->v[1];
                     vals[2] = entry->v[2];
                     vals[3] = entry->v[3];
-                    v2 = vals[2];
-                    v1 = vals[1];
+                    nonViolentCount = vals[2];
+                    nonViolentGold = vals[1];
                     violentGold = vals[0];
                     break;
                 }
@@ -4217,17 +4217,17 @@ void PlayerCharacter::RemoveCrimeGoldValue(TESFaction* faction /* src: GUESS (hi
         vals[0] = violentGold;
         vals[3] = newV3 > 0 ? newV3 : 0;
     } else {
-        int newV1 = v1 + amount;  // src: GUESS (low) non-violent pair, int1
-        v1 = 0;
-        if (newV1 > 0) v1 = newV1;
-        int newV2 = v2 + amount;  // src: GUESS (low) non-violent pair, int2
-        vals[1] = v1;
+        int newV1 = nonViolentGold + amount;  // src: GUESS (low) non-violent pair, int1
+        nonViolentGold = 0;
+        if (newV1 > 0) nonViolentGold = newV1;
+        int newV2 = nonViolentCount + amount;  // src: GUESS (low) non-violent pair, int2
+        vals[1] = nonViolentGold;
         vals[2] = newV2 > 0 ? newV2 : 0;
     }
     BSScatterTable_Insert_664b0(crimeMap, (unsigned long long*)&key, vals, &inserted);
     CrimeEvent ev;  // src: GUESS (medium) event payload
     ev.faction = (unsigned long long)faction;
-    ev.newTotal = violentGold + v1;
+    ev.newTotal = violentGold + nonViolentGold;
     ev.oldTotal = oldTotal;
     BSTEventSource_Dispatch_6b6d0(Bounty_GetEventSource(), &ev);
 }
@@ -5559,7 +5559,7 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
         p[2] = p[2] + Actor_GetHeight(this);
     }
 
-    float endX, v43, v41;
+    float endX, endY, endZ;
     if (PlayerCamera_QFreeRotationMode(PlayerCamera_pInstance)) {
         p[2] = p[2] + this->eyeHeight;
         float ang1;
@@ -5579,8 +5579,8 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
         float forwardZ = -s2a;
         forwardZ = forwardZ * rayLen;
         forwardY = forwardY * rayLen;
-        v41 = forwardZ + p[2];
-        v43 = forwardY + p[1];
+        endZ = forwardZ + p[2];
+        endY = forwardY + p[1];
         endX = forwardX * rayLen + p[0];
     } else {
         __m128 cameraRowTop = _mm_loadu_ps((const float*)&camera->world);
@@ -5589,8 +5589,8 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
         float dirZ = _mm_cvtss_f32(_mm_shuffle_ps(cameraRowMid, cameraRowMid, 0xaa));
         float dirY = _mm_cvtss_f32(_mm_shuffle_ps(cameraRowTop, cameraRowTop, 0xff));
         float dirX = _mm_cvtss_f32(cameraRowTop);
-        v41 = dirZ * rayLen + p[2];
-        v43 = dirY * rayLen + p[1];
+        endZ = dirZ * rayLen + p[2];
+        endY = dirY * rayLen + p[1];
         endX = dirX * rayLen + p[0];
     }
 
@@ -5602,8 +5602,8 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     start[3] = 0.0f;
     float* end = (float*)&((Struct_140776fc0_ray*)ray)->unk10[0];
     end[0] = endX * k;
-    end[1] = v43 * k;
-    end[2] = v41 * k;
+    end[1] = endY * k;
+    end[2] = endZ * k;
     end[3] = 0.0f;
     _mm_store_ps((float*)&((Struct_140776fc0_ray*)ray)->unk90[0], _mm_load_ps((const float*)kVec4_Zero_copy2));
     unsigned collisionFilter[2];
@@ -5626,10 +5626,10 @@ long long PlayerCharacter::UpdateAutoAimActor(float maxRange /* src: GUESS (medi
     }
     if ((unsigned char)this->playerFlags.attemptedYieldInCurrentCombat & 1) {
         float frac = ((Struct_140776fc0_ray*)ray)->unk40;
-        float hitZ = (v41 - p[2]) * frac + p[2];
-        float hitY = (v43 - p[1]) * frac + p[1];
-        float v58x = (endX - p[0]) * frac + p[0];
-        this->bulletAutoAim.x = v58x;
+        float hitZ = (endZ - p[2]) * frac + p[2];
+        float hitY = (endY - p[1]) * frac + p[1];
+        float hitX = (endX - p[0]) * frac + p[0];
+        this->bulletAutoAim.x = hitX;
         this->bulletAutoAim.y = hitY;
         this->bulletAutoAim.z = hitZ;
     } else {

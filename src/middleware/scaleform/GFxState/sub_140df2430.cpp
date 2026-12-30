@@ -10,14 +10,14 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* GFxLoaderImpl_ctor_f3430(void*, void*);  // 140df3430
 extern "C" void RefCountImpl_AddRef(void*);  // 140cf31e0
 
-extern "C" GFxLoader* sub_140df2430(GFxLoader* self, GFxLoader* a2) {
+extern "C" GFxLoader* sub_140df2430(GFxLoader* self, GFxLoader* source /* src: GUESS (high) */) {
     *(void**)self = GFxLoader_vftable;
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     void* v = obj->vtbl->Alloc_A(obj, 0x78, 0);
     if (v)
-        v = GFxLoaderImpl_ctor_f3430(v, a2->pImpl);
+        v = GFxLoaderImpl_ctor_f3430(v, source->pImpl);
     *(void**)&self->pImpl = v;
-    GFxResourceLib* c = a2->pStrongResourceLib;
+    GFxResourceLib* c = source->pStrongResourceLib;
     self->pStrongResourceLib = c;
     if (c)
         RefCountImpl_AddRef(c);

@@ -15,11 +15,11 @@ extern "C" void std_Destroy_range_7bde0(void* a, void* b, void* c);  // 14137bde
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" __int64 sub_14137e850(void* a1) {
-    Struct_14137e850_p* p = (Struct_14137e850_p*)a1;
+extern "C" __int64 sub_14137e850(void* self /* src: GUESS (medium) */) {
+    Struct_14137e850_p* p = (Struct_14137e850_p*)self;
     void* v = p->unk00;
     if (v) {
-        std_Destroy_range_7bde0(v, p->unk08, a1);
+        std_Destroy_range_7bde0(v, p->unk08, self);
         if (g_bnet_ModDetails_dtor_pItem) {
             void* f = g_bnet_ModDetails_dtor_ptr;
             if (f)

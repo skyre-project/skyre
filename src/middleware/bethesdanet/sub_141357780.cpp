@@ -90,7 +90,8 @@ struct SP2 {
 };
 }
 
-extern "C" void* sub_141357780(char* self, Struct_141357780_sp* sp, Struct_141357780_p* p, const wchar_t* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141357780(char* self, Struct_141357780_sp* sp, Struct_141357780_p* p, const wchar_t* contentType /* src: GUESS (medium) */) {
     unsigned long long buf[506];
     unsigned long long ck = *(unsigned long long*)security_cookie ^ (unsigned long long)&ck;
 
@@ -107,7 +108,7 @@ extern "C" void* sub_141357780(char* self, Struct_141357780_sp* sp, Struct_14135
 
     void* data = r14->unk00;
     const void* name = (r14->unk10 == data) ? (const void*)&r14->unk20 : (const void*)data;
-    bnet_Mods_ContentRequest_Base_ctor(self, 10, name, 0, a4, false, false);
+    bnet_Mods_ContentRequest_Base_ctor(self, 10, name, 0, contentType, false, false);
 
     if (buf[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -120,34 +121,34 @@ extern "C" void* sub_141357780(char* self, Struct_141357780_sp* sp, Struct_14135
     *(void**)self = DAT_141af4a68;
     bnet_Request_AddStandardHeaders(self);
 
-    SP2 v17 = {0, 0};
+    SP2 sessionToken = {0, 0};
     Struct_141357780_c* c = (Struct_141357780_c*)sp->unk08;
     if (c) {
         _InterlockedIncrement((volatile long*)&c->unk08);
         c = (Struct_141357780_c*)sp->unk08;
     }
-    v17.p = sp->unk00;
-    v17.c = c;
-    bnet_Request_AddSessionToken(self, &v17, true);
+    sessionToken.p = sp->unk00;
+    sessionToken.c = c;
+    bnet_Request_AddSessionToken(self, &sessionToken, true);
 
     if (((char*)p)[0x18]) {
-        SP2 v16 = {0, 0};
+        SP2 languageSession = {0, 0};
         Struct_141357780_c2* c2 = (Struct_141357780_c2*)sp->unk08;
         if (c2) {
             _InterlockedIncrement((volatile long*)&c2->unk08);
             c2 = (Struct_141357780_c2*)sp->unk08;
         }
-        v16.p = sp->unk00;
-        v16.c = c2;
-        AddLanguageHeader(self, &v16);
+        languageSession.p = sp->unk00;
+        languageSession.c = c2;
+        AddLanguageHeader(self, &languageSession);
     }
 
-    Struct_141357780_v14* v14 = (Struct_141357780_v14*)sp->unk08;
-    if (v14) {
-        if (_InterlockedExchangeAdd((volatile long*)&v14->unk08, -1) == 1) {
-            (*(void (**)(char*))(v14->unk00))((char*)v14);
-            if (_InterlockedExchangeAdd((volatile long*)&v14->unk0C, -1) == 1)
-                (*(void (**)(char*))(v14->unk00 + 8))((char*)v14);
+    Struct_141357780_v14* controlBlock = (Struct_141357780_v14*)sp->unk08;
+    if (controlBlock) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+            (*(void (**)(char*))(controlBlock->unk00))((char*)controlBlock);
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+                (*(void (**)(char*))(controlBlock->unk00 + 8))((char*)controlBlock);
         }
     }
 

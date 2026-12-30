@@ -23,10 +23,11 @@ struct Hdr {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141371570(char* self /* src: GUESS (medium) */) {
-    unsigned long long v9[1016];
+    unsigned long long agentStorage[1016];
     Hdr h;
-    WOut* rb = bnet_Request_BuildAgentText((WOut*)v9);
+    WOut* rb = bnet_Request_BuildAgentText((WOut*)agentStorage);
     h.a = 0;
     h.b = 0;
     h.c = 0;
@@ -45,9 +46,9 @@ extern "C" void* sub_141371570(char* self /* src: GUESS (medium) */) {
         h.b = 0;
         h.c = 0;
     }
-    if (v9[0] && g_bnet_ModDetails_dtor_pItem) {
+    if (agentStorage[0] && g_bnet_ModDetails_dtor_pItem) {
         if (result)
-            return ((void* (*)(void*))result)((void*)v9[0]);
+            return ((void* (*)(void*))result)((void*)agentStorage[0]);
     }
     return result;
 }

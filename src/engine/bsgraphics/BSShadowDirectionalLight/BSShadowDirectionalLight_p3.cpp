@@ -163,6 +163,7 @@ unsigned int BSShadowDirectionalLight::UpdateSunDirection(char* outVec /* src: G
 }
 
 // sub_141581a80  name: BSShadowDirectionalLight::ComputeCullingPlanesFromHull  // src: LE_MAP (?ComputeCullingPlanesFromHull@BSShadowDirectionalLight@@IAEXAAVNiFrustumPlanes@@PAVNiPoint3@@PAIIAAV3@3I@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_141581a80: builds up to 5 edge planes (longest edges) and a cap plane into a 6-plane set.
 void BSShadowDirectionalLight::ComputeCullingPlanesFromHull(void* out__p, void* verts__p, const unsigned int* indices, unsigned int count, void* normal__p, void* offset__p, unsigned int refIdx) {
     SKD_FN(141581a80);
@@ -206,8 +207,8 @@ void BSShadowDirectionalLight::ComputeCullingPlanesFromHull(void* out__p, void* 
             }
 
             if (slot < 5) {
-                float v0y = verts[idx0].y;
-                float v0z = verts[idx0].z;
+                float cornerY = verts[idx0].y;
+                float cornerZ = verts[idx0].z;
                 lengths[slot] = len;
                 if (!(len >= lengths[minIdx]))
                     minIdx = slot;
@@ -217,8 +218,8 @@ void BSShadowDirectionalLight::ComputeCullingPlanesFromHull(void* out__p, void* 
                 float oz = offset->z;
 
                 ptC.x = (ox + verts[idx0].x) - normal->x;
-                ptC.y = (oy + v0y) - normal->y;
-                ptC.z = (oz + v0z) - normal->z;
+                ptC.y = (oy + cornerY) - normal->y;
+                ptC.z = (oz + cornerZ) - normal->z;
 
                 ptB.x = ox + verts[idx1].x;
                 ptB.z = oz + verts[idx1].z;

@@ -18,13 +18,13 @@ struct OldRelease {
     }
 };
 }
-// swap *a1/*a2 and release the old *a1 through the MM singleton
-extern "C" void** sub_1412b3700(void** a1, void** a2) {
-    if (a1 != a2) {
-        void* newBlock = *a2;
-        *a2 = nullptr;
-        OldRelease g = {*a1};
-        *a1 = newBlock;
+// swap *dest/*source and release the old *dest through the MM singleton
+extern "C" void** sub_1412b3700(void** dest /* src: GUESS (medium) */, void** source /* src: GUESS (medium) */) {
+    if (dest != source) {
+        void* newBlock = *source;
+        *source = nullptr;
+        OldRelease g = {*dest};
+        *dest = newBlock;
     }
-    return a1;
+    return dest;
 }

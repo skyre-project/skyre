@@ -20,9 +20,10 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" double atan2_a9aa4(double y, double x);  // 1415a9aa4
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140db6dd0(GASFnCall* self /* src: GUESS (medium) */) {
-    char* v2 = (char*)GASFnCall_Arg(self, 0);
-    double argumentY = GASValue_ToNumber((Val*)v2, (char*)(Struct_140d192f0*)self->Env);
+    char* firstArgument = (char*)GASFnCall_Arg(self, 0);
+    double argumentY = GASValue_ToNumber((Val*)firstArgument, (char*)(Struct_140d192f0*)self->Env);
     char* secondArgument = (char*)GASFnCall_Arg(self, 1);
     double argumentX = GASValue_ToNumber((Val*)secondArgument, (char*)(Struct_140d192f0*)self->Env);
     double unk08 = atan2_a9aa4(argumentY, argumentX);

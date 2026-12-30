@@ -176,6 +176,7 @@ struct Queue {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140bccea0(Struct_140bccea0_a1* self /* src: GUESS (medium) */, Struct_140acfc70* context, Struct_140bccea0_a3* eventQueue /* src: GUESS (medium) */) {
     BShkbAnimationGraph* const self_ = (BShkbAnimationGraph*)self;
     Struct_140bccea0_v6* queue = (Struct_140bccea0_v6*)(long long)context->unk18;
@@ -250,13 +251,13 @@ extern "C" void sub_140bccea0(Struct_140bccea0_a1* self /* src: GUESS (medium) *
                 index = eventRecord.idx;
             }
             if (index < self_->projectDBData->eventNames.size) {
-                const char* v13;
+                const char* eventName;
                 if (eventRecord.obj)
-                    v13 = (const char*)(((Struct_140bccea0_obj*)eventRecord.obj)->unk10 & 0xfffffffffffffffeull);
+                    eventName = (const char*)(((Struct_140bccea0_obj*)eventRecord.obj)->unk10 & 0xfffffffffffffffeull);
                 else
-                    v13 = str_Empty_19;
-                FStr s(v13);
-                if (!v13)
+                    eventName = str_Empty_19;
+                FStr s(eventName);
+                if (!eventName)
                     BSFixedString_assign_b11e0(&s.p, (char**)InputEvent_QUserEvent_7eed0());
                 char* data = (char*)self_->projectDBData->eventNames.data;
                 void* fn[2];

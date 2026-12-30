@@ -189,16 +189,16 @@ extern "C" void hkMemoryAllocator_SizedHeaderFree(void* self, void* text);  // 1
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
 extern "C" char* hkbContext_getWorld(char* self);  // 140acae70
-extern "C" void hkbFootIkDriver_doFootIk(char* self, char* a2, void* output);  // 140ad2300
-extern "C" __int64 hkbFootIkDriver_reset(char* a1);  // 140ad41c0
+extern "C" void hkbFootIkDriver_doFootIk(char* self, char* modifier, void* output);  // 140ad2300
+extern "C" __int64 hkbFootIkDriver_reset(char* self);  // 140ad41c0
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
 extern "C" void CopyRecordDataPlanes_Thunk();  // 140aeca70
 extern "C" bool BShkbAnimationGraph_IsRagdollInWorld(char* self);  // 140bcae00
-extern "C" void BShkbAnimationGraph_SetWorldFromModel(char* self, void* a2);  // 140bcb640
-extern "C" unsigned short BShkbAnimationGraph_BlendPoses(char* self, float a2, void* a3, unsigned short a4);  // 140bccd60
-extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* self, char* character, unsigned long long behaviorGraph, char* a4);  // 140bd72c0
-extern "C" void OwnedHeapBuffer_dtor(char* a1);  // 140bd9090
-extern "C" __int64 hkbGeneratorOutput_CopyPoseFromCharacter(__int64* a1, char* a2);  // 140bd9fa0
+extern "C" void BShkbAnimationGraph_SetWorldFromModel(char* self, void* source);  // 140bcb640
+extern "C" unsigned short BShkbAnimationGraph_BlendPoses(char* self, float blendWeight, void* outPoseRef, unsigned short maxBones);  // 140bccd60
+extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* self, char* character, unsigned long long behaviorGraph, char* outputBuf);  // 140bd72c0
+extern "C" void OwnedHeapBuffer_dtor(char* self);  // 140bd9090
+extern "C" __int64 hkbGeneratorOutput_CopyPoseFromCharacter(__int64* outputSlot, char* character);  // 140bd9fa0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 
@@ -261,6 +261,7 @@ struct LockGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpolates /* src: GUESS (medium) */) {
     bool isRagdollInWorld = BShkbAnimationGraph_IsRagdollInWorld((char*)self);
     Struct_140bcc7e0_v6* trackHeader = (Struct_140bcc7e0_v6*)*(char**)self->generatorOutputs[0];
@@ -275,14 +276,14 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
         float firstOffset = self->interpolationTimeOffsets[0];
         bhkSerializable* physicsWorld = (bhkSerializable*)self->physicsWorld;
         unsigned short unk32 = 0;
-        char* v12;
+        char* worldPtr;
         if (physicsWorld) {
-            v12 = (char*)physicsWorld->GetWorld2();
+            worldPtr = (char*)physicsWorld->GetWorld2();
         } else {
-            v12 = 0;
+            worldPtr = 0;
         }
         char context[0x70];
-        hkbContext_ctor(context, (char*)&self->characterInstance, v12, 0, 0);
+        hkbContext_ctor(context, (char*)&self->characterInstance, worldPtr, 0, 0);
 
         Struct_140bcc7e0_v47* reloadedHeader = (Struct_140bcc7e0_v47*)*(char**)self->generatorOutputs[0];
         if (reloadedHeader->unk04 > 2 && !(reloadedHeader->unk38 <= 0.0f)) {
@@ -330,9 +331,9 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
                                     _mm_storeu_ps((float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->unk10[0], _mm_loadu_ps(unk88 + 4));
                                     _mm_storeu_ps((float*)&((Struct_140bcc7e0_ptr*)((char*)ptr + transformOffset))->unk20[0], _mm_loadu_ps(unk88 + 8));
 
-                                    char* v25 = hkbContext_getWorld(context);
+                                    char* ikWorld = hkbContext_getWorld(context);
                                     {
-                                        LockGuard lg(v25);
+                                        LockGuard lg(ikWorld);
                                         if (*(unsigned short*)&self->unk240 > 0 && (((Struct_140bcc7e0_a1_2*)self)->unk249) != 0 && bFootIK_Animation != 0 && (void*)self->rootNode != 0) {
                                             hkbFootIkDriver_doFootIk((char*)(void*)self->characterInstance.unk40, context, &output);
                                         } else {
@@ -341,10 +342,10 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
                                     }
                                     ptr = (Struct_140bcc7e0_v21*)output.ptr;
                                 }
-                                char* v29 = (char*)ptr + ptr->unk34;
-                                unsigned int v30 = 0x30 * *(unsigned short*)&self->unk240;
-                                char* v31 = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
-                                hkString_memCpy(v31, v29, (char*)(uintptr_t)v30);
+                                char* poseData = (char*)ptr + ptr->unk34;
+                                unsigned int poseBytes = 0x30 * *(unsigned short*)&self->unk240;
+                                char* localPose = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
+                                hkString_memCpy(localPose, poseData, (char*)(uintptr_t)poseBytes);
                             }
                         }
                         BShkbAnimationGraph_SetWorldFromModel((char*)self, &transform);
@@ -359,21 +360,21 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
         Struct_140bcc7e0_v35_base* v35_base = (Struct_140bcc7e0_v35_base*)self->characterInstance.unk50;
         Struct_140bcc7e0_v35* mirroredPoseData = (Struct_140bcc7e0_v35*)v35_base->unk40;
         if (mirroredPoseData && mirroredPoseData->unk88 && (void*)self->characterInstance.unk40) {
-            char* v36 = hkbContext_getWorld(context);
+            char* lockWorld = hkbContext_getWorld(context);
             {
-                LockGuard lg(v36);
+                LockGuard lg(lockWorld);
                 if ((((Struct_140bcc7e0_a1_2*)self)->unk249) != 0 && bFootIK_Animation != 0 && (void*)self->rootNode != 0) {
                     Obj53 poseOutput((char*)&self->characterInstance, (unsigned long long)self->behaviorGraph);
                     {
                         Obj51 output(poseOutput.p0, 0);
                         reinterpret_cast<void (*)(void*, void*)>(&CopyRecordDataPlanes_Thunk)(self->generatorOutputs[0], &output);
                         hkbFootIkDriver_doFootIk((char*)(void*)self->characterInstance.unk40, context, &output);
-                        Struct_140bcc7e0_p51* p51 = (Struct_140bcc7e0_p51*)output.ptr;
-                        unsigned short poseCount = (p51->unk04 > 2) ? p51->unk32 : 0;
-                        char* v40 = (char*)p51 + p51->unk34;
-                        unsigned int v41 = 0x30 * poseCount;
-                        char* v42 = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
-                        hkString_memCpy(v42, v40, (char*)(uintptr_t)v41);
+                        Struct_140bcc7e0_p51* outPose = (Struct_140bcc7e0_p51*)output.ptr;
+                        unsigned short poseCount = (outPose->unk04 > 2) ? outPose->unk32 : 0;
+                        char* srcPoseData = (char*)outPose + outPose->unk34;
+                        unsigned int srcBytes = 0x30 * poseCount;
+                        char* dstLocalPose = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
+                        hkString_memCpy(dstLocalPose, srcPoseData, (char*)(uintptr_t)srcBytes);
                         isSet = true;
                     }
                 } else {
@@ -389,10 +390,10 @@ extern "C" void sub_140bcc7e0(BShkbAnimationGraph* self, unsigned short interpol
             if (checkedHeader->unk04 > 2) {
                 unk32 = checkedHeader->unk32;
             }
-            char* v48 = (char*)checkedHeader + checkedHeader->unk34;
+            char* srcPose = (char*)checkedHeader + checkedHeader->unk34;
             unsigned int v48_len = 0x30 * unk32;
-            char* v49 = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
-            hkString_memCpy(v49, v48, (char*)(uintptr_t)v48_len);
+            char* dstPose = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
+            hkString_memCpy(dstPose, srcPose, (char*)(uintptr_t)v48_len);
         }
         BShkbAnimationGraph_SetWorldFromModel((char*)self, &transform);
     } else {

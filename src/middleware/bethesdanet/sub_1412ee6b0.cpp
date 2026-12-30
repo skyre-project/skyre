@@ -31,11 +31,12 @@ struct Pair {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1412ee6b0(Struct_1412ee6b0_self* self, void** out, void** src) {
     char* obj = (char*)&self->unk10;
     Struct_1412ee6b0_s0* s0 = (Struct_1412ee6b0_s0*)src[0];
-    void** v6 = s0 ? (void**)&s0->unk120 : (void**)0;
-    bnet_AsyncOperationProxy_ctor_ed4b0(out, (Op*)v6);
+    void** operation = s0 ? (void**)&s0->unk120 : (void**)0;
+    bnet_AsyncOperationProxy_ctor_ed4b0(out, (Op*)operation);
     Pair t;
     t.p0 = src[0];
     t.p1 = src[1];

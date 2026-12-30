@@ -12,7 +12,7 @@ struct Struct_141136120_a1 {
 };
 static_assert(sizeof(Struct_141136120_a1) == 0x20, "Struct_141136120_a1 layout");
 }
-extern "C" void hkAabbTreeNodeManager_reserve_37d80(void* a1, unsigned short a2, long long a3, long long a4);  // 141137d80
+extern "C" void hkAabbTreeNodeManager_reserve_37d80(void* a1, unsigned short reqSize, long long slotOut, long long idxIn);  // 141137d80
 
 extern "C" long long sub_141136120(Struct_141136120_a1* self /* src: GUESS (medium) */, long long rootNode /* src: GUESS (medium) */, long long rootIndex /* src: GUESS (medium) */, unsigned short* index /* src: GUESS (medium) */) {
     if (self->unk18 == 0)

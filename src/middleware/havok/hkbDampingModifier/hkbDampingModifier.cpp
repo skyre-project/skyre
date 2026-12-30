@@ -81,31 +81,33 @@ static_assert(sizeof(Struct_140b072c0_src) == 0x4C, "Struct_140b072c0_src layout
 }
 
 // sub_140b07130  name: hkbDampingModifier::Activate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of hkbNode; the name our header has for it from CommonLib; LE: activate)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b07130: clears fields at +0x64 and +0x80..+0xB7, returns 0
 uint64_t hkbDampingModifier::Activate_140b07130() {
     SKD_FN(140b07130);
-    Struct_140b07130_a1* a1 = (Struct_140b07130_a1*)this;
+    Struct_140b07130_a1* self = (Struct_140b07130_a1*)this;
     __m128 zero = _mm_setzero_ps();
-    a1->unk64 = 0;
-    _mm_store_ps(&((Struct_140b07130_a1_2*)a1)->unk80, zero);
-    a1->unkB0 = 0;
-    _mm_store_ps(&((Struct_140b07130_a1_2*)a1)->unk90, zero);
-    _mm_store_ps(&((Struct_140b07130_a1_2*)a1)->unkA0, zero);
+    self->unk64 = 0;
+    _mm_store_ps(&((Struct_140b07130_a1_2*)self)->unk80, zero);
+    self->unkB0 = 0;
+    _mm_store_ps(&((Struct_140b07130_a1_2*)self)->unk90, zero);
+    _mm_store_ps(&((Struct_140b07130_a1_2*)self)->unkA0, zero);
     return 0;
 }
 
 // sub_140b07280  name: hkbDampingModifier::getInternalState  // src: LE_MAP (?getInternalState@hkbDampingModifier@@UBEXAAVhkReferencedObject@@@Z, matched by vtable slot 0xe of hkbDampingModifier)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b07280: copies 3 aligned xmmwords (+0x80..+0xAF) and 3 dwords (+0x64, +0xB0, +0xB4) to dst (+0x10..+0x48)
 void hkbDampingModifier::getInternalState_140b07280(void* a2__p) {
     SKD_FN(140b07280);
-    const Struct_140b07280_a1* a1 = (const Struct_140b07280_a1*)this;
-    Struct_140b07280_a2* a2 = (Struct_140b07280_a2*)a2__p;
-    (*(__m128*)&a2->unk10) = *(const __m128*)&a1->dampedVector;
-    (*(__m128*)&a2->unk20) = *(const __m128*)&a1->vecErrorSum;
-    (*(__m128*)&a2->unk30) = *(const __m128*)&a1->vecPreviousError;
-    a2->unk40 = a1->dampedValue;
-    a2->unk44 = a1->errorSum;
-    a2->unk48 = a1->previousError;
+    const Struct_140b07280_a1* self = (const Struct_140b07280_a1*)this;
+    Struct_140b07280_a2* state = (Struct_140b07280_a2*)a2__p;
+    (*(__m128*)&state->unk10) = *(const __m128*)&self->dampedVector;
+    (*(__m128*)&state->unk20) = *(const __m128*)&self->vecErrorSum;
+    (*(__m128*)&state->unk30) = *(const __m128*)&self->vecPreviousError;
+    state->unk40 = self->dampedValue;
+    state->unk44 = self->errorSum;
+    state->unk48 = self->previousError;
 }
 
 // sub_140b072c0  name: hkbDampingModifier::setInternalState  // src: LE_MAP (?setInternalState@hkbDampingModifier@@UAEXABVhkReferencedObject@@@Z, matched by vtable slot 0x10 of hkbDampingModifier)

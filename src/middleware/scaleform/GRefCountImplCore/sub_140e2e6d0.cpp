@@ -6,6 +6,7 @@
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* crt_memcpy(void*, const void*, unsigned long long);  // 1415a97ec
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140e2e6d0(Struct_140e2e6d0* self, unsigned long long size) {
     Struct_140e2e6d0* b = self;
     if (size <= b->unk08 || size < b->unk18) {
@@ -16,15 +17,15 @@ extern "C" char sub_140e2e6d0(Struct_140e2e6d0* self, unsigned long long size) {
         return 1;
     }
     GMemoryHeap* obj = GMemory_pGlobalHeap;
-    unsigned short* v5 = (unsigned short*)obj->vtbl->Alloc_A(obj, 2 * size + 2, 0);
-    if (!v5)
+    unsigned short* newBuffer = (unsigned short*)obj->vtbl->Alloc_A(obj, 2 * size + 2, 0);
+    if (!newBuffer)
         return 0;
     if (b->unk00)
-        crt_memcpy(v5, b->unk00, 2 * b->unk08 + 2);
-    v5[size] = 0;
+        crt_memcpy(newBuffer, b->unk00, 2 * b->unk08 + 2);
+    newBuffer[size] = 0;
     if (b->unk00 != b->unk10 && b->unk00)
         obj->vtbl->Free(obj, b->unk00);
-    b->unk00 = v5;
+    b->unk00 = newBuffer;
     b->unk08 = size;
     return 1;
 }

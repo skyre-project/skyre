@@ -157,9 +157,9 @@ extern "C" void BSResourceAssetLoader_dtor(Loader* self);  // 140be14e0
 extern "C" void hkbHandlePointer_assign(Dst* dst, char** src);  // 140be24f0
 extern "C" _A0x3d37f7d5__BSResourceAssetLoader* BSResourceAssetLoader_ctor_e2d50(char* self);  // 140be2d50
 extern "C" void BShkbUtils_LoadCharacterOfProject(void* ctx, hkbProjectData* desc, char* dst, void** ser);  // 140be5c80
-extern "C" long long sub_140be6520(long long a1, long long a2, long long* a3, long long* a4);
+extern "C" long long sub_140be6520(long long projectRoot, long long behaviorName, long long* loader, long long* character);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, char* outPath);  // 140ec0e50
 extern "C" unsigned short SplitPathAtLastSeparator(long long src, char* p2, char* p3);  // 140ec0f70
 
 namespace {
@@ -225,16 +225,16 @@ struct ArrayObj {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_140be0f20(long long path /* src: GUESS (medium) */, Struct_140be0f20_a2* a2, ArrayObj* a3) {
+extern "C" bool sub_140be0f20(long long path /* src: GUESS (medium) */, Struct_140be0f20_a2* outHandle /* src: GUESS (medium) */, ArrayObj* outNames /* src: GUESS (medium) */) {
     bool res = false;
     FixedBuf buf1;
     FixedBuf buf2;
 
     SplitPathAtLastSeparator(path, buf1.buf, buf2.buf);
 
-    BSStr* arr_data = a3->data;
+    BSStr* arr_data = outNames->data;
     if (arr_data) {
-        unsigned int count = a3->size;
+        unsigned int count = outNames->size;
         if (count) {
             uint64_t rem = count;
             do {
@@ -243,7 +243,7 @@ extern "C" bool sub_140be0f20(long long path /* src: GUESS (medium) */, Struct_1
                 --rem;
             } while (rem);
         }
-        a3->size = 0;
+        outNames->size = 0;
     }
 
     LoaderGuard ldr1;
@@ -269,23 +269,23 @@ extern "C" bool sub_140be0f20(long long path /* src: GUESS (medium) */, Struct_1
             if (f40 && f40->unk98) {
                 LoaderGuard ldr2;
                 const char* s1 = buf1.c_str();
-                hkbProjectStringData* v16 = desc->stringData;
-                Struct_140be0f20_v17* v17 = (Struct_140be0f20_v17*)((Struct_140be0f20_unk40*)(((Struct_140be0f20_field50*)ser.field50)->unk40))->unk98;
-                if (v17) {
+                hkbProjectStringData* projStrings = desc->stringData;
+                Struct_140be0f20_v17* charRecord = (Struct_140be0f20_v17*)((Struct_140be0f20_unk40*)(((Struct_140be0f20_field50*)ser.field50)->unk40))->unk98;
+                if (charRecord) {
                     FixedBuf buf3;
-                    BShkbUtils_BuildResourcePath(s1, (const void*)((uintptr_t)v16->characterPath._data & ~1ULL), buf3.buf);
-                    Struct_140be0f20_v19* v19 = (Struct_140be0f20_v19*)ser.field50;
-                    char* v20 = (char*)sub_140be6520(
+                    BShkbUtils_BuildResourcePath(s1, (const void*)((uintptr_t)projStrings->characterPath._data & ~1ULL), buf3.buf);
+                    Struct_140be0f20_v19* loadRecord = (Struct_140be0f20_v19*)ser.field50;
+                    char* loadedRef = (char*)sub_140be6520(
                         (long long)buf3.c_str(),
-                        *(uintptr_t*)&v17->unkA8 & ~1ULL,
+                        *(uintptr_t*)&charRecord->unkA8 & ~1ULL,
                         (long long*)&ldr2.ldr,
                         (long long*)ser.data);
-                    if (v20)
-                        hkReferencedObject_AddReference(v20);
-                    RefObj* old_ref = (RefObj*)v19->unk20;
+                    if (loadedRef)
+                        hkReferencedObject_AddReference(loadedRef);
+                    RefObj* old_ref = (RefObj*)loadRecord->unk20;
                     if (old_ref)
                         hkReferencedObject_RemoveReference(old_ref);
-                    v19->unk20 = v20;
+                    loadRecord->unk20 = loadedRef;
                 }
 
                 Struct_140be0f20_f58_2* f58_2 = (Struct_140be0f20_f58_2*)ldr2.ldr.field58;
@@ -301,40 +301,40 @@ extern "C" bool sub_140be0f20(long long path /* src: GUESS (medium) */, Struct_1
                 }
 
                 if (has_f58) {
-                    a2->unk00 = ((Struct_140be0f20_field50*)ser.field50)->unk20;
-                    void* old_a2_1 = a2->unk08;
+                    outHandle->unk00 = ((Struct_140be0f20_field50*)ser.field50)->unk20;
+                    void* old_a2_1 = outHandle->unk08;
                     if (hdl != old_a2_1) {
                         char* new_a2_1 = (char*)hdl;
                         hdl = nullptr;
                         hdl_dst.p = nullptr;
-                        a2->unk08 = new_a2_1;
+                        outHandle->unk08 = new_a2_1;
                         BSResource_DecRefAndRelease(old_a2_1);
                     }
                     res = true;
                 }
 
-                hkbCharacterStringData* v27 = (hkbCharacterStringData*)((Struct_140be0f20_unk40*)(((Struct_140be0f20_field50*)ser.field50)->unk40))->unk98;
+                hkbCharacterStringData* charStrings = (hkbCharacterStringData*)((Struct_140be0f20_unk40*)(((Struct_140be0f20_field50*)ser.field50)->unk40))->unk98;
                 int idx = 0;
-                if (v27->animationNames.size > 0) {
+                if (charStrings->animationNames.size > 0) {
                     uintptr_t offset = 0;
                     do {
-                        const char* elem_str = (const char*)(*(uintptr_t*)(offset + (uintptr_t)v27->animationNames.data) & ~1ULL);
+                        const char* elem_str = (const char*)(*(uintptr_t*)(offset + (uintptr_t)charStrings->animationNames.data) & ~1ULL);
                         TempStr tmp(elem_str);
 
                         IAllocatorFunctor func;
                         func.vtbl = &vtbl_1417e16e8;
-                        func.alloc = a3;
-                        unsigned int new_idx = BSTArrayBase_AddUninitialized(&a3->size, &func, a3->cap, 0x10);
+                        func.alloc = outNames;
+                        unsigned int new_idx = BSTArrayBase_AddUninitialized(&outNames->size, &func, outNames->cap, 0x10);
                         func.vtbl = &vtbl_1417e1408;
 
-                        BSStr* slot = &a3->data[new_idx];
+                        BSStr* slot = &outNames->data[new_idx];
                         slot->data = nullptr;
                         slot->len_cap = 0;
                         BSString_Set_0d710(slot, tmp.s.data ? tmp.s.data : str_Empty_19, 0);
 
                         ++idx;
                         offset += 8;
-                    } while (idx < v27->animationNames.size);
+                    } while (idx < charStrings->animationNames.size);
                 }
             }
         }
@@ -343,19 +343,19 @@ extern "C" bool sub_140be0f20(long long path /* src: GUESS (medium) */, Struct_1
     if (hdl) {
         Struct_140be0f20_g* g = (Struct_140be0f20_g*)BSResource_EntryDB_BShkbHkxDB_pInstance;
         volatile long* rc = (volatile long*)&hdl->unk0C;
-        long v36 = *rc;
+        long refCount = *rc;
         for (;;) {
-            long v37 = v36;
-            if (v36 == 0x30000001) {
-                v36 = _InterlockedCompareExchange(rc, 0x40000000, 0x30000001);
-                if (v36 == 0x30000001) {
+            long priorCount = refCount;
+            if (refCount == 0x30000001) {
+                refCount = _InterlockedCompareExchange(rc, 0x40000000, 0x30000001);
+                if (refCount == 0x30000001) {
                     Struct_140be0f20_base* base = (Struct_140be0f20_base*)&g->unk1F8;
                     BSResource_EntryQueue_Push_c8620((char*)base, (long long)hdl_dst.p, base->unk30 + 1);
                     break;
                 }
             } else {
-                v36 = _InterlockedCompareExchange(rc, v36 - 1, v36);
-                if (v36 == v37)
+                refCount = _InterlockedCompareExchange(rc, refCount - 1, refCount);
+                if (refCount == priorCount)
                     break;
             }
         }

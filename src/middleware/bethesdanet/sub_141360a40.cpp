@@ -10,10 +10,10 @@ struct MoveHolder {
 };
 
 }  // namespace
-extern "C" MoveHolder* sub_141360a40(MoveHolder* self, void** a2) {
+extern "C" MoveHolder* sub_141360a40(MoveHolder* self, void** source /* src: GUESS (high) */) {
     try {
-        void* v = *a2;
-        *a2 = 0;
+        void* v = *source;
+        *source = 0;
         self->p = v;
         self->vt = (void*)(&bnet_DeleteObject_09e30);
     } catch (...) {

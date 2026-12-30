@@ -44,11 +44,12 @@ struct TagGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1410912f0(void* unusedArg /* src: GUESS (low) */, NiStream* stream) {
     (void)unusedArg;
     char** slots = (char**)__readgsqword(0x58);
-    int* v3 = (int*)(slots[g_tls_index] + 0x768);
-    TagGuard guard(v3);
+    int* tagSlot = (int*)(slots[g_tls_index] + 0x768);
+    TagGuard guard(tagSlot);
     unsigned char motorType = 0;
     long long curP;
     *(int*)&curP = 1;

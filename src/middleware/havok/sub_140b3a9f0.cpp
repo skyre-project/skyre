@@ -40,7 +40,7 @@ struct TlsBuf {
 };
 }
 
-extern "C" __int64 sub_140b3a9f0(hkpConvexShape* self, __int64 a2, __int64 a3, __int64 a4) {
+extern "C" __int64 sub_140b3a9f0(hkpConvexShape* self, __int64 outBuf /* src: GUESS (medium) */, __int64 rayIn /* src: GUESS (medium) */, __int64 collector /* src: GUESS (medium) */) {
     TlsBuf* v = (TlsBuf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b3a9f0_c* c = (Struct_140b3a9f0_c*)v->cur;
     if ((char*)c < v->end) {
@@ -49,7 +49,7 @@ extern "C" __int64 sub_140b3a9f0(hkpConvexShape* self, __int64 a2, __int64 a3, _
         c->unk08 = (unsigned)t;
         v->cur = (char*)&c->unk10;
     }
-    hkpSphereUtil_castRayUtil(a2, self->radius, a3, a4);
+    hkpSphereUtil_castRayUtil(outBuf, self->radius, rayIn, collector);
     TlsBuf* w = (TlsBuf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b3a9f0_d* d = (Struct_140b3a9f0_d*)w->cur;
     if ((char*)d < w->end) {
@@ -58,5 +58,5 @@ extern "C" __int64 sub_140b3a9f0(hkpConvexShape* self, __int64 a2, __int64 a3, _
         d->unk08 = (unsigned)t2;
         w->cur = (char*)&d->unk10;
     }
-    return a2;
+    return outBuf;
 }

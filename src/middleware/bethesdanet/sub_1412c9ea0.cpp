@@ -6,11 +6,11 @@ struct Tmp9ea0 {
     void (*v8)(void*);
 };
 extern "C" void* bnet_std_Functional_ctor_c72e0(void* out, void* in, void* buffer, void* room);  // 1412c72e0
-extern "C" void** sub_1412c9ea0(void* unusedArg /* src: GUESS (low) */, void** a2, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
+extern "C" void** sub_1412c9ea0(void* unusedArg /* src: GUESS (low) */, void** dest /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     (void)unusedArg;
-    void** dst = a2;
+    void** dst = dest;
     Tmp9ea0 t;
-    void** copy = a2;
+    void** copy = dest;
     void** functional = (void**)bnet_std_Functional_ctor_c72e0(&t, &copy, buffer, room);
     dst[0] = functional[0];
     dst[1] = functional[1];

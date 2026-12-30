@@ -66,50 +66,51 @@ struct FrameMsg {
 
 }  // namespace
 
-extern "C" void* sub_14141f4e0(char* a1, Span* bytes /* src: GUESS (low) */) {
-    size_t v4 = bytes->len;
-    if (v4 < 4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14141f4e0(char* self /* src: GUESS (medium) */, Span* bytes /* src: GUESS (low) */) {
+    size_t frameLen = bytes->len;
+    if (frameLen < 4) {
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
-                bnet_Log_BDK_Network_f8170((void*)1, "Notification WebSocket - Received invalid frame of size %zu", v4);
+                bnet_Log_BDK_Network_f8170((void*)1, "Notification WebSocket - Received invalid frame of size %zu", frameLen);
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                bnet_ReportLog_bdk_network_f81e0((void*)1, "Notification WebSocket - Received invalid frame of size %zu", v4);
+                bnet_ReportLog_bdk_network_f81e0((void*)1, "Notification WebSocket - Received invalid frame of size %zu", frameLen);
             }
         }
-        a1[0x7f8] = 0;
+        self[0x7f8] = 0;
     } else {
-        const uint16_t* p1 = (const uint16_t*)bytes->ptr;
+        const uint16_t* sysField = (const uint16_t*)bytes->ptr;
         uint16_t raw_sys;
-        if (p1) {
-            raw_sys = *p1;
+        if (sysField) {
+            raw_sys = *sysField;
         } else {
             raw_sys = 0;
-            if (!p1) {
+            if (!sysField) {
                 *_errno() = 0x16;
                 _invalid_parameter_noinfo();
             }
         }
         Span next1;
-        next1.ptr = (const char*)(p1 + 1);
-        next1.len = (const char*)p1 + v4 - next1.ptr;
+        next1.ptr = (const char*)(sysField + 1);
+        next1.len = (const char*)sysField + frameLen - next1.ptr;
         *bytes = next1;
         uint16_t sys = call_ntohs(raw_sys);
 
-        const uint16_t* p2 = (const uint16_t*)bytes->ptr;
+        const uint16_t* msgField = (const uint16_t*)bytes->ptr;
         uint16_t raw_msg;
-        if (p2) {
-            raw_msg = *p2;
+        if (msgField) {
+            raw_msg = *msgField;
         } else {
             raw_msg = 0;
-            if (!p2) {
+            if (!msgField) {
                 *_errno() = 0x16;
                 _invalid_parameter_noinfo();
             }
         }
         Span next2;
-        next2.ptr = (const char*)(p2 + 1);
-        next2.len = (const char*)p2 + bytes->len - next2.ptr;
+        next2.ptr = (const char*)(msgField + 1);
+        next2.len = (const char*)msgField + bytes->len - next2.ptr;
         *bytes = next2;
         uint16_t msg = call_ntohs(raw_msg);
 
@@ -139,8 +140,8 @@ extern "C" void* sub_14141f4e0(char* a1, Span* bytes /* src: GUESS (low) */) {
         }
 
         FrameMsg frame(sys, msg, rem_ptr, rem_len);
-        a1[0x7f8] = 1;
-        bnet_NotificationFrame_ctor(a1, &frame);
+        self[0x7f8] = 1;
+        bnet_NotificationFrame_ctor(self, &frame);
     }
-    return a1;
+    return self;
 }

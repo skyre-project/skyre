@@ -44,10 +44,10 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_HttpTransport_ReleaseBuffers(char* self);  // 1413435c0
 extern "C" void bnet_Log_BDK_Network_74e30(unsigned int level, wchar_t* format, ...);  // 141374e30
 extern "C" void bnet_ReportLog_bdk_network_74e70(void* level, wchar_t* format, ...);  // 141374e70
-extern "C" void bnet_WinHttpFileTransport_CloseRequestHandle(char* a1);  // 141375120
+extern "C" void bnet_WinHttpFileTransport_CloseRequestHandle(char* self);  // 141375120
 extern "C" unsigned long long bnet_GetNetwork_B618_7b480();  // 14137b480
 extern "C" void sub_1413da870(char* a);
-extern "C" int bnet_WinHttp_ReadHeaders(void* handle, void* a2);  // 1413de660
+extern "C" int bnet_WinHttp_ReadHeaders(void* handle, void* dest);  // 1413de660
 extern "C" long long HttpResponse_ctor(char* self, long long unk00, char* headers, long long content, long long contentLength, unsigned long long* unk0);  // 1413dfd20
 extern "C" char* bnet_HttpResponse_FindHeader(void* self, const void* str);  // 1413e0d00
 extern "C" void crt_report_rangecheckfailure(void);  // 1415a8630
@@ -74,34 +74,35 @@ struct HeaderMap {
 
 }  // namespace
 
-extern "C" void sub_141375500(Struct_141375500_a1* a1) {
-    int err = bnet_WinHttp_ReadHeaders(a1->unk218, &a1->unk228);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141375500(Struct_141375500_a1* self /* src: GUESS (medium) */) {
+    int err = bnet_WinHttp_ReadHeaders(self->unk218, &self->unk228);
     if (err) {
-        if (a1->unk224 == 0) {
-            a1->unk224 = err;
-            bnet_WinHttpFileTransport_CloseRequestHandle((char*)a1);
+        if (self->unk224 == 0) {
+            self->unk224 = err;
+            bnet_WinHttpFileTransport_CloseRequestHandle((char*)self);
         }
         return;
     }
 
-    if (a1->unk190 != kUnknownFileSize) {
-        unsigned long long v14 = bnet_GetNetwork_B618_7b480();
-        char* v3 = a1->unk228;
-        if (v3 == a1->unk230) {
-            v3 = (char*)&a1->unk248;
+    if (self->unk190 != kUnknownFileSize) {
+        unsigned long long networkId = bnet_GetNetwork_B618_7b480();
+        char* headerText = self->unk228;
+        if (headerText == self->unk230) {
+            headerText = (char*)&self->unk248;
         }
-        void* subObj = &a1->unk120;
-        long long v4 = (*(long long (**)(void*))(*(char**)subObj + 0x10))(subObj);
+        void* subObj = &self->unk120;
+        long long headerCount = (*(long long (**)(void*))(*(char**)subObj + 0x10))(subObj);
 
-        HeaderMap hdr(v4, v3, 0, 0, &v14);
+        HeaderMap hdr(headerCount, headerText, 0, 0, &networkId);
 
-        Struct_141375500_v5* v5 = (Struct_141375500_v5*)bnet_HttpResponse_FindHeader(hdr.data, "Content-Length");
-        if (v5) {
-            size_t len = *(size_t*)&v5->unk08;
+        Struct_141375500_v5* contentLengthHeader = (Struct_141375500_v5*)bnet_HttpResponse_FindHeader(hdr.data, "Content-Length");
+        if (contentLengthHeader) {
+            size_t len = *(size_t*)&contentLengthHeader->unk08;
             if (len > 0x1F) {
                 len = 0x1F;
             }
-            const void* src = v5->unk00;
+            const void* src = contentLengthHeader->unk00;
             char buf[32];
             if (len) {
                 if (src && len <= 0x20) {
@@ -123,11 +124,11 @@ extern "C" void sub_141375500(Struct_141375500_a1* a1) {
             buf[len] = 0;
 
             unsigned long long parsed = ((unsigned long long (*)(char*))sub_1413da870)(buf);
-            if (parsed != a1->unk190) {
+            if (parsed != self->unk190) {
                 if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 3)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 3) {
-                        void* req = a1->unk168;
-                        unsigned long long expected = a1->unk190;
+                        void* req = self->unk168;
+                        unsigned long long expected = self->unk190;
                         long long url = (*(long long (**)(void*))(*(char**)req + 0x70))(req);
                         bnet_Log_BDK_Network_74e30(
                             3u,
@@ -137,8 +138,8 @@ extern "C" void sub_141375500(Struct_141375500_a1* a1) {
                             parsed);
                     }
                     if (bnet_Logger_GoesToReport(3, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                        void* req = a1->unk168;
-                        unsigned long long expected = a1->unk190;
+                        void* req = self->unk168;
+                        unsigned long long expected = self->unk190;
                         long long url = (*(long long (**)(void*))(*(char**)req + 0x70))(req);
                         bnet_ReportLog_bdk_network_74e70(
                             (void*)3,
@@ -148,21 +149,21 @@ extern "C" void sub_141375500(Struct_141375500_a1* a1) {
                             parsed);
                     }
                 }
-                if (a1->unk224 == 0) {
-                    a1->unk224 = 0xD;
-                    bnet_WinHttpFileTransport_CloseRequestHandle((char*)a1);
+                if (self->unk224 == 0) {
+                    self->unk224 = 0xD;
+                    bnet_WinHttpFileTransport_CloseRequestHandle((char*)self);
                 }
                 return;
             }
         }
     }
 
-    if (!WinHttpQueryDataAvailable(a1->unk218, nullptr)) {
+    if (!WinHttpQueryDataAvailable(self->unk218, nullptr)) {
         DWORD lastErr = GetLastError();
-        if (a1->unk224 == 0 && lastErr != 0) {
-            a1->unk224 = lastErr;
-            bnet_WinHttpFileTransport_CloseRequestHandle((char*)a1);
+        if (self->unk224 == 0 && lastErr != 0) {
+            self->unk224 = lastErr;
+            bnet_WinHttpFileTransport_CloseRequestHandle((char*)self);
         }
     }
-    _InterlockedExchange8((char*)&a1->unk11EB, 1);
+    _InterlockedExchange8((char*)&self->unk11EB, 1);
 }

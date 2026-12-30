@@ -14,35 +14,36 @@ struct Mat {
 };
 }
 
-extern "C" void sub_140bf7c80(Mat* a1, const Mat* a2, const Mat* a3) {
-    sub_140bf6b10((char*)a1, (char*)(uintptr_t)(unsigned int)a2->rows, (char*)(uintptr_t)(unsigned int)a3->cols);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140bf7c80(Mat* product /* src: GUESS (medium) */, const Mat* leftMat /* src: GUESS (medium) */, const Mat* rightMat /* src: GUESS (medium) */) {
+    sub_140bf6b10((char*)product, (char*)(uintptr_t)(unsigned int)leftMat->rows, (char*)(uintptr_t)(unsigned int)rightMat->cols);
     int col = 0;
-    int kRows = a3->rows;
-    const __m128* bCol = a3->data;
-    __m128* dst = a1->data;
+    int kRows = rightMat->rows;
+    const __m128* bCol = rightMat->data;
+    __m128* dst = product->data;
     int bColVecs = (kRows + 3) >> 2;
     int kVecs = kRows >> 2;
     int rem = kRows & 3;
-    int aRowVecs = (a2->rows + 3) >> 2;
-    if (a3->cols > 0) {
+    int aRowVecs = (leftMat->rows + 3) >> 2;
+    if (rightMat->cols > 0) {
         intptr_t aStride = aRowVecs;
         do {
             if (aRowVecs > 0) {
                 for (int r = 0; r < aRowVecs; ++r) {
                     const __m128* v = bCol;
-                    const __m128* m = a2->data + r;
+                    const __m128* m = leftMat->data + r;
                     __m128 sum = _mm_setzero_ps();
                     for (int k = 0; k < kVecs; ++k) {
                         __m128 vc = *v++;
-                        __m128 p0 = _mm_mul_ps(_mm_shuffle_ps(vc, vc, 0x00), *m);
+                        __m128 partA = _mm_mul_ps(_mm_shuffle_ps(vc, vc, 0x00), *m);
                         m += aStride;
-                        __m128 p1 = _mm_mul_ps(_mm_shuffle_ps(vc, vc, 0x55), *m);
+                        __m128 partB = _mm_mul_ps(_mm_shuffle_ps(vc, vc, 0x55), *m);
                         m += aStride;
-                        __m128 p2 = _mm_mul_ps(_mm_shuffle_ps(vc, vc, 0xAA), *m);
+                        __m128 partC = _mm_mul_ps(_mm_shuffle_ps(vc, vc, 0xAA), *m);
                         m += aStride;
-                        __m128 p3 = _mm_mul_ps(_mm_shuffle_ps(vc, vc, 0xFF), *m);
+                        __m128 partD = _mm_mul_ps(_mm_shuffle_ps(vc, vc, 0xFF), *m);
                         m += aStride;
-                        sum = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_add_ps(sum, p0), p1), p2), p3);
+                        sum = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_add_ps(sum, partA), partB), partC), partD);
                     }
                     if (rem != 0) {
                         __m128 vc = *v;
@@ -61,6 +62,6 @@ extern "C" void sub_140bf7c80(Mat* a1, const Mat* a2, const Mat* a3) {
             }
             bCol += bColVecs;
             ++col;
-        } while (col < a3->cols);
+        } while (col < rightMat->cols);
     }
 }

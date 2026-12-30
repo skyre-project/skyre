@@ -13,15 +13,16 @@ extern "C" unsigned DAT_1420cc968;
 extern "C" void* DAT_1420cc940;
 extern "C" char DAT_1417f7084[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1400e3de0() {
   try {
-    void* v4[4];
+    void* allocFunctor[4];
     BSResource_ID_ctor((long long*)&DAT_143273b58, str_fuz);
-    v4[0] = (void*)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
-    v4[1] = (void*)&g_RegisterFuzFileExtension_data;
-    // retail: lea rdx, [rsp+0x28] = &v4[0], the functor {vtbl 0x14197a960, array 0x1420cc938} (was &v4[1]: the
+    allocFunctor[0] = (void*)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
+    allocFunctor[1] = (void*)&g_RegisterFuzFileExtension_data;
+    // retail: lea rdx, [rsp+0x28] = &allocFunctor[0], the functor {vtbl 0x14197a960, array 0x1420cc938} (was &allocFunctor[1]: the
     // array address read as the vtable)
-    unsigned r = BSTArrayBase_AddUninitialized(&g_InitGuardedStaticGlobal_BSTArrayBase, (IAllocatorFunctor*)&v4[0],
+    unsigned r = BSTArrayBase_AddUninitialized(&g_InitGuardedStaticGlobal_BSTArrayBase, (IAllocatorFunctor*)&allocFunctor[0],
                                (unsigned)g_RegisterFuzFileExtension_data & 0x7FFFFFFFu, 0xC);
     if (r != 0xFFFFFFFFu) {
       char* base = (g_RegisterFuzFileExtension_data >= 0) ? (char*)g_BSXAudio2DataSrc_DoQueuedSyncOpen_data : (char*)&g_BSXAudio2DataSrc_DoQueuedSyncOpen_data;

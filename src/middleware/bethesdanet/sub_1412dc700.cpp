@@ -11,10 +11,10 @@ struct ZeroGuard {
 };
 }
 
-extern "C" CbFn sub_1412dc700(void** a1) {
-    ZeroGuard g = {a1};
-    CbFn f = (CbFn)a1[1];
+extern "C" CbFn sub_1412dc700(void** self /* src: GUESS (medium) */) {
+    ZeroGuard g = {self};
+    CbFn f = (CbFn)self[1];
     if (f)
-        return (CbFn)f(a1[0]);
+        return (CbFn)f(self[0]);
     return 0;
 }

@@ -7,6 +7,7 @@
 extern "C" char DAT_1420766c8[];
 extern "C" char BSTScatterTable_Insert_4f8c0(long long param_1, long long* param_2);  // 14014f8c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_14014f280(BGSLoadGameBuffer* self) {
     unsigned int remaining = 0;
     self->LoadDataEndian(&remaining, 4);
@@ -17,11 +18,11 @@ extern "C" unsigned int sub_14014f280(BGSLoadGameBuffer* self) {
         self->ReadTag3((int*)&highID);
         unsigned int lowID = 0;
         self->ReadTag3((int*)&lowID);
-        unsigned long long v4[2];
-        v4[0] = lowID | ((unsigned long long)highID << 0x20);
+        unsigned long long pairKey[2];
+        pairKey[0] = lowID | ((unsigned long long)highID << 0x20);
         char inserted;
         ((char (*)(long long, unsigned long long*, unsigned long long*, char*))&BSTScatterTable_Insert_4f8c0)(
-            (long long)DAT_1420766c8, v4, v4, &inserted);
+            (long long)DAT_1420766c8, pairKey, pairKey, &inserted);
         result = remaining;
     }
     return result;

@@ -7,7 +7,7 @@
 
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
-extern "C" void* bnet_Telemetry_SendGameStop(void* a1, void* session, void* a3);  // 1412f6be0
+extern "C" void* bnet_Telemetry_SendGameStop(void* a1, void* session, void* callback);  // 1412f6be0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" char* bnet_GetPlayerMap();  // 1412fc9c0
 extern "C" char* sub_1412fd130();
@@ -16,7 +16,7 @@ extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
 extern "C" void** bnet_User_GetSession_Locked_05930(char* self, void** out);  // 141305930
 extern "C" void bnet_SharedMutex_lock();  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock();  // 141382250
-extern "C" void* sub_1413891e0(void* a1, void* operation, void* a3);
+extern "C" void* sub_1413891e0(void* out, void* operation, void* callback);
 
 extern "C" char vtbl_141ad4928[];
 extern "C" char vtbl_141addbf8[];
@@ -158,17 +158,17 @@ struct TreeNode {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_141306510(SharedPtr* a1) {
-    SharedPtr* v1 = a1;
+extern "C" char sub_141306510(SharedPtr* sharedSession /* src: GUESS (medium) */) {
+    SharedPtr* sessionRef = sharedSession;
     bnet_GetGlobalContext();
 
     SharedPtr tmp = {nullptr, nullptr};
-    RefBlock* r2 = v1->rep;
+    RefBlock* r2 = sessionRef->rep;
     if (r2) {
         _InterlockedIncrement(&r2->uses);
-        r2 = v1->rep;
+        r2 = sessionRef->rep;
     }
-    tmp.ptr = v1->ptr;
+    tmp.ptr = sessionRef->ptr;
     tmp.rep = r2;
 
     _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
@@ -190,7 +190,7 @@ extern "C" char sub_141306510(SharedPtr* a1) {
     bnet_User_GetSession_Locked_05930(reinterpret_cast<char*>(tmp.ptr), &req.out_ptr);
     ReleaseRefAdd(tmp.rep);
 
-    void* session = v1->ptr;
+    void* session = sessionRef->ptr;
     CallbackEvent cb_ev;
     cb_ev.ctx = 0;
     cb_ev.fn = nullptr;
@@ -268,12 +268,12 @@ extern "C" char sub_141306510(SharedPtr* a1) {
     }
 
     TreeNode** tree = reinterpret_cast<TreeNode**>(bnet_GetPlayerMap());
-    RefBlock* r14 = v1->rep;
+    RefBlock* r14 = sessionRef->rep;
     if (r14) {
         _InterlockedIncrement(&r14->uses);
-        r14 = v1->rep;
+        r14 = sessionRef->rep;
     }
-    void* target = v1->ptr;
+    void* target = sessionRef->ptr;
     TreeNode* head = *tree;
     TreeNode* cur = head->left;
 
@@ -318,7 +318,7 @@ extern "C" char sub_141306510(SharedPtr* a1) {
             reinterpret_cast<void (*)(void*)>(&bnet_SharedMutex_unlock)(lock);
         }
         bnet_Operation_dtor_03f90(&req.vtbl);
-        ReleaseRefMixed2(v1->rep);
+        ReleaseRefMixed2(sessionRef->rep);
         return 0;
     } else {
         TreeNode* step = cur;
@@ -345,7 +345,7 @@ extern "C" char sub_141306510(SharedPtr* a1) {
             reinterpret_cast<void (*)(void*)>(&bnet_SharedMutex_unlock)(lock);
         }
         bnet_Operation_dtor_03f90(&req.vtbl);
-        ReleaseRefMixed2(v1->rep);
+        ReleaseRefMixed2(sessionRef->rep);
         return 1;
     }
 }

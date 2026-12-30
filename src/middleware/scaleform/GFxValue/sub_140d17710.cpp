@@ -22,11 +22,12 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GArrayDataBase_GASValue_Reserve_17520(void* a, void* b, unsigned long long n);  // 140d17520
 
 // Resizes a 32-byte-element array {data, size, capacity}: destroys tail, grows/shrinks, zeroes new first bytes.
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d17710(Struct_140d17710_a1* self, unsigned long long newSize) {
-    Struct_140d17710_a1* a1 = self;
-    unsigned long long oldSize = a1->unk08;
+    Struct_140d17710_a1* arr = self;
+    unsigned long long oldSize = arr->unk08;
     if (newSize < oldSize) {
-        char* p = (char*)a1->unk00 + 0x20 * oldSize - 0x20;
+        char* p = (char*)arr->unk00 + 0x20 * oldSize - 0x20;
         unsigned long long n = oldSize - newSize;
         if (oldSize != newSize) {
             do {
@@ -35,14 +36,14 @@ extern "C" void sub_140d17710(Struct_140d17710_a1* self, unsigned long long newS
                 --n;
             } while (n);
         }
-        if (newSize < (a1->unk10 >> 1))
+        if (newSize < (arr->unk10 >> 1))
             GArrayDataBase_GASValue_Reserve_17520(self, self, newSize);
-    } else if (newSize >= a1->unk10) {
+    } else if (newSize >= arr->unk10) {
         GArrayDataBase_GASValue_Reserve_17520(self, self, newSize + (newSize >> 2));
     }
-    a1->unk08 = newSize;
+    arr->unk08 = newSize;
     if (newSize > oldSize) {
-        char* q = (char*)(a1->unk00)[oldSize].unk00;
+        char* q = (char*)(arr->unk00)[oldSize].unk00;
         unsigned long long n = newSize - oldSize;
         while (n) {
             *q = 0;

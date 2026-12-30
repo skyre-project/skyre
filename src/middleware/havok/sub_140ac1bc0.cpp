@@ -26,7 +26,7 @@ extern "C" char DAT_1420bce08[];
 
 struct Opaque_140ac1bc0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140ac1bc0(hkTrackerScanSnapshot* scanSnapshot /* src: GUESS (medium) */, Opaque_140ac1bc0_a2* parentMap /* src: GUESS (medium) */, hkTrackerScanSnapshot__Block* a3, hkStringBuf* a4) {
+extern "C" long long sub_140ac1bc0(hkTrackerScanSnapshot* scanSnapshot /* src: GUESS (medium) */, Opaque_140ac1bc0_a2* parentMap /* src: GUESS (medium) */, hkTrackerScanSnapshot__Block* root /* src: GUESS (medium) */, hkStringBuf* text /* src: GUESS (medium) */) {
     struct Lst {
         char* p;
         int n;
@@ -36,9 +36,9 @@ extern "C" long long sub_140ac1bc0(hkTrackerScanSnapshot* scanSnapshot /* src: G
     s.n = 0;
     s.f = 0x80000010;
     s.p = s.b;
-    hkScanReportUtil_calcPath(parentMap, (unsigned long long)a3, &s.p);
-    hkStringBuf_clear((char*)a4);
-    int v6 = 0;
+    hkScanReportUtil_calcPath(parentMap, (unsigned long long)root, &s.p);
+    hkStringBuf_clear((char*)text);
+    int index = 0;
     long long result = (unsigned)(s.n - 1);
     if (s.n - 1 > 0) {
         long long k = 0;
@@ -46,15 +46,15 @@ extern "C" long long sub_140ac1bc0(hkTrackerScanSnapshot* scanSnapshot /* src: G
             void* block = ((Struct_140ac1bc0_p*)(&((unsigned long long*)s.p)[k]))->unk00;
             void* childBlock = ((Struct_140ac1bc0_p*)(&((unsigned long long*)s.p)[k]))->unk08;
             if (k > 0)
-                hkStringBuf_append((char*)a4, str_Dot_2, -1);
-            const char* v11 = hkScanReportUtil_calcMemberName((char*)scanSnapshot, block, childBlock);
-            if (!v11)
-                v11 = "#";
-            hkStringBuf_append((char*)a4, v11, -1);
-            ++v6;
+                hkStringBuf_append((char*)text, str_Dot_2, -1);
+            const char* memberName = hkScanReportUtil_calcMemberName((char*)scanSnapshot, block, childBlock);
+            if (!memberName)
+                memberName = "#";
+            hkStringBuf_append((char*)text, memberName, -1);
+            ++index;
             ++k;
             result = (unsigned)(s.n - 1);
-        } while (v6 < (int)result);
+        } while (index < (int)result);
     }
     s.n = 0;
     if (s.f >= 0)

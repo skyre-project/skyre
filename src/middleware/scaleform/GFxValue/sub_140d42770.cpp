@@ -39,9 +39,9 @@ struct Struct_140d42770_a1 {
 };
 static_assert(sizeof(Struct_140d42770_a1) == 0x808, "Struct_140d42770_a1 layout");
 }
-extern "C" unsigned sub_140d42770(Struct_140d42770_a1* self /* src: GUESS (medium) */, char a2, Struct_140d42770_a3* mousePosition /* src: GUESS (medium) */, char a4) {
+extern "C" unsigned sub_140d42770(Struct_140d42770_a1* self /* src: GUESS (medium) */, char buttonBit /* src: GUESS (low) */, Struct_140d42770_a3* mousePosition /* src: GUESS (medium) */, char extraFlag /* src: GUESS (low) */) {
     if (mousePosition->unk00 != 1.1754944e-38f)
-        self->unk800 &= ~(1 << a2);
+        self->unk800 &= ~(1 << buttonBit);
     unsigned long long unk7D8 = self->unk7D8;
     if (unk7D8 == 0x64) {
         ++self->unk7D0;
@@ -57,12 +57,12 @@ extern "C" unsigned sub_140d42770(Struct_140d42770_a1* self /* src: GUESS (mediu
         slotIndex = queueEnd;
     Struct_140d42770_rec* rec = (Struct_140d42770_rec*)(&((unsigned int*)self)[5 * slotIndex]);
     rec->unk00 = 0;
-    rec->unk10 = a2;
+    rec->unk10 = buttonBit;
     rec->unk04 = *(unsigned*)mousePosition;
     unsigned r = mousePosition->unk04;
     rec->unk0C = 0;
     rec->unk08 = r;
-    rec->unk0E = a4;
+    rec->unk0E = extraFlag;
     rec->unk0F = 0x20;
     return r;
 }

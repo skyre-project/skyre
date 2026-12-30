@@ -39,10 +39,11 @@ struct CtlGuard {
 };
 }
 
-extern "C" unsigned sub_1412be3a0(void* self /* src: GUESS (medium) */, Struct_1412be3a0_a2* a2) {
-    char* elems = a2->unk00;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned sub_1412be3a0(void* self /* src: GUESS (medium) */, Struct_1412be3a0_a2* requests /* src: GUESS (medium) */) {
+    char* elems = requests->unk00;
     if (elems) {
-        unsigned cnt = a2->unk10;
+        unsigned cnt = requests->unk10;
         if (cnt) {
             unsigned k = cnt;
             char* e = elems;
@@ -51,15 +52,15 @@ extern "C" unsigned sub_1412be3a0(void* self /* src: GUESS (medium) */, Struct_1
                 e += 0x2a8;
             } while (--k);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)a2);
-        a2->unk10 = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)requests);
+        requests->unk10 = 0;
     }
-    char* a1p = *(char**)self;
-    if (!a1p || !a1p[0xa])
+    char* owner = *(char**)self;
+    if (!owner || !owner[0xa])
         return 2;
     void* f[9];
     f[0] = std_Func_impl_no_alloc_lambda_2fb3c22ae0ee0fad541140d4c38cbdaa_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
-    f[1] = a2;
+    f[1] = requests;
     f[7] = f;
     CtlRes res;
     BSPlatform_BNet_UserContentManager_QuerySubscribed(self, &res, f);
@@ -72,6 +73,6 @@ extern "C" unsigned sub_1412be3a0(void* self /* src: GUESS (medium) */, Struct_1
             i++;
         } while (i < o->unk70);
     }
-    unsigned v9 = o->unk50;
-    return v9;
+    unsigned status = o->unk50;
+    return status;
 }

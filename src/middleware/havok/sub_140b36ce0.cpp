@@ -65,8 +65,8 @@ struct CallArgs {
 };
 }
 
-// sub_140b36ce0: trace-begin record, vtable dispatch on a1->+0x30, trace-end record
-extern "C" void* sub_140b36ce0(hkpBvShape* a1, void* a2, hkpCdBody* a3, hkpRayHitCollector* a4) {
+// sub_140b36ce0: trace-begin record, vtable dispatch on shape->+0x30, trace-end record
+extern "C" void* sub_140b36ce0(hkpBvShape* shape /* src: GUESS (medium) */, void* rayIn /* src: GUESS (medium) */, hkpCdBody* body /* src: GUESS (medium) */, hkpRayHitCollector* collector /* src: GUESS (medium) */) {
     Struct_140b36ce0_v* v = (Struct_140b36ce0_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b36ce0_cur* cur = (Struct_140b36ce0_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
@@ -75,11 +75,11 @@ extern "C" void* sub_140b36ce0(hkpBvShape* a1, void* a2, hkpCdBody* a3, hkpRayHi
         v->unk08 = (unsigned long long)&cur->unk10;
     }
     CallArgs args;
-    args.obj = a1->childShape.childShape;
-    args.p = a3->motion;
-    args.q = a3;
+    args.obj = shape->childShape.childShape;
+    args.p = body->motion;
+    args.q = body;
     args.zero = 0;
-    ((hkpShape*)args.obj)->castRayWithCollectorImpl(a2, &args, a4);
+    ((hkpShape*)args.obj)->castRayWithCollectorImpl(rayIn, &args, collector);
 
     Struct_140b36ce0_r* r = (Struct_140b36ce0_r*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b36ce0_c2* c2 = (Struct_140b36ce0_c2*)r->unk08;

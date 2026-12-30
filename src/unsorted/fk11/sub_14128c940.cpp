@@ -35,7 +35,7 @@ extern "C" void JsonWriter_WriteTextMember(void* self, const void* a, const void
 extern "C" void bnet_TextBuffers_Clear(void* self);  // 14128b600
 extern "C" void bnet_SendLogEvent(int level, const char* eventName, const char* metadata);  // 14128cb80
 extern "C" const char* GetLogLevelName(int level);  // 14128d700
-extern "C" __int64 FixedString_FixedString_Format_8d8b0(__int64 a1, const char* fmt, ...);  // 14128d8b0
+extern "C" __int64 FixedString_FixedString_Format_8d8b0(__int64 dest, const char* fmt, ...);  // 14128d8b0
 extern "C" long long FixedString_FixedString_Format_8d9c0(long long self, const char* format, ...);  // 14128d9c0
 extern "C" int vswprintf_Thunk(void* aw1, unsigned long long aw2, const void* aw3, void* aw4);  // 14128f180
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0

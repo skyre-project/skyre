@@ -376,7 +376,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkMapBase_dtor(Map* m);  // 140aa6510
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_clear(char* map);  // 140aa6680
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
@@ -384,8 +384,8 @@ extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Ma
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
-extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
-extern "C" void sub_1410db630(char* self, void* buf, int totalCount, void* groups, int numGroups, uint64_t arg6, int collisionQualityOverride);
+extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* dest);  // 140c03870
+extern "C" void sub_1410db630(char* self, void* buf, int totalCount, void* groups, int numGroups, uint64_t collisionIn, int collisionQualityOverride);
 namespace {
 
 __forceinline GroupEntry* findOrAddGroup(ArrData& groups, uint64_t key) {
@@ -762,7 +762,7 @@ extern "C" unsigned long long hkMemorySystem_getInstance();  // 140abfb50
 extern "C" int hkpWorld_calcRequiredSolverBufferSize(char* self, char* memUsageInfo, void* a3, void* cinfo);  // 140b58080
 extern "C" void EmptyFunction_58ae0();  // 140b58ae0
 extern "C" unsigned long long hkpWorld_GetMemoryWatchDog(char* a);  // 140b58b00
-extern "C" void hkpSimulation_applyActions(char* a1);  // 140b6e800
+extern "C" void hkpSimulation_applyActions(char* simulation);  // 140b6e800
 extern "C" void hkpWorldMemoryUtil_checkMemoryForIntegration(char* world);  // 140b7c320
 extern "C" void hkJobQueue_setQueueCapacityForJobType(void* rcx, unsigned int edx, unsigned int r8d);  // 140bf9120
 extern "C" void hkJobQueue_addJob_f96b0(void* rcx, unsigned short* rdx, unsigned int r8d);  // 140bf96b0
@@ -1036,15 +1036,15 @@ long long hkpMultiThreadedSimulation::addCollisionPair(long long* newPair) {
 // sub_1410dcc30  name: hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::removeCollisionPair  // src: HAVOK_SDK (vtable slot 0x2 of hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener, declared by hkpBroadPhaseListener: void removeCollisionPair(hkpTypedBroadPhaseHandlePair* pair))
 // sub_1410dcc30: resolve two offset-linked objects; either forward to sub_140c07010/sub_140b7ef10 or append the 16-byte pair record to a growable array.
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* hkpMultiThreadedSimulation::removeCollisionPair(void** a2) {
+void* hkpMultiThreadedSimulation::removeCollisionPair(void** pair /* src: GUESS (medium) */) {
     SKD_FN(1410dcc30);
     Struct_1410dcc30_a1* self = (Struct_1410dcc30_a1*)this;
     Struct_1410dcc30_v3* unk08 = (Struct_1410dcc30_v3*)self->unk08;
-    Struct_1410dcc30_p0* p0 = (Struct_1410dcc30_p0*)a2[0];
-    Struct_1410dcc30_v4* collidableA = (Struct_1410dcc30_v4*)((char*)p0 + p0->unk05);
+    Struct_1410dcc30_p0* ownerA = (Struct_1410dcc30_p0*)pair[0];
+    Struct_1410dcc30_v4* collidableA = (Struct_1410dcc30_v4*)((char*)ownerA + ownerA->unk05);
     long long unk20 = collidableA->unk20;
-    Struct_1410dcc30_p1* p1 = (Struct_1410dcc30_p1*)a2[1];
-    Struct_1410dcc30_v6* collidableB = (Struct_1410dcc30_v6*)((char*)p1 + p1->unk05);
+    Struct_1410dcc30_p1* ownerB = (Struct_1410dcc30_p1*)pair[1];
+    Struct_1410dcc30_v6* collidableB = (Struct_1410dcc30_v6*)((char*)ownerB + ownerB->unk05);
     long long ownerOffsetB = collidableB->unk20;
     void* result;
     if (!unk08->unkA0 || *(char*)(unk20 + (char*)&collidableA->unk160) == 5 || *(char*)(ownerOffsetB + (char*)&collidableB->unk160) == 5 || *(unsigned long long*)(unk20 + (char*)&collidableA->unk130) == *(unsigned long long*)(ownerOffsetB + (char*)&collidableB->unk130)) {
@@ -1059,7 +1059,7 @@ void* hkpMultiThreadedSimulation::removeCollisionPair(void** a2) {
             ((void (*)(void*** alloc, ArrData_1410dcc30* d, int elemSize))hkArrayUtil_reserveMore)((void***)hkContainerHeapAllocator_s_alloc, d, 16);
         result = d->data + 0x10LL * d->count;
         if (result)
-            _mm_storeu_si128((__m128i*)result, _mm_loadu_si128((__m128i*)a2));
+            _mm_storeu_si128((__m128i*)result, _mm_loadu_si128((__m128i*)pair));
         ++d->count;
     }
     return result;
@@ -1067,22 +1067,22 @@ void* hkpMultiThreadedSimulation::removeCollisionPair(void** a2) {
 
 // sub_1410dcd10  name: hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::addCollisionPair  // src: HAVOK_SDK (vtable slot 0x1 of hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener, declared by hkpBroadPhaseListener: void addCollisionPair(hkpTypedBroadPhaseHandlePair* pair))
 // sub_1410dcd10: dispatch vfunc+0x40 on two tagged (type==2) relative-offset objects from a pair.
-long long hkpMultiThreadedSimulation::addCollisionPair_1410dcd10(long long* a2) {
+long long hkpMultiThreadedSimulation::addCollisionPair_1410dcd10(long long* pairIn /* src: GUESS (medium) */) {
     SKD_FN(1410dcd10);
     hkpMultiThreadedSimulation* a1 = this;
     long long result = 0;
-    Struct_1410dcd10_x* x = (Struct_1410dcd10_x*)a2[0];
+    Struct_1410dcd10_x* x = (Struct_1410dcd10_x*)pairIn[0];
     if (x->unk04 == 2) {
         Struct_1410dcd10_p* p = (Struct_1410dcd10_p*)((char*)x + x->unk05);
         char* q = (char*)p + p->unk20;
-        char* r = (char*)a2[1] + ((Struct_1410dcd10_a2*)a2[1])->unk05;
+        char* r = (char*)pairIn[1] + ((Struct_1410dcd10_a2*)pairIn[1])->unk05;
         result = (*(long long (**)(void*, void*))(*(char**)q + 0x40))(q, r);
     }
-    Struct_1410dcd10_x* y = (Struct_1410dcd10_x*)a2[1];
+    Struct_1410dcd10_x* y = (Struct_1410dcd10_x*)pairIn[1];
     if (y->unk04 == 2) {
         Struct_1410dcd10_p* p = (Struct_1410dcd10_p*)((char*)y + y->unk05);
         char* q = (char*)p + p->unk20;
-        char* r = (char*)a2[0] + ((Struct_1410dcd10_a2_b*)a2[0])->unk05;
+        char* r = (char*)pairIn[0] + ((Struct_1410dcd10_a2_b*)pairIn[0])->unk05;
         return (*(long long (**)(void*, void*))(*(char**)q + 0x40))(q, r);
     }
     return result;
@@ -1090,23 +1090,23 @@ long long hkpMultiThreadedSimulation::addCollisionPair_1410dcd10(long long* a2) 
 
 // sub_1410dcd90  name: hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::removeCollisionPair  // src: HAVOK_SDK (vtable slot 0x2 of hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener, declared by hkpBroadPhaseListener: void removeCollisionPair(hkpTypedBroadPhaseHandlePair* pair))
 // sub_1410dcd90: conditional vtable dispatch on two object-pair slots (vfunc+0x50), tail-calls the second.
-long long hkpMultiThreadedSimulation::removeCollisionPair_1410dcd90(void** a2) {
+long long hkpMultiThreadedSimulation::removeCollisionPair_1410dcd90(void** pairIn /* src: GUESS (medium) */) {
     SKD_FN(1410dcd90);
     hkpMultiThreadedSimulation* a1 = this;
     long long result = 0;
-    Struct_1410dcd90_c* p = (Struct_1410dcd90_c*)*a2;
+    Struct_1410dcd90_c* p = (Struct_1410dcd90_c*)*pairIn;
     if (p->unk04 == 2) {
         Struct_1410dcd90_q* q = (Struct_1410dcd90_q*)((char*)p + p->unk05);
         char* obj = (char*)q + q->unk20;
-        Struct_1410dcd90_b* b = (Struct_1410dcd90_b*)a2[1];
+        Struct_1410dcd90_b* b = (Struct_1410dcd90_b*)pairIn[1];
         void* arg = (char*)b + b->unk05;
         result = (*(VF50*)(*(char**)obj + 0x50))(obj, arg);
     }
-    Struct_1410dcd90_c* c = (Struct_1410dcd90_c*)a2[1];
+    Struct_1410dcd90_c* c = (Struct_1410dcd90_c*)pairIn[1];
     if (c->unk04 == 2) {
         Struct_1410dcd90_q2* q2 = (Struct_1410dcd90_q2*)((char*)c + c->unk05);
         char* obj2 = (char*)q2 + q2->unk20;
-        Struct_1410dcd90_d* d = (Struct_1410dcd90_d*)*a2;
+        Struct_1410dcd90_d* d = (Struct_1410dcd90_d*)*pairIn;
         void* arg2 = (char*)d + d->unk05;
         return (*(VF50*)(*(char**)obj2 + 0x50))(obj2, arg2);
     }
@@ -1114,26 +1114,27 @@ long long hkpMultiThreadedSimulation::removeCollisionPair_1410dcd90(void** a2) {
 }
 
 // sub_1410dce10  name: hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::addCollisionPair  // src: HAVOK_SDK (vtable slot 0x1 of hkpMultiThreadedSimulation::MtBroadPhaseBorderListener, declared by hkpBroadPhaseListener: void addCollisionPair(hkpTypedBroadPhaseHandlePair* pair))
-// sub_1410dce10: type-tag-3 dispatch on pair (a2[0], a2[1]) via vtable slot +0x40 (tail-jumps when second tag is 3)
-__int64 hkpMultiThreadedSimulation::addCollisionPair_1410dce10(__int64* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1410dce10: type-tag-3 dispatch on pair (pairIn[0], pairIn[1]) via vtable slot +0x40 (tail-jumps when second tag is 3)
+__int64 hkpMultiThreadedSimulation::addCollisionPair_1410dce10(__int64* pairIn /* src: GUESS (medium) */) {
     SKD_FN(1410dce10);
-    Struct_1410dce10_p* v3 = (Struct_1410dce10_p*)a2[0];
+    Struct_1410dce10_p* headA = (Struct_1410dce10_p*)pairIn[0];
     __int64 result;
-    if (v3->unk04 == 3) {
-        Struct_1410dce10_p* p = (Struct_1410dce10_p*)a2[1];
+    if (headA->unk04 == 3) {
+        Struct_1410dce10_p* p = (Struct_1410dce10_p*)pairIn[1];
         result = (__int64)p;
         if (p->unk04 == 3)
             return result;
-        char* v5 = (char*)v3 + (signed char)v3->unk05;
-        char* obj = v5 + (signed char)v5[0x20];
+        char* midA = (char*)headA + (signed char)headA->unk05;
+        char* obj = midA + (signed char)midA[0x20];
         char* arg = (char*)p + (signed char)p->unk05;
         result = (*(__int64 (**)(void*, void*))(*(char**)obj + 0x40))(obj, arg);
     }
-    Struct_1410dce10_p* q = (Struct_1410dce10_p*)a2[1];
+    Struct_1410dce10_p* q = (Struct_1410dce10_p*)pairIn[1];
     if (q->unk04 == 3) {
-        char* v7a = (char*)q + (signed char)q->unk05;
-        char* obj2 = v7a + (signed char)v7a[0x20];
-        char* arg2 = (char*)a2[0];
+        char* midB = (char*)q + (signed char)q->unk05;
+        char* obj2 = midB + (signed char)midB[0x20];
+        char* arg2 = (char*)pairIn[0];
         arg2 = arg2 + (signed char)arg2[5];
         return (*(__int64 (**)(void*, void*))(*(char**)obj2 + 0x40))(obj2, arg2);
     }
@@ -1141,45 +1142,46 @@ __int64 hkpMultiThreadedSimulation::addCollisionPair_1410dce10(__int64* a2) {
 }
 
 // sub_1410dcea0  name: hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::removeCollisionPair  // src: HAVOK_SDK (vtable slot 0x2 of hkpMultiThreadedSimulation::MtBroadPhaseBorderListener, declared by hkpBroadPhaseListener: void removeCollisionPair(hkpTypedBroadPhaseHandlePair* pair))
-// Tag-3 dispatch: virtual slot 0x50 on resolved sub-objects of a2[0]/a2[1], returning a2[1] when it is already tag 3.
-void* hkpMultiThreadedSimulation::removeCollisionPair_1410dcea0(void** a2) {
+// Tag-3 dispatch: virtual slot 0x50 on resolved sub-objects of pairIn[0]/pairIn[1], returning pairIn[1] when it is already tag 3.
+void* hkpMultiThreadedSimulation::removeCollisionPair_1410dcea0(void** pairIn /* src: GUESS (medium) */) {
     SKD_FN(1410dcea0);
     void* result;
-    Struct_1410dcea0_A* A = (Struct_1410dcea0_A*)a2[0];
+    Struct_1410dcea0_A* A = (Struct_1410dcea0_A*)pairIn[0];
     if (A->unk04 == 3) {
-        Struct_1410dcea0_A* B = (Struct_1410dcea0_A*)a2[1];
+        Struct_1410dcea0_A* B = (Struct_1410dcea0_A*)pairIn[1];
         if (B->unk04 == 3)
             return B;
         char* p = (char*)A + (signed char)A->unk05;
         char* obj = p + (signed char)p[0x20];
         result = (*(void* (**)(void*, void*))(*(char**)obj + 0x50))(
-            obj, (char*)a2[1] + (signed char)((char*)a2[1])[5]);
+            obj, (char*)pairIn[1] + (signed char)((char*)pairIn[1])[5]);
     }
-    Struct_1410dcea0_A* B2 = (Struct_1410dcea0_A*)a2[1];
+    Struct_1410dcea0_A* B2 = (Struct_1410dcea0_A*)pairIn[1];
     if (B2->unk04 == 3) {
         char* p = (char*)B2 + (signed char)B2->unk05;
         char* obj = p + (signed char)p[0x20];
         return (*(void* (**)(void*, void*))(*(char**)obj + 0x50))(
-            obj, (char*)a2[0] + (signed char)((char*)a2[0])[5]);
+            obj, (char*)pairIn[0] + (signed char)((char*)pairIn[0])[5]);
     }
     return result;
 }
 
 // sub_1410dd230  name: hkpMultiThreadedSimulation::MtBroadPhaseBorderListener::~MtBroadPhaseBorderListener  // src: EXE (RTTI: slot 0 of hkpMultiThreadedSimulation::MtBroadPhaseBorderListener's vtable, the deleting destructor)
+// locals: src: GUESS (confidence: high) (named from their use)
 // hkpBroadPhaseListener scalar deleting dtor (vptr store, conditional free via TLS allocator or sub_141177a80)
-void* hkpMultiThreadedSimulation::Destruct_1410dd230(char a2) {
+void* hkpMultiThreadedSimulation::Destruct_1410dd230(char freeFlags /* src: GUESS (high) */) {
     SKD_FN(1410dd230);
-    hkpMultiThreadedSimulation* a1 = this;
-    *(void**)a1 = hkpBroadPhaseListener_vftable;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    hkpMultiThreadedSimulation* self = this;
+    *(void**)self = hkpBroadPhaseListener_vftable;
+    if ((freeFlags & 1) != 0) {
+        if ((freeFlags & 4) == 0) {
             hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
-            value->heap->blockFree(a1, 0x10);
-            return a1;
+            value->heap->blockFree(self, 0x10);
+            return self;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x10);
+        ((void (*)(void*, int))crt_global_delete)(self, 0x10);
     }
-    return a1;
+    return self;
 }
 
 // sub_1410dd290  name: hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::~MtEntityEntityBroadPhaseListener  // src: EXE (RTTI: slot 0 of hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener's vtable, the deleting destructor)
@@ -1200,29 +1202,30 @@ void* hkpMultiThreadedSimulation::Destruct_1410dd290(char flags) {
 }
 
 // sub_1410dd2f0  name: hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener::~MtPhantomBroadPhaseListener  // src: EXE (RTTI: slot 0 of hkpMultiThreadedSimulation::MtPhantomBroadPhaseListener's vtable, the deleting destructor)
+// locals: src: GUESS (confidence: high) (named from their use)
 // hkpBroadPhaseListener scalar deleting dtor: set vptr; if (flags&1) free via TLS allocator vfunc (or sub_141177a80 if flags&4); return this.
-void* hkpMultiThreadedSimulation::Destruct_1410dd2f0(char a2) {
+void* hkpMultiThreadedSimulation::Destruct_1410dd2f0(char freeFlags /* src: GUESS (high) */) {
     SKD_FN(1410dd2f0);
-    hkpMultiThreadedSimulation* a1 = this;
-    *(void**)a1 = hkpBroadPhaseListener_vftable;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    hkpMultiThreadedSimulation* self = this;
+    *(void**)self = hkpBroadPhaseListener_vftable;
+    if ((freeFlags & 1) != 0) {
+        if ((freeFlags & 4) == 0) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
             hkMemoryAllocator* obj = v->heap;
-            obj->blockFree(a1, 0x10);
-            return a1;
+            obj->blockFree(self, 0x10);
+            return self;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x10);
+        ((void (*)(void*, int))crt_global_delete)(self, 0x10);
     }
-    return a1;
+    return self;
 }
 
 // sub_1410da2e0  name: hkpMultiThreadedSimulation::stepBeginSt  // src: LE_MAP (?stepBeginSt@hkpMultiThreadedSimulation@@UAE?AW4hkpStepResult@@PAVhkJobQueue@@M@Z, matched by vtable slot 0x7 of hkpMultiThreadedSimulation)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410da2e0: hkpWorld multithreaded step initialization (sets step info, solver state, and job queue task)
-__int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float a3) {
+__int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float stepLength /* src: GUESS (medium) */) {
     SKD_FN(1410da2e0);
-    Struct_1410da2e0_a1* a1 = (Struct_1410da2e0_a1*)this;
+    Struct_1410da2e0_a1* self = (Struct_1410da2e0_a1*)this;
     Opaque_1410da2e0_a2* rcx = (Opaque_1410da2e0_a2*)a2__p;
     Struct_1410da2e0_tls* tls = (Struct_1410da2e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410da2e0_cur* cur = (Struct_1410da2e0_cur*)tls->unk08;
@@ -1234,56 +1237,56 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float a3)
         tls->unk08 = (uint64_t)cur + 0x18;
     }
 
-    a1->unkA0 = 1;
-    ++a1->unk18->unkF8;
+    self->unkA0 = 1;
+    ++self->unk18->unkF8;
 
     __declspec(align(16)) float stepInfo[4];
-    float startTime = a1->unk28;
+    float startTime = self->unk28;
     stepInfo[0] = startTime;
-    float endTime = startTime + a3;
-    a1->unk2C = a3;
+    float endTime = startTime + stepLength;
+    self->unk2C = stepLength;
     stepInfo[1] = endTime;
     float deltaTime = endTime - startTime;
     float invDeltaTime = 0.0f;
     stepInfo[2] = deltaTime;
     if (deltaTime != 0.0f)
         invDeltaTime = 1.0f / deltaTime;
-    Struct_1410da2e0_w0_2* w0 = (Struct_1410da2e0_w0_2*)a1->unk18;
+    Struct_1410da2e0_w0_2* w0 = (Struct_1410da2e0_w0_2*)self->unk18;
     stepInfo[3] = invDeltaTime;
     *(__m128*)w0->unk2B0 = *(__m128*)stepInfo;
 
-    Struct_1410da2e0_w0* w1 = (Struct_1410da2e0_w0*)a1->unk18;
+    Struct_1410da2e0_w0* w1 = (Struct_1410da2e0_w0*)self->unk18;
     *(__m128*)((Struct_1410da2e0_unkC8*)w1->unkC8)->unk60 = *(__m128*)stepInfo;
 
-    Struct_1410da2e0_w0* w2 = (Struct_1410da2e0_w0*)a1->unk18;
+    Struct_1410da2e0_w0* w2 = (Struct_1410da2e0_w0*)self->unk18;
     char* listener = (char*)w2->unk70;
     (*(void(__fastcall**)(char*, char*, float*))(*(void***)listener + 5))(listener, (char*)w2, stepInfo);
 
     uint32_t outVal[4];
-    hkpWorld_calcRequiredSolverBufferSize((char*)a1->unk18, (char*)outVal, 0, 0);
+    hkpWorld_calcRequiredSolverBufferSize((char*)self->unk18, (char*)outVal, 0, 0);
     char* mgr = (char*)hkMemorySystem_getInstance();
     if (!(*(uint8_t(__fastcall**)(char*, uint32_t))(*(void***)mgr + 7))(mgr, outVal[0])) {
-        if (!hkpWorld_GetMemoryWatchDog((char*)a1->unk18)) {
-            if (a1->unk18->unk80)
+        if (!hkpWorld_GetMemoryWatchDog((char*)self->unk18)) {
+            if (self->unk18->unk80)
                 __debugbreak();
-            a1->unk38 = 1;
+            self->unk38 = 1;
             return 1;
         }
-        Struct_1410da2e0_w0* w3 = (Struct_1410da2e0_w0*)a1->unk18;
+        Struct_1410da2e0_w0* w3 = (Struct_1410da2e0_w0*)self->unk18;
         if (--w3->unkF8 == 0 && !w3->unk100) {
             if (w3->unkF0)
                 hkpWorld_executePendingOperations((char*)w3);
             if (w3->unk110 == 1 && w3->unkF4)
                 hkpWorld_executePendingBodyOperations((char*)w3);
         }
-        hkpWorldMemoryUtil_checkMemoryForIntegration((char*)a1->unk18);
-        ++a1->unk18->unkF8;
+        hkpWorldMemoryUtil_checkMemoryForIntegration((char*)self->unk18);
+        ++self->unk18->unkF8;
     }
 
     EmptyFunction_1ab50();
-    (*(__m128*)&a1->unk18->unk2B0) = *(__m128*)stepInfo;
+    (*(__m128*)&self->unk18->unk2B0) = *(__m128*)stepInfo;
 
-    Struct_1410da2e0_solver* solver = (Struct_1410da2e0_solver*)&a1->unk18->unk2C0;
+    Struct_1410da2e0_solver* solver = (Struct_1410da2e0_solver*)&self->unk18->unk2C0;
     float scaledDt = stepInfo[2] * solver->unk120;
     float substeps = solver->unk114;
     solver->unk10C = scaledDt;
@@ -1291,19 +1294,19 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float a3)
 
     __m128 vScaled = _mm_set_ss(scaledDt);
     vScaled = _mm_shuffle_ps(vScaled, vScaled, 0);
-    (*(__m128*)&solver->unk10) = _mm_mul_ps(vScaled, *(__m128*)((char*)a1->unk18 + 0x20));
+    (*(__m128*)&solver->unk10) = _mm_mul_ps(vScaled, *(__m128*)((char*)self->unk18 + 0x20));
 
     __m128 vDt = _mm_set_ss(stepInfo[2]);
     vDt = _mm_shuffle_ps(vDt, vDt, 0);
-    *(__m128*)&solver->unk20 = _mm_mul_ps(vDt, *(__m128*)((char*)a1->unk18 + 0x20));
+    *(__m128*)&solver->unk20 = _mm_mul_ps(vDt, *(__m128*)((char*)self->unk18 + 0x20));
 
-    *(uint32_t*)a1->unk18->unk288 = 0;
+    *(uint32_t*)self->unk18->unk288 = 0;
 
-    Struct_1410da2e0_w4* w4 = (Struct_1410da2e0_w4*)a1->unk18;
+    Struct_1410da2e0_w4* w4 = (Struct_1410da2e0_w4*)self->unk18;
     Struct_1410da2e0_dst* dst = w4->unkC0;
     dst->unk158 = ((Struct_1410da2e0_w0_2*)w4)->unk2B0;
 
-    Struct_1410da2e0_src* src = (Struct_1410da2e0_src*)*(char**)((char*)a1->unk18 + 0xC8);
+    Struct_1410da2e0_src* src = (Struct_1410da2e0_src*)*(char**)((char*)self->unk18 + 0xC8);
     dst->unkB0 = src->unk00;
     dst->unkB8 = src->unk08;
     dst->unkBC = src->unk0C;
@@ -1321,8 +1324,8 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float a3)
     dst->unk139 = src->unk89;
     dst->unk140 = src->unk90;
 
-    Struct_1410da2e0_w0* w5 = (Struct_1410da2e0_w0*)a1->unk18;
-    Opaque_1410da2e0_p288* p288 = (Opaque_1410da2e0_p288*)w5->unk288;
+    Struct_1410da2e0_w0* w5 = (Struct_1410da2e0_w0*)self->unk18;
+    Opaque_1410da2e0_p288* sharedCfg = (Opaque_1410da2e0_p288*)w5->unk288;
     dst->unk10 = *(uint32_t*)&w5->unk3CC;
     dst->unk14 = w5->unk3DC * w5->unk3CC;
     dst->unk18 = *(uint32_t*)&w5->unk3D0;
@@ -1330,7 +1333,7 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float a3)
     dst->unk28 = w5->unk3DC * w5->unk3E0;
     dst->unk60 = w5->unk2C4;
     dst->unk64 = w5->unk2C8;
-    dst->unk90 = p288;
+    dst->unk90 = sharedCfg;
     dst->unk30 = w5->unk314 * w5->unk3D0;
     dst->unk34 = w5->unk2C8;
     dst->unk38 = w5->unk31C * w5->unk3D0;
@@ -1338,12 +1341,12 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float a3)
     dst->unk20 = w5->unk2BC;
     __m128 v3e8 = _mm_set_ss(w5->unk3E8);
     *(__m128*)&dst->unk70 = _mm_shuffle_ps(v3e8, v3e8, 0);
-    dst->unk150 = a1;
-    dst->unk160 = a1->unk18->unkC8->unk10;
+    dst->unk150 = self;
+    dst->unk160 = self->unk18->unkC8->unk10;
     dst->unk168 = hkpWeldingUtility_m_sinCosTable;
-    dst->unk00 = a1->unk18;
+    dst->unk00 = self->unk18;
 
-    Struct_1410da2e0_w0* w6 = (Struct_1410da2e0_w0*)a1->unk18;
+    Struct_1410da2e0_w0* w6 = (Struct_1410da2e0_w0*)self->unk18;
     int32_t numIslands = w6->unk48;
     if (numIslands > 0) {
         if (w6->unk120) {
@@ -1355,9 +1358,9 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float a3)
                 cur2->unk08 = tsc2;
                 tls2->unk08 = (uint64_t)cur2 + 0x10;
             }
-            --a1->unk18->unkFC;
-            hkpSimulation_applyActions((char*)a1);
-            ++a1->unk18->unkFC;
+            --self->unk18->unkFC;
+            hkpSimulation_applyActions((char*)self);
+            ++self->unk18->unkFC;
         }
 
         StepJob job;
@@ -1365,7 +1368,7 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float a3)
         job.f04 = 0x40;
         job.f02 = 2;
         job.f06 = -1;
-        Struct_1410da2e0_w0* w7 = (Struct_1410da2e0_w0*)a1->unk18;
+        Struct_1410da2e0_w0* w7 = (Struct_1410da2e0_w0*)self->unk18;
         job.f18 = 0;
         job.f20 = 0;
         job.f10 = 0;
@@ -1376,7 +1379,7 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float a3)
         hkJobQueue_addJob_f96b0(rcx, &job.f00, 1);
     }
 
-    Struct_1410da2e0_w8* w8 = (Struct_1410da2e0_w8*)a1->unk18;
+    Struct_1410da2e0_w8* w8 = (Struct_1410da2e0_w8*)self->unk18;
     ++w8->unk3E7;
     uint8_t* pSolver = ((Struct_1410da2e0_w8_2*)w8)->unk2C0;
     if (((pSolver[0x127] - 4) & 7) == 0)
@@ -1388,9 +1391,9 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float a3)
         pSolver[0x127] = 0;
     }
 
-    Struct_1410da2e0_w0* w9 = (Struct_1410da2e0_w0*)a1->unk18;
-    a1->unk11C = w9->unk48;
-    a1->unk120 = w9->unk58;
+    Struct_1410da2e0_w0* w9 = (Struct_1410da2e0_w0*)self->unk18;
+    self->unk11C = w9->unk48;
+    self->unk120 = w9->unk58;
     EmptyFunction_58ae0();
 
     Struct_1410da2e0_tls* tls3 = (Struct_1410da2e0_tls*)TlsGetValue(hkMonitorStream_m_instance);

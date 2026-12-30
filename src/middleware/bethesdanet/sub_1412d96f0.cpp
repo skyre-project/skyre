@@ -24,18 +24,19 @@ struct Pair16 {
 };
 }
 
-extern "C" long long sub_1412d96f0(long long* a1, char* query /* src: GUESS (medium) */, const wchar_t* callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_1412d96f0(long long* sharedRef /* src: GUESS (high) */, char* query /* src: GUESS (medium) */, const wchar_t* callback /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-    Struct_1412d96f0_v7* v7 = (Struct_1412d96f0_v7*)a1[1];
+    Struct_1412d96f0_v7* controlBlock = (Struct_1412d96f0_v7*)sharedRef[1];
     Pair16 pair;
     pair.lo = 0;
     pair.hi = 0;
-    if (v7) {
-        _InterlockedIncrement((volatile long*)&v7->unk08);
-        v7 = (Struct_1412d96f0_v7*)a1[1];
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+        controlBlock = (Struct_1412d96f0_v7*)sharedRef[1];
     }
-    long long v9 = a1[0];
-    pair.hi = (long long)v7;
-    pair.lo = v9;
+    long long sharedTarget = sharedRef[0];
+    pair.hi = (long long)controlBlock;
+    pair.lo = sharedTarget;
     return (long long)sub_1413671e0(memory, (__int64*)&pair, query, callback);
 }

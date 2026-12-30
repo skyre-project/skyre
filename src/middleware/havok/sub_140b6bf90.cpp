@@ -32,10 +32,10 @@ struct MonitorStream {
 };
 }
 
-extern "C" void sub_140b6bf90(hkpWorld* a1, hkpSimulationIsland* a2, hkStepInfo* a3) {
-    int count = a1->islandPostIntegrateListeners.size;
+extern "C" void sub_140b6bf90(hkpWorld* world /* src: GUESS (high) */, hkpSimulationIsland* island /* src: GUESS (high) */, hkStepInfo* stepInfo /* src: GUESS (high) */) {
+    int count = world->islandPostIntegrateListeners.size;
     for (int64_t i = count - 1; i >= 0; --i) {
-        void** data = (void**)a1->islandPostIntegrateListeners.data;
+        void** data = (void**)world->islandPostIntegrateListeners.data;
         if (data[i]) {
             MonitorStream* stream = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b6bf90_cur* cur = (Struct_140b6bf90_cur*)stream->current;
@@ -44,8 +44,8 @@ extern "C" void sub_140b6bf90(hkpWorld* a1, hkpSimulationIsland* a2, hkStepInfo*
                 cur->unk08 = __rdtsc();
                 stream->current = (char*)&cur->unk10;
             }
-            void* listener = ((void**)a1->islandPostIntegrateListeners.data)[i];
-            (*(void (**)(void*, void*, void*))(*(char**)listener + 0x08))(listener, a2, a3);
+            void* listener = ((void**)world->islandPostIntegrateListeners.data)[i];
+            (*(void (**)(void*, void*, void*))(*(char**)listener + 0x08))(listener, island, stepInfo);
             stream = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
             cur = (Struct_140b6bf90_cur*)stream->current;
             if ((char*)cur < stream->memoryEnd) {
@@ -56,11 +56,11 @@ extern "C" void sub_140b6bf90(hkpWorld* a1, hkpSimulationIsland* a2, hkStepInfo*
         }
     }
 
-    int idx = a1->islandPostIntegrateListeners.size - 1;
+    int idx = world->islandPostIntegrateListeners.size - 1;
     for (int64_t j = idx; j >= 0; --j, --idx) {
-        void** slot = (void**)a1->islandPostIntegrateListeners.data + j;
+        void** slot = (void**)world->islandPostIntegrateListeners.data + j;
         if (*slot == nullptr) {
-            int newSize = --(a1->islandPostIntegrateListeners.size);
+            int newSize = --(world->islandPostIntegrateListeners.size);
             int bytes = (newSize - idx) << 3;
             void** src = slot + 1;
             while (bytes > 0) {

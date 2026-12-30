@@ -44,6 +44,7 @@ extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 14
 extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1405b2cd0(Struct_140571400* movieObject /* src: GUESS (medium) */) {
     Slot s1;
     Slot s2;
@@ -60,15 +61,15 @@ extern "C" long long sub_1405b2cd0(Struct_140571400* movieObject /* src: GUESS (
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MessageBoxData* messageBoxData = (MessageBoxData*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, 0);
-        MessageBoxData* v3;
+        MessageBoxData* box;
         if (messageBoxData)
-            v3 = messageBoxData->Construct_1405821b0();
+            box = messageBoxData->Construct_1405821b0();
         else
-            v3 = 0;
-        BSString_Set_0d710((BSStr*)&v3->bodyText, sReportModConfirm, 0);
-        BSTArray_AppendStringSlot((long long*)&v3->buttonText, sNo);
-        BSTArray_AppendStringSlot((long long*)&v3->buttonText, sYes);
-        v3->warningType = 0x19;
+            box = 0;
+        BSString_Set_0d710((BSStr*)&box->bodyText, sReportModConfirm, 0);
+        BSTArray_AppendStringSlot((long long*)&box->buttonText, sNo);
+        BSTArray_AppendStringSlot((long long*)&box->buttonText, sYes);
+        box->warningType = 0x19;
 
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -82,24 +83,24 @@ extern "C" long long sub_1405b2cd0(Struct_140571400* movieObject /* src: GUESS (
             modConfirmCallback->reportModType = (int)p->unk08;
             modConfirmCallback->unk20 = movieObject->unk10;
             if ((p->unk08 & 0x40) != 0) {
-                Struct_140cf5a40* v7 = movieObject->unk00;
+                Struct_140cf5a40* context = movieObject->unk00;
                 *(long long*)unk10 = (long long)movieObject->unk00;
-                GFxValue_ObjectInterface_ObjectAddRef(v7, unk10, (int*)movieObject->unk10);
+                GFxValue_ObjectInterface_ObjectAddRef(context, unk10, (int*)movieObject->unk10);
             }
         } else {
             messageMemory = 0;
         }
 
-        IMessageBoxCallback* v8 = v3->callback;
-        if ((char*)messageMemory != (char*)v8) {
+        IMessageBoxCallback* oldCallback = box->callback;
+        if ((char*)messageMemory != (char*)oldCallback) {
             if (messageMemory)
                 _InterlockedIncrement((volatile long*)&*(int*)&messageMemory->_refCount);
-            v3->callback = messageMemory;
-            if (v8 && _InterlockedExchangeAdd((volatile long*)&v8->_refCount, -1) == 1)
-                ((void (*)(void*, int))(*(IMessageBoxCallback_vtbl**)v8)->__vecDelDtor)(v8, 1);
+            box->callback = messageMemory;
+            if (oldCallback && _InterlockedExchangeAdd((volatile long*)&oldCallback->_refCount, -1) == 1)
+                ((void (*)(void*, int))(*(IMessageBoxCallback_vtbl**)oldCallback)->__vecDelDtor)(oldCallback, 1);
         }
-        v3->menuDepth = 0xA;
-        MessageBoxMenu_QueueMessage((long long)v3);
+        box->menuDepth = 0xA;
+        MessageBoxMenu_QueueMessage((long long)box);
     }
 
     if ((s1.flags & 0x40) != 0) {

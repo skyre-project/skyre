@@ -25,6 +25,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GFxObject_GetColorTransformProperties(char* a, char* b, char* c);  // 140da5050
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140da3e50(GASFnCall* fnCall) {
     if (fnCall->NArgs > 0) {
         void* thisObject = GASFnCall_Arg((char*)fnCall, 0);
@@ -32,10 +33,10 @@ extern "C" void sub_140da3e50(GASFnCall* fnCall) {
         if (otherObject) {
             if (GASFnCall_CheckThisPtr((void**)fnCall, 0x12)) {
                 long long thisPtr = (long long)fnCall->ThisPtr;
-                char* v5 = (char*)(thisPtr + 0x48);
+                char* transformBase = (char*)(thisPtr + 0x48);
                 if (((*(int (**)(char*))(otherObject->unk20 + 0x10))((char*)&otherObject->unk20)) == 0x12) {
-                    if (!thisPtr) v5 = (char*)(0x68);
-                    GRenderer_Cxform_Concatenate((float*)v5, (float*)&otherObject->unk68);
+                    if (!thisPtr) transformBase = (char*)(0x68);
+                    GRenderer_Cxform_Concatenate((float*)transformBase, (float*)&otherObject->unk68);
                 } else {
                     char vals[8][32];  // retail: ONE array rsp+0x40 .. rbp+0x40 (sub_140da5050 fills all eight)
                     float fv[8];
@@ -57,8 +58,8 @@ extern "C" void sub_140da3e50(GASFnCall* fnCall) {
                     fv[3] = GASValue_ToNumber((Val*)vals[5], (char*)fnCall->Env);
                     fv[5] = GASValue_ToNumber((Val*)vals[6], (char*)fnCall->Env);
                     fv[7] = GASValue_ToNumber((Val*)vals[7], (char*)fnCall->Env);
-                    if (!thisPtr) v5 = (char*)(0x68);
-                    GRenderer_Cxform_Concatenate((float*)v5, fv);
+                    if (!thisPtr) transformBase = (char*)(0x68);
+                    GRenderer_Cxform_Concatenate((float*)transformBase, fv);
                     long long* cursor = (long long*)((char*)vals + sizeof(vals));
                     long long remaining = 8;
                     do {

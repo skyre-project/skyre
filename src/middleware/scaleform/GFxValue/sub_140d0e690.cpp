@@ -105,7 +105,7 @@ extern "C" Value* sub_140d0e690(Value* self, Value* environment, GASEnvironment*
     Value V31;
     Value V39;
     u64 cb[8];
-    char* v40;
+    char* textOut;
     unsigned char t = self->type;
 
     if ((unsigned char)(t - 6) > 2) {
@@ -227,9 +227,9 @@ extern "C" Value* sub_140d0e690(Value* self, Value* environment, GASEnvironment*
             }
         }
     L52:
-        GASValue_ToStringImpl(self, &v40, hint, -1, 0);
+        GASValue_ToStringImpl(self, &textOut, hint, -1, 0);
         {
-            Struct_140d0e690_v25* object = (Struct_140d0e690_v25*)v40;
+            Struct_140d0e690_v25* object = (Struct_140d0e690_v25*)textOut;
             u32 refCount = object->unk10;
             bool z = refCount == 0;
             object->unk10 = refCount;

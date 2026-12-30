@@ -7,8 +7,8 @@
 
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" long long sub_140aa6520(unsigned int a1) {
+extern "C" long long sub_140aa6520(unsigned int bytes /* src: GUESS (high) */) {
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = v->heap;
-    return (long long)obj->blockAlloc(a1);
+    return (long long)obj->blockAlloc(bytes);
 }

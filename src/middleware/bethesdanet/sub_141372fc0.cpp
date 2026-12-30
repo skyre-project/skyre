@@ -46,22 +46,23 @@ extern "C" void* bnet_Request_AddGameSessionHeader(void* a1);  // 1413d3e40
 extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, void* session);  // 1413d3f00
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 
-extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** account /* src: GUESS (low) */, void* priceId /* src: GUESS (medium) */, void** a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** account /* src: GUESS (low) */, void* priceId /* src: GUESS (medium) */, void** callbackRef /* src: GUESS (medium) */) {
     void* tokenSession[2];
     void* userSession[2];
-    void* v16;
+    void* acceptType;
 
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Purchase, 1, 0, 0);
     self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
-    self->unk23028 = a4[0];
-    self->unk23030 = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    self->unk23028 = callbackRef[0];
+    self->unk23030 = callbackRef[1];
+    callbackRef[0] = 0;
+    callbackRef[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_73540((char*)self);
-    v16 = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v16);
+    acceptType = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
     self->unk00 = DAT_141afa7b8;
     bnet_Request_AddStandardHeaders(self);
 

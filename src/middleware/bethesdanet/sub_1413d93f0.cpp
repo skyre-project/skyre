@@ -82,26 +82,27 @@ extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" void* bnet_DeleteObject_d7eb0(void* a1);  // 1413d7eb0
+extern "C" void* bnet_DeleteObject_d7eb0(void* self);  // 1413d7eb0
 extern "C" Ret bnet_MakeOperation_AndQueueCallback_d8600(void* a2, Pending* a3, __int64 aw3);  // 1413d8600
-extern "C" char* bnet_Catalog_ListContentsRequest_ctor(char* self, long long* a2, CatalogParams* a3, bool includeDetails, uint64_t* a5);  // 141441770
+extern "C" char* bnet_Catalog_ListContentsRequest_ctor(char* self, long long* session, CatalogParams* a3, bool includeDetails, uint64_t* body);  // 141441770
 
 extern "C" char* (*DAT_143356368)(size_t);
 extern "C" uint64_t DAT_143359f80;
 
-extern "C" long long* sub_1413d93f0(long long* a1, unsigned long long key /* src: GUESS (medium) */, CatalogParams* a3, void* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_1413d93f0(long long* out /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, CatalogParams* catalogParams /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning()) {
         UniqueGuard g2;
-        __int64 v10 = (*(__int64 (**)(void*, UniqueGuard*))(*(uint64_t*)a4 + 0x18))(a4, &g2);
-        bnet_MakeOperation_AndQueueCallback_d8600(a1, (Pending*)0x1000000000006LL, v10);
+        __int64 callback = (*(__int64 (**)(void*, UniqueGuard*))(*(uint64_t*)factory + 0x18))(factory, &g2);
+        bnet_MakeOperation_AndQueueCallback_d8600(out, (Pending*)0x1000000000006LL, callback);
     } else {
         UniqueGuard g1;
-        (*(void (**)(void*, UniqueGuard*))(*(uint64_t*)a4 + 0x18))(a4, &g1);
+        (*(void (**)(void*, UniqueGuard*))(*(uint64_t*)factory + 0x18))(factory, &g1);
         ((Struct_1413d93f0_ptr*)g1.ptr)->unk4C0 = key;
         OutGuard og;
         bnet_UserRegistry_Find(&og.val, key);
         if (g_bnet_Catalog_NoSession == og.val.ptr) {
-            bnet_MakeOperation_AndQueueCallback_d8600(a1, (Pending*)0x3000000000000LL, (__int64)&g1);
+            bnet_MakeOperation_AndQueueCallback_d8600(out, (Pending*)0x3000000000000LL, (__int64)&g1);
         } else {
             char* mem = g_bnet_ModDetails_dtor_pItem(0x23058);
             __m128i copy = _mm_setzero_si128();
@@ -110,15 +111,15 @@ extern "C" long long* sub_1413d93f0(long long* a1, unsigned long long key /* src
                 _InterlockedIncrement(&og.val.ref->use_count);
             copy = _mm_loadu_si128((const __m128i*)&og.val);
             TaskGuard tg;
-            tg.ptr = bnet_Catalog_ListContentsRequest_ctor(mem, (long long*)&copy, a3, true, &g1.ptr);
+            tg.ptr = bnet_Catalog_ListContentsRequest_ctor(mem, (long long*)&copy, catalogParams, true, &g1.ptr);
             tg.deleter = &bnet_DeleteObject_d7eb0;
             uint64_t pad[2];
             pad[0] = 0;
             pad[1] = 0;
             _ReadWriteBarrier();
             Struct_1413d93f0_mgr* mgr = (Struct_1413d93f0_mgr*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(mgr->unk1A70, a1, &tg);
+            bnet_Network_StartRequest(mgr->unk1A70, out, &tg);
         }
     }
-    return a1;
+    return out;
 }

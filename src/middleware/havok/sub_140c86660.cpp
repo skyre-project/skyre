@@ -10,11 +10,11 @@ struct Rec {
     bool b0, b1;
 };
 extern "C" void hkpCollisionDispatcher_registerCollisionAgent(void* reg, Rec* rec, int a, int b);  // 140b34770
-extern "C" void* hkpSphereBoxAgent_createBoxSphereAgent(void* a1, void* a2, void* a3, void* a4);  // 140c872d0
+extern "C" void* hkpSphereBoxAgent_createBoxSphereAgent(void* a1, void* a2, void* a3, void* contactMgr);  // 140c872d0
 extern "C" void* hkpSymmetricAgentLinearCast_staticGetPenetrations_87640(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector);  // 140c87640
 extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_87600(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector);  // 140c87600
 extern "C" void hkpSymmetricAgent_staticLinearCast_87680();  // 140c87680
-extern "C" void* hkpSphereBoxAgent_createSphereBoxAgent(void* a1, void* a2, void* a3, void* a4);  // 140c87280
+extern "C" void* hkpSphereBoxAgent_createSphereBoxAgent(void* a1, void* a2, void* a3, void* contactMgr);  // 140c87280
 extern "C" void hkpSphereBoxAgent_staticGetPenetrations();  // 140c870e0
 extern "C" void sub_140c86da0();
 extern "C" void hkpIterativeLinearCastAgent_staticLinearCast();  // 140cc2120

@@ -37,11 +37,11 @@ struct FinishSrc {
 };
 }
 
-// Move-construct a 0x21-byte container from a2 (zero source), returns dst.
-extern "C" long long sub_141386720(long long dst /* src: GUESS (medium) */, long long a2) {
-    FinishSrc fin = {(char*)a2};
+// Move-construct a 0x21-byte container from source (zero source), returns dst.
+extern "C" long long sub_141386720(long long dst /* src: GUESS (medium) */, long long source /* src: GUESS (high) */) {
+    FinishSrc fin = {(char*)source};
     Struct_141386720_self* self = (Struct_141386720_self*)dst;
-    Struct_141386720_src* src = (Struct_141386720_src*)a2;
+    Struct_141386720_src* src = (Struct_141386720_src*)source;
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0;
@@ -49,7 +49,7 @@ extern "C" long long sub_141386720(long long dst /* src: GUESS (medium) */, long
     self->unk20 = 0;
     self->unk08 = self->unk00;
     if (src->unk10 == src->unk00) {
-        FixedString_512_Append((long long*)self, a2 + 0x20, src->unk18);
+        FixedString_512_Append((long long*)self, source + 0x20, src->unk18);
     } else {
         if ((char*)self != (char*)src) {
             self->unk00 = src->unk00;

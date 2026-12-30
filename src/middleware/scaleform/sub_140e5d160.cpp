@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140e5d160_self) == 0x28, "Struct_140e5d160_self layo
 
 extern "C" long long readString_621d0(void* s, void* dst);  // 140e621d0
 
-extern "C" long long sub_140e5d160(GFxAmpHeapInfo* a1, GFile* a2) {
-    GFxAmpHeapInfo* self = a1;
+extern "C" long long sub_140e5d160(GFxAmpHeapInfo* heapInfo /* src: GUESS (medium) */, GFile* a2) {
+    GFxAmpHeapInfo* self = heapInfo;
     GFile* s = a2;
     unsigned long long v = 0;
     (*(void (**)(void*, void*, unsigned int))(*(char**)s + 0x50))(s, &v, 8);

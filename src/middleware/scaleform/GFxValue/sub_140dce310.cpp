@@ -31,6 +31,7 @@ extern "C" unsigned char* GASValue_ctor_0bb00(unsigned char* out, char* o);  // 
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASObject_SetMember(void*, void*, void*, void*, void*);  // 140d13d30
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dce310(GASSharedObject* self, GASEnvironment* environment, GASObject* pobj) {
     GASGlobalContext* unkF0 = (GASGlobalContext*)(void*)environment->StringContext_pContext;
     char flags = 0;
@@ -39,8 +40,8 @@ extern "C" void sub_140dce310(GASSharedObject* self, GASEnvironment* environment
     char buffer[40];
     unsigned char* objectValue = GASValue_ctor_0bb00((unsigned char*)buffer, (char*)pobj);
     GASObject_SetMember(&self->unk20, environment, &constStringNode, objectValue, &flags);
-    Struct_140dce310_v8* v8 = (Struct_140dce310_v8*)constStringNode;
-    if ((v8->unk10)-- == 1)
-        GASStringNode_ReleaseNode((Obj*)v8);
+    Struct_140dce310_v8* dataNode = (Struct_140dce310_v8*)constStringNode;
+    if ((dataNode->unk10)-- == 1)
+        GASStringNode_ReleaseNode((Obj*)dataNode);
     GASValue_dtor(buffer);
 }

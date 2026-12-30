@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_14117cf40_a2) == 0xD0, "Struct_14117cf40_a2 layout")
 extern "C" void GHeapAllocEngine_FreeAll_93e00(void*);  // 141193e00
 extern "C" __int64 GHeapBookkeeper_Free(void*, void*, __int64);  // 141192b60
 
-extern "C" __int64 sub_14117cf40(Struct_14117cf40_a1* a1, Struct_14117cf40_a2* a2) {
-    GHeapAllocEngine_FreeAll_93e00(a2->unkC8);
-    (*(void (**)(void*, int))(a2->unk00))(a2, 0);
-    return GHeapBookkeeper_Free(&a1->unk230, a2, a2->unk18);
+extern "C" __int64 sub_14117cf40(Struct_14117cf40_a1* heap /* src: GUESS (medium) */, Struct_14117cf40_a2* segment /* src: GUESS (medium) */) {
+    GHeapAllocEngine_FreeAll_93e00(segment->unkC8);
+    (*(void (**)(void*, int))(segment->unk00))(segment, 0);
+    return GHeapBookkeeper_Free(&heap->unk230, segment, segment->unk18);
 }

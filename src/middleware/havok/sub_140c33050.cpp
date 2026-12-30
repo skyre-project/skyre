@@ -64,64 +64,64 @@ __forceinline void TraceTag(unsigned long idx, const char* name) {
 
 struct Opaque_140c33050_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned int* sub_140c33050(hkpCollectionCollectionAgent3* a1, Struct_140c33050_a2* a2, Opaque_140c33050_a3* a3, hkpShapeKeyTrackConsumer* a4) {
+extern "C" unsigned int* sub_140c33050(hkpCollectionCollectionAgent3* agent /* src: GUESS (medium) */, Struct_140c33050_a2* keyCountIn /* src: GUESS (medium) */, Opaque_140c33050_a3* keyStream /* src: GUESS (medium) */, hkpShapeKeyTrackConsumer* keyConsumer /* src: GUESS (medium) */) {
     TraceTag(hkMonitorStream_m_instance, str_TtProcessCollCollNar);
-    unsigned int numShapeKeys = *(unsigned int*)a2;
-    void* v12 = (*(void* (**)(void*))(*(char**)(*(char**)((void**)a1)[0]) + 0x20))(*(void**)((void**)a1)[0]);
-    void* v13 = (*(void* (**)(void*))(*(char**)(*(char**)((void**)a1)[1]) + 0x20))(*(void**)((void**)a1)[1]);
-    unsigned long long v15 = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(a3, numShapeKeys);
+    unsigned int numShapeKeys = *(unsigned int*)keyCountIn;
+    void* containerA = (*(void* (**)(void*))(*(char**)(*(char**)((void**)agent)[0]) + 0x20))(*(void**)((void**)agent)[0]);
+    void* containerB = (*(void* (**)(void*))(*(char**)(*(char**)((void**)agent)[1]) + 0x20))(*(void**)((void**)agent)[1]);
+    unsigned long long keyBuf = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(keyStream, numShapeKeys);
     TraceTag(hkMonitorStream_m_instance, str_StNarrow);
-    void** v19 = (void**)((void**)a1)[2];
-    void* ctx = a2->unk08;
-    if (v19) {
-        // splitlocal_fix: retail stack record rsp+0x30..0xa4 {v35 +0x0, v36 +0x30, v37 +0x40, v38 +0x50, v39 +0x60, v40 +0x70} as ONE object (were separate locals)
+    void** nestedList = (void**)((void**)agent)[2];
+    void* ctx = keyCountIn->unk08;
+    if (nestedList) {
+        // splitlocal_fix: retail stack record rsp+0x30..0xa4 {pairBlock +0x0, xfmA +0x30, xfmB +0x40, xfmC +0x50, xfmD +0x60, flagWord +0x70} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v35[0x0 + 0x90];
         using slf_v35_t0 = unsigned long long[6];
-        slf_v35_t0& v35 = *reinterpret_cast<slf_v35_t0*>(slf_v35 + 0x0 + 0x0);
-        static_assert(sizeof(slf_v35_t0) <= 0x30, "splitlocal_fix: v35 overruns its retail slot");
+        slf_v35_t0& pairBlock = *reinterpret_cast<slf_v35_t0*>(slf_v35 + 0x0 + 0x0);
+        static_assert(sizeof(slf_v35_t0) <= 0x30, "splitlocal_fix: pairBlock overruns its retail slot");
         using slf_v35_t1 = __m128i;
-        slf_v35_t1& v36 = *reinterpret_cast<slf_v35_t1*>(slf_v35 + 0x0 + 0x30);
-        static_assert(sizeof(slf_v35_t1) <= 0x10, "splitlocal_fix: v36 overruns its retail slot");
+        slf_v35_t1& xfmA = *reinterpret_cast<slf_v35_t1*>(slf_v35 + 0x0 + 0x30);
+        static_assert(sizeof(slf_v35_t1) <= 0x10, "splitlocal_fix: xfmA overruns its retail slot");
         using slf_v35_t2 = __m128i;
-        slf_v35_t2& v37 = *reinterpret_cast<slf_v35_t2*>(slf_v35 + 0x0 + 0x40);
-        static_assert(sizeof(slf_v35_t2) <= 0x10, "splitlocal_fix: v37 overruns its retail slot");
+        slf_v35_t2& xfmB = *reinterpret_cast<slf_v35_t2*>(slf_v35 + 0x0 + 0x40);
+        static_assert(sizeof(slf_v35_t2) <= 0x10, "splitlocal_fix: xfmB overruns its retail slot");
         using slf_v35_t3 = __m128i;
-        slf_v35_t3& v38 = *reinterpret_cast<slf_v35_t3*>(slf_v35 + 0x0 + 0x50);
-        static_assert(sizeof(slf_v35_t3) <= 0x10, "splitlocal_fix: v38 overruns its retail slot");
+        slf_v35_t3& xfmC = *reinterpret_cast<slf_v35_t3*>(slf_v35 + 0x0 + 0x50);
+        static_assert(sizeof(slf_v35_t3) <= 0x10, "splitlocal_fix: xfmC overruns its retail slot");
         using slf_v35_t4 = __m128i;
-        slf_v35_t4& v39 = *reinterpret_cast<slf_v35_t4*>(slf_v35 + 0x0 + 0x60);
-        static_assert(sizeof(slf_v35_t4) <= 0x10, "splitlocal_fix: v39 overruns its retail slot");
+        slf_v35_t4& xfmD = *reinterpret_cast<slf_v35_t4*>(slf_v35 + 0x0 + 0x60);
+        static_assert(sizeof(slf_v35_t4) <= 0x10, "splitlocal_fix: xfmD overruns its retail slot");
         using slf_v35_t5 = int;
-        slf_v35_t5& v40 = *reinterpret_cast<slf_v35_t5*>(slf_v35 + 0x0 + 0x70);
-        static_assert(sizeof(slf_v35_t5) <= 0x4, "splitlocal_fix: v40 overruns its retail slot");
-        // v41 [rsp+0xb0] = record + 0x80: the last 16 bytes of the 0x90-byte input copy (retail 0x140c33121 movups
+        slf_v35_t5& flagWord = *reinterpret_cast<slf_v35_t5*>(slf_v35 + 0x0 + 0x70);
+        static_assert(sizeof(slf_v35_t5) <= 0x4, "splitlocal_fix: flagWord overruns its retail slot");
+        // extraVec [rsp+0xb0] = record + 0x80: the last 16 bytes of the 0x90-byte input copy (retail 0x140c33121 movups
         // [rbp-0x38]); it was a dead stand-alone local, so sub_140c9df80 read +0x80 as uninitialised stack
         using slf_v35_t6 = __m128i;
-        slf_v35_t6& v41 = *reinterpret_cast<slf_v35_t6*>(slf_v35 + 0x0 + 0x80);
-        v35[0] = (unsigned long long)v19;
-        v35[1] = (unsigned long long)((void**)a1)[1];
-        v35[2] = 0;
-        v35[3] = (unsigned long long)((void**)a1)[3];
-        v35[4] = (unsigned long long)((void**)a1)[4];
-        v36 = *(__m128i*)&a1->unk30;
-        v37 = *(__m128i*)&a1->unk40;
-        v38 = *(__m128i*)&a1->unk50;
-        v39 = *(__m128i*)&a1->unk60;
-        v40 = a1->unk70;
-        v41 = *(__m128i*)&a1->unk80;
-        v35[5] = 0;
-        hkAgent1nMachine_Process(ctx, v35, v13, v15, a4);
+        slf_v35_t6& extraVec = *reinterpret_cast<slf_v35_t6*>(slf_v35 + 0x0 + 0x80);
+        pairBlock[0] = (unsigned long long)nestedList;
+        pairBlock[1] = (unsigned long long)((void**)agent)[1];
+        pairBlock[2] = 0;
+        pairBlock[3] = (unsigned long long)((void**)agent)[3];
+        pairBlock[4] = (unsigned long long)((void**)agent)[4];
+        xfmA = *(__m128i*)&agent->unk30;
+        xfmB = *(__m128i*)&agent->unk40;
+        xfmC = *(__m128i*)&agent->unk50;
+        xfmD = *(__m128i*)&agent->unk60;
+        flagWord = agent->unk70;
+        extraVec = *(__m128i*)&agent->unk80;
+        pairBlock[5] = 0;
+        hkAgent1nMachine_Process(ctx, pairBlock, containerB, keyBuf, keyConsumer);
     } else {
-        hkAgent1nMachine_ProcessPairs(ctx, a1, v12, v13, v15, a4);
+        hkAgent1nMachine_ProcessPairs(ctx, agent, containerA, containerB, keyBuf, keyConsumer);
     }
-    int v28 = (4 * numShapeKeys + 0x87) & 0xFFFFFF80;
-    hkMemoryRouter* v29 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int size = (v28 + 0xF) & 0xFFFFFFF0;
-    if (v28 > v29->stack.slabSize || (unsigned long long)v15 + size != (unsigned long long)v29->stack.cur ||
-        (unsigned long long)v29->stack.firstNonLifoEnd == v15)
-        hkLifoAllocator_slowBlockFree(v29, v15, size);
+    int allocBytes = (4 * numShapeKeys + 0x87) & 0xFFFFFF80;
+    hkMemoryRouter* stackRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    int size = (allocBytes + 0xF) & 0xFFFFFFF0;
+    if (allocBytes > stackRouter->stack.slabSize || (unsigned long long)keyBuf + size != (unsigned long long)stackRouter->stack.cur ||
+        (unsigned long long)stackRouter->stack.firstNonLifoEnd == keyBuf)
+        hkLifoAllocator_slowBlockFree(stackRouter, keyBuf, size);
     else
-        *(unsigned long long*)&v29->stack.cur = v15;
+        *(unsigned long long*)&stackRouter->stack.cur = keyBuf;
     TraceTag(hkMonitorStream_m_instance, str_Et);
-    return (unsigned int*)a2 + 4;
+    return (unsigned int*)keyCountIn + 4;
 }

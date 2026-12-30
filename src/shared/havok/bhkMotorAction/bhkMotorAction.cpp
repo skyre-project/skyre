@@ -145,7 +145,7 @@ struct TagScope_1410bfb00 {
 }
 struct RefObj;
 extern "C" unsigned int DAT_14325a844;
-extern "C" void* hkpMotorAction_ctor(void* self, void* a2, const __m128* a3, float a4, int a5);  // 140ba2cc0
+extern "C" void* hkpMotorAction_ctor(void* self, void* a2, const __m128* axisIn, float a4, int gainIn);  // 140ba2cc0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 namespace {
 struct TagScope_1410bfbb0 {

@@ -44,6 +44,7 @@ extern "C" float crt_logf(float);  // 1415a993c
 extern "C" void GFxFontCompactor_ContourKeyHashType_add(long long* p, long long heapOwner, void* k, unsigned int n);  // 140e7ce90
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140e82060(unsigned long long* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */) {
     unsigned long long* result;
     if (!newSize) {
@@ -63,21 +64,21 @@ extern "C" unsigned long long* sub_140e82060(unsigned long long* self, long long
         }
     } else {
         long long newTable;
-        float v9;
-        int v14;
+        float logArg;
+        int statId;
         Struct_140e82060_v15* object;
-        unsigned long long v10;
+        unsigned long long offset;
         if (newSize >= 8) {
-            v9 = (int)newSize - 1;
+            logArg = (int)newSize - 1;
             if ((long long)(newSize - 1) < 0)
-                v9 = v9 + 1.8446744e19f;
-            newTable = 1LL << (int)((float)(crt_logf(v9) / 0.69314718f) + 1.0f);
+                logArg = logArg + 1.8446744e19f;
+            newTable = 1LL << (int)((float)(crt_logf(logArg) / 0.69314718f) + 1.0f);
         } else {
             newTable = 8;
         }
-        v14 = 0x105;
-        object = (Struct_140e82060_v15*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, newTable * 0x20 + 0x10, &v14);
-        v10 = 0;
+        statId = 0x105;
+        object = (Struct_140e82060_v15*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, newTable * 0x20 + 0x10, &statId);
+        offset = 0;
         object->unk00 = 0;
         object->unk08 = newTable - 1;
         if (newTable) {
@@ -92,12 +93,12 @@ extern "C" unsigned long long* sub_140e82060(unsigned long long* self, long long
             long long remainingSlots = ((unsigned long long*)*self)[1] + 1;
             do {
                 long long oldTable = *self;
-                if (((Struct_140e82060_oldTable*)((char*)oldTable + v10))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
-                    GFxFontCompactor_ContourKeyHashType_add((long long*)&object, pheapAddr, (void*)(oldTable + v10 + 0x20),
-                                                            ((Struct_140e82060_oldTable*)((char*)oldTable + v10))->unk28);
-                    ((Struct_140e82060_oldTable*)((char*)oldTable + v10))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                if (((Struct_140e82060_oldTable*)((char*)oldTable + offset))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
+                    GFxFontCompactor_ContourKeyHashType_add((long long*)&object, pheapAddr, (void*)(oldTable + offset + 0x20),
+                                                            ((Struct_140e82060_oldTable*)((char*)oldTable + offset))->unk28);
+                    ((Struct_140e82060_oldTable*)((char*)oldTable + offset))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
                 }
-                v10 += 0x20;
+                offset += 0x20;
                 --remainingSlots;
             } while (remainingSlots);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)*self);

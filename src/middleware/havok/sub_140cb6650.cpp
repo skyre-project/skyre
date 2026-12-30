@@ -6,8 +6,9 @@ extern "C" unsigned char* hkaNURBS_IsUnique(void* p, unsigned idx, void* knots, 
 extern "C" int hkaNURBS_Multiplicity(int i, unsigned n, void* knots);  // 140cb5500
 extern "C" float hkaNURBS_ComputeKnotRemovalBound(unsigned a1, int degree, __int64* knots, __int64* controlPoints, float f, int lo, int r);  // 140cb5190
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140cb6650(unsigned lastPoint /* src: GUESS (low) */, int degree /* src: GUESS (medium) */, __int64* knots /* src: GUESS (medium) */, __int64* controlPoints /* src: GUESS (medium) */, __int64* bounds /* src: GUESS (low) */, int lo, int hi) {
-    unsigned v6 = lastPoint + degree;
+    unsigned endKnot = lastPoint + degree;
     if (lo <= hi) {
         int cnt = hi - lo + 1;
         __int64 count = cnt;
@@ -16,12 +17,12 @@ extern "C" void sub_140cb6650(unsigned lastPoint /* src: GUESS (low) */, int deg
             int i = lo;
             __int64 off = (__int64)i * 4;
             do {
-                if (*hkaNURBS_IsUnique(&lo, i, knots, v6 + 1)) {
-                    __int64 v14 = *knots;
-                    __int64 v15 = *bounds;
-                    int r = hkaNURBS_Multiplicity(i, v6 + 1, knots);
-                    float f = *(float*)(v14 + off);
-                    *(float*)(v15 + off) = hkaNURBS_ComputeKnotRemovalBound(lastPoint, degree, knots, controlPoints, f, i, r);
+                if (*hkaNURBS_IsUnique(&lo, i, knots, endKnot + 1)) {
+                    __int64 knotVal = *knots;
+                    __int64 boundsBase = *bounds;
+                    int r = hkaNURBS_Multiplicity(i, endKnot + 1, knots);
+                    float f = *(float*)(knotVal + off);
+                    *(float*)(boundsBase + off) = hkaNURBS_ComputeKnotRemovalBound(lastPoint, degree, knots, controlPoints, f, i, r);
                 }
                 i++;
                 off += 4;

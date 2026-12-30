@@ -4,13 +4,14 @@
 
 extern "C" void GArrayData_Resize_67f50(void* p, long long n);  // 140e67f50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e67310(int* coordArray /* src: GUESS (medium) */, void** filePtr /* src: GUESS (medium) */) {
     long long result;
     long long i;
     int word;
     void** obj = filePtr;
     long long* coordinates;
-    long long v7;
+    long long wordCount;
     unsigned short w;
 
     word = 0;
@@ -19,11 +20,11 @@ extern "C" long long sub_140e67310(int* coordArray /* src: GUESS (medium) */, vo
     coordinates = (long long*)(coordArray + 2);
     word = 0;
     (*(void (**)(void*, void*, unsigned))((char*)*obj + 0x50))(obj, &word, 4);
-    v7 = word;
-    GArrayData_Resize_67f50(coordinates, v7);
-    result = v7;
-    if (v7 > 0) {
-        for (i = 0; i < v7; ++i) {
+    wordCount = word;
+    GArrayData_Resize_67f50(coordinates, wordCount);
+    result = wordCount;
+    if (wordCount > 0) {
+        for (i = 0; i < wordCount; ++i) {
             w = 0;
             (*(void (**)(void*, void*, unsigned))((char*)*obj + 0x50))(obj, &w, 2);
             result = w;

@@ -2,11 +2,11 @@
 #include "types/GMutexImpl.h"
 #include <windows.h>
 
-extern "C" DWORD sub_140e14630(GMutexImpl* a1) {
-    DWORD result = WaitForSingleObject((HANDLE)a1->unk00, 0xFFFFFFFF);
+extern "C" DWORD sub_140e14630(GMutexImpl* self /* src: GUESS (high) */) {
+    DWORD result = WaitForSingleObject((HANDLE)self->unk00, 0xFFFFFFFF);
     if (!result) {
-        result = (DWORD)a1->unk0C + 1;
-        a1->unk0C = result;
+        result = (DWORD)self->unk0C + 1;
+        self->unk0C = result;
     }
     return result;
 }

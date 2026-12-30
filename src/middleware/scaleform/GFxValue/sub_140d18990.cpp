@@ -42,24 +42,25 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" char GASValue_SetNumber(unsigned char* self, double number);  // 140d2e430
 extern "C" long crt_strtol(const char* str, char** endptr, int base);  // 1415a998a
 
-extern "C" void sub_140d18990(GASFnCall* a1) {
-    if (a1->NArgs < 1)
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140d18990(GASFnCall* fnCall /* src: GUESS (high) */) {
+    if (fnCall->NArgs < 1)
         return;
 
-    long long ctx = (long long)a1->Env;
+    long long ctx = (long long)fnCall->Env;
     int radix = 10;
-    Val* arg0 = GASFnCall_Arg((char*)a1, 0);
+    Val* textSlot = GASFnCall_Arg((char*)fnCall, 0);
     Obj* strObj;
-    GASValue_ToStringImpl((char*)arg0, (long long*)&strObj, ctx, -1, 0);
+    GASValue_ToStringImpl((char*)textSlot, (long long*)&strObj, ctx, -1, 0);
 
     Obj* s = strObj;
     int64_t offset;
-    if (a1->NArgs >= 2) {
-        Val* arg1 = GASFnCall_Arg((char*)a1, 1);
-        radix = GASValue_ToInt32(arg1, (char*)a1->Env);
+    if (fnCall->NArgs >= 2) {
+        Val* radixSlot = GASFnCall_Arg((char*)fnCall, 1);
+        radix = GASValue_ToInt32(radixSlot, (char*)fnCall->Env);
         if (radix < 2 || (offset = 0, radix > 36)) {
             double nanVal = GASNumberUtil_NaN();
-            Struct_140d18990_retVal* retVal = (Struct_140d18990_retVal*)a1->Result;
+            Struct_140d18990_retVal* retVal = (Struct_140d18990_retVal*)fnCall->Result;
             if (*(unsigned char*)retVal >= 5u)
                 GASValue_DropRefs((unsigned char*)retVal);
             retVal->unk08 = nanVal;
@@ -85,9 +86,9 @@ extern "C" void sub_140d18990(GASFnCall* a1) {
         int32_t parsed = crt_strtol(s->str + offset, &endPtr, radix);
         if (raw + offset == endPtr && radix != 8) {
             double nanVal = GASNumberUtil_NaN();
-            GASValue_SetNumber((unsigned char*)a1->Result, nanVal);
+            GASValue_SetNumber((unsigned char*)fnCall->Result, nanVal);
         } else {
-            Struct_140d18990_retVal* retVal = (Struct_140d18990_retVal*)a1->Result;
+            Struct_140d18990_retVal* retVal = (Struct_140d18990_retVal*)fnCall->Result;
             if (*(unsigned char*)retVal >= 5u)
                 GASValue_DropRefs((unsigned char*)retVal);
             *(unsigned char*)retVal = 4;

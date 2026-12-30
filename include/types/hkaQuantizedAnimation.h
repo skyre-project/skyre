@@ -60,7 +60,7 @@ struct hkaQuantizedAnimation : public hkaAnimation {
     SKD_METHOD char* ctor_feaf0(char* binding /* name src: FO4_PDB */, long long skeleton /* name src: FO4_PDB */, char* transformParamsPerTrack /* name src: FO4_PDB */, char* floatParamsPerTrack /* name src: FO4_PDB */); // sub_140bfeaf0
     static SKD_METHOD void swizzleEndian16(unsigned char* buf, int count); // sub_140bfee70
     static SKD_METHOD void swizzleEndian32(unsigned char* p, int count); // sub_140bfeeb0
-    static SKD_METHOD void sampleFullPose(void* a1__p, void* a2__p, __int64 floatsOut /* src: GUESS (medium) */, __int64 boneWeightsOut /* src: GUESS (medium) */, __int64 floatWeightsOut /* src: GUESS (medium) */, __int64 referencePose /* src: GUESS (medium) */, __int64 referenceFloats /* src: GUESS (medium) */, float a8, char useSlerp /* src: GUESS (medium) */, float a10); // sub_140c4bb00
+    static SKD_METHOD void sampleFullPose(void* a1__p, void* a2__p, __int64 floatsOut /* src: GUESS (medium) */, __int64 boneWeightsOut /* src: GUESS (medium) */, __int64 floatWeightsOut /* src: GUESS (medium) */, __int64 referencePose /* src: GUESS (medium) */, __int64 referenceFloats /* src: GUESS (medium) */, float sampleTime /* src: GUESS (medium) */, char useSlerp /* src: GUESS (medium) */, float blendWeight /* src: GUESS (medium) */); // sub_140c4bb00
 };
 
 static_assert(sizeof(hkaQuantizedAnimation) == 0x58, "hkaQuantizedAnimation layout");

@@ -6,19 +6,19 @@
 typedef void (*FnVoid)(void*);
 typedef long long (*FnRet)(void*);
 
-extern "C" long long sub_1412ac0f0(Struct_1412817b0* a1) {
+extern "C" long long sub_1412ac0f0(Struct_1412817b0* block /* src: GUESS (medium) */) {
     try {
-        FnVoid f1 = *(FnVoid*)&a1->unk88;
+        FnVoid f1 = *(FnVoid*)&block->unk88;
         if (f1) {
-            f1(a1->unk80);
+            f1(block->unk80);
         }
-        a1->unk80 = 0;
+        block->unk80 = 0;
         long long r = 0;
-        FnRet f2 = *(FnRet*)&a1->unk10;
+        FnRet f2 = *(FnRet*)&block->unk10;
         if (f2) {
-            r = f2(a1->unk08);
+            r = f2(block->unk08);
         }
-        a1->unk08 = 0;
+        block->unk08 = 0;
         return r;
     } catch (...) {
         throw;

@@ -22,15 +22,15 @@ extern "C" char DAT_1419c0800[];
 extern "C" char DAT_141a03348[];
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 
-extern "C" char* sub_140bb3060(Struct_140bb3060_a1* a1) {
-    a1->unk24 = 0x80000000;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
-    a1->unk28 = 0;
-    a1->unk00 = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0((char*)&a1->unk38);
-    a1->unk30 |= 1ULL;
-    a1->unk40 = 0xFFFF;
-    a1->unk00 = BSBoneSwitchGenerator_vftable;
-    return (char*)a1;
+extern "C" char* sub_140bb3060(Struct_140bb3060_a1* self /* src: GUESS (high) */) {
+    self->unk24 = 0x80000000;
+    self->unk18 = 0;
+    self->unk20 = 0;
+    self->unk28 = 0;
+    self->unk00 = hkbNode_vftable;
+    hkStringPtr_ctor_a77c0((char*)&self->unk38);
+    self->unk30 |= 1ULL;
+    self->unk40 = 0xFFFF;
+    self->unk00 = BSBoneSwitchGenerator_vftable;
+    return (char*)self;
 }

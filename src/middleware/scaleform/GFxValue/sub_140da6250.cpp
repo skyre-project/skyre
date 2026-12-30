@@ -35,10 +35,11 @@ struct Obj {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140da6250(GASFnCall* object /* src: GUESS (low) */) {
     if (object->NArgs > 0) {
-        char* v2 = GASFnCall_Arg((char*)object, 0);
-        long long otherObject = GASValue_ToObject(v2, (long long*)object->Env);
+        char* argValue = GASFnCall_Arg((char*)object, 0);
+        long long otherObject = GASValue_ToObject(argValue, (long long*)object->Env);
         if (otherObject) {
             if (GASFnCall_CheckThisPtr((void**)object, 0x11)) {
                 Obj v[4];

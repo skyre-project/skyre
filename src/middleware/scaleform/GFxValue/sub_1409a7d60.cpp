@@ -77,7 +77,7 @@ struct Ref {
 };
 }
 
-extern "C" __int64 sub_1409a7d60(Struct_1409a7d60_a1* object /* src: GUESS (low) */, Struct_1409a7d60_a2* a2) {
+extern "C" __int64 sub_1409a7d60(Struct_1409a7d60_a1* object /* src: GUESS (low) */, Struct_1409a7d60_a2* context /* src: GUESS (medium) */) {
     __int64 result = 0;
     unsigned int unk30 = object->unk30;
     char** i = 0;
@@ -97,7 +97,7 @@ extern "C" __int64 sub_1409a7d60(Struct_1409a7d60_a1* object /* src: GUESS (low)
         t.v12 = 0;
         r.v14 = 0;
         r.v15 = 0;
-        char* obj = a2->unk00->unk20;
+        char* obj = context->unk00->unk20;
         (*(void (**)(char*, __int64*, void*, void*, int))(*(char**)obj + 0x68))(obj, &r.v14, 0, 0, 0);
         __int64 topicName = (*(__int64 (**)(char*))(topicForm->unk20 + 0x28))((char*)&topicForm->unk20);
         if ((t.v12 & 0x40) != 0) {
@@ -107,9 +107,9 @@ extern "C" __int64 sub_1409a7d60(Struct_1409a7d60_a1* object /* src: GUESS (low)
         t.v12 = 4;
         t.v13 = *(double*)&topicName;
         GFxValue_ObjectInterface_SetMember((void**)r.v14, (char*)r.v16, str_text, &t.v11, (r.v15 & 0x8f) == 8);
-        int unk10 = a2->unk10;
+        int unk10 = context->unk10;
         double topicIndex = (double)(unsigned int)unk10;
-        a2->unk10 = unk10 + 1;
+        context->unk10 = unk10 + 1;
         if ((t.v12 & 0x40) != 0) {
             GFxValue_ObjectInterface_ObjectRelease((void*)t.v11, (char*)&t.v11, (int*)(*(__int64*)&t.v13));
             t.v11 = 0;
@@ -117,7 +117,7 @@ extern "C" __int64 sub_1409a7d60(Struct_1409a7d60_a1* object /* src: GUESS (low)
         t.v12 = 3;
         t.v13 = topicIndex;
         GFxValue_ObjectInterface_SetMember((void**)r.v14, (char*)r.v16, str_index, &t.v11, (r.v15 & 0x8f) == 8);
-        Struct_1409a7d60_p* p = (Struct_1409a7d60_p*)a2->unk08;
+        Struct_1409a7d60_p* p = (Struct_1409a7d60_p*)context->unk08;
         GFxValue_ObjectInterface_PushBack((void**)p->unk00, (char*)p->unk10, &r.v14);
         if ((t.v12 & 0x40) != 0) {
             GFxValue_ObjectInterface_ObjectRelease((void*)t.v11, (char*)&t.v11, (int*)(*(__int64*)&t.v13));

@@ -6,7 +6,7 @@
 extern "C" char DAT_1419eae98[];
 extern "C" char DAT_1419e6bb8[];
 
-extern "C" hkpTriSampledHeightFieldBvTreeShape* sub_140b49920(hkpTriSampledHeightFieldBvTreeShape* self, hkpShape* shape, char a3) {
+extern "C" hkpTriSampledHeightFieldBvTreeShape* sub_140b49920(hkpTriSampledHeightFieldBvTreeShape* self, hkpShape* shape, char rejectFlag /* src: GUESS (high) */) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
     *(void**)&self->userData = 0;
     self->type = 8;
@@ -15,6 +15,6 @@ extern "C" hkpTriSampledHeightFieldBvTreeShape* sub_140b49920(hkpTriSampledHeigh
     *(void**)&self->childContainer = hkpSingleShapeContainer_vftable;
     self->childContainer.childShape = shape;
     shape->AddReference();
-    *(char*)&self->wantAabbRejectionTest = a3;
+    *(char*)&self->wantAabbRejectionTest = rejectFlag;
     return self;
 }

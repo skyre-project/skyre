@@ -13,8 +13,8 @@ struct Q;
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 
-extern "C" void sub_141488090(Struct_141488090_a1* a1) {
-    char* p = (char*)&a1->unk21FB8;
+extern "C" void sub_141488090(Struct_141488090_a1* self /* src: GUESS (high) */) {
+    char* p = (char*)&self->unk21FB8;
     JsonWriter_BeginObject(p);
     JsonWriter_EndObject((Q*)p);
 }

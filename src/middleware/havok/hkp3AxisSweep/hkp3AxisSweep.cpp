@@ -368,7 +368,7 @@ struct Node {
 extern "C" __m128 DAT_1420c6f10;
 extern "C" __m128 DAT_1420c6f40;
 extern "C" long long hkContainerTempAllocator_Allocator_bufAlloc(long long a1, long long reqNumBytesInOut);  // 140aa3b00
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" uintptr_t hkp3AxisSweep_LowerBoundEndpoint(void* context, uintptr_t begin, uintptr_t end, unsigned int key);  // 140c10c60
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" float DAT_141829400;
@@ -516,12 +516,13 @@ void hkp3AxisSweep::defragment() {
 }
 
 // sub_140c0c8a0  name: hkp3AxisSweep::querySingleAabbWithCollector  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x14 of hkpBroadPhase; Havok's name for it; CommonLib: QuerySingleAabbWithCollector)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140c0c8a0: broadphase 3-axis sweep-and-prune AABB query
-void hkp3AxisSweep::querySingleAabbWithCollector(void* a2__p, void* a3) {
+void hkp3AxisSweep::querySingleAabbWithCollector(void* a2__p, void* collector /* src: GUESS (high) */) {
     SKD_FN(140c0c8a0);
-    __m128* a1 = (__m128*)this;
-    __m128* a2 = (__m128*)a2__p;
-    int count = a1[11].m128_i32[2];
+    __m128* self = (__m128*)this;
+    __m128* bounds = (__m128*)a2__p;
+    int count = self[11].m128_i32[2];
     int words = (count >> 5) + 8;
     uint32_t* bitset;
     if (words == 0) {
@@ -546,7 +547,7 @@ void hkp3AxisSweep::querySingleAabbWithCollector(void* a2__p, void* a3) {
 
     __m128 vMin = _mm_add_ps(
         _mm_max_ps(
-            _mm_min_ps(_mm_mul_ps(_mm_add_ps(a1[5], a2[0]), a1[7]), hkp3AxisSweep_MaxVal),
+            _mm_min_ps(_mm_mul_ps(_mm_add_ps(self[5], bounds[0]), self[7]), hkp3AxisSweep_MaxVal),
             zero),
         g_hkp3AxisSweep_vector);
 
@@ -572,7 +573,7 @@ void hkp3AxisSweep::querySingleAabbWithCollector(void* a2__p, void* a3) {
 
     __m128 vMax = _mm_add_ps(
         _mm_max_ps(
-            _mm_min_ps(_mm_mul_ps(_mm_add_ps(a1[6], a2[1]), a1[7]), hkp3AxisSweep_MaxVal),
+            _mm_min_ps(_mm_mul_ps(_mm_add_ps(self[6], bounds[1]), self[7]), hkp3AxisSweep_MaxVal),
             zero),
         g_hkp3AxisSweep_vector);
 
@@ -584,11 +585,11 @@ void hkp3AxisSweep::querySingleAabbWithCollector(void* a2__p, void* a3) {
     uint32_t yMax = (uint16_t)max1 | 1;
     uint32_t zMax = (uint16_t)max2 | 1;
 
-    uint16_t* axisX = (uint16_t*)(a1[12].m128_u64[0] + 4);
-    if (a1[15].m128_i32[0] != 0) {
-        int idx = xMin >> (16 - a1[15].m128_i32[1]);
+    uint16_t* axisX = (uint16_t*)(self[12].m128_u64[0] + 4);
+    if (self[15].m128_i32[0] != 0) {
+        int idx = xMin >> (16 - self[15].m128_i32[1]);
         if (idx > 0) {
-            uint16_t* cell = (uint16_t*)&((Struct_140c0c8a0_m128_u64_el*)a1[15].m128_u64[1])[(idx - 1)];
+            uint16_t* cell = (uint16_t*)&((Struct_140c0c8a0_m128_u64_el*)self[15].m128_u64[1])[(idx - 1)];
             int c0 = *cell;
             bitset[c0 >> 5] ^= (1 << (c0 & 0x1F));
             int n = *((int*)cell + 4) - 1;
@@ -596,8 +597,8 @@ void hkp3AxisSweep::querySingleAabbWithCollector(void* a2__p, void* a3) {
                 int v = *p++;
                 bitset[v >> 5] ^= (1 << (v & 0x1F));
             }
-            Struct_140c0c8a0_node* node = (Struct_140c0c8a0_node*)&((Struct_140c0c8a0_m128_u64_el_b*)a1[11].m128_u64[0])[(*cell)];
-            uintptr_t base = a1[12].m128_u64[0];
+            Struct_140c0c8a0_node* node = (Struct_140c0c8a0_node*)&((Struct_140c0c8a0_m128_u64_el_b*)self[11].m128_u64[0])[(*cell)];
+            uintptr_t base = self[12].m128_u64[0];
             uintptr_t end = base + 4LL * (node->unk0A);
             for (Struct_140c0c8a0_k* k = &((Struct_140c0c8a0_k*)base)[(node->unk08 + 1)]; (uintptr_t)k < end; ++k) {
                 if ((*(uint8_t*)k & 1) == 0) {
@@ -605,7 +606,7 @@ void hkp3AxisSweep::querySingleAabbWithCollector(void* a2__p, void* a3) {
                     bitset[v >> 5] &= ~(1 << (v & 0x1F));
                 }
             }
-            axisX = (uint16_t*)&((Struct_140c0c8a0_m128_u64_el_c*)a1[12].m128_u64[0])[(node->unk08 + 1)];
+            axisX = (uint16_t*)&((Struct_140c0c8a0_m128_u64_el_c*)self[12].m128_u64[0])[(node->unk08 + 1)];
         }
     }
 
@@ -623,21 +624,21 @@ void hkp3AxisSweep::querySingleAabbWithCollector(void* a2__p, void* a3) {
         m = axisX[2];
     }
 
-    uintptr_t yBase = a1[13].m128_u64[0];
-    intptr_t ySize = 4LL * a1[13].m128_i32[2];
-    bMin.lo = (uint16_t)((intptr_t)(hkp3AxisSweep_LowerBoundEndpoint(&a1[13], yBase + 4, yBase + ySize - 8, (uint16_t)yMin) - yBase) >> 2);
-    uintptr_t yEndRes = hkp3AxisSweep_LowerBoundEndpoint(&a1[13], yBase + 4, yBase + ySize - 8, (uint16_t)yMax);
+    uintptr_t yBase = self[13].m128_u64[0];
+    intptr_t ySize = 4LL * self[13].m128_i32[2];
+    bMin.lo = (uint16_t)((intptr_t)(hkp3AxisSweep_LowerBoundEndpoint(&self[13], yBase + 4, yBase + ySize - 8, (uint16_t)yMin) - yBase) >> 2);
+    uintptr_t yEndRes = hkp3AxisSweep_LowerBoundEndpoint(&self[13], yBase + 4, yBase + ySize - 8, (uint16_t)yMax);
     bMax.lo = (uint16_t)((intptr_t)(yEndRes - 4 - yBase) >> 2);
 
-    uintptr_t zBase = a1[14].m128_u64[0];
-    intptr_t zSize = 4LL * a1[14].m128_i32[2];
-    bMin.hi = (uint16_t)((intptr_t)(hkp3AxisSweep_LowerBoundEndpoint(&a1[14], zBase + 4, zBase + zSize - 8, (uint16_t)zMin) - zBase) >> 2);
-    uintptr_t zEndRes = hkp3AxisSweep_LowerBoundEndpoint(&a1[14], zBase + 4, zBase + zSize - 8, (uint16_t)zMax);
+    uintptr_t zBase = self[14].m128_u64[0];
+    intptr_t zSize = 4LL * self[14].m128_i32[2];
+    bMin.hi = (uint16_t)((intptr_t)(hkp3AxisSweep_LowerBoundEndpoint(&self[14], zBase + 4, zBase + zSize - 8, (uint16_t)zMin) - zBase) >> 2);
+    uintptr_t zEndRes = hkp3AxisSweep_LowerBoundEndpoint(&self[14], zBase + 4, zBase + zSize - 8, (uint16_t)zMax);
     bMax.hi = (uint16_t)((intptr_t)(zEndRes - 4 - zBase) >> 2);
 
-    uintptr_t objBase = a1[11].m128_u64[0];
+    uintptr_t objBase = self[11].m128_u64[0];
     uint32_t* pWord = bitset;
-    uint32_t* pEnd = bitset + (((intptr_t)a1[11].m128_i32[2] >> 5) + 1);
+    uint32_t* pEnd = bitset + (((intptr_t)self[11].m128_i32[2] >> 5) + 1);
 
     if (pWord < pEnd) {
         uint32_t maxPacked = bMax.dw;
@@ -650,16 +651,16 @@ void hkp3AxisSweep::querySingleAabbWithCollector(void* a2__p, void* a3) {
                 do {
                     if ((mask & 0xF) != 0) {
                         if ((mask & 1) != 0 && (((*(uint32_t*)((uintptr_t)item - 0x30) - minPacked) | (maxPacked - *(uint32_t*)((uintptr_t)item - 0x34))) & 0x80008000) == 0 && (*(uint8_t*)((uintptr_t)item - 0x24) & 1) == 0) {
-                            (*(void(__fastcall**)(void*, uintptr_t, uint64_t))(*(uintptr_t*)a3 + 8))(a3, *(uintptr_t*)((uintptr_t)item - 0x24), 0);
+                            (*(void(__fastcall**)(void*, uintptr_t, uint64_t))(*(uintptr_t*)collector + 8))(collector, *(uintptr_t*)((uintptr_t)item - 0x24), 0);
                         }
                         if ((mask & 2) != 0 && (((*(uint32_t*)((uintptr_t)item - 0x18) - minPacked) | (maxPacked - *(uint32_t*)((uintptr_t)item - 0x1C))) & 0x80008000) == 0 && (*(uint8_t*)((uintptr_t)item - 0xC) & 1) == 0) {
-                            (*(void(__fastcall**)(void*, uintptr_t, uint64_t))(*(uintptr_t*)a3 + 8))(a3, *(uintptr_t*)((uintptr_t)item - 0xC), 0);
+                            (*(void(__fastcall**)(void*, uintptr_t, uint64_t))(*(uintptr_t*)collector + 8))(collector, *(uintptr_t*)((uintptr_t)item - 0xC), 0);
                         }
                         if ((mask & 4) != 0 && (((*(uint32_t*)(item)-minPacked) | (maxPacked - *(uint32_t*)((uintptr_t)item - 0x4))) & 0x80008000) == 0 && (*(uint8_t*)&item->unk0C & 1) == 0) {
-                            (*(void(__fastcall**)(void*, uintptr_t, uint64_t))(*(uintptr_t*)a3 + 8))(a3, *(uintptr_t*)&item->unk0C, 0);
+                            (*(void(__fastcall**)(void*, uintptr_t, uint64_t))(*(uintptr_t*)collector + 8))(collector, *(uintptr_t*)&item->unk0C, 0);
                         }
                         if ((mask & 8) != 0 && (((*(uint32_t*)&item->unk18 - minPacked) | (maxPacked - *(uint32_t*)&item->unk14)) & 0x80008000) == 0 && (*(uint8_t*)&item->unk24 & 1) == 0) {
-                            (*(void(__fastcall**)(void*, uintptr_t, uint64_t))(*(uintptr_t*)a3 + 8))(a3, *(uintptr_t*)&item->unk24, 0);
+                            (*(void(__fastcall**)(void*, uintptr_t, uint64_t))(*(uintptr_t*)collector + 8))(collector, *(uintptr_t*)&item->unk24, 0);
                         }
                     }
                     ++item;
@@ -678,15 +679,16 @@ void hkp3AxisSweep::querySingleAabbWithCollector(void* a2__p, void* a3) {
 }
 
 // sub_140c0dd00  name: hkp3AxisSweep::castAabb  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x1d of hkpBroadPhase; Havok's name for it; CommonLib: CastAabb)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c0dd00: hkp3AxisSweep broadphase cast query (quantise AABB, mark overlaps per axis in a byte
 // bitfield, report full overlaps, then walk the three sorted endpoint lists along the cast). Checked vs asm.
-void hkp3AxisSweep::castAabb(void* a2__p, void* a3) {
+void hkp3AxisSweep::castAabb(void* a2__p, void* collector /* src: GUESS (medium) */) {
     SKD_FN(140c0dd00);
-    __m128* a2 = (__m128*)a2__p;
-    __m128 p0 = a2[0];
-    __m128 ext = a2[2];
-    __m128 v_min = _mm_sub_ps(p0, ext);
-    __m128 v_max = _mm_add_ps(p0, ext);
+    __m128* bounds = (__m128*)a2__p;
+    __m128 origin = bounds[0];
+    __m128 ext = bounds[2];
+    __m128 v_min = _mm_sub_ps(origin, ext);
+    __m128 v_max = _mm_add_ps(origin, ext);
 
     __m128 offset = ((__m128*)this)[5];
     __m128 scale = ((__m128*)this)[7];
@@ -732,7 +734,7 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* a3) {
         --num_owords;
     }
 
-    Struct_140c0dd00_axes* axes = (Struct_140c0dd00_axes*)*(uint8_t**)&((Struct_140c0dd00_a2*)a2)->unk30;
+    Struct_140c0dd00_axes* axes = (Struct_140c0dd00_axes*)*(uint8_t**)&((Struct_140c0dd00_a2*)bounds)->unk30;
     if (!axes) {
         axes = (Struct_140c0dd00_axes*)((uint8_t*)((__m128*)this) + 0xC0);
     }
@@ -814,19 +816,19 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* a3) {
         do {
             if (((*(uint32_t*)scan_ptr + 0x01010101u) & 0x08080808u) != 0) {
                 if (scan_ptr[0] == 7 && (nodes[-3] & 1) == 0) {
-                    float f = (*(CallbackFn**)a3)[1](a3, nodes[-3], 0);
+                    float f = (*(CallbackFn**)collector)[1](collector, nodes[-3], 0);
                     min_frac = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(f), _mm_set_ss(min_frac)));
                 }
                 if (scan_ptr[1] == 7 && (nodes[0] & 1) == 0) {
-                    float f = (*(CallbackFn**)a3)[1](a3, nodes[0], 0);
+                    float f = (*(CallbackFn**)collector)[1](collector, nodes[0], 0);
                     min_frac = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(f), _mm_set_ss(min_frac)));
                 }
                 if (scan_ptr[2] == 7 && (nodes[3] & 1) == 0) {
-                    float f = (*(CallbackFn**)a3)[1](a3, nodes[3], 0);
+                    float f = (*(CallbackFn**)collector)[1](collector, nodes[3], 0);
                     min_frac = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(f), _mm_set_ss(min_frac)));
                 }
                 if (scan_ptr[3] == 7 && (nodes[6] & 1) == 0) {
-                    float f = (*(CallbackFn**)a3)[1](a3, nodes[6], 0);
+                    float f = (*(CallbackFn**)collector)[1](collector, nodes[6], 0);
                     min_frac = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(f), _mm_set_ss(min_frac)));
                 }
             }
@@ -835,7 +837,7 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* a3) {
         } while (scan_ptr < scan_end);
     }
 
-    __m128 delta = _mm_sub_ps(a2[1], a2[0]);
+    __m128 delta = _mm_sub_ps(bounds[1], bounds[0]);
     float delta_f[4];
     float vmin_f[4];
     float vmax_f[4];
@@ -843,7 +845,7 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* a3) {
     _mm_storeu_ps(delta_f, delta);
     _mm_storeu_ps(vmin_f, v_min);
     _mm_storeu_ps(vmax_f, v_max);
-    _mm_storeu_ps(p1_f, a2[1]);
+    _mm_storeu_ps(p1_f, bounds[1]);
 
     float* scale_f = (float*)&((__m128*)this)[7];
     float* offset_f = (float*)&((__m128*)this)[5];
@@ -961,7 +963,7 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* a3) {
                         uint8_t* node_base = *(uint8_t**)&((hkp3AxisSweep*)((__m128*)this))->nodes.data;
                         uint64_t node_val = *(uint64_t*)&((Struct_140c0dd00_node_base_el*)node_base)[(uint64_t)idx].unk10;
                         if ((node_val & 1) == 0) {
-                            float f = (*(CallbackFn**)a3)[1](a3, node_val, 0);
+                            float f = (*(CallbackFn**)collector)[1](collector, node_val, 0);
                             min_frac = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(f), _mm_set_ss(min_frac)));
                         }
                     }
@@ -1022,9 +1024,9 @@ void hkp3AxisSweep::castAabb(void* a2__p, void* a3) {
 
 // sub_140c0ed20  name: hkp3AxisSweep::calcAabbCache  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x1b of hkpBroadPhase; Havok's name for it; CommonLib: CalcAabbCache1)
 // Builds a temporary LIFO array of pointers from a1+0xB0, calls sub_140c0eeb0, and frees it.
-void hkp3AxisSweep::calcAabbCache(void* a2, void* a3) {
+void hkp3AxisSweep::calcAabbCache(void* axes /* src: GUESS (medium) */, void* output /* src: GUESS (medium) */) {
     SKD_FN(140c0ed20);
-    int32_t count = *(int32_t*)&((Struct_140c0dd00_axes*)a2)->unk08;
+    int32_t count = *(int32_t*)&((Struct_140c0dd00_axes*)axes)->unk08;
     LocalArray arr;
     arr.m_size = 0;
     arr.m_initialCapacity = count;
@@ -1053,10 +1055,10 @@ void hkp3AxisSweep::calcAabbCache(void* a2, void* a3) {
     arr.m_capacityAndFlags = capFlags;
 
     int32_t i = 0;
-    if (*(int32_t*)&((Struct_140c0dd00_axes*)a2)->unk08 > 0) {
+    if (*(int32_t*)&((Struct_140c0dd00_axes*)axes)->unk08 > 0) {
         int64_t off = 0;
         do {
-            Struct_140c0ed20_item* item = (Struct_140c0ed20_item*)*(char**)(*(char**)a2 + off);
+            Struct_140c0ed20_item* item = (Struct_140c0ed20_item*)*(char**)(*(char**)axes + off);
             off += 8;
             int64_t idx = item->unk24;
             char* base = (char*)this->nodes.data;
@@ -1064,10 +1066,10 @@ void hkp3AxisSweep::calcAabbCache(void* a2, void* a3) {
             int64_t curIdx = i++;
             arr.m_size = i;
             buf[curIdx] = ptr;
-        } while (i < *(int32_t*)&((Struct_140c0dd00_axes*)a2)->unk08);
+        } while (i < *(int32_t*)&((Struct_140c0dd00_axes*)axes)->unk08);
     }
 
-    hkp3AxisSweep_calcAabbCacheInternal(this, &arr, a3);
+    hkp3AxisSweep_calcAabbCacheInternal(this, &arr, output);
 
     int32_t freeBytes = (count * 8 + 0x7F) & ~0x7F;
     Lifo* lifo = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -1089,23 +1091,24 @@ void hkp3AxisSweep::calcAabbCache(void* a2, void* a3) {
 }
 
 // sub_140c10200  name: hkp3AxisSweep::set32BitOffsetAndScale  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x1e of hkpBroadPhase; Havok's name for it; CommonLib: Set32BitOffsetAndScale)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140c10200: hkp3AxisSweep::set32BitOffsetAndScale(offsetLow, offsetHigh, scale): stores the three vectors at
 // +0x80/+0x90/+0xa0, then the quantisation offsets (+0x50 = low, +0x60 = low + k*span) and the per-axis scale
 // (+0x70 = c / span), each with w cleared.
 void hkp3AxisSweep::set32BitOffsetAndScale(void* offLow__p, void* offHigh__p, void* scale__p) {
     SKD_FN(140c10200);
-    Struct_140c10200_a1* a1 = (Struct_140c10200_a1*)this;
+    Struct_140c10200_a1* self = (Struct_140c10200_a1*)this;
     const __m128* offLow = (const __m128*)offLow__p;
     const __m128* offHigh = (const __m128*)offHigh__p;
     const __m128* scale = (const __m128*)scale__p;
     float one = kFloat_1_copy10;
-    __m128 span = _mm_sub_ps(*(__m128*)a1->aabb_max, *(__m128*)a1->aabb);
-    *(__m128*)a1->offsetLow32bit = *offLow;
-    *(__m128*)a1->offsetHigh32bit = *offHigh;
-    *(__m128*)a1->scale32bit = *scale;
+    __m128 span = _mm_sub_ps(*(__m128*)self->aabb_max, *(__m128*)self->aabb);
+    *(__m128*)self->offsetLow32bit = *offLow;
+    *(__m128*)self->offsetHigh32bit = *offHigh;
+    *(__m128*)self->scale32bit = *scale;
     __m128 lo = *offLow;
-    *(__m128*)a1->offsetLow = lo;
-    *(__m128*)a1->offsetHigh = _mm_add_ps(_mm_mul_ps(_mm_loadu_ps((const float*)kVec4_Inv65532), span), lo);
+    *(__m128*)self->offsetLow = lo;
+    *(__m128*)self->offsetHigh = _mm_add_ps(_mm_mul_ps(_mm_loadu_ps((const float*)kVec4_Inv65532), span), lo);
 
     __m128 zero = _mm_setzero_ps();
     __m128 vone = _mm_set_ss(one);
@@ -1114,9 +1117,9 @@ void hkp3AxisSweep::set32BitOffsetAndScale(void* offLow__p, void* offHigh__p, vo
     __m128 iz = _mm_div_ss(vone, _mm_shuffle_ps(span, span, 0xaa));
     __m128 inv = _mm_unpacklo_ps(_mm_unpacklo_ps(ix, iz), _mm_unpacklo_ps(iy, zero));
     inv = _mm_mul_ps(inv, _mm_loadu_ps((const float*)DAT_141a10050));
-    *(__m128*)a1->scale = clear_w(inv, zero);
-    *(__m128*)a1->offsetLow = clear_w(*(__m128*)a1->offsetLow, zero);
-    *(__m128*)a1->offsetHigh = clear_w(*(__m128*)a1->offsetHigh, zero);
+    *(__m128*)self->scale = clear_w(inv, zero);
+    *(__m128*)self->offsetLow = clear_w(*(__m128*)self->offsetLow, zero);
+    *(__m128*)self->offsetHigh = clear_w(*(__m128*)self->offsetHigh, zero);
 }
 
 // sub_140c10f90  name: hkp3AxisSweep::_fixDeterministicOrderAfterNodeIdWasDecreased  // src: GUESS (confidence: high) (re-sorts equal end points of a node after its id moved down; called by defragment and removal)
@@ -1233,7 +1236,7 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
 // sub_140c11660  name: hkp3AxisSweep::setBitsBasedOnXInterval  // src: LE_MAP (?setBitsBasedOnXInterval@hkp3AxisSweep@@IBEXHHABVhkpBpNode@1@GPAI@Z, matched by call graph: the one unmatched callee of a matched caller)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Clears a 16-byte-aligned bit-mask block and toggles bits for a 0x18-stride record graph (bit-set update).
-unsigned long long hkp3AxisSweep::setBitsBasedOnXInterval(int numNodes /* src: GUESS (low) */, int minX /* src: GUESS (low) */, char* object /* src: GUESS (low) */, unsigned short a5, unsigned int* bits /* src: GUESS (low) */) {
+unsigned long long hkp3AxisSweep::setBitsBasedOnXInterval(int numNodes /* src: GUESS (low) */, int minX /* src: GUESS (low) */, char* object /* src: GUESS (low) */, unsigned short skipNode /* src: GUESS (medium) */, unsigned int* bits /* src: GUESS (low) */) {
     SKD_FN(140c11660);
     unsigned long long unk0A = ((Struct_140c11660_a4*)object)->unk0A;
     int remaining = numNodes >> 7;
@@ -1254,7 +1257,7 @@ unsigned long long hkp3AxisSweep::setBitsBasedOnXInterval(int numNodes /* src: G
             unsigned short* j = *(unsigned short**)((int*)marker + 2);
             for (; overlapIndex >= 0; --overlapIndex) {
                 unsigned short nodeIndex = *j;
-                if (nodeIndex != a5) {
+                if (nodeIndex != skipNode) {
                     bits[(int)nodeIndex >> 5] ^= 1u << (nodeIndex & 0x1F);
                 }
                 ++j;
@@ -1287,26 +1290,27 @@ unsigned long long hkp3AxisSweep::setBitsBasedOnXInterval(int numNodes /* src: G
 }
 
 // sub_140c124c0  name: hkp3AxisSweep::~hkp3AxisSweep  // src: COMMONLIB (vtable slot 0x0: ~hkp3AxisSweep() override)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140c124c0: calls sub_140c07d00, then either sub_141177a80(a1,0x110) or a TLS-object vtable dispatch (+0x10) on a1 with the size from a1+8.
-void* hkp3AxisSweep::Destruct_140c124c0(unsigned int a2) {
+void* hkp3AxisSweep::Destruct_140c124c0(unsigned int flags /* src: GUESS (high) */) {
     SKD_FN(140c124c0);
     hkp3AxisSweep* self = this;
     hkp3AxisSweep_dtor_07d00((void*)self);
-    if ((a2 & 1) == 0)
+    if ((flags & 1) == 0)
         return ((void*)self);
-    if ((a2 & 4) != 0) {
+    if ((flags & 4) != 0) {
         ((void (*)(void*, unsigned int))crt_global_delete)((void*)self, 0x110);
         return ((void*)self);
     }
-    unsigned short v4 = self->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0x110;
+    unsigned short rawSize = self->memSizeAndFlags;
+    unsigned int blockBytes;
+    if (rawSize == 0xFFFF)
+        blockBytes = 0x110;
     else
-        v5 = v4;
+        blockBytes = rawSize;
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue((*(unsigned long*)&hkMemoryRouter_s_memoryRouter));
     hkMemoryAllocator* obj = tv->heap;
-    ((hkMemoryAllocator*)obj)->blockFree((void*)self, v5);
+    ((hkMemoryAllocator*)obj)->blockFree((void*)self, blockBytes);
     return ((void*)self);
 }
 
@@ -1325,11 +1329,11 @@ void hkp3AxisSweep::getOffsetLowHigh32bit(void* outMin__p, void* outMax__p) {
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
 // sub_140c0cfe0: quantized AABB overlap test between two 24-byte entries in *(a1 + 0xB0)
-unsigned int hkp3AxisSweep::areAabbsOverlapping_140c0cfe0(const int* a2, const int* a3) {
+unsigned int hkp3AxisSweep::areAabbsOverlapping_140c0cfe0(const int* keyA /* src: GUESS (high) */, const int* keyB /* src: GUESS (high) */) {
     SKD_FN(140c0cfe0);
     const BoxEntry* base = (const BoxEntry*)this->nodes.data;
-    const BoxEntry* b1 = &base[*a2];
-    const BoxEntry* b2 = &base[*a3];
+    const BoxEntry* b1 = &base[*keyA];
+    const BoxEntry* b2 = &base[*keyB];
 
     uint16_t d0 = b2->w[5] - b1->w[4];
     uint16_t d1 = b1->w[5] - b2->w[4];

@@ -37,11 +37,12 @@ struct TmpStr {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400de5f0(void) {
-    char** v0;
+    char** nameSlot;
     {
         TmpStr nameHolder;
-        v0 = BSFixedString_ctor_b0f90(nameHolder.slot, (const char*)str_hkVis);
+        nameSlot = BSFixedString_ctor_b0f90(nameHolder.slot, (const char*)str_hkVis);
         DAT_14326fba0 = (void*)AutoRegisterFactory_BSTDerivedCreator_BShkVisibilityController_BShkNonTransformController_BSTCreateFactoryMana;
         ModuleTlsBlock* tb = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
         if (CreateFactoryInstanceFromRecord_guard > tb->initThreadEpoch) {
@@ -57,8 +58,8 @@ extern "C" int sub_1400de5f0(void) {
             }
         }
         void** factory = &DAT_14326fba0;
-        char v2;
-        BSTStaticHashMap_unsigned_long_long_void_Insert(&CreateFactoryInstanceFromRecord_static_data_2, v0, &factory, &v2);
+        char inserted;
+        BSTStaticHashMap_unsigned_long_long_void_Insert(&CreateFactoryInstanceFromRecord_static_data_2, nameSlot, &factory, &inserted);
         DAT_14326fba0 = (void*)AutoRegisterCreator_BShkVisibilityController_BSTCreateFactoryManager_BSFixedString_BShkNonTransformController;
     }
     return crt_atexit(sub_1417b0b40);

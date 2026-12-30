@@ -29,28 +29,29 @@ extern "C" void GArrayDataBase_GRenderer_BlendType_Reserve(void* self, void* sel
 extern "C" char DAT_141829440[];
 extern "C" int DAT_141aafc58[];
 
-extern "C" long long sub_14118df90(GVClass_141ab7768* self /* src: GUESS (medium) */, int a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14118df90(GVClass_141ab7768* self /* src: GUESS (medium) */, int blendMode /* src: GUESS (medium) */) {
     Struct_14118df90_v2* unk728 = (Struct_14118df90_v2*)&self->unk728;
     unsigned long long unk730 = self->unk730;
     unsigned long long unk738 = self->unk738;
-    unsigned long long v7 = unk730 + 1;
-    if (v7 >= unk730) {
-        if (v7 >= unk738) {
-            GArrayDataBase_GRenderer_BlendType_Reserve(unk728, unk728, v7 + (v7 >> 2));
+    unsigned long long newCount = unk730 + 1;
+    if (newCount >= unk730) {
+        if (newCount >= unk738) {
+            GArrayDataBase_GRenderer_BlendType_Reserve(unk728, unk728, newCount + (newCount >> 2));
         }
-    } else if (v7 < (unk738 >> 1)) {
-        GArrayDataBase_GRenderer_BlendType_Reserve(unk728, unk728, v7);
+    } else if (newCount < (unk738 >> 1)) {
+        GArrayDataBase_GRenderer_BlendType_Reserve(unk728, unk728, newCount);
     }
     char* unk00 = (char*)unk728->unk00;
-    unk728->unk08 = v7;
+    unk728->unk08 = newCount;
     long long result = self->unk720;
-    *(unsigned int*)(unk00 + 4 * v7 - 4) = result;
-    if (a2 > 2 && (int)self->unk720 != a2) {
+    *(unsigned int*)(unk00 + 4 * newCount - 4) = result;
+    if (blendMode > 2 && (int)self->unk720 != blendMode) {
         bool hasObj = self->unk490 != 0;
-        self->unk720 = a2;
+        self->unk720 = blendMode;
         if (hasObj && !self->unk4A0) {
             char* obj = (char*)self->unk498;
-            unsigned int idx = ((unsigned int)a2 < 0xF) ? (unsigned int)a2 : 0u;
+            unsigned int idx = ((unsigned int)blendMode < 0xF) ? (unsigned int)blendMode : 0u;
             unsigned long long modePair[2];
             __m128i v = _mm_load_si128((__m128i*)kVec4_1);
             _mm_storeu_si128((__m128i*)modePair, v);

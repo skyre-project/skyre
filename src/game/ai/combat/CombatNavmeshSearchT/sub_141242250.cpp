@@ -279,21 +279,21 @@ extern "C" bool sub_141242250(RayInput* rayIn /* src: GUESS (medium) */,
             size_t secondVertex = 3ULL * triPtr[1];
             size_t thirdVertex = 3ULL * triPtr[2];
 
-            float v0y = verts[firstVertex + 1];
-            float v0z = verts[firstVertex + 2];
-            float v1y = verts[secondVertex + 1];
-            float v2y = verts[thirdVertex + 1];
-            float v1z = verts[secondVertex + 2];
-            float v2z = verts[thirdVertex + 2];
+            float firstY = verts[firstVertex + 1];
+            float firstZ = verts[firstVertex + 2];
+            float secondY = verts[secondVertex + 1];
+            float thirdY = verts[thirdVertex + 1];
+            float secondZ = verts[secondVertex + 2];
+            float thirdZ = verts[thirdVertex + 2];
 
             float eps = kFloat_0p01_copy2;
             float third = kFloat_0p333333;
 
             float nx = ((verts[secondVertex] + verts[firstVertex] + verts[thirdVertex]) * third - px) * eps + px;
             curPos.x = nx;
-            float ny = ((v0y + v1y + v2y) * third - py) * eps + py;
+            float ny = ((firstY + secondY + thirdY) * third - py) * eps + py;
             curPos.y = ny;
-            float nz = ((v1z + v0z + v2z) * third - pz) * eps + pz;
+            float nz = ((secondZ + firstZ + thirdZ) * third - pz) * eps + pz;
             curPos.z = nz;
 
             endY = endPos.y;

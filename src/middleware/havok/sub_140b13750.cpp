@@ -9,13 +9,14 @@ extern "C" __int64 hkbModifierList_ctor(hkbModifierList* a, hkbModifierList* b);
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140b13750(hkbModifierList* modList /* src: GUESS (medium) */) {
     if (modList->variableBindingSet) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
-        hkbModifierList* v4 = (hkbModifierList*)obj->blockAlloc(0x60);
-        v4->memSizeAndFlags = 0x60;
-        return hkbModifierList_ctor(v4, modList);
+        hkbModifierList* clone = (hkbModifierList*)obj->blockAlloc(0x60);
+        clone->memSizeAndFlags = 0x60;
+        return hkbModifierList_ctor(clone, modList);
     } else {
         modList->cloneState = 3;
         modList->AddReference();

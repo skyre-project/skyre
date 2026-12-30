@@ -26,23 +26,24 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070();
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_bc590(void* self);  // 1413bc590
 extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* name);  // 1413d45f0
 
-extern "C" char* sub_1413bc1a0(Struct_14134dc00* self, void* a2, void** a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_1413bc1a0(Struct_14134dc00* self, void* tokenText /* src: GUESS (medium) */, void** ownedSlot /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 0x10, (*(char**)DAT_1420d6100), 1, 0, 1);
     self->unk00 = bnet_Account_SessionValidateRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = *a3;
-    self->unk23030 = a3[1];
-    *a3 = 0;
-    a3[1] = 0;
+    self->unk23028 = *ownedSlot;
+    self->unk23030 = ownedSlot[1];
+    *ownedSlot = 0;
+    ownedSlot[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_bc590(self);
-    void* v8 = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v8);
+    void* contentType = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &contentType);
     self->unk00 = DAT_141b06f28;
     bnet_Request_AddMaskedField_d4330((long long)self, str_sessionToken);
     bnet_Request_AddMaskedResponseField(self, str_username);
@@ -56,7 +57,7 @@ extern "C" char* sub_1413bc1a0(Struct_14134dc00* self, void* a2, void** a3) {
     ((void (*)(void*))sub_1413d4070)(self);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_sessionToken, a2);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_sessionToken, tokenText);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     return (char*)self;
 }

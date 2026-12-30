@@ -34,16 +34,17 @@ struct Functor {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_14132b230(Struct_14132b230_self* self, Struct_14132b230_holder* holder) {
-    unsigned v14 = 2;
-    char* v3 = (char*)((void**)holder)[0];
-    if (v3) {
+    unsigned result = 2;
+    char* cursor = (char*)((void**)holder)[0];
+    if (cursor) {
         unsigned cnt = holder->unk10;
         if (cnt) {
             unsigned long long n = cnt;
             do {
-                (*(void (**)(void*, unsigned))(*(char**)v3))(v3, 0);
-                v3 += 0x2a8;
+                (*(void (**)(void*, unsigned))(*(char**)cursor))(cursor, 0);
+                cursor += 0x2a8;
                 --n;
             } while (n);
         }
@@ -57,10 +58,10 @@ extern "C" unsigned sub_14132b230(Struct_14132b230_self* self, Struct_14132b230_
     f_ff_t& f = *reinterpret_cast<f_ff_t*>(f_ff + 0x0);
     f.vt = std_Func_impl_no_alloc_lambda_341b1c9d0e86cae838e573fdd1bf7c90_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     f.holder = holder;
-    f.out = &v14;
+    f.out = &result;
     *(void**)((char*)&f + 0x38) = &f;  // frame_fix: std::function _Impl -> its own storage
     unsigned long long r =
         (*(unsigned long long (**)(void*, void*))(*(char**)self + 8))(self, &f);
     BSPlatform_BSAsyncRequestMap_Wait(r);
-    return v14;
+    return result;
 }

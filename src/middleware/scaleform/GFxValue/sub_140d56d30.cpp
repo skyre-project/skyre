@@ -47,8 +47,8 @@ extern "C" void GFxASCharacter_RemoveDisplayObject(char* self);  // 140d36ac0
 extern "C" long long GFx_SpriteGetTarget(char* self);  // 140d606c0
 extern "C" char DAT_141a2b378[];
 
-extern "C" void sub_140d56d30(char* a1) {
-    Struct_140d56d30_v1* object = (Struct_140d56d30_v1*)GFx_SpriteGetTarget(a1);
+extern "C" void sub_140d56d30(char* fnCall /* src: GUESS (high) */) {
+    Struct_140d56d30_v1* object = (Struct_140d56d30_v1*)GFx_SpriteGetTarget(fnCall);
     Struct_140d56d30_v2* sprite = (Struct_140d56d30_v2*)object;
     if (object) {
         if (object->Depth >= 0x4000) {

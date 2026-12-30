@@ -23,14 +23,15 @@ static_assert(sizeof(Struct_140e18470_b) == 0x18, "Struct_140e18470_b layout");
 extern "C" void GFxResource_AddRef_077d0(void** self);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
-extern "C" void* sub_140e18470(Struct_140e18470_b* a1, Struct_140e17a90* object /* src: GUESS (low) */) {
-    Struct_140e18470_b* b = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140e18470(Struct_140e18470_b* dest /* src: GUESS (medium) */, Struct_140e17a90* object /* src: GUESS (low) */) {
+    Struct_140e18470_b* b = dest;
     Struct_140e18470* unk08 = object->unk08;
     b->unk00 = *(unsigned*)object->unk00;
     if (unk08->unk00 == 0) {
-        Opaque_140e18470_v4* v4 = (Opaque_140e18470_v4*)(unk08->unk08);
-        if (v4)
-            GFxResource_AddRef_077d0((void**)v4);
+        Opaque_140e18470_v4* resource = (Opaque_140e18470_v4*)(unk08->unk08);
+        if (resource)
+            GFxResource_AddRef_077d0((void**)resource);
     }
     if (b->unk08 == 0) {
         Opaque_140e18470_v5* unk10 = (Opaque_140e18470_v5*)(b->unk10);

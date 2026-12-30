@@ -9,22 +9,23 @@ extern "C" double DAT_141a27d28;
 extern "C" double DAT_141b17470;
 extern "C" double DAT_141b5be38;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" double sub_14143c330() {
     double c = kDouble_4294967296;
     double zero = 0.0;
-    double v0 = log2(c);
-    double v1 = kDouble_1;
-    int n = (int)crt_ceil(DAT_141b17470 / v0);
+    double bitsPerDraw = log2(c);
+    double scale = kDouble_1;
+    int n = (int)crt_ceil(DAT_141b17470 / bitsPerDraw);
     double sum = zero;
     if (n < 1)
         n = 1;
     unsigned long long cnt = (unsigned int)n;
     do {
         unsigned int rv = std_Random_device();
-        double t = ((double)rv - zero) * v1;
-        v1 = v1 * c;
+        double t = ((double)rv - zero) * scale;
+        scale = scale * c;
         sum = sum + t;
         --cnt;
     } while (cnt != 0);
-    return sum / v1;
+    return sum / scale;
 }

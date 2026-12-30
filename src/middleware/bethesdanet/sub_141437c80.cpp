@@ -94,6 +94,7 @@ extern "C" char DAT_141b16250[];
 extern "C" char DAT_141afaa60[];
 extern "C" char DAT_141a398c0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141437c80(void* object /* src: GUESS (low) */, long long* session /* src: GUESS (low) */, long long* gameSession /* src: GUESS (low) */, Struct_141437c80_a4* account /* src: GUESS (low) */, Struct_141437c80_a5* provider /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     Struct_141437c80_self* self = (Struct_141437c80_self*)object;
     SessionTokenRequest_ctor(object, str_gameAccountExternalLink, true, callback, 0x10);
@@ -103,15 +104,15 @@ extern "C" void* sub_141437c80(void* object /* src: GUESS (low) */, long long* s
     t = bnet_UserRegistry_FindKey(gameSession[0]);
     sub_1413d70c0((char*)self, t);
     self->unk23040 = 1;
-    SP v19 = {nullptr, nullptr};
+    SP sessionToken = {nullptr, nullptr};
     Struct_141437c80_rc* rc = (Struct_141437c80_rc*)session[1];
     if (rc) {
         _InterlockedIncrement((volatile long*)&rc->unk08);
         rc = (Struct_141437c80_rc*)session[1];
     }
-    v19.p = (void*)session[0];
-    v19.rc = rc;
-    bnet_Request_AddSessionToken((Client*)object, v19, false);
+    sessionToken.p = (void*)session[0];
+    sessionToken.rc = rc;
+    bnet_Request_AddSessionToken((Client*)object, sessionToken, false);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     void* platformName = GetPlatformName_18980(account->unk08);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);

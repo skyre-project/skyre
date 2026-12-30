@@ -18,11 +18,11 @@ struct Struct_141189220_mgr_el {
     unsigned char unk00[0x8];  // 00
 };
 }
-extern "C" long long sub_141189220(GVClass_141ab7618* self, unsigned int a2, int a3, int a4) {
+extern "C" long long sub_141189220(GVClass_141ab7618* self, unsigned int firstSlot /* src: GUESS (low) */, int samplerRow /* src: GUESS (low) */, int samplerCol /* src: GUESS (low) */) {
     char* obj = (char*)self->unk68->unk498;
-    ((void (*)(void*, unsigned int, int, void*))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShaderResources)(obj, a2, 1, &self->unk78);
+    ((void (*)(void*, unsigned int, int, void*))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShaderResources)(obj, firstSlot, 1, &self->unk78);
     GVClass_141ab7768* mgr = self->unk68;
     char* obj2 = (char*)mgr->unk498;
-    long long idx = (long long)(int)(a4 + 2 * a3);
-    return ((long long (*)(void*, unsigned int, int, void*))(*(ID3D11DeviceContext_vtbl**)obj2)->PSSetSamplers)(obj2, a2, 1, (char*)&((Struct_141189220_mgr_el*)((Struct_141189220_mgr_h*)mgr)->unk3B8)[idx]);
+    long long idx = (long long)(int)(samplerCol + 2 * samplerRow);
+    return ((long long (*)(void*, unsigned int, int, void*))(*(ID3D11DeviceContext_vtbl**)obj2)->PSSetSamplers)(obj2, firstSlot, 1, (char*)&((Struct_141189220_mgr_el*)((Struct_141189220_mgr_h*)mgr)->unk3B8)[idx]);
 }

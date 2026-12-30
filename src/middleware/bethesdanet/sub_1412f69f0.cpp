@@ -30,9 +30,9 @@ struct Blk {
 };
 }
 
-extern "C" long long sub_1412f69f0(long long a1, long long user /* src: GUESS (low) */, void* callback /* src: GUESS (low) */) {
+extern "C" long long sub_1412f69f0(long long self /* src: GUESS (medium) */, long long user /* src: GUESS (low) */, void* callback /* src: GUESS (low) */) {
     Blk b;
     long long ticks = crt_Xtime_get_ticks();
-    bnet_StartSessionRequest_f5e40(a1, 0, user, &b, ticks, callback);
-    return a1;
+    bnet_StartSessionRequest_f5e40(self, 0, user, &b, ticks, callback);
+    return self;
 }

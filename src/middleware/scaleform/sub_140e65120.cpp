@@ -31,25 +31,26 @@ static_assert(sizeof(Struct_140e65120_a1) == 0x28, "Struct_140e65120_a1 layout")
 }
 extern "C" long long GArrayData_Resize_681c0(void* p, unsigned long long);  // 140e681c0
 
-extern "C" long long sub_140e65120(GFxMesh* a1, int a2, GTessellator* a3) {
-    unsigned long long v3 = (((Struct_140e65120_a1_2*)a1)->unk20);
-    if (!v3) {
-        ((*(int*)&a1->Styles)) = a2;
-        a1->StyleCount = 1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140e65120(GFxMesh* mesh /* src: GUESS (medium) */, int styleIndex /* src: GUESS (medium) */, GTessellator* tessellator /* src: GUESS (medium) */) {
+    unsigned long long existingCount = (((Struct_140e65120_a1_2*)mesh)->unk20);
+    if (!existingCount) {
+        ((*(int*)&mesh->Styles)) = styleIndex;
+        mesh->StyleCount = 1;
     }
-    unsigned int edi = *(unsigned int*)&a3->Triangles;
-    char* rsi = (char*)&a1->TriangleIndices;
-    long long result = GArrayData_Resize_681c0(rsi, (unsigned int)v3 + 2 * edi + edi);
+    unsigned int edi = *(unsigned int*)&tessellator->Triangles;
+    char* rsi = (char*)&mesh->TriangleIndices;
+    long long result = GArrayData_Resize_681c0(rsi, (unsigned int)existingCount + 2 * edi + edi);
     if (edi) {
         unsigned long long r9 = 0;
         unsigned long long r10 = edi;
-        unsigned int ebx = v3;
+        unsigned int ebx = existingCount;
         do {
             unsigned long long idx = r9;
             r9++;
             unsigned long long k = idx & 0x3FF;
             unsigned long long blk = idx >> 10;
-            unsigned short* r8 = (unsigned short*)&((Struct_140e65120_unk2F0_el*)(((char**)(char*)a3->Triangles_Pages)[blk]))[k];
+            unsigned short* r8 = (unsigned short*)&((Struct_140e65120_unk2F0_el*)(((char**)(char*)tessellator->Triangles_Pages)[blk]))[k];
             ((unsigned short*)(*(char**)rsi))[(unsigned long long)ebx] = r8[0];
             ebx++;
             ((unsigned short*)(*(char**)rsi))[(unsigned long long)ebx] = r8[2];

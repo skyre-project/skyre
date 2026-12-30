@@ -4,6 +4,6 @@
 extern "C" void* bnet_Task_delete_c6530(void* self, char flags);  // 1413c6530
 
 // sub_1413c64ac: thunk. The second argument is forwarded as it arrives (dl), so the callee sees the same value.
-extern "C" void* sub_1413c64ac(void* a1 /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
-    return bnet_Task_delete_c6530((char*)a1 - 0x120, flags);
+extern "C" void* sub_1413c64ac(void* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return bnet_Task_delete_c6530((char*)self - 0x120, flags);
 }

@@ -9,8 +9,8 @@ struct Opaque_140e83cf0_a4;
 
 struct PagedPath;
 
-extern "C" void GStrokePath_ClosePolygon(void* self, char a2);  // 140e823a0
-extern "C" unsigned long long GArrayPagedBase_GStrokeVertexType_allocatePage(void* a1, unsigned long long a2);  // 140e82700
+extern "C" void GStrokePath_ClosePolygon(void* self, char closing);  // 140e823a0
+extern "C" unsigned long long GArrayPagedBase_GStrokeVertexType_allocatePage(void* container, unsigned long long page);  // 140e82700
 extern "C" void StrokePath_BuildOutline(void* self, void* shapeOut, char forceBoth);  // 140e83880
 extern "C" double crt_sqrt(double x);  // 1415a9a9e
 

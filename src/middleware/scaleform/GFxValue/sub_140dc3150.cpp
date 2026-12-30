@@ -59,6 +59,7 @@ extern "C" char GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void* GASFnCall_Arg(long long a, int b);  // 140d0c7f0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dc3150(GASFnCall* fnCall) {
     GASValue* initialResult = fnCall->Result;
     long long result = ((long long (*)(void*))GASValue_DropRefs)(initialResult);
@@ -68,8 +69,8 @@ extern "C" char sub_140dc3150(GASFnCall* fnCall) {
         long long reloadedEnvironment = (long long)environment;
         unsigned int controllerIndex = 0;
         if (*(unsigned char*)&environment->StringContext_pContext->GFxExtensions == 1 && fnCall->NArgs >= 1) {
-            void* v7 = GASFnCall_Arg((long long)fnCall, 0);
-            unsigned int indexValue = ((unsigned long long (*)(void*, long long))GASValue_ToUInt32)(v7, (long long)environment);
+            void* argumentSlot = GASFnCall_Arg((long long)fnCall, 0);
+            unsigned int indexValue = ((unsigned long long (*)(void*, long long))GASValue_ToUInt32)(argumentSlot, (long long)environment);
             reloadedEnvironment = (long long)fnCall->Env;
             controllerIndex = indexValue;
         }

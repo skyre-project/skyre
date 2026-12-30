@@ -61,29 +61,30 @@ struct Struct_140bccd60_out {
 static_assert(sizeof(Struct_140bccd60_out) == 0x38, "Struct_140bccd60_out layout");
 }
 
-extern "C" void hkbGeneratorOutput_Blend(void* pose, void* a2, float a3, void* a4);  // 140aed200
-extern "C" void hkaSkeletonUtils_blendPoses(unsigned int n, long long a2, long long a3, float t, __m128* out);  // 140bf1d70
+extern "C" void hkbGeneratorOutput_Blend(void* pose, void* bPose, float a3, void* outPose);  // 140aed200
+extern "C" void hkaSkeletonUtils_blendPoses(unsigned int n, long long poseA, long long poseB, float t, __m128* out);  // 140bf1d70
 
-extern "C" uint16_t sub_140bccd60(BShkbAnimationGraph* self, float a2, void** a3, uint16_t a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" uint16_t sub_140bccd60(BShkbAnimationGraph* self, float blendWeight /* src: GUESS (medium) */, void** outPoseRef /* src: GUESS (medium) */, uint16_t maxBones /* src: GUESS (medium) */) {
     try {
-        char** p1 = (char**)self->generatorOutputs[1];
-        Struct_140bca840* d1 = (Struct_140bca840*)*p1;
+        char** secondOut = (char**)self->generatorOutputs[1];
+        Struct_140bca840* d1 = (Struct_140bca840*)*secondOut;
         int c1 = (d1->unk04 > 2) ? (int16_t)d1->unk32 : 0;
 
-        char** p2 = (char**)self->generatorOutputs[0];
-        Struct_140bcab40* d2 = (Struct_140bcab40*)*p2;
+        char** firstOut = (char**)self->generatorOutputs[0];
+        Struct_140bcab40* d2 = (Struct_140bcab40*)*firstOut;
         int c2 = (d2->unk04 > 2) ? (int16_t)d2->unk32 : 0;
 
         uint16_t count = (c2 < c1) ? c2 : c1;
-        if (a4 < count)
-            count = a4;
+        if (maxBones < count)
+            count = maxBones;
 
-        Struct_140bccd60_out* out = (Struct_140bccd60_out*)(*a3);
+        Struct_140bccd60_out* out = (Struct_140bccd60_out*)(*outPoseRef);
         out->unk32 = 0;
 
-        hkbGeneratorOutput_Blend(self->generatorOutputs[1], self->generatorOutputs[0], a2, a3);
+        hkbGeneratorOutput_Blend(self->generatorOutputs[1], self->generatorOutputs[0], blendWeight, outPoseRef);
 
-        Struct_140bccd60_outData* outData = (Struct_140bccd60_outData*)*a3;
+        Struct_140bccd60_outData* outData = (Struct_140bccd60_outData*)*outPoseRef;
         __m128* dst = (__m128*)((char*)outData + (int16_t)outData->unk34);
 
         Struct_140bccd60_src2Base* src2Base = (Struct_140bccd60_src2Base*)*(char**)self->generatorOutputs[0];
@@ -93,12 +94,12 @@ extern "C" uint16_t sub_140bccd60(BShkbAnimationGraph* self, float a2, void** a3
         long long src1 = (long long)((char*)src1Base + (int16_t)src1Base->unk34);
 
         uint32_t n = count;
-        hkaSkeletonUtils_blendPoses(n, src1, src2, a2, dst);
+        hkaSkeletonUtils_blendPoses(n, src1, src2, blendWeight, dst);
 
         out->unk32 = count;
-        *(uint32_t*)&((Struct_140bccd60_a3*)(*a3))->unk38 = 0x3F800000;
+        *(uint32_t*)&((Struct_140bccd60_a3*)(*outPoseRef))->unk38 = 0x3F800000;
 
-        Struct_140bccd60_finalBase* finalBase = (Struct_140bccd60_finalBase*)*a3;
+        Struct_140bccd60_finalBase* finalBase = (Struct_140bccd60_finalBase*)*outPoseRef;
         uint32_t* maskPtr = (uint32_t*)((char*)finalBase + (int16_t)finalBase->unk34 + 0x30ULL * count);
         uint32_t dwords = (n + 0x20) >> 5;
         if (dwords) {

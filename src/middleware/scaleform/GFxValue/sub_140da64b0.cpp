@@ -33,11 +33,12 @@ extern "C" void GASRectangleObject_GetProperties_a8cf0(char* node, long long* ct
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140da64b0(GASFnCall* fnCall) {
     bool unk08 = false;
     if (fnCall->NArgs > 0) {
-        char* v3 = (char*)GASFnCall_Arg((char*)fnCall, 0);
-        Struct_140da64b0_v5* object = (Struct_140da64b0_v5*)GASValue_ToObject(v3, (long long*)fnCall->Env);
+        char* argValue = (char*)GASFnCall_Arg((char*)fnCall, 0);
+        Struct_140da64b0_v5* object = (Struct_140da64b0_v5*)GASValue_ToObject(argValue, (long long*)fnCall->Env);
         if (object) {
             if ((*(unsigned (**)(void*))(object->unk20)->unk10)(&object->unk20) == 0x11) {
                 if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x11)) {
@@ -49,11 +50,11 @@ extern "C" char sub_140da64b0(GASFnCall* fnCall) {
                 char* thisRectangle = (char*)(thisPtr - 0x20);
                 if (thisPtr == 0) thisRectangle = 0;
                 GASEnvironment* environment = fnCall->Env;
-                double v13[4] = {0.0, 0.0, 0.0, 0.0};
+                double thisBounds[4] = {0.0, 0.0, 0.0, 0.0};
                 double otherBounds[4] = {0.0, 0.0, 0.0, 0.0};
-                GASRectangleObject_GetProperties_a8cf0(thisRectangle, (long long*)environment, v13);
+                GASRectangleObject_GetProperties_a8cf0(thisRectangle, (long long*)environment, thisBounds);
                 GASRectangleObject_GetProperties_a8cf0((char*)object, (long long*)fnCall->Env, otherBounds);
-                unk08 = v13[0] == otherBounds[0] && v13[2] == otherBounds[2] && v13[1] == otherBounds[1] && v13[3] == otherBounds[3];
+                unk08 = thisBounds[0] == otherBounds[0] && thisBounds[2] == otherBounds[2] && thisBounds[1] == otherBounds[1] && thisBounds[3] == otherBounds[3];
                 unsigned unk10 = object->unk10;
                 if ((unk10 & 0x3ffffffu) != 0) {
                     object->unk10 = unk10 - 1;

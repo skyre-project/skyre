@@ -44,9 +44,9 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" u64* std_string_ctor_0cbc0(u64* self, u64* other);  // 14010cbc0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_140a898f0(Struct_140a898f0_a1* a1v, Struct_140a898f0_a2* rec /* src: GUESS (medium) */) {
-    Struct_140a898f0_a1* map = a1v;
-    Struct_140a898f0_a2* a2 = rec;
+extern "C" unsigned long long sub_140a898f0(Struct_140a898f0_a1* self /* src: GUESS (high) */, Struct_140a898f0_a2* rec /* src: GUESS (medium) */) {
+    Struct_140a898f0_a1* map = self;
+    Struct_140a898f0_a2* record = rec;
     u64 cap = map->unk10;
     if (cap <= (u64)map->unk20 + 1) {
         DequeMapGrow(map, 1);
@@ -58,10 +58,10 @@ extern "C" unsigned long long sub_140a898f0(Struct_140a898f0_a1* a1v, Struct_140
         *(void**)((char*)map->unk08 + off) = MemoryManager_Allocate_0b9f0(0x40);
     }
     Struct_140a898f0_node* node = (Struct_140a898f0_node*)*(char**)((char*)map->unk08 + off);
-    _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((const __m128i*)a2));
-    node->unk10 = a2->unk10;
-    std_string_ctor_0cbc0((u64*)&node->unk18, &a2->unk18);
-    u64 result = a2->unk38;
+    _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((const __m128i*)record));
+    node->unk10 = record->unk10;
+    std_string_ctor_0cbc0((u64*)&node->unk18, &record->unk18);
+    u64 result = record->unk38;
     node->unk38 = result;
     ++map->unk20;
     return result;

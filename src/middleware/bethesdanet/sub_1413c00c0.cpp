@@ -17,9 +17,9 @@ extern "C" void bnet_FixedVector_0xA8_4_resize(FixedVecA8* self, size_t newSize)
 extern "C" void* (*DAT_143356368)(size_t);
 
 }  // namespace
-extern "C" FixedVecA8* sub_1413c00c0(size_t* a1) {
+extern "C" FixedVecA8* sub_1413c00c0(size_t* elementCount /* src: GUESS (medium) */) {
     FixedVecA8* v = (FixedVecA8*)g_bnet_ModDetails_dtor_pItem(0x2c0);
-    size_t n = *a1;
+    size_t n = *elementCount;
     v->p0 = nullptr;
     v->p1 = nullptr;
     v->p2 = nullptr;

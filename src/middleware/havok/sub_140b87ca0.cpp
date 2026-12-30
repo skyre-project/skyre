@@ -36,12 +36,13 @@ extern "C" DWORD DAT_14325a844;
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void* hkpPointToPathConstraintData_ctor_73660(void* p);  // 140b73660
 
-extern "C" void* sub_140b87ca0(Struct_140b87ca0_a1* a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b87ca0(Struct_140b87ca0_a1* src /* src: GUESS (high) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    Struct_140b87ca0_v3* v3 = (Struct_140b87ca0_v3*)obj->blockAlloc(0xC0u);
-    v3->unk08 = 0xC0;
-    Struct_140b87ca0_v4* v4 = (Struct_140b87ca0_v4*)hkpPointToPathConstraintData_ctor_73660(v3);
-    hkString_memCpy((char*)&v4->unk18, (char*)&a1->unk18, (char*)0x18);
-    return v4;
+    Struct_140b87ca0_v3* pathMem = (Struct_140b87ca0_v3*)obj->blockAlloc(0xC0u);
+    pathMem->unk08 = 0xC0;
+    Struct_140b87ca0_v4* pathRec = (Struct_140b87ca0_v4*)hkpPointToPathConstraintData_ctor_73660(pathMem);
+    hkString_memCpy((char*)&pathRec->unk18, (char*)&src->unk18, (char*)0x18);
+    return pathRec;
 }

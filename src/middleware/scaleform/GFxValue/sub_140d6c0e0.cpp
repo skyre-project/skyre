@@ -18,13 +18,13 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
 extern "C" char DAT_141a2caa4[];
 
-extern "C" void sub_140d6c0e0(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 7)) {
-        GASFnCall_ThisPtrError((char*)a1, str_Array, 0, 0);
+extern "C" void sub_140d6c0e0(GASFnCall* fnCall /* src: GUESS (high) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 7)) {
+        GASFnCall_ThisPtrError((char*)fnCall, str_Array, 0, 0);
         return;
     }
-    Struct_140d6c0e0_p* p = (Struct_140d6c0e0_p*)a1->ThisPtr;
-    GASValue* dst = a1->Result;
+    Struct_140d6c0e0_p* p = (Struct_140d6c0e0_p*)fnCall->ThisPtr;
+    GASValue* dst = fnCall->Result;
     unsigned long long* lenPtr = (unsigned long long*)(p ? (char*)&p->unk58 : (char*)0x78);
     unsigned long long len = *lenPtr;
     if (dst->T >= 5)

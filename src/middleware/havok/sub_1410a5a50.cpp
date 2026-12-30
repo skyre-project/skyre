@@ -149,15 +149,15 @@ struct AgentTrack {
 
 }  // namespace
 
-extern "C" void sub_1410a5a50(Struct_1410a5a50_a1* a1, hkpSimulationIsland* a2) {
+extern "C" void sub_1410a5a50(Struct_1410a5a50_a1* ctx /* src: GUESS (low) */, hkpSimulationIsland* island /* src: GUESS (low) */) {
     NeverCollideFilter neverFilter;
-    Struct_1410a5a50_world* world = (Struct_1410a5a50_world*)a1->unk10;
+    Struct_1410a5a50_world* world = (Struct_1410a5a50_world*)ctx->unk10;
     Clear1nTracksFilter clearFilter(world->unkD0);
 
     CollisionInput* srcInput = (CollisionInput*)world->unkC8;
     CollisionInput localInput = *srcInput;
 
-    int32_t mode = a1->unk18;
+    int32_t mode = ctx->unk18;
     if (mode == 0) {
         localInput.filter = &clearFilter;
     } else if (mode == 1) {
@@ -174,8 +174,8 @@ extern "C" void sub_1410a5a50(Struct_1410a5a50_a1* a1, hkpSimulationIsland* a2) 
     ((Struct_1410a5a50_dispatcher*)((char*)localInput.dispatcher + off2))->unk1CF0 = reinterpret_cast<void*>(&sub_1410a5d20);
 
     AgentTrack* tracks[2];
-    tracks[0] = reinterpret_cast<AgentTrack*>((char*)&a2->narrowphaseAgentTrack);
-    tracks[1] = reinterpret_cast<AgentTrack*>((char*)&a2->midphaseAgentTrack);
+    tracks[0] = reinterpret_cast<AgentTrack*>((char*)&island->narrowphaseAgentTrack);
+    tracks[1] = reinterpret_cast<AgentTrack*>((char*)&island->midphaseAgentTrack);
 
     for (int64_t t = 0; t < 2; ++t) {
         AgentTrack* track = tracks[t];
@@ -188,7 +188,7 @@ extern "C" void sub_1410a5a50(Struct_1410a5a50_a1* a1, hkpSimulationIsland* a2) 
                 unsigned char* end = (i == count) ? (sector + track->bytesUsedInLastSector) : (sector + 0x3C0);
                 for (; sector < end;) {
                     uint8_t sz = sector[3];
-                    hkAgentNnMachine_UpdateShapeCollectionFilter(sector, reinterpret_cast<long long*>(&localInput), a2);
+                    hkAgentNnMachine_UpdateShapeCollectionFilter(sector, reinterpret_cast<long long*>(&localInput), island);
                     sector[3] = sz;
                     sector += sz;
                 }

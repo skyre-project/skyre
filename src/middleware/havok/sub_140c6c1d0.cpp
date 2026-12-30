@@ -14,9 +14,10 @@ static_assert(sizeof(Struct_140c6c1d0_a1) == 0x10, "Struct_140c6c1d0_a1 layout")
 extern "C" void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_6c210(void* self, int idx);  // 140c6c210
 extern "C" int hkMapBase_hkDataObject_Handle_int_findKey_6baf0(void* self, void* key);  // 140c6baf0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c6c1d0(Struct_140c6c1d0_a1* self, void* keyPtr /* src: GUESS (medium) */) {
-    __m128 v5 = _mm_loadu_ps((const float*)keyPtr);
-    int r = hkMapBase_hkDataObject_Handle_int_findKey_6baf0(self, &v5);
+    __m128 keyVec = _mm_loadu_ps((const float*)keyPtr);
+    int r = hkMapBase_hkDataObject_Handle_int_findKey_6baf0(self, &keyVec);
     if (r > self->unk0C) return 1;
     hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_remove_6c210(self, r);
     return 0;

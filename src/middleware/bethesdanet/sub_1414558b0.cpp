@@ -3,8 +3,8 @@
 extern "C" void FixedVector_dtor_532d0(void* p);  // 1414532d0
 extern "C" void bnet_Catalog_ItemDetails_dtor(void* p);  // 141441dd0
 
-extern "C" void sub_1414558b0(void* unusedArg /* src: GUESS (low) */, char* a2, char* a3) {
-    if (a2 != a3) {
+extern "C" void sub_1414558b0(void* unusedArg /* src: GUESS (low) */, char* a2, char* last /* src: GUESS (high) */) {
+    if (a2 != last) {
         char* p = a2;
         do {
             if (p) {
@@ -12,6 +12,6 @@ extern "C" void sub_1414558b0(void* unusedArg /* src: GUESS (low) */, char* a2, 
                 bnet_Catalog_ItemDetails_dtor(p);
             }
             p += 0x1938;
-        } while (p != a3);
+        } while (p != last);
     }
 }

@@ -28,13 +28,13 @@ extern "C" float DAT_1417ed6a0;
 extern "C" float DAT_141b5be64;
 extern "C" float DAT_141814590;
 
-// Wraps angle difference of a1/a2 z-components relative to the 2D length of a2.
-extern "C" float sub_140bbe990(Struct_140bbe990_a1* a1, Struct_140bbe990_a2* a2) {
-    float x = a2->unk00;
-    float y = a2->unk04;
+// Wraps angle difference of referenceVec/targetDir z-components relative to the 2D length of targetDir.
+extern "C" float sub_140bbe990(Struct_140bbe990_a1* referenceVec /* src: GUESS (medium) */, Struct_140bbe990_a2* targetDir /* src: GUESS (medium) */) {
+    float x = targetDir->unk00;
+    float y = targetDir->unk04;
     float r = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x * x + y * y)));
-    float v = hkMath_Atan2Approximation(a2->unk08, r);
-    v = v - hkMath_Atan2Approximation(a1->unk08, r);
+    float v = hkMath_Atan2Approximation(targetDir->unk08, r);
+    v = v - hkMath_Atan2Approximation(referenceVec->unk08, r);
     if (v < kFloat_Neg3p141593) {
         v = v + kFloat_6p283185;
         if (v > kFloat_3p141593) {

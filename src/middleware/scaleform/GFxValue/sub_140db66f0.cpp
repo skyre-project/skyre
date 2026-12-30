@@ -77,7 +77,7 @@ extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
 extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, GASFunctionRef* src);  // 140d0baa0
 
@@ -107,9 +107,10 @@ inline void release(long long o) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASFunctionRef* sub_140db66f0(GASFunctionRef* functionRef, Struct_140db66f0_a2* object /* src: GUESS (low) */) {
     CtxVal stringContext;
-    Var v20;
+    Var memberValue;
     int propertyFlags;
     long long copy;
     KV kv;
@@ -140,10 +141,10 @@ extern "C" GASFunctionRef* sub_140db66f0(GASFunctionRef* functionRef, Struct_140
         pthis->objectInterfaceVtable = GASBooleanObject_vftable_GASObjectInterface;
         if (pthis->pProto == 0) {
             unsigned char mode = 3;
-            v20.type = 0xA;
-            GASObject_SetMemberRaw((long long*)&pthis->objectInterfaceVtable, (long long*)&stringContext, &object->unk280, (char*)&v20,
+            memberValue.type = 0xA;
+            GASObject_SetMemberRaw((long long*)&pthis->objectInterfaceVtable, (long long*)&stringContext, &object->unk280, (char*)&memberValue,
                                    &mode);
-            GASValue_dtor((char*)&v20);
+            GASValue_dtor((char*)&memberValue);
         }
         if (prototype)
             prototype->unk10 = (prototype->unk10 + 1) & 0x8FFFFFFF;
@@ -181,9 +182,9 @@ extern "C" GASFunctionRef* sub_140db66f0(GASFunctionRef* functionRef, Struct_140
     GASCFunctionObject* cFunctionObject = (GASCFunctionObject*)((long long*)object)[0xAA];
     unsigned char mode2 = 0;
     Struct_140d17a90* vt = (Struct_140d17a90*)cFunctionObject->objectInterfaceVtable;
-    unsigned char* var = GASValue_ctor_0baa0((unsigned char*)&v20, functionRef);
+    unsigned char* var = GASValue_ctor_0baa0((unsigned char*)&memberValue, functionRef);
     (((IfaceFn)vt->unk50))(&cFunctionObject->objectInterfaceVtable, &stringContext, (long long*)object + 7, var, &mode2);
-    GASValue_dtor((char*)&v20);
+    GASValue_dtor((char*)&memberValue);
     release((long long)pthis);
     return functionRef;
 }

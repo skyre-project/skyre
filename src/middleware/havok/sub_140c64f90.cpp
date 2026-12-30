@@ -34,35 +34,36 @@ struct Pair {
 extern "C" void* getVariantWithMostDerivedClass(void* ret, long long a, long long b, long long c, long long d);  // 140c657a0
 extern "C" long long hkNativeDataObjectImplCreate(void* v, void* ctx);  // 140c65980
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c64f90(hkDataArrayNative* p, int index /* name src: FO4_PDB */) {
     Pair pair;
-    __m128i v4;
+    __m128i variantPair;
     Struct_140c64f90_v5* unk10;
-    long long world, v6, unk18, object;
+    long long world, classRegistry, unk18, object;
     char variantStorage[16];
     _mm_storeu_si128((__m128i*)&pair, _mm_setzero_si128());
     int t = p->unk28;
     if (t == 0x14) {
         unk10 = (Struct_140c64f90_v5*)p->unk10;
-        v6 = unk10->unk10;
+        classRegistry = unk10->unk10;
         unk18 = unk10->unk18;
         object = *(long long*)((char*)p->unk18 + (long long)(index * p->unk24));
         goto L7;
     }
     if (t == 0x19) {
         world = (long long)p->unk10;
-        v6 = ((Struct_140c64f90_v5_2*)world)->unk10;
+        classRegistry = ((Struct_140c64f90_v5_2*)world)->unk10;
         unk18 = ((Struct_140c64f90_v5_2*)world)->unk18;
         object = (long long)p->unk18 + (long long)(index * p->unk24);
     L7:
-        v4 = _mm_loadu_si128((__m128i*)getVariantWithMostDerivedClass(variantStorage, (long long)p->unk30, object, unk18, v6));
+        variantPair = _mm_loadu_si128((__m128i*)getVariantWithMostDerivedClass(variantStorage, (long long)p->unk30, object, unk18, classRegistry));
         goto L8;
     }
     if (t != 0x1c)
         return nullptr;
-    v4 = _mm_loadu_si128((__m128i*)((long long)p->unk18 + (long long)(index * p->unk24)));
+    variantPair = _mm_loadu_si128((__m128i*)((long long)p->unk18 + (long long)(index * p->unk24)));
 L8:
-    _mm_storeu_si128((__m128i*)&pair, v4);
+    _mm_storeu_si128((__m128i*)&pair, variantPair);
     if (pair.lo && pair.hi)
         return (hkDataObjectImpl*)hkNativeDataObjectImplCreate(&pair, p->unk10);
     return nullptr;

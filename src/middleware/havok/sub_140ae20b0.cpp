@@ -12,31 +12,32 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140ae20b0(hkbBoneWeightArray* a1, char a2) {
-    hkbBoneWeightArray* self = a1;
-    int v2 = self->boneWeights.capacityAndFlags;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140ae20b0(hkbBoneWeightArray* weightArr /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkbBoneWeightArray* self = weightArr;
+    int capacity = self->boneWeights.capacityAndFlags;
     self->boneWeights.size = 0;
-    if (v2 >= 0) {
-        unsigned int sz = ((unsigned int)v2 & 0x3fffffffu) << 2;
+    if (capacity >= 0) {
+        unsigned int sz = ((unsigned int)capacity & 0x3fffffffu) << 2;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->boneWeights.data, sz);
     }
     self->boneWeights.data = 0;
     self->boneWeights.capacityAndFlags = 0x80000000u;
-    hkbNode_dtor_d1a70((Obj*)a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x40u);
-        return a1;
+    hkbNode_dtor_d1a70((Obj*)weightArr);
+    if ((deleteFlags & 1) == 0)
+        return weightArr;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(weightArr, 0x40u);
+        return weightArr;
     }
-    unsigned short v5 = self->memSizeAndFlags;
-    unsigned int v6;
-    if (v5 == 0xFFFF)
-        v6 = 0x40;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned int allocSize;
+    if (memSize == 0xFFFF)
+        allocSize = 0x40;
     else
-        v6 = v5;
+        allocSize = memSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v6);
-    return a1;
+    obj->blockFree(weightArr, allocSize);
+    return weightArr;
 }

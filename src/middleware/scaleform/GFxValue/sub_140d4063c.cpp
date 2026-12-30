@@ -5,6 +5,6 @@ struct GVClass_141a2a6e0;
 
 extern "C" GVClass_141a2a6e0* sub_140d41380(GVClass_141a2a6e0* self, char flags);
 
-extern "C" GVClass_141a2a6e0* sub_140d4063c(void* a1 /* src: GUESS (high) */, char flags /* src: GUESS (low) (passed through in dl, never read here) */) {
-    return sub_140d41380((GVClass_141a2a6e0*)((char*)a1 - 0x10), flags);
+extern "C" GVClass_141a2a6e0* sub_140d4063c(void* subObject /* src: GUESS (high) */, char flags /* src: GUESS (low) (passed through in dl, never read here) */) {
+    return sub_140d41380((GVClass_141a2a6e0*)((char*)subObject - 0x10), flags);
 }

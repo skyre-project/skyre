@@ -52,8 +52,8 @@ __forceinline void PushPoint(PagedPointBuffer* buf, float x, float y) {
 }  // namespace
 
 extern "C" void sub_140e827a0(
-    const ArcSpec* a1,
-    PagedPointBuffer* a2,
+    const ArcSpec* arcSpec /* src: GUESS (medium) */,
+    PagedPointBuffer* pointBuffer /* src: GUESS (medium) */,
     float cx,
     float cy,
     float dx1,
@@ -62,11 +62,11 @@ extern "C" void sub_140e827a0(
     float dy2) {
     float ang1 = atan2(dy1, dx1);
     float ang2 = atan2(dy2, dx2);
-    float r = a1->radius;
-    float halfStep = acos(r / (a2->scale * 0.25f + r));
+    float r = arcSpec->radius;
+    float halfStep = acos(r / (pointBuffer->scale * 0.25f + r));
     float maxStep = halfStep + halfStep;
 
-    PushPoint(a2, cx + dx1, cy + dy1);
+    PushPoint(pointBuffer, cx + dx1, cy + dy1);
 
     if (ang1 > ang2) {
         ang2 += 6.2831855f;
@@ -80,12 +80,12 @@ extern "C" void sub_140e827a0(
     for (int i = 0; i < steps; ++i) {
         double dcur = cur;
         float c = cos(dcur);
-        float px = c * a1->radius + cx;
+        float px = c * arcSpec->radius + cx;
         float s = sin(dcur);
-        float py = s * a1->radius + cy;
-        PushPoint(a2, px, py);
+        float py = s * arcSpec->radius + cy;
+        PushPoint(pointBuffer, px, py);
         cur += step;
     }
 
-    PushPoint(a2, cx + dx2, cy + dy2);
+    PushPoint(pointBuffer, cx + dx2, cy + dy2);
 }

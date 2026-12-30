@@ -29,7 +29,8 @@ struct Struct_140c4c470_trackIndices_el {
 
 extern "C" void UnpackQuaternions48x4(void*, void*, void*, void*, void*);  // 140cb1670
 
-extern "C" __int64 sub_140c4c470(char* a1, unsigned short* trackIndices /* src: GUESS (medium) */, char* packedRotations /* src: GUESS (medium) */, int count /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140c4c470(char* outTracks /* src: GUESS (medium) */, unsigned short* trackIndices /* src: GUESS (medium) */, char* packedRotations /* src: GUESS (medium) */, int count /* src: GUESS (low) */) {
     __m128 v[4];
     int roundedCount = 0;
     __int64 result = (int)(count & 0xFFFFFFFC);
@@ -44,11 +45,11 @@ extern "C" __int64 sub_140c4c470(char* a1, unsigned short* trackIndices /* src: 
             unsigned __int64 i0 = *(cursor - 2);
             cursor += 4;
             offset += 0xC;
-            _mm_store_ps((float*)&((Struct_140c4c470_a1_el*)a1)[i0], v[0]);
-            _mm_store_ps((float*)&((Struct_140c4c470_a1_el*)a1)[(unsigned __int64)*(cursor - 5)], v[1]);
-            _mm_store_ps((float*)&((Struct_140c4c470_a1_el*)a1)[(unsigned __int64)*(cursor - 4)], v[2]);
+            _mm_store_ps((float*)&((Struct_140c4c470_a1_el*)outTracks)[i0], v[0]);
+            _mm_store_ps((float*)&((Struct_140c4c470_a1_el*)outTracks)[(unsigned __int64)*(cursor - 5)], v[1]);
+            _mm_store_ps((float*)&((Struct_140c4c470_a1_el*)outTracks)[(unsigned __int64)*(cursor - 4)], v[2]);
             result = 2LL * *(cursor - 3);
-            _mm_store_ps((float*)&((Struct_140c4c470_a1_el*)a1)[(unsigned __int64)*(cursor - 3)], v[3]);
+            _mm_store_ps((float*)&((Struct_140c4c470_a1_el*)outTracks)[(unsigned __int64)*(cursor - 3)], v[3]);
             --remaining;
         } while (remaining);
     }
@@ -60,8 +61,8 @@ extern "C" __int64 sub_140c4c470(char* a1, unsigned short* trackIndices /* src: 
         do {
             unsigned __int64 trackIndex = *(unsigned short*)result;
             result += 2;
-            __m128 v17 = *cursor++;
-            _mm_store_ps((float*)&((Struct_140c4c470_a1_el*)a1)[trackIndex], v17);
+            __m128 rotation = *cursor++;
+            _mm_store_ps((float*)&((Struct_140c4c470_a1_el*)outTracks)[trackIndex], rotation);
             --remaining;
         } while (remaining);
     }

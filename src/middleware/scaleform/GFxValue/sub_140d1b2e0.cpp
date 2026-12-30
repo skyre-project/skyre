@@ -13,7 +13,7 @@ struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
-extern "C" void BSTScatterTable_GrowIfNeeded_1e7f0(void* self, void* arg2);  // 140d1e7f0
+extern "C" void BSTScatterTable_GrowIfNeeded_1e7f0(void* self, void* heapOwner);  // 140d1e7f0
 
 namespace {
 
@@ -46,8 +46,8 @@ struct InputPair {
 
 }  // namespace
 
-extern "C" void sub_140d1b2e0(HashSet* self, void* a2, InputPair* pair, uint64_t rawHash) {
-    BSTScatterTable_GrowIfNeeded_1e7f0(self, a2);
+extern "C" void sub_140d1b2e0(HashSet* self, void* pmemAddr /* src: GUESS (high) */, InputPair* pair, uint64_t rawHash) {
+    BSTScatterTable_GrowIfNeeded_1e7f0(self, pmemAddr);
 
     uint64_t index = self->pTable->sizeMask & rawHash;
     ++self->pTable->entryCount;

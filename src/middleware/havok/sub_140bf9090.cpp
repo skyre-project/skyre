@@ -17,11 +17,11 @@ extern "C" char* hkJobQueue_lockQueue(void* self, char* buf, long long a3, long 
 extern "C" void hkJobQueue_unlockQueue();  // 140bf9f80
 extern "C" void hkSemaphoreBusyWait_release_Thunk();  // 140c03c60
 
-extern "C" void sub_140bf9090(hkJobQueue* self, int a2, long long a3, long long a4) {
+extern "C" void sub_140bf9090(hkJobQueue* self, int finishFlags /* src: GUESS (medium) */, long long a3, long long a4) {
     char buf[688];
     hkJobQueue* s = self;
     char* queueData = hkJobQueue_lockQueue(self, buf, a3, a4);
-    ((hkJobQueue__DynamicData*)((void*)s->data))->masterThreadFinishingFlags = a2;
+    ((hkJobQueue__DynamicData*)((void*)s->data))->masterThreadFinishingFlags = finishFlags;
     long long idx = (signed char)s->cpuThreadIndexToSemaphoreIndex[0];
     unsigned short flagCount = ((unsigned short*)((Struct_140bf9090_queueData_h*)queueData)->unk36)[idx];
     if (flagCount) {

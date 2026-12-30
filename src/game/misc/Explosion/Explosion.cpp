@@ -756,7 +756,7 @@ extern "C" void Actor_HitMe(char* self, float* hd);  // 1406ca640
 extern "C" void Actor_ClearLastHitData(char* self);  // 1406cb8b0
 extern "C" void BSTEventSource_Event_SendEvent_d1330(Source* src, void* evt);  // 1406d1330
 extern "C" void PlayerCharacter_AddPlayerAction(char* self, int idx, char* obj);  // 140756d20
-extern "C" bool Explosion_HasLineOfSightTo(char* a1, float* pos, char* target);  // 1407e7c00
+extern "C" bool Explosion_HasLineOfSightTo(char* explosion, float* pos, char* target);  // 1407e7c00
 extern "C" void HitData_ctor_ef7d0(char* self);  // 1407ef7d0
 extern "C" void HitData_ctor_ef9e0(char* self);  // 1407ef9e0
 extern "C" void HitData_InitializeExplosionData(char* self, TESObjectREFR* a2, char* a3, char* a4, float value);  // 1407f0240

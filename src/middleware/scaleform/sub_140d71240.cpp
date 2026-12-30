@@ -48,6 +48,7 @@ static_assert(sizeof(Struct_140d71240_v22) == 0x28, "Struct_140d71240_v22 layout
 extern "C" void GLongFormatter_ULong2String(void* state, void* bufEnd, unsigned value, int flag, unsigned radix);  // 140d742c0
 extern "C" char* AppendCharLeft(void* bufEnd, char* cur, unsigned n);  // 140d70b50
 
+// locals: src: GUESS (confidence: low) (named from their use)
 #define B(o) (*(unsigned char*)(formatter /* src: GUESS (low) */ + (o)))
 #define SB(o) (*(signed char*)(formatter /* src: GUESS (low) */ + (o)))
 #define D(o) (*(unsigned*)(formatter /* src: GUESS (low) */ + (o)))
@@ -59,10 +60,10 @@ extern "C" void sub_140d71240(char* formatter /* src: GUESS (low) */) {
     if (B(0x10))
         return;
     if ((B(0x20) & 0x1F) != 0 || Q(0x38)) {
-        unsigned char v2 = B(0x34);
+        unsigned char formatFlags = B(0x34);
         unsigned radix = D(0x30) & 0x1F;
-        if (v2 & 2) {
-            unsigned long long v4 = _abs64(SQ(0x38));
+        if (formatFlags & 2) {
+            unsigned long long magnitude = _abs64(SQ(0x38));
             int group;
             if (radix != 0xA || (group = 3, (B(0x25) & 0x7F) == 0))
                 group = 0x3E8;
@@ -74,8 +75,8 @@ extern "C" void sub_140d71240(char* formatter /* src: GUESS (low) */) {
                     char* cur = CUR;
                     if ((char*)&((Struct_140d71240_a1*)formatter)->unk40[0] == cur)
                         break;
-                    unsigned long long rem = v4 % radix;
-                    v4 /= radix;
+                    unsigned long long rem = magnitude % radix;
+                    magnitude /= radix;
                     if (!group) {
                         char sep = (char)(2 * SB(0x25)) >> 1;
                         CUR = cur - 1;
@@ -86,15 +87,15 @@ extern "C" void sub_140d71240(char* formatter /* src: GUESS (low) */) {
                     CUR = cur - 1;
                     --group;
                     cur[-1] = digits[(unsigned char)rem];
-                } while (v4);
+                } while (magnitude);
             }
         } else {
-            unsigned v10;
-            if (v2 & 1)
-                v10 = abs((int)D(0x38));
+            unsigned absMagnitude;
+            if (formatFlags & 1)
+                absMagnitude = abs((int)D(0x38));
             else
-                v10 = D(0x38);
-            GLongFormatter_ULong2String((char*)&((Struct_140d71240_a1*)formatter)->unk20[0], (char*)&((Struct_140d71240_a1*)formatter)->unk40[0], v10, 1, radix);
+                absMagnitude = D(0x38);
+            GLongFormatter_ULong2String((char*)&((Struct_140d71240_a1*)formatter)->unk20[0], (char*)&((Struct_140d71240_a1*)formatter)->unk40[0], absMagnitude, 1, radix);
         }
     }
     char* cur = CUR;
@@ -117,9 +118,9 @@ extern "C" void sub_140d71240(char* formatter /* src: GUESS (low) */) {
     if (rdx == 0xA) {
         if ((B(0x24) & 0x7F) == 0x30) {
             for (unsigned long long i = formatter - cur + 0x5C;; ++i) {
-                bool v17 = SB(0x25) < 0 || (B(0x26) & 2) != 0;
+                bool fillChar = SB(0x25) < 0 || (B(0x26) & 2) != 0;
                 cur = CUR;
-                if (i >= ((D(0x20) >> 5) & 0x1Fu) - (unsigned)v17)
+                if (i >= ((D(0x20) >> 5) & 0x1Fu) - (unsigned)fillChar)
                     break;
                 char fill = (char)(2 * B(0x24)) >> 1;
                 CUR = cur - 1;
@@ -128,13 +129,13 @@ extern "C" void sub_140d71240(char* formatter /* src: GUESS (low) */) {
         }
         Struct_140d71240_owner* owner = (Struct_140d71240_owner*)((Struct_140d71240_a1*)formatter)->unk08;
         long long neg = SQ(0x38) >> 0x3F;
-        void* v21;
-        if (owner && (v21 = owner->unk20) != 0) {
-            Struct_140d71240_v22* v22 = (Struct_140d71240_v22*)(*(void* (**)(void*, char*))(*(char**)v21 + 0x10))(v21, cur);
+        void* groupHelper;
+        if (owner && (groupHelper = owner->unk20) != 0) {
+            Struct_140d71240_v22* helperResult = (Struct_140d71240_v22*)(*(void* (**)(void*, char*))(*(char**)groupHelper + 0x10))(groupHelper, cur);
             if ((char)neg)
-                CUR = AppendCharLeft((char*)&((Struct_140d71240_a1*)formatter)->unk40[0], CUR, v22->unk24);
+                CUR = AppendCharLeft((char*)&((Struct_140d71240_a1*)formatter)->unk40[0], CUR, helperResult->unk24);
             else if (SB(0x25) < 0)
-                CUR = AppendCharLeft((char*)&((Struct_140d71240_a1*)formatter)->unk40[0], CUR, v22->unk20);
+                CUR = AppendCharLeft((char*)&((Struct_140d71240_a1*)formatter)->unk40[0], CUR, helperResult->unk20);
         } else if (SQ(0x38) >= 0) {
             if (SB(0x25) < 0) {
                 CUR = cur - 1;
@@ -146,11 +147,11 @@ extern "C" void sub_140d71240(char* formatter /* src: GUESS (low) */) {
         }
     } else if (((rdx - 8) & 0xFFFFFFF7) == 0) {
         if (Q(0x38)) {
-            unsigned char v23 = B(0x26);
-            if (v23 & 8) {
+            unsigned char flagsCopy = B(0x26);
+            if (flagsCopy & 8) {
                 if (rdx == 0x10) {
                     CUR = cur - 1;
-                    cur[-1] = (0x20 * ((v23 & 1) == 0)) | 0x58;
+                    cur[-1] = (0x20 * ((flagsCopy & 1) == 0)) | 0x58;
                     cur = CUR;
                 }
                 CUR = cur - 1;
@@ -158,22 +159,22 @@ extern "C" void sub_140d71240(char* formatter /* src: GUESS (low) */) {
             }
         }
     }
-    unsigned char v24 = B(0x26);
-    if ((v24 & 2) && SB(0x25) >= 0) {
+    unsigned char padFlags = B(0x26);
+    if ((padFlags & 2) && SB(0x25) >= 0) {
         B(0x24) &= 0xA0u;
         B(0x24) |= 0x20u;
         if ((B(0x34) & 1) && SQ(0x38) >= 0) {
             *--CUR = 0x20;
-            v24 = B(0x26);
+            padFlags = B(0x26);
         }
     }
-    char* v25 = CUR;
-    unsigned long long used2 = formatter - v25 + 0x5C;
+    char* finalCursor = CUR;
+    unsigned long long used2 = formatter - finalCursor + 0x5C;
     unsigned long long width = (D(0x20) >> 5) & 0x1F;
-    if (v24 & 4) {
+    if (padFlags & 4) {
         if (used2 < width) {
             char* dst = formatter - width + 0x5C;
-            memmove(dst, v25, formatter - v25 + 0x5C);
+            memmove(dst, finalCursor, formatter - finalCursor + 0x5C);
             CUR = dst;
             char* p = dst + used2;
             if (used2 < (((unsigned long long)D(0x20) >> 5) & 0x1F)) {

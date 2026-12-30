@@ -896,7 +896,7 @@ void Actor::StartHover() {
         defaultRecord = defaultObjMgr->unk2E0;
     else
         defaultRecord = 0;
-    // ONE 0x60 request object (retail: base v14 with ctor sub_1401f3a20, v15 = +0x28 (sub_14023fea0 inits to
+    // ONE 0x60 request object (retail: base requestBase with ctor sub_1401f3a20, outputName = +0x28 (sub_14023fea0 inits to
     // +0x54), str = +0x30, requestFlags = +0x58; sub_14078db80 / sub_1406dfbc0 use it to +0x5c)
     struct {
         void* base[5];
@@ -906,8 +906,8 @@ void Actor::StartHover() {
         int pad;
     } req;
     static_assert(sizeof(req) == 0x60, "retail size");
-    void*(&v14)[5] = req.base;
-    char(&v15)[8] = req.s28;
+    void*(&requestBase)[5] = req.base;
+    char(&outputName)[8] = req.s28;
     char(&str)[0x28] = req.s30;
     int& requestFlags = req.f58;
     // splitlocal_fix: retail stack record rsp+0x38..0x44 {tweenKey +0x0, tweenAngle +0x8} as ONE object (were separate locals)
@@ -921,8 +921,8 @@ void Actor::StartHover() {
     requestFlags = 0;
     Struct_1406a4c70_v18* currentRequest = 0;
     ((void (*)(void* buf, int zero, Actor* self, long long defaultRecord, long long pad))ActionInput_ctor)(&req, 0, this, defaultRecord, 0);
-    ((Obj * (*)(Obj * self)) ActionOutput_ctor)((Obj*)v15);
-    v14[0] = TESActionData_vftable;
+    ((Obj * (*)(Obj * self)) ActionOutput_ctor)((Obj*)outputName);
+    requestBase[0] = TESActionData_vftable;
     ActorMover* r = this->GetCurrentActorMover();
     ((bool (*)(ActorMover* self, void** out))ActorMover_GetCurrentRequest)(r, (void**)&currentRequest);
     if (currentRequest) {
@@ -934,7 +934,7 @@ void Actor::StartHover() {
             Struct_1406a4c70_subList* subList = flyRequest->unk108;  // src: GUESS (low) sub-list pointer
             float f = 0.0f;
             if (subList) {
-                ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)v15, (char**)&subList->unk50);
+                ((char** (*)(char** self, char** other))BSFixedString_assign_b11e0)((char**)outputName, (char**)&subList->unk50);
                 flyGoal = (Struct_1406a4c70_v7*)currentRequest;
             }
             f = BSPathingGoal_GetZAngle(&flyGoal->unk48, &flyGoal->unk58);
@@ -947,9 +947,9 @@ void Actor::StartHover() {
         this->SetFlyState(3, 0, 0);
     if (currentRequest && _InterlockedExchangeAdd((volatile long*)&currentRequest->unk08, -1) == 1)
         ((PolymorphicObject*)currentRequest)->DeletingDtor(1);
-    v14[0] = BGSActionData_vftable;
+    requestBase[0] = BGSActionData_vftable;
     BSFixedString_Release(str);
-    BSFixedString_Release(v15);
+    BSFixedString_Release(outputName);
     ActionInput_dtor_f3900(&req);
 }
 

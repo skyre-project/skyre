@@ -42,11 +42,11 @@ extern "C" float DAT_141b5be14;
 extern "C" float DAT_141820e24;
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" char* hkOstream_write_char_const(void* self, const char* str);  // 140aaf000
-extern "C" char* hkOstream_write_af170(char* a1, float f);  // 140aaf170
+extern "C" char* hkOstream_write_af170(char* ostream, float f);  // 140aaf170
 extern "C" char* hkpConvexVerticesShape_GetPlaneEquationsAddress(char* a);  // 140c3ac90
 extern "C" void sub_1410c4340(void* connectivity, void* vertices, float radius, void* planes);
 extern "C" __m128 hkpShapeShrinker_GetConvexCentre(void* a1, void* a2, __m128* a3);  // 1410c4630
@@ -56,11 +56,11 @@ extern "C" void hkpAccurateInertiaTensorComputer_computeConvexHullMassProperties
 
 extern "C" hkpConvexVerticesShape* sub_1410c3e20(
     hkpConvexVerticesShape* shape /* src: GUESS (medium) */,
-    float a2,
-    float a3,
-    float a4,
-    const char* a5,
-    unsigned char a6) {
+    float maxShrink /* src: GUESS (low) */,
+    float shrinkScale /* src: GUESS (low) */,
+    float maxRelDisp /* src: GUESS (low) */,
+    const char* shapeName /* src: GUESS (low) */,
+    unsigned char shrinkMode /* src: GUESS (low) */) {
     HkArray arr1;
     HkOstream stream;
     float dotTmp;
@@ -139,9 +139,9 @@ extern "C" hkpConvexVerticesShape* sub_1410c3e20(
     int medianAxis = 1;
     if (minDist < 0.0f) {
         hkErrStream_ctor(stream.data, msgBuf, 0x200);
-        if (a5 != nullptr) {
+        if (shapeName != nullptr) {
             char* s1 = hkOstream_write_char_const(stream.data, "Shape '");
-            char* s2 = hkOstream_write_char_const(s1, a5);
+            char* s2 = hkOstream_write_char_const(s1, shapeName);
             char* s3 = hkOstream_write_char_const(
                 s2,
                 "' : Center Of Mass seems to be outside the object. Looks like the convex hull of the object is corrupted. (");
@@ -175,21 +175,21 @@ extern "C" hkpConvexVerticesShape* sub_1410c3e20(
     }
 
     float halfMinDist = minDist * kFloat_0p5_copy3;
-    float shrinkRadius = (((float*)&stream)[medianAxis] * kFloat_0p5_copy3) * a3;
+    float shrinkRadius = (((float*)&stream)[medianAxis] * kFloat_0p5_copy3) * shrinkScale;
     shrinkRadius = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(shrinkRadius), _mm_set_ss(halfMinDist)));
-    shrinkRadius = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(shrinkRadius), _mm_set_ss(a2)));
+    shrinkRadius = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(shrinkRadius), _mm_set_ss(maxShrink)));
 
     hkpConvexVerticesConnectivityUtil_ensureConnectivity(shape);
-    hkpConvexVerticesShape* shrunkShape = (hkpConvexVerticesShape*)crt_shrinkConvexVerticesShape(shape, shrinkRadius, a6);
+    hkpConvexVerticesShape* shrunkShape = (hkpConvexVerticesShape*)crt_shrinkConvexVerticesShape(shape, shrinkRadius, shrinkMode);
     if (!shrunkShape) {
         return nullptr;
     }
 
     float relDisp = _mm_cvtss_f32(hkpShapeShrinker_GetConvexCentre(shrunkShape, shape, comAndInertia));
-    if (relDisp > a4) {
-        shrinkRadius = shrinkRadius * ((a4 * str_Fff) / relDisp);
+    if (relDisp > maxRelDisp) {
+        shrinkRadius = shrinkRadius * ((maxRelDisp * str_Fff) / relDisp);
         hkReferencedObject_RemoveReference((RefObj*)shrunkShape);
-        shrunkShape = (hkpConvexVerticesShape*)crt_shrinkConvexVerticesShape(shape, shrinkRadius, a6);
+        shrunkShape = (hkpConvexVerticesShape*)crt_shrinkConvexVerticesShape(shape, shrinkRadius, shrinkMode);
         if (!shrunkShape) {
             return nullptr;
         }

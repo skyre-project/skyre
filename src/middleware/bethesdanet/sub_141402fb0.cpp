@@ -18,15 +18,15 @@ struct Guard {
 };
 }  // namespace
 
-extern "C" Elem68* sub_141402fb0(Elem68** a1, long long a2) {
+extern "C" Elem68* sub_141402fb0(Elem68** items /* src: GUESS (medium) */, long long capacity /* src: GUESS (medium) */) {
     Guard g;
-    long long count = a1[1] - a1[0];
-    size_t bytes = a2 * sizeof(Elem68);
+    long long count = items[1] - items[0];
+    size_t bytes = capacity * sizeof(Elem68);
     Elem68* new_buf = (Elem68*)g_bnet_ModDetails_dtor_pItem(bytes);
     g.p = new_buf;
 
-    Elem68* end = a1[1];
-    Elem68* cur = a1[0];
+    Elem68* end = items[1];
+    Elem68* cur = items[0];
     if (cur != end) {
         ptrdiff_t diff = (char*)new_buf - (char*)cur;
         do {
@@ -35,13 +35,13 @@ extern "C" Elem68* sub_141402fb0(Elem68** a1, long long a2) {
         } while (cur != end);
     }
 
-    if (a1[0] && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
-        g_bnet_ModDetails_dtor_ptr(a1[0]);
+    if (items[0] && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
+        g_bnet_ModDetails_dtor_ptr(items[0]);
     }
 
-    a1[0] = new_buf;
-    a1[1] = new_buf + count;
+    items[0] = new_buf;
+    items[1] = new_buf + count;
     Elem68* new_cap = (Elem68*)((char*)new_buf + bytes);
-    a1[2] = new_cap;
+    items[2] = new_cap;
     return new_cap;
 }

@@ -66,33 +66,34 @@ extern "C" void* DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 }  // namespace
-extern "C" long long sub_140c3d490(int* a1, Struct_140c3d490_a2* object /* src: GUESS (low) */, char* a3, Struct_140c3d490_a4* a4, char* a5, ArrData* a6, void* a7) {
-    int v10 = 0;
-    Struct_140c3d490_v11* globalFixups = (Struct_140c3d490_v11*)(a3 + (a1[5] + a1[8]));
-    char* rootObject = (char*)a4 + a4->unk04;
-    char* dataBase = (char*)a4 + object->unk14;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_140c3d490(int* fixupHdr /* src: GUESS (low) */, Struct_140c3d490_a2* object /* src: GUESS (low) */, char* sectionBase /* src: GUESS (low) */, Struct_140c3d490_a4* rootSection /* src: GUESS (low) */, char* sectionHdrs /* src: GUESS (low) */, ArrData* finishedList /* src: GUESS (low) */, void* typeReg /* src: GUESS (low) */) {
+    int entryCursor = 0;
+    Struct_140c3d490_v11* globalFixups = (Struct_140c3d490_v11*)(sectionBase + (fixupHdr[5] + fixupHdr[8]));
+    char* rootObject = (char*)rootSection + rootSection->unk04;
+    char* dataBase = (char*)rootSection + object->unk14;
     char* savedDataBase = dataBase;
-    int count = (a1[9] - a1[8]) / 4;
+    int count = (fixupHdr[9] - fixupHdr[8]) / 4;
     if (count > 0) {
         intptr_t highWordOffset = -4LL - (intptr_t)globalFixups;
         int* unk08 = &globalFixups->unk08;
         intptr_t lowWordOffset = -(intptr_t)globalFixups;
-        int* copy = a1;
+        int* copy = fixupHdr;
         do {
             intptr_t objectOffset = unk08[-2];
             if ((int)objectOffset != -1) {
                 intptr_t idx = unk08[-1];
-                Struct_140c3d490_sec* sec = (Struct_140c3d490_sec*)&((hkPackfileSectionHeader*)a5)[idx];
+                Struct_140c3d490_sec* sec = (Struct_140c3d490_sec*)&((hkPackfileSectionHeader*)sectionHdrs)[idx];
                 char* typeSection;
                 if (sec->unk18 != 0)
-                    typeSection = (char*)a4 + (sec->unk14 + unk08[0]);
+                    typeSection = (char*)rootSection + (sec->unk14 + unk08[0]);
                 else
                     typeSection = nullptr;
 
-                char* v19 = dataBase + objectOffset;
-                uint64_t unk28 = (uint64_t)((hkTypeInfoRegistry*)a7)->finishLoadedObject(v19, typeSection);
+                char* objAddr = dataBase + objectOffset;
+                uint64_t unk28 = (uint64_t)((hkTypeInfoRegistry*)typeReg)->finishLoadedObject(objAddr, typeSection);
                 if (unk28) {
-                    if (a6) {
+                    if (finishedList) {
                         struct {
                             uint64_t ptr;
                             int offset;
@@ -100,30 +101,30 @@ extern "C" long long sub_140c3d490(int* a1, Struct_140c3d490_a2* object /* src: 
                         } finishedObject;
                         finishedObject.ptr = unk28;
                         finishedObject.offset = object->unk14 + (int)objectOffset;
-                        if (a6->size == (a6->capAndFlags & 0x3FFFFFFF))
-                            hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, a6, 0x10);
-                        char* dst = (char*)&((Struct_140c3d490_data_el*)a6->data)[a6->size];
+                        if (finishedList->size == (finishedList->capAndFlags & 0x3FFFFFFF))
+                            hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, finishedList, 0x10);
+                        char* dst = (char*)&((Struct_140c3d490_data_el*)finishedList->data)[finishedList->size];
                         if (dst)
                             _mm_storeu_ps((float*)dst, _mm_loadu_ps((const float*)&finishedObject));
-                        ++a6->size;
-                        copy = a1;
+                        ++finishedList->size;
+                        copy = fixupHdr;
                         dataBase = savedDataBase;
-                        if (v19 == rootObject)
-                            a4->unk28 = unk28;
+                        if (objAddr == rootObject)
+                            rootSection->unk28 = unk28;
                         goto next_iter;
                     }
-                    intptr_t sectionData = (intptr_t)a4 + (object->unk20 + object->unk14);
+                    intptr_t sectionData = (intptr_t)rootSection + (object->unk20 + object->unk14);
                     *(uint32_t*)((char*)unk08 + highWordOffset + sectionData) = unk28 >> 32;
                     *(uint32_t*)((char*)unk08 + lowWordOffset + sectionData) = unk28;
                 }
                 dataBase = savedDataBase;
-                copy = a1;
+                copy = fixupHdr;
             }
         next_iter:
-            v10 += 3;
+            entryCursor += 3;
             unk08 += 3;
             count = (copy[9] - copy[8]) / 4;
-        } while (v10 < count);
+        } while (entryCursor < count);
     }
     return (unsigned int)count;
 }

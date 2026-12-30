@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1409a8f30_setting) == 0x38, "Struct_1409a8f30_settin
 extern "C" void* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" unsigned int GetSetting_bCheckForMissingContentOnStartup_Gameplay();  // 140623d80
 extern "C" bool IsSurvivalModeEnabled();  // 1409924d0
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** rootHandle, void* arrayObj, int index, void* tag);  // 140cf5820
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
@@ -128,8 +128,8 @@ __forceinline float Clamp01(float val) {
 
 }  // namespace
 
-extern "C" void sub_1409a8f30(Struct_1409a8f30_a1* a1) {
-    GFxValue* src = (GFxValue*)a1->unk28;
+extern "C" void sub_1409a8f30(Struct_1409a8f30_a1* entry /* src: GUESS (medium) */) {
+    GFxValue* src = (GFxValue*)entry->unk28;
     GFxValue arr(*src);
 
     if ((arr.Type & 0x8F) == 7) {

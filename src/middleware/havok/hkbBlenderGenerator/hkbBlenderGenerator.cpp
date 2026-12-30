@@ -259,7 +259,7 @@ extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" char** hkbBehaviorGraph_setActiveGeneratorLocalTime(__int64** self, unsigned long long key, float a3);  // 140acdfe0
 extern "C" void hkbGeneratorSyncInfo_findActiveInterval(void* self, float time, void* interval);  // 140adc520
-extern "C" int hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition(char* a1, Req* a2, float* a3);  // 140adc8d0
+extern "C" int hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition(char* syncInfo, Req* req, float* a3);  // 140adc8d0
 extern "C" float hkbBlenderGeneratorUtils_getGeneratorWeight(char* self, int idx);  // 140b236f0
 extern "C" void hkbSyncUtils_blendSyncInfos(void* syncInfos, int count, float* weights, float minWeight, bool subtractLastChild, char* outSync);  // 140b26820
 namespace {
@@ -321,7 +321,7 @@ struct Struct_140b01df0_p {
 };
 static_assert(sizeof(Struct_140b01df0_p) == 0x90, "Struct_140b01df0_p layout");
 }
-extern "C" uint64_t hkbBlenderGeneratorUtils_generateInternal(hkbBlenderGenerator* self, void* a2, void* output, void* a4, void* a5);  // 140b21d20
+extern "C" uint64_t hkbBlenderGeneratorUtils_generateInternal(hkbBlenderGenerator* self, void* childPoses, void* output, void* refRoot, void* refBones);  // 140b21d20
 extern "C" void hkbBlenderGenerator_computeEndInterval(hkbBlenderGenerator* self);  // 140b028e0
 namespace {
 struct TrackState {
@@ -331,19 +331,21 @@ struct TrackState {
 }
 
 // sub_140b01840  name: hkbBlenderGenerator::collectBindables  // src: LE_MAP (?collectBindables@hkbBlenderGenerator@@UAEXAAVhkbBindableCollector@@@Z, matched by vtable slot 0x3 of hkbBlenderGenerator +1 more)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b01840: call a2's vtbl[0], then vtbl[3] on each child in self's array (self+0x60, count at self+0x68).
 long long hkbBlenderGenerator::collectBindables_01840(void** collector /* name src: FO4_PDB */) {
     SKD_FN(140b01840);
     long long result = (*(Fn2*)(*(char**)collector))(collector, this);
     long long n = this->children.size;
     for (long long i = 0; i < n; ++i) {
-        char* v7 = ((char**)this->children.data)[i];
-        result = (*(Fn2*)(*(char**)v7 + 0x18))(v7, collector);
+        char* child = ((char**)this->children.data)[i];
+        result = (*(Fn2*)(*(char**)child + 0x18))(child, collector);
     }
     return result;
 }
 
 // sub_140b018b0  name: hkbBlenderGenerator::Activate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of hkbNode; the name our header has for it from CommonLib; LE: activate)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b018b0: reset state on a1, grow array at a1+0x70, zero it, call sub_140b027f0, set flag via a2 on success.
 unsigned int hkbBlenderGenerator::Activate_018b0(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     SKD_FN(140b018b0);
@@ -353,13 +355,13 @@ unsigned int hkbBlenderGenerator::Activate_018b0(hkbContext* context /* src: FO4
     int ebx = this->children.size;
     if ((this->childrenInternalStates.capacityAndFlags & 0x3fffffff) < ebx)
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&this->childrenInternalStates, ebx, 2);
-    int v5 = this->childrenInternalStates.capacityAndFlags & 0x3fffffff;
-    if (v5 < ebx) {
-        int v6 = 2 * v5;
-        int v7 = ebx;
-        if (ebx < v6)
-            v7 = v6;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&this->childrenInternalStates, v7, 2);
+    int capacity = this->childrenInternalStates.capacityAndFlags & 0x3fffffff;
+    if (capacity < ebx) {
+        int doubleCap = 2 * capacity;
+        int newCap = ebx;
+        if (ebx < doubleCap)
+            newCap = doubleCap;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&this->childrenInternalStates, newCap, 2);
     }
     this->childrenInternalStates.size = ebx;
     hkString_memSet((char*)this->childrenInternalStates.data, 0, (char*)(size_t)(unsigned)(ebx + ebx));
@@ -373,8 +375,9 @@ unsigned int hkbBlenderGenerator::Activate_018b0(hkbContext* context /* src: FO4
 }
 
 // sub_140b01990  name: hkbBlenderGenerator::update  // src: LE_MAP (?update@hkbBlenderGenerator@@UAEXABVhkbContext@@M@Z in bsanimation:hkbBlenderGenerator.obj, pair by vtable; the FO4 pair, by string, has the same name; CommonLib: hkbBlenderGenerator::Update)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b01990: TthkbBlenderGenerator::update, TLS trace push, accumulate/wrap float timer, set flag, trace end.
-unsigned long long hkbBlenderGenerator::update(char** a2, float a3) {
+unsigned long long hkbBlenderGenerator::update(char** context /* src: GUESS (medium) */, float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(140b01990);
     TraceBuf* tb = (TraceBuf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b01990_cur* cur = (Struct_140b01990_cur*)tb->cur;
@@ -383,26 +386,26 @@ unsigned long long hkbBlenderGenerator::update(char** a2, float a3) {
         cur->unk08 = (unsigned)__rdtsc();
         tb->cur = (char*)&cur->unk10;
     }
-    hkbBehaviorGraph* v8 = (hkbBehaviorGraph*)*(char**)&((hkbCharacter*)(*a2))->behaviorGraph;
-    char* v9 = (char*)this;
+    hkbBehaviorGraph* v8 = (hkbBehaviorGraph*)*(char**)&((hkbCharacter*)(*context))->behaviorGraph;
+    char* nodeRef = (char*)this;
     if ((char)this->cloneState == 2)
-        v9 = hkbBehaviorGraph_getNodeClone_ce660((char*)v8, (char*)this);
-    int idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)v8->activeNodeTemplateToIndexMap.unk00, v9, 0);
+        nodeRef = hkbBehaviorGraph_getNodeClone_ce660((char*)v8, (char*)this);
+    int idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)v8->activeNodeTemplateToIndexMap.unk00, nodeRef, 0);
     char* base = *(char**)(v8->activeNodes);
     Struct_140b01990_p* p = (Struct_140b01990_p*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, base, idx);
     if (((char*)p)[0x89])
         p = (Struct_140b01990_p*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, base, p->unk68);
-    float v13 = a3 + p->unk44;
-    float v14 = p->unk40;
-    p->unk44 = v13;
-    if (v14 != 0.0f && v13 > 1.0f / v14) {
-        float inv = 1.0f / v14;
-        float q = v13 / inv;
+    float newTime = deltaTime + p->unk44;
+    float period = p->unk40;
+    p->unk44 = newTime;
+    if (period != 0.0f && newTime > 1.0f / period) {
+        float inv = 1.0f / period;
+        float q = newTime / inv;
         int t = (int)q;
-        p->unk44 = v13 - (float)t * inv;
+        p->unk44 = newTime - (float)t * inv;
     }
     if (hkbBlenderGenerator_updateChildrenActiveFlags((char*)this))
-        *(char*)&((hkbBehaviorGraph*)(*(char**)&((hkbCharacter*)(*a2))->behaviorGraph))->updateActiveNodes = 1;
+        *(char*)&((hkbBehaviorGraph*)(*(char**)&((hkbCharacter*)(*context))->behaviorGraph))->updateActiveNodes = 1;
     TraceBuf* tb2 = (TraceBuf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b01990_cur2* cur2 = (Struct_140b01990_cur2*)tb2->cur;
     unsigned long long r = 0;
@@ -416,22 +419,23 @@ unsigned long long hkbBlenderGenerator::update(char** a2, float a3) {
 }
 
 // sub_140b01b00  name: hkbBlenderGenerator::Deactivate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x7 of hkbNode; the name our header has for it from CommonLib; LE: deactivate)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b01b00: release buffer at +0x80 via allocator vtbl+0x20, reset fields, zero 2-byte-stride byte array at +0x70.
 __int64 hkbBlenderGenerator::Deactivate_01b00() {
     SKD_FN(140b01b00);
-    int v1 = this->sortedChildren.capacityAndFlags;
+    int oldCapacity = this->sortedChildren.capacityAndFlags;
     this->sortedChildren.size = 0;
-    if (v1 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(this->sortedChildren.data, 2u * (unsigned int)(v1 & 0x3fffffff));
+    if (oldCapacity >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(this->sortedChildren.data, 2u * (unsigned int)(oldCapacity & 0x3fffffff));
     }
     this->sortedChildren.data = 0;
     __int64 result = 0;
     this->sortedChildren.capacityAndFlags = (int)0x80000000;
-    __int64 v4 = this->childrenInternalStates.size;
-    if (v4 > 0) {
+    __int64 stateCount = this->childrenInternalStates.size;
+    if (stateCount > 0) {
         do {
             *(char*)&((Struct_140b01b00_data_el*)this->childrenInternalStates.data)[result++].unk00 = 0;
-        } while (result < v4);
+        } while (result < stateCount);
     }
     this->numActiveChildren = 0;
     return result;
@@ -439,11 +443,11 @@ __int64 hkbBlenderGenerator::Deactivate_01b00() {
 
 // sub_140b01cd0  name: hkbBlenderGenerator::isValid  // src: LE_MAP (?isValid@hkbBlenderGenerator@@UBE_NAAVhkStringPtr@@@Z, matched by vtable slot 0xa of hkbBlenderGenerator)
 // sub_140b01cd0: validates blender children (count, unspecified child, motion/non-parametric weights in [0,1]).
-char hkbBlenderGenerator::isValid_01cd0(void* a2) {
+char hkbBlenderGenerator::isValid_01cd0(void* error /* src: GUESS (high) */) {
     SKD_FN(140b01cd0);
     int n = (unsigned int)this->children.size;
     if (n == 0) {
-        hkStringPtr_ctor_a77f0(a2, (void*)"A blender must have at least one child.");
+        hkStringPtr_ctor_a77f0(error, (void*)"A blender must have at least one child.");
         return 0;
     }
     int i = 0;
@@ -454,18 +458,18 @@ char hkbBlenderGenerator::isValid_01cd0(void* a2) {
     for (;;) {
         Struct_140b01cd0_c* c = (Struct_140b01cd0_c*)*p;
         if (!c || c->unk30 == 0) {
-            hkStringPtr_ctor_a77f0(a2, (void*)"One of the children is unspecified");
+            hkStringPtr_ctor_a77f0(error, (void*)"One of the children is unspecified");
             return 0;
         }
         float w = c->unk44;
         if (w < 0.0f || w > 1.0f) {
-            hkStringPtr_ctor_a77f0(a2, (void*)"Motion weight needs to be between 0 and 1.0");
+            hkStringPtr_ctor_a77f0(error, (void*)"Motion weight needs to be between 0 and 1.0");
             return 0;
         }
         if ((*(unsigned char*)&this->flags & 0x10) == 0) {
             float v = c->unk40;
             if (v < 0.0f || v > 1.0f) {
-                hkStringPtr_ctor_a77f0(a2, (void*)"Non parametric blend children should have weight between 0.0 and 1.0");
+                hkStringPtr_ctor_a77f0(error, (void*)"Non parametric blend children should have weight between 0.0 and 1.0");
                 return 0;
             }
         }
@@ -478,10 +482,11 @@ char hkbBlenderGenerator::isValid_01cd0(void* a2) {
 }
 
 // sub_140b01e50  name: hkbBlenderGenerator::updateSync  // src: LE_MAP (?updateSync@hkbBlenderGenerator@@UAEXABVhkbContext@@AAUhkbNodeInfo@@@Z in bsanimation:hkbBlenderGenerator.obj, pair by vtable; the FO4 pair, by vttail_head, has the same name; CommonLib: hkbBlenderGenerator::UpdateSync)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b01e50: hkbBlenderGenerator::updateSync
-void hkbBlenderGenerator::updateSync(__int64* a2, char* a3) {
+void hkbBlenderGenerator::updateSync(__int64* contextPtr /* src: GUESS (medium) */, char* syncResult /* src: GUESS (medium) */) {
     SKD_FN(140b01e50);
-    Struct_140b01e50_outSync* outSync = (Struct_140b01e50_outSync*)a3;
+    Struct_140b01e50_outSync* outSync = (Struct_140b01e50_outSync*)syncResult;
     Struct_140b01e50_mon* mon = (Struct_140b01e50_mon*)TlsGetValue((*(unsigned int*)&hkMonitorStream_m_instance));
     Struct_140b01e50_monCur* monCur = (Struct_140b01e50_monCur*)mon->unk08;
     if ((char*)monCur < (char*)mon->unk18) {
@@ -490,22 +495,22 @@ void hkbBlenderGenerator::updateSync(__int64* a2, char* a3) {
         mon->unk08 = (char*)&monCur->unk10;
     }
 
-    Struct_140b01e50_v9* v9 = (Struct_140b01e50_v9*)*a2;
+    Struct_140b01e50_v9* ctxState = (Struct_140b01e50_v9*)*contextPtr;
     __int64 idx0 = 0;
     unsigned int lastActiveIdx = 0xFFFFFFFF;
     int activeSyncCount = 0;
     bool lastFlag4F = false;
-    __int64** r15 = (long long**)v9->unk58;
+    __int64** r15 = (long long**)ctxState->unk58;
     __int64 numChildren = this->children.size;
 
     if ((*(unsigned char*)&this->flags & 1) != 0) {
         int count1 = this->numActiveChildren;
         hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int size1 = (8 * count1 + 0x7F) & ~0x7F;
-        char* p1 = (char*)lifo1->stack.cur;
-        char* next1 = p1 + size1;
+        char* childInfos = (char*)lifo1->stack.cur;
+        char* next1 = childInfos + size1;
         if (size1 > lifo1->stack.slabSize || next1 > (char*)lifo1->stack.end) {
-            p1 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo1, size1);
+            childInfos = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo1, size1);
         } else {
             lifo1->stack.cur = next1;
         }
@@ -513,10 +518,10 @@ void hkbBlenderGenerator::updateSync(__int64* a2, char* a3) {
         int count2 = this->numActiveChildren;
         hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int size2 = (4 * count2 + 0x7F) & ~0x7F;
-        char* p2 = (char*)lifo2->stack.cur;
-        char* next2 = p2 + size2;
+        char* weights = (char*)lifo2->stack.cur;
+        char* next2 = weights + size2;
         if (size2 > lifo2->stack.slabSize || next2 > (char*)lifo2->stack.end) {
-            p2 = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo2, size2);
+            weights = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)lifo2, size2);
         } else {
             lifo2->stack.cur = next2;
         }
@@ -524,8 +529,8 @@ void hkbBlenderGenerator::updateSync(__int64* a2, char* a3) {
         int validCount = 0;
         unsigned int curIdx = 0;
         if (numChildren > 0) {
-            float* weightPtr = (float*)p2;
-            char** syncPtr = (char**)p1;
+            float* weightPtr = (float*)weights;
+            char** syncPtr = (char**)childInfos;
             int flagCount = 0;
             for (__int64 i = 0; i < numChildren; ++i, ++curIdx) {
                 if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[i].unk00 != 0) {
@@ -554,7 +559,7 @@ void hkbBlenderGenerator::updateSync(__int64* a2, char* a3) {
             }
             activeSyncCount = flagCount;
             if (validCount != 0) {
-                hkbSyncUtils_blendSyncInfos(p1, validCount, (float*)p2, this->referencePoseWeightThreshold, (char)this->initSync != 0, (char*)outSync);
+                hkbSyncUtils_blendSyncInfos(childInfos, validCount, (float*)weights, this->referencePoseWeightThreshold, (char)this->initSync != 0, (char*)outSync);
                 this->initSync = 0;
                 do {
                     if (((Struct_140b01e50_data_el*)this->childrenInternalStates.data)[idx0].unk00 != 0) {
@@ -584,18 +589,18 @@ void hkbBlenderGenerator::updateSync(__int64* a2, char* a3) {
     release_lifo:
         hkMemoryRouter* lifoFree2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int freeSize2 = (size2 + 0xF) & ~0xF;
-        if (size2 > lifoFree2->stack.slabSize || p2 + freeSize2 != (char*)lifoFree2->stack.cur || (char*)lifoFree2->stack.firstNonLifoEnd == p2) {
-            hkLifoAllocator_slowBlockFree((Lifo*)lifoFree2, p2, freeSize2);
+        if (size2 > lifoFree2->stack.slabSize || weights + freeSize2 != (char*)lifoFree2->stack.cur || (char*)lifoFree2->stack.firstNonLifoEnd == weights) {
+            hkLifoAllocator_slowBlockFree((Lifo*)lifoFree2, weights, freeSize2);
         } else {
-            lifoFree2->stack.cur = p2;
+            lifoFree2->stack.cur = weights;
         }
 
         hkMemoryRouter* lifoFree1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int freeSize1 = (size1 + 0xF) & ~0xF;
-        if (size1 > lifoFree1->stack.slabSize || p1 + freeSize1 != (char*)lifoFree1->stack.cur || (char*)lifoFree1->stack.firstNonLifoEnd == p1) {
-            hkLifoAllocator_slowBlockFree((Lifo*)lifoFree1, p1, freeSize1);
+        if (size1 > lifoFree1->stack.slabSize || childInfos + freeSize1 != (char*)lifoFree1->stack.cur || (char*)lifoFree1->stack.firstNonLifoEnd == childInfos) {
+            hkLifoAllocator_slowBlockFree((Lifo*)lifoFree1, childInfos, freeSize1);
         } else {
-            lifoFree1->stack.cur = p1;
+            lifoFree1->stack.cur = childInfos;
         }
     } else {
         short forcedIdx = (unsigned short)this->indexOfSyncMasterChild;
@@ -764,15 +769,15 @@ unsigned int hkbBlenderGenerator::getMaxNumChildren_140b01b90(unsigned char flag
 uint64_t hkbBlenderGenerator::Generate_140b01df0(void* a2__p, void* a3__p, void* a4__p, void* unusedArg /* src: GUESS (low) */) {
     SKD_FN(140b01df0);
     Struct_140b01df0_a2* a2 = (Struct_140b01df0_a2*)a2__p;
-    Opaque_140b01df0_a3* a3 = (Opaque_140b01df0_a3*)a3__p;
+    Opaque_140b01df0_a3* generatorState = (Opaque_140b01df0_a3*)a3__p;
     Opaque_140b01df0_a4* output = (Opaque_140b01df0_a4*)a4__p;
     (void)unusedArg;
     Struct_140b01df0_p* p = (Struct_140b01df0_p*)a2->unk00;
-    Struct_140b01df0_p50* p50 = (Struct_140b01df0_p50*)p->unk50;
-    Opaque_140b01df0_arg4* arg4 = (Opaque_140b01df0_arg4*)p->unk88;
-    Struct_140b01df0_p20* p20 = p50->unk20;
-    Opaque_140b01df0_arg5* arg5 = (Opaque_140b01df0_arg5*)p20->unk38;
-    return hkbBlenderGeneratorUtils_generateInternal(this, a3, output, arg4, arg5);
+    Struct_140b01df0_p50* info = (Struct_140b01df0_p50*)p->unk50;
+    Opaque_140b01df0_arg4* bindingSet = (Opaque_140b01df0_arg4*)p->unk88;
+    Struct_140b01df0_p20* clipInfo = info->unk20;
+    Opaque_140b01df0_arg5* ctrlData = (Opaque_140b01df0_arg5*)clipInfo->unk38;
+    return hkbBlenderGeneratorUtils_generateInternal(this, generatorState, output, bindingSet, ctrlData);
 }
 
 // sub_140b01e30  name: hkbBlenderGenerator::canRecycleOutput  // src: LE_MAP (?canRecycleOutput@hkbBlenderGenerator@@UBE_NXZ, matched by vtable slot 0x18 of hkbBlenderGenerator +1 more)

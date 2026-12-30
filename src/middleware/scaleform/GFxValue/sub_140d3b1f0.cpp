@@ -10,15 +10,16 @@ struct Struct_140d3b1f0_a1 {
 };
 static_assert(sizeof(Struct_140d3b1f0_a1) == 0x10, "Struct_140d3b1f0_a1 layout");
 }
-extern "C" void sub_140d3b1f0(GFxDisplayList* p, GFxEventId* a2) {
-    GFxDisplayList* a1 = p;
-    long long i = (long long)a1->DisplayObjectArray_Size - 1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d3b1f0(GFxDisplayList* p, GFxEventId* eventId /* src: GUESS (medium) */) {
+    GFxDisplayList* displayList = p;
+    long long i = (long long)displayList->DisplayObjectArray_Size - 1;
     for (; i >= 0; --i) {
-        char* v = ((char**)a1->DisplayObjectArray)[i];
+        char* v = ((char**)displayList->DisplayObjectArray)[i];
         if ((*(unsigned char (**)(void*))(*(char**)v + 0x20))(v)) {
-            (*(void (**)(void*, long long))(*(char**)v + 0x140))(v, (long long)a2);
-            if (i >= (long long)a1->DisplayObjectArray_Size)
-                i = a1->DisplayObjectArray_Size;
+            (*(void (**)(void*, long long))(*(char**)v + 0x140))(v, (long long)eventId);
+            if (i >= (long long)displayList->DisplayObjectArray_Size)
+                i = displayList->DisplayObjectArray_Size;
         }
     }
 }

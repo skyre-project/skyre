@@ -24,7 +24,7 @@ extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" char* std_vector_Emplace_reallocate_ee7d0(void* self, void* place, const char* item);  // 1412ee7d0
 extern "C" unsigned long long std_vector_unsigned_char_resize(void* a1, unsigned long long size);  // 1412ee950
-extern "C" long long std_vector_unsigned_char_reserve(void* a1, long long capacity);  // 1412f0d80
+extern "C" long long std_vector_unsigned_char_reserve(void* storage, long long capacity);  // 1412f0d80
 extern "C" __declspec(noreturn) void std_vector_Xlen_f0e40();
 
 namespace {

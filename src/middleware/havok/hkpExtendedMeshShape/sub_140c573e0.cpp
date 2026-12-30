@@ -70,6 +70,7 @@ extern "C" void hkpExtendedMeshShape_calcAabbExtents_581a0(void*, void*, unsigne
 extern "C" int hkpExtendedMeshShape_getNumChildShapesInTrianglesSubpart(void*, hkpExtendedMeshShape__TrianglesSubpart*, unsigned int);  // 140c589b0
 extern "C" char DAT_1419ba490[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c573e0(__m128* self, hkpExtendedMeshShape__TrianglesSubpart* part) {
     Struct_140c573e0_d* d = (Struct_140c573e0_d*)hkpExtendedMeshShape_expandTrianglesSubparts(self);
     _mm_storeu_ps((float*)&d->unk0, _mm_loadu_ps((float*)((Struct_140c573e0_a2*)part)->unk00));
@@ -91,9 +92,9 @@ extern "C" int sub_140c573e0(__m128* self, hkpExtendedMeshShape__TrianglesSubpar
     *(__m128*)&d->unk90 = *(__m128*)((Struct_140c573e0_a2*)part)->unk90;
 
     __m128 partExtents[2];
-    __m128 v6 = self[0xD];
-    __m128 currentMinimum = _mm_sub_ps(self[0xE], v6);
-    __m128 currentMaximum = _mm_add_ps(v6, self[0xE]);
+    __m128 halfExtent = self[0xD];
+    __m128 currentMinimum = _mm_sub_ps(self[0xE], halfExtent);
+    __m128 currentMaximum = _mm_add_ps(halfExtent, self[0xE]);
     hkpExtendedMeshShape_calcAabbExtents_581a0(d, partExtents, unk28);
 
     __m128 t = _mm_load_ss((float*)((Struct_140c573e0_a1*)self)->unk13C);

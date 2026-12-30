@@ -87,8 +87,8 @@ struct EhGuard {
 };
 }  // namespace
 
-extern "C" uint64_t* sub_1413b9870(uint64_t* client /* src: GUESS (medium) */, uint64_t* a2, Struct_14137dbe0* reply /* src: GUESS (medium) */) {
-    void* respNode = a2;
+extern "C" uint64_t* sub_1413b9870(uint64_t* client /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14137dbe0* reply /* src: GUESS (medium) */) {
+    void* respNode = out;
     sub_1413b9d00(client, reply);
     long long status = bnet_ResultFromCoreError(
         reply->unk0C,
@@ -96,8 +96,8 @@ extern "C" uint64_t* sub_1413b9870(uint64_t* client /* src: GUESS (medium) */, u
         reply->unk1E30);
 
     if (bnet_HttpResponse_HasError((char*)reply)) {
-        (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, status);
-        return a2;
+        (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, out, status);
+        return out;
     }
 
     char* jsonRoot = bnet_HttpResponse_GetJson((char*)reply);
@@ -118,8 +118,8 @@ extern "C" uint64_t* sub_1413b9870(uint64_t* client /* src: GUESS (medium) */, u
                     "JSON response error in DeviceAuthenticationCreateRequest: \"platform.response\" not found");
             }
         }
-        (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, 0x1000000010001LL);
-        return a2;
+        (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, out, 0x1000000010001LL);
+        return out;
     }
 
     Struct_1413b9870_obj* obj = (Struct_1413b9870_obj*)g_bnet_ModDetails_dtor_pItem(0x1D8);
@@ -169,7 +169,7 @@ extern "C" uint64_t* sub_1413b9870(uint64_t* client /* src: GUESS (medium) */, u
     ConvertDeviceAuthenticationResponse(respNode, obj, &parseErr, &errBuf);
     if (parseErr) {
         (*(void (**)(uint64_t*, char*))(*client + 0x30))(client, errBuf.msg);
-        (*(void (**)(uint64_t*, uint64_t*, uint64_t))(*client + 0x20))(client, a2, parseErr);
+        (*(void (**)(uint64_t*, uint64_t*, uint64_t))(*client + 0x20))(client, out, parseErr);
         bnet_Account_DeleteDeviceAuthResponse_b9230(obj);
     } else {
         Struct_1413b9870_state* state = (Struct_1413b9870_state*)client[0x4605];
@@ -182,8 +182,8 @@ extern "C" uint64_t* sub_1413b9870(uint64_t* client /* src: GUESS (medium) */, u
         }
         state->unk4C8 = 1;
         *(long long*)(client[0x4605] + 0x90) = status;
-        a2[0] = client[0x4605];
-        a2[1] = client[0x4606];
+        out[0] = client[0x4605];
+        out[1] = client[0x4606];
         client[0x4605] = 0;
         client[0x4606] = 0;
         if (oldDeleter) {
@@ -191,5 +191,5 @@ extern "C" uint64_t* sub_1413b9870(uint64_t* client /* src: GUESS (medium) */, u
         }
     }
 
-    return a2;
+    return out;
 }

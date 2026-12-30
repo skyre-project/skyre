@@ -3,8 +3,8 @@
 #include "types/hkpWorld.h"
 #include "types/hkJobThreadPool.h"
 #include "types/hkJobQueue.h"
-extern "C" __int64 hkpWorld_initMtStep(void* a1, void* a2, float a3);  // 140b5b2c0: retail: movaps xmm2,xmm3 (a4 goes to position 3)
-extern "C" void hkJobQueue_processAllJobs(void* a1);  // 140bf9330
+extern "C" __int64 hkpWorld_initMtStep(void* self, void* jobQueue, float deltaTime);  // 140b5b2c0: retail: movaps xmm2,xmm3 (a4 goes to position 3)
+extern "C" void hkJobQueue_processAllJobs(void* queue);  // 140bf9330
 extern "C" __int64 sub_140b5b320(void* a1, void* a2, void* a3, float a4);
 
 extern "C" __int64 sub_140b5b250(hkpWorld* self, hkJobQueue* jobQueue, hkJobThreadPool* threadPool, float physicsDeltaTime) {

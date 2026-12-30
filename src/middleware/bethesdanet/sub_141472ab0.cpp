@@ -4,37 +4,37 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_141472ab0(void** a1) {
-    if (!a1)
+extern "C" void sub_141472ab0(void** self /* src: GUESS (high) */) {
+    if (!self)
         return;
-    void* p = a1[0xD];
+    void* p = self[0xD];
     if (p) {
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
         }
-        a1[0xD] = 0;
-        a1[0xE] = 0;
-        a1[0xF] = 0;
+        self[0xD] = 0;
+        self[0xE] = 0;
+        self[0xF] = 0;
     }
-    p = a1[6];
+    p = self[6];
     if (p) {
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
         }
-        a1[6] = 0;
-        a1[7] = 0;
-        a1[8] = 0;
+        self[6] = 0;
+        self[7] = 0;
+        self[8] = 0;
     }
-    p = a1[0];
+    p = self[0];
     if (p) {
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(p);
         }
-        a1[0] = 0;
-        a1[1] = 0;
-        a1[2] = 0;
+        self[0] = 0;
+        self[1] = 0;
+        self[2] = 0;
     }
 }

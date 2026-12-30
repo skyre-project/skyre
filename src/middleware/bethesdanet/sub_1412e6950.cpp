@@ -58,39 +58,40 @@ extern "C" long long bnet_Mods_ContentSearchRequest_ctor(void* a, SP* b, long lo
 extern "C" void bnet_DeleteObject_d7800(long long a);  // 1412d7800
 extern "C" void* (*DAT_143356368)(unsigned long long);
 
-extern "C" long long sub_1412e6950(long long a1, long long key /* src: GUESS (medium) */, long long filter /* src: GUESS (medium) */, char** a4) {
-    if (!bnet_Library_IsRunning(a1)) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412e6950(long long self /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */, long long filter /* src: GUESS (medium) */, char** factory /* src: GUESS (medium) */) {
+    if (!bnet_Library_IsRunning(self)) {
         Holder holder;
-        void* r = (*(void* (**)(void*, Holder*))(*a4 + 0x18))(a4, &holder);
-        bnet_MakeOperation_AndQueueCallback_dace0(a1, 0x1000000000006ULL, r);
+        void* r = (*(void* (**)(void*, Holder*))(*factory + 0x18))(factory, &holder);
+        bnet_MakeOperation_AndQueueCallback_dace0(self, 0x1000000000006ULL, r);
     } else {
         Holder holder;
-        (*(void (**)(void*, Holder*))(*a4 + 0x18))(a4, &holder);
+        (*(void (**)(void*, Holder*))(*factory + 0x18))(factory, &holder);
         ((Struct_1412e6950_h*)holder.h)->unk4C0 = key;
-        SP v19;
-        bnet_UserRegistry_Find(&v19, key);
-        SP v23 = {0, 0};
-        if (v19.c)
-            _InterlockedIncrement(v19.c + 2);
-        v23 = v19;
-        if (std_shared_ptr_ReleaseAndTest(&v23)) {
-            void* v12 = g_bnet_ModDetails_dtor_pItem(0x23040);
-            SP v20 = {0, 0};
-            if (v19.c)
-                _InterlockedIncrement(v19.c + 2);
-            v20 = v19;
+        SP registryOut;
+        bnet_UserRegistry_Find(&registryOut, key);
+        SP checkRef = {0, 0};
+        if (registryOut.c)
+            _InterlockedIncrement(registryOut.c + 2);
+        checkRef = registryOut;
+        if (std_shared_ptr_ReleaseAndTest(&checkRef)) {
+            void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
+            SP requestRef = {0, 0};
+            if (registryOut.c)
+                _InterlockedIncrement(registryOut.c + 2);
+            requestRef = registryOut;
             {
-                Holder v21;
-                v21.h = bnet_Mods_ContentSearchRequest_ctor(v12, &v20, filter, &holder);
-                v21.rel = bnet_DeleteObject_d7800;
+                Holder requestHolder;
+                requestHolder.h = bnet_Mods_ContentSearchRequest_ctor(requestMem, &requestRef, filter, &holder);
+                requestHolder.rel = bnet_DeleteObject_d7800;
                 Struct_1412e6950_v14* globalContext = (Struct_1412e6950_v14*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(globalContext->unk1A70, a1, &v21);
+                bnet_Network_StartRequest(globalContext->unk1A70, self, &requestHolder);
             }
-            SpRelease(v19.c);
+            SpRelease(registryOut.c);
         } else {
-            bnet_MakeOperation_AndQueueCallback_dace0(a1, 0x3000000000000ULL, &holder);
-            SpRelease(v19.c);
+            bnet_MakeOperation_AndQueueCallback_dace0(self, 0x3000000000000ULL, &holder);
+            SpRelease(registryOut.c);
         }
     }
-    return a1;
+    return self;
 }

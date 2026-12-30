@@ -41,6 +41,7 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void bnet_JobShard_dtor_f9f20(void* self);  // 1412f9f20
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413860c0(void** self) {
     if (!self) return;
     Struct_1413860c0_p* p = (Struct_1413860c0_p*)self;
@@ -51,9 +52,9 @@ extern "C" void sub_1413860c0(void** self) {
     sub_1413875b0(&p->unk178);
     std_shared_ptr_dtor_84e80((void**)&p->unk1F0);
     std_shared_ptr_dtor_84e80((void**)&p->unk1C8);
-    volatile long* v2 = (volatile long*)p->unk1A8;
-    if (v2 && _InterlockedExchangeAdd(v2 + 3, -1) == 1)
-        (*(void (**)(void*))(*(char**)v2 + 8))((void*)v2);
+    volatile long* controlBlock = (volatile long*)p->unk1A8;
+    if (controlBlock && _InterlockedExchangeAdd(controlBlock + 3, -1) == 1)
+        (*(void (**)(void*))(*(char**)controlBlock + 8))((void*)controlBlock);
     p->unk198 = bnet_UserProcessor_CounterBase_vftable;
     _InterlockedExchangeAdd64(&g_bnet_UserProcessorCount, -1);
     p->unk178 = bnet_UserTimers_Base_vftable;

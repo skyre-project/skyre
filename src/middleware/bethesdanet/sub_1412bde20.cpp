@@ -41,7 +41,7 @@ struct Pair {
 };
 }
 
-extern "C" unsigned long long sub_1412bde20(char* object /* src: GUESS (low) */, Struct_1412bde20_a2* a2) {
+extern "C" unsigned long long sub_1412bde20(char* object /* src: GUESS (low) */, Struct_1412bde20_a2* callbackOwner /* src: GUESS (medium) */) {
     unsigned long long unk58 = 0xFFFFFFFFFFFFFFFFull;
     if (*(char**)object && *(*(char**)object + 0xa)) {
         alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object v11 (v11,v12), class 25
@@ -50,7 +50,7 @@ extern "C" unsigned long long sub_1412bde20(char* object /* src: GUESS (low) */,
         typedef unsigned long long v12_ff_t;
         v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
         copy = 0;
-        char* unk38 = a2->unk38;
+        char* unk38 = callbackOwner->unk38;
         if (unk38)
             copy = (*(unsigned long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
         Pair o;
@@ -65,10 +65,10 @@ extern "C" unsigned long long sub_1412bde20(char* object /* src: GUESS (low) */,
             }
         }
     }
-    char* function = a2->unk38;
+    char* function = callbackOwner->unk38;
     if (function) {
-        (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)a2);
-        a2->unk38 = 0;
+        (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callbackOwner);
+        callbackOwner->unk38 = 0;
     }
     return unk58;
 }

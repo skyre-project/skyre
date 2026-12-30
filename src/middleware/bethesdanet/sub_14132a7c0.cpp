@@ -39,7 +39,7 @@ extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" char* sub_1412fc9e0(char* a);
 extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
-extern "C" void* JsonText_FromNull(void* a1);  // 1412fff00
+extern "C" void* JsonText_FromNull(void* self);  // 1412fff00
 extern "C" unsigned long long JsonText_FromString(void* a1, const char* text);  // 141300150
 extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
@@ -49,8 +49,8 @@ extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 14
 extern "C" const char* bnet_User_GetText_Locked_051c0(void* self);  // 1413051c0
 extern "C" void* bnet_User_GetPersistentUuid(char* session);  // 141305620
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
-extern "C" void bnet_Telemetry_WideToJsonText(void* a1, const void* mid, int a3);  // 141327ae0
-extern "C" void* bnet_FailOperation_27fe0(void* a1, void* a2);  // 141327fe0
+extern "C" void bnet_Telemetry_WideToJsonText(void* a1, const void* mid, int number);  // 141327ae0
+extern "C" void* bnet_FailOperation_27fe0(void* self, void* a2);  // 141327fe0
 extern "C" void* sub_14132ac30(void* result, unsigned long long account, void* parameter, void* resolver);
 extern "C" long long _Xtime_get_ticks(void);
 
@@ -155,7 +155,7 @@ struct EventPayload {
 
 }  // namespace
 
-extern "C" void* sub_14132a7c0(void* a1, unsigned long long account /* src: GUESS (medium) */, const char** a3, void* resolver /* src: GUESS (medium) */) {
+extern "C" void* sub_14132a7c0(void* out /* src: GUESS (medium) */, unsigned long long account /* src: GUESS (medium) */, const char** navEventSlot /* src: GUESS (medium) */, void* resolver /* src: GUESS (medium) */) {
     SharedGuard sp(account);
 
     SP spCopy = {nullptr, nullptr};
@@ -168,8 +168,8 @@ extern "C" void* sub_14132a7c0(void* a1, unsigned long long account /* src: GUES
     if (!std_shared_ptr_ReleaseAndTest(&spCopy)) {
         CallbackTemp cb;
         void* res = (*(void* (**)(void*, void*))(*(char**)resolver + 0x18))(resolver, &cb);
-        bnet_FailOperation_27fe0(a1, res);
-        return a1;
+        bnet_FailOperation_27fe0(out, res);
+        return out;
     }
 
     const char* uuid = (const char*)bnet_User_GetPersistentUuid((char*)sp.val.ptr);
@@ -220,7 +220,7 @@ extern "C" void* sub_14132a7c0(void* a1, unsigned long long account /* src: GUES
         FixedString_Append_8b8d0((Buf*)&jb, tmp4.c_str());
     }
 
-    const char* navEvent = *a3;
+    const char* navEvent = *navEventSlot;
     JsonWriter_BeginMember((char*)&jb);
     JsonWriter_WriteKey(&jb, str_navEvent);
     {
@@ -237,7 +237,7 @@ extern "C" void* sub_14132a7c0(void* a1, unsigned long long account /* src: GUES
     ev.data = jb.c_str();
     ev.ticks = _Xtime_get_ticks();
 
-    sub_14132ac30(a1, account, &ev, resolver);
+    sub_14132ac30(out, account, &ev, resolver);
 
-    return a1;
+    return out;
 }

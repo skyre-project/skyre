@@ -1,6 +1,6 @@
 // name: hkBinaryTagfileReader_DetectFormat  // src: GUESS (confidence: medium) (reads 16 bytes and compares the two magic numbers: 1 for a tagfile, 2 with swapped bytes, else 0)
-// sub_140c68310: reads a 16-byte handshake block via vtable; writes 2/1/0 to *a1 (byte-swapped magic check), returns a1.
-extern "C" int* sub_140c68310(int* a1, char* stream /* src: GUESS (medium) */) {
+// sub_140c68310: reads a 16-byte handshake block via vtable; writes 2/1/0 to *kind (byte-swapped magic check), returns kind.
+extern "C" int* sub_140c68310(int* kind /* src: GUESS (medium) */, char* stream /* src: GUESS (medium) */) {
     int buf[4];
     unsigned char t[4];
     (*(void (**)(void*, int))(*(char**)stream + 0x38))(stream, 0x10);
@@ -20,15 +20,15 @@ extern "C" int* sub_140c68310(int* a1, char* stream /* src: GUESS (medium) */) {
         t[2] = (unsigned)buf[1] >> 8;
         if (*(int*)t == (int)0xD011FACE) {
         L7:
-            *a1 = 2;
-            return a1;
+            *kind = 2;
+            return kind;
         } else {
         L8:
-            *a1 = 1;
-            return a1;
+            *kind = 1;
+            return kind;
         }
     } else {
-        *a1 = 0;
-        return a1;
+        *kind = 0;
+        return kind;
     }
 }

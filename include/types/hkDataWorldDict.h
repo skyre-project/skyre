@@ -80,7 +80,7 @@ struct hkDataWorldDict : public hkDataWorld {
     hkMemoryAllocator* allocator;             // 18
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* ctor(void* a2);           // sub_140c5b8f0
+    SKD_METHOD void* ctor(void* memAllocator /* src: GUESS (medium) */);           // sub_140c5b8f0
     SKD_METHOD void* findClass_140c5bd30(void* name__p); // sub_140c5bd30
 };
 

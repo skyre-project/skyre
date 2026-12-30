@@ -58,40 +58,40 @@ static_assert(sizeof(Struct_140e247d0_a1) == 0x130, "Struct_140e247d0_a1 layout"
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a3e890[];
 
-extern "C" char* sub_140e247d0(Struct_140e247d0_a1* a1) {
-    a1->unk00 = vtbl_1418ef390;
-    a1->unk00 = vtbl_141a3e890;
-    a1->unk08 = 1;
-    a1->unk10 = 0x3F800000;
-    a1->unk14 = 0x3F800000;
-    a1->unk18 = 3;
-    a1->unk1C = 2;
-    a1->unk20 = 2;
-    a1->unk24 = 0x40800000;
-    a1->unk28 = 0;
-    a1->unk30 = 0;
-    a1->unk38 = 0;
-    a1->unk40 = 0;
-    a1->unk48 = 0;
-    a1->unk50 = 0x3F800000;
-    a1->unk54 = 0x3D800000;
+extern "C" char* sub_140e247d0(Struct_140e247d0_a1* styleState /* src: GUESS (medium) */) {
+    styleState->unk00 = vtbl_1418ef390;
+    styleState->unk00 = vtbl_141a3e890;
+    styleState->unk08 = 1;
+    styleState->unk10 = 0x3F800000;
+    styleState->unk14 = 0x3F800000;
+    styleState->unk18 = 3;
+    styleState->unk1C = 2;
+    styleState->unk20 = 2;
+    styleState->unk24 = 0x40800000;
+    styleState->unk28 = 0;
+    styleState->unk30 = 0;
+    styleState->unk38 = 0;
+    styleState->unk40 = 0;
+    styleState->unk48 = 0;
+    styleState->unk50 = 0x3F800000;
+    styleState->unk54 = 0x3D800000;
     for (int off = 0x58; off <= 0x98; off += 8)
-        *(unsigned long long*)((char*)a1 + off) = 0;
-    a1->unkB4 = 0;
-    a1->unkB8 = 0;
-    a1->unkA0 = 0x7FFFFFFF;
-    a1->unkA4 = 0x80000001;
-    a1->unkA8 = 0x3F800000;
-    *(unsigned long long*)((Struct_140e247d0_a1_2*)a1)->unkAC = 0x3F800000;
-    a1->unkC0 = 0x3F800000;
-    a1->unkC4 = 0x3D800000;
+        *(unsigned long long*)((char*)styleState + off) = 0;
+    styleState->unkB4 = 0;
+    styleState->unkB8 = 0;
+    styleState->unkA0 = 0x7FFFFFFF;
+    styleState->unkA4 = 0x80000001;
+    styleState->unkA8 = 0x3F800000;
+    *(unsigned long long*)((Struct_140e247d0_a1_2*)styleState)->unkAC = 0x3F800000;
+    styleState->unkC0 = 0x3F800000;
+    styleState->unkC4 = 0x3D800000;
     for (int off = 0xC8; off <= 0x108; off += 8)
-        *(unsigned long long*)((char*)a1 + off) = 0;
-    a1->unk124 = 0;
-    a1->unk128 = 0;
-    a1->unk110 = 0x7FFFFFFF;
-    a1->unk114 = 0x80000001;
-    a1->unk118 = 0x3F800000;
-    *(unsigned long long*)((Struct_140e247d0_a1_2*)a1)->unk11C = 0x3F800000;
-    return (char*)a1;
+        *(unsigned long long*)((char*)styleState + off) = 0;
+    styleState->unk124 = 0;
+    styleState->unk128 = 0;
+    styleState->unk110 = 0x7FFFFFFF;
+    styleState->unk114 = 0x80000001;
+    styleState->unk118 = 0x3F800000;
+    *(unsigned long long*)((Struct_140e247d0_a1_2*)styleState)->unk11C = 0x3F800000;
+    return (char*)styleState;
 }

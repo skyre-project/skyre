@@ -10,18 +10,19 @@ extern "C" long long hkpWorldOperationUtil_removeConstraintFromCriticalLockedIsl
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
 
-extern "C" long long sub_140b78530(hkpConstraintChainInstance* constraint /* src: GUESS (medium) */, hkpEntity* a2) {
-    ahkpWorld* v2 = (ahkpWorld*)a2->world;
-    ++v2->criticalOperationsLockCount;
-    hkpWorld_removeActionImmediately(v2, constraint->action);
-    s64 result = hkpWorldOperationUtil_removeConstraintFromCriticalLockedIsland((char*)v2, (char*)constraint);
-    bool zf = (v2->criticalOperationsLockCount)-- == 1;
-    if (zf && !v2->blockExecutingPendingOperations) {
-        if (v2->pendingOperationsCount)
-            hkpWorld_executePendingOperations((char*)v2);
-        if (v2->pendingOperationQueueCount == 1) {
-            if (v2->pendingBodyOperationsCount) {
-                hkpWorld_executePendingBodyOperations((char*)v2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140b78530(hkpConstraintChainInstance* constraint /* src: GUESS (medium) */, hkpEntity* entity /* src: GUESS (medium) */) {
+    ahkpWorld* worldRef = (ahkpWorld*)entity->world;
+    ++worldRef->criticalOperationsLockCount;
+    hkpWorld_removeActionImmediately(worldRef, constraint->action);
+    s64 result = hkpWorldOperationUtil_removeConstraintFromCriticalLockedIsland((char*)worldRef, (char*)constraint);
+    bool zf = (worldRef->criticalOperationsLockCount)-- == 1;
+    if (zf && !worldRef->blockExecutingPendingOperations) {
+        if (worldRef->pendingOperationsCount)
+            hkpWorld_executePendingOperations((char*)worldRef);
+        if (worldRef->pendingOperationQueueCount == 1) {
+            if (worldRef->pendingBodyOperationsCount) {
+                hkpWorld_executePendingBodyOperations((char*)worldRef);
                 return result;
             }
         }

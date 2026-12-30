@@ -35,18 +35,18 @@ static_assert(sizeof(StdFunc) == 0x40, "StdFunc layout");
 
 extern "C" void* vtbl_141adffb8[];
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
-extern "C" uint64_t BSPlatform_Mods_CreateContent(char* a1, void* a2, StdFunc* a3);  // 1412c4f00
+extern "C" uint64_t BSPlatform_Mods_CreateContent(char* owner, void* a2, StdFunc* callback);  // 1412c4f00
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
 
 }  // namespace
-extern "C" unsigned int sub_1412c4e50(Struct_1412c4e50_a1* a1, void* a2, uint64_t a3) {
+extern "C" unsigned int sub_1412c4e50(Struct_1412c4e50_a1* owner /* src: GUESS (medium) */, void* content /* src: GUESS (medium) */, uint64_t context /* src: GUESS (medium) */) {
     unsigned int res = 2;
-    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08))
+    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(owner->unk08))
         return 5;
 
     uint64_t cap[2];
     cap[0] = (uint64_t)&res;
-    cap[1] = a3;
+    cap[1] = context;
 
     StdFunc fn;
     __m128i v = _mm_loadu_si128((const __m128i*)cap);
@@ -54,7 +54,7 @@ extern "C" unsigned int sub_1412c4e50(Struct_1412c4e50_a1* a1, void* a2, uint64_
     fn.self = &fn;
     fn.captures = v;
 
-    uint64_t key = BSPlatform_Mods_CreateContent((char*)a1, a2, &fn);
+    uint64_t key = BSPlatform_Mods_CreateContent((char*)owner, content, &fn);
     BSPlatform_BSAsyncRequestMap_Wait(key);
     return res;
 }

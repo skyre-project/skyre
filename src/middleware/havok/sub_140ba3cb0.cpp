@@ -40,44 +40,45 @@ extern "C" void hkpEntity_removeEntityListener(hkpRigidBody* s, void* key);  // 
 extern "C" void** hkpWorldObject_removeProperty(hkpWorldObject* self, void** out, int key);  // 140b5d770
 extern "C" void hkReferencedObject_removeReferences(void* p, int n, int sz);  // 140aa29b0
 
-extern "C" void** sub_140ba3cb0(hkpTriggerVolume* a1) {
-    *(void**)a1 = hkpTriggerVolume_vftable;
-    ((Struct_140ba3cb0_a1*)a1)->unk10 = hkpTriggerVolume_vftable_10;
-    ((Struct_140ba3cb0_a1*)a1)->unk18 = hkpTriggerVolume_vftable_18;
-    ((Struct_140ba3cb0_a1*)a1)->unk20 = hkpTriggerVolume_vftable_20;
-    hkpRigidBody* s = a1->triggerBody;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void** sub_140ba3cb0(hkpTriggerVolume* self /* src: GUESS (high) */) {
+    *(void**)self = hkpTriggerVolume_vftable;
+    ((Struct_140ba3cb0_a1*)self)->unk10 = hkpTriggerVolume_vftable_10;
+    ((Struct_140ba3cb0_a1*)self)->unk18 = hkpTriggerVolume_vftable_18;
+    ((Struct_140ba3cb0_a1*)self)->unk20 = hkpTriggerVolume_vftable_20;
+    hkpRigidBody* s = self->triggerBody;
     if (s) {
         void* tmp;
         hkpWorldObject_removeProperty(s, &tmp, 0x1130);
-        hkpWorldObject_removeProperty(a1->triggerBody, &tmp, 0x1310);
-        hkpEntity_removeEntityListener(a1->triggerBody, &((Struct_140ba3cb0_a1*)a1)->unk20);
-        a1->triggerBody->RemoveContactListener((long long)(&((Struct_140ba3cb0_a1*)a1)->unk10));
+        hkpWorldObject_removeProperty(self->triggerBody, &tmp, 0x1310);
+        hkpEntity_removeEntityListener(self->triggerBody, &((Struct_140ba3cb0_a1*)self)->unk20);
+        self->triggerBody->RemoveContactListener((long long)(&((Struct_140ba3cb0_a1*)self)->unk10));
     }
-    hkReferencedObject_removeReferences(a1->overlappingBodies.data, a1->overlappingBodies.size, 8);
-    long long n = a1->eventQueue.size;
+    hkReferencedObject_removeReferences(self->overlappingBodies.data, self->overlappingBodies.size, 8);
+    long long n = self->eventQueue.size;
     if (n > 0) {
         long long i = 0;
         do {
-            hkReferencedObject_RemoveReference((RefObj*)((Struct_140ba3cb0_data*)((char*)a1->eventQueue.data + i))->unk08);
+            hkReferencedObject_RemoveReference((RefObj*)((Struct_140ba3cb0_data*)((char*)self->eventQueue.data + i))->unk08);
             i += 0x18;
             --n;
         } while (n);
     }
-    int v6 = a1->eventQueue.capacityAndFlags;
-    a1->eventQueue.size = 0;
-    if (v6 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->eventQueue.data, 0x18u * (v6 & 0x3fffffff));
-    a1->eventQueue.data = 0;
-    a1->eventQueue.capacityAndFlags = 0x80000000;
-    int v7 = a1->overlappingBodies.capacityAndFlags;
-    a1->overlappingBodies.size = 0;
-    if (v7 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->overlappingBodies.data, 8u * (v7 & 0x3fffffff));
-    a1->overlappingBodies.data = 0;
-    a1->overlappingBodies.capacityAndFlags = 0x80000000;
-    ((Struct_140ba3cb0_a1*)a1)->unk20 = hkpEntityListener_vftable;
-    ((Struct_140ba3cb0_a1*)a1)->unk18 = hkpWorldPostSimulationListener_vftable;
-    ((Struct_140ba3cb0_a1*)a1)->unk10 = hkpContactListener_vftable;
-    *(void**)a1 = hkBaseObject_vftable;
+    int eventCap = self->eventQueue.capacityAndFlags;
+    self->eventQueue.size = 0;
+    if (eventCap >= 0)
+        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->eventQueue.data, 0x18u * (eventCap & 0x3fffffff));
+    self->eventQueue.data = 0;
+    self->eventQueue.capacityAndFlags = 0x80000000;
+    int bodyCap = self->overlappingBodies.capacityAndFlags;
+    self->overlappingBodies.size = 0;
+    if (bodyCap >= 0)
+        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->overlappingBodies.data, 8u * (bodyCap & 0x3fffffff));
+    self->overlappingBodies.data = 0;
+    self->overlappingBodies.capacityAndFlags = 0x80000000;
+    ((Struct_140ba3cb0_a1*)self)->unk20 = hkpEntityListener_vftable;
+    ((Struct_140ba3cb0_a1*)self)->unk18 = hkpWorldPostSimulationListener_vftable;
+    ((Struct_140ba3cb0_a1*)self)->unk10 = hkpContactListener_vftable;
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

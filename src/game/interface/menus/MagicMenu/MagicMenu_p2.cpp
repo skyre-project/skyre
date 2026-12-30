@@ -115,8 +115,8 @@ struct MemoryManager;
 struct VObj;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void ItemCard_SetForm(void* self, void* a2);  // 140948740
-extern "C" void ItemCard_ExpandSurvivalTags(void* a1);  // 140949980
-extern "C" long long MagicItemList_GetSelectedItem(void* a1);  // 140956c10
+extern "C" void ItemCard_ExpandSurvivalTags(void* textOut);  // 140949980
+extern "C" long long MagicItemList_GetSelectedItem(void* menuList);  // 140956c10
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);  // 140cf8350

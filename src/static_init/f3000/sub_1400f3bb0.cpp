@@ -35,6 +35,7 @@ extern "C" void* DAT_14324f428;
 extern "C" long long DAT_14324f730;
 
 // Static-init thunk: registers AutoRegisterMovementAgentCreator and its factory table.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400f3bb0() {
   try {
     void* controllerName = MovementHandlerAgentTranslationController_GetControllerName();
@@ -53,10 +54,10 @@ extern "C" int sub_1400f3bb0() {
         crt_Init_thread_footer(&MovementControllerAI_LoadSet_guard_2);
       }
     }
-    long long v4 = (long long)&DAT_143350f80;
-    char v3 = 0;
+    long long factorySlot = (long long)&DAT_143350f80;
+    char inserted = 0;
     ((unsigned long long (*)(long long, long long*, long long*, char*))BSTScatterTable_InsertOrAssign_a3560)(
-        (long long)&MovementControllerAI_LoadSet_static_data_4[0], (long long*)controllerName, &v4, &v3);
+        (long long)&MovementControllerAI_LoadSet_static_data_4[0], (long long*)controllerName, &factorySlot, &inserted);
     DAT_143350f80 = (void*)AutoRegisterMovementAgentCreator_MovementHandlerAgentTranslationController_vftable;
     MovementAgent_RegisterSaveType((char)9, controllerName);
     return crt_atexit((void (*)(void))sub_1417b71d0);

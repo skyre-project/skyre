@@ -23,9 +23,9 @@ struct Struct_14144c210_a1 {
 static_assert(sizeof(Struct_14144c210_a1) == 0x180, "Struct_14144c210_a1 layout");
 }
 
-extern "C" void* std_Destroy_range_0x910(void* a1, void* a2);  // 141264fd0
+extern "C" void* std_Destroy_range_0x910(void* self, void* rangeEnd);  // 141264fd0
 extern "C" long long std_vector_Reallocate_4c6b0(long long* self, long long capacity);  // 14144c6b0
-extern "C" void std_vector_bnet_Catalog_Price_clear(void** a1);  // 14144ae60
+extern "C" void std_vector_bnet_Catalog_Price_clear(void** items);  // 14144ae60
 extern "C" long long move_constructor_fb6b0(char* self, char* other);  // 1413fb6b0
 extern "C" char* std_vector_Emplace_reallocate_4a7e0(__int64* list, char* position, char* entry);  // 14144a7e0
 extern "C" __declspec(noreturn) void std_vector_Xlen_742a0();
@@ -40,6 +40,7 @@ struct EHGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14144c210(Struct_14144c210_a1* list /* src: GUESS (medium) */, uint64_t capacity /* src: GUESS (medium) */) {
     EHGuard guard;
     uint64_t cap = (((long long*)list)[2] - ((long long*)list)[0]) / 0x380;
@@ -83,9 +84,9 @@ extern "C" void sub_14144c210(Struct_14144c210_a1* list /* src: GUESS (medium) *
             if (*(uint8_t*)(p - 0xc) != 0) {
                 *(uint8_t*)(p - 0xc) = 0;
             }
-            void* v8 = *(void**)(p - 0x3c);
-            if (v8 != nullptr) {
-                std_Destroy_range_0x910(v8, *(void**)(p - 0x34));
+            void* buffer = *(void**)(p - 0x3c);
+            if (buffer != nullptr) {
+                std_Destroy_range_0x910(buffer, *(void**)(p - 0x34));
                 if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
                     g_bnet_ModDetails_dtor_ptr(*(void**)(p - 0x3c));
                 }
@@ -93,10 +94,10 @@ extern "C" void sub_14144c210(Struct_14144c210_a1* list /* src: GUESS (medium) *
                 *(uint64_t*)(p - 0x34) = 0;
                 *(uint64_t*)(p - 0x2c) = 0;
             }
-            void* v9 = *(void**)(p - 0x134);
-            if (v9 != nullptr) {
+            void* scratch = *(void**)(p - 0x134);
+            if (scratch != nullptr) {
                 if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
-                    g_bnet_ModDetails_dtor_ptr(v9);
+                    g_bnet_ModDetails_dtor_ptr(scratch);
                 }
                 *(uint64_t*)(p - 0x134) = 0;
                 *(uint64_t*)(p - 0x12c) = 0;

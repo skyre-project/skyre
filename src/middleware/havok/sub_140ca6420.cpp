@@ -6,18 +6,19 @@
 extern "C" __m128 DAT_1419ba490;
 extern "C" __m128 DAT_1419ba4a0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ca6420(__m128* vecs, int count) {
     int blocks = (count + 3) / 4;
     for (int i = 0; i < blocks; ++i) {
-        __m128 v0 = vecs[0];
-        __m128 v1 = vecs[1];
-        __m128 v2 = vecs[2];
-        __m128 v3 = vecs[3];
+        __m128 rowA = vecs[0];
+        __m128 rowB = vecs[1];
+        __m128 rowC = vecs[2];
+        __m128 rowD = vecs[3];
 
-        __m128 t0 = _mm_shuffle_ps(v0, v1, 0x44);
-        __m128 t1 = _mm_shuffle_ps(v2, v3, 0x44);
-        __m128 t2 = _mm_shuffle_ps(v0, v1, 0xEE);
-        __m128 t3 = _mm_shuffle_ps(v2, v3, 0xEE);
+        __m128 t0 = _mm_shuffle_ps(rowA, rowB, 0x44);
+        __m128 t1 = _mm_shuffle_ps(rowC, rowD, 0x44);
+        __m128 t2 = _mm_shuffle_ps(rowA, rowB, 0xEE);
+        __m128 t3 = _mm_shuffle_ps(rowC, rowD, 0xEE);
 
         __m128 x = _mm_shuffle_ps(t0, t1, 0x88);
         __m128 y = _mm_shuffle_ps(t0, t1, 0xDD);

@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140ba8f70_elem) == 0x20, "Struct_140ba8f70_elem layo
 
 // sub_140ba8ce0  name: hkpProjectileGun::stepGun  // src: LE_MAP (?stepGun@hkpProjectileGun@@UAEXMPAVhkpWorld@@PBVhkpRigidBody@@ABVhkTransform@@_N3@Z, matched by vtable slot 0x5 of hkpProjectileGun)
 // sub_140ba8ce0: decrements timer at +0x40 when > 0 and tail-calls vfunc +0x50
-uint64_t hkpProjectileGun::stepGun_140ba8ce0(float value /* src: GUESS (low) */, uint64_t a3, uint64_t a4, int a5, bool a6, bool a7) {
+uint64_t hkpProjectileGun::stepGun_140ba8ce0(float value /* src: GUESS (low) */, uint64_t transformIn /* src: GUESS (medium) */, uint64_t bodyIn /* src: GUESS (medium) */, int modeIn /* src: GUESS (medium) */, bool forceFlag /* src: GUESS (medium) */, bool resetFlag /* src: GUESS (medium) */) {
     SKD_FN(140ba8ce0);
     float* self = (float*)this;
     float v = self[0x10];
@@ -31,7 +31,7 @@ uint64_t hkpProjectileGun::stepGun_140ba8ce0(float value /* src: GUESS (low) */,
         self[0x10] = v - value;
     }
     typedef uint64_t (*VFunc)(float*, float, uint64_t, uint64_t, int, bool, bool);
-    return (*(VFunc*)(*(char**)self + 0x50))(self, value, a3, a4, a5, a6, a7);
+    return (*(VFunc*)(*(char**)self + 0x50))(self, value, transformIn, bodyIn, modeIn, forceFlag, resetFlag);
 }
 
 // sub_140ba8d20  name: hkpProjectileGun::fireGun  // src: LE_MAP (?fireGun@hkpProjectileGun@@UAEXPAVhkpWorld@@ABVhkTransform@@@Z, matched by vtable slot 0x4 of hkpProjectileGun)

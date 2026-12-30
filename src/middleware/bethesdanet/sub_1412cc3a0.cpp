@@ -76,13 +76,14 @@ struct StrTmp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_1412cc3a0(Struct_1412cc3a0_a1* self /* src: GUESS (medium) */, Struct_1412cc3a0_a2* object /* src: GUESS (low) */) {
     unsigned long long key = self->unk18;
-    unsigned v5;
-    if (key == 0xFFFFFFFFFFFFFFFFull || (v5 = BSPlatform_BSAsyncRequestMap_Wait(key)) == 0) {
+    unsigned status;
+    if (key == 0xFFFFFFFFFFFFFFFFull || (status = BSPlatform_BSAsyncRequestMap_Wait(key)) == 0) {
         if (!self->unk28)
             NameList_Add("NONE", &self->unk28);
-        v5 = self->unk20;
+        status = self->unk20;
     }
     for (Struct_1412cc3a0_node* node = (Struct_1412cc3a0_node*)self->unk30; node; node = (Struct_1412cc3a0_node*)node->unk20) {
         const char* s = str_Empty_19;
@@ -101,15 +102,15 @@ extern "C" unsigned sub_1412cc3a0(Struct_1412cc3a0_a1* self /* src: GUESS (mediu
         Struct_1412cc3a0_el* el = (Struct_1412cc3a0_el*)(*(char**)object + (unsigned long long)idx * 16);
         el->unk00 = 0;
         el->unk08 = 0;
-        void* v11 = strTmp.p;
-        const char* t = v11 ? (const char*)v11 : str_Empty_19;
+        void* nameBuffer = strTmp.p;
+        const char* t = nameBuffer ? (const char*)nameBuffer : str_Empty_19;
         BSString_Set_0d710((BSStr*)el, t, 0);
-        if (v11) {
+        if (nameBuffer) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v11, 0);
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(nameBuffer, 0);
             strTmp.p = 0;
         }
     }
-    return v5;
+    return status;
 }

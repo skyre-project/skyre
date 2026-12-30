@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1411047b0_a1) == 0x18, "Struct_1411047b0_a1 layout")
 extern "C" char DAT_141a95890[];
 extern "C" void CallFunctionPointer_At8(char* a, char* b);  // 141123fe0
 
-extern "C" void sub_1411047b0(Struct_1411047b0_a1* a1) {
+extern "C" void sub_1411047b0(Struct_1411047b0_a1* display /* src: GUESS (medium) */) {
     struct Cmd {
         void* vt;
         int flags;
@@ -23,5 +23,5 @@ extern "C" void sub_1411047b0(Struct_1411047b0_a1* a1) {
     c.flags = 0x1ffff;
     c.vt = hkbSimulationControlCommand_vftable;
     c.b = 0;
-    CallFunctionPointer_At8((char*)&a1->unk10, (char*)&c);
+    CallFunctionPointer_At8((char*)&display->unk10, (char*)&c);
 }

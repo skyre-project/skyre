@@ -10,22 +10,22 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141281dd0(void** a1) {
+extern "C" void* sub_141281dd0(void** holder /* src: GUESS (medium) */) {
     void* result;
     try {
-        void* v = *a1;
+        void* v = *holder;
         result = v;
-        if (v != a1[1]) a1[1] = v;
-        a1[3] = 0;
+        if (v != holder[1]) holder[1] = v;
+        holder[3] = 0;
         if (v) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 result = g_bnet_ModDetails_dtor_ptr;
                 if (g_bnet_ModDetails_dtor_ptr)
                     result = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(v);
             }
-            a1[0] = 0;
-            a1[1] = 0;
-            a1[2] = 0;
+            holder[0] = 0;
+            holder[1] = 0;
+            holder[2] = 0;
         }
     } catch (...) {
         throw;

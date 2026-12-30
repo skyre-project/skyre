@@ -8,6 +8,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_1419189f8[];
 extern "C" char DAT_141820b98[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140b5c710(hkpEndOfStepCallbackUtil* self) {
     int capacityAndFlags = self->removedCollisions.capacityAndFlags;
     self->removedCollisions.size = 0;
@@ -23,10 +24,10 @@ extern "C" void** sub_140b5c710(hkpEndOfStepCallbackUtil* self) {
     self->newCollisions.data = 0;
     self->newCollisions.capacityAndFlags = 0x80000000;
 
-    int v4 = self->collisions.capacityAndFlags;
+    int collCap = self->collisions.capacityAndFlags;
     self->collisions.size = 0;
-    if (v4 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->collisions.data, 0x18 * (v4 & 0x3FFFFFFF));
+    if (collCap >= 0)
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->collisions.data, 0x18 * (collCap & 0x3FFFFFFF));
     self->collisions.data = 0;
     self->collisions.capacityAndFlags = 0x80000000;
 

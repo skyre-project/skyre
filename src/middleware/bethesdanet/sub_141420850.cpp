@@ -56,7 +56,7 @@ extern "C" unsigned short sub_14146e810(unsigned short value);
 extern "C" unsigned long long ByteSwap64_6e780(unsigned long long value);  // 14146e780
 extern "C" void bnet_FixedVector_unsigned_char_512_resize(Struct_141420850_bytes* self, unsigned long long newSize);  // 141420eb0
 extern "C" int crt_memcpy_s_21070(void* to, unsigned long long room, const void* from, unsigned long long size);  // 141421070: memcpy_s
-extern "C" void bnet_WebSocket_LogSentMessage(void* self, unsigned short a2, unsigned short a3, unsigned long long a4, const Struct_141420850_payload* body);  // 14141eb40
+extern "C" void bnet_WebSocket_LogSentMessage(void* self, unsigned short system, unsigned short message, unsigned long long contextId, const Struct_141420850_payload* body);  // 14141eb40
 extern "C" void* bnet_WebSocket_Send(void* self, void* result, const Struct_141420850_span* header, const void* payload, unsigned long long payloadSize);  // 1414189c0
 
 // the free function the buffer's heap block is released with; src: SHAPE (global address)

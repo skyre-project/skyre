@@ -47,6 +47,7 @@ extern "C" char DAT_1419dd950[];
 extern "C" char DAT_1420bce08[];
 extern "C" float DAT_141b5be28;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140b02660(Struct_140b02660_a1* self, int generatorIndex /* src: GUESS (medium) */, int boneIndex /* src: GUESS (medium) */, float boneWeight /* src: GUESS (medium) */) {
     Struct_140b02660_v5* generatorChild = (Struct_140b02660_v5*)((char**)self->unk60)[generatorIndex];
     if (!generatorChild->unk38) {
@@ -74,10 +75,10 @@ extern "C" long long sub_140b02660(Struct_140b02660_a1* self, int generatorIndex
         int unk38 = boneIndex + 1;
         if (capacity < unk38) {
             int doubledCapacity = 2 * capacity;
-            int v13 = unk38;
+            int reserveCount = unk38;
             if (unk38 < doubledCapacity)
-                v13 = doubledCapacity;
-            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&weightArray->unk30, v13, 4);
+                reserveCount = doubledCapacity;
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&weightArray->unk30, reserveCount, 4);
         }
         int addedCount = unk38 - weightArray->unk38;
         int* cursor = (int*)(&((float*)weightArray->unk30)[weightArray->unk38]);
@@ -107,10 +108,10 @@ extern "C" long long sub_140b02660(Struct_140b02660_a1* self, int generatorIndex
     long long result = weightArray->unk3C & 0x3FFFFFFF;
     if ((int)result < trimmedCount) {
         int doubledCapacity = 2 * (int)result;
-        int v23 = trimmedCount;
+        int trimReserve = trimmedCount;
         if (trimmedCount < doubledCapacity)
-            v23 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&weightArray->unk30, v23, 4);
+            trimReserve = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&weightArray->unk30, trimReserve, 4);
     }
     weightArray->unk38 = trimmedCount;
     return result;

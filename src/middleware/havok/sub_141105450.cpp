@@ -14,8 +14,8 @@ extern "C" long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefa
 
 struct Opaque_141105450_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_141105450_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_141105450(Opaque_141105450_a1* a1, Opaque_141105450_a2* a2, short nodeId /* src: GUESS (medium) */) {
-    Struct_141105450_result* result = (Struct_141105450_result*)hkbBehaviorClient_getCharacterStateById(a1, a2);
+extern "C" long long sub_141105450(Opaque_141105450_a1* clientRef /* src: GUESS (low) */, Opaque_141105450_a2* stateId /* src: GUESS (low) */, short nodeId /* src: GUESS (medium) */) {
+    Struct_141105450_result* result = (Struct_141105450_result*)hkbBehaviorClient_getCharacterStateById(clientRef, stateId);
     if (result)
         return hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(result->unkA0, nodeId, 0);
     return (long long)result;

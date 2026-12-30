@@ -3,8 +3,9 @@
 // sub_140130f30: memmove(a3, Src, a2 - Src); returns a3 + (a2 - Src)
 extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);  // 1415a97f2
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140130f30(void* Src, __int64 sourceEnd /* src: GUESS (medium) */, void* dst /* src: GUESS (medium) */) {
-    __int64 v4 = sourceEnd - (__int64)Src;
-    crt_memmove(dst, Src, (unsigned long long)v4);
-    return (__int64)dst + v4;
+    __int64 copyLength = sourceEnd - (__int64)Src;
+    crt_memmove(dst, Src, (unsigned long long)copyLength);
+    return (__int64)dst + copyLength;
 }

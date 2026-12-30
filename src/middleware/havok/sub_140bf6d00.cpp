@@ -20,6 +20,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void hkMatrixNm_setElements(unsigned int a, unsigned int b, void* c, void* d);  // 140bf8300
 
 struct Opaque_140bf6d00_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bf6d00(Struct_140bf6d00_p* self, unsigned int numRows, unsigned int numCols, Opaque_140bf6d00_a4* packed /* src: GUESS (medium) */) {
     Struct_140bf6d00_p* p = self;
     if (numCols != p->unk14 || numRows != p->unk10) {
@@ -27,10 +28,10 @@ extern "C" void sub_140bf6d00(Struct_140bf6d00_p* self, unsigned int numRows, un
         int unk08 = (int)numCols * (((int)(numRows + 3)) >> 2);
         if (capacity < unk08) {
             int doubledCapacity = 2 * capacity;
-            int v11 = unk08;
+            int newCapacity = unk08;
             if (unk08 < doubledCapacity)
-                v11 = doubledCapacity;
-            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, v11, 0x10);
+                newCapacity = doubledCapacity;
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, newCapacity, 0x10);
         }
         p->unk08 = unk08;
         p->unk10 = numRows;

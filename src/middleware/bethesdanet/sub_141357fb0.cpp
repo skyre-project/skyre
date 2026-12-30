@@ -16,10 +16,10 @@ struct Holder {
 };
 }
 
-extern "C" Holder* sub_141357fb0(Holder* self, void** a2) {
+extern "C" Holder* sub_141357fb0(Holder* self, void** source /* src: GUESS (high) */) {
     EhScope g;
-    void* v = *a2;
-    *a2 = 0;
+    void* v = *source;
+    *source = 0;
     self->p = v;
     self->vt = (void*)bnet_DeleteObject_09e30;
     return self;

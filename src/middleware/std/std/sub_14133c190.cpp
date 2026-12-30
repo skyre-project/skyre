@@ -103,15 +103,16 @@ struct FunctorScope : IAllocatorFunctor {
 };
 }
 
-extern "C" void sub_14133c190(Struct_14133c190_a1* a1, const int* a2, int64_t a3, Struct_14133c190_a4* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14133c190(Struct_14133c190_a1* owner /* src: GUESS (low) */, const int* keyId /* src: GUESS (low) */, int64_t a3, Struct_14133c190_a4* recordSet /* src: GUESS (low) */) {
     (void)a3;
-    int v6 = *a2;
+    int errorCode = *keyId;
     LocalArray arr;
-    if (!v6) {
-        Struct_14133c190_cur* cur = (Struct_14133c190_cur*)((a4->unk10 != 0) ? (char*)a4->unk00 : nullptr);
+    if (!errorCode) {
+        Struct_14133c190_cur* cur = (Struct_14133c190_cur*)((recordSet->unk10 != 0) ? (char*)recordSet->unk00 : nullptr);
         for (;;) {
-            uint32_t n = a4->unk10;
-            char* end = n ? ((char*)(a4->unk00)[(uint64_t)n].unk00) : nullptr;
+            uint32_t n = recordSet->unk10;
+            char* end = n ? ((char*)(recordSet->unk00)[(uint64_t)n].unk00) : nullptr;
             if ((char*)cur == end)
                 break;
             if (cur->unk259 == 0) {
@@ -127,10 +128,10 @@ extern "C" void sub_14133c190(Struct_14133c190_a1* a1, const int* a2, int64_t a3
             ++cur;
         }
     }
-    void* listener = a1->unk40;
+    void* listener = owner->unk40;
     if (listener) {
-        int64_t ctx = a1->unk48;
-        int32_t code = v6;
+        int64_t ctx = owner->unk48;
+        int32_t code = errorCode;
         (*(void (**)(void*, int32_t*, int64_t*, char**))(*(char**)listener + 0x10))(
             listener, &code, &ctx, &arr.data);
     }

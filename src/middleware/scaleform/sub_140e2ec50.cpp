@@ -85,7 +85,7 @@ extern "C" void GFxMovieDataDef_LoadTaskData_WaitForLoadFinish(void* p);  // 140
 extern "C" int GString_CompareNoCase(const char* a, const char* b);  // 140cfe2f0: _stricmp
 extern "C" long long GFxLoadStates_ctor_f71d0(void* mem, long long p, long long pstates, long long q);  // 140df71d0
 extern "C" long long GFxLoaderImpl_CreateMovie_LoadState_f5040(long long obj, long long fontEntry, unsigned flags, void*);  // 140df5040
-extern "C" long long GFxMovieDefBindStates_ctor_f7780(void* mem, long long a6);  // 140df7780
+extern "C" long long GFxMovieDefBindStates_ctor_f7780(void* mem, long long stateProvider);  // 140df7780
 extern "C" void GFxLoader_ctor_f24a0(void* out, long long* a, long long* b, long long* c);  // 140df24a0
 extern "C" void GFxLoader_dtor(void* v);  // 140df2580
 extern "C" void GFxLoader_SetResourceLib(void* v, long long x);  // 140df3300
@@ -100,6 +100,7 @@ typedef long long (*SlotFn)(void*, int);
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140e2ec50(GFxFontLib* self, GFxFontLib__FontResult* presult, const char* name, int fontFlags, GFxMovieDefImpl* puserDef, void** pstates, GFxResourceWeakLib* pweakLib) {
     Struct_140e2e950* impl = (Struct_140e2e950*)self->pImpl;
     if (!impl)
@@ -111,33 +112,33 @@ extern "C" unsigned int sub_140e2ec50(GFxFontLib* self, GFxFontLib__FontResult* 
     unsigned char isFound = 0;
     unsigned curUnk10 = 0;
     long long pdata[2];
-    long long v37[4];
+    long long tempLoader[4];
     long long pfileOpener, zlib, pjpeg;
     if (!impl->unk08)
         return (unsigned int)(bool)(false);
     while (!isFound) {
         pmd = (Struct_140e2ec50_v12*)((long long*)impl->unk00)[index];
         GFxMovieDataDef_LoadTaskData_WaitForLoadFinish(pmd->unk40);
-        Struct_140e2ec50_v15* v15 = (Struct_140e2ec50_v15*)*(long long*)&((GFxMovieDataDef__LoadTaskData*)pmd->unk40)->BindData_pFonts;
-        if (v15) {
+        Struct_140e2ec50_v15* fontEntry = (Struct_140e2ec50_v15*)*(long long*)&((GFxMovieDataDef__LoadTaskData*)pmd->unk40)->BindData_pFonts;
+        if (fontEntry) {
             int styleMask = 3;
             if (fontFlags & 0x300)
                 styleMask = 0x303;
             int checkedMask = (fontFlags & 0x10) | styleMask;
             for (;;) {
-                Struct_140e2ec50_v18* unk08 = (Struct_140e2ec50_v18*)v15->unk08;
+                Struct_140e2ec50_v18* unk08 = (Struct_140e2ec50_v18*)fontEntry->unk08;
                 if (((unsigned)checkedMask & unk08->unk1C) == (unsigned)(fontFlags & 0x313)) {
-                    const char* v19 = (*(NameFn*)(unk08->unk00)->unk78)(unk08);
-                    if (!GString_CompareNoCase(v19, name))
+                    const char* entryName = (*(NameFn*)(unk08->unk00)->unk78)(unk08);
+                    if (!GString_CompareNoCase(entryName, name))
                         break;
                 }
-                v15 = v15->unk18;
-                if (!v15) {
+                fontEntry = fontEntry->unk18;
+                if (!fontEntry) {
                     unk10 = curUnk10;
                     goto next;
                 }
             }
-            unk10 = v15->unk10;
+            unk10 = fontEntry->unk10;
             isFound = 1;
             curUnk10 = unk10;
         }
@@ -167,26 +168,26 @@ extern "C" unsigned int sub_140e2ec50(GFxFontLib* self, GFxFontLib__FontResult* 
         pjpeg = (*(SlotFn*)((char*)*pstates + 0x18))(pstates, 0x1d);
         zlib = (*(SlotFn*)((char*)*pstates + 0x18))(pstates, 0x1e);
         pfileOpener = (*(SlotFn*)((char*)*pstates + 0x18))(pstates, 0xa);
-        GFxLoader_ctor_f24a0(v37, &pfileOpener, &zlib, &pjpeg);
+        GFxLoader_ctor_f24a0(tempLoader, &pfileOpener, &zlib, &pjpeg);
         if (pfileOpener)
             RefCountImpl_Release((void*)pfileOpener);
         if (zlib)
             RefCountImpl_Release((void*)zlib);
         if (pjpeg)
             RefCountImpl_Release((void*)pjpeg);
-        GFxLoader_SetResourceLib(v37, (long long)pweakLib->pStrongLib);
+        GFxLoader_SetResourceLib(tempLoader, (long long)pweakLib->pStrongLib);
         void* heap = GMemory_pGlobalHeap;
-        void* v23 = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x58, 0);
+        void* bindMemory = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x58, 0);
         long long movieDefBindStates;
-        if (v23)
-            movieDefBindStates = GFxMovieDefBindStates_ctor_f7780(v23, (long long)pstates);
+        if (bindMemory)
+            movieDefBindStates = GFxMovieDefBindStates_ctor_f7780(bindMemory, (long long)pstates);
         else
             movieDefBindStates = 0;
         heap = GMemory_pGlobalHeap;
         void* statesMemory = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x98, 0);
         long long loadStates;
         if (statesMemory)
-            loadStates = GFxLoadStates_ctor_f71d0(statesMemory, v37[1], (long long)pstates, movieDefBindStates);
+            loadStates = GFxLoadStates_ctor_f71d0(statesMemory, tempLoader[1], (long long)pstates, movieDefBindStates);
         else
             loadStates = 0;
         movie = (Struct_140e2ec50_v10*)GFxLoaderImpl_CreateMovie_LoadState_f5040(loadStates, (long long)pmd, 1u, 0);
@@ -194,7 +195,7 @@ extern "C" unsigned int sub_140e2ec50(GFxFontLib* self, GFxFontLib__FontResult* 
             RefCountImpl_Release((void*)loadStates);
         if (movieDefBindStates)
             RefCountImpl_Release((void*)movieDefBindStates);
-        GFxLoader_dtor(v37);
+        GFxLoader_dtor(tempLoader);
     }
     unsigned char result = 0;
     if (movie) {

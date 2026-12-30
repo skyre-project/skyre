@@ -19,18 +19,18 @@ static_assert(sizeof(Struct_141375120_a1) == 0x11F0, "Struct_141375120_a1 layout
 extern "C" __declspec(dllimport) int WinHttpCloseHandle(void* h);
 extern "C" __declspec(dllimport) unsigned int GetLastError(void);
 
-extern "C" void sub_141375120(Struct_141375120_a1* a1) {
-    if (a1->unk218) {
-        char v = _InterlockedExchange8((char*)&a1->unk11E8, 1);
-        if (!v && !WinHttpCloseHandle(a1->unk218)) {
+extern "C" void sub_141375120(Struct_141375120_a1* self /* src: GUESS (medium) */) {
+    if (self->unk218) {
+        char v = _InterlockedExchange8((char*)&self->unk11E8, 1);
+        if (!v && !WinHttpCloseHandle(self->unk218)) {
             unsigned int e = GetLastError();
-            if (!a1->unk224) {
+            if (!self->unk224) {
                 if (e) {
-                    a1->unk224 = e;
-                    sub_141375120(a1);
+                    self->unk224 = e;
+                    sub_141375120(self);
                 }
             }
-            _InterlockedExchange8((char*)&a1->unk11E9, 0);
+            _InterlockedExchange8((char*)&self->unk11E9, 0);
         }
     }
 }

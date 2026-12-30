@@ -17,7 +17,7 @@ struct Struct_140d2bed0_a1 {
 static_assert(sizeof(Struct_140d2bed0_a1) == 0x20, "Struct_140d2bed0_a1 layout");
 }
 
-extern "C" long long G_Format(void* src, const char* fmt, long long a3, unsigned long long* extra);  // 140d1ad40
+extern "C" long long G_Format(void* src, const char* fmt, long long formatCtx, unsigned long long* extra);  // 140d1ad40
 
 namespace {
 struct FormatBuffer {
@@ -32,14 +32,14 @@ struct StrView {
 };
 }
 
-extern "C" void sub_140d2bed0(Struct_140d2bed0_a1* a1, const char* format /* src: GUESS (low) */, ...) {
+extern "C" void sub_140d2bed0(Struct_140d2bed0_a1* logHolder /* src: GUESS (high) */, const char* format /* src: GUESS (low) */, ...) {
     va_list va;
     va_start(va, format);
-    void* logger = a1->pLog;
+    void* logger = logHolder->pLog;
     if (logger) {
         const char* msg = format;
         char buf[256];
-        if (a1->UseSuffix) {
+        if (logHolder->UseSuffix) {
             unsigned long long len = -1;
             do {
                 ++len;
@@ -54,8 +54,8 @@ extern "C" void sub_140d2bed0(Struct_140d2bed0_a1* a1, const char* format /* src
             fb.type = 2;
             sv.len = adjLen;
             fb.size = 0x100;
-            G_Format(&fb, "{0} : {1}\n", (long long)&sv, &a1->LogSuffix);
-            logger = a1->pLog;
+            G_Format(&fb, "{0} : {1}\n", (long long)&sv, &logHolder->LogSuffix);
+            logger = logHolder->pLog;
             msg = buf;
         }
         (*(void (**)(void*, int, const char*, va_list))(*(char**)logger + 8))(logger, 0x21, msg, va);

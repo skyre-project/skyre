@@ -6,12 +6,12 @@
 #include <stdint.h>
 #include <stddef.h>
 
-extern "C" void* sub_1413c4f30(void* self, long long* a2, long long a3) {
+extern "C" void* sub_1413c4f30(void* self, long long* source /* src: GUESS (medium) */, long long tag /* src: GUESS (medium) */) {
     try {
-        long long v = *a2;
-        *a2 = 0;
+        long long v = *source;
+        *source = 0;
         *(long long*)self = v;
-        ((long long*)self)[1] = a3;
+        ((long long*)self)[1] = tag;
         return self;
     } catch (...) {
         throw;

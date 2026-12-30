@@ -13,7 +13,7 @@ extern "C" char GFxMovieRoot_InvokeAliasArgs(GFxMovieRoot* self, void* pmethodNa
 extern "C" char GFxSprite_InvokeArgs(GFxSprite* t, void* methodName, char* buf, const char* fmt, va_list va);  // 140d62fb0
 extern "C" void GFxMovieRoot_ASValue2GFxValue(GFxMovieRoot* a1, void* r, char* buf, void* tag);  // 140cf3700
 
-extern "C" char sub_140d4b070(GFxMovieRoot* self /* src: GUESS (medium) */, void* a2, GFxValue* tag /* src: GUESS (medium) */, const char* fmt, ...) {
+extern "C" char sub_140d4b070(GFxMovieRoot* self /* src: GUESS (medium) */, void* methodName /* src: GUESS (high) */, GFxValue* tag /* src: GUESS (medium) */, const char* fmt, ...) {
     if (!self->pLevel0Movie)
         return 0;
     va_list va;
@@ -22,10 +22,10 @@ extern "C" char sub_140d4b070(GFxMovieRoot* self /* src: GUESS (medium) */, void
     buf[0] = 0;
     char r;
     GFxMovieRoot__InvokeAliasInfo* h;
-    if (self->pInvokeAliases && (h = GFxMovieRoot_ResolveInvokeAlias(self, a2)) != 0)
-        r = GFxMovieRoot_InvokeAliasArgs(self, a2, h, buf, fmt, va);
+    if (self->pInvokeAliases && (h = GFxMovieRoot_ResolveInvokeAlias(self, methodName)) != 0)
+        r = GFxMovieRoot_InvokeAliasArgs(self, methodName, h, buf, fmt, va);
     else
-        r = GFxSprite_InvokeArgs(self->pLevel0Movie, a2, buf, fmt, va);
+        r = GFxSprite_InvokeArgs(self->pLevel0Movie, methodName, buf, fmt, va);
     if (r && tag) {
         GFxSprite* t = self->pLevel0Movie;
         void* v = ((void* (*)(void*))t->vtbl->vf1C)(t);

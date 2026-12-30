@@ -888,8 +888,8 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
     // pick the rotation column with the largest |z| (sign-corrected)
     float vx, vy, vz, sgn;  // src: GUESS (low) (picked column and its sign)
     {
-        float a0 = fabsf(M.m[6]), a1 = fabsf(M.m[7]), a2 = fabsf(M.m[8]);  // src: GUESS (low) (|z| of each column)
-        if (a0 > a1) {
+        float a0 = fabsf(M.m[6]), obstacleData = fabsf(M.m[7]), a2 = fabsf(M.m[8]);  // src: GUESS (low) (|z| of each column)
+        if (a0 > obstacleData) {
             if (a0 > a2) {
                 vx = M.m[1];
                 sgn = M.m[6];
@@ -897,7 +897,7 @@ bool NavMeshObstacleManager::UpdateObstacleData(BSNavmeshObstacleData* self) {
                 vz = M.m[7];
                 goto picked;
             }
-        } else if (a1 > a2) {
+        } else if (obstacleData > a2) {
             vx = M.m[2];
             sgn = M.m[7];
             vy = M.m[5];

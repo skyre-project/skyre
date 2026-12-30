@@ -5,9 +5,10 @@
 extern "C" void hkbModifierUtils_modify(void*, void*, void*);  // 140aeef80
 
 struct Opaque_140b137c0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b137c0(hkbModifierList* a1, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */, Opaque_140b137c0_a3* inOut /* name src: FO4_PDB */) {
-    long long v3 = a1->modifiers.size;
-    for (long long i = 0; i < v3; ++i) {
-        hkbModifierUtils_modify(context, (((void**)a1->modifiers.data))[i], inOut);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140b137c0(hkbModifierList* list /* src: GUESS (high) */, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */, Opaque_140b137c0_a3* inOut /* name src: FO4_PDB */) {
+    long long modCount = list->modifiers.size;
+    for (long long i = 0; i < modCount; ++i) {
+        hkbModifierUtils_modify(context, (((void**)list->modifiers.data))[i], inOut);
     }
 }

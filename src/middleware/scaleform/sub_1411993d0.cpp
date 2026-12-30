@@ -25,11 +25,11 @@ extern "C" void png_warning_a16f0(char* obj, const char* s);  // 1411a16f0
 extern "C" void png_error(char* obj, const char* s);  // 1411a14b0
 extern "C" void* png_malloc(char* ctx, unsigned size);  // 1411a6f40
 
-extern "C" void sub_1411993d0(Struct_1411993d0_b* b, unsigned edx, unsigned char a3) {
+extern "C" void sub_1411993d0(Struct_1411993d0_b* b, unsigned edx, unsigned char filterType /* src: GUESS (medium) */) {
     if (!b)
         return;
     if (((b->unk410 & 4) && edx == 0x40) || !edx) {
-        switch (a3) {
+        switch (filterType) {
         case 0:
             goto L7;
         case 1:
@@ -52,7 +52,7 @@ extern "C" void sub_1411993d0(Struct_1411993d0_b* b, unsigned edx, unsigned char
             b->unk255 = 8;
             break;
         default:
-            b->unk255 = a3;
+            b->unk255 = filterType;
             break;
         }
         if (b->unk200) {

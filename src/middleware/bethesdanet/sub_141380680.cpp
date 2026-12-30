@@ -62,7 +62,8 @@ __forceinline void fs_init(FixedStr* s) {
 
 }  // namespace
 
-extern "C" long long sub_141380680(Struct_141380680_a1* a1, HttpResponse* response /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141380680(Struct_141380680_a1* self /* src: GUESS (medium) */, HttpResponse* response /* src: GUESS (low) */) {
     long long span[3];
     long long* r = bnet_HttpResponse_GetErrorMessage((char*)response, span);
 
@@ -116,7 +117,7 @@ extern "C" long long sub_141380680(Struct_141380680_a1* a1, HttpResponse* respon
     FixedString_Append_8baf0((char*)&s1, acc.data, acc.len);
     fs_init(&s2);
 
-    Struct_141380680_dst* dst = (Struct_141380680_dst*)a1->unk23028;
+    Struct_141380680_dst* dst = (Struct_141380680_dst*)self->unk23028;
     dst->unk98 = f0;
     *(int*)((char*)&dst->unk98 + 4) = f4;
     *(unsigned long long*)((char*)&dst->unkA0 + 8) = 0;
@@ -127,8 +128,8 @@ extern "C" long long sub_141380680(Struct_141380680_a1* a1, HttpResponse* respon
     ((char*)dst)[0x2b0 + 0x10] = 0;
     FixedString_Append_8baf0((char*)&dst->unk2B0, s2.data, s2.len);
 
-    Struct_141380680_vtbl* vtbl = (Struct_141380680_vtbl*)a1->unk00;
-    long long v16 = ((long long (*)(void*, unsigned int, unsigned int))(vtbl->unk28))(
-        a1, response->status, response->code);
-    return ((long long (*)(void*, long long))(vtbl->unk30))(a1, v16);
+    Struct_141380680_vtbl* vtbl = (Struct_141380680_vtbl*)self->unk00;
+    long long answer = ((long long (*)(void*, unsigned int, unsigned int))(vtbl->unk28))(
+        self, response->status, response->code);
+    return ((long long (*)(void*, long long))(vtbl->unk30))(self, answer);
 }

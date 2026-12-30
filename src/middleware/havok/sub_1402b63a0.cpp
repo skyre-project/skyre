@@ -8,9 +8,9 @@ struct Obj_sub_1402b63a0 {
     void* __vftable;
 };
 }
-extern "C" void* sub_1402b63a0(Obj_sub_1402b63a0* a1, char a2) {
-    a1->__vftable = hkBaseObject_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 8);
-    return a1;
+extern "C" void* sub_1402b63a0(Obj_sub_1402b63a0* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    self->__vftable = hkBaseObject_vftable;
+    if ((deleteFlags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 8);
+    return self;
 }

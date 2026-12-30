@@ -10,12 +10,12 @@ struct Struct_1413dcef0_a1 {
 static_assert(sizeof(Struct_1413dcef0_a1) == 0x18, "Struct_1413dcef0_a1 layout");
 }
 
-extern "C" int sub_1413dcef0(Struct_1413dcef0_a1* a1) {
-    char r = (*(char (**)(void*))(*(char**)a1 + 0x70))(a1);
+extern "C" int sub_1413dcef0(Struct_1413dcef0_a1* self /* src: GUESS (medium) */) {
+    char r = (*(char (**)(void*))(*(char**)self + 0x70))(self);
     if (r) {
-        r = _InterlockedExchange8((char*)&a1->unk11, 1);
+        r = _InterlockedExchange8((char*)&self->unk11, 1);
         if (!r)
-            return (*(char (**)(void*))(*(char**)a1 + 0x20))(a1);
+            return (*(char (**)(void*))(*(char**)self + 0x20))(self);
     }
     return r;
 }

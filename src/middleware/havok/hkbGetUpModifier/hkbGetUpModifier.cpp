@@ -15,12 +15,13 @@ static_assert(sizeof(Struct_140b0fe50_a1) == 0x80, "Struct_140b0fe50_a1 layout")
 struct Opaque_140b0fe70_a2;
 
 // sub_140b0fe50  name: hkbGetUpModifier::Activate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x4 of hkbNode; the name our header has for it from CommonLib; LE: activate)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b0fe50: marks +0x78 as 1, clears +0x70, and returns 0.
 uint64_t hkbGetUpModifier::Activate_140b0fe50() {
     SKD_FN(140b0fe50);
-    Struct_140b0fe50_a1* a1 = (Struct_140b0fe50_a1*)this;
-    a1->unk78 = 1;
-    a1->unk70 = 0;
+    Struct_140b0fe50_a1* self = (Struct_140b0fe50_a1*)this;
+    self->unk78 = 1;
+    self->unk70 = 0;
     return 0;
 }
 

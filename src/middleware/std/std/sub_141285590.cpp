@@ -15,12 +15,13 @@ struct Context141285590 {
 };
 }  // namespace
 
-extern "C" void sub_141285590(Context141285590* self /* src: GUESS (medium) */, const int* a2, void* unusedArg /* src: GUESS (low) */, const char* const* textPtr /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141285590(Context141285590* self /* src: GUESS (medium) */, const int* keyId /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, const char* const* textPtr /* src: GUESS (medium) */) {
     (void)unusedArg;
-    int errorCode = *a2;
-    const char* v6 = *textPtr;
+    int errorCode = *keyId;
+    const char* messageText = *textPtr;
     *self->outVal = errorCode;
-    if (!errorCode && v6 && *v6) {
-        BSString_Set_0d710(self->outStr, v6, 0);
+    if (!errorCode && messageText && *messageText) {
+        BSString_Set_0d710(self->outStr, messageText, 0);
     }
 }

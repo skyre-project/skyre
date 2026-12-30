@@ -31,10 +31,10 @@ struct ShLockGuard {
 };
 }
 
-extern "C" char* sub_141308af0(Struct_141308af0_a1* a1) {
-    ShLockGuard g((char*)&a1->unk18);
-    char* rdi = a1->unk60;
-    if (a1->unk70 == rdi)
-        rdi = (char*)&a1->unk80;
+extern "C" char* sub_141308af0(Struct_141308af0_a1* self /* src: GUESS (medium) */) {
+    ShLockGuard g((char*)&self->unk18);
+    char* rdi = self->unk60;
+    if (self->unk70 == rdi)
+        rdi = (char*)&self->unk80;
     return rdi;
 }

@@ -21,17 +21,17 @@ struct Tmp {
 };
 }
 
-extern "C" __int64 sub_140b3a5b0(hkpPlaneShape* a1, hkpShapeRayCastInput* a2 /* src: LE_MAP */, hkpCdBody* a3, hkpRayHitCollector* a4) {
+extern "C" __int64 sub_140b3a5b0(hkpPlaneShape* shape /* src: GUESS (medium) */, hkpShapeRayCastInput* rayIn /* src: LE_MAP */, hkpCdBody* body /* src: GUESS (medium) */, hkpRayHitCollector* collector /* src: GUESS (medium) */) {
     Tmp t;
-    char* flag = (char*)&a1;
-    t.v10 = a4->earlyOutHitFraction;
+    char* flag = (char*)&shape;
+    t.v10 = collector->earlyOutHitFraction;
     *(unsigned long long*)t.v11 = 0xFFFFFFFFFFFFFFFFULL;
     t.v13 = 0;
     t.v12 = 0xFFFFFFFFu;
-    __int64 result = ((__int64 (*)(void*, char*, void*, void*))(*(hkpPlaneShape_vtbl**)a1)->castRayImpl)(a1, flag, a2, &t.v9);
+    __int64 result = ((__int64 (*)(void*, char*, void*, void*))(*(hkpPlaneShape_vtbl**)shape)->castRayImpl)(shape, flag, rayIn, &t.v9);
     if (*flag) {
-        hkMatrix3_TransformVector(&t.v9, a3->motion, &t.v9);
-        return ((__int64 (*)(void*, void*, void*))(*(hkpRayHitCollector_vtbl**)a4)->addRayHit)(a4, a3, &t.v9);
+        hkMatrix3_TransformVector(&t.v9, body->motion, &t.v9);
+        return ((__int64 (*)(void*, void*, void*))(*(hkpRayHitCollector_vtbl**)collector)->addRayHit)(collector, body, &t.v9);
     }
     return result;
 }

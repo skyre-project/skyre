@@ -32,18 +32,19 @@ struct CtxV {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413ff560(char* json /* src: GUESS (low) */, Struct_1413ff560_a2* bundle /* src: GUESS (low) */, char* out /* src: GUESS (medium) */, char* object /* src: GUESS (low) */) {
-    CtxV v8;
-    const char* v9;
+    CtxV orderContext;
+    const char* dataNode;
     *(unsigned long long*)out = 0;
-    v8.a1 = json;
-    v8.a4 = object;
-    v8.a3 = out;
-    v8.name = "ConvertCuratedListBundleData";
-    if (!ReadJsonUInt64(&v8, "order", &bundle->unkAC70, 0, 0))
+    orderContext.a1 = json;
+    orderContext.a4 = object;
+    orderContext.a3 = out;
+    orderContext.name = "ConvertCuratedListBundleData";
+    if (!ReadJsonUInt64(&orderContext, "order", &bundle->unkAC70, 0, 0))
         return;
-    if (!((unsigned int (*)(char*, char*, char*))FindJsonMemberDefault)(json, "data", (char*)&v9)) {
-        bnet_Mods_ConvertBundle(v9, (char*)bundle, out, object);
+    if (!((unsigned int (*)(char*, char*, char*))FindJsonMemberDefault)(json, "data", (char*)&dataNode)) {
+        bnet_Mods_ConvertBundle(dataNode, (char*)bundle, out, object);
         return;
     }
     FixedText512_Format(object, "%s: \"%s\" not found in JSON", "ConvertCuratedListBundleData", "data");

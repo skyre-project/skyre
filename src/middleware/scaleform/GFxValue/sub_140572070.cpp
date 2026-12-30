@@ -33,7 +33,7 @@ struct BSStr {
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" long long ContentMenu_ShowSpinner(char* a1, long long a2);  // 140570330
+extern "C" long long ContentMenu_ShowSpinner(char* menu, long long payload);  // 140570330
 extern "C" void ContentMenu_OnLoginError(char* a1, unsigned code);  // 1405727a0
 extern "C" long long sub_1405f6770(long long self, unsigned requestId, const char** name);
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -71,8 +71,8 @@ struct QuickAccountReq {
 };
 }
 
-extern "C" void sub_140572070(Struct_140572070_a1* a1, Struct_140571400* a2, bool a3) {
-    ContentMenu_ShowSpinner((char*)a1, (long long)"$Creating quick account...");
+extern "C" void sub_140572070(Struct_140572070_a1* menu /* src: GUESS (medium) */, Struct_140571400* a2, bool a3) {
+    ContentMenu_ShowSpinner((char*)menu, (long long)"$Creating quick account...");
     QuickAccountReq req;
     const char* src;
     if ((a2->unk08 >> 6) & 1)
@@ -81,11 +81,11 @@ extern "C" void sub_140572070(Struct_140572070_a1* a1, Struct_140571400* a2, boo
         src = (const char*)a2->unk10;
     BSString_Set_0d710(&req.s0, src, 0);
     req.flag = a3;
-    for (unsigned int i = 0; i < a1->unkC0; ++i) {
-        char* base = (char*)a1->unkB0;
+    for (unsigned int i = 0; i < menu->unkC0; ++i) {
+        char* base = (char*)menu->unkB0;
         QuickAccountReq_AddLegalDocument(&req, ((Struct_140572070_base_el*)base)[(unsigned long long)i].unk00);
     }
     if (sub_1405f6770(g_pRequester, 0x6A, (const char**)&req) == -1) {
-        ContentMenu_OnLoginError((char*)a1, 0x1E);
+        ContentMenu_OnLoginError((char*)menu, 0x1E);
     }
 }

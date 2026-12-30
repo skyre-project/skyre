@@ -33,26 +33,27 @@ static_assert(sizeof(Struct_140def990_a1) == 0xB8, "Struct_140def990_a1 layout")
 
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140def990(GFxDisplayContext* self) {
-    GFxDisplayContext* a1 = self;
+    GFxDisplayContext* displayContext = self;
     long long result;
     Struct_140def990_v* v;
 
-    v = (Struct_140def990_v*)a1->pWeakLib;
+    v = (Struct_140def990_v*)displayContext->pWeakLib;
     if (v) RefCountImpl_Release(v);
-    v = (Struct_140def990_v*)a1->pMeshCacheManager;
+    v = (Struct_140def990_v*)displayContext->pMeshCacheManager;
     if (v) RefCountImpl_Release(v);
-    v = (Struct_140def990_v*)a1->pLog;
+    v = (Struct_140def990_v*)displayContext->pLog;
     if (v) RefCountImpl_Release(v);
-    v = (Struct_140def990_v*)a1->pFontCacheManager;
+    v = (Struct_140def990_v*)displayContext->pFontCacheManager;
     if (v) RefCountImpl_Release(v);
-    v = (Struct_140def990_v*)a1->pImageCreator;
+    v = (Struct_140def990_v*)displayContext->pImageCreator;
     if (v) RefCountImpl_Release(v);
-    v = (Struct_140def990_v*)a1->pGradientParams;
+    v = (Struct_140def990_v*)displayContext->pGradientParams;
     if (v) RefCountImpl_Release(v);
-    v = (Struct_140def990_v*)a1->pRenderConfig;
+    v = (Struct_140def990_v*)displayContext->pRenderConfig;
     if (v) RefCountImpl_Release(v);
-    v = (Struct_140def990_v*)(a1->pFilterRTT);
+    v = (Struct_140def990_v*)(displayContext->pFilterRTT);
     if (v) {
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&v->unk08, -1);
         if ((unsigned int)result == 1)

@@ -48,6 +48,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_ctor_0bc90(char* a, char* b);  // 140d0bc90
 extern "C" void GASAsBroadcaster_BroadcastMessage(char* self, char* base, void* ref, int one, int idx);  // 140db8f50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140d85f20(GASMovieClipLoader* self, GASEnvironment* environment, GFxASCharacter* asCharacter) {
     *(long long*)&environment->Stack += 0x20;
     GFxTaggedValueSlot* stack = environment->Stack;
@@ -61,9 +62,9 @@ extern "C" char* sub_140d85f20(GASMovieClipLoader* self, GASEnvironment* environ
     char* pthis = self ? (char*)((Struct_140d85f20_a1*)self)->unk20 : (char*)0;
     ++constStringNode->unk10;
     GASAsBroadcaster_BroadcastMessage((char*)environment, pthis, &constStringNode, 1, firstArgBottomIndex);
-    char* v9 = (char*)constStringNode;
+    char* nameNode = (char*)constStringNode;
     if ((constStringNode->unk10)-- == 1)
-        GASStringNode_ReleaseNode((Obj*)v9);
+        GASStringNode_ReleaseNode((Obj*)nameNode);
     GASValue_dtor((char*)environment->Stack);
     *(long long*)&environment->Stack -= 0x20;
     char* result = (char*)environment->Stack;

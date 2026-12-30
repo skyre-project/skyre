@@ -16,12 +16,12 @@ extern "C" unsigned long long socket_ac76c(int, int, int);  // 140eac76c
 
 // sub_140abaa80  name: hkBsdSocket::hkBsdSocket  // src: EXE (RTTI hkBsdSocket; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140abaa80: hkBsdSocket-style ctor: base init, store handle at +0x40, set vftable, call sub_140abb1f0 if arg == -1, return this.
-void* hkBsdSocket::ctor(long long a2) {
+void* hkBsdSocket::ctor(long long handle /* src: GUESS (high) */) {
     SKD_FN(140abaa80);
     hkSocket_ctor(this);
-    this->socket = a2;
+    this->socket = handle;
     *(char**)this = hkBsdSocket_vftable;
-    if (a2 == -1)
+    if (handle == -1)
         this->createSocket();
     return this;
 }

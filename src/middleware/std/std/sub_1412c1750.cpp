@@ -65,7 +65,8 @@ struct Guard {
 }
 
 // Builds a searchResultHandler ref-count object in place at a1 and returns it.
-extern "C" char* sub_1412c1750(Struct_1412c1750_a1* self /* src: GUESS (medium) */, Struct_1412c1750_a2* a2, int* a3, long long* pva /* src: GUESS (low) */, char** a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char* sub_1412c1750(Struct_1412c1750_a1* self /* src: GUESS (medium) */, Struct_1412c1750_a2* handlerSource /* src: GUESS (low) */, int* tagCode /* src: GUESS (low) */, long long* pva /* src: GUESS (low) */, char** descSource /* src: GUESS (low) */) {
     self->unk08 = 1;
     self->unk0C = 1;
     self->unk00 = std_Ref_count_obj_BSPlatform_searchResultHandler_vftable;
@@ -76,14 +77,14 @@ extern "C" char* sub_1412c1750(Struct_1412c1750_a1* self /* src: GUESS (medium) 
     g.buf = buf;
     unk10->unk38 = nullptr;
     char* copy = nullptr;
-    char* obj38 = a2->unk38;
+    char* obj38 = handlerSource->unk38;
     if (obj38) {
         copy = (*(char* (**)(void*, void*))(*(char**)obj38))(obj38, buf);
         g.obj = copy;
     }
-    char* v11 = *a5;
+    char* descText = *descSource;
     long long unk48 = *pva;
-    int unk40 = *a3;
+    int unk40 = *tagCode;
     unk10->unk38 = nullptr;
     if (copy) {
         char* r = (*(char* (**)(void*, void*))(*(char**)copy))(copy, unk10);
@@ -100,7 +101,7 @@ extern "C" char* sub_1412c1750(Struct_1412c1750_a1* self /* src: GUESS (medium) 
     unk10->unk90 = nullptr;
     unk10->unk98 = 0;
     BSString_Set_0d710((BSStr*)&unk10->unk90, str_NoDescription, 0);
-    if (v11)
-        BSString_Set_0d710((BSStr*)&unk10->unk90, v11, 0);
+    if (descText)
+        BSString_Set_0d710((BSStr*)&unk10->unk90, descText, 0);
     return (char*)self;
 }

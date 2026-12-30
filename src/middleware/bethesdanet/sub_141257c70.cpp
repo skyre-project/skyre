@@ -14,24 +14,24 @@ static_assert(sizeof(Struct_141257c70_a5) == 0x40, "Struct_141257c70_a5 layout")
 
 extern "C" long long sub_141292a50(char* a, long long b, long long c, void* d);
 
-extern "C" long long sub_141257c70(char* a1, char* object /* src: GUESS (low) */, long long a3, long long a4, Struct_141257c70_a5* a5) {
+extern "C" long long sub_141257c70(char* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, long long requestFirst /* src: GUESS (medium) */, long long requestSecond /* src: GUESS (medium) */, Struct_141257c70_a5* callbackHolder /* src: GUESS (medium) */) {
     alignas(8) unsigned char v10_ff[0x40];  // frame_fix: retail frame object v10 (v10,v11), class 25
     typedef char v10_ff_t[0x38];
     v10_ff_t& buffer = *reinterpret_cast<v10_ff_t*>(v10_ff + 0x0);
     typedef volatile long long v11_ff_t;
     v11_ff_t& copy = *reinterpret_cast<v11_ff_t*>(v10_ff + 0x38);
     long long requestMarketplaceById = -1;
-    if (a1[9]) {
+    if (self[9]) {
         copy = 0;
-        void** unk38 = (void**)a5->unk38;
+        void** unk38 = (void**)callbackHolder->unk38;
         if (unk38)
             copy = ((long long (*)(void*, void*))(*(void***)unk38)[0])(unk38, buffer);
-        requestMarketplaceById = sub_141292a50(object, a3, a4, buffer);
+        requestMarketplaceById = sub_141292a50(object, requestFirst, requestSecond, buffer);
     }
-    char* function = (char*)a5->unk38;
+    char* function = (char*)callbackHolder->unk38;
     if (function) {
-        (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)a5);
-        a5->unk38 = 0;
+        (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callbackHolder);
+        callbackHolder->unk38 = 0;
     }
     return requestMarketplaceById;
 }

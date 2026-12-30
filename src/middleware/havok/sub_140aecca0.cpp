@@ -14,19 +14,20 @@ struct Struct_140aecca0_p {
 };
 static_assert(sizeof(Struct_140aecca0_p) == 0x18, "Struct_140aecca0_p layout");
 }
-extern "C" bool sub_140aecca0(Struct_140aecca0_p* a1, long long, long long, unsigned) {
-    Struct_140aecca0_p* p = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" bool sub_140aecca0(Struct_140aecca0_p* bits /* src: GUESS (high) */, long long, long long, unsigned) {
+    Struct_140aecca0_p* p = bits;
     int n = p->numBits - 1;
     int w = n >> 5;
     if (w > 0) {
-        unsigned* v4 = (unsigned int*)p->words;
-        s64 v5 = 0;
+        unsigned* wordPtr = (unsigned int*)p->words;
+        s64 wordIdx = 0;
         do {
-            if (*v4 != 0xFFFFFFFFu)
+            if (*wordPtr != 0xFFFFFFFFu)
                 return false;
-            ++v5;
-            ++v4;
-        } while (v5 < w);
+            ++wordIdx;
+            ++wordPtr;
+        } while (wordIdx < w);
     }
     if (((n + 0x1f) >> 5) == w)
         return true;

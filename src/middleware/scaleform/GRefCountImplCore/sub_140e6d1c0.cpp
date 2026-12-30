@@ -51,27 +51,27 @@ struct Struct_140e6d1c0_ne {
 static_assert(sizeof(Struct_140e6d1c0_ne) == 0x28, "Struct_140e6d1c0_ne layout");
 }
 typedef unsigned long long u64;
-extern "C" void GHashSetBase_setRawCapacity_73250(void* a1, u64 heapAddr, u64 a3);  // 140e73250
-extern "C" u64 sub_140e6d1c0(u64* a1, u64 heapAddr /* src: GUESS (medium) */, u64* a3) {
-    u64 h = *a3 ^ (*a3 >> 6);
-    Struct_140e6d1c0_t* t = (Struct_140e6d1c0_t*)*a1;
+extern "C" void GHashSetBase_setRawCapacity_73250(void* table, u64 heapAddr, u64 count);  // 140e73250
+extern "C" u64 sub_140e6d1c0(u64* tableRef /* src: GUESS (low) */, u64 heapAddr /* src: GUESS (medium) */, u64* keyPtr /* src: GUESS (low) */) {
+    u64 h = *keyPtr ^ (*keyPtr >> 6);
+    Struct_140e6d1c0_t* t = (Struct_140e6d1c0_t*)*tableRef;
     if (t) {
         u64 m = t->unk08;
         if (5 * (u64)t->unk00 > 4 * m + 4)
-            GHashSetBase_setRawCapacity_73250(a1, heapAddr, 2 * m + 2);
+            GHashSetBase_setRawCapacity_73250(tableRef, heapAddr, 2 * m + 2);
     } else {
-        GHashSetBase_setRawCapacity_73250(a1, heapAddr, 8);
+        GHashSetBase_setRawCapacity_73250(tableRef, heapAddr, 8);
     }
-    Struct_140e6d1c0_tb* tb = (Struct_140e6d1c0_tb*)*a1;
+    Struct_140e6d1c0_tb* tb = (Struct_140e6d1c0_tb*)*tableRef;
     u64 idx = (u64)tb->unk08 & h;
     ++tb->unk00;
-    tb = (Struct_140e6d1c0_tb*)*a1;
+    tb = (Struct_140e6d1c0_tb*)*tableRef;
     Struct_140e6d1c0_e* e = (Struct_140e6d1c0_e*)((Struct_140e6d1c0_tb_el*)tb)[idx].unk00;
     u64 next = e->unk10;
     u64 result;
     if (next == 0xFFFFFFFFFFFFFFFEull) {
         e->unk10 = 0xFFFFFFFFFFFFFFFFull;
-        result = *a3;
+        result = *keyPtr;
     } else {
         u64 j = idx;
         do {
@@ -83,7 +83,7 @@ extern "C" u64 sub_140e6d1c0(u64* a1, u64 heapAddr /* src: GUESS (medium) */, u6
             ne->unk10 = next;
             ne->unk18 = e->unk18;
             ne->unk20 = e->unk20;
-            result = *a3;
+            result = *keyPtr;
             e->unk10 = j;
         } else {
             u64* p = &((unsigned long long*)tb)[3 * hv + 2];
@@ -93,7 +93,7 @@ extern "C" u64 sub_140e6d1c0(u64* a1, u64 heapAddr /* src: GUESS (medium) */, u6
             ne->unk18 = e->unk18;
             ne->unk20 = e->unk20;
             *p = j;
-            result = *a3;
+            result = *keyPtr;
             e->unk10 = 0xFFFFFFFFFFFFFFFFull;
         }
     }

@@ -10,7 +10,7 @@ extern "C" bool bnet_Logger_GoesToReport(void* a, unsigned int b);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" void* bnet_MoveListNode_Locked(void* a1, void* a2);  // 14129a080
+extern "C" void* bnet_MoveListNode_Locked(void* dest, void* a2);  // 14129a080
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
@@ -89,42 +89,42 @@ struct SendCtx {
 };
 }  // namespace
 
-extern "C" void sub_141466cc0(uint64_t* a1) {
-    void* sock = (void*)a1[8];
+extern "C" void sub_141466cc0(uint64_t* self /* src: GUESS (medium) */) {
+    void* sock = (void*)self[8];
     if ((*(uint8_t (**)(void*))(*(char**)sock + 0x20))(sock)) {
-        (*(void (**)(uint64_t*, long long))(*(char**)a1 + 0x28))(a1, 0x2000000000013LL);
-        *(uint64_t*)(a1[11] + 0x88) = a1[1];
+        (*(void (**)(uint64_t*, long long))(*(char**)self + 0x28))(self, 0x2000000000013LL);
+        *(uint64_t*)(self[11] + 0x88) = self[1];
         PairGuard pg;
-        pg.p[0] = a1[11];
-        pg.p[1] = a1[12];
-        a1[11] = 0;
-        a1[12] = 0;
-        bnet_JobQueueSet_Push_dd9e0((char**)(a1 + 10), pg.p);
+        pg.p[0] = self[11];
+        pg.p[1] = self[12];
+        self[11] = 0;
+        self[12] = 0;
+        bnet_JobQueueSet_Push_dd9e0((char**)(self + 10), pg.p);
     } else {
         {
-            SendCtx ctx(a1);
-            uint64_t len = a1[21];
-            uint64_t* ptr = (uint64_t*)a1[18];
-            if (ptr == (uint64_t*)a1[19]) {
-                ptr = a1 + 22;
+            SendCtx ctx(self);
+            uint64_t len = self[21];
+            uint64_t* ptr = (uint64_t*)self[18];
+            if (ptr == (uint64_t*)self[19]) {
+                ptr = self + 22;
             }
             __m128i span;
             span.m128i_u64[0] = (uint64_t)ptr;
             span.m128i_u64[1] = len;
             __m128i span_copy = span;
-            void* s = (void*)a1[8];
+            void* s = (void*)self[8];
             long long zero_arg = 0;
             FrameResult res;
             void* r = (*(void* (**)(void*, FrameResult*, __m128i*, long long*, void**))(*(char**)s + 0x40))(
                 s, &res, &span_copy, &zero_arg, &ctx.vtbl);
-            bnet_MoveListNode_Locked(a1 + 13, r);
+            bnet_MoveListNode_Locked(self + 13, r);
         }
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
-                bnet_Log_BDK_Network_f8170(0, "WebSocket - Sending frame, %zu bytes (WebSocketJob OperationId : %llu)", a1[21], a1[14]);
+                bnet_Log_BDK_Network_f8170(0, "WebSocket - Sending frame, %zu bytes (WebSocketJob OperationId : %llu)", self[21], self[14]);
             }
             if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                bnet_ReportLog_bdk_network_f81e0(0, "WebSocket - Sending frame, %zu bytes (WebSocketJob OperationId : %llu)", a1[21], a1[14]);
+                bnet_ReportLog_bdk_network_f81e0(0, "WebSocket - Sending frame, %zu bytes (WebSocketJob OperationId : %llu)", self[21], self[14]);
             }
         }
     }

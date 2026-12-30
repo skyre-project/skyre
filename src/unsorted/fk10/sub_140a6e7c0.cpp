@@ -24,10 +24,10 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" void std_basic_stringbuf_char_dtor(char* p);  // 14013ab60
 extern "C" void* Json_StreamWriterBuilder_ctor(void* self);  // 140a7b810
 extern "C" void* Json_Value_ctor_7be00(void* self, const char* s);  // 140a7be00
-extern "C" void* Json_StreamWriterBuilder_dtor(void** a1);  // 140a7c9f0
+extern "C" void* Json_StreamWriterBuilder_dtor(void** builderObj);  // 140a7c9f0
 extern "C" void* Json_Value_assign(char* dst, char* other);  // 140a7cd50
 extern "C" char* Json_StreamWriterBuilder_at(void* self, void* key);  // 140a7d430
-extern "C" void* Json_StreamWriterBuilder_newStreamWriter(long long a1);  // 140a88210
+extern "C" void* Json_StreamWriterBuilder_newStreamWriter(long long builder);  // 140a88210
 extern "C" int BSSystemFile_DoWrite(int* f, const void* buf, unsigned long n, Struct_140ec0600* written);
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);

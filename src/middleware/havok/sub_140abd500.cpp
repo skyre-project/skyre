@@ -41,42 +41,43 @@ __forceinline void PushBack(ArrData* arr, const Elem* src) {
 }
 }  // namespace
 
-extern "C" void sub_140abd500(const SrcArr* a1, const SrcArr* a2, ArrData* out1, ArrData* out2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140abd500(const SrcArr* left /* src: GUESS (high) */, const SrcArr* right /* src: GUESS (high) */, ArrData* out1, ArrData* out2) {
     out1->size = 0;
     out2->size = 0;
 
-    const Elem* p1 = a1->data;
-    const Elem* p2 = a2->data;
-    const Elem* end1 = p1 + a1->count;
-    const Elem* end2 = p2 + a2->count;
+    const Elem* leftCursor = left->data;
+    const Elem* rightCursor = right->data;
+    const Elem* end1 = leftCursor + left->count;
+    const Elem* end2 = rightCursor + right->count;
 
-    while (p1 < end1) {
-        if (p2 >= end2) {
-            for (; p1 < end1; ++p1) {
-                PushBack(out1, p1);
+    while (leftCursor < end1) {
+        if (rightCursor >= end2) {
+            for (; leftCursor < end1; ++leftCursor) {
+                PushBack(out1, leftCursor);
             }
             break;
         }
-        uint64_t k1 = p1->a;
-        uint64_t k2 = p2->a;
-        if (k1 == k2 && p1->b == p2->b) {
-            ++p1;
-            ++p2;
+        uint64_t k1 = leftCursor->a;
+        uint64_t k2 = rightCursor->a;
+        if (k1 == k2 && leftCursor->b == rightCursor->b) {
+            ++leftCursor;
+            ++rightCursor;
         } else if (k1 == k2) {
-            PushBack(out1, p1);
-            PushBack(out2, p2);
-            ++p1;
-            ++p2;
+            PushBack(out1, leftCursor);
+            PushBack(out2, rightCursor);
+            ++leftCursor;
+            ++rightCursor;
         } else if (k1 < k2) {
-            PushBack(out1, p1);
-            ++p1;
+            PushBack(out1, leftCursor);
+            ++leftCursor;
         } else {
-            PushBack(out2, p2);
-            ++p2;
+            PushBack(out2, rightCursor);
+            ++rightCursor;
         }
     }
 
-    for (; p2 < end2; ++p2) {
-        PushBack(out2, p2);
+    for (; rightCursor < end2; ++rightCursor) {
+        PushBack(out2, rightCursor);
     }
 }

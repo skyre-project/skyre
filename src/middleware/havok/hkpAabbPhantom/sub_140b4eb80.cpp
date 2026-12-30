@@ -12,7 +12,7 @@ struct Struct_140b4eb80_a1 {
 static_assert(sizeof(Struct_140b4eb80_a1) == 0x108, "Struct_140b4eb80_a1 layout");
 }
 
-extern "C" void sub_140b4eb80(Struct_140b4eb80_a1* a1, __m128* a2) {
-    a2[0] = *(__m128*)a1->aabb;
-    a2[1] = *(__m128*)a1->aabb_max;
+extern "C" void sub_140b4eb80(Struct_140b4eb80_a1* phantom /* src: GUESS (medium) */, __m128* aabbOut /* src: GUESS (medium) */) {
+    aabbOut[0] = *(__m128*)phantom->aabb;
+    aabbOut[1] = *(__m128*)phantom->aabb_max;
 }

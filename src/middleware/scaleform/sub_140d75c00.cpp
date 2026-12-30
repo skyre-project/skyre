@@ -46,39 +46,40 @@ extern "C" void GWaitCondition_Notify(void** a1);  // 140e14680
 extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140d75c00(Struct_140d75c00_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d75c00(Struct_140d75c00_a1* handleBlock /* src: GUESS (medium) */) {
     unsigned i = 0;
     long long result = 0;
-    if (a1->unk08) {
+    if (handleBlock->unk08) {
         do {
-            char* obj = ((char**)a1->unk18)[(unsigned long long)i];
+            char* obj = ((char**)handleBlock->unk18)[(unsigned long long)i];
             result = (*(long long (**)(void*))(*(char**)obj + 8))(obj);
             if (!(char)result) return result;
             ++i;
-        } while (i < a1->unk08);
+        } while (i < handleBlock->unk08);
     }
-    Struct_140d75c00_v6* v6 = (Struct_140d75c00_v6*)a1->unk10;
-    char* v7 = (char*)&v6->unk28;
-    GMutex_Lock(v7);
-    ((char*)v6)[0x20] = 1;
-    ((char*)v6)[0x21] = 1;
-    GWaitCondition_Notify((void**)&v6->unk50);
-    Struct_140d75c00_v8* v8 = (Struct_140d75c00_v8*)v6->unk10;
-    if (v8) {
-        _InterlockedExchangeAdd((volatile long*)v8, 1);
+    Struct_140d75c00_v6* syncBlock = (Struct_140d75c00_v6*)handleBlock->unk10;
+    char* syncLock = (char*)&syncBlock->unk28;
+    GMutex_Lock(syncLock);
+    ((char*)syncBlock)[0x20] = 1;
+    ((char*)syncBlock)[0x21] = 1;
+    GWaitCondition_Notify((void**)&syncBlock->unk50);
+    Struct_140d75c00_v8* notifyHandle = (Struct_140d75c00_v8*)syncBlock->unk10;
+    if (notifyHandle) {
+        _InterlockedExchangeAdd((volatile long*)notifyHandle, 1);
     }
     result = 0;
-    GMutex_Unlock(v7);
-    if (v8) {
-        GWaitable_HandlerArray_CallWaitHandlers((char*)v8);
-        unsigned x = _InterlockedExchangeAdd((volatile long*)v8, -1);
+    GMutex_Unlock(syncLock);
+    if (notifyHandle) {
+        GWaitable_HandlerArray_CallWaitHandlers((char*)notifyHandle);
+        unsigned x = _InterlockedExchangeAdd((volatile long*)notifyHandle, -1);
         result = x;
         if ((int)x == 1) {
-            ((void (*)(char*))GLock_dtor)((char*)&v8->HandlersLock);
+            ((void (*)(char*))GLock_dtor)((char*)&notifyHandle->HandlersLock);
             GMemoryHeap* g = GMemory_pGlobalHeap;
-            g->vtbl->Free(g, v8->unk08);
+            g->vtbl->Free(g, notifyHandle->unk08);
             g = GMemory_pGlobalHeap;
-            return ((long long (*)(GMemoryHeap*, void*))g->vtbl->Free)(g, v8);
+            return ((long long (*)(GMemoryHeap*, void*))g->vtbl->Free)(g, notifyHandle);
         }
     }
     return result;

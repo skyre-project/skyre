@@ -61,7 +61,7 @@ extern "C" unsigned int sub_1412e28b0();
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void Ugc_SendDownloadStartEvent(void* out, void* a, void* b, void* c);  // 141328c10
 
-extern "C" long long sub_1412b9fa0(void** a1, Struct_1412b9fa0_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_1412b9fa0(void** owner /* src: GUESS (medium) */, Struct_1412b9fa0_a2* object /* src: GUESS (low) */) {
     char F[0x550];
     Struct_1412b9fa0_B* B = (Struct_1412b9fa0_B*)(F + 0x100);
     long long ret = -1;
@@ -70,10 +70,10 @@ extern "C" long long sub_1412b9fa0(void** a1, Struct_1412b9fa0_a2* object /* src
         if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform)) {
             rec[0] = 0;
             ((Struct_1412b9fa0_F*)F)->unk50 = 0;
-            rec[1] = a1[0];
+            rec[1] = owner[0];
             rec[2] = str_STANDARD;
-            rec[3] = a1[1];
-            rec[4] = a1[2];
+            rec[3] = owner[1];
+            rec[4] = owner[2];
             rec[5] = (void*)1;
             ((Struct_1412b9fa0_F*)F)->unk50 = sub_1412e28b0();
             *(void**)((char*)B - 0x60) = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_7;

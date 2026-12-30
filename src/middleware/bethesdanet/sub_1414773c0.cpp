@@ -103,8 +103,8 @@ struct Elem {
 
 }
 
-extern "C" void sub_1414773c0(Struct_1414773c0_a1* a1) {
-    Elem* elems = (Elem*)&a1->unk48;
-    for (size_t i = 0; i < *(size_t*)&a1->unk18; ++i)
+extern "C" void sub_1414773c0(Struct_1414773c0_a1* self /* src: GUESS (high) */) {
+    Elem* elems = (Elem*)&self->unk48;
+    for (size_t i = 0; i < *(size_t*)&self->unk18; ++i)
         elems[i].Elem::~Elem();
 }

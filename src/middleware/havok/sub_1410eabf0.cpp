@@ -45,11 +45,12 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" int addVertex(void* self, void* p);  // 1410eaff0
 
-extern "C" long long sub_1410eabf0(hkpCompressedMeshShapeBuilder* self, clib::hkVector4f* a2, clib::hkVector4f* vertexB /* src: GUESS (medium) */, clib::hkVector4f* vertexC /* src: GUESS (medium) */, int material, Struct_1410eabf0_a6* map) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1410eabf0(hkpCompressedMeshShapeBuilder* self, clib::hkVector4f* vertexA /* src: GUESS (medium) */, clib::hkVector4f* vertexB /* src: GUESS (medium) */, clib::hkVector4f* vertexC /* src: GUESS (medium) */, int material, Struct_1410eabf0_a6* map) {
     Rec16 triangle;
     long long result;
-    Struct_1410eabf0_v8* v8;
-    triangle.a = addVertex(&self->unk18, a2);
+    Struct_1410eabf0_v8* mapRec;
+    triangle.a = addVertex(&self->unk18, vertexA);
     triangle.b = addVertex(&self->unk18, vertexB);
     triangle.c = addVertex(&self->unk18, vertexC);
     triangle.d = material;
@@ -62,11 +63,11 @@ extern "C" long long sub_1410eabf0(hkpCompressedMeshShapeBuilder* self, clib::hk
         if (self->unkA8 == ((((Struct_1410eabf0_self*)self)->unkAC) & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unkA0, 0x14);
         result = (long long)self->unkA0;
-        v8 = &((Struct_1410eabf0_v8*)result)[self->unkA8];
-        if (v8) {
-            *(Rec16*)v8 = *(Rec16*)map;
+        mapRec = &((Struct_1410eabf0_v8*)result)[self->unkA8];
+        if (mapRec) {
+            *(Rec16*)mapRec = *(Rec16*)map;
             result = map->unk10;
-            v8->unk10 = result;
+            mapRec->unk10 = result;
         }
         ++self->unkA8;
     }

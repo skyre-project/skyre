@@ -14,8 +14,8 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int DAT_1420d5020;
 
-extern "C" bool sub_1413d6af0(Struct_1413d6af0_a1* a1) {
-    if (!*(char*)&a1->unk217C0)
+extern "C" bool sub_1413d6af0(Struct_1413d6af0_a1* self /* src: GUESS (medium) */) {
+    if (!*(char*)&self->unk217C0)
         return false;
     if (!bnet_Logger_IsStarted())
         return false;

@@ -12,11 +12,12 @@ static_assert(sizeof(Struct_1405ae190_self) == 0x48, "Struct_1405ae190_self layo
 }
 extern "C" void operator_delete_sized();  // 1415a743c
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1405ae190(Struct_1405ae190_self* self, unsigned char flag) {
     long long result = 0;
-    long long v4 = self->unk40;
-    if (v4) {
-        result = (*(long long (**)(void*, char))(*(char**)v4 + 0x20))((void*)v4, v4 != (long long)&self->unk08);
+    long long heldRef = self->unk40;
+    if (heldRef) {
+        result = (*(long long (**)(void*, char))(*(char**)heldRef + 0x20))((void*)heldRef, heldRef != (long long)&self->unk08);
         self->unk40 = 0;
     }
     if (flag)

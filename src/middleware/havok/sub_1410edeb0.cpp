@@ -25,10 +25,11 @@ static_assert(sizeof(Struct_1410edeb0_v1) == 0x1A8, "Struct_1410edeb0_v1 layout"
 
 extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410edeb0(hkLiquidAction* self, hkStepInfo* arg) {
-    Struct_1410edeb0_v1* v1 = (Struct_1410edeb0_v1*)self->entity;
+    Struct_1410edeb0_v1* entityRec = (Struct_1410edeb0_v1*)self->entity;
     float f = arg->deltaTime;
-    __m128 v5 = _mm_loadu_ps((float*)&v1->unk1A0);
-    hkpEntity_Activate((char*)v1);
-    (*(void (**)(void*, float, void*, void*))(v1->unk150 + 0xb0))(&v1->unk150, f, ((Struct_1410edeb0_self*)self)->unk40, &v5);
+    __m128 posVec = _mm_loadu_ps((float*)&entityRec->unk1A0);
+    hkpEntity_Activate((char*)entityRec);
+    (*(void (**)(void*, float, void*, void*))(entityRec->unk150 + 0xb0))(&entityRec->unk150, f, ((Struct_1410edeb0_self*)self)->unk40, &posVec);
 }

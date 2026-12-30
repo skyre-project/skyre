@@ -63,16 +63,17 @@ extern "C" const char str_1419e41a0[];
 extern "C" const char str_1419c0018[];
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" hkStringBuf* hkStringBuf_ctor_ad430(char* a1, unsigned long long* a2);  // 140aad430
-extern "C" int hkStringBuf_replace_ae870(StrBuf* a1, const char* from, const char* to, int rtype);  // 140aae870
+extern "C" hkStringBuf* hkStringBuf_ctor_ad430(char* dest, unsigned long long* a2);  // 140aad430
+extern "C" int hkStringBuf_replace_ae870(StrBuf* builder, const char* from, const char* to, int rtype);  // 140aae870
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" RefObj* hkbCompiledExpressionSet_ctor(void* mem);  // 140b1f8e0
 extern "C" void hkbCompiledExpressionSet_addExpression(RefObj* obj, const char* expr, Tab140ab5b10* t1, Tab140ab5b10* t2, StrBuf* errBuf);  // 140b1f920
 
-extern "C" void sub_140b00f90(hkbExpressionCondition* a1, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
-    if (a1->compiledExpressionSet != nullptr)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b00f90(hkbExpressionCondition* condition /* src: GUESS (medium) */, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+    if (condition->compiledExpressionSet != nullptr)
         return;
 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -81,29 +82,29 @@ extern "C" void sub_140b00f90(hkbExpressionCondition* a1, hkbContext* context /*
     mem->memSizeAndFlags = 0x38;
     RefObj* newObj = hkbCompiledExpressionSet_ctor(mem);
 
-    RefObj* oldObj = (RefObj*)a1->compiledExpressionSet;
+    RefObj* oldObj = (RefObj*)condition->compiledExpressionSet;
     if (oldObj && oldObj != newObj)
         hkReferencedObject_RemoveReference(oldObj);
-    a1->compiledExpressionSet = newObj;
+    condition->compiledExpressionSet = newObj;
 
     Tab140ab5b10 tab1;
     Tab140ab5b10 tab2;
     hkCachedHashMap_ctor_b5560(tab1.p);
     hkCachedHashMap_ctor_b5560(tab2.p);
 
-    Struct_140b00f90_v10* v10 = (Struct_140b00f90_v10*)*(uint64_t*)&context->behavior->data;
-    if (v10) {
-        Struct_140b00f90_v11* v11 = (Struct_140b00f90_v11*)v10->unk78;
+    Struct_140b00f90_v10* graphData = (Struct_140b00f90_v10*)*(uint64_t*)&context->behavior->data;
+    if (graphData) {
+        Struct_140b00f90_v11* nameTable = (Struct_140b00f90_v11*)graphData->unk78;
         int idx1 = 0;
-        int64_t count1 = v11->unk38;
+        int64_t count1 = nameTable->unk38;
         for (int64_t i = 0; i < count1; ++i, ++idx1) {
-            uint64_t raw = ((uint64_t*)v11->unk30)[i];
+            uint64_t raw = ((uint64_t*)nameTable->unk30)[i];
             hkCachedHashMap_insert_b5b10(&tab1, (const char*)(raw & ~1ULL), (void*)(int64_t)idx1);
         }
-        int64_t count2 = v11->unk48;
+        int64_t count2 = nameTable->unk48;
         int idx2 = 0;
         for (int64_t i = 0; i < count2; ++i, ++idx2) {
-            uint64_t raw = ((uint64_t*)v11->unk40)[i];
+            uint64_t raw = ((uint64_t*)nameTable->unk40)[i];
             hkCachedHashMap_insert_b5b10(&tab2, (const char*)(raw & ~1ULL), (void*)(int64_t)idx2);
         }
     }
@@ -111,7 +112,7 @@ extern "C" void sub_140b00f90(hkbExpressionCondition* a1, hkbContext* context /*
     // retail: hkStringBuf at rbp-0x10 with a 0x80 inline buffer (sub_140aad430 sets data=&buf, cap=0x80000080);
     // a bare {data,len,cap} overflowed the stack.
     StrBuf s;
-    hkStringBuf_ctor_ad430((char*)&s, (unsigned long long*)&a1->expression);
+    hkStringBuf_ctor_ad430((char*)&s, (unsigned long long*)&condition->expression);
     hkStringBuf_replace_ae870(&s, str_1419e41a0, str_1419bfc31, 1);
     hkStringBuf_replace_ae870(&s, str_1419c0018, str_1419bfc31, 1);
 
@@ -121,7 +122,7 @@ extern "C" void sub_140b00f90(hkbExpressionCondition* a1, hkbContext* context /*
     errBuf.len = 1;
     errBuf.buf[0] = 0;
 
-    hkbCompiledExpressionSet_addExpression((RefObj*)a1->compiledExpressionSet, s.data, &tab1, &tab2, &errBuf);
+    hkbCompiledExpressionSet_addExpression((RefObj*)condition->compiledExpressionSet, s.data, &tab1, &tab2, &errBuf);
 
     errBuf.len = 0;
     if (errBuf.cap >= 0) {

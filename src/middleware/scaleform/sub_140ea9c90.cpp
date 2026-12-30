@@ -38,13 +38,13 @@ static_assert(sizeof(Struct_140ea9c90_a1) == 0x1E4, "Struct_140ea9c90_a1 layout"
 extern "C" unsigned short libScePad_ReadUInt16(char* a);  // 140ea3ab0
 extern "C" unsigned int sub_140ea3ac0(char* a);
 
-extern "C" void sub_140ea9c90(Struct_140ea9c90_a1* a1, Struct_140ea9c90_a2* report /* src: GUESS (medium) */) {
-    _mm_storeu_ps((float*)&a1->unk1B4, _mm_loadu_ps((float*)&report->unk01));
-    _mm_storeu_ps((float*)&a1->unk1C4, _mm_loadu_ps((float*)&report->unk11));
-    a1->unk1D4 = libScePad_ReadUInt16((char*)&report->unk21);
-    a1->unk1D6 = libScePad_ReadUInt16((char*)&report->unk23);
-    a1->unk1D8 = sub_140ea3ac0((char*)&report->unk25);
-    a1->unk1DC = libScePad_ReadUInt16((char*)&report->unk29);
-    a1->unk1DE = libScePad_ReadUInt16((char*)&report->unk2B);
-    a1->unk1E0 = sub_140ea3ac0((char*)&report->unk2D);
+extern "C" void sub_140ea9c90(Struct_140ea9c90_a1* padState /* src: GUESS (medium) */, Struct_140ea9c90_a2* report /* src: GUESS (medium) */) {
+    _mm_storeu_ps((float*)&padState->unk1B4, _mm_loadu_ps((float*)&report->unk01));
+    _mm_storeu_ps((float*)&padState->unk1C4, _mm_loadu_ps((float*)&report->unk11));
+    padState->unk1D4 = libScePad_ReadUInt16((char*)&report->unk21);
+    padState->unk1D6 = libScePad_ReadUInt16((char*)&report->unk23);
+    padState->unk1D8 = sub_140ea3ac0((char*)&report->unk25);
+    padState->unk1DC = libScePad_ReadUInt16((char*)&report->unk29);
+    padState->unk1DE = libScePad_ReadUInt16((char*)&report->unk2B);
+    padState->unk1E0 = sub_140ea3ac0((char*)&report->unk2D);
 }

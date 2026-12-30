@@ -242,7 +242,7 @@ extern "C" int hkbStateMachine_getStateIndex(hkbStateMachine* self, int id, long
 extern "C" void hkLifoAllocator_slowBlockFree(void* tls, void* p, int size);  // 140aa3430: LIFO free (r8d = rounded size)
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, Out16* d, int elemSize);  // 140aa3780
 extern "C" void hkArrayUtil_reserve(void*** alloc, Out16* d, int count, int elemSize);  // 140aa36f0
-extern "C" void hkbStateMachine_collectTransitionsInList(hkbStateMachine* self, char* p2, short sel, int p4, int p5, char p6, char p7, char p8, long long* p9, void* out);  // 140af56f0
+extern "C" void hkbStateMachine_collectTransitionsInList(hkbStateMachine* self, char* otherMachine, short sel, int eventId, int toStateId, char ignoreEvents, char ignoreToState, char requireFlag, long long* context, void* out);  // 140af56f0
 
 namespace {
 typedef void (*DeallocFn)(void*, void*, int);
@@ -331,19 +331,19 @@ __forceinline void copyList(Out16* out, Arr6& a, char* self, char* graph) {
 }  // namespace
 
 struct Opaque_140af5a90_p2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* p2, int p3, int p4, unsigned int toStateId /* src: GUESS (medium) */, char ignoreEvents /* src: GUESS (medium) */, char ignoreToState /* src: GUESS (medium) */, void* p8,
-                              long long* p9, Out16* p10) {
+extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* behaviorGraph /* src: GUESS (medium) */, int eventId /* src: GUESS (medium) */, int fromStateId /* src: GUESS (medium) */, unsigned int toStateId /* src: GUESS (medium) */, char ignoreEvents /* src: GUESS (medium) */, char ignoreToState /* src: GUESS (medium) */, void* p8,
+                              long long* ctxRef /* src: GUESS (medium) */, Out16* outRecords /* src: GUESS (medium) */) {
     char* node = 0;
-    char* r = (char*)hkbStateMachine_getNestedStateMachineTemplate(self, p2, self->sCurrentStateIndexAndEntered >> 1);
-    if (r != 0) node = (char*)hkbBehaviorGraph_getNodeClone_ce3b0(p2, r);
-    Struct_140af5a90_graph* graph = (Struct_140af5a90_graph*)((Struct_140af5a90_p9*)(*p9))->unk58;
+    char* r = (char*)hkbStateMachine_getNestedStateMachineTemplate(self, behaviorGraph, self->sCurrentStateIndexAndEntered >> 1);
+    if (r != 0) node = (char*)hkbBehaviorGraph_getNodeClone_ce3b0(behaviorGraph, r);
+    Struct_140af5a90_graph* graph = (Struct_140af5a90_graph*)((Struct_140af5a90_p9*)(*ctxRef))->unk58;
 
-    if (p3 != -1 && p3 == self->randomTransitionEventID) {
+    if (eventId != -1 && eventId == self->randomTransitionEventID) {
         Arr6 A;
         A.data = 0;
         A.size = 0;
         A.cap = 0x80000000;
-        hkbStateMachine_findValidTransitions_f5610(self, node, (long long)(unsigned)p3, p4, toStateId, ignoreEvents, ignoreToState, p9, &A);
+        hkbStateMachine_findValidTransitions_f5610(self, node, (long long)(unsigned)eventId, fromStateId, toStateId, ignoreEvents, ignoreToState, ctxRef, &A);
         if (A.size != 0) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             unsigned u = (unsigned)(A.size * 4 + 0x7f) & 0xffffff80;
@@ -364,11 +364,11 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* p2, in
                     ofs += 6;
                 } while (i < A.size);
             }
-            int pick = self->getRandomState(ids, A.size, (char*)p2);
-            if ((unsigned)p10->size == (p10->cap & 0x3fffffff)) hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, p10, 0x10);
-            initSlot((unsigned short*)&((Struct_140af5a90_data_el_b*)p10->data)[(long long)p10->size]);
-            Struct_140af5a90_slot* slot = (Struct_140af5a90_slot*)&((Struct_140af5a90_data_el_b*)p10->data)[(long long)p10->size];
-            p10->size = p10->size + 1;
+            int pick = self->getRandomState(ids, A.size, (char*)behaviorGraph);
+            if ((unsigned)outRecords->size == (outRecords->cap & 0x3fffffff)) hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, outRecords, 0x10);
+            initSlot((unsigned short*)&((Struct_140af5a90_data_el_b*)outRecords->data)[(long long)outRecords->size]);
+            Struct_140af5a90_slot* slot = (Struct_140af5a90_slot*)&((Struct_140af5a90_data_el_b*)outRecords->data)[(long long)outRecords->size];
+            outRecords->size = outRecords->size + 1;
             Struct_140af5a90_src* src = (Struct_140af5a90_src*)((Struct_140af5a90_data_el*)A.data)[(long long)pick].unk00;
             *(unsigned*)slot = src->unk00;
             slot->unk04 = src->unk04;
@@ -391,17 +391,17 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* p2, in
         return;
     }
 
-    short id = hkbStateMachine_getStateIndex(self, p4, 0);
+    short id = hkbStateMachine_getStateIndex(self, fromStateId, 0);
     Arr6 A;
     A.data = 0;
     A.size = 0;
     A.cap = 0x80000000;
-    hkbStateMachine_collectTransitionsInList(self, node, (short)(unsigned short)id, p3, toStateId, ignoreEvents, ignoreToState, 0, p9, &A);
+    hkbStateMachine_collectTransitionsInList(self, node, (short)(unsigned short)id, eventId, toStateId, ignoreEvents, ignoreToState, 0, ctxRef, &A);
     Arr6 B;
     B.data = 0;
     B.size = 0;
     B.cap = 0x80000000;
-    hkbStateMachine_collectTransitionsInList(self, node, -1, p3, toStateId, ignoreEvents, ignoreToState, 1, p9, &B);
+    hkbStateMachine_collectTransitionsInList(self, node, -1, eventId, toStateId, ignoreEvents, ignoreToState, 1, ctxRef, &B);
 
     bool okA = firstOk((char*)self, (char*)graph, A);
     bool okB = firstOk((char*)self, (char*)graph, B);
@@ -441,8 +441,8 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* p2, in
                 lst = (Struct_140af5a90_lst*)((Struct_140af5a90_w0*)(((char**)((*(clib::hkArray*)&self->states).data))[(long long)w0]))->unk50;
             }
             int state = ((Struct_140af5a90_unk10_el*)lst->unk10)[(long long)w1].unk34;
-            if ((unsigned)p10->size == (p10->cap & 0x3fffffff)) hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, p10, 0x10);
-            Struct_140af5a90_slot* slot = (Struct_140af5a90_slot*)&((Struct_140af5a90_data_el_b*)p10->data)[(long long)p10->size];
+            if ((unsigned)outRecords->size == (outRecords->cap & 0x3fffffff)) hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, outRecords, 0x10);
+            Struct_140af5a90_slot* slot = (Struct_140af5a90_slot*)&((Struct_140af5a90_data_el_b*)outRecords->data)[(long long)outRecords->size];
             if (slot != 0) {
                 *(int*)slot = w01;
                 slot->unk04 = w2;
@@ -451,7 +451,7 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* p2, in
                 slot->unk0A = w2;
                 slot->unk0C = state;
             }
-            p10->size = p10->size + 1;
+            outRecords->size = outRecords->size + 1;
         }
     }
 
@@ -466,9 +466,9 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* p2, in
             }
         }
         if (useA)
-            copyList(p10, A, (char*)self, (char*)graph);
+            copyList(outRecords, A, (char*)self, (char*)graph);
         else
-            copyList(p10, B, (char*)self, (char*)graph);
+            copyList(outRecords, B, (char*)self, (char*)graph);
     }
 
     B.size = 0;

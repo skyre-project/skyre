@@ -31,17 +31,18 @@ extern "C" char DAT_143276690[];
 extern "C" char DAT_1432766b0[];
 extern "C" char DAT_141a2d4dc[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140dada00(GASFnCall* fnCall) {
     char* obj = *(char**)&fnCall->Env->StringContext_pContext->pHeap;
     GVClass_141a327d8* pointObject;
-    char* v2 = (*(char* (**)(char*, int))(*(char**)obj + 0x50))(obj, 0x68);
-    if (v2)
-        pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(v2, (char*)fnCall->Env);
+    char* pointMemory = (*(char* (**)(char*, int))(*(char**)obj + 0x50))(obj, 0x68);
+    if (pointMemory)
+        pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(pointMemory, (char*)fnCall->Env);
     else
         pointObject = 0;
-    long long v5 = 0;
+    long long otherPoint = 0;
     char* pointArgument;
-    if (fnCall->NArgs > 0 && (pointArgument = GASFnCall_Arg((char*)fnCall, 0), (v5 = GASValue_ToObject(pointArgument, (long long*)fnCall->Env)) != 0)) {
+    if (fnCall->NArgs > 0 && (pointArgument = GASFnCall_Arg((char*)fnCall, 0), (otherPoint = GASValue_ToObject(pointArgument, (long long*)fnCall->Env)) != 0)) {
         if (!GASFnCall_CheckThisPtr(fnCall, 0x10)) {
             GASFnCall_ThisPtrError((char*)fnCall, str_Point, 0, 0);
             goto LABEL_13;
@@ -58,7 +59,7 @@ extern "C" void sub_140dada00(GASFnCall* fnCall) {
         static_assert(sizeof(slf_v14_t1) <= 0x8, "splitlocal_fix: v15 overruns its retail slot");
         double otherCoordinates[3];
         GASPointObject_GetProperties_af2a0(thisPoint, (char*)fnCall->Env, &differenceX);
-        GFxObject_GetPointProperties_aefc0((char*)fnCall->Env, (char*)v5, otherCoordinates);
+        GFxObject_GetPointProperties_aefc0((char*)fnCall->Env, (char*)otherPoint, otherCoordinates);
         char* environment = (char*)fnCall->Env;
         differenceX = differenceX + (-otherCoordinates[0]);
         differenceY = differenceY + (-otherCoordinates[1]);

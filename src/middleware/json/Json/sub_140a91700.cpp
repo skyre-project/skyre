@@ -23,14 +23,15 @@ extern "C" void Json_StyledWriter_writeCommentAfterValueOnSameLine(void* self, v
 extern "C" void std_string_Reallocate_grow_by_append(void* self, unsigned long long, unsigned long long b, const void* s, unsigned long long c);  // 140115830
 extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);  // 1415a97f2
 
-extern "C" unsigned long long* sub_140a91700(Json__StyledWriter* self /* src: GUESS (medium) */, unsigned long long* textOut /* src: GUESS (medium) */, void* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long* sub_140a91700(Json__StyledWriter* self /* src: GUESS (medium) */, unsigned long long* textOut /* src: GUESS (medium) */, void* valueRef /* src: GUESS (medium) */) {
     Struct_140a91700_v3* unk20 = (Struct_140a91700_v3*)&self->unk20;
     std_string_assign_0d1b0((long long*)&self->unk20, str_Empty_19, 0);
     self->addChildValues_ = 0;
     std_string_assign_0d1b0((long long*)&self->unk40, str_Empty_19, 0);
-    Json_StyledWriter_writeCommentBeforeValue(self, a3);
-    Json_StyledWriter_writeValue(self, a3);
-    Json_StyledWriter_writeCommentAfterValueOnSameLine(self, a3);
+    Json_StyledWriter_writeCommentBeforeValue(self, valueRef);
+    Json_StyledWriter_writeValue(self, valueRef);
+    Json_StyledWriter_writeCommentAfterValueOnSameLine(self, valueRef);
     unsigned long long unk18 = unk20->unk18;
     unsigned long long unk10 = unk20->unk10;
     if (unk18 == unk10) {
@@ -40,9 +41,9 @@ extern "C" unsigned long long* sub_140a91700(Json__StyledWriter* self /* src: GU
         char* unk00 = (char*)unk20;
         if (unk18 >= 0x10)
             unk00 = (char*)unk20->unk00;
-        char* v10 = unk00 + unk10;
-        crt_memmove(v10, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t, 1);
-        v10[1] = 0;
+        char* insertPos = unk00 + unk10;
+        crt_memmove(insertPos, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t, 1);
+        insertPos[1] = 0;
     }
     std_string_ctor_0cbc0(textOut, (unsigned long long*)unk20);
     return textOut;

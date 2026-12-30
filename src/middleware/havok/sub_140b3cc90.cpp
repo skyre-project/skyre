@@ -10,6 +10,7 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkpNullAgent* sub_140b3cc90(hkpNullAgent* self, char flags) {
     *(void**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -19,13 +20,13 @@ extern "C" hkpNullAgent* sub_140b3cc90(hkpNullAgent* self, char flags) {
         return self;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v4;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v4 = 0x18;
+        allocSize = 0x18;
     else
-        v4 = w;
+        allocSize = w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, allocSize);
     return self;
 }

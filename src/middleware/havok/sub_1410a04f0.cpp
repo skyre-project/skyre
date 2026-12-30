@@ -3,11 +3,12 @@
 extern "C" void* hkpEaseConstraintsAction_restoreConstraints(char* w, float f);  // 140c40e50
 extern "C" void hkpWorld_removeAction(char* w, void* arg);  // 140b55e20
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1410a04f0(char* self) {
     void* result = hkpEaseConstraintsAction_restoreConstraints(self - 0x68, 0.0f);
-    char* v3 = *(char**)(self - 0x58);
-    if (v3) {
-        hkpWorld_removeAction(v3, self - 0x68);
+    char* worldRef = *(char**)(self - 0x58);
+    if (worldRef) {
+        hkpWorld_removeAction(worldRef, self - 0x68);
     }
     return result;
 }

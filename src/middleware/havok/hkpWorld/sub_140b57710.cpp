@@ -108,7 +108,7 @@ static __forceinline void mark1(const char* a) {
     }
 }
 }
-extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* p2, int add /* src: GUESS (medium) */) {
+extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* phantom /* src: GUESS (high) */, int add /* src: GUESS (medium) */) {
     Cmd23 cmd;
     cmd.flag = add;
     if (self->criticalOperationsLockCount == 0) {
@@ -134,7 +134,7 @@ extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* p2, int add /* src: GU
         a.cap = n | 0x80000000;
         a.data = a.alloc;
         long long* w = (long long*)self->broadPhase;
-        ((VF3)((long long*)*w)[0x13])(w, &p2->collidable.broadPhaseHandle.id, &a);
+        ((VF3)((long long*)*w)[0x13])(w, &phantom->collidable.broadPhaseHandle.id, &a);
         mark1(str_StUpdateOverlaps);
         int cnt = a.size;
         unsigned long long off = 0;
@@ -142,8 +142,8 @@ extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* p2, int add /* src: GU
         if (0 < cnt) {
             do {
                 Struct_140b57710_e* e = (Struct_140b57710_e*)((Struct_140b57710_off*)((char*)off + a.data))->unk08;
-                if ((long long)e != (long long)&p2->collidable.broadPhaseHandle.id) {
-                    hkWorld_updateFilterOnSinglePhantom(p2, (void*)(e->unk05 + (long long)e), (long long)self->collisionFilter);
+                if ((long long)e != (long long)&phantom->collidable.broadPhaseHandle.id) {
+                    hkWorld_updateFilterOnSinglePhantom(phantom, (void*)(e->unk05 + (long long)e), (long long)self->collisionFilter);
                     cnt = a.size;
                 }
                 i = i + 1;
@@ -152,7 +152,7 @@ extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* p2, int add /* src: GU
         }
         if (add != 0) {
             mark1(str_StcollectionFilter);
-            ((VF1)((long long*)*(long long*)p2)[0xd])(p2);
+            ((VF1)((long long*)*(long long*)phantom)[0xd])(phantom);
         }
         self->criticalOperationsLockCount -= 1;
         if (self->criticalOperationsLockCount == 0 && *(char*)&self->blockExecutingPendingOperations == 0) {
@@ -177,6 +177,6 @@ extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* p2, int add /* src: GU
         return;
     }
     cmd.op = 0x15;
-    cmd.obj = (long long*)p2;
+    cmd.obj = (long long*)phantom;
     hkpWorld_queueOperation(self, &cmd);
 }

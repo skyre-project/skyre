@@ -10,11 +10,12 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" void hkString_memSet(void* p, int c, unsigned n);  // 140aa5f90
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bfd590(hkaAnimationControl* self, hkaAnimationBinding* binding) {
     self->binding = binding;
     if (!binding)
         return;
-    int v4 = 0x10;
+    int minReserve = 0x10;
     if ((self->transformTrackWeights.capacityAndFlags & 0x3fffffff) < 0x10) {
         int doubledTracks = 0x10;
         if (2 * (self->transformTrackWeights.capacityAndFlags & 0x3fffffff) > 0x10)
@@ -33,8 +34,8 @@ extern "C" void sub_140bfd590(hkaAnimationControl* self, hkaAnimationBinding* bi
     self->transformTrackWeights.size = size;
     if ((self->floatTrackWeights.capacityAndFlags & 0x3fffffff) < 0x10) {
         if (2 * (self->floatTrackWeights.capacityAndFlags & 0x3fffffff) > 0x10)
-            v4 = 2 * (self->floatTrackWeights.capacityAndFlags & 0x3fffffff);
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &self->floatTrackWeights, v4, 1);
+            minReserve = 2 * (self->floatTrackWeights.capacityAndFlags & 0x3fffffff);
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &self->floatTrackWeights, minReserve, 1);
     }
     int numFloatTracks = binding->animation->numberOfFloatTracks;
     int floatCapacity = self->floatTrackWeights.capacityAndFlags & 0x3fffffff;

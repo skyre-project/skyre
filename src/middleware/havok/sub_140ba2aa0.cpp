@@ -70,6 +70,7 @@ extern "C" char DAT_141829450[];
 extern "C" void hkVector4_setTransformedPos_a71c0(void*, void*, void*);  // 140aa71c0
 extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140ba2aa0(__m128* self, hkStepInfo* stepInfo) {
     Struct_140ba2aa0_Value* Value = (Struct_140ba2aa0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ba2aa0_v5* unk08 = (Struct_140ba2aa0_v5*)Value->unk08;
@@ -79,29 +80,29 @@ extern "C" unsigned long long* sub_140ba2aa0(__m128* self, hkStepInfo* stepInfo)
         unk08->unk08 = t;
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
-    hkpEntity* p1 = (hkpEntity*)self[3].m128_u64[0];
-    hkpEntity* p2 = (hkpEntity*)self[3].m128_u64[1];
+    hkpEntity* entA = (hkpEntity*)self[3].m128_u64[0];
+    hkpEntity* entB = (hkpEntity*)self[3].m128_u64[1];
     float impulseScale = stepInfo->deltaTime * 151.0f;
-    __m128 v14, v15, negatedImpulse;
-    hkVector4_setTransformedPos_a71c0(&v14, &p1->motion.motionState, ((Struct_140ba2aa0_a1*)self)->unk40);
-    hkVector4_setTransformedPos_a71c0(&v15, &p2->motion.motionState, ((Struct_140ba2aa0_a1*)self)->unk50);
+    __m128 ptA, ptB, negatedImpulse;
+    hkVector4_setTransformedPos_a71c0(&ptA, &entA->motion.motionState, ((Struct_140ba2aa0_a1*)self)->unk40);
+    hkVector4_setTransformedPos_a71c0(&ptB, &entB->motion.motionState, ((Struct_140ba2aa0_a1*)self)->unk50);
     float strengthScale = impulseScale * self[6].m128_f32[0];
     impulseScale = impulseScale * self[6].m128_f32[1];
     self[7] = _mm_add_ps(
         _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(impulseScale), _mm_set_ss(impulseScale), 0),
-                   _mm_sub_ps(*(__m128*)&p1->motion.linearVelocity, *(__m128*)&p2->motion.linearVelocity)),
+                   _mm_sub_ps(*(__m128*)&entA->motion.linearVelocity, *(__m128*)&entB->motion.linearVelocity)),
         _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(strengthScale), _mm_set_ss(strengthScale), 0),
-                   _mm_sub_ps(v14, v15)));
+                   _mm_sub_ps(ptA, ptB)));
     negatedImpulse = _mm_mul_ps(*(__m128*)kVec4_Neg1, self[7]);
-    hkpEntity_Activate((char*)p1);
+    hkpEntity_Activate((char*)entA);
     {
-        char* o = (char*)&p1->motion;
-        (*(void (**)(void*, void*, void*))(*(char**)o + 0xa0))(o, &negatedImpulse, &v14);
+        char* o = (char*)&entA->motion;
+        (*(void (**)(void*, void*, void*))(*(char**)o + 0xa0))(o, &negatedImpulse, &ptA);
     }
-    hkpEntity_Activate((char*)p2);
+    hkpEntity_Activate((char*)entB);
     {
-        char* o = (char*)&p2->motion;
-        (*(void (**)(void*, void*, void*))(*(char**)o + 0xa0))(o, &self[7], &v15);
+        char* o = (char*)&entB->motion;
+        (*(void (**)(void*, void*, void*))(*(char**)o + 0xa0))(o, &self[7], &ptB);
     }
     Struct_140ba2aa0_result* result = (Struct_140ba2aa0_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ba2aa0_result* monitorStream = result;

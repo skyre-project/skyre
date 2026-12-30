@@ -186,29 +186,30 @@ struct FnBox {
 typedef void* (*AllocFn)(void*, int, int);
 typedef void (*MemberFn)(void*, Ctx*, void*, void*, unsigned char*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASFunctionRef* sub_140d989c0(GASFunctionRef* constructor, Struct_140d989c0_a2* object /* src: GUESS (low) */) {
     Ctx ctx;
     ctx.m = (char*)object;
     ctx.tag = 8;
     void* heap = object->pHeap;
-    GVClass_141a2fa10* v6 = (GVClass_141a2fa10*)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
-    if (v6) {
-        GASCFunctionObject_ctor_16080((char*)v6, &ctx, (void*)EmptyFunction_94540);
-        *(char**)v6 = vtbl_141a2fa10;
-        v6->unk20 = vtbl_141a2fa98;
-        GASNameFunction_AddConstMembers((char*)&v6->unk20, &ctx, DAT_141a2efc0, 7);
+    GVClass_141a2fa10* ctorObject = (GVClass_141a2fa10*)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
+    if (ctorObject) {
+        GASCFunctionObject_ctor_16080((char*)ctorObject, &ctx, (void*)EmptyFunction_94540);
+        *(char**)ctorObject = vtbl_141a2fa10;
+        ctorObject->unk20 = vtbl_141a2fa98;
+        GASNameFunction_AddConstMembers((char*)&ctorObject->unk20, &ctx, DAT_141a2efc0, 7);
     } else {
-        v6 = 0;
+        ctorObject = 0;
     }
     constructor->Flags = 0;
-    *(void**)&constructor->Function = v6;
+    *(void**)&constructor->Function = ctorObject;
     constructor->LocalFrame = 0;
     heap = object->pHeap;
-    char* v7 = (char*)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0xb8, 0);
+    char* protoMemory = (char*)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0xb8, 0);
     Struct_140d989c0_v10* textFieldProto;
-    if (v7) {
+    if (protoMemory) {
         char* prototype = GASGlobalContext_GetPrototype((char*)object, 1);
-        textFieldProto = (Struct_140d989c0_v10*)GASTextFieldProto_ctor(v7, &ctx, prototype, (char*)constructor);
+        textFieldProto = (Struct_140d989c0_v10*)GASTextFieldProto_ctor(protoMemory, &ctx, prototype, (char*)constructor);
         if (textFieldProto)
             textFieldProto->unk10 = (textFieldProto->unk10 + 1) & 0x8fffffffu;
     } else {

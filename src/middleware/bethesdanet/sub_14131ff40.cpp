@@ -2,17 +2,17 @@
 // sub_14131ff40: if fn (a1[1]) is set, call fn(*a1); then clear *a1 and return the call result.
 typedef void* (*FnT)(void*);
 
-extern "C" void* sub_14131ff40(void** a1) {
-    void* result = a1[1];
+extern "C" void* sub_14131ff40(void** self /* src: GUESS (high) */) {
+    void* result = self[1];
     if (result) {
         try {
-            result = ((FnT)result)(*a1);
+            result = ((FnT)result)(*self);
         } catch (...) {
             throw;
         }
-        *a1 = 0;
+        *self = 0;
     } else {
-        *a1 = 0;
+        *self = 0;
     }
     return result;
 }

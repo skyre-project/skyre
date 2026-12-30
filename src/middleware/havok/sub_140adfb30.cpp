@@ -6,19 +6,19 @@ extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 extern "C" char DAT_1419c0800[];
 extern "C" char DAT_1419e2d88[];
 
-extern "C" void** sub_140adfb30(hkbBlendingTransitionEffect* a1) {
-    if (a1) {
-        a1->cachedBindables.capacityAndFlags = 0x80000000;
-        a1->cachedBindables.data = 0;
-        a1->cachedBindables.size = 0;
-        a1->areBindablesCached = 0;
-        *(void**)a1 = hkbNode_vftable;
-        hkStringPtr_ctor_a77c0((char*)&a1->name);
-        a1->id = 0xFFFF;
-        *(void**)a1 = hkbBlendingTransitionEffect_vftable;
-        a1->characterPoseAtBeginningOfTransition.data = 0;
-        a1->characterPoseAtBeginningOfTransition.size = 0;
-        a1->characterPoseAtBeginningOfTransition.capacityAndFlags = 0x80000000;
+extern "C" void** sub_140adfb30(hkbBlendingTransitionEffect* self /* src: GUESS (high) */) {
+    if (self) {
+        self->cachedBindables.capacityAndFlags = 0x80000000;
+        self->cachedBindables.data = 0;
+        self->cachedBindables.size = 0;
+        self->areBindablesCached = 0;
+        *(void**)self = hkbNode_vftable;
+        hkStringPtr_ctor_a77c0((char*)&self->name);
+        self->id = 0xFFFF;
+        *(void**)self = hkbBlendingTransitionEffect_vftable;
+        self->characterPoseAtBeginningOfTransition.data = 0;
+        self->characterPoseAtBeginningOfTransition.size = 0;
+        self->characterPoseAtBeginningOfTransition.capacityAndFlags = 0x80000000;
         return (void**)hkbBlendingTransitionEffect_vftable;
     }
     return 0;

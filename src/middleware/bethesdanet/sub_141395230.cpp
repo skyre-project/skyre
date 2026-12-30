@@ -32,8 +32,8 @@ struct LocalRec {
 };
 }
 
-extern "C" void sub_141395230(Struct_141395230_a1* self /* src: GUESS (medium) */, UniqueRec* a2) {
-    UniqueRec& arg = *a2;
+extern "C" void sub_141395230(Struct_141395230_a1* self /* src: GUESS (medium) */, UniqueRec* source /* src: GUESS (medium) */) {
+    UniqueRec& arg = *source;
     {
         LocalRec tmp{arg.ptr, arg.del};
         arg.ptr = 0;

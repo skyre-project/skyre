@@ -61,6 +61,7 @@ inline void Link(char* a1, char* node, unsigned v) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e8fa10(Struct_140e8fa10_a1* self, GTessellator__ScanChainType* chain /* src: GUESS (medium) */, unsigned int targetVertex /* src: GUESS (medium) */) {
     Struct_140e900e0* n0 = (Struct_140e900e0*)(void*)chain->monotone;
     Struct_140e8fa10_v29* unk18 = (Struct_140e8fa10_v29*)n0->unk18;
@@ -85,10 +86,10 @@ extern "C" long long sub_140e8fa10(Struct_140e8fa10_a1* self, GTessellator__Scan
         unsigned int previousStyle = previousNode ? previousNode->unk14 : 0;
         if (firstLink != nextLink) {
             if (previousStyle != style || !previousNode) {
-                char* v19 = GTessellator_startMonotone_92f80((char*)self, style);
-                chainSlot->unk08 = v19;
-                if (firstLink != 0xFFFFFFFFu) Link((char*)self, v19, firstLink | 0x40000000u);
-                if (nextLink != 0xFFFFFFFFu) Link((char*)self, v19, nextLink & 0xBFFFFFFFu);
+                char* newMonotone = GTessellator_startMonotone_92f80((char*)self, style);
+                chainSlot->unk08 = newMonotone;
+                if (firstLink != 0xFFFFFFFFu) Link((char*)self, newMonotone, firstLink | 0x40000000u);
+                if (nextLink != 0xFFFFFFFFu) Link((char*)self, newMonotone, nextLink & 0xBFFFFFFFu);
             }
             char* unk08 = (char*)chainSlot->unk08;
             if (targetVertex != 0xFFFFFFFFu) {

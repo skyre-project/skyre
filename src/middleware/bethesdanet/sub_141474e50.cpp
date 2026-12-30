@@ -18,25 +18,26 @@ extern "C" long long jReadParam(long long a, void* b, void* c, int d, void* e); 
 extern "C" void std_Sort_unchecked_bnet_JsonNode(void* b, void* e, long long n, unsigned char v);  // 141474960
 extern "C" char DAT_141b58020[];
 
-extern "C" long long sub_141474e50(void* str /* src: GUESS (medium) */, int* a2, void* a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_141474e50(void* str /* src: GUESS (medium) */, int* tokenOut /* src: GUESS (low) */, void* nodeSet /* src: GUESS (low) */) {
     int v = 0;
     long long result = bnet_JsonParser_GetTokenType(str, &v);
     if (((unsigned)(v - 2) & 0xFFFFFFF7u) != 0) {
         int c = 9;
         if (v == 0xC)
             c = 0xD;
-        a2[6] = c;
-        a2[0] = 0;
+        tokenOut[6] = c;
+        tokenOut[0] = 0;
         return result;
     }
-    long long r = jReadParam(result + 1, str_Empty_19, a2, 0, a3);
-    if (a3) {
-        Struct_141474e50_p* p = (Struct_141474e50_p*)a3;
+    long long r = jReadParam(result + 1, str_Empty_19, tokenOut, 0, nodeSet);
+    if (nodeSet) {
+        Struct_141474e50_p* p = (Struct_141474e50_p*)nodeSet;
         long long cnt = p->unk30;
         char* data = p->unk38;
-        long long v9 = 0x48LL * cnt;
-        char* end = data + v9;
-        long long q = __mulh(v9, 0xE38E38E38E38E39ULL) >> 2;
+        long long nodesBytes = 0x48LL * cnt;
+        char* end = data + nodesBytes;
+        long long q = __mulh(nodesBytes, 0xE38E38E38E38E39ULL) >> 2;
         long long n = q + (long long)((unsigned long long)q >> 63);
         std_Sort_unchecked_bnet_JsonNode(data, end, n, v);
     }

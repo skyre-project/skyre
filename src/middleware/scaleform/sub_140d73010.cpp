@@ -85,72 +85,73 @@ struct InitStruct {
 
 }  // namespace
 
-extern "C" void sub_140d73010(GDoubleFormatter* a1, const StringDataPtr* a2) {
-    StringDataPtr str = *a2;
-    void* v6 = nullptr;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d73010(GDoubleFormatter* doubleFmt /* src: GUESS (medium) */, const StringDataPtr* formatSpec /* src: GUESS (medium) */) {
+    StringDataPtr str = *formatSpec;
+    void* replacement = nullptr;
     if (!str.Size)
         return;
 
-    size_t v10 = 0;
+    size_t consumed = 0;
     while (str.Size) {
         size_t i = FindColon(str);
-        const char* v9 = str.pStr;
-        if (!v9 || !i)
+        const char* tokenPtr = str.pStr;
+        if (!tokenPtr || !i)
             return;
 
-        v10 = i + 1;
+        consumed = i + 1;
         size_t adv = (str.Size < i + 1) ? str.Size : (i + 1);
         str.pStr += adv;
         str.Size -= adv;
 
-        if (isdigit(*v9)) {
-            StringDataPtr tok = {v9, i};
-            GNumericBase_ReadPrintFormat(&a1->unk20, &tok);
+        if (isdigit(*tokenPtr)) {
+            StringDataPtr tok = {tokenPtr, i};
+            GNumericBase_ReadPrintFormat(&doubleFmt->unk20, &tok);
             continue;
         }
 
-        switch (*v9) {
+        switch (*tokenPtr) {
         case ' ':
         case '#':
         case '+':
         case '-':
         case '.': {
-            StringDataPtr tok = {v9, i};
-            GNumericBase_ReadPrintFormat(&a1->unk20, &tok);
+            StringDataPtr tok = {tokenPtr, i};
+            GNumericBase_ReadPrintFormat(&doubleFmt->unk20, &tok);
             break;
         }
         case 'f': {
-            a1->Type = 0;
+            doubleFmt->Type = 0;
             size_t len = FindColon(str);
             StringDataPtr tok = {str.pStr, len};
-            GNumericBase_ReadPrintFormat(&a1->unk20, &tok);
+            GNumericBase_ReadPrintFormat(&doubleFmt->unk20, &tok);
             break;
         }
         case 'e':
-            a1->unk26 &= ~1u;
+            doubleFmt->unk26 &= ~1u;
         case 'E': {
-            a1->Type = 1;
+            doubleFmt->Type = 1;
             size_t len = FindColon(str);
             StringDataPtr tok = {str.pStr, len};
-            GNumericBase_ReadPrintFormat(&a1->unk20, &tok);
+            GNumericBase_ReadPrintFormat(&doubleFmt->unk20, &tok);
             break;
         }
         case 'g':
-            a1->unk26 &= ~1u;
+            doubleFmt->unk26 &= ~1u;
         case 'G': {
-            a1->Type = 2;
+            doubleFmt->Type = 2;
             size_t len = FindColon(str);
             StringDataPtr tok = {str.pStr, len};
-            GNumericBase_ReadPrintFormat(&a1->unk20, &tok);
+            GNumericBase_ReadPrintFormat(&doubleFmt->unk20, &tok);
             break;
         }
         case 's':
-            if (v9[1] == 'w') {
-                Struct_140d73010_alloc* alloc = (Struct_140d73010_alloc*)GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(0x48, ((Struct_140d73010_unk08*)a1->pParentFmt)->unk1E0);
+            if (tokenPtr[1] == 'w') {
+                Struct_140d73010_alloc* alloc = (Struct_140d73010_alloc*)GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(0x48, ((Struct_140d73010_unk08*)doubleFmt->pParentFmt)->unk1E0);
                 if (alloc) {
-                    double d = a1->Value;
+                    double d = doubleFmt->Value;
                     double adj = (d > 0.0) ? (d + 0.5) : (d - 0.5);
-                    alloc->unk08 = a1->pParentFmt;
+                    alloc->unk08 = doubleFmt->pParentFmt;
                     alloc->unk00 = vtbl_141a2d290;
                     alloc->unk10 = 0;
                     alloc->unk18 = adj;
@@ -159,28 +160,28 @@ extern "C" void sub_140d73010(GDoubleFormatter* a1, const StringDataPtr* a2) {
                     alloc->unk30 = 0;
                     alloc->unk38 = 0;
                     alloc->unk40 = 0;
-                    v6 = alloc;
+                    replacement = alloc;
                 } else {
-                    v6 = nullptr;
+                    replacement = nullptr;
                 }
                 str.pStr += str.Size;
                 str.Size = 0;
-            } else if (strncmp(v9, "sep", 3) == 0) {
+            } else if (strncmp(tokenPtr, "sep", 3) == 0) {
                 size_t len = FindColon(str);
                 if (!str.Size)
                     goto done;
                 if (len) {
-                    a1->unk25 ^= (*str.pStr ^ a1->unk25) & 0x7F;
+                    doubleFmt->unk25 ^= (*str.pStr ^ doubleFmt->unk25) & 0x7F;
                 }
             }
             break;
         default: {
-            Struct_140d73010_mgr* mgr = (Struct_140d73010_mgr*)a1->pParentFmt;
+            Struct_140d73010_mgr* mgr = (Struct_140d73010_mgr*)doubleFmt->pParentFmt;
             void* fac = mgr->unk20;
             if (fac) {
                 char dummy;
                 InitStruct init = {(char*)mgr, &str, &dummy};
-                v6 = (*(void* (**)(void*, InitStruct*))(*(char**)fac + 8))(fac, &init);
+                replacement = (*(void* (**)(void*, InitStruct*))(*(char**)fac + 8))(fac, &init);
             }
             break;
         }
@@ -188,13 +189,13 @@ extern "C" void sub_140d73010(GDoubleFormatter* a1, const StringDataPtr* a2) {
     }
 
 done:
-    if (v6) {
-        size_t total = a2->Size;
-        size_t off = (total < v10) ? total : v10;
-        StringDataPtr rem = {a2->pStr + off, total - off};
+    if (replacement) {
+        size_t total = formatSpec->Size;
+        size_t off = (total < consumed) ? total : consumed;
+        StringDataPtr rem = {formatSpec->pStr + off, total - off};
         if (rem.Size != 0) {
-            (*(void (**)(void*, StringDataPtr*))(*(char**)v6 + 0x10))(v6, &rem);
+            (*(void (**)(void*, StringDataPtr*))(*(char**)replacement + 0x10))(replacement, &rem);
         }
-        GMsgFormat_ReplaceFormatter((char*)a1->pParentFmt, (unsigned long long)a1, (unsigned long long)v6, 1);
+        GMsgFormat_ReplaceFormatter((char*)doubleFmt->pParentFmt, (unsigned long long)doubleFmt, (unsigned long long)replacement, 1);
     }
 }

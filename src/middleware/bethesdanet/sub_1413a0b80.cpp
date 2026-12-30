@@ -41,6 +41,7 @@ extern "C" void bnet_Request_AddGameSessionHeader(void* self);  // 1413d3e40
 extern "C" void bnet_Request_AddPersistentUserIdHeader(void* self, SP* sp);  // 1413d3f00
 extern "C" void JsonWriter_WritePriceId_a1220(void* self, void* body);  // 1413a1220
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS (low) */, void* priceId /* src: GUESS (medium) */, SP* callback /* src: GUESS (low) */) {
     bnet_Request_ctor_d39a0(self, 0x13, str_mtxPurchase, 1, 0, 0);
     self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
@@ -51,22 +52,22 @@ extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS 
     callback->rc = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_73540(self);
-    void* v15 = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v15);
+    void* acceptType = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
     self->unk00 = DAT_141b018b0;
     bnet_Request_AddStandardHeaders(self);
 
-    SP v14;
-    v14.p = 0;
-    v14.rc = 0;
+    SP sessionToken;
+    sessionToken.p = 0;
+    sessionToken.rc = 0;
     Struct_1413a0b80_rc* rc = (Struct_1413a0b80_rc*)object->rc;
     if (rc) {
         _InterlockedIncrement((volatile long*)&rc->unk08);
         rc = (Struct_1413a0b80_rc*)object->rc;
     }
-    v14.p = object->p;
-    v14.rc = rc;
-    bnet_Request_AddSessionToken((Client*)self, v14, false);
+    sessionToken.p = object->p;
+    sessionToken.rc = rc;
+    bnet_Request_AddSessionToken((Client*)self, sessionToken, false);
     bnet_Request_AddNumberHeader(self);
     bnet_Request_AddGameSessionHeader(self);
 

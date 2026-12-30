@@ -36,21 +36,21 @@ __forceinline void mm_free(void* p) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_140e6ff00(GFxFontCacheManagerImpl* a1) {
-    Struct_140e6ff00_v1* v1 = (Struct_140e6ff00_v1*)a1->unk88;
-    char* i = (char*)&a1->BatchPackageQueue;
-    while ((char*)v1 != i) {
-        unsigned long long* v4 = (unsigned long long*)v1->unk10;
-        if (v4) {
-            void* v5 = (void*)v4[7];
-            if (v5)
-                (*(void (**)(void*, void*, int))(*(char**)v5 + 0xE8))(v5, &v4[7], 3);
-            v4[7] = 0;
-            v4[8] = 0;
-            mm_free((void*)v4[4]);
-            mm_free((void*)v4[1]);
-            if (*v4) {
-                Struct_140e6ff00_base* base = (Struct_140e6ff00_base*)*v4;
+extern "C" __int64 sub_140e6ff00(GFxFontCacheManagerImpl* cache /* src: GUESS (medium) */) {
+    Struct_140e6ff00_v1* listNode = (Struct_140e6ff00_v1*)cache->unk88;
+    char* i = (char*)&cache->BatchPackageQueue;
+    while ((char*)listNode != i) {
+        unsigned long long* entry = (unsigned long long*)listNode->unk10;
+        if (entry) {
+            void* renderObj = (void*)entry[7];
+            if (renderObj)
+                (*(void (**)(void*, void*, int))(*(char**)renderObj + 0xE8))(renderObj, &entry[7], 3);
+            entry[7] = 0;
+            entry[8] = 0;
+            mm_free((void*)entry[4]);
+            mm_free((void*)entry[1]);
+            if (*entry) {
+                Struct_140e6ff00_base* base = (Struct_140e6ff00_base*)*entry;
                 unsigned long long cnt = base->unk08 + 1;
                 unsigned long long off = 0;
                 do {
@@ -60,20 +60,20 @@ extern "C" __int64 sub_140e6ff00(GFxFontCacheManagerImpl* a1) {
                     off += 0x40;
                     --cnt;
                 } while (cnt);
-                mm_free((void*)*v4);
-                *v4 = 0;
+                mm_free((void*)*entry);
+                *entry = 0;
             }
-            mm_free(v4);
+            mm_free(entry);
         }
-        v1->unk10 = 0;
-        v1 = (Struct_140e6ff00_v1*)v1->unk08;
+        listNode->unk10 = 0;
+        listNode = (Struct_140e6ff00_v1*)listNode->unk08;
     }
-    __int64 result = GFxGlyphRasterCache_releaseAllTextures(&a1->unk90);
-    char* renderer = (char*)(void*)a1->pRenderer;
+    __int64 result = GFxGlyphRasterCache_releaseAllTextures(&cache->unk90);
+    char* renderer = (char*)(void*)cache->pRenderer;
     if (renderer) {
-        if (a1->LockAllInFrame) {
-            result = (*(__int64 (**)(void*, void*))(*(char**)renderer + 0x1A0))(renderer, &a1->FrameHandler);
-            a1->pRenderer = 0;
+        if (cache->LockAllInFrame) {
+            result = (*(__int64 (**)(void*, void*))(*(char**)renderer + 0x1A0))(renderer, &cache->FrameHandler);
+            cache->pRenderer = 0;
         }
     }
     return result;

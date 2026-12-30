@@ -10,13 +10,14 @@ extern "C" char DAT_141a29ef0[];
 extern "C" char DAT_141a29d58[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140d30880(GFxCharacter* character) {
     GFxCharacter* self = character;
-    void* v1 = self->pMatrix3D_1;
+    void* matrixBuf = self->pMatrix3D_1;
     *(void**)self = DAT_141a29d68;
     self->__vftable_GFxLogBase = DAT_141a29ef0;
-    if (v1) {
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v1);
+    if (matrixBuf) {
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, matrixBuf);
         self->pMatrix3D_1 = nullptr;
     }
     if (self->pPerspectiveMatrix3D) {

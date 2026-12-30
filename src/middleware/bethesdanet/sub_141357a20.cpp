@@ -50,7 +50,7 @@ extern "C" void* bnet_Mods_MediaInfo_ctor(char* author);  // 14134ddb0
 extern "C" void* bnet_Mods_DeleteContentResponse(char* content);  // 14134f2d0
 extern "C" char* std_vector_ctor_4f4c0(char* a);  // 14134f4c0
 extern "C" char* bnet_Mods_ContentBase_ctor(char* self);  // 14134f4e0
-extern "C" void* bnet_Mods_ContentRequest_StoreErrorMessage(unsigned long long* a1, char* response);  // 141350950
+extern "C" void* bnet_Mods_ContentRequest_StoreErrorMessage(unsigned long long* self, char* response);  // 141350950
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" int FindJsonMemberDefault(char* a, const char* b, void* c);  // 1413e6bd0
@@ -137,9 +137,9 @@ struct ErrorBuffer {
 
 }  // namespace
 
-extern "C" unsigned long long* sub_141357a20(unsigned long long* a1, unsigned long long* a2, Struct_141357a20_a3* response /* src: GUESS (medium) */) {
-    char* respNode = reinterpret_cast<char*>(a2);
-    bnet_Mods_ContentRequest_StoreErrorMessage(a1, (char*)response);
+extern "C" unsigned long long* sub_141357a20(unsigned long long* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, Struct_141357a20_a3* response /* src: GUESS (medium) */) {
+    char* respNode = reinterpret_cast<char*>(out);
+    bnet_Mods_ContentRequest_StoreErrorMessage(self, (char*)response);
 
     long long statusVal = bnet_Mods_MapError(
         *(int*)&response->status,
@@ -147,7 +147,7 @@ extern "C" unsigned long long* sub_141357a20(unsigned long long* a1, unsigned lo
         *(void**)&response->context);
 
     if (bnet_HttpResponse_HasError((char*)response)) {
-        (*reinterpret_cast<void (**)(unsigned long long*, unsigned long long*, long long)>(*a1 + 0x20))(a1, a2, statusVal);
+        (*reinterpret_cast<void (**)(unsigned long long*, unsigned long long*, long long)>(*self + 0x20))(self, out, statusVal);
     } else {
         char* rawMem = static_cast<char*>(g_bnet_ModDetails_dtor_pItem(sizeof(ContentObj)));
         memset(rawMem, 0, sizeof(ContentObj));
@@ -162,8 +162,8 @@ extern "C" unsigned long long* sub_141357a20(unsigned long long* a1, unsigned lo
 
         char* jsonRoot = bnet_HttpResponse_GetJson((char*)response);
         if (FindJsonMemberDefault(jsonRoot, "platform.response", &respNode)) {
-            (*reinterpret_cast<void (**)(unsigned long long*, const char*)>(*a1 + 0x30))(
-                a1, "\"platform.response\" not found in Json");
+            (*reinterpret_cast<void (**)(unsigned long long*, const char*)>(*self + 0x30))(
+                self, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkInternal)))) <= 1) {
                     bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in GetContentRequest: \"platform.response\" not found");
@@ -172,16 +172,16 @@ extern "C" unsigned long long* sub_141357a20(unsigned long long* a1, unsigned lo
                     bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in GetContentRequest: \"platform.response\" not found");
                 }
             }
-            (*reinterpret_cast<void (**)(unsigned long long*, unsigned long long*, long long)>(*a1 + 0x20))(
-                a1, a2, 0x1000000010001LL);
+            (*reinterpret_cast<void (**)(unsigned long long*, unsigned long long*, long long)>(*self + 0x20))(
+                self, out, 0x1000000010001LL);
         } else {
             sub_1413ffa60(respNode, objPtr, reinterpret_cast<char*>(&parseErr), &errBuf);
             if (parseErr) {
-                (*reinterpret_cast<void (**)(unsigned long long*, char*)>(*a1 + 0x30))(a1, errBuf.msg);
-                (*reinterpret_cast<void (**)(unsigned long long*, unsigned long long*, long long)>(*a1 + 0x20))(
-                    a1, a2, parseErr);
+                (*reinterpret_cast<void (**)(unsigned long long*, char*)>(*self + 0x30))(self, errBuf.msg);
+                (*reinterpret_cast<void (**)(unsigned long long*, unsigned long long*, long long)>(*self + 0x20))(
+                    self, out, parseErr);
             } else {
-                Struct_141357a20_state* state = (Struct_141357a20_state*)a1[0x4605];
+                Struct_141357a20_state* state = (Struct_141357a20_state*)self[0x4605];
                 void* (*oldDel)(char*) = *reinterpret_cast<void* (**)(char*)>((char*)((Struct_141357a20_state_2*)state)->unk88);
                 *reinterpret_cast<void* (**)(char*)>((char*)((Struct_141357a20_state_2*)state)->unk88) = guard.deleter;
                 guard.deleter = oldDel;
@@ -196,13 +196,13 @@ extern "C" unsigned long long* sub_141357a20(unsigned long long* a1, unsigned lo
                 guard.ptr = nullptr;
 
                 *(unsigned char*)&state->unk4C8 = 1;
-                *reinterpret_cast<long long*>(a1[0x4605] + 0x90) = statusVal;
-                unsigned long long taken = a1[0x4605];
-                a1[0x4605] = 0;
-                a2[0] = taken;
-                a2[1] = reinterpret_cast<unsigned long long>(&bnet_DeleteObject_09e30);
+                *reinterpret_cast<long long*>(self[0x4605] + 0x90) = statusVal;
+                unsigned long long taken = self[0x4605];
+                self[0x4605] = 0;
+                out[0] = taken;
+                out[1] = reinterpret_cast<unsigned long long>(&bnet_DeleteObject_09e30);
             }
         }
     }
-    return a2;
+    return out;
 }

@@ -47,33 +47,34 @@ extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
 
-extern "C" __int64 sub_140c75630(hkBinaryPackfileWriter* a1, Struct_140c75630_a2* a2, hkClass* klass /* src: GUESS (low) */, int dataStart /* src: GUESS (low) */) {
-    unsigned int v7 = hkClass_getSignature(klass, 0);
-    if (a2->unk78 != 0) {
-        volatile uint32_t tmp = v7;
-        uint8_t b3 = v7 >> 24;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140c75630(hkBinaryPackfileWriter* a1, Struct_140c75630_a2* writerState /* src: GUESS (medium) */, hkClass* klass /* src: GUESS (low) */, int dataStart /* src: GUESS (low) */) {
+    unsigned int signature = hkClass_getSignature(klass, 0);
+    if (writerState->unk78 != 0) {
+        volatile uint32_t tmp = signature;
+        uint8_t b3 = signature >> 24;
         *(uint8_t*)((char*)&tmp + 0) = b3;
         uint8_t b1 = *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->unk01;
-        *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->unk03 = v7;
+        *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->unk03 = signature;
         uint8_t b2 = *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->unk02;
         *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->unk02 = b1;
         *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->unk01 = b2;
-        v7 = tmp;
+        signature = tmp;
     }
 
-    hkStreamWriter* /* src: FO4_PDB */ stream = (hkStreamWriter*)a2->unk28;
+    hkStreamWriter* /* src: FO4_PDB */ stream = (hkStreamWriter*)writerState->unk28;
     Buf5 buf;
     buf.tag = 9;
-    buf.val = v7;
+    buf.val = signature;
     stream->write(&buf, 5);
 
     const char* str = (const char*)hkClass_getName((char*)klass);
-    void* stream2 = a2->unk28;
+    void* stream2 = writerState->unk28;
     int pos = (*(int (**)(void*))(*(uint64_t*)stream2 + 0x40))(stream2);
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)(&a2->unk50), str, (void*)(intptr_t)(pos - dataStart));
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)(&writerState->unk50), str, (void*)(intptr_t)(pos - dataStart));
 
-    void* stream3 = a2->unk28;
+    void* stream3 = writerState->unk28;
     uint64_t vtbl = *(uint64_t*)stream3;
     unsigned int len = hkString_strLen(str);
-    return (*(__int64 (**)(void*, const char*, unsigned int))(vtbl + 0x20))(a2->unk28, str, len + 1);
+    return (*(__int64 (**)(void*, const char*, unsigned int))(vtbl + 0x20))(writerState->unk28, str, len + 1);
 }

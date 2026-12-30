@@ -21,17 +21,18 @@ struct Opaque_140c5bd30_a2;
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);
 
 // sub_140c5b8f0  name: hkDataWorldDict::hkDataWorldDict  // src: EXE (RTTI hkDataWorldDict; stores its vtable into this last (constructor), in no vtable slot)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Ctor: sets vtable/flags, allocates 0xD0 via TLS allocator, inits sub-object (or null).
-void* hkDataWorldDict::ctor(void* a2) {
+void* hkDataWorldDict::ctor(void* memAllocator /* src: GUESS (medium) */) {
     SKD_FN(140c5b8f0);
     *(unsigned int*)&this->memSizeAndFlags = 0x1FFFF;
     *(void**)this = hkDataWorldDict_vftable;
-    *(void**)&this->allocator = a2;
+    *(void**)&this->allocator = memAllocator;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    void* v4 = obj->blockAlloc(0xD0);
-    if (v4)
-        this->tracker = hkDataWorldDict_ObjectTracker_ctor(v4, this->allocator);
+    void* trackerMem = obj->blockAlloc(0xD0);
+    if (trackerMem)
+        this->tracker = hkDataWorldDict_ObjectTracker_ctor(trackerMem, this->allocator);
     else
         this->tracker = 0;
     return this;

@@ -33,16 +33,17 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" char DAT_1420bce08[];
 extern "C" int DAT_1420c6f28[];
 
-extern "C" __int64 sub_140c10af0(ArrData* self /* src: GUESS (medium) */, char* a2, int axis /* src: GUESS (medium) */, char* newEndPoints /* src: GUESS (medium) */, int numNewEndPoints /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140c10af0(ArrData* self /* src: GUESS (medium) */, char* nodeBase /* src: GUESS (medium) */, int axis /* src: GUESS (medium) */, char* newEndPoints /* src: GUESS (medium) */, int numNewEndPoints /* src: GUESS (medium) */) {
     __int64 size = self->size;
     int capacity = self->cap & 0x3FFFFFFF;
     int newSize = (int)size + numNewEndPoints;
     if (capacity < newSize) {
         int doubledCapacity = 2 * capacity;
-        int v13 = newSize;
+        int wantCap = newSize;
         if (newSize < doubledCapacity)
-            v13 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, self, v13, 4);
+            wantCap = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, self, wantCap, 4);
     }
     self->size = newSize;
     char* oldEnd = (char*)&((unsigned int*)self->data)[size];
@@ -54,22 +55,22 @@ extern "C" __int64 sub_140c10af0(ArrData* self /* src: GUESS (medium) */, char* 
     _mm_prefetch(writeEnd - 0x204, 0);
     *(int*)(writeEnd - 4) = *(int*)(oldEnd - 4);
     __int64 endPointIndex = (unsigned)((unsigned)(uintptr_t)(writeEnd - 4) - *(unsigned*)self) >> 2;
-    char* p18 = writeEnd - 8;
+    char* writeCursor = writeEnd - 8;
     __int64 nodeFieldOffset = hkp3AxisSweep_hkpBpNode_s_memberOffsets[2 * axis + (*(unsigned short*)(oldEnd - 4) & 1)];
     unsigned short nodeIndex = *(unsigned short*)(oldEnd - 2);
-    char* p21 = oldEnd - 8;
-    *(unsigned short*)(a2 + nodeFieldOffset + 0x18 * (__int64)nodeIndex) = endPointIndex;
-    if (*(unsigned short*)p21 > lastNewValue) {
-        Struct_140c10af0_p22* p22 = (Struct_140c10af0_p22*)(p21 - 0x200);
+    char* readCursor = oldEnd - 8;
+    *(unsigned short*)(nodeBase + nodeFieldOffset + 0x18 * (__int64)nodeIndex) = endPointIndex;
+    if (*(unsigned short*)readCursor > lastNewValue) {
+        Struct_140c10af0_p22* nodeCursor = (Struct_140c10af0_p22*)(readCursor - 0x200);
         do {
-            *(int*)p18 = *(int*)p21;
-            _mm_prefetch((char*)p22, 0);
-            *(unsigned short*)(a2 + hkp3AxisSweep_hkpBpNode_s_memberOffsets[2 * axis + (*(unsigned short*)p21 & 1)] + 0x18LL * p22->unk202) = (unsigned)((unsigned)(uintptr_t)p18 - *(unsigned*)self) >> 2;
-            _mm_prefetch((char*)p22, 0);
-            p21 -= 4;
-            p18 -= 4;
-            p22 = (Struct_140c10af0_p22*)((char*)p22 - 4);
-        } while (*(unsigned short*)p21 > lastNewValue);
+            *(int*)writeCursor = *(int*)readCursor;
+            _mm_prefetch((char*)nodeCursor, 0);
+            *(unsigned short*)(nodeBase + hkp3AxisSweep_hkpBpNode_s_memberOffsets[2 * axis + (*(unsigned short*)readCursor & 1)] + 0x18LL * nodeCursor->unk202) = (unsigned)((unsigned)(uintptr_t)writeCursor - *(unsigned*)self) >> 2;
+            _mm_prefetch((char*)nodeCursor, 0);
+            readCursor -= 4;
+            writeCursor -= 4;
+            nodeCursor = (Struct_140c10af0_p22*)((char*)nodeCursor - 4);
+        } while (*(unsigned short*)readCursor > lastNewValue);
     }
-    return (((char*)p18 - (char*)self->data) >> 2) + 1;
+    return (((char*)writeCursor - (char*)self->data) >> 2) + 1;
 }

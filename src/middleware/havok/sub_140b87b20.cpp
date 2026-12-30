@@ -31,11 +31,11 @@ extern "C" void* hkpBallAndSocketConstraintData_ctor(char* self);  // 140b65b50
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void* sub_140b87b20(Struct_140b87b20_a1* a1) {
+extern "C" void* sub_140b87b20(Struct_140b87b20_a1* src /* src: GUESS (high) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkpBallAndSocketConstraintData* memory = (hkpBallAndSocketConstraintData*)(char*)value->heap->blockAlloc(0x70);
     memory->memSizeAndFlags = 0x70;
     Struct_140b87b20_v4* socketConstraintData = (Struct_140b87b20_v4*)hkpBallAndSocketConstraintData_ctor((char*)memory);
-    hkString_memCpy((char*)&socketConstraintData->unk20, (char*)&a1->unk20, (char*)0x50);
+    hkString_memCpy((char*)&socketConstraintData->unk20, (char*)&src->unk20, (char*)0x50);
     return socketConstraintData;
 }

@@ -44,17 +44,18 @@ static_assert(sizeof(Struct_140d8e070_result) == 0x10, "Struct_140d8e070_result 
 extern "C" void GRefCountNTSImpl_Release(void* obj);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140d8e070(long long* a1) {
-    Struct_140d8e070_result* result = (Struct_140d8e070_result*)*a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d8e070(long long* arrayRef /* src: GUESS (medium) */) {
+    Struct_140d8e070_result* result = (Struct_140d8e070_result*)*arrayRef;
     if (result) {
         long long i = 0;
         long long n = result->unk08 + 1;
         do {
-            long long p = *a1;
+            long long p = *arrayRef;
             if (((Struct_140d8e070_i*)((char*)i + p))->unk10 != -2) {
-                long long v6 = ((Struct_140d8e070_i*)((char*)i + p))->unk28;
-                if (v6)
-                    GRefCountNTSImpl_Release((void*)v6);
+                long long subObject = ((Struct_140d8e070_i*)((char*)i + p))->unk28;
+                if (subObject)
+                    GRefCountNTSImpl_Release((void*)subObject);
                 if (_InterlockedExchangeAdd(
                         &((GString__DataDesc*)(((Struct_140d8e070_i_b*)((char*)i + p))->unk20 & ~3LL))->RefCount, -1) == 1) {
                     void* mm = GMemory_pGlobalHeap;
@@ -66,8 +67,8 @@ extern "C" long long sub_140d8e070(long long* a1) {
             --n;
         } while (n);
         void* mm = GMemory_pGlobalHeap;
-        result = (Struct_140d8e070_result*)((long long (*)(GMemoryHeap*, long long))((GMemoryHeap*)mm)->vtbl->Free)((GMemoryHeap*)mm, *a1);
-        *a1 = 0;
+        result = (Struct_140d8e070_result*)((long long (*)(GMemoryHeap*, long long))((GMemoryHeap*)mm)->vtbl->Free)((GMemoryHeap*)mm, *arrayRef);
+        *arrayRef = 0;
     }
     return (long long)result;
 }

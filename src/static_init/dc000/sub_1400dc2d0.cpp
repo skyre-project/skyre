@@ -3,7 +3,7 @@
 #include "global_names.h"  // global names
 struct Opaque_1400dc2d0_r;
 extern "C" void* hkpSpringAction_getVtable();  // 140b9ca80
-extern "C" void** hkpSpringAction_finishLoadedObject(void** a1);  // 140b9b300
+extern "C" void** hkpSpringAction_finishLoadedObject(void** self);  // 140b9b300
 extern "C" void sub_140b9b340(char* a);
 
 extern "C" void* DAT_143265fb0;

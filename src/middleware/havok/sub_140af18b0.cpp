@@ -28,25 +28,26 @@ struct ArrData {
     unsigned cap;
 };
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" unsigned char* hkClass_isSuperClass(void* self, void* buf, void* v9);  // 140ab1720
+extern "C" unsigned char* hkClass_isSuperClass(void* self, void* buf, void* startClass);  // 140ab1720
 extern "C" void* DAT_143260f70;
 extern "C" char DAT_1420bce08[];
 
 struct Opaque_140af18b0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140af18b0(Opaque_140af18b0_a1* object /* src: GUESS (low) */, ArrIn* a2, ArrData* a3) {
-    int n = a2->count;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140af18b0(Opaque_140af18b0_a1* object /* src: GUESS (low) */, ArrIn* inArr /* src: GUESS (high) */, ArrData* outArr /* src: GUESS (high) */) {
+    int n = inArr->count;
     if (n > 0) {
         long long off = 0;
         do {
             void* obj = hkSingleton_hkBuiltinTypeRegistry_s_instance;
             void* classRegistry = (*(void* (**)(void*))(*(char**)obj + 0x28))(obj);
-            void* v9 = (*(void* (**)(void*, void*))(*(char**)classRegistry + 0x20))(classRegistry, ((Struct_140af18b0_data*)((char*)a2->data + off))->unk50);
+            void* superClass = (*(void* (**)(void*, void*))(*(char**)classRegistry + 0x20))(classRegistry, ((Struct_140af18b0_data*)((char*)inArr->data + off))->unk50);
             char isSuperClass;
-            if (*hkClass_isSuperClass(object, &isSuperClass, v9)) {
-                char* base = a2->data;
-                if (a3->size == (int)(a3->cap & 0x3fffffff))
-                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a3, 8);
-                a3->data[a3->size++] = ((Struct_140af18b0_base*)((char*)base + off))->unk50;
+            if (*hkClass_isSuperClass(object, &isSuperClass, superClass)) {
+                char* base = inArr->data;
+                if (outArr->size == (int)(outArr->cap & 0x3fffffff))
+                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, outArr, 8);
+                outArr->data[outArr->size++] = ((Struct_140af18b0_base*)((char*)base + off))->unk50;
             }
             off += 0x90;
             --n;

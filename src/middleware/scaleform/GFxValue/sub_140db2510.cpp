@@ -58,39 +58,40 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" void* GASFnCall_Arg(void** self, int id);  // 140d0c7f0
 extern "C" void* GASStringProto_StringSubstring_b40d0(long long* out, char* env, int a, int b);  // 140db40d0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140db2510(void** object /* src: GUESS (low) */) {
     if (!GASFnCall_CheckThisPtr(object, 8))
         return ((long long (*)(char*, char*))GASFnCall_ThisPtrError)((char*)object, str_String);
     Struct_140db2510_p* p = (Struct_140db2510_p*)object;
     long long unk10 = p->unk10;
     int sum = 0;
-    int v5 = -1;
+    int endIndex = -1;
     if (p->unk38 >= 1) {
-        void* v6 = GASFnCall_Arg(object, 0);
-        sum = GASValue_ToNumber((Val*)v6, (char*)p->unk30);
+        void* startArg = GASFnCall_Arg(object, 0);
+        sum = GASValue_ToNumber((Val*)startArg, (char*)p->unk30);
         if (sum < 0) {
-            long long v7 = unk10 + 0x48;
-            if (!unk10) v7 = 0x68;
-            sum += (int)GASString_GetLength((long long*)v7);
+            long long startLength = unk10 + 0x48;
+            if (!unk10) startLength = 0x68;
+            sum += (int)GASString_GetLength((long long*)startLength);
         }
     }
     if (p->unk38 >= 2) {
-        void* v8 = GASFnCall_Arg(object, 1);
-        v5 = GASValue_ToNumber((Val*)v8, (char*)p->unk30);
-        if (v5 < 0) v5 = 0;
+        void* endArg = GASFnCall_Arg(object, 1);
+        endIndex = GASValue_ToNumber((Val*)endArg, (char*)p->unk30);
+        if (endIndex < 0) endIndex = 0;
     }
     long long sourceText = unk10 + 0x48;
     if (!unk10) sourceText = 0x68;
     long long substringNode;
-    Struct_140db2240* substringText = (Struct_140db2240*)GASStringProto_StringSubstring_b40d0(&substringNode, (char*)sourceText, sum, v5);
+    Struct_140db2240* substringText = (Struct_140db2240*)GASStringProto_StringSubstring_b40d0(&substringNode, (char*)sourceText, sum, endIndex);
     GASValue* unk08 = (GASValue*)p->unk08;
     if (unk08->T >= 5) GASValue_DropRefs(unk08);
     unk08->T = 5;
     Struct_140db2510_result* result = (Struct_140db2510_result*)substringText->unk00;
     unk08->unk08 = result;
     ++result->unk10;
-    Struct_140db2510_v13* v13 = (Struct_140db2510_v13*)substringNode;
-    if (--v13->unk10 == 0)
-        return ((long long (*)(Obj*))GASStringNode_ReleaseNode)((Obj*)v13);
+    Struct_140db2510_v13* substringHolder = (Struct_140db2510_v13*)substringNode;
+    if (--substringHolder->unk10 == 0)
+        return ((long long (*)(Obj*))GASStringNode_ReleaseNode)((Obj*)substringHolder);
     return (long long)result;
 }

@@ -24,20 +24,20 @@ extern "C" char DAT_141a98618[];
 extern "C" char DAT_1419f4ef8[];
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_141125e80(hkCpuWorldLinearCastCollector* a1, char a2) {
-    Struct_141125e80_self* self = (Struct_141125e80_self*)a1;
+extern "C" void* sub_141125e80(hkCpuWorldLinearCastCollector* collector /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    Struct_141125e80_self* self = (Struct_141125e80_self*)collector;
     self->unk18 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_vftable;
     self->unk10 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_vftable;
     self->unk08 = hkKdTreeCastCollector_vftable;
     self->unk00 = hkpBroadPhaseCastCollector_vftable;
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (deleteFlags & 1) {
+        if (!(deleteFlags & 4)) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = tls->heap;
-            obj->blockFree(a1, 0xC0);
-            return a1;
+            obj->blockFree(collector, 0xC0);
+            return collector;
         }
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0xC0);
+        ((void (*)(void*, unsigned int))crt_global_delete)(collector, 0xC0);
     }
-    return a1;
+    return collector;
 }

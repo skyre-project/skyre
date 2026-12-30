@@ -100,6 +100,7 @@ struct FullObj : Base5A8 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_14134bcf0(Struct_14134bcf0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* object /* src: GUESS (low) */) {
     const char* platform = (const char*)out;
     bnet_Request_KeepResponse_4c0c0(self, object);
@@ -107,7 +108,7 @@ extern "C" void** sub_14134bcf0(Struct_14134bcf0_a1* self /* src: GUESS (medium)
     if (bnet_HttpResponse_HasError((char*)object)) {
         (*(void (**)(char*, void**, long long))(*(long long*)self + 0x20))((char*)self, out, errorCode);
     } else {
-        long long v11 = 0;
+        long long mediaError = 0;
         ErrBuf err;
         err.len = 0;
         err.str[0] = 0;
@@ -126,10 +127,10 @@ extern "C" void** sub_14134bcf0(Struct_14134bcf0_a1* self /* src: GUESS (medium)
             (*(void (**)(char*, void**, long long))(*(long long*)self + 0x20))((char*)self, out, 0x1000000010001LL);
         } else {
             FullObj fullObj;
-            ConvertCollectionMediaUploadStatusResponse(platform, (long long)&fullObj, (char*)&v11, (char*)&err);
-            if (v11) {
+            ConvertCollectionMediaUploadStatusResponse(platform, (long long)&fullObj, (char*)&mediaError, (char*)&err);
+            if (mediaError) {
                 (*(void (**)(char*, char*))(*(long long*)self + 0x30))((char*)self, err.str);
-                (*(void (**)(char*, void**, long long))(*(long long*)self + 0x20))((char*)self, out, v11);
+                (*(void (**)(char*, void**, long long))(*(long long*)self + 0x20))((char*)self, out, mediaError);
             } else {
                 Struct_14134bcf0_v8* unk23028 = (Struct_14134bcf0_v8*)self->unk23028;
                 sub_14134b7b0(&unk23028->unk80, &fullObj);

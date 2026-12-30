@@ -209,13 +209,14 @@ void hkbSequence::calcContentStatistics_140b19fc0(char* collector /* src: GUESS 
 }
 
 // sub_140b1a240  name: hkbSequence::handleEvent  // src: LE_MAP (?handleEvent@hkbSequence@@UAEXABVhkbContext@@VhkbEvent@@@Z, matched by vtable slot 0x6 of hkbSequence)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b1a240: conditional sub_140aa6960 lookup on a3 index, then update flag state at +0xf4 / +0xf0.
 long long hkbSequence::handleEvent_1a240(hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */, unsigned int* e /* name src: FO4_PDB */) {
     SKD_FN(140b1a240);
     long long result = *e;
-    Struct_140b1a240_v5* v5 = (Struct_140b1a240_v5*)this->eventIdMap;
-    if (v5 && (int)result >= 0)
-        result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&v5->unk20, (long long)((int)result + 1), -1);
+    Struct_140b1a240_v5* eventMap = (Struct_140b1a240_v5*)this->eventIdMap;
+    if (eventMap && (int)result >= 0)
+        result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&eventMap->unk20, (long long)((int)result + 1), -1);
     if ((char)this->isEnabled) {
         if (this->disableEventId == (int)result)
             this->isEnabled = 0;
@@ -227,14 +228,14 @@ long long hkbSequence::handleEvent_1a240(hkbContext* context /* src: FO4_PDB */ 
 }
 
 // sub_140b1a2c0  name: hkbSequence::Update  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x5 of hkbNode; the name our header has for it from CommonLib; LE: update)
-// sub_140b1a2c0: per-node update; accumulates a1+0xF0, swaps a2 slot, dispatches 4 child arrays, then calls sub_140ad0d70
+// sub_140b1a2c0: per-node update; accumulates a1+0xF0, swaps contextPtr slot, dispatches 4 child arrays, then calls sub_140ad0d70
 // locals: src: GUESS (confidence: medium) (named from their use)
-void* hkbSequence::Update_1a2c0(void** a2, float value /* src: GUESS (low) */) {
+void* hkbSequence::Update_1a2c0(void** contextPtr /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     SKD_FN(140b1a2c0);
     void* result = 0;
     if ((unsigned char)this->isEnabled) {
-        Struct_140b1a2c0_v6* eventQueue = (Struct_140b1a2c0_v6*)a2[3];
-        if (!eventQueue) eventQueue = (Struct_140b1a2c0_v6*)((Struct_140b1a2c0_a2*)(*(char**)a2))->unk80;
+        Struct_140b1a2c0_v6* eventQueue = (Struct_140b1a2c0_v6*)contextPtr[3];
+        if (!eventQueue) eventQueue = (Struct_140b1a2c0_v6*)((Struct_140b1a2c0_a2*)(*(char**)contextPtr))->unk80;
         void* eventIdMap = this->eventIdMap;
         int index = 0;
         bool unk20 = false;
@@ -252,7 +253,7 @@ void* hkbSequence::Update_1a2c0(void** a2, float value /* src: GUESS (low) */) {
             do {
                 void* obj = *(void**)((char*)this->eventSequencedData.data + eventOffset);
                 (*(void (**)(void*, void*, void*, float, void*, void*, float*))(*(char**)obj + 0x18))(
-                    obj, this, a2, this->time, eventQueue, this->variableIdMap,
+                    obj, this, contextPtr, this->time, eventQueue, this->variableIdMap,
                     (float*)(this->nextSampleEvents.data) + innerIndex);
                 ++innerIndex;
                 eventOffset += 8;
@@ -264,7 +265,7 @@ void* hkbSequence::Update_1a2c0(void** a2, float value /* src: GUESS (low) */) {
             do {
                 void* obj = *(void**)((char*)this->realVariableSequencedData.data + realOffset);
                 (*(void (**)(void*, void*, void*, float, void*, void*, float*))(*(char**)obj + 0x18))(
-                    obj, this, a2, this->time, eventQueue, this->variableIdMap,
+                    obj, this, contextPtr, this->time, eventQueue, this->variableIdMap,
                     (float*)(this->nextSampleReals.data) + realIndex);
                 ++realIndex;
                 realOffset += 8;
@@ -276,7 +277,7 @@ void* hkbSequence::Update_1a2c0(void** a2, float value /* src: GUESS (low) */) {
             do {
                 void* obj = *(void**)((char*)this->boolVariableSequencedData.data + boolOffset);
                 (*(void (**)(void*, void*, void*, float, void*, void*, float*))(*(char**)obj + 0x18))(
-                    obj, this, a2, this->time, eventQueue, this->variableIdMap,
+                    obj, this, contextPtr, this->time, eventQueue, this->variableIdMap,
                     (float*)(this->nextSampleBools.data) + boolIndex);
                 ++boolIndex;
                 boolOffset += 8;
@@ -287,13 +288,13 @@ void* hkbSequence::Update_1a2c0(void** a2, float value /* src: GUESS (low) */) {
             do {
                 void* obj = *(void**)((char*)this->intVariableSequencedData.data + intIndex);
                 (*(void (**)(void*, void*, void*, float, void*, void*, float*))(*(char**)obj + 0x18))(
-                    obj, this, a2, this->time, eventQueue, this->variableIdMap,
+                    obj, this, contextPtr, this->time, eventQueue, this->variableIdMap,
                     (float*)(this->nextSampleInts.data) + index);
                 ++index;
                 intIndex += 8;
             } while (index < this->intVariableSequencedData.size);
         }
-        result = hkbBehaviorGraph_copyVariablesToMembersRoot(((Struct_140b1a2c0_a2*)(*(char**)a2))->unk58, (void*)a2, 0);
+        result = hkbBehaviorGraph_copyVariablesToMembersRoot(((Struct_140b1a2c0_a2*)(*(char**)contextPtr))->unk58, (void*)contextPtr, 0);
         if (this->eventIdMap) {
             eventQueue->unk18 = unk18;
             eventQueue->unk20 = (char)unk20;

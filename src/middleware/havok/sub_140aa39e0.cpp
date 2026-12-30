@@ -3,11 +3,11 @@
 #include "types/hkMemoryAllocator.h"
 #include <stdint.h>
 
-extern "C" void sub_140aa39e0(hkMemoryAllocator* self, char* a2) {
-    if (a2) {
-        uint32_t size = *(uint32_t*)(a2 - 8) + 0x10;
-        intptr_t offset = *(int32_t*)(a2 - 4);
-        *(uint64_t*)(a2 - 0x10) = 0;
-        self->blockFree(a2 - offset, size);
+extern "C" void sub_140aa39e0(hkMemoryAllocator* self, char* alignedBlock /* src: GUESS (high) */) {
+    if (alignedBlock) {
+        uint32_t size = *(uint32_t*)(alignedBlock - 8) + 0x10;
+        intptr_t offset = *(int32_t*)(alignedBlock - 4);
+        *(uint64_t*)(alignedBlock - 0x10) = 0;
+        self->blockFree(alignedBlock - offset, size);
     }
 }

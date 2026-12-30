@@ -11,7 +11,7 @@ struct Struct_1409a6ac0_a1 {
 static_assert(sizeof(Struct_1409a6ac0_a1) == 0x30, "Struct_1409a6ac0_a1 layout");
 }
 extern "C" void* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" __int64 Journal_HelpMessages_FillList(char* a1, char* a2);  // 1409a7d60
+extern "C" __int64 Journal_HelpMessages_FillList(char* a1, char* context);  // 1409a7d60
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool BSInputManager_IsGamepadConnected(char* self);  // 140cf9840
@@ -50,13 +50,13 @@ struct DispatchData {
 };
 }
 
-extern "C" void sub_1409a6ac0(Struct_1409a6ac0_a1* a1) {
-    GFxValue v(*(const GFxValue*)a1->unk28);
+extern "C" void sub_1409a6ac0(Struct_1409a6ac0_a1* entry /* src: GUESS (medium) */) {
+    GFxValue v(*(const GFxValue*)entry->unk28);
     bool flag = BSInputManager_IsGamepadConnected(g_Main_ctor_ptr);
     char* target = (char*)BGSDefaultObjectManager_GetDefaultObject((int)flag + 0xBA);
     if (target && (v.type & 0x8F) == 7) {
         DispatchData d;
-        d.owner = (char*)a1;
+        d.owner = (char*)entry;
         d.val = &v;
         d.flag = 0;
         Journal_HelpMessages_FillList(target, (char*)&d);

@@ -4,6 +4,6 @@
 extern "C" void* bnet_Request_AddHeader_Text(void* a1, void* table, void* pArg);  // 1413d3060
 extern "C" char DAT_1420d61c8[];
 
-extern "C" void* sub_1413d4890(void* a1, void* token /* src: GUESS (medium) */) {
-    return bnet_Request_AddHeader_Text(a1, g_pwszHeaderSessionToken, &token);
+extern "C" void* sub_1413d4890(void* self /* src: GUESS (medium) */, void* token /* src: GUESS (medium) */) {
+    return bnet_Request_AddHeader_Text(self, g_pwszHeaderSessionToken, &token);
 }

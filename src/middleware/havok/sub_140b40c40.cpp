@@ -31,41 +31,41 @@ struct hkArrayU32 {
 };
 }
 
-extern "C" hkpRemoveTerminalsMoppModifier* sub_140b40c40(hkpRemoveTerminalsMoppModifier* a1, uintptr_t moppCode /* src: GUESS (medium) */, uintptr_t a3, hkArrayU32* a4) {
-    *(uint32_t*)&a1->memSizeAndFlags = 0x1FFFF;
-    *(void**)((uintptr_t)a1 + 0x0) = vtbl_1419e9c58;
-    ((Struct_140b40c40_a0*)a1)->unk10 = vtbl_1419e9c78;
-    a1->removeInfo.data = 0;
-    a1->removeInfo.size = 0;
+extern "C" hkpRemoveTerminalsMoppModifier* sub_140b40c40(hkpRemoveTerminalsMoppModifier* self /* src: GUESS (medium) */, uintptr_t moppCode /* src: GUESS (medium) */, uintptr_t shapeCont /* src: GUESS (medium) */, hkArrayU32* toRemove /* src: GUESS (medium) */) {
+    *(uint32_t*)&self->memSizeAndFlags = 0x1FFFF;
+    *(void**)((uintptr_t)self + 0x0) = vtbl_1419e9c58;
+    ((Struct_140b40c40_a0*)self)->unk10 = vtbl_1419e9c78;
+    self->removeInfo.data = 0;
+    self->removeInfo.size = 0;
     int32_t i = 1;
-    a1->removeInfo.capacityAndFlags = 0x80000000;
+    self->removeInfo.capacityAndFlags = 0x80000000;
 
-    if (a4->m_size != 0) {
+    if (toRemove->m_size != 0) {
         char buf[512];
         hkAabb aabb;
 
         typedef uintptr_t (*GetChildFn)(uintptr_t, uint32_t, char*);
         typedef void (*GetAabbFn)(uintptr_t, __m128*, float, hkAabb*);
 
-        uintptr_t shape0 = (*(GetChildFn*)(*(uintptr_t*)a3 + 0x28))(a3, a4->m_data[0], buf);
+        uintptr_t shape0 = (*(GetChildFn*)(*(uintptr_t*)shapeCont + 0x28))(shapeCont, toRemove->m_data[0], buf);
         (*(GetAabbFn*)(*(uintptr_t*)shape0 + 0x38))(shape0, hkTransformIdentity, 0.0f, &aabb);
 
-        if (a4->m_size > 1) {
+        if (toRemove->m_size > 1) {
             int64_t idx = 1;
             do {
                 hkAabb tempAabb;
-                uintptr_t shape = (*(GetChildFn*)(*(uintptr_t*)a3 + 0x28))(a3, a4->m_data[idx], buf);
+                uintptr_t shape = (*(GetChildFn*)(*(uintptr_t*)shapeCont + 0x28))(shapeCont, toRemove->m_data[idx], buf);
                 (*(GetAabbFn*)(*(uintptr_t*)shape + 0x38))(shape, hkTransformIdentity, 0.0f, &tempAabb);
                 ++idx;
                 ++i;
                 aabb.m_min = _mm_min_ps(aabb.m_min, tempAabb.m_min);
                 aabb.m_max = _mm_max_ps(aabb.m_max, tempAabb.m_max);
-            } while (i < a4->m_size);
+            } while (i < toRemove->m_size);
         }
 
-        a1->tempShapesToRemove = a4;
-        hkMoppModifyVirtualMachine_queryAabb(moppCode, (long long)&aabb, (uintptr_t)a1 + 0x10);
-        a1->tempShapesToRemove = 0;
+        self->tempShapesToRemove = toRemove;
+        hkMoppModifyVirtualMachine_queryAabb(moppCode, (long long)&aabb, (uintptr_t)self + 0x10);
+        self->tempShapesToRemove = 0;
     }
-    return a1;
+    return self;
 }

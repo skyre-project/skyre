@@ -30,12 +30,13 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141151040(Struct_141151040_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-    Struct_141151040_a1* a1 = self;
-    char* data = (char*)a1->unk00;
-    int v5 = a1->unk08 - 1;
-    long long i = v5;
-    if (v5 >= 0) {
+    Struct_141151040_a1* bufSet = self;
+    char* data = (char*)bufSet->unk00;
+    int lastIdx = bufSet->unk08 - 1;
+    long long i = lastIdx;
+    if (lastIdx >= 0) {
         char* e = (char*)&((Struct_141151040_data_el*)data)[i].unk0C[0];
         do {
             int cap = *(int*)e;
@@ -48,20 +49,20 @@ extern "C" void* sub_141151040(Struct_141151040_a1* self /* src: GUESS (medium) 
             --i;
         } while (i >= 0);
     }
-    int cap2 = a1->unk0C;
-    a1->unk08 = 0;
+    int cap2 = bufSet->unk0C;
+    bufSet->unk08 = 0;
     if (cap2 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->unk00, 0x10 * cap2);
-    a1->unk00 = 0;
-    a1->unk0C = 0x80000000u;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(bufSet->unk00, 0x10 * cap2);
+    bufSet->unk00 = 0;
+    bufSet->unk0C = 0x80000000u;
     if (flags & 1) {
         if (!(flags & 4)) {
             hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void** obj = (void**)Value->heap;
-            ((hkMemoryAllocator*)obj)->blockFree(a1, 0x18);
-            return a1;
+            ((hkMemoryAllocator*)obj)->blockFree(bufSet, 0x18);
+            return bufSet;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x18);
+        ((void (*)(void*, int))crt_global_delete)(bufSet, 0x18);
     }
-    return a1;
+    return bufSet;
 }

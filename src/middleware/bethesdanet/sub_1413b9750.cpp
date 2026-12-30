@@ -23,10 +23,11 @@ struct Buf {
 typedef void* (*FnP)(void*);
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413b9750(char* self) {
     Buf s;
-    unsigned long long v9[1016];
-    void* v2 = bnet_Request_BuildAgentText((WOut*)v9);
+    unsigned long long agentStorage[1016];
+    void* agentText = bnet_Request_BuildAgentText((WOut*)agentStorage);
     s.a = 0;
     s.c = 0;
     s.d = 0;
@@ -35,7 +36,7 @@ extern "C" void* sub_1413b9750(char* self) {
     const unsigned short* hdr = (const unsigned short*)L"X-BNET-Agent";
     unsigned long long n = wcslen16(hdr);
     FixedStringW_48_Append((long long*)&s, hdr, n);
-    bnet_Request_AddHeader_49860(self, &s, v2);
+    bnet_Request_AddHeader_49860(self, &s, agentText);
     void* r = g_bnet_ModDetails_dtor_ptr;
     if (s.a) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
@@ -46,9 +47,9 @@ extern "C" void* sub_1413b9750(char* self) {
         s.b = 0;
         s.c = 0;
     }
-    if (v9[0] && g_bnet_ModDetails_dtor_pItem) {
+    if (agentStorage[0] && g_bnet_ModDetails_dtor_pItem) {
         if (r) {
-            return ((FnP)r)((void*)v9[0]);
+            return ((FnP)r)((void*)agentStorage[0]);
         }
     }
     return r;

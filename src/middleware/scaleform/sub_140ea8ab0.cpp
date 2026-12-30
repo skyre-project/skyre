@@ -81,10 +81,10 @@ extern "C" __declspec(dllimport) void __cdecl _endthread(void);
 extern "C" int scePad_IsInitialized();  // 140e7b0d0
 extern "C" unsigned char sub_140ea9800();
 extern "C" void libScePad_ForgetOtherPaths();  // 140ea7eb0
-extern "C" void* std_Tree_BuyHead(long long a1);  // 140ea59f0
+extern "C" void* std_Tree_BuyHead(long long heapOwner);  // 140ea59f0
 extern "C" void* scePad_FindDeviceByPath(wchar_t* path);  // 140ea8850
-extern "C" char* std_wstring_assign(char* a1, unsigned short* Src);  // 140ea5710
-extern "C" long long std_less_std_wstring_call(long long a1, char* a2, char* a3);  // 140ea5940
+extern "C" char* std_wstring_assign(char* target, unsigned short* Src);  // 140ea5710
+extern "C" long long std_less_std_wstring_call(long long a1, char* leftStr, char* rightStr);  // 140ea5940
 extern "C" char* std_map_std_wstring_Insert_unique(long long* map, char* out, char noDup, unsigned short* key, char unused);  // 140ea5450
 extern "C" int crt_libpadGetBcd(unsigned short version);  // 140ea40b0
 extern "C" unsigned char scePad_IsSupportedDevice(unsigned short vendor, unsigned short product, int version);  // 140ea4850
@@ -92,11 +92,11 @@ extern "C" unsigned char scePad_IsWirelessAdaptor(unsigned short vendor, unsigne
 extern "C" int ReadHidFeatureReport(void* HidDeviceObject, uint8_t* outBuf, uint8_t outLen, uint16_t reportLen);  // 140ea88b0
 extern "C" long long scePad_LockDeviceTable(void);  // 140ea49b0
 extern "C" void scePad_UnlockDeviceTable();  // 140ea49e0
-extern "C" void* scePad_AddDevice(const char* a1, const wchar_t* a2, bool a3);  // 140ea7b40
+extern "C" void* scePad_AddDevice(const char* descriptor, const wchar_t* a2, bool a3);  // 140ea7b40
 extern "C" void libScePad_RememberThread(uintptr_t thread);  // 140ea6a40
 extern "C" void pad_AdapterThread(void*);  // 140ea6a80
 extern "C" void pad_ReadThread(void*);  // 140ea8040
-extern "C" void std_Tree_Erase_a5aa0(long long a1, char* a2);  // 140ea5aa0
+extern "C" void std_Tree_Erase_a5aa0(long long heapOwner, char* a2);  // 140ea5aa0
 
 namespace {
 

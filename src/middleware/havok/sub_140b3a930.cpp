@@ -13,13 +13,13 @@ struct Struct_140b3a930_a4 {
 static_assert(sizeof(Struct_140b3a930_a4) == 0x18, "Struct_140b3a930_a4 layout");
 }
 
-extern "C" unsigned long long sub_140b3a930(hkpSphereShape* self, void* unusedArg /* src: GUESS (low) */, unsigned int a3, Struct_140b3a930_a4* a4) {
-    unsigned int r = a3 - 1;
+extern "C" unsigned long long sub_140b3a930(hkpSphereShape* self, void* unusedArg /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */, Struct_140b3a930_a4* dst /* src: GUESS (medium) */) {
+    unsigned int r = count - 1;
     if ((int)r >= 0) {
-        _mm_store_si128((__m128i*)a4, _mm_setzero_si128());
-        __movsq(&a4->unk10,
-                (const unsigned long long*)a4,
-                ((0x10ULL * (unsigned long long)a3) - 9) >> 3);
+        _mm_store_si128((__m128i*)dst, _mm_setzero_si128());
+        __movsq(&dst->unk10,
+                (const unsigned long long*)dst,
+                ((0x10ULL * (unsigned long long)count) - 9) >> 3);
     }
     return r;
 }

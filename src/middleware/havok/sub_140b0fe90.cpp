@@ -27,12 +27,13 @@ struct PoseObj {
 }
 
 struct Opaque_140b0fe90_ctx;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140b0fe90(PoseObj* o, Opaque_140b0fe90_ctx* ctx) {
     void* bone = o->bone;
-    bool v7 = o->s68 >= 0 || (bone && hkbVariableBindingSet_findBindingByMemberPath(bone, "rootBoneIndex"));
-    bool v8 = o->s6a >= 0 || (bone && hkbVariableBindingSet_findBindingByMemberPath(bone, "otherBoneIndex"));
-    bool v9 = o->s6c >= 0 || (bone && hkbVariableBindingSet_findBindingByMemberPath(bone, "anotherBoneIndex"));
-    if (v7 + v8 + v9 >= 3) {
+    bool hasRoot = o->s68 >= 0 || (bone && hkbVariableBindingSet_findBindingByMemberPath(bone, "rootBoneIndex"));
+    bool hasOther = o->s6a >= 0 || (bone && hkbVariableBindingSet_findBindingByMemberPath(bone, "otherBoneIndex"));
+    bool hasAnother = o->s6c >= 0 || (bone && hkbVariableBindingSet_findBindingByMemberPath(bone, "anotherBoneIndex"));
+    if (hasRoot + hasOther + hasAnother >= 3) {
         short a = o->s68;
         short b = o->s6a;
         short c = o->s6c;
@@ -40,12 +41,12 @@ extern "C" char sub_140b0fe90(PoseObj* o, Opaque_140b0fe90_ctx* ctx) {
             hkStringPtr_ctor_a77f0(ctx, "You must specify unique bone indices for the pose matching bones.");
             return 0;
         } else {
-            bool v14 = 0.0f < o->f64 || (bone && hkbVariableBindingSet_findBindingByMemberPath(bone, "alignWithGroundDuration"));
+            bool alignBound = 0.0f < o->f64 || (bone && hkbVariableBindingSet_findBindingByMemberPath(bone, "alignWithGroundDuration"));
             __m128 t = _mm_sub_ps(o->v50, *(__m128*)kVec4_Zero_copy2);
             t = _mm_and_ps(t, *(__m128*)kMask_AllA_copy2);
             t = _mm_cmple_ps(t, *(__m128*)kVec4_0p001);
-            bool v15 = (_mm_movemask_ps(t) & 0xF) != 0xF || (bone && hkbVariableBindingSet_findBindingByMemberPath(bone, "groundNormal"));
-            if (!v14 || v15) {
+            bool normalBound = (_mm_movemask_ps(t) & 0xF) != 0xF || (bone && hkbVariableBindingSet_findBindingByMemberPath(bone, "groundNormal"));
+            if (!alignBound || normalBound) {
                 return 1;
             } else {
                 hkStringPtr_ctor_a77f0(ctx, "If m_alignWithGroundDuration is non-zero you should set m_groundNormal.");

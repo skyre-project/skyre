@@ -164,8 +164,9 @@ extern "C" char DAT_141a980a8[];
 extern "C" char str_1419ba240[];
 
 struct Opaque_14110ac40_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* a3) {
-    Struct_14110a1b0* o = (Struct_14110a1b0*)a3->unk20;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* jobIn /* src: GUESS (low) */) {
+    Struct_14110a1b0* o = (Struct_14110a1b0*)jobIn->unk20;
     __m128i loc[10];
     for (int k = 0; k < 10; k++)
         loc[k] = _mm_loadu_si128(&((__m128i*)(&a1->unk10))[k]);
@@ -173,39 +174,39 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* l
 
     if (o->unkB0 > 0) {
         Struct_14110ac40_Value* Value = (Struct_14110ac40_Value*)TlsGetValue(hkMonitorStream_m_instance);
-        unsigned long long v15 = Value->unk08;
-        if (v15 < Value->unk18) {
-            Struct_14110ac40_p* p = (Struct_14110ac40_p*)v15;
+        unsigned long long startTime = Value->unk08;
+        if (startTime < Value->unk18) {
+            Struct_14110ac40_p* p = (Struct_14110ac40_p*)startTime;
             p->unk00 = str_LtIntegrate;
             p->unk10 = str_StConstraintCallbacks;
             p->unk08 = __rdtsc();
-            Value->unk08 = v15 + 0x18;
+            Value->unk08 = startTime + 0x18;
         }
         int cnt = 0;
         if (o->unkB0 > 0) {
             long long off = 0;
             do {
-                Struct_14110ac40_v19* v19 = (Struct_14110ac40_v19*)*(char***)((char*)o->unkA8 + off);
-                Struct_14110ac40_t* t = (Struct_14110ac40_t*)((char**)v19)[0];
-                q[14] = (unsigned long long)((char**)v19)[0];
-                q[15] = (unsigned long long)((char**)v19)[6];
-                q[6] = o->unk40 + ((Struct_14110ac40_v19_b*)(((char**)v19)[1]))->unkF8;
-                q[7] = o->unk40 + ((Struct_14110ac40_v19_c*)(((char**)v19)[2]))->unkF8;
+                Struct_14110ac40_v19* conRec = (Struct_14110ac40_v19*)*(char***)((char*)o->unkA8 + off);
+                Struct_14110ac40_t* t = (Struct_14110ac40_t*)((char**)conRec)[0];
+                q[14] = (unsigned long long)((char**)conRec)[0];
+                q[15] = (unsigned long long)((char**)conRec)[6];
+                q[6] = o->unk40 + ((Struct_14110ac40_v19_b*)(((char**)conRec)[1]))->unkF8;
+                q[7] = o->unk40 + ((Struct_14110ac40_v19_c*)(((char**)conRec)[2]))->unkF8;
                 q[8] = t->unk28->unk30;
                 q[9] = t->unk30->unk30;
-                if ((*(unsigned char*)&v19->unk22 & 9) != 0) {
-                    Struct_14110ac40_v20* v20 = (Struct_14110ac40_v20*)((char**)v19)[3];
+                if ((*(unsigned char*)&conRec->unk22 & 9) != 0) {
+                    Struct_14110ac40_v20* chainEnd = (Struct_14110ac40_v20*)((char**)conRec)[3];
                     char* ii = (char*)t->unk20;
-                    for (; v20->unk00 >= 0x1A; v20 = (Struct_14110ac40_v20*)v20->unk18);
-                    hkSimpleContactConstraintData_fireCallbacks(t->unk18, loc, v20, 2);
-                    Struct_14110ac40_v22* v22 = (Struct_14110ac40_v22*)t->unk20;
-                    if (ii != (char*)v22) {
-                        Struct_14110ac40_v23* v23 = (Struct_14110ac40_v23*)((Struct_14110ac40_unkA8*)((char*)o->unkA8 + off))->unk08;
-                        v23->unk00 = v22;
-                        v23->unk28 = v22->unk10;
+                    for (; chainEnd->unk00 >= 0x1A; chainEnd = (Struct_14110ac40_v20*)chainEnd->unk18);
+                    hkSimpleContactConstraintData_fireCallbacks(t->unk18, loc, chainEnd, 2);
+                    Struct_14110ac40_v22* endRec = (Struct_14110ac40_v22*)t->unk20;
+                    if (ii != (char*)endRec) {
+                        Struct_14110ac40_v23* slotRec = (Struct_14110ac40_v23*)((Struct_14110ac40_unkA8*)((char*)o->unkA8 + off))->unk08;
+                        slotRec->unk00 = endRec;
+                        slotRec->unk28 = endRec->unk10;
                     }
                 }
-                if ((*(unsigned char*)&v19->unk22 & 4) != 0) {
+                if ((*(unsigned char*)&conRec->unk22 & 4) != 0) {
                     char* obj = (char*)t->unk18;
                     (*(void (**)(void*, void*, void*))(*(char**)obj + 0x88))(obj, loc, Value);
                 }
@@ -213,21 +214,21 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* l
                 off += 0x10;
             } while (cnt < o->unkB0);
         }
-        int v24 = o->unkB0;
-        char* v25 = (char*)o->unkA8;
-        hkMemoryRouter* v26 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryAllocator* h = v26->heap;
-        h->blockFree(v25, 0x10 * v24);
+        int countSnap = o->unkB0;
+        char* arrBase = (char*)o->unkA8;
+        hkMemoryRouter* routerRef = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryAllocator* h = routerRef->heap;
+        h->blockFree(arrBase, 0x10 * countSnap);
         o->unkA8 = 0;
         o->unkB0 = 0;
-        Struct_14110ac40_v27* v27 = (Struct_14110ac40_v27*)TlsGetValue(hkMonitorStream_m_instance);
-        unsigned long long v28 = v27->unk08;
-        if (v28 < v27->unk18) {
-            Struct_14110ac40_p2* p2 = (Struct_14110ac40_p2*)v28;
-            p2->unk00 = str_lt;
-            p2->unk08 = __rdtsc();
-            v27->unk08 = v28 + 0x10;
+        Struct_14110ac40_v27* stopRec = (Struct_14110ac40_v27*)TlsGetValue(hkMonitorStream_m_instance);
+        unsigned long long stopTime = stopRec->unk08;
+        if (stopTime < stopRec->unk18) {
+            Struct_14110ac40_p2* markRec = (Struct_14110ac40_p2*)stopTime;
+            markRec->unk00 = str_lt;
+            markRec->unk08 = __rdtsc();
+            stopRec->unk08 = stopTime + 0x10;
         }
     }
-    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a3, a3, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, jobIn, jobIn, 0);
 }

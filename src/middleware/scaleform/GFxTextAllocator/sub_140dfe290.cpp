@@ -73,6 +73,7 @@ extern "C" bool GFxTextFormat_equals(char* a, char* b);  // 140dfd7a0
 extern "C" unsigned long long BSScaleformTextFormat_ComputeHash(void* self, Format* f);  // 140dfdb70
 extern "C" bool GFxTextAllocator_PurgeUnreferencedEntries(BSScaleformResourceTable* self, bool noShrink);  // 140dfe870
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned* sub_140dfe290(BSScaleformResourceTable* table /* src: GUESS (medium) */, GFxTextFormat* key /* src: GUESS (medium) */) {
     unsigned long long bucket;  // src: GUESS (low)
     unsigned* hashOut;  // src: GUESS (low)
@@ -127,8 +128,8 @@ extern "C" unsigned* sub_140dfe290(BSScaleformResourceTable* table /* src: GUESS
     // flag bit 0 of table+0x80 set and new entry has bit 11 set: release the attached object
     if ((table->purgePending & 1) != 0 &&
         (res->unk42 >> 0xb & 1) != 0) {
-        int* p30 /* src: GUESS (medium) */ = (int*)res->unk30;
-        if (p30 != 0) GFxFontHandle_Release(p30);
+        int* fontHandle /* src: GUESS (medium) */ = (int*)res->unk30;
+        if (fontHandle != 0) GFxFontHandle_Release(fontHandle);
         res->unk30 = 0;
         res->unk42 = res->unk42 & 0xf7ff;
     }

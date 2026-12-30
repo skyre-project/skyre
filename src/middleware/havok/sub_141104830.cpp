@@ -23,10 +23,10 @@ struct SimCmd {
 };
 }
 
-extern "C" void sub_141104830(Struct_141104830_a1* a1) {
+extern "C" void sub_141104830(Struct_141104830_a1* display /* src: GUESS (medium) */) {
     SimCmd c;
     c.vt = hkbSimulationControlCommand_vftable;
     c.flags = 0x1ffff;
     c.kind = 3;
-    CallFunctionPointer_At8((char*)&a1->unk10, (char*)&c);
+    CallFunctionPointer_At8((char*)&display->unk10, (char*)&c);
 }

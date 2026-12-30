@@ -11,16 +11,17 @@ extern "C" void sub_1414045b0(char* a, char* b);
 extern "C" void std_Uninitialized_move_0x60(char* b, char* e, char* d, char* self);  // 1413f8190
 extern "C" void std_Destroy_range_7bde0(char* b, char* e, char* self);  // 14137bde0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_141402e10(char** extra /* src: GUESS (medium) */, long long capacity /* src: GUESS (low) */) {
     long long usedCount = (extra[1] - extra[0]) / 0x60;
     long long byteCount = 0x60 * capacity;
-    char* v5 = (char*)g_bnet_ModDetails_dtor_pItem(0x60 * capacity);
-    char* copy = v5;
+    char* newBuffer = (char*)g_bnet_ModDetails_dtor_pItem(0x60 * capacity);
+    char* copy = newBuffer;
     try {
-        std_Uninitialized_move_0x60(extra[0], extra[1], v5, (char*)extra);
+        std_Uninitialized_move_0x60(extra[0], extra[1], newBuffer, (char*)extra);
     } catch (...) {
         char* oldAllocator = ReturnArgument_02bd0((char*)extra);
-        sub_1414045b0(oldAllocator, v5);
+        sub_1414045b0(oldAllocator, newBuffer);
         throw;
     }
     if (extra[0]) {

@@ -30,10 +30,11 @@ struct Guard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_1414830f0(Struct_1414830f0_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, long long buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
-    __m128i v9 = _mm_loadu_si128((const __m128i*)&self->unk08);
+    __m128i sourceCopy = _mm_loadu_si128((const __m128i*)&self->unk08);
     Guard g;
-    Pr* functional = (Pr*)bnet_std_Functional_ctor_7e520(&g.p, &v9, buffer, room);
+    Pr* functional = (Pr*)bnet_std_Functional_ctor_7e520(&g.p, &sourceCopy, buffer, room);
     out[0] = functional->p;
     out[1] = functional->d;
     functional->p = 0;

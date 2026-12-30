@@ -269,14 +269,14 @@ extern "C" bhkCharacterPointCollector* bhkCharacterPointCollector_ctor(char* sel
 extern "C" char DAT_141820b98[];
 extern "C" void* (*DAT_141a89c68)(void*);
 extern "C" void* bhkCharRigidBodyController_GetWorldImpl(void* self);  // 14109aad0
-extern "C" long long hkpCharacterRigidBody_dtor_988c0(char* a1);  // 140b988c0
+extern "C" long long hkpCharacterRigidBody_dtor_988c0(char* self);  // 140b988c0
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" void bhkCharacterPointCollector_dtor_dd460(char* a);  // 1410dd460
 extern "C" void** bhkCharacterRigidBody_dtor_df090(void** self);  // 1410df090
 extern "C" void** bhkCharacterController_dtor_63c10(char* a);  // 141063c10
 extern "C" void BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(char* self, char* v);  // 1406c0470
-extern "C" unsigned __int64 hkpCharacterRigidBodyListener_CharacterCallback(char* a1, hkpWorld* a2, hkpCharacterRigidBody* characterRB);  // 1410df6d0
+extern "C" unsigned __int64 hkpCharacterRigidBodyListener_CharacterCallback(char* listener, hkpWorld* world, hkpCharacterRigidBody* characterRB);  // 1410df6d0
 extern "C" __int64 bhkCharRigidBodyController_CheckStickyCollisions(char* self);  // 14109bec0
 extern "C" unsigned char* QuantizeFloatToByte(unsigned char* out, const int* in);  // 140aa4190
 extern "C" unsigned int hkpCharacterContext_getState(char* a);  // 140b97880
@@ -289,7 +289,7 @@ extern "C" void bhkCharacterController_SetSupportMaterial(char* self, char* a2);
 extern "C" bool bhkCharacterController_IsStep(char* self, char* query);  // 141067e90
 extern "C" char* sub_14109c4a0(char* offsetHolder);
 extern "C" long long bhkCharacterController_ProcessContactEvents(void* self);  // 1410dd8a0
-extern "C" long long hkpCharacterRigidBodyListener_ProcessActualPoints(void* a1, hkpWorld* world, hkpCharacterRigidBody* characterRB, long long a4, hkpSimpleConstraintContactMgr* mgr, long long a6);  // 1410dfd60
+extern "C" long long hkpCharacterRigidBodyListener_ProcessActualPoints(void* listener, hkpWorld* world, hkpCharacterRigidBody* characterRB, long long collEntry, hkpSimpleConstraintContactMgr* mgr, long long pointIds);  // 1410dfd60
 extern "C" void* DAT_14324f0a0;
 extern "C" float DAT_141b5bf6c;
 extern "C" float DAT_141b5be28;
@@ -469,8 +469,8 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, uintptr_t p, uint32_t sz);  // 140aa3430
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
+extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* dest);  // 140c03870
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0

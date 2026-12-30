@@ -21,9 +21,9 @@ __forceinline void release_slot(void** a, int i) {
 }
 
 // sub_141262d10: release three owned pointer slots (+0xa8, +0x60, +0x0) via the free fn, then zero them.
-extern "C" void sub_141262d10(void** a1) {
-    if (!a1) return;
-    release_slot(a1, 0x15);
-    release_slot(a1, 0xC);
-    release_slot(a1, 0);
+extern "C" void sub_141262d10(void** self /* src: GUESS (medium) */) {
+    if (!self) return;
+    release_slot(self, 0x15);
+    release_slot(self, 0xC);
+    release_slot(self, 0);
 }

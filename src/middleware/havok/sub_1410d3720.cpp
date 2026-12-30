@@ -5,9 +5,9 @@
 extern "C" char DAT_1417fde30[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1410d3720(hkHeightFieldRayForwardingCollector* a1, char a2) {
-    *(void**)a1 = hkpRayHitCollector_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x50);
-    return a1;
+extern "C" void* sub_1410d3720(hkHeightFieldRayForwardingCollector* self /* src: GUESS (high) */, char freeFlags /* src: GUESS (high) */) {
+    *(void**)self = hkpRayHitCollector_vftable;
+    if ((freeFlags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x50);
+    return self;
 }

@@ -19,7 +19,7 @@ extern "C" char* DAT_1431e0138;
 extern "C" void DestroyObject_84e50(void* p);  // 141284e50
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void std_function_Reset_move_85900(void* self, void* other);  // 141285900
-extern "C" void* bnet_StartTitleStorageGetRequest(void* a1, void* a2, void** a3);  // 1412f1960
+extern "C" void* bnet_StartTitleStorageGetRequest(void* a1, void* a2, void** factory);  // 1412f1960
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 
 namespace {
@@ -41,7 +41,7 @@ __forceinline void releaseCallable(Callable* c) {
 }
 }
 
-extern "C" unsigned long long sub_14127bbb0(char* a1, unsigned a2, unsigned long long a3, unsigned long long a4, Callable* a5) {
+extern "C" unsigned long long sub_14127bbb0(char* owner /* src: GUESS (low) */, unsigned size /* src: GUESS (low) */, unsigned long long a3, unsigned long long a4, Callable* callback /* src: GUESS (low) */) {
     unsigned long long result = 0xFFFFFFFFFFFFFFFFull;
     char* g = g_pBSPlatform_BSBethesdaPlatform;
     if (g && g[0xa]) {
@@ -49,21 +49,21 @@ extern "C" unsigned long long sub_14127bbb0(char* a1, unsigned a2, unsigned long
 #define F(off) (fr + 0x80 + (off))
         *(unsigned long long*)F(-0x68) = 0;
         *(unsigned char*)F(-0x60) = 1;
-        *(unsigned long long*)F(-0x80) = a2;
+        *(unsigned long long*)F(-0x80) = size;
         *(unsigned long long*)F(-0x78) = a3;
         *(unsigned long long*)F(-0x70) = a4;
-        *(char**)F(-0x58) = a1;
-        *(unsigned*)F(-0x50) = a2;
+        *(char**)F(-0x58) = owner;
+        *(unsigned*)F(-0x50) = size;
         *(void**)F(-0x10) = 0;
-        void* impl = a5->impl;
+        void* impl = callback->impl;
         if (impl)
             *(void**)F(-0x10) = (*(void* (**)(void*, void*))(*(char**)impl))(impl, F(-0x48));
-        a2 = *(unsigned*)F(-0x50);
-        a1 = *(char**)F(-0x58);
+        size = *(unsigned*)F(-0x50);
+        owner = *(char**)F(-0x58);
         *(void**)F(0x28) = vtbl_141ad1698;
         Tmp t;
-        t.a1 = (unsigned long long)a1;
-        t.a2 = a2;
+        t.a1 = (unsigned long long)owner;
+        t.a2 = size;
         Callable tmp;
         tmp.impl = 0;
         std_function_Reset_move_85900(&tmp, F(-0x48));
@@ -106,6 +106,6 @@ extern "C" unsigned long long sub_14127bbb0(char* a1, unsigned a2, unsigned long
         std_shared_ptr_dtor_84e80((void**)F(0x10));
 #undef F
     }
-    releaseCallable(a5);
+    releaseCallable(callback);
     return result;
 }

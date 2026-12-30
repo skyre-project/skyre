@@ -102,21 +102,21 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
         memory->unk10 = 0;
         GString_ctor_fc9d0(&memory->unk18);
 
-        unsigned long long v28;
-        void* v29;
-        unsigned long long* srcStr = (unsigned long long*)GString_ctor_fc860(&v29, name);
-        unsigned long long* sourceText = GString_ToLower(srcStr, &v28);
+        unsigned long long lowerString;
+        void* nameString;
+        unsigned long long* srcStr = (unsigned long long*)GString_ctor_fc860(&nameString, name);
+        unsigned long long* sourceText = GString_ToLower(srcStr, &lowerString);
         GString_assign_fd1f0((unsigned long long*)&keyData->unk18, sourceText);
 
-        GString__DataDesc* p28 = (GString__DataDesc*)(v28 & ~3ULL);
-        if (_InterlockedExchangeAdd((volatile long*)(int*)&p28->RefCount, -1) == 1) {
+        GString__DataDesc* lowerDesc = (GString__DataDesc*)(lowerString & ~3ULL);
+        if (_InterlockedExchangeAdd((volatile long*)(int*)&lowerDesc->RefCount, -1) == 1) {
             void* h = GMemory_pGlobalHeap;
-            ((GMemoryHeap*)h)->vtbl->Free((GMemoryHeap*)h, p28);
+            ((GMemoryHeap*)h)->vtbl->Free((GMemoryHeap*)h, lowerDesc);
         }
-        GString__DataDesc* p29 = (GString__DataDesc*)((unsigned long long)v29 & ~3ULL);
-        if (_InterlockedExchangeAdd((volatile long*)(int*)&p29->RefCount, -1) == 1) {
+        GString__DataDesc* nameDesc = (GString__DataDesc*)((unsigned long long)nameString & ~3ULL);
+        if (_InterlockedExchangeAdd((volatile long*)(int*)&nameDesc->RefCount, -1) == 1) {
             void* h = GMemory_pGlobalHeap;
-            ((GMemoryHeap*)h)->vtbl->Free((GMemoryHeap*)h, p29);
+            ((GMemoryHeap*)h)->vtbl->Free((GMemoryHeap*)h, nameDesc);
         }
 
         keyData->unk20 = fontFlags & 3;
@@ -130,8 +130,8 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
         keyData = 0;
     }
 
-    unsigned long long v32[2];
-    GFxResourceKey_ctor_06930(v32, (long long*)DAT_1420ce600, (unsigned long long)keyData);
+    unsigned long long resourceKey[2];
+    GFxResourceKey_ctor_06930(resourceKey, (long long*)DAT_1420ce600, (unsigned long long)keyData);
     if (keyData)
         RefCountImpl_Release((RefObj*)keyData);
 
@@ -140,7 +140,7 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
     outRec.ptr = 0;
 
     long long result;
-    if (GFxResourceWeakLib_BindResourceKey((char*)plib, &outRec.kind, (long long*)v32) == 3) {
+    if (GFxResourceWeakLib_BindResourceKey((char*)plib, &outRec.kind, (long long*)resourceKey) == 3) {
         char* unk18 = (*(char* (**)(char*, const char*, unsigned int))(*(char**)pprovider + 8))((char*)pprovider, name, fontFlags);
         Struct_140e199b0_v18* pres = 0;
         if (unk18) {
@@ -172,7 +172,7 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
             pres->unk20 = exportFont;
             pres->unk40 = 0;
             pres->unk48 = 0;
-            GFxResourceKey_assign((void**)&pres->unk30, (void**)v32);
+            GFxResourceKey_assign((void**)&pres->unk30, (void**)resourceKey);
             pres->unk50 = 0;
             GFxResourceLib_ResourceSlot_Resolve(outRec.ptr, (char*)pres);
         } else {
@@ -191,8 +191,8 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
         RefCountImpl_Release((RefObj*)outRec.ptr);
     }
 
-    if (v32[0]) {
-        (*(void (**)(unsigned long long, unsigned long long))(*(char**)v32[0] + 0x10))(v32[0], v32[1]);
+    if (resourceKey[0]) {
+        (*(void (**)(unsigned long long, unsigned long long))(*(char**)resourceKey[0] + 0x10))(resourceKey[0], resourceKey[1]);
     }
 
     return (GFxFontResource*)result;

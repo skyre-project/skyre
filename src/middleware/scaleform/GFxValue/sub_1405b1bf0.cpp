@@ -25,8 +25,8 @@ struct Struct_1405b1bf0_a2 {
 static_assert(sizeof(Struct_1405b1bf0_a2) == 0x18, "Struct_1405b1bf0_a2 layout");
 }
 
-extern "C" bool ContentMenu_GetMovieMember(char* a1, void* a2, char* pval);  // 1405702b0
-extern "C" void ModManagerMenu_FillEntry(char* a1);  // 1405b1cd0
+extern "C" bool ContentMenu_GetMovieMember(char* a1, void* key, char* pval);  // 1405702b0
+extern "C" void ModManagerMenu_FillEntry(char* modEntry);  // 1405b1cd0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 
@@ -51,12 +51,12 @@ struct GFxVal {
 };
 }
 
-extern "C" void sub_1405b1bf0(Struct_1405b1bf0_a1* a1, Struct_1405b1bf0_a2* a2) {
-    unsigned int count = a1->unk10;
-    char* cur = count ? (char*)a1->unk00 : nullptr;
+extern "C" void sub_1405b1bf0(Struct_1405b1bf0_a1* list /* src: GUESS (medium) */, Struct_1405b1bf0_a2* movieArray /* src: GUESS (medium) */) {
+    unsigned int count = list->unk10;
+    char* cur = count ? (char*)list->unk00 : nullptr;
     while (true) {
-        unsigned int n = a1->unk10;
-        char* end = n ? ((char*)a1->unk00 + static_cast<uintptr_t>(n) * 0x2a8) : nullptr;
+        unsigned int n = list->unk10;
+        char* end = n ? ((char*)list->unk00 + static_cast<uintptr_t>(n) * 0x2a8) : nullptr;
         if (cur == end)
             break;
         ModManagerMenu_FillEntry(cur);
@@ -65,7 +65,7 @@ extern "C" void sub_1405b1bf0(Struct_1405b1bf0_a1* a1, Struct_1405b1bf0_a2* a2) 
         if (!name)
             name = str_Empty_19;
         if (ContentMenu_GetMovieMember(g_ContentMenu, name, reinterpret_cast<char*>(&val))) {
-            GFxValue_ObjectInterface_PushBack(reinterpret_cast<void**>(a2->unk00), static_cast<char*>(a2->unk10), &val);
+            GFxValue_ObjectInterface_PushBack(reinterpret_cast<void**>(movieArray->unk00), static_cast<char*>(movieArray->unk10), &val);
         }
         cur += 0x2a8;
     }

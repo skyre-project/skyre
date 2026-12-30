@@ -89,21 +89,21 @@ extern "C" void** DAT_1420bce08;
 extern "C" void* DAT_14325a898;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufAlloc(void* a1, void* reqNumBytesInOut);  // 140aa3c50
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
 extern "C" Struct_140aaf000* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
 extern "C" char* sub_1411104c0(char* a, char* b);
-extern "C" void sub_1411104e0(void* a1, void* a2);
+extern "C" void sub_1411104e0(void* dest, void* source);
 extern "C" void hkGeometryUtils_Node_Triangle_ctor(void* self, unsigned int a2, unsigned int a3, unsigned int a4);  // 141110840
 extern "C" char hkGeometryUtils_Node_Edge_hasTriangleSameWinding(void* self, int* triangle, int* triangleIndex);  // 141110d10
 extern "C" char hkGeometryUtils_Node_Edge_hasTriangleIgnoreWinding(char* self, int* triangle, int* triangleIndex);  // 141110da0
-extern "C" long long hkGeometryUtils_Node_addEdge(char* a1, int a2, void* triangle, int triangleIndex, bool a5);  // 141110e40
+extern "C" long long hkGeometryUtils_Node_addEdge(char* node, int edgeKey, void* triangle, int triangleIndex, bool isPrimary);  // 141110e40
 extern "C" char* hkGeometryUtils_Node_findEdge(void* self, unsigned int key);  // 141111020
-extern "C" void hkGeometryUtils_Node_dtor(char* a1);  // 141111410
+extern "C" void hkGeometryUtils_Node_dtor(char* table);  // 141111410
 
 namespace {
 __forceinline void* call_aaf000(void* self, const char* str) {
@@ -112,8 +112,8 @@ __forceinline void* call_aaf000(void* self, const char* str) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_14110d960(Struct_14110d960_a1* a1, ArrData* a2, bool a3) {
-    unsigned int v6 = 0;
+extern "C" void sub_14110d960(Struct_14110d960_a1* meshIn /* src: GUESS (low) */, ArrData* dupOut /* src: GUESS (low) */, bool ignoreWinding /* src: GUESS (low) */) {
+    unsigned int triCursor = 0;
 
     ArrData newTris;
     newTris.data = nullptr;
@@ -128,12 +128,12 @@ extern "C" void sub_14110d960(Struct_14110d960_a1* a1, ArrData* a2, bool a3) {
     void* triangle[3];
     char buf[512];
     int triIndex /* name src: FO4_PDB */;
-    int v69;
-    unsigned int v70;
+    int dupTotal;
+    unsigned int triStep;
     int triVerts[3];
 
-    while (v6 < a1->unk08) {
-        sub_1411104c0((char*)triangle, (char*)(uintptr_t)v6);
+    while (triCursor < meshIn->unk08) {
+        sub_1411104c0((char*)triangle, (char*)(uintptr_t)triCursor);
         int sz = vertEdges.size;
         if (sz == (vertEdges.capacityAndFlags & 0x3FFFFFFF)) {
             hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, &vertEdges, 0x18);
@@ -146,41 +146,41 @@ extern "C" void sub_14110d960(Struct_14110d960_a1* a1, ArrData* a2, bool a3) {
         }
         vertEdges.size = sz + 1;
         hkGeometryUtils_Node_dtor((char*)triangle);
-        ++v6;
+        ++triCursor;
     }
 
     unsigned int idx = 0;
-    v70 = 0;
-    v69 = 0;
+    triStep = 0;
+    dupTotal = 0;
 
-    if (a3) {
-        if (a1->unk18 > 0) {
+    if (ignoreWinding) {
+        if (meshIn->unk18 > 0) {
             do {
-                int* tri = (int*)((Struct_14110d960_unk10_el*)a1->unk10)[(int)idx].unk00;
+                int* tri = (int*)((Struct_14110d960_unk10_el*)meshIn->unk10)[(int)idx].unk00;
                 intptr_t byteOff = 0x10LL * (int)idx;
                 hkGeometryUtils_Node_Triangle_ctor(triangle, tri[0], tri[1], tri[2]);
-                intptr_t v0 = tri[0];
+                intptr_t idxA = tri[0];
                 char* base = (char*)vertEdges.data;
-                intptr_t v1 = tri[1];
-                char* e0 = hkGeometryUtils_Node_findEdge((char*)&((Struct_14110d960_a0_el*)base)[v0], tri[1]);
-                intptr_t v2 = tri[2];
-                unsigned int v2u = v2;
-                char* e1 = hkGeometryUtils_Node_findEdge((char*)&((Struct_14110d960_a0_el*)base)[v1], v2u);
-                char* e2 = hkGeometryUtils_Node_findEdge((char*)&((Struct_14110d960_a0_el*)base)[v2], v0);
+                intptr_t idxB = tri[1];
+                char* e0 = hkGeometryUtils_Node_findEdge((char*)&((Struct_14110d960_a0_el*)base)[idxA], tri[1]);
+                intptr_t idxC = tri[2];
+                unsigned int idxCu = idxC;
+                char* e1 = hkGeometryUtils_Node_findEdge((char*)&((Struct_14110d960_a0_el*)base)[idxB], idxCu);
+                char* e2 = hkGeometryUtils_Node_findEdge((char*)&((Struct_14110d960_a0_el*)base)[idxC], idxA);
                 if ((e0 && hkGeometryUtils_Node_Edge_hasTriangleIgnoreWinding(e0, (int*)triangle, &triIndex)) ||
                     (e1 && hkGeometryUtils_Node_Edge_hasTriangleIgnoreWinding(e1, (int*)triangle, &triIndex)) ||
                     (e2 && hkGeometryUtils_Node_Edge_hasTriangleIgnoreWinding(e2, (int*)triangle, &triIndex))) {
-                    if (a2->size == (a2->capacityAndFlags & 0x3FFFFFFF)) {
-                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, a2, 4);
+                    if (dupOut->size == (dupOut->capacityAndFlags & 0x3FFFFFFF)) {
+                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, dupOut, 4);
                     }
-                    ((int*)a2->data)[a2->size++] = triIndex;
-                    ++v69;
+                    ((int*)dupOut->data)[dupOut->size++] = triIndex;
+                    ++dupTotal;
                 } else {
-                    triVerts[2] = v2;
+                    triVerts[2] = idxC;
                     int newIdx = newTris.size;
-                    triVerts[0] = v0;
-                    triVerts[1] = v1;
-                    hkGeometryUtils_Node_Triangle_ctor(triangle, v0, v1, v2u);
+                    triVerts[0] = idxA;
+                    triVerts[1] = idxB;
+                    hkGeometryUtils_Node_Triangle_ctor(triangle, idxA, idxB, idxCu);
                     intptr_t k = 0;
                     int nextK = 1;
                     do {
@@ -192,12 +192,12 @@ extern "C" void sub_14110d960(Struct_14110d960_a1* a1, ArrData* a2, bool a3) {
                         ++k;
                     } while (k < 3);
 
-                    if (a2->size == (a2->capacityAndFlags & 0x3FFFFFFF)) {
-                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, a2, 4);
+                    if (dupOut->size == (dupOut->capacityAndFlags & 0x3FFFFFFF)) {
+                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, dupOut, 4);
                     }
-                    ((int*)a2->data)[a2->size++] = newIdx;
+                    ((int*)dupOut->data)[dupOut->size++] = newIdx;
 
-                    Tri16* srcTri = (Tri16*)((char*)a1->unk10 + byteOff);
+                    Tri16* srcTri = (Tri16*)((char*)meshIn->unk10 + byteOff);
                     int curSz = newTris.size;
                     if (curSz == (newTris.capacityAndFlags & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &newTris, 0x10);
@@ -206,38 +206,38 @@ extern "C" void sub_14110d960(Struct_14110d960_a1* a1, ArrData* a2, bool a3) {
                     ((Tri16*)newTris.data)[curSz] = *srcTri;
                     newTris.size = curSz + 1;
                 }
-                idx = v70 + 1;
-                v70 = idx;
-            } while (idx < a1->unk18);
+                idx = triStep + 1;
+                triStep = idx;
+            } while (idx < meshIn->unk18);
         }
     } else {
-        if (a1->unk18 > 0) {
+        if (meshIn->unk18 > 0) {
             do {
-                int* tri = (int*)((Struct_14110d960_unk10_el*)a1->unk10)[(int)idx].unk00;
+                int* tri = (int*)((Struct_14110d960_unk10_el*)meshIn->unk10)[(int)idx].unk00;
                 intptr_t byteOff = 0x10LL * (int)idx;
                 hkGeometryUtils_Node_Triangle_ctor(triangle, tri[0], tri[1], tri[2]);
-                intptr_t v0 = tri[0];
+                intptr_t idxA = tri[0];
                 char* base = (char*)vertEdges.data;
-                intptr_t v1 = tri[1];
-                char* e0 = hkGeometryUtils_Node_findEdge((char*)&((Struct_14110d960_a0_el*)base)[v0], tri[1]);
-                intptr_t v2 = tri[2];
-                unsigned int v2u = v2;
-                char* e1 = hkGeometryUtils_Node_findEdge((char*)&((Struct_14110d960_a0_el*)base)[v1], v2u);
-                char* e2 = hkGeometryUtils_Node_findEdge((char*)&((Struct_14110d960_a0_el*)base)[v2], v0);
+                intptr_t idxB = tri[1];
+                char* e0 = hkGeometryUtils_Node_findEdge((char*)&((Struct_14110d960_a0_el*)base)[idxA], tri[1]);
+                intptr_t idxC = tri[2];
+                unsigned int idxCu = idxC;
+                char* e1 = hkGeometryUtils_Node_findEdge((char*)&((Struct_14110d960_a0_el*)base)[idxB], idxCu);
+                char* e2 = hkGeometryUtils_Node_findEdge((char*)&((Struct_14110d960_a0_el*)base)[idxC], idxA);
                 if ((e0 && hkGeometryUtils_Node_Edge_hasTriangleSameWinding(e0, (int*)triangle, &triIndex)) ||
                     (e1 && hkGeometryUtils_Node_Edge_hasTriangleSameWinding(e1, (int*)triangle, &triIndex)) ||
                     (e2 && hkGeometryUtils_Node_Edge_hasTriangleSameWinding(e2, (int*)triangle, &triIndex))) {
-                    if (a2->size == (a2->capacityAndFlags & 0x3FFFFFFF)) {
-                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, a2, 4);
+                    if (dupOut->size == (dupOut->capacityAndFlags & 0x3FFFFFFF)) {
+                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, dupOut, 4);
                     }
-                    ((int*)a2->data)[a2->size++] = triIndex;
-                    ++v69;
+                    ((int*)dupOut->data)[dupOut->size++] = triIndex;
+                    ++dupTotal;
                 } else {
-                    triVerts[2] = v2;
+                    triVerts[2] = idxC;
                     int newIdx = newTris.size;
-                    triVerts[0] = v0;
-                    triVerts[1] = v1;
-                    hkGeometryUtils_Node_Triangle_ctor(triangle, v0, v1, v2u);
+                    triVerts[0] = idxA;
+                    triVerts[1] = idxB;
+                    hkGeometryUtils_Node_Triangle_ctor(triangle, idxA, idxB, idxCu);
                     intptr_t k = 0;
                     int nextK = 1;
                     do {
@@ -249,12 +249,12 @@ extern "C" void sub_14110d960(Struct_14110d960_a1* a1, ArrData* a2, bool a3) {
                         ++k;
                     } while (k < 3);
 
-                    if (a2->size == (a2->capacityAndFlags & 0x3FFFFFFF)) {
-                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, a2, 4);
+                    if (dupOut->size == (dupOut->capacityAndFlags & 0x3FFFFFFF)) {
+                        hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, dupOut, 4);
                     }
-                    ((int*)a2->data)[a2->size++] = newIdx;
+                    ((int*)dupOut->data)[dupOut->size++] = newIdx;
 
-                    Tri16* srcTri = (Tri16*)((char*)a1->unk10 + byteOff);
+                    Tri16* srcTri = (Tri16*)((char*)meshIn->unk10 + byteOff);
                     int curSz = newTris.size;
                     if (curSz == (newTris.capacityAndFlags & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &newTris, 0x10);
@@ -263,16 +263,16 @@ extern "C" void sub_14110d960(Struct_14110d960_a1* a1, ArrData* a2, bool a3) {
                     ((Tri16*)newTris.data)[curSz] = *srcTri;
                     newTris.size = curSz + 1;
                 }
-                idx = v70 + 1;
-                v70 = idx;
-            } while (idx < a1->unk18);
+                idx = triStep + 1;
+                triStep = idx;
+            } while (idx < meshIn->unk18);
         }
     }
 
-    int removedCount = v69;
+    int removedCount = dupTotal;
     if (removedCount > 0) {
         hkErrStream_ctor(triangle, buf, 0x200);
-        unsigned int totalTris = a1->unk18;
+        unsigned int totalTris = meshIn->unk18;
         void* s1 = call_aaf000(triangle, "Removed ");
         Struct_140aaf000* s2 = hkOstream_write_int((char*)s1, removedCount);
         void* s3 = call_aaf000(s2, " duplicate triangles out of a total of ");
@@ -283,24 +283,24 @@ extern "C" void sub_14110d960(Struct_14110d960_a1* a1, ArrData* a2, bool a3) {
         hkOstream_dtor_aeed0(triangle);
     }
 
-    int oldCapFlags = a1->unk1C;
+    int oldCapFlags = meshIn->unk1C;
     if ((oldCapFlags & 0x3FFFFFFF) < newTris.size) {
         if (oldCapFlags >= 0) {
             (*(void(__fastcall**)(void**, void*, int))((Struct_14110d960_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
                 (void**)(&hkContainerHeapAllocator_s_alloc),
-                a1->unk10,
+                meshIn->unk10,
                 (oldCapFlags & 0x3FFFFFFF) << 4);
         }
-        v69 = newTris.size << 4;
-        a1->unk10 = (*(void*(__fastcall**)(void**, int*))((Struct_14110d960_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk18)(
+        dupTotal = newTris.size << 4;
+        meshIn->unk10 = (*(void*(__fastcall**)(void**, int*))((Struct_14110d960_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk18)(
             (void**)(&hkContainerHeapAllocator_s_alloc),
-            &v69);
-        a1->unk1C = v69 / 16;
+            &dupTotal);
+        meshIn->unk1C = dupTotal / 16;
     }
 
     intptr_t copyCount = newTris.size;
-    Tri16* dstPtr = (Tri16*)a1->unk10;
-    a1->unk18 = (int)copyCount;
+    Tri16* dstPtr = (Tri16*)meshIn->unk10;
+    meshIn->unk18 = (int)copyCount;
     if ((int)copyCount > 0) {
         Tri16* srcPtr = (Tri16*)newTris.data;
         do {

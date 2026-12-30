@@ -4,6 +4,6 @@
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" unsigned int DAT_1420d5020;
 
-extern "C" bool sub_1412f7a80(int a1) {
-    return a1 >= (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_WebSocketJob_CheckReceiveFrame_index);
+extern "C" bool sub_1412f7a80(int minLevel /* src: GUESS (medium) */) {
+    return minLevel >= (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_WebSocketJob_CheckReceiveFrame_index);
 }

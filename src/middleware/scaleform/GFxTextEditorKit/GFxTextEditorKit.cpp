@@ -166,17 +166,18 @@ __forceinline int check_table_word(uint16_t c /* src: GUESS (high) */) {
 extern "C" double crt_floor(double);  // 1415a9a6e
 
 // sub_140e50d20  name: GFxTextEditorKit::Advance  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.758, 8 matched callees agree; declared void GFxTextEditorKit::Advance(double))
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140e50d20: updates timer/blink flags at +0x58/+0x60/+0x88 and scrolls selection when cursor at +0x70 leaves bounds
-void GFxTextEditorKit::Advance(double a2) {
+void GFxTextEditorKit::Advance(double now /* src: GUESS (high) */) {
     SKD_FN(140e50d20);
-    Struct_140d8f7e0* a1 = (Struct_140d8f7e0*)this;
-    unsigned char f0 = a1->unk88;
-    double dt = a2 - a1->unk60;
-    a1->unk60 = a2;
+    Struct_140d8f7e0* self = (Struct_140d8f7e0*)this;
+    unsigned char f0 = self->unk88;
+    double dt = now - self->unk60;
+    self->unk60 = now;
     if (((~f0) & 1) != 0) {
-        double acc = dt + a1->unk58;
+        double acc = dt + self->unk58;
         if (acc > 0.5) {
-            unsigned short w = *(unsigned short*)&a1->unk88;
+            unsigned short w = *(unsigned short*)&self->unk88;
             if (!bit_u8(w, 4)) {
                 unsigned char b = w;
                 unsigned short cleared = w & 0xFFF7;
@@ -185,34 +186,34 @@ void GFxTextEditorKit::Advance(double a2) {
                     w = cleared;
                 }
             }
-            a1->unk58 = 0.0;
-            *(unsigned short*)&a1->unk88 = w & 0xFFEF;
+            self->unk58 = 0.0;
+            *(unsigned short*)&self->unk88 = w & 0xFFEF;
         } else {
-            a1->unk58 = acc;
+            self->unk58 = acc;
         }
     }
 
-    if (bit_u8(a1->unk88, 5)) {
-        Struct_140e50d20_r* r = (Struct_140e50d20_r*)GFxTextDocView_GetViewRect(a1->unk10);
-        float pos = a1->unk70;
-        Struct_140e4b740* p10 = (Struct_140e4b740*)a1->unk10;
+    if (bit_u8(self->unk88, 5)) {
+        Struct_140e50d20_r* r = (Struct_140e50d20_r*)GFxTextDocView_GetViewRect(self->unk10);
+        float pos = self->unk70;
+        Struct_140e4b740* docView = (Struct_140e4b740*)self->unk10;
         if (r->unk04 >= pos) {
-            unsigned int idx = p10->unk70;
+            unsigned int idx = docView->unk70;
             if (idx != 0) {
-                long long item = GFxTextDocView_GetCursorPosInLine(p10, idx - 1, pos);
-                if (item != (long long)a1->unk30) {
-                    GFxTextEditorKit_SetCursorPos((ScaleformTextEditState*)a1, item, bit_u8(a1->unk88, 1));
+                long long item = GFxTextDocView_GetCursorPosInLine(docView, idx - 1, pos);
+                if (item != (long long)self->unk30) {
+                    GFxTextEditorKit_SetCursorPos((ScaleformTextEditState*)self, item, bit_u8(self->unk88, 1));
                 }
             }
         } else {
-            Struct_140e50d20_r2* r2 = (Struct_140e50d20_r2*)GFxTextDocView_GetViewRect(p10);
+            Struct_140e50d20_r2* r2 = (Struct_140e50d20_r2*)GFxTextDocView_GetViewRect(docView);
             if (pos >= r2->unk0C) {
-                unsigned int next = GFxTextDocView_GetBottomVScroll((GFxTextDocView*)a1->unk10) + 1;
-                unsigned int count = GFxTextDocView_GetLinesCount((GFxTextDocView*)a1->unk10);
+                unsigned int next = GFxTextDocView_GetBottomVScroll((GFxTextDocView*)self->unk10) + 1;
+                unsigned int count = GFxTextDocView_GetLinesCount((GFxTextDocView*)self->unk10);
                 if (next < count) {
-                    long long item = GFxTextDocView_GetCursorPosInLine(a1->unk10, next, a1->unk70);
-                    if (item != (long long)a1->unk30) {
-                        GFxTextEditorKit_SetCursorPos((ScaleformTextEditState*)a1, item, bit_u8(a1->unk88, 1));
+                    long long item = GFxTextDocView_GetCursorPosInLine(self->unk10, next, self->unk70);
+                    if (item != (long long)self->unk30) {
+                        GFxTextEditorKit_SetCursorPos((ScaleformTextEditState*)self, item, bit_u8(self->unk88, 1));
                     }
                 }
             }

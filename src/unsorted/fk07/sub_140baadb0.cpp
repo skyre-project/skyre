@@ -21,13 +21,13 @@ struct CollInput;
 
 extern "C" char* hkBoxBoxAgent3_process(void*** self, char* out, char* manifold, void* a4, void* a5);  // 140c2e7b0
 extern "C" void* hkCapsuleTriangleAgent3_process(void* input, void* entry, void* agentData, void* separatingNormalOut, void* output);  // 140c2ebf0
-extern "C" uint8_t* hkPredGskAgent3_process(float* a1, uint8_t* entry, uint8_t* cache, float* separatingNormal, Struct_140c2f410* output);
-extern "C" void* hkPredGskfAgent3_process(Struct_140c2fc10* a1, void* entry, void* a3, void* a4, Struct_140c99eb0* output);
+extern "C" uint8_t* hkPredGskAgent3_process(float* agentInput, uint8_t* entry, uint8_t* cache, float* separatingNormal, Struct_140c2f410* output);
+extern "C" void* hkPredGskfAgent3_process(Struct_140c2fc10* fatPair, void* entry, void* agentState, void* contactOut, Struct_140c99eb0* output);
 extern "C" void* hkListAgent3_process(char* input, void* entry, char* agentData, void* separatingNormal, void* output);  // 140c30e60
-extern "C" uint64_t hkConvexListAgent3_process(uint64_t* a1, char* entry, unsigned char* cache, __m128* a4, Struct_140c2f410* output);  // 140c31270
-extern "C" char* hkpCollectionCollectionAgent3_process(void* a1, void* a2, void* a3, void* a4, void* a5);  // 140c33280
+extern "C" uint64_t hkConvexListAgent3_process(uint64_t* pairInput, char* entry, unsigned char* cache, __m128* normalOut, Struct_140c2f410* output);  // 140c31270
+extern "C" char* hkpCollectionCollectionAgent3_process(void* collInput, void* a2, void* agentSlot, void* a4, void* outBuf);  // 140c33280
 extern "C" void* hkpCollectionAgent3_process(void* a1, Opaque_140c345b0_a2* a2, Opaque_140c345b0_a3* a3, Opaque_140c345b0_a4* a4, Opaque_140c345b0_a5* a5);
-extern "C" __int64 hkBvTreeAgent3_process(char* self, __int64 agent3ProcessInput, char* agentData, __int64 a4, __int64 a5);  // 140c34cc0
+extern "C" __int64 hkBvTreeAgent3_process(char* self, __int64 agent3ProcessInput, char* agentData, __int64 a4, __int64 outBuf);  // 140c34cc0
 
 extern "C" unsigned int sub_140baadb0(Opaque_140baadb0_a1* agentProc /* src: GUESS (low) */) {
     if (agentProc == (void*)&hkBoxBoxAgent3_process)

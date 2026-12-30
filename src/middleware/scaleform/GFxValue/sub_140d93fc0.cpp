@@ -40,19 +40,20 @@ extern "C" void* GFxTextDocView_GetHtml(long long self, void* value);  // 140e4d
 extern "C" Struct_140d9e690* GFxTextDocView_GetText(long long self, void* p2);  // 140e4de40
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long* sub_140d93fc0(GFxEditTextCharacter* self, GASEnvironment* environment, GASEnvironment* object /* src: GUESS (low) */, char a4) {
-    // splitlocal_fix: retail stack record rsp+0x28..0x48 {v17 +0x0, v18 +0x8} as ONE object (were separate locals)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_140d93fc0(GFxEditTextCharacter* self, GASEnvironment* environment, GASEnvironment* object /* src: GUESS (low) */, char wantHtml /* src: GUESS (medium) */) {
+    // splitlocal_fix: retail stack record rsp+0x28..0x48 {textHandle +0x0, v18 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x8 + 0x20];
     using slf_v17_t0 = long long;
-    slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: v17 overruns its retail slot");
+    slf_v17_t0& textHandle = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v17_t0) <= 0x8, "splitlocal_fix: textHandle overruns its retail slot");
     using slf_v17_t1 = long long;
     slf_v17_t1& textLength = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x8 + 0x8);
     static_assert(sizeof(slf_v17_t1) <= 0x18, "splitlocal_fix: v18 overruns its retail slot");
-    long long v16;
+    long long htmlHandle;
     long long copy;
     Struct_140d93fc0_v12* stringNode;
-    if (a4) {
+    if (wantHtml) {
         Struct_140d93fc0* unk170 = (Struct_140d93fc0*)self->unk170;
         if (unk170 && unk170->unk00) {
             GASStringNode* emptyNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
@@ -66,21 +67,21 @@ extern "C" long long* sub_140d93fc0(GFxEditTextCharacter* self, GASEnvironment* 
         char htmlFlag = *(unsigned char*)&self->unk160 >> 1;
         long long unk118 = (long long)self->unk118;
         if ((htmlFlag & 1) != 0) {
-            long long* html = (long long*)GFxTextDocView_GetHtml(unk118, &v16);
+            long long* html = (long long*)GFxTextDocView_GetHtml(unk118, &htmlHandle);
             stringNode = (Struct_140d93fc0_v12*)GASStringManager_CreateStringNode_0a130(
                 ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->unk4F8,
                 (char*)((*html & 0xFFFFFFFFFFFFFFFCull) + 0xC),
                 *(unsigned long long*)(*html & 0xFFFFFFFFFFFFFFFCLL) & 0x7FFFFFFFFFFFFFFFull);
             ++stringNode->unk10;
-            copy = v16;
+            copy = htmlHandle;
         } else {
-            Struct_140d9e690* text = GFxTextDocView_GetText(unk118, &v17);
+            Struct_140d9e690* text = GFxTextDocView_GetText(unk118, &textHandle);
             stringNode = (Struct_140d93fc0_v12*)GASStringManager_CreateStringNode_0a130(
                 ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->unk4F8,
                 (char*)(((long long)text->unk00 & 0xFFFFFFFFFFFFFFFCull) + 0xC),
                 *(unsigned long long*)((long long)text->unk00 & 0xFFFFFFFFFFFFFFFCLL) & 0x7FFFFFFFFFFFFFFFull);
             ++stringNode->unk10;
-            copy = v17;
+            copy = textHandle;
         }
     } else {
         Struct_140d9e690* text = GFxTextDocView_GetText((long long)self->unk118, &textLength);

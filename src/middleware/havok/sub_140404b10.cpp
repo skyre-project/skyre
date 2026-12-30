@@ -128,12 +128,12 @@ struct WorldLockGuard {
 };
 }  // namespace
 
-extern "C" void sub_140404b10(void* a1) {
-    if (!a1)
+extern "C" void sub_140404b10(void* node /* src: GUESS (medium) */) {
+    if (!node)
         return;
 
     HkLocalArray arr;
-    char* root = (*(char* (**)(void*))(*(char**)a1 + 0x380))(a1);
+    char* root = (*(char* (**)(void*))(*(char**)node + 0x380))(node);
     CollectHavokRefObjectsRecursive_53330(root, (char*)&arr);
 
     int32_t count = arr.m_size;

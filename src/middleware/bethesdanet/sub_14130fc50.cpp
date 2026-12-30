@@ -22,10 +22,10 @@ struct alignas(16) Q128 {
 };
 }
 
-extern "C" __int64 sub_14130fc50(__int64* a1, Q128* a2, char* a3, __int64 a4) {
+extern "C" __int64 sub_14130fc50(__int64* sharedSession /* src: GUESS (medium) */, Q128* a2, char* flag /* src: GUESS (medium) */, __int64 a4) {
     void* alloc = g_bnet_ModDetails_dtor_pItem(0x23040);
-    Struct_14130fc50_v9* hi = (Struct_14130fc50_v9*)a1[1];
-    char ch = *a3;
+    Struct_14130fc50_v9* hi = (Struct_14130fc50_v9*)sharedSession[1];
+    char ch = *flag;
     Q128 systems = *a2;
     // splitlocal_fix: retail stack record rsp+0x60..0x62 {v16 +0x0, v17 +0x1} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v16[0x0 + 0x10];
@@ -40,9 +40,9 @@ extern "C" __int64 sub_14130fc50(__int64* a1, Q128* a2, char* a3, __int64 a4) {
     Q128 copy = {0, 0};
     if (hi) {
         _InterlockedIncrement((volatile long*)&hi->unk08);
-        hi = (Struct_14130fc50_v9*)a1[1];
+        hi = (Struct_14130fc50_v9*)sharedSession[1];
     }
-    __int64 lo = *a1;
+    __int64 lo = *sharedSession;
     copy.hi = (unsigned long long)hi;
     copy.lo = lo;
     return bnet_Wallet_ListWalletsRequest_ctor_9f530(alloc, &copy, &systems, &curCh, a4);

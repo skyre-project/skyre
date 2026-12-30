@@ -22,22 +22,23 @@ static_assert(sizeof(Struct_140d1c9c0_result) == 0x10, "Struct_140d1c9c0_result 
 extern "C" void GHashNode_GASString_GASFunctionRef_GASStringHashFunctor_dtor(void* p);  // 140d1c7f0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140d1c9c0(long long* a1) {
-    Struct_140d1c9c0_result* result = (Struct_140d1c9c0_result*)(*a1);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_140d1c9c0(long long* tableRef /* src: GUESS (high) */) {
+    Struct_140d1c9c0_result* result = (Struct_140d1c9c0_result*)(*tableRef);
     if (result) {
         long long off = 0;
         long long n = result->unk08 + 1;
         do {
-            char* v5 = (char*)(*a1);
-            if (((Struct_140d1c9c0_v5*)((char*)v5 + off))->unk10 != 0xFFFFFFFFFFFFFFFEull) {
-                GHashNode_GASString_GASFunctionRef_GASStringHashFunctor_dtor(off + v5 + 0x18);
-                ((Struct_140d1c9c0_v5*)((char*)v5 + off))->unk10 = 0xFFFFFFFFFFFFFFFEull;
+            char* bufBase = (char*)(*tableRef);
+            if (((Struct_140d1c9c0_v5*)((char*)bufBase + off))->unk10 != 0xFFFFFFFFFFFFFFFEull) {
+                GHashNode_GASString_GASFunctionRef_GASStringHashFunctor_dtor(off + bufBase + 0x18);
+                ((Struct_140d1c9c0_v5*)((char*)bufBase + off))->unk10 = 0xFFFFFFFFFFFFFFFEull;
             }
             off += 0x28;
             --n;
         } while (n);
-        result = (Struct_140d1c9c0_result*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *a1));
-        *a1 = 0;
+        result = (Struct_140d1c9c0_result*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableRef));
+        *tableRef = 0;
     }
     return (long long)result;
 }

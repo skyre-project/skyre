@@ -95,10 +95,10 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" unsigned char GASObject_InvokeWatchpoint(long long* self, char* environment, long long* prop, char* newVal, char* resultVal);  // 140d135f0
-extern "C" bool GFxASCharacter_SetStandardMember(void* a1, int a2, char* a3, bool a4);  // 140d388f0
+extern "C" bool GFxASCharacter_SetStandardMember(void* character, int propNum, char* a3, bool a4);  // 140d388f0
 extern "C" void GASRectangleObject_GetProperties_a8cf0(char* self, char* env, double* out);  // 140da8cf0
 extern "C" void* GASButtonObject_ctor(GFxButtonCharacter* self);  // 140dd7ef0
 
@@ -129,15 +129,16 @@ struct FloatRect {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* a1, int a2, GASValue* src /* src: GUESS (medium) */, bool a4) {
-    int64_t idx = a2;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* buttonCharacter /* src: GUESS (low) */, int memberIndex /* src: GUESS (low) */, GASValue* src /* src: GUESS (medium) */, bool allowSet /* src: GUESS (low) */) {
+    int64_t idx = memberIndex;
     GFxVal val;
     GASValue_ctor_0b700(val.data, (char*)src);
 
-    Struct_140ddb3b0_env* env = (Struct_140ddb3b0_env*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetASEnvironment_1C)((char*)a1);
-    if ((int)idx > 0x15 && env && GASButtonObject_ctor(a1)) {
-        long long* p148 = (long long*)a1->unk148;
-        if (p148[0xb]) {
+    Struct_140ddb3b0_env* env = (Struct_140ddb3b0_env*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);
+    if ((int)idx > 0x15 && env && GASButtonObject_ctor(buttonCharacter)) {
+        long long* stateObject = (long long*)buttonCharacter->unk148;
+        if (stateObject[0xb]) {
             GFxVal newVal;
             newVal.data[0] = 0;
             const char* name = GFxASCharacter_MemberTable[idx * 2];
@@ -146,7 +147,7 @@ extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* a1, int a2, GASValue* 
             char* pool = movieRoot->unk4F8;
             Struct_140ddb3b0_strNode* strNode = (Struct_140ddb3b0_strNode*)GASStringManager_CreateConstStringNode(pool, name, len, 0);
             ++strNode->unk10;
-            unsigned char changed = GASObject_InvokeWatchpoint(p148, (char*)env, (long long*)&strNode, val.data, newVal.data);
+            unsigned char changed = GASObject_InvokeWatchpoint(stateObject, (char*)env, (long long*)&strNode, val.data, newVal.data);
             Struct_140ddb3b0_node* node = (Struct_140ddb3b0_node*)strNode;
             if ((*(int32_t*)&node->unk10)-- == 1) {
                 GASStringNode_ReleaseNode((Obj*)node);
@@ -159,19 +160,19 @@ extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* a1, int a2, GASValue* 
     }
 
     bool result;
-    if (GFxASCharacter_SetStandardMember(a1, idx, val.data, a4)) {
+    if (GFxASCharacter_SetStandardMember(buttonCharacter, idx, val.data, allowSet)) {
         result = true;
     } else if ((int)idx == 0x24) {
-        Struct_140ddb3b0_env2* env2 = (Struct_140ddb3b0_env2*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetASEnvironment_1C)((char*)a1);
+        Struct_140ddb3b0_env2* env2 = (Struct_140ddb3b0_env2*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);
         if (env2->unkF8 < 8u) {
             result = false;
         } else {
-            long long* env3 = ((long long* (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetASEnvironment_1C)((char*)a1);
+            long long* env3 = ((long long* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);
             Struct_140ddb3b0_obj* obj = (Struct_140ddb3b0_obj*)GASValue_ToObject(val.data, env3);
             if (obj && (*(unsigned int (**)(long long))(obj->unk20 + 0x10))((long long)&obj->unk20) == 0x11) {
                 DoubleRect drect = {0.0, 0.0, 0.0, 0.0};
                 GASRectangleObject_GetProperties_a8cf0((char*)obj, (char*)env3, &drect.x1);
-                FloatRect* grid = (FloatRect*)a1->unk118;
+                FloatRect* grid = (FloatRect*)buttonCharacter->unk118;
                 FloatRect* dst = grid;
                 FloatRect frect;
                 frect.x1 = (float)drect.x1 * 20.0f;
@@ -180,40 +181,40 @@ extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* a1, int a2, GASValue* 
                 frect.y2 = (float)(drect.y2 - drect.y1) * 20.0f;
                 if (!grid) {
                     int tag = 0x108;
-                    dst = (FloatRect*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (char*)a1, 0x10, &tag);
-                    a1->unk118 = dst;
+                    dst = (FloatRect*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (char*)buttonCharacter, 0x10, &tag);
+                    buttonCharacter->unk118 = dst;
                 }
                 *dst = frect;
-                a1->Flags |= 1u;
-                Struct_140ddb3b0_r* r = (Struct_140ddb3b0_r*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetMovieRoot)((char*)a1);
+                buttonCharacter->Flags |= 1u;
+                Struct_140ddb3b0_r* r = (Struct_140ddb3b0_r*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetMovieRoot)((char*)buttonCharacter);
                 r->unk25E0 |= 0x400u;
                 if (!grid) {
-                    ((void (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->PropagateScale9GridExists)((char*)a1);
+                    ((void (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->PropagateScale9GridExists)((char*)buttonCharacter);
                 }
                 result = true;
             } else {
-                FloatRect* grid = (FloatRect*)a1->unk118;
+                FloatRect* grid = (FloatRect*)buttonCharacter->unk118;
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, grid);
-                a1->unk118 = nullptr;
-                a1->Flags &= (uint16_t)~1u;
-                Struct_140ddb3b0_r* r = (Struct_140ddb3b0_r*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetMovieRoot)((char*)a1);
+                buttonCharacter->unk118 = nullptr;
+                buttonCharacter->Flags &= (uint16_t)~1u;
+                Struct_140ddb3b0_r* r = (Struct_140ddb3b0_r*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetMovieRoot)((char*)buttonCharacter);
                 r->unk25E0 |= 0x400u;
                 if (grid) {
-                    ((void (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->PropagateScale9GridExists)((char*)a1);
+                    ((void (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->PropagateScale9GridExists)((char*)buttonCharacter);
                 }
                 result = true;
             }
         }
-    } else if ((int)idx == 0x45 && *(uint8_t*)&((Struct_140ddb3b0_xf0*)(((Struct_140ddb3b0_a1*)(((char* (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetASEnvironment_1C)((char*)a1)))->unkF0))->unk558 == 1) {
-        long long env2 = ((long long (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetASEnvironment_1C)((char*)a1);
+    } else if ((int)idx == 0x45 && *(uint8_t*)&((Struct_140ddb3b0_xf0*)(((Struct_140ddb3b0_a1*)(((char* (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter)))->unkF0))->unk558 == 1) {
+        long long env2 = ((long long (*)(char*))((const GFxButtonCharacter_vtbl*)buttonCharacter->__vftable)->GetASEnvironment_1C)((char*)buttonCharacter);
         bool b = GASValue_ToBool(val.data, env2);
-        uint32_t flags = *(uint32_t*)&a1->unkE8;
+        uint32_t flags = *(uint32_t*)&buttonCharacter->unkE8;
         if (b) {
             flags |= 0x800u;
         } else {
             flags &= ~0x800u;
         }
-        *(uint32_t*)&a1->unkE8 = flags;
+        *(uint32_t*)&buttonCharacter->unkE8 = flags;
         result = true;
     } else {
         result = false;

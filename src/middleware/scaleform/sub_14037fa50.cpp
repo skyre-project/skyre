@@ -48,9 +48,10 @@ struct FixedBuf {
 };
 }
 
-extern "C" bool sub_14037fa50(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptData* data, TESObjectREFR* a3, TESObjectREFR* a4, Script* script, ScriptLocals* ctx, double* a7, unsigned* off) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_14037fa50(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptData* data, TESObjectREFR* targetRef /* src: GUESS (low) */, TESObjectREFR* scriptRef /* src: GUESS (low) */, Script* script, ScriptLocals* ctx, double* a7, unsigned* off) {
     char nameBuf[512];
-    if (!Script_ParseParameters((char*)params, (char*)data, off, a3, (long long)a4, script, (char*)ctx, nameBuf))
+    if (!Script_ParseParameters((char*)params, (char*)data, off, targetRef, (long long)scriptRef, script, (char*)ctx, nameBuf))
         return false;
 
     BSString dirStr;
@@ -68,8 +69,8 @@ extern "C" bool sub_14037fa50(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
     const char* dirPtr = dirStr.data ? dirStr.data : def;
     BSString_Format_c9390(ckmBuf.buf, "%s%s.ckm", dirPtr, nameBuf);
 
-    const char* arg2 = ckmBuf.ptr ? ckmBuf.ptr : def;
-    const char* arg1 = manifestBuf.ptr ? manifestBuf.ptr : def;
-    ReturnZero_b32d0(arg1, arg2);
+    const char* ckmPath = ckmBuf.ptr ? ckmBuf.ptr : def;
+    const char* manifestPath = manifestBuf.ptr ? manifestBuf.ptr : def;
+    ReturnZero_b32d0(manifestPath, ckmPath);
     return true;
 }

@@ -131,7 +131,8 @@ struct KdTreeJob {
 };
 }  // namespace
 
-extern "C" unsigned int sub_1411274f0(hkJobQueue* lpCriticalSection /* src: GUESS (medium) */, Struct_1411274f0_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_1411274f0(hkJobQueue* lpCriticalSection /* src: GUESS (medium) */, Struct_1411274f0_a2* buildJob /* src: GUESS (medium) */) {
     Struct_1411274f0_tls* tls = (Struct_1411274f0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1411274f0_cur* cur = (Struct_1411274f0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -144,33 +145,33 @@ extern "C" unsigned int sub_1411274f0(hkJobQueue* lpCriticalSection /* src: GUES
     volatile char padStack[0x2A0];
     (void)padStack;
 
-    int count = a2->unk60;
+    int count = buildJob->unk60;
     if (count > 4) {
         count = 4;
     }
-    *(int32_t*)a2->unk18 = count;
+    *(int32_t*)buildJob->unk18 = count;
 
     if (count > 0) {
-        uint64_t v10 = a2->unk10;
-        uint64_t v30 = a2->unk30;
-        int32_t v60 = a2->unk60;
-        void* v70 = a2->unk70;
+        uint64_t sliceBase = buildJob->unk10;
+        uint64_t sliceMeta = buildJob->unk30;
+        int32_t sliceCount = buildJob->unk60;
+        void* sliceTable = buildJob->unk70;
 
-        jobs[0].f18 = (uint64_t)a2->unk18;
-        jobs[0].f28 = a2->unk28;
-        jobs[0].f38 = a2->unk38;
-        jobs[0].f40 = a2->unk40;
-        jobs[0].f48 = a2->unk48;
-        jobs[0].f50 = a2->unk50;
-        jobs[0].f64 = a2->unk64;
-        jobs[0].f58 = a2->unk58;
-        jobs[0].f68 = a2->unk68;
-        jobs[0].f10 = v10;
-        jobs[0].f30 = v30;
-        jobs[0].f60 = v60;
+        jobs[0].f18 = (uint64_t)buildJob->unk18;
+        jobs[0].f28 = buildJob->unk28;
+        jobs[0].f38 = buildJob->unk38;
+        jobs[0].f40 = buildJob->unk40;
+        jobs[0].f48 = buildJob->unk48;
+        jobs[0].f50 = buildJob->unk50;
+        jobs[0].f64 = buildJob->unk64;
+        jobs[0].f58 = buildJob->unk58;
+        jobs[0].f68 = buildJob->unk68;
+        jobs[0].f10 = sliceBase;
+        jobs[0].f30 = sliceMeta;
+        jobs[0].f60 = sliceCount;
         jobs[0].f88 = 1;
 
-        InitWorkSliceDescriptors(v70, v60, (void*)v30, (void*)v10, count, jobs);
+        InitWorkSliceDescriptors(sliceTable, sliceCount, (void*)sliceMeta, (void*)sliceBase, count, jobs);
         hkJobQueue__DynamicData* tok = hkJobQueue_lockQueue(lpCriticalSection);
         for (int i = 0; i < count; ++i) {
             hkJobQueue_addJobQueueLocked(lpCriticalSection, tok, &jobs[i], 0);
@@ -178,7 +179,7 @@ extern "C" unsigned int sub_1411274f0(hkJobQueue* lpCriticalSection /* src: GUES
         ((void (*)(void*, void*))hkJobQueue_unlockQueue)(lpCriticalSection, tok);  // retail: mov rdx,r14; mov rcx,rsi (LeaveCriticalSection)
     }
 
-    unsigned int res = hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)a2, a2, 0);
+    unsigned int res = hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)buildJob, buildJob, 0);
 
     Struct_1411274f0_tls2* tls2 = (Struct_1411274f0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1411274f0_cur2* cur2 = (Struct_1411274f0_cur2*)tls2->unk08;

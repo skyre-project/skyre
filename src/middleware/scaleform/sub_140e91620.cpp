@@ -210,83 +210,83 @@ inline void trackId(char* a1, unsigned id) {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_140e91620(Struct_140e91620_a1* a1, float a2, float a3, unsigned start /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
-    int v5 = count;
-    long long v6 = 0;
-    unsigned v7 = (count != 0);
-    unsigned v8 = 0;
-    a1->unk1A8 = 0x3FFFFFFFull;
-    a1->unk148 = 0;
+extern "C" int sub_140e91620(Struct_140e91620_a1* tessellator /* src: GUESS (medium) */, float scanY /* src: GUESS (medium) */, float scanYBottom /* src: GUESS (medium) */, unsigned start /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
+    int newEdgeLeft = count;
+    long long sortPos = 0;
+    unsigned flagBits = (count != 0);
+    unsigned edgeSeq = 0;
+    tessellator->unk1A8 = 0x3FFFFFFFull;
+    tessellator->unk148 = 0;
 
-    if (a1->unk118) {
+    if (tessellator->unk118) {
         do {
-            Struct_140e91620_e* e = (Struct_140e91620_e*)((char**)a1->unk110)[v8];
+            Struct_140e91620_e* e = (Struct_140e91620_e*)((char**)tessellator->unk110)[edgeSeq];
             Struct_140e91620_seg* seg = (Struct_140e91620_seg*)*(char**)e;
             unsigned flags = e->unk30 & 0xFFFFFFF7u;
             e->unk30 = flags;
-            float yb = vpos((char*)a1, seg->unk04)[1];
-            if (yb == a2) {
+            float yb = vpos((char*)tessellator, seg->unk04)[1];
+            if (yb == scanY) {
                 char* next = seg->unk10;
                 if (next) {
                     *(char**)e = next;
-                    e->unk0C = *(unsigned*)vpos((char*)a1, *(unsigned*)next);
-                    float x = segX((char*)a1, next, a3);
+                    e->unk0C = *(unsigned*)vpos((char*)tessellator, *(unsigned*)next);
+                    float x = segX((char*)tessellator, next, scanYBottom);
                     unsigned id0 = e->unk18;
                     unsigned id1 = e->unk1C;
                     e->unk10 = x;
-                    trackId((char*)a1, id0);
-                    trackId((char*)a1, id1);
-                    unsigned long long n = a1->unk148;
-                    unsigned* list = (unsigned int*)a1->unk140;
-                    a1->unk148 = n + 1;
-                    list[n] = v8;
+                    trackId((char*)tessellator, id0);
+                    trackId((char*)tessellator, id1);
+                    unsigned long long n = tessellator->unk148;
+                    unsigned* list = (unsigned int*)tessellator->unk140;
+                    tessellator->unk148 = n + 1;
+                    list[n] = edgeSeq;
                     e->unk30 |= 8u;
                 } else {
-                    v7 |= 2u;
+                    flagBits |= 2u;
                     e->unk0C = *(unsigned*)&e->unk10;
                     e->unk30 = flags | 0xA;
                 }
             } else {
                 e->unk0C = *(unsigned*)&e->unk10;
-                float x = segX((char*)a1, (char*)seg, a3);
+                float x = segX((char*)tessellator, (char*)seg, scanYBottom);
                 unsigned id0 = e->unk18;
                 unsigned id1 = e->unk1C;
                 e->unk10 = x;
-                trackId((char*)a1, id0);
-                trackId((char*)a1, id1);
-                unsigned long long n = a1->unk148;
-                unsigned* list = (unsigned int*)a1->unk140;
-                a1->unk148 = n + 1;
-                list[n] = v8;
+                trackId((char*)tessellator, id0);
+                trackId((char*)tessellator, id1);
+                unsigned long long n = tessellator->unk148;
+                unsigned* list = (unsigned int*)tessellator->unk140;
+                tessellator->unk148 = n + 1;
+                list[n] = edgeSeq;
             }
-            ++v8;
-        } while ((unsigned long long)v8 < a1->unk118);
+            ++edgeSeq;
+        } while ((unsigned long long)edgeSeq < tessellator->unk118);
     }
-    unsigned v101 = v7;
+    unsigned savedFlags = flagBits;
 
     // insert the new edges, ordered by (x top, x bottom)
-    for (; v5; --v5) {
-        Struct_140e91620_ne* ne = (Struct_140e91620_ne*)((char**)a1->unkD8)[start++];
+    for (; newEdgeLeft; --newEdgeLeft) {
+        Struct_140e91620_ne* ne = (Struct_140e91620_ne*)((char**)tessellator->unkD8)[start++];
         Struct_140e91620_seg* seg = (Struct_140e91620_seg*)ne->unk00;
         unsigned va = *(unsigned*)seg;
         unsigned vb = seg->unk04;
-        float xTop = vpos((char*)a1, va)[0];
+        float xTop = vpos((char*)tessellator, va)[0];
         ne->unk0C = xTop;
         ne->unk30 = 8;
-        float* pb = vpos((char*)a1, vb);
+        float* pb = vpos((char*)tessellator, vb);
         float xBot;
-        if (pb[1] == a3) {
+        if (pb[1] == scanYBottom) {
             xBot = pb[0];
         } else {
-            float* pa = vpos((char*)a1, va);
-            xBot = (a3 - pa[1]) * seg->unk08 + pa[0];
+            float* pa = vpos((char*)tessellator, va);
+            xBot = (scanYBottom - pa[1]) * seg->unk08 + pa[0];
         }
         ne->unk10 = xBot;
 
         long long lo = 0;
-        long long cnt = a1->unk118;
+        long long cnt = tessellator->unk118;
         if (cnt > 0) {
-            char** arr = (char**)a1->unk110;
+            char** arr = (char**)tessellator->unk110;
             do {
                 long long half = cnt >> 1;
                 long long mid = half + lo;
@@ -306,153 +306,153 @@ extern "C" int sub_140e91620(Struct_140e91620_a1* a1, float a2, float a3, unsign
                     cnt = half;
                 }
             } while (cnt > 0);
-            cnt = a1->unk118;
+            cnt = tessellator->unk118;
         }
         unsigned long long pos = (unsigned)lo;
-        char** arr = (char**)a1->unk110;
+        char** arr = (char**)tessellator->unk110;
         if (pos < (unsigned long long)cnt) {
             memmove(arr + pos + 1, arr + pos, 8 * ((unsigned long long)cnt - pos));
-            ((char**)a1->unk110)[pos] = (char*)ne;
-            ++a1->unk118;
+            ((char**)tessellator->unk110)[pos] = (char*)ne;
+            ++tessellator->unk118;
         } else {
-            a1->unk118 = (unsigned long long)cnt + 1;
+            tessellator->unk118 = (unsigned long long)cnt + 1;
             arr[cnt] = (char*)ne;
         }
-        trackId((char*)a1, ne->unk18);
-        trackId((char*)a1, ne->unk1C);
+        trackId((char*)tessellator, ne->unk18);
+        trackId((char*)tessellator, ne->unk1C);
     }
 
-    unsigned long long* v58 = (unsigned long long*)&a1->unk170;
-    *v58 = 0;
-    if (v7 & 1) {
-        unsigned v59 = 0;
-        a1->unk148 = 0;
-        if (a1->unk118) {
+    unsigned long long* pairCount = (unsigned long long*)&tessellator->unk170;
+    *pairCount = 0;
+    if (flagBits & 1) {
+        unsigned edgeIdx = 0;
+        tessellator->unk148 = 0;
+        if (tessellator->unk118) {
             do {
-                Struct_140e91620_e* e = (Struct_140e91620_e*)((char**)a1->unk110)[v59];
+                Struct_140e91620_e* e = (Struct_140e91620_e*)((char**)tessellator->unk110)[edgeIdx];
                 if (!(*(unsigned char*)&e->unk30 & 2)) {
-                    unsigned long long n = a1->unk148;
-                    unsigned* list = (unsigned int*)a1->unk140;
-                    a1->unk148 = n + 1;
-                    list[n] = v59;
+                    unsigned long long n = tessellator->unk148;
+                    unsigned* list = (unsigned int*)tessellator->unk140;
+                    tessellator->unk148 = n + 1;
+                    list[n] = edgeIdx;
                 }
-                ++v59;
-            } while ((unsigned long long)v59 < a1->unk118);
+                ++edgeIdx;
+            } while ((unsigned long long)edgeIdx < tessellator->unk118);
         }
     }
 
-    long long v63 = 1;
-    unsigned v64 = 1;
-    int v100 = 1;
-    float delta = a3 - a2;
-    if (a1->unk148 > 1) {
+    long long pairLoop = 1;
+    unsigned insertPos = 1;
+    int outerPos = 1;
+    float delta = scanYBottom - scanY;
+    if (tessellator->unk148 > 1) {
         do {
-            long long v65 = (int)(v64 - 1);
-            long long v99 = v65;
-            if ((int)(v64 - 1) >= 0) {
-                void*** v66 = (void***)&a1->unk110;
+            long long listIdx = (int)(insertPos - 1);
+            long long listIdxSaved = listIdx;
+            if ((int)(insertPos - 1) >= 0) {
+                void*** edgeArrayRef = (void***)&tessellator->unk110;
                 do {
-                    unsigned* list = (unsigned int*)a1->unk140;
-                    Struct_140e91620_v68* v68 = (Struct_140e91620_v68*)(*(void***)v66)[list[v65]];
-                    Struct_140e91620_v69* v69 = (Struct_140e91620_v69*)(*(void***)v66)[list[v65 + 1]];
-                    if (v69->unk10 >= v68->unk10) break;
-                    if (!*v58) {
-                        if ((char*)v66 != (char*)&a1->unk128) {
-                            unsigned long long capacity = a1->unk118;
-                            GArrayUnsafeBase_Reserve_8e020(&a1->unk128, capacity, 0);
-                            a1->unk130 = capacity;
-                            if (capacity) memmove(a1->unk128, *(void**)v66, 8 * capacity);
-                            v65 = v99;
+                    unsigned* list = (unsigned int*)tessellator->unk140;
+                    Struct_140e91620_v68* leftEdge = (Struct_140e91620_v68*)(*(void***)edgeArrayRef)[list[listIdx]];
+                    Struct_140e91620_v69* rightEdge = (Struct_140e91620_v69*)(*(void***)edgeArrayRef)[list[listIdx + 1]];
+                    if (rightEdge->unk10 >= leftEdge->unk10) break;
+                    if (!*pairCount) {
+                        if ((char*)edgeArrayRef != (char*)&tessellator->unk128) {
+                            unsigned long long capacity = tessellator->unk118;
+                            GArrayUnsafeBase_Reserve_8e020(&tessellator->unk128, capacity, 0);
+                            tessellator->unk130 = capacity;
+                            if (capacity) memmove(tessellator->unk128, *(void**)edgeArrayRef, 8 * capacity);
+                            listIdx = listIdxSaved;
                         }
-                        unsigned v71 = 0;
-                        if (a1->unk118) {
-                            unsigned long long v72 = 0;
+                        unsigned rebuildIdx = 0;
+                        if (tessellator->unk118) {
+                            unsigned long long rebuildPos = 0;
                             do {
-                                *(unsigned*)&((Struct_140e91620_v72*)((*(void***)v66)[v72]))->unk34 = v71;
-                                ((unsigned int*)a1->unk158)[v72] = v71++;
-                                v72 = v71;
-                            } while ((unsigned long long)v71 < a1->unk118);
+                                *(unsigned*)&((Struct_140e91620_v72*)((*(void***)edgeArrayRef)[rebuildPos]))->unk34 = rebuildIdx;
+                                ((unsigned int*)tessellator->unk158)[rebuildPos] = rebuildIdx++;
+                                rebuildPos = rebuildIdx;
+                            } while ((unsigned long long)rebuildIdx < tessellator->unk118);
                         }
                     }
-                    float v73 = v69->unk0C;
-                    float v74 = v68->unk0C;
+                    float rightStartX = rightEdge->unk0C;
+                    float leftEndX = leftEdge->unk0C;
                     struct {
                         unsigned a;
                         unsigned b;
                         float x;
                     } rec;
-                    rec.a = v68->unk34;
-                    rec.b = v69->unk34;
-                    float v75 = ((v69->unk10 - v73) - v68->unk10) + v74;
-                    float v76;
-                    if (v75 == 0.0f) {
-                        rec.x = a2;
-                        v76 = a2;
+                    rec.a = leftEdge->unk34;
+                    rec.b = rightEdge->unk34;
+                    float denom = ((rightEdge->unk10 - rightStartX) - leftEdge->unk10) + leftEndX;
+                    float crossX;
+                    if (denom == 0.0f) {
+                        rec.x = scanY;
+                        crossX = scanY;
                     } else {
-                        v76 = (((v74 - v73) * delta) / v75) + a2;
-                        rec.x = v76;
+                        crossX = (((leftEndX - rightStartX) * delta) / denom) + scanY;
+                        rec.x = crossX;
                     }
-                    if (a2 > v76) {
-                        rec.x = a2;
-                        v76 = a2;
+                    if (scanY > crossX) {
+                        rec.x = scanY;
+                        crossX = scanY;
                     }
-                    if (v76 > a3) rec.x = a3;
-                    unsigned long long v77 = *v58;
-                    unsigned long long idx = v77 >> 6;
-                    if (idx >= a1->unk178) {
-                        GArrayPagedBase_allocatePage_8ee60(&a1->unk170, idx);
-                        v77 = *v58;
+                    if (crossX > scanYBottom) rec.x = scanYBottom;
+                    unsigned long long pairPos = *pairCount;
+                    unsigned long long idx = pairPos >> 6;
+                    if (idx >= tessellator->unk178) {
+                        GArrayPagedBase_allocatePage_8ee60(&tessellator->unk170, idx);
+                        pairPos = *pairCount;
                     }
-                    char* recs = ((char**)a1->unk188)[idx];
-                    Struct_140e91620_dst* dst = &((Struct_140e91620_dst*)recs)[(v77 & 0x3F)];
+                    char* recs = ((char**)tessellator->unk188)[idx];
+                    Struct_140e91620_dst* dst = &((Struct_140e91620_dst*)recs)[(pairPos & 0x3F)];
                     dst->unk00 = rec.a;
                     dst->unk04 = rec.b;
                     dst->unk08 = rec.x;
-                    ++*v58;
-                    unsigned* lst = (unsigned int*)a1->unk140;
-                    void** arr = *(void***)v66;
-                    unsigned long long i0 = lst[v65];
-                    unsigned long long i1 = lst[v65 + 1];
-                    --v65;
-                    v99 = v65;
-                    void* t = (*(void***)v66)[i0];
-                    arr[i0] = (*(void***)v66)[i1];
+                    ++*pairCount;
+                    unsigned* lst = (unsigned int*)tessellator->unk140;
+                    void** arr = *(void***)edgeArrayRef;
+                    unsigned long long i0 = lst[listIdx];
+                    unsigned long long i1 = lst[listIdx + 1];
+                    --listIdx;
+                    listIdxSaved = listIdx;
+                    void* t = (*(void***)edgeArrayRef)[i0];
+                    arr[i0] = (*(void***)edgeArrayRef)[i1];
                     arr[i1] = t;
-                } while (v65 >= 0);
-                v64 = v100;
+                } while (listIdx >= 0);
+                insertPos = outerPos;
             }
-            v100 = ++v64;
-        } while ((unsigned long long)v64 < a1->unk148);
-        v7 = v101;
-        v63 = 1;
+            outerPos = ++insertPos;
+        } while ((unsigned long long)insertPos < tessellator->unk148);
+        flagBits = savedFlags;
+        pairLoop = 1;
     }
 
-    long long v86 = *v58;
-    if (*v58 > 1 && v86 > 1) {
+    long long pairTotal = *pairCount;
+    if (*pairCount > 1 && pairTotal > 1) {
         do {
-            char** pg = (char**)a1->unk188;
-            if (((Struct_140e91620_v6_el*)(pg[(unsigned long long)v6 >> 6]))[(v6 & 0x3F)].unk08 >
-                ((Struct_140e91620_v6_el_b*)(pg[(unsigned long long)(v6 + 1) >> 6]))[((v6 + 1) & 0x3F)].unk08) {
+            char** pg = (char**)tessellator->unk188;
+            if (((Struct_140e91620_v6_el*)(pg[(unsigned long long)sortPos >> 6]))[(sortPos & 0x3F)].unk08 >
+                ((Struct_140e91620_v6_el_b*)(pg[(unsigned long long)(sortPos + 1) >> 6]))[((sortPos + 1) & 0x3F)].unk08) {
                 for (;;) {
-                    Struct_140e91620_a* a = (Struct_140e91620_a*)&((Struct_140e91620_v6_el*)(pg[(unsigned long long)v6 >> 6]))[(v6 & 0x3F)];
-                    Struct_140e91620_b* b = (Struct_140e91620_b*)&((Struct_140e91620_v6_el_b*)(pg[(unsigned long long)(v6 + 1) >> 6]))[((v6 + 1) & 0x3F)];
+                    Struct_140e91620_a* a = (Struct_140e91620_a*)&((Struct_140e91620_v6_el*)(pg[(unsigned long long)sortPos >> 6]))[(sortPos & 0x3F)];
+                    Struct_140e91620_b* b = (Struct_140e91620_b*)&((Struct_140e91620_v6_el_b*)(pg[(unsigned long long)(sortPos + 1) >> 6]))[((sortPos + 1) & 0x3F)];
                     unsigned long long q = b->unk00;
                     unsigned d = b->unk08;
                     b->unk00 = a->unk00;
                     b->unk08 = a->unk08;
                     a->unk00 = q;
                     a->unk08 = d;
-                    if (v6 <= 0) break;
-                    long long old = v6;
-                    --v6;
-                    pg = (char**)a1->unk188;
-                    if (!(((Struct_140e91620_v6_el*)(pg[(unsigned long long)v6 >> 6]))[(v6 & 0x3F)].unk08 >
+                    if (sortPos <= 0) break;
+                    long long old = sortPos;
+                    --sortPos;
+                    pg = (char**)tessellator->unk188;
+                    if (!(((Struct_140e91620_v6_el*)(pg[(unsigned long long)sortPos >> 6]))[(sortPos & 0x3F)].unk08 >
                           ((Struct_140e91620_old_el*)(pg[(unsigned long long)old >> 6]))[(old & 0x3F)].unk08))
                         break;
                 }
             }
-            v6 = v63++;
-        } while (v63 < v86);
+            sortPos = pairLoop++;
+        } while (pairLoop < pairTotal);
     }
-    return v7;
+    return flagBits;
 }

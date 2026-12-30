@@ -126,32 +126,33 @@ struct TempArray {
 };
 }
 
-extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* a1, char* a2, unsigned int a3, StdFuncArg* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* owner /* src: GUESS (low) */, char* query /* src: GUESS (low) */, unsigned int a3, StdFuncArg* callback /* src: GUESS (low) */) {
     uint64_t result = 0xFFFFFFFFFFFFFFFFULL;
-    Struct_1412be4d0_v0* v0 = a1->unk00;
-    if (v0 && v0->unk0A) {
+    Struct_1412be4d0_v0* service = owner->unk00;
+    if (service && service->unk0A) {
         StdFuncArg fnCopy;
         fnCopy.impl = nullptr;
-        void* srcImpl = a4->impl;
+        void* srcImpl = callback->impl;
         if (srcImpl) {
             fnCopy.impl = (*(void* (**)(void*, void*))(*(char**)srcImpl + 0x0))(srcImpl, &fnCopy);
         }
 
         SharedPair sp;
-        BSPlatform_BNet_ContentQuery_Make((uint64_t*)&sp, (long long)&fnCopy, 4, 0, a2);
+        BSPlatform_BNet_ContentQuery_Make((uint64_t*)&sp, (long long)&fnCopy, 4, 0, query);
 
         unsigned int idx = 0;
         Struct_1412be4d0_ctrl* ctrl = (Struct_1412be4d0_ctrl*)sp.ctrl;
         Struct_1412be4d0_obj* obj = sp.ptr;
-        char* curA2 = a2;
+        char* curA2 = query;
 
-        while (idx < a1->unk18) {
+        while (idx < owner->unk18) {
             TempArray arr;
             BSTArrayHeapAllocator_ctor((char*)&arr);
             BSTArrayBase_ctor((char*)&arr.size);
 
-            char* provider = ((char**)(a1->unk08))[idx];
-            sub_1412cc510(a1->unk20, curA2, (char*)&arr);
+            char* provider = ((char**)(owner->unk08))[idx];
+            sub_1412cc510(owner->unk20, curA2, (char*)&arr);
 
             unsigned int count = arr.size;
             if (count) {
@@ -210,7 +211,7 @@ extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* a1, char* a2, unsigned in
             BSTArrayHeapAllocator_dtor();
 
             ++idx;
-            curA2 = a2;
+            curA2 = query;
         }
 
         result = obj->unk58;
@@ -225,11 +226,11 @@ extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* a1, char* a2, unsigned in
         }
     }
 
-    void* p = a4->impl;
+    void* p = callback->impl;
     if (p) {
-        bool notSelf = (p != (void*)a4);
+        bool notSelf = (p != (void*)callback);
         (*(void (**)(void*, bool))(*(char**)p + 0x20))(p, notSelf);
-        a4->impl = nullptr;
+        callback->impl = nullptr;
     }
     return result;
 }

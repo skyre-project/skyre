@@ -101,7 +101,7 @@ extern "C" void bnet_ReportLog_bdk_internal(int level, const char* text, ...);  
 extern "C" Struct_1413938b0_engine* bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Session_GetNotifications(void* session);  // 141308a40
 extern "C" void NotificationUser_RegisterHandler(void* user, unsigned short systemId, unsigned short a5, unsigned short messageId, void* a7, void* r);  // 141392f40
-extern "C" void bnet_NotificationUser_NotifyError(void* a1, const char* str, unsigned short messageId, unsigned long long error, const char* message);  // 1413972d0
+extern "C" void bnet_NotificationUser_NotifyError(void* self, const char* str, unsigned short messageId, unsigned long long error, const char* message);  // 1413972d0
 extern "C" void bnet_UserData_ReportError(void* self, long long error, const char* message);  // 141397680
 extern "C" Struct_1413938b0_lookup* bnet_SystemNames_GetId_Locked(void* self, Struct_1413938b0_lookup* out, const void* key);  // 14141b6c0
 

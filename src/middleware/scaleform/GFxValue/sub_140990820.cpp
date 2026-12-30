@@ -41,10 +41,10 @@ extern "C" char* DAT_1421a05c0;
 extern "C" long long BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(unsigned long long* key);  // 14062e6a0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 
-extern "C" void sub_140990820(char* unusedArg /* src: GUESS (low) */, Struct_140990820_a2* a2) {
+extern "C" void sub_140990820(char* unusedArg /* src: GUESS (low) */, Struct_140990820_a2* menuData /* src: GUESS (medium) */) {
     Struct_140990820_v3* registeredMenuValue = (Struct_140990820_v3*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create((unsigned long long*)g_strBSUIMessageData);
     BSFixedString_assign_b11e0((char**)&registeredMenuValue->unk18, (char**)g_strLoadGame);
-    Struct_140990820_v4* unk28 = (Struct_140990820_v4*)a2->unk28;
+    Struct_140990820_v4* unk28 = (Struct_140990820_v4*)menuData->unk28;
     int unk10 = 0;
     unsigned v = unk28->unk08 & 0x8f;
     if ((unsigned char)v == 3)

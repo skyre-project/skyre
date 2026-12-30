@@ -83,14 +83,14 @@ struct DstArray {
 };
 }  // namespace
 
-extern "C" void sub_14125d8d0(Struct_14125d8d0_a1* a1, DstArray* a2) {
+extern "C" void sub_14125d8d0(Struct_14125d8d0_a1* source /* src: GUESS (medium) */, DstArray* dest /* src: GUESS (medium) */) {
     const char** cur = nullptr;
-    if (a1->unk1F0)
-        cur = (const char**)a1->unk1E0;
+    if (source->unk1F0)
+        cur = (const char**)source->unk1E0;
 
     while (true) {
-        unsigned int count = a1->unk1F0;
-        const char** end = count ? (const char**)(a1->unk1E0)[count].unk00 : nullptr;
+        unsigned int count = source->unk1F0;
+        const char** end = count ? (const char**)(source->unk1E0)[count].unk00 : nullptr;
         if (cur == end)
             break;
 
@@ -102,11 +102,11 @@ extern "C" void sub_14125d8d0(Struct_14125d8d0_a1* a1, DstArray* a2) {
 
         unsigned int idx;
         {
-            ScopedAlloc func(a2);
-            idx = BSTArrayBase_AddUninitialized(&a2->size, &func, a2->cap, 0x20u);
+            ScopedAlloc func(dest);
+            idx = BSTArrayBase_AddUninitialized(&dest->size, &func, dest->cap, 0x20u);
         }
 
-        PairElem* dst = &a2->data[idx];
+        PairElem* dst = &dest->data[idx];
         new (dst) PairElem(str1, str2);
 
         cur += 2;

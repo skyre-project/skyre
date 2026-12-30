@@ -69,15 +69,16 @@ static __forceinline int cnt530(char* a) {
 }
 
 struct Opaque_140cbe730_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140cbe730(Opaque_140cbe730_a1* self, ArrData* dstInfos, char* dstClass, char* srcClass) {
     int memberCount = cnt530(dstClass);
     int savedMemberCount = memberCount;
     int capacity = dstInfos->cap & 0x3FFFFFFF;
     if (capacity < memberCount) {
         int doubledCapacity = 2 * capacity;
-        int v12 = memberCount;
-        if (memberCount < doubledCapacity) v12 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerTempAllocator_s_alloc, dstInfos, v12, 0x30);
+        int newCap = memberCount;
+        if (memberCount < doubledCapacity) newCap = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerTempAllocator_s_alloc, dstInfos, newCap, 0x30);
     }
     long long count = dstInfos->count;
     long long remaining = savedMemberCount - (int)count;

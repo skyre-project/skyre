@@ -57,15 +57,16 @@ extern "C" char DAT_141a2bb80[];
 extern "C" char DAT_141a2be78[];
 extern "C" char DAT_141a2be88[];
 
-extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* a2, long long pbindingDefImpl /* src: GUESS (medium) */, GFxMovieRoot* a4, char* pparent /* src: GUESS (medium) */, int* a6, bool a7) {
-    int v6 = *a6;
-    GFxASCharacter_ctor((char*)self, pbindingDefImpl, pparent, &v6);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* spriteDef /* src: GUESS (medium) */, long long pbindingDefImpl /* src: GUESS (medium) */, GFxMovieRoot* movieRoot /* src: GUESS (medium) */, char* pparent /* src: GUESS (medium) */, int* characterId /* src: GUESS (medium) */, bool isRootSprite /* src: GUESS (medium) */) {
+    int idCopy = *characterId;
+    GFxASCharacter_ctor((char*)self, pbindingDefImpl, pparent, &idCopy);
     *(void**)self = DAT_141a2bb80;
     self->unk18 = DAT_141a2be78;
     self->unk98 = DAT_141a2be88;
-    if (a2) GFxResource_AddRef_077d0(a2);
-    *(void**)&self->pDef = a2;
-    self->pRoot = a4;
+    if (spriteDef) GFxResource_AddRef_077d0(spriteDef);
+    *(void**)&self->pDef = spriteDef;
+    self->pRoot = movieRoot;
     self->pScale9Grid = 0;
     self->DisplayList_DisplayObjectArray = 0;
     self->DisplayList_DisplayObjectArray_Size = 0;
@@ -88,21 +89,21 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* a2, lo
     self->TabChildren = 0;
     self->MouseStatePriv = 0;
     self->pMaskCharacter = 0;
-    if (((*(unsigned (**)(char*))(*(char**)a2 + 0x10))((char*)a2) & 0xFF00) == 0x8400) {
-        GFxSprite_SetScale9Grid(self, a2->unk50);
+    if (((*(unsigned (**)(char*))(*(char**)spriteDef + 0x10))((char*)spriteDef) & 0xFF00) == 0x8400) {
+        GFxSprite_SetScale9Grid(self, spriteDef->unk50);
         self->unk348 |= 0x40;
     }
     GASEnvironment_SetTargetOnConstruct(((unsigned char*)&self->ASEnvironment), (char*)self);
     unsigned flags = (self->unk348 & 0xDC) | 1;
-    if (a7)
+    if (isRootSprite)
         flags |= 0x10;
     else
         flags &= ~0x10u;
     self->unk348 = flags;
 
     bool mism = false;
-    if (pparent && !a7 && (*(long long (**)(char*))(*(char**)pparent + 0xB8))(pparent) != pbindingDefImpl) mism = true;
-    if (a7 || !pparent || mism) {
+    if (pparent && !isRootSprite && (*(long long (**)(char*))(*(char**)pparent + 0xB8))(pparent) != pbindingDefImpl) mism = true;
+    if (isRootSprite || !pparent || mism) {
         Struct_140d5a340_sentinel* sentinel = (Struct_140d5a340_sentinel*)&self->pRoot->RootMovieDefNodes;
         Struct_140d5a340* it = (Struct_140d5a340*)sentinel->unk08;
         while ((char*)it != (char*)sentinel) {
@@ -114,7 +115,7 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* a2, lo
             it = (Struct_140d5a340*)it->unk08;
         }
         if (!self->pRootNode) {
-            GMemoryHeap* alloc = (GMemoryHeap*)a4->pHeap;
+            GMemoryHeap* alloc = (GMemoryHeap*)movieRoot->pHeap;
             Struct_140d5a340* node = (Struct_140d5a340*)alloc->vtbl->Alloc_A(alloc, 0x38, 0);
             if (node) {
                 node->unk18 = (long long)self->pDefImpl;
@@ -124,19 +125,19 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* a2, lo
             }
             *(void**)&self->pRootNode = node;
             self->pRootNode->BytesLoaded = *(int*)&self->pDefImpl->pBindData->BytesLoaded;
-            int v20 = 0;
+            int loadingFrame = 0;
             if (!mism) {
                 GFxMovieDefImpl* def = self->pDefImpl;
-                v20 = ((int (*)(char*))(*(const GFxMovieDefImpl_vtbl**)def)->vf5)((char*)def);
+                loadingFrame = ((int (*)(char*))(*(const GFxMovieDefImpl_vtbl**)def)->vf5)((char*)def);
             }
-            self->pRootNode->LoadingFrame = v20;
+            self->pRootNode->LoadingFrame = loadingFrame;
             char* mem = (char*)alloc->vtbl->Alloc_A(alloc, 0x58, 0);
-            void* v11 = 0;
-            if (mem) v11 = GFxFontManager_ctor(mem, self->pDefImpl, a4->pFontManagerStates);
+            void* fontManager = 0;
+            if (mem) fontManager = GFxFontManager_ctor(mem, self->pDefImpl, movieRoot->pFontManagerStates);
             GFxMovieDefRootNode* n2 = self->pRootNode;
             void* old = (void*)n2->pFontManager;
             if (old) GRefCountNTSImpl_Release(old);
-            *(void**)&n2->pFontManager = v11;
+            *(void**)&n2->pFontManager = fontManager;
             Struct_140d5a340* head = (Struct_140d5a340*)&self->pRoot->RootMovieDefNodes;
             Struct_140d5a340* nn = (Struct_140d5a340*)self->pRootNode;
             nn->unk08 = head->unk08;

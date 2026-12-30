@@ -62,8 +62,9 @@ struct ArrHdr {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b2b3c0(hkbBehaviorGraph* rootBehavior) {
-    char v18, isReference;
+    char superOut, isReference;
     rootBehavior->isLinked = 0;
     hkbBehaviorGraph_setEventIdMap(rootBehavior, 0);
     hkbBehaviorGraph_setVariableIdMap(rootBehavior, 0);
@@ -83,21 +84,21 @@ extern "C" void sub_140b2b3c0(hkbBehaviorGraph* rootBehavior) {
         size_t off = 0;
         do {
             void* classRegistry = (*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
-            void* v6 = (*(void* (**)(void*, unsigned long long))(*(char**)classRegistry + 0x20))(
+            void* genClass = (*(void* (**)(void*, unsigned long long))(*(char**)classRegistry + 0x20))(
                 classRegistry, ((Struct_140b2b3c0_p*)((char*)arrHdr.p + off))->unk50);
-            if (*hkClass_isSuperClass(hkbBehaviorGraphClass, &v18, v6)) {
-                Struct_140b2b3c0_v7* v7 = (Struct_140b2b3c0_v7*)((Struct_140b2b3c0_p*)((char*)arrHdr.p + off))->unk50;
-                if (v7) {
-                    int index = hkMapBase_findKey((Map*)&arr, (unsigned long long)v7);
+            if (*hkClass_isSuperClass(hkbBehaviorGraphClass, &superOut, genClass)) {
+                Struct_140b2b3c0_v7* nestedGraph = (Struct_140b2b3c0_v7*)((Struct_140b2b3c0_p*)((char*)arrHdr.p + off))->unk50;
+                if (nestedGraph) {
+                    int index = hkMapBase_findKey((Map*)&arr, (unsigned long long)nestedGraph);
                     if (index > arr.c) {
-                        *(char*)&v7->unk12D = 0;
-                        hkbBehaviorGraph_setEventIdMap((hkbBehaviorGraph*)v7, 0);
-                        hkbBehaviorGraph_setVariableIdMap((hkbBehaviorGraph*)v7, 0);
-                        hkbBehaviorGraph_setAttributeIdMap((hkbBehaviorGraph*)v7, 0);
-                        hkMapBase_insert_a6a60((Map*)&arr, hkContainerHeapAllocator_s_alloc, (unsigned long long)v7, 1);
+                        *(char*)&nestedGraph->unk12D = 0;
+                        hkbBehaviorGraph_setEventIdMap((hkbBehaviorGraph*)nestedGraph, 0);
+                        hkbBehaviorGraph_setVariableIdMap((hkbBehaviorGraph*)nestedGraph, 0);
+                        hkbBehaviorGraph_setAttributeIdMap((hkbBehaviorGraph*)nestedGraph, 0);
+                        hkMapBase_insert_a6a60((Map*)&arr, hkContainerHeapAllocator_s_alloc, (unsigned long long)nestedGraph, 1);
                     }
                 }
-            } else if (*hkClass_isSuperClass(hkbSequenceClass, &isReference, v6)) {
+            } else if (*hkClass_isSuperClass(hkbSequenceClass, &isReference, genClass)) {
                 Struct_140b2b3c0_v9* referenceGenerator = (Struct_140b2b3c0_v9*)*(char**)&((Struct_140b2b3c0_p*)((char*)arrHdr.p + off))->unk50;
                 void* unkA0 = referenceGenerator->unkA0;
                 if (unkA0)

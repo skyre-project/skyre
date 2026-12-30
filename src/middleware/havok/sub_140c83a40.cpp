@@ -24,16 +24,17 @@ extern "C" char DAT_141a1a470[];
 extern "C" char DAT_141a1a4e8[];
 extern "C" void hkpCollideTriangleUtil_setupClosestPointTriangleCache(void* a, void* b);  // 140c938a0
 
-extern "C" void* sub_140c83a40(void** a1, __int64 a2, __int64 a3, void* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140c83a40(void** owner /* src: GUESS (medium) */, __int64 a2, __int64 a3, void* listener /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* heap = tls->heap;
-    Struct_140c83a40_v7* v7 = (Struct_140c83a40_v7*)heap->blockAlloc(0x30u);
-    v7->unk08 = 0xFFFF;
-    v7->unk0A = 1;
-    v7->unk18 = 0xFFFF;
-    v7->unk00 = hkpSphereTriangleAgent_vftable;
-    v7->unk10 = a4;
-    hkpCollideTriangleUtil_setupClosestPointTriangleCache(*(char**)a1 + 0x30, &v7->unk1C);
-    v7->unk00 = hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_vftable;
-    return v7;
+    Struct_140c83a40_v7* newAgent = (Struct_140c83a40_v7*)heap->blockAlloc(0x30u);
+    newAgent->unk08 = 0xFFFF;
+    newAgent->unk0A = 1;
+    newAgent->unk18 = 0xFFFF;
+    newAgent->unk00 = hkpSphereTriangleAgent_vftable;
+    newAgent->unk10 = listener;
+    hkpCollideTriangleUtil_setupClosestPointTriangleCache(*(char**)owner + 0x30, &newAgent->unk1C);
+    newAgent->unk00 = hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_vftable;
+    return newAgent;
 }

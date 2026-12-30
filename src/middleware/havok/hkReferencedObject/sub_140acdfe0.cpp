@@ -112,11 +112,11 @@ extern "C" void* hkLifoAllocator_slowBlockFree(void* a, void* b, int c);  // 140
 extern "C" char** sub_140acdfe0(hkbBehaviorGraph* self, unsigned long long key /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     int templateIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->activeNodeTemplateToIndexMap.unk00, key, -1LL);
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v6 = (templateIndex + 0x80) & 0xFFFFFF80;
+    int allocSize = (templateIndex + 0x80) & 0xFFFFFF80;
     char* current = (char*)Value->stack.cur;
-    char* newCurrent = current + v6;
-    if (v6 > Value->stack.slabSize || (unsigned long long)newCurrent > (unsigned long long)Value->stack.end)
-        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, v6);
+    char* newCurrent = current + allocSize;
+    if (allocSize > Value->stack.slabSize || (unsigned long long)newCurrent > (unsigned long long)Value->stack.end)
+        current = (char*)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, allocSize);
     else
         Value->stack.cur = newCurrent;
 
@@ -140,14 +140,14 @@ extern "C" char** sub_140acdfe0(hkbBehaviorGraph* self, unsigned long long key /
                     if (remaining == startIndex) {
                         object->unk44 = value;
                     } else {
-                        Struct_140acdfe0_v16* v16 = (Struct_140acdfe0_v16*)&((Struct_140acbb50_unk00_el*)unk00)[nodeInfo->unk78];
-                        if (v16->unk89)
-                            v16 = (Struct_140acdfe0_v16*)&((Struct_140acbb50_unk00_el*)unk00)[v16->unk68];
-                        if (object->unk40 == 0.0f || v16->unk40 == 0.0f) {
-                            *(unsigned int*)&object->unk44 = *(unsigned int*)&v16->unk44;
+                        Struct_140acdfe0_v16* syncPartner = (Struct_140acdfe0_v16*)&((Struct_140acbb50_unk00_el*)unk00)[nodeInfo->unk78];
+                        if (syncPartner->unk89)
+                            syncPartner = (Struct_140acdfe0_v16*)&((Struct_140acbb50_unk00_el*)unk00)[syncPartner->unk68];
+                        if (object->unk40 == 0.0f || syncPartner->unk40 == 0.0f) {
+                            *(unsigned int*)&object->unk44 = *(unsigned int*)&syncPartner->unk44;
                         } else {
                             char buffer[16];
-                            hkbGeneratorSyncInfo_findActiveInterval(v16, v16->unk44, buffer);
+                            hkbGeneratorSyncInfo_findActiveInterval(syncPartner, syncPartner->unk44, buffer);
                             hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition(object, buffer, &object->unk44);
                         }
                     }
@@ -171,8 +171,8 @@ extern "C" char** sub_140acdfe0(hkbBehaviorGraph* self, unsigned long long key /
     }
 
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int size = (v6 + 0xF) & 0xFFFFFFF0;
-    if (v6 > result->stack.slabSize || &current[size] != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == (char*)current)
+    int size = (allocSize + 0xF) & 0xFFFFFFF0;
+    if (allocSize > result->stack.slabSize || &current[size] != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == (char*)current)
         return (char**)hkLifoAllocator_slowBlockFree(result, current, size);
     result->stack.cur = current;
     return (char**)result;

@@ -109,77 +109,78 @@ __forceinline void PushItem(char* base, Holder&& h) {
 }
 }
 
-extern "C" void sub_1413e4240(Struct_1413e4240_a1* a1) {
-    if (!a1->unk11) {
-        void* v2 = (*(void* (**)(char*))(*(char**)a1 + 0x40))((char*)a1);
-        long long v3 = a1->unk38;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1413e4240(Struct_1413e4240_a1* self /* src: GUESS (medium) */) {
+    if (!self->unk11) {
+        void* v2 = (*(void* (**)(char*))(*(char**)self + 0x40))((char*)self);
+        long long v3 = self->unk38;
         long long c = (*(long long (**)(void*))(*(char**)v2 + 0x28))(v2);
         if (c + v3 == 0) {
-            void* f = a1->unk8450;
+            void* f = self->unk8450;
             Holder h;
-            (*(void (**)(void*, Holder*, unsigned int))(*(void**)f))(f, &h, a1->unk8458);
+            (*(void (**)(void*, Holder*, unsigned int))(*(void**)f))(f, &h, self->unk8458);
             if (h.obj) {
-                PushItem((char*)&a1->unk18, static_cast<Holder&&>(h));
+                PushItem((char*)&self->unk18, static_cast<Holder&&>(h));
             }
         }
     }
 
     {
-        LockGuard lg((char*)&a1->unkE0);
-        bnet_TaskList_TakeNewTasks_Thunk(a1);
+        LockGuard lg((char*)&self->unkE0);
+        bnet_TaskList_TakeNewTasks_Thunk(self);
     }
 
-    void** v4 = (void**)a1->unk20;
-    void** v5 = (void**)a1->unk28;
-    void** v6 = (v4 == v5) ? (void**)&a1->unk40 : v4;
-    void** v7 = ((v4 == v5) ? (void**)&a1->unk40 : v4) + 2 * a1->unk38;
+    void** v4 = (void**)self->unk20;
+    void** last = (void**)self->unk28;
+    void** begin = (v4 == last) ? (void**)&self->unk40 : v4;
+    void** v7 = ((v4 == last) ? (void**)&self->unk40 : v4) + 2 * self->unk38;
 
-    if (v6 != v7) {
-        void** p = (v4 == v5) ? (void**)&a1->unk40 : v4;
-        Struct_1413e4240_v8* v8 = (Struct_1413e4240_v8*)*p;
-        if (!(*(bool (**)(char*))(*(char**)v8 + 0x30))((char*)v8)) {
-            if (!v8->unk10) {
-                (*(void (**)(char*))(*(char**)v8 + 0x10))((char*)v8);
-                _InterlockedExchange8((volatile char*)&v8->unk10, 1);
+    if (begin != v7) {
+        void** p = (v4 == last) ? (void**)&self->unk40 : v4;
+        Struct_1413e4240_v8* task = (Struct_1413e4240_v8*)*p;
+        if (!(*(bool (**)(char*))(*(char**)task + 0x30))((char*)task)) {
+            if (!task->unk10) {
+                (*(void (**)(char*))(*(char**)task + 0x10))((char*)task);
+                _InterlockedExchange8((volatile char*)&task->unk10, 1);
             }
-            (*(void (**)(char*))(*(char**)v8 + 0x18))((char*)v8);
+            (*(void (**)(char*))(*(char**)task + 0x18))((char*)task);
         }
-        (*(bool (**)(char*))(*(char**)v8 + 0x30))((char*)v8);
-        if (v8->unk08) {
-            (*(void (**)(char*, void*))(*(char**)a1 + 0x28))((char*)a1, v8->unk08);
-        }
-    }
-
-    (*(void (**)(char*))(*(char**)a1 + 0x38))((char*)a1);
-
-    if (a1->unk8470) {
-        if (!_InterlockedExchange8((volatile char*)&a1->unk11, 1)) {
-            (*(void (**)(char*))(*(char**)a1 + 0x20))((char*)a1);
+        (*(bool (**)(char*))(*(char**)task + 0x30))((char*)task);
+        if (task->unk08) {
+            (*(void (**)(char*, void*))(*(char**)self + 0x28))((char*)self, task->unk08);
         }
     }
 
-    unsigned long long v10 = a1->unk8480;
-    if (v10) {
-        sub_1413e3870((char*)&a1->unk8460, a1->unk8478, v10, (char*)&a1->unk8498);
+    (*(void (**)(char*))(*(char**)self + 0x38))((char*)self);
+
+    if (self->unk8470) {
+        if (!_InterlockedExchange8((volatile char*)&self->unk11, 1)) {
+            (*(void (**)(char*))(*(char**)self + 0x20))((char*)self);
+        }
+    }
+
+    unsigned long long errorCode = self->unk8480;
+    if (errorCode) {
+        sub_1413e3870((char*)&self->unk8460, self->unk8478, errorCode, (char*)&self->unk8498);
         char buf[0x218];
         memset(buf, 0, sizeof(buf));
         _ReadWriteBarrier();
-        a1->unk8478 = 0;
-        a1->unk8480 = 0;
-        Struct_1413e4240_str* str = (Struct_1413e4240_str*)&a1->unk8488;
+        self->unk8478 = 0;
+        self->unk8480 = 0;
+        Struct_1413e4240_str* str = (Struct_1413e4240_str*)&self->unk8488;
         str->unk08 = 0;
         str->unk10 = 0;
         FixedString_Append_47460((char*)str, buf + 0x20, 0);
     }
 
-    if ((*(bool (**)(char*))(*(char**)a1 + 0x30))((char*)a1)) {
-        char* b0 = a1->unk180;
-        char* b1 = a1->unk188;
-        char* cur = (b0 == b1) ? (char*)&a1->unk1A0 : b0;
-        char* end = ((b0 == b1) ? (char*)&a1->unk1A0 : b0) + 0x680 * a1->unk198;
+    if ((*(bool (**)(char*))(*(char**)self + 0x30))((char*)self)) {
+        char* b0 = self->unk180;
+        char* b1 = self->unk188;
+        char* cur = (b0 == b1) ? (char*)&self->unk1A0 : b0;
+        char* end = ((b0 == b1) ? (char*)&self->unk1A0 : b0) + 0x680 * self->unk198;
         for (; cur != end; cur += 0x680) {
             HttpConnection_Close(cur + 0x448);
         }
-        sub_141446810((char*)&a1->unk8468);
+        sub_141446810((char*)&self->unk8468);
     }
 }

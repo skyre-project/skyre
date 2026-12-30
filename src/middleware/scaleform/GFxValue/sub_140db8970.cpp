@@ -12,10 +12,10 @@ extern "C" char DAT_141a349a0[];
 extern "C" char DAT_141a34a28[];
 extern "C" char DAT_141a34640[];
 
-extern "C" void** sub_140db8970(GASAsBroadcasterCtorFunction* a1, Opaque_140db8970_a2** str /* src: GUESS (medium) */) {
-    GASCFunctionObject_ctor_16080((void**)a1, (void**)str, (void*)GASAsBroadcasterCtorFunction_GlobalCtor);
-    ((void**)a1)[0] = DAT_141a349a0;
-    a1->unk20 = DAT_141a34a28;
-    GASNameFunction_AddConstMembers(&a1->unk20, (long long*)str, (long long*)DAT_141a34640, 7);
-    return (void**)a1;
+extern "C" void** sub_140db8970(GASAsBroadcasterCtorFunction* asBroadcasterFunction /* src: GUESS (high) */, Opaque_140db8970_a2** str /* src: GUESS (medium) */) {
+    GASCFunctionObject_ctor_16080((void**)asBroadcasterFunction, (void**)str, (void*)GASAsBroadcasterCtorFunction_GlobalCtor);
+    ((void**)asBroadcasterFunction)[0] = DAT_141a349a0;
+    asBroadcasterFunction->unk20 = DAT_141a34a28;
+    GASNameFunction_AddConstMembers(&asBroadcasterFunction->unk20, (long long*)str, (long long*)DAT_141a34640, 7);
+    return (void**)asBroadcasterFunction;
 }

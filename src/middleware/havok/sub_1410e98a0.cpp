@@ -91,7 +91,7 @@ extern "C" void ComputeAABBFromPoints(void* pts, int count, __m128* outAabb);  /
 extern "C" unsigned char hkpCompressedMeshShapeBuilder_hasSeveralMaterials(MeshInput* geometry);  // 1410eadf0
 extern "C" void hkpCompressedMeshShapeBuilder_addChunk_e9d40(char* self, MeshInput* geometry, __m128* offset, TargetObj* chunk, SplitNode* mapping);  // 1410e9d40
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" TargetObj* hkpCompressedMeshShape_Chunk_ctor(TargetObj* a1, const TargetObj* a2);  // 1410eb220
+extern "C" TargetObj* hkpCompressedMeshShape_Chunk_ctor(TargetObj* copyDst, const TargetObj* copySrc);  // 1410eb220
 extern "C" long long hkpCompressedMeshShape_Chunk_dtor(char* self);  // 1410d0940
 extern "C" void hkpCompressedMeshShapeBuilder_splitGeometry_e8580(char* a1, MeshInput* a2, ArrData* a3, ArrData* a4, int axis, float place, SplitNode* a7);  // 1410e8580
 extern "C" long long hkpCompressedMeshShapeBuilder_appendGeometry(void* self, char* dest, char* geom);  // 1410e9650
@@ -99,23 +99,24 @@ extern "C" __int64 hkArray_append_ebe70(ArrData* self, void*** allocator, char* 
 extern "C" void UhkContainerHeapAllocator_FreeBuffer(void* self);  // 1410eb920
 
 }  // namespace
-extern "C" void sub_1410e98a0(hkpCompressedMeshShapeBuilder* a1, MeshInput* geometry /* src: GUESS (medium) */, ArrData* a3, SplitNode* mapping /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1410e98a0(hkpCompressedMeshShapeBuilder* builder /* src: GUESS (low) */, MeshInput* geometry /* src: GUESS (medium) */, ArrData* chunkList /* src: GUESS (low) */, SplitNode* mapping /* src: GUESS (medium) */) {
     __m128 bounds[2];
     ComputeAABBFromPoints(geometry->a.data, geometry->a.size, bounds);
 
     __m128 bmax = bounds[1];
     __m128 diff = _mm_sub_ps(bmax, bounds[0]);
-    __m128 v8 = _mm_and_ps(_mm_and_ps(diff, kMask_AllA_copy2), kMask_FFF0_copy2);
-    __m128 v9 = _mm_max_ps(_mm_shuffle_ps(v8, v8, 0x4E), v8);
-    __m128 v10_vec = _mm_max_ps(v9, _mm_shuffle_ps(v9, v9, 0xB1));
-    int mask = _mm_movemask_ps(_mm_cmple_ps(v10_vec, v8));
+    __m128 extentMask = _mm_and_ps(_mm_and_ps(diff, kMask_AllA_copy2), kMask_FFF0_copy2);
+    __m128 extentMax = _mm_max_ps(_mm_shuffle_ps(extentMask, extentMask, 0x4E), extentMask);
+    __m128 v10_vec = _mm_max_ps(extentMax, _mm_shuffle_ps(extentMax, extentMax, 0xB1));
+    int mask = _mm_movemask_ps(_mm_cmple_ps(v10_vec, extentMask));
     int axis = (0xAA50 >> (mask * 2)) & 3;
 
     alignas(16) float tempFloats[4];
     _mm_store_ps(tempFloats, diff);
 
-    if (geometry->a.size <= 0xFF && (a1->unk00 * DAT_141a9714c) >= tempFloats[axis]) {
-        Struct_1410e98a0_cfg* cfg = (Struct_1410e98a0_cfg*)a1->unkF8;
+    if (geometry->a.size <= 0xFF && (builder->unk00 * DAT_141a9714c) >= tempFloats[axis]) {
+        Struct_1410e98a0_cfg* cfg = (Struct_1410e98a0_cfg*)builder->unkF8;
         if (cfg->unk45 != 1 || !hkpCompressedMeshShapeBuilder_hasSeveralMaterials(geometry)) {
             TargetObj obj;
             obj.v0 = _mm_setzero_ps();
@@ -134,16 +135,16 @@ extern "C" void sub_1410e98a0(hkpCompressedMeshShapeBuilder* a1, MeshInput* geom
             obj.f58 = 0;
             obj.f5c = 0xFFFFFFFF;
 
-            hkpCompressedMeshShapeBuilder_addChunk_e9d40((char*)a1, geometry, bounds, &obj, mapping);
+            hkpCompressedMeshShapeBuilder_addChunk_e9d40((char*)builder, geometry, bounds, &obj, mapping);
 
-            if (a3->size == (int)(a3->capAndFlags & 0x3FFFFFFF)) {
-                hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, a3, 0x60);
+            if (chunkList->size == (int)(chunkList->capAndFlags & 0x3FFFFFFF)) {
+                hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, chunkList, 0x60);
             }
-            TargetObj* dst = (TargetObj*)(a3->data)[(ptrdiff_t)a3->size].unk00;
+            TargetObj* dst = (TargetObj*)(chunkList->data)[(ptrdiff_t)chunkList->size].unk00;
             if (dst) {
                 hkpCompressedMeshShape_Chunk_ctor(dst, &obj);
             }
-            a3->size++;
+            chunkList->size++;
 
             if (mapping && mapping->size > 0) {
                 int i = 0;
@@ -151,15 +152,15 @@ extern "C" void sub_1410e98a0(hkpCompressedMeshShapeBuilder* a1, MeshInput* geom
                 do {
                     char* base = mapping->data;
                     off += 0x14;
-                    int idx = a3->size - 1;
+                    int idx = chunkList->size - 1;
                     i++;
-                    unsigned int v18 = *(unsigned int*)(base + off - 8) & 1;
-                    unsigned int v17 = *(unsigned int*)(base + off - 0x10);
+                    unsigned int flagBit = *(unsigned int*)(base + off - 8) & 1;
+                    unsigned int maskWord = *(unsigned int*)(base + off - 0x10);
                     *(int*)(base + off - 0xC) = idx;
-                    Struct_1410e98a0_rdx_cfg* rdx_cfg = (Struct_1410e98a0_rdx_cfg*)a1->unkF8;
-                    unsigned int sh1 = v18 << rdx_cfg->unk30;
+                    Struct_1410e98a0_rdx_cfg* rdx_cfg = (Struct_1410e98a0_rdx_cfg*)builder->unkF8;
+                    unsigned int sh1 = flagBit << rdx_cfg->unk30;
                     unsigned int sh2 = (unsigned int)(idx + 1) << rdx_cfg->unk34;
-                    unsigned int msk = rdx_cfg->unk38 & v17;
+                    unsigned int msk = rdx_cfg->unk38 & maskWord;
                     *(unsigned int*)(base + off - 4) = sh1 | sh2 | msk;
                 } while (i < mapping->size);
             }
@@ -189,34 +190,34 @@ extern "C" void sub_1410e98a0(hkpCompressedMeshShapeBuilder* a1, MeshInput* geom
     _mm_store_ps(tempFloats, mid);
     float splitVal = tempFloats[axis];
 
-    hkpCompressedMeshShapeBuilder_splitGeometry_e8580((char*)a1, geometry, &leftMesh.a, &rightMesh.a, axis, splitVal, mapping);
+    hkpCompressedMeshShapeBuilder_splitGeometry_e8580((char*)builder, geometry, &leftMesh.a, &rightMesh.a, axis, splitVal, mapping);
 
     if (leftMesh.b.size != 0) {
         if (rightMesh.b.size != 0) {
             SplitNode* rightChild;
             if (mapping) {
-                sub_1410e98a0(a1, &leftMesh, a3, mapping->left);
+                sub_1410e98a0(builder, &leftMesh, chunkList, mapping->left);
                 rightChild = mapping->right;
             } else {
-                sub_1410e98a0(a1, &leftMesh, a3, nullptr);
+                sub_1410e98a0(builder, &leftMesh, chunkList, nullptr);
                 rightChild = nullptr;
             }
-            sub_1410e98a0(a1, &rightMesh, a3, rightChild);
+            sub_1410e98a0(builder, &rightMesh, chunkList, rightChild);
             goto cleanup;
         }
-        hkpCompressedMeshShapeBuilder_appendGeometry(a1, (char*)&a1->unk18, (char*)&leftMesh.a);
+        hkpCompressedMeshShapeBuilder_appendGeometry(builder, (char*)&builder->unk18, (char*)&leftMesh.a);
         if (!mapping)
             goto cleanup;
         SplitNode* child = mapping->left;
-        hkArray_append_ebe70((ArrData*)&a1->unkA0, &hkContainerHeapAllocator_s_alloc, child->data, child->size);
+        hkArray_append_ebe70((ArrData*)&builder->unkA0, &hkContainerHeapAllocator_s_alloc, child->data, child->size);
     } else {
         if (rightMesh.b.size == 0)
             goto free_nodes;
-        hkpCompressedMeshShapeBuilder_appendGeometry(a1, (char*)&a1->unk18, (char*)&rightMesh.a);
+        hkpCompressedMeshShapeBuilder_appendGeometry(builder, (char*)&builder->unk18, (char*)&rightMesh.a);
         if (!mapping)
             goto cleanup;
         SplitNode* child = mapping->right;
-        hkArray_append_ebe70((ArrData*)&a1->unkA0, &hkContainerHeapAllocator_s_alloc, child->data, child->size);
+        hkArray_append_ebe70((ArrData*)&builder->unkA0, &hkContainerHeapAllocator_s_alloc, child->data, child->size);
     }
 
 free_nodes:

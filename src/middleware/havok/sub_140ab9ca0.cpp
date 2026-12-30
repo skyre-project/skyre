@@ -44,7 +44,7 @@ __forceinline void PushRange(TokenList* list, int type, const StrRange& r, int s
 
 }  // namespace
 
-extern "C" unsigned char* sub_140ab9ca0(unsigned char* a1, const StrRange* str /* name src: FO4_PDB */, TokenList* container /* name src: FO4_PDB */) {
+extern "C" unsigned char* sub_140ab9ca0(unsigned char* okFlag /* src: GUESS (high) */, const StrRange* str /* name src: FO4_PDB */, TokenList* container /* name src: FO4_PDB */) {
     const char* cur = str->begin;
     const char* end = str->end;
     while (cur < end) {
@@ -130,13 +130,13 @@ extern "C" unsigned char* sub_140ab9ca0(unsigned char* a1, const StrRange* str /
                     }
                 }
             } else {
-                *a1 = 0;
-                return a1;
+                *okFlag = 0;
+                return okFlag;
             }
             break;
         }
     }
-    *a1 = 1;
+    *okFlag = 1;
     PushSimple(container, 11);
-    return a1;
+    return okFlag;
 }

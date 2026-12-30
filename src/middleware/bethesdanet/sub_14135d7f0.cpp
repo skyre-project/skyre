@@ -27,9 +27,10 @@ struct Frame {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_14135d7f0(char* self /* src: GUESS (medium) */) {
     Frame f;
-    WOut* v2 = bnet_Request_BuildAgentText((WOut*)f.v9);
+    WOut* agentText = bnet_Request_BuildAgentText((WOut*)f.v9);
     f.a = 0;
     f.c = 0;
     f.d = 0;
@@ -37,7 +38,7 @@ extern "C" void* sub_14135d7f0(char* self /* src: GUESS (medium) */) {
     f.b = 0;
     unsigned long long n = wcslen16(wstr_XBNETAgent);
     FixedStringW_48_Append((long long*)&f.a, (const unsigned short*)wstr_XBNETAgent, n);
-    bnet_Request_AddHeader_49860(self, &f.a, v2);
+    bnet_Request_AddHeader_49860(self, &f.a, agentText);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (f.a) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

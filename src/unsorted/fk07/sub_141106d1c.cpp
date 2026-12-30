@@ -2,7 +2,7 @@
 // sub_141106d1c: adjuster thunk (-0x10) to sub_141106d90
 #include "types/hkbBehaviorClient.h"
 #include "skd_derived.h"
-extern "C" void* hkbBehaviorClient_dtor_06d90(hkbBehaviorClient* a1, unsigned char a2);  // 141106d90
+extern "C" void* hkbBehaviorClient_dtor_06d90(hkbBehaviorClient* self, unsigned char freeFlags);  // 141106d90
 
 extern "C" void* sub_141106d1c(hkRemoteObjectClientSideListener* self, unsigned char flags) {
     return hkbBehaviorClient_dtor_06d90(SKD_DERIVED(hkbBehaviorClient, self), flags);

@@ -29,12 +29,12 @@ struct Cleanup {
 };
 }
 
-extern "C" void* sub_1412efb60(void* a1, int a2, int body /* src: GUESS (medium) */, int bodySize /* src: GUESS (medium) */, long long progress /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+extern "C" void* sub_1412efb60(void* self /* src: GUESS (medium) */, int a2, int body /* src: GUESS (medium) */, int bodySize /* src: GUESS (medium) */, long long progress /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* memory = ((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x21ff0);
     Cleanup g;
     g.obj = bnet_SimpleDownloadRequest_ctor_78520(memory, a2, body, bodySize, progress, callback, 0);
     g.fn = bnet_DeleteObject_ede90;
     Struct_1412efb60_p* p = (Struct_1412efb60_p*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(p->unk1A70, a1, &g.obj);
-    return a1;
+    bnet_Network_StartRequest(p->unk1A70, self, &g.obj);
+    return self;
 }

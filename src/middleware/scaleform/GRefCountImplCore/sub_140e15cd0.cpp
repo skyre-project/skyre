@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e15cd0: cursor advance over a1 (state at +0x20..+0x30); fast path returns ptr, else virtual fallback at vtbl+0x78
 #include "types/GBufferedFile.h"
-extern "C" void GBufferedFile_FlushBuffer(void* a1);  // 140e15b00
+extern "C" void GBufferedFile_FlushBuffer(void* bufferedFile);  // 140e15b00
 
 extern "C" long long sub_140e15cd0(GBufferedFile* self, long long offset, unsigned int origin) {
     unsigned int curOrigin;

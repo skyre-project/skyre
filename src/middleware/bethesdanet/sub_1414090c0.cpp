@@ -31,12 +31,12 @@ extern "C" void* (*DAT_143356368)(unsigned __int64);
 extern "C" char off_141B10480[];
 extern "C" char off_141B105B8[];
 
-extern "C" char* sub_1414090c0(Struct_1414090c0_a1* a1) {
+extern "C" char* sub_1414090c0(Struct_1414090c0_a1* source /* src: GUESS (high) */) {
     Struct_1414090c0_result* result = (Struct_1414090c0_result*)g_bnet_ModDetails_dtor_pItem(0x18);
     result->unk00 = off_141B10480;
     _ReadWriteBarrier();
     result->unk00 = off_141B105B8;
-    result->unk08 = a1->unk08;
-    result->unk10 = a1->unk10;
+    result->unk08 = source->unk08;
+    result->unk10 = source->unk10;
     return (char*)result;
 }

@@ -45,6 +45,7 @@ extern "C" char* GASStyleSheetObject_ctor(char* a, char* b);  // 140e55600
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e55e40(Struct_140e55e40_a1* object /* src: GUESS (low) */) {
     Struct_140e55e40_v4* styleSheetObject;
     char* unk10 = (char*)object->unk10;
@@ -57,9 +58,9 @@ extern "C" void sub_140e55e40(Struct_140e55e40_a1* object /* src: GUESS (low) */
             styleSheetObject->unk10 = (styleSheetObject->unk10 + 1) & 0x8fffffffu;
     } else {
         char* unk520 = object->unk30->unkF0->unk520;
-        char* v6 = (*(char* (**)(char*, int, int))(*(char**)unk520 + 0x50))(unk520, 0x88, 0);
-        if (v6)
-            styleSheetObject = (Struct_140e55e40_v4*)GASStyleSheetObject_ctor(v6, (char*)object->unk30);
+        char* allocMem = (*(char* (**)(char*, int, int))(*(char**)unk520 + 0x50))(unk520, 0x88, 0);
+        if (allocMem)
+            styleSheetObject = (Struct_140e55e40_v4*)GASStyleSheetObject_ctor(allocMem, (char*)object->unk30);
         else
             styleSheetObject = 0;
     }

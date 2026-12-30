@@ -11,7 +11,7 @@ extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" char* bnet_Messages_Message_Message_Move(char* a1, char* a2);  // 14137c780
+extern "C" char* bnet_Messages_Message_Message_Move(char* dest, char* source);  // 14137c780
 extern "C" void bnet_Messages_Message_dtor(char* a1) noexcept;  // 14137d220
 
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360

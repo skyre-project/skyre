@@ -18,19 +18,20 @@ extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5c
 extern "C" void sub_140ab5fe0(char* a, char* b, char* c);
 extern "C" char* hkString_strDup_a5d70(const char* a, const char* b);  // 140aa5d70
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140ac24c0(hkTrackerLayoutCalculator* self, const char* name /* name src: FO4_PDB */, hkTrackerLayoutHandler* handler /* name src: FO4_PDB */) {
     char* unk38 = (char*)&self->handlers;
-    bool v11;
+    bool found;
     unsigned long long key = hkCachedHashMap_findKey_b5750((char**)unk38, name);
-    hkCachedHashMap_isValid(unk38, (char*)&v11, (char*)key);
-    if (v11) {
+    hkCachedHashMap_isValid(unk38, (char*)&found, (char*)key);
+    if (found) {
         char* oldHandler = hkCachedHashMap_getValue(unk38, (char*)key);
         hkReferencedObject_RemoveReference((RefObj*)oldHandler);
     }
     handler->AddReference();
     unsigned long long key2 = hkCachedHashMap_findKey_b5750((char**)unk38, name);
-    hkCachedHashMap_isValid(unk38, (char*)&v11, (char*)key2);
-    if (v11) {
+    hkCachedHashMap_isValid(unk38, (char*)&found, (char*)key2);
+    if (found) {
         hkCachedHashMap_getKey(unk38, (char*)key2);
         sub_140ab5fe0(unk38, (char*)key2, (char*)handler);
     } else {

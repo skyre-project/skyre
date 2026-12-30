@@ -24,7 +24,7 @@ extern "C" void SessionTokenRequest_ctor(void* self, void* s, int z, long long r
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 
 extern "C" void* sub_1414354e0(Struct_1414354e0_a1* self, void* code /* src: GUESS (low) */, long long callback /* src: GUESS (medium) */) {
     try {

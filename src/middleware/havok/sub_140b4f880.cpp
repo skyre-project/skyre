@@ -6,11 +6,12 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char DAT_1419ebe48[];
 extern "C" char DAT_141820b98[];
 
-extern "C" void** sub_140b4f880(void** a1) {
-    *a1 = hkpPrismaticConstraintData_vftable;
-    void* v2 = a1[0x18];
-    if (v2)
-        hkReferencedObject_RemoveReference((RefObj*)v2);
-    *a1 = hkBaseObject_vftable;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void** sub_140b4f880(void** self /* src: GUESS (high) */) {
+    *self = hkpPrismaticConstraintData_vftable;
+    void* held = self[0x18];
+    if (held)
+        hkReferencedObject_RemoveReference((RefObj*)held);
+    *self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

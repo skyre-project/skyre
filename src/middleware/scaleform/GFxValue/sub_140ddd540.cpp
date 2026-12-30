@@ -16,7 +16,7 @@ extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" char DAT_141a399a8[];
 extern "C" char DAT_141a399f0[];
 
-extern "C" GASBitmapFilterObject* sub_140ddd540(GASBitmapFilterObject* self, char* environment, char a3, int blurMode) {
+extern "C" GASBitmapFilterObject* sub_140ddd540(GASBitmapFilterObject* self, char* environment, char filterFlags /* src: GUESS (medium) */, int blurMode) {
     GASObject_ctor_10f50((void**)self, environment);
     *(char**)self = GASBitmapFilterObject_vftable;
     self->unk20 = GASBitmapFilterObject_vftable_GASObjectInterface;
@@ -27,7 +27,7 @@ extern "C" GASBitmapFilterObject* sub_140ddd540(GASBitmapFilterObject* self, cha
     self->Filter_Blur_Offset_y = 0;
     self->Filter_Blur_Strength = 0x3f800000u;
     GRenderer_Cxform_ctor((char*)&self->Filter_Blur_cxform);
-    self->Filter_Flags = a3;
+    self->Filter_Flags = filterFlags;
     self->Filter_Blur_Mode = blurMode;
     return self;
 }

@@ -10,19 +10,19 @@ struct Struct_140e5b840_a1 {
 };
 static_assert(sizeof(Struct_140e5b840_a1) == 0x40, "Struct_140e5b840_a1 layout");
 }
-extern "C" unsigned int sub_140e5b840(GFxAmpMemItem* a1);
+extern "C" unsigned int sub_140e5b840(GFxAmpMemItem* item);
 
-extern "C" unsigned int sub_140e5b840(GFxAmpMemItem* a1) {
-    unsigned int v = a1->ID;
+extern "C" unsigned int sub_140e5b840(GFxAmpMemItem* item /* src: GUESS (medium) */) {
+    unsigned int v = item->ID;
     unsigned long long i = 0;
-    if (((Struct_140e5b840_a1*)a1)->unk38 == 0)
+    if (((Struct_140e5b840_a1*)item)->unk38 == 0)
         return v;
     do {
-        unsigned int r = sub_140e5b840((GFxAmpMemItem*)(((char**)(*(char**)&a1->Children))[i]));
+        unsigned int r = sub_140e5b840((GFxAmpMemItem*)(((char**)(*(char**)&item->Children))[i]));
         if (r < v)
             r = v;
         ++i;
         v = r;
-    } while (i < ((Struct_140e5b840_a1*)a1)->unk38);
+    } while (i < ((Struct_140e5b840_a1*)item)->unk38);
     return v;
 }

@@ -58,6 +58,7 @@ extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418efac8[];
 extern "C" void* DAT_1431e0138;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned long long sub_1405f5350(Struct_1405f5350_self* self, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, unsigned kind /* src: GUESS (medium) */, void* reportReason /* src: GUESS (medium) */) {
     if (((char*)BSWin32SystemUtility_func())[0x11f]) {
         Guard21 g;
@@ -81,12 +82,12 @@ extern "C" unsigned long long sub_1405f5350(Struct_1405f5350_self* self, unsigne
         fv[7] = fv;
         void* b = BSPlatform_ContentId_ContentId_FromPath(&r, srcName);
         long long h = BSPlatform_BSBethesdaPlatform_Mods_ReportContent(g_pBSPlatform_BSBethesdaPlatform, b, kind, reportReason, fv);
-        unsigned long long v14 = h;
+        unsigned long long resultHandle = h;
         if (h == -1)
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         else
             BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)h);
-        return v14;
+        return resultHandle;
     } else {
         BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 0x30);
         return 0xFFFFFFFFFFFFFFFFull;

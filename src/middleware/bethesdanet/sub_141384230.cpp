@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 extern "C" unsigned long long bnet_StringLength(void* p);  // 14128eb90
-extern "C" void* FixedStringW_Assign_84e20(void* a1, void* text, unsigned long long n);  // 141384e20
+extern "C" void* FixedStringW_Assign_84e20(void* dest, void* text, unsigned long long n);  // 141384e20
 
 extern "C" void* sub_141384230(void* self, void* object /* src: GUESS (low) */) {
     unsigned long long n = bnet_StringLength(object);

@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" GFxTextEditorKit* GFxTextEditorKit_ctor(void* obj, BSTask* a1);  // 140e50890
+extern "C" GFxTextEditorKit* GFxTextEditorKit_ctor(void* obj, BSTask* taskRef);  // 140e50890
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 extern "C" GFxTextEditorKit* sub_140e48c00(GFxTextDocView* self /* src: GUESS (high) */) {

@@ -67,6 +67,7 @@ struct Pair16 {
 }
 
 struct Opaque_140aa89f0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140aa89f0(char* object, Opaque_140aa89f0_a2* classData, hkStatisticsCollector* collector) {
     if (!object) return;
     int count = hkClass_getNumDeclaredMembers(classData);
@@ -77,9 +78,9 @@ extern "C" void sub_140aa89f0(char* object, Opaque_140aa89f0_a2* classData, hkSt
         switch (m->unk18) {
         case 0x14:
             if (m->unk19 == 0x19) {
-                unsigned long long v36 = *(unsigned long long*)(object + m->unk1E);
+                unsigned long long subObject = *(unsigned long long*)(object + m->unk1E);
                 unsigned long long objectClass = hkClassMember_getStructClass((char*)m);
-                hkStatisticsCollectorUtil_addObjectContents(name, v36, objectClass, (char*)collector);
+                hkStatisticsCollectorUtil_addObjectContents(name, subObject, objectClass, (char*)collector);
             }
             break;
         case 0x16: {
@@ -150,10 +151,10 @@ extern "C" void sub_140aa89f0(char* object, Opaque_140aa89f0_a2* classData, hkSt
         }
         case 0x1C: {
             unsigned short off = m->unk1E;
-            unsigned long long v39 = *(unsigned long long*)(object + off);
-            if (v39) {
+            unsigned long long pointee = *(unsigned long long*)(object + off);
+            if (pointee) {
                 unsigned long long elementClass = ((Struct_140aa89f0_object*)((char*)object + off))->unk08;
-                if (elementClass) hkStatisticsCollectorUtil_addObjectContents(name, v39, elementClass, (char*)collector);
+                if (elementClass) hkStatisticsCollectorUtil_addObjectContents(name, pointee, elementClass, (char*)collector);
             }
             break;
         }

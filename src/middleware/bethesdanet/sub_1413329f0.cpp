@@ -18,18 +18,18 @@ extern "C" void bnet_DeleteObject_31fb0(void*** a);  // 141331fb0
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(void* a, unsigned int b);  // 14128c1a0
 
-extern "C" void** sub_1413329f0(void** self, void** a2, void** out /* src: GUESS (medium) */, unsigned __int64 a4) {
+extern "C" void** sub_1413329f0(void** self, void** source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, unsigned __int64 size /* src: GUESS (medium) */) {
     void** copy;
-    if (a4 >= 0x18) {
+    if (size >= 0x18) {
         *self = out;
         out[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_51;
         out[1] = 0;
         out[2] = 0;
-        out[1] = a2[0];
-        out[2] = a2[1];
+        out[1] = source[0];
+        out[2] = source[1];
         self[1] = (void*)&DestroyObject_3b7a0;
-        a2[0] = 0;
-        a2[1] = 0;
+        source[0] = 0;
+        source[1] = 0;
         out[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_52;
         return self;
     }
@@ -44,10 +44,10 @@ extern "C" void** sub_1413329f0(void** self, void** a2, void** out /* src: GUESS
     copy[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_51;
     copy[1] = 0;
     copy[2] = 0;
-    copy[1] = a2[0];
-    copy[2] = a2[1];
-    a2[0] = 0;
-    a2[1] = 0;
+    copy[1] = source[0];
+    copy[2] = source[1];
+    source[0] = 0;
+    source[1] = 0;
     copy[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_52;
     self[1] = (void*)&bnet_DeleteObject_31fb0;
     return self;

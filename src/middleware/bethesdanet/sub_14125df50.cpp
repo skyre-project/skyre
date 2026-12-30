@@ -24,11 +24,11 @@ static_assert(sizeof(Struct_14125df50_p) == 0x18, "Struct_14125df50_p layout");
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 
-extern "C" void sub_14125df50(Struct_14125df50_a1* a1) {
-    Struct_14125df50_p* p = (Struct_14125df50_p*)&a1->unk240;
+extern "C" void sub_14125df50(Struct_14125df50_a1* self /* src: GUESS (high) */) {
+    Struct_14125df50_p* p = (Struct_14125df50_p*)&self->unk240;
     char* rbx = p->unk00;
     if (rbx) {
-        unsigned eax = a1->unk250;
+        unsigned eax = self->unk250;
         if (eax) {
             unsigned long long rdi = eax;
             do {

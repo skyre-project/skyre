@@ -60,12 +60,13 @@ struct Functor {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_1405b4af0(char flag /* src: GUESS (medium) */) {
     if (flag)
         ContentMenu_RefreshLibraryList(g_ContentMenu, g_pszMods);
-    Var v14;
+    Var element;
     Var v17;
-    Var v11;
+    Var fileValue;
     // one BSTArray (retail rsp+0x38): {data, cap} with the size at +0x10
     struct ArrObj {
         Arr a;
@@ -79,13 +80,13 @@ extern "C" long long sub_1405b4af0(char flag /* src: GUESS (medium) */) {
     else
         n = 0;
     for (unsigned i = 0; i < n; ++i) {
-        GFxValue_ObjectInterface_GetElement(g_ModManager_DeleteAllModsConfirmCallback_Run_data, g_ModManager_DeleteAllModsConfirmCallback_Run_ptr, i, &v14);
-        GFxValue_ObjectInterface_GetMember(v14.a, (long long)v14.p, str_filename, &v11, (v14.f & 0x8f) == 8);
+        GFxValue_ObjectInterface_GetElement(g_ModManager_DeleteAllModsConfirmCallback_Run_data, g_ModManager_DeleteAllModsConfirmCallback_Run_ptr, i, &element);
+        GFxValue_ObjectInterface_GetMember(element.a, (long long)element.p, str_filename, &fileValue, (element.f & 0x8f) == 8);
         const char* name;
-        if ((v11.f >> 6) & 1)
-            name = *v11.p;
+        if ((fileValue.f >> 6) & 1)
+            name = *fileValue.p;
         else
-            name = (const char*)v11.p;
+            name = (const char*)fileValue.p;
         long long obj = TESDataHandler_GetListFile(g_pTESDataHandler, name);
         if (obj) {
             Functor fn;
@@ -106,5 +107,5 @@ extern "C" long long sub_1405b4af0(char flag /* src: GUESS (medium) */) {
         BSTArrayHeapAllocator_Deallocate(&arr);
         cnt.n = 0;
     }
-    return v14.f >> 6;
+    return element.f >> 6;
 }

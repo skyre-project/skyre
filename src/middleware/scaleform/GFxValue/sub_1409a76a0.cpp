@@ -28,7 +28,7 @@ struct FxResponseArgs1 {
 };
 }  // namespace
 
-extern "C" void sub_1409a76a0(long long a1) {
+extern "C" void sub_1409a76a0(long long delegate /* src: GUESS (medium) */) {
     FxResponseArgs1 resp;
     resp.vftable = vtbl_14196f5d8;
     EHVectorConstructorIterator(resp.args, 0x18, 2, (void(__cdecl*)(void*))GFxValue_ctor_75550, (void(__cdecl*)(void*))GFxValue_Release);
@@ -62,6 +62,6 @@ extern "C" void sub_1409a76a0(long long a1) {
         GFxValue_ObjectInterface_ObjectRelease(pObj, (char*)&tmp, (int*)val);
     }
 
-    FxDelegateArgs_Respond(a1, (long long*)&resp);
+    FxDelegateArgs_Respond(delegate, (long long*)&resp);
     CRT_EHVectorDestructorIterator(resp.args, 0x18, 2, (void (*)(void*))GFxValue_Release);
 }

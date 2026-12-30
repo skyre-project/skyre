@@ -12,24 +12,25 @@ extern "C" char DAT_1420bce08[];
 extern "C" hkpAabbPhantom* hkpAabbPhantom_ctor_4e380(hkpAabbPhantom* self, const float* aabb, int v);  // 140b4e380
 extern "C" void hkpWorldObject_copyProperties(void* self, hkpWorldObject* other);  // 140b4de90
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkpAabbPhantom* sub_140b4ed40(hkpAabbPhantom* otherObj /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    hkpAabbPhantom* v3 = (hkpAabbPhantom*)obj->blockAlloc(0x130);
-    v3->memSizeAndFlags = 0x130;
-    hkpAabbPhantom* v4 = hkpAabbPhantom_ctor_4e380(v3, (const float*)&otherObj->aabb, (int)otherObj->collidable.broadPhaseHandle.collisionFilterInfo);
-    int v5 = v4->overlapListeners.capacityAndFlags;
-    int m = v5 & 0x3FFFFFFF;
+    hkpAabbPhantom* rawPhantom = (hkpAabbPhantom*)obj->blockAlloc(0x130);
+    rawPhantom->memSizeAndFlags = 0x130;
+    hkpAabbPhantom* newPhantom = hkpAabbPhantom_ctor_4e380(rawPhantom, (const float*)&otherObj->aabb, (int)otherObj->collidable.broadPhaseHandle.collisionFilterInfo);
+    int oldCapFlags = newPhantom->overlapListeners.capacityAndFlags;
+    int m = oldCapFlags & 0x3FFFFFFF;
     if (m < otherObj->overlapListeners.size) {
-        if (v5 >= 0)
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(v4->overlapListeners.data, (unsigned int)(8 * m));
-        int v13 = 8 * otherObj->overlapListeners.size;
-        v4->overlapListeners.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v13);
-        v4->overlapListeners.capacityAndFlags = v13 / 8;
+        if (oldCapFlags >= 0)
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(newPhantom->overlapListeners.data, (unsigned int)(8 * m));
+        int allocBytes = 8 * otherObj->overlapListeners.size;
+        newPhantom->overlapListeners.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&allocBytes);
+        newPhantom->overlapListeners.capacityAndFlags = allocBytes / 8;
     }
-    char* dst = (char*)v4->overlapListeners.data;
+    char* dst = (char*)newPhantom->overlapListeners.data;
     long long n = otherObj->overlapListeners.size;
-    v4->overlapListeners.size = (int)n;
+    newPhantom->overlapListeners.size = (int)n;
     if ((int)n > 0) {
         long long diff = (char*)otherObj->overlapListeners.data - dst;
         unsigned long long* p = (unsigned long long*)dst;
@@ -39,18 +40,18 @@ extern "C" hkpAabbPhantom* sub_140b4ed40(hkpAabbPhantom* otherObj /* src: GUESS 
             --n;
         } while (n);
     }
-    int w = v4->phantomListeners.capacityAndFlags;
+    int w = newPhantom->phantomListeners.capacityAndFlags;
     int m2 = w & 0x3FFFFFFF;
     if (m2 < otherObj->phantomListeners.size) {
         if (w >= 0)
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(v4->phantomListeners.data, (unsigned int)(8 * m2));
-        int v13 = 8 * otherObj->phantomListeners.size;
-        v4->phantomListeners.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v13);
-        v4->phantomListeners.capacityAndFlags = v13 / 8;
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(newPhantom->phantomListeners.data, (unsigned int)(8 * m2));
+        int allocBytes = 8 * otherObj->phantomListeners.size;
+        newPhantom->phantomListeners.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&allocBytes);
+        newPhantom->phantomListeners.capacityAndFlags = allocBytes / 8;
     }
-    char* dst2 = (char*)v4->phantomListeners.data;
+    char* dst2 = (char*)newPhantom->phantomListeners.data;
     long long n2 = otherObj->phantomListeners.size;
-    v4->phantomListeners.size = (int)n2;
+    newPhantom->phantomListeners.size = (int)n2;
     if ((int)n2 > 0) {
         long long diff2 = (char*)otherObj->phantomListeners.data - dst2;
         unsigned long long* q = (unsigned long long*)dst2;
@@ -60,6 +61,6 @@ extern "C" hkpAabbPhantom* sub_140b4ed40(hkpAabbPhantom* otherObj /* src: GUESS 
             --n2;
         } while (n2);
     }
-    hkpWorldObject_copyProperties(v4, (hkpWorldObject*)otherObj);
-    return v4;
+    hkpWorldObject_copyProperties(newPhantom, (hkpWorldObject*)otherObj);
+    return newPhantom;
 }

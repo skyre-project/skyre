@@ -46,6 +46,7 @@ extern "C" void UIMessageQueue_AddScaleformEvent(void* a, void* b);  // 14116eca
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1405af0a0(void** self) {
     self[0] = vtbl_1418f4630;
     self[6] = vtbl_1418f4680;
@@ -66,11 +67,11 @@ extern "C" void sub_1405af0a0(void** self) {
         ModManager_ClearStateFlags(g_ContentMenu, (char*)0x10);
     }
     ((void (*)(void*))sub_1405f3ce0)(g_pRequester);
-    void* v4 = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0,
+    void* uiCursorEvent = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 3, 0,
                              ((Struct_1405af0a0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk04,
                              ((Struct_1405af0a0_DAT_143210e38*)g_UIManager_ctor_pMenuCursorState)->unk08,
                              0.0f, 0);
-    UIMessageQueue_AddScaleformEvent(((Struct_1405af0a0_DAT_1421a05c8*)g_pInterfaceStrings)->unkD0, v4);
+    UIMessageQueue_AddScaleformEvent(((Struct_1405af0a0_DAT_1421a05c8*)g_pInterfaceStrings)->unkD0, uiCursorEvent);
     self[8] = vtbl_1418ef260;
     GRefCountImplCore_dtor_f3100(self + 8);
     self[6] = vtbl_1418f02e0;

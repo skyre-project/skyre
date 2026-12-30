@@ -12,8 +12,8 @@ static_assert(sizeof(Struct_141485990_v1) == 0x1A8, "Struct_141485990_v1 layout"
 }
 extern "C" char bnet_SocketHolder_IsClosed(void* p);  // 14147b3c0
 
-extern "C" char sub_141485990(void* a1) {
-    char* p = *(char**)a1;
+extern "C" char sub_141485990(void* self /* src: GUESS (high) */) {
+    char* p = *(char**)self;
     Struct_141485990_v1* channel = (Struct_141485990_v1*)*(char**)p;
     if (!channel)
         return 1;

@@ -8,15 +8,16 @@ extern "C" char DAT_141a3e628[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GFxMeshCache_AddShapeToKillList(void* a, void* b);  // 140df1ac0
 extern "C" void crt_global_delete();  // 141177a80
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxShapeBase* sub_140e25890(GFxShapeBase* p, char flags) {
     *(void**)p = GFxShapeBase_vftable;
-    void* v4 = p->unk20;
-    if (v4)
-        GFxMeshCache_AddShapeToKillList(v4, p);
-    void** v5 = (void**)p->unk30;
+    void* meshCache = p->unk20;
+    if (meshCache)
+        GFxMeshCache_AddShapeToKillList(meshCache, p);
+    void** meshSet = (void**)p->unk30;
     p->unk20 = 0;
-    if (v5)
-        ((void (*)(GFxMeshSet*, int))((GFxMeshSet*)v5)->vtbl->vf0)((GFxMeshSet*)v5, 1);
+    if (meshSet)
+        ((void (*)(GFxMeshSet*, int))((GFxMeshSet*)meshSet)->vtbl->vf0)((GFxMeshSet*)meshSet, 1);
     p->unk30 = 0;
     if (flags & 1) {
         if ((flags & 4) == 0) {

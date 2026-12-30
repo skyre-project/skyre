@@ -23,8 +23,8 @@ struct Struct_141458c40_a2 {
 static_assert(sizeof(Struct_141458c40_a2) == 0x18, "Struct_141458c40_a2 layout");
 }
 extern "C" void bnet_FixedVector_bnet_CustomData_Entry_assign_Move(void* a, void* b);  // 141458a80
-extern "C" void* sub_141458c40(Struct_141458c40_a1* a1, Struct_141458c40_a2* a2) {
-    a1->unk08 = a2->unk08;
-    bnet_FixedVector_bnet_CustomData_Entry_assign_Move(&a1->unk10, &a2->unk10);
-    return a1;
+extern "C" void* sub_141458c40(Struct_141458c40_a1* dest /* src: GUESS (high) */, Struct_141458c40_a2* source /* src: GUESS (high) */) {
+    dest->unk08 = source->unk08;
+    bnet_FixedVector_bnet_CustomData_Entry_assign_Move(&dest->unk10, &source->unk10);
+    return dest;
 }

@@ -15,18 +15,19 @@ struct Struct_140b96a60_a1 {
 static_assert(sizeof(Struct_140b96a60_a1) == 0x48, "Struct_140b96a60_a1 layout");
 }
 extern "C" char DAT_1420bce08[];
-extern "C" long long sub_140b96a60(Struct_140b96a60_a1* a1) {
-    int v1 = a1->unk44;
-    a1->unk40 = 0;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_140b96a60(Struct_140b96a60_a1* self /* src: GUESS (high) */) {
+    int capFlags = self->unk44;
+    self->unk40 = 0;
     long long result;
-    if (v1 < 0) {
-        a1->unk38 = 0;
-        a1->unk44 = 0x80000000u;
+    if (capFlags < 0) {
+        self->unk38 = 0;
+        self->unk44 = 0x80000000u;
     } else {
-        unsigned n = ((unsigned)v1 & 0x3fffffffu) << 2;
-        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->unk38, n);
-        a1->unk38 = 0;
-        a1->unk44 = 0x80000000u;
+        unsigned n = ((unsigned)capFlags & 0x3fffffffu) << 2;
+        result = ((long long (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk38, n);
+        self->unk38 = 0;
+        self->unk44 = 0x80000000u;
     }
     return result;
 }

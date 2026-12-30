@@ -23,6 +23,7 @@ extern "C" void sub_1414045b0(char* a, char* b);
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void (*DAT_143356370)(void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_1413f4820(char** extra /* src: GUESS (medium) */, char* place /* src: GUESS (low) */) {
     char* oldBegin = extra[0];
     long long idx = (place - oldBegin) / 0x60;
@@ -41,31 +42,31 @@ extern "C" char* sub_1413f4820(char** extra /* src: GUESS (medium) */, char* pla
     }
     unsigned long long newCap = grow;
     char* buf = (char*)g_bnet_ModDetails_dtor_pItem(0x60 * newCap);
-    char* v12 = buf;
-    long long v13 = 0x60 * idx;
-    char* v25;
-    char* v23;
+    char* newBuffer = buf;
+    long long insertOffset = 0x60 * idx;
+    char* afterNew;
+    char* inserted;
     try {
-        Struct_1413f4820_slot* slot = (Struct_1413f4820_slot*)(buf + v13);
-        v25 = (char*)&slot->unk60;
+        Struct_1413f4820_slot* slot = (Struct_1413f4820_slot*)(buf + insertOffset);
+        afterNew = (char*)&slot->unk60;
         slot->unk00 = 0;
         slot->unk08 = 0;
         slot->unk10 = 0;
         slot->unk18 = 0;
         slot->unk20 = 0;
-        slot->unk08 = *(unsigned long long*)(buf + v13);
-        v23 = buf + v13;
+        slot->unk08 = *(unsigned long long*)(buf + insertOffset);
+        inserted = buf + insertOffset;
         char* end = extra[1];
         char* begin = extra[0];
         if (place == end) {
             std_Uninitialized_move_0x60(begin, end, buf, extra);
         } else {
             std_Uninitialized_move_0x60(begin, place, buf, extra);
-            v23 = v12;
-            std_Uninitialized_move_0x60(place, extra[1], v25, extra);
+            inserted = newBuffer;
+            std_Uninitialized_move_0x60(place, extra[1], afterNew, extra);
         }
     } catch (...) {
-        std_Destroy_range_0x60_85400(extra, v23, v25);
+        std_Destroy_range_0x60_85400(extra, inserted, afterNew);
         sub_1414045b0((char*)extra, (char*)newCap);
         throw;
     }
@@ -76,8 +77,8 @@ extern "C" char* sub_1413f4820(char** extra /* src: GUESS (medium) */, char* pla
                 g_bnet_ModDetails_dtor_ptr(extra[0]);
         }
     }
-    extra[0] = v12;
-    extra[1] = v12 + 0x60 * newSize;
-    extra[2] = v12 + 0x60 * newCap;
-    return extra[0] + v13;
+    extra[0] = newBuffer;
+    extra[1] = newBuffer + 0x60 * newSize;
+    extra[2] = newBuffer + 0x60 * newCap;
+    return extra[0] + insertOffset;
 }

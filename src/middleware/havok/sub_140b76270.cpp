@@ -43,37 +43,38 @@ struct VCallOut {
 }
 
 struct Opaque_140b76270_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b76270(hkpBreakableConstraintData* a1, hkpConstraintQueryIn* a2, Opaque_140b76270_a3* elements /* src: GUESS (medium) */) {
-    Struct_140b76270_v6* v6 = (Struct_140b76270_v6*)((char*)a2->constraintRuntime + a1->childRuntimeSize);
-    if (*(char*)v6 == 0) {
-        uint32_t* v7 = (uint32_t*)a2->bodyA;
-        uint32_t* v8 = (uint32_t*)a2->bodyB;
-        v6->unk04 = v7[4];
-        v6->unk08 = v7[5];
-        v6->unk0C = v7[6];
-        v6->unk10 = v8[4];
-        v6->unk14 = v8[5];
-        v6->unk18 = v8[6];
-        v6->unk1C = v7[8];
-        v6->unk20 = v7[9];
-        v6->unk24 = v7[10];
-        v6->unk28 = v8[8];
-        v6->unk2C = v8[9];
-        v6->unk30 = v8[10];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b76270(hkpBreakableConstraintData* breakData /* src: GUESS (medium) */, hkpConstraintQueryIn* queryIn /* src: GUESS (medium) */, Opaque_140b76270_a3* elements /* src: GUESS (medium) */) {
+    Struct_140b76270_v6* runtimeRec = (Struct_140b76270_v6*)((char*)queryIn->constraintRuntime + breakData->childRuntimeSize);
+    if (*(char*)runtimeRec == 0) {
+        uint32_t* bodyAwords = (uint32_t*)queryIn->bodyA;
+        uint32_t* bodyBwords = (uint32_t*)queryIn->bodyB;
+        runtimeRec->unk04 = bodyAwords[4];
+        runtimeRec->unk08 = bodyAwords[5];
+        runtimeRec->unk0C = bodyAwords[6];
+        runtimeRec->unk10 = bodyBwords[4];
+        runtimeRec->unk14 = bodyBwords[5];
+        runtimeRec->unk18 = bodyBwords[6];
+        runtimeRec->unk1C = bodyAwords[8];
+        runtimeRec->unk20 = bodyAwords[9];
+        runtimeRec->unk24 = bodyAwords[10];
+        runtimeRec->unk28 = bodyBwords[8];
+        runtimeRec->unk2C = bodyBwords[9];
+        runtimeRec->unk30 = bodyBwords[10];
 
         VCallOut out;
-        hkpConstraintData* obj = a1->constraintData;
+        hkpConstraintData* obj = breakData->constraintData;
         obj->getConstraintInfo(&out);
 
         if (*out.ptr == 0x19) {
-            hkSimpleContactConstraintDataBuildJacobian(out.ptr, a2, true, elements);
+            hkSimpleContactConstraintDataBuildJacobian(out.ptr, queryIn, true, elements);
         } else {
-            hkpConstraintAtoms_BuildJacobian(out.ptr, out.val, a2, elements);
+            hkpConstraintAtoms_BuildJacobian(out.ptr, out.val, queryIn, elements);
         }
     } else {
-        sub_140b76250((char*)a1, (char*)a2, elements);
-        if ((unsigned char)a1->removeWhenBroken != 0) {
-            hkpConstraintInstance* ent = a2->constraintInstance;
+        sub_140b76250((char*)breakData, (char*)queryIn, elements);
+        if ((unsigned char)breakData->removeWhenBroken != 0) {
+            hkpConstraintInstance* ent = queryIn->constraintInstance;
             unsigned char outByte;
             char* self = *(char**)&((hkpEntity*)ent->entities[0])->world;
             hkpWorld_removeConstraint(self, &outByte, (char*)ent);

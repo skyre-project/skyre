@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_140cbf480_a1) == 0x10, "Struct_140cbf480_a1 layout")
 extern "C" int hkMapBase_hkDataObject_Handle_int_findKey_669b0(void* self, void* key);  // 140c669b0
 extern "C" void hkMapBase_remove_67960(void* self, int index);  // 140c67960
 
-extern "C" int sub_140cbf480(Struct_140cbf480_a1* self /* src: GUESS (medium) */, __m128* a2) {
-    __m128 v = *a2;
+extern "C" int sub_140cbf480(Struct_140cbf480_a1* self /* src: GUESS (medium) */, __m128* keyVec /* src: GUESS (medium) */) {
+    __m128 v = *keyVec;
     int iterator = hkMapBase_hkDataObject_Handle_int_findKey_669b0(self, &v);
     if (iterator > self->unk0C)
         return 1;

@@ -38,6 +38,7 @@ extern "C" char DAT_1419e9a28[];
 extern "C" char DAT_1419e9a50[];
 extern "C" char DAT_1419e9a68[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkpCollisionFilterList* sub_140b3f940(hkpCollisionFilterList* self, Struct_140b3f940_a2* object /* src: GUESS (low) */) {
     int index = 0;
     hkpCollisionFilter_ctor((char*)self);
@@ -56,10 +57,10 @@ extern "C" hkpCollisionFilterList* sub_140b3f940(hkpCollisionFilterList* self, S
             if (self->collisionFilters.capacityAndFlags >= 0) {
                 ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(0, (unsigned)(cap * 8));
             }
-            int v10 = 8 * object->unk08;
-            void* r = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v10);
+            int allocSize = 8 * object->unk08;
+            void* r = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&allocSize);
             self->collisionFilters.data = r;
-            self->collisionFilters.capacityAndFlags = v10 / 8;
+            self->collisionFilters.capacityAndFlags = allocSize / 8;
         }
     }
     void** data = (void**)self->collisionFilters.data;

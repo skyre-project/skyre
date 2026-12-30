@@ -96,7 +96,7 @@ extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 14
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
 extern "C" void FixedString_512_Append(long long* str, long long from, unsigned long long size);  // 1413049c0
-extern "C" long long FixedString_FixedString_Copy_627a0(long long a1, long long a2);  // 1414627a0
+extern "C" long long FixedString_FixedString_Copy_627a0(long long dest, long long source);  // 1414627a0
 extern "C" long long bnet_WebSocketJob_AppendPayload(char* self, long long* frameHeader);  // 141465af0
 extern "C" void sub_14146e8c0();
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
@@ -104,11 +104,11 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, int b);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(int a, unsigned int b);  // 14128c1a0
 extern "C" unsigned long long ByteSwap64_6e830(unsigned long long x);  // 14146e830
-extern "C" void* bnet_WebSocketJobFull_SendControlFrame(void* a1, void* a2, void* a3);  // 14146dc10
-extern "C" void bnet_WebSocketJob_FinishFrame(void* a1);  // 14146d220
+extern "C" void* bnet_WebSocketJobFull_SendControlFrame(void* self, void* out, void* argument);  // 14146dc10
+extern "C" void bnet_WebSocketJob_FinishFrame(void* self);  // 14146d220
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
-extern "C" void bnet_WebSocketJob_OnCloseFrame(void* a1, void* a2);  // 14146cbd0
-extern "C" void bnet_WebSocketJob_Terminate(void* a1);  // 14146ced0
+extern "C" void bnet_WebSocketJob_OnCloseFrame(void* self, void* frameRef);  // 14146cbd0
+extern "C" void bnet_WebSocketJob_Terminate(void* self);  // 14146ced0
 extern "C" void sub_14146bdc0(void* self);
 
 extern "C" unsigned int DAT_1420d5020;
@@ -173,6 +173,7 @@ struct CallbackPair {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141464840(Struct_141464840_a1* self /* src: GUESS (medium) */) {
     for (;;) {
         Struct_141464840_ws* ws = (Struct_141464840_ws*)self->unk40;
@@ -249,9 +250,9 @@ extern "C" void sub_141464840(Struct_141464840_a1* self /* src: GUESS (medium) *
             bnet_WebSocketJob_AppendPayload((char*)self, (long long*)&arg_slice);
 
             Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
-            long long p0 = w->unk1200;
-            if (p0 != w->unk1208) {
-                w->unk1208 = p0;
+            long long job = w->unk1200;
+            if (job != w->unk1208) {
+                w->unk1208 = job;
             }
             w->unk1218 = 0;
             ((Struct_141464840_unk60*)self->unk60)->unk108 = 0x2000000000014LL;
@@ -303,9 +304,9 @@ extern "C" void sub_141464840(Struct_141464840_a1* self /* src: GUESS (medium) *
             }
 
             Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
-            long long p0 = w->unk1200;
-            if (p0 != w->unk1208) {
-                w->unk1208 = p0;
+            long long job = w->unk1200;
+            if (job != w->unk1208) {
+                w->unk1208 = job;
             }
             w->unk1218 = 0;
             ((Struct_141464840_unk60*)self->unk60)->unk108 = 0x2000000000014LL;
@@ -384,9 +385,9 @@ extern "C" void sub_141464840(Struct_141464840_a1* self /* src: GUESS (medium) *
 
         reset_payload_and_loop:
             Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
-            long long p0 = w->unk1200;
-            if (p0 != w->unk1208) {
-                w->unk1208 = p0;
+            long long job = w->unk1200;
+            if (job != w->unk1208) {
+                w->unk1208 = job;
             }
             w->unk1218 = 0;
             continue;

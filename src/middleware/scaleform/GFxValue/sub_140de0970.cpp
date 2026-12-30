@@ -21,63 +21,63 @@ extern "C" char GASValue_SetNumber(unsigned char* self, double number);  // 140d
 extern "C" void GASObjectInterface_GetMember(char* a, char* b);  // 140d12890
 extern "C" float DAT_141b5bf6c;
 
-extern "C" char sub_140de0970(GVClass_141a3a290* a1, GASEnvironment* a2, const char*** a3, GASValue* a4) {
-    const char* name = **a3;
+extern "C" char sub_140de0970(GVClass_141a3a290* filterBase /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, const char*** propName /* src: GUESS (medium) */, GASValue* valueSlot /* src: GUESS (medium) */) {
+    const char* name = **propName;
 
     if (strcmp(name, "alpha") == 0) {
-        uint8_t alpha = ((Struct_140de0970_a1*)a1)->unk6B;
+        uint8_t alpha = ((Struct_140de0970_a1*)filterBase)->unk6B;
         float val = alpha ? ((float)alpha / kFloat_255) : 0.0f;
-        if (*(unsigned char*)a4 >= 5u)
-            GASValue_DropRefs((unsigned char*)a4);
-        *(double*)&a4->unk08 = val;
-        *(unsigned char*)a4 = 3;
+        if (*(unsigned char*)valueSlot >= 5u)
+            GASValue_DropRefs((unsigned char*)valueSlot);
+        *(double*)&valueSlot->unk08 = val;
+        *(unsigned char*)valueSlot = 3;
         return 1;
     }
     if (strcmp(name, "blurX") == 0) {
-        float val = a1->unk54;
-        if (*(unsigned char*)a4 >= 5u)
-            GASValue_DropRefs((unsigned char*)a4);
-        *(unsigned char*)a4 = 3;
-        *(double*)&a4->unk08 = val;
+        float val = filterBase->unk54;
+        if (*(unsigned char*)valueSlot >= 5u)
+            GASValue_DropRefs((unsigned char*)valueSlot);
+        *(unsigned char*)valueSlot = 3;
+        *(double*)&valueSlot->unk08 = val;
         return 1;
     }
     if (strcmp(name, "blurY") == 0) {
-        GASValue_SetNumber((unsigned char*)a4, a1->unk58);
+        GASValue_SetNumber((unsigned char*)valueSlot, filterBase->unk58);
         return 1;
     }
     if (strcmp(name, "color") == 0) {
-        uint32_t col = a1->unk68;
-        if (*(unsigned char*)a4 >= 5u)
-            GASValue_DropRefs((unsigned char*)a4);
-        *(unsigned char*)a4 = 4;
-        *(uint32_t*)(double*)&a4->unk08 = col & 0xFFFFFFu;
+        uint32_t col = filterBase->unk68;
+        if (*(unsigned char*)valueSlot >= 5u)
+            GASValue_DropRefs((unsigned char*)valueSlot);
+        *(unsigned char*)valueSlot = 4;
+        *(uint32_t*)(double*)&valueSlot->unk08 = col & 0xFFFFFFu;
         return 1;
     }
     if (strcmp(name, "inner") == 0) {
-        uint8_t b = (a1->unk50 >> 9) & 1u;
-        GASValue_DropRefs((unsigned char*)a4);
-        *(unsigned char*)a4 = 2;
-        ((unsigned char*)a4)[8] = b;
+        uint8_t b = (filterBase->unk50 >> 9) & 1u;
+        GASValue_DropRefs((unsigned char*)valueSlot);
+        *(unsigned char*)valueSlot = 2;
+        ((unsigned char*)valueSlot)[8] = b;
         return 1;
     }
-    if (strcmp(*a3[0], "knockout") == 0) {
-        uint8_t b = (a1->unk48 >> 5) & 1u;
-        GASValue_DropRefs((unsigned char*)a4);
-        *(unsigned char*)a4 = 2;
-        ((unsigned char*)a4)[8] = b;
+    if (strcmp(*propName[0], "knockout") == 0) {
+        uint8_t b = (filterBase->unk48 >> 5) & 1u;
+        GASValue_DropRefs((unsigned char*)valueSlot);
+        *(unsigned char*)valueSlot = 2;
+        ((unsigned char*)valueSlot)[8] = b;
         return 1;
     }
     if (strcmp(name, "quality") == 0) {
-        uint32_t q = a1->unk5C;
-        if (*(unsigned char*)a4 >= 5u)
-            GASValue_DropRefs((unsigned char*)a4);
-        *(unsigned char*)a4 = 4;
-        *(uint32_t*)(double*)&a4->unk08 = q;
+        uint32_t q = filterBase->unk5C;
+        if (*(unsigned char*)valueSlot >= 5u)
+            GASValue_DropRefs((unsigned char*)valueSlot);
+        *(unsigned char*)valueSlot = 4;
+        *(uint32_t*)(double*)&valueSlot->unk08 = q;
         return 1;
     }
     if (strcmp(name, "strength") == 0) {
-        GASValue_SetNumber((unsigned char*)a4, a1->unk70);
+        GASValue_SetNumber((unsigned char*)valueSlot, filterBase->unk70);
         return 1;
     }
-    return ((char (*)(char*, char*, const char***, unsigned char*))GASObjectInterface_GetMember)((char*)a1, (char*)a2, a3, (unsigned char*)a4);
+    return ((char (*)(char*, char*, const char***, unsigned char*))GASObjectInterface_GetMember)((char*)filterBase, (char*)environment, propName, (unsigned char*)valueSlot);
 }

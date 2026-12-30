@@ -13,16 +13,16 @@ struct Guard {
 };
 }
 
-extern "C" u64* sub_14011aad0(u64* a1, u64* a2, u64* a3, u64* object /* src: GUESS (low) */) {
+extern "C" u64* sub_14011aad0(u64* destRoot /* src: GUESS (medium) */, u64* srcBegin /* src: GUESS (medium) */, u64* srcEnd /* src: GUESS (medium) */, u64* object /* src: GUESS (low) */) {
     Guard g;
     g.first = object;
     g.cur = object;
-    g.owner = a1;
-    for (u64* i = a2; i != a3; i += 4) {
+    g.owner = destRoot;
+    for (u64* i = srcBegin; i != srcEnd; i += 4) {
         std_string_ctor_0cbc0(object, i);
         object += 4;
         g.cur = object;
     }
-    ((void (*)(u64*, u64*, u64*))DestroyStringRange)(object, object, a1);
+    ((void (*)(u64*, u64*, u64*))DestroyStringRange)(object, object, destRoot);
     return object;
 }

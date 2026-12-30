@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1412f16c0_v7) == 0xC, "Struct_1412f16c0_v7 layout");
 }
 extern "C" long long sub_14137f980(void* obj, void* pair, long long query, long long callback);
 extern "C" char DAT_143356368[];
-extern "C" long long sub_1412f16c0(long long* a1, long long query /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+extern "C" long long sub_1412f16c0(long long* sharedSession /* src: GUESS (medium) */, long long query /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     struct Pair {
         long long a;
         long long b;
@@ -22,12 +22,12 @@ extern "C" long long sub_1412f16c0(long long* a1, long long query /* src: GUESS 
     Pair v;
     v.a = 0;
     v.b = 0;
-    Struct_1412f16c0_v7* controlBlock = (Struct_1412f16c0_v7*)a1[1];
+    Struct_1412f16c0_v7* controlBlock = (Struct_1412f16c0_v7*)sharedSession[1];
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->unk08);
-        controlBlock = (Struct_1412f16c0_v7*)a1[1];
+        controlBlock = (Struct_1412f16c0_v7*)sharedSession[1];
     }
-    long long sessionObject = *a1;
+    long long sessionObject = *sharedSession;
     v.b = (long long)controlBlock;
     v.a = sessionObject;
     return sub_14137f980(obj, &v, query, callback);

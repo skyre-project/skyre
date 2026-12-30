@@ -91,6 +91,7 @@ long long BSPathingSearchRayCast::ReleaseBuffer() {
 }
 
 // sub_141240a20  name: BSPathingSearchRayCast::RayCast  // src: FO4_PDB (?RayCast@BSPathingSearchRayCast@@QEAA_NAEBVNiPoint3@@0AEAV2@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141240a20: performs a two-stage raycast query and computes the hit point
 bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium) */, const float* endPt /* src: GUESS (medium) */, float* hitPt /* src: GUESS (medium) */) {
     SKD_FN(141240a20);
@@ -99,13 +100,13 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
     float upY = g_BSCubeMapCamera_SetFace_float_7 * off;  // src: GUESS (low)
     float upZ = g_BSCubeMapCamera_SetFace_float_8 * off;  // src: GUESS (low)
 
-    float p1x = upX + startPt[0];  // src: GUESS (low)
-    float p1y = upY + startPt[1];  // src: GUESS (low)
-    float p1z = upZ + startPt[2];  // src: GUESS (low)
+    float liftedStartX = upX + startPt[0];  // src: GUESS (low)
+    float liftedStartY = upY + startPt[1];  // src: GUESS (low)
+    float liftedStartZ = upZ + startPt[2];  // src: GUESS (low)
 
-    float p2x = upX + endPt[0];  // src: GUESS (low)
-    float p2y = upY + endPt[1];  // src: GUESS (low)
-    float p2z = upZ + endPt[2];  // src: GUESS (low)
+    float liftedEndX = upX + endPt[0];  // src: GUESS (low)
+    float liftedEndY = upY + endPt[1];  // src: GUESS (low)
+    float liftedEndZ = upZ + endPt[2];  // src: GUESS (low)
 
     float scale = kFloat_0p0142875;  // src: GUESS (low)
 
@@ -127,14 +128,14 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
     ++this->rayCastCount;
 
     __m128 tmp;  // src: GUESS (low)
-    __m128 vStart1 = PackVec4(p1x * scale, p1y * scale, p1z * scale, tmp);  // src: GUESS (low)
+    __m128 vStart1 = PackVec4(liftedStartX * scale, liftedStartY * scale, liftedStartZ * scale, tmp);  // src: GUESS (low)
     req = (Struct_141240710*)*(char**)&this->pickData;
     _mm_storeu_ps((float*)req, vStart1);
 
     req = (Struct_141240710*)*(char**)&this->pickData;
     tmp = vStart1;
     _mm_storeu_ps(&((Struct_141240a20_req*)req)->unk90, kVec4_Zero_copy2);
-    __m128 vEnd1 = PackVec4(p2x * scale, p2y * scale, p2z * scale, tmp);  // src: GUESS (low)
+    __m128 vEnd1 = PackVec4(liftedEndX * scale, liftedEndY * scale, liftedEndZ * scale, tmp);  // src: GUESS (low)
     _mm_storeu_ps((float*)&req->unk10, vEnd1);
     tmp = vEnd1;
 
@@ -147,9 +148,9 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
     ++this->rayCastCount;
     float dist = (*(float*)&this->maxStep) + (*(float*)&this->maxJump);  // src: GUESS (low)
 
-    float p3x = p2x - dist * g_BSCubeMapCamera_SetFace_float_6;  // src: GUESS (low)
-    float p3y = p2y - dist * g_BSCubeMapCamera_SetFace_float_7;  // src: GUESS (low)
-    float p3z = p2z - dist * g_BSCubeMapCamera_SetFace_float_8;  // src: GUESS (low)
+    float loweredEndX = liftedEndX - dist * g_BSCubeMapCamera_SetFace_float_6;  // src: GUESS (low)
+    float loweredEndY = liftedEndY - dist * g_BSCubeMapCamera_SetFace_float_7;  // src: GUESS (low)
+    float loweredEndZ = liftedEndZ - dist * g_BSCubeMapCamera_SetFace_float_8;  // src: GUESS (low)
 
     req = (Struct_141240710*)*(char**)&this->pickData;
     req->unk80 = 0;
@@ -166,14 +167,14 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
     res->unk30 = 0xFFFFFFFF;
     res->unk08 = 0x3F800000;
 
-    __m128 vStart2 = PackVec4(p2x * scale, p2y * scale, p2z * scale, tmp);  // src: GUESS (low)
+    __m128 vStart2 = PackVec4(liftedEndX * scale, liftedEndY * scale, liftedEndZ * scale, tmp);  // src: GUESS (low)
     req = (Struct_141240710*)*(char**)&this->pickData;
     _mm_storeu_ps((float*)req, vStart2);
 
     req = (Struct_141240710*)*(char**)&this->pickData;
     tmp = vStart2;
     _mm_storeu_ps(&((Struct_141240a20_req*)req)->unk90, kVec4_Zero_copy2);
-    __m128 vEnd2 = PackVec4(p3x * scale, p3y * scale, p3z * scale, tmp);  // src: GUESS (low)
+    __m128 vEnd2 = PackVec4(loweredEndX * scale, loweredEndY * scale, loweredEndZ * scale, tmp);  // src: GUESS (low)
     _mm_storeu_ps((float*)&req->unk10, vEnd2);
 
     world = (void*)this->havokWorld;
@@ -183,8 +184,8 @@ bool BSPathingSearchRayCast::RayCast(const float* startPt /* src: GUESS (medium)
 
     res = (Struct_141240a20_res*)*(char**)&this->hitCollector;
     float frac = *(float*)&res->unk20;  // src: GUESS (low)
-    hitPt[0] = (p3x - p2x) * frac + p2x;
-    hitPt[1] = (p3y - p2y) * frac + p2y;
-    hitPt[2] = (p3z - p2z) * frac + p2z;
+    hitPt[0] = (loweredEndX - liftedEndX) * frac + liftedEndX;
+    hitPt[1] = (loweredEndY - liftedEndY) * frac + liftedEndY;
+    hitPt[2] = (loweredEndZ - liftedEndZ) * frac + liftedEndZ;
     return true;
 }

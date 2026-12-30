@@ -55,7 +55,7 @@ extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* text);  // 14127
 extern "C" long long bnet_FixedVector_push_back_74a60(long long* self, long long* item);  // 141274a60
 extern "C" void bnet_Mods_SearchParams_ctor(void* object);  // 141281300
 extern "C" void bnet_SearchParams_dtor(void* self);  // 141282420
-extern "C" char* bnet_Optional_value_84170(char* a1);  // 141284170
+extern "C" char* bnet_Optional_value_84170(char* self);  // 141284170
 extern "C" void DestroyObject_84e20(void*** a);  // 141284e20
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" long long bnet_FixedVector_push_back_85c00(long long* self, long long* item);  // 141285c00
@@ -217,21 +217,21 @@ struct AsyncReq : AsyncReqBase {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" uint64_t sub_14127be20(void* a1, Struct_14127be20_a2* a2, StdFunc* a3) {
+extern "C" uint64_t sub_14127be20(void* a1, Struct_14127be20_a2* searchInput /* src: GUESS (low) */, StdFunc* callbackHolder /* src: GUESS (low) */) {
     (void)a1;
-    StdFunc& func_guard = *a3;
+    StdFunc& func_guard = *callbackHolder;
     uint64_t res = 0xFFFFFFFFFFFFFFFFULL;
 
     char* g = g_pBSPlatform_BSBethesdaPlatform;
-    if (g && g[0xA] != 0 && a2->unk10 > 0) {
+    if (g && g[0xA] != 0 && searchInput->unk10 > 0) {
         ReqData req;
 
         uint64_t text = sub_1412b4b20();
         if (req.f150) {
-            Struct_14127be20_v9* v9 = (Struct_14127be20_v9*)bnet_Optional_value_84170(req.f40);
-            v9->unk08 = 0;
-            v9->unk10 = 0;
-            FixedString_Assign_OrWarn_70690((char*)v9, (char*)text);
+            Struct_14127be20_v9* optionalSlot = (Struct_14127be20_v9*)bnet_Optional_value_84170(req.f40);
+            optionalSlot->unk08 = 0;
+            optionalSlot->unk10 = 0;
+            FixedString_Assign_OrWarn_70690((char*)optionalSlot, (char*)text);
         } else {
             req.f48 = 0;
             req.f50 = 0;
@@ -249,14 +249,14 @@ extern "C" uint64_t sub_14127be20(void* a1, Struct_14127be20_a2* a2, StdFunc* a3
         req.f20 = 1;
         if (!req.f28) req.f28 = 1;
 
-        uint32_t count = a2->unk10;
+        uint32_t count = searchInput->unk10;
         req.f30 = count;
         if (!req.f38) req.f38 = 1;
 
-        Struct_14127be20_cur* cur = (Struct_14127be20_cur*)(count ? a2->unk00 : nullptr);
+        Struct_14127be20_cur* cur = (Struct_14127be20_cur*)(count ? searchInput->unk00 : nullptr);
         while (true) {
-            uint32_t c = a2->unk10;
-            char* end = c ? (a2->unk00 + 0x28ULL * c) : nullptr;
+            uint32_t c = searchInput->unk10;
+            char* end = c ? (searchInput->unk00 + 0x28ULL * c) : nullptr;
             if ((char*)cur == end)
                 break;
 

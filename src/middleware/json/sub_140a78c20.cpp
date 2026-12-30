@@ -38,6 +38,7 @@ extern "C" void* std_string_Reallocate_grow_by_insert_3ff80(void* self, size_t n
 extern "C" void* crt_memmove(void* dst, const void* src, size_t n);  // 1415a97f2
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t n);  // 1415a97ec
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140a78c20(Struct_140a78c20_a1* self /* src: GUESS (medium) */, const char* other /* src: GUESS (low) */, Struct_140a78c20_v3* object) {
     size_t Size = ~(size_t)0;
     do
@@ -52,17 +53,17 @@ extern "C" void* sub_140a78c20(Struct_140a78c20_a1* self /* src: GUESS (medium) 
         char* unk00 = (char*)object;
         if (oldCapacity >= 0x10)
             unk00 = object->unk00;
-        size_t v10;
+        size_t splitLen;
         if (other + Size <= unk00 || other > unk00 + oldSize) {
-            v10 = Size;
+            splitLen = Size;
         } else if (unk00 > other) {
-            v10 = unk00 - other;
+            splitLen = unk00 - other;
         } else {
-            v10 = 0;
+            splitLen = 0;
         }
         crt_memmove(unk00 + Size, unk00, oldSize + 1);
-        crt_memcpy(unk00, other, v10);
-        crt_memcpy(unk00 + v10, other + v10 + Size, Size - v10);
+        crt_memcpy(unk00, other, splitLen);
+        crt_memcpy(unk00 + splitLen, other + splitLen + Size, Size - splitLen);
     }
     self->unk10 = 0;
     self->unk18 = 0;

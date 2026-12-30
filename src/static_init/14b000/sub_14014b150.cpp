@@ -27,13 +27,13 @@ struct TagScope {
 };
 }
 
-extern "C" bool sub_14014b150(Struct_14014b150_a1* a1, char* a2) {
-    void** p = (void**)&a1->unk28;
-    bool result = BGSLocalizedString_GetEquals(p, a2);
+extern "C" bool sub_14014b150(Struct_14014b150_a1* setting /* src: GUESS (medium) */, char* text /* src: GUESS (medium) */) {
+    void** p = (void**)&setting->unk28;
+    bool result = BGSLocalizedString_GetEquals(p, text);
     if (!result) {
         ModuleTlsBlock* base = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);
         TagScope tag((int*)&base->allocTag, 0x65);
-        result = UpdateTaggedString(p, a2);
+        result = UpdateTaggedString(p, text);
     }
     return result;
 }

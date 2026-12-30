@@ -15,9 +15,10 @@ struct ArrData {
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" unsigned int hkMapBase_insert_78610(char* self, long long allocator, unsigned long long key, int val);  // 140c78610
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_140c76d00(hkPooledAllocator* self, int numBytes) {
     int alignedSize = (numBytes + 3) & ~3;
-    int v16 = alignedSize;
+    int roundedSize = alignedSize;
     if (alignedSize < 16) {
         unsigned int d = alignedSize - 1;
         d |= d >> 16;
@@ -25,7 +26,7 @@ extern "C" uint64_t sub_140c76d00(hkPooledAllocator* self, int numBytes) {
         d |= d >> 4;
         d |= d >> 2;
         alignedSize = (d | (d >> 1)) + 1;
-        v16 = alignedSize;
+        roundedSize = alignedSize;
     }
 
     int currentAddress = *(int*)&self->curPtr;
@@ -59,7 +60,7 @@ extern "C" uint64_t sub_140c76d00(hkPooledAllocator* self, int numBytes) {
             hkArrayUtil_reserveMore((void***)self->internal, arr, 8);
         arr->data[arr->size++] = result;
 
-        intptr_t copy = v16;
+        intptr_t copy = roundedSize;
         int remainingBytes = self->blockSize - (int)copy;
         if (remainingBytes > self->curBytesLeft) {
             self->curBytesLeft = remainingBytes;
@@ -68,9 +69,9 @@ extern "C" uint64_t sub_140c76d00(hkPooledAllocator* self, int numBytes) {
         return result;
     } else {
         hkMemoryAllocator* alloc = self->large;
-        uint64_t result = (uint64_t)alloc->bufAlloc(&v16);
-        self->statsAllocated += v16;
-        hkMapBase_insert_78610((char*)&self->largeAllocs, (long long)self->internal, result, v16);
+        uint64_t result = (uint64_t)alloc->bufAlloc(&roundedSize);
+        self->statsAllocated += roundedSize;
+        hkMapBase_insert_78610((char*)&self->largeAllocs, (long long)self->internal, result, roundedSize);
         return result;
     }
 }

@@ -54,16 +54,17 @@ extern "C" char* GASFnCall_Arg(void* self, unsigned int idx);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 
-extern "C" void sub_140d19530(GASFnCall* a1) {
-    unsigned char* res = (unsigned char*)a1->Result;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void sub_140d19530(GASFnCall* fnCall /* src: GUESS (high) */) {
+    unsigned char* res = (unsigned char*)fnCall->Result;
     GASValue_DropRefs((GASValue*)res);
     *res = 0;
 
-    if (a1->NArgs == 1) {
-        long long ctx = (long long)a1->Env;
-        char* arg0 = GASFnCall_Arg(a1, 0);
+    if (fnCall->NArgs == 1) {
+        long long ctx = (long long)fnCall->Env;
+        char* textSlot = GASFnCall_Arg(fnCall, 0);
         Struct_140d19530_strObj* strObj = 0;
-        GASValue_ToStringImpl(arg0, (long long*)&strObj, ctx, -1, 0);
+        GASValue_ToStringImpl(textSlot, (long long*)&strObj, ctx, -1, 0);
 
         unsigned long long buf = 0;
         GString_ctor_fc9d0(&buf);
@@ -100,11 +101,11 @@ extern "C" void sub_140d19530(GASFnCall* a1) {
         GString_AppendString_fdd30(&buf, tmp, -1);
 
         unsigned long long raw = buf & ~3ULL;
-        long long mgr = ((Struct_140d19530_unkF0*)(((Struct_140d19530_unk30*)a1->Env)->unkF0))->unk4F8;
+        long long mgr = ((Struct_140d19530_unkF0*)(((Struct_140d19530_unk30*)fnCall->Env)->unkF0))->unk4F8;
         GASStringNode* created = (GASStringNode*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)raw)->Data[0], *(unsigned long long*)raw & 0x7FFFFFFFFFFFFFFFULL);
         ++created->RefCount;
 
-        GASValue* dst = (GASValue*)a1->Result;
+        GASValue* dst = (GASValue*)fnCall->Result;
         if (dst->T >= 5)
             GASValue_DropRefs(dst);
         dst->T = 5;

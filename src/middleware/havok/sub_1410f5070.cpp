@@ -49,13 +49,13 @@ static_assert(sizeof(Struct_1410f5070_a3) == 0x10, "Struct_1410f5070_a3 layout")
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_1410f5070(hkgpConvexHull* a1, int a2, Struct_1410f5070_a3* positions /* src: GUESS (low) */) {
-    Struct_1410f4540* p = (Struct_1410f4540*)a1->data;
+extern "C" void sub_1410f5070(hkgpConvexHull* hull /* src: GUESS (low) */, int useXform /* src: GUESS (low) */, Struct_1410f5070_a3* positions /* src: GUESS (low) */) {
+    Struct_1410f4540* p = (Struct_1410f4540*)hull->data;
     long long base = positions->unk08;
     int add = p->unk30;
     int cap = positions->unk0C & 0x3FFFFFFF;
     int need = (int)base + add;
-    if (!a2) {
+    if (!useXform) {
         if (cap < need) {
             int d = 2 * cap;
             if (need < d) need = d;

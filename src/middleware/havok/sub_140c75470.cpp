@@ -59,9 +59,10 @@ struct Blob {
 static_assert(sizeof(Blob) == 0x80, "Blob");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c75470(hkBinaryPackfileWriter* self, hkStreamWriter* stream /* src: LE_MAP */, Options* options /* src: LE_MAP */) {
-    unsigned char v31;
-    char* r = ((char* (*)(void*, unsigned char*))(*(hkStreamWriter_vtbl**)stream)->seekTellSupported)(stream, &v31);
+    unsigned char seekable;
+    char* r = ((char* (*)(void*, unsigned char*))(*(hkStreamWriter_vtbl**)stream)->seekTellSupported)(stream, &seekable);
     if (*r == 0)
         return 1;
 
@@ -75,7 +76,7 @@ extern "C" int sub_140c75470(hkBinaryPackfileWriter* self, hkStreamWriter* strea
     b.v23 = 0x80000000u;
     hkPlatformObjectWriter_ctor(b.v25, ((Struct_140c75470_a3*)options)->unk04, 0, 2);
 
-    ((void* (*)(void*, unsigned char))hkCachedHashMap_ctor_b5560)(b.v26, v31);
+    ((void* (*)(void*, unsigned char))hkCachedHashMap_ctor_b5560)(b.v26, seekable);
 
     unsigned char ch = *((unsigned char*)((Struct_140c75470_a3*)options)->unk05);
     b.v27 = 0;
@@ -103,7 +104,7 @@ extern "C" int sub_140c75470(hkBinaryPackfileWriter* self, hkStreamWriter* strea
     (*(void (**)(void*, unsigned int, int))(*(char**)&w + 0x38))(&w, endPosition, 0);
     (*(void (**)(void*))(*(char**)&w + 0x28))(&w);
 
-    char* rr = (*(char* (**)(void*, unsigned char*))(*(char**)&w + 0x18))(&w, &v31);
+    char* rr = (*(char* (**)(void*, unsigned char*))(*(char**)&w + 0x18))(&w, &seekable);
     bool zf = *rr == 0;
     w.vt = (void**)hkBaseObject_vftable;
     hkBinaryPackfileWriter_SaveContext_dtor(&b);

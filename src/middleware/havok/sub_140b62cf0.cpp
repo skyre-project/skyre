@@ -45,25 +45,25 @@ static_assert(sizeof(Struct_140b62cf0_a1) == 0xC8, "Struct_140b62cf0_a1 layout")
 extern "C" char DAT_1419f2c78[];
 extern "C" void hkpHingeConstraintData_Atoms_ctor(void* p);  // 140b63600
 
-extern "C" void* sub_140b62cf0(Struct_140b62cf0_a1* a1) {
-    a1->unk08 = 0x1FFFF;
-    a1->unk00 = hkpHingeConstraintData_vftable;
-    a1->unk10 = 0;
-    hkpHingeConstraintData_Atoms_ctor(&a1->atoms);
-    _mm_store_ps((float*)&a1->unk30, _mm_setzero_ps());
-    _mm_store_ps(&a1->unk40, _mm_setzero_ps());
-    _mm_store_ps(&a1->unk50, _mm_setzero_ps());
-    a1->unk30 = 0x3F800000;
-    a1->unk44 = 0x3F800000;
-    a1->unk58 = 0x3F800000;
-    _mm_store_ps(&a1->unk60, _mm_setzero_ps());
-    _mm_store_ps((float*)&a1->unk70, _mm_setzero_ps());
-    _mm_store_ps(&a1->unk80, _mm_setzero_ps());
-    _mm_store_ps(&a1->unk90, _mm_setzero_ps());
-    a1->unk70 = 0x3F800000;
-    a1->unk84 = 0x3F800000;
-    a1->unk98 = 0x3F800000;
-    _mm_store_ps(&a1->unkA0, _mm_setzero_ps());
-    a1->atoms_2dAng_freeRotationAxis = 0;
-    return a1;
+extern "C" void* sub_140b62cf0(Struct_140b62cf0_a1* self /* src: GUESS (high) */) {
+    self->unk08 = 0x1FFFF;
+    self->unk00 = hkpHingeConstraintData_vftable;
+    self->unk10 = 0;
+    hkpHingeConstraintData_Atoms_ctor(&self->atoms);
+    _mm_store_ps((float*)&self->unk30, _mm_setzero_ps());
+    _mm_store_ps(&self->unk40, _mm_setzero_ps());
+    _mm_store_ps(&self->unk50, _mm_setzero_ps());
+    self->unk30 = 0x3F800000;
+    self->unk44 = 0x3F800000;
+    self->unk58 = 0x3F800000;
+    _mm_store_ps(&self->unk60, _mm_setzero_ps());
+    _mm_store_ps((float*)&self->unk70, _mm_setzero_ps());
+    _mm_store_ps(&self->unk80, _mm_setzero_ps());
+    _mm_store_ps(&self->unk90, _mm_setzero_ps());
+    self->unk70 = 0x3F800000;
+    self->unk84 = 0x3F800000;
+    self->unk98 = 0x3F800000;
+    _mm_store_ps(&self->unkA0, _mm_setzero_ps());
+    self->atoms_2dAng_freeRotationAxis = 0;
+    return self;
 }

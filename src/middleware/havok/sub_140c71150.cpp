@@ -9,9 +9,10 @@ extern "C" void* hkDataObject_getHandle(void* a, void* out);  // 140c5adb0
 
 struct Opaque_140c71150_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c71150_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_140c71150(Opaque_140c71150_a1* object /* src: GUESS (low) */, Opaque_140c71150_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140c71150(Opaque_140c71150_a1* object /* src: GUESS (low) */, Opaque_140c71150_a2* dataObj /* src: GUESS (medium) */) {
     __m128i handleStorage;
-    __m128i v4;
-    v4 = _mm_loadu_si128((const __m128i*)hkDataObject_getHandle(a2, &handleStorage));
-    return hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault(object, &v4, -1);
+    __m128i keyVec;
+    keyVec = _mm_loadu_si128((const __m128i*)hkDataObject_getHandle(dataObj, &handleStorage));
+    return hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault(object, &keyVec, -1);
 }

@@ -21,14 +21,15 @@ extern "C" void sub_140dd0d40(char* a, char* b);
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d58120(GASFnCall* self) {
     char* target = GFx_SpriteGetTarget(self);
     if (target) {
         GMemoryHeap* mgr = (GMemoryHeap*)(*(char**)&self->Env->StringContext_pContext->pHeap);
-        char* v3 = (char*)mgr->vtbl->Alloc_A(mgr, 0x90, 0);
+        char* snapshotMemory = (char*)mgr->vtbl->Alloc_A(mgr, 0x90, 0);
         Struct_140d58120_v4* textSnapshotObject;
-        if (v3)
-            textSnapshotObject = (Struct_140d58120_v4*)GASTextSnapshotObject_ctor(v3, (char*)self->Env);
+        if (snapshotMemory)
+            textSnapshotObject = (Struct_140d58120_v4*)GASTextSnapshotObject_ctor(snapshotMemory, (char*)self->Env);
         else
             textSnapshotObject = 0;
         sub_140dd0d40((char*)textSnapshotObject, target);

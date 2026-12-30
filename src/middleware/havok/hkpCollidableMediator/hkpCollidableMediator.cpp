@@ -54,21 +54,22 @@ struct QuantizedAabb {
 }
 
 // sub_141160d80  name: hkpCollidableMediator::projectPrimitive  // src: LE_MAP (?projectPrimitive@hkpCollidableMediator@@UAEXKAAUhkKdTreeProjectedEntry@@@Z, matched by vtable slot 0x5 of hkpCollidableMediator)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Quantizes an AABB into 16-bit integer min/max coordinates from cached bounds or shape getAabb.
-void hkpCollidableMediator::projectPrimitive_141160d80(void* a2__p, uint16_t* a3) {
+void hkpCollidableMediator::projectPrimitive_141160d80(void* a2__p, uint16_t* quantized /* src: GUESS (medium) */) {
     SKD_FN(141160d80);
     void* a1 = (void*)this;
-    const Struct_141160d80_a2* a2 = (const Struct_141160d80_a2*)a2__p;
+    const Struct_141160d80_a2* primitive = (const Struct_141160d80_a2*)a2__p;
     (void)a1;
     QuantizedAabb q;
 
-    if ((const uint32_t)a2->unk30 <= (const uint32_t)a2->unk40) {
-        q = *(const QuantizedAabb*)((const char*)a2 + 0x30);
+    if ((const uint32_t)primitive->unk30 <= (const uint32_t)primitive->unk40) {
+        q = *(const QuantizedAabb*)((const char*)primitive + 0x30);
     } else {
         __m128 aabb[2];
-        Struct_141160d80_shape* shape = a2->unk00;
-        const Opaque_141160d80_transform* transform = (Opaque_141160d80_transform*)a2->unk10;
-        const Struct_141160d80_body* body = (Struct_141160d80_body*)*(const char* const*)((const char*)&a2->unk10 + (const int8_t)a2->unk20);
+        Struct_141160d80_shape* shape = primitive->unk00;
+        const Opaque_141160d80_transform* transform = (Opaque_141160d80_transform*)primitive->unk10;
+        const Struct_141160d80_body* body = (Struct_141160d80_body*)*(const char* const*)((const char*)&primitive->unk10 + (const int8_t)primitive->unk20);
 
         typedef void (*GetAabbFn)(void*, const void*, float, __m128*);
         (*(GetAabbFn*)(shape->unk00)->unk38)(shape, transform, 0.0f, aabb);
@@ -82,22 +83,22 @@ void hkpCollidableMediator::projectPrimitive_141160d80(void* a2__p, uint16_t* a3
         q.v[1] = _mm_cvttps_epi32(maxV);
     }
 
-    a3[0] = (uint32_t)q.v[0].m128i_u32[0] >> 15;
-    a3[1] = (uint32_t)q.v[0].m128i_u32[1] >> 15;
-    a3[2] = (uint32_t)q.v[0].m128i_u32[2] >> 15;
+    quantized[0] = (uint32_t)q.v[0].m128i_u32[0] >> 15;
+    quantized[1] = (uint32_t)q.v[0].m128i_u32[1] >> 15;
+    quantized[2] = (uint32_t)q.v[0].m128i_u32[2] >> 15;
 
     uint32_t mx = (uint32_t)q.v[1].m128i_u32[0] >> 15;
     if (mx < 0xFFFF)
         ++mx;
-    a3[6] = mx;
+    quantized[6] = mx;
 
     uint32_t my = (uint32_t)q.v[1].m128i_u32[1] >> 15;
     if (my < 0xFFFF)
         ++my;
-    a3[7] = my;
+    quantized[7] = my;
 
     uint32_t mz = (uint32_t)q.v[1].m128i_u32[2] >> 15;
     if (mz < 0xFFFF)
         ++mz;
-    a3[8] = mz;
+    quantized[8] = mz;
 }

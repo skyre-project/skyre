@@ -23,23 +23,24 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" bool* hkaSkeletonUtils_getBoneChain(bool* ok, hkaSkeleton* graph, short to, short from, ShortArr* out);  // 140bf2560
 
 }  // namespace
-extern "C" void sub_140b194d0(hkbTwistModifier* a1, hkbContext* a2) {
-    short to = a1->startBoneIndex;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b194d0(hkbTwistModifier* modifier /* src: GUESS (medium) */, hkbContext* context /* src: GUESS (medium) */) {
+    short to = modifier->startBoneIndex;
     if (to < 0) return;
-    short from = a1->endBoneIndex;
+    short from = modifier->endBoneIndex;
     if (from < 0) return;
-    hkaSkeleton* graph = (hkaSkeleton*)*(char**)&a2->character->setup->animationSkeleton;
+    hkaSkeleton* graph = (hkaSkeleton*)*(char**)&context->character->setup->animationSkeleton;
     bool ok;
-    bool* r = hkaSkeletonUtils_getBoneChain(&ok, graph, to, from, (ShortArr*)&a1->boneChainIndices);
+    bool* r = hkaSkeletonUtils_getBoneChain(&ok, graph, to, from, (ShortArr*)&modifier->boneChainIndices);
     if (!*(char*)r) return;
-    int v6 = ((short*)graph->parentIndices.data)[(ptrdiff_t)((short)a1->startBoneIndex)];
-    if (v6 > -1) {
-        ArrData* d = (ArrData*)&a1->parentBoneIndices;
+    int parentIdx = ((short*)graph->parentIndices.data)[(ptrdiff_t)((short)modifier->startBoneIndex)];
+    if (parentIdx > -1) {
+        ArrData* d = (ArrData*)&modifier->parentBoneIndices;
         do {
             if (d->size == (int)(d->cap & 0x3fffffff))
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 2);
-            d->data[d->size++] = v6;
-            v6 = ((short*)graph->parentIndices.data)[(ptrdiff_t)v6];
-        } while (v6 > -1);
+            d->data[d->size++] = parentIdx;
+            parentIdx = ((short*)graph->parentIndices.data)[(ptrdiff_t)parentIdx];
+        } while (parentIdx > -1);
     }
 }

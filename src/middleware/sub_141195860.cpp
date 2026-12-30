@@ -35,6 +35,7 @@ extern "C" void Scaleform_HeapPT_PageTable_UnmapRange(void*, void*, unsigned lon
 extern "C" long long GHeapBookkeeper_Free(void*, void*, unsigned long long);  // 141192b60
 extern "C" void* DAT_1433408b0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141195860(Struct_141195860* heapAllocEngine, void* seg /* name src: FO4_PDB */) {
     Struct_141195520* savedSeg = (Struct_141195520*)seg;
     unsigned long long unk30 = savedSeg->unk30;
@@ -54,12 +55,12 @@ extern "C" long long sub_141195860(Struct_141195860* heapAllocEngine, void* seg 
     }
     heapAllocEngine->unk720 -= unk30;
     void* unk748 = heapAllocEngine->unk748;
-    unsigned long long v11 = savedSeg->unk30;
+    unsigned long long segBytes = savedSeg->unk30;
     if (unk748)
         (*(void (**)(void*, void*, unsigned long long, unsigned long long))(*(char**)unk748 + 0x10))(
-            unk748, heapAllocEngine->unk00, v11, count);
-    heapAllocEngine->unk718 -= v11;
-    Scaleform_HeapPT_PageTable_UnmapRange(Scaleform_HeapPT_GlobalPageTable, savedSeg->unk38, v11);
+            unk748, heapAllocEngine->unk00, segBytes, count);
+    heapAllocEngine->unk718 -= segBytes;
+    Scaleform_HeapPT_PageTable_UnmapRange(Scaleform_HeapPT_GlobalPageTable, savedSeg->unk38, segBytes);
     unsigned long long unk20 = savedSeg->unk20;
     void* sysAllocator = heapAllocEngine->unk08;
     if (unk20 & 0x80000000ULL) {
@@ -68,13 +69,13 @@ extern "C" long long sub_141195860(Struct_141195860* heapAllocEngine, void* seg 
         heapAllocEngine->unk718 -= unk20;
         unsigned long long headerSize = savedSeg->unk20 & 0x7FFFFFFFULL;
         (*(void (**)(void*, unsigned long long, unsigned long long, unsigned long long))(*(char**)sysAllocator + 0x40))(
-            sysAllocator, (unsigned long long)savedSeg->unk38 - headerSize, headerSize + v11, alignSize);
+            sysAllocator, (unsigned long long)savedSeg->unk38 - headerSize, headerSize + segBytes, alignSize);
     } else {
         unsigned long long curSz = 0x1000;
         unsigned long long sz = 1ULL << savedSeg->unk1C;
         if (sz > 0x1000) curSz = sz;
         (*(void (**)(void*, void*, unsigned long long, unsigned long long))(*(char**)sysAllocator + 0x28))(
-            sysAllocator, savedSeg->unk38, v11, curSz);
+            sysAllocator, savedSeg->unk38, segBytes, curSz);
     }
     ((Struct_141195860_unk00_2*)savedSeg->unk00)->unk08 = (unsigned long long)savedSeg->unk08;
     *(void**)savedSeg->unk08 = savedSeg->unk00;

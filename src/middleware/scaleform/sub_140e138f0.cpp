@@ -26,8 +26,8 @@ extern "C" void** GWaitable_ctor(void** self, char flag);  // 140d74900
 extern "C" char DAT_141a3dc80[];
 extern "C" char DAT_141a3dcb8[];
 
-extern "C" void* sub_140e138f0(GThread* self, void* a2, int a3) {
-    void* unk38 = a2;
+extern "C" void* sub_140e138f0(GThread* self, void* startContext /* src: GUESS (low) */, int a3) {
+    void* unk38 = startContext;
     GWaitable_ctor((void**)self, 1);
     Struct_140e138f0_p* p = (Struct_140e138f0_p*)self;
     p->unk00 = GThread_vftable;

@@ -5,10 +5,10 @@ extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" char DAT_141b21180[];
 extern "C" char DAT_141b211a0[];
 
-extern "C" void** sub_14147f270(void** a1) {
+extern "C" void** sub_14147f270(void** source /* src: GUESS (medium) */) {
     void** result = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
     *result = DAT_141b21180;
-    result[1] = *a1;
+    result[1] = *source;
     *result = bnet_std_Functional_SecureSocket_OnHandshakeStep_vftable;
     return result;
 }

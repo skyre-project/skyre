@@ -8,6 +8,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char DAT_1420bce08[];
 extern "C" char vtbl_141820b98[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140b00d40(hkbCharacterData* self) {
     void* p;
     p = self->mirroredSkeletonInfo;
@@ -25,16 +26,16 @@ extern "C" void** sub_140b00d40(hkbCharacterData* self) {
     p = self->characterPropertyValues;
     if (p) hkReferencedObject_RemoveReference((RefObj*)p);
     self->characterPropertyValues = 0;
-    int v7 = self->numBonesPerLod.capacityAndFlags;
+    int lodCap = self->numBonesPerLod.capacityAndFlags;
     self->numBonesPerLod.size = 0;
-    if (v7 >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->numBonesPerLod.data, (v7 & 0x3fffffff) * 4);
+    if (lodCap >= 0)
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->numBonesPerLod.data, (lodCap & 0x3fffffff) * 4);
     self->numBonesPerLod.data = 0;
     self->numBonesPerLod.capacityAndFlags = 0x80000000u;
-    int v8 = self->characterPropertyInfos.capacityAndFlags;
+    int infoCap = self->characterPropertyInfos.capacityAndFlags;
     self->characterPropertyInfos.size = 0;
-    if (v8 >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->characterPropertyInfos.data, (v8 & 0x3fffffff) * 6);
+    if (infoCap >= 0)
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->characterPropertyInfos.data, (infoCap & 0x3fffffff) * 6);
     self->characterPropertyInfos.data = 0;
     self->characterPropertyInfos.capacityAndFlags = 0x80000000u;
     p = self->characterControllerInfo.characterControllerCinfo;

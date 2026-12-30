@@ -12,9 +12,9 @@ struct Obj_sub_140beca60 {
     unsigned char unk10;
 };
 }
-extern "C" void* sub_140beca60(Obj_sub_140beca60* a1) {
-    a1->__vftable = hkaSkeletonMapper_vftable;
-    hkaSkeletonMapperData_dtor(&a1->unk10);
-    a1->__vftable = hkBaseObject_vftable;
+extern "C" void* sub_140beca60(Obj_sub_140beca60* self /* src: GUESS (high) */) {
+    self->__vftable = hkaSkeletonMapper_vftable;
+    hkaSkeletonMapperData_dtor(&self->unk10);
+    self->__vftable = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

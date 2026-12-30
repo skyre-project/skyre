@@ -6,9 +6,9 @@ extern "C" int hkString_snprintf(char* buf, int n, const char* fmt, ...);  // 14
 extern "C" void hkOstream_write_hkStringBuf_const(void** sb, const char* p2);  // 140aaf830
 extern "C" char DAT_1419bf194[];
 
-extern "C" __int64 sub_140aaf080(hkOstream* a1, unsigned short w) {
+extern "C" __int64 sub_140aaf080(hkOstream* ostream /* src: GUESS (high) */, unsigned short w) {
     char Buffer[10040];
     hkString_snprintf(Buffer, 10040, DAT_1419bf194, w);
-    hkOstream_write_hkStringBuf_const((void**)a1->writer, Buffer);
-    return (__int64)a1;
+    hkOstream_write_hkStringBuf_const((void**)ostream->writer, Buffer);
+    return (__int64)ostream;
 }

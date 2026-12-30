@@ -45,19 +45,20 @@ extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 
 struct Tab140ab5b10;
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140c5cd90(hkDataWorldDict* self, hkDataClass* klass /* name src: FO4_PDB */ /* src: LE_MAP */, void* name /* name src: FO4_PDB */, __int64 valuePtr /* name src: FO4_PDB */) {
     Struct_140c5cd90_v4* impl = (Struct_140c5cd90_v4*)klass->impl;
-    __int64 v8 = 0;
+    __int64 internedName = 0;
     if (name) {
         Struct_140c5cd90_v7* tracker = (Struct_140c5cd90_v7*)self->tracker;
-        v8 = (__int64)hkCachedHashMap_getWithDefault(&tracker->unk78, name, 0);
-        if (!v8) {
-            v8 = (__int64)hkString_strDup_a5e80(name);
-            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&tracker->unk78, (const char*)v8, (void*)v8);
+        internedName = (__int64)hkCachedHashMap_getWithDefault(&tracker->unk78, name, 0);
+        if (!internedName) {
+            internedName = (__int64)hkString_strDup_a5e80(name);
+            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&tracker->unk78, (const char*)internedName, (void*)internedName);
         }
     }
     int remaining = impl->unk48 - 1;
-    while (remaining >= 0 && impl->unk40[remaining].unk00 != v8)
+    while (remaining >= 0 && impl->unk40[remaining].unk00 != internedName)
         --remaining;
     char* result = (char*)impl->unk40;
     *(__int64*)&((Struct_140c5cd90_result_el*)result)[remaining].unk20 = valuePtr;

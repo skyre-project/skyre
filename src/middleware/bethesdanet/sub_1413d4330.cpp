@@ -50,7 +50,7 @@ struct Wrap {
 };
 }
 
-extern "C" void sub_1413d4330(Struct_1413d4330_param_1* param_1, void* text /* src: GUESS (medium) */) {
+extern "C" void sub_1413d4330(Struct_1413d4330_param_1* self /* src: GUESS (medium) */, void* text /* src: GUESS (medium) */) {
     Str s;
     s.a8 = 0;
     s.n98 = 0;
@@ -71,13 +71,13 @@ extern "C" void sub_1413d4330(Struct_1413d4330_param_1* param_1, void* text /* s
     w.d0[0] = 0;
     FixedString_Assign_OrWarn_d4bc0(&w, src);
 
-    unsigned long long idx = (unsigned long long)param_1->unk217F8 + 1;
+    unsigned long long idx = (unsigned long long)self->unk217F8 + 1;
     if (idx < 0xb) {
-        Struct_1413d4330_slot* slot = (Struct_1413d4330_slot*)((long long)param_1 + 0x217d0 + idx * 0x30);
+        Struct_1413d4330_slot* slot = (Struct_1413d4330_slot*)((long long)self + 0x217d0 + idx * 0x30);
         slot->unk08 = 0;
         slot->unk10 = 0;
         FixedString_Append_79590((long long)slot, w.d0, w.d8);
-        param_1->unk217F8 = param_1->unk217F8 + 1;
+        self->unk217F8 = self->unk217F8 + 1;
     }
 
     if (s.a8 != 0 && g_bnet_ModDetails_dtor_pItem != 0 && g_bnet_ModDetails_dtor_ptr != 0)

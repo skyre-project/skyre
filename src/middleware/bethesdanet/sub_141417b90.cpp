@@ -27,7 +27,7 @@ struct Struct_141417b90_p {
 static_assert(sizeof(Struct_141417b90_p) == 0x20, "Struct_141417b90_p layout");
 }
 
-extern "C" void* sub_141417b90(void* self, void** subscriptionPtr /* src: GUESS (medium) */, void** counterPtr /* src: GUESS (medium) */, short a4, short a5) {
+extern "C" void* sub_141417b90(void* self, void** subscriptionPtr /* src: GUESS (medium) */, void** counterPtr /* src: GUESS (medium) */, short system /* src: GUESS (medium) */, short message /* src: GUESS (medium) */) {
     Struct_141417b90_p* p = (Struct_141417b90_p*)self;
     p->unk00 = 0;
     p->unk08 = 0;
@@ -38,8 +38,8 @@ extern "C" void* sub_141417b90(void* self, void** subscriptionPtr /* src: GUESS 
     p->unk08 = subscriptionPtr[1];
     p->unk10 = _InterlockedExchangeAdd64((volatile long long*)((char*)*counterPtr + 8), 1);
     p->unk18 = 0xFFFF;
-    p->unk1C = a5;
-    p->unk1A = a4;
+    p->unk1C = message;
+    p->unk1A = system;
     volatile long* controlBlock = (volatile long*)subscriptionPtr[1];
     if (!controlBlock)
         return self;

@@ -56,6 +56,7 @@ extern "C" void* sub_1408ef080(void* self, const void* src);
 extern "C" char* sub_1408eeb50(void* self, void* src);
 extern "C" void CombatPath_SetSpeed_d95e0(void* self, int v);  // 1408d95e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" CombatPathT* sub_1408ed100(Actor* initSrc /* src: GUESS (low) */, CombatPathRequestDescriptor* descriptor /* src: GUESS (medium) */, Opaque_1408ed100_goalSrc* goalSrc /* src: GUESS (low) */, int extraArg /* src: GUESS (low) */) {
     unsigned char cleanupFlags = 0;  // bit 1: pathRef cleanup, bit 0: goals cleanup (src: GUESS (low))
     CombatPathT* path;  // src: GUESS (medium) [retyped member CombatPathT: GUESS (confidence: medium), read off the code]
@@ -67,17 +68,17 @@ extern "C" CombatPathT* sub_1408ed100(Actor* initSrc /* src: GUESS (low) */, Com
         void* v14[2];
         int v15;
         int pad;
-    } a14;
+    } goalsBlock;
     struct {
         void* v16;
         void* v17[2];
         int v18[4];
-    } a16;
-    void*(&goalsArr)[2] = a14.v14;  // src: GUESS (low)
-    int& goalsCount = a14.v15;  // src: GUESS (low)
-    void*& pathRef = a16.v16;  // src: GUESS (low)
-    void*(&pathArr)[2] = a16.v17;  // src: GUESS (low)
-    int(&pathCount)[4] = a16.v18;  // src: GUESS (low)
+    } pathsBlock;
+    void*(&goalsArr)[2] = goalsBlock.v14;  // src: GUESS (low)
+    int& goalsCount = goalsBlock.v15;  // src: GUESS (low)
+    void*& pathRef = pathsBlock.v16;  // src: GUESS (low)
+    void*(&pathArr)[2] = pathsBlock.v17;  // src: GUESS (low)
+    int(&pathCount)[4] = pathsBlock.v18;  // src: GUESS (low)
 
     if ((int)descriptor->flags == 1) {
         Struct_1408ed100* inner = (Struct_1408ed100*)descriptor->target;  // src: GUESS (medium)
@@ -87,8 +88,8 @@ extern "C" CombatPathT* sub_1408ed100(Actor* initSrc /* src: GUESS (low) */, Com
         MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
     path = (CombatPathT*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x70, 0, 0);  // src: GUESS (low)
     if (path) {
-        goalsOut = (Opaque_1408ece50_goalSrc*)sub_1408eec60(&a14, descriptor);
-        pathOut = BSTArray_unsigned_int_ctor_da6f0(&a16, goalSrc);
+        goalsOut = (Opaque_1408ece50_goalSrc*)sub_1408eec60(&goalsBlock, descriptor);
+        pathOut = BSTArray_unsigned_int_ctor_da6f0(&pathsBlock, goalSrc);
         cleanupFlags = 3;
         CombatPath_ctor((CombatPath*)path, initSrc);  // src: GUESS (low)
         sub_1408ef080(&path->request, pathOut);  // src: GUESS (low)

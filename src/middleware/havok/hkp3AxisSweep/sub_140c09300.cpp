@@ -141,10 +141,10 @@ extern "C" void hkp3AxisSweep_hkpBpAxis_remove(void* arr, int a, int b);  // 140
 extern "C" int hkArrayUtil_reserveMore(void***, ArrData*, int);  // 140aa3780
 extern "C" void hkArrayUtil_reserve(void***, ArrData*, int, int);  // 140aa36f0
 
-extern "C" long long sub_140c09300(hkp3AxisSweep* a1, int* a2, ArrData* a3) {
-    long long id = *a2;
-    unsigned int count = *(unsigned int*)&a1->nodes.size;
-    Struct_140c09300_node* node = &((Struct_140c09300_node*)(*(char**)&a1->nodes.data))[id];
+extern "C" long long sub_140c09300(hkp3AxisSweep* sweep /* src: GUESS (medium) */, int* handleRef /* src: GUESS (medium) */, ArrData* removedPairs /* src: GUESS (medium) */) {
+    long long id = *handleRef;
+    unsigned int count = *(unsigned int*)&sweep->nodes.size;
+    Struct_140c09300_node* node = &((Struct_140c09300_node*)(*(char**)&sweep->nodes.data))[id];
     int n = (int)(count >> 5) + 8;
     int* buf;
     if (n == 0) {
@@ -156,11 +156,11 @@ extern "C" long long sub_140c09300(hkp3AxisSweep* a1, int* a2, ArrData* a3) {
         n = bytes / 4;
     }
     int cap = n ? n : (int)0x80000000;
-    a1->setBitsBasedOnXInterval((int)count, (int)*(uint16_t*)&((Struct_140c09300_data_el_b*)a1->axis[0].endPoints.data)[(long long)((uint16_t*)node)[4]].unk00, (char*)node, (uint16_t)id, (unsigned int*)buf);
+    sweep->setBitsBasedOnXInterval((int)count, (int)*(uint16_t*)&((Struct_140c09300_data_el_b*)sweep->axis[0].endPoints.data)[(long long)((uint16_t*)node)[4]].unk00, (char*)node, (uint16_t)id, (unsigned int*)buf);
 
     unsigned int* w = (unsigned int*)buf;
-    unsigned int* wend = (unsigned int*)((char*)&((unsigned int*)buf)[(((long long)a1->nodes.size >> 5) + 1)]);
-    uint8_t* row = *(uint8_t**)&a1->nodes.data;
+    unsigned int* wend = (unsigned int*)((char*)&((unsigned int*)buf)[(((long long)sweep->nodes.size >> 5) + 1)]);
+    uint8_t* row = *(uint8_t**)&sweep->nodes.data;
     if (w < wend) {
         do {
             unsigned int bits = *w;
@@ -173,7 +173,7 @@ extern "C" long long sub_140c09300(hkp3AxisSweep* a1, int* a2, ArrData* a3) {
                                             0x80008000u) == 0)) {
                             long long h = (long long)e->unk10;
                             if (h & 1) {
-                                Struct_140c09300_lst* lst = (Struct_140c09300_lst*)(*(long long*)&a1->markers + (h & ~1LL));
+                                Struct_140c09300_lst* lst = (Struct_140c09300_lst*)(*(long long*)&sweep->markers + (h & ~1LL));
                                 unsigned int idx = 0;
                                 long long idx64 = 0;
                                 if (lst->unk10 <= 0) {
@@ -197,16 +197,16 @@ extern "C" long long sub_140c09300(hkp3AxisSweep* a1, int* a2, ArrData* a3) {
                                     ((uint16_t*)lst->unk08)[idx64] = ((uint16_t*)lst->unk08)[(long long)ns];
                             } else {
                                 unsigned long long pair[2];
-                                pair[0] = (unsigned long long)a2;
+                                pair[0] = (unsigned long long)handleRef;
                                 pair[1] = *(unsigned long long*)&e->unk10;
-                                if (a3->size == (a3->capacityAndFlags & 0x3fffffff))
-                                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a3, 0x10);
-                                unsigned long long* dst = (unsigned long long*)((char*)(a3->data)[a3->size].unk00);
+                                if (removedPairs->size == (removedPairs->capacityAndFlags & 0x3fffffff))
+                                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, removedPairs, 0x10);
+                                unsigned long long* dst = (unsigned long long*)((char*)(removedPairs->data)[removedPairs->size].unk00);
                                 if (dst) {
                                     dst[0] = pair[0];
                                     dst[1] = pair[1];
                                 }
-                                a3->size++;
+                                removedPairs->size++;
                             }
                         }
                         e = (Struct_140c09300_e*)((uint8_t*)e + 0x18);
@@ -226,12 +226,12 @@ extern "C" long long sub_140c09300(hkp3AxisSweep* a1, int* a2, ArrData* a3) {
         ((FreeFn)vt[4])(hkContainerTempAllocator_s_alloc, buf, (unsigned int)(cap & 0x3fffffff) << 2);
     }
 
-    void** nodesArr = (void**)&a1->nodes;
+    void** nodesArr = (void**)&sweep->nodes;
     uint8_t* base = (uint8_t*)*nodesArr;
-    hkp3AxisSweep_hkpBpAxis_remove((char*)a1->axis, ((uint16_t*)node)[4], ((uint16_t*)node)[5]);
-    hkp3AxisSweep_hkpBpAxis_remove((char*)&a1->axis[1].endPoints.data, ((uint16_t*)node)[0], *(uint16_t*)&node->unk04);
-    hkp3AxisSweep_hkpBpAxis_remove((char*)&a1->axis[2].endPoints.data, ((uint16_t*)node)[1], ((uint16_t*)node)[3]);
-    hkp3AxisSweep_updateNodesAfterDelete_11390((char*)a1, base, (int)count, (uint16_t*)node);
+    hkp3AxisSweep_hkpBpAxis_remove((char*)sweep->axis, ((uint16_t*)node)[4], ((uint16_t*)node)[5]);
+    hkp3AxisSweep_hkpBpAxis_remove((char*)&sweep->axis[1].endPoints.data, ((uint16_t*)node)[0], *(uint16_t*)&node->unk04);
+    hkp3AxisSweep_hkpBpAxis_remove((char*)&sweep->axis[2].endPoints.data, ((uint16_t*)node)[1], ((uint16_t*)node)[3]);
+    hkp3AxisSweep_updateNodesAfterDelete_11390((char*)sweep, base, (int)count, (uint16_t*)node);
 
     if ((unsigned int)id < count - 1) {
         char* nb = (char*)*nodesArr;
@@ -239,24 +239,24 @@ extern "C" long long sub_140c09300(hkp3AxisSweep* a1, int* a2, ArrData* a3) {
         ((unsigned long long*)node)[0] = *(unsigned long long*)(nb + srcOff);
         ((unsigned long long*)node)[1] = ((Struct_140c09300_nb*)((char*)nb + srcOff))->unk08;
         node->unk10 = ((Struct_140c09300_nodesArr*)((char*)(*nodesArr) + srcOff))->unk10;
-        *(uint16_t*)&((Struct_140c09300_data_el_b*)a1->axis[0].endPoints.data)[((uint16_t*)node)[4]].unk02 = (uint16_t)id;
-        *(uint16_t*)&((Struct_140c09300_data_el_b*)a1->axis[0].endPoints.data)[((uint16_t*)node)[5]].unk02 = (uint16_t)id;
+        *(uint16_t*)&((Struct_140c09300_data_el_b*)sweep->axis[0].endPoints.data)[((uint16_t*)node)[4]].unk02 = (uint16_t)id;
+        *(uint16_t*)&((Struct_140c09300_data_el_b*)sweep->axis[0].endPoints.data)[((uint16_t*)node)[5]].unk02 = (uint16_t)id;
         if (*(unsigned int*)&node->unk10 & 1) {
-            *(uint16_t*)(((long long)*(int*)&node->unk10 & ~1LL) + *(long long*)&a1->markers) = (uint16_t)id;
+            *(uint16_t*)(((long long)*(int*)&node->unk10 & ~1LL) + *(long long*)&sweep->markers) = (uint16_t)id;
         } else {
-            *(uint16_t*)&((Struct_140c09300_data_el_c*)a1->axis[1].endPoints.data)[((uint16_t*)node)[0]].unk02 = (uint16_t)id;
-            *(uint16_t*)&((Struct_140c09300_data_el_c*)a1->axis[1].endPoints.data)[*(uint16_t*)&node->unk04].unk02 = (uint16_t)id;
-            *(uint16_t*)&((Struct_140c09300_data_el_d*)a1->axis[2].endPoints.data)[((uint16_t*)node)[1]].unk02 = (uint16_t)id;
-            *(uint16_t*)&((Struct_140c09300_data_el_d*)a1->axis[2].endPoints.data)[((uint16_t*)node)[3]].unk02 = (uint16_t)id;
+            *(uint16_t*)&((Struct_140c09300_data_el_c*)sweep->axis[1].endPoints.data)[((uint16_t*)node)[0]].unk02 = (uint16_t)id;
+            *(uint16_t*)&((Struct_140c09300_data_el_c*)sweep->axis[1].endPoints.data)[*(uint16_t*)&node->unk04].unk02 = (uint16_t)id;
+            *(uint16_t*)&((Struct_140c09300_data_el_d*)sweep->axis[2].endPoints.data)[((uint16_t*)node)[1]].unk02 = (uint16_t)id;
+            *(uint16_t*)&((Struct_140c09300_data_el_d*)sweep->axis[2].endPoints.data)[((uint16_t*)node)[3]].unk02 = (uint16_t)id;
             **(int**)&node->unk10 = (int)id;
         }
-        if (a1->numMarkers && (*(uint16_t*)&node->unk10 & 1) == 0) {
+        if (sweep->numMarkers && (*(uint16_t*)&node->unk10 & 1) == 0) {
             long long ax = ((uint16_t*)node)[4];
-            char* axisBase = (char*)a1->axis[0].endPoints.data;
-            unsigned char sh = (unsigned char)(0x10 - *(unsigned char*)&a1->ld2NumMarkers);
+            char* axisBase = (char*)sweep->axis[0].endPoints.data;
+            unsigned char sh = (unsigned char)(0x10 - *(unsigned char*)&sweep->ld2NumMarkers);
             int b0 = (int)(*(uint16_t*)&((Struct_140c09300_axisBase_el*)axisBase)[ax].unk00) >> sh;
             if (b0) {
-                if (*(uint16_t*)&((Struct_140c09300_nodesArr_el*)(*nodesArr))[*(uint16_t*)&((Struct_140c09300_markers_el*)(*(char**)&a1->markers))[(b0 - 1)].unk00].unk0A > (uint16_t)ax)
+                if (*(uint16_t*)&((Struct_140c09300_nodesArr_el*)(*nodesArr))[*(uint16_t*)&((Struct_140c09300_markers_el*)(*(char**)&sweep->markers))[(b0 - 1)].unk00].unk0A > (uint16_t)ax)
                     --b0;
             }
             long long bi = b0;
@@ -266,7 +266,7 @@ extern "C" long long sub_140c09300(hkp3AxisSweep* a1, int* a2, ArrData* a3) {
                 long long off = 0x18LL * b0;
                 long long left = b1 - bi + 1;
                 do {
-                    char* bk = *(char**)&a1->markers;
+                    char* bk = *(char**)&sweep->markers;
                     long long k = 0;
                     if (((Struct_140c09300_bk*)((char*)bk + off))->unk10 <= 0) {
                         k = -1;
@@ -287,15 +287,15 @@ extern "C" long long sub_140c09300(hkp3AxisSweep* a1, int* a2, ArrData* a3) {
                 } while (left);
             }
         }
-        sub_140c10f90(a1, (unsigned int)id);
+        sub_140c10f90(sweep, (unsigned int)id);
     }
     int newCount = (int)count - 1;
-    long long result = *(unsigned int*)&a1->nodes.capacityAndFlags & 0x3fffffff;
+    long long result = *(unsigned int*)&sweep->nodes.capacityAndFlags & 0x3fffffff;
     if ((int)result < newCount) {
         int dbl = 2 * (int)result;
         int r = newCount < dbl ? dbl : newCount;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)nodesArr, r, 0x18);
     }
-    a1->nodes.size = newCount;
+    sweep->nodes.size = newCount;
     return result;
 }

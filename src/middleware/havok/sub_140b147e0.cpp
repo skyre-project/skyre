@@ -18,10 +18,11 @@ extern "C" DWORD DAT_14325a844;
 extern "C" void* hkbMoveCharacterModifier_ctor_14750(void* a, void* b);  // 140b14750
 
 // Fetch per-thread context via TLS, allocate a 0x70-byte block through its vtable, tag it, and forward to sub_140b14750.
-extern "C" void* sub_140b147e0(hkbMoveCharacterModifier* a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b147e0(hkbMoveCharacterModifier* source /* src: GUESS (high) */) {
     hkMemoryRouter* ctx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = ctx->heap;
-    Struct_140b147e0_v3* v3 = (Struct_140b147e0_v3*)obj->blockAlloc(0x70);
-    v3->unk08 = 0x70;
-    return hkbMoveCharacterModifier_ctor_14750(v3, a1);
+    Struct_140b147e0_v3* clone = (Struct_140b147e0_v3*)obj->blockAlloc(0x70);
+    clone->unk08 = 0x70;
+    return hkbMoveCharacterModifier_ctor_14750(clone, source);
 }

@@ -10,11 +10,11 @@ extern "C" void hkbBehaviorClient_dtor_04690(void*);  // 141104690
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" DWORD DAT_14325a844;
 
-extern "C" hkbBehaviorClient* sub_141106d90(hkbBehaviorClient* a1, unsigned char a2) {
-    hkbBehaviorClient_dtor_04690(a1);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
-            unsigned short w = a1->memSizeAndFlags;
+extern "C" hkbBehaviorClient* sub_141106d90(hkbBehaviorClient* self /* src: GUESS (high) */, unsigned char freeFlags /* src: GUESS (high) */) {
+    hkbBehaviorClient_dtor_04690(self);
+    if (freeFlags & 1) {
+        if (!(freeFlags & 4)) {
+            unsigned short w = self->memSizeAndFlags;
             unsigned int sz;
             if (w == 0xFFFF)
                 sz = 0x80;
@@ -22,10 +22,10 @@ extern "C" hkbBehaviorClient* sub_141106d90(hkbBehaviorClient* a1, unsigned char
                 sz = w;
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* h = v->heap;
-            h->blockFree(a1, sz);
+            h->blockFree(self, sz);
         } else {
-            ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x80);
+            ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x80);
         }
     }
-    return a1;
+    return self;
 }

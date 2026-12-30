@@ -38,7 +38,8 @@ static_assert(sizeof(Struct_140d46b60_v3) == 0x98, "Struct_140d46b60_v3 layout")
 extern "C" void* GFxMovieRoot_ActionQueueIterator_getNext(void* it);  // 140d55490
 extern "C" __int64 GFxMovieRoot_ActionQueueType_AddToFreeList(void* a, void* b);  // 140d42df0
 
-extern "C" __int64 sub_140d46b60(GFxMovieRoot* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140d46b60(GFxMovieRoot* movieRoot /* src: GUESS (medium) */) {
     struct Q {
         int k;
         int pad;
@@ -47,27 +48,27 @@ extern "C" __int64 sub_140d46b60(GFxMovieRoot* a1) {
         int c;
     };
     Q q;
-    q.a = (__int64)&a1->ActionQueue;
+    q.a = (__int64)&movieRoot->ActionQueue;
     q.k = 0;
     q.c = 0;
     q.b = 0;
     char* res = (char*)GFxMovieRoot_ActionQueueIterator_getNext(&q);
     Struct_140d40980* i = (Struct_140d40980*)res;
     while (res) {
-        Struct_140d46b60_v3* v3 = (Struct_140d46b60_v3*)i->unk10;
-        if (v3 && !((v3->unk96 >> 4) & 1)) {
+        Struct_140d46b60_v3* targetChar = (Struct_140d46b60_v3*)i->unk10;
+        if (targetChar && !((targetChar->unk96 >> 4) & 1)) {
             switch (i->unk08) {
             case 1:
-                (*(void (**)(void*, void*))(v3->unk00)->unk298)(v3, i->unk18);
+                (*(void (**)(void*, void*))(targetChar->unk00)->unk298)(targetChar, i->unk18);
                 break;
             case 2:
-                (*(void (**)(void*, void*))(v3->unk00)->unk2A0)(v3, ((Struct_140d46b60_i*)i)->unk20);
+                (*(void (**)(void*, void*))(targetChar->unk00)->unk2A0)(targetChar, ((Struct_140d46b60_i*)i)->unk20);
                 break;
             case 3:
-                (*(void (**)(void*, void*, void*))(v3->unk00)->unk2A8)(v3, &i->unk30, ((Struct_140d46b60_i*)i)->unk50);
+                (*(void (**)(void*, void*, void*))(targetChar->unk00)->unk2A8)(targetChar, &i->unk30, ((Struct_140d46b60_i*)i)->unk50);
                 break;
             case 4:
-                (*(void (**)(void*, __int64, void*))(v3->unk00)->unk2B0)(v3, i->unk48, ((Struct_140d46b60_i*)i)->unk50);
+                (*(void (**)(void*, __int64, void*))(targetChar->unk00)->unk2B0)(targetChar, i->unk48, ((Struct_140d46b60_i*)i)->unk50);
                 break;
             }
         }

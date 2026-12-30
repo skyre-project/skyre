@@ -45,21 +45,22 @@ struct Obj;
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d1c7f0(Struct_140d1c7f0_self* self) {
-    unsigned v2 = (unsigned char)self->unk18;
-    if ((v2 & 2) == 0) {
+    unsigned rawFlags = (unsigned char)self->unk18;
+    if ((rawFlags & 2) == 0) {
         Struct_140d1c7f0_p* p = (Struct_140d1c7f0_p*)self->unk08;
         if (p) {
             int rc = p->unk10;
             if ((rc & 0x3ffffff) != 0) {
                 p->unk10 = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
-                v2 = (unsigned char)self->unk18;
+                rawFlags = (unsigned char)self->unk18;
             }
         }
     }
     self->unk08 = 0;
-    if ((v2 & 1) == 0) {
+    if ((rawFlags & 1) == 0) {
         Struct_140d1c7f0_q* q = (Struct_140d1c7f0_q*)self->unk10;
         if (q) {
             int rc2 = q->unk10;
@@ -73,5 +74,5 @@ extern "C" char sub_140d1c7f0(Struct_140d1c7f0_self* self) {
     Obj* o = (Obj*)self->unk00;
     if ((((Struct_140d1c7f0_o*)o)->unk10)-- == 1)
         GASStringNode_ReleaseNode(o);
-    return v2;
+    return rawFlags;
 }

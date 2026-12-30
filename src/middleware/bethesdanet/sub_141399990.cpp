@@ -73,7 +73,7 @@ extern "C" void* bnet_FixedVector_ctor_8a740(void* self, const unsigned short* f
 extern "C" char* bnet_FlatMap_find(void* self, const unsigned short* key);  // 14138ab20
 extern "C" void std_sort(void* self);  // 14138dc70
 extern "C" void std_Move_unchecked_8ee20(char* first, char* last, char* dst);  // 14138ee20
-extern "C" void bnet_SmallVector_bnet_OwnedPointer_dtor(__int64* a1);  // 141390c40
+extern "C" void bnet_SmallVector_bnet_OwnedPointer_dtor(__int64* self);  // 141390c40
 extern "C" unsigned long long bnet_NotificationUser_SendRecord_Locked(char* self, void* a2);  // 141393c30
 extern "C" void sub_141399800(char* entry, __int64 user);
 extern "C" __int64 FixedVector_erase_9be60(__int64* self, __int64* first, __int64* last);  // 14139be60

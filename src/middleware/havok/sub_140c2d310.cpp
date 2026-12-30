@@ -50,6 +50,7 @@ extern "C" void hkSimplexSolverSolve3d(SimplexSolver* self, void* a, void* b, vo
 extern "C" bool* hkSimplexSolverSolveTest1d(bool* out, void* a, const void* b);  // 140c2e130
 extern "C" void sub_140c2e170(SimplexSolver* self);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c2d310(SimplexSolver* self) {
     for (;;) {
         switch (self->count) {
@@ -62,12 +63,12 @@ extern "C" void sub_140c2d310(SimplexSolver* self) {
             bool f;
             ConstrainPointToAsymmetricCone(self, self->entries[1].p8, self->p68 + 0x10, &tmp);
             hkSimplexSolverSolveTest1d(&f, self->entries[0].p8, &tmp);
-            Struct_140c2d310_p70* p70 = (Struct_140c2d310_p70*)self->p70;
+            Struct_140c2d310_p70* resultOut = (Struct_140c2d310_p70*)self->p70;
             if (f) {
-                hkSimplexSolverSolve2d(self, self->entries[0].p8, self->entries[1].p8, self->p68 + 0x10, &p70->unk10);
+                hkSimplexSolverSolve2d(self, self->entries[0].p8, self->entries[1].p8, self->p68 + 0x10, &resultOut->unk10);
                 return;
             }
-            *(__m128*)&p70->unk10 = tmp;
+            *(__m128*)&resultOut->unk10 = tmp;
             self->entries[0] = self->entries[1];
             self->count = 1;
             return;
@@ -105,13 +106,13 @@ extern "C" void sub_140c2d310(SimplexSolver* self) {
 
         case 4: {
             sub_140c2e170(self);
-            int v3 = 1;
+            int rotIdx = 1;
             bool reduced = false;
             for (long long j = 0; j < 3; ++j) {
-                int v6 = v3 + 1;
+                int nextRot = rotIdx + 1;
                 __m128 faceOut;
                 bool f;
-                hkSimplexSolverSolve3d(self, self->entries[v3 % 3].p8, self->entries[(v3 + 1) % 3].p8, self->entries[3].p8, 0,
+                hkSimplexSolverSolve3d(self, self->entries[rotIdx % 3].p8, self->entries[(rotIdx + 1) % 3].p8, self->entries[3].p8, 0,
                                        self->p68 + 0x10, &faceOut);
                 hkSimplexSolverSolveTest1d(&f, self->entries[j].p8, &faceOut);
                 if (!f) {
@@ -121,25 +122,25 @@ extern "C" void sub_140c2d310(SimplexSolver* self) {
                     reduced = true;
                     break;
                 }
-                v3 = v6;
+                rotIdx = nextRot;
             }
             if (reduced)
                 break;
 
-            void* p0 = self->entries[0].p8;
-            void* p1 = self->entries[1].p8;
-            void* p2 = self->entries[2].p8;
-            void* p3 = self->entries[3].p8;
+            void* vertA = self->entries[0].p8;
+            void* vertB = self->entries[1].p8;
+            void* vertC = self->entries[2].p8;
+            void* vertD = self->entries[3].p8;
             int oldCount = self->count;
             __m128 best = *(__m128*)((Struct_140c2d310_p70_2*)self->p68)->unk10;
 
-            hkSimplexSolverSolve3d(self, p0, p1, p2, 0, &best, &best);
+            hkSimplexSolverSolve3d(self, vertA, vertB, vertC, 0, &best, &best);
             if (oldCount == self->count) {
-                hkSimplexSolverSolve3d(self, p0, p1, p3, 0, &best, &best);
+                hkSimplexSolverSolve3d(self, vertA, vertB, vertD, 0, &best, &best);
                 if (oldCount == self->count) {
-                    hkSimplexSolverSolve3d(self, p0, p2, p3, 0, &best, &best);
+                    hkSimplexSolverSolve3d(self, vertA, vertC, vertD, 0, &best, &best);
                     if (oldCount == self->count)
-                        hkSimplexSolverSolve3d(self, p1, p2, p3, 0, &best, &best);
+                        hkSimplexSolverSolve3d(self, vertB, vertC, vertD, 0, &best, &best);
                 }
             }
             *(__m128*)((Struct_140c2d310_p70_2*)self->p70)->unk10 = best;

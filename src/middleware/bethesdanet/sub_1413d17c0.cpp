@@ -72,7 +72,7 @@ extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_ResultFromCoreError(int status, int code, unsigned long long errorBody);  // 1413401a0
 extern "C" char* bnet_FixedString_assign_4b6e0(char* self, char* other);  // 14134b6e0
 extern "C" void bnet_Entitlements_CombinedItem_ctor(void* a1);  // 1413ceff0
-extern "C" void sub_1413d0e60(void** a1);
+extern "C" void sub_1413d0e60(void** self);
 extern "C" char* FixedString_assign_d0f00(char* self, char* other);  // 1413d0f00
 extern "C" char* assign_d10c0(char* self, char* other);  // 1413d10c0
 extern "C" char* assign_d11b0(char* self, char* other);  // 1413d11b0
@@ -141,12 +141,12 @@ struct ErrorBuf {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* client /* src: GUESS (medium) */, uint64_t* a2, Struct_14137dbe0* reply /* src: GUESS (medium) */) {
-    const char* resp_json = (const char*)a2;
+extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* client /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14137dbe0* reply /* src: GUESS (medium) */) {
+    const char* resp_json = (const char*)out;
     sub_1413d1c50(client, reply);
-    long long v6 = bnet_ResultFromCoreError(reply->unk0C, reply->unk10, reply->unk1E30);
+    long long status = bnet_ResultFromCoreError(reply->unk0C, reply->unk10, reply->unk1E30);
     if (bnet_HttpResponse_HasError((char*)reply)) {
-        (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)client + 0x20))((uint64_t*)client, a2, v6);
+        (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)client + 0x20))((uint64_t*)client, out, status);
     } else {
         char* json = bnet_HttpResponse_GetJson((char*)reply);
         typedef unsigned int(__fastcall * fn_1413e6bd0)(char*, const char*, const char**);
@@ -160,7 +160,7 @@ extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* client /* src: GUESS (me
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in ConsumeRequest: \"platform.response\" not found");
                 }
             }
-            (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)client + 0x20))((uint64_t*)client, a2, 0x1000000010001LL);
+            (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)client + 0x20))((uint64_t*)client, out, 0x1000000010001LL);
         } else {
             ResponseData data;
             long long err_code = 0;
@@ -171,37 +171,37 @@ extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* client /* src: GUESS (me
             ConvertConsumeResponse(resp_json, (long long)&data, (char*)&err_code, (const char*)&err_buf, 0);
             if (err_code) {
                 (*(void(__fastcall**)(uint64_t*, char*))(*(uint64_t*)client + 0x30))((uint64_t*)client, err_buf.msg);
-                (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)client + 0x20))((uint64_t*)client, a2, err_code);
+                (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)client + 0x20))((uint64_t*)client, out, err_code);
             } else {
                 Struct_1413d17c0_ptr* ptr = (Struct_1413d17c0_ptr*)client->unk23028;
-                ptr->unk878 = v6;
-                Struct_1413d17c0_v8* v8 = (Struct_1413d17c0_v8*)client->unk23028;
-                v8->unk80 = data.f0;
-                assign_d10c0((char*)&v8->unk88, data.f8);
-                assign_d11b0((char*)&v8->unkF0, data.f70);
-                bnet_FixedString_assign_4b6e0((char*)&v8->unk5D8, data.f558);
-                v8->unk620 = data.f5A0;
-                FixedString_assign_d0f00((char*)&v8->unk628, data.f5A8);
-                v8->unk670 = data.f5F0;
-                FixedString_assign_d0f00((char*)&v8->unk678, data.f5F8);
-                v8->unk6C0 = data.f640;
-                Struct_1413d17c0_s_dst* s_dst = (Struct_1413d17c0_s_dst*)&v8->unk6C8;
+                ptr->unk878 = status;
+                Struct_1413d17c0_v8* consumeResult = (Struct_1413d17c0_v8*)client->unk23028;
+                consumeResult->unk80 = data.f0;
+                assign_d10c0((char*)&consumeResult->unk88, data.f8);
+                assign_d11b0((char*)&consumeResult->unkF0, data.f70);
+                bnet_FixedString_assign_4b6e0((char*)&consumeResult->unk5D8, data.f558);
+                consumeResult->unk620 = data.f5A0;
+                FixedString_assign_d0f00((char*)&consumeResult->unk628, data.f5A8);
+                consumeResult->unk670 = data.f5F0;
+                FixedString_assign_d0f00((char*)&consumeResult->unk678, data.f5F8);
+                consumeResult->unk6C0 = data.f640;
+                Struct_1413d17c0_s_dst* s_dst = (Struct_1413d17c0_s_dst*)&consumeResult->unk6C8;
                 s_dst->unk08 = 0;
                 s_dst->unk10 = 0;
                 FixedString_Append_faf40((char*)s_dst, data.f658, data.f650);
                 data.f650 = 0;
                 data.f658[0] = 0;
-                v8->unk7D8 = data.f758;
-                v8->unk7E0 = *(uint64_t*)&data.f760;
-                FixedString_assign_d0f00((char*)&v8->unk7E8, (char*)&data.f760 + 8);
-                bnet_FixedString_assign_4b6e0((char*)&v8->unk830, (char*)&data.f7B0);
-                v8->unkCB0 = 1;
+                consumeResult->unk7D8 = data.f758;
+                consumeResult->unk7E0 = *(uint64_t*)&data.f760;
+                FixedString_assign_d0f00((char*)&consumeResult->unk7E8, (char*)&data.f760 + 8);
+                bnet_FixedString_assign_4b6e0((char*)&consumeResult->unk830, (char*)&data.f7B0);
+                consumeResult->unkCB0 = 1;
                 uint64_t v9 = (uint64_t)client->unk23028;
                 client->unk23028 = 0;
-                a2[0] = v9;
-                a2[1] = (uint64_t)&bnet_DeleteObject_09e30;
+                out[0] = v9;
+                out[1] = (uint64_t)&bnet_DeleteObject_09e30;
             }
         }
     }
-    return a2;
+    return out;
 }

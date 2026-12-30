@@ -5,11 +5,11 @@ extern "C" void Thread_dtor(void* p);  // 141385630
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141347720(void* a1, void* a2, unsigned long long a3) {
+extern "C" void* sub_141347720(void* a1, void* threads /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */) {
     void* result;
-    unsigned long long n = a3;
-    if (a3) {
-        char* p = (char*)a2;
+    unsigned long long n = count;
+    if (count) {
+        char* p = (char*)threads;
         do {
             if (p)
                 Thread_dtor(p);
@@ -20,7 +20,7 @@ extern "C" void* sub_141347720(void* a1, void* a2, unsigned long long a3) {
     if (g_bnet_ModDetails_dtor_pItem) {
         void* f = g_bnet_ModDetails_dtor_ptr;
         if (f)
-            return ((void* (*)(void*))f)(a2);
+            return ((void* (*)(void*))f)(threads);
     }
     return result;
 }

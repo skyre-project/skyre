@@ -26,6 +26,7 @@ struct BSStr {
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141291fe0(Struct_141291fe0_a1* self /* src: GUESS (medium) */) {
     if (iBethesdaEntitlementsProductId_Bethesda_net > 0)
         self->unk04 = iBethesdaEntitlementsProductId_Bethesda_net;
@@ -37,16 +38,16 @@ extern "C" void sub_141291fe0(Struct_141291fe0_a1* self /* src: GUESS (medium) *
     text.p = nullptr;
     text.w = 0;
     BSString_Set_0d710(&text, DAT_1420d50f8, 0);
-    void* v2 = text.p;
+    void* textBuffer = text.p;
     if ((unsigned short)text.w) {
-        const char* v3 = str_Empty_19;
-        if (v2)
-            v3 = (const char*)v2;
-        BSString_Set_0d710((BSStr*)&self->unk08, v3, 0);
+        const char* folderText = str_Empty_19;
+        if (textBuffer)
+            folderText = (const char*)textBuffer;
+        BSString_Set_0d710((BSStr*)&self->unk08, folderText, 0);
     }
-    if (v2) {
+    if (textBuffer) {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v2, 0);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(textBuffer, 0);
     }
 }

@@ -44,20 +44,21 @@ extern "C" void** bnet_unknown_GetShared(char* self, void* out);  // 141305a60
 extern "C" void** bnet_SharedOperation_GetUser(char* self, void* out);  // 141305700
 extern "C" char bnet_User_ClearSession_IfSame(char* self, void** a2);  // 141306ae0
 
-extern "C" char sub_1413b4350(Struct_1413b4350_a1* self /* src: GUESS (medium) */, long long* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_1413b4350(Struct_1413b4350_a1* self /* src: GUESS (medium) */, long long* response /* src: GUESS (medium) */) {
     Struct_1413b4350_v3* unk08 = (Struct_1413b4350_v3*)&self->unk08;
     Struct_1413b4350_v4* unk30 = (Struct_1413b4350_v4*)self->unk30;
-    unk30->unk78 = a2[0];
-    unk30->unk88 = a2[2];
-    bnet_HttpResponseInfo_ctor((char*)&unk30->unk90, (char*)(a2 + 3));
-    unk30->unk4B8 = a2[0x88];
+    unk30->unk78 = response[0];
+    unk30->unk88 = response[2];
+    bnet_HttpResponseInfo_ctor((char*)&unk30->unk90, (char*)(response + 3));
+    unk30->unk4B8 = response[0x88];
     {
         void* o = unk08->unk28;
         (*(void (**)(void*))(*(char**)o + 8))(o);
     }
-    long long v10;
+    long long sharedStorage;
     SPtr sPtr;
-    void** shared = bnet_unknown_GetShared((char*)unk08, &v10);
+    void** shared = bnet_unknown_GetShared((char*)unk08, &sharedStorage);
     void** session = bnet_SharedOperation_GetUser((char*)unk08, &sPtr);
     char r = bnet_User_ClearSession_IfSame((char*)*session, shared);
     volatile long* controlBlock = sPtr.c;

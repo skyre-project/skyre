@@ -53,10 +53,10 @@ static_assert(sizeof(Struct_140a88860_a1) == 0xD0, "Struct_140a88860_a1 layout")
 }
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" __int64 std_deque_Json_OurReader_ErrorInfo_Tidy(__int64* a1);  // 140a7f7a0
-extern "C" char Json_OurReader_addError(long long a1, void** a2, __m128i* tok, long long a4);  // 140a7fca0
+extern "C" __int64 std_deque_Json_OurReader_ErrorInfo_Tidy(__int64* self);  // 140a7f7a0
+extern "C" char Json_OurReader_addError(long long self, void** a2, __m128i* tok, long long a4);  // 140a7fca0
 extern "C" long long std_deque_Json_Value_push_back(void* a1, long long* valuePtr);  // 140a89100
-extern "C" char Json_OurReader_readToken(char* a1, char* a2);  // 140a8bb80
+extern "C" char Json_OurReader_readToken(char* self, char* token);  // 140a8bb80
 extern "C" char Json_OurReader_readValue(void* self);  // 140a8c4e0
 extern "C" void* Json_Value_setComment(char* self, char* text, unsigned long long length, int placement);  // 140a8eab0
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size) noexcept;  // 1415a743c
@@ -104,11 +104,11 @@ struct StdString {
 
 }  // namespace
 
-extern "C" bool sub_140a88860(Struct_140a88860_a1* self /* src: GUESS (medium) */, const char* a2, const char* a3, Struct_140a88860_a4* a4, bool flag /* src: GUESS (low) */) {
-    *(const char**)&self->unk70 = a2;
+extern "C" bool sub_140a88860(Struct_140a88860_a1* self /* src: GUESS (medium) */, const char* begin /* src: GUESS (high) */, const char* a3, Struct_140a88860_a4* root /* src: GUESS (high) */, bool flag /* src: GUESS (low) */) {
+    *(const char**)&self->unk70 = begin;
     *(const char**)&self->unk78 = a3;
     self->unkC8 = self->unkBC ? flag : false;
-    *(const char**)&self->unk80 = a2;
+    *(const char**)&self->unk80 = begin;
     self->unk88 = 0;
     self->unk90 = 0;
 
@@ -125,7 +125,7 @@ extern "C" bool sub_140a88860(Struct_140a88860_a1* self /* src: GUESS (medium) *
         self->unk18 = 0;
     }
 
-    long long rootSlot = (long long)a4;
+    long long rootSlot = (long long)root;
     std_deque_Json_Value_push_back(self, &rootSlot);
     self->unkB8 = 0;
 
@@ -156,13 +156,13 @@ extern "C" bool sub_140a88860(Struct_140a88860_a1* self /* src: GUESS (medium) *
             if (comments->unk18 >= 0x10) {
                 strPtr = comments->unk00;
             }
-            Json_Value_setComment((char*)a4, strPtr, len, 2);
+            Json_Value_setComment((char*)root, strPtr, len, 2);
         }
     }
 
-    if (self->unkBD && (unsigned char)(a4->unk08 - 6) > 1u) {
+    if (self->unkBD && (unsigned char)(root->unk08 - 6) > 1u) {
         token.type = 0xD;
-        token.start = a2;
+        token.start = begin;
         token.end = a3;
         StdString msg("A valid JSON document must be either an array or an object value.", 0x41);
         Json_OurReader_addError((long long)self, msg.buf, (__m128i*)&token, 0);

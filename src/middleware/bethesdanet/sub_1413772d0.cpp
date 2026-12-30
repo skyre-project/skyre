@@ -46,7 +46,7 @@ struct Container : BaseVec {
 };
 }
 
-extern "C" void* sub_1413772d0(void* a1, void* a2) {
-    __assume(a1 != nullptr);
-    return new (a1) Container((Container*)a2);
+extern "C" void* sub_1413772d0(void* dest /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
+    __assume(dest != nullptr);
+    return new (dest) Container((Container*)source);
 }

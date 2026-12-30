@@ -6,12 +6,12 @@ extern "C" void move_constructor_03770(void* self, void* other);  // 141303770
 extern "C" void* bnet_DeleteObject_029b0(void* p);  // 1413029b0
 extern "C" char DAT_141ae7b00[];
 
-// sub_1413028f0: allocate 0x2C0-byte object, init it via sub_141303770, store vtable and fn ptr into a1
-extern "C" void* sub_1413028f0(void** a1, void* other /* src: GUESS (medium) */) {
+// sub_1413028f0: allocate 0x2C0-byte object, init it via sub_141303770, store vtable and fn ptr into callable
+extern "C" void* sub_1413028f0(void** callable /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     void** memory = (void**)g_bnet_ModDetails_dtor_pItem(0x2C0);
     move_constructor_03770(memory, other);
-    *a1 = memory;
+    *callable = memory;
     *memory = bnet_Callback_void_t_Message_vftable;
-    a1[1] = (void*)bnet_DeleteObject_029b0;
-    return a1;
+    callable[1] = (void*)bnet_DeleteObject_029b0;
+    return callable;
 }

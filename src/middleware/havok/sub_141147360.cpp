@@ -65,7 +65,7 @@ extern "C" void hkgpMesh_setPlane_401f0(void* a, void* b, void* c, void* d, void
 extern "C" void* crt_memset(void* p, int c, unsigned __int64 n);  // 1415a97f8
 
 // Builds a 0x58-byte record via sub_1411520d0 from a scratch buffer, fills its fields, then calls sub_1411401f0.
-extern "C" void* sub_141147360(hkgpMesh* self, Struct_141147360_a2* a2, Struct_141147360_a3* a3, Struct_141147360_a4* vertexC /* src: GUESS (medium) */) {
+extern "C" void* sub_141147360(hkgpMesh* self, Struct_141147360_a2* vertexA /* src: GUESS (low) */, Struct_141147360_a3* vertexB /* src: GUESS (low) */, Struct_141147360_a4* vertexC /* src: GUESS (medium) */) {
     char buffer[112];
     crt_memset(buffer, 0, 0x70);
     Struct_141152400* result = hkgpAbstractMeshDefinitions_List_allocate_520d0(&self->unk28, buffer);
@@ -73,9 +73,9 @@ extern "C" void* sub_141147360(hkgpMesh* self, Struct_141147360_a2* a2, Struct_1
     (((Struct_141147360_v8_2*)result)->unk28) = 0;
     (((Struct_141147360_v8_2*)result)->unk30) = 0;
     *(unsigned long long*)&result->unk38 = 0;
-    (((Struct_141147360_v8_2*)result)->unk10) = (char*)a2;
-    (((Struct_141147360_v8_2*)result)->unk18) = (char*)a3;
+    (((Struct_141147360_v8_2*)result)->unk10) = (char*)vertexA;
+    (((Struct_141147360_v8_2*)result)->unk18) = (char*)vertexB;
     (*(char**)&result->unk20) = (char*)vertexC;
-    hkgpMesh_setPlane_401f0(self, &a2->unk20, &a3->unk20, &vertexC->unk20, &(*(unsigned char(*)[16])(&result->unk40)), true);
+    hkgpMesh_setPlane_401f0(self, &vertexA->unk20, &vertexB->unk20, &vertexC->unk20, &(*(unsigned char(*)[16])(&result->unk40)), true);
     return result;
 }

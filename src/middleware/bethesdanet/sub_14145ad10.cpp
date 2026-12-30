@@ -63,7 +63,7 @@ struct TempRec {
 };
 }  // namespace
 
-extern "C" long long sub_14145ad10(void* a1, Struct_14145ad10_a2* response /* src: GUESS (low) */) {
+extern "C" long long sub_14145ad10(void* self /* src: GUESS (medium) */, Struct_14145ad10_a2* response /* src: GUESS (low) */) {
     char ch_buf[8];
     long long out_pair[3];
     Buf528 work;
@@ -132,7 +132,7 @@ extern "C" long long sub_14145ad10(void* a1, Struct_14145ad10_a2* response /* sr
     tmp.s2.len = 0;
     tmp.s2.data[0] = 0;
 
-    Struct_14145ad10_dst* dst = (Struct_14145ad10_dst*)*reinterpret_cast<char**>(reinterpret_cast<char*>(a1) + 0x23028);
+    Struct_14145ad10_dst* dst = (Struct_14145ad10_dst*)*reinterpret_cast<char**>(reinterpret_cast<char*>(self) + 0x23028);
     *(int*)&dst->unk98 = tmp.f0;
     *(int*)&dst->unk9C = tmp.f4;
 
@@ -149,12 +149,12 @@ extern "C" long long sub_14145ad10(void* a1, Struct_14145ad10_a2* response /* sr
     ((char*)dst_s2)[0x10] = 0;
     FixedString_Append_8baf0((char*)dst_s2, tmp.s2.data, tmp.s2.len);
 
-    void** vtbl = *reinterpret_cast<void***>(a1);
+    void** vtbl = *reinterpret_cast<void***>(self);
     using Fn28 = long long(__fastcall*)(void*, unsigned int, unsigned int);
     using Fn30 = long long(__fastcall*)(void*, long long);
     long long r = reinterpret_cast<Fn28>(vtbl[5])(
-        a1,
+        self,
         *(unsigned int*)&response->status,
         *(unsigned int*)&response->unk10);
-    return reinterpret_cast<Fn30>(vtbl[6])(a1, r);
+    return reinterpret_cast<Fn30>(vtbl[6])(self, r);
 }

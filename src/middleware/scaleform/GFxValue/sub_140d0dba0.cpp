@@ -47,13 +47,14 @@ extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void GASString_plus_08f30(long long* a, long long* b, void* c);  // 140d08f30
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d0dba0(GASValue* self, GASEnvironment* environment, GASString* text) {
-    Struct_140d0dba0_v9* v9;
+    Struct_140d0dba0_v9* leftNode;
     Struct_140d0dba0_v10* joinedNode;
-    GASValue_ToStringImpl((char*)self, (long long*)&v9, (long long)environment, -1, 0);
-    GASString_plus_08f30((long long*)&v9, (long long*)&joinedNode, text);
-    if (--v9->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v9);
+    GASValue_ToStringImpl((char*)self, (long long*)&leftNode, (long long)environment, -1, 0);
+    GASString_plus_08f30((long long*)&leftNode, (long long*)&joinedNode, text);
+    if (--leftNode->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)leftNode);
     GASValue_DropRefs(self);
     Struct_140d0dba0_result* result = (Struct_140d0dba0_result*)joinedNode;
     self->T = 5;

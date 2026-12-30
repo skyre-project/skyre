@@ -8,9 +8,10 @@
 
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_140b037a0(hkbManualSelectorGenerator* a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b037a0(hkbManualSelectorGenerator* source /* src: GUESS (high) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkbManualSelectorGenerator* v3 = (hkbManualSelectorGenerator*)value->heap->blockAlloc(0x60);
-    v3->memSizeAndFlags = 0x60;
-    return v3->ctor(a1);
+    hkbManualSelectorGenerator* generatorCopy = (hkbManualSelectorGenerator*)value->heap->blockAlloc(0x60);
+    generatorCopy->memSizeAndFlags = 0x60;
+    return generatorCopy->ctor(source);
 }

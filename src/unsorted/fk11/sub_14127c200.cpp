@@ -147,7 +147,7 @@ extern "C" void std_vector_uint64_t_Emplace_reallocate_80980(void* self, void* p
 extern "C" void std_vector_Emplace_reallocate_80ce0(void* self, void* pos, void* val);  // 141280ce0
 extern "C" void bnet_Mods_SearchParams_ctor(void* object);  // 141281300
 extern "C" void bnet_SearchParams_dtor(void* self);  // 141282420
-extern "C" char* bnet_Optional_value_84170(char* a1);  // 141284170
+extern "C" char* bnet_Optional_value_84170(char* self);  // 141284170
 extern "C" void* bnet_Optional_value_841e0(char* a1);  // 1412841e0
 extern "C" void DestroyObject_84e70(void*** a);  // 141284e70
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
@@ -163,7 +163,7 @@ extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned 
 extern "C" unsigned long long sub_1412b4b20();
 extern "C" void sub_1412b71c0();
 extern "C" unsigned int sub_1412e28b0();
-extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long key, long long filter, char** a4);  // 1412e6950
+extern "C" long long bnet_Mods_SearchPlayerContent(long long self, long long key, long long filter, char** factory);  // 1412e6950
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t size);  // 1415a97ec
 
 namespace {

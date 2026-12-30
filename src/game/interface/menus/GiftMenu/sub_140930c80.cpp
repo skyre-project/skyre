@@ -29,7 +29,7 @@ extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 1
 extern "C" void InventoryChanges_GetEntriesForObject(void** self, long long targetKey, void* matches);  // 1402394c0
 extern "C" StandardItemData* Menu_AddListEntry(char* owner, void* a2, void* a3);  // 140904df0
 extern "C" char InventoryEntryData_IsPlayable(char* inventoryEntryData);  // 140940d00
-extern "C" long long ItemList_WriteSoulLevel(long long* a1, char* movieObject);  // 140940e50
+extern "C" long long ItemList_WriteSoulLevel(long long* entry, char* movieObject);  // 140940e50
 extern "C" int sub_140942320(void* self, void* other);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0

@@ -14,25 +14,26 @@ struct Struct_140e9acc0_a1 {
 static_assert(sizeof(Struct_140e9acc0_a1) == 0x20, "Struct_140e9acc0_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long sub_140e9acc0(Struct_140e9acc0_a1* a1, unsigned long long a2) {
-    unsigned long long cap = a1->unk10;
-    if (a2 >= cap) {
-        void* p = a1->unk18;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140e9acc0(Struct_140e9acc0_a1* container /* src: GUESS (medium) */, unsigned long long page /* src: GUESS (medium) */) {
+    unsigned long long cap = container->unk10;
+    if (page >= cap) {
+        void* p = container->unk18;
         GMemoryHeap* mm = GMemory_pGlobalHeap;
-        long long v6;
+        long long pageArray;
         if (p) {
-            v6 = (long long)mm->vtbl->Realloc(mm, p, 8 * cap + 0x200);
+            pageArray = (long long)mm->vtbl->Realloc(mm, p, 8 * cap + 0x200);
         } else {
-            int v8 = 0x88;
-            v6 = (long long)mm->vtbl->AllocAutoHeap_E(mm, a1, 0x200, &v8);
+            int statId = 0x88;
+            pageArray = (long long)mm->vtbl->AllocAutoHeap_E(mm, container, 0x200, &statId);
         }
-        *(long long*)&a1->unk18 = v6;
-        a1->unk10 += 0x40;
+        *(long long*)&container->unk18 = pageArray;
+        container->unk10 += 0x40;
     }
-    int v8 = 0x88;
+    int statId = 0x88;
     GMemoryHeap* mm2 = GMemory_pGlobalHeap;
-    long long result = (long long)mm2->vtbl->AllocAutoHeap_E(mm2, a1, 0x3C00, &v8);
-    ((long long*)a1->unk18)[a2] = result;
-    ++a1->unk08;
+    long long result = (long long)mm2->vtbl->AllocAutoHeap_E(mm2, container, 0x3C00, &statId);
+    ((long long*)container->unk18)[page] = result;
+    ++container->unk08;
     return result;
 }

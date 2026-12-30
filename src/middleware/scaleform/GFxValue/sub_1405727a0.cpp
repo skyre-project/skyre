@@ -141,6 +141,7 @@ struct CtorVtbl {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */, unsigned code /* src: GUESS (medium) */) {
     TextHolder text;
     text.p = 0;
@@ -189,7 +190,7 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
     unsigned copyLength = 0x1F;
     char* data = messageBoxData->bodyText.data;
     unsigned capacity = messageBoxData->bodyText.capacity;
-    char* v15 = data;
+    char* textBuffer = data;
     char* newData = data;
     unsigned curCapacity = 0x20;
     if ((unsigned short)capacity < 0x20u) {
@@ -198,16 +199,16 @@ extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */
         capacity = nb != 0 ? 0x20 : 0;
         messageBoxData->bodyText.capacity = capacity;
         if (capacity < 0x20) curCapacity = capacity;
-        v15 = messageBoxData->bodyText.data;
-        newData = v15;
+        textBuffer = messageBoxData->bodyText.data;
+        newData = textBuffer;
         if (curCapacity <= 0x1F) copyLength = curCapacity - 1;
     }
     unsigned short unk08 = 0xFFFF;
-    if (v15) {
+    if (textBuffer) {
         if (!(unsigned short)capacity) {
             messageBoxData->bodyText.size = 0;
         } else {
-            copyChecked(v15, (unsigned short)capacity, "$CreateAcct_BNET_CANNOT_CONNECT", copyLength);
+            copyChecked(textBuffer, (unsigned short)capacity, "$CreateAcct_BNET_CANNOT_CONNECT", copyLength);
             *(char*)(copyLength + messageBoxData->bodyText.data) = 0;
             unsigned short size = 0xFFFF;
             if (copyLength <= 0xFFFF) size = copyLength;

@@ -58,7 +58,7 @@ extern "C" const char* TESForm_GetFullName(TESForm* form);  // 1401e8460
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" char* ActiveEffect_QEffectSetting(char* a);  // 1405bb090
 extern "C" void ItemCardUpdater_BuildEffectsString(void* a1, void* a2, void* a3);  // 1409492e0
-extern "C" void ItemCard_ExpandSurvivalTags(void* a1);  // 140949980
+extern "C" void ItemCard_ExpandSurvivalTags(void* textOut);  // 140949980
 extern "C" void BSTScatterTable_InsertOrAssign_54e70(void* self, void* key, void* val, void* out);  // 140954e70
 extern "C" void BSTScatterTable_Insert_55010(void* self, void* key, void* val, void* out);  // 140955010
 extern "C" MagicItemData* MagicItemData_Create(void* owner, SpellItem* a2, void* a3);  // 1409567f0

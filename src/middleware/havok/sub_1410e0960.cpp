@@ -15,6 +15,7 @@ struct Range {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410e0960(hkSolverAllocator* self, u64 freedAddress /* src: GUESS (medium) */, int count) {
     long long savedCount = count;
     EnterCriticalSection((LPCRITICAL_SECTION)&self->criticalSection);
@@ -50,9 +51,9 @@ extern "C" void sub_1410e0960(hkSolverAllocator* self, u64 freedAddress /* src: 
             previousRange->n = mergedCount;
             if (remaining < self->freeElems.size - 1) {
                 int nextIndex = remaining + 1;
-                Range* v20 = (Range*)self->freeElems.data;
-                if (freedEnd == v20[nextIndex].p) {
-                    previousRange->n = v20[nextIndex].n + mergedCount;
+                Range* nextRange = (Range*)self->freeElems.data;
+                if (freedEnd == nextRange[nextIndex].p) {
+                    previousRange->n = nextRange[nextIndex].n + mergedCount;
                     --self->freeElems.size;
                     u64* cursor = (u64*)&(((Range*)self->freeElems.data))[nextIndex];
                     int bytesToMove = (self->freeElems.size - nextIndex) << 4;

@@ -15,36 +15,36 @@ static_assert(sizeof(Struct_140de2e60_v) == 0x10, "Struct_140de2e60_v layout");
 }
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GRefCountCollector_323_RemoveFromRoots(GRefCountCollector_323* pool, char* e);  // 140cf6f90
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long p1, GRefCountCollector_323* prcc);  // 140d0fee0
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long owner, GRefCountCollector_323* prcc);  // 140d0fee0
 extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool);  // 140d159d0
 
-extern "C" void sub_140de2e60(Struct_140ddd240* a1, GRefCountCollector_323* a2) {
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)a1, a2);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&a1->unk110, (char*)a2);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&a1->unk128, (char*)a2);
-    Struct_140de2e60_v* v = (Struct_140de2e60_v*)a1->unk140;
+extern "C" void sub_140de2e60(Struct_140ddd240* objectBase /* src: GUESS (medium) */, GRefCountCollector_323* collector /* src: GUESS (medium) */) {
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)objectBase, collector);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->unk110, (char*)collector);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->unk128, (char*)collector);
+    Struct_140de2e60_v* v = (Struct_140de2e60_v*)objectBase->unk140;
     if (v) {
         unsigned long long n = v->unk08;
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
-                char* arr = a1->unk140;
+                char* arr = objectBase->unk140;
                 Struct_140d87100* e = (Struct_140d87100*)((char**)(*(char**)arr))[i];
                 if (e) {
                     (e->unk10)--;
                     if (e->unk10 & 0x3ffffff) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)e);
                     } else {
-                        GRefCountCollector_323_RemoveFromRoots(a2, (char*)e);
+                        GRefCountCollector_323_RemoveFromRoots(collector, (char*)e);
                         unsigned f = e->unk10 | 0x4000000u;
                         e->unk10 = f;
                         if (!((f >> 27) & 1)) {
-                            GRefCountBaseGC_323* H = a2->pLastPtr;
+                            GRefCountBaseGC_323* H = collector->pLastPtr;
                             Struct_140d87100* P = (Struct_140d87100*)H->pNext;
                             e->unk18 = P->unk18;
                             e->unk08 = P;
                             P->unk18 = e;
                             *(Struct_140d87100**)&H->pNext = e;
-                            a2->pLastPtr = (GRefCountBaseGC_323*)e;
+                            collector->pLastPtr = (GRefCountBaseGC_323*)e;
                             e->unk10 |= 0x8000000u;
                         }
                     }

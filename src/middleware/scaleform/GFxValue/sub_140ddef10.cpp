@@ -92,11 +92,11 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Val* GASFnCall_Arg(char* fnCall, unsigned int idx);  // 140d0c7f0
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" unsigned int GASValue_ToInt32(Val* a1, char* env);  // 140d0dfc0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" unsigned long long GASValue_ToUInt32(char* v, char* env);  // 140d0eff0
-extern "C" GASBitmapFilterObject* GASBitmapFilterObject_ctor(char* self, char* environment, char a3, int blurMode);  // 140ddd540
+extern "C" GASBitmapFilterObject* GASBitmapFilterObject_ctor(char* self, char* environment, char filterFlags, int blurMode);  // 140ddd540
 
 extern "C" char vtbl_141a39dd8[];
 extern "C" char vtbl_141a39e20[];
@@ -135,22 +135,23 @@ __forceinline void DeleteProp(char* obj, char** sc, const char* name, size_t len
 
 }  // namespace
 
-extern "C" void sub_140ddef10(GASFnCall* a1) {
-    GASObjectInterface* thisPtr = (GASObjectInterface*)a1->ThisPtr;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140ddef10(GASFnCall* fnCall /* src: GUESS (low) */) {
+    GASObjectInterface* thisPtr = (GASObjectInterface*)fnCall->ThisPtr;
     Struct_140ddef10_filter* filter = nullptr;
 
     if (thisPtr && ((unsigned int (*)(GASObjectInterface*))thisPtr->vtbl->GASObjectInterface_02)(thisPtr) == 0x26) {
-        char* p = (char*)a1->ThisPtr;
+        char* p = (char*)fnCall->ThisPtr;
         filter = (Struct_140ddef10_filter*)(p ? (p - 0x20) : nullptr);
         if (filter) {
             filter->unk10 = (filter->unk10 + 1) & 0x8FFFFFFF;
         }
     } else {
-        GASEnvironment* env = a1->Env;
+        GASEnvironment* env = fnCall->Env;
         GMemoryHeap* heap = (GMemoryHeap*)((void*)env->StringContext_pContext->pHeap);
         GVClass_141a39dd8* mem = (GVClass_141a39dd8*)(char*)heap->vtbl->Alloc_A(heap, 0x108, 0);
         if (mem) {
-            GASBitmapFilterObject_ctor((char*)mem, (char*)a1->Env, 0, 2);
+            GASBitmapFilterObject_ctor((char*)mem, (char*)fnCall->Env, 0, 2);
             *(void**)mem = vtbl_141a39dd8;
             mem->unk20 = vtbl_141a39e20;
             filter = (Struct_140ddef10_filter*)mem;
@@ -159,7 +160,7 @@ extern "C" void sub_140ddef10(GASFnCall* a1) {
         }
     }
 
-    GASValue_SetAsObject((char*)a1->Result, (char*)filter);
+    GASValue_SetAsObject((char*)fnCall->Result, (char*)filter);
 
     filter->unk7C = 1;
     filter->unk6C = 80;
@@ -176,52 +177,52 @@ extern "C" void sub_140ddef10(GASFnCall* a1) {
     filter->unk78 = 4.0f;
     filter->unk90 = 1.0f;
 
-    if (a1->NArgs > 0) {
-        Val* arg0 = GASFnCall_Arg((char*)a1, 0);
-        int16_t dist = 20 * (uint16_t)GASValue_ToInt32(arg0, (char*)a1->Env);
+    if (fnCall->NArgs > 0) {
+        Val* distanceArg = GASFnCall_Arg((char*)fnCall, 0);
+        int16_t dist = 20 * (uint16_t)GASValue_ToInt32(distanceArg, (char*)fnCall->Env);
         filter->unk6C = dist;
         UpdateOffset((char*)filter);
 
-        if (a1->NArgs > 1) {
-            Val* arg1 = GASFnCall_Arg((char*)a1, 1);
-            int16_t angle = 10 * (uint16_t)GASValue_ToInt32(arg1, (char*)a1->Env);
+        if (fnCall->NArgs > 1) {
+            Val* angleArg = GASFnCall_Arg((char*)fnCall, 1);
+            int16_t angle = 10 * (uint16_t)GASValue_ToInt32(angleArg, (char*)fnCall->Env);
             filter->unk6A = angle;
             UpdateOffset((char*)filter);
 
-            if (a1->NArgs > 2) {
-                Val* arg2 = GASFnCall_Arg((char*)a1, 2);
-                uint32_t color = GASValue_ToUInt32((char*)arg2, (char*)a1->Env);
+            if (fnCall->NArgs > 2) {
+                Val* colorArg = GASFnCall_Arg((char*)fnCall, 2);
+                uint32_t color = GASValue_ToUInt32((char*)colorArg, (char*)fnCall->Env);
                 uint8_t oldAlpha = ((Struct_140ddef10_filter_2*)filter)->unk8B;
                 filter->unk88 = color;
                 ((Struct_140ddef10_filter_2*)filter)->unk8B = oldAlpha;
 
-                if (a1->NArgs > 3) {
-                    Val* arg3 = GASFnCall_Arg((char*)a1, 3);
-                    float alpha = GASValue_ToNumber(arg3, (char*)a1->Env);
+                if (fnCall->NArgs > 3) {
+                    Val* alphaArg = GASFnCall_Arg((char*)fnCall, 3);
+                    float alpha = GASValue_ToNumber(alphaArg, (char*)fnCall->Env);
                     ((Struct_140ddef10_filter_2*)filter)->unk8B = (uint8_t)(int)(alpha * 255.0f);
 
-                    if (a1->NArgs > 4) {
-                        Val* arg4 = GASFnCall_Arg((char*)a1, 4);
-                        float blurX = GASValue_ToNumber(arg4, (char*)a1->Env);
+                    if (fnCall->NArgs > 4) {
+                        Val* blurXArg = GASFnCall_Arg((char*)fnCall, 4);
+                        float blurX = GASValue_ToNumber(blurXArg, (char*)fnCall->Env);
                         filter->unk74 = blurX;
 
-                        if (a1->NArgs > 5) {
-                            Val* arg5 = GASFnCall_Arg((char*)a1, 5);
-                            float blurY = GASValue_ToNumber(arg5, (char*)a1->Env);
+                        if (fnCall->NArgs > 5) {
+                            Val* blurYArg = GASFnCall_Arg((char*)fnCall, 5);
+                            float blurY = GASValue_ToNumber(blurYArg, (char*)fnCall->Env);
                             filter->unk78 = blurY;
 
-                            if (a1->NArgs > 6) {
-                                Val* arg6 = GASFnCall_Arg((char*)a1, 6);
-                                float strength = GASValue_ToNumber(arg6, (char*)a1->Env);
+                            if (fnCall->NArgs > 6) {
+                                Val* strengthArg = GASFnCall_Arg((char*)fnCall, 6);
+                                float strength = GASValue_ToNumber(strengthArg, (char*)fnCall->Env);
                                 filter->unk90 = strength;
 
-                                if (a1->NArgs > 7) {
-                                    Val* arg7 = GASFnCall_Arg((char*)a1, 7);
-                                    filter->unk7C = (int32_t)(int64_t)GASValue_ToNumber(arg7, (char*)a1->Env);
+                                if (fnCall->NArgs > 7) {
+                                    Val* qualityArg = GASFnCall_Arg((char*)fnCall, 7);
+                                    filter->unk7C = (int32_t)(int64_t)GASValue_ToNumber(qualityArg, (char*)fnCall->Env);
 
-                                    if (a1->NArgs > 8) {
-                                        Val* arg8 = GASFnCall_Arg((char*)a1, 8);
-                                        bool inner = GASValue_ToBool((char*)arg8, (long long)a1->Env);
+                                    if (fnCall->NArgs > 8) {
+                                        Val* innerArg = GASFnCall_Arg((char*)fnCall, 8);
+                                        bool inner = GASValue_ToBool((char*)innerArg, (long long)fnCall->Env);
                                         uint32_t f70 = filter->unk70;
                                         if (inner)
                                             f70 |= 0x200u;
@@ -229,9 +230,9 @@ extern "C" void sub_140ddef10(GASFnCall* a1) {
                                             f70 &= ~0x200u;
                                         filter->unk70 = f70;
 
-                                        if (a1->NArgs > 9) {
-                                            Val* arg9 = GASFnCall_Arg((char*)a1, 9);
-                                            bool knockout = GASValue_ToBool((char*)arg9, (long long)a1->Env);
+                                        if (fnCall->NArgs > 9) {
+                                            Val* knockoutArg = GASFnCall_Arg((char*)fnCall, 9);
+                                            bool knockout = GASValue_ToBool((char*)knockoutArg, (long long)fnCall->Env);
                                             uint8_t f68 = filter->unk68;
                                             uint32_t f70_2 = filter->unk70;
                                             if (knockout) {
@@ -244,9 +245,9 @@ extern "C" void sub_140ddef10(GASFnCall* a1) {
                                             filter->unk68 = f68;
                                             filter->unk70 = f70_2;
 
-                                            if (a1->NArgs > 10) {
-                                                Val* arg10 = GASFnCall_Arg((char*)a1, 10);
-                                                bool hideObj = GASValue_ToBool((char*)arg10, (long long)a1->Env);
+                                            if (fnCall->NArgs > 10) {
+                                                Val* hideObjectArg = GASFnCall_Arg((char*)fnCall, 10);
+                                                bool hideObj = GASValue_ToBool((char*)hideObjectArg, (long long)fnCall->Env);
                                                 uint8_t f68_2 = filter->unk68;
                                                 uint32_t f70_3 = filter->unk70;
                                                 if (hideObj) {
@@ -270,7 +271,7 @@ extern "C" void sub_140ddef10(GASFnCall* a1) {
         }
     }
 
-    char** sc = (char**)&a1->Env->StringContext_pContext;
+    char** sc = (char**)&fnCall->Env->StringContext_pContext;
     GASValueBuf val;
     char flag;
     unsigned long long* strNode;

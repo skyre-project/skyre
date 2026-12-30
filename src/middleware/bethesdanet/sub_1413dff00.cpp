@@ -5,16 +5,16 @@ extern "C" void* bnet_JsonNode_ClearChildren(void*);  // 141343410
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" long long sub_1413dff00(void** a1) {
-    long long result = (long long)bnet_JsonNode_ClearChildren(a1 + 0x2F7);
-    if (a1[0]) {
+extern "C" long long sub_1413dff00(void** self /* src: GUESS (medium) */) {
+    long long result = (long long)bnet_JsonNode_ClearChildren(self + 0x2F7);
+    if (self[0]) {
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(a1[0]);
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(self[0]);
         }
-        a1[0] = 0;
-        a1[1] = 0;
-        a1[2] = 0;
+        self[0] = 0;
+        self[1] = 0;
+        self[2] = 0;
         return 0;
     }
     return result;

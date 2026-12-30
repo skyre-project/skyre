@@ -24,8 +24,8 @@ extern "C" void BSTHashMap_CopyFrom_84950(void* dst, void* src);  // 140584950
 extern "C" char DAT_1419b3668[];
 
 // Copy-construct _Func_impl_no_alloc lambda wrapper (vtable, +8 capture, BSTArray at +0x10)
-extern "C" void* sub_140a6c980(Struct_140a6c980_src* src, Struct_140a6c980_dst* a2) {
-    Struct_140a6c980_dst* dst = a2;
+extern "C" void* sub_140a6c980(Struct_140a6c980_src* src, Struct_140a6c980_dst* dest /* src: GUESS (medium) */) {
+    Struct_140a6c980_dst* dst = dest;
     dst->unk00 = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable_3;
     dst->unk08 = src->unk08;
     BSTHashMap_CopyFrom_84950(&dst->unk10, &src->unk10);

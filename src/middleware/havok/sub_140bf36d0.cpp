@@ -12,6 +12,7 @@ extern "C" char DAT_141a09e10[];
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140bf36d0(hkaRagdollInstance* self) {
     *(void**)self = hkaRagdollInstance_vftable;
     int index = 0;
@@ -25,11 +26,11 @@ extern "C" void** sub_140bf36d0(hkaRagdollInstance* self) {
     }
     int constraintIndex = 0;
     if (self->constraints.size > 0) {
-        long long v5 = 0;
+        long long constraintOffset = 0;
         do {
-            hkReferencedObject_RemoveReference(*(RefObj**)(v5 + (char*)self->constraints.data));
+            hkReferencedObject_RemoveReference(*(RefObj**)(constraintOffset + (char*)self->constraints.data));
             ++constraintIndex;
-            v5 += 8;
+            constraintOffset += 8;
         } while (constraintIndex < self->constraints.size);
     }
     char* oldSkeleton = (char*)self->skeleton;

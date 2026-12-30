@@ -13,11 +13,12 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" void hkStringPtr_dtor(void*);  // 140aa77d0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkxMaterialEffect* sub_140c48a90(hkxMaterialEffect* self, unsigned char flags, unsigned int a3, hkpSimulationIsland* a4) {
-    unsigned int v4 = self->data.capacityAndFlags;
+    unsigned int capFlags = self->data.capacityAndFlags;
     self->data.size = 0;
-    if ((int)v4 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->data.data, v4 & 0x3FFFFFFF);
+    if ((int)capFlags >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->data.data, capFlags & 0x3FFFFFFF);
     }
     self->data.data = 0;
     self->data.capacityAndFlags = 0x80000000u;
@@ -29,10 +30,10 @@ extern "C" hkxMaterialEffect* sub_140c48a90(hkxMaterialEffect* self, unsigned ch
         ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x30);
         return self;
     }
-    unsigned short v7 = self->memSizeAndFlags;
-    unsigned int v8 = (v7 == 0xFFFF) ? 0x30u : (unsigned int)v7;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned int blockBytes = (memSize == 0xFFFF) ? 0x30u : (unsigned int)memSize;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* o = Value->heap;
-    o->blockFree(self, v8);
+    o->blockFree(self, blockBytes);
     return self;
 }

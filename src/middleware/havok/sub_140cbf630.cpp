@@ -63,19 +63,19 @@ extern "C" void** sub_140cbf630(hkPackfileData* self) {
             offset += 8;
         } while (index < (int)self->unk60);
     }
-    int v6 = 0;
+    int entryIdx = 0;
     if ((int)self->unk70 > 0) {
-        long long v7 = 0;
+        long long entryOffset = 0;
         do {
             char* base = (char*)(void*)self->unk68;
-            unsigned v9 = *(unsigned*)&((Struct_140cbf630_base*)((char*)base + v7))->unk08;
-            void* v10 = *(void**)(base + v7);
+            unsigned entrySize = *(unsigned*)&((Struct_140cbf630_base*)((char*)base + entryOffset))->unk08;
+            void* blockMem = *(void**)(base + entryOffset);
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* o = tls->heap;
-            o->blockFree(v10, v9);
-            ++v6;
-            v7 += 0x10;
-        } while (v6 < (int)self->unk70);
+            o->blockFree(blockMem, entrySize);
+            ++entryIdx;
+            entryOffset += 0x10;
+        } while (entryIdx < (int)self->unk70);
     }
     void* unk18 = (void*)self->unk18;
     Struct_140cbf630_tls* tls = (Struct_140cbf630_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

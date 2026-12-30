@@ -212,8 +212,9 @@ __forceinline float sqrt_ss(float a) {
 }  // namespace
 
 struct Opaque_140bcedb0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) */, Struct_140bcedb0_a2* object /* src: GUESS (low) */, Opaque_140bcedb0_a3* cameraPosition /* src: GUESS (medium) */) {
-    bool v37;
+    bool levelFlag;
     long long context[20];
 
     self->unk249 = object->unk2E;
@@ -236,7 +237,7 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
     self->unk1EC = unk1EC;
 
     unsigned short bp = (unk1EC <= unk1E8);
-    v37 = true;
+    levelFlag = true;
 
     unsigned neg_max_bits = 0xFF7FFFFF;
     float neg_max = *(float*)&neg_max_bits;
@@ -249,7 +250,7 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
             (char*)self,
             (float*)object->unk18,
             object->unk2C,
-            &v37,
+            &levelFlag,
             object->unk28);
         self->unk246 = 0;
     } else {
@@ -337,8 +338,8 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
 
     if (BShkbAnimationGraph_IsRagdollInWorld((char*)self) && !self->unk243) {
         bhkSerializable* unk238 = (bhkSerializable*)self->unk238;
-        char* v26 = (char*)unk238->GetWorld2();
-        hkbContext_ctor((char*)context, (char*)&self->unkC0, v26, nullptr, 0);
+        char* worldPtr = (char*)unk238->GetWorld2();
+        hkbContext_ctor((char*)context, (char*)&self->unkC0, worldPtr, nullptr, 0);
         ((void (*)(char*, void*))hkbRagdollDriver_preGenerate)((char*)self->unkF0, context);
         GraphPhysicsStepListener_AddGraphToUpdate(g_GraphPhysicsStepListener, (char*)self);
         bhkWorld_AddPhysicsStepListener((char*)self->unk238, g_GraphPhysicsStepListener);
@@ -355,7 +356,7 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
                 (char*)self,
                 (float*)object->unk18,
                 object->unk2C,
-                &v37,
+                &levelFlag,
                 object->unk28);
         }
         self->unk240 = boneCount;
@@ -378,13 +379,13 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
     }
 
     if (bFootIK_Animation) {
-        Struct_140bcedb0_p110* p110 = (Struct_140bcedb0_p110*)self->unk110;
-        Struct_140bcedb0_v34* unk40 = p110->unk40;
+        Struct_140bcedb0_p110* charSetup = (Struct_140bcedb0_p110*)self->unk110;
+        Struct_140bcedb0_v34* unk40 = charSetup->unk40;
         if (unk40 && unk40->unk88) {
-            char* p100 = (char*)self->unk100;
-            if (p100 && self->unk218) {
-                hkbFootIkDriver_setTimestep(p100, object->unk00);
-                self->unk249 = (object->unk2E != 0 && v37);
+            char* footIk = (char*)self->unk100;
+            if (footIk && self->unk218) {
+                hkbFootIkDriver_setTimestep(footIk, object->unk00);
+                self->unk249 = (object->unk2E != 0 && levelFlag);
             }
         }
     }

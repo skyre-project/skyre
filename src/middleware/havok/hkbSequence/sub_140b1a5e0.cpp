@@ -50,11 +50,11 @@ struct HkArrayInt {
 };
 }  // namespace
 
-extern "C" void sub_140b1a5e0(hkbSequence* a1, Struct_140b1a5e0_internalStateOut* internalStateOut /* name src: FO4_PDB */) {
-    ((HkArrayInt*)&internalStateOut->unk10)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & a1->nextSampleEvents.data);
-    ((HkArrayInt*)&internalStateOut->unk20)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & a1->nextSampleReals.data);
-    ((HkArrayInt*)&internalStateOut->unk30)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & a1->nextSampleBools.data);
-    ((HkArrayInt*)&internalStateOut->unk40)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & a1->nextSampleInts.data);
-    internalStateOut->unk50 = *(int*)&a1->time;
-    internalStateOut->unk54 = *(char*)&a1->isEnabled;
+extern "C" void sub_140b1a5e0(hkbSequence* self /* src: GUESS (high) */, Struct_140b1a5e0_internalStateOut* internalStateOut /* name src: FO4_PDB */) {
+    ((HkArrayInt*)&internalStateOut->unk10)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & self->nextSampleEvents.data);
+    ((HkArrayInt*)&internalStateOut->unk20)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & self->nextSampleReals.data);
+    ((HkArrayInt*)&internalStateOut->unk30)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & self->nextSampleBools.data);
+    ((HkArrayInt*)&internalStateOut->unk40)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & self->nextSampleInts.data);
+    internalStateOut->unk50 = *(int*)&self->time;
+    internalStateOut->unk54 = *(char*)&self->isEnabled;
 }

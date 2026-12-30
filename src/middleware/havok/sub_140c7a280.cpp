@@ -44,9 +44,10 @@ extern "C" char DAT_141a19a50[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned int);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c7a280(void* bodyA /* src: GUESS (medium) */, void* bodyB /* src: GUESS (medium) */, Struct_140c7a280_a3* input /* src: GUESS (medium) */, void* mgr /* src: GUESS (medium) */) {
-    float v5 = input->unk10;
-    if (v5 >= ((Struct_140c7a280_a1*)(*(char**)bodyA))->unk3C * 1.999f || v5 >= ((Struct_140c7a280_a2*)(*(char**)bodyB))->unk3C * 1.999f) {
+    float tolerance = input->unk10;
+    if (tolerance >= ((Struct_140c7a280_a1*)(*(char**)bodyA))->unk3C * 1.999f || tolerance >= ((Struct_140c7a280_a2*)(*(char**)bodyB))->unk3C * 1.999f) {
         return hkpGskfAgent_createGskfAgent(bodyA, bodyB, input, mgr);
     }
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

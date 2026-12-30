@@ -41,47 +41,48 @@ struct SrcArr {
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140c41000(ArrData* a1, SrcArr* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c41000(ArrData* dstArr /* src: GUESS (medium) */, SrcArr* srcList /* src: GUESS (medium) */) {
     int i = 0;
-    if (a2->count > 0) {
+    if (srcList->count > 0) {
         size_t off = 0;
         do {
-            Struct_140c41000_v6* v6 = (Struct_140c41000_v6*)((Struct_140c41000_off*)(*(char**)((char*)a2->data + off)))->unk18;
-            int r = ((hkpConstraintData*)v6)->getType();
+            Struct_140c41000_v6* constraintRef = (Struct_140c41000_v6*)((Struct_140c41000_off*)(*(char**)((char*)srcList->data + off)))->unk18;
+            int r = ((hkpConstraintData*)constraintRef)->getType();
             if (r != 2) {
                 if (r == 7) {
-                    int n = a1->count;
-                    int cap = a1->cap & 0x3fffffff;
+                    int n = dstArr->count;
+                    int cap = dstArr->cap & 0x3fffffff;
                     if (cap < n + 5) {
                         int nc = n + 5;
                         int t = 2 * cap;
                         if (nc < t) nc = t;
-                        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, a1, nc, 4);
+                        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, dstArr, nc, 4);
                     }
-                    a1->count += 5;
-                    int* d = (int*)a1->data;
-                    d[n] = v6->unk14C;
-                    d[n + 1] = v6->unk160;
-                    d[n + 2] = v6->unk15C;
-                    d[n + 3] = v6->unk138;
-                    d[n + 4] = v6->unk134;
+                    dstArr->count += 5;
+                    int* d = (int*)dstArr->data;
+                    d[n] = constraintRef->unk14C;
+                    d[n + 1] = constraintRef->unk160;
+                    d[n + 2] = constraintRef->unk15C;
+                    d[n + 3] = constraintRef->unk138;
+                    d[n + 4] = constraintRef->unk134;
                 }
             } else {
-                int n = a1->count;
-                int cap = a1->cap & 0x3fffffff;
+                int n = dstArr->count;
+                int cap = dstArr->cap & 0x3fffffff;
                 if (cap < n + 2) {
                     int nc = n + 2;
                     int t = 2 * cap;
                     if (nc < t) nc = t;
-                    hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, a1, nc, 4);
+                    hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, dstArr, nc, 4);
                 }
-                a1->count += 2;
-                int* d = (int*)a1->data;
-                d[n] = v6->unkEC;
-                d[n + 1] = v6->unkE8;
+                dstArr->count += 2;
+                int* d = (int*)dstArr->data;
+                d[n] = constraintRef->unkEC;
+                d[n + 1] = constraintRef->unkE8;
             }
             ++i;
             off += 8;
-        } while (i < a2->count);
+        } while (i < srcList->count);
     }
 }

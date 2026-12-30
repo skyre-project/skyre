@@ -28,7 +28,7 @@ extern "C" void hkScanReportUtil_memorySizeToText(void* p, unsigned n, void* out
 extern "C" char DAT_1420bce00[];
 
 struct Opaque_140ac0630_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140ac0630(Opaque_140ac0630_a1* a1, Struct_140ac0630_a2* a2) {
+extern "C" void* sub_140ac0630(Opaque_140ac0630_a1* a1, Struct_140ac0630_a2* source /* src: GUESS (medium) */) {
     // retail rsp+0x20..0x130: ONE inplace string buffer {data +0, size +8, capacity|flags +0xC, inline 0x80 bytes +0x10}
     // followed by a second 0x80-byte inline area (+0x90) that sub_140aaebb0's result is pointed at. The capacity word
     // was a separate local (recneighbour_audit, 2026-11-22): the callees grow the buffer through the record pointer,
@@ -48,7 +48,7 @@ extern "C" void* sub_140ac0630(Opaque_140ac0630_a1* a1, Struct_140ac0630_a2* a2)
     o->unk00 = sb.inl2;
     o->unk08 = 0x80;
     o->unk0C = 0x80000080;
-    hkScanReportUtil_memorySizeToText(a2->unk00, a2->unk08, &sb);
+    hkScanReportUtil_memorySizeToText(source->unk00, source->unk08, &sb);
     hkOstream_isOk(a1, &sb);
     sb.size = 0;
     if (sb.capFlags >= 0)

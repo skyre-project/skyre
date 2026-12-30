@@ -42,10 +42,11 @@ struct Struct_140da6060_a1 {
 static_assert(sizeof(Struct_140da6060_a1) == 0x40, "Struct_140da6060_a1 layout");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140da6060(GASFnCall* fnCall) {
     if (fnCall->NArgs > 0) {
-        long long v2 = GASFnCall_Arg((char*)fnCall, 0);
-        GVClass_141a327d8* pointObject = (GVClass_141a327d8*)GASValue_ToObject((char*)v2, (long long*)fnCall->Env);
+        long long pointArgValue = GASFnCall_Arg((char*)fnCall, 0);
+        GVClass_141a327d8* pointObject = (GVClass_141a327d8*)GASValue_ToObject((char*)pointArgValue, (long long*)fnCall->Env);
         if (pointObject) {
             if (GASFnCall_CheckThisPtr((void**)fnCall, 0x11)) {
                 long long thisPtr = (long long)fnCall->ThisPtr;
@@ -56,17 +57,17 @@ extern "C" void sub_140da6060(GASFnCall* fnCall) {
                 if (!thisPtr)
                     thisRectangle = 0;
                 long long environment = (long long)fnCall->Env;
-                // splitlocal_fix: retail stack record rsp+0x30..0x50 {v18 +0x0, v19 +0x10} as ONE object (were separate locals)
+                // splitlocal_fix: retail stack record rsp+0x30..0x50 {v18 +0x0, upperCorner +0x10} as ONE object (were separate locals)
                 alignas(16) unsigned char slf_v18[0x0 + 0x20];
                 using slf_v18_t0 = double[2];
                 slf_v18_t0& rectangleBounds = *reinterpret_cast<slf_v18_t0*>(slf_v18 + 0x0 + 0x0);
                 static_assert(sizeof(slf_v18_t0) <= 0x10, "splitlocal_fix: v18 overruns its retail slot");
                 using slf_v18_t1 = __m128d;
-                slf_v18_t1& v19 = *reinterpret_cast<slf_v18_t1*>(slf_v18 + 0x0 + 0x10);
-                static_assert(sizeof(slf_v18_t1) <= 0x10, "splitlocal_fix: v19 overruns its retail slot");
+                slf_v18_t1& upperCorner = *reinterpret_cast<slf_v18_t1*>(slf_v18 + 0x0 + 0x10);
+                static_assert(sizeof(slf_v18_t1) <= 0x10, "splitlocal_fix: upperCorner overruns its retail slot");
                 rectangleBounds[0] = 0.0;
                 rectangleBounds[1] = 0.0;
-                v19 = _mm_setzero_pd();
+                upperCorner = _mm_setzero_pd();
                 GASRectangleObject_GetProperties_a8cf0(thisRectangle, environment, rectangleBounds);
                 GFxObject_GetPointProperties_af0a0((long long)fnCall->Env, (char*)pointObject, objs);
                 if ((*(int (**)(char*))((Struct_140da6060_unk20*)pointObject->unk20)->unk10)((char*)&pointObject->unk20) == 0x10 ||
@@ -74,17 +75,17 @@ extern "C" void sub_140da6060(GASFnCall* fnCall) {
                     double pointCoordinates[2];
                     GASPointObject_GetProperties_af2a0(pointObject, (long long)fnCall->Env, pointCoordinates);
                     double pointX = pointCoordinates[0];
-                    if (pointCoordinates[0] == _mm_cvtsd_f64(v19)) {
+                    if (pointCoordinates[0] == _mm_cvtsd_f64(upperCorner)) {
                         pointX = pointCoordinates[0] + 1.0;
                         pointCoordinates[0] = pointX;
                     }
                     double pointY = pointCoordinates[1];
-                    double bottomEdge = _mm_cvtsd_f64(_mm_unpackhi_pd(v19, v19));
+                    double bottomEdge = _mm_cvtsd_f64(_mm_unpackhi_pd(upperCorner, upperCorner));
                     if (pointCoordinates[1] == bottomEdge) {
                         pointY = pointCoordinates[1] + 1.0;
                         pointCoordinates[1] = pointY;
                     }
-                    bool isContained = _mm_cvtsd_f64(v19) >= pointX && pointX >= rectangleBounds[0] && bottomEdge >= pointY && pointY >= rectangleBounds[1];
+                    bool isContained = _mm_cvtsd_f64(upperCorner) >= pointX && pointX >= rectangleBounds[0] && bottomEdge >= pointY && pointY >= rectangleBounds[1];
                     unsigned char* result = (unsigned char*)fnCall->Result;
                     GASValue_DropRefs(result);
                     result[8] = isContained;

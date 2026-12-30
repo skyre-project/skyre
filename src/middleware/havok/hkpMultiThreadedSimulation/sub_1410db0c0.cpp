@@ -18,11 +18,12 @@ extern "C" long long hkpSingleThreadedJobsOnIsland_cpuBroadPhaseJob(void*, void*
 extern "C" long long hkCpuAgentSectorJob(void*, void*, void*);  // 14110ba80
 extern "C" long long hkCpuPostCollideJob(void*, void*, Struct_1410db0c0*);  // 14110c490
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_1410db0c0(hkJobQueue* self, Struct_1410db0c0* jobQueue) {
-    char v4 = 0;
+    char jobFlag = 0;
     switch (jobQueue->unk00) {
     case 0:
-        return integrateJob(jobQueue->unk28, self, jobQueue, &v4);
+        return integrateJob(jobQueue->unk28, self, jobQueue, &jobFlag);
     case 1:
         return hkCpuBuildAccumulatorsJob(jobQueue->unk28, self, jobQueue);
     case 3:

@@ -19,8 +19,9 @@ struct Struct_1411a4740_arr {
 };
 static_assert(sizeof(Struct_1411a4740_arr) == 0x10, "Struct_1411a4740_arr layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1411a4740(Struct_1411a4740_self* self) {
-    void* v2 = (*(void* (**)(void*))(*(char**)self + 0x30))(self);
+    void* queryTarget = (*(void* (**)(void*))(*(char**)self + 0x30))(self);
     if (*(char*)&self->unk28) {
         Struct_1411a4740_arr* arr = (Struct_1411a4740_arr*)self->unk30;
         unsigned int i = 0;
@@ -28,7 +29,7 @@ extern "C" bool sub_1411a4740(Struct_1411a4740_self* self) {
             do {
                 char* data = (char*)arr->unk00;
                 void* elem = ((void**)data)[(unsigned long long)i];
-                bool r = (*(bool (**)(void*, void*))(*(char**)elem + 0x10))(elem, v2);
+                bool r = (*(bool (**)(void*, void*))(*(char**)elem + 0x10))(elem, queryTarget);
                 if (r) return true;
                 arr = (Struct_1411a4740_arr*)self->unk30;
                 i++;
@@ -36,6 +37,6 @@ extern "C" bool sub_1411a4740(Struct_1411a4740_self* self) {
         }
         return false;
     }
-    void* v7 = self->unk30;
-    return v7 && (*(bool (**)(void*, void*))(*(char**)v7 + 0x10))(v7, v2);
+    void* singleHandler = self->unk30;
+    return singleHandler && (*(bool (**)(void*, void*))(*(char**)singleHandler + 0x10))(singleHandler, queryTarget);
 }

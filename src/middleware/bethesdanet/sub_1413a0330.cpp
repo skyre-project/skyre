@@ -11,15 +11,16 @@ extern "C" void std_Uninitialized_copy_0x88(char* a, char* b, char* c, char** d)
 extern "C" char* (*DAT_143356368)(long long);
 extern "C" void (*DAT_143356370)(char*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_1413a0330(char** allocator /* src: GUESS (medium) */, long long capacity /* src: GUESS (low) */) {
     long long usedCount = (long long)(allocator[1] - allocator[0]) / 0x88;
     long long off = 0x88 * capacity;
-    char* v6 = g_bnet_ModDetails_dtor_pItem(off);
+    char* newStorage = g_bnet_ModDetails_dtor_pItem(off);
     try {
-        std_Uninitialized_copy_0x88(allocator[0], allocator[1], v6, allocator);
+        std_Uninitialized_copy_0x88(allocator[0], allocator[1], newStorage, allocator);
     } catch (...) {
         char* newBuffer = ReturnArgument_a0250((char*)allocator);
-        sub_1413a0490(newBuffer, v6, capacity);
+        sub_1413a0490(newBuffer, newStorage, capacity);
         throw;
     }
     if (allocator[0]) {
@@ -29,8 +30,8 @@ extern "C" char* sub_1413a0330(char** allocator /* src: GUESS (medium) */, long 
                 g_bnet_ModDetails_dtor_ptr(allocator[0]);
         }
     }
-    allocator[0] = v6;
-    allocator[1] = v6 + usedCount * 0x88;
-    allocator[2] = v6 + off;
-    return v6 + off;
+    allocator[0] = newStorage;
+    allocator[1] = newStorage + usedCount * 0x88;
+    allocator[2] = newStorage + off;
+    return newStorage + off;
 }

@@ -72,21 +72,22 @@ extern "C" void GHashSetBase_GHashNode_GASString_GPtr_GASObject_add(void** out, 
 extern "C" float crt_logf(float);  // 1415a993c
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140d2f370(Struct_140d1e7a0* self /* src: GUESS (medium) */, void* a2, unsigned long long a3) {
-    if (!a3)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d2f370(Struct_140d1e7a0* self /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (medium) */, unsigned long long newCount /* src: GUESS (medium) */) {
+    if (!newCount)
         return GHashSetBase_Clear_1eaa0(self);
     unsigned long long remaining;
-    if (a3 >= 8) {
-        long long t = a3 - 1;
-        float v7 = t;
+    if (newCount >= 8) {
+        long long t = newCount - 1;
+        float logInput = t;
         if (t < 0)
-            v7 = v7 + 1.8446744e19f;
-        remaining = 1ULL << (int)(float)((float)(crt_logf(v7) / 0.69314718f) + 1.0f);
+            logInput = logInput + 1.8446744e19f;
+        remaining = 1ULL << (int)(float)((float)(crt_logf(logInput) / 0.69314718f) + 1.0f);
     } else {
         remaining = 8;
     }
-    unsigned int v16 = 0x143;
-    Struct_140d2f370_v17* object = (Struct_140d2f370_v17*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a2, 0x20 * remaining + 0x10, (int*)&v16);
+    unsigned int allocTag = 0x143;
+    Struct_140d2f370_v17* object = (Struct_140d2f370_v17*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, heapOwner, 0x20 * remaining + 0x10, (int*)&allocTag);
     object->unk00 = 0;
     object->unk08 = remaining - 1;
     if (remaining) {
@@ -99,11 +100,11 @@ extern "C" long long sub_140d2f370(Struct_140d1e7a0* self /* src: GUESS (medium)
     }
     if (self->unk00) {
         unsigned long long offset = 0;
-        unsigned long long v10 = *(unsigned long long*)&self->unk00->unk08 + 1;
+        unsigned long long slotCount = *(unsigned long long*)&self->unk00->unk08 + 1;
         do {
             char* unk00 = (char*)self->unk00;
             if (((Struct_140d2f370_unk00*)((char*)unk00 + offset))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
-                GHashSetBase_GHashNode_GASString_GPtr_GASObject_add((void**)&object, a2, unk00 + offset + 0x18,
+                GHashSetBase_GHashNode_GASString_GPtr_GASObject_add((void**)&object, heapOwner, unk00 + offset + 0x18,
                                                                     ((Struct_140d2f370_x18*)(((Struct_140d2f370_unk00_b*)((char*)unk00 + offset))->unk18))->unk14);
                 Struct_140d2f370_p* p = (Struct_140d2f370_p*)((Struct_140d2f370_unk00*)((char*)unk00 + offset))->unk28;
                 if (p) {
@@ -113,14 +114,14 @@ extern "C" long long sub_140d2f370(Struct_140d1e7a0* self /* src: GUESS (medium)
                         GRefCountBaseGC_323_ReleaseInternal((char*)p);
                     }
                 }
-                Struct_140d2f370_v14* v14 = (Struct_140d2f370_v14*)((Struct_140d2f370_unk00*)((char*)unk00 + offset))->unk18;
-                if (--v14->unk10 == 0)
-                    GASStringNode_ReleaseNode((Obj*)v14);
+                Struct_140d2f370_v14* keyNode = (Struct_140d2f370_v14*)((Struct_140d2f370_unk00*)((char*)unk00 + offset))->unk18;
+                if (--keyNode->unk10 == 0)
+                    GASStringNode_ReleaseNode((Obj*)keyNode);
                 ((Struct_140d2f370_unk00*)((char*)unk00 + offset))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
             }
             offset += 0x20;
-            --v10;
-        } while (v10);
+            --slotCount;
+        } while (slotCount);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk00);
     }
     *(long long*)&self->unk00 = (long long)object;

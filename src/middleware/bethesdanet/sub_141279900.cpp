@@ -31,9 +31,9 @@ struct Struct_141279900_a1 {
 };
 static_assert(sizeof(Struct_141279900_a1) == 0x10, "Struct_141279900_a1 layout");
 }
-extern "C" unsigned long long* sub_141279900(Struct_141279900_a1* self /* src: GUESS (medium) */, long long a2, unsigned long long* dest /* src: GUESS (medium) */) {
+extern "C" unsigned long long* sub_141279900(Struct_141279900_a1* self /* src: GUESS (medium) */, long long rangeEnd /* src: GUESS (medium) */, unsigned long long* dest /* src: GUESS (medium) */) {
     unsigned long long* dst = dest;
-    if ((long long)self != a2) {
+    if ((long long)self != rangeEnd) {
         Struct_141279900_src* src = (Struct_141279900_src*)&self->unk08;
         long long off = (char*)dest - (char*)self;
         do {
@@ -51,7 +51,7 @@ extern "C" unsigned long long* sub_141279900(Struct_141279900_a1* self /* src: G
             *(unsigned long long*)((char*)src + off + 0x20) = src->unk20;
             dst += 6;
             ++src;
-        } while ((char*)src - 8 != (char*)a2);
+        } while ((char*)src - 8 != (char*)rangeEnd);
     }
     return dst;
 }

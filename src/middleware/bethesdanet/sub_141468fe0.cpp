@@ -64,6 +64,7 @@ struct FuncMember {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t* sub_141468fe0(Struct_141468fe0_a1* self /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */) {
     Struct_141468fe0_v4* newCallback = (Struct_141468fe0_v4*)g_bnet_ModDetails_dtor_pItem(0x2C0);
     newCallback->unk00 = vtbl_141b1ca60;
@@ -80,8 +81,8 @@ extern "C" uint64_t* sub_141468fe0(Struct_141468fe0_a1* self /* src: GUESS (medi
                 TempCleanup tmp;
                 typedef long long* (*CloneFn)(long long, TempCleanup*, char*, long long);
                 CloneFn clone_fn = *(CloneFn*)(*(char**)sourceCallable + 0x18);
-                long long* v7 = clone_fn(sourceCallable, &tmp, dst_fn->storage, 0x60);
-                bnet_OwnedPointer_assign_62870(&dst_fn->ptr, v7);
+                long long* clonedCallable = clone_fn(sourceCallable, &tmp, dst_fn->storage, 0x60);
+                bnet_OwnedPointer_assign_62870(&dst_fn->ptr, clonedCallable);
             }
             void (*deleter)(long long) = src_fn->deleter;
             src_fn->deleter = nullptr;

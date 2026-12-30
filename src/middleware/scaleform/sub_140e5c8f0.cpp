@@ -42,26 +42,26 @@ extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* self, v
 extern "C" void sub_140e5c8f0(void*, void**, unsigned int);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140e5c8f0(void* a1, void** a2, unsigned int a3) {
-    Struct_140e5c8f0_self* self = (Struct_140e5c8f0_self*)a1;
+extern "C" void sub_140e5c8f0(void* item /* src: GUESS (medium) */, void** stream /* src: GUESS (medium) */, unsigned int version /* src: GUESS (medium) */) {
+    Struct_140e5c8f0_self* self = (Struct_140e5c8f0_self*)item;
     unsigned long long unk10 = 0;
-    (*(void (**)(void*, void*, int))((char*)*a2 + 0x50))(a2, &unk10, 8);
+    (*(void (**)(void*, void*, int))((char*)*stream + 0x50))(stream, &unk10, 8);
     self->unk10 = unk10;
 
     unsigned long long unk18 = 0;
-    (*(void (**)(void*, void*, int))((char*)*a2 + 0x50))(a2, &unk18, 8);
+    (*(void (**)(void*, void*, int))((char*)*stream + 0x50))(stream, &unk18, 8);
     self->unk18 = unk18;
 
     unsigned long long unk20 = 0;
-    (*(void (**)(void*, void*, int))((char*)*a2 + 0x50))(a2, &unk20, 8);
+    (*(void (**)(void*, void*, int))((char*)*stream + 0x50))(stream, &unk20, 8);
     self->unk20 = unk20;
 
     unsigned int unk28 = 0;
-    (*(void (**)(void*, void*, int))((char*)*a2 + 0x50))(a2, &unk28, 4);
+    (*(void (**)(void*, void*, int))((char*)*stream + 0x50))(stream, &unk28, 4);
     self->unk28 = unk28;
 
     unsigned int newSize = 0;
-    (*(void (**)(void*, void*, int))((char*)*a2 + 0x50))(a2, &newSize, 4);
+    (*(void (**)(void*, void*, int))((char*)*stream + 0x50))(stream, &newSize, 4);
     unsigned long long copy = newSize;
     unsigned long long unk38 = self->unk38;
     GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&self->unk30, &self->unk30, newSize);
@@ -75,9 +75,9 @@ extern "C" void sub_140e5c8f0(void* a1, void** a2, unsigned int a3) {
     }
 
     for (unsigned long long i = 0; i < self->unk38; ++i) {
-        int v25 = 2;
+        int statId = 2;
         GMemoryHeap* mm = GMemory_pGlobalHeap;
-        Struct_140e5c8f0_v16* object = (Struct_140e5c8f0_v16*)mm->vtbl->AllocAutoHeap_E(mm, a1, 0x48, &v25);
+        Struct_140e5c8f0_v16* object = (Struct_140e5c8f0_v16*)mm->vtbl->AllocAutoHeap_E(mm, item, 0x48, &statId);
         if (object) {
             object->unk08 = 0;
             object->unk10 = 0;
@@ -102,6 +102,6 @@ extern "C" void sub_140e5c8f0(void* a1, void** a2, unsigned int a3) {
         if (old)
             RefCountImpl_Release(old);
         *slot = object;
-        sub_140e5c8f0(((void**)(self->unk30))[i], a2, a3);
+        sub_140e5c8f0(((void**)(self->unk30))[i], stream, version);
     }
 }

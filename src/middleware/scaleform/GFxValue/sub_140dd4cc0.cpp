@@ -138,7 +138,7 @@ struct GFxValueLocal {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* imeManager /* src: GUESS (low) */, GFxMovieView* root /* src: GUESS (low) */, GFxASCharacter* oldFocus /* src: GUESS (low) */, GFxASCharacter* newFocus /* src: GUESS (low) */, GFxASCharacter* a5) {
+extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* imeManager /* src: GUESS (low) */, GFxMovieView* root /* src: GUESS (low) */, GFxASCharacter* oldFocus /* src: GUESS (low) */, GFxASCharacter* newFocus /* src: GUESS (low) */, GFxASCharacter* startNode /* src: GUESS (low) */) {
     (void)(int64_t)root;
     unsigned int flags = 0;
     uint64_t pathBuf = 0;
@@ -186,33 +186,33 @@ extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* imeManager /* src: GUESS
         GFxIMEManager_DoFinalize(imeManager);
         goto check_a4_state;
     } else {
-        Struct_140dd4cc0_cur* cur = (Struct_140dd4cc0_cur*)a5;
-        if (!a5) {
+        Struct_140dd4cc0_cur* cur = (Struct_140dd4cc0_cur*)startNode;
+        if (!startNode) {
             GFxIMEManager_DoFinalize(imeManager);
             expectedState = 0;
         } else {
             GString_ctor_fc9d0(&pathBuf);
             GFxASCharacter_GetAbsolutePath((long long)cur, (long long)&pathBuf);
             if (!((uint8_t (*)(GFxIMEManager*, uint64_t))imeManager->vtbl->IsCandidateList)(imeManager, (pathBuf & ~3ULL) + 0xC)) {
-                char v31[40];
-                v31[0] = 0;
+                char matchBuffer[40];
+                matchBuffer[0] = 0;
                 do {
                     unsigned int curFlags = flags | 1;
-                    Struct_140dd4cc0_v14* v14 = (Struct_140dd4cc0_v14*)(*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
+                    Struct_140dd4cc0_v14* environment = (Struct_140dd4cc0_v14*)(*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
                     Struct_140dd4cc0_strLang* strLang = (Struct_140dd4cc0_strLang*)GASStringManager_CreateConstStringNode(
-                        ((Struct_140dd4cc0_unkF0*)v14->unkF0)->unk4F8, "isLanguageBar", 0xD, 0);
+                        ((Struct_140dd4cc0_unkF0*)environment->unkF0)->unk4F8, "isLanguageBar", 0xD, 0);
                     ++strLang->unk10;
-                    int64_t v15 = (*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
+                    int64_t langContext = (*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
                     bool matched = true;
                     Struct_140dd4cc0_strStatus* strStatus = nullptr;
-                    if (!(*(uint8_t(__fastcall**)(uint64_t*, int64_t, unsigned long long**, char*))(cur->unk98)->unk58)((uint64_t*)&cur->unk98, v15 + 0xF0, (unsigned long long**)&strLang, v31)) {
+                    if (!(*(uint8_t(__fastcall**)(uint64_t*, int64_t, unsigned long long**, char*))(cur->unk98)->unk58)((uint64_t*)&cur->unk98, langContext + 0xF0, (unsigned long long**)&strLang, matchBuffer)) {
                         curFlags |= 2;
-                        Struct_140dd4cc0_v16* v16 = (Struct_140dd4cc0_v16*)(*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
+                        Struct_140dd4cc0_v16* statusEnv = (Struct_140dd4cc0_v16*)(*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
                         strStatus = (Struct_140dd4cc0_strStatus*)GASStringManager_CreateConstStringNode(
-                            ((Struct_140dd4cc0_unkF0_2*)v16->unkF0)->unk4F8, "isStatusWindow", 0xE, 0);
+                            ((Struct_140dd4cc0_unkF0_2*)statusEnv->unkF0)->unk4F8, "isStatusWindow", 0xE, 0);
                         ++strStatus->unk10;
-                        int64_t v17 = (*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
-                        if (!(*(uint8_t(__fastcall**)(uint64_t*, int64_t, unsigned long long**, char*))(cur->unk98)->unk58)((uint64_t*)&cur->unk98, v17 + 0xF0, (unsigned long long**)&strStatus, v31)) {
+                        int64_t statusCtx = (*(int64_t(__fastcall**)(uint64_t*))(cur->unk00)->unkE0)((uint64_t*)cur);
+                        if (!(*(uint8_t(__fastcall**)(uint64_t*, int64_t, unsigned long long**, char*))(cur->unk98)->unk58)((uint64_t*)&cur->unk98, statusCtx + 0xF0, (unsigned long long**)&strStatus, matchBuffer)) {
                             matched = false;
                         }
                     }
@@ -229,7 +229,7 @@ extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* imeManager /* src: GUESS
                             GASStringNode_ReleaseNode(o);
                     }
                     if (matched) {
-                        GASValue_dtor(v31);
+                        GASValue_dtor(matchBuffer);
                         goto return_a3;
                     }
                     cur = cur->unk30;
@@ -237,10 +237,10 @@ extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* imeManager /* src: GUESS
 
                 if (((uint8_t (*)(GFxIMEManager*, uint64_t))imeManager->vtbl->IsStatusWindow)(imeManager, (pathBuf & ~3ULL) + 0xC) ||
                     ((uint8_t (*)(GFxIMEManager*, uint64_t))imeManager->vtbl->IsLangBar)(imeManager, (pathBuf & ~3ULL) + 0xC)) {
-                    GASValue_dtor(v31);
+                    GASValue_dtor(matchBuffer);
                     goto return_a3;
                 }
-                GASValue_dtor(v31);
+                GASValue_dtor(matchBuffer);
                 {
                     uint64_t base = pathBuf & ~3ULL;
                     if (_InterlockedExchangeAdd(&((GString__DataDesc*)base)->RefCount, -1) == 1) {

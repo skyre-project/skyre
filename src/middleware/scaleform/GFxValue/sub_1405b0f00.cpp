@@ -25,16 +25,17 @@ extern "C" void ContentMenu_StartLogin(char* a, char* b);  // 14056ffd0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_1405b0f00() {
     unsigned int result = g_ModManagerMenu_Call_int_2 & 0x8f;
     if ((unsigned char)result == 8) {
         ModManagerMenu_ProcessInitDataEvents();
         if (ContentMenu_TestFlags(g_ContentMenu, (char*)1) && !ContentMenu_TestFlags(g_ContentMenu, (char*)0x10) && g_pTESDataHandler && (!g_ModManagerMenu_AdvanceMovie_flag || g_MainInitializeAfterDataLoad_flag)) {
-            void* v6[9];
-            v6[0] = std_void_BSPlatform_BNetResult_vftable;
-            v6[1] = (void*)ModManagerMenu_OnLoginDone;
-            v6[7] = v6;
-            ContentMenu_StartLogin(g_ContentMenu, (char*)v6);
+            void* callback[9];
+            callback[0] = std_void_BSPlatform_BNetResult_vftable;
+            callback[1] = (void*)ModManagerMenu_OnLoginDone;
+            callback[7] = callback;
+            ContentMenu_StartLogin(g_ContentMenu, (char*)callback);
         }
         if (ContentMenu_TestFlags(g_ContentMenu, (char*)4) && g_MainInitializeAfterDataLoad_flag && !g_ModManagerMenu_DeleteObject_byte)
             ModManagerMenu_Close();

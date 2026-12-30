@@ -5,9 +5,10 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* ClaimSessionRequest_ctor(void*, void*, void*);  // 141435180
 extern "C" void bnet_DeleteSessionTokenRequest_b0f60(char* self);  // 1413b0f60
 
-extern "C" void* sub_1413b0e20(void** a1, void** a2, void* a3) {
-    void* v6 = g_bnet_ModDetails_dtor_pItem(0x23048);
-    a1[0] = ClaimSessionRequest_ctor(v6, *a2, a3);
-    a1[1] = (void*)bnet_DeleteSessionTokenRequest_b0f60;
-    return a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413b0e20(void** out /* src: GUESS (medium) */, void** sessionRef /* src: GUESS (medium) */, void* a3) {
+    void* requestMemory = g_bnet_ModDetails_dtor_pItem(0x23048);
+    out[0] = ClaimSessionRequest_ctor(requestMemory, *sessionRef, a3);
+    out[1] = (void*)bnet_DeleteSessionTokenRequest_b0f60;
+    return out;
 }

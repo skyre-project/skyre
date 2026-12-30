@@ -23,7 +23,7 @@ struct Struct_141395f90_v4 {
 static_assert(sizeof(Struct_141395f90_v4) == 0x80, "Struct_141395f90_v4 layout");
 }
 
-extern "C" long long FixedString_FixedString_Move_86720(long long dst, long long a2);  // 141386720
+extern "C" long long FixedString_FixedString_Move_86720(long long dst, long long source);  // 141386720
 extern "C" char** std_shared_ptr_shared_ptr_FromAt18(void* self, void* out);  // 141305a30
 extern "C" unsigned long long bnet_Session_GetNotifications(char* a);  // 141308a40
 extern "C" void bnet_NotificationUser_OnResumed(unsigned long long self);  // 141398430
@@ -49,17 +49,17 @@ struct Payload {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_141395f90(Struct_141395f90_a1* a1, uint64_t* a2) {
+extern "C" void sub_141395f90(Struct_141395f90_a1* self /* src: GUESS (medium) */, uint64_t* source /* src: GUESS (medium) */) {
     Payload local;
-    local.f0 = a2[0];
-    local.f10 = a2[2];
-    FixedString_FixedString_Move_86720((long long)local.buf, (long long)(a2 + 3));
-    local.f238 = a2[0x47];
+    local.f0 = source[0];
+    local.f10 = source[2];
+    FixedString_FixedString_Move_86720((long long)local.buf, (long long)(source + 3));
+    local.f238 = source[0x47];
 
-    Struct_141395f90_v4* v4 = (Struct_141395f90_v4*)a1->unk08;
+    Struct_141395f90_v4* userObject = (Struct_141395f90_v4*)self->unk08;
     if (local.f10 == 0) {
         SharedPtr sp;
-        char* p = *std_shared_ptr_shared_ptr_FromAt18(&v4->unk28, &sp);
+        char* p = *std_shared_ptr_shared_ptr_FromAt18(&userObject->unk28, &sp);
         unsigned long long notifications = bnet_Session_GetNotifications(p);
         volatile long* ctrl = sp.ctrl;
         if (ctrl) {
@@ -71,13 +71,13 @@ extern "C" void sub_141395f90(Struct_141395f90_a1* a1, uint64_t* a2) {
             }
         }
         bnet_NotificationUser_OnResumed(notifications);
-        _InterlockedExchange8((volatile char*)&v4->unk78, 1);
+        _InterlockedExchange8((volatile char*)&userObject->unk78, 1);
     } else {
         long long freq = crt_Query_perf_frequency();
         long long counter = crt_Query_perf_counter();
         long long sec = (counter / freq) * 1000000000LL;
         long long nsec = (counter % freq) * 1000000000LL / freq;
-        v4->unk20 = sec + nsec;
+        userObject->unk20 = sec + nsec;
     }
 
     if (local.buf[0] && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

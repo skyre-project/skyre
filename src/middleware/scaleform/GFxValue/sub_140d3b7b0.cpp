@@ -6,6 +6,7 @@
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GArrayDataBase_Reserve_3b710(Struct_140d3b710* rcx, void* rdx, unsigned long long r8);
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d3b7b0(Struct_140d3b710* self, unsigned long long n) {
     unsigned long long oldSize = self->unk08;
     if (n >= oldSize) {
@@ -13,13 +14,13 @@ extern "C" void sub_140d3b7b0(Struct_140d3b710* self, unsigned long long n) {
             goto set_size;
         GArrayDataBase_Reserve_3b710(self, self, n + (n >> 2));
     } else {
-        void** v5 = (void**)(&((unsigned long long*)self->unk00)[oldSize - 1]);
+        void** tailSlot = (void**)(&((unsigned long long*)self->unk00)[oldSize - 1]);
         unsigned long long cnt = oldSize - n;
         if (oldSize != n) {
             do {
-                if (*v5)
-                    GRefCountNTSImpl_Release(*v5);
-                v5 -= 1;
+                if (*tailSlot)
+                    GRefCountNTSImpl_Release(*tailSlot);
+                tailSlot -= 1;
                 --cnt;
             } while (cnt);
         }

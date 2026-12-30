@@ -11,8 +11,8 @@ struct alignas(16) V128_c67250 {
 extern "C" void hkMapBase_hkDataObject_Handle_hkDataObject_Handle_insert_67350(long long, void*, void*, void*);  // 140c67350
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140c67250(long long a1, V128_c67250* key /* src: GUESS (medium) */, V128_c67250* value /* src: GUESS (medium) */) {
+extern "C" void sub_140c67250(long long table /* src: GUESS (medium) */, V128_c67250* key /* src: GUESS (medium) */, V128_c67250* value /* src: GUESS (medium) */) {
     V128_c67250 valueCopy = *value;
     V128_c67250 keyCopy = *key;
-    hkMapBase_hkDataObject_Handle_hkDataObject_Handle_insert_67350(a1, hkContainerHeapAllocator_s_alloc, &keyCopy, &valueCopy);
+    hkMapBase_hkDataObject_Handle_hkDataObject_Handle_insert_67350(table, hkContainerHeapAllocator_s_alloc, &keyCopy, &valueCopy);
 }

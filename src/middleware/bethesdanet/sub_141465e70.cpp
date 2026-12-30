@@ -14,12 +14,12 @@ static_assert(sizeof(Struct_141465e70_a1) == 0x90, "Struct_141465e70_a1 layout")
 
 extern "C" long long bnet_AsyncOperationProxy_IsPending(char* self);  // 1412ed8d0
 
-extern "C" bool sub_141465e70(Struct_141465e70_a1* a1) {
-    if (*(char*)&a1->unk10) {
-        if (!bnet_AsyncOperationProxy_IsPending((char*)&a1->unk60))
+extern "C" bool sub_141465e70(Struct_141465e70_a1* self /* src: GUESS (high) */) {
+    if (*(char*)&self->unk10) {
+        if (!bnet_AsyncOperationProxy_IsPending((char*)&self->unk60))
             return true;
     }
-    if (*(char*)&a1->unk88)
+    if (*(char*)&self->unk88)
         return true;
     return false;
 }

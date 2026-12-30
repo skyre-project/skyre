@@ -34,12 +34,12 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_140b01500(hkbBlenderGenerator* a1, hkbBlenderGenerator* blender /* name src: FO4_PDB */) {
-    hkbBlenderGenerator* self = a1;
+extern "C" void* sub_140b01500(hkbBlenderGenerator* dest /* src: GUESS (medium) */, hkbBlenderGenerator* blender /* name src: FO4_PDB */) {
+    hkbBlenderGenerator* self = dest;
     hkbBlenderGenerator* src = blender;
     long long i;
     long long count;
-    hkbNode_ctor((void**)a1, (char*)blender);
+    hkbNode_ctor((void**)dest, (char*)blender);
     i = 0;
     *(void**)self = hkbBlenderGenerator_vftable;
     self->referencePoseWeightThreshold = src->referencePoseWeightThreshold;
@@ -68,16 +68,16 @@ extern "C" void* sub_140b01500(hkbBlenderGenerator* a1, hkbBlenderGenerator* ble
         do {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* mm = tls->heap;
-            hkbBlenderGeneratorChild* v7 = (hkbBlenderGeneratorChild*)mm->blockAlloc(0x50u);
-            hkbBlenderGeneratorChild* v8;
-            v7->memSizeAndFlags = 0x50;
-            v8 = hkbBlenderGeneratorChild_ctor(v7, ((void**)src->children.data)[i]);
+            hkbBlenderGeneratorChild* childBlock = (hkbBlenderGeneratorChild*)mm->blockAlloc(0x50u);
+            hkbBlenderGeneratorChild* childObj;
+            childBlock->memSizeAndFlags = 0x50;
+            childObj = hkbBlenderGeneratorChild_ctor(childBlock, ((void**)src->children.data)[i]);
             if (self->children.size == (int)((unsigned int)self->children.capacityAndFlags & 0x3FFFFFFF))
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->children, 8);
             i++;
-            ((void**)self->children.data)[self->children.size] = v8;
+            ((void**)self->children.data)[self->children.size] = childObj;
             (self->children.size)++;
         } while (i < count);
     }
-    return a1;
+    return dest;
 }

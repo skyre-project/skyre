@@ -14,7 +14,7 @@ struct Span {
 
 extern "C" Span* bnet_PortOf(Span* result, Span* address);  // 1413dc0c0
 
-extern "C" char** sub_1413dbe10(char** a1, const Span* url /* src: GUESS (low) */) {
+extern "C" char** sub_1413dbe10(char** out /* src: GUESS (medium) */, const Span* url /* src: GUESS (low) */) {
     int64_t len = url->len;
     char* base = url->ptr;
     Span cur;
@@ -40,7 +40,7 @@ extern "C" char** sub_1413dbe10(char** a1, const Span* url /* src: GUESS (low) *
         }
         diff = p - start;
     }
-    a1[0] = start;
-    a1[1] = (char*)(diff >> 1);
-    return a1;
+    out[0] = start;
+    out[1] = (char*)(diff >> 1);
+    return out;
 }

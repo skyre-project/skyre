@@ -5,8 +5,8 @@
 extern "C" void hkpEntity_ctor_4b930(void* self, int flag);  // 140b4b930
 extern "C" char DAT_1419ebbe8[];
 
-extern "C" void* sub_140b4cda0(hkpRigidBody* a1, int flag /* src: GUESS (medium) */) {
-    hkpEntity_ctor_4b930(a1, flag);
-    *(void**)a1 = hkpRigidBody_vftable;
-    return a1;
+extern "C" void* sub_140b4cda0(hkpRigidBody* self /* src: GUESS (high) */, int flag /* src: GUESS (medium) */) {
+    hkpEntity_ctor_4b930(self, flag);
+    *(void**)self = hkpRigidBody_vftable;
+    return self;
 }

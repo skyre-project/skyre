@@ -3,15 +3,15 @@
 
 extern "C" void* bnet_RecordC0_delete(void* p, int flags);  // 14126ff30
 
-extern "C" void* sub_141402b80(void* unusedArg /* src: GUESS (low) */, char* a2, char* a3) {
+extern "C" void* sub_141402b80(void* unusedArg /* src: GUESS (low) */, char* a2, char* last /* src: GUESS (high) */) {
     void* result;
-    if (a2 != a3) {
+    if (a2 != last) {
         char* p = a2;
         do {
             if (p)
                 result = bnet_RecordC0_delete(p, 0);
             p += 0xc0;
-        } while (p != a3);
+        } while (p != last);
     }
     return result;
 }

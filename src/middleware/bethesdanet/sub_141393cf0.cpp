@@ -29,11 +29,11 @@ struct SharedGuard {
 };
 }
 
-extern "C" void sub_141393cf0(Struct_141393cf0_a1* self /* src: GUESS (medium) */, __m128i* a2) {
+extern "C" void sub_141393cf0(Struct_141393cf0_a1* self /* src: GUESS (medium) */, __m128i* source /* src: GUESS (medium) */) {
     SharedGuard g((char*)&self->unk80);
     void* ptr = self->unk78;
     if (ptr) {
-        __m128i v = *a2;
+        __m128i v = *source;
         bnet_Connection_StartSend(ptr, &v);
     }
 }

@@ -15,9 +15,10 @@ static_assert(sizeof(Struct_140d61170_v1) == 0xA0, "Struct_140d61170_v1 layout")
 extern "C" void* GFxCharacterHandle_ResolveCharacter(void* self, void* arg);  // 140d37030
 extern "C" GFxSprite* GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
 
-extern "C" GFxSprite* sub_140d61170(GFxSprite* a1) {
-    Struct_140d61170_v1* v1;
-    if (a1->pHitAreaHandle && (v1 = (Struct_140d61170_v1*)GFxCharacterHandle_ResolveCharacter(a1->pHitAreaHandle, a1->pRoot)) != 0)
-        return GASObjectInterface_ToSprite_14810((void**)&v1->unk98);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GFxSprite* sub_140d61170(GFxSprite* sprite /* src: GUESS (medium) */) {
+    Struct_140d61170_v1* hitAreaCharacter;
+    if (sprite->pHitAreaHandle && (hitAreaCharacter = (Struct_140d61170_v1*)GFxCharacterHandle_ResolveCharacter(sprite->pHitAreaHandle, sprite->pRoot)) != 0)
+        return GASObjectInterface_ToSprite_14810((void**)&hitAreaCharacter->unk98);
     return nullptr;
 }

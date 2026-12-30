@@ -10,8 +10,9 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 extern "C" void BGSQuestInstanceText_ParseString(void* a, void* p, int n);  // 140399c40
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140391bf0(clib::BGSInstancedQuestObjective* self /* src: GUESS (medium) */, void* object /* src: GUESS (low) */) {
-    char* v4 = SkipIDTagPrefix((char**)self->Objective);
-    BSString_Set_0d710((BSStr*)object, v4, 0);
+    char* skippedText = SkipIDTagPrefix((char**)self->Objective);
+    BSString_Set_0d710((BSStr*)object, skippedText, 0);
     BGSQuestInstanceText_ParseString(object, self->Objective->ownerQuest, self->instanceID);
 }

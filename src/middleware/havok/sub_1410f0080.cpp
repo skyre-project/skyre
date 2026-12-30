@@ -17,12 +17,12 @@ struct Rec {
 }
 
 struct Opaque_1410f0080_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" float sub_1410f0080(Opaque_1410f0080_a1* a1, long long a2) {
+extern "C" float sub_1410f0080(Opaque_1410f0080_a1* shape /* src: GUESS (low) */, long long a2) {
     Rec v;
     v.p = 0;
     v.a = 0;
     v.b = 0x80000000u;
-    hkpConvexVerticesShape_getOriginalVertices(a1, &v);
+    hkpConvexVerticesShape_getOriginalVertices(shape, &v);
     float r = ComputePolyMeshVolume(&v, a2);
     v.a = 0;
     if (v.b >= 0) {

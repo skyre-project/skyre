@@ -24,12 +24,12 @@ static __forceinline float Dot3(__m128 a, __m128 b) {
 
 }  // namespace
 
-extern "C" bool sub_141122640(const __m128* point /* src: GUESS (high) */, const __m128* v0 /* src: GUESS (high) */,
-                              const __m128* v1 /* src: GUESS (high) */, const __m128* v2 /* src: GUESS (high) */,
+extern "C" bool sub_141122640(const __m128* point /* src: GUESS (high) */, const __m128* triA /* src: GUESS (high) */,
+                              const __m128* triB /* src: GUESS (high) */, const __m128* triC /* src: GUESS (high) */,
                               float epsilon /* src: GUESS (medium) */) {
-    const __m128 a = *v0;
-    const __m128 b = *v1;
-    const __m128 c = *v2;
+    const __m128 a = *triA;
+    const __m128 b = *triB;
+    const __m128 c = *triC;
     const __m128 p = *point;
 
     const __m128 toV1 = _mm_sub_ps(b, p);
@@ -37,7 +37,7 @@ extern "C" bool sub_141122640(const __m128* point /* src: GUESS (high) */, const
     const __m128 edge02 = _mm_sub_ps(c, a);
     const __m128 toV0 = _mm_sub_ps(a, p);
 
-    // triangle normal: cross(v1 - v0, v2 - v0)
+    // triangle normal: cross(triB - triA, triC - triA)
     const __m128 normal =
         _mm_sub_ps(_mm_mul_ps(RotateYZX(edge01), RotateZXY(edge02)), _mm_mul_ps(RotateZXY(edge01), RotateYZX(edge02)));
 

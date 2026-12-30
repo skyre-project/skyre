@@ -115,8 +115,8 @@ __forceinline void SetBool(GValue& obj, const char* name, bool b) {
 }
 }
 
-extern "C" void sub_140571af0(Struct_140571af0_a1* a1) {
-    GFxValue_ObjectInterface_RemoveElements(a1->unk80, a1->unk90, 0, 0xFFFFFFFFLL);
+extern "C" void sub_140571af0(Struct_140571af0_a1* menu /* src: GUESS (high) */) {
+    GFxValue_ObjectInterface_RemoveElements(menu->unk80, menu->unk90, 0, 0xFFFFFFFFLL);
     Entries arr;
     BSTArrayHeapAllocator_ctor(&arr);
     BSTArrayBase_ctor(&arr.size);
@@ -130,9 +130,9 @@ extern "C" void sub_140571af0(Struct_140571af0_a1* a1) {
         GValue str;
         str.iface = 0;
         str.type = 0;
-        void* movie = a1->unk48;
+        void* movie = menu->unk48;
         (*(void (**)(void*, GValue*, int, int, int))(*(char**)movie + 0x68))(movie, &obj, 0, 0, 0);
-        GFxMovieView_CreateString(a1->unk48, &str, e->unk40);
+        GFxMovieView_CreateString(menu->unk48, &str, e->unk40);
         GFxValue_ObjectInterface_SetMember(obj.iface, (void*)obj.data, "text", &str, IsDisplayObj(obj.type));
         GFxValue_ObjectInterface_SetMember(obj.iface, (void*)obj.data, "filename", &str, IsDisplayObj(obj.type));
         SetNum(obj, "fileSizeDisplay", e->unk48);
@@ -140,13 +140,13 @@ extern "C" void sub_140571af0(Struct_140571af0_a1* a1) {
             SetBool(obj, "blacklisted", true);
         SetBool(obj, "checked", e->unk80 != 0);
         SetBool(obj, "disabled", e->unk80 == 0);
-        GFxValue_ObjectInterface_PushBack(a1->unk80, a1->unk90, &obj);
+        GFxValue_ObjectInterface_PushBack(menu->unk80, menu->unk90, &obj);
 
         GValue lib;
         lib.iface = 0;
         lib.type = 0;
         const char* name = e->unk18 ? (const char*)e->unk18 : str_Empty_19;
-        if (GFxValue_ObjectInterface_GetMember(a1->unk98, a1->unkA8, name, &lib, IsDisplayObj(a1->unkA0))) {
+        if (GFxValue_ObjectInterface_GetMember(menu->unk98, menu->unkA8, name, &lib, IsDisplayObj(menu->unkA0))) {
             GValue text;
             text.iface = 0;
             text.type = 0;
@@ -162,8 +162,8 @@ extern "C" void sub_140571af0(Struct_140571af0_a1* a1) {
         }
     }
 
-    GFxValue_ObjectInterface_Invoke(a1->unk50, a1->unk60, 0, "onLibraryArrayChange", 0, 0,
-                                    IsDisplayObj(a1->unk58));
+    GFxValue_ObjectInterface_Invoke(menu->unk50, menu->unk60, 0, "onLibraryArrayChange", 0, 0,
+                                    IsDisplayObj(menu->unk58));
 
     if (arr.data) {
         if (arr.size) {

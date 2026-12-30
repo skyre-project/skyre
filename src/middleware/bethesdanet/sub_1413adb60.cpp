@@ -5,14 +5,14 @@ extern "C" void bnet_Account_AccountInfoResponse_dtor(void*);  // 1413ae000
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1413adb60(void* a1) {
+extern "C" void* sub_1413adb60(void* self /* src: GUESS (medium) */) {
     void* result;
-    if (a1) {
-        bnet_Account_AccountInfoResponse_dtor(a1);
+    if (self) {
+        bnet_Account_AccountInfoResponse_dtor(self);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (result)
-                return ((void* (*)(void*))result)(a1);
+                return ((void* (*)(void*))result)(self);
         }
     }
     return result;

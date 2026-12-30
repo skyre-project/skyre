@@ -69,7 +69,7 @@ static_assert(sizeof(Struct_141615970_vec) == 0x18, "Struct_141615970_vec layout
 
 struct GridContainer;
 
-extern "C" char* Vector_InsertReallocate(char** a1, char* a2, unsigned long long* a3);  // 140140d70
+extern "C" char* Vector_InsertReallocate(char** a1, char* insertPos, unsigned long long* newElem);  // 140140d70
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2
 extern "C" void UIComponent_SetLabelText(char* self, const char* s);  // 1415f54c0

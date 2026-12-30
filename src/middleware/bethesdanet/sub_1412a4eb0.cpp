@@ -10,7 +10,7 @@
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);  // 141299a70
-extern "C" void** BSPlatform_MakeSteamAuthInfo(char* a1, void** a2);  // 1412a6b80
+extern "C" void** BSPlatform_MakeSteamAuthInfo(char* a1, void** authOut);  // 1412a6b80
 extern "C" void DestroyObject_b11e0(void*** a);  // 1412b11e0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
@@ -90,13 +90,13 @@ struct CallbackFrame {
 
 }  // namespace
 
-extern "C" uint64_t sub_1412a4eb0(char* a1, uint64_t src /* src: GUESS (medium) */) {
+extern "C" uint64_t sub_1412a4eb0(char* owner /* src: GUESS (medium) */, uint64_t src /* src: GUESS (medium) */) {
     StdFuncArgGuard arg_guard{src};
     uint64_t handle = 0xFFFFFFFFFFFFFFFFULL;
-    SharedPtrPair sp(a1);
+    SharedPtrPair sp(owner);
     if (sp.ptr) {
         CallbackFrame cb;
-        cb.a1 = a1;
+        cb.a1 = owner;
         cb.callable_vtbl = vtbl_141ad89f0;
         cb.fn_arg = &cb.callable_vtbl;
         cb.fn_ptr = (void(__fastcall*)(void*))DestroyObject_b11e0;

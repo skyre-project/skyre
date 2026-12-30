@@ -53,7 +53,7 @@ struct Holder {
 };
 }
 
-extern "C" __int64 sub_1412f52b0(Struct_1412f52b0_a1* self /* src: GUESS (medium) */, __int64* a2) {
+extern "C" __int64 sub_1412f52b0(Struct_1412f52b0_a1* self /* src: GUESS (medium) */, __int64* source /* src: GUESS (medium) */) {
     self->__vftable = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     Struct_1412f52b0_v4* unk08 = (Struct_1412f52b0_v4*)&self->unk08;
     __int64* movedPair;
@@ -61,7 +61,7 @@ extern "C" __int64 sub_1412f52b0(Struct_1412f52b0_a1* self /* src: GUESS (medium
     __int64 unk00;
     Holder h1;
     Holder h2;
-    __int64 callable = a2[1];
+    __int64 callable = source[1];
     if (callable) {
         movedPair = (__int64*)(*(__int64 (**)(__int64, void*, void*, unsigned int))(*(char**)callable + 0x10))(
             callable, &h2, &unk08->unk10, 0x60);
@@ -97,8 +97,8 @@ extern "C" __int64 sub_1412f52b0(Struct_1412f52b0_a1* self /* src: GUESS (medium
     self->unk4C8 = 0;
     self->unk6C8 = 0;
     self->unk6D0 = 0;
-    self->unk78 = a2[0xF];
-    self->unk6C8 = a2[0xD9];
+    self->unk78 = source[0xF];
+    self->unk6C8 = source[0xD9];
     self->__vftable = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     return (__int64)self;
 }

@@ -22,17 +22,18 @@ extern "C" unsigned long long hkClassMemberAccessor_getClassMember(char* a);  //
 extern "C" char* hkClassMemberAccessor_asReal(char* a, char* b);  // 140ab0270
 extern "C" char* hkClassMemberAccessor_asHalf(char* a, char* b);  // 140ab0290
 
-extern "C" float sub_140c651b0(Struct_140c651b0_a1* a1, long long handle /* name src: FO4_PDB */) {
-    unsigned long long v4[3];
-    hkClassMemberAccessor_ctor_b0160(v4, (char*)&a1->unk10, handle);
-    Struct_140c651b0_p* p = (Struct_140c651b0_p*)hkClassMemberAccessor_getClassMember((char*)v4);
-    int v2 = p->unk18;
-    if (v2 == 0xB) {
-        char* r = hkClassMemberAccessor_asReal((char*)v4, 0);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" float sub_140c651b0(Struct_140c651b0_a1* self /* src: GUESS (high) */, long long handle /* name src: FO4_PDB */) {
+    unsigned long long accessor[3];
+    hkClassMemberAccessor_ctor_b0160(accessor, (char*)&self->unk10, handle);
+    Struct_140c651b0_p* p = (Struct_140c651b0_p*)hkClassMemberAccessor_getClassMember((char*)accessor);
+    int typeCode = p->unk18;
+    if (typeCode == 0xB) {
+        char* r = hkClassMemberAccessor_asReal((char*)accessor, 0);
         return *(float*)r;
     }
-    if (v2 != 0x20)
+    if (typeCode != 0x20)
         return 0.0f;
-    unsigned bits = (int)*(short*)hkClassMemberAccessor_asHalf((char*)v4, 0) << 0x10;
+    unsigned bits = (int)*(short*)hkClassMemberAccessor_asHalf((char*)accessor, 0) << 0x10;
     return *(float*)&bits;
 }

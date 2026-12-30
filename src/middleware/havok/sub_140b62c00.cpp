@@ -37,10 +37,10 @@ struct Struct_140b62c00_pivotElem {
 static_assert(sizeof(Struct_140b62c00_pivotElem) == 0x28, "Struct_140b62c00_pivotElem layout");
 }
 
-extern "C" void sub_140b62c00(char** details /* src: GUESS (low) */, int a2, int a3, uint8_t comparator /* src: GUESS (low) */) {
-    int low = a2;
-    int64_t i64 = a2;
-    int64_t high64 = a3;
+extern "C" void sub_140b62c00(char** details /* src: GUESS (low) */, int startIdx /* src: GUESS (medium) */, int endIdx /* src: GUESS (medium) */, uint8_t comparator /* src: GUESS (low) */) {
+    int low = startIdx;
+    int64_t i64 = startIdx;
+    int64_t high64 = endIdx;
     while (true) {
         int64_t j64 = high64;
         int j = high64;

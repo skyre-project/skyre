@@ -71,6 +71,7 @@ extern "C" void* GASFnCall_Arg(char* a, int z);  // 140d0c7f0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dc51b0(GASFnCall* fnCall) {
     GASValue* result = fnCall->Result;
     GASValue_DropRefs((unsigned char*)result);
@@ -79,11 +80,11 @@ extern "C" char sub_140dc51b0(GASFnCall* fnCall) {
     if (environment) {
         GASGlobalContext* unkF0 = environment->StringContext_pContext;
         if (*(uint8_t*)&unkF0->GFxExtensions == 1 && fnCall->NArgs >= 1) {
-            void* v5 = GASFnCall_Arg((char*)fnCall, 0);
-            void* searchedCharacter = GASValue_ToASCharacter((char*)v5, environment);
+            void* argumentSlot = GASFnCall_Arg((char*)fnCall, 0);
+            void* searchedCharacter = GASValue_ToASCharacter((char*)argumentSlot, environment);
             if (searchedCharacter)
                 ++((Struct_140dc51b0_v7*)searchedCharacter)->unk08;
-            unsigned short v8 = 0;
+            unsigned short groupMask = 0;
             long long index = 0;
             int groupBit = 1;
             int remaining = 4;
@@ -105,7 +106,7 @@ extern "C" char sub_140dc51b0(GASFnCall* fnCall) {
                     }
                 }
                 if (focusedCharacter == searchedCharacter)
-                    v8 |= groupBit;
+                    groupMask |= groupBit;
                 if (focusedCharacter)
                     GRefCountNTSImpl_Release(focusedCharacter);
                 ++index;
@@ -116,10 +117,10 @@ extern "C" char sub_140dc51b0(GASFnCall* fnCall) {
             if (resultValue->T >= 5)
                 GASValue_DropRefs((unsigned char*)resultValue);
             resultValue->T = 3;
-            *(double*)&resultValue->unk08 = v8;
+            *(double*)&resultValue->unk08 = groupMask;
             if (searchedCharacter)
                 GRefCountNTSImpl_Release(searchedCharacter);
-            return v8;
+            return groupMask;
         }
     }
     return 0;

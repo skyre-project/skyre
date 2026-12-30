@@ -106,44 +106,44 @@ extern "C" bool sub_140b4d3d0(char* a);
 extern "C" float bhkRigidBody_GetInverseMass(void* a);  // 140b4f4b0
 extern "C" char DAT_1419ba8c0[];
 
-extern "C" int sub_140b4cbd0(Struct_140b4cbd0_a1* a1, Struct_140b4cbd0_a2* a2) {
-    a2->unkD3 = a1->unk41 & 1;
-    a2->unkD0 = a1->unk138;
-    a2->unkD2 = a1->unk139;
-    a2->unk1A = a1->unkFE;
-    a2->unkCD = sub_140b4d3d0((char*)a1);
-    a2->unk10 = a1->unk2B0;
-    a2->unkB4 = a1->unkD4;
+extern "C" int sub_140b4cbd0(Struct_140b4cbd0_a1* body /* src: GUESS (medium) */, Struct_140b4cbd0_a2* snapshot /* src: GUESS (medium) */) {
+    snapshot->unkD3 = body->unk41 & 1;
+    snapshot->unkD0 = body->unk138;
+    snapshot->unkD2 = body->unk139;
+    snapshot->unk1A = body->unkFE;
+    snapshot->unkCD = sub_140b4d3d0((char*)body);
+    snapshot->unk10 = body->unk2B0;
+    snapshot->unkB4 = body->unkD4;
     {
-        unsigned v = (int)a1->unkD2 << 16;
-        a2->unkB8 = *(float*)&v;
+        unsigned v = (int)body->unkD2 << 16;
+        snapshot->unkB8 = *(float*)&v;
     }
-    a2->unk18 = a1->unkD0;
-    a2->unkBC = a1->unkD8;
+    snapshot->unk18 = body->unkD0;
+    snapshot->unkBC = body->unkD8;
     {
-        unsigned v = (int)a1->unk214 << 16;
-        a2->unkA4 = *(float*)&v;
+        unsigned v = (int)body->unk214 << 16;
+        snapshot->unkA4 = *(float*)&v;
     }
     {
-        unsigned v = (int)a1->unk216 << 16;
-        a2->unkA8 = *(float*)&v;
+        unsigned v = (int)body->unk216 << 16;
+        snapshot->unkA8 = *(float*)&v;
     }
-    memcpy(&a2->unk40, &a1->unk230, 16);
-    memcpy(&a2->unk50, &a1->unk240, 16);
-    a2->unkA0 = bhkRigidBody_GetInverseMass(&a1->unk150);
-    (*(void (**)(void*, void*))(a1->unk150)->unk28)(&a1->unk150, &a2->unk60);
-    a2->unkCC = a1->unk160;
-    a2->unkCE = a1->unk21C;
-    a2->unkC0 = ((unsigned*)str_Empty_11)[(size_t)a1->unk21A];
-    a2->unkC4 = ((unsigned*)str_Empty_11)[(size_t)a1->unk21B];
-    memcpy(&a2->unk20, &a1->unk1A0, 16);
-    memcpy(&a2->unk30, &a1->unk1E0, 16);
-    memcpy(&a2->unk90, &a1->unk1F0, 16);
-    a2->unk08 = a1->unk20;
-    a2->unk00 = a1->unk4C;
-    a2->unkC8 = a1->unk88;
-    a2->unkCF = a1->unk4A;
-    int result = (int)(unsigned)((int)a1->unk282 << 16);
-    a2->unkB0 = result;
+    memcpy(&snapshot->unk40, &body->unk230, 16);
+    memcpy(&snapshot->unk50, &body->unk240, 16);
+    snapshot->unkA0 = bhkRigidBody_GetInverseMass(&body->unk150);
+    (*(void (**)(void*, void*))(body->unk150)->unk28)(&body->unk150, &snapshot->unk60);
+    snapshot->unkCC = body->unk160;
+    snapshot->unkCE = body->unk21C;
+    snapshot->unkC0 = ((unsigned*)str_Empty_11)[(size_t)body->unk21A];
+    snapshot->unkC4 = ((unsigned*)str_Empty_11)[(size_t)body->unk21B];
+    memcpy(&snapshot->unk20, &body->unk1A0, 16);
+    memcpy(&snapshot->unk30, &body->unk1E0, 16);
+    memcpy(&snapshot->unk90, &body->unk1F0, 16);
+    snapshot->unk08 = body->unk20;
+    snapshot->unk00 = body->unk4C;
+    snapshot->unkC8 = body->unk88;
+    snapshot->unkCF = body->unk4A;
+    int result = (int)(unsigned)((int)body->unk282 << 16);
+    snapshot->unkB0 = result;
     return result;
 }

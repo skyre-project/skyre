@@ -34,10 +34,10 @@ __forceinline void release_ctrl(Ctrl* c) {
 }
 }
 
-extern "C" Node** sub_1412f8a90(Node** a1, Node* a2, Node* a3, SP* user /* src: GUESS (medium) */) {
-    Node* currentNode = a2;
-    Node** treeIterator = a1;
-    if (a2 != a3) {
+extern "C" Node** sub_1412f8a90(Node** outCursor /* src: GUESS (medium) */, Node* begin /* src: GUESS (medium) */, Node* end /* src: GUESS (medium) */, SP* user /* src: GUESS (medium) */) {
+    Node* currentNode = begin;
+    Node** treeIterator = outCursor;
+    if (begin != end) {
         __int64 searchedSession;
         do {
             volatile __int64 nodeValue = currentNode->v0;
@@ -69,9 +69,9 @@ extern "C" Node** sub_1412f8a90(Node** a1, Node* a2, Node* a3, SP* user /* src: 
                     j = j->l;
                 }
             }
-        } while (currentNode != a3);
+        } while (currentNode != end);
     }
     *treeIterator = currentNode;
     release_ctrl(user->c);
-    return a1;
+    return outCursor;
 }

@@ -20,11 +20,11 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned char bnet_Logger_IsMuted(unsigned int a, int b);  // 14128c360
 extern "C" unsigned char bnet_Logger_GoesToReport(void* a, unsigned int b);  // 14128c1a0
 
-extern "C" void* sub_1413af930(void** self, void** a2, void** out /* src: GUESS (medium) */, unsigned long long a4) {
+extern "C" void* sub_1413af930(void** self, void** source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, unsigned long long storageSize /* src: GUESS (medium) */) {
     void** copy;
     void* fv;
     unsigned char rv;
-    if (a4 < 0x10) {
+    if (storageSize < 0x10) {
         rv = bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0);
         if (rv)
             goto skip;
@@ -41,7 +41,7 @@ extern "C" void* sub_1413af930(void** self, void** a2, void** out /* src: GUESS 
         copy = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
         *self = copy;
         copy[0] = DAT_141b044a0;
-        copy[1] = *a2;
+        copy[1] = *source;
         copy[0] = bnet_std_Functional_SessionQuickCreate_OnLoggedIn_vftable;
         fv = (void*)bnet_DeleteObject_af8b0;
         self[1] = fv;
@@ -53,7 +53,7 @@ extern "C" void* sub_1413af930(void** self, void** a2, void** out /* src: GUESS 
     } else {
         *self = out;
         out[0] = DAT_141b044a0;
-        out[1] = *a2;
+        out[1] = *source;
         self[1] = (void*)DestroyObject_b0010;
         out[0] = bnet_std_Functional_SessionQuickCreate_OnLoggedIn_vftable;
         return self;

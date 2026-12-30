@@ -31,32 +31,33 @@ struct Buf {
 typedef void* (*FnP)(void*);
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14139d700(char* self /* src: GUESS (medium) */) {
     ScopeGuard g;
-    void* v9[1016];
-    WOut* r = bnet_Request_BuildAgentText((WOut*)v9);
-    Buf v5;
-    v5.lo = 0;
-    v5.v6 = 0;
-    v5.v7 = 0;
-    v5.v8 = 0;
-    v5.hi = 0;
+    void* agentStorage[1016];
+    WOut* r = bnet_Request_BuildAgentText((WOut*)agentStorage);
+    Buf headerText;
+    headerText.lo = 0;
+    headerText.v6 = 0;
+    headerText.v7 = 0;
+    headerText.v8 = 0;
+    headerText.hi = 0;
     unsigned long long n = wcslen16(wstr_XBNETAgent);
-    FixedStringW_48_Append((long long*)&v5, wstr_XBNETAgent, n);
-    bnet_Request_AddHeader_49860(self, &v5, r);
+    FixedStringW_48_Append((long long*)&headerText, wstr_XBNETAgent, n);
+    bnet_Request_AddHeader_49860(self, &headerText, r);
     void* res = g_bnet_ModDetails_dtor_ptr;
-    if (v5.lo) {
+    if (headerText.lo) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
-            ((FnP)g_bnet_ModDetails_dtor_ptr)((void*)v5.lo);
+            ((FnP)g_bnet_ModDetails_dtor_ptr)((void*)headerText.lo);
             res = g_bnet_ModDetails_dtor_ptr;
         }
-        v5.lo = 0;
-        v5.hi = 0;
-        v5.v6 = 0;
+        headerText.lo = 0;
+        headerText.hi = 0;
+        headerText.v6 = 0;
     }
-    if (v9[0] && g_bnet_ModDetails_dtor_pItem) {
+    if (agentStorage[0] && g_bnet_ModDetails_dtor_pItem) {
         if (res)
-            return ((FnP)res)(v9[0]);
+            return ((FnP)res)(agentStorage[0]);
     }
     return res;
 }

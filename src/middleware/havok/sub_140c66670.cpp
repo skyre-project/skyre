@@ -12,15 +12,15 @@ static_assert(sizeof(Struct_140c66670_a1) == 0x10, "Struct_140c66670_a1 layout")
 }
 extern "C" void hkMapBase_hkDataObject_Handle_hkDataObject_Handle_clear(void* p);  // 140c66590
 
-extern "C" long long sub_140c66670(Struct_140c66670_a1* a1, void* a2) {
-    hkMapBase_hkDataObject_Handle_hkDataObject_Handle_clear(a1);
-    if (a1->unk08 >= 0)
-        (*(void (**)(void*, void*, unsigned int))(*(char**)a2 + 0x10))(
-            a2,
-            a1->unk00,
-            0x20u * (unsigned int)(a1->unk0C + 1u));
-    a1->unk0C = -1;
-    a1->unk00 = 0;
-    a1->unk08 = 0;
+extern "C" long long sub_140c66670(Struct_140c66670_a1* table /* src: GUESS (medium) */, void* alloc /* src: GUESS (medium) */) {
+    hkMapBase_hkDataObject_Handle_hkDataObject_Handle_clear(table);
+    if (table->unk08 >= 0)
+        (*(void (**)(void*, void*, unsigned int))(*(char**)alloc + 0x10))(
+            alloc,
+            table->unk00,
+            0x20u * (unsigned int)(table->unk0C + 1u));
+    table->unk0C = -1;
+    table->unk00 = 0;
+    table->unk08 = 0;
     return 0;
 }

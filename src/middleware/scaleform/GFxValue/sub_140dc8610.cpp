@@ -71,19 +71,20 @@ extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GFxValue_ctor_fcc30(void* p, void* v);  // 140cfcc30
 extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  // 140cf8630
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140dc8610(Struct_140dc8610_a1* self, void** stringContext /* src: GUESS (medium) */, char* pprototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
     char flags;
     Struct_140dc8610_rbx* rbx;
-    void* v8;
+    void* heapOwner;
     GASObject_ctor_10ff0((Obj*)self, stringContext);
     self->__vftable = DAT_141a37198;
     self->objectInterfaceVtable = DAT_141a371e0;
-    v8 = ((Struct_140dc8610_stringContext*)(*stringContext))->unk520;
+    heapOwner = ((Struct_140dc8610_stringContext*)(*stringContext))->unk520;
     self->unk68 = 1;
-    GFxValue_ctor_fcc30(&self->unk70, v8);
-    GFxValue_ctor_fcc30(&self->unk80, v8);
+    GFxValue_ctor_fcc30(&self->unk70, heapOwner);
+    GFxValue_ctor_fcc30(&self->unk80, heapOwner);
     self->unk90 = 0;
     self->unk98 = 0;
     self->unkA0 = 0xff000000u;

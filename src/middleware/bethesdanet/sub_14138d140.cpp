@@ -7,16 +7,16 @@ extern "C" void* (*DAT_143356368)(int);
 extern "C" char DAT_141b00c98[];
 extern "C" char DAT_141b00cb8[];
 
-extern "C" void* sub_14138d140(void** a1) {
+extern "C" void* sub_14138d140(void** source /* src: GUESS (high) */) {
     void** r = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     r[0] = DAT_141b00c98;
     r[1] = 0;
     r[2] = 0;
-    r[1] = a1[0];
-    r[2] = a1[1];
+    r[1] = source[0];
+    r[2] = source[1];
     _ReadWriteBarrier();
-    a1[0] = 0;
-    a1[1] = 0;
+    source[0] = 0;
+    source[1] = 0;
     r[0] = bnet_std_Functional_OnNotificationResponse_vftable;
     return r;
 }

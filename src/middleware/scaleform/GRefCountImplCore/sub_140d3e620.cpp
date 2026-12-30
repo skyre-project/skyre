@@ -84,8 +84,8 @@ extern "C" void* sub_140d3e620(GFxMoviePreloadTask* moviePreloadTask, GFxMovieRo
     self->unk48 = 0;
     void* stateMemory = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x98, 0);
     if (stateMemory) {
-        Struct_140d3e620_p60* p60 = (Struct_140d3e620_p60*)(void*)src->pLevel0Def;
-        void* ploader = p60->unk28;
+        Struct_140d3e620_p60* rootDef = (Struct_140d3e620_p60*)(void*)src->pLevel0Def;
+        void* ploader = rootDef->unk28;
         void* pstates = (*(void* (**)(void*))(src->unk10))(&src->unk10);
         loadStates = GFxLoadStates_ctor_f71d0(stateMemory, ploader, pstates, 0);
     }
@@ -93,36 +93,36 @@ extern "C" void* sub_140d3e620(GFxMoviePreloadTask* moviePreloadTask, GFxMovieRo
     if (unk18)
         RefCountImpl_Release(unk18);
     self->unk18 = loadStates;
-    unsigned v13 = (*(unsigned*)(unsigned int*)&((GFxMovieDefImpl__BindTaskData*)((char*)((GFxMovieDefImpl*)((void*)src->pLevel0Def))->pBindData))->LoadFlags & 0xfffffffcu) | 0x10000u;
-    self->unk20 = v13;
+    unsigned loadFlags = (*(unsigned*)(unsigned int*)&((GFxMovieDefImpl__BindTaskData*)((char*)((GFxMovieDefImpl*)((void*)src->pLevel0Def))->pBindData))->LoadFlags & 0xfffffffcu) | 0x10000u;
+    self->unk20 = loadFlags;
     if (quietOpen) {
-        v13 |= 0x200000u;
-        self->unk20 = v13;
+        loadFlags |= 0x200000u;
+        self->unk20 = loadFlags;
     }
     if ((void*)src->pLevel0Movie == 0) {
         GString_Clear((unsigned long long*)&self->unk28);
     } else {
-        GFxMovieDefImpl* p60 = (GFxMovieDefImpl*)((void*)src->pLevel0Def);
-        const char* str = (const char*)((void* (*)(GFxMovieDefImpl*))(*(const GFxMovieDefImpl_vtbl**)p60)->vfC)(p60);
+        GFxMovieDefImpl* rootDef = (GFxMovieDefImpl*)((void*)src->pLevel0Def);
+        const char* str = (const char*)((void* (*)(GFxMovieDefImpl*))(*(const GFxMovieDefImpl_vtbl**)rootDef)->vfC)(rootDef);
         BSFixedString_Set((unsigned long long*)&self->unk28, str);
         if (!StripFilenameFromPath(&self->unk28))
             GString_Clear((unsigned long long*)&self->unk28);
     }
     if (stripped) {
-        unsigned long long v19;
-        GString_ctor_fc9d0(&v19);
+        unsigned long long urlCopy;
+        GString_ctor_fc9d0(&urlCopy);
         const char* urlText = (const char*)(self->unk30 & ~3ULL);
         unsigned long long urlLength = *(unsigned long long*)urlText & 0x7fffffffffffffffULL;
         if (urlLength > 4 && ((int (*)(const char*, const char*))GString_CompareNoCase)(&urlText[urlLength + 8], str_swf) == 0) {
-            GString_Clear(&v19);
-            GString_AppendString_fdd30(&v19,
+            GString_Clear(&urlCopy);
+            GString_AppendString_fdd30(&urlCopy,
                                        ((GString__DataDesc*)(self->unk30 & ~3ULL))->Data,
                                        (long long)(*(unsigned long long*)(self->unk30 & ~3ULL) & 0x7fffffffffffffffULL) - 4);
-            GString_AppendString_fdd30(&v19, str_gfx, -1LL);
+            GString_AppendString_fdd30(&urlCopy, str_gfx, -1LL);
         }
-        GString_assign_fd1f0(&self->unk38, &v19);
-        if (_InterlockedExchangeAdd(&((GString__DataDesc*)(v19 & ~3ULL))->RefCount, -1) == 1)
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v19 & ~3ULL));
+        GString_assign_fd1f0(&self->unk38, &urlCopy);
+        if (_InterlockedExchangeAdd(&((GString__DataDesc*)(urlCopy & ~3ULL))->RefCount, -1) == 1)
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(urlCopy & ~3ULL));
     }
     return moviePreloadTask;
 }

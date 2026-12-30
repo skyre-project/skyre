@@ -16,6 +16,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_140d17520(Struct_140d17520_a1* self, void* pheapAddr, unsigned long long newCapacity);
 
 // Reallocates a 0x20-byte-per-entry array held in a1[0] (count in a1[2]) via the global allocator.
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d17520(Struct_140d17520_a1* self, void* pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
     void* unk00 = self->unk00;
     unsigned long long unk10;
@@ -27,8 +28,8 @@ extern "C" void sub_140d17520(Struct_140d17520_a1* self, void* pheapAddr /* src:
             self->unk10 = (void*)unk10;
             return;
         }
-        int v8 = 2;
-        self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, sz, &v8);
+        int allocInfo = 2;
+        self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, sz, &allocInfo);
         self->unk10 = (void*)unk10;
         return;
     }

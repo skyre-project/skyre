@@ -33,7 +33,7 @@ struct Loc {
 };
 }
 
-extern "C" void sub_140148b40(Struct_140148b40_a1* a1, BSStr* str /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void sub_140148b40(Struct_140148b40_a1* textHost /* src: GUESS (low) */, BSStr* str /* src: GUESS (medium) */, void* extraA /* src: GUESS (low) */, void* extraB /* src: GUESS (low) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
     unsigned* tag = (unsigned*)&tls[g_tls_index]->allocTag;
     unsigned old = *tag;
@@ -42,10 +42,10 @@ extern "C" void sub_140148b40(Struct_140148b40_a1* a1, BSStr* str /* src: GUESS 
         Loc v;
         v.p = 0;
         v.n = 0;
-        v.a1 = a1;
-        v.a3 = a3;
-        v.a4 = a4;
-        char* s = SkipIDTagPrefix((char**)(a1->unk10 + 0x180));
+        v.a1 = textHost;
+        v.a3 = extraA;
+        v.a4 = extraB;
+        char* s = SkipIDTagPrefix((char**)(textHost->unk10 + 0x180));
         BSString_Set_0d710(str, s, 0);
         ExpandTextTags(str, &v);
     }

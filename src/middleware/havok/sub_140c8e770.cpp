@@ -11,30 +11,31 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140c8e770(hkpShapeCollectionAgent* a1, int a2) {
-    hkpShapeCollectionAgent* self = a1;
-    int v2 = self->agents.capacityAndFlags;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140c8e770(hkpShapeCollectionAgent* agent /* src: GUESS (high) */, int flags /* src: GUESS (high) */) {
+    hkpShapeCollectionAgent* self = agent;
+    int agentsCap = self->agents.capacityAndFlags;
     self->agents.size = 0;
-    if (v2 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(*(void**)&self->agents, (unsigned int)((v2 & 0x3fffffff) << 4));
+    if (agentsCap >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(*(void**)&self->agents, (unsigned int)((agentsCap & 0x3fffffff) << 4));
     }
     *(void**)&self->agents = 0;
     self->agents.capacityAndFlags = 0x80000000;
     *(char**)self = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x68);
-        return a1;
+    if ((flags & 1) == 0)
+        return agent;
+    if ((flags & 4) != 0) {
+        ((void (*)(void*, int))crt_global_delete)(agent, 0x68);
+        return agent;
     }
-    unsigned short v5 = self->memSizeAndFlags;
-    unsigned int v6;
-    if (v5 == 0xFFFF)
-        v6 = 0x68;
+    unsigned short memSizeRaw = self->memSizeAndFlags;
+    unsigned int allocSize;
+    if (memSizeRaw == 0xFFFF)
+        allocSize = 0x68;
     else
-        v6 = v5;
+        allocSize = memSizeRaw;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v6);
-    return a1;
+    obj->blockFree(agent, allocSize);
+    return agent;
 }

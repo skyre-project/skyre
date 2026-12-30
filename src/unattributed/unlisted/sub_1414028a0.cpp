@@ -11,7 +11,7 @@ struct Opaque_1414028a0_begin;
 
 // Opaque_1414028a0_end: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414028a0_end;
-extern "C" void std_Destroy_range_0xAC78(__int64 a1, __int64 a2);  // 1413f42c0
+extern "C" void std_Destroy_range_0xAC78(__int64 a1, __int64 last);  // 1413f42c0
 
 extern "C" void sub_1414028a0(Opaque_1414028a0_allocator* allocator /* src: GUESS (medium) */,
                               Opaque_1414028a0_begin* begin /* src: GUESS (medium) */,

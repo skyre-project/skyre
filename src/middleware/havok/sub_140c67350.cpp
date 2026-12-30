@@ -40,15 +40,15 @@ static_assert(sizeof(Struct_140c67350_a1) == 0x10, "Struct_140c67350_a1 layout")
 
 extern "C" void hkMapBase_hkDataObject_Handle_hkDataObject_Handle_resizeTable(char* self, __int64 allocator, unsigned int newCap);  // 140c67de0
 
-extern "C" unsigned int sub_140c67350(Struct_140c67350_a1* a1, __int64 allocator /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (low) */, unsigned long long* a4) {
-    int cnt0 = a1->unk08 & 0x7fffffffu;
-    unsigned int mask0 = a1->unk0C;
+extern "C" unsigned int sub_140c67350(Struct_140c67350_a1* table /* src: GUESS (medium) */, __int64 allocator /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (low) */, unsigned long long* valueIn /* src: GUESS (medium) */) {
+    int cnt0 = table->unk08 & 0x7fffffffu;
+    unsigned int mask0 = table->unk0C;
     if ((int)(cnt0 * 2) > (int)mask0)
-        hkMapBase_hkDataObject_Handle_hkDataObject_Handle_resizeTable((char*)a1, allocator, 2 * mask0 + 2);
+        hkMapBase_hkDataObject_Handle_hkDataObject_Handle_resizeTable((char*)table, allocator, 2 * mask0 + 2);
 
     unsigned int r = 1;
-    unsigned int m = a1->unk0C;
-    char* base = (char*)a1->unk00;
+    unsigned int m = table->unk0C;
+    char* base = (char*)table->unk00;
     unsigned int idx = m & (0x9E3779B1u * (unsigned int)(key[0] >> 4));
     Struct_140c67350_e* e = (Struct_140c67350_e*)&((Struct_140c67350_base_el*)base)[(size_t)idx];
     if (e->unk00 != 0xFFFFFFFFFFFFFFFFull) {
@@ -61,9 +61,9 @@ extern "C" unsigned int sub_140c67350(Struct_140c67350_a1* a1, __int64 allocator
         r = 0;
     }
 done:
-    a1->unk08 += r;
+    table->unk08 += r;
     size_t off = 0x20 * (size_t)idx;
     _mm_storeu_si128((__m128i*)(base + off), _mm_loadu_si128((const __m128i*)key));
-    _mm_storeu_si128((__m128i*)&((Struct_140c67350_unk00*)((char*)a1->unk00 + off))->unk10[0], _mm_loadu_si128((const __m128i*)a4));
+    _mm_storeu_si128((__m128i*)&((Struct_140c67350_unk00*)((char*)table->unk00 + off))->unk10[0], _mm_loadu_si128((const __m128i*)valueIn));
     return r;
 }

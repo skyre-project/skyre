@@ -29,7 +29,7 @@ struct Frame {
 };
 }
 
-extern "C" GMemoryHeap* sub_14117cc60(__m128i* a1) {
+extern "C" GMemoryHeap* sub_14117cc60(__m128i* frameSource /* src: GUESS (low) */) {
     if (!Scaleform_HeapPT_GlobalRoot)
         return nullptr;
     CRITICAL_SECTION* cs = (CRITICAL_SECTION*)((Struct_14117cc60_DAT_14333fdf0*)Scaleform_HeapPT_GlobalRoot)->unk888;
@@ -39,11 +39,11 @@ extern "C" GMemoryHeap* sub_14117cc60(__m128i* a1) {
         return nullptr;
     }
     Frame f;
-    f.a = _mm_loadu_si128(a1 + 0);
-    f.b = _mm_loadu_si128(a1 + 1);
-    f.c = _mm_loadu_si128(a1 + 2);
+    f.a = _mm_loadu_si128(frameSource + 0);
+    f.b = _mm_loadu_si128(frameSource + 1);
+    f.c = _mm_loadu_si128(frameSource + 2);
     f.one = 1;
-    f.hi = ((unsigned long long*)a1)[7];
+    f.hi = ((unsigned long long*)frameSource)[7];
     GMemory_pGlobalHeap = (GMemoryHeap*)GHeapRoot_CreateHeap(Scaleform_HeapPT_GlobalRoot, str_Global, 0, &f);
     LeaveCriticalSection(cs);
     return GMemory_pGlobalHeap;

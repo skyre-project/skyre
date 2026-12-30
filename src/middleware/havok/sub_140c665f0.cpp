@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_140c665f0_a1) == 0x24, "Struct_140c665f0_a1 layout")
 }
 extern "C" long long BSTScatterTable_ClearEntries_66560(void* p);  // 140c66560
 
-extern "C" long long sub_140c665f0(Struct_140c665f0_a1* a1) {
-    a1->unk08 = 0;
-    long long result = BSTScatterTable_ClearEntries_66560(&a1->unk10);
-    a1->unk20 = 0xFFFFFFFFu;
+extern "C" long long sub_140c665f0(Struct_140c665f0_a1* table /* src: GUESS (medium) */) {
+    table->unk08 = 0;
+    long long result = BSTScatterTable_ClearEntries_66560(&table->unk10);
+    table->unk20 = 0xFFFFFFFFu;
     return result;
 }

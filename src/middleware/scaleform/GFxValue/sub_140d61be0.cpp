@@ -38,6 +38,7 @@ extern "C" void GASObject_ctor_10ed0(void* a, void* b);  // 140d10ed0
 extern "C" void* GRefCountWeakSupportImpl_CreateWeakProxy(char* self);  // 140cf31f0
 extern "C" void GASMovieClipObject_Set_proto(void* a, void* b, void* c);  // 140d672c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d61be0(GFxSprite* self) {
     void* result = self->ASMovieClipObj;
     if (result)
@@ -47,8 +48,8 @@ extern "C" void* sub_140d61be0(GFxSprite* self) {
     Struct_140d61be0_v3* clipObject = (Struct_140d61be0_v3*)inner->vtbl->Alloc_A(inner, 0x78, 0);
     if (clipObject) {
         void* environment = ((void* (*)(void*))self->vtbl->vf34)(self);
-        void* v5 = GASGlobalContext_GetGC(environment);
-        GASObject_ctor_10ed0(clipObject, v5);
+        void* gcContext = GASGlobalContext_GetGC(environment);
+        GASObject_ctor_10ed0(clipObject, gcContext);
         clipObject->__vftable = DAT_141a2bf30;
         clipObject->objectInterfaceVtable = DAT_141a2bf78;
         clipObject->unk68 = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);

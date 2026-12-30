@@ -29,7 +29,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
-extern "C" void* sub_140df8ca0(GFxImageFileResourceCreator* a1, GFxImageFileInfo* a2) {
+extern "C" void* sub_140df8ca0(GFxImageFileResourceCreator* resourceCreator /* src: GUESS (medium) */, GFxImageFileInfo* imageInfo /* src: GUESS (medium) */) {
     char** tls = (char**)__readgsqword(0x58);
     if (GFxImageFileResourceCreator_CreateResourceData_guard > ((Struct_140df8ca0_g_tls_index*)tls[g_tls_index])->unk2A08) {
         crt_Init_thread_header(&GFxImageFileResourceCreator_CreateResourceData_guard);
@@ -39,9 +39,9 @@ extern "C" void* sub_140df8ca0(GFxImageFileResourceCreator* a1, GFxImageFileInfo
         }
     }
     char* obj = DAT_1420cdff0;
-    (*(void (**)(void*, char*))(*(char**)obj + 8))(obj, (char*)a2);
-    Struct_140df8ca0_p* p = (Struct_140df8ca0_p*)a1;
+    (*(void (**)(void*, char*))(*(char**)obj + 8))(obj, (char*)imageInfo);
+    Struct_140df8ca0_p* p = (Struct_140df8ca0_p*)resourceCreator;
     p->unk00 = obj;
-    p->unk08 = a2;
-    return a1;
+    p->unk08 = imageInfo;
+    return resourceCreator;
 }

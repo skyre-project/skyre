@@ -9,12 +9,12 @@ struct Struct_141357f80_a1 {
 };
 static_assert(sizeof(Struct_141357f80_a1) == 0x10, "Struct_141357f80_a1 layout");
 }
-extern "C" void* sub_141357f80(Struct_141357f80_a1* self, void** a2, void* a3) {
+extern "C" void* sub_141357f80(Struct_141357f80_a1* self, void** source /* src: GUESS (medium) */, void* deleter /* src: GUESS (medium) */) {
     try {
-        void* v = *a2;
-        *a2 = 0;
+        void* v = *source;
+        *source = 0;
         self->object = v;
-        self->unk08 = a3;
+        self->unk08 = deleter;
     } catch (...) {
         throw;
     }

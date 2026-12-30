@@ -35,10 +35,11 @@ struct Obj;
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
-// sub_140da9970: reads "x","y","width","height" fields from a2's pool into rectangle+0x20 dispatcher, writing to a3 slots.
-extern "C" long long sub_140da9970(GASRectangleObject* rectangle /* src: GUESS (low) */, void** strings /* src: GUESS (low) */, Struct_140da9970_a3* a3) {
+// sub_140da9970: reads "x","y","width","height" fields from a2's pool into rectangle+0x20 dispatcher, writing to outputRect slots.
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140da9970(GASRectangleObject* rectangle /* src: GUESS (low) */, void** strings /* src: GUESS (low) */, Struct_140da9970_a3* outputRect /* src: GUESS (medium) */) {
     typedef long long (*VFn)(void*, void*, void**, char*, char*);
-    char* v4 = (char*)&rectangle->unk20;
+    char* interfacePtr = (char*)&rectangle->unk20;
     char flag = 0;
     Struct_140da9970_h* h;
     long long result;
@@ -48,7 +49,7 @@ extern "C" long long sub_140da9970(GASRectangleObject* rectangle /* src: GUESS (
         flag = 0;
         h = (Struct_140da9970_h*)GASStringManager_CreateConstStringNode(p->unk4F8, "x", 1, 0);
         ++h->unk10;
-        (*(VFn*)(*(char**)v4 + 0x50))(v4, strings, (void**)&h, (char*)a3, &flag);
+        (*(VFn*)(*(char**)interfacePtr + 0x50))(interfacePtr, strings, (void**)&h, (char*)outputRect, &flag);
         int* rc = &h->unk10;
         if ((*rc)-- == 1) GASStringNode_ReleaseNode((Obj*)h);
     }
@@ -57,7 +58,7 @@ extern "C" long long sub_140da9970(GASRectangleObject* rectangle /* src: GUESS (
         flag = 0;
         h = (Struct_140da9970_h*)GASStringManager_CreateConstStringNode(p->unk4F8, "y", 1, 0);
         ++h->unk10;
-        (*(VFn*)(*(char**)v4 + 0x50))(v4, strings, (void**)&h, (char*)&a3->unk20, &flag);
+        (*(VFn*)(*(char**)interfacePtr + 0x50))(interfacePtr, strings, (void**)&h, (char*)&outputRect->unk20, &flag);
         int* rc = &h->unk10;
         if ((*rc)-- == 1) GASStringNode_ReleaseNode((Obj*)h);
     }
@@ -66,7 +67,7 @@ extern "C" long long sub_140da9970(GASRectangleObject* rectangle /* src: GUESS (
         flag = 0;
         h = (Struct_140da9970_h*)GASStringManager_CreateConstStringNode(p->unk4F8, "width", 5, 0);
         ++h->unk10;
-        (*(VFn*)(*(char**)v4 + 0x50))(v4, strings, (void**)&h, (char*)&a3->unk40, &flag);
+        (*(VFn*)(*(char**)interfacePtr + 0x50))(interfacePtr, strings, (void**)&h, (char*)&outputRect->unk40, &flag);
         int* rc = &h->unk10;
         if ((*rc)-- == 1) GASStringNode_ReleaseNode((Obj*)h);
     }
@@ -75,7 +76,7 @@ extern "C" long long sub_140da9970(GASRectangleObject* rectangle /* src: GUESS (
         flag = 0;
         h = (Struct_140da9970_h*)GASStringManager_CreateConstStringNode(p->unk4F8, "height", 6, 0);
         ++h->unk10;
-        result = (*(VFn*)(*(char**)v4 + 0x50))(v4, strings, (void**)&h, (char*)&a3->unk60, &flag);
+        result = (*(VFn*)(*(char**)interfacePtr + 0x50))(interfacePtr, strings, (void**)&h, (char*)&outputRect->unk60, &flag);
         int* rc = &h->unk10;
         if ((*rc)-- == 1) GASStringNode_ReleaseNode((Obj*)h);
     }

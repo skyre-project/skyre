@@ -24,13 +24,13 @@ extern "C" char DAT_141a41320[];
 extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
 extern "C" void GFILEFile_init(void* self);  // 140eaacf0
 
-extern "C" void* sub_140eaa350(Struct_140eaa350_self* object /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, int a3) {
+extern "C" void* sub_140eaa350(Struct_140eaa350_self* object /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, int fileMode /* src: GUESS (medium) */) {
     Struct_140eaa350_self* self = object;
     *(void* volatile*)&self->__vftable = GRefCountImplCore_vftable;
     self->unk08 = 1;
     self->__vftable = GFILEFile_vftable;
     GString_ctor_fc640(&self->unk10, (unsigned long long*)path);
-    self->unk28 = a3;
+    self->unk28 = fileMode;
     GFILEFile_init(object);
     return object;
 }

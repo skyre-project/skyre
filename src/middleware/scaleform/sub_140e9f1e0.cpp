@@ -45,6 +45,7 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" GImage* GImage_ctor(GImage* self, int fmt, unsigned w, unsigned h);  // 140e696f0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e9f1e0(Struct_140e9f1e0_a1* self, unsigned texWidth /* src: GUESS (medium) */, unsigned texHeight /* src: GUESS (medium) */, unsigned maxNumTextures /* src: GUESS (medium) */, int maxSlotHeight /* src: GUESS (medium) */, int slotPadding /* src: GUESS (medium) */, unsigned texUpdWidth /* src: GUESS (medium) */, unsigned texUpdHeight /* src: GUESS (medium) */) {
     GFxGlyphRasterCache_releaseAllTextures(self);
     unsigned heightBits = 0x3F;
@@ -71,12 +72,12 @@ extern "C" long long sub_140e9f1e0(Struct_140e9f1e0_a1* self, unsigned texWidth 
     self->unk08 = unk08;
     self->unk14 = 1.0f / (float)(long long)(1u << widthShift);
     self->unk18 = 1.0f / (float)(long long)(1u << i);
-    void* v18 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x48, &slotPadding);
+    void* imageMem = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x48, &slotPadding);
     unsigned unk564 = texUpdHeight;
     unsigned unk560 = texUpdWidth;
     void* image;
-    if (v18)
-        image = GImage_ctor((GImage*)v18, 9, (texUpdWidth + 3) & 0xFFFFFFFCu, texUpdHeight);
+    if (imageMem)
+        image = GImage_ctor((GImage*)imageMem, 9, (texUpdWidth + 3) & 0xFFFFFFFCu, texUpdHeight);
     else
         image = (void*)unk00;
     char* unk558 = (char*)self->unk558;

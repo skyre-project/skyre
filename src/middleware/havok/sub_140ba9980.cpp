@@ -20,7 +20,7 @@ extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(void*, v
 extern "C" void hkMapBase_dtor();  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
-extern "C" void hkpSaveContactPointsUtil_loadContactPointsInternal(unsigned long long options, unsigned long long a2, unsigned long long v9, void* p);  // 140bab130
+extern "C" void hkpSaveContactPointsUtil_loadContactPointsInternal(unsigned long long options, unsigned long long physSys, unsigned long long world, void* p);  // 140bab130
 
 namespace {
 struct Frame {
@@ -31,20 +31,20 @@ struct Frame {
 };
 }
 
-extern "C" void sub_140ba9980(unsigned long long input, unsigned long long sys, unsigned long long* a3, int a4) {
+extern "C" void sub_140ba9980(unsigned long long input, unsigned long long sys, unsigned long long* entityIds /* src: GUESS (medium) */, int entCount /* src: GUESS (medium) */) {
     Frame f;
     long long i = 0;
-    long long n = a4;
-    unsigned long long world = ((Struct_140ba9980_a3*)(*a3))->unk10;
+    long long n = entCount;
+    unsigned long long world = ((Struct_140ba9980_a3*)(*entityIds))->unk10;
     f.vt = hkEntitySelectorListed_vftable;
     f.a = 0;
     f.b = 0;
     f.c = 0xFFFFFFFF;
     hkMapBase_unsigned_long_long_unsigned_long_long_clear(&f.a);
-    hkMapBase_unsigned_long_long_unsigned_long_long_reserve(&f.a, hkContainerHeapAllocator_s_alloc, a4);
+    hkMapBase_unsigned_long_long_unsigned_long_long_reserve(&f.a, hkContainerHeapAllocator_s_alloc, entCount);
     if (n > 0) {
         do {
-            hkMapBase_insert_a6a60((Map*)&f.a, hkContainerHeapAllocator_s_alloc, a3[i], 1);
+            hkMapBase_insert_a6a60((Map*)&f.a, hkContainerHeapAllocator_s_alloc, entityIds[i], 1);
             ++i;
         } while (i < n);
     }

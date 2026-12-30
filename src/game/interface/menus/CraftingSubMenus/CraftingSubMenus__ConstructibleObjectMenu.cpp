@@ -61,7 +61,7 @@ extern "C" bool BSTScatterTable_int_int_InsertOrAssign(long long param_1, int* p
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" char* CraftingSubMenus_CraftingSubMenu_ctor(char* self, long long* movieRef, long long ctxArg, long long nameArg);  // 14091abb0
-extern "C" void CraftingSubMenus_ConstructibleObjectMenu_RebuildList(char* a1);  // 140924540
+extern "C" void CraftingSubMenus_ConstructibleObjectMenu_RebuildList(char* menu);  // 140924540
 extern "C" void CraftingSubMenus_CraftingSubMenu_SetMenuDescription(char* self, void* a2);  // 1409264c0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0

@@ -25,7 +25,7 @@ struct ArrData {
 }
 extern "C" void* DAT_1420bce08[];
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);
-extern "C" void hkJobQueue_initQueueMapping(void* a1);
+extern "C" void hkJobQueue_initQueueMapping(void* self);
 namespace {
 // Struct_140bf9120_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf9120_base {
@@ -70,11 +70,12 @@ extern "C" void hkJobQueue_releaseOneWaitingThread(void* thisp, void* arg);
 extern "C" void hkSemaphoreBusyWait_release_Thunk(__int64 aw1);
 
 // sub_140bf8830  name: hkJobQueue::registerJobWithCpuThread  // src: FO4_PDB (hkJobQueue::registerJobWithCpuThread, obj order: same position between paired neighbours, sim 0.86)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140bf8830: add unique (int, bool, int) entry to array at +0x410 and notify
 void hkJobQueue::registerJobWithCpuThread(int jobType /* src: GUESS (low) */, bool jobSubType /* src: GUESS (low) */, int thread /* src: GUESS (low) */) {
     SKD_FN(140bf8830);
-    Struct_140bf8530* a1 = (Struct_140bf8530*)this;  // src: GUESS (confidence: low) (read off the code: a1 -> Struct_140bf8530)
-    ArrData* arr = (ArrData*)&a1->unk410;
+    Struct_140bf8530* self = (Struct_140bf8530*)this;  // src: GUESS (confidence: low) (read off the code: self -> Struct_140bf8530)
+    ArrData* arr = (ArrData*)&self->unk410;
     intptr_t count = arr->size;
     if (count >= 1 && count > 0) {
         Entry* p = arr->data;
@@ -94,7 +95,7 @@ void hkJobQueue::registerJobWithCpuThread(int jobType /* src: GUESS (low) */, bo
     dst->a = jobType;
     dst->b = jobSubType;
     dst->c = thread;
-    hkJobQueue_initQueueMapping(a1);
+    hkJobQueue_initQueueMapping(self);
 }
 
 // sub_140bf9120  name: hkJobQueue::setQueueCapacityForJobType  // src: FO4_PDB (?setQueueCapacityForJobType@hkJobQueue@@QEAAXW4hkJobType@@H@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 9.4)

@@ -6,11 +6,11 @@
 extern "C" void png_warning_a16f0(PngReadContext* self, const char* msg);  // 1411a16f0
 extern "C" char DAT_141ab8b28[];
 
-extern "C" void sub_141199300(PngReadContext* readContext /* src: GUESS (medium) */, int a2) {
+extern "C" void sub_141199300(PngReadContext* readContext /* src: GUESS (medium) */, int method /* src: GUESS (medium) */) {
     if (readContext) {
-        if (a2 != 8)
+        if (method != 8)
             png_warning_a16f0(readContext, str_OnlyCompressionMethod8IsSupportedByPNG);
         readContext->flags |= 0x10u;
-        readContext->unk1C4 = a2;
+        readContext->unk1C4 = method;
     }
 }

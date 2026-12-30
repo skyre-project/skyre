@@ -64,13 +64,13 @@ __forceinline void ArrData::push_back(const Elem& e) {
 }
 }  // namespace
 
-extern "C" unsigned int sub_141140590(Struct_141140590_a1* a1) {
+extern "C" unsigned int sub_141140590(Struct_141140590_a1* mesh /* src: GUESS (medium) */) {
     unsigned int count = 0;
-    for (Node* n = (Node*)a1->unk30; n; n = n->next) {
+    for (Node* n = (Node*)mesh->unk30; n; n = n->next) {
         n->component = -1;
     }
 
-    Node* cur = (Node*)a1->unk30;
+    Node* cur = (Node*)mesh->unk30;
     ArrData stack;
     for (; cur; cur = cur->next) {
         if (cur->component == -1) {

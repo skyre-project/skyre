@@ -51,8 +51,8 @@ struct CSGuard {
 };
 }
 
-extern "C" long long* sub_141467070(long long* a1, long long* out /* src: GUESS (medium) */) {
-    Struct_141467070_v4* outerState = (Struct_141467070_v4*)a1[1];
+extern "C" long long* sub_141467070(long long* handle /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
+    Struct_141467070_v4* outerState = (Struct_141467070_v4*)handle[1];
     if (!outerState) {
         out[0] = 0;
         out[1] = 0;
@@ -60,13 +60,13 @@ extern "C" long long* sub_141467070(long long* a1, long long* out /* src: GUESS 
     }
     CSGuard outer((char*)&outerState->unk10);
     long long sharedObject = 0;
-    Struct_141467070_v6* innerState = (Struct_141467070_v6*)a1[1];
+    Struct_141467070_v6* innerState = (Struct_141467070_v6*)handle[1];
     if (innerState) {
         CSGuard inner((char*)&innerState->unk10);
-        sharedObject = *a1;
+        sharedObject = *handle;
     }
     if (sharedObject) {
-        Struct_141467070_p* p = (Struct_141467070_p*)*a1;
+        Struct_141467070_p* p = (Struct_141467070_p*)*handle;
         Struct_141467070_v8* unk18 = (Struct_141467070_v8*)p->unk18;
         out[0] = (long long)p;
         out[1] = (long long)unk18;

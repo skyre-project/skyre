@@ -10,17 +10,18 @@ extern "C" void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_141b5bcc8[];
 extern "C" char DAT_141b5bb88[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_1401453c0(unsigned long long* self, char flags) {
     UI_bannerEntry* const self_ = (UI_bannerEntry*)self;
     self[0] = (unsigned long long)UI_bannerEntry_vftable;
-    unsigned long long v4 = *(unsigned long long*)&self_->unk150;
-    if (v4) {
-        if (((self_->unk160 - v4) & ~7ULL) >= 0x1000) {
-            if (v4 - *(unsigned long long*)(v4 - 8) - 8 > 0x1F)
+    unsigned long long extraBuffer = *(unsigned long long*)&self_->unk150;
+    if (extraBuffer) {
+        if (((self_->unk160 - extraBuffer) & ~7ULL) >= 0x1000) {
+            if (extraBuffer - *(unsigned long long*)(extraBuffer - 8) - 8 > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
-            v4 = *(unsigned long long*)(v4 - 8);
+            extraBuffer = *(unsigned long long*)(extraBuffer - 8);
         }
-        ((void (*)(void*))operator_delete_sized)((void*)v4);
+        ((void (*)(void*))operator_delete_sized)((void*)extraBuffer);
         *(unsigned long long*)&self_->unk150 = 0;
         *(unsigned long long*)&self_->unk158 = 0;
         self_->unk160 = 0;

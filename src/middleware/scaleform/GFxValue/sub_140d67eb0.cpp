@@ -27,6 +27,7 @@ extern "C" void GArrayData_Resize_6d620(char* self, long long idx);  // 140d6d62
 extern "C" char DAT_141a2caa4[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140d67eb0(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 7)) {
         GASFnCall_ThisPtrError((char*)fnCall, str_Array, 0, 0);
@@ -41,23 +42,23 @@ extern "C" int sub_140d67eb0(GASFnCall* fnCall) {
         return 0;
     }
     char* lengthFlagPtr = thisPtr ? (char*)&thisPtr->unk74 : (char*)0x94;
-    void** v7 = (void**)(thisPtr ? (char*)&thisPtr->unk50 : (char*)0x70);
+    void** elementSlot = (void**)(thisPtr ? (char*)&thisPtr->unk50 : (char*)0x70);
     *lengthFlagPtr = 0;
-    GASValue* v8 = fnCall->Result;
-    long long v9 = *(long long*)*v7;
-    if (v9) {
-        GASValue_assign((unsigned char*)v8, (unsigned char*)v9);
+    GASValue* resultSlot = fnCall->Result;
+    long long firstElement = *(long long*)*elementSlot;
+    if (firstElement) {
+        GASValue_assign((unsigned char*)resultSlot, (unsigned char*)firstElement);
     } else {
-        GASValue_DropRefs((unsigned char*)v8);
-        v8->T = 0;
+        GASValue_DropRefs((unsigned char*)resultSlot);
+        resultSlot->T = 0;
     }
     if (*(unsigned long long*)sizePtr) {
-        long long* elements = (long long*)*v7;
-        long long v11 = *(long long*)*v7;
-        if (v11) {
-            GASValue_dtor((char*)v11);
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)v11);
-            elements = (long long*)*v7;
+        long long* elements = (long long*)*elementSlot;
+        long long removedElement = *(long long*)*elementSlot;
+        if (removedElement) {
+            GASValue_dtor((char*)removedElement);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)removedElement);
+            elements = (long long*)*elementSlot;
         }
         unsigned long long arraySize = *(unsigned long long*)sizePtr;
         unsigned int index = 1;
@@ -65,14 +66,14 @@ extern "C" int sub_140d67eb0(GASFnCall* fnCall) {
             unsigned long long curIndex = 1;
             do {
                 unsigned long long previousIndex = index++ - 1;
-                (((long long*)*v7))[previousIndex] = (((long long*)*v7))[curIndex];
+                (((long long*)*elementSlot))[previousIndex] = (((long long*)*elementSlot))[curIndex];
                 arraySize = *(unsigned long long*)sizePtr;
                 curIndex = index;
             } while ((unsigned long long)index < *(unsigned long long*)sizePtr);
-            elements = (long long*)*v7;
+            elements = (long long*)*elementSlot;
         }
         elements[arraySize - 1] = 0;
-        GArrayData_Resize_6d620((char*)v7, *(unsigned long long*)sizePtr - 1);
+        GArrayData_Resize_6d620((char*)elementSlot, *(unsigned long long*)sizePtr - 1);
         return 0;
     }
     return 0;

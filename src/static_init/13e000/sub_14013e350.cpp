@@ -23,13 +23,13 @@ extern "C" char DAT_1417c8658[];   // MSVCP140.dll ?_Ipfx@?$basic_istream@DU?$ch
 typedef char (*sub_10000000000000136_fn)(void* stream, bool noskip);
 #define sub_10000000000000136 ((sub_10000000000000136_fn)*(void**)DAT_1417c8658)
 
-extern "C" char* sub_14013e350(Struct_14013e350_a1* a1, char* a2) {
-    a1->unk00 = a2;
-    Struct_14013e350_vt* vt = (Struct_14013e350_vt*)*(char**)a2;
+extern "C" char* sub_14013e350(Struct_14013e350_a1* self /* src: GUESS (medium) */, char* stream /* src: GUESS (medium) */) {
+    self->unk00 = stream;
+    Struct_14013e350_vt* vt = (Struct_14013e350_vt*)*(char**)stream;
     int off = vt->unk04;
-    char* tie = *(char**)(a2 + off + 0x48);
+    char* tie = *(char**)(stream + off + 0x48);
     if (tie)
         (*(void (**)(void*))(*(char**)tie + 8))(tie);
-    a1->unk08 = sub_10000000000000136((void*)a1->unk00, true);
-    return (char*)a1;
+    self->unk08 = sub_10000000000000136((void*)self->unk00, true);
+    return (char*)self;
 }

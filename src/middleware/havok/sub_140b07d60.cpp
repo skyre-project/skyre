@@ -74,26 +74,27 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_1419dfc58[];
 
 // hkbExpressionDataArray copy constructor: array of 0x18-byte elements at +0x10, size +0x18, cap/flags +0x1c
-extern "C" hkbExpressionDataArray* sub_140b07d60(hkbExpressionDataArray* a1, hkbExpressionDataArray* that /* name src: FO4_PDB */) {
-    *(int*)&a1->memSizeAndFlags = 0x1ffff;
-    *(void**)a1 = hkbExpressionDataArray_vftable;
-    a1->expressionsData.capacityAndFlags = 0x80000000;
-    a1->expressionsData.data = 0;
-    a1->expressionsData.size = 0;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbExpressionDataArray* sub_140b07d60(hkbExpressionDataArray* self /* src: GUESS (high) */, hkbExpressionDataArray* that /* name src: FO4_PDB */) {
+    *(int*)&self->memSizeAndFlags = 0x1ffff;
+    *(void**)self = hkbExpressionDataArray_vftable;
+    self->expressionsData.capacityAndFlags = 0x80000000;
+    self->expressionsData.data = 0;
+    self->expressionsData.size = 0;
     long long n = that->expressionsData.size;
-    int v7 = n;
+    int copyStart = n;
     if ((int)n > 0)
-        v7 = 0;
-    int cap = a1->expressionsData.capacityAndFlags & 0x3fffffff;
+        copyStart = 0;
+    int cap = self->expressionsData.capacityAndFlags & 0x3fffffff;
     if (cap < (int)n) {
         int c2 = cap + cap;
         int want = n;
         if ((int)n < c2)
             want = c2;
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &a1->expressionsData, want, 0x18);
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &self->expressionsData, want, 0x18);
     }
     int k = -(int)n - 1;
-    char* tail = (char*)((Struct_140b07d60_data_el*)a1->expressionsData.data)[n].unk00;
+    char* tail = (char*)((Struct_140b07d60_data_el*)self->expressionsData.data)[n].unk00;
     if (k >= 0) {
         char* p = (char*)&((Struct_140b07d60_tail_el*)tail)[k];
         do {
@@ -102,11 +103,11 @@ extern "C" hkbExpressionDataArray* sub_140b07d60(hkbExpressionDataArray* a1, hkb
             --k;
         } while (k >= 0);
     }
-    Struct_140b07d60_dst* dst = (Struct_140b07d60_dst*)a1->expressionsData.data;
-    if (v7 > 0) {
+    Struct_140b07d60_dst* dst = (Struct_140b07d60_dst*)self->expressionsData.data;
+    if (copyStart > 0) {
         Struct_140b07d60_d* d = (Struct_140b07d60_d*)&dst->unk08;
         long long diff = (long long)that->expressionsData.data - (long long)dst;
-        long long cnt = v7;
+        long long cnt = copyStart;
         do {
             hkStringPtr_assign_a7820((char*)d - 8, (char*)d + diff - 8);
             *(int*)d = *(int*)(diff + (char*)d);
@@ -117,11 +118,11 @@ extern "C" hkbExpressionDataArray* sub_140b07d60(hkbExpressionDataArray* a1, hkb
             ++d;
         } while (--cnt);
     }
-    Struct_140b07d60_d0* d0 = (Struct_140b07d60_d0*)&((Struct_hkbExpressionDataArray_expressionsData_data_el*)a1->expressionsData.data)[v7];
-    long long rem = (int)n - v7;
-    if ((int)n - v7 > 0) {
+    Struct_140b07d60_d0* d0 = (Struct_140b07d60_d0*)&((Struct_hkbExpressionDataArray_expressionsData_data_el*)self->expressionsData.data)[copyStart];
+    long long rem = (int)n - copyStart;
+    if ((int)n - copyStart > 0) {
         Struct_140b07d60_d* d = (Struct_140b07d60_d*)&d0->unk08;
-        long long diff = 0x18LL * v7 + *(long long*)((char*)that + offsetof(hkbExpressionDataArray, expressionsData.data)) - (long long)d0;
+        long long diff = 0x18LL * copyStart + *(long long*)((char*)that + offsetof(hkbExpressionDataArray, expressionsData.data)) - (long long)d0;
         do {
             if ((char*)d - 8 != 0) {
                 hkStringPtr_ctor_a7740((char*)d - 8, (char*)d + diff - 8);
@@ -134,6 +135,6 @@ extern "C" hkbExpressionDataArray* sub_140b07d60(hkbExpressionDataArray* a1, hkb
             ++d;
         } while (--rem);
     }
-    a1->expressionsData.size = n;
-    return a1;
+    self->expressionsData.size = n;
+    return self;
 }

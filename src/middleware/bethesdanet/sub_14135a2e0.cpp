@@ -25,10 +25,11 @@ struct Hdr {
 }
 
 // X-BNET-Agent header builder: fills a header via callees, then frees through the global allocator pair.
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_14135a2e0(void* self /* src: GUESS (medium) */) {
     unsigned long long buf[1016];
     Hdr h;
-    void* v2 = bnet_Request_BuildAgentText(buf);
+    void* agentText = bnet_Request_BuildAgentText(buf);
     h.p0 = 0;
     h.v6 = 0;
     h.v7 = 0;
@@ -36,7 +37,7 @@ extern "C" void* sub_14135a2e0(void* self /* src: GUESS (medium) */) {
     h.p1 = 0;
     unsigned long long n = wcslen16(L"X-BNET-Agent");
     FixedStringW_48_Append((long long*)&h, (const unsigned short*)L"X-BNET-Agent", n);
-    bnet_Request_AddHeader_49860((char*)self, &h, v2);
+    bnet_Request_AddHeader_49860((char*)self, &h, agentText);
     FreeFn result = g_bnet_ModDetails_dtor_ptr;
     if (h.p0) {
         if (g_bnet_ModDetails_dtor_pItem && result) {

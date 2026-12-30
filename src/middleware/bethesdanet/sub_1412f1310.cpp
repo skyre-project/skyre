@@ -2,7 +2,7 @@
 // sub_1412f1310: forwards (a1, 0x3000000000000, a2) to sub_1412f11d0 and returns a1.
 #include <windows.h>
 extern "C" void* bnet_MakeFailedOperation(void* self, unsigned long long tag, void* arg);  // 1412f11d0
-extern "C" void* sub_1412f1310(void* a1, void* a2) {
-    bnet_MakeFailedOperation(a1, 0x3000000000000ULL, a2);
-    return a1;
+extern "C" void* sub_1412f1310(void* self /* src: GUESS (medium) */, void* pending /* src: GUESS (medium) */) {
+    bnet_MakeFailedOperation(self, 0x3000000000000ULL, pending);
+    return self;
 }

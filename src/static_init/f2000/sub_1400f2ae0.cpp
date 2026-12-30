@@ -17,20 +17,21 @@ extern "C" int DAT_143350a90;
 extern "C" void* DAT_143350a88;
 
 // Static-init thunk: register MovementMessageWarpToMultiple factory, then atexit.
-extern "C" int sub_1400f2ae0(void* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_1400f2ae0(void* singletonSrc /* src: GUESS (medium) */) {
     try {
         char inserted;
-        unsigned v5;
+        unsigned typeID;
         void** factory;
         int messageID = MovementMessageWarpToMultiple_GetClassType_icrc;
         if (!MovementMessageWarpToMultiple_GetClassType_icrc) {
             BSCRC32_GenerateCRC_e2240((unsigned*)&MovementMessageWarpToMultiple_GetClassType_icrc, (const char*)str_MovementMessageWarpToMultiple, 0);
             messageID = MovementMessageWarpToMultiple_GetClassType_icrc;
         }
-        v5 = (unsigned)messageID;
+        typeID = (unsigned)messageID;
         DAT_143350a88 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessageWarpToMultiple_MovementMessage_BSTSmartPointerPathingFact;
         factory = &DAT_143350a88;
-        BSTScatterTable_Insert_a6be0((void*)(BSTSingletonImplicit_QInstance_a6e20(a1) + 8), &v5, (void**)&factory, &inserted);
+        BSTScatterTable_Insert_a6be0((void*)(BSTSingletonImplicit_QInstance_a6e20(singletonSrc) + 8), &typeID, (void**)&factory, &inserted);
         DAT_143350a88 = (void*)AutoRegisterPathing_MovementMessageWarpToMultiple_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vfta;
     } catch (...) {
         throw;

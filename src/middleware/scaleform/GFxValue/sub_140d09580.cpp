@@ -31,17 +31,17 @@ struct Struct_140d09580_pool {
 };
 static_assert(sizeof(Struct_140d09580_pool) == 0x7F0, "Struct_140d09580_pool layout");
 }
-extern "C" long long sub_140d09580(char* a1) {
-    char* heap = ((Struct_140d09580_a1*)a1)->unk18;
+extern "C" long long sub_140d09580(char* allocator /* src: GUESS (medium) */) {
+    char* heap = ((Struct_140d09580_a1*)allocator)->unk18;
     char* raw = (*(char* (**)(char*, unsigned, int))(*(char**)heap + 0x50))(heap, 0x7F8u, 0);
     char* pool = (char*)(((unsigned long long)raw + 7) & ~7ULL);
     unsigned i = 0;
     if (pool) {
         ((Struct_140d09580_pool*)pool)->unk7E8 = raw;
-        ((Struct_140d09580_pool*)pool)->unk7E0 = ((Struct_140d09580_a1*)a1)->unk38;
-        *(char**)&((Struct_140d09580_a1*)a1)->unk38 = pool;
+        ((Struct_140d09580_pool*)pool)->unk7E0 = ((Struct_140d09580_a1*)allocator)->unk38;
+        *(char**)&((Struct_140d09580_a1*)allocator)->unk38 = pool;
         do {
-#define PUSH(k) { char* n = (char*)&((Struct_140d09580_pool_el*)pool)[(i + (k))]; *(unsigned long long*)n = ((Struct_140d09580_a1*)a1)->unk30; *(char**)&((Struct_140d09580_a1*)a1)->unk30 = n; }
+#define PUSH(k) { char* n = (char*)&((Struct_140d09580_pool_el*)pool)[(i + (k))]; *(unsigned long long*)n = ((Struct_140d09580_a1*)allocator)->unk30; *(char**)&((Struct_140d09580_a1*)allocator)->unk30 = n; }
         PUSH(0);
         PUSH(1);
         PUSH(2);

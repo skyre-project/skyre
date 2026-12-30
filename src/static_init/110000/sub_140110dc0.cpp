@@ -28,15 +28,16 @@ extern "C" void* std_Tree_clear_10680(void* a1);  // 140110680
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" RbNode* std_Tree_Erase_111d0(RbTree* tree, RbNode* z);  // 1401111d0
 
-extern "C" void** sub_140110dc0(void* object /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* a3, void* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_140110dc0(void* object /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* a3, void* last /* src: GUESS (medium) */) {
     Node* j = (Node*)a3;
     Node* head = *(Node**)g_pNode_2;
-    if (a3 == (void*)head->left && a4 == (void*)head) {
+    if (a3 == (void*)head->left && last == (void*)head) {
         std_Tree_clear_10680(object);
         *out = (*(Node**)g_pNode_2)->left;
         return out;
     }
-    if (a3 != a4) {
+    if (a3 != last) {
         do {
             Node* right = j->right;
             Node* node = j;
@@ -65,10 +66,10 @@ extern "C" void** sub_140110dc0(void* object /* src: GUESS (low) */, void** out 
                 for (m = right->left; !m->isnil; m = m->left)
                     ;
             }
-            Node* v17 = (Node*)std_Tree_Erase_111d0((RbTree*)g_pNode_2, (RbNode*)node);
-            uint64_t capacity = v17->cap;
+            Node* nextNode = (Node*)std_Tree_Erase_111d0((RbTree*)g_pNode_2, (RbNode*)node);
+            uint64_t capacity = nextNode->cap;
             if (capacity >= 0x10) {
-                char* buffer = v17->str.ptr;
+                char* buffer = nextNode->str.ptr;
                 if (capacity + 1 >= 0x1000) {
                     if ((uint64_t)((uintptr_t)buffer - *(uintptr_t*)(buffer - 8) - 8) > 0x1F)
                         __fastfail(0);
@@ -76,11 +77,11 @@ extern "C" void** sub_140110dc0(void* object /* src: GUESS (low) */, void** out 
                 }
                 ((void (*)(void*))operator_delete_sized)(buffer);
             }
-            v17->size = 0;
-            v17->cap = 0xF;
-            v17->str.inl[0] = 0;
-            ((void (*)(void*))operator_delete_sized)(v17);
-        } while (j != a4);
+            nextNode->size = 0;
+            nextNode->cap = 0xF;
+            nextNode->str.inl[0] = 0;
+            ((void (*)(void*))operator_delete_sized)(nextNode);
+        } while (j != last);
     }
     *out = j;
     return out;

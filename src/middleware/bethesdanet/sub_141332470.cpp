@@ -19,11 +19,11 @@ extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 14
 extern "C" void* bnet_DeleteObject_31e70(void* p);  // 141331e70
 extern "C" void DestroyObject_3b750(void*** a);  // 14133b750
 
-extern "C" void** sub_141332470(void** self, void** a2, void** out /* src: GUESS (medium) */, size_t a4) {
-    if (a4 >= 0x10) {
+extern "C" void** sub_141332470(void** self, void** source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, size_t size /* src: GUESS (medium) */) {
+    if (size >= 0x10) {
         *self = out;
         *out = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_56;
-        out[1] = *a2;
+        out[1] = *source;
         self[1] = (void*)DestroyObject_3b750;
         *out = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_57;
         return self;
@@ -37,7 +37,7 @@ extern "C" void** sub_141332470(void** self, void** a2, void** out /* src: GUESS
     void** copy = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
     *self = copy;
     *copy = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_56;
-    copy[1] = *a2;
+    copy[1] = *source;
     *copy = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_57;
     self[1] = (void*)bnet_DeleteObject_31e70;
     return self;

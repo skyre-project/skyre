@@ -7,13 +7,14 @@
 
 extern "C" void* DAT_14335a288;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1417becf0() {
-    volatile long* v0 = (volatile long*)DAT_14335a288;
-    if (v0) {
-        if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)v0)->_refCount, -1) == 1) {  // src: GUESS (confidence: low) (read off the code: member NiRefObject)
-            ((void (*)(void *))(*(StdRefCountBase_vtbl**)v0)->Destroy)((void*)v0);  // class: GUESS (confidence: low) (read, not recorded)
-            if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)v0)->unk0C, -1) == 1) {
-                ((NiRefObject*)v0)->DeleteThis();
+    volatile long* refBase = (volatile long*)DAT_14335a288;
+    if (refBase) {
+        if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refBase)->_refCount, -1) == 1) {  // src: GUESS (confidence: low) (read off the code: member NiRefObject)
+            ((void (*)(void *))(*(StdRefCountBase_vtbl**)refBase)->Destroy)((void*)refBase);  // class: GUESS (confidence: low) (read, not recorded)
+            if (_InterlockedExchangeAdd((volatile long*)&((NiRefObject*)refBase)->unk0C, -1) == 1) {
+                ((NiRefObject*)refBase)->DeleteThis();
             }
         }
     }

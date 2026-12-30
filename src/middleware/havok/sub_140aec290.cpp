@@ -45,19 +45,19 @@ extern "C" void* hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 
 extern "C" void* sub_140aec290(short** trackIn /* name src: FO4_PDB */, __m128i* trackInOut /* name src: FO4_PDB */) {
     int boneCount = **trackIn;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v7 = (4 * boneCount + 0x7F) & 0xFFFFFF80;
+    int sparseBytes = (4 * boneCount + 0x7F) & 0xFFFFFF80;
     long long current = (long long)Value->stack.cur;
-    unsigned long long newCurrent = current + (long long)v7;
-    if (v7 > Value->stack.slabSize || newCurrent > (unsigned long long)Value->stack.end) {
-        current = (long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, v7);
+    unsigned long long newCurrent = current + (long long)sparseBytes;
+    if (sparseBytes > Value->stack.slabSize || newCurrent > (unsigned long long)Value->stack.end) {
+        current = (long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, sparseBytes);
     } else {
         *(long long*)&Value->stack.cur = newCurrent;
     }
     __m128i trackCopy = *trackInOut;
     sub_140aee3b0(trackIn, kFloat_1_copy10, &trackCopy, current, true);  // xmm1 = [0x141b5be28]
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int size = (v7 + 0xF) & 0xFFFFFFF0;
-    if (v7 > r->stack.slabSize || current + (long long)size != (long long)r->stack.cur || (long long)r->stack.firstNonLifoEnd == current) {
+    int size = (sparseBytes + 0xF) & 0xFFFFFFF0;
+    if (sparseBytes > r->stack.slabSize || current + (long long)size != (long long)r->stack.cur || (long long)r->stack.firstNonLifoEnd == current) {
         return hkLifoAllocator_slowBlockFree(r, (void*)current, size);
     }
     *(long long*)&r->stack.cur = current;

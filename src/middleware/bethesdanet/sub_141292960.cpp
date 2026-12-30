@@ -27,22 +27,23 @@ struct Guard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141292960(char* Source, long long basePath /* src: GUESS (medium) */, Struct_141292960_a3* callback /* src: GUESS (medium) */) {
     long long result = -1;
     if (BSPlatform_IsSourceVersion2(Source) && BSPlatform_BSBNETFile_IsComplete(Source)) {
         Guard g;
         ParseDelimitedRecord_95180(&g, Source);
-        alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object v11 (v11,v12), class 25
+        alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object fileRecord (fileRecord,v12), class 25
         typedef char v11_ff_t[56];
-        v11_ff_t& v11 = *reinterpret_cast<v11_ff_t*>(v11_ff + 0x0);
+        v11_ff_t& fileRecord = *reinterpret_cast<v11_ff_t*>(v11_ff + 0x0);
         typedef volatile long long v12_ff_t;
         v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
         copy = 0;
         void** unk38 = (void**)callback->unk38;
         if (unk38) {
-            copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, v11);
+            copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, fileRecord);
         }
-        result = BSBNETFile_DownloadFile(&g, basePath, v11);
+        result = BSBNETFile_DownloadFile(&g, basePath, fileRecord);
     }
     char* function = callback->unk38;
     if (function) {

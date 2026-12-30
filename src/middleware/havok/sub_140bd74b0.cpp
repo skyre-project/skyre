@@ -115,7 +115,7 @@ struct Container {
 }  // namespace
 
 extern "C" void* sub_140bd74b0(
-    Container* a1,
+    Container* storage /* src: GUESS (medium) */,
     unsigned int a2,
     unsigned int a3,
     unsigned int a4,
@@ -128,6 +128,6 @@ extern "C" void* sub_140bd74b0(
     unsigned int a11,
     unsigned int a12,
     unsigned int a13) {
-    __assume(a1 != nullptr);
-    return new (a1) Container(a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13);
+    __assume(storage != nullptr);
+    return new (storage) Container(a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13);
 }

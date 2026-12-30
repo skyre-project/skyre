@@ -26,12 +26,12 @@ struct Struct_140c669b0_a2 {
 };
 static_assert(sizeof(Struct_140c669b0_a2) == 0x10, "Struct_140c669b0_a2 layout");
 }
-extern "C" long long sub_140c669b0(Struct_140c669b0_a1* a1, Struct_140c669b0_a2* key /* src: GUESS (medium) */) {
-    int cnt = a1->unk0C;
+extern "C" long long sub_140c669b0(Struct_140c669b0_a1* table /* src: GUESS (medium) */, Struct_140c669b0_a2* key /* src: GUESS (medium) */) {
+    int cnt = table->unk0C;
     if (cnt <= 0)
         return cnt + 1;
     unsigned long long k0 = key->unk00;
-    char* base = (char*)a1->unk00;
+    char* base = (char*)table->unk00;
     unsigned int idx = (unsigned int)cnt & (0x9E3779B1u * (unsigned int)(k0 >> 4));
     unsigned long long* e = (unsigned long long*)&((Struct_140c669b0_base_el*)base)[(unsigned long long)idx];
     if (e[0] == 0xFFFFFFFFFFFFFFFFull)

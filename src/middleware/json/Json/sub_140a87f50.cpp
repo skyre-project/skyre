@@ -8,8 +8,8 @@
 #include "global_names.h"
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" char Json_Value_asBool(char* a1);  // 140a80060
-extern "C" int Json_Value_asInt(char* a1);  // 140a808b0
+extern "C" char Json_Value_asBool(char* self);  // 140a80060
+extern "C" int Json_Value_asInt(char* self);  // 140a808b0
 extern "C" long long* Json_Value_find(long long** self, const char* key, const char* end);  // 140a844e0
 
 extern "C" char vtbl_1419b5eb8[];

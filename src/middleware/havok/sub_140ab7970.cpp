@@ -3,6 +3,6 @@
 #include "types/hkOArchive.h"
 extern "C" long long hkOArchive_writeArrayGeneric(long long, void*, int, int);  // 140ab7c30
 
-extern "C" long long sub_140ab7970(hkOArchive* buf /* src: GUESS (low) */, short a2) {
-    return hkOArchive_writeArrayGeneric((long long)buf, &a2, 2, 1);
+extern "C" long long sub_140ab7970(hkOArchive* buf /* src: GUESS (low) */, short number /* src: GUESS (high) */) {
+    return hkOArchive_writeArrayGeneric((long long)buf, &number, 2, 1);
 }

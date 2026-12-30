@@ -43,16 +43,16 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce08[];
 
 // Appends (lo + a3, hi) pairs from src into the growable array self; returns last stored lo+a3.
-extern "C" __int64 sub_14112f080(Struct_14112f080_self* a1, Struct_14112f080_src* a2, int addressOffset /* src: GUESS (medium) */) {
-    Struct_14112f080_self* self = a1;
-    Struct_14112f080_src* src = a2;
+extern "C" __int64 sub_14112f080(Struct_14112f080_self* dest /* src: GUESS (medium) */, Struct_14112f080_src* source /* src: GUESS (medium) */, int addressOffset /* src: GUESS (medium) */) {
+    Struct_14112f080_self* self = dest;
+    Struct_14112f080_src* src = source;
     int index = 0;
     __int64 offset = 0;
     __int64 result = 0;
     if (src->unk08 > 0) {
         do {
             if (self->unk08 == (self->unk0C & 0x3FFFFFFF))
-                hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)a1, 8);
+                hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)dest, 8);
             __int64 unk08 = self->unk08;
             ++index;
             Struct_14112f080_dst* dst = &self->unk00[unk08];

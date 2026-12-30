@@ -105,7 +105,7 @@ static void Hook(char* self, Handle* h, Node* a, Node* b, Node* c) {
     *(unsigned short*)((char*)h + 0x42) |= 8;
 }
 
-extern "C" void sub_1411582e0(char* self, char a2) {
+extern "C" void sub_1411582e0(char* self, char addNodes /* src: GUESS (medium) */) {
     (*(void (**)(void*))(((Struct_1411582e0_self*)self)->unk10 + 0x18))((char*)&((Struct_1411582e0_self*)self)->unk10);
     long long* p = (long long*)&((Struct_1411582e0_self*)self)->unk470[0];
     long long cnt = 0x20;
@@ -122,7 +122,7 @@ extern "C" void sub_1411582e0(char* self, char a2) {
         --cnt;
     } while (cnt);
     hkgpTriangulatorBase_SparseEdgeDataPolicy_reset((char*)&((Struct_1411582e0_self*)self)->unk460[0]);
-    if (!a2)
+    if (!addNodes)
         return;
     Seed seed;  // left uninitialised on purpose: retail copies stack garbage that is overwritten below
     Node *n1, *n2, *n3, *n4;

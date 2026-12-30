@@ -92,6 +92,7 @@ extern "C" void GFxResource_Release_07fb0(void* obj);  // 140d07fb0
 typedef void*(__fastcall* VFn)(void*);
 typedef float(__fastcall* VFnF)(void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d52090(GFxMovieRoot* self, unsigned int level, int* psprite) {
     unsigned int i = 0;
     unsigned long long count = self->MovieLevels_Size;
@@ -126,17 +127,17 @@ insert:
     (*(void(__fastcall**)(void*, unsigned))(*(char**)psprite + 0x2f0))(psprite, level);
     if (!level) {
         *(void**)&self->pLevel0Movie = psprite;
-        void* v16 = (*(VFn*)(*(char**)psprite + 0xb8))(psprite);
-        if (v16)
-            GFxResource_AddRef_077d0(v16);
+        void* baseDef = (*(VFn*)(*(char**)psprite + 0xb8))(psprite);
+        if (baseDef)
+            GFxResource_AddRef_077d0(baseDef);
         if (self->pLevel0Def)
             GFxResource_Release_07fb0(self->pLevel0Def);
-        *(void**)&self->pLevel0Def = v16;
-        Struct_140d52090_cur* cur = (Struct_140d52090_cur*)v16;
-        if (v16) {
+        *(void**)&self->pLevel0Def = baseDef;
+        Struct_140d52090_cur* cur = (Struct_140d52090_cur*)baseDef;
+        if (baseDef) {
             void* advanceStats = self->AdvanceStats;
             if (advanceStats) {
-                void* pcName = (*(VFn*)(*(char**)v16 + 0x60))(v16);
+                void* pcName = (*(VFn*)(*(char**)baseDef + 0x60))(baseDef);
                 GFxAmpViewStats_SetName(advanceStats, pcName);
                 cur = (Struct_140d52090_cur*)self->pLevel0Def;
             }

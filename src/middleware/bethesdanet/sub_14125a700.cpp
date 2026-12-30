@@ -23,9 +23,9 @@ struct CallbackHolder {
 };
 }
 
-extern "C" unsigned long long* sub_14125a700(Struct_14125a700_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_14125a700(Struct_14125a700_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* functorVtable /* src: GUESS (low) */, unsigned long long functorState /* src: GUESS (low) */) {
     CallbackHolder h;
-    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_58710(&h, &self->unk08, a3, a4);
+    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_58710(&h, &self->unk08, functorVtable, functorState);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

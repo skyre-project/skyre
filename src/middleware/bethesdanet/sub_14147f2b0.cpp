@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_14147f2b0_r) == 0x10, "Struct_14147f2b0_r layout");
 extern "C" void* DAT_143356368;
 extern "C" char DAT_141b21068[];
 
-extern "C" void* sub_14147f2b0(void** a1) {
+extern "C" void* sub_14147f2b0(void** source /* src: GUESS (medium) */) {
     Struct_14147f2b0_r* r = (Struct_14147f2b0_r*)((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x10);
     r->unk00 = bnet_std_Functional_SecureSocket_IsTokenComplete_vftable;
-    r->unk08 = *a1;
+    r->unk08 = *source;
     return r;
 }

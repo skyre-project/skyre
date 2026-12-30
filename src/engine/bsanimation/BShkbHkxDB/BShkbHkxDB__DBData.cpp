@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140bc4590_releaseNode) == 0x18, "Struct_140bc4590_re
 }
 extern "C" char DAT_141a06228[];
 extern "C" char* hkBufferedStreamReader_ctor(char* self, char* a2, unsigned int bufSize);  // 140aac330
-extern "C" void** hkBufferedStreamReader_dtor_ac380(void** a1);  // 140aac380
+extern "C" void** hkBufferedStreamReader_dtor_ac380(void** self);  // 140aac380
 namespace {
 struct Adaptor {
     void** vt;

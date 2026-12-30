@@ -27,11 +27,11 @@ extern "C" char vtbl_1419c07b0[];
 extern "C" __m128 DAT_1419ba510;
 extern "C" __m128 DAT_141829440;
 
-extern "C" hkbRagdollDriver* sub_140ac6930(hkbRagdollDriver* self, void* a2, bool a3) {
+extern "C" hkbRagdollDriver* sub_140ac6930(hkbRagdollDriver* self, void* a2, bool keyframed /* src: GUESS (medium) */) {
     *(uint32_t*)&self->memSizeAndFlags = 0x1FFFF;
     (*(void**)self) = vtbl_1419c07b0;
     *(uint32_t*)&self->unk10 = 0;
-    ((Struct_140ac6930_self*)self)->unk1C = a3;
+    ((Struct_140ac6930_self*)self)->unk1C = keyframed;
     ((Struct_140ac6930_self*)self)->unk1D = 0;
     _mm_store_ps((float*)&self->unk20, _mm_setzero_ps());
     _mm_store_ps((float*)&self->unk30, kVec4_0_0_0_1_copy2);

@@ -29,11 +29,12 @@ extern "C" int hkSerializeMultiMap_getFreeIndex_60b00(void* m);  // 140c60b00
 extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 
-extern "C" int sub_140c61600(Struct_140c61600_a1* self, hkDataClassDict* dataClassDict, unsigned long long* a3) {
-    int v6 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&self->unk10, (unsigned long long)dataClassDict, 0xFFFFFFFFFFFFFFFFULL);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140c61600(Struct_140c61600_a1* self, hkDataClassDict* dataClassDict, unsigned long long* keyVal /* src: GUESS (medium) */) {
+    int oldIdx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&self->unk10, (unsigned long long)dataClassDict, 0xFFFFFFFFFFFFFFFFULL);
     int freeIndex = hkSerializeMultiMap_getFreeIndex_60b00(self);
     Struct_140c61600_v8* entry = &((Struct_140c61600_v8*)(*(unsigned long long*)self))[(long long)freeIndex];
-    entry->unk00 = *a3;
-    entry->unk08 = v6;
+    entry->unk00 = *keyVal;
+    entry->unk08 = oldIdx;
     return hkMapBase_insert_a6a60(&self->unk10, hkContainerHeapAllocator_s_alloc, (unsigned long long)dataClassDict, (unsigned long long)(long long)freeIndex);
 }

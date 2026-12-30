@@ -7,13 +7,14 @@ extern "C" void* DAT_1432207d8;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141792c10() {
   try {
-    Opaque_141792c10_v0* v0 = (Opaque_141792c10_v0*)(g_Static_ReleaseGlobalObject_data);
-    if (v0) {
+    Opaque_141792c10_v0* globalBuf = (Opaque_141792c10_v0*)(g_Static_ReleaseGlobalObject_data);
+    if (globalBuf) {
       if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)&MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(v0, false);
+      MemoryManager_Instance_cbuffer.Deallocate(globalBuf, false);
       g_Static_ReleaseGlobalObject_data = 0;
     }
   } catch (...) {

@@ -19,15 +19,15 @@ struct Struct_1413a8670_a1 {
 };
 static_assert(sizeof(Struct_1413a8670_a1) == 0x18, "Struct_1413a8670_a1 layout");
 }
-extern "C" long long sub_1413a8670(Struct_1413a8670_a1* a1) {
-    long long (*result)(long long) = *(long long (**)(long long))(&a1->unk10);
+extern "C" long long sub_1413a8670(Struct_1413a8670_a1* ownedSlot /* src: GUESS (medium) */) {
+    long long (*result)(long long) = *(long long (**)(long long))(&ownedSlot->unk10);
     try {
         if (result) {
-            long long ret = ((long long (*)(long long))result)(((Struct_1413a8670_a1_2*)a1)->unk08);
-            ((Struct_1413a8670_a1_2*)a1)->unk08 = 0;
+            long long ret = ((long long (*)(long long))result)(((Struct_1413a8670_a1_2*)ownedSlot)->unk08);
+            ((Struct_1413a8670_a1_2*)ownedSlot)->unk08 = 0;
             return ret;
         }
-        ((Struct_1413a8670_a1_2*)a1)->unk08 = 0;
+        ((Struct_1413a8670_a1_2*)ownedSlot)->unk08 = 0;
     } catch (...) {
         throw;
     }

@@ -72,12 +72,12 @@ struct FxResponseArgs1 {
 
 }  // namespace
 
-extern "C" void sub_1409a74a0(s64 a1) {
+extern "C" void sub_1409a74a0(s64 delegate /* src: GUESS (medium) */) {
     FxResponseArgs1 resp;
     {
         GFxValue tmp(false);
         resp.count = 2;
         *(GFxValue*)&resp.args[1] = tmp;
     }
-    FxDelegateArgs_Respond(a1, (long long*)&resp);
+    FxDelegateArgs_Respond(delegate, (long long*)&resp);
 }

@@ -18,10 +18,10 @@ struct Struct_140b82e60_obj {
 };
 static_assert(sizeof(Struct_140b82e60_obj) == 0x110, "Struct_140b82e60_obj layout");
 }
-extern "C" long long sub_140b82e60(long long a1, long long a2) {
+extern "C" long long sub_140b82e60(long long keyA /* src: GUESS (high) */, long long keyB /* src: GUESS (high) */) {
     long long v[2];
-    v[0] = a1;
-    v[1] = a2;
+    v[0] = keyA;
+    v[1] = keyB;
     long long* k = &v[1];
     for (long long i = 0; i < 2; ++i, --k) {
         Struct_140b82e60_obj* obj = (Struct_140b82e60_obj*)v[i];

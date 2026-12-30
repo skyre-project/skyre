@@ -28,11 +28,12 @@ static_assert(sizeof(Struct_140d65b60_v7) == 0x50, "Struct_140d65b60_v7 layout")
 }
 
 extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
-extern "C" void* GFxFontHandle_ctor(unsigned* t, void* p2, char* p3, void* str, unsigned p5, char* p6);  // 140d5a280
+extern "C" void* GFxFontHandle_ctor(unsigned* t, void* fontManager, char* p3, void* str, unsigned p5, char* p6);  // 140d5a280
 extern "C" long long GFxFontManager_CreateFontHandle(void* a1, const char* s, unsigned a3, char split, void* a5);  // 140dfb120
 extern "C" void GFxFontManager_SetIMECandidateFont(void* self, void* newRef);  // 140dfc530
 extern "C" char DAT_141a2c350[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d65b60(GFxSprite* self, GFxFontResource* pfont) {
     if (self->Level != 0x270f) return;
     GFxMovieDefRootNode* rootNode = self->pRootNode;
@@ -57,9 +58,9 @@ extern "C" void sub_140d65b60(GFxSprite* self, GFxFontResource* pfont) {
         void* pdefImpl = 0;
         if (unk28) pdefImpl = unk28->unk48;
         char* obj = (char*)self->pRoot->pHeap;
-        void* v10 = ((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0x40, 0);
-        if (v10)
-            fontHandle = GFxFontHandle_ctor((unsigned*)v10, 0, (char*)pfont, str_IMECandidateListFont, 0, (char*)pdefImpl);
+        void* handleMemory = ((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0x40, 0);
+        if (handleMemory)
+            fontHandle = GFxFontHandle_ctor((unsigned*)handleMemory, 0, (char*)pfont, str_IMECandidateListFont, 0, (char*)pdefImpl);
     }
 
     if (fontHandle) {

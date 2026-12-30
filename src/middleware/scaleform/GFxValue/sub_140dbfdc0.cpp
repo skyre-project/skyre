@@ -64,11 +64,12 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char* sub_140dbfdc0(Struct_140dbfdc0_a1* self, char** stringContext /* src: GUESS (medium) */, Struct_140dbfdc0_a3* pprototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
-    char* v8;
+    char* memberKey;
     Struct_140dbfdc0_v9* unk30;
     int unk10;
     char buffer[56];
@@ -78,10 +79,10 @@ extern "C" char* sub_140dbfdc0(Struct_140dbfdc0_a1* self, char** stringContext /
     self->__vftable = GASMouse_vftable;
     self->objectInterfaceVtable = GASMouse_vftable_GASObjectInterface;
     if (self->pProto == nullptr) {
-        v8 = *stringContext + 0x280;
+        memberKey = *stringContext + 0x280;
         flags = 3;
         buffer[0] = 0xA;
-        GASObject_SetMemberRaw((long long*)&self->objectInterfaceVtable, (long long*)stringContext, (long long*)v8, buffer, &flags);
+        GASObject_SetMemberRaw((long long*)&self->objectInterfaceVtable, (long long*)stringContext, (long long*)memberKey, buffer, &flags);
         GASValue_dtor(buffer);
     }
     if (pprototype) {

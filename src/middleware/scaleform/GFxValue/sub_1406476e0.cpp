@@ -70,7 +70,8 @@ struct GB {
 };
 }
 
-extern "C" void sub_1406476e0(SrcObj* a1, void* a2, void* a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1406476e0(SrcObj* movieRef /* src: GUESS (low) */, void* outPath /* src: GUESS (low) */, void* a3) {
     GA ga;
     BSPlatform_ContentId_ContentId_FromPath(ga.d, 0);
     GB gb;
@@ -78,7 +79,7 @@ extern "C" void sub_1406476e0(SrcObj* a1, void* a2, void* a3) {
     Variant v;
     v.a = 0;
     v.flags = 0;
-    if (GFxValue_ObjectInterface_GetMember(a1->ctx, a1->obj, str_contentId, &v, (a1->flags & 0x8F) == 8)) {
+    if (GFxValue_ObjectInterface_GetMember(movieRef->ctx, movieRef->obj, str_contentId, &v, (movieRef->flags & 0x8F) == 8)) {
         void* s = ((v.flags >> 6) & 1) ? *(void**)v.v.p : v.v.p;
         BSPlatform_ContentId_SetFromPath(ga.d, s);
     }
@@ -86,8 +87,8 @@ extern "C" void sub_1406476e0(SrcObj* a1, void* a2, void* a3) {
         GFxValue_ObjectInterface_ObjectRelease(v.a, &v, v.v.p);
     v.a = 0;
     v.flags = 0;
-    if ((GFxValue_ObjectInterface_GetMember(a1->ctx, a1->obj, str_localVersion, &v, (a1->flags & 0x8F) == 8) && (v.flags & 0x8F) == 3) ||
-        (GFxValue_ObjectInterface_GetMember(a1->ctx, a1->obj, str_version, &v, (a1->flags & 0x8F) == 8) && (v.flags & 0x8F) == 3))
+    if ((GFxValue_ObjectInterface_GetMember(movieRef->ctx, movieRef->obj, str_localVersion, &v, (movieRef->flags & 0x8F) == 8) && (v.flags & 0x8F) == 3) ||
+        (GFxValue_ObjectInterface_GetMember(movieRef->ctx, movieRef->obj, str_version, &v, (movieRef->flags & 0x8F) == 8) && (v.flags & 0x8F) == 3))
         FormatIntOrZero(gb.d, v.v.d);
     if ((v.flags >> 6) & 1)
         GFxValue_ObjectInterface_ObjectRelease(v.a, &v, v.v.p);
@@ -97,11 +98,11 @@ extern "C" void sub_1406476e0(SrcObj* a1, void* a2, void* a3) {
     rec.b = ((unsigned*)ga.d)[1];
     rec.s1.a = 0;
     rec.s1.b = 0;
-    char* p1 = ((Struct_1406476e0_d*)ga.d)->unk08;
-    BSString_Set_0d710(&rec.s1, p1 ? p1 : str_Empty_19, 0);
+    char* primaryName = ((Struct_1406476e0_d*)ga.d)->unk08;
+    BSString_Set_0d710(&rec.s1, primaryName ? primaryName : str_Empty_19, 0);
     rec.s2.a = 0;
     rec.s2.b = 0;
-    char* p2 = ((Struct_1406476e0_d*)ga.d)->unk18;
-    BSString_Set_0d710(&rec.s2, p2 ? p2 : str_Empty_19, 0);
-    BuildManifestPath(&rec, r, a2, a3);
+    char* secondaryName = ((Struct_1406476e0_d*)ga.d)->unk18;
+    BSString_Set_0d710(&rec.s2, secondaryName ? secondaryName : str_Empty_19, 0);
+    BuildManifestPath(&rec, r, outPath, a3);
 }

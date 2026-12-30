@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141483e60_self) == 0x1260, "Struct_141483e60_self la
 }
 extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
-extern "C" bool bnet_Task_IsFinished(void* a1);  // 141382d00
+extern "C" bool bnet_Task_IsFinished(void* self);  // 141382d00
 
 namespace {
 struct ShGuard {

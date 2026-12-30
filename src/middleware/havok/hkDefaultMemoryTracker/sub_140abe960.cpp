@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140abe960_self) == 0xD8, "Struct_140abe960_self layo
 
 extern "C" void hkCachedHashMap_insert_bf570(void*, long long, long long*);  // 140abf570
 
-extern "C" void sub_140abe960(hkDefaultMemoryTracker* a1, long long* defIn /* name src: FO4_PDB */) {
-    Struct_140abe960_self* self = (Struct_140abe960_self*)a1;
+extern "C" void sub_140abe960(hkDefaultMemoryTracker* tracker /* src: GUESS (high) */, long long* defIn /* name src: FO4_PDB */) {
+    Struct_140abe960_self* self = (Struct_140abe960_self*)tracker;
     EnterCriticalSection((LPCRITICAL_SECTION)&self->unkD0);
-    if (!a1->findTypeDefinition((const char*)(*defIn)))
+    if (!tracker->findTypeDefinition((const char*)(*defIn)))
         hkCachedHashMap_insert_bf570(&self->unkB0, *defIn, defIn);
     LeaveCriticalSection((LPCRITICAL_SECTION)&self->unkD0);
 }

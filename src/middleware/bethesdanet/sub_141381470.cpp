@@ -12,9 +12,9 @@ struct Q {};
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
-extern "C" void bnet_Telemetry_WriteMetadata(Q* a1, void* a2);  // 1412f56d0
+extern "C" void bnet_Telemetry_WriteMetadata(Q* a1, void* eventType);  // 1412f56d0
 extern "C" long long bnet_Telemetry_GetPlatformId(void);  // 1412f6200
-extern "C" void* bnet_Telemetry_GetSeverityName(long long a1);  // 1412f7770
+extern "C" void* bnet_Telemetry_GetSeverityName(long long severity);  // 1412f7770
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" long long JsonWriter_WriteRaw(void* self, void* p);  // 141300540
@@ -24,13 +24,13 @@ extern "C" char JsonWriter_BeginObject_Named(char* self, const char* text);  // 
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" char JsonWriter_BeginObject_AsMember(char* self);  // 141301190
-extern "C" void bnet_Telemetry_WideToJsonText(void* a1, const void* mid, int a3);  // 141327ae0
+extern "C" void bnet_Telemetry_WideToJsonText(void* a1, const void* mid, int number);  // 141327ae0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 extern "C" void bnet_Request_AddAgentHeader_81ab0(void* self);  // 141381ab0
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void* AddApiKeyHeader(void* request);  // 1413d3de0
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 
 extern "C" void dtor_1413d4e30(void*);
 extern "C" void dtor_1412fff50(void*);

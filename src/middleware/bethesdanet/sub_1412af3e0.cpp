@@ -23,11 +23,12 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_1412af3e0(Struct_1412af3e0_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, long long buffer /* src: GUESS (medium) */, long long room /* src: GUESS (medium) */) {
     Tmp t;
-    long long v9 = (long long)out;
-    *(unsigned*)&v9 = self->unk08;
-    long long* functional = (long long*)bnet_std_Functional_ctor_a9c20(&t, &v9, buffer, room);
+    long long outCopy = (long long)out;
+    *(unsigned*)&outCopy = self->unk08;
+    long long* functional = (long long*)bnet_std_Functional_ctor_a9c20(&t, &outCopy, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

@@ -33,32 +33,33 @@ extern "C" char DAT_1420bce08[];
 extern "C" void* hkTrackerTypeTreeParser_parseType_b9aa0(const char* name, void* p);  // 140ab9aa0
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
-extern "C" hkTrackerTypeLayout* sub_140ac6660(hkTrackerStringMapLayoutHandler* a1, hkTrackerTypeTreeNode* a2 /* src: LE_MAP */, hkTrackerLayoutCalculator* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkTrackerTypeLayout* sub_140ac6660(hkTrackerStringMapLayoutHandler* a1, hkTrackerTypeTreeNode* node /* src: LE_MAP */, hkTrackerLayoutCalculator* calc /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
-    hkTrackerTypeLayout* v6 = (hkTrackerTypeLayout*)mm->blockAlloc(0x40);
-    *(unsigned int*)&v6->memSizeAndFlags = 0x1ffff;
-    *(void**)v6 = hkTrackerTypeLayout_vftable;
-    v6->type = a2;
-    v6->members.data = 0;
-    v6->members.size = 0;
-    v6->members.capacityAndFlags = 0x80000000;
-    v6->nameBuffer.data = 0;
-    v6->nameBuffer.size = 0;
-    v6->nameBuffer.capacityAndFlags = 0x80000000;
-    v6->alignment = 8;
-    *(unsigned int*)&v6->size = 0x18;
-    v6->hasReferenceInfo = 0;
-    void* v7 = hkTrackerTypeTreeParser_parseType_b9aa0(str_hkCachedHashMapHkStringMapOperations, a3->typeCache);
-    if ((unsigned int)v6->members.size == ((unsigned int)v6->members.capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&v6->members, 0x20);
-    int idx = v6->members.size;
-    char* base = (char*)v6->members.data;
+    hkTrackerTypeLayout* layout = (hkTrackerTypeLayout*)mm->blockAlloc(0x40);
+    *(unsigned int*)&layout->memSizeAndFlags = 0x1ffff;
+    *(void**)layout = hkTrackerTypeLayout_vftable;
+    layout->type = node;
+    layout->members.data = 0;
+    layout->members.size = 0;
+    layout->members.capacityAndFlags = 0x80000000;
+    layout->nameBuffer.data = 0;
+    layout->nameBuffer.size = 0;
+    layout->nameBuffer.capacityAndFlags = 0x80000000;
+    layout->alignment = 8;
+    *(unsigned int*)&layout->size = 0x18;
+    layout->hasReferenceInfo = 0;
+    void* parsedType = hkTrackerTypeTreeParser_parseType_b9aa0(str_hkCachedHashMapHkStringMapOperations, calc->typeCache);
+    if ((unsigned int)layout->members.size == ((unsigned int)layout->members.capacityAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&layout->members, 0x20);
+    int idx = layout->members.size;
+    char* base = (char*)layout->members.data;
     Struct_140ac6660_e* e = &((Struct_140ac6660_e*)base)[(long long)idx];
-    v6->members.size = idx + 1;
+    layout->members.size = idx + 1;
     e->unk10 = str_mMap;
-    e->unk00 = v7;
+    e->unk00 = parsedType;
     e->unk18 = 0;
     e->unk08 = 0x180000;
-    return v6;
+    return layout;
 }

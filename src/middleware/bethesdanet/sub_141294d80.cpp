@@ -59,7 +59,7 @@ extern "C" unsigned int* BSPlatform_ContentId_ctor_5b430(unsigned int* self, con
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
-extern "C" void bnet_DownloadInfo_dtor(void** a1);  // 141293d90
+extern "C" void bnet_DownloadInfo_dtor(void** self);  // 141293d90
 extern "C" bool sub_141296820(void* self, void* files, const char* contentIdText, void* newest, void* versionText, void* found);
 
 extern "C" char DAT_141b58020;
@@ -111,29 +111,30 @@ struct Block8d8 {
 };
 }
 
-extern "C" void sub_141294d80(Struct_141294d80_a1* self /* src: GUESS (medium) */, Struct_141294d80_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141294d80(Struct_141294d80_a1* self /* src: GUESS (medium) */, Struct_141294d80_a2* source /* src: GUESS (medium) */) {
     Block8d8 blk;
 
-    uint64_t p0 = a2->unkAB38;
-    int64_t diff = a2->unkAB40 - p0;
+    uint64_t spanStart = source->unkAB38;
+    int64_t diff = source->unkAB40 - spanStart;
     int64_t count = diff / 0x38;
 
     __m128i span;
-    span.m128i_u64[0] = p0;
+    span.m128i_u64[0] = spanStart;
     span.m128i_i64[1] = count;
     _ReadWriteBarrier();
 
-    const char* s_id = a2->unk00;
-    if ((const char*)a2->unk10 == s_id) {
-        s_id = (char*)&a2->unk20;
+    const char* s_id = source->unk00;
+    if ((const char*)source->unk10 == s_id) {
+        s_id = (char*)&source->unk20;
     }
 
     if (sub_141296820(self, &span, s_id, &self->unk40, &self->unk58, &blk)) {
-        const char* p2 = (blk.s2_cap != blk.s2_ptr) ? blk.s2_ptr : blk.s2_buf;
-        BSString_Set_0d710((BSStr*)&self->unkA0, p2, 0);
+        const char* lastText = (blk.s2_cap != blk.s2_ptr) ? blk.s2_ptr : blk.s2_buf;
+        BSString_Set_0d710((BSStr*)&self->unkA0, lastText, 0);
 
-        const char* p1 = ((char*)blk.s1_cap.m128i_u64[0] != blk.s1_ptr) ? blk.s1_ptr : blk.s1_buf;
-        BSString_Set_0d710((BSStr*)&self->unk90, p1, 0);
+        const char* middleText = ((char*)blk.s1_cap.m128i_u64[0] != blk.s1_ptr) ? blk.s1_ptr : blk.s1_buf;
+        BSString_Set_0d710((BSStr*)&self->unk90, middleText, 0);
 
         const char* p0_str = ((char*)blk.s0_cap.m128i_u64[0] != blk.s0_ptr) ? blk.s0_ptr : blk.s0_buf;
         BSString_Set_0d710((BSStr*)&self->unk80, p0_str, 0);
@@ -148,9 +149,9 @@ extern "C" void sub_141294d80(Struct_141294d80_a1* self /* src: GUESS (medium) *
         FormatString_27190(&self->unk08, str_ckm, p0_fmt, suf);
     }
 
-    const char* s_id2 = a2->unk00;
-    if ((const char*)a2->unk10 == s_id2) {
-        s_id2 = (char*)&a2->unk20;
+    const char* s_id2 = source->unk00;
+    if ((const char*)source->unk10 == s_id2) {
+        s_id2 = (char*)&source->unk20;
     }
     {
         Temp58 tmp;
@@ -158,9 +159,9 @@ extern "C" void sub_141294d80(Struct_141294d80_a1* self /* src: GUESS (medium) *
         BSPlatform_ContentId_assign((int*)&self->unk18, (int*)r);
     }
 
-    const char* s_tail = a2->unk660;
-    if ((const char*)a2->unk670 == s_tail) {
-        s_tail = (char*)&a2->unk680;
+    const char* s_tail = source->unk660;
+    if ((const char*)source->unk670 == s_tail) {
+        s_tail = (char*)&source->unk680;
     }
     BSString_Set_0d710((BSStr*)&self->unk70, s_tail, 0);
 }

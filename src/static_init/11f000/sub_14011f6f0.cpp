@@ -3,6 +3,7 @@
 extern "C" __declspec(dllimport) int tolower(int);
 
 // case-insensitive equality of two char ranges [a,b) and [c,d)
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_14011f6f0(const char* a, const char* b, const char* c, const char* d) {
     if ((b - a) != (d - c))
         return 0;
@@ -11,9 +12,9 @@ extern "C" char sub_14011f6f0(const char* a, const char* b, const char* c, const
         return 1;
     s64 off = c - a;
     do {
-        int v8 = p[off];
-        int v9 = tolower(*p);
-        if (v9 != tolower(v8))
+        int rightChar = p[off];
+        int leftChar = tolower(*p);
+        if (leftChar != tolower(rightChar))
             return 0;
         ++p;
     } while (p != b);

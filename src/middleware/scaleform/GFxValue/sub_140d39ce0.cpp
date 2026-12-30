@@ -46,13 +46,14 @@ static_assert(sizeof(Struct_140d39ce0_v6) == 0x28, "Struct_140d39ce0_v6 layout")
 }
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d39ce0(GFxASCharacter* self, GASStringContext* stringContext, GASObject* protoObj) {
     Struct_140d39ce0_v7* sprite = (Struct_140d39ce0_v7*)(*(char* (**)(char*))(*(char**)((char*)self - 0x98) + 0x208))((char*)self - 0x98);
-    Struct_140d39ce0_v6* v6 = (Struct_140d39ce0_v6*)sprite;
+    Struct_140d39ce0_v6* memberHolder = (Struct_140d39ce0_v6*)sprite;
     char r = 0;
-    if (v6) {
-        v6->unk10 = (v6->unk10 + 1) & 0x8fffffffu;
-        r = (*(char (**)(char*, char*, char*))(v6->unk20)->unk68)((char*)&v6->unk20, (char*)stringContext, (char*)protoObj);
+    if (memberHolder) {
+        memberHolder->unk10 = (memberHolder->unk10 + 1) & 0x8fffffffu;
+        r = (*(char (**)(char*, char*, char*))(memberHolder->unk20)->unk68)((char*)&memberHolder->unk20, (char*)stringContext, (char*)protoObj);
     }
     if (protoObj) {
         protoObj->RefCount = (protoObj->RefCount + 1) & 0x8fffffffu;

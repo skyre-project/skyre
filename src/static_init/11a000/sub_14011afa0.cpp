@@ -23,11 +23,11 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14011afa0(Struct_14011afa0_a1* a1) {
+extern "C" unsigned sub_14011afa0(Struct_14011afa0_a1* scrapList /* src: GUESS (medium) */) {
     try {
-        AllocFunctor f = { (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, (void*)a1 };
-        return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk18, (void*)&f,
-                             a1->unk10, 8);
+        AllocFunctor f = { (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, (void*)scrapList };
+        return BSTArrayBase_AddUninitialized((unsigned*)&scrapList->unk18, (void*)&f,
+                             scrapList->unk10, 8);
     } catch (...) {
         throw;
     }

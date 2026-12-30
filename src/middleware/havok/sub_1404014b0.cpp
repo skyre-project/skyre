@@ -171,57 +171,57 @@ inline void freeArr(ArrData& a) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1404014b0(LoadedAreaBound* a1, __m128* a2, Struct_1404014b0_a3* islands /* src: GUESS (low) */) {
-    ArrData v1;
-    initArr(v1);
+extern "C" void sub_1404014b0(LoadedAreaBound* areaBound /* src: GUESS (medium) */, __m128* bounds /* src: GUESS (medium) */, Struct_1404014b0_a3* islands /* src: GUESS (low) */) {
+    ArrData candidates;
+    initArr(candidates);
     int count = islands->unk08;
     for (int i = 0; i < count; ++i) {
-        Struct_1404014b0_v10* v10 = (Struct_1404014b0_v10*)((char**)*(char**)islands)[i];
-        ahkpWorld* v11 = (ahkpWorld*)v10->unk20;
-        for (int j = 0; j < v10->unk68; ++j) {
-            Struct_1404014b0_v14* v14 = (Struct_1404014b0_v14*)(((char**)v10->unk60)[j] + 0x20);
-            if (v14->unk00 == 0) continue;
+        Struct_1404014b0_v10* island = (Struct_1404014b0_v10*)((char**)*(char**)islands)[i];
+        ahkpWorld* islandWorld = (ahkpWorld*)island->unk20;
+        for (int j = 0; j < island->unk68; ++j) {
+            Struct_1404014b0_v14* entry = (Struct_1404014b0_v14*)(((char**)island->unk60)[j] + 0x20);
+            if (entry->unk00 == 0) continue;
             __m128 box[2];
-            bhkSerializable* v15 = v11->GetUserData();
+            bhkSerializable* serializable = islandWorld->GetUserData();
             Guard g;
             g.state = 0;
-            ahkpWorld* v17 = 0;
-            if (v15) {
-                v17 = v15->GetWorld2();
-                g.v = (long long)v17;
-                if (v17 && v17->userData) bhkWorld_LockForRead((char*)v17->userData);
+            ahkpWorld* lockedWorld = 0;
+            if (serializable) {
+                lockedWorld = serializable->GetWorld2();
+                g.v = (long long)lockedWorld;
+                if (lockedWorld && lockedWorld->userData) bhkWorld_LockForRead((char*)lockedWorld->userData);
             } else {
                 g.v = 0;
             }
-            hkpBroadPhase* intf = v11->broadPhase;
-            intf->getAabb(&v14->unk24, box);
-            if (v17) {
-                if (v17->userData) bhkWorld_UnlockForRead((char*)v17->userData);
+            hkpBroadPhase* intf = islandWorld->broadPhase;
+            intf->getAabb(&entry->unk24, box);
+            if (lockedWorld) {
+                if (lockedWorld->userData) bhkWorld_UnlockForRead((char*)lockedWorld->userData);
                 g.v = 0;
                 g.state = 2;
             }
-            __m128 mn = a2[0];
-            __m128 mx = a2[1];
+            __m128 mn = bounds[0];
+            __m128 mx = bounds[1];
             bool in1 = (_mm_movemask_ps(_mm_and_ps(_mm_cmple_ps(box[1], mx), _mm_cmple_ps(mn, box[0]))) & 7) == 7;
             bool in2 = in1 && (_mm_movemask_ps(_mm_and_ps(_mm_cmple_ps(box[0], mx), _mm_cmple_ps(mn, box[1]))) & 7) == 7;
             if (in1 && in2) continue;
-            if (v14->unk28 == 1) {
-                Struct_1404014b0_v21* v21 = (Struct_1404014b0_v21*)((char*)v14 + v14->unk20);
-                if (v21) {
-                    unsigned char c = v21->unk160;
-                    if ((((c - 4) & 0xfc) != 0) || c == 6) pushBack(v1, (char*)v21);
+            if (entry->unk28 == 1) {
+                Struct_1404014b0_v21* candidate = (Struct_1404014b0_v21*)((char*)entry + entry->unk20);
+                if (candidate) {
+                    unsigned char c = candidate->unk160;
+                    if ((((c - 4) & 0xfc) != 0) || c == 6) pushBack(candidates, (char*)candidate);
                 }
             }
-            if ((v14->unk2C & 0x7f) == 0x1e) {
-                TESObjectREFR* v24 = (TESObjectREFR*)TESHavokUtilities_FindCollidableRef((char*)v14);
-                if (v24) {
-                    char* ref = (v24->formType == 0x3e) ? (char*)v24 : 0;
+            if ((entry->unk2C & 0x7f) == 0x1e) {
+                TESObjectREFR* collidableRef = (TESObjectREFR*)TESHavokUtilities_FindCollidableRef((char*)entry);
+                if (collidableRef) {
+                    char* ref = (collidableRef->formType == 0x3e) ? (char*)collidableRef : 0;
                     if (ref) {
-                        Guard v79;
-                        v79.v = 0;
-                        v79.state = 0;
-                        LoadedAreaBound_FindWarpLocation(a1, ref, ref + 0x54, &v79);
-                        (*(void (**)(char*, Guard*, char))(*(char**)ref + 0x548))(ref, &v79, 1);
+                        Guard warpGuard;
+                        warpGuard.v = 0;
+                        warpGuard.state = 0;
+                        LoadedAreaBound_FindWarpLocation(areaBound, ref, ref + 0x54, &warpGuard);
+                        (*(void (**)(char*, Guard*, char))(*(char**)ref + 0x548))(ref, &warpGuard, 1);
                         if (Actor_GetCharController(ref)) {
                             bhkCharacterController* p = (bhkCharacterController*)Actor_GetCharController(ref);
                             p->flags &= ~0x20u;
@@ -232,44 +232,44 @@ extern "C" void sub_1404014b0(LoadedAreaBound* a1, __m128* a2, Struct_1404014b0_
         }
     }
 
-    ArrData v2;
-    initArr(v2);
-    for (int k = 0; k < v1.size; ++k) {
-        Struct_1404014b0_elem* elem = (Struct_1404014b0_elem*)v1.data[k];
+    ArrData warpList;
+    initArr(warpList);
+    for (int k = 0; k < candidates.size; ++k) {
+        Struct_1404014b0_elem* elem = (Struct_1404014b0_elem*)candidates.data[k];
         int found = -1;
-        for (int m = 0; m < v2.size; ++m) {
-            if (v2.data[m] == (char*)elem) {
+        for (int m = 0; m < warpList.size; ++m) {
+            if (warpList.data[m] == (char*)elem) {
                 found = m;
                 break;
             }
         }
         if (found == -1) {
             char* refObj = elem ? elem->unk18 : 0;
-            ArrData v3;
-            initArr(v3);
-            LoadedAreaBound_WarpBody(a1, refObj, &v3);
-            for (int n = 0; n < v3.size; ++n) pushBack(v2, v3.data[n]);
-            freeArr(v3);
+            ArrData warpItems;
+            initArr(warpItems);
+            LoadedAreaBound_WarpBody(areaBound, refObj, &warpItems);
+            for (int n = 0; n < warpItems.size; ++n) pushBack(warpList, warpItems.data[n]);
+            freeArr(warpItems);
         }
     }
     {
-        int sz = v2.size;
-        if (v2.lifoPtr == v2.data) sz = 0;
-        v2.size = sz;
+        int sz = warpList.size;
+        if (warpList.lifoPtr == warpList.data) sz = 0;
+        warpList.size = sz;
         hkLifoAllocator* t = (hkLifoAllocator*)tlsBlock();
-        int v56 = (8 * v2.lifoCnt + 0x7f) & 0xffffff80;
-        int v57 = (v56 + 0xf) & 0xfffffff0;
-        if (v56 > t->slabSize || (char*)v2.lifoPtr + v57 != (char*)t->cur || (char*)t->firstNonLifoEnd == (char*)v2.lifoPtr)
-            hkLifoAllocator_slowBlockFree(t, (char*)v2.lifoPtr, v57);
+        int roundedBytes = (8 * warpList.lifoCnt + 0x7f) & 0xffffff80;
+        int blockBytes = (roundedBytes + 0xf) & 0xfffffff0;
+        if (roundedBytes > t->slabSize || (char*)warpList.lifoPtr + blockBytes != (char*)t->cur || (char*)t->firstNonLifoEnd == (char*)warpList.lifoPtr)
+            hkLifoAllocator_slowBlockFree(t, (char*)warpList.lifoPtr, blockBytes);
         else
-            t->cur = v2.lifoPtr;
-        v2.size = 0;
-        if ((int)v2.capFlags >= 0) {
+            t->cur = warpList.lifoPtr;
+        warpList.size = 0;
+        if ((int)warpList.capFlags >= 0) {
             void* obj = hkContainerHeapAllocator_s_alloc;
-            (*(void (**)(void*, void*, unsigned))(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(obj, v2.data, (v2.capFlags & 0x3fffffff) * 8);
+            (*(void (**)(void*, void*, unsigned))(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(obj, warpList.data, (warpList.capFlags & 0x3fffffff) * 8);
         }
-        v2.data = 0;
-        v2.capFlags = 0x80000000;
+        warpList.data = 0;
+        warpList.capFlags = 0x80000000;
     }
-    freeArr(v1);
+    freeArr(candidates);
 }

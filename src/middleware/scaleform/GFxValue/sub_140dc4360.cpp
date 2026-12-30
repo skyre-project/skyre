@@ -42,7 +42,7 @@ struct Struct_140dc4360_v11 {
 static_assert(sizeof(Struct_140dc4360_v11) == 0x10, "Struct_140dc4360_v11 layout");
 }
 extern "C" void GASValue_DropRefs(GASValue* self);
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" unsigned long long GASValue_ToUInt32(char* v);  // 140d0eff0
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
@@ -53,9 +53,10 @@ extern "C" void GASValue_SetAsCharacter(char* a, GFxASCharacter* b);  // 140d0d5
 extern "C" void GFxMovieRoot_SetKeyboardFocusTo(char* self, char* obj, unsigned int idx);  // 140d51eb0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dc4360(GASFnCall* fnCall) {
     GASValue* result;
-    char* v6;
+    char* movieBase;
     GFxASCharacter* asCharacter;
     Struct_140dc4360_v11* capturedProxy;
     Struct_140dc4360_v12* unk08;
@@ -79,15 +80,15 @@ extern "C" void sub_140dc4360(GASFnCall* fnCall) {
         r15 = GASValue_ToBool(t, (long long)fnCall->Env);
     }
     controllerIdx = 0;
-    v6 = ((char* (*)(char*))GASEnvironment_GetMovieRoot)((char*)fnCall->Env);
+    movieBase = ((char* (*)(char*))GASEnvironment_GetMovieRoot)((char*)fnCall->Env);
     if (fnCall->NArgs >= 2) {
         t = GASFnCall_Arg((char*)fnCall, 1);
         controllerIdx = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(t, (long long)fnCall->Env);
     }
     asCharacter = 0;
-    groupIndex = ((Struct_140dc4360_v6*)((char*)v6 + (unsigned long long)controllerIdx))->unk2B4C + 0x7b;
+    groupIndex = ((Struct_140dc4360_v6*)((char*)movieBase + (unsigned long long)controllerIdx))->unk2B4C + 0x7b;
     groupOffset = 0xA * groupIndex;
-    capturedProxy = (Struct_140dc4360_v11*)((Struct_140dc4360_v6_el*)v6)[groupIndex].unk00;
+    capturedProxy = (Struct_140dc4360_v11*)((Struct_140dc4360_v6_el*)movieBase)[groupIndex].unk00;
     if (capturedProxy) {
         unk08 = (Struct_140dc4360_v12*)capturedProxy->unk08;
         if (unk08) {
@@ -101,14 +102,14 @@ extern "C" void sub_140dc4360(GASFnCall* fnCall) {
                 o = GMemory_pGlobalHeap;
                 o->vtbl->Free(o, capturedProxy);
             }
-            ((char**)v6)[groupOffset] = 0;
+            ((char**)movieBase)[groupOffset] = 0;
         }
     }
     if (asCharacter) goto LABEL_20;
-    GFxMovieRoot_ActivateFocusCapture(v6, controllerIdx);
-    groupIndex = ((Struct_140dc4360_v6*)((char*)v6 + (unsigned long long)controllerIdx))->unk2B4C + 0x7b;
+    GFxMovieRoot_ActivateFocusCapture(movieBase, controllerIdx);
+    groupIndex = ((Struct_140dc4360_v6*)((char*)movieBase + (unsigned long long)controllerIdx))->unk2B4C + 0x7b;
     groupOffset = 0xA * groupIndex;
-    focusedProxy = (Struct_140dc4360_v11*)((Struct_140dc4360_v6_el*)v6)[groupIndex].unk00;
+    focusedProxy = (Struct_140dc4360_v11*)((Struct_140dc4360_v6_el*)movieBase)[groupIndex].unk00;
     if (focusedProxy) {
         focusedCharacter = (char*)focusedProxy->unk08;
         if (focusedCharacter) {
@@ -125,7 +126,7 @@ extern "C" void sub_140dc4360(GASFnCall* fnCall) {
                 o = GMemory_pGlobalHeap;
                 o->vtbl->Free(o, focusedProxy);
             }
-            ((char**)v6)[groupOffset] = 0;
+            ((char**)movieBase)[groupOffset] = 0;
         }
     }
     if (asCharacter) {
@@ -135,9 +136,9 @@ extern "C" void sub_140dc4360(GASFnCall* fnCall) {
     if (r15) {
         if (!asCharacter) return;
         if (((bool (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)asCharacter)->vf37)(asCharacter))
-            GFxMovieRoot_SetKeyboardFocusTo(v6, (char*)asCharacter, controllerIdx);
+            GFxMovieRoot_SetKeyboardFocusTo(movieBase, (char*)asCharacter, controllerIdx);
     } else {
-        GFxMovieRoot_HideFocusRect(v6, controllerIdx);
+        GFxMovieRoot_HideFocusRect(movieBase, controllerIdx);
     }
     if (asCharacter) {
         GASValue_SetAsCharacter((char*)fnCall->Result, asCharacter);

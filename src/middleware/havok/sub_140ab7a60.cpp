@@ -4,7 +4,8 @@
 #include "skd_ints.h"
 extern "C" long long hkOArchive_writeArrayGeneric(void* self, void* buffer, unsigned int size, int flag);  // 140ab7c30
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140ab7a60(hkOArchive* self, s64 number /* src: GUESS (medium) */) {
-    s64 v3 = number;
-    return hkOArchive_writeArrayGeneric(self, &v3, 8, 1);
+    s64 copy = number;
+    return hkOArchive_writeArrayGeneric(self, &copy, 8, 1);
 }

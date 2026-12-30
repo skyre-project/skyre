@@ -10,22 +10,23 @@ extern "C" void hkpPhysicsSystem_dtor_7a420(hkpPhysicsSystem*);  // 140b7a420
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkpPhysicsSystem* sub_140b52310(hkpPhysicsSystem* a1, char a2) {
-    hkpPhysicsSystem_dtor_7a420(a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x68);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpPhysicsSystem* sub_140b52310(hkpPhysicsSystem* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    hkpPhysicsSystem_dtor_7a420(self);
+    if ((flags & 1) == 0)
+        return self;
+    if ((flags & 4) != 0) {
+        ((void (*)(void*, int))crt_global_delete)(self, 0x68);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v5;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v5 = 0x68;
+        allocSize = 0x68;
     else
-        v5 = w;
+        allocSize = w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v5);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

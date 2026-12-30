@@ -38,20 +38,20 @@ __forceinline bool TestBit27(uint32_t v) {
 }
 }  // namespace
 
-extern "C" void sub_140d0b670(Struct_140d0b670_a1* a1, GCContext* collector /* src: GUESS (low) */) {
-    uint8_t t = *(uint8_t*)a1;
+extern "C" void sub_140d0b670(Struct_140d0b670_a1* entry /* src: GUESS (high) */, GCContext* collector /* src: GUESS (low) */) {
+    uint8_t t = *(uint8_t*)entry;
     if (t == 8) {
-        GASFunctionRefBase_ForEachChild_GC_15c20(&a1->unk08, collector);
+        GASFunctionRefBase_ForEachChild_GC_15c20(&entry->unk08, collector);
         return;
     }
     GCNode* node;
     if (t == 6) {
-        node = (GCNode*)a1->unk08;
+        node = (GCNode*)entry->unk08;
         if (!node) {
             return;
         }
     } else if (t == 9) {
-        node = (GCNode*)a1->unk08;
+        node = (GCNode*)entry->unk08;
     } else {
         return;
     }

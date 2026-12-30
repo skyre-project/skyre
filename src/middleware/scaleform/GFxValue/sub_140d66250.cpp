@@ -266,7 +266,7 @@ extern "C" long long GRefCountNTSImpl_Release(void* o);  // 140cf3270
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* o);  // 140cf6c80
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" long long GASValue_dtor(void* v);  // 140d0be30
-extern "C" short GASMovieClipObject_GetButtonEventNameMask(void** a2, void* a3);  // 140d60db0
+extern "C" short GASMovieClipObject_GetButtonEventNameMask(void** a2, void* nameKey);  // 140d60db0
 extern "C" void GASValue_ToStringImpl(void* a4, long long* out, void* str, unsigned n, unsigned char flag);  // 140d0ead0
 extern "C" long long GASStringManager_CreateStringNode_09c80(void* strMgr, int x);  // 140d09c80
 extern "C" double GASValue_ToNumber(void* v, void* ctx);  // 140d0e090
@@ -350,8 +350,8 @@ L15:
             Struct_140d66250_v16* globalContext = (Struct_140d66250_v16*)*(char**)stringContext;
             typedef char* (*GetCtx)(char*);
             if ((char*)node == (char*)globalContext->unk4C8) {
-                char* v17 = (*(GetCtx*)((Struct_140d66250_unk00*)targetCharacter->unk00)->unkE0)((char*)targetCharacter);
-                GASValue_ToStringImpl(value, &valueText, v17, 0xffffffffu, 0);
+                char* textContext = (*(GetCtx*)((Struct_140d66250_unk00*)targetCharacter->unk00)->unkE0)((char*)targetCharacter);
+                GASValue_ToStringImpl(value, &valueText, textContext, 0xffffffffu, 0);
                 char* textStorage = getExt((char*)targetCharacter);
                 Struct_140d66250_v20* savedValueText = (Struct_140d66250_v20*)valueText;
                 ++savedValueText->unk10;

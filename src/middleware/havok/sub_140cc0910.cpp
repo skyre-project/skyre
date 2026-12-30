@@ -5,8 +5,8 @@
 extern "C" unsigned int hkString_strLen(const char*);  // 140aa5a90
 extern "C" void hkParserBuffer_match_c09e0(void*, void*, const char*, unsigned int);  // 140cc09e0
 
-extern "C" bool* sub_140cc0910(hkParserBuffer* self, bool* a2, const char* text) {
+extern "C" bool* sub_140cc0910(hkParserBuffer* self, bool* matched /* src: GUESS (high) */, const char* text) {
     unsigned int textLength = hkString_strLen(text);
-    hkParserBuffer_match_c09e0(self, a2, text, textLength);
-    return a2;
+    hkParserBuffer_match_c09e0(self, matched, text, textLength);
+    return matched;
 }

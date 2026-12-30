@@ -42,8 +42,9 @@ struct HoldGuard {
 static_assert(offsetof(HoldGuard, size) == 0x10, "BSTArray size at +0x10");
 }
 
-extern "C" void sub_141337a90(Struct_141337a90_a1* self /* src: GUESS (medium) */, int a2, char* a3, Struct_141337a90_a4* query /* src: GUESS (medium) */) {
-    if (a2 || !query->unk10) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141337a90(Struct_141337a90_a1* self /* src: GUESS (medium) */, int forceFlag /* src: GUESS (medium) */, char* argRef /* src: GUESS (medium) */, Struct_141337a90_a4* query /* src: GUESS (medium) */) {
+    if (forceFlag || !query->unk10) {
         if (self->unk40) {
             HoldGuard g;
             unsigned int& size = g.size;
@@ -51,8 +52,8 @@ extern "C" void sub_141337a90(Struct_141337a90_a1* self /* src: GUESS (medium) *
             int saved;
             BSTArrayHeapAllocator_ctor((char*)g.h);
             BSTArrayBase_ctor((char*)&size);
-            savedResults = a3;
-            saved = a2;
+            savedResults = argRef;
+            saved = forceFlag;
             void* unk40 = self->unk40;
             if (!unk40) {
                 std_Xbad_function_call();
@@ -76,23 +77,23 @@ extern "C" void sub_141337a90(Struct_141337a90_a1* self /* src: GUESS (medium) *
         }
     } else {
         char copy[56];
-        // splitlocal_fix: retail stack record rsp+0x50..0x98 {v17 +0x0, v18 +0x38} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x50..0x98 {v17 +0x0, resultRef +0x38} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v17[0x0 + 0x50];
         using slf_v17_t0 = char[56];
         slf_v17_t0& buffer = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
         static_assert(sizeof(slf_v17_t0) <= 0x38, "splitlocal_fix: v17 overruns its retail slot");
         using slf_v17_t1 = char*;
-        slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x38);
-        static_assert(sizeof(slf_v17_t1) <= 0x10, "splitlocal_fix: v18 overruns its retail slot");
-        v18 = nullptr;
+        slf_v17_t1& resultRef = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x38);
+        static_assert(sizeof(slf_v17_t1) <= 0x10, "splitlocal_fix: resultRef overruns its retail slot");
+        resultRef = nullptr;
         char* unk40 = (char*)self->unk40;
         if (unk40)
-            v18 = (*(char* (**)(void*, char*))(*(char**)unk40))(unk40, buffer);
+            resultRef = (*(char* (**)(void*, char*))(*(char**)unk40))(unk40, buffer);
         std_Func_impl_no_alloc_New_346c0(buffer);
-        if (v18) {
-            bool b = v18 != buffer;
-            (*(void (**)(void*, bool))(*(char**)v18 + 0x20))(v18, b);
-            v18 = nullptr;
+        if (resultRef) {
+            bool b = resultRef != buffer;
+            (*(void (**)(void*, bool))(*(char**)resultRef + 0x20))(resultRef, b);
+            resultRef = nullptr;
         }
         (*(void (**)(void*, void*, void*))(*(char**)(self->unk00) + 0x78))(self->unk00, query, copy);
     }

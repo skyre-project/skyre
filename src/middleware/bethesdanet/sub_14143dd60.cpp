@@ -24,9 +24,10 @@ struct HdrCtx {
 };
 
 }  // namespace
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" FnP sub_14143dd60(void* self /* src: GUESS (medium) */) {
-    unsigned long long v9[1016];
-    WOut* rb = bnet_Request_BuildAgentText((WOut*)v9);
+    unsigned long long agentBuffer[1016];
+    WOut* rb = bnet_Request_BuildAgentText((WOut*)agentBuffer);
     HdrCtx c;
     c.lo = 0;
     c.hi = 0;
@@ -46,11 +47,11 @@ extern "C" FnP sub_14143dd60(void* self /* src: GUESS (medium) */) {
         c.hi = 0;
         c.v6 = 0;
     }
-    if (v9[0] && g_bnet_ModDetails_dtor_pItem) {
+    if (agentBuffer[0] && g_bnet_ModDetails_dtor_pItem) {
         if (fp) {
-            fp(v9[0]);
+            fp(agentBuffer[0]);
         }
     }
-    crt_security_check_cookie(v9[1015]);
+    crt_security_check_cookie(agentBuffer[1015]);
     return fp;
 }

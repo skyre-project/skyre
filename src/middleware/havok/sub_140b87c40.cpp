@@ -37,12 +37,13 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkpLimitedHingeConstraintData_ctor(void*);  // 140b64410
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
-extern "C" void* sub_140b87c40(Struct_140b87c40_a1* a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140b87c40(Struct_140b87c40_a1* src /* src: GUESS (high) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
     Struct_140b87c40_r* r = (Struct_140b87c40_r*)obj->blockAlloc(0x110u);
     r->unk08 = 0x110;
-    Struct_140b87c40_v4* v4 = (Struct_140b87c40_v4*)hkpLimitedHingeConstraintData_ctor(r);
-    hkString_memCpy((char*)&v4->unk20, (char*)&a1->unk20, (char*)(uintptr_t)0xE8u);
-    return v4;
+    Struct_140b87c40_v4* limitedRec = (Struct_140b87c40_v4*)hkpLimitedHingeConstraintData_ctor(r);
+    hkString_memCpy((char*)&limitedRec->unk20, (char*)&src->unk20, (char*)(uintptr_t)0xE8u);
+    return limitedRec;
 }

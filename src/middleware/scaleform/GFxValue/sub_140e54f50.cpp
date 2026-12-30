@@ -45,30 +45,31 @@ extern "C" char vtbl_141a3f9f8[];
 extern "C" char vtbl_141a23598[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140e54f50(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0x1F)) {
-        GASFnCall_ThisPtrError((char*)a1, "StyleSheet", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e54f50(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0x1F)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "StyleSheet", 0, 0);
         return;
     }
 
-    char* p = (char*)a1->ThisPtr;
+    char* p = (char*)fnCall->ThisPtr;
     Struct_140e54f50_sheet* sheet = (Struct_140e54f50_sheet*)(p ? (p - 0x20) : nullptr);
     if (!sheet)
         return;
 
-    int nargs = a1->NArgs;
+    int nargs = fnCall->NArgs;
     if (nargs < 1)
         return;
 
     Obj* strNode;
-    if (nargs >= 2 && *(uint8_t*)GASFnCall_Arg(a1, 1) != 1) {
-        long long ctx = (long long)a1->Env;
-        char* arg0 = GASFnCall_Arg(a1, 0);
+    if (nargs >= 2 && *(uint8_t*)GASFnCall_Arg(fnCall, 1) != 1) {
+        long long ctx = (long long)fnCall->Env;
+        char* selectorArg = GASFnCall_Arg(fnCall, 0);
         long long out1 = 0;
-        GASValue_ToStringImpl(arg0, &out1, ctx, -1, 0);
+        GASValue_ToStringImpl(selectorArg, &out1, ctx, -1, 0);
 
-        char* arg1 = GASFnCall_Arg(a1, 1);
-        long long obj = GASValue_ToObject(arg1, (long long*)a1->Env);
+        char* valueArg = GASFnCall_Arg(fnCall, 1);
+        long long obj = GASValue_ToObject(valueArg, (long long*)fnCall->Env);
         if (obj) {
             unsigned long long cssText;
             GString_ctor_fc9d0(&cssText);
@@ -76,7 +77,7 @@ extern "C" void sub_140e54f50(GASFnCall* a1) {
             GString_AppendString_fdd30(&cssText, s1->str, -1);
             GString_AppendChar(&cssText, 0x7Bu);
 
-            GASEnvironment* env = a1->Env;
+            GASEnvironment* env = fnCall->Env;
             void* visitor[3];
             visitor[0] = vtbl_141a3f9f8;
             visitor[1] = env;
@@ -103,10 +104,10 @@ extern "C" void sub_140e54f50(GASFnCall* a1) {
         }
         strNode = (Obj*)out1;
     } else {
-        long long ctx = (long long)a1->Env;
-        char* arg0 = GASFnCall_Arg(a1, 0);
+        long long ctx = (long long)fnCall->Env;
+        char* selectorArg = GASFnCall_Arg(fnCall, 0);
         long long out2 = 0;
-        GASValue_ToStringImpl(arg0, &out2, ctx, -1, 0);
+        GASValue_ToStringImpl(selectorArg, &out2, ctx, -1, 0);
         strNode = (Obj*)out2;
         if (strNode->size > 0) {
             const char* cstr = strNode->str;

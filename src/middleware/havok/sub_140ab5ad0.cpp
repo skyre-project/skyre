@@ -3,8 +3,8 @@
 extern "C" unsigned long long hkCachedHashMap_findKey_b5750(char** t, const char* key);  // 140ab5750
 extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5ce0
 
-extern "C" char* sub_140ab5ad0(char** self, char* a2, const char* key /* src: GUESS (medium) */) {
+extern "C" char* sub_140ab5ad0(char** self, char* outFlag /* src: GUESS (medium) */, const char* key /* src: GUESS (medium) */) {
     unsigned long long v5 = hkCachedHashMap_findKey_b5750(self, key);
-    hkCachedHashMap_isValid((char*)self, a2, (char*)v5);
-    return a2;
+    hkCachedHashMap_isValid((char*)self, outFlag, (char*)v5);
+    return outFlag;
 }

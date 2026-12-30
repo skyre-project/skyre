@@ -113,118 +113,118 @@ __forceinline void Take3(u64* d, u64* s) {
 }
 }
 
-extern "C" char* sub_14137c780(Struct_14137c780_a1* a1, Struct_14137c780_a2* a2) {
+extern "C" char* sub_14137c780(Struct_14137c780_a1* dest /* src: GUESS (high) */, Struct_14137c780_a2* source /* src: GUESS (high) */) {
     u64 i;
     try {
-        Q(a1, 0) = 0;
-        Q(a1, 8) = 0;
-        Q(a1, 0x10) = 0;
-        Q(a1, 0x18) = 0;
+        Q(dest, 0) = 0;
+        Q(dest, 8) = 0;
+        Q(dest, 0x10) = 0;
+        Q(dest, 0x18) = 0;
         _ReadWriteBarrier();
-        if (Q(a1, 0) == Q(a1, 8))
-            bnet_FixedVector_Destroy_Inline_7e1f0(a1);
+        if (Q(dest, 0) == Q(dest, 8))
+            bnet_FixedVector_Destroy_Inline_7e1f0(dest);
         else {
-            std_Destroy_range_7bde0((void*)Q(a1, 0), (void*)Q(a1, 8));
-            Q(a1, 8) = Q(a1, 0);
+            std_Destroy_range_7bde0((void*)Q(dest, 0), (void*)Q(dest, 8));
+            Q(dest, 8) = Q(dest, 0);
         }
-        Q(a1, 0x18) = 0;
-        if (Q(a2, 0) == Q(a2, 8)) {
-            u64 n = Q(a2, 0x18);
-            char* p = (char*)&a1->unk20;
-            for (i = 0; i < Q(a2, 0x18); ++i, p += 0x60)
-                sub_14137bbd0(p, (char*)a2 - (char*)a1 + p);
-            Q(a1, 0x18) = Q(a2, 0x18);
-            ClearA((u64*)a2);
+        Q(dest, 0x18) = 0;
+        if (Q(source, 0) == Q(source, 8)) {
+            u64 n = Q(source, 0x18);
+            char* p = (char*)&dest->unk20;
+            for (i = 0; i < Q(source, 0x18); ++i, p += 0x60)
+                sub_14137bbd0(p, (char*)source - (char*)dest + p);
+            Q(dest, 0x18) = Q(source, 0x18);
+            ClearA((u64*)source);
         } else {
-            if ((char*)a1 != (char*)a2) {
-                std_vector_dtor_7e850(a1);
-                Take3((u64*)a1, (u64*)a2);
+            if ((char*)dest != (char*)source) {
+                std_vector_dtor_7e850(dest);
+                Take3((u64*)dest, (u64*)source);
             }
-            Q(a1, 0x18) = Q(a2, 0x18);
+            Q(dest, 0x18) = Q(source, 0x18);
         }
-        Q(a2, 0x18) = 0;
+        Q(source, 0x18) = 0;
 
-        Q(a1, 0x80) = 0;
-        Q(a1, 0x88) = 0;
-        Q(a1, 0x90) = 0;
-        Q(a1, 0x98) = 0;
+        Q(dest, 0x80) = 0;
+        Q(dest, 0x88) = 0;
+        Q(dest, 0x90) = 0;
+        Q(dest, 0x98) = 0;
         _ReadWriteBarrier();
-        if (Q(a1, 0x80) != Q(a1, 0x88)) Q(a1, 0x88) = Q(a1, 0x80);
-        Q(a1, 0x98) = 0;
-        if (Q(a2, 0x80) == Q(a2, 0x88)) {
-            for (i = 0; i < Q(a2, 0x98); ++i)
-                *(int*)((char*)((Struct_14137c780_a1_2*)a1)->unkA0 + i * 4) = *(int*)((char*)((Struct_14137c780_a1_2*)a2)->unkA0 + i * 4);
-            Q(a1, 0x98) = Q(a2, 0x98);
-            if (Q(a2, 0x80) != Q(a2, 0x88)) Q(a2, 0x88) = Q(a2, 0x80);
+        if (Q(dest, 0x80) != Q(dest, 0x88)) Q(dest, 0x88) = Q(dest, 0x80);
+        Q(dest, 0x98) = 0;
+        if (Q(source, 0x80) == Q(source, 0x88)) {
+            for (i = 0; i < Q(source, 0x98); ++i)
+                *(int*)((char*)((Struct_14137c780_a1_2*)dest)->unkA0 + i * 4) = *(int*)((char*)((Struct_14137c780_a1_2*)source)->unkA0 + i * 4);
+            Q(dest, 0x98) = Q(source, 0x98);
+            if (Q(source, 0x80) != Q(source, 0x88)) Q(source, 0x88) = Q(source, 0x80);
         } else {
-            if ((char*)&a1->unk80 != (char*)&a2->unk80) {
-                Q(a1, 0x80) = Q(a2, 0x80);
-                Q(a1, 0x88) = Q(a2, 0x88);
-                Q(a1, 0x90) = Q(a2, 0x90);
-                Q(a2, 0x80) = 0;
-                Q(a2, 0x88) = 0;
-                Q(a2, 0x90) = 0;
+            if ((char*)&dest->unk80 != (char*)&source->unk80) {
+                Q(dest, 0x80) = Q(source, 0x80);
+                Q(dest, 0x88) = Q(source, 0x88);
+                Q(dest, 0x90) = Q(source, 0x90);
+                Q(source, 0x80) = 0;
+                Q(source, 0x88) = 0;
+                Q(source, 0x90) = 0;
             }
-            Q(a1, 0x98) = Q(a2, 0x98);
+            Q(dest, 0x98) = Q(source, 0x98);
         }
-        Q(a2, 0x98) = 0;
-        a1->unkA8 = a2->unkA8;
+        Q(source, 0x98) = 0;
+        dest->unkA8 = source->unkA8;
 
-        Q(a1, 0xB0) = 0;
-        Q(a1, 0xB8) = 0;
-        Q(a1, 0xC0) = 0;
-        Q(a1, 0xC8) = 0;
-        bnet_FixedVector_0x968_clear(&a1->unkB0);
-        if (Q(a2, 0xB0) == Q(a2, 0xB8)) {
-            char* p = (char*)&a1->unkD0;
-            for (i = 0; i < Q(a2, 0xC8); ++i, p += 0x968)
-                bnet_Messages_MessagePart_MessagePart_MoveMembers(p, (char*)a2 - (char*)a1 + p);
-            Q(a1, 0xC8) = Q(a2, 0xC8);
-            bnet_FixedVector_0x968_clear(&a2->unkB0);
+        Q(dest, 0xB0) = 0;
+        Q(dest, 0xB8) = 0;
+        Q(dest, 0xC0) = 0;
+        Q(dest, 0xC8) = 0;
+        bnet_FixedVector_0x968_clear(&dest->unkB0);
+        if (Q(source, 0xB0) == Q(source, 0xB8)) {
+            char* p = (char*)&dest->unkD0;
+            for (i = 0; i < Q(source, 0xC8); ++i, p += 0x968)
+                bnet_Messages_MessagePart_MessagePart_MoveMembers(p, (char*)source - (char*)dest + p);
+            Q(dest, 0xC8) = Q(source, 0xC8);
+            bnet_FixedVector_0x968_clear(&source->unkB0);
         } else {
-            if ((char*)&a1->unkB0 != (char*)&a2->unkB0) {
-                std_vector_dtor_7e8a0(&a1->unkB0);
-                Take3((u64*)&a1->unkB0, (u64*)&a2->unkB0);
+            if ((char*)&dest->unkB0 != (char*)&source->unkB0) {
+                std_vector_dtor_7e8a0(&dest->unkB0);
+                Take3((u64*)&dest->unkB0, (u64*)&source->unkB0);
             }
-            Q(a1, 0xC8) = Q(a2, 0xC8);
-            Q(a2, 0xC8) = 0;
+            Q(dest, 0xC8) = Q(source, 0xC8);
+            Q(source, 0xC8) = 0;
         }
 
-        Q(a1, 0xA38) = 0;
-        Q(a1, 0xA40) = 0;
-        Q(a1, 0xA48) = 0;
-        Q(a1, 0xA50) = 0;
-        bnet_FixedVector_0x970_clear(&a1->unkA38);
-        if (Q(a2, 0xA38) == Q(a2, 0xA40)) {
-            Struct_14137c780_p* p = (Struct_14137c780_p*)&a1->unkA58;
-            for (i = 0; i < Q(a2, 0xA50); ++i, ++p) {
-                bnet_Messages_MessagePart_MessagePart_MoveMembers(p, (char*)a2 - (char*)a1 + (char*)p);
-                p->unk968 = *(int*)((char*)a2 - (char*)a1 + (char*)((Struct_14137c780_p_2*)p)->unk968);
-                p->unk96C = *(int*)((char*)a2 - (char*)a1 + (char*)((Struct_14137c780_p_2*)p)->unk96C);
+        Q(dest, 0xA38) = 0;
+        Q(dest, 0xA40) = 0;
+        Q(dest, 0xA48) = 0;
+        Q(dest, 0xA50) = 0;
+        bnet_FixedVector_0x970_clear(&dest->unkA38);
+        if (Q(source, 0xA38) == Q(source, 0xA40)) {
+            Struct_14137c780_p* p = (Struct_14137c780_p*)&dest->unkA58;
+            for (i = 0; i < Q(source, 0xA50); ++i, ++p) {
+                bnet_Messages_MessagePart_MessagePart_MoveMembers(p, (char*)source - (char*)dest + (char*)p);
+                p->unk968 = *(int*)((char*)source - (char*)dest + (char*)((Struct_14137c780_p_2*)p)->unk968);
+                p->unk96C = *(int*)((char*)source - (char*)dest + (char*)((Struct_14137c780_p_2*)p)->unk96C);
             }
-            Q(a1, 0xA50) = Q(a2, 0xA50);
-            bnet_FixedVector_0x970_clear(&a2->unkA38);
+            Q(dest, 0xA50) = Q(source, 0xA50);
+            bnet_FixedVector_0x970_clear(&source->unkA38);
         } else {
-            if ((char*)&a1->unkA38 != (char*)&a2->unkA38) {
-                std_vector_dtor_7e920(&a1->unkA38);
-                Take3((u64*)&a1->unkA38, (u64*)&a2->unkA38);
+            if ((char*)&dest->unkA38 != (char*)&source->unkA38) {
+                std_vector_dtor_7e920(&dest->unkA38);
+                Take3((u64*)&dest->unkA38, (u64*)&source->unkA38);
             }
-            Q(a1, 0xA50) = Q(a2, 0xA50);
-            Q(a2, 0xA50) = 0;
+            Q(dest, 0xA50) = Q(source, 0xA50);
+            Q(source, 0xA50) = 0;
         }
-        FixedString_FixedString_Move_7c520(&a1->unk13C8, &a2->unk13C8);
-        FixedString_FixedString_Move_7c470(&a1->unk1468, &a2->unk1468);
-        FixedString_FixedString_Move_7c470(&a1->unk14C8, &a2->unk14C8);
-        FixedString_FixedString_Move_7c260(&a1->unk1528, &a2->unk1528);
-        FixedString_FixedString_Move_7c310(&a1->unk1740, &a2->unk1740);
-        Q(a1, 0x1780) = Q(a2, 0x1780);
-        FixedString_FixedString_Move_7c3c0(&a1->unk1788, &a2->unk1788);
-        Q(a1, 0x17D0) = Q(a2, 0x17D0);
-        FixedString_FixedString_Move_7c3c0(&a1->unk17D8, &a2->unk17D8);
-        Q(a1, 0x1820) = Q(a2, 0x1820);
-        FixedString_FixedString_Move_7c3c0(&a1->unk1828, &a2->unk1828);
-        Q(a1, 0x1870) = Q(a2, 0x1870);
-        FixedString_FixedString_Move_7c3c0(&a1->unk1878, &a2->unk1878);
-        return (char*)a1;
+        FixedString_FixedString_Move_7c520(&dest->unk13C8, &source->unk13C8);
+        FixedString_FixedString_Move_7c470(&dest->unk1468, &source->unk1468);
+        FixedString_FixedString_Move_7c470(&dest->unk14C8, &source->unk14C8);
+        FixedString_FixedString_Move_7c260(&dest->unk1528, &source->unk1528);
+        FixedString_FixedString_Move_7c310(&dest->unk1740, &source->unk1740);
+        Q(dest, 0x1780) = Q(source, 0x1780);
+        FixedString_FixedString_Move_7c3c0(&dest->unk1788, &source->unk1788);
+        Q(dest, 0x17D0) = Q(source, 0x17D0);
+        FixedString_FixedString_Move_7c3c0(&dest->unk17D8, &source->unk17D8);
+        Q(dest, 0x1820) = Q(source, 0x1820);
+        FixedString_FixedString_Move_7c3c0(&dest->unk1828, &source->unk1828);
+        Q(dest, 0x1870) = Q(source, 0x1870);
+        FixedString_FixedString_Move_7c3c0(&dest->unk1878, &source->unk1878);
+        return (char*)dest;
     } catch (...) { throw; }
 }

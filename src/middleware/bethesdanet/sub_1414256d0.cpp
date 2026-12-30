@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_1414256d0_a1) == 0x340, "Struct_1414256d0_a1 layout"
 extern "C" long long bnet_AsyncOperationProxy_IsPending(char* self);  // 1412ed8d0
 extern "C" void* bnet_AsyncOperationProxy_GetResult(void* p);  // 1412ed840
 
-extern "C" void sub_1414256d0(Struct_1414256d0_a1* a1) {
-    if (!((char*)a1)[0x360] && !bnet_AsyncOperationProxy_IsPending((char*)&a1->unk338)) {
-        a1->unk38 = bnet_AsyncOperationProxy_GetResult(&a1->unk338);
-        ((char*)a1)[0x360] = 1;
+extern "C" void sub_1414256d0(Struct_1414256d0_a1* self /* src: GUESS (high) */) {
+    if (!((char*)self)[0x360] && !bnet_AsyncOperationProxy_IsPending((char*)&self->unk338)) {
+        self->unk38 = bnet_AsyncOperationProxy_GetResult(&self->unk338);
+        ((char*)self)[0x360] = 1;
     }
 }

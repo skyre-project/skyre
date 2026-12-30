@@ -14,14 +14,14 @@ extern "C" char DAT_1419bef58[];
 
 // sub_140aac8c0  name: hkBufferedStreamWriter::hkBufferedStreamWriter  // src: EXE (RTTI hkBufferedStreamWriter; stores its vtable into this last (constructor), in no vtable slot)
 // hkBufferedStreamWriter ctor: init fields, acquire TLS-backed buffer via sub_140aa3970(size 0x40).
-char* hkBufferedStreamWriter::ctor(char* a2, int nbytes /* src: GUESS (medium) */) {
+char* hkBufferedStreamWriter::ctor(char* backingStream /* src: GUESS (high) */, int nbytes /* src: GUESS (medium) */) {
     SKD_FN(140aac8c0);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
     *(void**)this = hkBufferedStreamWriter_vftable;
-    *(void**)&this->stream = a2;
+    *(void**)&this->stream = backingStream;
     this->ownBuffer = 1;
-    if (a2)
-        hkReferencedObject_AddReference(a2);
+    if (backingStream)
+        hkReferencedObject_AddReference(backingStream);
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     *(void**)&this->buf = hkMemoryRouter_alignedAlloc(v->heap, nbytes, 0x40);
     this->bufSize = 0;
@@ -47,13 +47,13 @@ int hkBufferedStreamWriter::tell() {
 }
 
 // sub_140aacc80  name: hkBufferedStreamWriter::calcContentStatistics  // src: HAVOK_SDK (vtable slot 0x2 of hkBufferedStreamWriter, declared by hkReferencedObject: void calcContentStatistics(hkStatisticsCollector* collector, hkClass* cls))
-// Calls a2->vt[0x28]("Buffer", a1->0x18, a1->0x24) then tail-calls a2->vt[0x18]("stream", a1->0x10, 0).
-long long hkBufferedStreamWriter::calcContentStatistics_140aacc80(void* a2) {
+// Calls collector->vt[0x28]("Buffer", a1->0x18, a1->0x24) then tail-calls collector->vt[0x18]("stream", a1->0x10, 0).
+long long hkBufferedStreamWriter::calcContentStatistics_140aacc80(void* collector /* src: GUESS (high) */) {
     SKD_FN(140aacc80);
-    (*(void (**)(void*, int, const char*, void*, unsigned int, int))(*(char**)a2 + 0x28))(
-        a2, 1, str_Buffer, this->buf, this->bufCapacity, 0);
-    return (*(long long (**)(void*, const char*, void*, int))(*(char**)a2 + 0x18))(
-        a2, str_stream, this->stream, 0);
+    (*(void (**)(void*, int, const char*, void*, unsigned int, int))(*(char**)collector + 0x28))(
+        collector, 1, str_Buffer, this->buf, this->bufCapacity, 0);
+    return (*(long long (**)(void*, const char*, void*, int))(*(char**)collector + 0x18))(
+        collector, str_stream, this->stream, 0);
 }
 
 // sub_140aaccf0  name: hkBufferedStreamWriter::flushBuffer  // src: LE_MAP (?flushBuffer@hkBufferedStreamWriter@@IAEHXZ, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)

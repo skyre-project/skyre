@@ -81,22 +81,22 @@ struct FunctorGuard {
 };
 }
 
-extern "C" char* sub_1412760c0(Struct_1412760c0_a1* a1, Struct_1412760c0_a2* a2) {
-    Struct_1412760c0_cur* cur = (Struct_1412760c0_cur*)(a1->unk160 ? a1->unk150 : 0);
+extern "C" char* sub_1412760c0(Struct_1412760c0_a1* source /* src: GUESS (medium) */, Struct_1412760c0_a2* dest /* src: GUESS (medium) */) {
+    Struct_1412760c0_cur* cur = (Struct_1412760c0_cur*)(source->unk160 ? source->unk150 : 0);
     char* end;
     while (true) {
-        unsigned int count = a1->unk160;
-        end = count ? (a1->unk150 + ((unsigned long long)count << 6)) : 0;
+        unsigned int count = source->unk160;
+        end = count ? (source->unk150 + ((unsigned long long)count << 6)) : 0;
         if ((char*)cur == end)
             break;
 
         unsigned int idx;
         {
-            FunctorGuard fg(((char*)a2));
-            idx = BSTArrayBase_AddUninitialized((unsigned*)&a2->unk10, &fg.f, a2->unk08, 0x40);
+            FunctorGuard fg(((char*)dest));
+            idx = BSTArrayBase_AddUninitialized((unsigned*)&dest->unk10, &fg.f, dest->unk08, 0x40);
         }
         if (idx != 0xFFFFFFFFu) {
-            Struct_1412760c0_dst* dst = (Struct_1412760c0_dst*)(*(char**)a2 + ((unsigned long long)idx << 6));
+            Struct_1412760c0_dst* dst = (Struct_1412760c0_dst*)(*(char**)dest + ((unsigned long long)idx << 6));
             BSPlatform_ContentId_ContentId_Copy((Rec*)dst, (const Rec*)cur);
             dst->unk28 = cur->unk28;
             BSStr* s = (BSStr*)&dst->unk30;

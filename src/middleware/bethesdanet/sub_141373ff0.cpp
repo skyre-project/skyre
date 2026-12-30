@@ -38,21 +38,22 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070();
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long self, void* text);  // 1413d4330
 extern "C" void bnet_Request_AddHeader_d4890(void* self, void* a);  // 1413d4890
 
-extern "C" void* sub_141373ff0(Struct_14134b2f0* self, void* token /* src: GUESS (medium) */, Struct_141373ff0_a3* object /* src: GUESS (low) */, unsigned long long* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141373ff0(Struct_14134b2f0* self, void* token /* src: GUESS (medium) */, Struct_141373ff0_a3* object /* src: GUESS (low) */, unsigned long long* callbackRef /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2UpdateFirstPartyEntitlements, 1, 0, 1);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = a4[0];
-    self->unk23030 = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    self->unk23028 = callbackRef[0];
+    self->unk23030 = callbackRef[1];
+    callbackRef[0] = 0;
+    callbackRef[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4a520(self);
-    void* v11 = wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v11);
+    void* acceptType = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);
     self->unk00 = DAT_141afa9d8;
     bnet_Request_AddMaskedField_d4330((long long)self, str_token);
     bnet_Request_AddStandardHeaders(self);

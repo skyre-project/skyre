@@ -8,6 +8,7 @@ extern "C" unsigned long long GASValue_ToUInt32(char* v, char* p);  // 140d0eff0
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" char* GASFnCall_Arg(char* a, int idx);  // 140d0c7f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dc4e60(GASFnCall* fnCall) {
     GASValue* resultValue = fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultValue);
@@ -15,8 +16,8 @@ extern "C" char sub_140dc4e60(GASFnCall* fnCall) {
     char* movieRoot = ((char* (*)(char*))GASEnvironment_GetMovieRoot)((char*)fnCall->Env);
     unsigned int controllerIndex = 0;
     if (fnCall->NArgs >= 1) {
-        char* v6 = GASFnCall_Arg((char*)fnCall, 0);
-        controllerIndex = GASValue_ToUInt32(v6, (char*)fnCall->Env);
+        char* controllerArgument = GASFnCall_Arg((char*)fnCall, 0);
+        controllerIndex = GASValue_ToUInt32(controllerArgument, (char*)fnCall->Env);
     }
     unsigned int result = (*(unsigned int (**)(void*, unsigned int))(*(char**)movieRoot + 0x218))(movieRoot, controllerIndex);
     GASValue* groupResult = fnCall->Result;

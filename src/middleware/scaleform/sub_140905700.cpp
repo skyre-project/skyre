@@ -27,12 +27,12 @@ struct Guard {
 };
 }
 
-extern "C" void sub_140905700(unsigned long long* a1) {
+extern "C" void sub_140905700(unsigned long long* queueObj /* src: GUESS (low) */) {
     Elem e;
     e.vt = FxResponseArgs_0_vftable;
     void* extraArg;
     EHVectorConstructorIterator(e.d, 0x18, 1, GFxValue_ctor_75550, GFxValue_Release);
     e.v6 = 1;
     Guard g = {&e};
-    FxValue_AssignAndInvokeCall(*(void**)a1, "InvalidateListData", (Provider*)&e, extraArg);
+    FxValue_AssignAndInvokeCall(*(void**)queueObj, "InvalidateListData", (Provider*)&e, extraArg);
 }

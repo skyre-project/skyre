@@ -32,23 +32,23 @@ struct CsGuard {
 };
 }
 
-extern "C" unsigned long long* sub_141387a70(unsigned long long* a1, unsigned long long* out /* src: GUESS (medium) */) {
-    Struct_141387a70_ctrl* ctrl = (Struct_141387a70_ctrl*)a1[1];
+extern "C" unsigned long long* sub_141387a70(unsigned long long* source /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */) {
+    Struct_141387a70_ctrl* ctrl = (Struct_141387a70_ctrl*)source[1];
     if (!ctrl) {
         out[0] = 0;
         out[1] = 0;
         return out;
     }
     CsGuard outer((char*)&ctrl->unk10);
-    Struct_141387a70_v6* lockState = (Struct_141387a70_v6*)a1[1];
+    Struct_141387a70_v6* lockState = (Struct_141387a70_v6*)source[1];
     unsigned long long object = 0;
     if (lockState) {
         CsGuard inner((char*)&lockState->unk10);
-        object = *a1;
+        object = *source;
     }
     if (lockState && object) {
-        unsigned long long innerBlock = *(unsigned long long*)(*a1 + 0x10);
-        out[0] = *a1;
+        unsigned long long innerBlock = *(unsigned long long*)(*source + 0x10);
+        out[0] = *source;
         out[1] = innerBlock;
         if (innerBlock)
             ((void (*)(void*))bnet_CriticalSection_Lock)((void*)(innerBlock + 0x10));

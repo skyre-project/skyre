@@ -65,6 +65,7 @@ extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
 extern "C" void** DAT_1420bce08;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141105a60(Struct_141105a60_a1* self /* src: GUESS (medium) */, Struct_141105a60_a2* stepInfo /* src: GUESS (medium) */) {
     Struct_141105150* element = (Struct_141105150*)hkbBehaviorClient_getCharacterStateById((char*)self, stepInfo->unk10);
     if (element) {
@@ -77,10 +78,10 @@ extern "C" void sub_141105a60(Struct_141105a60_a1* self /* src: GUESS (medium) *
         int contactCapacity = element->unkFC & 0x3FFFFFFF;
         if (contactCapacity < unk58) {
             int doubledContacts = 2 * contactCapacity;
-            int v9 = unk58;
+            int contactsNeeded = unk58;
             if (unk58 < doubledContacts)
-                v9 = doubledContacts;
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&element->unkF0, v9, 0x30);
+                contactsNeeded = doubledContacts;
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&element->unkF0, contactsNeeded, 0x30);
         }
         element->unkF8 = unk58;
         hkString_memCpy((char*)element->unkF0, (char*)stepInfo->unk50, (char*)(uintptr_t)(unsigned int)(0x30 * stepInfo->unk58));
@@ -89,10 +90,10 @@ extern "C" void sub_141105a60(Struct_141105a60_a1* self /* src: GUESS (medium) *
         int eventCapacity = element->unk10C & 0x3FFFFFFF;
         if (eventCapacity < unk68) {
             int doubledEvents = 2 * eventCapacity;
-            int v13 = unk68;
+            int eventsNeeded = unk68;
             if (unk68 < doubledEvents)
-                v13 = doubledEvents;
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&element->unk100, v13, 0x30);
+                eventsNeeded = doubledEvents;
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&element->unk100, eventsNeeded, 0x30);
         }
         element->unk108 = unk68;
         hkString_memCpy((char*)element->unk100, (char*)stepInfo->unk60, (char*)(uintptr_t)(unsigned int)(0x30 * stepInfo->unk68));

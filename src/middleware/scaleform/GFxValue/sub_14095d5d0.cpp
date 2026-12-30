@@ -42,6 +42,7 @@ extern "C" char DAT_143258258[];
 extern "C" char DAT_143258270[];
 extern "C" char DAT_14197b6e8[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14095d5d0(Struct_14095d5d0_a1* loginObject /* src: GUESS (medium) */, Struct_14095d5d0_a2* codeObject /* src: GUESS (medium) */) {
     if (g_MainMenu_dtor_57fd0_data != (char*)loginObject) {
         if ((unsigned char)(((Struct_14095d5d0_DAT_143258258*)g_MainMenu_dtor_57fd0_data)->unk08 >> 6) & 1) {
@@ -69,16 +70,16 @@ extern "C" long long sub_14095d5d0(Struct_14095d5d0_a1* loginObject /* src: GUES
             GFxValue_ObjectInterface_ObjectAddRef(p, g_MainMenu_dtor_57fd0_data_2, (int*)codeObject->unk10);  // r8 = a2->data
         }
     }
-    void* v5 = 0;
+    void* skipValue = 0;
     volatile unsigned booleanType = 2;
     volatile unsigned long long pobj;
     *(volatile char*)&pobj = 1;
     GFxValue_ObjectInterface_SetMember(*(void***)g_MainMenu_dtor_57fd0_data_2, (char*)((Struct_14095d5d0_DAT_143258258*)g_MainMenu_dtor_57fd0_data_2)->unk10,
-                                       str_UseSkipInsteadOfCancel, &v5,
+                                       str_UseSkipInsteadOfCancel, &skipValue,
                                        (unsigned char)(((Struct_14095d5d0_DAT_143258258*)g_MainMenu_dtor_57fd0_data_2)->unk08 & 0x8f) == 8);
     long long res = booleanType >> 6;
     if ((unsigned char)(booleanType >> 6) & 1) {
-        GFxValue_ObjectInterface_ObjectRelease(v5, (char*)&v5, (int*)pobj);
+        GFxValue_ObjectInterface_ObjectRelease(skipValue, (char*)&skipValue, (int*)pobj);
     }
     return res;
 }

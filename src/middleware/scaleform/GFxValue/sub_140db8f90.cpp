@@ -79,6 +79,7 @@ __forceinline void RelRef(long long p) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140db8f90(GASEnvironment* environment, GASEnvironment* pthis, GASObjectInterface* eventName, GASString* pcallback) {
     if (!pthis)
         return 0;
@@ -101,26 +102,26 @@ extern "C" char sub_140db8f90(GASEnvironment* environment, GASEnvironment* pthis
                         unsigned unk78 = object->unk78;
                         do {
                             long long arr = object->unk70;
-                            char* v15 = ((char**)arr)[(int)index];
-                            if (v15) {
-                                long long* listenerInterface = (long long*)GASValue_ToObjectInterface((long long)v15, environment);
+                            char* listenerSlot = ((char**)arr)[(int)index];
+                            if (listenerSlot) {
+                                long long* listenerInterface = (long long*)GASValue_ToObjectInterface((long long)listenerSlot, environment);
                                 if (listenerInterface) {
                                     Struct_140db8f90_v17* listenerFunction = 0;
                                     Struct_140db8f90_v18* listenerCharacter = 0;
-                                    if (*v15 == 7) {
-                                        listenerCharacter = (Struct_140db8f90_v18*)GASValue_ToASCharacter((long long)v15, environment);
+                                    if (*listenerSlot == 7) {
+                                        listenerCharacter = (Struct_140db8f90_v18*)GASValue_ToASCharacter((long long)listenerSlot, environment);
                                         if (listenerCharacter)
                                             ++listenerCharacter->unk08;
                                     } else {
-                                        listenerFunction = (Struct_140db8f90_v17*)GASValue_ToObject(v15, environment);
+                                        listenerFunction = (Struct_140db8f90_v17*)GASValue_ToObject(listenerSlot, environment);
                                         if (listenerFunction)
                                             listenerFunction->unk10 = (listenerFunction->unk10 + 1) & 0x8FFFFFFF;
                                     }
-                                    Var v34;
-                                    v34.b[0] = 0;
+                                    Var callbackSlot;
+                                    callbackSlot.b[0] = 0;
                                     Out o;
-                                    if ((*(unsigned char (**)(long long*, void*, long long, void*))(*listenerInterface + 0x58))(listenerInterface, &environment->StringContext_pContext, (long long)eventName, &v34)) {
-                                        GASValue_ToFunction(&v34, &o, environment);
+                                    if ((*(unsigned char (**)(long long*, void*, long long, void*))(*listenerInterface + 0x58))(listenerInterface, &environment->StringContext_pContext, (long long)eventName, &callbackSlot)) {
+                                        GASValue_ToFunction(&callbackSlot, &o, environment);
                                         if (o.a) {
                                             (*(void (**)(long long, void*, void*, void*))((long long)pcallback->pNode + 8))((long long)pcallback, environment, listenerInterface, &o);
                                         }
@@ -133,7 +134,7 @@ extern "C" char sub_140db8f90(GASEnvironment* environment, GASEnvironment* pthis
                                             RelRef(o.b);
                                         o.b = 0;
                                     }
-                                    GASValue_dtor(&v34);
+                                    GASValue_dtor(&callbackSlot);
                                     if (listenerCharacter)
                                         GRefCountNTSImpl_Release((long long)listenerCharacter);
                                     RelRef((long long)listenerFunction);

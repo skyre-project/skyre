@@ -87,8 +87,8 @@ extern "C" char* DAT_14219ded8;
 extern "C" char* TESForm_GetDescription(void* self);  // 1401d8a50
 extern "C" long long BSTHashMap_dtor_93b10(char* self);  // 140293b10
 extern "C" void QuickSortBSTArray16(void* arr, int (*cmp)(void*, void*), unsigned lo, unsigned hi);  // 140917370
-extern "C" void CraftingSubMenus_ConstructibleObjectMenu_FillEntryList(CraftingSubMenus__ConstructibleObjectMenu* a1, char* a2);  // 1409180d0
-extern "C" void CraftingSubMenus_ConstructibleObjectMenu_UpdateEntryList(char* a1, char* a2, unsigned a3);  // 140918c30
+extern "C" void CraftingSubMenus_ConstructibleObjectMenu_FillEntryList(CraftingSubMenus__ConstructibleObjectMenu* menu, char* entries);  // 1409180d0
+extern "C" void CraftingSubMenus_ConstructibleObjectMenu_UpdateEntryList(char* a1, char* entries, unsigned refreshFlag);  // 140918c30
 extern "C" long long BSTHashMap_CopyFrom_18f50(long long owner, long long source);  // 140918f50
 extern "C" int sub_14091fa20(void* lhs, void* rhs);
 extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateItemInfo(CraftingSubMenus__ConstructibleObjectMenu* self);  // 1409283d0
@@ -152,24 +152,24 @@ struct Elem {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* a1) {
-    Struct_140924540_arr* arr = (Struct_140924540_arr*)&a1->recipes;
+extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* menu /* src: GUESS (medium) */) {
+    Struct_140924540_arr* arr = (Struct_140924540_arr*)&menu->recipes;
     if (arr->unk00) {
         BSTArrayHeapAllocator_Deallocate((void**)arr);
         arr->unk10 = 0;
     }
 
-    char* v3 = (char*)a1->furniture;
-    TESDataHandler* v4 = (TESDataHandler*)g_pTESDataHandler;
-    char** v5 = v4->formArrays[49].size ? (char**)v4->formArrays[49].data : nullptr;
+    char* furnitureRef = (char*)menu->furniture;
+    TESDataHandler* dataHandler = (TESDataHandler*)g_pTESDataHandler;
+    char** formCursor = dataHandler->formArrays[49].size ? (char**)dataHandler->formArrays[49].data : nullptr;
 
     for (;;) {
-        unsigned cnt = v4->formArrays[49].size;
-        char** end = cnt ? ((char**)v4->formArrays[49].data + cnt) : nullptr;
-        if (v5 == end)
+        unsigned cnt = dataHandler->formArrays[49].size;
+        char** end = cnt ? ((char**)dataHandler->formArrays[49].data + cnt) : nullptr;
+        if (formCursor == end)
             break;
-        BGSConstructibleObject* item = (BGSConstructibleObject*)*v5;
-        if (item && item->formType == 0x31 && item->createdItem && item->CanBeCreatedOnWorkbench(v3, 1)) {
+        BGSConstructibleObject* item = (BGSConstructibleObject*)*formCursor;
+        if (item && item->formType == 0x31 && item->createdItem && item->CanBeCreatedOnWorkbench(furnitureRef, 1)) {
             unsigned idx;
             {
                 AllocFunctorScope functor(((char*)arr));
@@ -181,13 +181,13 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* a1) {
                 e->flag = 0;
             }
         }
-        ++v5;
+        ++formCursor;
     }
 
     unsigned count = arr->unk10;
     if (count > 1) {
         QuickSortBSTArray16(arr, sub_14091fa20, 0, count - 1);
-        count = a1->recipes.size;
+        count = menu->recipes.size;
     }
 
     Elem* cur = count ? (Elem*)arr->unk00 : nullptr;
@@ -206,7 +206,7 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* a1) {
             Struct_140924540_v17* description = (Struct_140924540_v17*)TESForm_GetDescription(((Struct_140924540_ptr*)cur->ptr)->unk40);
             if (description) {
                 TempMap map;
-                BSTHashMap_CopyFrom_18f50((long long)&map, (long long)&a1->materialFilterFlags);
+                BSTHashMap_CopyFrom_18f50((long long)&map, (long long)&menu->materialFilterFlags);
                 map.f30 = 0;
                 map.foundVal = 0xFFFFFFFF;
                 unsigned subCount = description->unk10;
@@ -235,10 +235,10 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* a1) {
                     }
                 }
 
-                BGSKeyword* v21 = ((BGSKeywordForm*)description)->GetDefaultKeyword();
+                BGSKeyword* defaultKeyword = ((BGSKeywordForm*)description)->GetDefaultKeyword();
                 unsigned val;
-                if (v21) {
-                    unsigned key = v21->formID;
+                if (defaultKeyword) {
+                    unsigned key = defaultKeyword->formID;
                     unsigned hash;
                     BSCRC32_CRC_4Bytes(&hash, key);
                     if (map.buckets) {
@@ -268,21 +268,21 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* a1) {
         ++cur;
     }
 
-    CraftingSubMenus_ConstructibleObjectMenu_FillEntryList(a1, (char*)arr);
+    CraftingSubMenus_ConstructibleObjectMenu_FillEntryList(menu, (char*)arr);
 
     GFxValScope val;
     GFxValue_ObjectInterface_GetMember(
-        (void**)a1->craftingMenu.objectInterface,
-        (VObj*)a1->craftingMenu.value,
+        (void**)menu->craftingMenu.objectInterface,
+        (VObj*)menu->craftingMenu.value,
         "CategoryList",
         (char*)&val,
-        (a1->craftingMenu.type & 0x8f) == 8);
+        (menu->craftingMenu.type & 0x8f) == 8);
 
     unsigned t = val.type & 0x8f;
     if (t - 6 <= 2) {
         GFxValue_ObjectInterface_Invoke(val.v0, val.v2, 0, "InvalidateListData", nullptr, 0, t == 8);
     }
 
-    CraftingSubMenus_ConstructibleObjectMenu_UpdateEntryList((char*)a1, (char*)arr, 0);
-    CraftingSubMenus_CraftingSubMenu_UpdateItemInfo(a1);
+    CraftingSubMenus_ConstructibleObjectMenu_UpdateEntryList((char*)menu, (char*)arr, 0);
+    CraftingSubMenus_CraftingSubMenu_UpdateItemInfo(menu);
 }

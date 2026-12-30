@@ -54,8 +54,8 @@ struct Scratch {
 };
 }
 
-extern "C" __int64 sub_141380c90(__int64 a1) {
-    Struct_141380c90_p* p = (Struct_141380c90_p*)a1;
+extern "C" __int64 sub_141380c90(__int64 self /* src: GUESS (medium) */) {
+    Struct_141380c90_p* p = (Struct_141380c90_p*)self;
     p->unk00 = 0;
     p->unk08 = -1;
     p->unk10 = 0;
@@ -76,5 +76,5 @@ extern "C" __int64 sub_141380c90(__int64 a1) {
     p->unk60 = 0;
     p->unk68 = 0;
     p->unk70 = 0;
-    return a1;
+    return self;
 }

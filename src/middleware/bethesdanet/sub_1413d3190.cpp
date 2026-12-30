@@ -14,7 +14,7 @@ struct Struct_1413d3190_a1 {
 static_assert(sizeof(Struct_1413d3190_a1) == 0x1380, "Struct_1413d3190_a1 layout");
 }
 
-extern "C" void* FixedString_33_ctor(void* a1, void* a2);  // 1412dc0e0
+extern "C" void* FixedString_33_ctor(void* dest, void* wideText);  // 1412dc0e0
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" char FixedString_Assign_e6e40(unsigned long long* self, const char* text, unsigned long long length);  // 1412e6e40
 extern "C" long long bnet_FixedVector_push_back_ea460(long long* self, void* header);  // 1412ea460
@@ -65,7 +65,7 @@ struct Pair {
 };
 }
 
-extern "C" void sub_1413d3190(Struct_1413d3190_a1* self /* src: GUESS (medium) */, void** a2, const char* a3) {
-    Pair p(*a2, a3);
+extern "C" void sub_1413d3190(Struct_1413d3190_a1* self /* src: GUESS (medium) */, void** headerKey /* src: GUESS (medium) */, const char* headerValue /* src: GUESS (medium) */) {
+    Pair p(*headerKey, headerValue);
     bnet_FixedVector_push_back_ea460((long long*)&self->unk1378, &p);
 }

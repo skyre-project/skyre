@@ -23,28 +23,29 @@ extern "C" long long ConvertReleaseNotesPerHardware(char* name, char* json, char
 extern "C" char ConvertVideoLinkItem(unsigned long long json, unsigned long long* item, unsigned long long* error, unsigned long long request);  // 141401fe0
 extern "C" long long ConvertContentDownloadInfo(const char* json, void* info, const char* error, const char* request);  // 1413ff370
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_1413fe850(char* object /* src: GUESS (low) */, Struct_1413fe850_a2* content /* src: GUESS (low) */, char* error /* src: GUESS (low) */, char* request /* src: GUESS (medium) */) {
     long long result;
-    const char* v9[5];
-    long long v10;
-    v9[1] = object;
-    v9[2] = error;
-    v9[0] = "ConvertContent";
-    v9[3] = request;
+    const char* context[5];
+    long long coverImage;
+    context[1] = object;
+    context[2] = error;
+    context[0] = "ConvertContent";
+    context[3] = request;
     *(long long*)error = 0;
     result = bnet_Mods_ConvertContentBase(object, (char*)content, error, request);
     if (*(long long*)error == 0) {
-        unsigned e = ((unsigned (*)(char*, char*, char*))FindJsonMemberDefault)(object, "cover_image", (char*)&v10);
+        unsigned e = ((unsigned (*)(char*, char*, char*))FindJsonMemberDefault)(object, "cover_image", (char*)&coverImage);
         result = e;
         if (e == 0) {
-            result = bnet_Mods_ConvertMediaItem((void*)v10, (char*)&content->unk5750, error, request);
+            result = bnet_Mods_ConvertMediaItem((void*)coverImage, (char*)&content->unk5750, error, request);
         }
         if (*(long long*)error == 0) {
-            result = bnet_Json_ReadArray_e8e70(v9, "screenshot_images", (void*)bnet_Mods_ConvertMediaItem, (char*)&content->unk5CF8, true, true);
+            result = bnet_Json_ReadArray_e8e70(context, "screenshot_images", (void*)bnet_Mods_ConvertMediaItem, (char*)&content->unk5CF8, true, true);
             if (*(long long*)error == 0) {
-                result = bnet_Json_ReadArray_e9160(v9, "videos", (void*)ConvertVideoLinkItem, (char*)&content->unkA0F8, true, true);
+                result = bnet_Json_ReadArray_e9160(context, "videos", (void*)ConvertVideoLinkItem, (char*)&content->unkA0F8, true, true);
                 if (*(long long*)error == 0) {
-                    result = bnet_Json_ReadArray_eb5c0(v9, "download", (void*)ConvertContentDownloadInfo, (char*)&content->unkAB38, true, false);
+                    result = bnet_Json_ReadArray_eb5c0(context, "download", (void*)ConvertContentDownloadInfo, (char*)&content->unkAB38, true, false);
                     if (*(long long*)error == 0)
                         return ConvertReleaseNotesPerHardware("release_notes", object, (char*)&content->unkAA18, error, request);
                 }

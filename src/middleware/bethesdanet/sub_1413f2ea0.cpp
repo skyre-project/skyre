@@ -34,13 +34,13 @@ extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long lo
 extern "C" void FixedString_FixedString_Move_f9700(void* dst, void* src);  // 1413f9700
 extern "C" void FixedString_FixedString_Move_f97b0(void* dst, void* src);  // 1413f97b0
 
-extern "C" void* sub_1413f2ea0(Struct_1413f2ea0_a1* a1, Struct_1413f2ea0_a2* a2) {
-    FixedString_FixedString_Move_0c6e0((long long*)a1, (long long*)a2);
-    FixedString_FixedString_Move_f9700(&a1->unk48, &a2->unk48);
-    FixedString_FixedString_Move_f97b0(&a1->unk168, &a2->unk168);
-    *(unsigned char*)&a1->unk1A8 = *(unsigned char*)&a2->unk1A8;
-    a1->unk1B0 = a2->unk1B0;
-    a1->unk1B8 = a2->unk1B8;
-    a1->unk1C0 = a2->unk1C0;
-    return a1;
+extern "C" void* sub_1413f2ea0(Struct_1413f2ea0_a1* dest /* src: GUESS (high) */, Struct_1413f2ea0_a2* source /* src: GUESS (high) */) {
+    FixedString_FixedString_Move_0c6e0((long long*)dest, (long long*)source);
+    FixedString_FixedString_Move_f9700(&dest->unk48, &source->unk48);
+    FixedString_FixedString_Move_f97b0(&dest->unk168, &source->unk168);
+    *(unsigned char*)&dest->unk1A8 = *(unsigned char*)&source->unk1A8;
+    dest->unk1B0 = source->unk1B0;
+    dest->unk1B8 = source->unk1B8;
+    dest->unk1C0 = source->unk1C0;
+    return dest;
 }

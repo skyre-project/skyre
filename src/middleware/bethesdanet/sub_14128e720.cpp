@@ -4,6 +4,6 @@
 // sub_14128e720: returns (a1 >= (int)sub_14128c340(dword global)) as bool.
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" unsigned int DAT_1420d501c;
-extern "C" bool sub_14128e720(int a1) {
-    return a1 >= (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkAssert);
+extern "C" bool sub_14128e720(int level /* src: GUESS (medium) */) {
+    return level >= (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkAssert);
 }

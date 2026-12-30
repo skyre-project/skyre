@@ -8,14 +8,14 @@ extern "C" long long GASObject_Finalize_GC(char* p);  // 140d125c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140daaa90(GASTransformObject* a1) {
-    a1->pMovieRoot = 0;
-    GFxCharacterHandle* targetHandle = a1->TargetHandle;
+extern "C" long long sub_140daaa90(GASTransformObject* transformObj /* src: GUESS (medium) */) {
+    transformObj->pMovieRoot = 0;
+    GFxCharacterHandle* targetHandle = transformObj->TargetHandle;
     if (targetHandle) {
         if (--targetHandle->RefCount <= 0) {
             GFxCharacterHandle_dtor((char*)targetHandle);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, targetHandle);
         }
     }
-    return GASObject_Finalize_GC((char*)a1);
+    return GASObject_Finalize_GC((char*)transformObj);
 }

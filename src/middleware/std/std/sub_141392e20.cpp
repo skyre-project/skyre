@@ -14,10 +14,10 @@ extern "C" void crt_std_exception_destroy(void*);  // 1415a9816
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_1419b5980[];
 
-extern "C" void* sub_141392e20(Struct_141392e20_a1* a1, char a2) {
-    a1->unk00 = std_exception_vftable;
-    crt_std_exception_destroy(&a1->unk08);
-    if (a2 & 1)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x18);
-    return a1;
+extern "C" void* sub_141392e20(Struct_141392e20_a1* self /* src: GUESS (medium) */, char freeSelf /* src: GUESS (medium) */) {
+    self->unk00 = std_exception_vftable;
+    crt_std_exception_destroy(&self->unk08);
+    if (freeSelf & 1)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x18);
+    return self;
 }

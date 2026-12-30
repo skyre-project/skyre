@@ -69,20 +69,20 @@ struct RectF {
 
 }  // namespace
 
-extern "C" float* sub_140d34090(void* a1, float* a2, const float* a3) {
+extern "C" float* sub_140d34090(void* character /* src: GUESS (medium) */, float* outPoint /* src: GUESS (medium) */, const float* inMatrix /* src: GUESS (medium) */) {
     Mat4x4 mat;
     NiMatrix4_SetIdentity(reinterpret_cast<char*>(&mat));
 
-    if (a3) {
-        mat.r[0] = _mm_loadu_ps(a3);
-        mat.r[1] = _mm_loadu_ps(a3 + 4);
-        mat.r[2] = _mm_loadu_ps(a3 + 8);
-        mat.r[3] = _mm_loadu_ps(a3 + 12);
+    if (inMatrix) {
+        mat.r[0] = _mm_loadu_ps(inMatrix);
+        mat.r[1] = _mm_loadu_ps(inMatrix + 4);
+        mat.r[2] = _mm_loadu_ps(inMatrix + 8);
+        mat.r[3] = _mm_loadu_ps(inMatrix + 12);
     } else {
-        GFxCharacter_GetWorldMatrix3D(a1, &mat);
+        GFxCharacter_GetWorldMatrix3D(character, &mat);
     }
 
-    Struct_140d34090_self* self = (Struct_140d34090_self*)a1;
+    Struct_140d34090_self* self = (Struct_140d34090_self*)character;
 
     const void* viewMat = self->unk80;
     if (!viewMat) {
@@ -146,19 +146,19 @@ extern "C" float* sub_140d34090(void* a1, float* a2, const float* a3) {
     (*reinterpret_cast<VCallF8*>(*reinterpret_cast<char**>(rootB) + 0xF8))(rootB, &vrect);
 
     using VCall78 = void (*)(void*, float*, Mat4x4*, bool);
-    (*reinterpret_cast<VCall78*>((char*)(self->unk00)->unk78))(self, a2, &mat, true);
+    (*reinterpret_cast<VCall78*>((char*)(self->unk00)->unk78))(self, outPoint, &mat, true);
 
     float vx0 = vrect.x0;
     float vy0 = vrect.y0;
     float vw = vrect.x1 - vx0;
     float vh = vrect.y1 - vy0;
-    float ny1 = ((1.0f - a2[1]) * vh) * 0.5f + vy0;
-    a2[0] = ((a2[0] + 1.0f) * vw) * 0.5f + vx0;
-    float x1 = a2[2];
-    float invY3 = 1.0f - a2[3];
-    a2[3] = ny1;
-    a2[2] = ((x1 + 1.0f) * vw) * 0.5f + vx0;
-    a2[1] = (invY3 * vh) * 0.5f + vy0;
+    float ny1 = ((1.0f - outPoint[1]) * vh) * 0.5f + vy0;
+    outPoint[0] = ((outPoint[0] + 1.0f) * vw) * 0.5f + vx0;
+    float x1 = outPoint[2];
+    float invY3 = 1.0f - outPoint[3];
+    outPoint[3] = ny1;
+    outPoint[2] = ((x1 + 1.0f) * vw) * 0.5f + vx0;
+    outPoint[1] = (invY3 * vh) * 0.5f + vy0;
 
-    return a2;
+    return outPoint;
 }

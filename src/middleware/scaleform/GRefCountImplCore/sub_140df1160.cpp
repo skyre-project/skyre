@@ -70,8 +70,9 @@ struct MeshDesc {
 };
 }
 
-extern "C" void* sub_140df1160(GFxMeshCacheManager* a1, unsigned char a2) {
-    GFxMeshCacheManager* p = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140df1160(GFxMeshCacheManager* cacheManager /* src: GUESS (medium) */, unsigned char sizeShift /* src: GUESS (medium) */) {
+    GFxMeshCacheManager* p = cacheManager;
     MeshDesc d;
 
     p->SType = 0x10;
@@ -83,7 +84,7 @@ extern "C" void* sub_140df1160(GFxMeshCacheManager* a1, unsigned char a2) {
     p->pMeshCache = 0;
     p->pRenEventHandler = 0;
 
-    d.v12 = a2 << 12;
+    d.v12 = sizeShift << 12;
     d.v13 = 0x20;
     d.v14 = 0x10000;
     d.v15 = 0;
@@ -97,9 +98,9 @@ extern "C" void* sub_140df1160(GFxMeshCacheManager* a1, unsigned char a2) {
     p->pHeap = (GMemoryHeap*)t;
 
     void* r = (*(void* (**)(void*, unsigned, unsigned))(*(char**)t + 0x50))(t, 0x680, 0);
-    void* v5 = r ? GFxRenderGen_ctor(r, p->pHeap) : 0;
+    void* renderGenObj = r ? GFxRenderGen_ctor(r, p->pHeap) : 0;
     void* rc = p->pHeap;
-    p->pRenderGen = (GFxRenderGen*)v5;
+    p->pRenderGen = (GFxRenderGen*)renderGenObj;
 
     Struct_140df1160_s* s = (Struct_140df1160_s*)(*(void* (**)(void*, unsigned, unsigned))(*(char**)rc + 0x50))(rc, 0xF8, 0);
     if (s) {
@@ -166,5 +167,5 @@ extern "C" void* sub_140df1160(GFxMeshCacheManager* a1, unsigned char a2) {
     } else {
         p->pMeshCache = 0;
     }
-    return a1;
+    return cacheManager;
 }

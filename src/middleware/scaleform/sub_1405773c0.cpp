@@ -47,19 +47,19 @@ struct LockGuard {
 };
 }
 
-extern "C" void sub_1405773c0(Struct_1405773c0_a1* a1, const char* a2) {
-    LockGuard guard((char*)&a1->unk38);
+extern "C" void sub_1405773c0(Struct_1405773c0_a1* listOwner /* src: GUESS (medium) */, const char* nameFilter /* src: GUESS (medium) */) {
+    LockGuard guard((char*)&listOwner->unk38);
 
     unsigned int idx = 0;
-    if (a1->unk50 > 0) {
+    if (listOwner->unk50 > 0) {
         while (true) {
-            char** arr = (char**)a1->unk40;
+            char** arr = (char**)listOwner->unk40;
             Struct_1405773c0_elem* elem = (Struct_1405773c0_elem*)arr[idx];
             const char* str = elem->unk10;
             const char* s1 = str ? str : &str_Empty_19;
             bool match;
-            if (a2) {
-                match = (_stricmp(s1, a2) == 0);
+            if (nameFilter) {
+                match = (_stricmp(s1, nameFilter) == 0);
             } else {
                 match = (str == nullptr);
             }
@@ -67,24 +67,24 @@ extern "C" void sub_1405773c0(Struct_1405773c0_a1* a1, const char* a2) {
                 break;
             }
             ++idx;
-            if (idx >= a1->unk50) {
+            if (idx >= listOwner->unk50) {
                 return;
             }
         }
 
-        char* elem = ((char**)a1->unk40)[idx];
+        char* elem = ((char**)listOwner->unk40)[idx];
         if (elem) {
             BSImageLoader_Entry_delete(elem, 1);
         }
 
-        unsigned int count = a1->unk50;
+        unsigned int count = listOwner->unk50;
         if (count == 1) {
-            if (a1->unk40) {
-                a1->unk50 = 0;
+            if (listOwner->unk40) {
+                listOwner->unk50 = 0;
             }
         } else {
-            BSTArrayBase_MoveItems(&a1->unk50, (char*)a1->unk40, idx, idx + 1, count - idx - 1, 8);
-            --a1->unk50;
+            BSTArrayBase_MoveItems(&listOwner->unk50, (char*)listOwner->unk40, idx, idx + 1, count - idx - 1, 8);
+            --listOwner->unk50;
         }
     }
 }

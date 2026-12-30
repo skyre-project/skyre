@@ -28,19 +28,19 @@ extern "C" char DAT_141a19e94[];
 // sub_140c7d960  name: hkpBvTreeAgent::calcContentStatistics  // src: HAVOK_SDK (vtable slot 0x2 of hkpBvTreeAgent, declared by hkReferencedObject: void calcContentStatistics(hkStatisticsCollector* collector, hkClass* cls))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Serializes the AgentPtrs array (count from a1+0x20, data at a1+0x18) through the archive vtable, then visits each non-null entry as "Agent".
-void hkpBvTreeAgent::calcContentStatistics_140c7d960(char* a2) {
+void hkpBvTreeAgent::calcContentStatistics_140c7d960(char* archive /* src: GUESS (medium) */) {
     SKD_FN(140c7d960);
     int capacityAndFlags = this->collisionPartners.capacityAndFlags;
-    if (capacityAndFlags >= 0 || a2[0x20]) {
+    if (capacityAndFlags >= 0 || archive[0x20]) {
         unsigned allocatedSize = hkStatisticsCollector_getAllocatedSize(this->collisionPartners.data, ((unsigned)capacityAndFlags & 0x3fffffff) << 4);
-        (*(void (**)(void*, int, const char*, void*, int, unsigned))(*(char**)a2 + 0x28))(
-            a2, 3, str_AgentPtrs, this->collisionPartners.data, this->collisionPartners.size << 4, allocatedSize);
+        (*(void (**)(void*, int, const char*, void*, int, unsigned))(*(char**)archive + 0x28))(
+            archive, 3, str_AgentPtrs, this->collisionPartners.data, this->collisionPartners.size << 4, allocatedSize);
     }
     Struct_140c7d960_i* i = (Struct_140c7d960_i*)this->collisionPartners.data;
     char* end = (char*)((Struct_140c7d960_data_el*)this->collisionPartners.data)[(long long)this->collisionPartners.size].unk00;
     for (; (char*)i != end; ++i) {
         void* unk08 = i->unk08;
         if (unk08)
-            (*(void (**)(void*, const char*, void*, int))(*(char**)a2 + 0x18))(a2, str_Agent, unk08, 0);
+            (*(void (**)(void*, const char*, void*, int))(*(char**)archive + 0x18))(archive, str_Agent, unk08, 0);
     }
 }

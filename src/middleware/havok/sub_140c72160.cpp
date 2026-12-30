@@ -53,10 +53,10 @@ extern "C" void Context_writeObjectMembers(char* self, void* a, void** ctx);  //
 extern "C" void** sub_140c72160(Struct_140c71e60* self /* src: GUESS (medium) */, void** topObject /* src: GUESS (medium) */, hkStreamWriter* streamWriter /* src: FO4_PDB */) {
     void* stream[4];
     char buffer[16];
-    Q16 v16, handleStorage;
+    Q16 handleVal, handleStorage;
     void* currentObject;
     union {
-        char v20;
+        char classStorage;
         char v20_room[0x10];
     };  // stackobj: retail rsp0-0x78 next 0x10 room 0x68; sub_140c5ae00 touches 0x8 through it
     int i, j;
@@ -67,13 +67,13 @@ extern "C" void** sub_140c72160(Struct_140c71e60* self /* src: GUESS (medium) */
     PadText(self);
     for (i = 0; i < self->unk58; ++i)
         Context_writeClass(self, (void**)self->unk50 + i, stream);
-    void** topClass = hkDataObject_getClass(topObject, &v20);
+    void** topClass = hkDataObject_getClass(topObject, &classStorage);
     void* objectWorld = ((void* (*)(void**))sub_140c5b450)(topClass);
-    hkDataClass_dtor(&v20);
+    hkDataClass_dtor(&classStorage);
     for (j = 1; j < self->unk30; ++j) {
         (*(void (**)(void*, void*, char*))(*(char**)objectWorld + 0x50))(objectWorld, &currentObject, (char*)((Struct_140c72160_unk28_el*)self->unk28)[(long long)j].unk00);
-        v16 = *(Q16*)hkDataObject_getHandle(&currentObject, &handleStorage);
-        int esi = hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault((char*)((Struct_140c72160_a1*)self)->unk18, &v16, -1);
+        handleVal = *(Q16*)hkDataObject_getHandle(&currentObject, &handleStorage);
+        int esi = hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault((char*)((Struct_140c72160_a1*)self)->unk18, &handleVal, -1);
         void** objectClass = hkDataObject_getClass(&currentObject, buffer);
         char* rdi = ((char* (*)(void**))hkDataClass_getName)(objectClass);
         hkDataClass_dtor(buffer);
@@ -87,10 +87,10 @@ extern "C" void** sub_140c72160(Struct_140c71e60* self /* src: GUESS (medium) */
     int capacity = self->unk0C & 0x3FFFFFFF;
     if (capacity < unk08) {
         int doubledCapacity = 2 * capacity;
-        int v13 = unk08;
+        int reserveSize = unk08;
         if (unk08 < doubledCapacity)
-            v13 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, v13, 1);
+            reserveSize = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, reserveSize, 1);
     }
     self->unk08 = unk08;
     hkOstream_printf(stream, str_hktagfile);

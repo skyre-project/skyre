@@ -89,20 +89,20 @@ extern "C" void sub_140d4a890(Struct_140d4a890_self* self, bool flag) {
     self->LockCenter = flag;
     if (!flag) {
         float matrix[6];
-        float v14[6];
+        float worldMat[6];
         float ptOut[2];
         float point[2];
-        char v20[64];
+        char viewBuf[64];
 
         GFxMatrix2D_SetIdentity(matrix);
         Struct_140d4a890_obj* obj = (Struct_140d4a890_obj*)self->pCharacter;
         char* inner = (char*)obj->pParent;
         if (inner) {
-            GFxMatrix2D_SetIdentity(v14);
-            GFxCharacter_GetWorldMatrix_35960(inner, (unsigned*)v14);
-            memcpy(matrix, v14, 16);
-            float a = v14[4];
-            float b = v14[5];
+            GFxMatrix2D_SetIdentity(worldMat);
+            GFxCharacter_GetWorldMatrix_35960(inner, (unsigned*)worldMat);
+            memcpy(matrix, worldMat, 16);
+            float a = worldMat[4];
+            float b = worldMat[5];
             matrix[4] = a;
             matrix[5] = b;
         }
@@ -124,10 +124,10 @@ extern "C" void sub_140d4a890(Struct_140d4a890_self* self, bool flag) {
                 q->unk128 = rbx;
             }
             void* in2 = obj->pParent;
-            NiMatrix4_SetIdentity(v20);
-            GFxCharacter_GetWorldMatrix3D(in2, v20);
+            NiMatrix4_SetIdentity(viewBuf);
+            GFxCharacter_GetWorldMatrix3D(in2, viewBuf);
             Struct_140d4a890_q* q = (Struct_140d4a890_q*)(*(GetFn*)(obj->__vftable)->unkA8)(obj);
-            q->unk130 = v20;
+            q->unk130 = viewBuf;
             q = (Struct_140d4a890_q*)(*(GetFn*)(obj->__vftable)->unkA8)(obj);
             GScreenToWorld_GetWorldPoint(((Struct_140d4a890_q_2*)q)->unk110, ptOut);
         }

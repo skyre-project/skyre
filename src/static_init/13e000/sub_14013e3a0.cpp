@@ -10,9 +10,9 @@ struct Struct_14013e3a0_vt {
 };
 static_assert(sizeof(Struct_14013e3a0_vt) == 0x8, "Struct_14013e3a0_vt layout");
 }
-extern "C" void* sub_14013e3a0(char** a1) {
+extern "C" void* sub_14013e3a0(char** handle /* src: GUESS (low) */) {
     try {
-        char* obj = *a1;
+        char* obj = *handle;
         Struct_14013e3a0_vt* vt = (Struct_14013e3a0_vt*)*(void***)obj;
         char* streamBuffer = *(char**)(obj + vt->unk04 + 0x48);
         if (streamBuffer)

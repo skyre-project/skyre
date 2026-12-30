@@ -46,28 +46,29 @@ struct Struct_140e6d690_v13 {
 static_assert(sizeof(Struct_140e6d690_v13) == 0x38, "Struct_140e6d690_v13 layout");
 }
 
-extern "C" void GHashSetBase_setRawCapacity_736a0(Struct_140e6e410* a1, long long a2, long long a3);  // 140e736a0
+extern "C" void GHashSetBase_setRawCapacity_736a0(Struct_140e6e410* table, long long heapOwner, long long count);  // 140e736a0
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140e6d690(Struct_140e6e410* self, long long pmemAddr /* src: GUESS (medium) */, Struct_140e6d690_a3* key /* src: GUESS (medium) */, unsigned long long hashValue /* src: GUESS (medium) */) {
     Struct_140e6e980* unk00 = (Struct_140e6e980*)self->unk00;
-    long long v8;
+    long long newCapacity;
     if (unk00) {
         long long unk08 = unk00->unk08;
         if ((unsigned long long)(5 * (long long)unk00->unk00) <= (unsigned long long)(4 * unk08 + 4))
             goto LABEL_6;
-        v8 = 2 * unk08 + 2;
+        newCapacity = 2 * unk08 + 2;
     } else {
-        v8 = 8;
+        newCapacity = 8;
     }
-    GHashSetBase_setRawCapacity_736a0(self, pmemAddr, v8);
+    GHashSetBase_setRawCapacity_736a0(self, pmemAddr, newCapacity);
 LABEL_6:;
     unsigned long long homeSlot = (unsigned long long)(*(long long*)&((Struct_140e6e980*)self->unk00)->unk08) & hashValue;
     ++*(long long*)self->unk00;
     Struct_140e6d690_v11* table = (Struct_140e6d690_v11*)self->unk00;
-    long long v12 = ((Struct_140e6e410_unk00_el*)self->unk00)[homeSlot].unk10;
+    long long chainNext = ((Struct_140e6e410_unk00_el*)self->unk00)[homeSlot].unk10;
     Struct_140e6d690_v13* homeEntry = (Struct_140e6d690_v13*)&((Struct_140e6e410_unk00_el*)self->unk00)[homeSlot];
     long long result;
-    if (v12 == -2) {
+    if (chainNext == -2) {
         homeEntry->unk10 = -1;
         *(__m128i*)&homeEntry->unk20[0] = *(__m128i*)key->unk00;
         result = (long long)key->unk08;
@@ -80,7 +81,7 @@ LABEL_6:;
         Struct_140e6d690_v13* entry = (Struct_140e6d690_v13*)&((Struct_140e6e410_unk00_el*)table)[result];
         long long unk18 = homeEntry->unk18;
         if (unk18 == (long long)homeSlot) {
-            entry->unk10 = v12;
+            entry->unk10 = chainNext;
             entry->unk18 = homeEntry->unk18;
             *(__m128i*)&entry->unk20[0] = *(__m128i*)&homeEntry->unk20[0];
             entry->unk30 = homeEntry->unk30;
@@ -91,7 +92,7 @@ LABEL_6:;
             long long* chainLink = &((long long*)table)[(5 * unk18 + 2)];
             for (long long i = *chainLink; *chainLink != (long long)homeSlot; i = *chainLink)
                 chainLink = &((long long*)table)[(5 * i + 2)];
-            entry->unk10 = v12;
+            entry->unk10 = chainNext;
             entry->unk18 = homeEntry->unk18;
             *(__m128i*)&entry->unk20[0] = *(__m128i*)&homeEntry->unk20[0];
             entry->unk30 = homeEntry->unk30;

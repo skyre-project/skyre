@@ -32,13 +32,13 @@ struct Struct_140d47760_v {
 };
 static_assert(sizeof(Struct_140d47760_v) == 0x25E8, "Struct_140d47760_v layout");
 }
-extern "C" void sub_140d47760(GFxSetBackgroundColor* a1, GFxSprite* a2) {
-    if (a2->Level == 0) {
-        Struct_140d47760_v* v = (Struct_140d47760_v*)((char* (*)(char*))a2->vtbl->vf15)((char*)a2);
+extern "C" void sub_140d47760(GFxSetBackgroundColor* setBg /* src: GUESS (high) */, GFxSprite* sprite /* src: GUESS (high) */) {
+    if (sprite->Level == 0) {
+        Struct_140d47760_v* v = (Struct_140d47760_v*)((char* (*)(char*))sprite->vtbl->vf15)((char*)sprite);
         if (!((v->unk25E0 >> 17) & 1)) {
             float f = (*(float (**)(char*))(v->unk00)->unk160)((char*)v) * 255.0f + 0.5f;
-            ((Struct_140d47760_a1*)a1)->unk0B = (unsigned char)(int)f;
-            int t = a1->Color;
+            ((Struct_140d47760_a1*)setBg)->unk0B = (unsigned char)(int)f;
+            int t = setBg->Color;
             (*(void (**)(char*, int*))(v->unk00)->unk150)((char*)v, &t);
             v->unk25E0 |= 0x20000u;
         }

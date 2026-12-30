@@ -13,17 +13,17 @@ static_assert(sizeof(Struct_140cb8650_a1) == 0x10, "Struct_140cb8650_a1 layout")
 }
 extern "C" char DAT_1420bce08[];
 
-extern "C" long long sub_140cb8650(Struct_140cb8650_a1* a1) {
-    unsigned int cnt = a1->unk0C;
-    a1->unk08 = 0;
+extern "C" long long sub_140cb8650(Struct_140cb8650_a1* matBuf /* src: GUESS (high) */) {
+    unsigned int cnt = matBuf->unk0C;
+    matBuf->unk08 = 0;
     if ((int)cnt < 0) {
-        a1->unk00 = 0;
-        a1->unk0C = 0x80000000u;
+        matBuf->unk00 = 0;
+        matBuf->unk0C = 0x80000000u;
         return 0;
     }
     unsigned int sz = (cnt & 0x3fffffffu) << 2;
-    long long result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->unk00, sz);
-    a1->unk00 = 0;
-    a1->unk0C = 0x80000000u;
+    long long result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, matBuf->unk00, sz);
+    matBuf->unk00 = 0;
+    matBuf->unk0C = 0x80000000u;
     return result;
 }

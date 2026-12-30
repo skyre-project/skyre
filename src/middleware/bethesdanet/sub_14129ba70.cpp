@@ -65,28 +65,29 @@ struct AllocFn {
 };
 }
 
-extern "C" unsigned sub_14129ba70(Struct_14129ba70_a1* a1, Struct_14129ba70_a2* a2) {
-    unsigned r = AsyncResult_Wait((char*)a1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned sub_14129ba70(Struct_14129ba70_a1* self /* src: GUESS (medium) */, Struct_14129ba70_a2* dest /* src: GUESS (medium) */) {
+    unsigned r = AsyncResult_Wait((char*)self);
     if (r)
         return r;
     unsigned i = 0;
-    if (a1->unk28) {
+    if (self->unk28) {
         do {
-            Struct_14129ba70_v6* v6 = (Struct_14129ba70_v6*)*(char**)(a1->unk18 + (size_t)i * 8);
+            Struct_14129ba70_v6* entry = (Struct_14129ba70_v6*)*(char**)(self->unk18 + (size_t)i * 8);
             {
-                AllocFn f(((char*)a2));
-                unsigned v7 = BSTArrayBase_AddUninitialized((unsigned*)&a2->unk10, (IAllocatorFunctor*)&f, a2->unk08, 0x18);
+                AllocFn f(((char*)dest));
+                unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&dest->unk10, (IAllocatorFunctor*)&f, dest->unk08, 0x18);
                 f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
-                if (v7 != 0xFFFFFFFFu) {
-                    size_t idx = v7;
-                    Struct_14129ba70_d* d = (Struct_14129ba70_d*)(*(char**)a2 + idx * 0x18);
-                    BSFixedString_ctor_b1040((void**)d, (void* const*)&v6->unk08);
-                    BSFixedString_ctor_b1040((void**)&d->unk08, (void* const*)&v6->unk10);
-                    d->unk10 = v6->unk18;
+                if (slotIndex != 0xFFFFFFFFu) {
+                    size_t idx = slotIndex;
+                    Struct_14129ba70_d* d = (Struct_14129ba70_d*)(*(char**)dest + idx * 0x18);
+                    BSFixedString_ctor_b1040((void**)d, (void* const*)&entry->unk08);
+                    BSFixedString_ctor_b1040((void**)&d->unk08, (void* const*)&entry->unk10);
+                    d->unk10 = entry->unk18;
                 }
             }
             i = i + 1;
-        } while (i < a1->unk28);
+        } while (i < self->unk28);
         return 0;
     }
     return r;

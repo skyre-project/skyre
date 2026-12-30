@@ -8,22 +8,22 @@ extern "C" char DAT_1419c0800[];
 extern "C" char DAT_1419de528[];
 
 // hkbManualSelectorGenerator ctor: base hkbNode init, embedded sub-object at +0x38, derived init.
-extern "C" hkbManualSelectorGenerator* sub_140b03240(hkbManualSelectorGenerator* a1) {
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1FFFF;
-    a1->variableBindingSet = 0;
-    a1->cachedBindables.data = 0;
-    a1->cachedBindables.size = 0;
-    a1->cachedBindables.capacityAndFlags = 0x80000000;
-    a1->areBindablesCached = 0;
-    *(void**)a1 = hkbNode_vftable;
-    a1->userData = 0;
-    hkStringPtr_ctor_a76c0((char*)&a1->name);
-    a1->id = 0xFFFF;
-    a1->cloneState = 0;
-    *(void**)a1 = hkbManualSelectorGenerator_vftable;
-    a1->generators.data = 0;
-    a1->generators.size = 0;
-    a1->generators.capacityAndFlags = 0x80000000;
-    *(unsigned short*)&a1->selectedGeneratorIndex = 0;
-    return a1;
+extern "C" hkbManualSelectorGenerator* sub_140b03240(hkbManualSelectorGenerator* self /* src: GUESS (high) */) {
+    *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
+    self->variableBindingSet = 0;
+    self->cachedBindables.data = 0;
+    self->cachedBindables.size = 0;
+    self->cachedBindables.capacityAndFlags = 0x80000000;
+    self->areBindablesCached = 0;
+    *(void**)self = hkbNode_vftable;
+    self->userData = 0;
+    hkStringPtr_ctor_a76c0((char*)&self->name);
+    self->id = 0xFFFF;
+    self->cloneState = 0;
+    *(void**)self = hkbManualSelectorGenerator_vftable;
+    self->generators.data = 0;
+    self->generators.size = 0;
+    self->generators.capacityAndFlags = 0x80000000;
+    *(unsigned short*)&self->selectedGeneratorIndex = 0;
+    return self;
 }

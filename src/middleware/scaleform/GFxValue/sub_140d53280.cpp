@@ -103,6 +103,7 @@ extern "C" void GASStageCtorFunction_NotifyOnResize_b1060(char* self);  // 140db
 
 typedef void* (*AllocFn)(void* heap, unsigned size, unsigned align);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d53280(GFxMovieRoot* self, Struct_140d53280_a2* viewDesc) {
     int unk80 = self->Viewport_Left;
     int unk84 = self->Viewport_Top;
@@ -217,9 +218,9 @@ L17:
             if (unk10)
                 GRefCountNTSImpl_Release(unk10);
             unk25A8->unk10 = rootSprite;
-            void* v27 = unk25A8->unk18;
-            if (v27)
-                GRefCountNTSImpl_Release(v27);
+            void* priorHandle = unk25A8->unk18;
+            if (priorHandle)
+                GRefCountNTSImpl_Release(priorHandle);
             result = (long long)GASStageCtorFunction_NotifyOnResize_b1060;
             unk25A8->unk18 = 0;
             unk25A8->unk48 = (long long)GASStageCtorFunction_NotifyOnResize_b1060;

@@ -15,6 +15,7 @@ static_assert(sizeof(Struct_140e68ef0_self) == 0x20, "Struct_140e68ef0_self layo
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e68ef0(Struct_140e68ef0_self* self) {
     long long cnt = self->unk08;
     if (cnt) {
@@ -24,9 +25,9 @@ extern "C" long long sub_140e68ef0(Struct_140e68ef0_self* self) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(*d));
             d = d - 1;
         } while (self->unk08);
-        char* v4 = (char*)self->unk18;
+        char* dataBuffer = (char*)self->unk18;
         self->unk08 = -1;
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v4);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, dataBuffer);
     }
     self->unk10 = 0;
     self->unk08 = 0;

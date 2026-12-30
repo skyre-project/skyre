@@ -31,12 +31,12 @@ extern "C" int loadBinaryTagfileIntoWorld(void* stream, void* world, int* error,
 extern "C" long long loadPackfile(void* streamIn, int* details, int* errorOut, long long typeReg, int options);  // 140c2c5e0
 extern "C" int loadXmlTagfileIntoWorld(void* stream, void* world, int* error, void* registry);  // 140c2ca20
 extern "C" void hkRefPtr_Release(char* self);  // 140c5aa10
-extern "C" void* hkDataWorldDict_ctor(void* self, void* a2);  // 140c5b8f0
+extern "C" void* hkDataWorldDict_ctor(void* self, void* memAllocator);  // 140c5b8f0
 extern "C" void** hkDataWorldDict_dtor_5b960(void** a1);  // 140c5b960
-extern "C" char* hkDataWorldDict_getContents(char* a1, char* a2);  // 140c5b9e0
-extern "C" long long hkDataObjectUtil_toResourceWithRegistry(char* implPtr, long long a2);  // 140c65cd0
+extern "C" char* hkDataWorldDict_getContents(char* self, char* refOut);  // 140c5b9e0
+extern "C" long long hkDataObjectUtil_toResourceWithRegistry(char* implPtr, long long rootObj);  // 140c65cd0
 extern "C" void hkPooledAllocator_ctor(void* self);  // 140c76b00
-extern "C" long long sub_140c76b50(char* pooledAllocator, void* internalAllocator, void* largeAllocator, void** blockAllocator, unsigned a5, void* a6, int a7);
+extern "C" long long sub_140c76b50(char* pooledAllocator, void* internalAllocator, void* largeAllocator, void** blockAllocator, unsigned requestedBlock, void* initialPtr, int bytesLeft);
 extern "C" void sub_140c76bc0(void* self);
 extern "C" void EmptyFunction_77b40(void* a1);  // 140c77b40
 
@@ -81,9 +81,9 @@ __forceinline long long loadWithScrap(LoadFn fn, long long* a1, int* a2, long lo
 }
 }
 
-extern "C" long long sub_140c2ab70(long long* object /* src: GUESS (low) */, int* errorDetails /* src: GUESS (medium) */, long long a3, long long a4) {
-    int copy = a4;
-    long long v4 = a3;
+extern "C" long long sub_140c2ab70(long long* object /* src: GUESS (low) */, int* errorDetails /* src: GUESS (medium) */, long long typeReg /* src: GUESS (medium) */, long long options /* src: GUESS (medium) */) {
+    int copy = options;
+    long long v4 = typeReg;
     if (!object) {
         if (errorDetails) {
             *errorDetails = 1;

@@ -27,17 +27,18 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_14369ad38[];
 
-extern "C" RbNode** sub_140114820(void* object /* src: GUESS (low) */, RbNode** out /* src: GUESS (medium) */, RbNode* a3, RbNode* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" RbNode** sub_140114820(void* object /* src: GUESS (low) */, RbNode** out /* src: GUESS (medium) */, RbNode* a3, RbNode* last /* src: GUESS (medium) */) {
     RbNode* j = a3;
-    if (a3 == (*(RbNode**)g_pNode_3)->_Left && a4 == *(RbNode**)g_pNode_3) {
+    if (a3 == (*(RbNode**)g_pNode_3)->_Left && last == *(RbNode**)g_pNode_3) {
         std_Tree_clear_13b70(object);
         *out = (*(RbNode**)g_pNode_3)->_Left;
         return out;
     }
-    if (a3 != a4) {
+    if (a3 != last) {
         do {
             RbNode* right = j->_Right;
-            RbNode* v9 = j;
+            RbNode* current = j;
             char isnil = right->_Isnil;
             if (isnil) {
                 RbNode* i;
@@ -52,10 +53,10 @@ extern "C" RbNode** sub_140114820(void* object /* src: GUESS (low) */, RbNode** 
                 for (j = j->_Right; !left->_Isnil; left = left->_Left)
                     j = left;
             }
-            RbNode* parent = v9;
+            RbNode* parent = current;
             if (isnil) {
                 RbNode* k;
-                for (k = v9->_Parent; !k->_Isnil; k = k->_Parent) {
+                for (k = current->_Parent; !k->_Isnil; k = k->_Parent) {
                     if (parent != k->_Right)
                         break;
                     parent = k;
@@ -65,8 +66,8 @@ extern "C" RbNode** sub_140114820(void* object /* src: GUESS (low) */, RbNode** 
                 for (m = right->_Left; !m->_Isnil; m = m->_Left)
                     ;
             }
-            RbNode* z = std_Tree_Extract_14d70((RbTree*)g_pNode_3, v9);
-            RbNode* v17 = z;
+            RbNode* z = std_Tree_Extract_14d70((RbTree*)g_pNode_3, current);
+            RbNode* extracted = z;
             size_t unk40 = z->unk40;
             if (unk40 >= 0x10) {
                 void* unk28 = z->unk28;
@@ -79,11 +80,11 @@ extern "C" RbNode** sub_140114820(void* object /* src: GUESS (low) */, RbNode** 
                 }
                 ((void (*)(void*, size_t))operator_delete_sized)(unk28, sz);
             }
-            v17->unk38 = 0;
-            v17->unk40 = 0xF;
-            *((char*)&v17->unk28) = 0;
-            ((void (*)(void*, size_t))operator_delete_sized)(v17, 0x48);
-        } while (j != a4);
+            extracted->unk38 = 0;
+            extracted->unk40 = 0xF;
+            *((char*)&extracted->unk28) = 0;
+            ((void (*)(void*, size_t))operator_delete_sized)(extracted, 0x48);
+        } while (j != last);
     }
     *out = j;
     return out;

@@ -7,16 +7,17 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* UGCCollectionRequest_ctor_6cc40(void* a, void* b, long long c, long long d, long long e);  // 14136cc40
 
-extern "C" void* sub_1412d9d10(unsigned long long* a1, long long* collectionIdPtr /* src: GUESS (medium) */, long long metadata /* src: GUESS (medium) */, long long body /* src: GUESS (medium) */) {
-    void* v8 = g_bnet_ModDetails_dtor_pItem(0x23040);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412d9d10(unsigned long long* sharedRef /* src: GUESS (medium) */, long long* collectionIdPtr /* src: GUESS (medium) */, long long metadata /* src: GUESS (medium) */, long long body /* src: GUESS (medium) */) {
+    void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
     unsigned long long copy[2];
     copy[0] = 0;
     copy[1] = 0;
-    if (a1[1]) {
-        _InterlockedIncrement((volatile long*)(a1[1] + 8));
+    if (sharedRef[1]) {
+        _InterlockedIncrement((volatile long*)(sharedRef[1] + 8));
     }
     long long collectionId = *collectionIdPtr;
-    copy[0] = a1[0];
-    copy[1] = a1[1];
-    return UGCCollectionRequest_ctor_6cc40(v8, copy, collectionId, metadata, body);
+    copy[0] = sharedRef[0];
+    copy[1] = sharedRef[1];
+    return UGCCollectionRequest_ctor_6cc40(requestMem, copy, collectionId, metadata, body);
 }

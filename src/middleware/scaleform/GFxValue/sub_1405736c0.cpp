@@ -32,19 +32,19 @@ struct GFxValue {
 };
 }  // namespace
 
-extern "C" void sub_1405736c0(Struct_14056ffd0* a1, bool a2) {
+extern "C" void sub_1405736c0(Struct_14056ffd0* menu /* src: GUESS (high) */, bool newAccount /* src: GUESS (high) */) {
     {
         bool b = sub_141253660(g_pBSPlatform_BSBethesdaPlatform);
         GFxValue v(b);
-        char resolve = (a1->unk70 & 0x8F) == 8;
-        GFxValue_ObjectInterface_SetMember((void**)a1->unk68, (char*)a1->unk78, "GetNewsByDefault", &v, resolve);
+        char resolve = (menu->unk70 & 0x8F) == 8;
+        GFxValue_ObjectInterface_SetMember((void**)menu->unk68, (char*)menu->unk78, "GetNewsByDefault", &v, resolve);
     }
-    if (a2) {
-        char resolve = (a1->unk70 & 0x8F) == 8;
-        GFxValue_ObjectInterface_Invoke((void**)a1->unk68, (char*)a1->unk78, 0, "ShowNewAccountPage", nullptr, 0, resolve);
+    if (newAccount) {
+        char resolve = (menu->unk70 & 0x8F) == 8;
+        GFxValue_ObjectInterface_Invoke((void**)menu->unk68, (char*)menu->unk78, 0, "ShowNewAccountPage", nullptr, 0, resolve);
     } else {
         GFxValue v(g_ContentMenu_ShowLoginPage_ptr);
-        char resolve = (a1->unk70 & 0x8F) == 8;
-        GFxValue_ObjectInterface_Invoke((void**)a1->unk68, (char*)a1->unk78, 0, "ShowLoginScreen", (char*)&v, 1, resolve);
+        char resolve = (menu->unk70 & 0x8F) == 8;
+        GFxValue_ObjectInterface_Invoke((void**)menu->unk68, (char*)menu->unk78, 0, "ShowLoginScreen", (char*)&v, 1, resolve);
     }
 }

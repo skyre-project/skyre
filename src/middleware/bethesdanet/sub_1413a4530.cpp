@@ -5,7 +5,7 @@
 extern "C" void* DAT_143356368;
 extern "C" long long bnet_Legal_ListDocumentsRequest_ctor_24430(void* mem, unsigned int a, unsigned int b, long long c, long long d);  // 141424430
 
-extern "C" long long sub_1413a4530(unsigned int* a1, unsigned int* documentType /* src: GUESS (medium) */, long long a3, long long a4) {
+extern "C" long long sub_1413a4530(unsigned int* documentKind /* src: GUESS (low) */, unsigned int* documentType /* src: GUESS (medium) */, long long a3, long long urlText /* src: GUESS (medium) */) {
     void* memory = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
-    return bnet_Legal_ListDocumentsRequest_ctor_24430(memory, *a1, *documentType, a3, a4);
+    return bnet_Legal_ListDocumentsRequest_ctor_24430(memory, *documentKind, *documentType, a3, urlText);
 }

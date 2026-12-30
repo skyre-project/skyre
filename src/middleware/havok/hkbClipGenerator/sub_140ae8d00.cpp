@@ -105,7 +105,7 @@ extern "C" __int64 hkbGeneratorSyncInfo_mirrorSyncInfo(char* self, void** contex
 extern "C" float hkbClipGenerator_getDurationLocalTime(hkbClipGenerator* self);  // 140ae9710
 extern "C" float hkbClipGenerator_computeStartTime(char* self_);  // 140aea620
 
-extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* a2, Struct_140ae8d00_a3* a3) {
+extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src: GUESS (medium) */, Struct_140ae8d00_a3* syncOut /* src: GUESS (medium) */) {
     Struct_140ae8d00_tls* tls = (Struct_140ae8d00_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ae8d00_ptr* ptr = (Struct_140ae8d00_ptr*)tls->unk08;
     if ((uint64_t)ptr < tls->unk18) {
@@ -115,17 +115,17 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* a2, Struct_140
         tls->unk08 = (uint64_t)&ptr->unk10;
     }
 
-    if (a3->unk89 != 0) {
-        hkbCharacter* b0 = a2->character;
+    if (syncOut->unk89 != 0) {
+        hkbCharacter* b0 = context->character;
         hkbBehaviorGraph* b1 = b0->behaviorGraph;
-        int64_t idx = a3->unk68;
+        int64_t idx = syncOut->unk68;
         Struct_140acbb50* b2 = b1->activeNodes;
-        a3 = &((Struct_140ae8d00_a3*)b2->unk00)[idx];
+        syncOut = &((Struct_140ae8d00_a3*)b2->unk00)[idx];
     }
 
-    a3->unk4C = 0;
-    a3->unk48 = 1.0f;
-    a3->unk4D = (self->mode == 1);
+    syncOut->unk4C = 0;
+    syncOut->unk48 = 1.0f;
+    syncOut->unk4D = (self->mode == 1);
 
     if (self->userData != 8) {
         float speed = self->computeSpeed();
@@ -151,12 +151,12 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* a2, Struct_140
                 phase = scaledDur;
 
             float freq = (scaledDur > 0.0f) ? (1.0f / scaledDur) : 0.0f;
-            a3->unk44 = phase;
-            a3->unk40 = freq;
+            syncOut->unk44 = phase;
+            syncOut->unk40 = freq;
 
             hkbClipTriggerArray* triggers = self->triggers;
             if (triggers) {
-                hkbBehaviorGraph* ctx = a2->behavior;
+                hkbBehaviorGraph* ctx = context->behavior;
                 int64_t count = triggers->triggers.size;
                 float invCropSpeed = 1.0f / fabsf(self->playbackSpeed);
                 hkbBehaviorGraphData* eventMap = ctx->data;
@@ -167,7 +167,7 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* a2, Struct_140
                 if (count > 0) {
                     int64_t offset = 0;
                     do {
-                        int8_t numPoints = a3->unk4C;
+                        int8_t numPoints = syncOut->unk4C;
                         if (numPoints >= 8)
                             break;
 
@@ -185,7 +185,7 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* a2, Struct_140
                                     int32_t* mapArr = (int32_t*)idMap->unk10;
                                     id = mapArr[id];
                                 }
-                                ((Struct_140ae8d00_a3_el*)a3)[slot].unk00 = id;
+                                ((Struct_140ae8d00_a3_el*)syncOut)[slot].unk00 = id;
 
                                 float t;
                                 if (*(uint8_t*)&((Struct_140ae8d00_trigArray*)((char*)trigArray + offset))->unk19 != 0) {
@@ -199,8 +199,8 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* a2, Struct_140
                                     v = _mm_min_ss(v, _mm_set_ss(duration));
                                     t = _mm_cvtss_f32(v);
                                 }
-                                ((Struct_140ae8d00_a3_el*)a3)[slot].unk04 = t * invCropSpeed;
-                                a3->unk4C += 1;
+                                ((Struct_140ae8d00_a3_el*)syncOut)[slot].unk04 = t * invCropSpeed;
+                                syncOut->unk4C += 1;
                             }
                         }
                         ++i;
@@ -212,15 +212,15 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* a2, Struct_140
         }
     }
 
-    *(uint32_t*)&a3->unk40 = 0;
+    *(uint32_t*)&syncOut->unk40 = 0;
 
 done_sync:
-    a3->unk4E = 0;
+    syncOut->unk4E = 0;
     hkaAnimationBinding* binding = (hkaAnimationBinding*)*(char**)&self->animationControl->binding;
-    a3->unk4F = (binding != nullptr) ? ((uint8_t)binding->blendHint == 1) : 0;
+    syncOut->unk4F = (binding != nullptr) ? ((uint8_t)binding->blendHint == 1) : 0;
 
     if ((self->flags & 4) != 0)
-        hkbGeneratorSyncInfo_mirrorSyncInfo((char*)a3, (void**)a2);
+        hkbGeneratorSyncInfo_mirrorSyncInfo((char*)syncOut, (void**)context);
 
     Struct_140ae8d00_tls* tlsEnd = (Struct_140ae8d00_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ae8d00_ptrEnd* ptrEnd = (Struct_140ae8d00_ptrEnd*)tlsEnd->unk08;

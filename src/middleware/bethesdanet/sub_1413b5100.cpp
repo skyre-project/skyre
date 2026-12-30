@@ -159,7 +159,7 @@ struct SharedPtrArgGuard {
 
 }  // namespace
 
-extern "C" void* sub_1413b5100(Struct_1413b5100_a1* self, uint64_t* pair /* src: GUESS (low) */, uint64_t* eventPtr /* src: GUESS (medium) */, uint64_t* a4) {
+extern "C" void* sub_1413b5100(Struct_1413b5100_a1* self, uint64_t* pair /* src: GUESS (low) */, uint64_t* eventPtr /* src: GUESS (medium) */, uint64_t* source /* src: GUESS (medium) */) {
     SharedPtrArgGuard arg_guard{pair};
 
     bnet_TaskList_ctor(self);
@@ -193,10 +193,10 @@ extern "C" void* sub_1413b5100(Struct_1413b5100_a1* self, uint64_t* pair /* src:
     self->unk18 = vtbl_141b05600;
     sub120->vtbl = vtbl_141b05610;
 
-    self->unk148 = a4[0];
-    self->unk150 = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    self->unk148 = source[0];
+    self->unk150 = source[1];
+    source[0] = 0;
+    source[1] = 0;
     self->unk158 = eventPtr[0];
     self->unk160 = 0;
     self->unk168 = 0;

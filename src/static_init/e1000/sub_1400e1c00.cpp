@@ -4,7 +4,7 @@
 extern "C" char DAT_143272130[];
 extern "C" char DAT_14325acd0[];
 extern "C" char DAT_141a12cb0[];
-extern "C" long long hkClass_ctor(void* self, const char* a2, void* a3, unsigned size, void* a5, unsigned a6, void* a7, unsigned a8, void* a9, unsigned a10, void* a11, void* a12, unsigned a13, unsigned a14);  // 140ab1660
+extern "C" long long hkClass_ctor(void* self, const char* a2, void* a3, unsigned size, void* a5, unsigned numInterfaces, void* enums, unsigned a8, void* members, unsigned a10, void* a11, void* a12, unsigned a13, unsigned version);  // 140ab1660
 
 extern "C" long long sub_1400e1c00() {
     return hkClass_ctor(DAT_143272130, "hkxCamera", hkReferencedObjectClass, 0x50, 0, 0, 0, 0, DAT_141a12cb0, 7, 0, 0, 0, 1);

@@ -119,7 +119,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void* hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" __int64 hkpCharacterProxy_fireConstraintsProcessed(char* self, __int64 a2, __int64 a3);  // 140ba0990
 extern "C" char addMaxSlopePlane(float a1, __m128* a2, int a3, __int64* a4);  // 140ba1790
 extern "C" void hkSimplexSolverSolve(__m128* a1, __m128* a2);  // 140c2cf30
@@ -137,7 +137,7 @@ extern "C" void** DAT_1420bce08;
 extern "C" unsigned long DAT_14325a844;
 extern "C" unsigned long DAT_14325a8e0;
 
-extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
+extern "C" void sub_140b9de10(Struct_140b9de10_a1* proxy /* src: GUESS (medium) */, __m128* startPos /* src: GUESS (medium) */, __m128* contactOut /* src: GUESS (medium) */) {
     Struct_140b9de10_tlsProf* tlsProf = (Struct_140b9de10_tlsProf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b9de10_profCur* profCur = (Struct_140b9de10_profCur*)tlsProf->unk08;
     if ((uint64_t)profCur < tlsProf->unk18) {
@@ -146,7 +146,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
         tlsProf->unk08 = (uint64_t)&profCur->unk10;
     }
 
-    int initCap1 = a1->unk28 + 10 + a1->userPlanes;
+    int initCap1 = proxy->unk28 + 10 + proxy->userPlanes;
     ArrData arr1;
     arr1.data = nullptr;
     arr1.size = 0;
@@ -168,7 +168,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
         arr1.data = nullptr;
     }
 
-    int count0 = a1->unk28;
+    int count0 = proxy->unk28;
     unsigned int capFlags1 = (unsigned int)initCap1 | 0x80000000u;
     arr1.capAndFlags = capFlags1;
     arr1.localMem = arr1.data;
@@ -178,19 +178,19 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
     if (count0 > 0) {
         do {
             int offset = i << 6;
-            (*(void(__fastcall**)(char*, char*, char*, float))(*(uint64_t*)a1 + 0x20))(
-                (char*)a1,
-                a1->manifold + offset,
+            (*(void(__fastcall**)(char*, char*, char*, float))(*(uint64_t*)proxy + 0x20))(
+                (char*)proxy,
+                proxy->manifold + offset,
                 arr1.data + offset,
                 0.0f);
-            addMaxSlopePlane(a1->maxSlopeCosine, (__m128*)&a1->up, i, (__int64*)&arr1);
+            addMaxSlopePlane(proxy->maxSlopeCosine, (__m128*)&proxy->up, i, (__int64*)&arr1);
             ++i;
-        } while (i < a1->unk28);
+        } while (i < proxy->unk28);
         capFlags1 = arr1.capAndFlags;
         count0 = arr1.size;
     }
 
-    int extra = a1->userPlanes;
+    int extra = proxy->userPlanes;
     int cap1 = capFlags1 & 0x3FFFFFFFu;
     if (cap1 - count0 < extra) {
         int req = count0 + extra;
@@ -202,7 +202,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
         }
     }
 
-    int initCap2 = count0 + a1->userPlanes;
+    int initCap2 = count0 + proxy->userPlanes;
     ArrData arr2;
     arr2.data = nullptr;
     arr2.initialCap = initCap2;
@@ -229,7 +229,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
         arr2.data = nullptr;
     }
 
-    int total2 = count0 + a1->userPlanes;
+    int total2 = count0 + proxy->userPlanes;
     arr2.capAndFlags = initCap2 | 0x80000000;
     int cap2 = initCap2 & 0x3FFFFFFF;
     arr2.localMem = data2;
@@ -244,13 +244,13 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
     SimInput simIn;
     SimOutput simOut;
     __m128 zero = _mm_setzero_ps();
-    __m128 sumPos = _mm_add_ps(*a2, *(__m128*)&a1->velocity);
-    __m128 row90 = *(__m128*)&a1->up;
+    __m128 sumPos = _mm_add_ps(*startPos, *(__m128*)&proxy->velocity);
+    __m128 row90 = *(__m128*)&proxy->up;
     simIn.data1 = arr1.data;
-    unsigned int numItems = a1->unk28;
+    unsigned int numItems = proxy->unk28;
     simOut.data2 = data2;
     simIn.v1 = sumPos;
-    __m128 b8 = _mm_load_ss((float*)&a1->unkB8);
+    __m128 b8 = _mm_load_ss((float*)&proxy->unkB8);
     simIn.v2 = _mm_shuffle_ps(b8, b8, 0);
     arr2.size = total2;
     simIn.v0 = zero;
@@ -259,15 +259,15 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
     simIn.f44 = 0x3C888889;
     simIn.v3 = row90;
 
-    hkpCharacterProxy_fireConstraintsProcessed((char*)a1, (__int64)&a1->manifold, (__int64)&simIn);
+    hkpCharacterProxy_fireConstraintsProcessed((char*)proxy, (__int64)&proxy->manifold, (__int64)&simIn);
     hkSimplexSolverSolve(&simIn.v0, &simOut.v0);
 
     int hitCount = 0;
-    __m128 diff = _mm_sub_ps(simOut.v1, *(__m128*)&a1->velocity);
+    __m128 diff = _mm_sub_ps(simOut.v1, *(__m128*)&proxy->velocity);
     intptr_t loopCnt = (int)simIn.count;
     simOut.v1 = diff;
 
-    __m128 prod = _mm_mul_ps(diff, *a2);
+    __m128 prod = _mm_mul_ps(diff, *startPos);
     __m128 dotXY = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0x55), prod);
     __m128 dotXYZ = _mm_add_ss(_mm_shuffle_ps(prod, prod, 0xAA), dotXY);
     __m128 dotSplat = _mm_shuffle_ps(dotXYZ, dotXYZ, 0);
@@ -275,20 +275,20 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
     volatile float scratch;
     _mm_store_ss((float*)&scratch, dotSplat);
     float dotVal = scratch;
-    ((uint8_t*)a3)[0] = dotVal < kFloat_0p99;
+    ((uint8_t*)contactOut)[0] = dotVal < kFloat_0p99;
 
     __m128 negDot = _mm_xor_ps(_mm_load_ss((float*)&scratch), kMask_AllS_copy3);
-    __m128 proj = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(negDot, negDot, 0), *a2), diff);
+    __m128 proj = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(negDot, negDot, 0), *startPos), diff);
     __m128 projSq = _mm_mul_ps(proj, proj);
     __m128 lenSq = _mm_add_ss(
         _mm_shuffle_ps(projSq, projSq, 0xAA),
         _mm_add_ss(_mm_shuffle_ps(projSq, projSq, 0x55), projSq));
     _mm_store_ss((float*)&scratch, lenSq);
     float lenSqVal = scratch;
-    ((uint8_t*)a3)[1] = lenSqVal > kFloat_0p01_copy3;
+    ((uint8_t*)contactOut)[1] = lenSqVal > kFloat_0p01_copy3;
 
-    a3[2] = zero;
-    a3[1] = zero;
+    contactOut[2] = zero;
+    contactOut[1] = zero;
 
     if (loopCnt > 0) {
         __m128* pVec = (__m128*)arr1.data;
@@ -297,15 +297,15 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
         do {
             if (*pFlag) {
                 __m128 v = *pVec;
-                __m128 vp = _mm_mul_ps(v, *a2);
+                __m128 vp = _mm_mul_ps(v, *startPos);
                 __m128 vd = _mm_add_ss(
                     _mm_shuffle_ps(vp, vp, 0xAA),
                     _mm_add_ss(_mm_shuffle_ps(vp, vp, 0x55), vp));
                 _mm_store_ss((float*)&scratch, vd);
                 if (scratch < thresh) {
                     ++hitCount;
-                    a3[1] = _mm_add_ps(v, a3[1]);
-                    a3[2] = _mm_add_ps(pVec[1], a3[2]);
+                    contactOut[1] = _mm_add_ps(v, contactOut[1]);
+                    contactOut[2] = _mm_add_ps(pVec[1], contactOut[2]);
                 }
             }
             pFlag += 0x10;
@@ -314,7 +314,7 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
         } while (loopCnt);
 
         if (hitCount > 0) {
-            __m128 sum1 = a3[1];
+            __m128 sum1 = contactOut[1];
             __m128 sq = _mm_mul_ps(sum1, sum1);
             __m128 sqSum = _mm_add_ss(
                 _mm_shuffle_ps(sq, sq, 0xAA),
@@ -330,13 +330,13 @@ extern "C" void sub_140b9de10(Struct_140b9de10_a1* a1, __m128* a2, __m128* a3) {
             __m128 invLen = _mm_andnot_ps(eqZero, nr);
             __m128 cntVec = _mm_cvtsi32_ss(_mm_setzero_ps(), hitCount);
             __m128 invCnt = _mm_div_ss(_mm_load_ss(&kFloat_1_copy10), cntVec);
-            a3[1] = _mm_mul_ps(_mm_shuffle_ps(invLen, invLen, 0), sum1);
-            a3[2] = _mm_mul_ps(_mm_shuffle_ps(invCnt, invCnt, 0), a3[2]);
+            contactOut[1] = _mm_mul_ps(_mm_shuffle_ps(invLen, invLen, 0), sum1);
+            contactOut[2] = _mm_mul_ps(_mm_shuffle_ps(invCnt, invCnt, 0), contactOut[2]);
         } else {
-            ((uint8_t*)a3)[0] = 0;
+            ((uint8_t*)contactOut)[0] = 0;
         }
     } else {
-        ((uint8_t*)a3)[0] = 0;
+        ((uint8_t*)contactOut)[0] = 0;
     }
 
     Struct_140b9de10_tlsProfEnd* tlsProfEnd = (Struct_140b9de10_tlsProfEnd*)TlsGetValue(hkMonitorStream_m_instance);

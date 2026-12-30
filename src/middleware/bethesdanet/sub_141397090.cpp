@@ -52,7 +52,7 @@ extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...
 extern "C" const char* bnet_Session_GetText_Locked_08740(char* self);  // 141308740
 extern "C" void bnet_SharedMutex_lock_shared(void* lock);  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared(void* lock);  // 141382260
-extern "C" void bnet_NotificationUser_NotifyError(char* a1, const char* str, unsigned short messageId, unsigned long long error, const char* message);  // 1413972d0
+extern "C" void bnet_NotificationUser_NotifyError(char* self, const char* str, unsigned short messageId, unsigned long long error, const char* message);  // 1413972d0
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(void* level, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_NotificationEvent_Notify(void* self, char* user, void* payload);  // 141396e50
@@ -92,22 +92,23 @@ struct SmallStr {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141397090(Struct_141397090_a1* user /* src: GUESS (medium) */, unsigned short systemId /* src: GUESS (low) */, unsigned short messageId /* src: GUESS (low) */, uint64_t* payload /* src: GUESS (low) */) {
     SRWSharedGuard lockGuard((char*)&user->unk30);
 
-    char* v9 = *(char**)&user->unk38;
-    char* v10 = *reinterpret_cast<char**>((char*)((Struct_141397090_a1_2*)user)->unk40);
-    uint64_t v11 = 0x130ULL * *(uint64_t*)&user->unk50;
-    char* end1 = (v9 == v10) ? ((char*)&user->unk58 + v11) : (v9 + v11);
-    char* cur = (v9 == v10) ? (char*)&user->unk58 : v9;
+    char* listBegin = *(char**)&user->unk38;
+    char* listEnd = *reinterpret_cast<char**>((char*)((Struct_141397090_a1_2*)user)->unk40);
+    uint64_t listBytes = 0x130ULL * *(uint64_t*)&user->unk50;
+    char* end1 = (listBegin == listEnd) ? ((char*)&user->unk58 + listBytes) : (listBegin + listBytes);
+    char* cur = (listBegin == listEnd) ? (char*)&user->unk58 : listBegin;
 
     for (; cur != end1; cur += 0x130) {
         if (*reinterpret_cast<uint16_t*>(cur) == systemId && *reinterpret_cast<uint16_t*>(cur + 4) == messageId)
             break;
     }
 
-    uint64_t v14 = 0x130ULL * *(uint64_t*)&user->unk50;
-    char* end2 = (v9 == v10) ? ((char*)&user->unk58 + v14) : (v9 + v14);
+    uint64_t countBytes = 0x130ULL * *(uint64_t*)&user->unk50;
+    char* end2 = (listBegin == listEnd) ? ((char*)&user->unk58 + countBytes) : (listBegin + countBytes);
 
     if (cur != end2) {
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {

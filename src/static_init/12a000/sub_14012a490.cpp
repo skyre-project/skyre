@@ -50,17 +50,17 @@ struct ObjGuard {
 };
 }
 
-extern "C" unsigned* sub_14012a490(Struct_14012a490_a1* object /* src: GUESS (low) */, unsigned a2, Struct_14012a490_a3* a3, unsigned a4) {
+extern "C" unsigned* sub_14012a490(Struct_14012a490_a1* object /* src: GUESS (low) */, unsigned eventId /* src: GUESS (low) */, Struct_14012a490_a3* source /* src: GUESS (low) */, unsigned a4) {
     Frame f;
     f.v16 = nullptr;
-    void** unk38 = (void**)a3->unk38;
+    void** unk38 = (void**)source->unk38;
     void* clonedTarget = nullptr;
     if (unk38) {
         void** vt = (void**)*unk38;
         clonedTarget = ((CloneFn)vt[0])(unk38, f.v15);
         f.v16 = clonedTarget;
     }
-    *(unsigned*)object = a2;
+    *(unsigned*)object = eventId;
     object->unk40 = nullptr;
     if (clonedTarget) {
         void** vt = *(void***)clonedTarget;
@@ -75,11 +75,11 @@ extern "C" unsigned* sub_14012a490(Struct_14012a490_a1* object /* src: GUESS (lo
         ObjGuard g{f.v16, f.v15};
         RegisterEventCallbackIfReady(*(unsigned*)object, (long long*)f.v17, a4, (long long)object);
     }
-    char* c = (char*)a3->unk38;
+    char* c = (char*)source->unk38;
     if (c) {
         void** vt = *(void***)c;
-        ((ReleaseFn)vt[4])(c, c != (char*)a3);
+        ((ReleaseFn)vt[4])(c, c != (char*)source);
     }
-    a3->unk38 = nullptr;
+    source->unk38 = nullptr;
     return (unsigned*)object;
 }

@@ -137,12 +137,13 @@ extern "C" unsigned char* hkp3AxisSweep_LowerBoundEndpoint(void* arr, void* begi
 extern "C" void hkp3AxisSweep_calcAabbCacheInternal(void* self, ArrData* arr, long long out);
 
 // sub_140c0e710  name: hkp3AxisSweep::calcAabbCache  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x1c of hkpBroadPhase; Havok's name for it; CommonLib: CalcAabbCache2)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140c0e710: hkp3AxisSweep AABB overlap query
-void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long a3) {
+void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long collector /* src: GUESS (medium) */) {
     SKD_FN(140c0e710);
-    __m128* a1 = (__m128*)this;
-    __m128* a2 = (__m128*)a2__p;
-    int count = a1[11].m128_i32[2];
+    __m128* self = (__m128*)this;
+    __m128* bounds = (__m128*)a2__p;
+    int count = self[11].m128_i32[2];
     int sz = 0;
     ArrData arr;
     arr.data = nullptr;
@@ -154,7 +155,7 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long a3) {
         sz = arr.size;
     }
 
-    int numBits = a1[11].m128_i32[2];
+    int numBits = self[11].m128_i32[2];
     int numWords = (numBits >> 5) + 8;
     unsigned int* bitfield;
     if (numWords == 0) {
@@ -187,7 +188,7 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long a3) {
 
     __m128 minV = _mm_add_ps(
         _mm_max_ps(
-            _mm_min_ps(_mm_mul_ps(_mm_add_ps(a1[5], a2[0]), a1[7]), hkp3AxisSweep_MaxVal),
+            _mm_min_ps(_mm_mul_ps(_mm_add_ps(self[5], bounds[0]), self[7]), hkp3AxisSweep_MaxVal),
             zero),
         g_hkp3AxisSweep_vector);
     __m128i minI = _mm_castps_si128(minV);
@@ -195,16 +196,16 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long a3) {
     unsigned int minY_raw = (unsigned int)_mm_cvtsi128_si32(_mm_srli_si128(minI, 4)) >> 7;
     unsigned int minZ_raw = (unsigned int)_mm_cvtsi128_si32(_mm_srli_si128(minI, 8)) >> 7;
 
-    unsigned int v56 = (unsigned short)minX_raw | ((unsigned int)(unsigned short)minY_raw << 16);
-    unsigned int v57 = (unsigned short)minZ_raw;
+    unsigned int packedLo = (unsigned short)minX_raw | ((unsigned int)(unsigned short)minY_raw << 16);
+    unsigned int packedHi = (unsigned short)minZ_raw;
 
     unsigned int minY = (unsigned short)minY_raw & 0xFFFE;
-    unsigned int minX = v56 & 0xFFFE;
-    unsigned int minZ = v57 & 0xFFFE;
+    unsigned int minX = packedLo & 0xFFFE;
+    unsigned int minZ = packedHi & 0xFFFE;
 
     __m128 maxV = _mm_add_ps(
         _mm_max_ps(
-            _mm_min_ps(_mm_mul_ps(_mm_add_ps(a1[6], a2[1]), a1[7]), hkp3AxisSweep_MaxVal),
+            _mm_min_ps(_mm_mul_ps(_mm_add_ps(self[6], bounds[1]), self[7]), hkp3AxisSweep_MaxVal),
             zero),
         g_hkp3AxisSweep_vector);
     __m128i maxI = _mm_castps_si128(maxV);
@@ -213,14 +214,14 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long a3) {
     unsigned int maxZ_raw = (unsigned int)_mm_cvtsi128_si32(_mm_srli_si128(maxI, 8)) >> 7;
 
     unsigned int maxX = (unsigned short)maxX_raw | 1;
-    unsigned short* pAxisX = (unsigned short*)(a1[12].m128_u64[0] + 4);
+    unsigned short* pAxisX = (unsigned short*)(self[12].m128_u64[0] + 4);
     unsigned int maxY = (unsigned short)maxY_raw | 1;
     unsigned int maxZ = (unsigned short)maxZ_raw | 1;
 
-    if (a1[15].m128_i32[0] != 0) {
-        int idx = (int)minX >> (16 - a1[15].m128_i32[1]);
+    if (self[15].m128_i32[0] != 0) {
+        int idx = (int)minX >> (16 - self[15].m128_i32[1]);
         if (idx > 0) {
-            unsigned short* marker = (unsigned short*)&((Struct_140c0e710_m128_u64_el*)a1[15].m128_u64[1])[(idx - 1)];
+            unsigned short* marker = (unsigned short*)&((Struct_140c0e710_m128_u64_el*)self[15].m128_u64[1])[(idx - 1)];
             int m0 = *marker;
             bitfield[m0 >> 5] ^= 1 << (m0 & 0x1F);
             int mCount = ((Struct_140c0e710_marker*)marker)->unk10 - 1;
@@ -232,8 +233,8 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long a3) {
                     --mCount;
                 } while (mCount >= 0);
             }
-            Struct_140c0e710_nodeBase* nodeBase = (Struct_140c0e710_nodeBase*)&((Struct_140c0e710_m128_u64_el_b*)a1[11].m128_u64[0])[(*marker)];
-            unsigned char* xBase = (unsigned char*)a1[12].m128_u64[0];
+            Struct_140c0e710_nodeBase* nodeBase = (Struct_140c0e710_nodeBase*)&((Struct_140c0e710_m128_u64_el_b*)self[11].m128_u64[0])[(*marker)];
+            unsigned char* xBase = (unsigned char*)self[12].m128_u64[0];
             unsigned char* xEnd = (unsigned char*)&((unsigned(*))xBase)[nodeBase->unk0A];
             for (Struct_140c0e710_p* p = (Struct_140c0e710_p*)&((unsigned*)xBase)[(nodeBase->unk08 + 1)]; (unsigned char*)p < xEnd; ++p) {
                 if ((*(unsigned char*)p & 1) == 0) {
@@ -242,7 +243,7 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long a3) {
                 }
             }
             sz = arr.size;
-            pAxisX = (unsigned short*)&((Struct_140c0e710_m128_u64_el_c*)a1[12].m128_u64[0])[(nodeBase->unk08 + 1)];
+            pAxisX = (unsigned short*)&((Struct_140c0e710_m128_u64_el_c*)self[12].m128_u64[0])[(nodeBase->unk08 + 1)];
         }
     }
 
@@ -268,27 +269,27 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long a3) {
         sz = arr.size;
     }
 
-    Struct_140c0e710_yBase* yBase = (Struct_140c0e710_yBase*)a1[13].m128_u64[0];
-    unsigned char* yEnd = (unsigned char*)((Struct_140c0e710_endpoint*)yBase + a1[13].m128_i32[2]);
-    unsigned short yMinIdx = (hkp3AxisSweep_LowerBoundEndpoint(&a1[13], &yBase->unk04, yEnd - 8, (unsigned short)minY) - (unsigned char*)yBase) >> 2;
-    unsigned short yMaxIdx = ((hkp3AxisSweep_LowerBoundEndpoint(&a1[13], &yBase->unk04, yEnd - 8, (unsigned short)maxY) - 4) - (unsigned char*)yBase) >> 2;
+    Struct_140c0e710_yBase* yBase = (Struct_140c0e710_yBase*)self[13].m128_u64[0];
+    unsigned char* yEnd = (unsigned char*)((Struct_140c0e710_endpoint*)yBase + self[13].m128_i32[2]);
+    unsigned short yMinIdx = (hkp3AxisSweep_LowerBoundEndpoint(&self[13], &yBase->unk04, yEnd - 8, (unsigned short)minY) - (unsigned char*)yBase) >> 2;
+    unsigned short yMaxIdx = ((hkp3AxisSweep_LowerBoundEndpoint(&self[13], &yBase->unk04, yEnd - 8, (unsigned short)maxY) - 4) - (unsigned char*)yBase) >> 2;
 
-    Struct_140c0e710_zBase* zBase = (Struct_140c0e710_zBase*)a1[14].m128_u64[0];
-    unsigned char* zEnd = (unsigned char*)((Struct_140c0e710_endpoint*)zBase + a1[14].m128_i32[2]);
-    unsigned short zMinIdx = (hkp3AxisSweep_LowerBoundEndpoint(&a1[14], &zBase->unk04, zEnd - 8, (unsigned short)minZ) - (unsigned char*)zBase) >> 2;
-    unsigned short zMaxIdx = ((hkp3AxisSweep_LowerBoundEndpoint(&a1[14], &zBase->unk04, zEnd - 8, (unsigned short)maxZ) - 4) - (unsigned char*)zBase) >> 2;
+    Struct_140c0e710_zBase* zBase = (Struct_140c0e710_zBase*)self[14].m128_u64[0];
+    unsigned char* zEnd = (unsigned char*)((Struct_140c0e710_endpoint*)zBase + self[14].m128_i32[2]);
+    unsigned short zMinIdx = (hkp3AxisSweep_LowerBoundEndpoint(&self[14], &zBase->unk04, zEnd - 8, (unsigned short)minZ) - (unsigned char*)zBase) >> 2;
+    unsigned short zMaxIdx = ((hkp3AxisSweep_LowerBoundEndpoint(&self[14], &zBase->unk04, zEnd - 8, (unsigned short)maxZ) - 4) - (unsigned char*)zBase) >> 2;
 
-    v56 = yMinIdx | ((unsigned int)zMinIdx << 16);
-    v57 = yMaxIdx | ((unsigned int)zMaxIdx << 16);
+    packedLo = yMinIdx | ((unsigned int)zMinIdx << 16);
+    packedHi = yMaxIdx | ((unsigned int)zMaxIdx << 16);
 
-    Struct_140c0e710_nodes* nodes = (Struct_140c0e710_nodes*)a1[11].m128_u64[0];
+    Struct_140c0e710_nodes* nodes = (Struct_140c0e710_nodes*)self[11].m128_u64[0];
     unsigned int* pWord = bitfield;
-    unsigned int* pWordEnd = bitfield + ((a1[11].m128_i32[2] >> 5) + 1);
+    unsigned int* pWordEnd = bitfield + ((self[11].m128_i32[2] >> 5) + 1);
 
     if (pWord < pWordEnd) {
-        unsigned int maxYZ = v57;
+        unsigned int maxYZ = packedHi;
         unsigned char* pNodeGroup = (unsigned char*)&nodes->unk34;
-        unsigned int minYZ = v56;
+        unsigned int minYZ = packedLo;
         do {
             unsigned int w = *pWord;
             if (w != 0) {
@@ -330,7 +331,7 @@ void hkp3AxisSweep::calcAabbCache_140c0e710(void* a2__p, long long a3) {
         ((void (*)(void*, void*, unsigned int))((const hkMemoryAllocator_vtbl*)vtbl)->bufFree)(&hkContainerTempAllocator_s_alloc, bitfield, (bitCap & 0x3FFFFFFF) << 2);  // class: GUESS (confidence: medium) (read, not recorded)
     }
 
-    hkp3AxisSweep_calcAabbCacheInternal(a1, &arr, a3);
+    hkp3AxisSweep_calcAabbCacheInternal(self, &arr, collector);
 
     int cap = arr.capacityAndFlags;
     arr.size = 0;

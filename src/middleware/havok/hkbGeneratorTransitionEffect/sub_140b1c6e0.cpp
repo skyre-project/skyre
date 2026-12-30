@@ -31,7 +31,7 @@ extern "C" char DAT_1419e4f30[];
 extern "C" char* DAT_14325a898;
 extern "C" char DAT_1420bce00[];
 
-extern "C" char* sub_140b1c6e0(Struct_140b1c6e0_a1* a1) {
+extern "C" char* sub_140b1c6e0(Struct_140b1c6e0_a1* effect /* src: GUESS (medium) */) {
     // retail rsp+0x30..0xc0: ONE inplace string buffer {data +0, size +8, capacity|flags +0xC, inline 0x80 bytes +0x10}
     // (0x80000080 = don't-deallocate | 128). Ours had the capacity word and a ONE-char inline buffer as separate locals
     // (recneighbour_audit, 2026-11-22): sub_140aadd40 formats the message into the 128-byte inline area (overran
@@ -42,19 +42,19 @@ extern "C" char* sub_140b1c6e0(Struct_140b1c6e0_a1* a1) {
         int capFlags;
         char inl[0x80];
     } sb;
-    hkbTransitionEffect_ctor_00150((char*)a1);
+    hkbTransitionEffect_ctor_00150((char*)effect);
     sb.capFlags = 0x80000080;
     sb.size = 1;
-    a1->unk00 = hkbGeneratorTransitionEffect_vftable;
-    a1->unk50 = 0;
-    a1->unk58 = 0;
-    a1->unk60 = 1;
-    a1->unk68 = 0;
-    a1->unk70 = 0;
-    a1->unk78 = 0;
-    a1->unk80 = 0;
-    a1->unk88 = 0;
-    a1->unk8C = 0;
+    effect->unk00 = hkbGeneratorTransitionEffect_vftable;
+    effect->unk50 = 0;
+    effect->unk58 = 0;
+    effect->unk60 = 1;
+    effect->unk68 = 0;
+    effect->unk70 = 0;
+    effect->unk78 = 0;
+    effect->unk80 = 0;
+    effect->unk88 = 0;
+    effect->unk8C = 0;
     sb.data = sb.inl;
     sb.inl[0] = 0;
     hkStringBuf_printf((char*)&sb, str_TransitionEffectGeneratorsAreNot);
@@ -67,5 +67,5 @@ extern "C" char* sub_140b1c6e0(Struct_140b1c6e0_a1* a1) {
         hkMemoryAllocator* g = (hkMemoryAllocator*)hkContainerTempAllocator_s_alloc;
         g->bufFree(sb.data, sb.capFlags & 0x3fffffff);
     }
-    return (char*)a1;
+    return (char*)effect;
 }

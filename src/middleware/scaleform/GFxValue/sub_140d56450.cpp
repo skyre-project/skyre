@@ -199,7 +199,7 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" char* GASFnCall_Arg(void* self, unsigned int depth);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
@@ -207,7 +207,7 @@ extern "C" void GFxASCharacter_AddToPlayList(void* self, GFxMovieRoot* proot);  
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
 extern "C" void* GFxCharacter_GetVersion(void* self);  // 140d35710
 extern "C" __int64 GFxMovieRoot_CreateImageMovieDef(GFxMovieRoot* self, __int64 image, unsigned char isBilinear, __int64 url, __int64 states);  // 140d458b0
-extern "C" char* GFxSprite_ctor(char* self, char* a2, long long pbindingDefImpl, GFxMovieRoot* a4, char* pparent, int* a6, bool a7);  // 140d5a340
+extern "C" char* GFxSprite_ctor(char* self, char* spriteDef, long long pbindingDefImpl, GFxMovieRoot* movieRoot, char* pparent, int* characterId, bool isRootSprite);  // 140d5a340
 extern "C" void GFxSprite_AddDisplayObject(void* self, void* position, void* name, unsigned int peventHandlers, void* pinitSource, int createFrame, int addFlags, void* pcharCreateOverride, void* origChar);  // 140d5b9b0
 extern "C" long long GFx_SpriteGetTarget(char* self);  // 140d606c0
 extern "C" char GFxASCharacter_ModifyOptimizedPlayList_635f0(void* self, void* movieRoot);  // 140d635f0
@@ -222,6 +222,7 @@ extern "C" char DAT_1420cd868[];  // not 16-byte aligned: unaligned loads only
 extern "C" char DAT_1420cd878[];  // not 16-byte aligned: unaligned loads only
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
     unsigned char* unk08 = (unsigned char*)(void*)object->Result;
     GASValue_DropRefs(unk08);
@@ -235,15 +236,15 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
     if ((unsigned int)(uintptr_t)GFxCharacter_GetVersion(parent) < 8)
         return;
 
-    char* v5 = GASFnCall_Arg(object, 0);
-    Struct_140d56450_v7* bitmapObject = (Struct_140d56450_v7*)GASValue_ToObject(v5, (long long*)(Struct_140d56450_v22*)object->Env);
+    char* bitmapArgument = GASFnCall_Arg(object, 0);
+    Struct_140d56450_v7* bitmapObject = (Struct_140d56450_v7*)GASValue_ToObject(bitmapArgument, (long long*)(Struct_140d56450_v22*)object->Env);
     if (bitmapObject &&
         (bitmapObject->unk10 = (bitmapObject->unk10 + 1) & 0x8FFFFFFF,
          (*(unsigned int(__fastcall**)(char*))(bitmapObject->unk20 + 0x10))((char*)&bitmapObject->unk20) == 0x1A)) {
         int64_t pimageResource = bitmapObject->unk68;
         if (pimageResource) {
-            Val* v10 = (Val*)GASFnCall_Arg(object, 1);
-            double depthNumber = GASValue_ToNumber(v10, (char*)(Struct_140d56450_v22*)object->Env);
+            Val* depthArgument = (Val*)GASFnCall_Arg(object, 1);
+            double depthNumber = GASValue_ToNumber(depthArgument, (char*)(Struct_140d56450_v22*)object->Env);
 
             DisplayDesc desc1;
             __m128 x1 = _mm_loadu_ps((const float*)GRenderer_Cxform_Identity_BlueAlpha);
@@ -301,10 +302,10 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
                             desc2.f10 = 0;
                             desc2.f00 = _mm_setzero_ps();
                             desc2.f18 = transformRows[0];
-                            __m128 v21 = transformRows[1];
+                            __m128 cxformRow = transformRows[1];
                             Struct_140d56450_v22* unk30 = (Struct_140d56450_v22*)object->Env;
                             desc2.f50 = 0;
-                            desc2.f28 = v21;
+                            desc2.f28 = cxformRow;
                             desc2.f5c = 0x4000000;
                             desc2.f38 = mat.m0;
                             desc2.f54 = 1;

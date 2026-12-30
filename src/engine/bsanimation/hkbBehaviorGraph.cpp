@@ -204,17 +204,17 @@ __forceinline void FreeRouter(void* ptr, int size) {
 }
 extern "C" char vtbl_1419c09f0[];
 extern "C" char vtbl_141820b98[];
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);
 extern "C" void hkMapBase_dtor();
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" void hkStringPtr_dtor(unsigned long long* self, unsigned long long a2, int a3);
-extern "C" void hkbBehaviorGraph_setData(hkbBehaviorGraph* self, hkReferencedObject* p2);
+extern "C" void hkbBehaviorGraph_setData(hkbBehaviorGraph* self, hkReferencedObject* newData);
 extern "C" void hkbBehaviorGraph_setEventIdMap(hkbBehaviorGraph* self, hkbSymbolIdMap* p);
 extern "C" void hkbBehaviorGraph_setAttributeIdMap(hkbBehaviorGraph* self, hkbSymbolIdMap* p);
 extern "C" void hkbBehaviorGraph_setVariableIdMap(hkbBehaviorGraph* self, hkbSymbolIdMap* p);
 extern "C" void hkbBehaviorGraph_setCharacterPropertyIdMap(hkbBehaviorGraph* self, hkbSymbolIdMap* p);
 extern "C" void* hkbBehaviorGraph_getNodeClone_ce3b0(char* self, BGSGamebryoSequenceGenerator* o);
-extern "C" void hkbBehaviorGraph_setGlobalTransitionData(hkbBehaviorGraph* self, void* p2);
+extern "C" void hkbBehaviorGraph_setGlobalTransitionData(hkbBehaviorGraph* self, void* newRef);
 extern "C" long long hkbBehaviorGraph_clearAllJobs(hkbBehaviorGraph* self);
 extern "C" void hkbUtils_collectNodesLeafFirst(long long node, long long graph, int flags, long long nodeInfos, long long context);
 extern "C" long long hkDeepCopier_freeDeepCopy(char* text);
@@ -247,7 +247,7 @@ struct Struct_140acc300_record {
 };
 static_assert(sizeof(Struct_140acc300_record) == 0x18, "Struct_140acc300_record layout");
 }
-extern "C" void hkbBehaviorGraph_handleEventInternal(hkbBehaviorGraph* param_1, void* param_2, void* param_3);
+extern "C" void hkbBehaviorGraph_handleEventInternal(hkbBehaviorGraph* graph, void* ctx, void* event);
 namespace {
 // Struct_140acc590_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acc590_self {

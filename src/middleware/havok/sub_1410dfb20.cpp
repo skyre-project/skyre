@@ -56,7 +56,7 @@ extern "C" void* DAT_1420bce08;
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
+extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* dest);  // 140c03870
 
 namespace {
 
@@ -70,13 +70,13 @@ struct SmallArr2 {
 
 }  // namespace
 
-extern "C" void sub_1410dfb20(void* a1, ahkpWorld* a2, hkpCharacterRigidBody* a3) {
+extern "C" void sub_1410dfb20(void* listener /* src: GUESS (medium) */, ahkpWorld* world /* src: GUESS (medium) */, hkpCharacterRigidBody* charBody /* src: GUESS (medium) */) {
     Arr16 arr;
     arr.data = nullptr;
     arr.size = 0;
     arr.capacityAndFlags = 0x80000000;
 
-    hkpLinkedCollidable_getCollisionEntriesSorted((char*)&a3->character->collidable.shape, &arr);
+    hkpLinkedCollidable_getCollisionEntriesSorted((char*)&charBody->character->collidable.shape, &arr);
 
     intptr_t count = arr.size;
     if (count > 0) {
@@ -117,8 +117,8 @@ extern "C" void sub_1410dfb20(void* a1, ahkpWorld* a2, hkpCharacterRigidBody* a3
 
                 int sz = subArr.size;
                 if (sz) {
-                    (*(void(__fastcall**)(void*, void*, char*, char*, char*, SmallArr2*))(*(char**)a1 + 0x20))(
-                        a1, a2, (char*)a3, elem, (char*)obj, &subArr);
+                    (*(void(__fastcall**)(void*, void*, char*, char*, char*, SmallArr2*))(*(char**)listener + 0x20))(
+                        listener, world, (char*)charBody, elem, (char*)obj, &subArr);
                     sz = subArr.size;
                 }
 

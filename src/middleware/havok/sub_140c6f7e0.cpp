@@ -19,26 +19,27 @@ extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c6f7e0(Struct_140c6f7e0_a1* reader /* src: GUESS (low) */, void* key /* src: GUESS (medium) */) {
-    char* v2 = (char*)&reader->unk110;
-    void* result = hkCachedHashMap_getWithDefault(v2, key, 0);
+    char* nameMap = (char*)&reader->unk110;
+    void* result = hkCachedHashMap_getWithDefault(nameMap, key, 0);
     if (!result) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* alloc = tls->heap;
-        Struct_140c6f7e0* v6 = (Struct_140c6f7e0*)alloc->blockAlloc(0x28);
-        if (v6) {
-            v6->unk00 = 0;
-            v6->unk08 = 0;
-            v6->unk10 = 0;
-            v6->unk14 = 0x80000000u;
-            v6->unk18 = 0;
-            v6->unk20 = 0;
-            v6->unk24 = 0x80000000u;
+        Struct_140c6f7e0* newEntry = (Struct_140c6f7e0*)alloc->blockAlloc(0x28);
+        if (newEntry) {
+            newEntry->unk00 = 0;
+            newEntry->unk08 = 0;
+            newEntry->unk10 = 0;
+            newEntry->unk14 = 0x80000000u;
+            newEntry->unk18 = 0;
+            newEntry->unk20 = 0;
+            newEntry->unk24 = 0x80000000u;
         } else {
-            v6 = 0;
+            newEntry = 0;
         }
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)v2, (const char*)key, v6);
-        return v6;
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)nameMap, (const char*)key, newEntry);
+        return newEntry;
     }
     return result;
 }

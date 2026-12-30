@@ -23,27 +23,28 @@ struct Struct_1412bea20_s {
 static_assert(sizeof(Struct_1412bea20_s) == 0x20, "Struct_1412bea20_s layout");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412bea20(Struct_1412bea20_s* s, Struct_1412bea20_b* b) {
     long long r = -1;
-    alignas(8) unsigned char v8_ff[0x40];  // frame_fix: retail frame object v8 (v8,v9), class 25
+    alignas(8) unsigned char v8_ff[0x40];  // frame_fix: retail frame object buffer (buffer,copy), class 25
     typedef char v8_ff_t[56];
-    v8_ff_t& v8 = *reinterpret_cast<v8_ff_t*>(v8_ff + 0x0);
+    v8_ff_t& buffer = *reinterpret_cast<v8_ff_t*>(v8_ff + 0x0);
     typedef volatile long long v9_ff_t;
-    v9_ff_t& v9 = *reinterpret_cast<v9_ff_t*>(v8_ff + 0x38);
+    v9_ff_t& copy = *reinterpret_cast<v9_ff_t*>(v8_ff + 0x38);
     char* p = s->unk00;
     if (p && p[0xa] && s->unk18) {
-        char* v4 = *(char**)s->unk08;
-        if (v4) {
-            v9 = 0;
-            void* v5 = b->unk38;
-            if (v5)
-                v9 = (*(long long (**)(void*, void*))(*(char**)v5))(v5, v8);
-            r = (*(long long (**)(void*, void*))(*(char**)v4 + 0x10))(v4, v8);
+        char* target = *(char**)s->unk08;
+        if (target) {
+            copy = 0;
+            void* callbackFn = b->unk38;
+            if (callbackFn)
+                copy = (*(long long (**)(void*, void*))(*(char**)callbackFn))(callbackFn, buffer);
+            r = (*(long long (**)(void*, void*))(*(char**)target + 0x10))(target, buffer);
         }
     }
-    void* v6 = b->unk38;
-    if (v6) {
-        (*(void (**)(void*, bool))(*(char**)v6 + 0x20))(v6, v6 != (void*)b);
+    void* callbackHolder = b->unk38;
+    if (callbackHolder) {
+        (*(void (**)(void*, bool))(*(char**)callbackHolder + 0x20))(callbackHolder, callbackHolder != (void*)b);
         b->unk38 = 0;
     }
     return r;

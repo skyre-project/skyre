@@ -108,12 +108,12 @@ struct ObjB0 : BasePart {
 
 }  // namespace
 
-extern "C" void** sub_141296d20(void** a1, Rec* src /* src: GUESS (medium) */) {
+extern "C" void** sub_141296d20(void** outPtr /* src: GUESS (medium) */, Rec* src /* src: GUESS (medium) */) {
     ArgGuard ag{src};
     Rec tmp;
     ObjB0* obj = new ObjB0(BSPlatform_ContentId_ContentId_Copy(&tmp, src));
-    a1[0] = nullptr;
-    a1[1] = nullptr;
-    std_shared_ptr_ctor_999e0(a1, obj);
-    return a1;
+    outPtr[0] = nullptr;
+    outPtr[1] = nullptr;
+    std_shared_ptr_ctor_999e0(outPtr, obj);
+    return outPtr;
 }

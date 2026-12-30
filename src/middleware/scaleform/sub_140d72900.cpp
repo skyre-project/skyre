@@ -11,10 +11,11 @@ struct Struct_140d72900_out {
 };
 static_assert(sizeof(Struct_140d72900_out) == 0x10, "Struct_140d72900_out layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d72900(GLongFormatter* self, Struct_140d72900_out* out) {
-    s64 v4 = ((unsigned long long (*)(void*))(*(const GLongFormatter_vtbl**)self)->GetSize)(self);
-    s64 v5 = (unsigned long long)self->unk28;
-    out->unk08 = v4;
-    out->unk00 = v5;
+    s64 sizeOut = ((unsigned long long (*)(void*))(*(const GLongFormatter_vtbl**)self)->GetSize)(self);
+    s64 textPtr = (unsigned long long)self->unk28;
+    out->unk08 = sizeOut;
+    out->unk00 = textPtr;
     return out;
 }

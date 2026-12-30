@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_1405fdd60_a1) == 0x10, "Struct_1405fdd60_a1 layout")
 
 typedef void* (*VF_1405fdd60)(unsigned int, void*, void*);
 
-extern "C" void* sub_1405fdd60(Struct_1405fdd60_a1* self /* src: GUESS (medium) */, unsigned int* a2, void** a3, void* a4) {
+extern "C" void* sub_1405fdd60(Struct_1405fdd60_a1* self /* src: GUESS (medium) */, unsigned int* keyArg /* src: GUESS (low) */, void** payloadArg /* src: GUESS (low) */, void* extraArg /* src: GUESS (low) */) {
     try {
-        return ((*(VF_1405fdd60*)&self->unk08))(*a2, *a3, a4);
+        return ((*(VF_1405fdd60*)&self->unk08))(*keyArg, *payloadArg, extraArg);
     } catch (...) {
         throw;
     }

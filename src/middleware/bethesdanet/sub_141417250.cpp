@@ -35,9 +35,9 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void std_vector_Emplace_reallocate_const_T(void* self, char* place, char* item);  // 141415aa0
-extern "C" void std_vector_bnet_TransferEntry_resize(void* a1, size_t size, void* a3);  // 141415c90
-extern "C" void* bnet_TransferEntry_TransferEntry_Move(char* a1, char* a2);  // 141416050
-extern "C" void bnet_FixedVector_bnet_TransferEntry_Destroy_Inline(char* a1);  // 141416a80
+extern "C" void std_vector_bnet_TransferEntry_resize(void* entries, size_t size, void* prototype);  // 141415c90
+extern "C" void* bnet_TransferEntry_TransferEntry_Move(char* dest, char* source);  // 141416050
+extern "C" void bnet_FixedVector_bnet_TransferEntry_Destroy_Inline(char* self);  // 141416a80
 extern "C" long long std_vector_bnet_TransferEntry_Reallocate(long long* a1, long long capacity);  // 141417050
 extern "C" __declspec(noreturn) void std_vector_Xlen_17110();
 

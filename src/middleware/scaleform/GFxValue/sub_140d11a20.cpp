@@ -52,15 +52,16 @@ static_assert(sizeof(Struct_140d11a20_a2) == 0x10, "Struct_140d11a20_a2 layout")
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d11a20(Struct_140d11a20_a1* savedRcx, Struct_140d11a20_a2* rdx) {
     Struct_140d11a20_a2* savedRdx = rdx;
     Struct_140d11a20_v4* unk00 = (Struct_140d11a20_v4*)*(char**)savedRdx->unk00;
     ++unk00->unk10;
-    Struct_140d11a20_v5* v5 = (Struct_140d11a20_v5*)savedRcx->unk00;
-    if (--v5->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v5);
+    Struct_140d11a20_v5* oldName = (Struct_140d11a20_v5*)savedRcx->unk00;
+    if (--oldName->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)oldName);
     savedRcx->unk00 = (char*)unk00;
     Struct_140d11a20_v7* orig = (Struct_140d11a20_v7*)savedRdx->unk08;
     GASFunctionRefBase_Assign(&savedRcx->unk08, (long long*)orig);

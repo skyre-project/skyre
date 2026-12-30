@@ -103,8 +103,8 @@ __forceinline It begin9(long long* slot) {
 }
 }
 
-extern "C" void sub_140d0fbb0(Struct_140d0fbb0_p1* p1, GRefCountCollector_323* collector /* src: GUESS (medium) */) {
-    It it = begin6((long long*)&p1->unk38);
+extern "C" void sub_140d0fbb0(Struct_140d0fbb0_p1* owner /* src: GUESS (medium) */, GRefCountCollector_323* collector /* src: GUESS (medium) */) {
+    It it = begin6((long long*)&owner->unk38);
     for (;;) {
         Struct_140d0fbb0_tbl* tbl;
         if (it.slot == 0 || (tbl = (Struct_140d0fbb0_tbl*)*it.slot) == 0 || *(long long*)&tbl->unk08 < it.idx)
@@ -121,9 +121,9 @@ extern "C" void sub_140d0fbb0(Struct_140d0fbb0_p1* p1, GRefCountCollector_323* c
         }
     }
 
-    GASFunctionRefBase_ForEachChild_GC_15850((long long)&p1->unk40, (long long)collector);
+    GASFunctionRefBase_ForEachChild_GC_15850((long long)&owner->unk40, (long long)collector);
 
-    long long* slot2 = (long long*)p1->unk58;
+    long long* slot2 = (long long*)owner->unk58;
     It it2 = slot2 ? begin9(slot2) : It{0, 0};
     for (;;) {
         Struct_140d0fbb0_tbl* tbl;
@@ -143,7 +143,7 @@ extern "C" void sub_140d0fbb0(Struct_140d0fbb0_p1* p1, GRefCountCollector_323* c
         }
     }
 
-    Struct_140dc7aa0* o = (Struct_140dc7aa0*)p1->unk30;
+    Struct_140dc7aa0* o = (Struct_140dc7aa0*)owner->unk30;
     if (o != 0) {
         unsigned uv = (int)o->unk10 - 1;
         o->unk10 = uv;

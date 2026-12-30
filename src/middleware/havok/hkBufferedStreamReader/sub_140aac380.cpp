@@ -8,10 +8,10 @@ extern "C" void hkBufferedStreamReader_Buffer_dtor(void* p);  // 140aac680
 extern "C" char DAT_1419bee80[];
 extern "C" char DAT_141820b98[];
 
-extern "C" void** sub_140aac380(hkBufferedStreamReader* a1) {
-    *(void**)a1 = hkBufferedStreamReader_vftable;
-    hkReferencedObject_RemoveReference((RefObj*)a1->stream);
-    hkBufferedStreamReader_Buffer_dtor(&a1->buf);
-    *(void**)a1 = hkBaseObject_vftable;
+extern "C" void** sub_140aac380(hkBufferedStreamReader* self /* src: GUESS (high) */) {
+    *(void**)self = hkBufferedStreamReader_vftable;
+    hkReferencedObject_RemoveReference((RefObj*)self->stream);
+    hkBufferedStreamReader_Buffer_dtor(&self->buf);
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

@@ -60,16 +60,17 @@ extern "C" char DAT_141b58020[];
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned long long sub_141297710(Struct_141297710_a1* self /* src: GUESS (medium) */, Struct_141297710_a2* object /* src: GUESS (low) */) {
     unsigned long long result = 0xFFFFFFFFFFFFFFFFull;
-    unsigned long long v14[2];
+    unsigned long long requestSlot[2];
     void* callbackHolder[3];
     void** callbackVtable;
     void** callbackPtr;
     void (*function)();
     unsigned char blob[0x4B0];
     void** savedBlob = (void**)blob;
-    v14[1] = 0;
+    requestSlot[1] = 0;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform) && self) {
         savedBlob[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn;
         callbackPtr = savedBlob;
@@ -89,18 +90,18 @@ extern "C" unsigned long long sub_141297710(Struct_141297710_a1* self /* src: GU
             unk98 = self->unk98;
         char** globalContext = (char**)((void* (*)(char*))sub_1412b71c0)((char*)self);
         unsigned long long releaseNoteId = (unsigned long long)BSPlatform_ContentId_GetText((char*)self);
-        bnet_Mods_DeleteReleaseNotes(v14, *globalContext, releaseNoteId, unk98, &callbackVtable);
+        bnet_Mods_DeleteReleaseNotes(requestSlot, *globalContext, releaseNoteId, unk98, &callbackVtable);
         if (function)
             ((void (*)(void*))function)(callbackPtr);
         callbackPtr = nullptr;
-        result = v14[1];
+        result = requestSlot[1];
         if (result != 0xFFFFFFFFFFFFFFFFull) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* p = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
             void** r;
             if (p)
-                r = BSPlatform_BSAsyncRequest_ctor_99a70((void**)p, v14, (void**)object);
+                r = BSPlatform_BSAsyncRequest_ctor_99a70((void**)p, requestSlot, (void**)object);
             else
                 r = nullptr;
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)r);

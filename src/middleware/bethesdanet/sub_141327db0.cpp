@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141327db0_q) == 0xC, "Struct_141327db0_q layout");
 }
 
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" long long bnet_UgcModsStatsRequest_ctor(void* self, void* pair, long long a2, long long a3);  // 1413d7540
+extern "C" long long bnet_UgcModsStatsRequest_ctor(void* self, void* pair, long long a2, long long callback);  // 1413d7540
 
 namespace {
 struct Pair {
@@ -23,15 +23,15 @@ struct Pair {
 };
 }
 
-extern "C" long long sub_141327db0(long long* a1, long long pair /* src: GUESS (medium) */, long long a3) {
+extern "C" long long sub_141327db0(long long* sharedSession /* src: GUESS (medium) */, long long pair /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
-    Struct_141327db0_q* q = (Struct_141327db0_q*)a1[1];
+    Struct_141327db0_q* q = (Struct_141327db0_q*)sharedSession[1];
     Pair v = {0, 0};
     if (q) {
         _InterlockedIncrement((volatile long*)&q->unk08);
-        q = (Struct_141327db0_q*)a1[1];
+        q = (Struct_141327db0_q*)sharedSession[1];
     }
     v.q = (long long)q;
-    v.p = a1[0];
-    return bnet_UgcModsStatsRequest_ctor(mem, &v, pair, a3);
+    v.p = sharedSession[0];
+    return bnet_UgcModsStatsRequest_ctor(mem, &v, pair, callback);
 }

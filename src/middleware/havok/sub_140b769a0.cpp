@@ -86,8 +86,8 @@ extern "C" float DAT_141b5be28;
 extern "C" void** DAT_1420bce08;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" float* hkBeginConstraints(hkpConstraintQueryIn* constraintQueryIn, float** a2, __int64 runtime, char a4);  // 140c228b0
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
+extern "C" float* hkBeginConstraints(hkpConstraintQueryIn* constraintQueryIn, float** cursor, __int64 runtime, char flagByte);  // 140c228b0
 extern "C" void EmptyFunction_23420();  // 140c23420
 extern "C" void hkpBallSocketChain_BuildJacobians_WithErrorLimit(__m128* posA, __m128* posB, float maxErr, void* in, char* out);  // 140c23fc0
 extern "C" void hkpBallSocketChain_BuildFactorisation(int a1, float a2, float a3, float cfm, int* bodies, __int64 accum, char* a7, char* a8, float** a9);  // 140c251e0
@@ -128,9 +128,10 @@ struct Ctx160 {
 };
 }  // namespace
 
-extern "C" void sub_140b769a0(hkpBallSocketChainData* a1, hkpConstraintQueryIn* constraintQueryIn /* src: GUESS (medium) */, float** a3) {
-    hkBeginConstraints(constraintQueryIn, a3, (long long)constraintQueryIn->constraintRuntime, 8);
-    hkpConstraintInstance* v6 = constraintQueryIn->constraintInstance;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b769a0(hkpBallSocketChainData* chain /* src: GUESS (medium) */, hkpConstraintQueryIn* constraintQueryIn /* src: GUESS (medium) */, float** jacobOut /* src: GUESS (medium) */) {
+    hkBeginConstraints(constraintQueryIn, jacobOut, (long long)constraintQueryIn->constraintRuntime, 8);
+    hkpConstraintInstance* chainInst = constraintQueryIn->constraintInstance;
 
     ArrData arr;
     Ctx160 ctx = *(Ctx160*)constraintQueryIn;
@@ -138,12 +139,12 @@ extern "C" void sub_140b769a0(hkpBallSocketChainData* a1, hkpConstraintQueryIn* 
     float v_18 = ((float*)&ctx.m0)[2];
     ctx.m6 = _mm_setzero_ps();
 
-    Struct_140b769a0_v_r15_28* v_r15_28 = (Struct_140b769a0_v_r15_28*)v6->entities[0];
-    int count = (((Struct_140b769a0_v6_2*)v6)->unk78) - 1;
+    Struct_140b769a0_v_r15_28* v_r15_28 = (Struct_140b769a0_v_r15_28*)chainInst->entities[0];
+    int count = (((Struct_140b769a0_v6_2*)chainInst)->unk78) - 1;
     float one = kFloat_1_copy10;
 
     __int64 baseOff = (long long)constraintQueryIn->bodyA + (__int64)(-(v_r15_28->unkF8));
-    Struct_140b769a0_firstNode* firstNode = (Struct_140b769a0_firstNode*)*(long long*)(((Struct_140b769a0_v6_2*)v6)->unk70);
+    Struct_140b769a0_firstNode* firstNode = (Struct_140b769a0_firstNode*)*(long long*)(((Struct_140b769a0_v6_2*)chainInst)->unk70);
     __int64 firstVal = baseOff + firstNode->unkF8;
 
     ctx.f24 = one;
@@ -153,7 +154,7 @@ extern "C" void sub_140b769a0(hkpBallSocketChainData* a1, hkpConstraintQueryIn* 
     arr.size = 1;
     ctx.f20 = v_18;
 
-    char* curOut = sub_140c25a70((char*)*a3);
+    char* curOut = sub_140c25a70((char*)*jacobOut);
     __int64 i = 0;
     __int64 count64 = count;
     if (count > 0) {
@@ -161,7 +162,7 @@ extern "C" void sub_140b769a0(hkpBallSocketChainData* a1, hkpConstraintQueryIn* 
         do {
             ctx.q30 = ctx.q38;
             ctx.p40 = ctx.p48;
-            Struct_140b769a0_node* node = (Struct_140b769a0_node*)((__int64*)((Struct_140b769a0_unk70_h*)(((Struct_140b769a0_v6_2*)v6)->unk70))->unk08)[i];
+            Struct_140b769a0_node* node = (Struct_140b769a0_node*)((__int64*)((Struct_140b769a0_unk70_h*)(((Struct_140b769a0_v6_2*)chainInst)->unk70))->unk08)[i];
             __int64 val = baseOff + node->unkF8;
             int relVal = (int)val - (int)baseOff;
             ctx.q38 = val;
@@ -178,23 +179,23 @@ extern "C" void sub_140b769a0(hkpBallSocketChainData* a1, hkpConstraintQueryIn* 
             ctx.p48 = pNext;
             arr.size++;
 
-            __int64 srcBase = (long long)a1->infos.data;
-            __m128 v34 = *(__m128*)(srcBase + byteOff);
+            __int64 srcBase = (long long)chain->infos.data;
+            __m128 infoA = *(__m128*)(srcBase + byteOff);
             __m128 t0 = _mm_add_ps(
                 _mm_add_ps(
-                    _mm_mul_ps(_mm_shuffle_ps(v34, v34, 0x55), pPrev[1]),
-                    _mm_mul_ps(_mm_shuffle_ps(v34, v34, 0x00), pPrev[0])),
-                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v34, v34, 0xAA), pPrev[2]), pPrev[3]));
+                    _mm_mul_ps(_mm_shuffle_ps(infoA, infoA, 0x55), pPrev[1]),
+                    _mm_mul_ps(_mm_shuffle_ps(infoA, infoA, 0x00), pPrev[0])),
+                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(infoA, infoA, 0xAA), pPrev[2]), pPrev[3]));
 
-            __m128 v35 = *(__m128*)&((Struct_140b769a0_srcBase*)((char*)srcBase + byteOff))->unk10[0];
+            __m128 infoB = *(__m128*)&((Struct_140b769a0_srcBase*)((char*)srcBase + byteOff))->unk10[0];
             __m128 t1 = _mm_add_ps(
                 _mm_add_ps(
-                    _mm_mul_ps(_mm_shuffle_ps(v35, v35, 0x55), pNext[1]),
-                    _mm_mul_ps(_mm_shuffle_ps(v35, v35, 0x00), pNext[0])),
-                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v35, v35, 0xAA), pNext[2]), pNext[3]));
+                    _mm_mul_ps(_mm_shuffle_ps(infoB, infoB, 0x55), pNext[1]),
+                    _mm_mul_ps(_mm_shuffle_ps(infoB, infoB, 0x00), pNext[0])),
+                _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(infoB, infoB, 0xAA), pNext[2]), pNext[3]));
 
             ((void(__fastcall*)(Ctx160*))EmptyFunction_23420)(&ctx);
-            hkpBallSocketChain_BuildJacobians_WithErrorLimit(&t0, &t1, a1->maxErrorDistance, &ctx, curOut);
+            hkpBallSocketChain_BuildJacobians_WithErrorLimit(&t0, &t1, chain->maxErrorDistance, &ctx, curOut);
 
             curOut += 0x90;
             byteOff += 0x20;
@@ -204,12 +205,12 @@ extern "C" void sub_140b769a0(hkpBallSocketChainData* a1, hkpConstraintQueryIn* 
 
     hkpBallSocketChain_BuildFactorisation(
         count,
-        a1->tau,
-        a1->damping,
-        a1->cfm,
+        chain->tau,
+        chain->damping,
+        chain->cfm,
         arr.data,
         baseOff,
         curOut,
         (char*)constraintQueryIn,
-        a3);
+        jacobOut);
 }

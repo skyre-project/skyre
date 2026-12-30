@@ -8,16 +8,16 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_141a9aa38[];
 extern "C" char DAT_141a9a998[];
 
-extern "C" void** sub_140df3ff0(void** a1, char a2) {
-    a1[3] = GFxLogBase_GFxLog_vftable;
-    *a1 = GFxState_vftable;
-    GRefCountImplCore_dtor_f3100(a1);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+extern "C" void** sub_140df3ff0(void** self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    self[3] = GFxLogBase_GFxLog_vftable;
+    *self = GFxState_vftable;
+    GRefCountImplCore_dtor_f3100(self);
+    if (deleteFlags & 1) {
+        if (!(deleteFlags & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
         }
-        ((void (*)(void**, int))crt_global_delete)(a1, 0x20);
+        ((void (*)(void**, int))crt_global_delete)(self, 0x20);
     }
-    return a1;
+    return self;
 }

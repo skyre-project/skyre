@@ -6,25 +6,26 @@
 
 extern "C" void hkString_memCpy(char* a, const char* b, unsigned c);  // 140aa5f70
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" int sub_140aaca10(hkBufferedStreamWriter* self, const char* buffer, int nbytes) {
     unsigned int result = nbytes;
-    int v4 = self->bufCapacity - self->bufSize;
+    int freeSpace = self->bufCapacity - self->bufSize;
     int count = nbytes;
     int bufSize;
-    if (nbytes <= v4)
+    if (nbytes <= freeSpace)
         goto LABEL_4;
     for (;;) {
-        hkString_memCpy(self->buf + self->bufSize, buffer, (unsigned)v4);
-        self->bufSize += v4;
+        hkString_memCpy(self->buf + self->bufSize, buffer, (unsigned)freeSpace);
+        self->bufSize += freeSpace;
         bufSize = self->bufSize;
-        count -= v4;
-        buffer += v4;
+        count -= freeSpace;
+        buffer += freeSpace;
         if (self->flushBuffer() != bufSize) {
             result -= count;
             return (int)result;
         }
-        v4 = self->bufCapacity - self->bufSize;
-        if (count <= v4)
+        freeSpace = self->bufCapacity - self->bufSize;
+        if (count <= freeSpace)
             break;
     }
 LABEL_4:

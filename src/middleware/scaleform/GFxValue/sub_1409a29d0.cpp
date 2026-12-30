@@ -114,42 +114,43 @@ __forceinline BSStr::BSStr(const char* src) : data(nullptr), size(0) {
     BSString_Set_0d710(this, src, 0);
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409a29d0(Struct_1409a16f0* questsTab /* src: GUESS (medium) */, uint32_t* questEntry /* src: GUESS (medium) */, Struct_1409a29d0_a3* entryList /* src: GUESS (medium) */) {
-    Struct_1409a29d0_v6* v6 = (Struct_1409a29d0_v6*)((Struct_1409a29d0_questEntry*)(*(uint64_t*)questEntry))->unk08;
-    GFxVal v21;
-    GFxVal v18;
+    Struct_1409a29d0_v6* questData = (Struct_1409a29d0_v6*)((Struct_1409a29d0_questEntry*)(*(uint64_t*)questEntry))->unk08;
+    GFxVal entryObj;
+    GFxVal scratchValue;
 
     void* movie = questsTab->unk10;
     (*(void(__fastcall**)(void*, GFxVal*, void*, void*, int))(*(uint64_t*)movie + 0x68))(
-        movie, &v21, nullptr, nullptr, 0);
+        movie, &entryObj, nullptr, nullptr, 0);
 
-    char* subObj = (char*)&v6->unk28;
-    const char* v7 = (*(const char*(__fastcall**)(char*))(*(uint64_t*)subObj + 0x28))(subObj);
+    char* subObj = (char*)&questData->unk28;
+    const char* rawName = (*(const char*(__fastcall**)(char*))(*(uint64_t*)subObj + 0x28))(subObj);
 
-    BSStr text(v7);
-    BGSQuestInstanceText_ParseString(&text, v6, questEntry[2]);
+    BSStr text(rawName);
+    BGSQuestInstanceText_ParseString(&text, questData, questEntry[2]);
 
-    const char* v8 = text.data ? text.data : "";
-    GFxMovieView_CreateString(questsTab->unk10, &v18, (char*)v8);
-    v21.SetMember("text", &v18);
+    const char* textPtr = text.data ? text.data : "";
+    GFxMovieView_CreateString(questsTab->unk10, &scratchValue, (char*)textPtr);
+    entryObj.SetMember("text", &scratchValue);
 
-    v18.SetNumber(v6->unk14);
-    v21.SetMember("formID", &v18);
+    scratchValue.SetNumber(questData->unk14);
+    entryObj.SetMember("formID", &scratchValue);
 
-    v18.SetNumber((double)(int32_t)questEntry[2]);
-    v21.SetMember("instance", &v18);
+    scratchValue.SetNumber((double)(int32_t)questEntry[2]);
+    entryObj.SetMember("instance", &scratchValue);
 
-    bool isRunning = TESQuest_GetActive((char*)v6) && v6->unk50 == questEntry[2];
-    v18.SetBool(isRunning);
-    v21.SetMember("active", &v18);
+    bool isRunning = TESQuest_GetActive((char*)questData) && questData->unk50 == questEntry[2];
+    scratchValue.SetBool(isRunning);
+    entryObj.SetMember("active", &scratchValue);
 
-    double stateNumber = ((v6->unkDC & 2) != 0 || v6->unk50 != questEntry[2]) ? 1.0 : 0.0;
-    v18.SetNumber(stateNumber);
-    v21.SetMember("completed", &v18);
+    double stateNumber = ((questData->unkDC & 2) != 0 || questData->unk50 != questEntry[2]) ? 1.0 : 0.0;
+    scratchValue.SetNumber(stateNumber);
+    entryObj.SetMember("completed", &scratchValue);
 
-    double unkDF = v6->unkDF;
-    v18.SetNumber(unkDF);
-    v21.SetMember("type", &v18);
+    double unkDF = questData->unkDF;
+    scratchValue.SetNumber(unkDF);
+    entryObj.SetMember("type", &scratchValue);
 
-    GFxValue_ObjectInterface_PushBack((void**)entryList->unk00, (char*)entryList->unk10, &v21);
+    GFxValue_ObjectInterface_PushBack((void**)entryList->unk00, (char*)entryList->unk10, &entryObj);
 }

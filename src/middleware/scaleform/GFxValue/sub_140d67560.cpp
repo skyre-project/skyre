@@ -20,10 +20,10 @@ struct Struct_140d67560_a1 {
 };
 static_assert(sizeof(Struct_140d67560_a1) == 0x18, "Struct_140d67560_a1 layout");
 }
-extern "C" long long sub_140d67560(Struct_140d67560_a1* self /* src: GUESS (medium) */, void* a2, void* value /* src: GUESS (low) */) {
+extern "C" long long sub_140d67560(Struct_140d67560_a1* self /* src: GUESS (medium) */, void* memberName /* src: GUESS (medium) */, void* value /* src: GUESS (low) */) {
     char propertyFlags;
     propertyFlags = 0;
     char* obj = (char*)&self->unk10->unk98;
     return (*(long long (**)(void*, void*, void*, void*, char*))(*(char**)obj + 0x18))(
-        obj, self->unk08, a2, value, &propertyFlags);
+        obj, self->unk08, memberName, value, &propertyFlags);
 }

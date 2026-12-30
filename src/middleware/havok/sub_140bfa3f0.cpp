@@ -26,6 +26,7 @@ static_assert(sizeof(Struct_140bfa3f0_a1) == 0x18, "Struct_140bfa3f0_a1 layout")
 
 extern "C" void hkQueue_hkJobQueue_JobQueueEntry_setCapacity(void* self, int newcap);  // 140bfa940
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140bfa3f0(Struct_140bfa3f0_a1* self, __m128i* element /* name src: FO4_PDB */) {
     int unk08 = self->unk08;
     if (self->unk14 >= unk08) {
@@ -41,9 +42,9 @@ extern "C" __int64 sub_140bfa3f0(Struct_140bfa3f0_a1* self, __m128i* element /* 
     int remaining = 2;
     do {
         result += 0x80;
-        __m128i v8 = _mm_loadu_si128(element);
+        __m128i chunk = _mm_loadu_si128(element);
         element += 8;
-        _mm_storeu_si128((__m128i*)(result - 0x80), v8);
+        _mm_storeu_si128((__m128i*)(result - 0x80), chunk);
         _mm_storeu_si128((__m128i*)(result - 0x70), _mm_loadu_si128(element - 7));
         _mm_storeu_si128((__m128i*)(result - 0x60), _mm_loadu_si128(element - 6));
         _mm_storeu_si128((__m128i*)(result - 0x50), _mm_loadu_si128(element - 5));

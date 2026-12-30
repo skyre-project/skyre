@@ -43,17 +43,17 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" void* hkArrayBase_UidItem_insertAt_746a0(void* a1, void* alloc, int idx, void* a2);  // 140c746a0
 
 }  // namespace
-extern "C" void* sub_140c74e60(Arr* a, Struct_140c74e60_a2* a2) {
+extern "C" void* sub_140c74e60(Arr* a, Struct_140c74e60_a2* newEntry /* src: GUESS (medium) */) {
     long long n = a->count;
     int idx = 0;
     char* result = 0;
     if (n > 0) {
-        int key = a2->unk08;
+        int key = newEntry->unk08;
         Struct_140c74e60_p* p = (Struct_140c74e60_p*)a->data;
         long long i = 0;
         do {
             if (key < p->unk08)
-                return hkArrayBase_UidItem_insertAt_746a0(a, hkContainerHeapAllocator_s_alloc, idx, a2);
+                return hkArrayBase_UidItem_insertAt_746a0(a, hkContainerHeapAllocator_s_alloc, idx, newEntry);
             ++idx;
             ++i;
             ++p;
@@ -63,7 +63,7 @@ extern "C" void* sub_140c74e60(Arr* a, Struct_140c74e60_a2* a2) {
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)a, 16);
     result = (char*)&((Struct_140c74e60_data_el*)a->data)[(long long)a->count];
     if (result)
-        *(__m128i*)result = *(__m128i*)a2;
+        *(__m128i*)result = *(__m128i*)newEntry;
     ++a->count;
     return result;
 }

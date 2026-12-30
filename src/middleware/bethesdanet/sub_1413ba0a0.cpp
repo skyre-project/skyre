@@ -42,7 +42,7 @@ extern "C" void* DAT_143356370;
 
 typedef char* (*FnStrArg)(char*, const char*);
 
-extern "C" void* sub_1413ba0a0(void* object /* src: GUESS (low) */, void* a2, void** a3) {
+extern "C" void* sub_1413ba0a0(void* object /* src: GUESS (low) */, void* pathSuffix /* src: GUESS (medium) */, void** ownedSlot /* src: GUESS (medium) */) {
     void* headerFrame[3];
     void* urlStorage[506];
     volatile int flag = 0;
@@ -50,16 +50,16 @@ extern "C" void* sub_1413ba0a0(void* object /* src: GUESS (low) */, void* a2, vo
     headerFrame[1] = (void*)0xFFFFFFFFFFFFFFFEull;
     headerFrame[2] = object;
     Struct_1413ba0a0_v5* url = (Struct_1413ba0a0_v5*)((FnStrArg)(void*)bnet_Url_ctor)((char*)urlStorage, str_v1DeviceAuth_2);
-    bnet_Url_AppendPath((char*)urlStorage, (const char*)a2);
+    bnet_Url_AppendPath((char*)urlStorage, (const char*)pathSuffix);
     flag = 1;
     void* arg = (((void**)url)[2] == ((void**)url)[0]) ? (void*)&url->unk20 : ((void**)url)[0];
     bnet_Request_ctor_d39a0(object, 4, arg, 0, 0, 1);
     self->unk00 = bnet_Account_DeviceAuthRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    ((void**)self)[0x4605] = a3[0];
-    ((void**)self)[0x4606] = a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    ((void**)self)[0x4605] = ownedSlot[0];
+    ((void**)self)[0x4606] = ownedSlot[1];
+    ownedSlot[0] = 0;
+    ownedSlot[1] = 0;
     ((void**)self)[0x4607] = 0;
     bnet_Request_AddAgentHeader_b9750(self);
     headerFrame[0] = wstr_ApplicationJson;

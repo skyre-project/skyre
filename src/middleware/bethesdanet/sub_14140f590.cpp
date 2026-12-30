@@ -24,9 +24,10 @@ extern "C" void sub_1414122d0(char* a, char* b);
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" unsigned long long sub_14140f590(long long* allocator /* src: GUESS (medium) */, long long a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_14140f590(long long* allocator /* src: GUESS (medium) */, long long place /* src: GUESS (medium) */) {
     long long oldBegin = allocator[0];
-    long long insertOffset = a2 - oldBegin;
+    long long insertOffset = place - oldBegin;
     long long oldSize = (allocator[1] - oldBegin) >> 6;
     if (oldSize == 0x3FFFFFFFFFFFFFFLL)
         std_vector_Xlen_121c0((void*)oldBegin);
@@ -43,35 +44,35 @@ extern "C" unsigned long long sub_14140f590(long long* allocator /* src: GUESS (
     }
     unsigned long long elementCount = newCapacity;
     unsigned long long byteCount = newCapacity << 6;
-    long long v12 = (long long)g_bnet_ModDetails_dtor_pItem(byteCount);
-    long long copy = v12;
-    long long v24 = 0;
-    long long v26 = 0;
+    long long newBuffer = (long long)g_bnet_ModDetails_dtor_pItem(byteCount);
+    long long copy = newBuffer;
+    long long inserted = 0;
+    long long afterNew = 0;
     unsigned long long alignedOffset = (unsigned long long)insertOffset & 0xFFFFFFFFFFFFFFC0ULL;
     try {
-        copy = v12;
+        copy = newBuffer;
         alignedOffset = (unsigned long long)insertOffset & 0xFFFFFFFFFFFFFFC0ULL;
-        Struct_14140f590_v15* entry = (Struct_14140f590_v15*)((long long)alignedOffset + v12);
+        Struct_14140f590_v15* entry = (Struct_14140f590_v15*)((long long)alignedOffset + newBuffer);
         long long unk40 = (long long)&entry->unk40;
-        v26 = unk40;
+        afterNew = unk40;
         entry->unk00 = 0;
         entry->unk08 = 0;
         entry->unk10 = 0;
         entry->unk18 = 0;
         entry->unk20 = 0;
-        entry->unk08 = *(long long*)((long long)alignedOffset + v12);
-        v24 = (long long)entry;
+        entry->unk08 = *(long long*)((long long)alignedOffset + newBuffer);
+        inserted = (long long)entry;
         long long oldEnd = allocator[1];
         long long reloadedBegin = allocator[0];
-        if (a2 == oldEnd) {
-            std_Uninitialized_move_0x40((void*)reloadedBegin, (void*)oldEnd, (void*)v12, allocator);
+        if (place == oldEnd) {
+            std_Uninitialized_move_0x40((void*)reloadedBegin, (void*)oldEnd, (void*)newBuffer, allocator);
         } else {
-            std_Uninitialized_move_0x40((void*)reloadedBegin, (void*)a2, (void*)v12, allocator);
-            v24 = copy;
-            std_Uninitialized_move_0x40((void*)a2, (void*)allocator[1], (void*)unk40, allocator);
+            std_Uninitialized_move_0x40((void*)reloadedBegin, (void*)place, (void*)newBuffer, allocator);
+            inserted = copy;
+            std_Uninitialized_move_0x40((void*)place, (void*)allocator[1], (void*)unk40, allocator);
         }
     } catch (...) {
-        sub_141411da0(allocator, v24, v26);
+        sub_141411da0(allocator, inserted, afterNew);
         sub_1414122d0((char*)allocator, (char*)elementCount);
         throw;
     }

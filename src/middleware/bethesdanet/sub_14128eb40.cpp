@@ -5,9 +5,9 @@
 extern "C" __declspec(dllimport) int mbsrtowcs_s(size_t* retval, wchar_t* dst, size_t size,
                                                  const char** psrc, size_t len, void* ps);
 
-extern "C" size_t sub_14128eb40(wchar_t* Dst, size_t Size, char* a3, size_t N) {
+extern "C" size_t sub_14128eb40(wchar_t* Dst, size_t Size, char* source /* src: GUESS (medium) */, size_t N) {
     size_t Retval = 0;
-    char* PSrc = a3;
+    char* PSrc = source;
     if (mbsrtowcs_s(&Retval, Dst, Size, (const char**)&PSrc, N, nullptr))
         return -1;
     return Retval - 1;

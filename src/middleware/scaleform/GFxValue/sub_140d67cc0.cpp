@@ -24,6 +24,7 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, unsigned long long, void*);  // 140d0dd80
 extern "C" void GASArrayObject_Resize(char* self, unsigned int idx);  // 140d6d6a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d67cc0(GASFnCall* fnCall) {
     char r = 0;
     if (GASFnCall_CheckThisPtr(fnCall, 7)) {
@@ -33,9 +34,9 @@ extern "C" char sub_140d67cc0(GASFnCall* fnCall) {
         *(char*)&thisArray->unk94 = 0;
         GASValue* result = fnCall->Result;
         if (n) {
-            void* v7 = *(void**)(thisArray->unk70 + (long long)n * 8 - 8);
-            if (v7) {
-                GASValue_assign((unsigned char*)result, (unsigned char*)v7);
+            void* lastElement = *(void**)(thisArray->unk70 + (long long)n * 8 - 8);
+            if (lastElement) {
+                GASValue_assign((unsigned char*)result, (unsigned char*)lastElement);
             } else {
                 GASValue_DropRefs((unsigned char*)result);
                 result->T = 0;

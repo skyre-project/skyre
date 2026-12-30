@@ -91,7 +91,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
 
-extern "C" void sub_1410d3b80(hkpHeightFieldAgent* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProcessCollisionInput* a4, hkpProcessCollisionOutput* a5) {
+extern "C" void sub_1410d3b80(hkpHeightFieldAgent* agent /* src: GUESS (medium) */, hkpCdBody* cdBodyOne /* src: GUESS (medium) */, hkpCdBody* cdBodyTwo /* src: GUESS (medium) */, hkpProcessCollisionInput* collInput /* src: GUESS (medium) */, hkpProcessCollisionOutput* collOutput /* src: GUESS (medium) */) {
     Struct_1410d3b80_tlsTimer* tlsTimer = (Struct_1410d3b80_tlsTimer*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d3b80_curTimer* curTimer = (Struct_1410d3b80_curTimer*)tlsTimer->unk08;
     if ((uint64_t)curTimer < tlsTimer->unk18) {
@@ -100,12 +100,12 @@ extern "C" void sub_1410d3b80(hkpHeightFieldAgent* a1, hkpCdBody* a2, hkpCdBody*
         tlsTimer->unk08 = (uint64_t)&curTimer->unk10;
     }
 
-    uintptr_t bodyA = (uintptr_t)a2->shape;
-    uintptr_t bodyB = (uintptr_t)a3->shape;
+    uintptr_t bodyA = (uintptr_t)cdBodyOne->shape;
+    uintptr_t bodyB = (uintptr_t)cdBodyTwo->shape;
     __m128 xform[4];
-    hkTransform_setMulInverseMul_a4460(xform, (const __m128*)a3->motion, (const __m128*)a2->motion);
+    hkTransform_setMulInverseMul_a4460(xform, (const __m128*)cdBodyTwo->motion, (const __m128*)cdBodyOne->motion);
 
-    int numSpheres = a1->contactPointId.size;
+    int numSpheres = agent->contactPointId.size;
     hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int allocSize = (numSpheres * 16 + 0x7F) & ~0x7F;
     char* buf1 = (char*)lifo1->stack.cur;
@@ -116,7 +116,7 @@ extern "C" void sub_1410d3b80(hkpHeightFieldAgent* a1, hkpCdBody* a2, hkpCdBody*
         lifo1->stack.cur = next1;
     }
 
-    uint16_t* ids = a1->contactPointId.items;
+    uint16_t* ids = agent->contactPointId.items;
     __m128* spheres = (*(__m128 * (__fastcall**)(uintptr_t, char*))(*(uintptr_t*)bodyA + 0x60))(bodyA, buf1);
 
     __m128 col0 = xform[0];
@@ -154,11 +154,11 @@ extern "C" void sub_1410d3b80(hkpHeightFieldAgent* a1, hkpCdBody* a2, hkpCdBody*
     QueryIn qin;
     qin.pts = (__m128*)buf1;
     qin.count = numSpheres;
-    qin.maxDist = a4->tolerance;
+    qin.maxDist = collInput->tolerance;
     (*(void(__fastcall**)(uintptr_t, QueryIn*, char*))(*(uintptr_t*)bodyB + 0x58))(bodyB, &qin, buf2);
 
     __m128* outPtr = (__m128*)buf2;
-    float tolerance = a4->tolerance;
+    float tolerance = collInput->tolerance;
     if (lastIdx >= 0) {
         __m128 signMask = _mm_set_ss(kMask_AllS_copy3);
         intptr_t bufDiff = buf1 - buf2;
@@ -166,19 +166,19 @@ extern "C" void sub_1410d3b80(hkpHeightFieldAgent* a1, hkpCdBody* a2, hkpCdBody*
             if (tolerance < ((float*)outPtr)[3]) {
                 uint16_t id = *ids;
                 if (id != 0xFFFF) {
-                    uintptr_t mgr = (uintptr_t)a1->contactMgr;
+                    uintptr_t mgr = (uintptr_t)agent->contactMgr;
                     ((void (*)(uintptr_t, uint32_t, uintptr_t))(*(hkpContactMgr_vtbl**)mgr)->removeContactPointImpl)(
-                        mgr, id, (uintptr_t)a5->constraintOwner);
+                        mgr, id, (uintptr_t)collOutput->constraintOwner);
                     *ids = 0xFFFF;
                 }
             } else {
-                __m128* dst = (__m128*)a5->firstFreeContactPoint;
+                __m128* dst = (__m128*)collOutput->firstFreeContactPoint;
                 __m128 rad = _mm_load_ss((const float*)&((Struct_1410d3b80_outPtr*)((char*)outPtr + bufDiff))->unk0C[0]);
                 rad = _mm_xor_ps(rad, signMask);
                 __m128 dir = *outPtr;
                 __m128 pt = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(rad, rad, 0x00), dir), *(__m128*)((char*)outPtr + bufDiff));
 
-                const __m128* bTrans = (const __m128*)a3->motion;
+                const __m128* bTrans = (const __m128*)cdBodyTwo->motion;
                 *dst = _mm_add_ps(
                     _mm_add_ps(
                         _mm_mul_ps(_mm_shuffle_ps(pt, pt, 0x55), bTrans[1]),
@@ -187,7 +187,7 @@ extern "C" void sub_1410d3b80(hkpHeightFieldAgent* a1, hkpCdBody* a2, hkpCdBody*
                         _mm_mul_ps(_mm_shuffle_ps(pt, pt, 0xAA), bTrans[2]),
                         bTrans[3]));
 
-                const __m128* bTrans2 = (const __m128*)a3->motion;
+                const __m128* bTrans2 = (const __m128*)cdBodyTwo->motion;
                 dst[1] = _mm_add_ps(
                     _mm_add_ps(
                         _mm_mul_ps(_mm_shuffle_ps(dir, dir, 0x55), bTrans2[1]),
@@ -197,14 +197,14 @@ extern "C" void sub_1410d3b80(hkpHeightFieldAgent* a1, hkpCdBody* a2, hkpCdBody*
                 ((uint32_t*)&dst[1])[3] = ((uint32_t*)outPtr)[3];
 
                 if (*ids == 0xFFFF) {
-                    hkpContactMgr* mgr = a1->contactMgr;
-                    uint16_t newId = mgr->addContactPointImpl(a2, a3, a4, a5, 0, dst);
+                    hkpContactMgr* mgr = agent->contactMgr;
+                    uint16_t newId = mgr->addContactPointImpl(cdBodyOne, cdBodyTwo, collInput, collOutput, 0, dst);
                     *ids = newId;
                     if (newId == 0xFFFF) {
                         goto skip_advance;
                     }
                 }
-                *(uintptr_t*)&a5->firstFreeContactPoint += 0x30;
+                *(uintptr_t*)&collOutput->firstFreeContactPoint += 0x30;
             skip_advance:
                 ((uint32_t*)&dst[2])[0] = *ids;
             }

@@ -29,26 +29,26 @@ __forceinline void WriteByte(Stream* s, uint8_t b) {
 }
 }  // namespace
 
-extern "C" uint64_t sub_140e80c30(Stream* a1, uint32_t a2) {
-    uint8_t first = a2 << 2;
-    if (a2 <= 0x3F) {
-        WriteByte(a1, first);
+extern "C" uint64_t sub_140e80c30(Stream* stream /* src: GUESS (medium) */, uint32_t number /* src: GUESS (medium) */) {
+    uint8_t first = number << 2;
+    if (number <= 0x3F) {
+        WriteByte(stream, first);
         return 1;
     }
-    if (a2 <= 0x3FFF) {
-        WriteByte(a1, first | 1);
-        WriteByte(a1, a2 >> 6);
+    if (number <= 0x3FFF) {
+        WriteByte(stream, first | 1);
+        WriteByte(stream, number >> 6);
         return 2;
     }
-    if (a2 <= 0x3FFFFF) {
-        WriteByte(a1, first | 2);
-        WriteByte(a1, a2 >> 6);
-        WriteByte(a1, a2 >> 14);
+    if (number <= 0x3FFFFF) {
+        WriteByte(stream, first | 2);
+        WriteByte(stream, number >> 6);
+        WriteByte(stream, number >> 14);
         return 3;
     }
-    WriteByte(a1, first | 3);
-    WriteByte(a1, a2 >> 6);
-    WriteByte(a1, a2 >> 14);
-    WriteByte(a1, a2 >> 22);
+    WriteByte(stream, first | 3);
+    WriteByte(stream, number >> 6);
+    WriteByte(stream, number >> 14);
+    WriteByte(stream, number >> 22);
     return 4;
 }

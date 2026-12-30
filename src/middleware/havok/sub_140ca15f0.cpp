@@ -25,17 +25,18 @@ extern "C" int extractAndAdvance_int(char* p, int* pv);  // 140ca17b0
 extern "C" long long extractAndAdvanceString(char* p, int* pv);  // 140ca17c0
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140ca15f0(hkPackfileSectionHeader* self, char* sectionBegin, ArrData* exports) {
     long long unk24 = self->exportsOffset;
     long long result = (unsigned)(self->importsOffset - (int)unk24);
-    int v12 = 0;
+    int readPos = 0;
     char* i = sectionBegin + unk24;
-    for (; v12 < (int)result; result = (unsigned)(self->importsOffset - self->exportsOffset)) {
-        result = extractAndAdvance_int(i, &v12);
+    for (; readPos < (int)result; result = (unsigned)(self->importsOffset - self->exportsOffset)) {
+        result = extractAndAdvance_int(i, &readPos);
         long long savedResult = (int)result;
         if ((int)result == -1)
             break;
-        long long unk00 = extractAndAdvanceString(i, &v12);
+        long long unk00 = extractAndAdvanceString(i, &readPos);
         if (exports->count == (int)(exports->cap & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, exports, 0x10);
         Struct_140ca15f0_v11* entry = &((Struct_140ca15f0_v11*)exports->data)[(int)(exports->count)++];

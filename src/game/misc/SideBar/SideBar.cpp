@@ -967,11 +967,11 @@ create:
     struct {
         long long z;
         float a, b;
-    } v29;  // src: GUESS (medium) (notification payload)
-    v29.z = 0;
-    v29.a = x;
-    v29.b = y;
-    (*(void (**)(Node*, void*))(*(char**)n + 0x40))(n, &v29);
+    } textExtent;  // src: GUESS (medium) (notification payload)
+    textExtent.z = 0;
+    textExtent.a = x;
+    textExtent.b = y;
+    (*(void (**)(Node*, void*))(*(char**)n + 0x40))(n, &textExtent);
     if (n->mode != 1) {
         void* c = n->cache;  // src: GUESS (medium) (old cached data)
         if (c) GRefCountNTSImpl_Release(c);

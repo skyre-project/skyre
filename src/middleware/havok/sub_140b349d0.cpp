@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140b349d0_DAT_1420bce00) == 0x28, "Struct_140b349d0_
 
 extern "C" int hkString_snprintf(char* buf, int n, const char* fmt, ...);  // 140aa57b0
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
-extern "C" void* hkStringBuf_ctor_ad470(void* a1, const char* s0, const char* s1, const char* s2, long long s3, long long s4, long long s5);  // 140aad470
+extern "C" void* hkStringBuf_ctor_ad470(void* builder, const char* s0, const char* s1, const char* s2, long long s3, long long s4, long long s5);  // 140aad470
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(void* self, const char* str);  // 140aaf000
 extern "C" Struct_140aaf000* hkOstream_isOk(void* self, void* a2);  // 140aaf2f0

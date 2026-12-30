@@ -18,8 +18,8 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" const void** std_string_Reallocate_grow_by_append(const void** Src, unsigned long long extraSize, long long a3, const void* text, size_t Size);  // 140115830
 extern "C" void** Json_StyledWriter_dtor_7cb00(unsigned long long* self);  // 140a7cb00
 extern "C" void* Json_StyledWriter_writeCommentAfterValueOnSameLine(char* writer, char* a2);  // 140a92bd0
-extern "C" void Json_StyledWriter_writeCommentBeforeValue(Writer* self, char* a2);  // 140a93320
-extern "C" void Json_StyledWriter_writeValue(void* self, char* a2);  // 140a94cc0
+extern "C" void Json_StyledWriter_writeCommentBeforeValue(Writer* self, char* comment);  // 140a93320
+extern "C" void Json_StyledWriter_writeValue(void* self, char* node);  // 140a94cc0
 
 namespace {
 
@@ -66,12 +66,12 @@ struct StyledWriter {
 
 }  // namespace
 
-extern "C" u64* sub_140a8f610(char* a1, u64* a2) {
+extern "C" u64* sub_140a8f610(char* root /* src: GUESS (medium) */, u64* result /* src: GUESS (medium) */) {
     StyledWriter writer;
 
-    Json_StyledWriter_writeCommentBeforeValue((Writer*)&writer, a1);
-    Json_StyledWriter_writeValue(&writer, a1);
-    Json_StyledWriter_writeCommentAfterValueOnSameLine((char*)&writer, a1);
+    Json_StyledWriter_writeCommentBeforeValue((Writer*)&writer, root);
+    Json_StyledWriter_writeValue(&writer, root);
+    Json_StyledWriter_writeCommentAfterValueOnSameLine((char*)&writer, root);
 
     u64 sz = writer.document.size;
     u64 cap = writer.document.res;
@@ -87,6 +87,6 @@ extern "C" u64* sub_140a8f610(char* a1, u64* a2) {
         std_string_Reallocate_grow_by_append((const void**)&writer.document, 1, 0, "\n", 1);
     }
 
-    std_string_ctor_0cbc0(a2, (u64*)&writer.document);
-    return a2;
+    std_string_ctor_0cbc0(result, (u64*)&writer.document);
+    return result;
 }

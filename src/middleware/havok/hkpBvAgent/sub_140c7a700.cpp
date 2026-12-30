@@ -104,6 +104,7 @@ struct alignas(16) Coll {
 static_assert(sizeof(Coll) == 0x40, "hkpSimpleClosestContactCollector");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c7a700(hkpBvAgent* self, hkpCdBody* bodyA, hkpCdBody* bodyB /* src: LE_MAP */, hkpLinearCastCollisionInput* input, hkpCdPointCollector* collector /* src: LE_MAP */, hkpCdPointCollector* startCollector /* src: LE_MAP */) {
     Struct_140c7a700_Value* Value = (Struct_140c7a700_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c7a700_v11* unk08 = (Struct_140c7a700_v11*)Value->unk08;
@@ -136,15 +137,15 @@ extern "C" void* sub_140c7a700(hkpBvAgent* self, hkpCdBody* bodyA, hkpCdBody* bo
             timerCommand->unk08 = childTimeStamp;
             monitorStream->unk08 = &timerCommand->unk10;
         }
-        Struct_140c7a700_p19* p19 = shape->unk30;
-        ctx.hit = p19;
+        Struct_140c7a700_p19* childShape = shape->unk30;
+        ctx.hit = childShape;
         ctx.m8 = 0;
         if (self->childAgent == nullptr) {
             hkpCollisionDispatcher* dispatcher = input->dispatcher;
             char* unk6B0 = (char*)&dispatcher->agent2TypesPred;
             if (!input->createPredictiveAgents)
                 unk6B0 = (char*)&dispatcher->agent2Types;
-            unsigned char idx = *(unsigned char*)(unk6B0 + (long long)((int)bodyB->shape->type) + 0x20LL * p19->unk18);
+            unsigned char idx = *(unsigned char*)(unk6B0 + (long long)((int)bodyB->shape->type) + 0x20LL * childShape->unk18);
             *(void**)&self->childAgent = (*(void* (**)(void*, void*, void*, void*))((char*)dispatcher + 0x28LL * idx + 0xAB0))(&ctx, bodyB, input, self->contactMgr);
         }
         hkpCollisionAgent* obj4 = self->childAgent;

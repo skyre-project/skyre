@@ -24,19 +24,20 @@ struct TeardownGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1417b2b10() {
     TeardownGuard g = { (char*)&g_LogWriteThread };
     g_LogWriteThread = (void*)LogWriteThread_vftable;
     DAT_14332fde0 = 0;
     while (DAT_14332fde1)
         Sleep(0x14);
-    Opaque_1417b2b10_v0* v0 = (Opaque_1417b2b10_v0*)(DAT_14332fdf0);
-    if (v0) {
+    Opaque_1417b2b10_v0* threadBuf = (Opaque_1417b2b10_v0*)(DAT_14332fdf0);
+    if (threadBuf) {
         BSTArrayHeapAllocator_Deallocate((void**)&DAT_14332fdf0);
         LogWriteThread_ctor_static_BSTArrayBase = 0;
-        v0 = (Opaque_1417b2b10_v0*)(DAT_14332fdf0);
+        threadBuf = (Opaque_1417b2b10_v0*)(DAT_14332fdf0);
     }
-    if (v0) {
+    if (threadBuf) {
         BSTArrayHeapAllocator_Deallocate((void**)&DAT_14332fdf0);
         LogWriteThread_ctor_static_BSTArrayBase = 0;
     }

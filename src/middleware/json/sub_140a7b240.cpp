@@ -58,8 +58,8 @@ static_assert(sizeof(Struct_140a7b240_a2) == 0x10, "Struct_140a7b240_a2 layout")
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 
-extern "C" void* sub_140a7b240(Struct_140a7b240_a1* a1v, Struct_140a7b240_a2* featuresParam /* src: GUESS (medium) */) {
-    Struct_140a7b240_a1* json = a1v;
+extern "C" void* sub_140a7b240(Struct_140a7b240_a1* jsonDoc /* src: GUESS (medium) */, Struct_140a7b240_a2* featuresParam /* src: GUESS (medium) */) {
+    Struct_140a7b240_a1* json = jsonDoc;
     Struct_140a7b240_a2* features = featuresParam;
     json->unk00 = 0;
     json->unk08 = 0;

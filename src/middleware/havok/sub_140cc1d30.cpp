@@ -139,88 +139,89 @@ __forceinline void query(void* self, void* a, void* b, void* in, void* coll) {
 }
 }  // namespace
 
-extern "C" void sub_140cc1d30(void* self, hkpCdBody* a1, char* a2, Struct_140cc1d30_a3* a3, hkpCdPointCollector* a4, char* a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140cc1d30(void* self, hkpCdBody* cdBody /* src: GUESS (low) */, char* shapeKey /* src: GUESS (low) */, Struct_140cc1d30_a3* castQuery /* src: GUESS (low) */, hkpCdPointCollector* pointSink /* src: GUESS (low) */, char* eventSink /* src: GUESS (low) */) {
     alignas(16) __m128 q[6];  // query input copy (rbp+0x10)
     alignas(16) Collector c1;  // rbp+0xb0
-    alignas(16) char v65[0xb0];  // rbp+0x110, moved copy of body A's motion
+    alignas(16) char movedMotion[0xb0];  // rbp+0x110, moved copy of body A's motion
     alignas(16) Collector c2;  // rbp-0x50
     Wrap wrap;  // rbp-0x70
     Event ev;
-    q[0] = *(__m128*)a3;
-    q[1] = *(__m128*)&a3->unk10;
-    q[2] = *(__m128*)a3->unk20;
-    q[3] = *(__m128*)a3->unk30;
-    q[4] = *(__m128*)a3->unk40;
-    q[5] = *(__m128*)a3->unk50;
-    *(float*)&q[1] = *(float*)&q[1] + a3->unk74;
+    q[0] = *(__m128*)castQuery;
+    q[1] = *(__m128*)&castQuery->unk10;
+    q[2] = *(__m128*)castQuery->unk20;
+    q[3] = *(__m128*)castQuery->unk30;
+    q[4] = *(__m128*)castQuery->unk40;
+    q[5] = *(__m128*)castQuery->unk50;
+    *(float*)&q[1] = *(float*)&q[1] + castQuery->unk74;
     initColl(&c1);
     ((Struct_140cc1d30_q*)(&q[0]))->unk0C = 1;
-    query(self, a1, a2, q, &c1);
+    query(self, cdBody, shapeKey, q, &c1);
     if (c1.hit == 0) return;
 
     float w = ((Struct_140cc1d30_c1*)(&c1))->unk2C;
-    __m128 v19 = c1.pos;
-    alignas(16) __m128 v18 = c1.normal;
-    ((Struct_140cc1d30_v18*)(&v18))->unk0C = w;
-    if (w < a3->unk10 && a5) {
-        ev.a = v19;
-        ev.b = v18;
-        ev.o1 = a1;
-        ev.o2 = a2;
-        ev.c = v18;
-        fire(a5, &ev);
+    __m128 contactPos = c1.pos;
+    alignas(16) __m128 contactNormal = c1.normal;
+    ((Struct_140cc1d30_v18*)(&contactNormal))->unk0C = w;
+    if (w < castQuery->unk10 && eventSink) {
+        ev.a = contactPos;
+        ev.b = contactNormal;
+        ev.o1 = cdBody;
+        ev.o2 = shapeKey;
+        ev.c = contactNormal;
+        fire(eventSink, &ev);
     }
-    float dot = sum3(_mm_mul_ps(*(__m128*)a3->unk60, v18));
-    float v24 = w + dot;
-    if (v24 > 0.0f) return;
-    if (dot + a3->unk70 >= 0.0f) return;
-    if (!(w > *(float*)a3->unk78)) {
+    float dot = sum3(_mm_mul_ps(*(__m128*)castQuery->unk60, contactNormal));
+    float sepDepth = w + dot;
+    if (sepDepth > 0.0f) return;
+    if (dot + castQuery->unk70 >= 0.0f) return;
+    if (!(w > *(float*)castQuery->unk78)) {
         if (w > 0.0f) {
-            float t0 = w / (w - v24);
-            if (t0 > a4->earlyOutDistance) return;
-            ((Struct_140cc1d30_v18*)(&v18))->unk0C = t0;
+            float t0 = w / (w - sepDepth);
+            if (t0 > pointSink->earlyOutDistance) return;
+            ((Struct_140cc1d30_v18*)(&contactNormal))->unk0C = t0;
         } else {
-            *(int*)&((Struct_140cc1d30_v18*)(&v18))->unk0C = 0;
+            *(int*)&((Struct_140cc1d30_v18*)(&contactNormal))->unk0C = 0;
         }
-        ev.a = v19;
-        ev.b = v18;
-        ev.o1 = a1;
-        ev.o2 = a2;
-        ev.c = v18;
-        fire(a4, &ev);
+        ev.a = contactPos;
+        ev.b = contactNormal;
+        ev.o1 = cdBody;
+        ev.o2 = shapeKey;
+        ev.c = contactNormal;
+        fire(pointSink, &ev);
         return;
     }
 
     initColl(&c2);
-    float tcur = w / (w - v24);
-    ((Struct_140cc1d30_v18*)(&v18))->unk0C = tcur;
-    sub_140cc24f0(v65, a1->motion);
-    wrap.obj = v65;
-    wrap.base = (char*)a1->shape;
-    wrap.owner = a1;
+    float tcur = w / (w - sepDepth);
+    ((Struct_140cc1d30_v18*)(&contactNormal))->unk0C = tcur;
+    sub_140cc24f0(movedMotion, cdBody->motion);
+    wrap.obj = movedMotion;
+    wrap.base = (char*)cdBody->shape;
+    wrap.owner = cdBody;
     wrap.idx = 0xffffffff;
-    int edi = ((Struct_140cc1d30_unk78*)a3->unk78)->unk04 - 1;
+    int edi = ((Struct_140cc1d30_unk78*)castQuery->unk78)->unk04 - 1;
     if (edi >= 0) {
         for (;;) {
-            __m128 base = *(__m128*)((Struct_140cc1d30_motion*)a1->motion)->unk30;
-            __m128 step = _mm_mul_ps(_mm_shuffle_ps(v18, v18, 0xff), *(__m128*)a3->unk60);
+            __m128 base = *(__m128*)((Struct_140cc1d30_motion*)cdBody->motion)->unk30;
+            __m128 step = _mm_mul_ps(_mm_shuffle_ps(contactNormal, contactNormal, 0xff), *(__m128*)castQuery->unk60);
             c2.hit = 0;
             ((Struct_140cc1d30_c2*)(&c2))->unk2C = 0x7f7fffee;
             ((Struct_140cc1d30_c2*)(&c2))->unk08 = 0x7f7fffee;
-            *(__m128*)((Struct_140cc1d30_motion*)v65)->unk30 = _mm_add_ps(step, base);
-            query(self, &wrap, a2, q, &c2);
+            *(__m128*)((Struct_140cc1d30_motion*)movedMotion)->unk30 = _mm_add_ps(step, base);
+            query(self, &wrap, shapeKey, q, &c2);
             __m128 nrm = c2.normal;
-            float d = sum3(_mm_mul_ps(*(__m128*)a3->unk60, nrm));
+            float d = sum3(_mm_mul_ps(*(__m128*)castQuery->unk60, nrm));
             if (d >= 0.0f) return;
             float w2 = *(float*)&((Struct_140cc1d30_c2*)(&c2))->unk2C;
             float ndv = -d;
             if ((tcur * ndv) + w2 > ndv) return;
             tcur = (w2 / ndv) + tcur;
-            if (tcur > a4->earlyOutDistance) return;
-            v19 = c2.pos;
-            v18 = nrm;
-            ((Struct_140cc1d30_v18*)(&v18))->unk0C = tcur;
-            if (!(w2 > *(float*)a3->unk78))
+            if (tcur > pointSink->earlyOutDistance) return;
+            contactPos = c2.pos;
+            contactNormal = nrm;
+            ((Struct_140cc1d30_v18*)(&contactNormal))->unk0C = tcur;
+            if (!(w2 > *(float*)castQuery->unk78))
                 break;
             if (--edi < 0)
                 break;
@@ -228,13 +229,13 @@ extern "C" void sub_140cc1d30(void* self, hkpCdBody* a1, char* a2, Struct_140cc1
     }
     __m128 b;
     if (((Struct_140cc1d30_q*)(&q[0]))->unk08 != 0)
-        b = _mm_shuffle_ps(c2.info, _mm_unpackhi_ps(c2.info, v18), 0xc4);
+        b = _mm_shuffle_ps(c2.info, _mm_unpackhi_ps(c2.info, contactNormal), 0xc4);
     else
-        b = v18;
-    ev.a = v19;
+        b = contactNormal;
+    ev.a = contactPos;
     ev.b = b;
-    ev.o1 = a1;
-    ev.o2 = a2;
+    ev.o1 = cdBody;
+    ev.o2 = shapeKey;
     ev.c = b;
-    fire(a4, &ev);
+    fire(pointSink, &ev);
 }

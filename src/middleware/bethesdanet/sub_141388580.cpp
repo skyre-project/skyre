@@ -15,7 +15,7 @@ typedef void* (*FnPtr)(unsigned long long);
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 extern "C" void bnet_SharedState_Lock_879b0(void* self, void* out);  // 1413879b0
 
-extern "C" FnPtr sub_141388580(Struct_141388580_a1* self /* src: GUESS (medium) */, unsigned long long* a2) {
+extern "C" FnPtr sub_141388580(Struct_141388580_a1* self /* src: GUESS (medium) */, unsigned long long* source /* src: GUESS (medium) */) {
     struct {
         void* obj;
         char* cs;
@@ -24,17 +24,17 @@ extern "C" FnPtr sub_141388580(Struct_141388580_a1* self /* src: GUESS (medium) 
     void* pendingObject = g.obj;
     if (pendingObject) {
         unsigned long long copy[2];
-        copy[0] = a2[0];
-        copy[1] = a2[1];
-        a2[0] = 0;
-        a2[1] = 0;
+        copy[0] = source[0];
+        copy[1] = source[1];
+        source[0] = 0;
+        source[1] = 0;
         (*(void (**)(void*, void*))(*(char**)pendingObject))(pendingObject, copy);
     }
     if (g.cs)
         ((void (*)(void*))bnet_CriticalSection_Unlock)(g.cs + 0x10);
-    FnPtr r = (FnPtr)a2[1];
+    FnPtr r = (FnPtr)source[1];
     if (r)
-        r = (FnPtr)r(a2[0]);
-    a2[0] = 0;
+        r = (FnPtr)r(source[0]);
+    source[0] = 0;
     return r;
 }

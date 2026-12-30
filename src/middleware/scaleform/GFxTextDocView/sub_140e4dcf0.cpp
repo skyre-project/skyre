@@ -13,8 +13,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" BSScaleformMovieLoadRecord* sub_140e4dcf0(GFxTextDocView* self /* src: GUESS (medium) */) {
     if (self->pHighlight == nullptr) {
-        int allocFlags = 0x144;  // src: GUESS (low) passed by pointer to the allocator
-        char* allocated = (char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (char*)self, 0x108, &allocFlags);  // src: GUESS (low)
+        int statId = 0x144;  // src: GUESS (low) passed by pointer to the allocator
+        char* allocated = (char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (char*)self, 0x108, &statId);  // src: GUESS (low)
         BSScaleformMovieLoadSubTask* obj = (BSScaleformMovieLoadSubTask*)allocated;  // src: GUESS (medium) new object, NULL on allocation failure
         if (allocated) {
             sub_140e75ec0(allocated);  // src: GUESS (low)

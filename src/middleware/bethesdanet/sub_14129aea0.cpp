@@ -42,19 +42,20 @@ extern "C" void* bnet_CallbackParams_ctor_99b10(void* buf, void* other);  // 141
 extern "C" void BSPlatform_BSAsyncRequest_Finish_9b460(void* a, void* b, void* c);  // 14129b460
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14129aea0(Struct_14129aea0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char buf[1120];
     Struct_14129aea0_v4* callbackParams = (Struct_14129aea0_v4*)bnet_CallbackParams_ctor_99b10(buf, other);
-    void* v5 = ((void**)callbackParams)[3];
-    if (!v5) {
+    void* payloadPtr = ((void**)callbackParams)[3];
+    if (!payloadPtr) {
         Struct_14129aea0_v6* message = (Struct_14129aea0_v6*)((void**)callbackParams)[1];
         char* unk20 = (char*)*(void**)message;
         if (((void**)message)[2] == *(void**)message)
             unk20 = (char*)&message->unk20;
         BSString_Set_0d710((BSStr*)&self->unk08->unk98, unk20, 0);
-        v5 = ((void**)callbackParams)[3];
+        payloadPtr = ((void**)callbackParams)[3];
     }
-    BSPlatform_BSAsyncRequest_Finish_9b460(((void**)callbackParams)[0], v5, &callbackParams->unk20);
+    BSPlatform_BSAsyncRequest_Finish_9b460(((void**)callbackParams)[0], payloadPtr, &callbackParams->unk20);
     void* result = ((void**)callbackParams)[2];
     if (result)
         result = ((void* (*)(void*))result)(((void**)callbackParams)[1]);

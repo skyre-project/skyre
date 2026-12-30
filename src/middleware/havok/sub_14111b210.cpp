@@ -133,21 +133,22 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* ptr, int n0);  // 140aa3430
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" char* sub_14111bc50(void* out, float collinearTolerance, void* hullA, void* hullB, void* merged);
-extern "C" void hkGeomConvexHullBuilder_getCommonTangent(void* a1, void* a2, void* a3, __m128* direction);  // 14111c0e0
-extern "C" void hkGeomConvexHullBuilder_findWeightedNeighbours(void* tolerances, void* a2, void* a3, short a4, void* a5, void* a6, void* a7, RefSlot* neighboursOut);  // 14111c4f0
-extern "C" void sub_14111cb00(Struct_14111b210* tolerances, void* vertices, void* referenceNormal, short a4, void* a5, void* segmentEnd, void* segmentStart, RefSlot* a8, RefSlot* a9);
+extern "C" void hkGeomConvexHullBuilder_getCommonTangent(void* meshA, void* meshB, void* pairOut, __m128* direction);  // 14111c0e0
+extern "C" void hkGeomConvexHullBuilder_findWeightedNeighbours(void* tolerances, void* hullCtx, void* tangentPlane, short pivotVert, void* edgeRec, void* tangentStart, void* tangentEnd, RefSlot* neighboursOut);  // 14111c4f0
+extern "C" void sub_14111cb00(Struct_14111b210* tolerances, void* vertices, void* referenceNormal, short refVert, void* pairPtr, void* segmentEnd, void* segmentStart, RefSlot* slotA, RefSlot* slotB);
 extern "C" void sub_14111ce80(void* parameters, void* line, RefSlot* neighboursA, RefSlot* neighboursB, void* lines);
 extern "C" void* hkGeomConvexHullBuilder_findWrapping(void* hullA, void* hullB, void* lines, void* wrapping);  // 14111d170
 extern "C" void hkGeomConvexHullBuilder_createMergedHull(void* hullA, void* hullB, void* wrapping, void* merged);  // 14111da30
 extern "C" void EdgeEntryLess();  // 14111f770
 extern "C" void hkAlgorithm_quickSortRecursive_EdgeEntry(void* data, int low, unsigned int high, void* cmp);  // 14111f790
 
-extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (medium) */, Struct_14111b210_a2* hullA /* src: GUESS (medium) */, Struct_14111b210_a3* hullB /* src: GUESS (medium) */, uint64_t* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (medium) */, Struct_14111b210_a2* hullA /* src: GUESS (medium) */, Struct_14111b210_a3* hullB /* src: GUESS (medium) */, uint64_t* keyOut /* src: GUESS (low) */) {
     int iter = 0;
-    *a4 = hullA->unk00;
-    if (*sub_14111bc50(&iter, tolerances->unk08, hullA, hullB, a4))
+    *keyOut = hullA->unk00;
+    if (*sub_14111bc50(&iter, tolerances->unk08, hullA, hullB, keyOut))
         return 0;
 
     uint64_t baseVerts = hullA->unk00;
@@ -228,21 +229,21 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
                     slotB.data = slotB.storage;
                     slotB.capAndFlags = 0x80000040;
 
-                    uint16_t* p0 = entry->p0;
-                    uint16_t* p1 = entry->p1;
-                    uint16_t** p2 = entry->p2;
+                    uint16_t* vertIdxA = entry->p0;
+                    uint16_t* vertIdxB = entry->p1;
+                    uint16_t** extraIdxs = entry->p2;
 
-                    char* v0Ptr = (char*)&((Struct_14111b210_a6_el*)baseVerts)[(*p0)];
-                    char* v1Ptr = (char*)&((Struct_14111b210_a6_el*)baseVerts)[(*p1)];
+                    char* v0Ptr = (char*)&((Struct_14111b210_a6_el*)baseVerts)[(*vertIdxA)];
+                    char* v1Ptr = (char*)&((Struct_14111b210_a6_el*)baseVerts)[(*vertIdxB)];
 
                     __m128 dirArg;
-                    if (p2) {
-                        __m128* origin = (__m128*)&((Struct_14111b210_a6_el*)baseVerts)[(*p2[0])];
+                    if (extraIdxs) {
+                        __m128* origin = (__m128*)&((Struct_14111b210_a6_el*)baseVerts)[(*extraIdxs[0])];
                         __m128* other = (__m128*)v0Ptr;
                         if ((char*)origin == v0Ptr)
                             other = (__m128*)v1Ptr;
 
-                        __m128 target = *(__m128*)&((Struct_14111b210_a6_el*)baseVerts)[(*p2[1])].unk00[0];
+                        __m128 target = *(__m128*)&((Struct_14111b210_a6_el*)baseVerts)[(*extraIdxs[1])].unk00[0];
                         __m128 d0 = _mm_sub_ps(target, *origin);
                         __m128 d1 = _mm_sub_ps(*other, *origin);
 
@@ -342,7 +343,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
                         dirArg = savedAxis;
                     }
 
-                    hkGeomConvexHullBuilder_findWeightedNeighbours(tolerances, hullA, &dirArg, entry->flags, p0, v0Ptr, v1Ptr, &slotA);
+                    hkGeomConvexHullBuilder_findWeightedNeighbours(tolerances, hullA, &dirArg, entry->flags, vertIdxA, v0Ptr, v1Ptr, &slotA);
                     hkGeomConvexHullBuilder_findWeightedNeighbours(tolerances, hullB, &dirArg, entry->flags, entry->p1, v0Ptr, v1Ptr, &slotB);
                     sub_14111cb00(tolerances, (void*)hullB->unk00, &dirArg, entry->flags, entry, v0Ptr, v1Ptr, &slotA, &slotB);
                     sub_14111ce80(stepParams, entry, &slotA, &slotB, nextList);
@@ -406,7 +407,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (med
 
     allocList.size = 0;
     if (outArr.size != 0) {
-        hkGeomConvexHullBuilder_createMergedHull(hullA, hullB, &outArr, a4);
+        hkGeomConvexHullBuilder_createMergedHull(hullA, hullB, &outArr, keyOut);
         result = 0;
     }
 

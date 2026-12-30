@@ -13,9 +13,10 @@ struct Arr {
     char* data;
 };
 extern "C" int hkxEnvironment_findVariableByName(Arr* a, const char* key);  // 140ca28e0
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140ca23e0(Arr* a, const char* key) {
-    int v2 = hkxEnvironment_findVariableByName(a, key);
-    if (v2 == -1)
+    int varIdx = hkxEnvironment_findVariableByName(a, key);
+    if (varIdx == -1)
         return 0;
-    return ((Struct_140ca23e0_data_el*)a->data)[v2].unk08 & 0xFFFFFFFFFFFFFFFEULL;
+    return ((Struct_140ca23e0_data_el*)a->data)[varIdx].unk08 & 0xFFFFFFFFFFFFFFFEULL;
 }

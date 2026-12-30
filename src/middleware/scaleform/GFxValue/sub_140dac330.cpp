@@ -13,10 +13,10 @@ extern "C" char DAT_141a32550[];
 extern "C" char DAT_141a325d8[];
 extern "C" char DAT_141a32220[];
 
-extern "C" void** sub_140dac330(GASBitmapDataCtorFunction* a1, Opaque_140dac330_a2** str /* src: GUESS (medium) */) {
-    GASCFunctionObject_ctor_16080((void**)a1, (void**)str, (void*)GASBitmapDataCtorFunction_GlobalCtor);
-    *(void**)a1 = DAT_141a32550;
-    a1->unk20 = DAT_141a325d8;
-    GASNameFunction_AddConstMembers(&a1->unk20, (long long*)str, (long long*)DAT_141a32220, 7);
-    return (void**)a1;
+extern "C" void** sub_140dac330(GASBitmapDataCtorFunction* ctorFunction /* src: GUESS (medium) */, Opaque_140dac330_a2** str /* src: GUESS (medium) */) {
+    GASCFunctionObject_ctor_16080((void**)ctorFunction, (void**)str, (void*)GASBitmapDataCtorFunction_GlobalCtor);
+    *(void**)ctorFunction = DAT_141a32550;
+    ctorFunction->unk20 = DAT_141a325d8;
+    GASNameFunction_AddConstMembers(&ctorFunction->unk20, (long long*)str, (long long*)DAT_141a32220, 7);
+    return (void**)ctorFunction;
 }

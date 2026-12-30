@@ -14,19 +14,19 @@ struct Struct_140c02fe0_a2 {
 static_assert(sizeof(Struct_140c02fe0_a2) == 0x60, "Struct_140c02fe0_a2 layout");
 }
 
-extern "C" void sub_140c02fe0(const __m128* a1, __m128* a2) {
-    a2[9] = _mm_setzero_ps();
-    a2[3] = *a1;
-    __m128 v = a2[8];
-    float w4c = ((Struct_140c02fe0_a2*)a2)->unk4C;
+extern "C" void sub_140c02fe0(const __m128* position /* src: GUESS (medium) */, __m128* state /* src: GUESS (medium) */) {
+    state[9] = _mm_setzero_ps();
+    state[3] = *position;
+    __m128 v = state[8];
+    float w4c = ((Struct_140c02fe0_a2*)state)->unk4C;
     __m128 r = _mm_add_ps(
-        _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), a2[1]),
-                   _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), a2[0])),
-        _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), a2[2]));
-    r = _mm_add_ps(r, *a1);
-    a2[6] = a2[7];
-    a2[4] = r;
-    a2[5] = r;
-    ((Struct_140c02fe0_a2*)a2)->unk4C = w4c;
-    ((Struct_140c02fe0_a2*)a2)->unk5C = 0;
+        _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), state[1]),
+                   _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), state[0])),
+        _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), state[2]));
+    r = _mm_add_ps(r, *position);
+    state[6] = state[7];
+    state[4] = r;
+    state[5] = r;
+    ((Struct_140c02fe0_a2*)state)->unk4C = w4c;
+    ((Struct_140c02fe0_a2*)state)->unk5C = 0;
 }

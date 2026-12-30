@@ -85,6 +85,7 @@ struct CallArgs {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c04e70(hkpWorldRayCaster* self, void** broadphase, __m128i* inputArray, int numRays, Struct_140c04e70_a5* filter, void* cache, void* collectorBase, int collectorStriding) {
     Struct_140c04e70_vp* vp = (Struct_140c04e70_vp*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c04e70_c* c = (Struct_140c04e70_c*)vp->unk08;
@@ -95,8 +96,8 @@ extern "C" void* sub_140c04e70(hkpWorldRayCaster* self, void** broadphase, __m12
     }
     char* unk20 = 0;
     *(void**)&self->input = inputArray;
-    char* v16 = filter ? (char*)&filter->unk28 : 0;
-    *(void**)&self->filter = v16;
+    char* filterBase = filter ? (char*)&filter->unk28 : 0;
+    *(void**)&self->filter = filterBase;
     *(void**)&self->collectorBase = collectorBase;
     self->collectorStriding = collectorStriding;
     if (*((char*)((Struct_140c04e70_a3*)inputArray)->unk20) && filter)

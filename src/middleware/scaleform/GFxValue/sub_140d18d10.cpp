@@ -9,12 +9,13 @@ extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d18d10(GASFnCall* fnCall) {
     GASValue* resultValue;
     char result;
     if (fnCall->NArgs >= 1) {
-        char* v3 = GASFnCall_Arg((char*)fnCall, 0);
-        double number = GASValue_ToNumber((Val*)v3, (char*)fnCall->Env);
+        char* argSlot = GASFnCall_Arg((char*)fnCall, 0);
+        double number = GASValue_ToNumber((Val*)argSlot, (char*)fnCall->Env);
         unsigned long long b = *(unsigned long long*)&number;
         if (((b & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL || (b & 0xFFFFFFFFFFFFFULL) == 0) && number != -INFINITY && number != INFINITY) {
             resultValue = fnCall->Result;

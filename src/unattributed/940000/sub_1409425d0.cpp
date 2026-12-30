@@ -32,7 +32,7 @@ struct Struct_1409425d0_self {
 static_assert(sizeof(Struct_1409425d0_self) == 0x58, "Struct_1409425d0_self layout");
 }
 
-extern "C" unsigned int ItemList_Item_GetFilterFlag(void* a1);  // 140915090
+extern "C" unsigned int ItemList_Item_GetFilterFlag(void* entry);  // 140915090
 
 extern "C" void sub_1409425d0(Struct_1409425d0_self* self /* src: GUESS (medium) */, Struct_1409425d0_query* query /* src: GUESS (medium) */) {
     if (self->unk50 != 0)

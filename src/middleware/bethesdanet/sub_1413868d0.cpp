@@ -28,27 +28,28 @@ struct CSGuard {
 };
 }
 
-extern "C" void sub_1413868d0(void** a1) {
-    if (a1[1]) {
-        void* cs = (char*)a1[1] + 0x10;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1413868d0(void** ownedSlot /* src: GUESS (medium) */) {
+    if (ownedSlot[1]) {
+        void* cs = (char*)ownedSlot[1] + 0x10;
         {
             CSGuard g(cs);
-            if (*a1)
-                (*(void (**)(void*))(*(char**)*a1 + 0x38))(*a1);
-            *a1 = 0;
+            if (*ownedSlot)
+                (*(void (**)(void*))(*(char**)*ownedSlot + 0x38))(*ownedSlot);
+            *ownedSlot = 0;
         }
-        Struct_1413868d0_v4* v4 = (Struct_1413868d0_v4*)a1[1];
-        volatile long* rc = (volatile long*)&v4->unk08;
+        Struct_1413868d0_v4* controlBlock = (Struct_1413868d0_v4*)ownedSlot[1];
+        volatile long* rc = (volatile long*)&controlBlock->unk08;
         long old = _InterlockedExchangeAdd(rc, -1);
         if (old - 1 <= 0) {
-            if (v4) {
-                (*(void (**)(void*, int))(v4->unk00))(v4, 0);
+            if (controlBlock) {
+                (*(void (**)(void*, int))(controlBlock->unk00))(controlBlock, 0);
                 if (g_bnet_ModDetails_dtor_pItem) {
                     if (g_bnet_ModDetails_dtor_ptr)
-                        g_bnet_ModDetails_dtor_ptr(v4);
+                        g_bnet_ModDetails_dtor_ptr(controlBlock);
                 }
             }
         }
-        a1[1] = 0;
+        ownedSlot[1] = 0;
     }
 }

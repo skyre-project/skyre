@@ -21,8 +21,8 @@ struct SP {
     Struct_1413c6880_rc* rc;
 };
 
-// Builds three shared-ref pairs on the stack, calls factory, stores result + vfn into a1.
-extern "C" void** sub_1413c6880(void** a1, SP* object /* src: GUESS (low) */, SP* a3, SP* a4, long long callback /* src: GUESS (medium) */) {
+// Builds three shared-ref pairs on the stack, calls factory, stores result + vfn into out.
+extern "C" void** sub_1413c6880(void** out /* src: GUESS (medium) */, SP* object /* src: GUESS (low) */, SP* session /* src: GUESS (medium) */, SP* a4, long long callback /* src: GUESS (medium) */) {
     void* r10 = g_bnet_ModDetails_dtor_pItem(0x23048);
     SP v17, v18, v19;
     v17.p = 0;
@@ -34,11 +34,11 @@ extern "C" void** sub_1413c6880(void** a1, SP* object /* src: GUESS (low) */, SP
     v17.rc = a4->rc;
     v18.p = 0;
     v18.rc = 0;
-    if (a3->rc) {
-        _InterlockedIncrement((volatile long*)(a3->rc)->unk08);
+    if (session->rc) {
+        _InterlockedIncrement((volatile long*)(session->rc)->unk08);
     }
-    v18.p = a3->p;
-    v18.rc = a3->rc;
+    v18.p = session->p;
+    v18.rc = session->rc;
     v19.p = 0;
     v19.rc = 0;
     if (object->rc) {
@@ -46,7 +46,7 @@ extern "C" void** sub_1413c6880(void** a1, SP* object /* src: GUESS (low) */, SP
     }
     v19.p = object->p;
     v19.rc = object->rc;
-    *a1 = bnet_Session_GameAccountLinkResolveRequest_ctor(r10, &v19, &v18, &v17, callback);
-    a1[1] = (void*)bnet_DeleteSessionTokenRequest_c6a50;
-    return a1;
+    *out = bnet_Session_GameAccountLinkResolveRequest_ctor(r10, &v19, &v18, &v17, callback);
+    out[1] = (void*)bnet_DeleteSessionTokenRequest_c6a50;
+    return out;
 }

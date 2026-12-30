@@ -63,21 +63,22 @@ inline void swap12(unsigned* p, unsigned* q) {
 }
 }
 
-extern "C" unsigned long long* sub_140e98530(Struct_140e98530_a1* self /* src: GUESS (medium) */, unsigned long long a2, unsigned long long a3, Struct_140e98530* comparator /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long* sub_140e98530(Struct_140e98530_a1* self /* src: GUESS (medium) */, unsigned long long firstIndex /* src: GUESS (medium) */, unsigned long long endIndex /* src: GUESS (medium) */, Struct_140e98530* comparator /* src: GUESS (medium) */) {
     unsigned long long rangeStack[80];
-    unsigned long long result = a3 - a2;
-    unsigned long long copy = a3;
-    unsigned long long v113 = a2;
-    unsigned long long high = a3;
-    unsigned long long low = a2;
-    if (a3 - a2 >= 2) {
+    unsigned long long result = endIndex - firstIndex;
+    unsigned long long copy = endIndex;
+    unsigned long long rangeLow = firstIndex;
+    unsigned long long high = endIndex;
+    unsigned long long low = firstIndex;
+    if (endIndex - firstIndex >= 2) {
         unsigned long long* cursor = rangeStack;
         while (true) {
-            unsigned long long* v111;
+            unsigned long long* stackCursor;
             long long position;
             long long count;
             while (true) {
-                v111 = cursor;
+                stackCursor = cursor;
                 position = low + 1;
                 if ((long long)(high - low) <= 9)
                     break;
@@ -122,21 +123,21 @@ extern "C" unsigned long long* sub_140e98530(Struct_140e98530_a1* self /* src: G
                 swap12(rec((char*)self->unk18, low), rj);
                 high = copy;
                 unsigned long long curPosition = position;
-                unsigned long long pushedLow = v113;
+                unsigned long long pushedLow = rangeLow;
                 unsigned long long curRemaining = count;
-                bool leftIsSmaller = (long long)(curRemaining - v113) <= (long long)(copy - (unsigned long long)position);
+                bool leftIsSmaller = (long long)(curRemaining - rangeLow) <= (long long)(copy - (unsigned long long)position);
                 if (leftIsSmaller) {
-                    curPosition = v113;
+                    curPosition = rangeLow;
                     curRemaining = copy;
                     pushedLow = position;
                 }
-                v113 = curPosition;
-                *v111 = pushedLow;
+                rangeLow = curPosition;
+                *stackCursor = pushedLow;
                 if (leftIsSmaller)
                     high = count;
-                v111[1] = curRemaining;
+                stackCursor[1] = curRemaining;
                 low = curPosition;
-                cursor = v111 + 2;
+                cursor = stackCursor + 2;
                 copy = high;
             }
             unsigned long long insertIndex = low;
@@ -162,7 +163,7 @@ extern "C" unsigned long long* sub_140e98530(Struct_140e98530_a1* self /* src: G
                 break;
             low = cursor[-2];
             cursor -= 2;
-            v113 = low;
+            rangeLow = low;
             high = cursor[1];
             copy = high;
         }

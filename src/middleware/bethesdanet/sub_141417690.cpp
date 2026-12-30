@@ -16,26 +16,27 @@ extern "C" void bnet_SubscriptionHolder_Clear(void* p);  // 141418510
 extern "C" char DAT_143356368[];
 extern "C" char DAT_143356370[];
 
-extern "C" long long sub_141417690(Struct_141417690_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141417690(Struct_141417690_a1* self /* src: GUESS (medium) */) {
     long long result = 0;
-    if (a1) {
-        bnet_SubscriptionHolder_Clear(a1);
-        volatile long* v3 = (volatile long*)a1->unk08;
-        if (v3) {
-            result = (unsigned)_InterlockedExchangeAdd(v3 + 2, -1);
+    if (self) {
+        bnet_SubscriptionHolder_Clear(self);
+        volatile long* control = (volatile long*)self->unk08;
+        if (control) {
+            result = (unsigned)_InterlockedExchangeAdd(control + 2, -1);
             if ((int)result == 1) {
-                void** vt = *(void***)v3;
-                result = ((long long (*)(void*))vt[0])((void*)v3);
-                if (_InterlockedExchangeAdd(v3 + 3, -1) == 1) {
-                    vt = *(void***)v3;
-                    result = ((long long (*)(void*))vt[1])((void*)v3);
+                void** vt = *(void***)control;
+                result = ((long long (*)(void*))vt[0])((void*)control);
+                if (_InterlockedExchangeAdd(control + 3, -1) == 1) {
+                    vt = *(void***)control;
+                    result = ((long long (*)(void*))vt[1])((void*)control);
                 }
             }
         }
         if (*(void**)g_bnet_ModDetails_dtor_pItem) {
             void* f = *(void**)g_bnet_ModDetails_dtor_ptr;
             if (f)
-                return ((long long (*)(void*))f)(a1);
+                return ((long long (*)(void*))f)(self);
         }
     }
     return result;

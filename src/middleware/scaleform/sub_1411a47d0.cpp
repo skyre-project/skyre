@@ -13,7 +13,7 @@ struct alignas(16) Mat4x4 {
 };
 }
 
-extern "C" void sub_1411a47d0(const float* a1, __m128* leftOut /* src: GUESS (medium) */, __m128* rightOut /* src: GUESS (medium) */, const float* viewMatrix /* src: GUESS (medium) */, float eyeSeparation /* src: GUESS (medium) */) {
+extern "C" void sub_1411a47d0(const float* baseMatrix /* src: GUESS (medium) */, __m128* leftOut /* src: GUESS (medium) */, __m128* rightOut /* src: GUESS (medium) */, const float* viewMatrix /* src: GUESS (medium) */, float eyeSeparation /* src: GUESS (medium) */) {
     Mat4x4 m_trans;
     Mat4x4 m_scale;
     Mat4x4 m_mid;
@@ -23,7 +23,7 @@ extern "C" void sub_1411a47d0(const float* a1, __m128* leftOut /* src: GUESS (me
     NiMatrix4_SetIdentity((char*)&m_scale);
     NiMatrix4_SetIdentity((char*)&m_mid);
 
-    float focalShift = (a1[12] * a1[9]) / a1[8];
+    float focalShift = (baseMatrix[12] * baseMatrix[9]) / baseMatrix[8];
     float eyeOffset = -(((focalShift * eyeSeparation) * viewMatrix[11]) / viewMatrix[0]);
     if (eyeOffset < 0.0f)
         eyeOffset = -eyeOffset;

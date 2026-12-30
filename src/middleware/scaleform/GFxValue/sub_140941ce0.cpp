@@ -44,9 +44,9 @@ extern "C" void InventoryListUtils_ItemChangeComparator_ctor(void* p);  // 14094
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
 extern "C" char* DAT_143230778;
 
-extern "C" void* sub_140941ce0(Struct_140941ce0_p* a1) {
-    Struct_140941ce0_p* p = a1;
-    InventoryListUtils_ItemChangeComparator_ctor(a1);
+extern "C" void* sub_140941ce0(Struct_140941ce0_p* comparator /* src: GUESS (high) */) {
+    Struct_140941ce0_p* p = comparator;
+    InventoryListUtils_ItemChangeComparator_ctor(comparator);
     p->unkB0 = 0;
     p->unkB8 = 0;
     p->unkC0 = 0;
@@ -56,5 +56,5 @@ extern "C" void* sub_140941ce0(Struct_140941ce0_p* a1) {
     p->unk1D8 = *(unsigned*)&((Struct_140941ce0_unk1F8*)(((Struct_140941ce0_DAT_143230778*)g_pPlayer)->unk1F8))->unk150;
     p->unk1DC = *(unsigned*)&((Struct_140941ce0_unk1F8*)(((Struct_140941ce0_DAT_143230778*)g_pPlayer)->unk1F8))->unk138;
     crt_memset(&p->unkC8, 0, 0x100);
-    return a1;
+    return comparator;
 }

@@ -4,8 +4,8 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_1413e7760(void** a1, char* newBuffer /* src: GUESS (medium) */, unsigned __int64 a3, unsigned __int64 a4) {
-    void* v = *a1;
+extern "C" void sub_1413e7760(void** self /* src: GUESS (medium) */, char* newBuffer /* src: GUESS (medium) */, unsigned __int64 size /* src: GUESS (medium) */, unsigned __int64 capacity /* src: GUESS (medium) */) {
+    void* v = *self;
     if (v) {
         if (g_bnet_ModDetails_dtor_pItem) {
             void* f = g_bnet_ModDetails_dtor_ptr;
@@ -13,7 +13,7 @@ extern "C" void sub_1413e7760(void** a1, char* newBuffer /* src: GUESS (medium) 
                 ((void (*)(void*))f)(v);
         }
     }
-    a1[0] = newBuffer;
-    a1[1] = newBuffer + (a3 << 4);
-    a1[2] = newBuffer + (a4 << 4);
+    self[0] = newBuffer;
+    self[1] = newBuffer + (size << 4);
+    self[2] = newBuffer + (capacity << 4);
 }

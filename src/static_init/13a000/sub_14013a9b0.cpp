@@ -18,6 +18,7 @@ typedef void (*sub_10000000000000188_fn)(void);
 #define sub_10000000000000188 ((sub_10000000000000188_fn)*(void**)import_invalid_parameter_noinfo_noreturn)
 extern "C" char DAT_1417c8618[];   // MSVCP140.dll ?_Pninc@?$basic_streambuf@DU?$char_traits@D@std@@@std@@IEAAPEADXZ
 typedef char* (*sub_1000000000000012e_fn)(void* sb);
+// locals: src: GUESS (confidence: medium) (named from their use)
 #define sub_1000000000000012e ((sub_1000000000000012e_fn)*(void**)import_Pninc_basic_streambuf_DU_char_traits_D_std_std_IEAAPEADXZ)
 
 extern "C" int sub_14013a9b0(basic_stringbuf* self, unsigned int character /* src: GUESS (medium) */) {
@@ -32,35 +33,35 @@ extern "C" int sub_14013a9b0(basic_stringbuf* self, unsigned int character /* sr
         *(unsigned long long*)&self->seekhigh = putNext + 1;
         return character;
     }
-    char* v7 = *(char**)self->unk18;
-    unsigned long long offset = putEnd - (unsigned long long)v7;
+    char* oldBegin = *(char**)self->unk18;
+    unsigned long long offset = putEnd - (unsigned long long)oldBegin;
     if (!putNext)
         offset = 0;
-    unsigned long long v9;
+    unsigned long long newCapacity;
     if (offset >= 0x20) {
         if (offset < 0x3FFFFFFF) {
-            v9 = 2 * offset;
+            newCapacity = 2 * offset;
         } else {
-            v9 = 0x7FFFFFFF;
+            newCapacity = 0x7FFFFFFF;
             if (offset >= 0x7FFFFFFF)
                 return 0xFFFFFFFF;
         }
     } else {
-        v9 = 0x20;
+        newCapacity = 0x20;
     }
-    char* newBuffer = (char*)MemoryManager_AllocAligned_0ec50(v9);
-    crt_memcpy(newBuffer, v7, offset);
+    char* newBuffer = (char*)MemoryManager_AllocAligned_0ec50(newCapacity);
+    crt_memcpy(newBuffer, oldBegin, offset);
     *(char**)&self->seekhigh = newBuffer + offset + 1;
     **(char***)&self->unk20 = newBuffer;
     **(char***)&self->unk40 = newBuffer + offset;
-    **(int**)&self->unk58 = (int)(v9 - offset);
+    **(int**)&self->unk58 = (int)(newCapacity - offset);
     if ((*(unsigned char*)&self->mystate) & 4) {
         **(char***)&self->unk18 = newBuffer;
         **(char***)&self->unk38 = 0;
         **(int**)&self->unk50 = (int)(unsigned long long)newBuffer;
     } else {
         unsigned long long v12_raw = *(volatile unsigned long long*)&self->seekhigh;
-        char* getNext = newBuffer + (*(unsigned long long*)self->unk38 - (unsigned long long)v7);
+        char* getNext = newBuffer + (*(unsigned long long*)self->unk38 - (unsigned long long)oldBegin);
         int getRemaining = (int)v12_raw - (int)(unsigned long long)getNext;
         **(char***)&self->unk18 = newBuffer;
         **(char***)&self->unk38 = getNext;
@@ -70,11 +71,11 @@ extern "C" int sub_14013a9b0(basic_stringbuf* self, unsigned int character /* sr
     if (unk70 & 1) {
         if (offset >= 0x1000) {
             offset += 0x27;
-            if ((unsigned long long)v7 - ((Struct_14013a9b0_v7*)v7)[-1].unk00 - 8 > 0x1F)
+            if ((unsigned long long)oldBegin - ((Struct_14013a9b0_v7*)oldBegin)[-1].unk00 - 8 > 0x1F)
                 sub_10000000000000188();
-            v7 = *(char**)&((Struct_14013a9b0_v7*)v7)[-1].unk00;
+            oldBegin = *(char**)&((Struct_14013a9b0_v7*)oldBegin)[-1].unk00;
         }
-        operator_delete_sized(v7, offset);
+        operator_delete_sized(oldBegin, offset);
         unk70 = self->mystate;
     }
     self->mystate = unk70 | 1;

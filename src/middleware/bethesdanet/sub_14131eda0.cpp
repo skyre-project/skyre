@@ -16,17 +16,17 @@ static_assert(sizeof(Struct_14131eda0_r9) == 0xC, "Struct_14131eda0_r9 layout");
 extern "C" char DAT_143356368[];
 extern "C" __int64 sub_1413c3f20(void* obj, void* pair, __int64 form, __int64 callback);
 
-extern "C" __int64 sub_14131eda0(__int64* a1, __int64 form /* src: GUESS (medium) */, __int64 callback /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14131eda0(__int64* sharedSession /* src: GUESS (medium) */, __int64 form /* src: GUESS (medium) */, __int64 callback /* src: GUESS (medium) */) {
     void* obj = (*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
     __int64 pair[2];
     pair[0] = 0;
     pair[1] = 0;
-    Struct_14131eda0_r9* r9 = (Struct_14131eda0_r9*)a1[1];
+    Struct_14131eda0_r9* r9 = (Struct_14131eda0_r9*)sharedSession[1];
     if (r9) {
         _InterlockedIncrement((volatile long*)&r9->unk08);
-        r9 = (Struct_14131eda0_r9*)a1[1];
+        r9 = (Struct_14131eda0_r9*)sharedSession[1];
     }
-    __int64 sessionObject = *a1;
+    __int64 sessionObject = *sharedSession;
     pair[1] = (__int64)r9;
     pair[0] = sessionObject;
     return sub_1413c3f20(obj, pair, form, callback);

@@ -9,7 +9,7 @@ struct Struct_1405fdee0_a1 {
 };
 static_assert(sizeof(Struct_1405fdee0_a1) == 0x10, "Struct_1405fdee0_a1 layout");
 }
-extern "C" void sub_1405fdee0(Struct_1405fdee0_a1* self /* src: GUESS (medium) */, unsigned int* a2, long long* a3, long long* a4, void* a5) {
+extern "C" void sub_1405fdee0(Struct_1405fdee0_a1* self /* src: GUESS (medium) */, unsigned int* keyArg /* src: GUESS (low) */, long long* firstArg /* src: GUESS (low) */, long long* secondArg /* src: GUESS (low) */, void* thirdArg /* src: GUESS (low) */) {
     (*(__int64 (**)(unsigned int, long long, long long, void*, unsigned long long))self->unk08)(
-        *a2, *a3, *a4, a5, 0xFFFFFFFFFFFFFFFEull);
+        *keyArg, *firstArg, *secondArg, thirdArg, 0xFFFFFFFFFFFFFFFEull);
 }

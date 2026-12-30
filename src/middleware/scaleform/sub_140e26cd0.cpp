@@ -4,6 +4,7 @@
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 extern "C" float crt_sqrtf(float x);  // 1415a9a7a: sqrtf
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140e26cd0(float startX /* src: GUESS (medium) */, float startY /* src: GUESS (medium) */, float controlX /* src: GUESS (medium) */, float controlY /* src: GUESS (medium) */,
                               float endX /* src: GUESS (medium) */, float endY /* src: GUESS (medium) */, float pointX /* src: GUESS (medium) */, float pointY /* src: GUESS (medium) */) {
     if (!(pointY >= startY) || !(endY > pointY)) return false;
@@ -30,9 +31,9 @@ extern "C" bool sub_140e26cd0(float startX /* src: GUESS (medium) */, float star
     if (quadraticTerm == 0.0f) {
         if (totalDeltaY != 0.0f) t = (pointY - startY) / totalDeltaY;
     } else {
-        float v24 = (((controlY * controlY) - ((endY - pointY) * startY)) - ((pointY + pointY) * controlY)) + (endY * pointY);
+        float discriminant = (((controlY * controlY) - ((endY - pointY) * startY)) - ((pointY + pointY) * controlY)) + (endY * pointY);
         float root = 0.0f;
-        if (v24 > 0.0f) root = crt_sqrtf(v24);
+        if (discriminant > 0.0f) root = crt_sqrtf(discriminant);
         t = ((root + startY) - controlY) / quadraticTerm;
     }
     float x0 = (firstDeltaX * t) + startX;

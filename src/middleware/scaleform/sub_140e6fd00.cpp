@@ -22,6 +22,7 @@ extern "C" void* GFxFontCacheManagerImpl_ctor(void* a, void* b);  // 140e6d9b0
 extern "C" void GFxGlyphRasterCache_Init(char* p, int a, int b, int c, int d, int e, int f, int g);  // 140e9f1e0
 extern "C" float crt_tanf(float x);  // 1415a9942
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e6fd00(GFxFontCacheManager* self, GFxFontCacheManager__TextureConfig* config, unsigned char debugHeap) {
     FcOpts o;
     o.a = (unsigned)debugHeap << 12;
@@ -33,15 +34,15 @@ extern "C" void* sub_140e6fd00(GFxFontCacheManager* self, GFxFontCacheManager__T
     o.b[5] = 6;
     o.b[6] = 0;
     GMemoryHeap* mgr = GMemory_pGlobalHeap;
-    void* v5 = mgr->vtbl->CreateHeap(mgr, "_Font_Cache", &o);
-    void* memory = (*(void* (**)(void*, unsigned, unsigned))(*(char**)v5 + 0x50))(v5, 0xED8, 0);
+    void* fontHeap = mgr->vtbl->CreateHeap(mgr, "_Font_Cache", &o);
+    void* memory = (*(void* (**)(void*, unsigned, unsigned))(*(char**)fontHeap + 0x50))(fontHeap, 0xED8, 0);
     void* fontCacheManagerImpl;
     if (memory)
-        fontCacheManagerImpl = GFxFontCacheManagerImpl_ctor(memory, v5);
+        fontCacheManagerImpl = GFxFontCacheManagerImpl_ctor(memory, fontHeap);
     else
         fontCacheManagerImpl = 0;
     *(void**)&self->pCache = fontCacheManagerImpl;
-    sub_140cf9000((char*)v5, (unsigned long long)fontCacheManagerImpl);
+    sub_140cf9000((char*)fontHeap, (unsigned long long)fontCacheManagerImpl);
     _mm_storeu_ps((float*)&self->CacheTextureConfig, _mm_loadu_ps((float*)config));
     (*(double*)&self->CacheTextureConfig_SlotPadding) = *(double*)&config->SlotPadding;
     (self->CacheTextureConfig_TexUpdHeight) = config->TexUpdHeight;

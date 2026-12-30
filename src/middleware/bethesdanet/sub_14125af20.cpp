@@ -18,13 +18,14 @@ extern "C" long long BSPlatform_MakeContentFolder(void* a, int b, const char* c,
 extern "C" char DAT_141b5b7cc[];
 extern "C" char DAT_141b58020[];
 
-extern "C" long long sub_14125af20(Struct_14125af20_a1* self /* src: GUESS (medium) */, int a2, long long a3) {
-    self->unk00 = a2;
-    ((void (*)(void*, const char*, long long))FormatString_27190)(&self->unk08, str_D, a3);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14125af20(Struct_14125af20_a1* self /* src: GUESS (medium) */, int contentKind /* src: GUESS (medium) */, long long numericId /* src: GUESS (medium) */) {
+    self->unk00 = contentKind;
+    ((void (*)(void*, const char*, long long))FormatString_27190)(&self->unk08, str_D, numericId);
     self->unk04 = 0;
-    const char* v4 = str_Empty_19;
+    const char* folderName = str_Empty_19;
     long long p = self->unk08;
     if (p)
-        v4 = (const char*)p;
-    return BSPlatform_MakeContentFolder(self, 0, v4, &self->unk18);
+        folderName = (const char*)p;
+    return BSPlatform_MakeContentFolder(self, 0, folderName, &self->unk18);
 }

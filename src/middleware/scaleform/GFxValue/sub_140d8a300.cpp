@@ -22,6 +22,7 @@ extern "C" void GASValue_SetNumber(char* obj, double d);  // 140d2e430
 extern "C" double DAT_141971be0;
 extern "C" double DAT_141839ea8;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d8a300(GASFnCall* self /* src: GUESS (medium) */) {
     char* unk10 = (char*)(void*)self->ThisPtr;
     if (!unk10)
@@ -31,8 +32,8 @@ extern "C" void sub_140d8a300(GASFnCall* self /* src: GUESS (medium) */) {
     Struct_140d8a300_v3* textField = (Struct_140d8a300_v3*)(void*)self->ThisPtr;
     if ((*(int*)(uint32_t*)&self->NArgs) < 2)
         return;
-    char* v4 = GASFnCall_Arg(self, 0);
-    double r1 = GASValue_ToNumber((Val*)v4, (char*)(Struct_140d192f0*)self->Env);
+    char* xArgument = GASFnCall_Arg(self, 0);
+    double r1 = GASValue_ToNumber((Val*)xArgument, (char*)(Struct_140d192f0*)self->Env);
     char* pointArg = GASFnCall_Arg(self, 1);
     double r2 = GASValue_ToNumber((Val*)pointArg, (char*)(Struct_140d192f0*)self->Env);
     r2 = r2 * kDouble_20;

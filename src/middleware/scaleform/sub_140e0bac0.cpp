@@ -19,7 +19,7 @@ extern "C" char str_141a3d120[];
 extern "C" char DAT_141a2abc0[];
 extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" unsigned long long sub_140d456b0(void*);
-extern "C" long long GFxPlaceObject2_HasEventHandlers(char* a1);  // 140d4a1f0
+extern "C" long long GFxPlaceObject2_HasEventHandlers(char* stream);  // 140d4a1f0
 extern "C" void* GFxDataAllocator_OverflowAlloc(void*, unsigned long long);  // 140d818b0
 extern "C" void GFxStream_ReadToBuffer(void*, void*, unsigned int);  // 140d798a0
 extern "C" unsigned int sub_140d51b30(char* a);

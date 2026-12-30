@@ -52,10 +52,11 @@ struct ScrapGuard {
 };
 }
 
-extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfbf0_a2* eventNames /* src: GUESS (medium) */, unsigned long long a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfbf0_a2* eventNames /* src: GUESS (medium) */, unsigned long long clipName /* src: GUESS (medium) */) {
     unsigned char result = 0;
     if (self->projectDBData) {
-        unsigned long long currentClipName = a3;
+        unsigned long long currentClipName = clipName;
         unsigned unk18 = eventNames->unk18;
         // ONE BSScrapArray (retail rsp0-0x60): {ScrapHeap, data} v19 +0, capacity v20 +0x10, size v21 +0x18 (retail
         // passes array+0x18 to 0970/09f0/0a20; sub_140bdfd10 gets &v19 and reads the size there). They were three
@@ -71,11 +72,11 @@ extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfb
         unsigned& capacity = sa.cap;
         unsigned(&reloadedSize)[2] = sa.size;
         unsigned long long arrayFunctor[2];
-        unsigned long long v18[2];
+        unsigned long long allocFunctor[2];
         unsigned hashValue;
         unsigned long long saved;
         unsigned long long nameIndex;
-        unsigned v9;
+        unsigned nameCount;
         unsigned long long* eventName;
         Struct_140bcf570* projectData;
         unsigned long long unkC8;
@@ -83,7 +84,7 @@ extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfb
         unsigned unk08;
         unsigned slotIndex;
 
-        saved = a3;
+        saved = clipName;
         eventIds[0] = 0;
         eventIds[1] = 0;
         capacity = 0;
@@ -94,8 +95,8 @@ extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfb
         BSTArrayBase_InitialReserve(reloadedSize, (void***)arrayFunctor, unk18, 4);
         arrayFunctor[0] = (unsigned long long)BSTArrayBase_IAllocatorFunctor_vftable;
         nameIndex = 0;
-        v9 = eventNames->unk18;
-        if (v9) {
+        nameCount = eventNames->unk18;
+        if (nameCount) {
             do {
                 eventName = &((unsigned long long*)eventNames->unk08)[nameIndex];
                 projectData = (Struct_140bcf570*)*(char**)&self->projectDBData;
@@ -110,22 +111,22 @@ extern "C" unsigned char sub_140bcfbf0(BShkbAnimationGraph* self, Struct_140bcfb
                                 goto LABEL_10;
                         }
                         unk08 = unkAC->unk08;
-                        v18[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-                        v18[1] = (unsigned long long)&eventIds[0];
-                        slotIndex = BSTArrayBase_AddUninitialized(reloadedSize, (IAllocatorFunctor*)v18, capacity, 4);
-                        v18[0] = (unsigned long long)BSTArrayBase_IAllocatorFunctor_vftable;
+                        allocFunctor[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+                        allocFunctor[1] = (unsigned long long)&eventIds[0];
+                        slotIndex = BSTArrayBase_AddUninitialized(reloadedSize, (IAllocatorFunctor*)allocFunctor, capacity, 4);
+                        allocFunctor[0] = (unsigned long long)BSTArrayBase_IAllocatorFunctor_vftable;
                         if (slotIndex != 0xFFFFFFFFu)
                             *&((unsigned*)eventIds[1])[slotIndex] = unk08;
                     }
                 }
             LABEL_10:
                 nameIndex = (unsigned)(nameIndex + 1);
-                v9 = eventNames->unk18;
-            } while ((unsigned)nameIndex < v9);
+                nameCount = eventNames->unk18;
+            } while ((unsigned)nameIndex < nameCount);
             result = 0;
             currentClipName = saved;
         }
-        if (v9 == reloadedSize[0])
+        if (nameCount == reloadedSize[0])
             result = BShkbUtils_AddProspectiveEventClips((char*)&self->characterInstance, (unsigned long long)&eventIds[0], currentClipName, nullptr);
         if (eventIds[1]) {
             BSScrapArrayAllocator_Deallocate((ScrapArray*)&eventIds[0]);

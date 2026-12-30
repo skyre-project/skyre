@@ -32,11 +32,11 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData_1411394d0* d, int
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_1411394d0(Struct_1411394d0_self* self, unsigned long long a2, unsigned long long a3) {
+extern "C" unsigned int sub_1411394d0(Struct_1411394d0_self* self, unsigned long long low /* src: GUESS (medium) */, unsigned long long high /* src: GUESS (medium) */) {
     ArrData_1411394d0* arr = (ArrData_1411394d0*)self->unk08;
     Elem16_1411394d0 v;
-    v.lo = a2;
-    v.hi = a3;
+    v.lo = low;
+    v.hi = high;
     if (arr->size == (int)(arr->cap & 0x3FFFFFFFu))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, arr, 0x10);
     Elem16_1411394d0* p = (Elem16_1411394d0*)((char*)(arr->data)[(long long)arr->size].unk00);

@@ -52,7 +52,7 @@ extern "C" char DAT_141b5c730[];
 extern "C" char DAT_141864da0[];
 
 struct Opaque_140cc5f90_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __m128* sub_140cc5f90(Struct_140cc5310* object /* src: GUESS (low) */, Opaque_140cc5f90_a2* polytope /* src: GUESS (low) */, Struct_140cc5f90_a3* face /* src: GUESS (low) */, Struct_140cc5f90_a4* a4) {
+extern "C" __m128* sub_140cc5f90(Struct_140cc5310* object /* src: GUESS (low) */, Opaque_140cc5f90_a2* polytope /* src: GUESS (low) */, Struct_140cc5f90_a3* face /* src: GUESS (low) */, Struct_140cc5f90_a4* contactOut /* src: GUESS (medium) */) {
     float f[3];
     int i;
     for (i = 0; i < 0xA; ++i) {
@@ -79,12 +79,12 @@ extern "C" __m128* sub_140cc5f90(Struct_140cc5310* object /* src: GUESS (low) */
     __m128 weightX = _mm_set_ss(f[0]);
     __m128 weightZ = _mm_set_ss(f[2]);
     object->unk88 = 3;
-    (*(__m128*)&a4->unk10) = _mm_add_ps(
+    (*(__m128*)&contactOut->unk10) = _mm_add_ps(
         _mm_add_ps(
             _mm_mul_ps(_mm_shuffle_ps(weightY, weightY, 0), result[1]),
             _mm_mul_ps(_mm_shuffle_ps(weightX, weightX, 0), result[0])),
         _mm_mul_ps(_mm_shuffle_ps(weightZ, weightZ, 0), result[2]));
-    a4->unk20 = -face->unk70;
-    *(__m128*)a4 = _mm_xor_ps(*(__m128*)face, *(__m128*)kMask_AllS);
+    contactOut->unk20 = -face->unk70;
+    *(__m128*)contactOut = _mm_xor_ps(*(__m128*)face, *(__m128*)kMask_AllS);
     return result;
 }

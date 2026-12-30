@@ -99,17 +99,17 @@ extern "C" float DAT_141b5be28;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" unsigned char hkgpMesh_sampleInside(void* mesh, unsigned int count, void* points, int* random);  // 141123b20
 extern "C" void hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_dtor(char* a1);  // 141123d50
 extern "C" void hkAabbTree_ctor(void* self);  // 141130ec0
 extern "C" void* hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_build(char* self, char* volumes, long long* userDatas, int numLeaves, ArrData* leavesOut);  // 1411331d0
-extern "C" long long hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(char* a1);  // 141134eb0
+extern "C" long long hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(char* self);  // 141134eb0
 extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_updateLeaf(void* self, unsigned int leaf, void* aabb);  // 141138700
 extern "C" void hkAabbTree_getClosestPoint_3d7e0(char* a1, __m128* a2, Visitor* a3);  // 14113d7e0
-extern "C" void* hkgpMesh_ctor(void* a1);  // 14113fef0
+extern "C" void* hkgpMesh_ctor(void* mesh);  // 14113fef0
 extern "C" void** hkgpMesh_dtor_3ffc0(char* self);  // 14113ffc0
-extern "C" void hkgpMesh_buildTriangleTree(char* a1, float a2);  // 141143cd0
+extern "C" void hkgpMesh_buildTriangleTree(char* mesh, float padScale);  // 141143cd0
 extern "C" void hkgpMesh_appendFromGeometry_Transform(void* self, void* geometry, void* transform, int material, char unk5, char unk6);  // 1411442a0
 extern "C" void hkgpMesh_computeVertexNormals(void* self);  // 141146490
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930

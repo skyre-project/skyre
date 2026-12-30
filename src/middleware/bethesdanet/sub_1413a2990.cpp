@@ -73,32 +73,32 @@ struct TempObj {
 };
 }
 
-extern "C" long long* sub_1413a2990(long long* a1, long long* pair /* src: GUESS (low) */, long long a3, long long a4, char* flag /* src: GUESS (low) */, long long* a6) {
+extern "C" long long* sub_1413a2990(long long* self /* src: GUESS (medium) */, long long* pair /* src: GUESS (low) */, long long creditAmount /* src: GUESS (medium) */, long long currencyId /* src: GUESS (medium) */, char* flag /* src: GUESS (low) */, long long* source /* src: GUESS (medium) */) {
     FlagGuard fg = {flag};
     SpGuard sg = {pair};
-    bnet_Request_ctor_d39a0(a1, 0x13, "/wallet/serverless/credit", 1, 0, 0);
-    *a1 = (long long)bnet_Wallet_ServerlessRequest_Base_vftable;
-    char* json = (char*)(a1 + 0x43F7);
+    bnet_Request_ctor_d39a0(self, 0x13, "/wallet/serverless/credit", 1, 0, 0);
+    *self = (long long)bnet_Wallet_ServerlessRequest_Base_vftable;
+    char* json = (char*)(self + 0x43F7);
     JsonWriter_ctor_ffec0(json);
-    a1[0x4605] = a6[0];
-    a1[0x4606] = a6[1];
-    a6[0] = 0;
-    a6[1] = 0;
-    a1[0x4607] = 0;
-    bnet_Request_AddAgentHeader_a2e00(a1);
+    self[0x4605] = source[0];
+    self[0x4606] = source[1];
+    source[0] = 0;
+    source[1] = 0;
+    self[0x4607] = 0;
+    bnet_Request_AddAgentHeader_a2e00(self);
     const unsigned short* appJson = (const unsigned short*)L"application/json";
-    bnet_Request_AddHeader_49740(a1, (const unsigned short*)L"Accept", &appJson);
-    *a1 = (long long)DAT_141b01f78;
-    bnet_Request_AddStandardHeaders(a1);
+    bnet_Request_AddHeader_49740(self, (const unsigned short*)L"Accept", &appJson);
+    *self = (long long)DAT_141b01f78;
+    bnet_Request_AddStandardHeaders(self);
     long long sp[2] = {0, 0};
     long long ctrl = pair[1];
     if (ctrl)
         _InterlockedIncrement((volatile long*)(ctrl + 8));
     sp[0] = pair[0];
     sp[1] = pair[1];
-    bnet_Request_AddSessionToken(a1, sp, 0);
-    sub_1413d4070(a1);
-    bnet_Request_AddHeader_d4050(a1, "application/json");
+    bnet_Request_AddSessionToken(self, sp, 0);
+    sub_1413d4070(self);
+    bnet_Request_AddHeader_d4050(self, "application/json");
     JsonWriter_BeginObject(json);
     JsonWriter_BeginMember(json);
     JsonWriter_WriteKey(json, "currency_id");
@@ -111,14 +111,14 @@ extern "C" long long* sub_1413a2990(long long* a1, long long* pair /* src: GUESS
         s.inl = 0;
         {
             TempObj t;
-            void* r = JsonText_FromUInt64(&t, a4);
+            void* r = JsonText_FromUInt64(&t, currencyId);
             FixedString_assign_Move_28600(&s, r);
         }
         FixedString_Append_8b8d0(json, (s.cap == (long long)s.data) ? (void*)&s.inl : (void*)s.data);
     }
-    JsonWriter_WriteNumberMember(json, "amount", a3);
+    JsonWriter_WriteNumberMember(json, "amount", creditAmount);
     if (flag[1])
         JsonWriter_WriteKeyAndText(json, "global_wallet", flag[0] ? "true" : "false");
     JsonWriter_EndObject(json);
-    return a1;
+    return self;
 }

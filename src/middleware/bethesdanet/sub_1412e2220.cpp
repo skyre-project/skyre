@@ -130,14 +130,15 @@ struct VTableObj {
 };
 }
 
-extern "C" void* sub_1412e2220(void* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, const char* contentId /* src: GUESS (medium) */, VTableObj* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412e2220(void* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, const char* contentId /* src: GUESS (medium) */, VTableObj* pendingSource /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning()) {
         ScopedPending sp;
-        Pending* p = a4->vtbl->get_pending(a4, &sp.p);
+        Pending* p = pendingSource->vtbl->get_pending(pendingSource, &sp.p);
         bnet_MakeOperation_AndQueueCallback_da810(object, (Pending*)0x1000000000006ULL, (__int64)p);
     } else {
         ScopedPending scopedPending;
-        a4->vtbl->get_pending(a4, &scopedPending.p);
+        pendingSource->vtbl->get_pending(pendingSource, &scopedPending.p);
         scopedPending.p.ptr->unk4C0 = key;
 
         ScopedOut scopedOut;
@@ -145,8 +146,8 @@ extern "C" void* sub_1412e2220(void* object /* src: GUESS (low) */, unsigned lon
 
         bool ok;
         {
-            SP v24(scopedOut.o);
-            ok = std_shared_ptr_ReleaseAndTest(&v24);
+            SP registryCopy(scopedOut.o);
+            ok = std_shared_ptr_ReleaseAndTest(&registryCopy);
         }
 
         if (!ok) {

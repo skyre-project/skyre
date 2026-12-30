@@ -51,16 +51,16 @@ typedef char* (*VF5)(void*, void*, void*, int);
 typedef char* (*VF4)(void*, void*, void*, int);
 }
 
-extern "C" char* sub_141258b60(Struct_141258b60_a1* a1, Struct_141258b60_a2* a2) {
+extern "C" char* sub_141258b60(Struct_141258b60_a1* dest /* src: GUESS (medium) */, Struct_141258b60_a2* source /* src: GUESS (medium) */) {
     Tmp t1;
     Tmp t2;
-    sub_14128a960((char*)a1, (char*)a2);
+    sub_14128a960((char*)dest, (char*)source);
     unsigned char fl;
     long long pv0;
     Pair* p;
-    char* obj = a2->unk10;
+    char* obj = source->unk10;
     if (obj) {
-        p = (Pair*)(*(VF5*)(*(char**)obj + 0x10))(obj, &t2, &a1->unk20, 0x60);
+        p = (Pair*)(*(VF5*)(*(char**)obj + 0x10))(obj, &t2, &dest->unk20, 0x60);
         pv0 = p->a;
         fl = 1;
     } else {
@@ -69,8 +69,8 @@ extern "C" char* sub_141258b60(Struct_141258b60_a1* a1, Struct_141258b60_a2* a2)
         p = (Pair*)&t1;
         fl = 2;
     }
-    a1->unk10 = pv0;
-    a1->unk18 = p->b;
+    dest->unk10 = pv0;
+    dest->unk18 = p->b;
     p->a = 0;
     p->b = 0;
     if ((fl & 2) != 0) {
@@ -84,12 +84,12 @@ extern "C" char* sub_141258b60(Struct_141258b60_a1* a1, Struct_141258b60_a2* a2)
             t2.fn(t2.val);
         t2.val = 0;
     }
-    char* o2 = a2->unk80;
+    char* o2 = source->unk80;
     Pair* q;
     long long pv;
     unsigned char w;
     if (o2) {
-        q = (Pair*)(*(VF4*)(*(char**)o2 + 0x10))(o2, &t1, &a1->unk90, 0x60);
+        q = (Pair*)(*(VF4*)(*(char**)o2 + 0x10))(o2, &t1, &dest->unk90, 0x60);
         pv = q->a;
         w = 4;
     } else {
@@ -99,8 +99,8 @@ extern "C" char* sub_141258b60(Struct_141258b60_a1* a1, Struct_141258b60_a2* a2)
         w = 8;
     }
     unsigned char bb = fl | w;
-    a1->unk80 = pv;
-    a1->unk88 = q->b;
+    dest->unk80 = pv;
+    dest->unk88 = q->b;
     q->a = 0;
     q->b = 0;
     if ((bb & 8) != 0) {
@@ -110,6 +110,6 @@ extern "C" char* sub_141258b60(Struct_141258b60_a1* a1, Struct_141258b60_a2* a2)
     }
     if ((bb & 4) != 0 && t1.fn)
         t1.fn(t1.val);
-    a1->unkF0 = a2->unkF0;
-    return (char*)a1;
+    dest->unkF0 = source->unkF0;
+    return (char*)dest;
 }

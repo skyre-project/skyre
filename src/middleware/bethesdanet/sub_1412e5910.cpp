@@ -23,7 +23,7 @@ extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void* bnet_DeleteObject_d7780(void* p);  // 1412d7780
 extern "C" long long bnet_client_MakeErrorResult_daa20(long long result, long long error, long long* callback);  // 1412daa20
-extern "C" void* bnet_Mods_SearchContentListRequest_ctor(void* self, unsigned int platform, void* query, const wchar_t* a4);  // 141367380
+extern "C" void* bnet_Mods_SearchContentListRequest_ctor(void* self, unsigned int platform, void* query, const wchar_t* contentType);  // 141367380
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
@@ -54,12 +54,12 @@ struct Task {
 };
 }
 
-extern "C" long long sub_1412e5910(long long a1, unsigned int a2, void* a3, void* a4) {
+extern "C" long long sub_1412e5910(long long self /* src: GUESS (medium) */, unsigned int language /* src: GUESS (medium) */, void* a3, void* factory /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning()) {
         Guard g;
-        long long* r = (*(long long* (**)(void*, Guard*))(*(void***)a4 + 3))(a4, &g);
-        bnet_client_MakeErrorResult_daa20(a1, 0x1000000000006LL, r);
-    } else if (!sub_14128f330((char*)(uintptr_t)a2)) {
+        long long* r = (*(long long* (**)(void*, Guard*))(*(void***)factory + 3))(factory, &g);
+        bnet_client_MakeErrorResult_daa20(self, 0x1000000000006LL, r);
+    } else if (!sub_14128f330((char*)(uintptr_t)language)) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 4) {
                 bnet_Log_BDK_Internal((void*)4, "Invalid Language.");
@@ -69,21 +69,21 @@ extern "C" long long sub_1412e5910(long long a1, unsigned int a2, void* a3, void
             }
         }
         Guard g;
-        long long* r = (*(long long* (**)(void*, Guard*))(*(void***)a4 + 3))(a4, &g);
-        bnet_client_MakeErrorResult_daa20(a1, 0x1000000000001LL, r);
+        long long* r = (*(long long* (**)(void*, Guard*))(*(void***)factory + 3))(factory, &g);
+        bnet_client_MakeErrorResult_daa20(self, 0x1000000000001LL, r);
     } else {
         Guard g2;
-        const wchar_t* r = (*(const wchar_t* (**)(void*, Guard*))(*(void***)a4 + 3))(a4, &g2);
-        Task* t = new Task(a2, a3, r);
+        const wchar_t* r = (*(const wchar_t* (**)(void*, Guard*))(*(void***)factory + 3))(factory, &g2);
+        Task* t = new Task(language, a3, r);
         Guard g1;
         g1.p = t;
         g1.del = bnet_DeleteObject_d7780;
         Struct_1412e5910_ctx* ctx = (Struct_1412e5910_ctx*)bnet_GetGlobalContext();
-        bnet_Network_StartRequest(ctx->unk1A70, (void*)a1, &g1);
+        bnet_Network_StartRequest(ctx->unk1A70, (void*)self, &g1);
         if (g1.del) {
             g1.del(g1.p);
         }
         g1.p = nullptr;
     }
-    return a1;
+    return self;
 }

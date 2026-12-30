@@ -553,7 +553,7 @@ NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char isSh
     char isDestroyed = 0;  // destroyed-stage flag
     char v71lo = 0, v71hi = 0;
     char isProcessed = 0;
-    float refScale, v12, v38 = 0.0f;
+    float refScale, destructionFraction, absScale = 0.0f;
     const float one = kFloat_1_copy10;
     Struct_140277e20_v76* cachedModel = 0;
     void* scaledHandle = 0;
@@ -565,7 +565,7 @@ NiAVObject* TESBoundObject::Clone3D(char* ref /* src: GUESS (high) */, char isSh
     unsigned hash = 0;
     char cloneContext[0x80], c2[0x80], c3[0x80], c4[0x80];
     char xfA[0x38], xfB[0x38], xfC[0x38];
-    char pathBuffer[272], p165[272], p166[272], Destination[272], Source[272], p168[0x160];
+    char pathBuffer[272], destructPath[272], scaledPath[272], Destination[272], Source[272], scaledFileName[0x160];
 
     if (((char*)this) == (char*)pDoorMarker || ((char*)this) == (char*)pTravelMarker)
         ref = 0;
@@ -653,7 +653,7 @@ L18:
     refScale = one;
     if (ref)
         refScale = ((TESObjectREFR*)ref)->GetScale();
-    v12 = 0.0f;
+    destructionFraction = 0.0f;
     if (absf(baseNode->local.scale - refScale) <= 0.000099999997f || refScale == 0.0f)
         refScale = one;
     ctxInit((Struct_14019ce40_ctxInit_c*)cloneContext, refScale);
@@ -690,11 +690,11 @@ L18:
             BSMaterialObject* b = (BSMaterialObject*)(dd ? (char*)&dd->properties.capacity : 0);
             if (b)
                 v71hi = (int)b->directionalData.flags != 0;
-            v12 = owner->unk68;
+            destructionFraction = owner->unk68;
             blk = b;
             if (dd && b && b->directionalData.singlePass) {
                 isDestroyed = 1;
-                applyDestruct((char*)node, (char*)b, v12);
+                applyDestruct((char*)node, (char*)b, destructionFraction);
             }
         }
     }
@@ -704,12 +704,12 @@ L18:
             goto L141;
         if (blk) {
             const char* nm = modelName((char*)this, ref);
-            strcpy_s(p165, 0x104, "Data\\Meshes\\");
-            strcat_s(p165, 0x104, nm);
-            unsigned long long n = cstrlen(p165);
-            strcpy_s(p165 + n, 0x104 - n, isDestroyed ? ".Ds" : ".Dm");
+            strcpy_s(destructPath, 0x104, "Data\\Meshes\\");
+            strcat_s(destructPath, 0x104, nm);
+            unsigned long long n = cstrlen(destructPath);
+            strcpy_s(destructPath + n, 0x104 - n, isDestroyed ? ".Ds" : ".Dm");
             cachedHandle = 0;
-            if (BSModelDB_GetCached(p165, (void**)&cachedHandle)) {
+            if (BSModelDB_GetCached(destructPath, (void**)&cachedHandle)) {
                 isProcessed = 1;
             } else {
                 if (isDestroyed) {
@@ -717,7 +717,7 @@ L18:
                 } else {
                     zeroXfTail((Struct_14019ce40_zeroXfTail_xf*)xfB);
                     TESObjectREFR_GetTransform(ref, xfB);
-                    isProcessed = BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(node, xfB, blk, v12);
+                    isProcessed = BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(node, xfB, blk, destructionFraction);
                 }
                 if (ref)
                     TESObjectREFR_SetModelHandle(ref, (void**)&cachedHandle);
@@ -731,10 +731,10 @@ L18:
 
     // refScale != 1.0 and the base model is unscaled: per-instance scaled clone
     {
-        v38 = absf(refScale);
-        node->unk78 = v38;
+        absScale = absf(refScale);
+        node->unk78 = absScale;
         if (hasDD && blk) {
-            TESObject_GetScaledModelFileName(this, ref, p168);
+            TESObject_GetScaledModelFileName(this, ref, scaledFileName);
             const char* nm = modelName((char*)this, ref);
             float sc = ((TESObjectREFR*)ref)->GetScale();
             crt_sprintf_s_18990(Source, 0x104, "%s.%.2f", nm, (double)sc);
@@ -754,9 +754,9 @@ L18:
                     ((PolymorphicObject*)node)->DeletingDtor(1);
                     ctxInit((Struct_14019ce40_ctxInit_c*)c2, refScale);
                     node = (Struct_140277e20_node*)NiObject_Clone_dc920(cachedModel->unk28, c2);
-                    node->unk78 = v38;
+                    node->unk78 = absScale;
                     if (isDestroyed)
-                        applyDestruct((char*)node, (char*)blk, v12);
+                        applyDestruct((char*)node, (char*)blk, destructionFraction);
                     ctxTerm(c2);
                 }
                 ++g_TESBoundObject_Clone3D_77e20_count;
@@ -764,7 +764,7 @@ L18:
                 if (!isDestroyed) {
                     zeroXfTail((Struct_14019ce40_zeroXfTail_xf*)xfA);
                     TESObjectREFR_GetTransform(ref, xfA);
-                    v71lo = BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(scaledModel, xfA, blk, v12);
+                    v71lo = BSMultiIndexTriShapeUtils_ProcessMultiIndexGeometry(scaledModel, xfA, blk, destructionFraction);
                 }
                 BSModelDB_AddModel(Destination, (void**)&scaledModel, (void**)&cachedModel, 1);
                 ctxInit((Struct_14019ce40_ctxInit_c*)c3, 1.0f);
@@ -792,10 +792,10 @@ L18:
             goto L137;
         }
 
-        TESObject_GetScaledModelFileName(this, ref, p166);
+        TESObject_GetScaledModelFileName(this, ref, scaledPath);
         scaledHandle = 0;
         scaledHolder = 0;
-        if (BSModelDB_GetCached(p166, &scaledHandle)) {
+        if (BSModelDB_GetCached(scaledPath, &scaledHandle)) {
             assignRef(scaledHolder, ((Struct_140277e20_v77*)scaledHandle)->unk28);
             if (((Struct_140277e20_v74*)scaledHolder)->unk78 == refScale) {
                 baseNode = ((NiAVObject * (*)(void*, char*, char))(*(TESBoundObject_vtbl**)this)->Clone3D)(this, ref, useShared);
@@ -806,7 +806,7 @@ L18:
             }
         } else {
             assignRef(scaledHolder, (char*)node);
-            BSModelDB_AddModel(p166, (void**)&scaledHolder, &scaledHandle, 1);
+            BSModelDB_AddModel(scaledPath, (void**)&scaledHolder, &scaledHandle, 1);
             ++g_TESBoundObject_Clone3D_77e20_count;
             ctxInit((Struct_14019ce40_ctxInit_c*)c4, 1.0f);
             node = (Struct_140277e20_node*)NiObject_Clone_dc920(node, c4);

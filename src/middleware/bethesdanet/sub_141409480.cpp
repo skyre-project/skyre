@@ -27,11 +27,11 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141b10480[];
 extern "C" char DAT_141b106a8[];
 
-extern "C" void* sub_141409480(Struct_141409480_a1* a1) {
+extern "C" void* sub_141409480(Struct_141409480_a1* source /* src: GUESS (high) */) {
     Struct_141409480_result* result = (Struct_141409480_result*)g_bnet_ModDetails_dtor_pItem(0x18);
     *(void* volatile*)&result->unk00 = bnet_CustomData_Value_vftable;
     result->unk00 = bnet_CustomData_DoubleValue_vftable;
-    result->unk08 = a1->unk08;
-    result->unk10 = a1->unk10;
+    result->unk08 = source->unk08;
+    result->unk10 = source->unk10;
     return result;
 }

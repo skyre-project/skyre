@@ -39,6 +39,7 @@ static_assert(sizeof(Struct_140d4aca0_bucket) == 0x18, "Struct_140d4aca0_bucket 
 }
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140d4aca0(GFxMovieRoot__ActionQueueType* heap /* src: GUESS (low) */, int kind /* src: GUESS (medium) */) {
     Struct_140d4aca0_n* n;
     long long idx = kind;
@@ -71,9 +72,9 @@ extern "C" void* sub_140d4aca0(GFxMovieRoot__ActionQueueType* heap /* src: GUESS
         n->unk68 = 0;
     }
     Struct_140d4aca0_bucket* bucket = &((Struct_140d4aca0_bucket*)heap)[idx];
-    void* v7 = bucket->unk08;
-    if (v7) {
-        n->unk00 = *(void**)v7;
+    void* bucketTail = bucket->unk08;
+    if (bucketTail) {
+        n->unk00 = *(void**)bucketTail;
         *(void**)bucket->unk08 = n;
     } else {
         n->unk00 = bucket->unk00;

@@ -28,6 +28,7 @@ struct Buf {
 }
 
 struct Opaque_1411133d0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1411133d0(Opaque_1411133d0_a1* planeEquationsIn /* name src: FO4_PDB */, hkGeometry* geometryOut /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     Buf b;
     b.cap = 0x80000000u;
@@ -38,11 +39,11 @@ extern "C" void** sub_1411133d0(Opaque_1411133d0_a1* planeEquationsIn /* name sr
         geometryOut->triangles.size = 0;
         geometryOut->vertices.size = 0;
     } else {
-        Buf v7;
-        v7.n = b.n;
-        v7.p = b.p;
-        v7.cap = 0x10;
-        result = hkGeometryUtility_CreateGeometryFromHull(&v7, geometryOut);
+        Buf hullBuf;
+        hullBuf.n = b.n;
+        hullBuf.p = b.p;
+        hullBuf.cap = 0x10;
+        result = hkGeometryUtility_CreateGeometryFromHull(&hullBuf, geometryOut);
     }
     b.n = 0;
     if (b.cap >= 0) {

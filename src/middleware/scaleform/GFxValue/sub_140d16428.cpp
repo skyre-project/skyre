@@ -3,6 +3,6 @@
 
 extern "C" void* GASFunctionProto_delete(void* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */);  // 140d16680
 
-extern "C" void* sub_140d16428(unsigned char* a1 /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
-    return GASFunctionProto_delete(a1 - 0x68, flags);
+extern "C" void* sub_140d16428(unsigned char* protoBase /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASFunctionProto_delete(protoBase - 0x68, flags);
 }

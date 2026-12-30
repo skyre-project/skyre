@@ -13,10 +13,10 @@ struct Struct_140ab3070_rbx {
 static_assert(sizeof(Struct_140ab3070_rbx) == 0x28, "Struct_140ab3070_rbx layout");
 }
 
-extern "C" void sub_140ab3070(hkStackTracer* a1);
+extern "C" void sub_140ab3070(hkStackTracer* tracer);
 
-extern "C" void sub_140ab3070(hkStackTracer* a1) {
-    Struct_140ab3070_rbx* rbx = (Struct_140ab3070_rbx*)a1->impl;
+extern "C" void sub_140ab3070(hkStackTracer* tracer /* src: GUESS (high) */) {
+    Struct_140ab3070_rbx* rbx = (Struct_140ab3070_rbx*)tracer->impl;
     if (rbx->unk20) {
         void* p = GetCurrentProcess();
         (((void (*)(void*))rbx->unk20))(p);

@@ -16,16 +16,17 @@ static_assert(sizeof(Struct_141107950_a1) == 0x28, "Struct_141107950_a1 layout")
 
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" long long sub_141107950(Struct_141107950_a1* a1) {
-    int v1 = 0;
-    char* i = (char*)a1->unk20;
-    for (; v1 < *(int*)a1; ++v1, i += 8) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141107950(Struct_141107950_a1* blockRec /* src: GUESS (medium) */) {
+    int elemIdx = 0;
+    char* i = (char*)blockRec->unk20;
+    for (; elemIdx < *(int*)blockRec; ++elemIdx, i += 8) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->temp;
-        obj->blockFree((void*)(*(unsigned long long*)i), ((int*)a1)[2]);
+        obj->blockFree((void*)(*(unsigned long long*)i), ((int*)blockRec)[2]);
     }
-    unsigned int v5 = 8 * (unsigned int)(int)*(short*)a1 + 0x20;
+    unsigned int freeBytes = 8 * (unsigned int)(int)*(short*)blockRec + 0x20;
     hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj2 = tls2->temp;
-    return ((long long (*)(hkMemoryAllocator*, int*, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj2)->blockFree)(obj2, (int*)a1, v5);
+    return ((long long (*)(hkMemoryAllocator*, int*, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj2)->blockFree)(obj2, (int*)blockRec, freeBytes);
 }

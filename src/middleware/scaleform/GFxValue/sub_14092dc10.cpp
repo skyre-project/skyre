@@ -107,14 +107,14 @@ struct Entry {
 
 }  // namespace
 
-extern "C" void sub_14092dc10(FavoritesMenu* a1) {
+extern "C" void sub_14092dc10(FavoritesMenu* menu /* src: GUESS (medium) */) {
     FxResponseArgs1 args;
-    uint32_t count = a1->favorites.size;
+    uint32_t count = menu->favorites.size;
     uint64_t targetKey = g_FavoritesMenu_ptr;
     uint32_t cachedIdx = g_FavoritesMenu_int;
 
     if (count > cachedIdx &&
-        reinterpret_cast<Entry*>(a1->favorites.data)[cachedIdx].key == targetKey) {
+        reinterpret_cast<Entry*>(menu->favorites.data)[cachedIdx].key == targetKey) {
         args.Add(TempGFxValue(static_cast<double>(cachedIdx)));
     } else {
         int32_t foundIdx = -1;
@@ -124,7 +124,7 @@ extern "C" void sub_14092dc10(FavoritesMenu* a1) {
                 if (foundIdx != -1) {
                     break;
                 }
-                if (reinterpret_cast<Entry*>(a1->favorites.data)[i].key == targetKey) {
+                if (reinterpret_cast<Entry*>(menu->favorites.data)[i].key == targetKey) {
                     foundIdx = i;
                 }
                 ++i;
@@ -141,7 +141,7 @@ extern "C" void sub_14092dc10(FavoritesMenu* a1) {
     }
 
     FxValue_AssignAndInvokeCall(
-        a1->uiMovie,
+        menu->uiMovie,
         "SetSelectedItem",
         reinterpret_cast<Provider*>(&args),
         nullptr);

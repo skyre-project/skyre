@@ -3,11 +3,11 @@
 extern "C" void FixedString_ctor_52650(void* dst, void* src);  // 141452650
 extern "C" void std_Destroy_range_0x70_50310(void* a, void* b, void* c);  // 141450310
 
-extern "C" void* sub_141451da0(char* a1, char* a2, char* object /* src: GUESS (low) */, void* a4) {
-    for (char* i = a1; i != a2; i += 0x70) {
+extern "C" void* sub_141451da0(char* a1, char* last /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, void* allocator /* src: GUESS (medium) */) {
+    for (char* i = a1; i != last; i += 0x70) {
         FixedString_ctor_52650(object, i);
         object += 0x70;
     }
-    std_Destroy_range_0x70_50310(object, object, a4);
+    std_Destroy_range_0x70_50310(object, object, allocator);
     return object;
 }

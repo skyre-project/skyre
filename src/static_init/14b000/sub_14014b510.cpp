@@ -19,12 +19,12 @@ static_assert(sizeof(Struct_14014b510_a1) == 0x88, "Struct_14014b510_a1 layout")
 extern "C" char BGSKeywordForm_HasKeyword_d89e0(char*, BGSKeyword*);  // 1401d89e0
 extern "C" char DAT_142076030[];
 
-extern "C" char sub_14014b510(Struct_14014b510_a1* a1, BGSKeyword* keyword) {
-  char result = BGSKeywordForm_HasKeyword_d89e0((char*)a1, keyword);
+extern "C" char sub_14014b510(Struct_14014b510_a1* form /* src: GUESS (medium) */, BGSKeyword* keyword) {
+  char result = BGSKeywordForm_HasKeyword_d89e0((char*)form, keyword);
   if (!result) {
-    int idx = a1->unk80;
+    int idx = form->unk80;
     if (((Struct_g_EffectItem_GetScript_data_el*)g_EffectItem_GetScript_data)[(long long)idx].unk00 == 4) {
-      TESForm* v = (TESForm*)a1->unk30;
+      TESForm* v = (TESForm*)form->unk30;
       if (!v || v->formType != 4)
         v = 0;
       return (char)((char*)keyword == (char*)v);

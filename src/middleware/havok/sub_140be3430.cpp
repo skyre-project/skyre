@@ -5,21 +5,21 @@
 
 extern "C" char DAT_1420bce08[];
 
-extern "C" __int64 sub_140be3430(clib::hkArray* a1) {
+extern "C" __int64 sub_140be3430(clib::hkArray* self /* src: GUESS (high) */) {
     __int64 result = 0;
-    a1->size = 0;
-    int v2 = a1->capacityAndFlags;
+    self->size = 0;
+    int v2 = self->capacityAndFlags;
     if (v2 < 0) {
-        a1->data = 0;
-        a1->capacityAndFlags = 0x80000000;
+        self->data = 0;
+        self->capacityAndFlags = 0x80000000;
     } else {
         try {
-            result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->data, (v2 & 0x3fffffff) << 4);
+            result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->data, (v2 & 0x3fffffff) << 4);
         } catch (...) {
             throw;
         }
-        a1->data = 0;
-        a1->capacityAndFlags = 0x80000000;
+        self->data = 0;
+        self->capacityAndFlags = 0x80000000;
     }
     return result;
 }

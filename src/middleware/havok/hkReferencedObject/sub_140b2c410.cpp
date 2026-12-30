@@ -57,13 +57,13 @@ extern "C" void sub_140b2c410(hkbCharacterStringData* strings /* src: GUESS (low
     char tab[0x18];
     hkCachedHashMap_ctor_b5560((void**)tab);
     if (strings) {
-        int v4 = 0;
+        int idx = 0;
         long long n = strings->animationNames.size;
         for (long long i = 0; i < n; ++i) {
             void** d = (void**)strings->animationNames.data;
             char* key = BSConvertStringData((char*)((unsigned long long)d[i] & ~1ull));
-            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)tab, key, (void*)(long long)v4);
-            v4++;
+            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)tab, key, (void*)(long long)idx);
+            idx++;
         }
     }
     BArr arr;
@@ -73,16 +73,16 @@ extern "C" void sub_140b2c410(hkbCharacterStringData* strings /* src: GUESS (low
     hkbUtils_collectNodesByClass(hkbClipGeneratorClass, rootGenerator, 0, 2, &arr);
     long long cnt = arr.size;
     for (long long j = 0; j < cnt; ++j) {
-        Struct_140b2c410_v10* v10 = (Struct_140b2c410_v10*)arr.data[j];
-        char* v11 = ((char* (*)(const char*, int))crt_strrchr_a5c00)(
-            (const char*)((v10->unk48) & ~1ull), 0x5c);
+        Struct_140b2c410_v10* clipGen = (Struct_140b2c410_v10*)arr.data[j];
+        char* baseName = ((char* (*)(const char*, int))crt_strrchr_a5c00)(
+            (const char*)((clipGen->unk48) & ~1ull), 0x5c);
         BStr s;
-        hkStringBuf_ctor_ad370((char*)&s, v11);
+        hkStringBuf_ctor_ad370((char*)&s, baseName);
         if (s.len == 1)
-            hkStringBuf_assign((char*)&s, (const char*)((v10->unk48) & ~1ull));
+            hkStringBuf_assign((char*)&s, (const char*)((clipGen->unk48) & ~1ull));
         else
             hkStringBuf_lowerCase(&s);
-        v10->unk70 = (short)(long long)hkCachedHashMap_getWithDefault(tab, s.p, (void*)-1);
+        clipGen->unk70 = (short)(long long)hkCachedHashMap_getWithDefault(tab, s.p, (void*)-1);
         s.len = 0;
         if (s.cap >= 0)
             ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(s.p, (unsigned)(s.cap & 0x3fffffff));

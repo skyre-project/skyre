@@ -11,11 +11,11 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkpPlaneShape* sub_140b3a860(hkpPlaneShape* self, char a2) {
+extern "C" hkpPlaneShape* sub_140b3a860(hkpPlaneShape* self, char flags /* src: GUESS (high) */) {
     *(void**)self = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
+    if ((flags & 1) == 0)
         return self;
-    if ((a2 & 4) != 0) {
+    if ((flags & 4) != 0) {
         ((void (*)(void*, int))crt_global_delete)(self, 0x50);
         return self;
     }

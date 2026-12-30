@@ -2,15 +2,15 @@
 // Reset a {context, invoker} pair: call invoker(context) if present, then null the context slot.
 typedef void* (*InvokeFn)(void*);
 
-extern "C" InvokeFn sub_1412f18e0(void** a1) {
+extern "C" InvokeFn sub_1412f18e0(void** self /* src: GUESS (medium) */) {
     InvokeFn result;
     try {
-        result = (InvokeFn)a1[1];
+        result = (InvokeFn)self[1];
         if (result) {
-            result = (InvokeFn)result(a1[0]);
-            a1[0] = 0;
+            result = (InvokeFn)result(self[0]);
+            self[0] = 0;
         } else {
-            a1[0] = 0;
+            self[0] = 0;
         }
     } catch (...) {
         throw;

@@ -20,20 +20,20 @@ extern "C" void sub_141251690(
     Entry52** table,
     unsigned int start,
     unsigned int count,
-    const Vec3* a4,
-    const Vec3* a5,
-    const Vec3* a6,
-    float a7) {
+    const Vec3* firstPoint /* src: GUESS (medium) */,
+    const Vec3* secondPoint /* src: GUESS (medium) */,
+    const Vec3* origin /* src: GUESS (medium) */,
+    float edgeWidth /* src: GUESS (medium) */) {
     Entry52* dst = *table + start;
     for (unsigned int i = 0; i < count; ++i, ++dst) {
-        dst->a = *a4;
-        dst->b = *a5;
-        dst->da.x = a4->x - a6->x;
-        dst->da.y = a4->y - a6->y;
-        dst->da.z = a4->z - a6->z;
-        dst->db.x = a5->x - a6->x;
-        dst->db.y = a5->y - a6->y;
-        dst->db.z = a5->z - a6->z;
-        dst->w = a7;
+        dst->a = *firstPoint;
+        dst->b = *secondPoint;
+        dst->da.x = firstPoint->x - origin->x;
+        dst->da.y = firstPoint->y - origin->y;
+        dst->da.z = firstPoint->z - origin->z;
+        dst->db.x = secondPoint->x - origin->x;
+        dst->db.y = secondPoint->y - origin->y;
+        dst->db.z = secondPoint->z - origin->z;
+        dst->w = edgeWidth;
     }
 }

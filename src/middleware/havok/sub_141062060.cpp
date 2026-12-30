@@ -54,7 +54,7 @@ struct Struct_141062060_owner {
 static_assert(sizeof(Struct_141062060_owner) == 0x50, "Struct_141062060_owner layout");
 }
 
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" unsigned __int64 hkpAabbPhantom_castRay_4e4d0(void* self, __m128* input, void* collector);  // 140b4e4d0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
@@ -141,7 +141,8 @@ struct WorldLockGuard {
 
 }  // namespace
 
-extern "C" unsigned char sub_141062060(hkpWorldObject* self, __m128* input /* src: GUESS (medium) */, __m128* a3, __m128* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned char sub_141062060(hkpWorldObject* self, __m128* input /* src: GUESS (medium) */, __m128* hitPointOut /* src: GUESS (medium) */, __m128* hitNormalOut /* src: GUESS (medium) */) {
     unsigned char result = 0;
     hkpAllRayHitCollector collector;
     {
@@ -168,10 +169,10 @@ extern "C" unsigned char sub_141062060(hkpWorldObject* self, __m128* input /* sr
                         __m128 frac = _mm_set_ss(*(float*)pFrac);
                         frac = _mm_shuffle_ps(frac, frac, 0);
                         __m128 invFrac = _mm_sub_ps(kVec4_1_copy2, frac);
-                        __m128 p1 = _mm_mul_ps(_mm_loadu_ps((const float*)&input[1]), frac);
-                        __m128 p0 = _mm_mul_ps(_mm_loadu_ps((const float*)&input[0]), invFrac);
-                        _mm_storeu_ps((float*)a3, _mm_add_ps(p0, p1));
-                        _mm_storeu_ps((float*)a4, _mm_loadu_ps((const float*)((char*)pFrac - 0x10)));
+                        __m128 endPart = _mm_mul_ps(_mm_loadu_ps((const float*)&input[1]), frac);
+                        __m128 startPart = _mm_mul_ps(_mm_loadu_ps((const float*)&input[0]), invFrac);
+                        _mm_storeu_ps((float*)hitPointOut, _mm_add_ps(startPart, endPart));
+                        _mm_storeu_ps((float*)hitNormalOut, _mm_loadu_ps((const float*)((char*)pFrac - 0x10)));
                         result = 1;
                     }
                 }

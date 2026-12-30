@@ -580,22 +580,22 @@ unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearS
     unsigned fixupCount = ci.b;  // src: GUESS (medium) number of fixups to patch
     unsigned selBits = 1;  // src: GUESS (low) bit width of an entry index
     if (ci.b + ci.a >= 2) {
-        unsigned selWidth = 1, v10 = 2, v11 = ci.b + ci.a;
+        unsigned selWidth = 1, powerProbe = 2, selectorLimit = ci.b + ci.a;
         do {
             ++selWidth;
-            v11 += ci.b;
-            v10 = _rotl(v10, 1);
-        } while (v10 <= v11);
+            selectorLimit += ci.b;
+            powerProbe = _rotl(powerProbe, 1);
+        } while (powerProbe <= selectorLimit);
         selBits = selWidth;
     }
     unsigned widthFactor = 1;
     if (ci.b + ci.a >= 2) {
-        unsigned shiftProbe = 2, v13 = ci.b + ci.a;
+        unsigned shiftProbe = 2, widthLimit = ci.b + ci.a;
         do {
             ++widthFactor;
-            v13 += ci.b;
+            widthLimit += ci.b;
             shiftProbe = _rotl(shiftProbe, 1);
-        } while (shiftProbe <= v13);
+        } while (shiftProbe <= widthLimit);
     }
     unsigned totalBits = ci.a + widthFactor * ci.b;  // src: GUESS (medium) total bit count of the packed stream
     unsigned byteCount = ((totalBits + 0x1F) >> 3) & 0x1FFFFFFC;  // src: GUESS (medium) 4-byte aligned size

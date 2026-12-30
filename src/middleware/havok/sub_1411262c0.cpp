@@ -133,7 +133,7 @@ struct alignas(16) ShapeRayCastCommand {
 }  // namespace
 
 struct Opaque_1411262c0_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCriticalSection, Struct_1411262c0_a2* a2) {
+extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCriticalSection, Struct_1411262c0_a2* rayJob /* src: GUESS (medium) */) {
     Struct_1411262c0_tls* tls = (Struct_1411262c0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     uint64_t cur = tls->unk08;
     if (cur < tls->unk18) {
@@ -143,10 +143,10 @@ extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCrit
     }
 
     int cmdIdx = 0;
-    if (a2->unk40 > 0) {
+    if (rayJob->unk40 > 0) {
         int64_t cmdOffset = 0;
         do {
-            uint8_t* cmdBase = (uint8_t*)a2->unk38;
+            uint8_t* cmdBase = (uint8_t*)rayJob->unk38;
             ShapeRayCastCommand* cmd = reinterpret_cast<ShapeRayCastCommand*>(cmdBase + cmdOffset);
             int collIdx = 0;
 
@@ -290,7 +290,7 @@ extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCrit
             }
             ++cmdIdx;
             cmdOffset += 0x60;
-        } while (cmdIdx < a2->unk40);
+        } while (cmdIdx < rayJob->unk40);
     }
 
     Struct_1411262c0_tlsEnd* tlsEnd = (Struct_1411262c0_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
@@ -301,5 +301,5 @@ extern "C" unsigned int sub_1411262c0(Opaque_1411262c0_lpCriticalSection* lpCrit
         tlsEnd->unk08 = curEnd + 0x10;
     }
 
-    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)a2, a2, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)rayJob, rayJob, 0);
 }

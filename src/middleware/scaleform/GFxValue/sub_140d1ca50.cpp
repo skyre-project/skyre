@@ -37,13 +37,13 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_DropRefs_IfNeeded(void* p);  // 140d0cf40
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" __int64 sub_140d1ca50(long long* a1) {
-    Struct_140d1ca50_result* result = (Struct_140d1ca50_result*)(*a1);
+extern "C" __int64 sub_140d1ca50(long long* tableRef /* src: GUESS (high) */) {
+    Struct_140d1ca50_result* result = (Struct_140d1ca50_result*)(*tableRef);
     if (result) {
         __int64 i = 0;
         __int64 n = result->unk08 + 1;
         do {
-            Struct_140d1ca50_e* e = (Struct_140d1ca50_e*)(*a1 + i);
+            Struct_140d1ca50_e* e = (Struct_140d1ca50_e*)(*tableRef + i);
             if (e->unk10 != -2) {
                 Struct_140d1ca50_obj* obj = (Struct_140d1ca50_obj*)e->unk18;
                 if ((obj->unk10)-- == 1)
@@ -54,8 +54,8 @@ extern "C" __int64 sub_140d1ca50(long long* a1) {
             i += 0x30;
             --n;
         } while (n);
-        result = (Struct_140d1ca50_result*)(((__int64 (*)(void*, __int64))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *a1));
-        *a1 = 0;
+        result = (Struct_140d1ca50_result*)(((__int64 (*)(void*, __int64))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *tableRef));
+        *tableRef = 0;
     }
     return (__int64)result;
 }

@@ -8,7 +8,7 @@
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void std_vector_Xlen_e24f0(void);  // 1413e24f0
-extern "C" void* std_vector_bnet_HttpHeader_Change_array(void** a1, char* newBuffer, int64_t a3, int64_t a4);  // 1413e2390
+extern "C" void* std_vector_bnet_HttpHeader_Change_array(void** self, char* newBuffer, int64_t size, int64_t capacity);  // 1413e2390
 
 namespace {
 struct Elem {

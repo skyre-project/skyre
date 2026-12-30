@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_1405f6070_a6) == 0x10, "Struct_1405f6070_a6 layout")
 
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
-extern "C" long long sub_141257a40(char* a1, void* fileRequest, long long a3, long long a4, char* a5);
+extern "C" long long sub_141257a40(char* self, void* fileRequest, long long requestOffset, long long requestSize, char* callbackHolder);
 extern "C" void BNETRequestList_AddWithText(char* self, unsigned a2, void* a3, void* a4, const char* src);  // 1405f72e0
 extern "C" void BNETRequestList_SetCallback(char* requests, long long id, void* receiver);  // 1405f74e0
 extern "C" void BNETRequester_OnRequestDone(int a1, void* key);  // 1405f9ea0
@@ -56,13 +56,13 @@ struct FnGuard {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned __int64 sub_1405f6070(Struct_1405f6070_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, long long src /* src: GUESS (medium) */, void* fileRequest /* src: GUESS (medium) */, Struct_1405f6070_a6* object /* src: GUESS (low) */, unsigned a7) {
+extern "C" unsigned __int64 sub_1405f6070(Struct_1405f6070_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, long long src /* src: GUESS (medium) */, void* fileRequest /* src: GUESS (medium) */, Struct_1405f6070_a6* object /* src: GUESS (low) */, unsigned requestFlags /* src: GUESS (low) */) {
     if (((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         FnGuard f;
         f.d[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
         f.d[1] = (void*)BNETRequester_OnRequestDone;
         f.d[7] = f.d;
-        long long result = sub_141257a40((char*)g_pBSPlatform_BSBethesdaPlatform, fileRequest, object->unk00, a7, (char*)f.d);
+        long long result = sub_141257a40((char*)g_pBSPlatform_BSBethesdaPlatform, fileRequest, object->unk00, requestFlags, (char*)f.d);
         if (result == -1) {
             BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         } else {

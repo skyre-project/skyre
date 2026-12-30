@@ -6,18 +6,18 @@ extern "C" void std_Destroy_range_64e70(void* a, void* b, void* c);  // 141264e7
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" __int64 sub_14126de70(void** a1) {
+extern "C" __int64 sub_14126de70(void** self /* src: GUESS (medium) */) {
     try {
-        __int64 result = bnet_FixedVector_0x48_clear(a1);
-        if (*a1) {
-            std_Destroy_range_64e70(*a1, a1[1], a1);
+        __int64 result = bnet_FixedVector_0x48_clear(self);
+        if (*self) {
+            std_Destroy_range_64e70(*self, self[1], self);
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
-                    g_bnet_ModDetails_dtor_ptr(*a1);
+                    g_bnet_ModDetails_dtor_ptr(*self);
             }
-            *a1 = nullptr;
-            a1[1] = nullptr;
-            a1[2] = nullptr;
+            *self = nullptr;
+            self[1] = nullptr;
+            self[2] = nullptr;
             return 0;
         }
         return result;

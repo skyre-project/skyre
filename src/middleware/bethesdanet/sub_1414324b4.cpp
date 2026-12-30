@@ -3,6 +3,6 @@
 
 extern "C" char* bnet_SessionSteps_delete(char* self /* src: GUESS (high) */, char flag /* src: GUESS (high) */);  // 141432740
 
-extern "C" char* sub_1414324b4(char* a1 /* src: GUESS (high) */, char flag /* src: GUESS (high) */) {
-    return bnet_SessionSteps_delete(a1 - 0x18, flag);
+extern "C" char* sub_1414324b4(char* self /* src: GUESS (high) */, char flag /* src: GUESS (high) */) {
+    return bnet_SessionSteps_delete(self - 0x18, flag);
 }

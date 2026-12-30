@@ -11,9 +11,10 @@ extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" char* GASFnCall_Arg(void* self, int flag);  // 140d0c7f0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140db6a10(GASFnCall* self /* src: GUESS (medium) */) {
-    char* v2 = GASFnCall_Arg(self, 0);
-    double argument = GASValue_ToNumber((Val*)v2, (char*)self->Env);
+    char* argumentSlot = GASFnCall_Arg(self, 0);
+    double argument = GASValue_ToNumber((Val*)argumentSlot, (char*)self->Env);
     GASValue* resultValue = self->Result;
     double absolute = fabs(argument);
     if ((unsigned char)(char)resultValue->T >= 5)

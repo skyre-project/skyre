@@ -46,10 +46,10 @@ extern "C" void sub_14146e8c0();
 extern "C" unsigned long long ByteSwap64_6e830(unsigned long long);  // 14146e830
 
 // sub_141466f70: validate that the current buffer holds a complete variable-length record header
-extern "C" bool sub_141466f70(Struct_141466f70_a1* a1, unsigned long long* a2) {
-    if (!*a2)
+extern "C" bool sub_141466f70(Struct_141466f70_a1* self /* src: GUESS (medium) */, unsigned long long* sizeRef /* src: GUESS (medium) */) {
+    if (!*sizeRef)
         return false;
-    Struct_141466f70_rcx* rcx = (a1->unk08)->unk40;
+    Struct_141466f70_rcx* rcx = (self->unk08)->unk40;
     Struct_141466f70_rdx* rdx = rcx->unk1D8;
     unsigned long long rbx = rcx->unk1F0;
     if ((char*)rdx == rcx->unk1E0)

@@ -33,14 +33,15 @@ struct Struct_140d062c0_node {
 };
 static_assert(sizeof(Struct_140d062c0_node) == 0x10, "Struct_140d062c0_node layout");
 }
-extern "C" long long sub_140d062c0(long long* a1, unsigned long long* a2) {
-    Struct_140d062c0_base* base = (Struct_140d062c0_base*)*a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d062c0(long long* tableRef /* src: GUESS (medium) */, unsigned long long* keyPtr /* src: GUESS (medium) */) {
+    Struct_140d062c0_base* base = (Struct_140d062c0_base*)*tableRef;
     if (!base)
         return 0;
-    unsigned long long key = *a2;
+    unsigned long long key = *keyPtr;
     unsigned long long mask = base->unk08;
     unsigned long long h = mask & (key ^ (key >> 6));
-    long long v6 = h;
+    long long slotIndex = h;
     Struct_140d062c0_node* node = &((Struct_140d062c0_node*)base)[h + 1];
     if ((long long)node->unk00 == -2 || (mask & (node->unk08 ^ (node->unk08 >> 6))) != h)
         return 0;
@@ -48,12 +49,12 @@ extern "C" long long sub_140d062c0(long long* a1, unsigned long long* a2) {
         unsigned long long k = node->unk08;
         if ((mask & (k ^ (k >> 6))) == h && k == key)
             break;
-        v6 = node->unk00;
-        if (v6 == -1)
+        slotIndex = node->unk00;
+        if (slotIndex == -1)
             return 0;
-        node = &((Struct_140d062c0_node*)base)[((unsigned long long)v6 + 1)];
+        node = &((Struct_140d062c0_node*)base)[((unsigned long long)slotIndex + 1)];
     }
-    if (v6 >= 0)
-        return (long long)((char*)&((Struct_140d062c0_base_el*)((Struct_140d062c0_base_h*)base)->unk18)[(unsigned long long)v6]);
+    if (slotIndex >= 0)
+        return (long long)((char*)&((Struct_140d062c0_base_el*)((Struct_140d062c0_base_h*)base)->unk18)[(unsigned long long)slotIndex]);
     return 0;
 }

@@ -35,6 +35,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // sub_140d5a890: drain 0x20-byte record chain, then dispatch via global vtable slot 0x60
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d5a890(GASPagedStack_GASValue_32* gasValue) {
     GASPagedStack_GASValue_32* self = gasValue;
     char* unk00 = (char*)gasValue->pCurrent;
@@ -49,9 +50,9 @@ extern "C" long long sub_140d5a890(GASPagedStack_GASValue_32* gasValue) {
         }
     }
     GASValue_dtor(unk00);
-    Struct_140d5a890_v4* v4 = (Struct_140d5a890_v4*)*(long long*)((long long)gasValue->Pages_Data + 8 * (long long)gasValue->Pages_Size - 8);
-    v4->unk400 = gasValue->pReserved;
-    gasValue->pReserved = (long long)v4;
+    Struct_140d5a890_v4* retiredPage = (Struct_140d5a890_v4*)*(long long*)((long long)gasValue->Pages_Data + 8 * (long long)gasValue->Pages_Size - 8);
+    retiredPage->unk400 = gasValue->pReserved;
+    gasValue->pReserved = (long long)retiredPage;
     long long nextPage;
     do {
         nextPage = ((Struct_GASPagedStack_GASValue_32_unk38*)gasValue->pReserved)->unk400;

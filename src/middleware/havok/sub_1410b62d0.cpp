@@ -67,7 +67,7 @@ struct ArrData {
 };
 }
 
-extern "C" hkpBallSocketChainData* hkpBallSocketChainData_ctor_76830(char* a1);  // 140b76830
+extern "C" hkpBallSocketChainData* hkpBallSocketChainData_ctor_76830(char* self);  // 140b76830
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkConstraintCinfo_CloneData(char* a1, char* a2, char* a3);  // 1410910a0
 
@@ -103,15 +103,16 @@ struct Obj50 {
 };
 }
 
-extern "C" void sub_1410b62d0(hkBallSocketChainCinfo* a1, Struct_1410b62d0_a2* a2, Struct_1410b62d0_a3* a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1410b62d0(hkBallSocketChainCinfo* cinfoIn /* src: GUESS (low) */, Struct_1410b62d0_a2* dataOut /* src: GUESS (low) */, Struct_1410b62d0_a3* cloneOpts /* src: GUESS (low) */) {
     TagScope scope(0x32);
-    Struct_1410b62d0_a2* src = (Struct_1410b62d0_a2*)a1->unk08;
-    if (!a2) {
-        a2 = (Struct_1410b62d0_a2*)(new Obj50());
+    Struct_1410b62d0_a2* src = (Struct_1410b62d0_a2*)cinfoIn->unk08;
+    if (!dataOut) {
+        dataOut = (Struct_1410b62d0_a2*)(new Obj50());
     }
 
     int count = src->unk38;
-    ArrData* dstArr = (ArrData*)&a2->unk30;
+    ArrData* dstArr = (ArrData*)&dataOut->unk30;
     int cap = dstArr->cap & 0x3FFFFFFF;
     if (cap < count) {
         int newCap = cap * 2;
@@ -136,25 +137,25 @@ extern "C" void sub_1410b62d0(hkBallSocketChainCinfo* a1, Struct_1410b62d0_a2* a
         } while (n);
     }
 
-    float scale = a3->unk68;
+    float scale = cloneOpts->unk68;
     if (scale != kFloat_1_copy10) {
         int i = 0;
-        if (a2->unk38 > 0) {
+        if (dataOut->unk38 > 0) {
             __m128 vScale = _mm_set_ss(scale);
             vScale = _mm_shuffle_ps(vScale, vScale, 0);
             int64_t off = 0;
             do {
-                char* base = (char*)a2->unk30;
-                __m128 v0 = _mm_mul_ps(vScale, _mm_loadu_ps((const float*)(base + off)));
-                _mm_storeu_ps((float*)(base + off), v0);
-                base = (char*)a2->unk30;
-                __m128 v1 = _mm_mul_ps(_mm_loadu_ps((const float*)&((Struct_1410b62d0_base*)((char*)base + off))->unk10[0]), vScale);
-                _mm_storeu_ps((float*)&((Struct_1410b62d0_base*)((char*)base + off))->unk10[0], v1);
+                char* base = (char*)dataOut->unk30;
+                __m128 scaledA = _mm_mul_ps(vScale, _mm_loadu_ps((const float*)(base + off)));
+                _mm_storeu_ps((float*)(base + off), scaledA);
+                base = (char*)dataOut->unk30;
+                __m128 scaledB = _mm_mul_ps(_mm_loadu_ps((const float*)&((Struct_1410b62d0_base*)((char*)base + off))->unk10[0]), vScale);
+                _mm_storeu_ps((float*)&((Struct_1410b62d0_base*)((char*)base + off))->unk10[0], scaledB);
                 ++i;
                 off += 0x20;
-            } while (i < a2->unk38);
+            } while (i < dataOut->unk38);
         }
     }
 
-    hkConstraintCinfo_CloneData((char*)a1, (char*)a2, (char*)a3);
+    hkConstraintCinfo_CloneData((char*)cinfoIn, (char*)dataOut, (char*)cloneOpts);
 }

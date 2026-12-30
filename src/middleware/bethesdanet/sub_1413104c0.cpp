@@ -17,21 +17,22 @@ struct Rec {
 };
 }
 
-extern "C" long long sub_1413104c0(long long* a1, long long* a2, long long* a3, char* a4, long long a5) {
-    void* v9 = g_bnet_ModDetails_dtor_pItem(0x23040);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1413104c0(long long* sharedSession /* src: GUESS (medium) */, long long* walletRef /* src: GUESS (medium) */, long long* amountRef /* src: GUESS (medium) */, char* flag /* src: GUESS (medium) */, long long source /* src: GUESS (medium) */) {
+    void* requestMem = g_bnet_ModDetails_dtor_pItem(0x23040);
     Rec v;
-    v.c = *a4;
+    v.c = *flag;
     v.d = 1;
     v.a = 0;
     v.b = 0;
-    long long controlBlock = a1[1];
+    long long controlBlock = sharedSession[1];
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
-        controlBlock = a1[1];
+        controlBlock = sharedSession[1];
     }
-    long long r9 = *a3;
-    long long r8 = *a2;
-    v.a = a1[0];
+    long long r9 = *amountRef;
+    long long r8 = *walletRef;
+    v.a = sharedSession[0];
     v.b = controlBlock;
-    return bnet_Wallet_ServerlessDebitRequest_ctor(v9, &v, r8, r9, &v.c, a5);
+    return bnet_Wallet_ServerlessDebitRequest_ctor(requestMem, &v, r8, r9, &v.c, source);
 }

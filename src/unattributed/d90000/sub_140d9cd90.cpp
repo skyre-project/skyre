@@ -24,7 +24,7 @@ extern "C" void GMatrix2D_TransformByInverse(void* m, void* out, const void* in)
 extern "C" void GMatrix2D_Transform(const void* m, void* out, const void* in);  // 140d03e90
 extern "C" float* GFxTextDocView_GetViewRect(void* shape);  // 140e4df10
 extern "C" void Scaleform_Render_Text_DocView_SetViewRect(void* shape, void* rect, int x);  // 140e500c0
-extern "C" unsigned char GFxASCharacter_SetStandardMember(char* a1, int id, void* val, unsigned char flag);  // 140d388f0
+extern "C" unsigned char GFxASCharacter_SetStandardMember(char* character, int id, void* val, unsigned char flag);  // 140d388f0
 extern "C" void GASValue_dtor(void* v);  // 140d0be30
 
 struct M6 {

@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 struct Opaque_1400cd650_r;
 extern "C" void* hkbBlendingTransitionEffect_getVtable(void);  // 140ae5cd0
-extern "C" void** hkbBlendingTransitionEffect_ctor_dfb30(char* a1);  // 140adfb30
+extern "C" void** hkbBlendingTransitionEffect_ctor_dfb30(char* self);  // 140adfb30
 extern "C" void sub_140adfba0(char* a);
 extern "C" unsigned long long DAT_1432604d0[6];
 

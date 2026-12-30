@@ -16,8 +16,8 @@ extern "C" void* bnet_Request_ctor_d3800(void* self, void* a3, short a4, void* p
 extern "C" void bnet_Request_AddHeaders(void* self, void* a6);  // 1413d3d60
 extern "C" char DAT_141b0c4b0[];
 
-extern "C" void* sub_1413dba50(Struct_1413dba50_a1* self, int a2, void* host /* src: GUESS (low) */, short port /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, void* a6, char isSecure /* src: GUESS (low) */) {
-    bnet_Request_ctor_d3800(self, host, port, path, a2, isSecure, false, false);
+extern "C" void* sub_1413dba50(Struct_1413dba50_a1* self, int method /* src: GUESS (medium) */, void* host /* src: GUESS (low) */, short port /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, void* a6, char isSecure /* src: GUESS (low) */) {
+    bnet_Request_ctor_d3800(self, host, port, path, method, isSecure, false, false);
     self->unk00 = DAT_141b0c4b0;
     self->unk21FB8 = 0;
     bnet_Request_AddHeaders(self, a6);

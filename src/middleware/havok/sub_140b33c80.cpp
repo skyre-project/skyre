@@ -16,7 +16,7 @@ struct ArrData {
 };
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
-extern "C" void* hkResourceContainer_findAllResourceRecursively(void* a1, ArrData* resourcesOut);  // 140b32860
+extern "C" void* hkResourceContainer_findAllResourceRecursively(void* self, ArrData* resourcesOut);  // 140b32860
 
 namespace {
 struct Str {
@@ -27,15 +27,15 @@ struct Str {
 };
 }
 
-extern "C" void* sub_140b33c80(void** a1, hkResourceContainer* container /* src: FO4_PDB */ /* name src: FO4_PDB */) {
-    unsigned char flag = *(unsigned char*)&a1;
+extern "C" void* sub_140b33c80(void** self /* src: GUESS (medium) */, hkResourceContainer* container /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+    unsigned char flag = *(unsigned char*)&self;
     ArrData arr;
     arr.cap = 0x80000000u;
     arr.data = 0;
     arr.count = 0;
 
-    a1[0] = hkContainerResourceMap_vftable;
-    ((void* (*)(void**, unsigned char))hkCachedHashMap_ctor_b5560)(a1 + 1, flag);
+    self[0] = hkContainerResourceMap_vftable;
+    ((void* (*)(void**, unsigned char))hkCachedHashMap_ctor_b5560)(self + 1, flag);
     arr.cap = 0x80000000u;
     arr.data = 0;
     arr.count = 0;
@@ -51,7 +51,7 @@ extern "C" void* sub_140b33c80(void** a1, hkResourceContainer* container /* src:
             t.len = 1;
             t.inl = 0;
             const char* key = elem->getName((hkStringBuf*)&t);
-            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)(a1 + 1), key, elem);
+            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)(self + 1), key, elem);
             t.len = 0;
             if (t.cap >= 0)
                 ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree(t.p, (unsigned int)t.cap & 0x3fffffffu);
@@ -62,5 +62,5 @@ extern "C" void* sub_140b33c80(void** a1, hkResourceContainer* container /* src:
     arr.count = 0;
     if (arr.cap >= 0)
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(arr.data, ((unsigned int)arr.cap & 0x3fffffffu) << 3);
-    return a1;
+    return self;
 }

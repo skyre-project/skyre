@@ -16,12 +16,12 @@ static_assert(sizeof(Struct_1412b7e40_p) == 0x90, "Struct_1412b7e40_p layout");
 extern "C" long long crt_Xtime_get_ticks(void);  // 1415a6ede
 extern "C" void bnet_Mods_SearchDefaultContent_b8530(void* p);  // 1412b8530
 
-extern "C" void sub_1412b7e40(void* a1) {
-    Struct_1412b7e40_p* p = (Struct_1412b7e40_p*)a1;
+extern "C" void sub_1412b7e40(void* self /* src: GUESS (medium) */) {
+    Struct_1412b7e40_p* p = (Struct_1412b7e40_p*)self;
     if (p->unk08 == -1LL && p->unk28 == 0) {
         long long t = crt_Xtime_get_ticks();
         if (p->unk88 < t) {
-            bnet_Mods_SearchDefaultContent_b8530(a1);
+            bnet_Mods_SearchDefaultContent_b8530(self);
         }
     }
 }

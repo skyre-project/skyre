@@ -20,17 +20,17 @@ extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 14
 extern "C" void DestroyObject_98700(void*** a);  // 141398700
 extern "C" void* bnet_DeleteObject_8bb50(void* p);  // 14138bb50
 
-extern "C" void** sub_14138c050(void** self, void** a2, void** out /* src: GUESS (medium) */, unsigned long long a4) {
-    if (a4 >= 0x18) {
+extern "C" void** sub_14138c050(void** self, void** source /* src: GUESS (high) */, void** out /* src: GUESS (medium) */, unsigned long long storageSize /* src: GUESS (high) */) {
+    if (storageSize >= 0x18) {
         *self = out;
         out[0] = bnet_std_Functional_CloseConnection_Base_vftable;
         out[1] = nullptr;
         out[2] = nullptr;
-        out[1] = a2[0];
-        out[2] = a2[1];
+        out[1] = source[0];
+        out[2] = source[1];
         self[1] = (void*)DestroyObject_98700;
-        a2[0] = nullptr;
-        a2[1] = nullptr;
+        source[0] = nullptr;
+        source[1] = nullptr;
         out[0] = bnet_std_Functional_CloseConnection_vftable;
         return self;
     }
@@ -45,10 +45,10 @@ extern "C" void** sub_14138c050(void** self, void** a2, void** out /* src: GUESS
     copy[0] = bnet_std_Functional_CloseConnection_Base_vftable;
     copy[1] = nullptr;
     copy[2] = nullptr;
-    copy[1] = a2[0];
-    copy[2] = a2[1];
-    a2[0] = nullptr;
-    a2[1] = nullptr;
+    copy[1] = source[0];
+    copy[2] = source[1];
+    source[0] = nullptr;
+    source[1] = nullptr;
     copy[0] = bnet_std_Functional_CloseConnection_vftable;
     self[1] = (void*)bnet_DeleteObject_8bb50;
     return self;

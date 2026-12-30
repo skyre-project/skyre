@@ -26,7 +26,7 @@ extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned 
 extern "C" const char* sub_1412b43b0(int a);
 extern "C" long long* sub_1412b71c0();
 extern "C" void DestroyObject_cbb30(void*** a);  // 1412cbb30
-extern "C" char* bnet_StartRequest_0x23040_e5210(char* a1, unsigned long long key, const char** reportInfo, void* a4);  // 1412e5210
+extern "C" char* bnet_StartRequest_0x23040_e5210(char* self, unsigned long long key, const char** reportInfo, void* factory);  // 1412e5210
 
 extern "C" void* vtbl_141ad4928[];
 extern "C" void* vtbl_141ae01b0[];
@@ -104,11 +104,11 @@ struct HeapNode {
 };
 }  // namespace
 
-extern "C" long long sub_1412c4c60(Struct_1412c4c60_a1* a1, char* rec /* src: GUESS (low) */, int kind /* src: GUESS (medium) */, const char* a4, char* src /* src: GUESS (medium) */) {
+extern "C" long long sub_1412c4c60(Struct_1412c4c60_a1* owner /* src: GUESS (medium) */, char* rec /* src: GUESS (low) */, int kind /* src: GUESS (medium) */, const char* reason /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */) {
     FuncArgGuard g5{src};
     StrArgGuard g2{rec};
     long long res = -1;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->unk08)) {
         const char* params[5];
         params[0] = nullptr;
         params[1] = nullptr;
@@ -117,7 +117,7 @@ extern "C" long long sub_1412c4c60(Struct_1412c4c60_a1* a1, char* rec /* src: GU
         params[4] = nullptr;
         params[0] = BSPlatform_ContentId_GetText(rec);
         params[2] = sub_1412b43b0(kind);
-        params[3] = a4;
+        params[3] = reason;
 
         ReqResult req;
         {

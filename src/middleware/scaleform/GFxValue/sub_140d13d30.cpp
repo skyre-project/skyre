@@ -223,7 +223,7 @@ __forceinline void dropTmp(Tmp* t) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140d13d30(GASObject* a1, GASEnvironment* environment /* src: GUESS (medium) */, GASString* a3, GASValue* a4, GASPropFlags* a5) {
+extern "C" char sub_140d13d30(GASObject* owner /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, GASString* a3, GASValue* newVal /* src: GUESS (medium) */, GASPropFlags* propFlags /* src: GUESS (medium) */) {
     // one-time static init guard (registers the member-table destructor)
     {
         Struct_140d13d30_tls* tls = (Struct_140d13d30_tls*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
@@ -237,10 +237,10 @@ extern "C" char sub_140d13d30(GASObject* a1, GASEnvironment* environment /* src:
     }
     char flag63 = 0;
     Rec rec52;
-    findRec(&rec52, (char*)environment, (char*)&a1->unk18, (long long*)a3);
-    long long v15;
+    findRec(&rec52, (char*)environment, (char*)&owner->unk18, (long long*)a3);
+    long long recIndex;
     if (!recValid(rec52)) {
-        for (Struct_140d13d30_obj* obj = (Struct_140d13d30_obj*)*(char**)&a1->RefCount; obj; obj = (Struct_140d13d30_obj*)obj->unk30) {
+        for (Struct_140d13d30_obj* obj = (Struct_140d13d30_obj*)*(char**)&owner->RefCount; obj; obj = (Struct_140d13d30_obj*)obj->unk30) {
             if (obj->unk60) {
                 Rec rec54;
                 findRec(&rec54, (char*)environment, (char*)&obj->unk38, (long long*)a3);
@@ -252,30 +252,30 @@ extern "C" char sub_140d13d30(GASObject* a1, GASEnvironment* environment /* src:
             }
         }
     }
-    v15 = rec52.idx;
-    char* v23 = 0;
-    char* v25;
+    recIndex = rec52.idx;
+    char* receiver = 0;
+    char* valueSlot;
     if (!recValid(rec52)) {
-        v25 = 0;
-        flag63 = a5->Flags;
+        valueSlot = 0;
+        flag63 = propFlags->Flags;
     } else {
-        v25 = (char*)&((Struct_140d13d30_table_el_b*)(*(char**)rec52.table))[v15].unk20[0];
-        flag63 = v25[1];
-        if (*v25 == 9) {
-            char v62[88];
-            GASValue_ctor_0b700(v62, v25);
-            char* base = (char*)a1 - 0x20;
-            Struct_140d13d30_v28* v28 = (Struct_140d13d30_v28*)(*(char* (**)(char*))(*(char**)base + 0x38))(base);
-            if (v28) {
-                v23 = (char*)&v28->unk98;
-                ++v28->unk08;
-            } else if ((char*)a1 != (char*)0x20) {
-                v23 = (char*)a1;
+        valueSlot = (char*)&((Struct_140d13d30_table_el_b*)(*(char**)rec52.table))[recIndex].unk20[0];
+        flag63 = valueSlot[1];
+        if (*valueSlot == 9) {
+            char heldCopy[88];
+            GASValue_ctor_0b700(heldCopy, valueSlot);
+            char* base = (char*)owner - 0x20;
+            Struct_140d13d30_v28* charNode = (Struct_140d13d30_v28*)(*(char* (**)(char*))(*(char**)base + 0x38))(base);
+            if (charNode) {
+                receiver = (char*)&charNode->unk98;
+                ++charNode->unk08;
+            } else if ((char*)owner != (char*)0x20) {
+                receiver = (char*)owner;
             }
-            GASValue_SetPropertyValue(v62, (char*)environment, v23, (char*)a4);
-            if (v28)
-                GRefCountNTSImpl_Release(v28);
-            GASValue_dtor(v62);
+            GASValue_SetPropertyValue(heldCopy, (char*)environment, receiver, (char*)newVal);
+            if (charNode)
+                GRefCountNTSImpl_Release(charNode);
+            GASValue_dtor(heldCopy);
             return 1;
         }
         if (flag63 & 4)
@@ -283,66 +283,66 @@ extern "C" char sub_140d13d30(GASObject* a1, GASEnvironment* environment /* src:
     }
 
     // LABEL_49
-    char* v31 = (char*)a4;
+    char* valueOut = (char*)newVal;
     alignas(8) unsigned char v61_ff[0x20];  // frame_fix: retail frame object resultVal (resultVal), class 20
     typedef char v61_ff_t[8];
     v61_ff_t& resultVal = *reinterpret_cast<v61_ff_t*>(v61_ff + 0x0);
     resultVal[0] = 0;
-    if ((long long)a1->Members) {
-        char ok = GASObject_InvokeWatchpoint((char*)a1 - 0x20, environment, (long long*)a3, (char*)a4, resultVal);
+    if ((long long)owner->Members) {
+        char ok = GASObject_InvokeWatchpoint((char*)owner - 0x20, environment, (long long*)a3, (char*)newVal, resultVal);
         if (ok)
-            v31 = resultVal;
+            valueOut = resultVal;
     }
     char result;
-    if (!v25) {
-        result = (*(char (**)(char*, char*, long long*, char*, char*))((*(char**)a1) + 0x50))((char*)a1, (char*)&environment->StringContext_pContext, (long long*)a3, v31, &flag63);
+    if (!valueSlot) {
+        result = (*(char (**)(char*, char*, long long*, char*, char*))((*(char**)owner) + 0x50))((char*)owner, (char*)&environment->StringContext_pContext, (long long*)a3, valueOut, &flag63);
     } else {
-        if ((char)a4->T == 9)
-            ((char*)a1)[0x40] = 1;
-        GASStringNode* v35 = a3->pNode;
-        bool special = false;  // v35 is the context's third special name
+        if ((char)newVal->T == 9)
+            ((char*)owner)[0x40] = 1;
+        GASStringNode* nameNode = a3->pNode;
+        bool special = false;  // nameNode is the context's third special name
         int which = 0;  // 1 = first special, 2 = second special
         Struct_140d13d30_ctxObj* ctxObj = (Struct_140d13d30_ctxObj*)(*(int64_t*)&environment->StringContext_pContext);
         if (environment->StringContext_SWFVersion <= 6) {
-            if (!v35->pLower) {
-                GASString_ResolveLowercase_Impl(v35);
-                v35 = a3->pNode;
+            if (!nameNode->pLower) {
+                GASString_ResolveLowercase_Impl(nameNode);
+                nameNode = a3->pNode;
             }
-            long long h = (long long)v35->pLower;
+            long long h = (long long)nameNode->pLower;
             if (ctxObj->unk280->unk08 == h)
                 which = 1;
             else if (ctxObj->unk2A0->unk08 == h)
                 which = 2;
             else
-                special = (long long)v35 == ctxObj->unk340;
+                special = (long long)nameNode == ctxObj->unk340;
         } else {
-            if ((long long)v35 == (long long)ctxObj->unk280)
+            if ((long long)nameNode == (long long)ctxObj->unk280)
                 which = 1;
-            else if ((long long)v35 == (long long)ctxObj->unk2A0)
+            else if ((long long)nameNode == (long long)ctxObj->unk2A0)
                 which = 2;
             else
-                special = (long long)v35 == ctxObj->unk340;
+                special = (long long)nameNode == ctxObj->unk340;
         }
         if (which == 1) {
-            if ((char)a4->T != 10) {
-                char* self = (*(char**)a1);
-                void* r = GASValue_ToObject((char*)a4, (char*)environment);
-                (*(void (**)(char*, char*, void*))(self + 0x68))((char*)a1, (char*)&environment->StringContext_pContext, r);
+            if ((char)newVal->T != 10) {
+                char* self = (*(char**)owner);
+                void* r = GASValue_ToObject((char*)newVal, (char*)environment);
+                (*(void (**)(char*, char*, void*))(self + 0x68))((char*)owner, (char*)&environment->StringContext_pContext, r);
                 sub_140d2b1c0((char*)environment);
             }
-            v31 = unk_1420cce68;
+            valueOut = unk_1420cce68;
         } else if (which == 2) {
-            if ((char)a4->T != 10) {
+            if ((char)newVal->T != 10) {
                 Tmp t;
-                void* r = GASValue_ToFunction((char*)a4, &t, (char*)environment);
-                GASFunctionRefBase_Assign((char*)&a1->objectInterfaceVtable, r);
+                void* r = GASValue_ToFunction((char*)newVal, &t, (char*)environment);
+                GASFunctionRefBase_Assign((char*)&owner->objectInterfaceVtable, r);
                 dropTmp(&t);
             }
-            v31 = unk_1420cce68;
+            valueOut = unk_1420cce68;
         } else if (special) {
             sub_140d2b1c0((char*)environment);
         }
-        GASValue_assign(v25, v31);
+        GASValue_assign(valueSlot, valueOut);
         result = 1;
     }
     GASValue_dtor(resultVal);

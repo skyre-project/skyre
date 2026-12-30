@@ -5,12 +5,12 @@ extern "C" void hkStringPtr_dtor(char* a);  // 140aa77d0
 extern "C" void hkSerializeUtil_detectFormat(void* a, int* out);  // 140c2b6a0
 
 struct Opaque_140c2b650_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int* sub_140c2b650(int* a1, Opaque_140c2b650_a2* object /* src: GUESS (low) */) {
+extern "C" int* sub_140c2b650(int* kind /* src: GUESS (medium) */, Opaque_140c2b650_a2* object /* src: GUESS (low) */) {
     char g[0x18];
     int v;
     hkStringPtr_ctor_a76c0(g);
     hkSerializeUtil_detectFormat(object, &v);
-    *a1 = v;
+    *kind = v;
     hkStringPtr_dtor(g);
-    return a1;
+    return kind;
 }

@@ -12,14 +12,15 @@ static_assert(sizeof(Struct_140a9f180_unk00) == 0x34, "Struct_140a9f180_unk00 la
 }
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
-extern "C" long long sub_140a9f180(Struct_140a9f120* self, void** a2) {
-    long long v3 = ((Struct_140a9f180_unk00*)self->unk00)->unk30;
-    hkString_memCpy((char*)self->unk18, *(char**)a2, (char*)(size_t)(unsigned)(0x30 * v3));
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140a9f180(Struct_140a9f120* self, void** source /* src: GUESS (medium) */) {
+    long long count = ((Struct_140a9f180_unk00*)self->unk00)->unk30;
+    hkString_memCpy((char*)self->unk18, *(char**)source, (char*)(size_t)(unsigned)(0x30 * count));
     long long result = 0;
-    if ((int)v3 > 0) {
+    if ((int)count > 0) {
         do {
             ((unsigned*)self->unk28)[result++] = 1;
-        } while (result < v3);
+        } while (result < count);
     }
     self->unk38 = 1;
     return result;

@@ -56,14 +56,15 @@ struct Struct_140d8be70_v6 {
 static_assert(sizeof(Struct_140d8be70_v6) == 0x90, "Struct_140d8be70_v6 layout");
 }
 
-extern "C" char GFxASCharacter_AddToOptimizedPlayList(void* a1, void* a2);  // 140d310b0
+extern "C" char GFxASCharacter_AddToOptimizedPlayList(void* sprite, void* movieRoot);  // 140d310b0
 extern "C" char GFxMovieRoot_IsFocused(void* self, void* ch);  // 140d4b5c0
 extern "C" char GFxASCharacter_RemoveFromOptimizedPlayList(void* self, void* movieRoot);  // 140d36b00
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d8be70(Struct_140d8be70_a1* self /* src: GUESS (medium) */, GFxMovieRoot* movieRoot /* src: GUESS (medium) */) {
     unsigned char al = 0;
     unsigned v = self->unkE8;
-    bool v5 = (v & 0x80000) != 0;
+    bool hasListener = (v & 0x80000) != 0;
     bool ok = false;
     if ((v & 0xC) == 0 && !(self->unk96 & 0x40)) {
         unsigned short w160 = self->unk160;
@@ -71,27 +72,27 @@ extern "C" char sub_140d8be70(Struct_140d8be70_a1* self /* src: GUESS (medium) *
         if (w160 & 0x4000) {
             ok = true;
         } else {
-            Struct_140d8be70_p138* p138 = self->unk138;
-            al = (unsigned char)(uintptr_t)p138;
-            if (p138->unk18 != 0) {
+            Struct_140d8be70_p138* textParent = self->unk138;
+            al = (unsigned char)(uintptr_t)textParent;
+            if (textParent->unk18 != 0) {
                 ok = true;
             } else {
                 void* p = (*(void* (**)(void*))(*(char**)self + 0xA8))(self);
                 al = (unsigned char)(uintptr_t)p;
                 if (*(unsigned char*)&self->unkE8 & 1) {
-                    Struct_140d8be70_v6* v6 = (self->unk118)->unk180;
-                    if (v6 != 0) {
-                        if (!(v6->unk88 & 1)) {
+                    Struct_140d8be70_v6* focusRecord = (self->unk118)->unk180;
+                    if (focusRecord != 0) {
+                        if (!(focusRecord->unk88 & 1)) {
                             al = GFxMovieRoot_IsFocused(p, self);
                             if (al) {
                                 ok = true;
                             } else {
-                                al = v6->unk88 >> 5;
-                                ok = (v6->unk88 & 0x20) != 0;
+                                al = focusRecord->unk88 >> 5;
+                                ok = (focusRecord->unk88 & 0x20) != 0;
                             }
                         } else {
-                            al = v6->unk88 >> 5;
-                            ok = (v6->unk88 & 0x20) != 0;
+                            al = focusRecord->unk88 >> 5;
+                            ok = (focusRecord->unk88 & 0x20) != 0;
                         }
                     }
                 }
@@ -99,9 +100,9 @@ extern "C" char sub_140d8be70(Struct_140d8be70_a1* self /* src: GUESS (medium) *
         }
     }
     if (ok) {
-        if (!v5)
+        if (!hasListener)
             al = GFxASCharacter_AddToOptimizedPlayList(self, movieRoot);
-    } else if (v5) {
+    } else if (hasListener) {
         al = GFxASCharacter_RemoveFromOptimizedPlayList(self, movieRoot);
     }
     return al;

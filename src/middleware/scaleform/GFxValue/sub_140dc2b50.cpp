@@ -50,10 +50,11 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASObjectInterface_GetMember(char* a, char* b);  // 140d12890
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dc2b50(GASExternalInterfaceCtorFunction* self, GASEnvironment* environment, u64** name, unsigned char* value) {
     unsigned char unkF8 = environment->StringContext_SWFVersion;
     u64* constStringNode = GASStringManager_CreateConstStringNode(((Struct_140dc2b50_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk4F8, "available", 9, 0);
-    u64* v10 = constStringNode;
+    u64* constNode = constStringNode;
     ++((Struct_140dc2b50_v9*)constStringNode)->unk10;
     bool zf;
     if (unkF8 <= 6) {
@@ -62,14 +63,14 @@ extern "C" char sub_140dc2b50(GASExternalInterfaceCtorFunction* self, GASEnviron
         u64* t = *name;
         if (!t[1])
             GASString_ResolveLowercase_Impl(t);
-        zf = v10[1] == (*name)[1];
+        zf = constNode[1] == (*name)[1];
     } else {
         zf = constStringNode == *name;
     }
     bool savedZf = zf;
-    int* rc = (int*)((Struct_140dc2b50_v10*)v10)->unk10;
+    int* rc = (int*)((Struct_140dc2b50_v10*)constNode)->unk10;
     if (--*rc == 0)
-        GASStringNode_ReleaseNode((Obj*)v10);
+        GASStringNode_ReleaseNode((Obj*)constNode);
     if (!savedZf)
         return ((char (*)(char*, char*, char*, char*))(void*)GASObjectInterface_GetMember)((char*)self, (char*)environment, (char*)name, (char*)value);
     Struct_140dc2b50_r* r = (Struct_140dc2b50_r*)((char* (*)(char*))(void*)GASEnvironment_GetMovieRoot)((char*)environment);

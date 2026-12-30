@@ -9,16 +9,16 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_1419e6638[];
 
-extern "C" void* sub_140b34180(hkResourceMap* a1, char a2) {
-    *(void**)a1 = hkResourceMap_vftable;
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+extern "C" void* sub_140b34180(hkResourceMap* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    *(void**)self = hkResourceMap_vftable;
+    if (flags & 1) {
+        if (!(flags & 4)) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* o = v->heap;
-            o->blockFree(a1, 8);
-            return a1;
+            o->blockFree(self, 8);
+            return self;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 8);
+        ((void (*)(void*, int))crt_global_delete)(self, 8);
     }
-    return a1;
+    return self;
 }

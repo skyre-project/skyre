@@ -67,37 +67,38 @@ struct Val16 {
 };
 }  // namespace
 
-extern "C" void sub_140c69610(Struct_140c68730* reader /* src: GUESS (medium) */, long long* a2, Desc48* a3) {
-    int type = ((Struct_140c69610_a3*)a3)->unk10;
-    char* v22;
-    char* v23;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c69610(Struct_140c68730* reader /* src: GUESS (medium) */, long long* valueObj /* src: GUESS (medium) */, Desc48* memberDesc /* src: GUESS (medium) */) {
+    int type = ((Struct_140c69610_a3*)memberDesc)->unk10;
+    char* arrHandle;
+    char* resHandle;
 
     if ((type & 0x20) != 0) {
-        hkRefPtr_ctor((char*)&v23, (char*)*a2);
+        hkRefPtr_ctor((char*)&resHandle, (char*)*valueObj);
         void* mgr = reader->unk28;
-        char* res = (*(char* (**)(void*, char**, Desc48*))(*(char**)mgr + 0x28))(mgr, &v23, a3);
-        hkDataObject_ctor_5b100((char*)&v22, res);
-        Reader_readArrayItems((char*)reader, &v22, ((Struct_140c69610_a3*)a3)->unk20);
-        hkDataArray_dtor(&v22);
-        hkRefPtr_Release(&v23);
+        char* res = (*(char* (**)(void*, char**, Desc48*))(*(char**)mgr + 0x28))(mgr, &resHandle, memberDesc);
+        hkDataObject_ctor_5b100((char*)&arrHandle, res);
+        Reader_readArrayItems((char*)reader, &arrHandle, ((Struct_140c69610_a3*)memberDesc)->unk20);
+        hkDataArray_dtor(&arrHandle);
+        hkRefPtr_Release(&resHandle);
         return;
     }
 
     if ((type & 0x10) != 0) {
-        Desc48 localDesc = *a3;
+        Desc48 localDesc = *memberDesc;
         int count = ReadPackedInt((char*)reader);
-        if (hkDataObject_Value_getType(a2) == 0x19 && ((Struct_140c69610_a3*)a3)->unk18 == nullptr) {
+        if (hkDataObject_Value_getType(valueObj) == 0x19 && ((Struct_140c69610_a3*)memberDesc)->unk18 == nullptr) {
             int idx = ReadPackedInt((char*)reader);
             ((Struct_140c69610_localDesc*)(&localDesc))->unk18 = ((void**)reader->unk38)[(long long)idx];
         }
-        hkRefPtr_ctor((char*)&v23, (char*)*a2);
+        hkRefPtr_ctor((char*)&resHandle, (char*)*valueObj);
         void* mgr = reader->unk28;
-        char* res = (*(char* (**)(void*, char**, Desc48*))(*(char**)mgr + 0x28))(mgr, &v23, &localDesc);
-        hkDataObject_ctor_5b100((char*)&v22, res);
-        sub_140c5b180((char*)&v22, count);
-        Reader_readArrayItems((char*)reader, &v22, count);
-        hkDataArray_dtor(&v22);
-        hkRefPtr_Release(&v23);
+        char* res = (*(char* (**)(void*, char**, Desc48*))(*(char**)mgr + 0x28))(mgr, &resHandle, &localDesc);
+        hkDataObject_ctor_5b100((char*)&arrHandle, res);
+        sub_140c5b180((char*)&arrHandle, count);
+        Reader_readArrayItems((char*)reader, &arrHandle, count);
+        hkDataArray_dtor(&arrHandle);
+        hkRefPtr_Release(&resHandle);
         return;
     }
 
@@ -105,18 +106,18 @@ extern "C" void sub_140c69610(Struct_140c68730* reader /* src: GUESS (medium) */
     case 1: {
         unsigned char b;
         hkIArchive_readArrayGeneric((char*)((Struct_140c69610_a1*)reader)->unk08, &b, 1, 1);
-        hkDataObject_Value_assign(a2, b);  // retail +0x163: movzx edx, byte [rbp+0x38] (the raw byte, zero-extended)
+        hkDataObject_Value_assign(valueObj, b);  // retail +0x163: movzx edx, byte [rbp+0x38] (the raw byte, zero-extended)
         break;
     }
     case 2: {
         unsigned long long v = hkBinaryTagfileReader_ReadPackedInt64((char*)reader);
-        hkDataObject_Value_assign_hkInt64(a2, v);
+        hkDataObject_Value_assign_hkInt64(valueObj, v);
         break;
     }
     case 3: {
         float f;
         hkIArchive_readArrayGeneric((char*)((Struct_140c69610_a1*)reader)->unk08, (unsigned char*)&f, 4, 1);
-        hkDataObject_Value_assign_hkReal(a2, f);
+        hkDataObject_Value_assign_hkReal(valueObj, f);
         break;
     }
     case 4:
@@ -129,30 +130,30 @@ extern "C" void sub_140c69610(Struct_140c68730* reader /* src: GUESS (medium) */
             hkIArchive_readArrayGeneric((char*)((Struct_140c69610_a1*)reader)->unk08, (unsigned char*)&f, 4, 1);
             buf[i] = f;
         }
-        sub_140c5ad30((char*)a2, (char*)buf, (char*)(uintptr_t)(unsigned int)n);
+        sub_140c5ad30((char*)valueObj, (char*)buf, (char*)(uintptr_t)(unsigned int)n);
         break;
     }
     case 8: {
         Val16 tmp;
-        tmp.v = _mm_loadu_ps((const float*)a2);
+        tmp.v = _mm_loadu_ps((const float*)valueObj);
         ReadObjectInto_68880(reader, (char*)&tmp);
         break;
     }
     case 9: {
         if (reader->unk00 >= 2) {
-            void* s = hkBinaryTagfileReader_Reader_readObjectTopLevel(reader, (char*)&v22, 3, (char*)((Struct_140c69610_a3*)a3)->unk18);
-            hkDataObject_Value_assign_const_hkDataObject(a2, s);
-            hkRefPtr_Release(&v22);
+            void* s = hkBinaryTagfileReader_Reader_readObjectTopLevel(reader, (char*)&arrHandle, 3, (char*)((Struct_140c69610_a3*)memberDesc)->unk18);
+            hkDataObject_Value_assign_const_hkDataObject(valueObj, s);
+            hkRefPtr_Release(&arrHandle);
         } else {
             Val16 tmp;
-            tmp.v = _mm_loadu_ps((const float*)a2);
+            tmp.v = _mm_loadu_ps((const float*)valueObj);
             ReadObjectInto_68880(reader, (char*)&tmp);
         }
         break;
     }
     case 10: {
         void* p = Reader_readString((char*)reader);
-        hkDataObject_Value_assign_5ab30(a2, p);
+        hkDataObject_Value_assign_5ab30(valueObj, p);
         break;
     }
     default:

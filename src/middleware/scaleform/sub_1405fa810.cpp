@@ -18,15 +18,16 @@ struct Slots4 {
 };
 }
 
-extern "C" void sub_1405fa810(int a1, long long key /* src: GUESS (medium) */, void* a3) {
-    // retail: ONE record at rsp+0x28 {tag +0, holder +8 (3 slots), holder +0x20 (4 slots)}; sub_1405fbe40 constructs all of it through &v7
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1405fa810(int requestKind /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */, void* responseCtx /* src: GUESS (medium) */) {
+    // retail: ONE record at rsp+0x28 {tag +0, holder +8 (3 slots), holder +0x20 (4 slots)}; sub_1405fbe40 constructs all of it through &recordTag
     struct {
         unsigned int v7;
         Slots3 v8;
         Slots4 v9;
     } rec7;
-    unsigned int& v7 = rec7.v7;
-    BSStringRecord_InitEmpty(&v7);
-    if (BNETRequestList_Take(g_pRequester + 8, key, &v7))
-        CreationListRequestResponse_Create(g_pRequester, a1, &v7, a3);
+    unsigned int& recordTag = rec7.v7;
+    BSStringRecord_InitEmpty(&recordTag);
+    if (BNETRequestList_Take(g_pRequester + 8, key, &recordTag))
+        CreationListRequestResponse_Create(g_pRequester, requestKind, &recordTag, responseCtx);
 }

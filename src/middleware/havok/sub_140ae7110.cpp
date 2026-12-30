@@ -38,23 +38,24 @@ struct ArrData;
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
-extern "C" void sub_140ae7110(hkbBehaviorReferenceGenerator* a1, int a2, Struct_140ae7110_a3* a3) {
-    if (a1->behavior && (a2 & 4) == 0) {
-        Struct_140ae7110_v6* v6 = (Struct_140ae7110_v6*)a3->unk00;
-        int e = v6->unk0C & 0x3fffffff;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ae7110(hkbBehaviorReferenceGenerator* generator /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */, Struct_140ae7110_a3* outCtx /* src: GUESS (medium) */) {
+    if (generator->behavior && (flags & 4) == 0) {
+        Struct_140ae7110_v6* arrHeader = (Struct_140ae7110_v6*)outCtx->unk00;
+        int e = arrHeader->unk0C & 0x3fffffff;
         if (e < 1) {
             int n = e + e;
-            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)v6, n > 1 ? n : 1, 0x10);
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arrHeader, n > 1 ? n : 1, 0x10);
         }
-        v6->unk08 = 1;
-        void** rax = (void**)a3->unk00;
+        arrHeader->unk08 = 1;
+        void** rax = (void**)outCtx->unk00;
         void* rcx = *rax;
-        *(void**)rcx = a1->behavior;
-        if (a2 & 1) {
-            void** rax2 = (void**)a3->unk00;
+        *(void**)rcx = generator->behavior;
+        if (flags & 1) {
+            void** rax2 = (void**)outCtx->unk00;
             Struct_140ae7110_rcx* rcx2 = (Struct_140ae7110_rcx*)*rax2;
             rcx2->unk0A = 1;
-            a3->unk0A = 1;
+            outCtx->unk0A = 1;
         }
     }
 }

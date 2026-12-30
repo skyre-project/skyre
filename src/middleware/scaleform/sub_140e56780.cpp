@@ -63,11 +63,11 @@ extern "C" void GFxTextFormat_SetItalic(char* self, unsigned char v);  // 140e00
 extern "C" void GFxTextFormat_SetKerning(char* self, unsigned char v);  // 140e007d0
 extern "C" void GFxTextFormat_SetUnderline(char* self, unsigned char v);  // 140e00970
 
-extern "C" void sub_140e56780(Struct_140e56780_a1* a1, const char*** a2, char* a3) {
+extern "C" void sub_140e56780(Struct_140e56780_a1* formatCtx /* src: GUESS (medium) */, const char*** keyRef /* src: GUESS (medium) */, char* scriptValue /* src: GUESS (medium) */) {
     Obj* strObj;
-    GASValue_ToStringImpl(a3, (long long*)&strObj, a1->unk08, -1, 0);
+    GASValue_ToStringImpl(scriptValue, (long long*)&strObj, formatCtx->unk08, -1, 0);
 
-    const char* key = **a2;
+    const char* key = **keyRef;
     char* val = (char*)strObj->str;
     char* endPtr = nullptr;
     unsigned int min6 = 6;
@@ -75,16 +75,16 @@ extern "C" void sub_140e56780(Struct_140e56780_a1* a1, const char*** a2, char* a
 
     if (strcmp(key, "color") == 0) {
         long c = strtol(val + 1, &endPtr, 16);
-        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)a1->unk10;
+        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->unk10;
         fmt->unkA0 = (fmt->unkA0 & 0xFF000000u) | ((uint32_t)c & 0xFFFFFFu);
         fmt->unkAA |= 1u;
     } else if (strcmp(key, "display") == 0) {
         // recognized, no-op
     } else if (strcmp(key, "fontFamily") == 0) {
-        GFxTextFormat_SetFontList_003e0((char*)&a1->unk10->unk68, val, len);
+        GFxTextFormat_SetFontList_003e0((char*)&formatCtx->unk10->unk68, val, len);
     } else if (strcmp(key, "fontSize") == 0) {
         float v = G_strtod(val, &endPtr);
-        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)a1->unk10;
+        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->unk10;
         if (3276.8 > (double)v) {
             fmt->unkAA |= 8u;
             fmt->unkA6 = (uint16_t)(int)(v * 20.0f);
@@ -97,52 +97,52 @@ extern "C" void sub_140e56780(Struct_140e56780_a1* a1, const char*** a2, char* a
         if ((unsigned int)len < 4)
             n1 = (unsigned int)len;
         if (strncmp("normal", val, n1) == 0) {
-            GFxTextFormat_SetItalic((char*)&a1->unk10->unk68, 0);
+            GFxTextFormat_SetItalic((char*)&formatCtx->unk10->unk68, 0);
         } else {
             size_t n2 = 9;
             if ((unsigned int)len < 9)
                 n2 = (unsigned int)len;
             if (strncmp("italic", val, n2) == 0)
-                GFxTextFormat_SetItalic((char*)&a1->unk10->unk68, 1);
+                GFxTextFormat_SetItalic((char*)&formatCtx->unk10->unk68, 1);
         }
     } else if (strcmp(key, "fontWeight") == 0) {
         if ((unsigned int)len < min6)
             min6 = len;
         if (strncmp("normal", val, min6) == 0) {
-            GFxTextFormat_SetEnabled((char*)&a1->unk10->unk68, 0);
+            GFxTextFormat_SetEnabled((char*)&formatCtx->unk10->unk68, 0);
         } else {
             size_t n2 = 4;
             if ((unsigned int)len < 4)
                 n2 = (unsigned int)len;
             if (strncmp("bold", val, n2) == 0)
-                GFxTextFormat_SetEnabled((char*)&a1->unk10->unk68, 1);
+                GFxTextFormat_SetEnabled((char*)&formatCtx->unk10->unk68, 1);
         }
     } else if (strcmp(key, "kerning") == 0) {
         size_t n1 = 4;
         if ((unsigned int)len < 4)
             n1 = (unsigned int)len;
         if (strncmp("true", val, n1) == 0) {
-            GFxTextFormat_SetKerning((char*)&a1->unk10->unk68, 0);
+            GFxTextFormat_SetKerning((char*)&formatCtx->unk10->unk68, 0);
         } else {
             size_t n2 = 5;
             if ((unsigned int)len < 5)
                 n2 = (unsigned int)len;
             if (strncmp("false", val, n2) == 0)
-                GFxTextFormat_SetKerning((char*)&a1->unk10->unk68, 1);
+                GFxTextFormat_SetKerning((char*)&formatCtx->unk10->unk68, 1);
         }
     } else if (strcmp(key, "letterSpacing") == 0) {
         float v = G_strtod(val, &endPtr);
-        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)a1->unk10;
+        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->unk10;
         fmt->unkAA |= 2u;
         fmt->unkA4 = (uint16_t)(int)(v * 20.0f);
     } else if (strcmp(key, "marginLeft") == 0) {
         float v = G_strtod(val, &endPtr);
-        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)a1->unk10;
+        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->unk10;
         fmt->unkCA |= 0x10u;
         fmt->unkC6 = (uint16_t)(int64_t)v;
     } else if (strcmp(key, "marginRight") == 0) {
         float v = G_strtod(val, &endPtr);
-        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)a1->unk10;
+        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->unk10;
         fmt->unkCA |= 0x20u;
         fmt->unkC8 = (uint16_t)(int64_t)v;
     } else if (strcmp(key, "textAlign") == 0) {
@@ -150,27 +150,27 @@ extern "C" void sub_140e56780(Struct_140e56780_a1* a1, const char*** a2, char* a
         if ((unsigned int)len < 4)
             n1 = (unsigned int)len;
         if (strncmp("left", val, n1) == 0) {
-            Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)a1->unk10;
+            Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->unk10;
             fmt->unkCA = (fmt->unkCA & 0xF9FFu) | 0x0001u;
         } else {
             if ((unsigned int)len < min6)
                 min6 = len;
             if (strncmp("center", val, min6) == 0) {
-                Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)a1->unk10;
+                Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->unk10;
                 fmt->unkCA |= 0x0601u;
             } else {
                 size_t n3 = 5;
                 if ((unsigned int)len < 5)
                     n3 = (unsigned int)len;
                 if (strncmp("right", val, n3) == 0) {
-                    Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)a1->unk10;
+                    Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->unk10;
                     fmt->unkCA = (fmt->unkCA & 0xFBFFu) | 0x0201u;
                 } else {
                     size_t n4 = 7;
                     if ((unsigned int)len < 7)
                         n4 = (unsigned int)len;
                     if (strncmp("justify", val, n4) == 0) {
-                        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)a1->unk10;
+                        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->unk10;
                         fmt->unkCA = (fmt->unkCA & 0xFDFFu) | 0x0401u;
                     }
                 }
@@ -181,17 +181,17 @@ extern "C" void sub_140e56780(Struct_140e56780_a1* a1, const char*** a2, char* a
         if ((unsigned int)len < 4)
             n1 = (unsigned int)len;
         if (strncmp("none", val, n1) == 0) {
-            GFxTextFormat_SetUnderline((char*)&a1->unk10->unk68, 0);
+            GFxTextFormat_SetUnderline((char*)&formatCtx->unk10->unk68, 0);
         } else {
             size_t n2 = 9;
             if ((unsigned int)len < 9)
                 n2 = (unsigned int)len;
             if (strncmp("underline", val, n2) == 0)
-                GFxTextFormat_SetUnderline((char*)&a1->unk10->unk68, 1);
+                GFxTextFormat_SetUnderline((char*)&formatCtx->unk10->unk68, 1);
         }
     } else if (strcmp(key, "textIndent") == 0) {
         float v = G_strtod(val, &endPtr);
-        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)a1->unk10;
+        Struct_140e56780_fmt* fmt = (Struct_140e56780_fmt*)formatCtx->unk10;
         fmt->unkCA |= 4u;
         fmt->unkC2 = (uint16_t)(int)v;
     }

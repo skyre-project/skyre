@@ -75,31 +75,31 @@ __forceinline long long findEntry(char* t, unsigned short k) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_140e7d780(Struct_140e7d780_a1* a1, unsigned short a2, unsigned short a3, int a4) {
-    char* t = a1->unk90;
+extern "C" unsigned long long sub_140e7d780(Struct_140e7d780_a1* compactor /* src: GUESS (medium) */, unsigned short leftCode /* src: GUESS (medium) */, unsigned short rightCode /* src: GUESS (medium) */, int kernValue /* src: GUESS (medium) */) {
+    char* t = compactor->unk90;
     unsigned long long result;
     unsigned long long packed;
     unsigned short* pw = (unsigned short*)&packed;
     if (t) {
-        result = (unsigned char)a2;
-        long long i = findEntry(t, a2);
+        result = (unsigned char)leftCode;
+        long long i = findEntry(t, leftCode);
         if (i >= 0 && (char*)&((Struct_140e7d780_t_el*)t)[(3 * i + 4)]) {
-            result = (unsigned char)a3;
-            long long j = findEntry(t, a3);
+            result = (unsigned char)rightCode;
+            long long j = findEntry(t, rightCode);
             if (j >= 0 && (char*)&((Struct_140e7d780_t_el*)t)[(3 * j + 4)]) {
-                pw[1] = a3;
-                pw[0] = a2;
-                ((Struct_140e7d780_packed*)(&packed))->unk04 = a4;
-                Struct_140e7d780* vb = (Struct_140e7d780*)&a1->unkB8;
-                unsigned long long v19 = vb->unk00;
-                unsigned long long idx = v19 >> 6;
+                pw[1] = rightCode;
+                pw[0] = leftCode;
+                ((Struct_140e7d780_packed*)(&packed))->unk04 = kernValue;
+                Struct_140e7d780* vb = (Struct_140e7d780*)&compactor->unkB8;
+                unsigned long long pairSlot = vb->unk00;
+                unsigned long long idx = pairSlot >> 6;
                 if (idx >= vb->unk08) {
                     GArrayPagedBase_GFxFontCompactor_KerningPairType_allocatePage(vb, idx);
-                    v19 = vb->unk00;
+                    pairSlot = vb->unk00;
                 }
                 unsigned long long** tbl = (unsigned long long**)vb->unk18;
                 unsigned long long* blk = tbl[idx];
-                blk[v19 & 0x3f] = packed;
+                blk[pairSlot & 0x3f] = packed;
                 ++vb->unk00;
                 return packed;
             }

@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140d6a410_p) == 0x10, "Struct_140d6a410_p layout");
 }
 
 extern "C" char GASArraySortFunctor_dtor(GASArraySortFunctor* a1);  // 140d6b140
-extern "C" int GASArraySortFunctor_Compare(GASArraySortFunctor* a1, void* a2, void* a3);  // 140d6b410
+extern "C" int GASArraySortFunctor_Compare(GASArraySortFunctor* sortFunctor, void* leftValue, void* rightValue);  // 140d6b410
 
 extern "C" bool sub_140d6a410(char*** elements /* src: GUESS (medium) */, s64 startIndex /* src: GUESS (medium) */, s64 endIndex /* src: GUESS (medium) */, GASArraySortFunctor* comparator /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: comparator -> GASArraySortFunctor)
     int64_t stack[80];

@@ -48,7 +48,7 @@ extern "C" char DAT_141addbd8[];
 extern "C" char DAT_141addbf8[];
 extern "C" void* bnet_DeleteObject_8ae50(void* p);  // 14128ae50
 
-extern "C" long long* sub_14128ac00(long long* a1, long long* a2) {
+extern "C" long long* sub_14128ac00(long long* dest /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) {
     EhHold guard;
     Fn t1;
     Fn t2;
@@ -57,7 +57,7 @@ extern "C" long long* sub_14128ac00(long long* a1, long long* a2) {
     long long* movedPair;
     long long unk08;
     unsigned char cleanupFlags;
-    long long rc = a2[1];
+    long long rc = source[1];
     if (rc) {
         movedPair = (long long*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)rc + 0x10))((void*)rc, &t2, &b->unk18, 0x60, 0);
         cleanupFlags = 2;
@@ -92,10 +92,10 @@ extern "C" long long* sub_14128ac00(long long* a1, long long* a2) {
     b->unk4C8 = 0;
     b->unk6C8 = 0;
     b->unk6D0 = 0;
-    b->unk78 = a2[0xF];
-    b->unk6C8 = a2[0xD9];
+    b->unk78 = source[0xF];
+    b->unk6C8 = source[0xD9];
     b->unk00 = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
-    *a1 = (long long)b;
-    a1[1] = (long long)bnet_DeleteObject_8ae50;
-    return a1;
+    *dest = (long long)b;
+    dest[1] = (long long)bnet_DeleteObject_8ae50;
+    return dest;
 }

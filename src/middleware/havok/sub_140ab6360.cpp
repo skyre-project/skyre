@@ -26,6 +26,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 
 struct Opaque_140ab6360_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140ab6360(Opaque_140ab6360_a1* self, Struct_140ab6360_b* other /* name src: FO4_PDB */) {
     Struct_140ab6360_b* b = other;
     int unk18 = b->unk18;
@@ -33,22 +34,22 @@ extern "C" void sub_140ab6360(Opaque_140ab6360_a1* self, Struct_140ab6360_b* oth
     long long index = 0;
     if (unk18 - 1 > 0) {
         do {
-            char* v7 = ((char**)b->unk10)[index];
-            hkMemoryTrack_write(self, v7, b->unk00);
+            char* chunk = ((char**)b->unk10)[index];
+            hkMemoryTrack_write(self, chunk, b->unk00);
             unsigned int unk00 = b->unk00;
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* o = tls->heap;
-            o->blockFree(v7, unk00);
+            o->blockFree(chunk, unk00);
             ++index;
         } while (index < lastSector);
     }
     if (unk18) {
-        char* v10 = ((char**)b->unk10)[lastSector];
-        hkMemoryTrack_write(self, v10, b->unk04);
+        char* lastChunk = ((char**)b->unk10)[lastSector];
+        hkMemoryTrack_write(self, lastChunk, b->unk04);
         unsigned int unk00 = b->unk00;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* o = tls->heap;
-        o->blockFree(v10, unk00);
+        o->blockFree(lastChunk, unk00);
     }
     int unk1C = b->unk1C;
     b->unk18 = 0;

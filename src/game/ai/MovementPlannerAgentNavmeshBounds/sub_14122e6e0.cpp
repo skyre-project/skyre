@@ -45,9 +45,9 @@ extern "C" bool BSNavmeshMath_Find2DIntersection_facd0(const NiPoint3* a, const 
 extern "C" long long CheckPathAgainstPolygonFunctor_call(void* a, void* b, void* c);  // 14122eb80
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_14122e6e0(Struct_14122e6e0_a1* a1p, Struct_14122e6e0_a2* a2p) {
-    Struct_14122e6e0_a1* polyline = a1p;  // src: GUESS (low) polyline owner, offsets 0x18/0x20/0x98 are not in the header
-    Struct_14122e6e0_a2* polygon = a2p;  // src: GUESS (low) second polyline owner
+extern "C" long long sub_14122e6e0(Struct_14122e6e0_a1* inputPolyline /* src: GUESS (high) */, Struct_14122e6e0_a2* inputPolygon /* src: GUESS (high) */) {
+    Struct_14122e6e0_a1* polyline = inputPolyline;  // src: GUESS (low) polyline owner, offsets 0x18/0x20/0x98 are not in the header
+    Struct_14122e6e0_a2* polygon = inputPolygon;  // src: GUESS (low) second polyline owner
     unsigned int segIndex = 0;  // src: GUESS (medium) current segment of polyline
     unsigned int nextSeg = 0;  // src: GUESS (medium) segIndex + 1
     int segCount = polyline->unk98;  // src: GUESS (medium) point count of polyline

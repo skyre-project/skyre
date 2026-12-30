@@ -11,6 +11,7 @@ extern "C" char DAT_141820b98[];
 extern "C" DWORD DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkxAnimatedFloat* sub_140c48360(hkxAnimatedFloat* self, unsigned int flags) {
     int capacityAndFlags = self->floats.capacityAndFlags;
     self->floats.size = 0;
@@ -27,9 +28,9 @@ extern "C" hkxAnimatedFloat* sub_140c48360(hkxAnimatedFloat* self, unsigned int 
         return self;
     }
     unsigned short memSizeAndFlags = self->memSizeAndFlags;
-    unsigned int v6 = (memSizeAndFlags == 0xFFFF) ? 0x28u : (unsigned int)memSizeAndFlags;
+    unsigned int blockBytes = (memSizeAndFlags == 0xFFFF) ? 0x28u : (unsigned int)memSizeAndFlags;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v6);
+    obj->blockFree(self, blockBytes);
     return self;
 }

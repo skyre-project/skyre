@@ -9,21 +9,22 @@ extern "C" char DAT_143356368[];
 extern "C" void bnet_DeleteSessionTokenRequest_b02a0(char* a1);  // 1413b02a0
 extern "C" void* bnet_Session_AnonymousAuthRequest_ctor(char* self, long long* a2, long long a3, long long callback);  // 141434fd0
 
-extern "C" void** sub_1413b0130(void** a1, long long* a2, long long* a3, long long callback /* src: GUESS (medium) */) {
-    void* v10 = (*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23048);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_1413b0130(void** out /* src: GUESS (medium) */, long long* sessionPair /* src: GUESS (medium) */, long long* sessionKey /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+    void* requestObj = (*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23048);
     __m128i z = _mm_setzero_si128();
     __m128i copy;
     _mm_storeu_si128(&copy, z);
-    long long p9 = a2[1];
-    if (p9) {
-        _InterlockedIncrement((volatile long*)(p9 + 8));
-        p9 = a2[1];
+    long long controlBlock = sessionPair[1];
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)(controlBlock + 8));
+        controlBlock = sessionPair[1];
     }
-    long long rax = a2[0];
-    long long r8 = *a3;
-    ((long long*)&copy)[1] = p9;
+    long long rax = sessionPair[0];
+    long long r8 = *sessionKey;
+    ((long long*)&copy)[1] = controlBlock;
     ((long long*)&copy)[0] = rax;
-    *a1 = bnet_Session_AnonymousAuthRequest_ctor((char*)v10, (long long*)&copy, r8, callback);
-    a1[1] = (void*)bnet_DeleteSessionTokenRequest_b02a0;
-    return a1;
+    *out = bnet_Session_AnonymousAuthRequest_ctor((char*)requestObj, (long long*)&copy, r8, callback);
+    out[1] = (void*)bnet_DeleteSessionTokenRequest_b02a0;
+    return out;
 }

@@ -88,7 +88,7 @@ static_assert(offsetof(Frame, caps) == 0xe0, "caps");
 static_assert(offsetof(Frame, tri) == 0x100, "tri");
 }  // namespace
 
-extern "C" void sub_140c85210(void** a1, void** a2, Struct_140c85210_a3* a3, hkpCdPointCollector* a4) {
+extern "C" void sub_140c85210(void** a1, void** a2, Struct_140c85210_a3* input /* src: GUESS (medium) */, hkpCdPointCollector* collector /* src: GUESS (medium) */) {
     Struct_140c85210_tls* tls = (Struct_140c85210_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c85210_cur* cur = (Struct_140c85210_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -135,16 +135,16 @@ extern "C" void sub_140c85210(void** a1, void** a2, Struct_140c85210_a3* a3, hkp
 
     int idx = 0;
     hkCollideCapsuleUtilCapsVsTri(F.caps, ((Struct_140c85210_shapeA*)shapeA)->unk20, F.tri, ((Struct_140c85210_shapeA*)shapeB)->unk20, F.triExtra,
-                                  a3->unk10, 0, (char*)F.contacts, F.features);
+                                  input->unk10, 0, (char*)F.contacts, F.features);
 
     float d0 = F.contacts[0].normDist.m128_f32[3];
     float d1 = F.contacts[1].normDist.m128_f32[3];
     if (d0 >= d1) {
-        if (d1 >= a3->unk10)
+        if (d1 >= input->unk10)
             goto done;
         idx = 1;
     } else {
-        if (d0 >= a3->unk10)
+        if (d0 >= input->unk10)
             goto done;
     }
 
@@ -153,12 +153,12 @@ extern "C" void sub_140c85210(void** a1, void** a2, Struct_140c85210_a3* a3, hkp
         uint8_t feat = F.features[i * 8];
         localFlag = feat;
         __m128 nd = F.contacts[i].normDist;
-        if (a3->unk08 != 0 && feat != 0) {
+        if (input->unk08 != 0 && feat != 0) {
             F.weldNormal = nd;
             int res = (*(int (**)(void*, uint8_t*, uint8_t*, Contact*, void*, void*, void*, __m128*))(
                 *(char**)shapeB + 0x80))(shapeB, &F.features[i * 8 + 2], &localFlag, &F.contacts[i], a2[2], shapeA,
                                          a1[2], &F.weldNormal);
-            if (a3->unk0C == 0 && res == 0)
+            if (input->unk0C == 0 && res == 0)
                 goto done;
             if (res == 1) {
                 __m128 n = F.weldNormal;
@@ -170,7 +170,7 @@ extern "C" void sub_140c85210(void** a1, void** a2, Struct_140c85210_a3* a3, hkp
         F.hitPos = F.contacts[i].pos;
         F.hitNormal = fin;
         F.hitUnwelded = fin;
-        a4->addCdPoint(&F.hitPos);
+        collector->addCdPoint(&F.hitPos);
     }
 
 done:

@@ -10,22 +10,23 @@ extern "C" char* hkpRayCollidableFilter_dtor_3c0d0(char* a);  // 140b3c0d0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkpGroupFilter* sub_140b3c530(hkpGroupFilter* a1, char a2) {
-    hkpRayCollidableFilter_dtor_3c0d0((char*)a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(__int64, unsigned int))crt_global_delete)((__int64)a1, 0x110);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpGroupFilter* sub_140b3c530(hkpGroupFilter* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    hkpRayCollidableFilter_dtor_3c0d0((char*)self);
+    if ((flags & 1) == 0)
+        return self;
+    if ((flags & 4) != 0) {
+        ((void (*)(__int64, unsigned int))crt_global_delete)((__int64)self, 0x110);
+        return self;
     }
-    unsigned short v4 = a1->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0x110;
+    unsigned short sizeField = self->memSizeAndFlags;
+    unsigned int allocSize;
+    if (sizeField == 0xFFFF)
+        allocSize = 0x110;
     else
-        v5 = v4;
+        allocSize = sizeField;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree((void*)((__int64)a1), v5);
-    return a1;
+    obj->blockFree((void*)((__int64)self), allocSize);
+    return self;
 }

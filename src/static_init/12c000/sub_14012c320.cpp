@@ -20,13 +20,13 @@ namespace {
 struct AllocFunctorLocal { void** vt; void* self; };
 }
 
-extern "C" unsigned sub_14012c320(Struct_14012c320_a1* a1) {
+extern "C" unsigned sub_14012c320(Struct_14012c320_a1* entryArray /* src: GUESS (medium) */) {
   try {
     AllocFunctorLocal f;
     f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f.self = a1;
-    return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)&f,
-                         a1->unk08, 8);
+    f.self = entryArray;
+    return BSTArrayBase_AddUninitialized((unsigned*)&entryArray->unk10, (IAllocatorFunctor*)&f,
+                         entryArray->unk08, 8);
   } catch (...) {
     throw;
   }

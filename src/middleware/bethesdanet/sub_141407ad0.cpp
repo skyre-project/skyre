@@ -42,17 +42,18 @@ struct CallbackGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_141407ad0(Struct_141407ad0_a1* self /* src: GUESS (medium) */, double value /* src: GUESS (low) */) {
     unsigned long long textStorage[230];
     CookieCheck ck = {security_cookie ^ (unsigned long long)&ck};
     CallbackGuard g = {textStorage};
     unsigned long long* numberText = (unsigned long long*)JsonText_FromDouble(textStorage, value, 0, 0);  // retail xmm1 = a2 (the "%f" value); r8/r9 unused by the format
-    unsigned long long v4 = *numberText;
+    unsigned long long numberChars = *numberText;
     if (numberText[2] == *numberText)
-        v4 = (unsigned long long)(numberText + 4);
+        numberChars = (unsigned long long)(numberText + 4);
     self->unk18 = 0;
     ((char*)self)[0x20] = 0;
     self->unk08 = self->unk00;
-    char result = bnet_FixedString_Append_00740(self, (void*)v4);
+    char result = bnet_FixedString_Append_00740(self, (void*)numberChars);
     return result;
 }

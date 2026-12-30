@@ -11,24 +11,25 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_141820b98[];
 
 // Base-object teardown: reset vtable, release inline members, optionally free via TLS allocator.
-extern "C" hkbSetNodePropertyCommand* sub_1410d2040(hkbSetNodePropertyCommand* a1, char a2) {
-    hkStringPtr_dtor(&a1->propertyName);
-    hkStringPtr_dtor(&a1->nodeName);
-    *(void**)a1 = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x30);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbSetNodePropertyCommand* sub_1410d2040(hkbSetNodePropertyCommand* self /* src: GUESS (high) */, char freeFlags /* src: GUESS (high) */) {
+    hkStringPtr_dtor(&self->propertyName);
+    hkStringPtr_dtor(&self->nodeName);
+    *(void**)self = hkBaseObject_vftable;
+    if ((freeFlags & 1) == 0)
+        return self;
+    if ((freeFlags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x30);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
-    unsigned int v10;
+    unsigned short w = self->memSizeAndFlags;
+    unsigned int allocSize;
     if (w == 0xFFFF)
-        v10 = 0x30;
+        allocSize = 0x30;
     else
-        v10 = w;
+        allocSize = w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v10);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

@@ -28,9 +28,10 @@ extern "C" unsigned char* hkpWorld_removeConstraint(char* self, unsigned char* o
 extern "C" void hkpWorld_removeAction(char* w, void* arg);  // 140b55e20
 extern "C" void hkpWorld_removePhantomBatch(char* self, long long* ents, unsigned n);  // 140b56780
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140b56e40(hkpWorld* self, hkpPhysicsSystem* d) {
-    char v20;
-    int v2 = 0, v5 = 0, v8 = 0, v10 = 0, v13 = 0, v16 = 0, n18 = 0, n48 = 0, idx = 0;
+    char outFlag;
+    int phantomIdx = 0, constraintIdx = 0, actionIdx = 0, leadingBodyCount = 0, leadingPhantomCount = 0, bodyIdx = 0, n18 = 0, n48 = 0, idx = 0;
     long long off = 0;
     hkpWorldObject* e;
     void** p;
@@ -40,71 +41,71 @@ extern "C" void* sub_140b56e40(hkpWorld* self, hkpPhysicsSystem* d) {
         off = 0;
         do {
             e = (hkpWorldObject*)*(char**)((char*)d->constraints.data + off);
-            if (e && e->world) hkpWorld_removeConstraint((char*)self, (unsigned char*)&v20, (char*)e);
-            ++v5;
+            if (e && e->world) hkpWorld_removeConstraint((char*)self, (unsigned char*)&outFlag, (char*)e);
+            ++constraintIdx;
             off += 8;
-        } while (v5 < d->constraints.size);
+        } while (constraintIdx < d->constraints.size);
     }
 
-    v8 = 0;
+    actionIdx = 0;
     if (d->actions.size > 0) {
         off = 0;
         do {
             e = (hkpWorldObject*)*(char**)((char*)d->actions.data + off);
             if (e) hkpWorld_removeAction((char*)self, e);
-            ++v8;
+            ++actionIdx;
             off += 8;
-        } while (v8 < d->actions.size);
+        } while (actionIdx < d->actions.size);
     }
 
     n18 = d->rigidBodies.size;
-    v10 = 0;
+    leadingBodyCount = 0;
     if (n18 <= 0) goto L16;
     idx = 0;
     p = (void**)d->rigidBodies.data;
     while (*p) {
-        ++v10;
+        ++leadingBodyCount;
         ++idx;
         ++p;
         if (idx >= n18) goto L16;
     }
-    if (v10 == -1) goto L16;
-    v16 = 0;
+    if (leadingBodyCount == -1) goto L16;
+    bodyIdx = 0;
     if (d->rigidBodies.size > 0) {
         off = 0;
         do {
             e = (hkpWorldObject*)*(char**)((char*)d->rigidBodies.data + off);
-            if (e) self->RemoveEntity((unsigned char*)&v20, (char*)e);
-            ++v16;
+            if (e) self->RemoveEntity((unsigned char*)&outFlag, (char*)e);
+            ++bodyIdx;
             off += 8;
-        } while (v16 < d->rigidBodies.size);
+        } while (bodyIdx < d->rigidBodies.size);
     }
     goto L4;
 L16:
     hkpWorld_removeEntityBatch((char*)self, (void**)d->rigidBodies.data, d->rigidBodies.size);
 L4:
-    v13 = 0;
+    leadingPhantomCount = 0;
     n48 = d->phantoms.size;
     if (n48 <= 0) goto LCALL;
     idx = 0;
     p = (void**)d->phantoms.data;
     while (*p) {
-        ++v13;
+        ++leadingPhantomCount;
         ++idx;
         ++p;
         if (idx >= n48) goto LCALL;
     }
-    if (v13 == -1) goto LCALL;
-    v2 = 0;
+    if (leadingPhantomCount == -1) goto LCALL;
+    phantomIdx = 0;
     if (d->phantoms.size > 0) {
         off = 0;
         do {
             result = d->phantoms.data;
             e = (hkpWorldObject*)*(char**)((char*)result + off);
             if (e) self->RemovePhantom(e);
-            ++v2;
+            ++phantomIdx;
             off += 8;
-        } while (v2 < d->phantoms.size);
+        } while (phantomIdx < d->phantoms.size);
     }
     return result;
 LCALL:

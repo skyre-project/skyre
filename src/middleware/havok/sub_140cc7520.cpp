@@ -3,16 +3,16 @@
 #include "types/hkxMeshSection.h"
 extern "C" int sub_140cc94a0(void* p);
 
-extern "C" unsigned int sub_140cc7520(hkxMeshSection* a1) {
+extern "C" unsigned int sub_140cc7520(hkxMeshSection* section /* src: GUESS (medium) */) {
     unsigned int sum = 0;
     int i = 0;
-    if (a1->indexBuffers.size > 0) {
+    if (section->indexBuffers.size > 0) {
         size_t off = 0;
         do {
-            sum += (unsigned int)sub_140cc94a0(*(void**)(off + (char*)a1->indexBuffers.data));
+            sum += (unsigned int)sub_140cc94a0(*(void**)(off + (char*)section->indexBuffers.data));
             off += 8;
             ++i;
-        } while (i < a1->indexBuffers.size);
+        } while (i < section->indexBuffers.size);
     }
     return sum;
 }

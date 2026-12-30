@@ -8,18 +8,19 @@ extern "C" char DAT_1419c0f98[];
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140af9a30(hkbAnimationBindingSet* p) {
     hkbAnimationBindingSet* const self_ = p;
-    hkbAnimationBindingSet* a1 = p;
-    *(char**)a1 = hkbAnimationBindingSet_vftable;
-    hkbAnimationBindingSet_clear(a1);
-    int v2 = self_->bindings.capacityAndFlags;
+    hkbAnimationBindingSet* self = p;
+    *(char**)self = hkbAnimationBindingSet_vftable;
+    hkbAnimationBindingSet_clear(self);
+    int capacity = self_->bindings.capacityAndFlags;
     self_->bindings.size = 0;
-    if (v2 >= 0)
+    if (capacity >= 0)
         ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self_->bindings.data,
-                                                                                                                                          (v2 & 0x3fffffff) * 8);
+                                                                                                                                          (capacity & 0x3fffffff) * 8);
     self_->bindings.data = 0;
     self_->bindings.capacityAndFlags = 0x80000000;
-    *(char**)a1 = hkBaseObject_vftable;
+    *(char**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

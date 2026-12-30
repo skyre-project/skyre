@@ -72,7 +72,7 @@ struct TagScope {
 }
 
 struct Opaque_1410b7670_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_1410b7670(hkHingeLimitsConstraintCinfo* self /* src: GUESS (medium) */, void* oldData /* src: GUESS (medium) */, Opaque_1410b7670_a3* a3) {
+extern "C" void sub_1410b7670(hkHingeLimitsConstraintCinfo* self /* src: GUESS (medium) */, void* oldData /* src: GUESS (medium) */, Opaque_1410b7670_a3* cloneOpts /* src: GUESS (medium) */) {
     char* tls = (char*)((void**)__readgsqword(0x58))[g_tls_index];
     TagScope g(tls);
     Struct_1410b7670_v6* unk08 = (Struct_1410b7670_v6*)self->unk08;
@@ -92,5 +92,5 @@ extern "C" void sub_1410b7670(hkHingeLimitsConstraintCinfo* self /* src: GUESS (
     _mm_storeu_ps((float*)&hingeLimitsData->unk80, _mm_loadu_ps((float*)&unk08->unk80));
     hingeLimitsData->unk94 = unk08->unk94;
     hingeLimitsData->unk98 = unk08->unk98;
-    hkConstraintCinfo_CloneData(self, hingeLimitsData, a3);
+    hkConstraintCinfo_CloneData(self, hingeLimitsData, cloneOpts);
 }

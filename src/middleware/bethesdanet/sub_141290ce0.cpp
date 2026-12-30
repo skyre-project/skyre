@@ -31,7 +31,7 @@ struct SharedPtr {
 };
 }  // namespace
 
-extern "C" uint64_t sub_141290ce0(char* persistentUuid /* src: GUESS (medium) */, unsigned int a2, unsigned int platform /* src: GUESS (medium) */, __int64* out /* src: GUESS (medium) */) {
+extern "C" uint64_t sub_141290ce0(char* persistentUuid /* src: GUESS (medium) */, unsigned int userKind /* src: GUESS (low) */, unsigned int platform /* src: GUESS (medium) */, __int64* out /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning()) {
         return 0x1000000000006ULL;
     }
@@ -40,7 +40,7 @@ extern "C" uint64_t sub_141290ce0(char* persistentUuid /* src: GUESS (medium) */
     }
     {
         SharedPtr sp;
-        bnet_Library_AddUser(&sp, persistentUuid, a2, platform);
+        bnet_Library_AddUser(&sp, persistentUuid, userKind, platform);
         *out = bnet_UserRegistry_FindKey(sp.ptr);
     }
     return 0;

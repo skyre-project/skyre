@@ -31,14 +31,15 @@ struct Release {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" const char* sub_1412901d0(void* p) {
     SP s;
     bnet_UserRegistry_FindSession(&s, p);
     Release g = {&s};
-    const char* v0;
+    const char* sessionText;
     if (s.obj)
-        v0 = bnet_Session_GetText918_Locked(s.obj);
+        sessionText = bnet_Session_GetText918_Locked(s.obj);
     else
-        v0 = str_Empty_19;
-    return v0;
+        sessionText = str_Empty_19;
+    return sessionText;
 }

@@ -77,31 +77,31 @@ __forceinline void ClonePtrArray(Cmd* dst, const Cmd* src) {
 }
 }  // namespace
 
-extern "C" void sub_140b7f4e0(QueueObj* a1, const Cmd* a2) {
+extern "C" void sub_140b7f4e0(QueueObj* queue /* src: GUESS (high) */, const Cmd* command /* src: GUESS (high) */) {
     hkReferencedObject_lockAll();
-    if (a1->size == (int32_t)(a1->capAndFlags & 0x3FFFFFFF)) {
-        hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)a1, 0x28);
+    if (queue->size == (int32_t)(queue->capAndFlags & 0x3FFFFFFF)) {
+        hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)queue, 0x28);
     }
-    uint8_t* slotInit = (uint8_t*)&a1->data[a1->size];
+    uint8_t* slotInit = (uint8_t*)&queue->data[queue->size];
     if (slotInit) {
         *slotInit = 0;
     }
-    int64_t idx = a1->size;
-    Cmd* base = a1->data;
-    a1->size = idx + 1;
-    ++a1->owner->unkF0;
+    int64_t idx = queue->size;
+    Cmd* base = queue->data;
+    queue->size = idx + 1;
+    ++queue->owner->unkF0;
 
     Cmd* dst = &base[idx];
-    dst->d[0] = a2->d[0];
-    dst->d[1] = a2->d[1];
-    dst->d[2] = a2->d[2];
-    dst->d[3] = a2->d[3];
-    dst->d[4] = a2->d[4];
-    dst->d[5] = a2->d[5];
-    dst->d[6] = a2->d[6];
-    dst->d[7] = a2->d[7];
-    dst->d[8] = a2->d[8];
-    dst->d[9] = a2->d[9];
+    dst->d[0] = command->d[0];
+    dst->d[1] = command->d[1];
+    dst->d[2] = command->d[2];
+    dst->d[3] = command->d[3];
+    dst->d[4] = command->d[4];
+    dst->d[5] = command->d[5];
+    dst->d[6] = command->d[6];
+    dst->d[7] = command->d[7];
+    dst->d[8] = command->d[8];
+    dst->d[9] = command->d[9];
 
     switch (*(uint8_t*)dst) {
     case 1:
@@ -136,30 +136,30 @@ extern "C" void sub_140b7f4e0(QueueObj* a1, const Cmd* a2) {
         hkReferencedObject_AddReference(((Struct_140b7f4e0_dst*)dst)->unk10);
         break;
     case 7:
-        ClonePtrArray(dst, a2);
+        ClonePtrArray(dst, command);
         break;
     case 8:
-        ClonePtrArray(dst, a2);
+        ClonePtrArray(dst, command);
         break;
     case 0xD: {
         hkReferencedObject_AddReference(((Struct_140b7f4e0_dst*)dst)->unk08);
         hkReferencedObject_AddReference(((Struct_140b7f4e0_dst*)dst)->unk10);
-        if (a1->secondarySize == (int32_t)(a1->secondaryCapAndFlags & 0x3FFFFFFF)) {
-            hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->secondaryData, 0x28);
+        if (queue->secondarySize == (int32_t)(queue->secondaryCapAndFlags & 0x3FFFFFFF)) {
+            hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&queue->secondaryData, 0x28);
         }
-        Cmd* secDst = &a1->secondaryData[a1->secondarySize];
+        Cmd* secDst = &queue->secondaryData[queue->secondarySize];
         if (secDst) {
             *secDst = *dst;
         }
-        ++a1->secondarySize;
-        --a1->size;
+        ++queue->secondarySize;
+        --queue->size;
         break;
     }
     case 0x10:
-        ClonePtrArray(dst, a2);
+        ClonePtrArray(dst, command);
         break;
     case 0x11:
-        ClonePtrArray(dst, a2);
+        ClonePtrArray(dst, command);
         break;
     case 0x12: {
         hkReferencedObject_AddReference(((Struct_140b7f4e0_dst*)dst)->unk08);
@@ -170,7 +170,7 @@ extern "C" void sub_140b7f4e0(QueueObj* a1, const Cmd* a2) {
         };
         Block32* blk = (Block32*)alloc->blockAlloc(0x20);
         if (blk) {
-            const Block32* srcBlk = *(const Block32**)&a2->d[4];
+            const Block32* srcBlk = *(const Block32**)&command->d[4];
             blk->v[0] = srcBlk->v[0];
             blk->v[1] = srcBlk->v[1];
             *(Block32**)&((Struct_140b7f4e0_dst*)dst)->unk10 = blk;
@@ -180,17 +180,17 @@ extern "C" void sub_140b7f4e0(QueueObj* a1, const Cmd* a2) {
         break;
     }
     case 0x18:
-        ClonePtrArray(dst, a2);
+        ClonePtrArray(dst, command);
         break;
     case 0x1F:
         hkReferencedObject_AddReference(((Struct_140b7f4e0_dst*)dst)->unk08);
-        --a1->size;
-        --a1->owner->unkF0;
+        --queue->size;
+        --queue->owner->unkF0;
         break;
     case 0x20:
         hkReferencedObject_RemoveReference((RefObj*)((Struct_140b7f4e0_dst*)dst)->unk08);
-        --a1->size;
-        --a1->owner->unkF0;
+        --queue->size;
+        --queue->owner->unkF0;
         break;
     default:
         break;

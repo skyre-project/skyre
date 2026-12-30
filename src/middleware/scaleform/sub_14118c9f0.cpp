@@ -34,10 +34,11 @@ static_assert(sizeof(Struct_14118c9f0_p) == 0x80, "Struct_14118c9f0_p layout");
 
 extern "C" void GTexture_CallHandlers_a45a0(void* self, unsigned int flag);  // 1411a45a0
 
-extern "C" char sub_14118c9f0(Struct_14118c9f0_p* self, void** a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_14118c9f0(Struct_14118c9f0_p* self, void** textureRef /* src: GUESS (low) */) {
     Struct_14118c9f0_p* p = self;
-    Struct_14118c9f0_v2* v2 = (Struct_14118c9f0_v2*)p->unk68;
-    if (!v2 || !v2->unk490)
+    Struct_14118c9f0_v2* renderer = (Struct_14118c9f0_v2*)p->unk68;
+    if (!renderer || !renderer->unk490)
         return 0;
     void* o1 = p->unk70;
     if (o1) {
@@ -49,10 +50,10 @@ extern "C" char sub_14118c9f0(Struct_14118c9f0_p* self, void** a2) {
         (*(void (**)(void*))(*(char**)o2 + 0x10))(o2);
         p->unk78 = 0;
     }
-    if (a2) {
-        p->unk70 = a2;
-        (*(void (**)(void*))((char*)*a2 + 8))(a2);
-        (*(void (**)(void*, void*))((char*)*a2 + 0x50))(a2, &p->unk38);
+    if (textureRef) {
+        p->unk70 = textureRef;
+        (*(void (**)(void*))((char*)*textureRef + 8))(textureRef);
+        (*(void (**)(void*, void*))((char*)*textureRef + 0x50))(textureRef, &p->unk38);
         void* mgr = p->unk68->unk490;
         unsigned int r = (*(unsigned int (**)(void*, void*, unsigned int, void*))(*(char**)mgr + 0x38))(
             mgr, p->unk70, 0, &p->unk78);

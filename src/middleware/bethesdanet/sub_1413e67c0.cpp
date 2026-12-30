@@ -31,11 +31,11 @@ struct StrFree {
 };
 }
 
-extern "C" unsigned int sub_1413e67c0(void* object /* src: GUESS (low) */, void* a2, int* out /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_1413e67c0(void* object /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
     unsigned long long span[2];
     span[0] = 0;
     span[1] = 0;
-    unsigned int jsonNode = bnet_JsonNode_Find(object, a2, span, 4);
+    unsigned int jsonNode = bnet_JsonNode_Find(object, path, span, 4);
     if (jsonNode)
         return jsonNode;
     char* cursor = (char*)span[0];

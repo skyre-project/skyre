@@ -17,18 +17,18 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GArrayData_Resize_6d620(long long* self, unsigned long long newSize);  // 140d6d620
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d6d290(Struct_140d6d290_a1* a1, int a2, int a3) {
-    long long count = a1->unk78;
-    long long n = a3;
-    long long start = a2;
+extern "C" void sub_140d6d290(Struct_140d6d290_a1* self /* src: GUESS (medium) */, int startIndex /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */) {
+    long long count = self->unk78;
+    long long n = removeCount;
+    long long start = startIndex;
     if (!count)
         return;
 
-    if (a3 > 0) {
+    if (removeCount > 0) {
         long long offset = start * 8;
         long long rem = n;
         do {
-            char* base = a1->unk70;
+            char* base = self->unk70;
             char* elem = *(char**)(base + offset);
             if (elem) {
                 GASValue_dtor(elem);
@@ -38,11 +38,11 @@ extern "C" void sub_140d6d290(Struct_140d6d290_a1* a1, int a2, int a3) {
             offset += 8;
             --rem;
         } while (rem != 0);
-        count = *(int*)&a1->unk78;
+        count = *(int*)&self->unk78;
     }
 
     int idx = start + n;
-    long long* arr = (long long*)&a1->unk70;
+    long long* arr = (long long*)&self->unk70;
     if (idx < (int)count) {
         long long srcOff = (long long)idx * 8;
         long long negByteDelta = (-n) * 8;
@@ -53,8 +53,8 @@ extern "C" void sub_140d6d290(Struct_140d6d290_a1* a1, int a2, int a3) {
             srcOff += 8;
             *(long long*)(base + dstOff) = *(long long*)(base + srcOff - 8);
             *(long long*)((char*)(*arr) + srcOff - 8) = 0;
-        } while (idx < *(int*)&a1->unk78);
+        } while (idx < *(int*)&self->unk78);
     }
 
-    GArrayData_Resize_6d620(arr, (unsigned long long)a1->unk78 - (unsigned long long)n);
+    GArrayData_Resize_6d620(arr, (unsigned long long)self->unk78 - (unsigned long long)n);
 }

@@ -18,6 +18,7 @@ extern "C" void GArrayDataBase_GRenderer_BlendType_Resize(void* rcx, unsigned lo
 extern "C" __m128 DAT_141829440;
 extern "C" int32_t DAT_141aafc58[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14118d9a0(GVClass_141ab7768* self) {
     uint64_t count = self->unk730;
     if (!count)
@@ -49,8 +50,8 @@ after_loop:
             if (foundVal < 0xFu)
                 lookupIdx = foundVal;
             int64_t slot = kBlendModeToBlendStateIndex[(int32_t)lookupIdx];
-            void* arg2 = ((void**)((Struct_14118d9a0_self_h*)self)->unk3D8)[slot];
-            ((void (*)(void*, void*, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)ctrl)->OMSetBlendState)(ctrl, arg2, &tmp, 0xFFFFFFFFu);
+            void* blendState = ((void**)((Struct_14118d9a0_self_h*)self)->unk3D8)[slot];
+            ((void (*)(void*, void*, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)ctrl)->OMSetBlendState)(ctrl, blendState, &tmp, 0xFFFFFFFFu);
         }
     }
 }

@@ -54,9 +54,10 @@ struct Node;
 extern "C" char* std_Tree_Buynode_29370(void* a, void* b, long long** c);  // 140129370
 extern "C" Node** std_Tree_Emplace_hint(Tree* t, Node** out, Node* where, unsigned long long* key, Node* nn);  // 1401293a0
 
-extern "C" void* sub_140129010(void* object /* src: GUESS (low) */, Struct_140129010_a2* a2, unsigned long long* keyPtr /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140129010(void* object /* src: GUESS (low) */, Struct_140129010_a2* outSlot /* src: GUESS (medium) */, unsigned long long* keyPtr /* src: GUESS (medium) */) {
     Struct_140129010_v5* header = (Struct_140129010_v5*)*(char**)object;
-    Struct_140129010_v6* v6 = (Struct_140129010_v6*)(char*)header;
+    Struct_140129010_v6* lowerNode = (Struct_140129010_v6*)(char*)header;
     Struct_140129010_v7* unk08 = (Struct_140129010_v7*)header->unk08;
     unsigned long long key;
     unsigned long long* insertPos;
@@ -66,22 +67,22 @@ extern "C" void* sub_140129010(void* object /* src: GUESS (low) */, Struct_14012
     key = *keyPtr;
     do {
         if (unk08->unk20 >= key) {
-            v6 = (Struct_140129010_v6*)(char*)unk08;
+            lowerNode = (Struct_140129010_v6*)(char*)unk08;
             unk08 = (Struct_140129010_v7*)unk08->unk00;
         } else {
             unk08 = (Struct_140129010_v7*)unk08->unk10;
         }
     } while (!((char*)unk08)[0x19]);
-    if ((char*)v6 == (char*)header || key < v6->unk20)
+    if ((char*)lowerNode == (char*)header || key < lowerNode->unk20)
         goto L10;
-    a2->unk00 = (char*)v6;
-    a2->unk08 = 0;
-    return a2;
+    outSlot->unk00 = (char*)lowerNode;
+    outSlot->unk08 = 0;
+    return outSlot;
 L10:
     insertPos = keyPtr;
     mapNode = (Struct_140129010_v10*)std_Tree_Buynode_29370(object, header, (long long**)&insertPos);
-    std_Tree_Emplace_hint((Tree*)object, (Node**)&insertPos, (Node*)v6, (unsigned long long*)&mapNode->unk20, (Node*)mapNode);
-    *(unsigned long long**)&a2->unk00 = insertPos;
-    a2->unk08 = 1;
-    return a2;
+    std_Tree_Emplace_hint((Tree*)object, (Node**)&insertPos, (Node*)lowerNode, (unsigned long long*)&mapNode->unk20, (Node*)mapNode);
+    *(unsigned long long**)&outSlot->unk00 = insertPos;
+    outSlot->unk08 = 1;
+    return outSlot;
 }

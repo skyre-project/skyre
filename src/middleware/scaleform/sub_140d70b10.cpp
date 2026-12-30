@@ -11,12 +11,12 @@ struct Elem24 {
     unsigned char body[16];
 };
 
-extern "C" void sub_140d70b10(const char* a1, const char* textRecord /* src: GUESS (medium) */) {
+extern "C" void sub_140d70b10(const char* prefixStr /* src: GUESS (medium) */, const char* textRecord /* src: GUESS (medium) */) {
     unsigned char source[16];
     *(unsigned long long*)source = *(unsigned long long*)textRecord;
     source[8] = textRecord[8];
     Elem24 e;
     e.tag = 0;
     memcpy(e.body, source, 16);
-    GMsgFormat_AddFormatterRecord((unsigned long long*)(a1 + 0x40), &e);
+    GMsgFormat_AddFormatterRecord((unsigned long long*)(prefixStr + 0x40), &e);
 }

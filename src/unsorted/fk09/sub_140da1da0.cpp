@@ -60,7 +60,7 @@ typedef Value Val;
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
-extern "C" void GASValue_Add_0c350(Value* self, void* a2, Value* a3);  // 140d0c350
+extern "C" void GASValue_Add_0c350(Value* self, void* a2, Value* rightOperand);  // 140d0c350
 extern "C" char* GASFnCall_Arg(char* self, int depth);  // 140d0c7f0
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70

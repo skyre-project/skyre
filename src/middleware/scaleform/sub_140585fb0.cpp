@@ -13,22 +13,23 @@ extern "C" char DAT_143210e69;
 extern "C" char DAT_1420b4370[];
 extern "C" char DAT_1417c93d0[];
 
-extern "C" char sub_140585fb0(int a1) {
-    if (a1 == 0x49) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140585fb0(int commandId /* src: GUESS (medium) */) {
+    if (commandId == 0x49) {
         struct {
             void* fn;
             int n;
-        } v6;
-        v6.fn = (void*)BSPlatform_BSBethesdaPlatform_GetWalletBalanceAsync;
-        v6.n = 0;
-        long long r = BNETRequester_StartRequest_f4680(g_pRequester, 0x15f, &v6, 0);
+        } balanceRequest;
+        balanceRequest.fn = (void*)BSPlatform_BSBethesdaPlatform_GetWalletBalanceAsync;
+        balanceRequest.n = 0;
+        long long r = BNETRequester_StartRequest_f4680(g_pRequester, 0x15f, &balanceRequest, 0);
         if (r == -1) {
             if (g_InitGlobalManagerState_ptr)
                 MarketplaceMenu_ShowError(g_InitGlobalManagerState_ptr, r + 3);
         }
         return 1;
     }
-    if (a1 != 0x4b)
+    if (commandId != 0x4b)
         return 0;
     if (*(long long*)((void* (*)(void*))(*(void**)import_SteamInternal_ContextInit))(g_Marketplace_HandleBalanceCommand_data) != 0) {
         void** p = (void**)((void* (*)(void*))(*(void**)import_SteamInternal_ContextInit))(g_Marketplace_HandleBalanceCommand_data);

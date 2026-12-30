@@ -15,7 +15,7 @@ struct Struct_140d404f0_a2 {
 static_assert(sizeof(Struct_140d404f0_a2) == 0x10, "Struct_140d404f0_a2 layout");
 }
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
 extern "C" char* DAT_143275ae0;
 

@@ -113,88 +113,89 @@ __forceinline bool GetMemberField(long long obj, char** psc, const char* name, V
 }
 }
 
-extern "C" void sub_140d9efb0(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0x15)) {
-        GASFnCall_ThisPtrError((char*)a1, "Color", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d9efb0(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(fnCall, 0x15)) {
+        GASFnCall_ThisPtrError((char*)fnCall, "Color", 0, 0);
         return;
     }
 
-    char* pThis = (char*)(*(int64_t*)&a1->ThisPtr);
-    Struct_140d9efb0_v3* v3 = nullptr;
-    Struct_140d9efb0_v4* v4 = (Struct_140d9efb0_v4*)(pThis ? (pThis - 0x20) : nullptr);
-    if (!v4)
+    char* pThis = (char*)(*(int64_t*)&fnCall->ThisPtr);
+    Struct_140d9efb0_v3* colorTarget = nullptr;
+    Struct_140d9efb0_v4* colorObject = (Struct_140d9efb0_v4*)(pThis ? (pThis - 0x20) : nullptr);
+    if (!colorObject)
         return;
 
-    Struct_140d9efb0_v5* v5 = (Struct_140d9efb0_v5*)v4->unk68;
-    if (v5) {
-        Struct_140d9efb0_target* target = (Struct_140d9efb0_target*)v5->unk08;
+    Struct_140d9efb0_v5* transformSlot = (Struct_140d9efb0_v5*)colorObject->unk68;
+    if (transformSlot) {
+        Struct_140d9efb0_target* target = (Struct_140d9efb0_target*)transformSlot->unk08;
         if (target) {
-            v3 = (Struct_140d9efb0_v3*)target;
-            v3->unk08 = target->unk08 + 1;
-            v3->unk08 = v3->unk08 + 1;
-            GRefCountNTSImpl_Release(v3);
+            colorTarget = (Struct_140d9efb0_v3*)target;
+            colorTarget->unk08 = target->unk08 + 1;
+            colorTarget->unk08 = colorTarget->unk08 + 1;
+            GRefCountNTSImpl_Release(colorTarget);
         } else {
-            if (--v5->unk00 == 0) {
+            if (--transformSlot->unk00 == 0) {
                 GMemoryHeap* heap = GMemory_pGlobalHeap;
-                heap->vtbl->Free(heap, v5);
+                heap->vtbl->Free(heap, transformSlot);
             }
-            v4->unk68 = nullptr;
+            colorObject->unk68 = nullptr;
         }
     }
 
-    if (a1->NArgs >= 1) {
-        if (!v3)
+    if (fnCall->NArgs >= 1) {
+        if (!colorTarget)
             return;
 
-        char* arg0 = GASFnCall_Arg(a1, 0);
-        long long v8 = GASValue_ToObjectInterface(arg0, (long long)(*(void**)&a1->Env));
-        if (v8) {
-            ColorTransform ct = *(ColorTransform*)((Struct_140d9efb0_v3_2*)v3)->unk38;
-            GASEnvironment* env = (GASEnvironment*)(*(void**)&a1->Env);
+        char* transformArg = GASFnCall_Arg(fnCall, 0);
+        long long argObject = GASValue_ToObjectInterface(transformArg, (long long)(*(void**)&fnCall->Env));
+        if (argObject) {
+            ColorTransform ct = *(ColorTransform*)((Struct_140d9efb0_v3_2*)colorTarget)->unk38;
+            GASEnvironment* env = (GASEnvironment*)(*(void**)&fnCall->Env);
             Val val;
             val.type = 0;
             char** psc = (char**)(Struct_140d67b60**)&env->StringContext_pContext;
 
-            if (GetMemberField(v8, psc, "ba", &val)) {
-                float v = GASValue_ToNumber(&val, (char*)(*(void**)&a1->Env));
+            if (GetMemberField(argObject, psc, "ba", &val)) {
+                float v = GASValue_ToNumber(&val, (char*)(*(void**)&fnCall->Env));
                 ct.m[1][0] = v / 100.0f;
             }
-            if (GetMemberField(v8, psc, "ga", &val)) {
-                float v = GASValue_ToNumber(&val, (char*)(*(void**)&a1->Env));
+            if (GetMemberField(argObject, psc, "ga", &val)) {
+                float v = GASValue_ToNumber(&val, (char*)(*(void**)&fnCall->Env));
                 ct.m[0][2] = v / 100.0f;
             }
-            if (GetMemberField(v8, psc, "ra", &val)) {
-                float v = GASValue_ToNumber(&val, (char*)(*(void**)&a1->Env));
+            if (GetMemberField(argObject, psc, "ra", &val)) {
+                float v = GASValue_ToNumber(&val, (char*)(*(void**)&fnCall->Env));
                 ct.m[0][0] = v / 100.0f;
             }
-            if (GetMemberField(v8, psc, "aa", &val)) {
-                float v = GASValue_ToNumber(&val, (char*)(*(void**)&a1->Env));
+            if (GetMemberField(argObject, psc, "aa", &val)) {
+                float v = GASValue_ToNumber(&val, (char*)(*(void**)&fnCall->Env));
                 ct.m[1][2] = v / 100.0f;
             }
-            if (GetMemberField(v8, psc, "bb", &val)) {
-                float v = GASValue_ToNumber(&val, (char*)(*(void**)&a1->Env));
+            if (GetMemberField(argObject, psc, "bb", &val)) {
+                float v = GASValue_ToNumber(&val, (char*)(*(void**)&fnCall->Env));
                 ct.m[1][1] = v;
             }
-            if (GetMemberField(v8, psc, "gb", &val)) {
-                float v = GASValue_ToNumber(&val, (char*)(*(void**)&a1->Env));
+            if (GetMemberField(argObject, psc, "gb", &val)) {
+                float v = GASValue_ToNumber(&val, (char*)(*(void**)&fnCall->Env));
                 ct.m[0][3] = v;
             }
-            if (GetMemberField(v8, psc, "rb", &val)) {
-                float v = GASValue_ToNumber(&val, (char*)(*(void**)&a1->Env));
+            if (GetMemberField(argObject, psc, "rb", &val)) {
+                float v = GASValue_ToNumber(&val, (char*)(*(void**)&fnCall->Env));
                 ct.m[0][1] = v;
             }
-            if (GetMemberField(v8, psc, "ab", &val)) {
-                float v = GASValue_ToNumber(&val, (char*)(*(void**)&a1->Env));
+            if (GetMemberField(argObject, psc, "ab", &val)) {
+                float v = GASValue_ToNumber(&val, (char*)(*(void**)&fnCall->Env));
                 ct.m[1][3] = v;
             }
 
-            *(ColorTransform*)((Struct_140d9efb0_v3_2*)v3)->unk38 = ct;
-            (*(void (**)(void*))(v3->unk00 + 0x8))(v3);
-            (*(void (**)(void*, int))(v3->unk00 + 0x40))(v3, 0);
+            *(ColorTransform*)((Struct_140d9efb0_v3_2*)colorTarget)->unk38 = ct;
+            (*(void (**)(void*))(colorTarget->unk00 + 0x8))(colorTarget);
+            (*(void (**)(void*, int))(colorTarget->unk00 + 0x40))(colorTarget, 0);
             GASValue_dtor((char*)&val);
         }
     }
 
-    if (v3)
-        GRefCountNTSImpl_Release(v3);
+    if (colorTarget)
+        GRefCountNTSImpl_Release(colorTarget);
 }

@@ -68,8 +68,8 @@ extern "C" char DAT_141a2b938[];
 extern "C" char DAT_141a2f288[];
 extern "C" void GStringLH_ctor_fd1b0(void* p);  // 140cfd1b0
 
-extern "C" void* sub_140d8db40(GFxEditTextCharacterDef* a1) {
-    GFxEditTextCharacterDef* p = a1;
+extern "C" void* sub_140d8db40(GFxEditTextCharacterDef* fontDef /* src: GUESS (medium) */) {
+    GFxEditTextCharacterDef* p = fontDef;
     (*(void**)p) = GFxResource_vftable;
     (p->RefCount) = 1;
     (p->pLib) = 0;
@@ -93,5 +93,5 @@ extern "C" void* sub_140d8db40(GFxEditTextCharacterDef* a1) {
     (((Struct_140d8db40_p_3*)p)->unk4B) = 0xFF;
     *(uint64_t*)(*(unsigned char(*)[8])(&p->TextRect)) = 0;
     *(uint64_t*)(*(unsigned char(*)[13])((Struct_140d8db40_p_3*)p)->unk3C) = 0;
-    return a1;
+    return fontDef;
 }

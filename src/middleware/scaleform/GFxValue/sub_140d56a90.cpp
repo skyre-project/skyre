@@ -87,19 +87,20 @@ inline void copy16(void* d, const void* s) {
 }
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d56a90(Struct_140d56a90_a1* object /* src: GUESS (low) */) {
     unsigned char* unk08 = (unsigned char*)object->Result;
     GASValue_DropRefs(unk08);
     *unk08 = 0;
     long long result = GFx_SpriteGetTarget((char*)object);
-    long long v4 = result;
+    long long targetSprite = result;
     if (result && object->NArgs >= 6) {
         StrOut strOut;
         Params p;
         strOut.w = 0x10002;
-        char* v5 = (char*)GASFnCall_Arg((char*)object, 1);
-        double depthNumber = GASValue_ToNumber(v5, object->Env);
-        char* v7 = 0;
+        char* depthArgument = (char*)GASFnCall_Arg((char*)object, 1);
+        double depthNumber = GASValue_ToNumber(depthArgument, object->Env);
+        char* clipHandle = 0;
         p.flagsB = 0xC000000;
         p.q10 = 0;
         p.flagsA = 0x10002;
@@ -116,7 +117,7 @@ extern "C" long long sub_140d56a90(Struct_140d56a90_a1* object /* src: GUESS (lo
             long long unk30 = (long long)object->Env;
             void* nameArgument = GASFnCall_Arg((char*)object, 0);
             GASValue_ToStringImpl((char*)nameArgument, (long long*)&strOut, unk30, -1, 0);
-            Struct_140d56a90_v10* newClip = (Struct_140d56a90_v10*)GFxSprite_AddDisplayObject(v4, &p, &strOut, 0, 0, 0xFFFFFFFFLL, 1, 0, 0);
+            Struct_140d56a90_v10* newClip = (Struct_140d56a90_v10*)GFxSprite_AddDisplayObject(targetSprite, &p, &strOut, 0, 0, 0xFFFFFFFFLL, 1, 0, 0);
             char* attachedClip = (char*)newClip;
             if (newClip)
                 ++newClip->unk08;
@@ -126,16 +127,16 @@ extern "C" long long sub_140d56a90(Struct_140d56a90_a1* object /* src: GUESS (lo
             if (attachedClip) {
                 (*(Vf40*)(*(char**)attachedClip + 0x40))(attachedClip, 0);
                 if ((signed char)attachedClip[0x96] < 0)
-                    v7 = attachedClip;
-                Struct_140d56a90_vt* vt = (Struct_140d56a90_vt*)*(char**)v7;
-                (*(Vf238*)vt->unk238)(v7, 0, GASFnCall_Arg((char*)object, 2), 0);
-                vt = (Struct_140d56a90_vt*)*(char**)v7;
-                (*(Vf238*)vt->unk238)(v7, 1, GASFnCall_Arg((char*)object, 3), 0);
-                vt = (Struct_140d56a90_vt*)*(char**)v7;
-                (*(Vf238*)vt->unk238)(v7, 8, GASFnCall_Arg((char*)object, 4), 0);
-                vt = (Struct_140d56a90_vt*)*(char**)v7;
-                (*(Vf238*)vt->unk238)(v7, 9, GASFnCall_Arg((char*)object, 5), 0);
-                GASValue_SetAsCharacter((unsigned char*)object->Result, (long long*)v7);
+                    clipHandle = attachedClip;
+                Struct_140d56a90_vt* vt = (Struct_140d56a90_vt*)*(char**)clipHandle;
+                (*(Vf238*)vt->unk238)(clipHandle, 0, GASFnCall_Arg((char*)object, 2), 0);
+                vt = (Struct_140d56a90_vt*)*(char**)clipHandle;
+                (*(Vf238*)vt->unk238)(clipHandle, 1, GASFnCall_Arg((char*)object, 3), 0);
+                vt = (Struct_140d56a90_vt*)*(char**)clipHandle;
+                (*(Vf238*)vt->unk238)(clipHandle, 8, GASFnCall_Arg((char*)object, 4), 0);
+                vt = (Struct_140d56a90_vt*)*(char**)clipHandle;
+                (*(Vf238*)vt->unk238)(clipHandle, 9, GASFnCall_Arg((char*)object, 5), 0);
+                GASValue_SetAsCharacter((unsigned char*)object->Result, (long long*)clipHandle);
                 GRefCountNTSImpl_Release(attachedClip);
             }
         }

@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_141339920_a1) == 0x18, "Struct_141339920_a1 layout")
 // Copies a ref-counted handle pair out via sub_1413329f0, then releases temporaries (two-count dtor/free).
 extern "C" void* bnet_std_Functional_ctor_329f0(void*, void*, void*, unsigned __int64);  // 1413329f0
 
-extern "C" void* sub_141339920(Struct_141339920_a1* self /* src: GUESS (medium) */, void* a2, void* a3, unsigned __int64 a4) {
+extern "C" void* sub_141339920(Struct_141339920_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* callbackArg /* src: GUESS (medium) */, unsigned __int64 room /* src: GUESS (medium) */) {
     volatile long* unk10 = (volatile long*)self->unk10;
     if (unk10) {
         _InterlockedIncrement(unk10 + 2);
@@ -30,8 +30,8 @@ extern "C" void* sub_141339920(Struct_141339920_a1* self /* src: GUESS (medium) 
     } o;
     p.v9 = self->unk08;
     p.v10 = unk10;
-    long long* functional = (long long*)bnet_std_Functional_ctor_329f0(&o.v11, &p.v9, a3, a4);
-    long long* d = (long long*)a2;
+    long long* functional = (long long*)bnet_std_Functional_ctor_329f0(&o.v11, &p.v9, callbackArg, room);
+    long long* d = (long long*)out;
     d[0] = functional[0];
     d[1] = functional[1];
     functional[0] = 0;
@@ -47,5 +47,5 @@ extern "C" void* sub_141339920(Struct_141339920_a1* self /* src: GUESS (medium) 
                 (*(void (**)(volatile long*))(*(char**)p.v10 + 8))(p.v10);
         }
     }
-    return a2;
+    return out;
 }

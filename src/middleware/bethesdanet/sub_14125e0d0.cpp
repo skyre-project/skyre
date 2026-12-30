@@ -52,22 +52,23 @@ __forceinline void ReleaseRc(RcObj* r) {
 }
 }
 
-extern "C" void sub_14125e0d0(Struct_14125e0d0_self* self, void** a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14125e0d0(Struct_14125e0d0_self* self, void** targetRec /* src: GUESS (medium) */) {
     unsigned int n = self->unk238;
     char* cur = n ? self->unk228 : 0;
     for (;;) {
         char* end = n ? self->unk228 + 0x10 * n : 0;
         if (cur == end)
             break;
-        char* v7 = str_Empty_19;
+        char* curText = str_Empty_19;
         char* t = *(char**)(*(char**)cur + 0x98);
         if (t)
-            v7 = t;
-        char* v8 = str_Empty_19;
-        t = *(char**)((char*)*a2 + 0x98);
+            curText = t;
+        char* targetText = str_Empty_19;
+        t = *(char**)((char*)*targetRec + 0x98);
         if (t)
-            v8 = t;
-        if (v7 == v8) {
+            targetText = t;
+        if (curText == targetText) {
             Struct_14125e0d0_base* base = (Struct_14125e0d0_base*)self->unk228;
             long long idx = (cur - (char*)base) >> 4;
             if (n == 1) {
@@ -92,5 +93,5 @@ extern "C" void sub_14125e0d0(Struct_14125e0d0_self* self, void** a2) {
         }
         cur += 0x10;
     }
-    ReleaseRc((RcObj*)a2[1]);
+    ReleaseRc((RcObj*)targetRec[1]);
 }

@@ -70,7 +70,7 @@ struct Struct_140b66850_v4 {
 };
 static_assert(sizeof(Struct_140b66850_v4) == 0x10, "Struct_140b66850_v4 layout");
 }
-extern "C" hkpShapePhantom* hkpShapePhantom_ctor(hkpShapePhantom* self, hkpShape* p2, const clib::hkTransformf* transform);  // 140b65d80
+extern "C" hkpShapePhantom* hkpShapePhantom_ctor(hkpShapePhantom* self, hkpShape* shape, const clib::hkTransformf* transform);  // 140b65d80
 extern "C" char DAT_1419f4688[];
 extern "C" void QuickSortRecordsByKey(void* p, unsigned int a, unsigned int b, unsigned char c);  // 140b66d70
 struct ArrData {
@@ -78,7 +78,7 @@ struct ArrData {
     int n;
     unsigned cap;
 };
-extern "C" int hkpPhantom_fireCollidableAdded(void* self, void* a2);  // 140b4f280
+extern "C" int hkpPhantom_fireCollidableAdded(void* self, void* collidable);  // 140b4f280
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
@@ -150,9 +150,9 @@ struct ListenerPair {
 
 // sub_140b66080  name: hkpCachingShapePhantom::hkpCachingShapePhantom  // src: EXE (RTTI hkpCachingShapePhantom; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140b66080: hkpCachingShapePhantom ctor (base init, vtable, cache fields zeroed, store a4 at +0x4c)
-char* hkpCachingShapePhantom::ctor(void* a2, char* transform /* src: GUESS (medium) */, int flag) {
+char* hkpCachingShapePhantom::ctor(void* shape /* src: GUESS (high) */, char* transform /* src: GUESS (medium) */, int flag) {
     SKD_FN(140b66080);
-    hkpShapePhantom_ctor((hkpShapePhantom*)this, (hkpShape*)a2, (const clib::hkTransformf*)transform);
+    hkpShapePhantom_ctor((hkpShapePhantom*)this, (hkpShape*)shape, (const clib::hkTransformf*)transform);
     *(void**)this = (void*)hkpCachingShapePhantom_vftable;
     this->collisionDetails.data = 0;
     this->collisionDetails.size = 0;
@@ -163,31 +163,33 @@ char* hkpCachingShapePhantom::ctor(void* a2, char* transform /* src: GUESS (medi
 }
 
 // sub_140b66660  name: hkpCachingShapePhantom::ensureDeterministicOrder  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0xb of hkpPhantom; Havok's name for it; CommonLib: EnsureDeterministicOrder)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_140b66660: if flag@+0x1B0 set, run sub_140b66d70 over (count@+0x1A8 - 1) when count > 1, then clear flag.
 void hkpCachingShapePhantom::ensureDeterministicOrder() {
     SKD_FN(140b66660);
-    unsigned char a5 = 0;  // HARMLESS: empty comparator by value (retail reads its never-written rcx home slot)
+    unsigned char sortFlag = 0;  // HARMLESS: empty comparator by value (retail reads its never-written rcx home slot)
     if (*(unsigned char*)&this->orderDirty) {
         int n = this->collisionDetails.size;
         if (n > 1)
-            QuickSortRecordsByKey(this->collisionDetails.data, 0, (unsigned int)(n - 1), a5);
+            QuickSortRecordsByKey(this->collisionDetails.data, 0, (unsigned int)(n - 1), sortFlag);
         *(unsigned char*)&this->orderDirty = 0;
     }
 }
 
 // sub_140b66850  name: hkpCachingShapePhantom::addOverlappingCollidable  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x8 of hkpPhantom; Havok's name for it; CommonLib: AddOverlappingCollidable)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Appends a call record to the array at this+0x1A0, copies a 0x98-byte state block, dispatches via table, and fires a TLS-tagged vcall.
 void hkpCachingShapePhantom::addOverlappingCollidable(void* a2) {
     SKD_FN(140b66850);
-    hkpCachingShapePhantom* a1 = this;
-    hkpCachingShapePhantom* const self_ = (hkpCachingShapePhantom*)a1;
-    hkpCachingShapePhantom* self = (hkpCachingShapePhantom*)a1;
-    if (*(void**)a2 && !hkpPhantom_fireCollidableAdded(a1, a2)) {
+    hkpCachingShapePhantom* phantom = this;
+    hkpCachingShapePhantom* const self_ = (hkpCachingShapePhantom*)phantom;
+    hkpCachingShapePhantom* self = (hkpCachingShapePhantom*)phantom;
+    if (*(void**)a2 && !hkpPhantom_fireCollidableAdded(phantom, a2)) {
         ArrData* d = (ArrData*)&self->collisionDetails;
         if (d->n == (int)(d->cap & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, d, 0x10);
         int idx = d->n;
-        Struct_140b66850_v4* v4 = &((Struct_140b66850_v4*)d->data)[(long long)idx];
+        Struct_140b66850_v4* record = &((Struct_140b66850_v4*)d->data)[(long long)idx];
         d->n = idx + 1;
 
         hkpWorld* obj = self_->world;
@@ -227,8 +229,8 @@ void hkpCachingShapePhantom::addOverlappingCollidable(void* a2) {
         unsigned char tb = *(unsigned char*)((char*)tbl + ((long long)idx2 << 5) + t + 0x2B0);
         void* fn = ((Struct_140b66850_tbl_el*)&tbl->agent2Func)[(long long)tb].unk00;
         void* ret = ((void* (*)(void*, void*, void*, void*))fn)((char*)&self->collidable, a2, buf, (void*)0);
-        v4->unk00 = ret;
-        v4->unk08 = a2;
+        record->unk00 = ret;
+        record->unk08 = a2;
 
         *(unsigned char*)&self_->orderDirty = 1;
         long long ctx = ((Struct_140b66850_buf*)buf)->unk78;
@@ -259,25 +261,26 @@ void hkpCachingShapePhantom::deallocateInternalArrays() {
 }
 
 // sub_140b661d0  name: hkpCachingShapePhantom::setPositionAndLinearCast  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0xf of hkpShapePhantom; Havok's name for it; CommonLib: SetPositionAndLinearCast)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b661d0: updates phantom AABB for a linear cast and notifies phantom listeners
-void hkpCachingShapePhantom::setPositionAndLinearCast_140b661d0(void* a2__p, void* a3__p, bhkCharacterPointCollector* a4, hkpCdPointCollector* a5 /* src: LE_MAP */) {
+void hkpCachingShapePhantom::setPositionAndLinearCast_140b661d0(void* a2__p, void* a3__p, bhkCharacterPointCollector* charCollector /* src: GUESS (medium) */, hkpCdPointCollector* pointCollector /* src: LE_MAP */) {
     SKD_FN(140b661d0);
-    hkpShapePhantom* a1 = (hkpShapePhantom*)this;
-    const __m128* a2 = (const __m128*)a2__p;
-    const Struct_140b661d0_a3* a3 = (const Struct_140b661d0_a3*)a3__p;
-    hkpCachingShapePhantom* const self_ = (hkpCachingShapePhantom*)a1;
-    *(__m128*)((Struct_140b661d0_a1*)a1)->unk120 = *a2;
+    hkpShapePhantom* phantom = (hkpShapePhantom*)this;
+    const __m128* startPos = (const __m128*)a2__p;
+    const Struct_140b661d0_a3* endPos = (const Struct_140b661d0_a3*)a3__p;
+    hkpCachingShapePhantom* const self_ = (hkpCachingShapePhantom*)phantom;
+    *(__m128*)((Struct_140b661d0_a1*)phantom)->unk120 = *startPos;
 
-    void* shape = a1->collidable.shape;
+    void* shape = phantom->collidable.shape;
     hkpWorld* unk10 = self_->world;
     hkpProcessCollisionInput* srcCfg = unk10->collisionInput;
 
     HkAabb aabb;
-    float extraRadius = srcCfg->tolerance * kFloat_0p5_copy3 + a3->unk14;
+    float extraRadius = srcCfg->tolerance * kFloat_0p5_copy3 + endPos->unk14;
     ((void(__fastcall*)(void*, char*, float, HkAabb*))(*(const hkpShape_vtbl**)shape)->getAabbImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
-        shape, (char*)&a1->motionState, extraRadius, &aabb);
+        shape, (char*)&phantom->motionState, extraRadius, &aabb);
 
-    __m128 diff = _mm_sub_ps(*(const __m128*)a3, *a2);
+    __m128 diff = _mm_sub_ps(*(const __m128*)endPos, *startPos);
     __m128 zero = _mm_setzero_ps();
     aabb.min = _mm_add_ps(aabb.min, _mm_min_ps(zero, diff));
     aabb.max = _mm_add_ps(aabb.max, _mm_max_ps(zero, diff));
@@ -297,7 +300,7 @@ void hkpCachingShapePhantom::setPositionAndLinearCast_140b661d0(void* a2__p, voi
     ci.f28 = cfg->createPredictiveAgents;
     ci.f30 = *(__m128*)((Struct_140b661d0_cfg*)cfg)->unk30;
     ci.f40 = *(__m128*)((Struct_140b661d0_cfg*)cfg)->unk40;
-    float a3_14 = a3->unk14;
+    float a3_14 = endPos->unk14;
     ci.f50 = *(__m128*)((Struct_140b661d0_cfg*)cfg)->unk50;
     uint64_t cfg90 = (uint64_t)cfg->config;
     ci.path = diff;
@@ -312,37 +315,37 @@ void hkpCachingShapePhantom::setPositionAndLinearCast_140b661d0(void* a2__p, voi
     __m128 splat = _mm_shuffle_ps(xyz, xyz, 0x00);
     volatile float lenTmp = _mm_cvtss_f32(_mm_sqrt_ss(splat));
     ci.cachedPathLength = lenTmp;
-    ci.maxExtraPenetration = a3->unk10;
+    ci.maxExtraPenetration = endPos->unk10;
 
     int64_t idx = (int32_t)((uint32_t)self_->collisionDetails.size - 1);
     if (idx >= 0) {
         for (; idx >= 0; --idx) {
             ListenerPair* arr = (ListenerPair*)self_->collisionDetails.data;
             void* listener = arr[idx].a;
-            Opaque_140b661d0_arg3* arg3 = (Opaque_140b661d0_arg3*)arr[idx].b;
+            Opaque_140b661d0_arg3* listenerData = (Opaque_140b661d0_arg3*)arr[idx].b;
             ((void(__fastcall*)(void*, char*, void*, CastInput*, void*, void*))(*(const CastContactListener_vtbl**)listener)->Slot_05)(  // class: GUESS (confidence: low) (placeholder: class not known)
-                listener, (char*)&a1->collidable, arg3, &ci, a4, a5);
+                listener, (char*)&phantom->collidable, listenerData, &ci, charCollector, pointCollector);
         }
     }
 }
 
 // sub_140b66bd0  name: hkpCachingShapePhantom::isOverlappingCollidableAdded  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x9 of hkpPhantom; Havok's name for it; CommonLib: IsOverlappingCollidableAdded)
 // Linear search over array at +0x1A0 (count at +0x1A8) for matching 64-bit field at +8
-bool* hkpCachingShapePhantom::isOverlappingCollidableAdded_140b66bd0(bool* a2, u64 a3) {
+bool* hkpCachingShapePhantom::isOverlappingCollidableAdded_140b66bd0(bool* found /* src: GUESS (high) */, u64 key /* src: GUESS (high) */) {
     SKD_FN(140b66bd0);
     int64_t count = this->collisionDetails.size;
     if ((int32_t)count > 0) {
         const uint64_t* p = (const uint64_t*)((const uintptr_t)this->collisionDetails.data + 8);
         ptrdiff_t i = 0;
         do {
-            if (*p == a3) {
-                *a2 = true;
-                return a2;
+            if (*p == key) {
+                *found = true;
+                return found;
             }
             ++i;
             p += 2;
         } while (i < count);
     }
-    *a2 = false;
-    return a2;
+    *found = false;
+    return found;
 }

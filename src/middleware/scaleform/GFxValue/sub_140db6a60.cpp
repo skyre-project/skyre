@@ -29,9 +29,10 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" double acos_a9ada(double x);  // 1415a9ada
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140db6a60(Struct_140db6a60_a1* self /* src: GUESS (medium) */) {
-    char* v2 = (char*)GASFnCall_Arg(self, 0);
-    double argument = GASValue_ToNumber((Val*)v2, self->Env);
+    char* argumentSlot = (char*)GASFnCall_Arg(self, 0);
+    double argument = GASValue_ToNumber((Val*)argumentSlot, self->Env);
     double arcCosine = acos_a9ada(argument);
     Struct_140db6a60_v5* unk08 = (Struct_140db6a60_v5*)self->Result;
     if ((unsigned char)unk08->T >= 5)

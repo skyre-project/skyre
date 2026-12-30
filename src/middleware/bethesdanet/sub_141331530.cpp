@@ -47,6 +47,7 @@ struct Out {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141331530(void** a1, Struct_141331530_a2* object /* src: GUESS (low) */) {
     Struct_141331530_v4* newCallback = (Struct_141331530_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Catalog_Item_bnet_HttpResponseInfo_vftable;
@@ -56,12 +57,12 @@ extern "C" void** sub_141331530(void** a1, Struct_141331530_a2* object /* src: G
     if ((char*)&newCallback->unk08 != (char*)&object->unk08) {
         void* sourceCallable = *(void**)unk08;
         if (sourceCallable && sourceCallable == (char*)&object->unk18) {
-            void* v7;
+            void* copiedCallable;
             {
                 Out out;
-                v7 = (*(void* (**)(void*, Out*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(
+                copiedCallable = (*(void* (**)(void*, Out*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(
                     sourceCallable, &out, &newCallback->unk18, 0x60);
-                bnet_OwnedPointer_assign_372f0((long long*)&newCallback->unk08, (long long*)v7);
+                bnet_OwnedPointer_assign_372f0((long long*)&newCallback->unk08, (long long*)copiedCallable);
             }
             void (*unk10)(void*) = (void (*)(void*))object->unk10;
             object->unk10 = 0;

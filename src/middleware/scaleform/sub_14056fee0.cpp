@@ -37,14 +37,14 @@ struct GFxVal {
 };
 }
 
-extern "C" bool sub_14056fee0(Struct_14056fee0_a1* a1) {
-    ((GFxVal*)&a1->unk50)->SetNull();
-    ((GFxVal*)&a1->unk68)->SetNull();
-    ((GFxVal*)&a1->unk98)->SetNull();
-    ((GFxVal*)&a1->unk80)->SetNull();
-    a1->unk158 = 0;
-    bool res = sub_140576930((char*)&a1->unk160);
+extern "C" bool sub_14056fee0(Struct_14056fee0_a1* loginMenu /* src: GUESS (medium) */) {
+    ((GFxVal*)&loginMenu->unk50)->SetNull();
+    ((GFxVal*)&loginMenu->unk68)->SetNull();
+    ((GFxVal*)&loginMenu->unk98)->SetNull();
+    ((GFxVal*)&loginMenu->unk80)->SetNull();
+    loginMenu->unk158 = 0;
+    bool res = sub_140576930((char*)&loginMenu->unk160);
     if (res)
-        a1->unk15C |= 0x10u;
+        loginMenu->unk15C |= 0x10u;
     return res;
 }

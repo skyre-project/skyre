@@ -10,19 +10,19 @@ struct Struct_141188450_a1 {
 };
 static_assert(sizeof(Struct_141188450_a1) == 0x204, "Struct_141188450_a1 layout");
 }
-extern "C" __int64 sub_141188450(Struct_141188450_a1* self /* src: GUESS (medium) */, unsigned* a2, unsigned a3) {
+extern "C" __int64 sub_141188450(Struct_141188450_a1* self /* src: GUESS (medium) */, unsigned* textureEntry /* src: GUESS (medium) */, unsigned slotIndex /* src: GUESS (medium) */) {
     unsigned result = 0;
-    if (*(void**)a2) {
+    if (*(void**)textureEntry) {
         char mipLodBias = 0;
-        (*(void (**)(void*, unsigned, unsigned, unsigned, char))(*(char**)(*(void**)a2) + 0x80))(*(void**)a2, a3, a2[8], a2[9], mipLodBias);
-        unsigned matrixOffset = a3 * 8;
+        (*(void (**)(void*, unsigned, unsigned, unsigned, char))(*(char**)(*(void**)textureEntry) + 0x80))(*(void**)textureEntry, slotIndex, textureEntry[8], textureEntry[9], mipLodBias);
+        unsigned matrixOffset = slotIndex * 8;
         unsigned* base = &self->unk200;
-        base[matrixOffset] = a2[2];
-        base[matrixOffset + 1] = a2[3];
-        base[matrixOffset + 3] = a2[4];
-        base[matrixOffset + 4] = a2[5];
-        base[matrixOffset + 5] = a2[6];
-        result = a2[7];
+        base[matrixOffset] = textureEntry[2];
+        base[matrixOffset + 1] = textureEntry[3];
+        base[matrixOffset + 3] = textureEntry[4];
+        base[matrixOffset + 4] = textureEntry[5];
+        base[matrixOffset + 5] = textureEntry[6];
+        result = textureEntry[7];
         base[matrixOffset + 7] = result;
     }
     return result;

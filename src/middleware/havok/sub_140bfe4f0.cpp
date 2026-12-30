@@ -9,20 +9,21 @@ struct Struct_140bfe4f0_v3 {
     long long unk20;  // 20
 };
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140bfe4f0(hkVtableClassRegistry* a1, long long* infos /* name src: FO4_PDB */, long long classes /* name src: FO4_PDB */) {
-    long long* v3 = infos;
+    long long* cursor = infos;
     long long result;
     if (*infos) {
-        long long v5 = classes - (long long)infos;
+        long long delta = classes - (long long)infos;
         do {
-            if (!*(long long*)((char*)v3 + v5))
+            if (!*(long long*)((char*)cursor + delta))
                 break;
-            result = *v3;
-            if (((Struct_140bfe4f0_v3*)(*v3))->unk20)
+            result = *cursor;
+            if (((Struct_140bfe4f0_v3*)(*cursor))->unk20)
                 // retail passes rdx = entry->+0x20 and r8 = the parallel a3 entry to the vfunc
-                result = ((long long (*)(long long, long long, long long))(*(hkVtableClassRegistry_vtbl**)a1)->registerVtable)((long long)a1, ((Struct_140bfe4f0_v3*)(*v3))->unk20, *(long long*)((char*)v3 + v5));
-            ++v3;
-        } while (*v3);
+                result = ((long long (*)(long long, long long, long long))(*(hkVtableClassRegistry_vtbl**)a1)->registerVtable)((long long)a1, ((Struct_140bfe4f0_v3*)(*cursor))->unk20, *(long long*)((char*)cursor + delta));
+            ++cursor;
+        } while (*cursor);
     }
     return result;
 }

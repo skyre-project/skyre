@@ -19,8 +19,8 @@ struct Str {
 };
 }
 
-extern "C" long long sub_14134ee40(unsigned long long* a1, HttpResponse* object /* src: GUESS (low) */) {
-    unsigned long long* copy = a1;
+extern "C" long long sub_14134ee40(unsigned long long* self /* src: GUESS (medium) */, HttpResponse* object /* src: GUESS (low) */) {
+    unsigned long long* copy = self;
     char tmp[24];
     Str s;
     char out[8];
@@ -73,7 +73,7 @@ extern "C" long long sub_14134ee40(unsigned long long* a1, HttpResponse* object 
             length = s.len;
         next:
             if (++cursor == textEnd) {
-                copy = a1;
+                copy = self;
                 break;
             }
         }

@@ -10,12 +10,12 @@ struct Obj_sub_140b9b2a0 {
     void* __vftable;
 };
 }
-extern "C" void** sub_140b9b2a0(Obj_sub_140b9b2a0* a1) {
+extern "C" void** sub_140b9b2a0(Obj_sub_140b9b2a0* self /* src: GUESS (high) */) {
     void** result;
-    if (a1) {
-        a1->__vftable = hkpAction_vftable_2;
-        hkStringPtr_ctor_a77c0((char*)(a1 + 5));
-        a1->__vftable = hkpReorientAction_vftable;
+    if (self) {
+        self->__vftable = hkpAction_vftable_2;
+        hkStringPtr_ctor_a77c0((char*)(self + 5));
+        self->__vftable = hkpReorientAction_vftable;
         result = (void**)hkpReorientAction_vftable;
         return result;
     }

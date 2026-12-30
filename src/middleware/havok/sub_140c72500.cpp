@@ -24,7 +24,7 @@ extern "C" const char* DAT_1420c8b60[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkOstream_printf(void* self, const char* fmt, ...);  // 140aaf360
 extern "C" void* hkDataObject_Value_asString(char* a);  // 140c5ac10
-extern "C" char* hkDataObject_Value_asArray(char* a1, char* array);  // 140c5ac30
+extern "C" char* hkDataObject_Value_asArray(char* valueRef, char* array);  // 140c5ac30
 extern "C" unsigned int hkDataObject_Value_getType(long long* self);  // 140c5acb0
 extern "C" int sub_140c5ae40(char* a);
 extern "C" int sub_140c5ae50(char* a, int idx);
@@ -38,43 +38,44 @@ extern "C" void Context_writeValue(ArrData* self, long long* value, void* stream
 extern "C" char* PadText(char* self);  // 140c71500
 
 struct Opaque_140c72500_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140c72500(ArrData* self /* src: GUESS (medium) */, char* a2, Opaque_140c72500_a3* stream /* src: GUESS (medium) */) {
-    long long v10[2];
-    long long v11;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c72500(ArrData* self /* src: GUESS (medium) */, char* dataObj /* src: GUESS (medium) */, Opaque_140c72500_a3* stream /* src: GUESS (medium) */) {
+    long long memberVal[2];
+    long long arrayHandle;
 
     PadText((char*)self);
-    int idx = sub_140c5ae40(a2);
-    if (sub_140c5ae50(a2, idx)) {
+    int idx = sub_140c5ae40(dataObj);
+    if (sub_140c5ae50(dataObj, idx)) {
         do {
-            hkDataObject_getMemberValue((void**)a2, (long long)v10, idx);
-            if (hkXmlTagfileWriter_IsMemberWritten(v10)) {
-                if ((int)hkDataObject_Value_getType(v10) >= 0x20 || (int)hkDataObject_Value_getType(v10) >= 0x10) {
-                    const char* kind = (int)hkDataObject_Value_getType(v10) >= 0x20 ? str_tuple : str_array;
-                    hkDataObject_Value_asArray((char*)v10, (char*)&v11);
+            hkDataObject_getMemberValue((void**)dataObj, (long long)memberVal, idx);
+            if (hkXmlTagfileWriter_IsMemberWritten(memberVal)) {
+                if ((int)hkDataObject_Value_getType(memberVal) >= 0x20 || (int)hkDataObject_Value_getType(memberVal) >= 0x10) {
+                    const char* kind = (int)hkDataObject_Value_getType(memberVal) >= 0x20 ? str_tuple : str_array;
+                    hkDataObject_Value_asArray((char*)memberVal, (char*)&arrayHandle);
                     const char* indentStr = self->data;
-                    int count = hkDataArray_getSize((char*)&v11);
-                    const char* name = sub_140c5aea0(a2, idx);
+                    int count = hkDataArray_getSize((char*)&arrayHandle);
+                    const char* name = sub_140c5aea0(dataObj, idx);
                     hkOstream_printf(stream, str_nameSize, indentStr, kind, name, count);
-                    Context_writeValue(self, v10, stream);
+                    Context_writeValue(self, memberVal, stream);
                     hkOstream_printf(stream, str_ClosingTagFormat, kind);
-                    hkDataArray_dtor((char*)&v11);
+                    hkDataArray_dtor((char*)&arrayHandle);
                 } else {
-                    const char* kind = g_hkDataObjectTypeNames[(int)hkDataObject_Value_getType(v10)];
-                    if (hkDataObject_Value_getType(v10) == 0xA && !hkDataObject_Value_asString((char*)v10)) {
+                    const char* kind = g_hkDataObjectTypeNames[(int)hkDataObject_Value_getType(memberVal)];
+                    if (hkDataObject_Value_getType(memberVal) == 0xA && !hkDataObject_Value_asString((char*)memberVal)) {
                         const char* indentStr = self->data;
-                        const char* name = sub_140c5aea0(a2, idx);
+                        const char* name = sub_140c5aea0(dataObj, idx);
                         hkOstream_printf(stream, str_nullName, indentStr, name);
                     } else {
                         const char* indentStr = self->data;
-                        const char* name = sub_140c5aea0(a2, idx);
+                        const char* name = sub_140c5aea0(dataObj, idx);
                         hkOstream_printf(stream, str_name_3, indentStr, kind, name);
-                        Context_writeValue(self, v10, stream);
+                        Context_writeValue(self, memberVal, stream);
                         hkOstream_printf(stream, str_ClosingTagFormat, kind);
                     }
                 }
             }
-            idx = sub_140c5ae60(a2, idx);
-        } while (sub_140c5ae50(a2, idx));
+            idx = sub_140c5ae60(dataObj, idx);
+        } while (sub_140c5ae50(dataObj, idx));
     }
 
     self->data[self->size - self->indent] = 0;

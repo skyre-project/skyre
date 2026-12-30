@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 
 extern "C" char* (*DAT_143356368)(size_t);
-extern "C" char* bnet_Messages_Message_Message_Move(void* a1, void* a2);  // 14137c780
+extern "C" char* bnet_Messages_Message_Message_Move(void* dest, void* source);  // 14137c780
 extern "C" long long std_vector_Change_array_7e690(char* self, char* items, long long size, long long capacity);  // 14137e690
 
 namespace {

@@ -21,10 +21,10 @@ extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char DAT_141ae6c30[];
 extern "C" void* bnet_Thread_Start(void*, void*, int, void*);  // 141385700
 
-extern "C" void* sub_1412f7940(Struct_1412f7940_lpParameter* lpParameter, void* a2, void* argument /* src: GUESS (medium) */, void* affinity /* src: GUESS (medium) */, int nPriority, void* a6) {
+extern "C" void* sub_1412f7940(Struct_1412f7940_lpParameter* lpParameter, void* context /* src: GUESS (low) */, void* argument /* src: GUESS (medium) */, void* affinity /* src: GUESS (medium) */, int nPriority, void* a6) {
     void** unk00 = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     unk00[0] = DAT_141ae6c30;
-    unk00[1] = a2;
+    unk00[1] = context;
     unk00[2] = argument;
     lpParameter->unk00 = unk00;
     ((void**)lpParameter)[1] = 0;

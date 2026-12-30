@@ -72,8 +72,8 @@ struct EventPayload {
 };
 }  // namespace
 
-extern "C" void sub_141399c90(char* a1, uint16_t a2, uint16_t a3, uint16_t a4) {
-    SharedPtrGuard sp(a1);
+extern "C" void sub_141399c90(char* userRef /* src: GUESS (medium) */, uint16_t packetType /* src: GUESS (medium) */, uint16_t packetFlags /* src: GUESS (medium) */, uint16_t packetCode /* src: GUESS (medium) */) {
+    SharedPtrGuard sp(userRef);
     Struct_141399c90_obj* obj = (Struct_141399c90_obj*)sp.ptr;
     if (obj) {
         char* sub = *reinterpret_cast<char**>((char*)((Struct_141399c90_obj_2*)obj)->unk30);
@@ -81,10 +81,10 @@ extern "C" void sub_141399c90(char* a1, uint16_t a2, uint16_t a3, uint16_t a4) {
             bool flag = reinterpret_cast<bool (*)(char*)>(sub_141418960)(sub);
             if (!flag && *(uint8_t*)&obj->unk49 == 0) {
                 EventPayload payload;
-                payload.w0 = a2;
-                payload.w1 = a3;
+                payload.w0 = packetType;
+                payload.w1 = packetFlags;
                 bnet_FixedVector_ctor_8a740(payload.str1, nullptr, nullptr);
-                bnet_FixedVector_ctor_8a740(payload.str2, &a4, &a4 + 1);
+                bnet_FixedVector_ctor_8a740(payload.str2, &packetCode, &packetCode + 1);
                 bnet_NotificationUser_SendRecord_Locked((char*)obj, reinterpret_cast<unsigned long long>(&payload));
             }
         }

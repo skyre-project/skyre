@@ -7,11 +7,12 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
 extern "C" void hkxVertexBuffer_VertexData_dtor(void* self);  // 140c47a10
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140ca40e0(hkxVertexBuffer* self) {
-    int v1 = self->desc.decls.capacityAndFlags;
+    int declCap = self->desc.decls.capacityAndFlags;
     self->desc.decls.size = 0;
-    if (v1 >= 0) {
-        unsigned sz = ((unsigned)v1 & 0x3fffffffu) << 4;
+    if (declCap >= 0) {
+        unsigned sz = ((unsigned)declCap & 0x3fffffffu) << 4;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->desc.decls.data, sz);
     }
     self->desc.decls.data = 0;

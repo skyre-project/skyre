@@ -55,7 +55,7 @@ extern "C" char DAT_141b58020[];
 extern "C" char vtbl_141a27a60[];
 
 extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
-extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long p3);  // 140cfdf30
+extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long byteCount);  // 140cfdf30
 extern "C" __int64 GFxLogBase_GFxLog_LogScriptError(__int64 self, const char* format, ...);  // 140d0a640
 extern "C" void sub_140cfd1d0(char* a);
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
@@ -68,19 +68,19 @@ inline void HFree(void* p) {
 }
 }  // namespace
 
-extern "C" void sub_140d08c20(GASStringManager* a1) {
-    *(void**)a1 = vtbl_141a27a60;
+extern "C" void sub_140d08c20(GASStringManager* stringMgr /* src: GUESS (high) */) {
+    *(void**)stringMgr = vtbl_141a27a60;
     long long buf[6];  // GStringBuffer (0x30 bytes) built by sub_140cfcaa0
     GStringBuffer_ctor_fcaa0((char*)buf, (char*)GMemory_pGlobalHeap);
 
     unsigned int i = 0;
-    for (GASStringManager__StringNodePage* page = a1->pStringNodePages; page; page = a1->pStringNodePages) {
+    for (GASStringManager__StringNodePage* page = stringMgr->pStringNodePages; page; page = stringMgr->pStringNodePages) {
         Struct_140d08c20_rbx* rbx = (Struct_140d08c20_rbx*)&page->Nodes;
-        *(void**)&a1->pStringNodePages = (char*)page->pNext;
+        *(void**)&stringMgr->pStringNodePages = (char*)page->pNext;
         char* rbp = (char*)&page->Nodes;
         long long n = 0x3f;
         do {
-            if (*(void**)rbx && rbp != (char*)a1->pEmptyStringNode) {
+            if (*(void**)rbx && rbp != (char*)stringMgr->pEmptyStringNode) {
                 if (i < 0x10) {
                     Scaleform_StringBuffer_AppendString(buf, i ? ", '" : "'", -1);
                     Scaleform_StringBuffer_AppendString(buf, *(void**)rbx, -1);
@@ -92,8 +92,8 @@ extern "C" void sub_140d08c20(GASStringManager* a1) {
                     if (rbx->unk18 >= 0x10) {
                         HFree(blk);
                     } else {
-                        *blk = a1->pFreeTextBuffers;
-                        *(void**)&a1->pFreeTextBuffers = blk;
+                        *blk = stringMgr->pFreeTextBuffers;
+                        *(void**)&stringMgr->pFreeTextBuffers = blk;
                     }
                 }
             }
@@ -104,41 +104,41 @@ extern "C" void sub_140d08c20(GASStringManager* a1) {
         HFree(page);
     }
 
-    while (a1->pTextBufferPages) {
-        GASStringManager__TextPage* sp = a1->pTextBufferPages;
+    while (stringMgr->pTextBufferPages) {
+        GASStringManager__TextPage* sp = stringMgr->pTextBufferPages;
         void* blk = sp->pMem;
-        *(void**)&a1->pTextBufferPages = (void*)sp->pNext;
+        *(void**)&stringMgr->pTextBufferPages = (void*)sp->pNext;
         HFree(blk);
     }
 
     if (i) {
-        Struct_140d08c20_log* log = (Struct_140d08c20_log*)a1->pLog;
+        Struct_140d08c20_log* log = (Struct_140d08c20_log*)stringMgr->pLog;
         if (log) {
             GFxLogBase_GFxLog_LogScriptError((__int64)&log->unk18, "ActionScript Memory leaks in movie '%s', including %d string nodes\n",
-                                             ((GString__DataDesc*)(a1->FileName & ~3ULL))->Data, i);
+                                             ((GString__DataDesc*)(stringMgr->FileName & ~3ULL))->Data, i);
             const char* content = str_Empty_19;
             if (buf[0]) content = (const char*)buf[0];
-            GFxLogBase_GFxLog_LogScriptError((__int64)((Struct_140d08c20_unk48*)a1->pLog)->unk18, "Leaked string content: %s\n", content);
+            GFxLogBase_GFxLog_LogScriptError((__int64)((Struct_140d08c20_unk48*)stringMgr->pLog)->unk18, "Leaked string content: %s\n", content);
         }
     }
     sub_140cfd1d0((char*)buf);
 
-    GString__DataDesc* nameBlk = (GString__DataDesc*)(a1->FileName & ~3ULL);
+    GString__DataDesc* nameBlk = (GString__DataDesc*)(stringMgr->FileName & ~3ULL);
     if (_InterlockedDecrement((volatile long*)(int*)&nameBlk->RefCount) == 0) HFree(nameBlk);
-    if (a1->pLog) RefCountImpl_Release(a1->pLog);
+    if (stringMgr->pLog) RefCountImpl_Release(stringMgr->pLog);
 
-    Struct_140d08c20* tbl = (Struct_140d08c20*)a1->StringSet;
+    Struct_140d08c20* tbl = (Struct_140d08c20*)stringMgr->StringSet;
     if (tbl) {
         unsigned long long cnt = tbl->unk08 + 1;
         unsigned long long off = 0;
         do {
-            char* t = (char*)a1->StringSet;
+            char* t = (char*)stringMgr->StringSet;
             if (((Struct_140d08c20_t*)((char*)t + off))->unk10 != -2LL) *(long long*)(t + off + 0x10) = -2LL;
             off += 0x10;
             --cnt;
         } while (cnt);
-        HFree(a1->StringSet);
-        a1->StringSet = 0;
+        HFree(stringMgr->StringSet);
+        stringMgr->StringSet = 0;
     }
-    GRefCountImplCore_dtor_f3100((void**)a1);
+    GRefCountImplCore_dtor_f3100((void**)stringMgr);
 }

@@ -26,19 +26,19 @@ struct AllocFunctorTmp {
 };
 }
 
-extern "C" unsigned sub_140111af0(Struct_140111af0_a1* a1, void** a2) {
+extern "C" unsigned sub_140111af0(Struct_140111af0_a1* pointerArray /* src: GUESS (medium) */, void** source /* src: GUESS (medium) */) {
     unsigned r;
     try {
         AllocFunctorTmp f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.owner = (char*)a1;
-        r = BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)&f, a1->unk08, 8);
+        f.owner = (char*)pointerArray;
+        r = BSTArrayBase_AddUninitialized((unsigned*)&pointerArray->unk10, (IAllocatorFunctor*)&f, pointerArray->unk08, 8);
     } catch (...) {
         throw;
     }
     if (r != 0xFFFFFFFFu) {
-        void** data = (void**)a1->unk00;
-        data[r] = *a2;
+        void** data = (void**)pointerArray->unk00;
+        data[r] = *source;
     }
     return r;
 }

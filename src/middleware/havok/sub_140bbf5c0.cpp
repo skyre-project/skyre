@@ -85,12 +85,13 @@ struct alignas(16) V4 {
 };
 }
 
-extern "C" float sub_140bbf5c0(Struct_140bbf5c0_a1* self /* src: GUESS (medium) */, __m128* boneData /* src: GUESS (medium) */, long long* a3, char isActive /* src: GUESS (medium) */, __m128* a5, float maximumAngle /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" float sub_140bbf5c0(Struct_140bbf5c0_a1* self /* src: GUESS (medium) */, __m128* boneData /* src: GUESS (medium) */, long long* pose /* src: GUESS (medium) */, char isActive /* src: GUESS (medium) */, __m128* targetPos /* src: GUESS (medium) */, float maximumAngle /* src: GUESS (medium) */) {
     float angle = 0.0f;
     float result = 0.0f;
     if (*(short*)boneData == (short)0xFFFF)
         return 0.0f;
-    __m128* boneTransform = hkaPose_accessBoneModelSpace(a3, *(short*)boneData, 1);
+    __m128* boneTransform = hkaPose_accessBoneModelSpace(pose, *(short*)boneData, 1);
     __m128 forwardLocal = boneData[1];
     __m128 boneRotation = boneTransform[1];
 
@@ -105,7 +106,7 @@ extern "C" float sub_140bbf5c0(Struct_140bbf5c0_a1* self /* src: GUESS (medium) 
         if (isActive) {
             __m128 forwardZxy = SH(forwardModel, 0xD2);
             __m128 forwardYzx = SH(forwardModel, 0xC9);
-            __m128 targetDirection = normalize3(_mm_sub_ps(*a5, boneTransform[0]));
+            __m128 targetDirection = normalize3(_mm_sub_ps(*targetPos, boneTransform[0]));
             __m128 turnAxis = _mm_sub_ps(_mm_mul_ps(SH(targetDirection, 0xD2), forwardYzx), _mm_mul_ps(SH(targetDirection, 0xC9), forwardZxy));
             axis.v = normalize3(turnAxis);
             if (fabsf(sqrtf(sumxyz(_mm_mul_ps(axis.v, axis.v))) - f(kFloat_1_copy10)) < f(kFloat_0p01_copy3)) {
@@ -143,10 +144,10 @@ extern "C" float sub_140bbf5c0(Struct_140bbf5c0_a1* self /* src: GUESS (medium) 
     __m128 newYzx = SH(newDirection, 0xC9);
     __m128 newZxy = SH(newDirection, 0xD2);
     boneData[3] = normalize3(newLocalDirection);
-    float v114 = sumxyz(_mm_mul_ps(newDirection, forwardModel));
-    if (!(fabsf(v114) >= f(kFloat_1_copy10))) {
-        angle = acosf_a98fa(v114);
-    } else if (!(v114 > 0.0f)) {
+    float cosAngle = sumxyz(_mm_mul_ps(newDirection, forwardModel));
+    if (!(fabsf(cosAngle) >= f(kFloat_1_copy10))) {
+        angle = acosf_a98fa(cosAngle);
+    } else if (!(cosAngle > 0.0f)) {
         angle = f(kFloat_3p141593);
     }
     if (angle >= f(kFloat_0p001)) {

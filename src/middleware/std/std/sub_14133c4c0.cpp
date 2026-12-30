@@ -40,11 +40,12 @@ static_assert(sizeof(Struct_14133c4c0_v4) == 0x48, "Struct_14133c4c0_v4 layout")
 extern "C" char DAT_141aefb70[];
 extern "C" void std_function_ctor_34f70(void* dst, void* src);  // 141334f70
 
-extern "C" void** sub_14133c4c0(Struct_14133c4c0_a1* self /* src: GUESS (medium) */, Struct_14133c4c0_a2* a2) {
-    Struct_14133c4c0_v2* unk08 = (Struct_14133c4c0_v2*)&a2->unk08;
-    Struct_14133c4c0_v4* v4 = (Struct_14133c4c0_v4*)&self->unk08;
-    *(void**)a2 = std_Func_impl_no_alloc_lambda_9a7616d9a37f73ea5291ed72e5e157d5_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
-    std_function_ctor_34f70(unk08, v4);
-    unk08->unk40 = v4->unk40;
-    return (void**)a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_14133c4c0(Struct_14133c4c0_a1* self /* src: GUESS (medium) */, Struct_14133c4c0_a2* dest /* src: GUESS (medium) */) {
+    Struct_14133c4c0_v2* unk08 = (Struct_14133c4c0_v2*)&dest->unk08;
+    Struct_14133c4c0_v4* innerSource = (Struct_14133c4c0_v4*)&self->unk08;
+    *(void**)dest = std_Func_impl_no_alloc_lambda_9a7616d9a37f73ea5291ed72e5e157d5_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
+    std_function_ctor_34f70(unk08, innerSource);
+    unk08->unk40 = innerSource->unk40;
+    return (void**)dest;
 }

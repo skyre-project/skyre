@@ -6,17 +6,17 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1420bce08[];
-extern "C" void sub_1410b5980(clib::hkArray* a1) {
+extern "C" void sub_1410b5980(clib::hkArray* arr /* src: GUESS (high) */) {
     try {
-        a1->size = 0;
-        int v = a1->capacityAndFlags;
+        arr->size = 0;
+        int v = arr->capacityAndFlags;
         if (v < 0) {
-            a1->data = 0;
-            a1->capacityAndFlags = 0x80000000;
+            arr->data = 0;
+            arr->capacityAndFlags = 0x80000000;
         } else {
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->data, (unsigned)(8 * (v & 0x3fffffff)));
-            a1->data = 0;
-            a1->capacityAndFlags = 0x80000000;
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(arr->data, (unsigned)(8 * (v & 0x3fffffff)));
+            arr->data = 0;
+            arr->capacityAndFlags = 0x80000000;
         }
     } catch (...) {
         throw;

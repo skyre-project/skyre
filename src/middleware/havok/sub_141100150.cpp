@@ -41,15 +41,16 @@ struct HkOstream {
 };
 }  // namespace
 
-extern "C" bool sub_141100150(__m128* a1, __m128* a2, bool flag /* src: GUESS (low) */, float a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_141100150(__m128* hull /* src: GUESS (medium) */, __m128* pointIn /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */, float distLimit /* src: GUESS (medium) */) {
     HkOstream stream;
     char buf[512];
 
     if (!flag) {
-        __m128 v8 = _mm_mul_ps(_mm_sub_ps(*a2, a1[0x10]), a1[0x11]);
-        *(__m128*)&stream = v8;
+        __m128 scaledPt = _mm_mul_ps(_mm_sub_ps(*pointIn, hull[0x10]), hull[0x11]);
+        *(__m128*)&stream = scaledPt;
 
-        float x = v8.m128_f32[0];
+        float x = scaledPt.m128_f32[0];
         bool ox = (x > 8191.0f || x < -8192.0f);
         float rx;
         if (x > 8191.0f) {
@@ -99,7 +100,7 @@ extern "C" bool sub_141100150(__m128* a1, __m128* a2, bool flag /* src: GUESS (l
             return false;
         }
 
-        Struct_141100150_node* node = (Struct_141100150_node*)a1[4].m128_u64[0];
+        Struct_141100150_node* node = (Struct_141100150_node*)hull[4].m128_u64[0];
         if (node) {
             int64_t lx = ix;
             int64_t ly = iy;
@@ -115,10 +116,10 @@ extern "C" bool sub_141100150(__m128* a1, __m128* a2, bool flag /* src: GUESS (l
         return true;
     }
 
-    if (*((char*)((Struct_141100150_a1*)a1)->unk1C6) == 0) {
+    if (*((char*)((Struct_141100150_a1*)hull)->unk1C6) == 0) {
         hkErrStream_ctor(stream.data, buf, 0x200);
         void* s1 = hkOstream_write_char_const((char*)&stream, "No index available (");
-        char* s2 = hkOstream_write_unsigned_int((char*)s1, a1[0x1c].m128_i32[0]);
+        char* s2 = hkOstream_write_unsigned_int((char*)s1, hull[0x1c].m128_i32[0]);
         hkOstream_write_char_const(s2, ") hkgpConvexHull::buildIndices need to be called before this operation.");
         void* errObj = hkSingleton_hkError_s_instance;
         int res = ((hkError*)errObj)->message(3, 0x79F9D886u, buf, "P:\\P4\\Other\\DevRel\\Clients\\Bethesda\\TESV\\2010_2_Release_NewRSYS\\Source\\Common/Internal/GeometryProcessing/ConvexHull/hkgpConvexHullInternals.h", 0x167);
@@ -128,11 +129,11 @@ extern "C" bool sub_141100150(__m128* a1, __m128* a2, bool flag /* src: GUESS (l
         hkOstream_dtor_aeed0(stream.data);
     }
 
-    int64_t count = a1[6].m128_i32[2];
+    int64_t count = hull[6].m128_i32[2];
     if (count > 0) {
-        __m128* planes = (__m128*)a1[6].m128_u64[0];
+        __m128* planes = (__m128*)hull[6].m128_u64[0];
         int64_t i = 0;
-        __m128 pt = *a2;
+        __m128 pt = *pointIn;
         do {
             __m128 p = *planes;
             __m128 w = _mm_shuffle_ps(p, p, 0xFF);
@@ -146,7 +147,7 @@ extern "C" bool sub_141100150(__m128* a1, __m128* a2, bool flag /* src: GUESS (l
             __m128 dist = _mm_add_ps(z, w);
             volatile float dist_f;
             _mm_store_ss((float*)&dist_f, dist);
-            if (dist_f > a4) {
+            if (dist_f > distLimit) {
                 return false;
             }
             ++i;

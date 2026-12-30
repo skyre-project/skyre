@@ -51,17 +51,17 @@ static_assert(sizeof(Struct_140c879e0_a2) == 0x18, "Struct_140c879e0_a2 layout")
 extern "C" int hkpCollideTriangleUtil_closestPointTriangle(__m128* point, __m128* vertices, float* cache, __m128* result, char* featureOut);  // 140c93a60
 extern "C" void hkpCollideTriangleUtil_setupClosestPointTriangleCache(__m128* vertices, float* cache);  // 140c938a0
 
-extern "C" void sub_140c879e0(hkpCdBody* a1, hkpCdBody* a2, void* a3, hkpCdBodyPairCollector* a4) {
+extern "C" void sub_140c879e0(hkpCdBody* bodyA /* src: GUESS (low) */, hkpCdBody* bodyB /* src: GUESS (low) */, void* a3, hkpCdBodyPairCollector* collector /* src: GUESS (low) */) {
     (void)a3;
-    Struct_140c879e0_shapeB* shapeB = (Struct_140c879e0_shapeB*)a2->shape;
-    Struct_140c879e0_shapeA* shapeA = (Struct_140c879e0_shapeA*)a1->shape;
+    Struct_140c879e0_shapeB* shapeB = (Struct_140c879e0_shapeB*)bodyB->shape;
+    Struct_140c879e0_shapeA* shapeA = (Struct_140c879e0_shapeA*)bodyA->shape;
 
     float plane[4];
     __m128 outDist[2];
     __m128 triVerts[3];
     __m128 sphereVerts[9];
 
-    __m128* xfB = (__m128*)a2->motion;
+    __m128* xfB = (__m128*)bodyB->motion;
     __m128 b0 = xfB[0];
     __m128 b1 = xfB[1];
     __m128 b2 = xfB[2];
@@ -77,7 +77,7 @@ extern "C" void sub_140c879e0(hkpCdBody* a1, hkpCdBody* a2, void* a3, hkpCdBodyP
             _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), b2), b3));
     }
 
-    __m128* xfA = (__m128*)a1->motion;
+    __m128* xfA = (__m128*)bodyA->motion;
     int64_t count = shapeA->unk20;
     __m128 a0 = xfA[0];
     __m128 a1_m = xfA[1];
@@ -103,7 +103,7 @@ extern "C" void sub_140c879e0(hkpCdBody* a1, hkpCdBody* a2, void* a3, hkpCdBodyP
             float radSum = *radiusPtr + shapeB->unk20;
             hkpCollideTriangleUtil_closestPointTriangle(&sphereVerts[idx], triVerts, plane, outDist, nullptr);
             if (*(float*)&outDist[1] < radSum) {
-                a4->addCdBodyPair(a1, a2);
+                collector->addCdBodyPair(bodyA, bodyB);
                 return;
             }
         }

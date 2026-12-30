@@ -43,6 +43,7 @@ static_assert(sizeof(Struct_140c238a0_r) == 0x48, "Struct_140c238a0_r layout");
 extern "C" float DAT_141829400;  // FLT_EPSILON
 extern "C" float DAT_141b5be28;  // 1.0
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char* sub_140c238a0(const __m128* in, Struct_140c238a0_ctx* ctx, void** out) {
     const __m128* bodyB = (const __m128*)ctx->unk38;
     const __m128* bodyA = (const __m128*)ctx->unk30;
@@ -88,12 +89,12 @@ extern "C" char* sub_140c238a0(const __m128* in, Struct_140c238a0_ctx* ctx, void
     *((float*)row + 3) = dist * scale;
 
     Struct_140c238a0_r* r = (Struct_140c238a0_r*)*out;
-    unsigned p0 = *(unsigned*)&((Struct_140c238a0_a0*)in)->unk30;
-    float p1 = ((Struct_140c238a0_a0*)in)->unk34;
+    unsigned tagWord = *(unsigned*)&((Struct_140c238a0_a0*)in)->unk30;
+    float bound = ((Struct_140c238a0_a0*)in)->unk34;
     float first = r->unk00 + kFloat_1p192093em7;
-    r->unk30 = p0;
+    r->unk30 = tagWord;
     char* next = (char*)&r->unk40;
-    r->unk34 = p1;
+    r->unk34 = bound;
     r->unk00 = first;
     *(unsigned char*)r = 7;
     *out = next;

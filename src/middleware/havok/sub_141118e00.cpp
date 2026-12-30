@@ -28,16 +28,17 @@ extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);  // 140aa3a10
 extern "C" int hkString_sprintf_a5880(char* buf, const char* fmt, int idx, int val);  // 140aa5880
 extern "C" void* hkMemoryAllocator_SizedHeaderFree(void** alloc, void* p);  // 140aa3a70
 
-extern "C" void* sub_141118e00(Struct_141118e00_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141118e00(Struct_141118e00_a1* table /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v3 = 0;
+    int entryIdx = 0;
     char* buf = (char*)hkMemoryRouter_easyAlloc((void**)tls->heap, 0x80);
-    if (a1->unk10 > 0) {
+    if (table->unk10 > 0) {
         long long off = 0;
         do {
-            hkString_sprintf_a5880(buf, "%d(%d)", v3++, ((Struct_141118e00_off*)((char*)off + a1->unk08))->unk04);
+            hkString_sprintf_a5880(buf, "%d(%d)", entryIdx++, ((Struct_141118e00_off*)((char*)off + table->unk08))->unk04);
             off += 8;
-        } while (v3 < a1->unk10);
+        } while (entryIdx < table->unk10);
     }
     tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     return hkMemoryAllocator_SizedHeaderFree((void**)tls->heap, buf);

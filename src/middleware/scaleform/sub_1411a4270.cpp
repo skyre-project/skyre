@@ -52,11 +52,11 @@ __forceinline void push_back_ptr(void** v, void* val) {
 }
 }
 
-extern "C" void sub_1411a4270(Struct_1411a4270_a1* self /* src: GUESS (medium) */, Struct_1411a4270_v5* a2) {
+extern "C" void sub_1411a4270(Struct_1411a4270_a1* self /* src: GUESS (medium) */, Struct_1411a4270_v5* handler /* src: GUESS (low) */) {
     Opaque_1411a4270_v2* unk30 = (Opaque_1411a4270_v2*)(self->unk30);
     Struct_1411a4270_v5* newArray;
     if (!unk30) {
-        self->unk30 = a2;
+        self->unk30 = handler;
         return;
     }
     if (self->unk28)
@@ -79,6 +79,6 @@ extern "C" void sub_1411a4270(Struct_1411a4270_a1* self /* src: GUESS (medium) *
     self->unk28 = 1;
 LABEL_14: {
     Opaque_1411a4270_v11** handlers = (Opaque_1411a4270_v11**)self->unk30;
-    push_back_ptr((void**)handlers, a2);
+    push_back_ptr((void**)handlers, handler);
 }
 }

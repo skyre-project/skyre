@@ -20,6 +20,7 @@ struct ArrData;
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140cc0a80(Struct_140cc0a80_p* self, int size) {
     Struct_140cc0a80_p* p = self;
     int unk28 = p->unk28;
@@ -29,12 +30,12 @@ extern "C" int sub_140cc0a80(Struct_140cc0a80_p* self, int size) {
         curSize = size;
     int capacity = p->unk2C & 0x3fffffff;
     int64_t s2 = unk28;
-    int v7 = unk28 + curSize + 1;
-    if (capacity < v7) {
+    int newCap = unk28 + curSize + 1;
+    if (capacity < newCap) {
         int doubledCapacity = 2 * capacity;
-        if (v7 < doubledCapacity)
-            v7 = doubledCapacity;
-        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&p->buffer, v7, 1);
+        if (newCap < doubledCapacity)
+            newCap = doubledCapacity;
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&p->buffer, newCap, 1);
     }
     p->unk28 += curSize + 1;
     int newSize = unk28 + (*(int (**)(void*, void*, int))(*(char**)p->reader + 0x20))(

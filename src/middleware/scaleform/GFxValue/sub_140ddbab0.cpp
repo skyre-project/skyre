@@ -16,6 +16,7 @@ static_assert(sizeof(Struct_140ddbab0_v5) == 0x98, "Struct_140ddbab0_v5 layout")
 
 extern "C" __int64 GRefCountNTSImpl_Release(__int64);  // 140cf3270
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140ddbab0(GFxButtonCharacter* self, unsigned int index /* src: GUESS (low) */) {
     __int64 slotOffset = (unsigned __int64)index * 8;
     char* result = (char*)self->unk120;
@@ -31,9 +32,9 @@ extern "C" __int64 sub_140ddbab0(GFxButtonCharacter* self, unsigned int index /*
                 result = (char*)((*(__int64 (**)(char*))(*(char**)character + 0x110))((char*)character));
         }
         char* unk120 = (char*)self->unk120;
-        __int64 v7 = *(__int64*)(unk120 + slotOffset);
-        if (v7)
-            result = (char*)(GRefCountNTSImpl_Release(v7));
+        __int64 releasedRef = *(__int64*)(unk120 + slotOffset);
+        if (releasedRef)
+            result = (char*)(GRefCountNTSImpl_Release(releasedRef));
         *(__int64*)(unk120 + slotOffset) = 0;
     }
     return (__int64)result;

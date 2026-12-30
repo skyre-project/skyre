@@ -62,7 +62,7 @@ struct UploadReq : MidPart {
 };
 }  // namespace
 
-extern "C" void* sub_1412b20d0(void* self, void** a2, char* contentId /* src: GUESS (medium) */) {
+extern "C" void* sub_1412b20d0(void* self, void** uploadOwner /* src: GUESS (medium) */, char* contentId /* src: GUESS (medium) */) {
     __assume(self != nullptr);
-    return new (self) UploadReq(a2, contentId);
+    return new (self) UploadReq(uploadOwner, contentId);
 }

@@ -221,8 +221,9 @@ __forceinline bool Allowed(void** a1, void* collidable) {
 }
 }
 
-extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* a1, void* a2, Struct_140c9d1d0* a3) {
-    Struct_140c9d1d0_list* list = (Struct_140c9d1d0_list*)a3->unk3090;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* pairCtx /* src: GUESS (low) */, void* provider /* src: GUESS (low) */, Struct_140c9d1d0* stateRec /* src: GUESS (low) */) {
+    Struct_140c9d1d0_list* list = (Struct_140c9d1d0_list*)stateRec->unk3090;
     unsigned short conflicts[256];  // rbp-0x80
     unsigned short slot[256];  // rbp+0x180
     char buf1[0x200];  // rbp+0x380
@@ -233,7 +234,7 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* a1, void* a2, Struct_140c9d1d
     Entry* e = (Entry*)&list->unk810;
     if ((char*)e < list->unk00) {
         unsigned short* wp = conflicts;
-        const float* tol = (const float*)(*(char**)a1->unk00 + 0x20);
+        const float* tol = (const float*)(*(char**)pairCtx->unk00 + 0x20);
         do {
             char** end = (char**)list->unk08;
             bool found = false;
@@ -249,20 +250,20 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* a1, void* a2, Struct_140c9d1d
                         __m128 qn = *(__m128*)&q->unk10;
                         __m128 d = _mm_sub_ps(*(__m128*)q, *(__m128*)p);
                         float t = *tol;
-                        float* r11 = (float*)a1->unk18->unk70;
+                        float* r11 = (float*)pairCtx->unk18->unk70;
                         float rx = Dot3(pn, d);
                         float ry = Dot3(qn, d);
                         float cz = Dot3(qn, pn);
                         float a = (cz - 1.0f) * t;
-                        float v27 = -ry + a;
+                        float slackVal = -ry + a;
                         float s = a + rx;
-                        if (v27 > t)
+                        if (slackVal > t)
                             goto next;
                         if (cz > 0.9999f && q->unk20 == 0xffff)
                             goto next;
                         {
                             int qid = q->unk20;
-                            if (qid == 0xffff && !(cz >= 0.8f) && !(s + v27 >= 0.1f) &&
+                            if (qid == 0xffff && !(cz >= 0.8f) && !(s + slackVal >= 0.1f) &&
                                 !(q->unk1C + p->unk1C >= t * -2.0f)) {
                                 found = true;
                                 goto next;
@@ -285,18 +286,18 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* a1, void* a2, Struct_140c9d1d
             {
                 Entry& en = ((Entry*)&list->unk810[0])[si];
                 Struct_140c9d1d0_cdBody* cdBody = (Struct_140c9d1d0_cdBody*)en.cdBody;
-                void* coll = ((GetCollidableFn)VT(a2)[0x28 / 8])(a2, cdBody->unk08, buf1);
+                void* coll = ((GetCollidableFn)VT(provider)[0x28 / 8])(provider, cdBody->unk08, buf1);
                 InfoRec rec;
                 rec.collidable = coll;
                 rec.key = cdBody->unk08;
-                rec.a = a1->unk08->unk10;
-                rec.b = a1->unk08;
-                void* mgr = a1->unk20;
+                rec.a = pairCtx->unk08->unk10;
+                rec.b = pairCtx->unk08;
+                void* mgr = pairCtx->unk20;
                 unsigned short id = ((unsigned short (*)(void*, void*, InfoRec*, void*, char*, void*, char*))
-                                         VT(mgr)[0x18 / 8])(mgr, a1->unk00, &rec, a1->unk18, (char*)a3, 0, en.point);
+                                         VT(mgr)[0x18 / 8])(mgr, pairCtx->unk00, &rec, pairCtx->unk18, (char*)stateRec, 0, en.point);
                 slot[si] = id;
                 if (id != 0xffff)
-                    ((void (*)(void*, int))VT(a1->unk20)[0x20 / 8])(a1->unk20, -1);
+                    ((void (*)(void*, int))VT(pairCtx->unk20)[0x20 / 8])(pairCtx->unk20, -1);
             }
         skipEntry:
             ++idx;
@@ -306,7 +307,7 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* a1, void* a2, Struct_140c9d1d
 
     long long n = count;
     {
-        char* table = *(char**)a1->unk18;
+        char* table = *(char**)pairCtx->unk18;
         for (long long k = 0; k < n; ++k) {
             Entry& en = ((Entry*)&list->unk810[0])[conflicts[k]];
             TypeFunc(table, en.cdBody, 0x1ce8)(en.cdBody, en.info, 0xffff);
@@ -342,18 +343,18 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* a1, void* a2, Struct_140c9d1d
             Entry& ej = ((Entry*)&list->unk810[0])[conflicts[bj]];
             Struct_140c9d1d0_cdI* cdI = (Struct_140c9d1d0_cdI*)ei.cdBody;
             Struct_140c9d1d0_cdJ* cdJ = (Struct_140c9d1d0_cdJ*)ej.cdBody;
-            void* world = *(void**)a1->unk00;
-            if (!Allowed((void**)a1, world))
+            void* world = *(void**)pairCtx->unk00;
+            if (!Allowed((void**)pairCtx, world))
                 break;
-            void* collI = ((GetCollidableFn)VT(a2)[0x28 / 8])(a2, cdI->unk08, buf1);
-            if (!Allowed((void**)a1, collI))
+            void* collI = ((GetCollidableFn)VT(provider)[0x28 / 8])(provider, cdI->unk08, buf1);
+            if (!Allowed((void**)pairCtx, collI))
                 break;
-            void* collJ = ((GetCollidableFn)VT(a2)[0x28 / 8])(a2, cdJ->unk08, buf2);
-            if (!Allowed((void**)a1, collJ))
+            void* collJ = ((GetCollidableFn)VT(provider)[0x28 / 8])(provider, cdJ->unk08, buf2);
+            if (!Allowed((void**)pairCtx, collJ))
                 break;
             void* pairs[2] = {collI, collJ};  // rsp+0x50
             char* points[2] = {ei.point, ej.point};  // rsp+0x70
-            hkCalcMultiPenetrationDepth(a1->unk00->unk10, world, pairs, 2, (void**)a1 + 6, points);
+            hkCalcMultiPenetrationDepth(pairCtx->unk00->unk10, world, pairs, 2, (void**)pairCtx + 6, points);
             unsigned short last = conflicts[n - 1];
             n -= 2;
             count -= 2;
@@ -373,13 +374,13 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* a1, void* a2, Struct_140c9d1d
         unsigned short first = conflicts[0];
         unsigned short id = slot[first];
         if (id != 0xffff) {
-            ((void (*)(void*, unsigned, void*))VT(a1->unk20)[0x28 / 8])(a1->unk20, id, a3->unk08);
+            ((void (*)(void*, unsigned, void*))VT(pairCtx->unk20)[0x28 / 8])(pairCtx->unk20, id, stateRec->unk08);
             slot[first] = 0xffff;
-            ((void (*)(void*, int))VT(a1->unk20)[0x20 / 8])(a1->unk20, 1);
+            ((void (*)(void*, int))VT(pairCtx->unk20)[0x20 / 8])(pairCtx->unk20, 1);
         }
     }
 
-    char* table = *(char**)a1->unk18;
+    char* table = *(char**)pairCtx->unk18;
     Entry* it = (Entry*)list->unk00;
     long long k = (int)((long long)(list->unk00 - (char*)list - 0x810) / 0x18) - 1;
     for (; k >= 0; --k) {
@@ -389,10 +390,10 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* a1, void* a2, Struct_140c9d1d
             TypeFunc(table, it->cdBody, 0x1ce0)(it->cdBody, it->info, id);
             ((Struct_140c9d1d0_point*)it->point)->unk20 = id;
         } else {
-            ((void (*)(void*, int))VT(a1->unk20)[0x20 / 8])(a1->unk20, -1);
+            ((void (*)(void*, int))VT(pairCtx->unk20)[0x20 / 8])(pairCtx->unk20, -1);
             TypeFunc(table, it->cdBody, 0x1cd8)(it->cdBody, it->info, 0xffff);
-            *(char**)&a3->unk00 -= 0x30;
-            Struct_140c9d1d0_src* src = (Struct_140c9d1d0_src*)a3->unk00;
+            *(char**)&stateRec->unk00 -= 0x30;
+            Struct_140c9d1d0_src* src = (Struct_140c9d1d0_src*)stateRec->unk00;
             Struct_140c9d1d0_dst* dst = (Struct_140c9d1d0_dst*)it->point;
             *(__m128*)dst = *(__m128*)src;
             (*(__m128*)&dst->unk10) = *(__m128*)src->unk10;

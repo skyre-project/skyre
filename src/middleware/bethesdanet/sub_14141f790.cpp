@@ -23,13 +23,14 @@ struct CallGuard {
 
 extern "C" void* bnet_std_Functional_ctor_1c480(void*, void*, void*, unsigned long long);  // 14141c480
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14141f790(Struct_14141f790_self* self, void* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CallGuard g;
-    unsigned long long* v5 = (unsigned long long*)bnet_std_Functional_ctor_1c480(&g, &self->unk08, buffer, room);
+    unsigned long long* stored = (unsigned long long*)bnet_std_Functional_ctor_1c480(&g, &self->unk08, buffer, room);
     unsigned long long* o = (unsigned long long*)out;
-    o[0] = v5[0];
-    o[1] = v5[1];
-    v5[0] = 0;
-    v5[1] = 0;
+    o[0] = stored[0];
+    o[1] = stored[1];
+    stored[0] = 0;
+    stored[1] = 0;
     return out;
 }

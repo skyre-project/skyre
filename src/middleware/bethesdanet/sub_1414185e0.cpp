@@ -5,14 +5,14 @@
 extern "C" void (*DAT_143356370)(void*);
 extern "C" void* DAT_143356368;
 
-extern "C" void sub_1414185e0(void* a1) {
+extern "C" void sub_1414185e0(void* self /* src: GUESS (high) */) {
     try {
-        if (a1)
-            (*(void (**)(void*, int))(*(char**)a1 + 0x10))(a1, 0);
+        if (self)
+            (*(void (**)(void*, int))(*(char**)self + 0x10))(self, 0);
         if (g_bnet_ModDetails_dtor_pItem) {
             void (*fn)(void*) = g_bnet_ModDetails_dtor_ptr;
             if (fn)
-                fn(a1);
+                fn(self);
         }
     } catch (...) {
         throw;

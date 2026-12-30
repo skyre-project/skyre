@@ -18,6 +18,7 @@ extern "C" __declspec(dllimport) long ftell(void*);
 extern "C" __declspec(dllimport) int fseek(void*, long, int);
 extern "C" __declspec(dllimport) int fclose(void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_141388ba0(Struct_141388ba0_self* self, const char* path) {
     self->unk00 = 1;
     self->unk08 = 0;
@@ -28,11 +29,11 @@ extern "C" char* sub_141388ba0(Struct_141388ba0_self* self, const char* path) {
         return (char*)self;
     }
     self->unk00 = 0;
-    long v4 = ftell(self->unk18);
-    if (v4 >= 0 && !fseek(self->unk18, 0, 2)) {
-        long long v5 = ftell(self->unk18);
-        if (!fseek(self->unk18, v4, 0) && (int)v5 >= 0) {
-            self->unk08 = v5;
+    long savedPosition = ftell(self->unk18);
+    if (savedPosition >= 0 && !fseek(self->unk18, 0, 2)) {
+        long long fileSize = ftell(self->unk18);
+        if (!fseek(self->unk18, savedPosition, 0) && (int)fileSize >= 0) {
+            self->unk08 = fileSize;
             return (char*)self;
         }
     }

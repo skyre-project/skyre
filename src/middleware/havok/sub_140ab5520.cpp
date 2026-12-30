@@ -5,11 +5,11 @@
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
-extern "C" void sub_140ab5520(hkSimpleLocalFrame* a1, hkLocalFrameGroup* group /* name src: FO4_PDB */) {
+extern "C" void sub_140ab5520(hkSimpleLocalFrame* self /* src: GUESS (high) */, hkLocalFrameGroup* group /* name src: FO4_PDB */) {
     if (group)
         group->AddReference();
-    RefObj* v = (RefObj*)a1->group;
+    RefObj* v = (RefObj*)self->group;
     if (v)
         hkReferencedObject_RemoveReference(v);
-    a1->group = group;
+    self->group = group;
 }

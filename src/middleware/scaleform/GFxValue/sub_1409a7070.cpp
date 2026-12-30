@@ -123,23 +123,24 @@ struct BSStringHolder {
 
 }  // namespace
 
-extern "C" void sub_1409a7070(Struct_1409a7070_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1409a7070(Struct_1409a7070_a1* entry /* src: GUESS (medium) */) {
     bool isNotFlag = !Upsell_IsAvailable(g_ReleaseHeldObjectAndClearGlobal_pMainMenu);
-    GFxValue* args = (GFxValue*)a1->unk28;
+    GFxValue* args = (GFxValue*)entry->unk28;
 
-    GFxValue arg0(args[0]);
-    GFxValue arg1((GFxValue*)a1->unk28 + 1 ? ((GFxValue*)a1->unk28)[1] : args[1]);
-    GFxValue arg2(((GFxValue*)a1->unk28)[2]);
+    GFxValue indexArg(args[0]);
+    GFxValue titleField((GFxValue*)entry->unk28 + 1 ? ((GFxValue*)entry->unk28)[1] : args[1]);
+    GFxValue descField(((GFxValue*)entry->unk28)[2]);
 
     void* mgr = BGSDefaultObjectManager_GetDefaultObject((int)isNotFlag + 0x171);
     if (mgr) {
-        if ((arg0.type & 0x8F) == 3 && (arg1.type & 0x8F) != 0 && (arg2.type & 0x8F) != 0) {
-            Struct_1409a7070_item* item = (Struct_1409a7070_item*)BGSListForm_GetItemAtIndex_20210((char*)mgr, arg0.val.num);
+        if ((indexArg.type & 0x8F) == 3 && (titleField.type & 0x8F) != 0 && (descField.type & 0x8F) != 0) {
+            Struct_1409a7070_item* item = (Struct_1409a7070_item*)BGSListForm_GetItemAtIndex_20210((char*)mgr, indexArg.val.num);
             if (item) {
                 GFxValue val;
                 const char* title = (*(const char* (**)(long long))(item->unk20 + 0x28))((long long)&item->unk20);
                 val.SetString(title);
-                arg1.Invoke("SetText", &val, 1);
+                titleField.Invoke("SetText", &val, 1);
 
                 BSStringHolder desc;
                 TESDescription_GetDescription((char*)&item->unk30, &desc.s, nullptr, 0x43534544);
@@ -186,7 +187,7 @@ extern "C" void sub_1409a7070(Struct_1409a7070_a1* a1) {
                 if (data)
                     textPtr = data;
                 val.SetString(textPtr);
-                arg2.SetMember("text", &val);
+                descField.SetMember("text", &val);
             }
         }
     }

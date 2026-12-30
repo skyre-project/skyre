@@ -5,9 +5,9 @@
 extern "C" void GMutex_Lock(char* self);  // 140e14600
 extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 
-extern "C" void sub_140d76700(GEvent* a1) {
-    GMutex_Lock((char*)&a1->unk28);
-    a1->unk20 = 0;
-    a1->unk21 = 0;
-    GMutex_Unlock((char*)&a1->unk28);
+extern "C" void sub_140d76700(GEvent* eventObj /* src: GUESS (high) */) {
+    GMutex_Lock((char*)&eventObj->unk28);
+    eventObj->unk20 = 0;
+    eventObj->unk21 = 0;
+    GMutex_Unlock((char*)&eventObj->unk28);
 }

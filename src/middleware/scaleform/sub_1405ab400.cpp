@@ -38,6 +38,7 @@ extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1432049c0;
 
 // returns sub_1405f4ee0's result (retail tail-jumps; the caller at 0x1405a7cb6 compares it with -1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1405ab400(Struct_1405869a0* object /* src: GUESS (low) */, unsigned command /* src: GUESS (low) */) {
     MarketplaceContent* namedEntry = (MarketplaceContent*)FindMarketplaceContent(object);
     const char* unk18 = str_Empty_19;
@@ -66,9 +67,9 @@ extern "C" long long sub_1405ab400(Struct_1405869a0* object /* src: GUESS (low) 
                 BSStr& nameText = rec14.v17;
                 nameText.p = 0;
                 nameText.n = 0;
-                const char* v10 = str_Empty_19;
-                if (unk00->unk18) v10 = (const char*)unk00->unk18;
-                BSString_Set_0d710(&nameText, v10, 0);
+                const char* entryTitle = str_Empty_19;
+                if (unk00->unk18) entryTitle = (const char*)unk00->unk18;
+                BSString_Set_0d710(&nameText, entryTitle, 0);
                 if (!NamedEntry_GetFlag0x8C(contentId)) {
                     const char* chars = str_Empty_19;
                     if (nameText.p) chars = nameText.p;
@@ -78,8 +79,8 @@ extern "C" long long sub_1405ab400(Struct_1405869a0* object /* src: GUESS (low) 
             }
         }
     }
-    unsigned v12 = 0xd3;
-    if (command == 0x26) v12 = 0xdc;
+    unsigned requestCode = 0xd3;
+    if (command == 0x26) requestCode = 0xdc;
     if (object->unk18) unk18 = (const char*)object->unk18;
-    return BNETRequester_StartRequest_f4ee0(g_pRequester, v12, unk18, bpl);
+    return BNETRequester_StartRequest_f4ee0(g_pRequester, requestCode, unk18, bpl);
 }

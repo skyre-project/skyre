@@ -15,19 +15,19 @@ extern "C" void SetHkOutOfMemoryState(unsigned int a);  // 140c1eca0
 extern "C" void sub_140b7c510(char* a);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned long long sub_140b7c4a0(hkpWorld* a1) {
-    Struct_140b7c4a0_result* result = (Struct_140b7c4a0_result*)hkpWorld_GetMemoryWatchDog((char*)a1);
+extern "C" unsigned long long sub_140b7c4a0(hkpWorld* world /* src: GUESS (medium) */) {
+    Struct_140b7c4a0_result* result = (Struct_140b7c4a0_result*)hkpWorld_GetMemoryWatchDog((char*)world);
     if (result) {
-        result = (Struct_140b7c4a0_result*)a1->simulation;
-        for (unsigned int i = 0xA; result->unk38; result = (Struct_140b7c4a0_result*)a1->simulation) {
+        result = (Struct_140b7c4a0_result*)world->simulation;
+        for (unsigned int i = 0xA; result->unk38; result = (Struct_140b7c4a0_result*)world->simulation) {
             int t = i;
             i--;
             if (t <= 0)
                 break;
-            char* memoryWatchDog = (char*)hkpWorld_GetMemoryWatchDog((char*)a1);
-            (*(void (**)(void*, void*))(*(char**)memoryWatchDog + 0x20))(memoryWatchDog, a1);
+            char* memoryWatchDog = (char*)hkpWorld_GetMemoryWatchDog((char*)world);
+            (*(void (**)(void*, void*))(*(char**)memoryWatchDog + 0x20))(memoryWatchDog, world);
             SetHkOutOfMemoryState(0);
-            sub_140b7c510((char*)a1);
+            sub_140b7c510((char*)world);
         }
     }
     return (unsigned long long)result;

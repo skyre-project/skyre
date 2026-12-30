@@ -26,19 +26,20 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" void bnet_Connection_StartSend(void* p, void* rec);  // 141421990
 extern "C" unsigned long long bnet_Buffer_Close_90cc0(void* p);  // 141390cc0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_141393c30(Struct_141393c30_a1* self /* src: GUESS (medium) */, Struct_141393c30_a2* object /* src: GUESS (low) */) {
-    unsigned long long v7[5];
-    v7[0] = (unsigned long long)object;
-    v7[1] = 1;
-    v7[2] = 0xFFFFFFFFFFFFFFFEULL;
-    v7[3] = (unsigned long long)&self->unk80;
-    v7[4] = (unsigned long long)object;
+    unsigned long long sendRecord[5];
+    sendRecord[0] = (unsigned long long)object;
+    sendRecord[1] = 1;
+    sendRecord[2] = 0xFFFFFFFFFFFFFFFEULL;
+    sendRecord[3] = (unsigned long long)&self->unk80;
+    sendRecord[4] = (unsigned long long)object;
     void* unk80 = &self->unk80;
     if (unk80)
         ((void (*)(void*))bnet_SharedMutex_lock_shared)(unk80);
     void* p = self->unk78;
     if (p)
-        bnet_Connection_StartSend(p, v7);
+        bnet_Connection_StartSend(p, sendRecord);
     if (unk80)
         ((void (*)(void*))bnet_SharedMutex_unlock_shared)(unk80);
     bnet_Buffer_Close_90cc0(&object->unk38);

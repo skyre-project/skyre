@@ -21,14 +21,14 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14173c710() {
     g_EffectSettingCollection = EffectSettingCollection_vftable;
-    void** v0 = (void**)DAT_142076650;
+    void** listCell = (void**)DAT_142076650;
     do {
-        if (!*v0)
+        if (!*listCell)
             break;
-        void* obj = *v0;
+        void* obj = *listCell;
         ((PolymorphicObject*)obj)->DeletingDtor(1);
-        v0 = (void**)((Struct_14173c710_a0*)v0)->unk08;
-    } while (v0);
+        listCell = (void**)((Struct_14173c710_a0*)listCell)->unk08;
+    } while (listCell);
     for (void* i = DAT_142076658; i; DAT_142076658 = i) {
         void** p = (void**)i + 1;
         i = *p;

@@ -9,16 +9,17 @@ extern "C" void* DAT_14369add8;
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140121d50(__int64 unusedArg /* src: GUESS (low) */, char* buffer /* src: GUESS (low) */, __int64 size /* src: GUESS (low) */, __int64 capacity /* src: GUESS (medium) */) {
-  void* v4 = g_StaticInit_FreeGlobalPtrVector_vector;
-  if (v4) {
-    if ((((unsigned __int64)g_vector_void_ptr_EmplaceReallocate_ptr - (unsigned __int64)v4) & ~7ULL) >= 0x1000) {
-      unsigned __int64 hdr = *(unsigned __int64*)((char*)v4 - 8);
-      if ((unsigned __int64)v4 - hdr - 8 > 0x1f)
+  void* oldBuffer = g_StaticInit_FreeGlobalPtrVector_vector;
+  if (oldBuffer) {
+    if ((((unsigned __int64)g_vector_void_ptr_EmplaceReallocate_ptr - (unsigned __int64)oldBuffer) & ~7ULL) >= 0x1000) {
+      unsigned __int64 hdr = *(unsigned __int64*)((char*)oldBuffer - 8);
+      if ((unsigned __int64)oldBuffer - hdr - 8 > 0x1f)
         _invalid_parameter_noinfo_noreturn();
-      v4 = (void*)hdr;
+      oldBuffer = (void*)hdr;
     }
-    ((void (*)(void*))&operator_delete_sized)(v4);
+    ((void (*)(void*))&operator_delete_sized)(oldBuffer);
   }
   g_StaticInit_FreeGlobalPtrVector_vector = buffer;
   g_EraseElementShiftTail8_vector = (void*)(buffer + 8 * size);

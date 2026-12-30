@@ -22,7 +22,7 @@ struct Struct_141334f00_src {
 };
 static_assert(sizeof(Struct_141334f00_src) == 0x28, "Struct_141334f00_src layout");
 }
-extern "C" void FixedString_Append_70a00(long long* p1, long long from, unsigned long long size);  // 141270a00
+extern "C" void FixedString_Append_70a00(long long* target, long long from, unsigned long long size);  // 141270a00
 
 namespace {
 struct SelfGuard {

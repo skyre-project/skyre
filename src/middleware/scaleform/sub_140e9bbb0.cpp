@@ -13,35 +13,36 @@ struct Struct_140e9bbb0_a1 {
 };
 static_assert(sizeof(Struct_140e9bbb0_a1) == 0x70, "Struct_140e9bbb0_a1 layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140e9bbb0(Struct_140e9bbb0_a1* self, unsigned int key) {
-    Struct_140e9bbb0_a1* a1 = self;
-    unsigned int** pages = (unsigned int**)a1->unk38;
-    s64 v3 = 0;
+    Struct_140e9bbb0_a1* index = self;
+    unsigned int** pages = (unsigned int**)index->unk38;
+    s64 lowPos = 0;
     unsigned int* kq = pages[(unsigned long long)key >> 10] + 3 * (key & 0x3FF);
-    unsigned int v8 = kq[1];
-    unsigned int v9 = kq[0];
-    s64 v6 = a1->unk68;
-    unsigned int* idx = (unsigned int*)a1->unk60;
+    unsigned int keyA = kq[1];
+    unsigned int keyB = kq[0];
+    s64 span = index->unk68;
+    unsigned int* idx = (unsigned int*)index->unk60;
 
-    while (v6 > 0) {
-        s64 v10 = (unsigned long long)(v6 >> 1) + v3;
-        unsigned int id = idx[v10];
+    while (span > 0) {
+        s64 midPos = (unsigned long long)(span >> 1) + lowPos;
+        unsigned int id = idx[midPos];
         unsigned int* e = pages[(unsigned long long)id >> 10] + 3 * (id & 0x3FF);
-        bool v12 = e[0] < v8;
-        if (e[0] == v8)
-            v12 = e[1] < v9;
-        if (v12) {
-            v3 = v10 + 1;
-            v6 += 0xFFFFFFFFFFFFFFFFull - (unsigned long long)(v6 >> 1);
+        bool lessThan = e[0] < keyA;
+        if (e[0] == keyA)
+            lessThan = e[1] < keyB;
+        if (lessThan) {
+            lowPos = midPos + 1;
+            span += 0xFFFFFFFFFFFFFFFFull - (unsigned long long)(span >> 1);
         } else {
-            v6 >>= 1;
+            span >>= 1;
         }
     }
 
-    if (v3 < (unsigned long long)a1->unk68) {
-        unsigned int id = idx[v3];
+    if (lowPos < (unsigned long long)index->unk68) {
+        unsigned int id = idx[lowPos];
         unsigned int* e = pages[(unsigned long long)id >> 10] + 3 * (id & 0x3FF);
-        if (e[0] == v8 && e[1] == v9)
+        if (e[0] == keyA && e[1] == keyB)
             return e[2];
     }
     return 0xFFFFFFFFu;

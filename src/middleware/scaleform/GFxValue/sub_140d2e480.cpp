@@ -14,12 +14,12 @@ struct Struct_140d2e480_self {
 static_assert(sizeof(Struct_140d2e480_self) == 0x90, "Struct_140d2e480_self layout");
 }
 
-extern "C" void sub_140d2e480(Struct_140d2e480_self* self, int a2, int a3) {
-    if (a2 == -1)
-        a2 = 0;
-    self->unk8C = a2;
-    if (a3 == -1)
-        a3 = 1000;
-    self->unk6C = a3;
-    self->unk88 = a3;
+extern "C" void sub_140d2e480(Struct_140d2e480_self* self, int maxDepth /* src: GUESS (medium) */, int maxSteps /* src: GUESS (medium) */) {
+    if (maxDepth == -1)
+        maxDepth = 0;
+    self->unk8C = maxDepth;
+    if (maxSteps == -1)
+        maxSteps = 1000;
+    self->unk6C = maxSteps;
+    self->unk88 = maxSteps;
 }

@@ -62,9 +62,10 @@ __forceinline void fs_init(FixedStr* s) {
 
 }  // namespace
 
-extern "C" long long sub_14137e3a0(Struct_14137e3a0_a1* a1, HttpResponse* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14137e3a0(Struct_14137e3a0_a1* self /* src: GUESS (medium) */, HttpResponse* response /* src: GUESS (medium) */) {
     long long span[3];
-    long long* r = bnet_HttpResponse_GetErrorMessage((char*)a2, span);
+    long long* r = bnet_HttpResponse_GetErrorMessage((char*)response, span);
 
     FixedStr acc;
     char outCh;
@@ -108,15 +109,15 @@ extern "C" long long sub_14137e3a0(Struct_14137e3a0_a1* a1, HttpResponse* a2) {
         ++p;
     }
 
-    int f0 = a2->status;
-    int f4 = a2->code;
+    int f0 = response->status;
+    int f4 = response->code;
     FixedStr s1;
     FixedStr s2;
     fs_init(&s1);
     FixedString_Append_8baf0((char*)&s1, acc.data, acc.len);
     fs_init(&s2);
 
-    Struct_14137e3a0_dst* dst = (Struct_14137e3a0_dst*)a1->unk23028;
+    Struct_14137e3a0_dst* dst = (Struct_14137e3a0_dst*)self->unk23028;
     dst->unk98 = f0;
     *(int*)((char*)&dst->unk98 + 4) = f4;
     *(unsigned long long*)((char*)&dst->unkA0 + 8) = 0;
@@ -127,8 +128,8 @@ extern "C" long long sub_14137e3a0(Struct_14137e3a0_a1* a1, HttpResponse* a2) {
     ((char*)dst)[0x2b0 + 0x10] = 0;
     FixedString_Append_8baf0((char*)&dst->unk2B0, s2.data, s2.len);
 
-    Struct_14137e3a0_vtbl* vtbl = (Struct_14137e3a0_vtbl*)a1->unk00;
-    long long v16 = ((long long (*)(void*, unsigned int, unsigned int))(vtbl->unk28))(
-        a1, a2->status, a2->code);
-    return ((long long (*)(void*, long long))(vtbl->unk30))(a1, v16);
+    Struct_14137e3a0_vtbl* vtbl = (Struct_14137e3a0_vtbl*)self->unk00;
+    long long answer = ((long long (*)(void*, unsigned int, unsigned int))(vtbl->unk28))(
+        self, response->status, response->code);
+    return ((long long (*)(void*, long long))(vtbl->unk30))(self, answer);
 }

@@ -19,7 +19,7 @@ extern "C" float DAT_141b5bdc4;
 
 struct Opaque_141167cd0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_141167cd0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __m128* sub_141167cd0(Opaque_141167cd0_a1* shapeA /* src: GUESS (medium) */, Opaque_141167cd0_a2* shapeB /* src: GUESS (medium) */, __m128* bToA /* src: GUESS (medium) */, __m128* a4, __m128* a5, __m128* a6) {
+extern "C" __m128* sub_141167cd0(Opaque_141167cd0_a1* shapeA /* src: GUESS (medium) */, Opaque_141167cd0_a2* shapeB /* src: GUESS (medium) */, __m128* bToA /* src: GUESS (medium) */, __m128* pointOut /* src: GUESS (medium) */, __m128* dirOut /* src: GUESS (medium) */, __m128* pairOut /* src: GUESS (medium) */) {
     __m128 dirs[4];
     __m128 state[4];
 
@@ -116,9 +116,9 @@ extern "C" __m128* sub_141167cd0(Opaque_141167cd0_a1* shapeA /* src: GUESS (medi
     __m128 res0 = state[0];
     __m128 res2 = state[2];
     __m128 res3 = state[3];
-    *a4 = res0;
-    *a5 = res2;
-    a6[0] = res3;
-    a6[1] = res0;
-    return a6;
+    *pointOut = res0;
+    *dirOut = res2;
+    pairOut[0] = res3;
+    pairOut[1] = res0;
+    return pairOut;
 }

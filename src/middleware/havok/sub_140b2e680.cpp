@@ -10,6 +10,7 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkDefaultBuiltinTypeRegistry* sub_140b2e680(hkDefaultBuiltinTypeRegistry* self, char flags) {
     *(void**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -18,14 +19,14 @@ extern "C" hkDefaultBuiltinTypeRegistry* sub_140b2e680(hkDefaultBuiltinTypeRegis
         ((void (*)(void*, int))crt_global_delete)(self, 0x10);
         return self;
     }
-    unsigned short v3 = self->memSizeAndFlags;
-    unsigned int v4;
-    if (v3 == 0xFFFF)
-        v4 = 0x10;
+    unsigned short sizeField = self->memSizeAndFlags;
+    unsigned int allocSize;
+    if (sizeField == 0xFFFF)
+        allocSize = 0x10;
     else
-        v4 = v3;
+        allocSize = sizeField;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, allocSize);
     return self;
 }

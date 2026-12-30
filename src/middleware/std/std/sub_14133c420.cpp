@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_14133c420_a2) == 0x18, "Struct_14133c420_a2 layout")
 extern "C" char DAT_141aefba8[];
 extern "C" void std_function_ctor_34f70(void* dst, void* src);  // 141334f70
 
-extern "C" void* sub_14133c420(Struct_14133c420_a1* a1, Struct_14133c420_a2* a2) {
-    a2->unk00 = std_Func_impl_no_alloc_lambda_272eb9f99de14b04e8a95a64d1179f9a_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
-    a2->unk08 = a1->unk08;
-    std_function_ctor_34f70(&a2->unk10, &a1->unk10);
-    return a2;
+extern "C" void* sub_14133c420(Struct_14133c420_a1* source /* src: GUESS (medium) */, Struct_14133c420_a2* dest /* src: GUESS (medium) */) {
+    dest->unk00 = std_Func_impl_no_alloc_lambda_272eb9f99de14b04e8a95a64d1179f9a_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
+    dest->unk08 = source->unk08;
+    std_function_ctor_34f70(&dest->unk10, &source->unk10);
+    return dest;
 }

@@ -54,13 +54,13 @@ struct Out {
 };
 }  // namespace
 
-extern "C" Out* hkDataObjectDict_readAccess(char* a1, Out* a2, long long a3);  // 140c5edb0
+extern "C" Out* hkDataObjectDict_readAccess(char* dict, Out* outRecord, long long key);  // 140c5edb0
 extern "C" __int64 hkDataObjectDict_writeAccess(__int64 self, __int64 result, __int64 name);  // 140c5f220
 
-extern "C" int64_t sub_140c60000(hkDataObjectDict* self, int64_t a2, Struct_140c60000_a3* a3) {
-    Struct_140c60000_src* src = (Struct_140c60000_src*)a3->unk00;
+extern "C" int64_t sub_140c60000(hkDataObjectDict* self, int64_t key /* src: GUESS (low) */, Struct_140c60000_a3* sourceLink /* src: GUESS (low) */) {
+    Struct_140c60000_src* src = (Struct_140c60000_src*)sourceLink->unk00;
     Out out;
-    hkDataObjectDict_readAccess((char*)src, &out, a3->unk08);
+    hkDataObjectDict_readAccess((char*)src, &out, sourceLink->unk08);
 
     intptr_t srcIdx = out.index;
     Struct_140c60000_val* val = (Struct_140c60000_val*)((Struct_140c60000_unk18_el_2*)src->unk18)[srcIdx].unk08;
@@ -68,7 +68,7 @@ extern "C" int64_t sub_140c60000(hkDataObjectDict* self, int64_t a2, Struct_140c
         ++val->unk0C;
     }
 
-    hkDataObjectDict_writeAccess((__int64)self, (__int64)&out, a2);
+    hkDataObjectDict_writeAccess((__int64)self, (__int64)&out, key);
 
     int64_t res = *(int64_t*)&((Struct_140c60000_unk18_el_2*)src->unk18)[srcIdx].unk08;
     *(int64_t*)&((Struct_140c60000_unk18_el*)(char*)self->unk18)[(intptr_t)out.index].unk08 = res;

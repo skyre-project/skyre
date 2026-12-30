@@ -60,21 +60,22 @@ struct Rec {  // stack object at retail rsp+0x40, 0x20 bytes
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" i64 sub_140ca06b0(i64** visitorInput /* src: GUESS (medium) */, i64 agentEntry /* src: GUESS (medium) */, i64 agentData /* src: GUESS (medium) */) {
     char transformStorage[0x80];
     char shapeBuffer[0x200];
     char mapStorage[0x2e0];
-    char v21;
+    char childFlag;
     Rec rec;
     i64 shapeKeyPair = *(i64*)((Struct_140ca06b0_a2*)agentEntry)->unk04;
     unsigned int hi = (unsigned long long)shapeKeyPair >> 32;
     char* obj = ((Struct_140ca06b0_visitorInput*)visitorInput[4])->unk18 + 0x18;
     FnProbe probe = *(FnProbe*)&((Struct_140ca06b0_obj*)(*(char**)obj))->unk08[0];
-    char* r = probe(obj, &v21, (i64)visitorInput[4], (i64)visitorInput[0], (i64)visitorInput[1], (i64)visitorInput[3], hi);
+    char* r = probe(obj, &childFlag, (i64)visitorInput[4], (i64)visitorInput[0], (i64)visitorInput[1], (i64)visitorInput[3], hi);
     if (*r) {
         char* tbl = *(char**)visitorInput[4];
-        FnDisp7 v6 = *(FnDisp7*)&((Struct_140ca06b0_tbl_el*)((Struct_140ca06b0_tbl_h*)tbl)->unk1CF0)[((Struct_140ca06b0_a2*)agentEntry)->unk01].unk00[0];
-        if (v6) {
+        FnDisp7 visitFn = *(FnDisp7*)&((Struct_140ca06b0_tbl_el*)((Struct_140ca06b0_tbl_h*)tbl)->unk1CF0)[((Struct_140ca06b0_a2*)agentEntry)->unk01].unk00[0];
+        if (visitFn) {
             i64 childShape = (*(FnGet*)(*(char**)visitorInput[3] + 0x28))(visitorInput[3], hi, shapeBuffer);
             rec.v18 = visitorInput[1];
             rec.v10 = rec.v18[2];
@@ -83,13 +84,13 @@ extern "C" i64 sub_140ca06b0(i64** visitorInput /* src: GUESS (medium) */, i64 a
             rec.v0 = childShape;
             i64 childBody = (i64)&rec;
             if (*(unsigned char*)agentEntry & 8) {
-                v21 = 0;
-                childBody = hkAgentMachine_processTransformedShapes(&rec, transformStorage, mapStorage, 4, &v21);
+                childFlag = 0;
+                childBody = hkAgentMachine_processTransformedShapes(&rec, transformStorage, mapStorage, 4, &childFlag);
             }
             if (((*(unsigned char*)agentEntry & 7) - 3) & 0xFD)
-                v6(agentEntry, agentData, parentBody, childBody, (i64)visitorInput[4], (i64)visitorInput[5], (i64)visitorInput[6]);
+                visitFn(agentEntry, agentData, parentBody, childBody, (i64)visitorInput[4], (i64)visitorInput[5], (i64)visitorInput[6]);
             else
-                v6(agentEntry, agentData, childBody, parentBody, (i64)visitorInput[4], (i64)visitorInput[5], (i64)visitorInput[6]);
+                visitFn(agentEntry, agentData, childBody, parentBody, (i64)visitorInput[4], (i64)visitorInput[5], (i64)visitorInput[6]);
         }
         return agentEntry + ((Struct_140ca06b0_a2*)agentEntry)->unk03;
     } else {

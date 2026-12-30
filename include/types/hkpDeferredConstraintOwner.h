@@ -40,7 +40,7 @@ struct hkpDeferredConstraintOwner : public hkpConstraintOwner {
 
 
     // ---- class methods ----
-    SKD_METHOD void addCallbackRequest_14110c450(hkpConstraintInstance* constraint /* src: LE_MAP */, uint32_t a3); // sub_14110c450
+    SKD_METHOD void addCallbackRequest_14110c450(hkpConstraintInstance* constraint /* src: LE_MAP */, uint32_t flagBits /* src: GUESS (medium) */); // sub_14110c450
 };
 
 static_assert(sizeof(hkpDeferredConstraintOwner) == 0x20, "hkpDeferredConstraintOwner layout");

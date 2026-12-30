@@ -107,7 +107,7 @@ struct CdBodyPair {
 };
 }  // namespace
 
-extern "C" void sub_140c7c550(hkpCdBody* bodyA /* src: GUESS (medium) */, Struct_140c7c550* bodyB /* src: GUESS (medium) */, void** input /* src: GUESS (medium) */, hkpCdPointCollector* a4, void* a5) {
+extern "C" void sub_140c7c550(hkpCdBody* bodyA /* src: GUESS (medium) */, Struct_140c7c550* bodyB /* src: GUESS (medium) */, void** input /* src: GUESS (medium) */, hkpCdPointCollector* collector /* src: GUESS (medium) */, void* outCollector /* src: GUESS (medium) */) {
     Struct_140c7c550_mon1* mon1 = (Struct_140c7c550_mon1*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c7c550_cur1* cur1 = (Struct_140c7c550_cur1*)mon1->unk08;
     if ((char*)cur1 < (char*)mon1->unk18) {
@@ -166,7 +166,7 @@ extern "C" void sub_140c7c550(hkpCdBody* bodyA /* src: GUESS (medium) */, Struct
                 pair.body = childShape;
                 uintptr_t slot = *(unsigned char*)((typeIdx << 5) + dispTable + childShape->unk18 + 0x2B0) + 0x45;
                 (*(void(__fastcall**)(void*, CdBodyPair*, void**, void*, void*))(dispTable + slot * 0x28))(
-                    bodyA, &pair, input, a4, a5);
+                    bodyA, &pair, input, collector, outCollector);
             }
             ++p;
             ++idx;

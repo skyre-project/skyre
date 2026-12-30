@@ -108,20 +108,21 @@ extern "C" __m128 DAT_1420c6f10;
 extern "C" __m128 DAT_1420c6f40;
 extern "C" uint32_t DAT_14325a844;
 
-extern "C" void sub_140c0d1a0(__m128* a1, __m128* a2, uintptr_t a3, int a4) {
-    __m128 v_pos = _mm_add_ps(*a2, a1[5]);
-    v_pos = _mm_mul_ps(v_pos, a1[7]);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c0d1a0(__m128* sweep /* src: GUESS (medium) */, __m128* rayBatch /* src: GUESS (medium) */, uintptr_t castCollector /* src: GUESS (medium) */, int callbackStep /* src: GUESS (medium) */) {
+    __m128 v_pos = _mm_add_ps(*rayBatch, sweep[5]);
+    v_pos = _mm_mul_ps(v_pos, sweep[7]);
     v_pos = _mm_min_ps(v_pos, hkp3AxisSweep_MaxVal);
     v_pos = _mm_max_ps(v_pos, _mm_setzero_ps());
-    __m128i v8 = _mm_castps_si128(_mm_add_ps(v_pos, g_hkp3AxisSweep_vector));
+    __m128i packedCoords = _mm_castps_si128(_mm_add_ps(v_pos, g_hkp3AxisSweep_vector));
 
     uint32_t coords[4];
-    coords[0] = (uint16_t)((uint32_t)_mm_cvtsi128_si32(v8) >> 7);
-    coords[1] = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(v8, 4)) >> 7);
-    coords[2] = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(v8, 8)) >> 7);
-    coords[3] = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(v8, 12)) >> 7);
+    coords[0] = (uint16_t)((uint32_t)_mm_cvtsi128_si32(packedCoords) >> 7);
+    coords[1] = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(packedCoords, 4)) >> 7);
+    coords[2] = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(packedCoords, 8)) >> 7);
+    coords[3] = (uint16_t)((uint32_t)_mm_cvtsi128_si32(_mm_srli_si128(packedCoords, 12)) >> 7);
 
-    int32_t rawSize = a1[11].m128_i32[2];
+    int32_t rawSize = sweep[11].m128_i32[2];
     int32_t allocReq = rawSize + 16;
     uint8_t* bitfield;
     if (allocReq == 0) {
@@ -138,7 +139,7 @@ extern "C" void sub_140c0d1a0(__m128* a1, __m128* a2, uintptr_t a3, int a4) {
         cap = allocReq;
     }
 
-    int32_t qwords = a1[11].m128_i32[2] >> 4;
+    int32_t qwords = sweep[11].m128_i32[2] >> 4;
     __m128* zptr = (__m128*)bitfield;
     while (qwords >= 0) {
         _mm_store_ps((float*)zptr, _mm_setzero_ps());
@@ -146,9 +147,9 @@ extern "C" void sub_140c0d1a0(__m128* a1, __m128* a2, uintptr_t a3, int a4) {
         --qwords;
     }
 
-    __m128* axisTables = (__m128*)a2[2].m128_u64[1];
+    __m128* axisTables = (__m128*)rayBatch[2].m128_u64[1];
     if (!axisTables) {
-        axisTables = a1 + 12;
+        axisTables = sweep + 12;
     }
 
     uint16_t* initPtrs[4];
@@ -201,7 +202,7 @@ extern "C" void sub_140c0d1a0(__m128* a1, __m128* a2, uintptr_t a3, int a4) {
         mask += mask;
     }
 
-    int32_t numRays = a2[1].m128_i32[0];
+    int32_t numRays = rayBatch[1].m128_i32[0];
     hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t lifoBytes = (numRays * 4 + 0x7F) & ~0x7F;
     uintptr_t cur = (uintptr_t)lifo->stack.cur;
@@ -213,102 +214,102 @@ extern "C" void sub_140c0d1a0(__m128* a1, __m128* a2, uintptr_t a3, int a4) {
         *(uintptr_t*)&lifo->stack.cur = next;
     }
 
-    for (int32_t i = 0; i < a2[1].m128_i32[0]; ++i) {
+    for (int32_t i = 0; i < rayBatch[1].m128_i32[0]; ++i) {
         fractions[i] = 1.0f;
     }
 
     Struct_140c0d1a0_bfCur* bfCur = (Struct_140c0d1a0_bfCur*)bitfield;
-    uintptr_t nodeBase = a1[11].m128_u64[0];
-    uint8_t* bfEnd = bitfield + (((int64_t)a1[11].m128_i32[2] >> 2) + 1) * 4;
+    uintptr_t nodeBase = sweep[11].m128_u64[0];
+    uint8_t* bfEnd = bitfield + (((int64_t)sweep[11].m128_i32[2] >> 2) + 1) * 4;
 
     if ((uint8_t*)bfCur < bfEnd) {
-        int32_t rayCount = a2[1].m128_i32[0];
-        Struct_140c0d1a0_p0* p0 = (Struct_140c0d1a0_p0*)(nodeBase + 0x10);
-        Struct_140c0d1a0_p1* p1 = (Struct_140c0d1a0_p1*)(nodeBase + 0x28);
-        Struct_140c0d1a0_p2* p2 = (Struct_140c0d1a0_p2*)(nodeBase + 0x40);
-        Struct_140c0d1a0_p3* p3 = (Struct_140c0d1a0_p3*)(nodeBase + 0x58);
+        int32_t rayCount = rayBatch[1].m128_i32[0];
+        Struct_140c0d1a0_p0* entryFirst = (Struct_140c0d1a0_p0*)(nodeBase + 0x10);
+        Struct_140c0d1a0_p1* entrySecond = (Struct_140c0d1a0_p1*)(nodeBase + 0x28);
+        Struct_140c0d1a0_p2* entryThird = (Struct_140c0d1a0_p2*)(nodeBase + 0x40);
+        Struct_140c0d1a0_p3* entryFourth = (Struct_140c0d1a0_p3*)(nodeBase + 0x58);
 
         while (true) {
             if (((*(uint32_t*)bfCur + 0x01010101u) & 0x08080808u) == 0) {
                 if (((*(uint32_t*)&bfCur->unk04 + 0x01010101u) & 0x08080808u) != 0) {
-                    p0 = (Struct_140c0d1a0_p0*)&p0->unk60;
-                    p1 = (Struct_140c0d1a0_p1*)&p1->unk60;
-                    p2 = (Struct_140c0d1a0_p2*)&p2->unk60;
-                    p3 = (Struct_140c0d1a0_p3*)&p3->unk60;
+                    entryFirst = (Struct_140c0d1a0_p0*)&entryFirst->unk60;
+                    entrySecond = (Struct_140c0d1a0_p1*)&entrySecond->unk60;
+                    entryThird = (Struct_140c0d1a0_p2*)&entryThird->unk60;
+                    entryFourth = (Struct_140c0d1a0_p3*)&entryFourth->unk60;
                     bfCur = (Struct_140c0d1a0_bfCur*)&bfCur->unk04;
                 } else if (((*(uint32_t*)&bfCur->unk08 + 0x01010101u) & 0x08080808u) != 0) {
-                    p0 = (Struct_140c0d1a0_p0*)&p0->unkC0;
-                    p1 = (Struct_140c0d1a0_p1*)&p1->unkC0;
-                    p2 = (Struct_140c0d1a0_p2*)&p2->unkC0;
-                    p3 = (Struct_140c0d1a0_p3*)&p3->unkC0;
+                    entryFirst = (Struct_140c0d1a0_p0*)&entryFirst->unkC0;
+                    entrySecond = (Struct_140c0d1a0_p1*)&entrySecond->unkC0;
+                    entryThird = (Struct_140c0d1a0_p2*)&entryThird->unkC0;
+                    entryFourth = (Struct_140c0d1a0_p3*)&entryFourth->unkC0;
                     bfCur = (Struct_140c0d1a0_bfCur*)&bfCur->unk08;
                 } else {
-                    p0 = (Struct_140c0d1a0_p0*)&p0->unk120;
-                    p1 = (Struct_140c0d1a0_p1*)&p1->unk120;
-                    p2 = (Struct_140c0d1a0_p2*)&p2->unk120;
-                    p3 = (Struct_140c0d1a0_p3*)&p3->unk120;
+                    entryFirst = (Struct_140c0d1a0_p0*)&entryFirst->unk120;
+                    entrySecond = (Struct_140c0d1a0_p1*)&entrySecond->unk120;
+                    entryThird = (Struct_140c0d1a0_p2*)&entryThird->unk120;
+                    entryFourth = (Struct_140c0d1a0_p3*)&entryFourth->unk120;
                     ++bfCur;
                 }
             } else {
-                if (((uint8_t*)bfCur)[0] == 0x77 && (p0->unk00 & 1) == 0) {
+                if (((uint8_t*)bfCur)[0] == 0x77 && (entryFirst->unk00 & 1) == 0) {
                     if (rayCount > 0) {
-                        uintptr_t cb = a3;
-                        intptr_t stride = a4;
+                        uintptr_t cb = castCollector;
+                        intptr_t stride = callbackStep;
                         for (int32_t r = 0; r < rayCount; ++r) {
-                            float res = (*(float(__fastcall**)(uintptr_t, uint64_t, int32_t))(*(uintptr_t*)cb + 8))(cb, *(uint64_t*)p0, r);
+                            float res = (*(float(__fastcall**)(uintptr_t, uint64_t, int32_t))(*(uintptr_t*)cb + 8))(cb, *(uint64_t*)entryFirst, r);
                             cb += stride;
                             float curMin = fractions[r];
                             fractions[r] = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(res), _mm_set_ss(curMin)));
-                            rayCount = a2[1].m128_i32[0];
+                            rayCount = rayBatch[1].m128_i32[0];
                         }
                     }
                 }
-                if (((uint8_t*)bfCur)[1] == 0x77 && (p1->unk00 & 1) == 0) {
-                    rayCount = a2[1].m128_i32[0];
+                if (((uint8_t*)bfCur)[1] == 0x77 && (entrySecond->unk00 & 1) == 0) {
+                    rayCount = rayBatch[1].m128_i32[0];
                     if (rayCount > 0) {
-                        uintptr_t cb = a3;
-                        intptr_t stride = a4;
+                        uintptr_t cb = castCollector;
+                        intptr_t stride = callbackStep;
                         for (int32_t r = 0; r < rayCount; ++r) {
-                            float res = (*(float(__fastcall**)(uintptr_t, uint64_t, int32_t))(*(uintptr_t*)cb + 8))(cb, *(uint64_t*)p1, r);
+                            float res = (*(float(__fastcall**)(uintptr_t, uint64_t, int32_t))(*(uintptr_t*)cb + 8))(cb, *(uint64_t*)entrySecond, r);
                             cb += stride;
                             float curMin = fractions[r];
                             fractions[r] = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(res), _mm_set_ss(curMin)));
-                            rayCount = a2[1].m128_i32[0];
+                            rayCount = rayBatch[1].m128_i32[0];
                         }
                     }
                 }
-                if (((uint8_t*)bfCur)[2] == 0x77 && (p2->unk00 & 1) == 0) {
-                    rayCount = a2[1].m128_i32[0];
+                if (((uint8_t*)bfCur)[2] == 0x77 && (entryThird->unk00 & 1) == 0) {
+                    rayCount = rayBatch[1].m128_i32[0];
                     if (rayCount > 0) {
-                        uintptr_t cb = a3;
-                        intptr_t stride = a4;
+                        uintptr_t cb = castCollector;
+                        intptr_t stride = callbackStep;
                         for (int32_t r = 0; r < rayCount; ++r) {
-                            float res = (*(float(__fastcall**)(uintptr_t, uint64_t, int32_t))(*(uintptr_t*)cb + 8))(cb, *(uint64_t*)p2, r);
+                            float res = (*(float(__fastcall**)(uintptr_t, uint64_t, int32_t))(*(uintptr_t*)cb + 8))(cb, *(uint64_t*)entryThird, r);
                             cb += stride;
                             float curMin = fractions[r];
                             fractions[r] = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(res), _mm_set_ss(curMin)));
-                            rayCount = a2[1].m128_i32[0];
+                            rayCount = rayBatch[1].m128_i32[0];
                         }
                     }
                 }
-                if (((uint8_t*)bfCur)[3] == 0x77 && (p3->unk00 & 1) == 0) {
-                    rayCount = a2[1].m128_i32[0];
+                if (((uint8_t*)bfCur)[3] == 0x77 && (entryFourth->unk00 & 1) == 0) {
+                    rayCount = rayBatch[1].m128_i32[0];
                     if (rayCount > 0) {
-                        uintptr_t cb = a3;
-                        intptr_t stride = a4;
+                        uintptr_t cb = castCollector;
+                        intptr_t stride = callbackStep;
                         for (int32_t r = 0; r < rayCount; ++r) {
-                            float res = (*(float(__fastcall**)(uintptr_t, uint64_t, int32_t))(*(uintptr_t*)cb + 8))(cb, *(uint64_t*)p3, r);
+                            float res = (*(float(__fastcall**)(uintptr_t, uint64_t, int32_t))(*(uintptr_t*)cb + 8))(cb, *(uint64_t*)entryFourth, r);
                             cb += stride;
                             float curMin = fractions[r];
                             fractions[r] = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(res), _mm_set_ss(curMin)));
-                            rayCount = a2[1].m128_i32[0];
+                            rayCount = rayBatch[1].m128_i32[0];
                         }
                     }
                 }
-                p0 = (Struct_140c0d1a0_p0*)&p0->unk60;
-                p1 = (Struct_140c0d1a0_p1*)&p1->unk60;
-                p2 = (Struct_140c0d1a0_p2*)&p2->unk60;
-                p3 = (Struct_140c0d1a0_p3*)&p3->unk60;
+                entryFirst = (Struct_140c0d1a0_p0*)&entryFirst->unk60;
+                entrySecond = (Struct_140c0d1a0_p1*)&entrySecond->unk60;
+                entryThird = (Struct_140c0d1a0_p2*)&entryThird->unk60;
+                entryFourth = (Struct_140c0d1a0_p3*)&entryFourth->unk60;
                 bfCur = (Struct_140c0d1a0_bfCur*)&bfCur->unk04;
             }
             if ((uint8_t*)bfCur >= bfEnd)
@@ -317,17 +318,17 @@ extern "C" void sub_140c0d1a0(__m128* a1, __m128* a2, uintptr_t a3, int a4) {
     }
 
     bitfield[0] = 0x88;
-    int32_t savedRawSize = a1[11].m128_i32[2];
+    int32_t savedRawSize = sweep[11].m128_i32[2];
 
-    if (a2[1].m128_i32[0] > 0) {
-        intptr_t cbStride = a4;
-        uintptr_t curCb = a3;
+    if (rayBatch[1].m128_i32[0] > 0) {
+        intptr_t cbStride = callbackStep;
+        uintptr_t curCb = castCollector;
         float eps = kFloat_1p192093em7;
         float negTwo = kFloat_Neg2;
         float one = kFloat_1_copy10;
         __m128 absMask = kMask_AllA;
 
-        for (int32_t r = 0; r < a2[1].m128_i32[0]; ++r) {
+        for (int32_t r = 0; r < rayBatch[1].m128_i32[0]; ++r) {
             uint16_t* curPtrs[3];
             curPtrs[0] = initPtrs[0];
             curPtrs[1] = initPtrs[1];
@@ -338,14 +339,14 @@ extern "C" void sub_140c0d1a0(__m128* a1, __m128* a2, uintptr_t a3, int a4) {
             float offset[3];
 
             float curMin = fractions[r];
-            int32_t rayOff = r * a2[2].m128_i32[0];
-            __m128 rayEnd = *(__m128*)(a2[1].m128_u64[1] + rayOff);
-            __m128 delta = _mm_sub_ps(rayEnd, *a2);
+            int32_t rayOff = r * rayBatch[2].m128_i32[0];
+            __m128 rayEnd = *(__m128*)(rayBatch[1].m128_u64[1] + rayOff);
+            __m128 delta = _mm_sub_ps(rayEnd, *rayBatch);
 
             for (int axis = 0; axis < 3; ++axis) {
-                float scale = a1[7].m128_f32[axis];
-                float shift = a1[5].m128_f32[axis];
-                float startScaled = (shift + a2->m128_f32[axis]) * scale;
+                float scale = sweep[7].m128_f32[axis];
+                float shift = sweep[5].m128_f32[axis];
+                float startScaled = (shift + rayBatch->m128_f32[axis]) * scale;
                 float dScaled = delta.m128_f32[axis] * scale;
                 float absDScaled = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(dScaled), absMask));
                 float endScaled = (rayEnd.m128_f32[axis] + shift) * scale;
@@ -361,7 +362,7 @@ extern "C" void sub_140c0d1a0(__m128* a1, __m128* a2, uintptr_t a3, int a4) {
                         curPtrs[axis] = (uint16_t*)((char*)initPtrs[axis] - 4);
                     }
                     invDelta[axis] = invD;
-                    offset[axis] = (startScaled - a1[16].m128_f32[0]) * invD;
+                    offset[axis] = (startScaled - sweep[16].m128_f32[0]) * invD;
                 }
             }
 
@@ -406,7 +407,7 @@ extern "C" void sub_140c0d1a0(__m128* a1, __m128* a2, uintptr_t a3, int a4) {
                             tNext[bestAxis] = 2.0f;
                             break;
                         }
-                        uintptr_t nb = a1[11].m128_u64[0];
+                        uintptr_t nb = sweep[11].m128_u64[0];
                         uintptr_t entryAddr = nb + (uintptr_t)objIdx * 24 + 0x10;
                         if ((*(uint8_t*)entryAddr & 1) == 0) {
                             float res = (*(float(__fastcall**)(uintptr_t, uint64_t, int32_t))(*(uintptr_t*)curCb + 8))(
@@ -425,14 +426,14 @@ extern "C" void sub_140c0d1a0(__m128* a1, __m128* a2, uintptr_t a3, int a4) {
                 }
             }
 
-            if (r < a2[1].m128_i32[0] - 1) {
+            if (r < rayBatch[1].m128_i32[0] - 1) {
                 uint32_t* pReset = (uint32_t*)bitfield;
                 uint32_t* pResetEnd = (uint32_t*)&((Struct_140c0d1a0_bitfield_el*)bitfield)[(((int64_t)savedRawSize >> 2) + 1)];
                 while (pReset < pResetEnd) {
-                    uint32_t v0 = pReset[0] & 0x0F0F0F0Fu;
-                    uint32_t v1 = pReset[1] & 0x0F0F0F0Fu;
-                    pReset[0] = (v0 << 4) | v0;
-                    pReset[1] = (v1 << 4) | v1;
+                    uint32_t lowNibbles = pReset[0] & 0x0F0F0F0Fu;
+                    uint32_t nextNibbles = pReset[1] & 0x0F0F0F0Fu;
+                    pReset[0] = (lowNibbles << 4) | lowNibbles;
+                    pReset[1] = (nextNibbles << 4) | nextNibbles;
                     pReset += 2;
                 }
             }

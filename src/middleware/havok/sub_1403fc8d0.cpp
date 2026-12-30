@@ -4,9 +4,9 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_1418664b0[];
 
-extern "C" void** sub_1403fc8d0(void** a1, char a2) {
-    *a1 = hkpContactListener_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void**, int))operator_delete_sized)(a1, 8);
-    return a1;
+extern "C" void** sub_1403fc8d0(void** self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    *self = hkpContactListener_vftable;
+    if ((deleteFlags & 1) != 0)
+        ((void (*)(void**, int))operator_delete_sized)(self, 8);
+    return self;
 }

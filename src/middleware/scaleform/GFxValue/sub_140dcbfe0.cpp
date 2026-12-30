@@ -72,13 +72,13 @@ static_assert(sizeof(Struct_140dcbfe0_table) == 0x18, "Struct_140dcbfe0_table la
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GArrayPagedBase_GRefCountBaseGC_323_Resize(uint64_t* self, uint64_t newSize);  // 140cf71c0
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long p1, GRefCountCollector_323* prcc);  // 140d0fee0
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long owner, GRefCountCollector_323* prcc);  // 140d0fee0
 
-extern "C" void sub_140dcbfe0(uint64_t* a1, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)a1, prcc);
+extern "C" void sub_140dcbfe0(uint64_t* objectBase /* src: GUESS (high) */, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)objectBase, prcc);
 
-    Struct_140dcbfe0_table* table = (Struct_140dcbfe0_table*)a1[14];
-    uint64_t* pTable = a1 + 14;
+    Struct_140dcbfe0_table* table = (Struct_140dcbfe0_table*)objectBase[14];
+    uint64_t* pTable = objectBase + 14;
     __m128i it;
 
     if (table) {

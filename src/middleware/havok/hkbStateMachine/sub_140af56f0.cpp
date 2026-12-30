@@ -143,7 +143,7 @@ extern "C" long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefa
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_140af56f0(hkbStateMachine* self, hkbStateMachine* p2, short sel, int p4, int p5, char p6, char p7, char p8, Struct_140c40020* p9, Struct_140af56f0_out* out) {
+extern "C" void sub_140af56f0(hkbStateMachine* self, hkbStateMachine* otherMachine /* src: GUESS (medium) */, short sel, int eventId /* src: GUESS (medium) */, int toStateId /* src: GUESS (medium) */, char ignoreEvents /* src: GUESS (medium) */, char ignoreToState /* src: GUESS (medium) */, char requireFlag /* src: GUESS (medium) */, Struct_140c40020* context /* src: GUESS (medium) */, Struct_140af56f0_out* out) {
     hkbStateMachine__TransitionInfoArray* list;
     Struct_140af56f0_flags* flags;
     if (sel == -1) {
@@ -165,28 +165,28 @@ extern "C" void sub_140af56f0(hkbStateMachine* self, hkbStateMachine* p2, short 
                     bVar = true;
                 else
                     bVar = false;
-                if ((p7 != 0 || ent->unk34 == p5) &&
+                if ((ignoreToState != 0 || ent->unk34 == toStateId) &&
                     (*(char*)&((Struct_140af56f0_unk34*)(((char**)self->states.data)[(long long)hkbStateMachine_getStateIndex(self, ent->unk34, 0)]))->unk70 != 0) &&
-                    (p8 == 0 ||
+                    (requireFlag == 0 ||
                      ((ent->unk42 & 0x800) != 0 &&
                       (self->currentStateID != ent->unk34 || (ent->unk42 & 0x200) != 0)))) {
                     unsigned short fl = ent->unk42;
                     long long* obj;
-                    bool c1 = p6 != 0 || ent->unk30 == p4;
-                    bool c2 = p4 != -1 &&
-                              ((p4 == self->returnToPreviousStateEventID && ent->unk34 == self->previousStateID &&
+                    bool c1 = ignoreEvents != 0 || ent->unk30 == eventId;
+                    bool c2 = eventId != -1 &&
+                              ((eventId == self->returnToPreviousStateEventID && ent->unk34 == self->previousStateID &&
                                 self->previousStateID != self->currentStateID && (fl & 0x40) == 0) ||
-                               (p4 == self->randomTransitionEventID && -1 < (char)fl));
-                    if (((fl & 1) == 0 || bVar) && (fl & 0x20) == 0 && ((c1 || c2) && ((fl & 0x1000) == 0 || (p2 != nullptr && ent->unk38 == p2->currentStateID))) &&
+                               (eventId == self->randomTransitionEventID && -1 < (char)fl));
+                    if (((fl & 1) == 0 || bVar) && (fl & 0x20) == 0 && ((c1 || c2) && ((fl & 0x1000) == 0 || (otherMachine != nullptr && ent->unk38 == otherMachine->currentStateID))) &&
                         ((obj = (long long*)ent->unk28, obj == 0) || (fl & 0x100) != 0 ||
-                         ((char)(*(char (**)(void*, void*))(*obj + 0x18))(obj, p9) != 0))) {
+                         ((char)(*(char (**)(void*, void*))(*obj + 0x18))(obj, context) != 0))) {
                         if ((int)((long long*)out)[1] != 0) {
                             short* rec = (short*)*(long long*)out;
                             Struct_140af56f0_other* other;
                             if (*rec == -1) {
                                 hkbStateMachine* o = self;
                                 if (rec[2] != -1)
-                                    o = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af56f0_x58*)(((Struct_140af56f0_unk00*)p9->unk00)->unk58))->unkB0 + 0x50, rec[2], 0);
+                                    o = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af56f0_x58*)(((Struct_140af56f0_unk00*)context->unk00)->unk58))->unkB0 + 0x50, rec[2], 0);
                                 other = (Struct_140af56f0_other*)&((Struct_140af56f0_data_el*)o->wildcardTransitions->transitions.data)[(long long)rec[1]];
                             } else {
                                 other = (Struct_140af56f0_other*)&((Struct_140af56f0_x10_el*)(((Struct_140af56f0_x50*)(((Struct_140af56f0_rec*)(((char**)self->states.data)[(long long)*rec]))->unk50))->unk10))[(long long)rec[1]];

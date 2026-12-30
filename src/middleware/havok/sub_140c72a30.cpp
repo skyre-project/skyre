@@ -14,23 +14,24 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140c72a30(hkVersionPatchManager* self) {
     hkVersionPatchManager* a = self;
-    void* v1 = a->uidFromClassVersion;
+    void* uidCache = a->uidFromClassVersion;
     *(void**)a = hkVersionPatchManager_vftable;
-    if (v1) {
-        hkVersionPatchManager_UidFromClassVersion_dtor(v1);
+    if (uidCache) {
+        hkVersionPatchManager_UidFromClassVersion_dtor(uidCache);
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = value->heap;
-        obj->blockFree(v1, 0x40);
+        obj->blockFree(uidCache, 0x40);
     }
     hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&a->patchIndexFromUid, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
     reinterpret_cast<void (*)(void*)>(hkMapBase_dtor)(&a->patchIndexFromUid);
-    int v4 = a->patchInfos.capacityAndFlags;
+    int infoCapacity = a->patchInfos.capacityAndFlags;
     a->patchInfos.size = 0;
-    if (v4 >= 0) {
+    if (infoCapacity >= 0) {
         hkMemoryAllocator* g = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        g->bufFree(a->patchInfos.data, (unsigned)(v4 & 0x3fffffff) << 3);
+        g->bufFree(a->patchInfos.data, (unsigned)(infoCapacity & 0x3fffffff) << 3);
     }
     a->patchInfos.data = 0;
     a->patchInfos.capacityAndFlags = 0x80000000;

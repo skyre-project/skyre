@@ -221,8 +221,8 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void* hkbBehaviorGraph_getOrCreateStateListenerClone(char* self, char* stateListener);  // 140ace490
 extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
-extern "C" hkbStateMachine__StateInfo* hkbStateMachine_StateInfo_ctor(char* a1, char* stateInfo, char* clonedListeners);  // 140af3880
-extern "C" unsigned int hkbStateMachine_finish(char* a1);  // 140af9290
+extern "C" hkbStateMachine__StateInfo* hkbStateMachine_StateInfo_ctor(char* self, char* stateInfo, char* clonedListeners);  // 140af3880
+extern "C" unsigned int hkbStateMachine_finish(char* self);  // 140af9290
 struct ArrData_140af2950;
 extern "C" void hkbStateMachine_endTransition(hkbStateMachine* self, unsigned int idx, void* p);  // 140af7730
 extern "C" char* hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* p, long long idx, unsigned flag);  // 140aa6960
@@ -418,72 +418,76 @@ struct OutElem {
 }
 
 // sub_140ae1750  name: hkbStateMachine::EventPropertyArray::~EventPropertyArray  // src: EXE (RTTI: slot 0 of hkbStateMachine::EventPropertyArray's vtable, the deleting destructor)
-// sub_140ae1750: releases/dispatches a0 via TLS-held manager vtable slot 0x10 (or sub_141177a80 when bit 2 is set); returns a1.
-void* hkbStateMachine::Destruct_140ae1750(char a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140ae1750: releases/dispatches a0 via TLS-held manager vtable slot 0x10 (or sub_141177a80 when bit 2 is set); returns self.
+void* hkbStateMachine::Destruct_140ae1750(char flags /* src: GUESS (medium) */) {
     SKD_FN(140ae1750);
-    hkbStateMachine__EventPropertyArray* a1 = (hkbStateMachine__EventPropertyArray*)this;
-    hkbStateMachine_EventPropertyArray_dtor_e0180(a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x20);
-        return a1;
+    hkbStateMachine__EventPropertyArray* self = (hkbStateMachine__EventPropertyArray*)this;
+    hkbStateMachine_EventPropertyArray_dtor_e0180(self);
+    if ((flags & 1) == 0)
+        return self;
+    if ((flags & 4) != 0) {
+        ((void (*)(void*, int))crt_global_delete)(self, 0x20);
+        return self;
     }
-    unsigned short v4 = a1->memSizeAndFlags;
-    unsigned v5 = (v4 == 0xFFFF) ? 0x20u : (unsigned)v4;
+    unsigned short sizeField = self->memSizeAndFlags;
+    unsigned blockSize = (sizeField == 0xFFFF) ? 0x20u : (unsigned)sizeField;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v5);
-    return a1;
+    obj->blockFree(self, blockSize);
+    return self;
 }
 
 // sub_140ae17d0  name: hkbStateMachine::StateInfo::~StateInfo  // src: EXE (RTTI: slot 0 of hkbStateMachine::StateInfo's vtable, the deleting destructor)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ae17d0: scalar deleting destructor wrapper for a 0x78-byte object with TLS heap free
-void* hkbStateMachine::Destruct_140ae17d0(unsigned int a2, void* a3, void* a4) {
+void* hkbStateMachine::Destruct_140ae17d0(unsigned int flags /* src: GUESS (medium) */, void* extraArgs /* src: GUESS (medium) */, void* extraState /* src: GUESS (medium) */) {
     SKD_FN(140ae17d0);
     hkbStateMachine__StateInfo* self = (hkbStateMachine__StateInfo*)this;
-    hkbStateMachine_StateInfo_dtor_f3a50((char*)self, (void*)(uintptr_t)a2, a3, a4);
-    if ((a2 & 1) == 0)
+    hkbStateMachine_StateInfo_dtor_f3a50((char*)self, (void*)(uintptr_t)flags, extraArgs, extraState);
+    if ((flags & 1) == 0)
         return self;
-    if ((a2 & 4) != 0) {
+    if ((flags & 4) != 0) {
         ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x78);
         return self;
     }
-    unsigned short v4 = self->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0x78;
+    unsigned short sizeField = self->memSizeAndFlags;
+    unsigned int blockSize;
+    if (sizeField == 0xFFFF)
+        blockSize = 0x78;
     else
-        v5 = v4;
+        blockSize = sizeField;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
     hkMemoryAllocator* obj = Value->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, blockSize);
     return self;
 }
 
 // sub_140ae1850  name: hkbStateMachine::TransitionInfoArray::~TransitionInfoArray  // src: EXE (RTTI: slot 0 of hkbStateMachine::TransitionInfoArray's vtable, the deleting destructor)
-__int64 hkbStateMachine::Destruct_140ae1850(char a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+__int64 hkbStateMachine::Destruct_140ae1850(char flags /* src: GUESS (medium) */) {
     SKD_FN(140ae1850);
     hkbStateMachine__TransitionInfoArray* self = (hkbStateMachine__TransitionInfoArray*)this;
     hkbStateMachine_TransitionInfoArray_dtor_f37c0((__int64)self);
-    if ((a2 & 1) == 0)
+    if ((flags & 1) == 0)
         return ((__int64)self);
-    if ((a2 & 4) != 0) {
+    if ((flags & 4) != 0) {
         ((void (*)(__int64, unsigned int))crt_global_delete)((__int64)self, 0x20);
         return ((__int64)self);
     }
-    unsigned short v4 = self->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0x20;
+    unsigned short sizeField = self->memSizeAndFlags;
+    unsigned int blockSize;
+    if (sizeField == 0xFFFF)
+        blockSize = 0x20;
     else
-        v5 = v4;
+        blockSize = sizeField;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
-    Value->heap->blockFree((void*)((__int64)self), v5);
+    Value->heap->blockFree((void*)((__int64)self), blockSize);
     return ((__int64)self);
 }
 
 // sub_140af1b10  name: hkbStateMachine::hkbStateMachine  // src: EXE (RTTI hkbStateMachine; stores its vtable into this last (constructor), in no vtable slot)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140af1b10: hkbStateMachine clone constructor
 char* hkbStateMachine::ctor(hkbStateMachine* sm /* name src: FO4_PDB */, char* rootBehavior /* name src: FO4_PDB */) {
     SKD_FN(140af1b10);
@@ -521,12 +525,12 @@ char* hkbStateMachine::ctor(hkbStateMachine* sm /* name src: FO4_PDB */, char* r
     _mm_storeu_ps((float*)&this->eventToSendWhenStateOrTransitionChanges, _mm_loadu_ps((const float*)&sm->eventToSendWhenStateOrTransitionChanges.id));
     this->eventToSendWhenStateOrTransitionChanges.sender = sm->eventToSendWhenStateOrTransitionChanges.sender;
 
-    char* v7 = (char*)sm->startStateChooser;
-    if (v7)
-        hkReferencedObject_AddReference(v7);
-    RefObj* v8 = (RefObj*)this->startStateChooser;
-    if (v8)
-        hkReferencedObject_RemoveReference(v8);
+    char* chooserRef = (char*)sm->startStateChooser;
+    if (chooserRef)
+        hkReferencedObject_AddReference(chooserRef);
+    RefObj* oldChooser = (RefObj*)this->startStateChooser;
+    if (oldChooser)
+        hkReferencedObject_RemoveReference(oldChooser);
     this->startStateChooser = sm->startStateChooser;
 
     hkString_memCpy((char*)&this->startStateID, (char*)&sm->startStateID, (char*)(uintptr_t)0x20);
@@ -635,10 +639,10 @@ char* hkbStateMachine::ctor(hkbStateMachine* sm /* name src: FO4_PDB */, char* r
         } while (idx < sm->states.size);
     }
 
-    char* v30 = (char*)sm->wildcardTransitions;
-    *(char**)&this->wildcardTransitions = v30;
-    if (v30)
-        hkReferencedObject_AddReference(v30);
+    char* wildcardList = (char*)sm->wildcardTransitions;
+    *(char**)&this->wildcardTransitions = wildcardList;
+    if (wildcardList)
+        hkReferencedObject_AddReference(wildcardList);
 
     hkbStateMachine_finish((char*)this);
     return (char*)this;
@@ -661,15 +665,15 @@ void hkbStateMachine::Deactivate(void* context /* name src: FO4_PDB */) {
 }
 
 // sub_140af50e0  name: hkbStateMachine::isThereNextClosestStateId  // src: FO4_PDB (order: between 140af4a30 and 140af51f0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 256, here 256)
-// Picks the neighbouring state id relative to this+0x80: "previous" when a3 differs from this+0x74, else "next";
+// Picks the neighbouring state id relative to this+0x80: "previous" when eventId differs from this+0x74, else "next";
 // wraps to the largest / smallest id when none is found. Returns whether the result may be used (always when the
 // wrap flag at +0x84 is set, otherwise only when it did not wrap).
-bool hkbStateMachine::isThereNextClosestStateId(unsigned long long /*unused rdx*/, int a3, int* out) {
+bool hkbStateMachine::isThereNextClosestStateId(unsigned long long /*unused rdx*/, int eventId /* src: GUESS (medium) */, int* out) {
     SKD_FN(140af50e0);
     int minId = ((Struct_140af50e0_data*)(*(char**)this->states.data))->unk68;
     int maxId = minId;
     *out = this->currentStateID;
-    bool backwards = this->transitionToNextHigherStateEventID != a3;
+    bool backwards = this->transitionToNextHigherStateEventID != eventId;
 
     for (int i = 0; i < this->states.size; ++i) {
         int id = ((Struct_140af50e0_i*)(((char**)this->states.data)[i]))->unk68;
@@ -767,15 +771,15 @@ bool hkbStateMachine::canTransition(char* rdx) {
 // sub_140af7c00  name: hkbStateMachine::echoState  // src: GUESS (confidence: low) (when an echo is asked for, goes to the start state again or repeats the current transition; Update calls it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140af7c00: flush pending state on object (+0x101), then find first record needing update and dispatch to sub_140af71c0.
-void hkbStateMachine::sub_140af7c00(void* a2, bool a3) {
+void hkbStateMachine::sub_140af7c00(void* context /* src: GUESS (medium) */, bool forceFlag /* src: GUESS (medium) */) {
     SKD_FN(140af7c00);
     hkbStateMachine* const self_ = this;
     if (this->echoNextUpdate) {
-        unsigned int stateId = hkbStateMachine_getStartStateId((char*)this, a2, a3);
+        unsigned int stateId = hkbStateMachine_getStartStateId((char*)this, context, forceFlag);
         if (stateId != (unsigned int)self_->currentStateID) {
-            unsigned char v7 = self_->selfTransitionMode;
-            if (v7)
-                hkbStateMachine_setState((char*)this, stateId, a2, 0, v7 == 2, false);
+            unsigned char selfMode = self_->selfTransitionMode;
+            if (selfMode)
+                hkbStateMachine_setState((char*)this, stateId, context, 0, selfMode == 2, false);
         }
         this->echoNextUpdate = 0;
     }
@@ -790,7 +794,7 @@ void hkbStateMachine::sub_140af7c00(void* a2, bool a3) {
         for (;;) {
             long long off = r->off;
             p = (r->tag == -1) ? (char*)self_->wildcardTransitionFlags.data + off : (char*)self_->transitionFlags.data + off;
-            if (a3 || (*p & 2))
+            if (forceFlag || (*p & 2))
                 break;
             ++idx;
             ++i;
@@ -798,7 +802,7 @@ void hkbStateMachine::sub_140af7c00(void* a2, bool a3) {
             if (i >= cnt)
                 return;
         }
-        hkbStateMachine_beginTransition(self_, (void**)a2, (Ref*)&recs[idx], recs[idx].flag != 0);
+        hkbStateMachine_beginTransition(self_, (void**)context, (Ref*)&recs[idx], recs[idx].flag != 0);
         self_->delayedTransitions.size = 0;
     }
 }
@@ -840,27 +844,27 @@ void* hkbStateMachine::getCurrentActiveChild() {
 // sub_140af9070  name: hkbStateMachine::getRandomState  // src: LE_MAP (?getRandomState@hkbStateMachine@@AAEHQBHHABVhkbBehaviorGraph@@@Z, LE les pick agreed by les+leq, LE-FO4 name edge closes with the accepted FO4 pair (lever E))
 // sub_140af9070 - weighted random pick among candidate indices (weight at +0x6c)
 // locals: src: GUESS (confidence: medium) (named from their use)
-int hkbStateMachine::getRandomState(int* a2, int a3, char* a4) {
+int hkbStateMachine::getRandomState(int* candidates /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, char* rng /* src: GUESS (medium) */) {
     SKD_FN(140af9070);
     float cumulative = 0.0f;
-    long long copy = a3;
+    long long copy = count;
     float probabilitySum = 0.0f;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
-    int v11 = (4 * copy + 0x7F) & 0xFFFFFF80;
+    int allocBytes = (4 * copy + 0x7F) & 0xFFFFFF80;
     char* current = (char*)Value->stack.cur;
-    char* newCurrent = current + v11;
-    if (v11 > Value->stack.slabSize || newCurrent > (char*)Value->stack.end)
-        current = ((char* (*)(void*, unsigned int))hkLifoAllocator_allocateFromNewSlab)(Value, v11);
+    char* newCurrent = current + allocBytes;
+    if (allocBytes > Value->stack.slabSize || newCurrent > (char*)Value->stack.end)
+        current = ((char* (*)(void*, unsigned int))hkLifoAllocator_allocateFromNewSlab)(Value, allocBytes);
     else
         Value->stack.cur = newCurrent;
     unsigned int result = 0;
     float* buf = (float*)current;
     for (long long i = 0; i < copy; ++i) {
-        float w = ((Struct_140af9070_i*)(((long long*)this->states.data)[a2[i]]))->unk6C;
+        float w = ((Struct_140af9070_i*)(((long long*)this->states.data)[candidates[i]]))->unk6C;
         buf[i] = w;
         probabilitySum = probabilitySum + w;
     }
-    Struct_140af9070_v32* unk78 = ((Struct_140af9070_a4*)a4)->unk78;
+    Struct_140af9070_v32* unk78 = ((Struct_140af9070_a4*)rng)->unk78;
     unsigned int unk04 = 0x19660D * unk78->unk04 + 0x3C6EF35F;
     unk78->unk04 = unk04;
     float randomFraction = (float)unk04 * 2.3283064e-10f;
@@ -879,8 +883,8 @@ int hkbStateMachine::getRandomState(int* a2, int a3, char* a4) {
         }
     }
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
-    int size = (v11 + 0xF) & 0xFFFFFFF0;
-    if (v11 > memoryRouter->stack.slabSize || current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == current)
+    int size = (allocBytes + 0xF) & 0xFFFFFFF0;
+    if (allocBytes > memoryRouter->stack.slabSize || current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == current)
         ((void (*)(void*, void*, int))hkLifoAllocator_slowBlockFree)(memoryRouter, current, size);
     else
         memoryRouter->stack.cur = current;
@@ -889,10 +893,10 @@ int hkbStateMachine::getRandomState(int* a2, int a3, char* a4) {
 
 // sub_140af94f0  name: hkbStateMachine::setCurrentStateID  // src: LE_MAP (?setCurrentStateID@hkbStateMachine@@AAEXH@Z, LE les pick agreed by les+leq, LE-FO4 name edge closes with the accepted FO4 pair (lever D))
 // sub_140af94f0 -- stores dword arg at this+0x80, then this+0x102 (word) = sub_140af4a30() * 2.
-void hkbStateMachine::setCurrentStateID(unsigned int v, void* a3) {
+void hkbStateMachine::setCurrentStateID(unsigned int v, void* context /* src: GUESS (medium) */) {
     SKD_FN(140af94f0);
     this->currentStateID = v;
-    short s = hkbStateMachine_getStateIndex(this, v, a3);
+    short s = hkbStateMachine_getStateIndex(this, v, context);
     this->sCurrentStateIndexAndEntered = (short)(s * 2);
 }
 
@@ -1066,28 +1070,29 @@ int hkbStateMachine::getMaxNumChildren_140af29f0(char flags /* src: GUESS (low) 
 }
 
 // sub_140af2d60  name: hkbStateMachine::isValid  // src: LE_MAP (?isValid@hkbStateMachine@@UBE_NAAVhkStringPtr@@@Z, matched by vtable slot 0xa of hkbStateMachine)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140af2d60: validates hkbStateMachine states, transitions, and wildcard transitions
 bool hkbStateMachine::isValid_140af2d60(void* a2__p) {
     SKD_FN(140af2d60);
-    Opaque_140af2d60_a2* a2 = (Opaque_140af2d60_a2*)a2__p;
+    Opaque_140af2d60_a2* error = (Opaque_140af2d60_a2*)a2__p;
     hkbStateMachine* const self_ = this;
     if (self_->states.size == 0) {
-        hkStringPtr_ctor_a77f0((unsigned long long*)a2, (unsigned long long)"There must be at least one state.", 0);
+        hkStringPtr_ctor_a77f0((unsigned long long*)error, (unsigned long long)"There must be at least one state.", 0);
         return false;
     }
     if (self_->startStateMode == 0 &&
-        (int)((uint64_t (*)(hkbStateMachine* a1, int a2, uint64_t a3))hkbStateMachine_getStateIndex)(self_, self_->startStateID, 0) == -1) {
-        hkStringPtr_ctor_a77f0((unsigned long long*)a2, (unsigned long long)"The start state ID is invalid.", 0);
+        (int)((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, self_->startStateID, 0) == -1) {
+        hkStringPtr_ctor_a77f0((unsigned long long*)error, (unsigned long long)"The start state ID is invalid.", 0);
         return false;
     }
     if (self_->startStateMode == 3 && self_->startStateChooser == nullptr) {
-        hkStringPtr_ctor_a77f0((unsigned long long*)a2, (unsigned long long)"You must provide a start state chooser.", 0);
+        hkStringPtr_ctor_a77f0((unsigned long long*)error, (unsigned long long)"You must provide a start state chooser.", 0);
         return false;
     }
     int numStates = self_->states.size;
     if (numStates > 0x8000) {
         hkStringPtr_ctor_a77f0(
-            (unsigned long long*)a2,
+            (unsigned long long*)error,
             (unsigned long long)"You have too many states in this graph for a state machine optimization.",
             0);
         return false;
@@ -1118,7 +1123,7 @@ bool hkbStateMachine::isValid_140af2d60(void* a2__p) {
                             hkStringBuf_ctor_ad370((char*)&msgBuf, "Transition from state ");
                             hkStringBuf_add((char*)&msgBuf, (const char*)(stateInfo->unk60 & ~1ULL));
                             hkStringBuf_add((char*)&msgBuf, " to state ");
-                            int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int a2, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->unk34, 0);
+                            int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->unk34, 0);
                             Struct_140af2d60_stateInfo* toState = ((Struct_140af2d60_stateInfo**)this->states.data)[toIdx];  // src: GUESS (confidence: low) (read off the code: toState -> Struct_140af2d60_stateInfo)
                             hkStringBuf_add((char*)&msgBuf, (const char*)(toState->unk60 & ~1ULL));
                             suffix = " should have a valid event.\n";
@@ -1129,7 +1134,7 @@ bool hkbStateMachine::isValid_140af2d60(void* a2__p) {
                                 hkStringBuf_ctor_ad370((char*)&msgBuf, "Transition from state ");
                                 hkStringBuf_add((char*)&msgBuf, (const char*)(stateInfo->unk60 & ~1ULL));
                                 hkStringBuf_add((char*)&msgBuf, " to state ");
-                                int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int a2, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->unk34, 0);
+                                int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->unk34, 0);
                                 Struct_140af2d60_stateInfo* toState = ((Struct_140af2d60_stateInfo**)this->states.data)[toIdx];
                                 hkStringBuf_add((char*)&msgBuf, (const char*)(toState->unk60 & ~1ULL));
                                 suffix = " uses trigger interval times, not supported by Bethesda Game Studios.\n";
@@ -1137,7 +1142,7 @@ bool hkbStateMachine::isValid_140af2d60(void* a2__p) {
                                 hkStringBuf_ctor_ad370((char*)&msgBuf, "Transition from state ");
                                 hkStringBuf_add((char*)&msgBuf, (const char*)(stateInfo->unk60 & ~1ULL));
                                 hkStringBuf_add((char*)&msgBuf, " to state ");
-                                int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int a2, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->unk34, 0);
+                                int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->unk34, 0);
                                 Struct_140af2d60_stateInfo* toState = ((Struct_140af2d60_stateInfo**)this->states.data)[toIdx];
                                 hkStringBuf_add((char*)&msgBuf, (const char*)(toState->unk60 & ~1ULL));
                                 suffix = " uses abut at end of from generator, not supported by Bethesda Game Studios.\n";
@@ -1167,7 +1172,7 @@ bool hkbStateMachine::isValid_140af2d60(void* a2__p) {
                 Struct_140af2d60_trans* trans = (Struct_140af2d60_trans*)((char*)wildcardTransitions->transitions.data + wcOffset);
                 if (trans->unk30 == -1 && trans->unk28 == 0) {
                     hkStringBuf_ctor_ad370((char*)&msgBuf, "Wildcard transition to state ");
-                    int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int a2, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->unk34, 0);
+                    int toIdx = ((uint64_t (*)(hkbStateMachine* a1, int error, uint64_t a3))hkbStateMachine_getStateIndex)(self_, trans->unk34, 0);
                     Struct_140af2d60_stateInfo* toState = ((Struct_140af2d60_stateInfo**)this->states.data)[toIdx];
                     hkStringBuf_add((char*)&msgBuf, (const char*)(toState->unk60 & ~1ULL));
                     hkStringBuf_add((char*)&msgBuf, " should have either have a valid event or a condition.\n");
@@ -1184,7 +1189,7 @@ bool hkbStateMachine::isValid_140af2d60(void* a2__p) {
     if (errBuf.size == 1) {
         res = true;
     } else {
-        hkStringPtr_ctor_a77f0((unsigned long long*)a2, (unsigned long long)errBuf.data, 0);
+        hkStringPtr_ctor_a77f0((unsigned long long*)error, (unsigned long long)errBuf.data, 0);
         res = false;
     }
     errBuf.dtor();
@@ -1205,17 +1210,18 @@ uint64_t hkbStateMachine::getStateIndex(int index /* src: GUESS (high) */, u64 u
 }
 
 // sub_140af5390  name: hkbStateMachine::findValidTransitions  // src: FO4_PDB (hkbStateMachine::findValidTransitions, grow rv6 G1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140af5390: filters transition entries and appends matching (stateIdx, transitionIdx) pairs to out array.
-void hkbStateMachine::findValidTransitions(hkbStateMachine* a2, uint16_t a3, int32_t a4, int32_t a5, bool a6, bool a7, bool a8, hkbContext* a9, void* a10__p) {
+void hkbStateMachine::findValidTransitions(hkbStateMachine* owner /* src: GUESS (medium) */, uint16_t stateKey /* src: GUESS (medium) */, int32_t eventKey /* src: GUESS (medium) */, int32_t targetStateId /* src: GUESS (medium) */, bool skipEvent /* src: GUESS (medium) */, bool skipState /* src: GUESS (medium) */, bool strictMode /* src: GUESS (medium) */, hkbContext* context /* src: GUESS (medium) */, void* a10__p) {
     SKD_FN(140af5390);
-    ArrData_140af5390* a10 = (ArrData_140af5390*)a10__p;
+    ArrData_140af5390* outPairs = (ArrData_140af5390*)a10__p;
     hkbStateMachine__TransitionInfoArray* list;
     uint8_t** maskPtr;
-    if (a3 == 0xFFFF) {
+    if (stateKey == 0xFFFF) {
         list = this->wildcardTransitions;
         maskPtr = (uint8_t**)&this->wildcardTransitionFlags;
     } else {
-        int64_t idx = (int16_t)a3;
+        int64_t idx = (int16_t)stateKey;
         maskPtr = (uint8_t**)&this->transitionFlags;
         char** states = (char**)this->states.data;
         list = (hkbStateMachine__TransitionInfoArray*)((Struct_140af5390_idx*)states[idx])->unk50;
@@ -1229,15 +1235,15 @@ void hkbStateMachine::findValidTransitions(hkbStateMachine* a2, uint16_t a3, int
         Struct_140af5390_entry* entry = &((Struct_140af5390_entry*)list->transitions.data)[(int64_t)i];
         bool bit = ((*maskPtr)[i] & 1) != 0;
 
-        if (!a7 && entry->unk34 != a5)
+        if (!skipState && entry->unk34 != targetStateId)
             continue;
 
-        int64_t stateIdx = (int32_t)((unsigned long long (*)(hkbStateMachine* a1, int a2, unsigned long long a3))hkbStateMachine_getStateIndex)(this, entry->unk34, (uint64_t)maskPtr);
+        int64_t stateIdx = (int32_t)((unsigned long long (*)(hkbStateMachine* a1, int owner, unsigned long long stateKey))hkbStateMachine_getStateIndex)(this, entry->unk34, (uint64_t)maskPtr);
         Struct_140af5390_stateObj* stateObj = (Struct_140af5390_stateObj*)((char**)this->states.data)[stateIdx];
         if (!stateObj->unk70)
             continue;
 
-        if (a8) {
+        if (strictMode) {
             uint16_t flags1 = entry->unk42;
             if ((flags1 & 0x800) == 0)
                 continue;
@@ -1251,41 +1257,41 @@ void hkbStateMachine::findValidTransitions(hkbStateMachine* a2, uint16_t a3, int
         if ((flags & 0x20) != 0)
             continue;
 
-        if (!a6 && entry->unk30 != a4) {
-            if (a4 == -1)
+        if (!skipEvent && entry->unk30 != eventKey) {
+            if (eventKey == -1)
                 continue;
-            if (a4 != this->returnToPreviousStateEventID ||
+            if (eventKey != this->returnToPreviousStateEventID ||
                 entry->unk34 != this->previousStateID ||
                 this->previousStateID == this->currentStateID ||
                 (flags & 0x40) != 0) {
-                if (a4 != this->randomTransitionEventID || (int8_t)flags < 0)
+                if (eventKey != this->randomTransitionEventID || (int8_t)flags < 0)
                     continue;
             }
         }
 
         if ((flags & 0x1000) != 0) {
-            if (!a2 || entry->unk38 != a2->currentStateID)
+            if (!owner || entry->unk38 != owner->currentStateID)
                 continue;
         }
 
         void* cond = entry->unk28;
         if (cond && (flags & 0x100) == 0) {
-            bool ok = ((bool (*)(void*, void*))(*(const hkbCondition_vtbl**)cond)->isTrue)(cond, a9);  // class: GUESS (confidence: medium) (read, not recorded)
+            bool ok = ((bool (*)(void*, void*))(*(const hkbCondition_vtbl**)cond)->isTrue)(cond, context);  // class: GUESS (confidence: medium) (read, not recorded)
             if (!ok)
                 continue;
         }
 
-        if (a10->size == (a10->capAndFlags & 0x3FFFFFFF)) {
-            ((int (*)(void* alloc, void* d, int elemSize))hkArrayUtil_reserveMore)(&hkContainerHeapAllocator_s_alloc, a10, 6);
+        if (outPairs->size == (outPairs->capAndFlags & 0x3FFFFFFF)) {
+            ((int (*)(void* alloc, void* d, int elemSize))hkArrayUtil_reserveMore)(&hkContainerHeapAllocator_s_alloc, outPairs, 6);
         }
-        OutElem* slot = (OutElem*)a10->data + (int32_t)a10->size;
+        OutElem* slot = (OutElem*)outPairs->data + (int32_t)outPairs->size;
         if (slot) {
             new (slot) OutElem();
         }
-        int64_t idx = (int32_t)a10->size;
-        OutElem* elem = (OutElem*)a10->data + idx;
-        a10->size = idx + 1;
-        elem->a = a3;
+        int64_t idx = (int32_t)outPairs->size;
+        OutElem* elem = (OutElem*)outPairs->data + idx;
+        outPairs->size = idx + 1;
+        elem->a = stateKey;
         elem->b = i;
     }
 }

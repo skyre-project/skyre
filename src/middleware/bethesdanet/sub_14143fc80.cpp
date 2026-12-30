@@ -70,6 +70,7 @@ struct Guard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64* sub_14143fc80(__int64* object /* src: GUESS (low) */, int* options /* src: GUESS (low) */) {
     // splitlocal_fix: retail stack record rsp+0x40..0x61 {v15 +0x0, v16 +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v15[0x0 + 0x30];
@@ -99,29 +100,29 @@ extern "C" __int64* sub_14143fc80(__int64* object /* src: GUESS (low) */, int* o
         if (bundleOptions->unk18 == unk08)
             unk08 = (char*)&bundleOptions->unk28;
         if (unk08 && strnlen(unk08, -1)) {
-            char* v8 = bundleOptions->unk08;
-            if (bundleOptions->unk18 == v8)
-                v8 = (char*)&bundleOptions->unk28;
-            bnet_Url_AppendParameter(object, "catalog_external_id", v8);
+            char* externalId = bundleOptions->unk08;
+            if (bundleOptions->unk18 == externalId)
+                externalId = (char*)&bundleOptions->unk28;
+            bnet_Url_AppendParameter(object, "catalog_external_id", externalId);
         }
     }
     char* unkD0 = bundleOptions->unkD0;
     if (bundleOptions->unkE0 == unkD0)
         unkD0 = (char*)&bundleOptions->unkF0;
     if (unkD0 && strnlen(unkD0, -1)) {
-        char* v10 = bundleOptions->unkD0;
-        if (bundleOptions->unkE0 == v10)
-            v10 = (char*)&bundleOptions->unkF0;
-        bnet_Url_AppendParameter(object, "catalog_item_external_id", v10);
+        char* itemExternalId = bundleOptions->unkD0;
+        if (bundleOptions->unkE0 == itemExternalId)
+            itemExternalId = (char*)&bundleOptions->unkF0;
+        bnet_Url_AppendParameter(object, "catalog_item_external_id", itemExternalId);
     }
     char* unk68 = bundleOptions->unk68;
     if (bundleOptions->unk78 == unk68)
         unk68 = (char*)&bundleOptions->unk88;
     if (unk68 && strnlen(unk68, -1)) {
-        char* v12 = bundleOptions->unk68;
-        if (bundleOptions->unk78 == v12)
-            v12 = (char*)&bundleOptions->unk88;
-        bnet_Url_AppendParameter(object, "currency_external_id", v12);
+        char* currencyExternalId = bundleOptions->unk68;
+        if (bundleOptions->unk78 == currencyExternalId)
+            currencyExternalId = (char*)&bundleOptions->unk88;
+        bnet_Url_AppendParameter(object, "currency_external_id", currencyExternalId);
     }
     if (bundleOptions->unkC8) {
         Struct_14143fc80_r13* r13 = (Struct_14143fc80_r13*)FixedString_ctor_55310(numberText, "%ju", bundleOptions->unkC8);

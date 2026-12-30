@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1412c2dc0_blk) == 0x10, "Struct_1412c2dc0_blk layout
 
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" __int64 sub_1412c2dc0(Struct_1412c2dc0_a1* self /* src: GUESS (medium) */, char a2) {
+extern "C" __int64 sub_1412c2dc0(Struct_1412c2dc0_a1* self /* src: GUESS (medium) */, char freeSelf /* src: GUESS (medium) */) {
     Struct_1412c2dc0_blk* blk = (Struct_1412c2dc0_blk*)self->unk10;
     __int64 result = 0;
     if (blk) {
@@ -33,7 +33,7 @@ extern "C" __int64 sub_1412c2dc0(Struct_1412c2dc0_a1* self /* src: GUESS (medium
                 result = (*(__int64 (**)(void*))(*(char**)blk + 8))(blk);
         }
     }
-    if (a2)
+    if (freeSelf)
         return ((__int64 (*)(__int64, unsigned int))operator_delete_sized)((__int64)self, 0x18);
     return result;
 }

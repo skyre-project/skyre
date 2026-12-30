@@ -22,24 +22,24 @@ struct Req {
 };
 }
 
-extern "C" char sub_14118fc70(GVClass_141ab7768* self /* src: GUESS (medium) */, void** a2, void* a3, int a4) {
+extern "C" char sub_14118fc70(GVClass_141ab7768* self /* src: GUESS (medium) */, void** device /* src: GUESS (medium) */, void* deviceContext /* src: GUESS (medium) */, int renderFlags /* src: GUESS (medium) */) {
     Req r;
     void* unk498;
     void* unk490;
     unsigned long long* viewSlot;
     unsigned idx;
 
-    if (!a2 || !a3)
+    if (!device || !deviceContext)
         return 0;
     void* oldDevice = self->unk490;
-    self->unkD4 = a4;
+    self->unkD4 = renderFlags;
     if (oldDevice) {
-        if (a2 != oldDevice)
+        if (device != oldDevice)
             return 0;
         goto LABEL_5;
     }
-    self->unk490 = a2;
-    (*(void (**)(void*))((char*)*a2 + 8))(a2);
+    self->unk490 = device;
+    (*(void (**)(void*))((char*)*device + 8))(device);
     if (!GRendererD3D1xImpl_CreateFixedResources(self)) {
     LABEL_13:
         BSScaleformRenderer_ReleaseResources(self);
@@ -51,8 +51,8 @@ extern "C" char sub_14118fc70(GVClass_141ab7768* self /* src: GUESS (medium) */,
         self->unk498 = 0;
         return 0;
     }
-    self->unk688 = a2;
-    self->unk690 = a3;
+    self->unk688 = device;
+    self->unk690 = deviceContext;
     if (!GPrimitiveBufferD3D1x_Initialize(&self->unk688)) {
         self->unk688 = 0;
         self->unk690 = 0;
@@ -62,8 +62,8 @@ LABEL_5:
     unk498 = self->unk498;
     if (unk498)
         ((void (*)(void*))(*(ID3D11DeviceContext_vtbl**)unk498)->Release)(unk498);
-    self->unk498 = a3;
-    (*(void (**)(void*))(*(char**)a3 + 8))(a3);
+    self->unk498 = deviceContext;
+    (*(void (**)(void*))(*(char**)deviceContext + 8))(deviceContext);
     idx = (self->unkD4 >> 2) & 1;
     viewSlot = ARRAY_ELEMENT(unsigned long long, (&self->unk458), idx);
     if (*viewSlot) {

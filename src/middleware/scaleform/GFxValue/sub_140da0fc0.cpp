@@ -44,18 +44,18 @@ extern "C" long long sub_140da0fc0(GASFnCall* fnCall) {
         return 0;
     }
     result = (long long)fnCall->ThisPtr;
-    char* v3 = (char*)(result - 0x20);
+    char* matrixBase = (char*)(result - 0x20);
     if (!result)
-        v3 = nullptr;
-    if (v3 && fnCall->NArgs > 0) {
-        char* v4 = GASFnCall_Arg((void**)fnCall, 0);
-        Struct_140da0fc0_v5* otherObject = (Struct_140da0fc0_v5*)GASValue_ToObject(v4, (long long*)fnCall->Env);
+        matrixBase = nullptr;
+    if (matrixBase && fnCall->NArgs > 0) {
+        char* argValue = GASFnCall_Arg((void**)fnCall, 0);
+        Struct_140da0fc0_v5* otherObject = (Struct_140da0fc0_v5*)GASValue_ToObject(argValue, (long long*)fnCall->Env);
         result = (*(long long (**)(void*))(otherObject->unk20 + 0x10))(&otherObject->unk20);
         if ((int)result == 0xF) {
-            GASMatrixObject_GetMatrixTwips(v3, matrixObject, fnCall->Env);
+            GASMatrixObject_GetMatrixTwips(matrixBase, matrixObject, fnCall->Env);
             float* matrixTwips = (float*)GASMatrixObject_GetMatrixTwips(otherObject, buffer, fnCall->Env);
             GMatrix2D_Append(matrixObject, matrixTwips);
-            return GASMatrixObject_SetMatrix(v3, fnCall->Env, matrixObject);
+            return GASMatrixObject_SetMatrix(matrixBase, fnCall->Env, matrixObject);
         }
     }
     return result;

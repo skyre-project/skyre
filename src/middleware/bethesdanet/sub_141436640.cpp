@@ -17,27 +17,28 @@ extern "C" WOut* bnet_Request_BuildAgentText(WOut* out);  // 141349950
 extern "C" unsigned long long wcslen16(const wchar_t* s);  // 14128ebf0
 extern "C" void FixedStringW_48_Append(long long* self, const unsigned short* src, unsigned long long n);  // 1412ddcc0
 extern "C" void bnet_Request_AddHeader_49860(char* self, void* unused, void* arg);  // 141349860
+// locals: src: GUESS (confidence: medium) (named from their use)
 #pragma strict_gs_check(on)
 extern "C" void* sub_141436640(char* object /* src: GUESS (low) */) {
     unsigned long long agentStorage[1016];
     void* agentText = bnet_Request_BuildAgentText((WOut*)agentStorage);
-    Obj v5;
-    v5.a = 0;
-    v5.b = 0;
-    v5.c = 0;
-    v5.d = 0;
-    v5.e = 0;
+    Obj agentHeader;
+    agentHeader.a = 0;
+    agentHeader.b = 0;
+    agentHeader.c = 0;
+    agentHeader.d = 0;
+    agentHeader.e = 0;
     unsigned long long n = wcslen16(L"X-BNET-Agent");
-    FixedStringW_48_Append((long long*)&v5, (const unsigned short*)L"X-BNET-Agent", n);
-    bnet_Request_AddHeader_49860(object, &v5, agentText);
+    FixedStringW_48_Append((long long*)&agentHeader, (const unsigned short*)L"X-BNET-Agent", n);
+    bnet_Request_AddHeader_49860(object, &agentHeader, agentText);
     FP result = (FP)g_bnet_ModDetails_dtor_ptr;
-    if (v5.a) {
+    if (agentHeader.a) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
-            ((FP)g_bnet_ModDetails_dtor_ptr)(v5.a);
+            ((FP)g_bnet_ModDetails_dtor_ptr)(agentHeader.a);
             result = (FP)g_bnet_ModDetails_dtor_ptr;
         }
-        v5.a = 0;
-        v5.c = 0;
+        agentHeader.a = 0;
+        agentHeader.c = 0;
     }
     if (agentStorage[0] && g_bnet_ModDetails_dtor_pItem) {
         if (result) return (void*)result(agentStorage[0]);

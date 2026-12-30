@@ -103,13 +103,13 @@ struct HeaderList {
 }  // namespace
 
 extern "C" void* sub_1414693d0(
-    unsigned long long* a1,
-    const StringView* a2,
-    const StringView* a3,
+    unsigned long long* out /* src: GUESS (medium) */,
+    const StringView* url /* src: GUESS (medium) */,
+    const StringView* path /* src: GUESS (medium) */,
     const HeaderList* a4,
     unsigned long long* text /* src: GUESS (medium) */) {
-    const StringView* hostView = a2;
-    StringView tmpView = *a2;
+    const StringView* hostView = url;
+    StringView tmpView = *url;
     StringView parsedView;
     GetScheme_dc180(&parsedView, &tmpView);
     if (parsedView.size) {
@@ -141,8 +141,8 @@ extern "C" void* sub_1414693d0(
         }
         FixedString_Append_63e90(reinterpret_cast<unsigned long long*>(&wsKey), a5_str, text[3]);
 
-        const char* pathData = a3->data;
-        unsigned long long pathLen = a3->size;
+        const char* pathData = path->data;
+        unsigned long long pathLen = path->size;
 
         Str830 reqBuilder;
         FixedString_Append_e00b0(reinterpret_cast<unsigned long long*>(&reqBuilder), "GET", 3);
@@ -216,18 +216,18 @@ extern "C" void* sub_1414693d0(
     unsigned long long endCrlfLen = bnet_StringLength(Table_bnet_WebSocket_BuildHandshakeRequest);
     FixedString_Append_e00b0(reinterpret_cast<unsigned long long*>(&finalReq), Table_bnet_WebSocket_BuildHandshakeRequest, endCrlfLen);
 
-    a1[0] = 0;
-    a1[1] = 0;
-    a1[2] = 0;
-    a1[3] = 0;
-    *reinterpret_cast<char*>(a1 + 4) = 0;
-    a1[1] = a1[0];
+    out[0] = 0;
+    out[1] = 0;
+    out[2] = 0;
+    out[3] = 0;
+    *reinterpret_cast<char*>(out + 4) = 0;
+    out[1] = out[0];
 
     const char* finalPtr = finalReq.sso;
     if (finalReq.begin != finalReq.data) {
         finalPtr = finalReq.data;
     }
-    FixedString_Append_e00b0(a1, finalPtr, finalReq.size);
+    FixedString_Append_e00b0(out, finalPtr, finalReq.size);
 
-    return a1;
+    return out;
 }

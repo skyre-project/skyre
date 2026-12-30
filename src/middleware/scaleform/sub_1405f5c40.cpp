@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_1405f5c40_a1) == 0x10, "Struct_1405f5c40_a1 layout")
 }
 extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_AddWithText(char* self, unsigned a2, void* a3, void* a4, const char* src);  // 1405f72e0
-extern "C" long long BNETRequester_OnRequestDone_fa8a0(int a1, long long key, long long a3);  // 1405fa8a0
-extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_ReleaseId(char* self, char* a2, char* a3);  // 1412568c0
+extern "C" long long BNETRequester_OnRequestDone_fa8a0(int requestKind, long long key, long long responseCtx);  // 1405fa8a0
+extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_ReleaseId(char* self, char* a2, char* callbackHolder);  // 1412568c0
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" char DAT_141900148[];

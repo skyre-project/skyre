@@ -16,16 +16,17 @@ static_assert(sizeof(Struct_140c3cd10_loadedBuffer) == 0x28, "Struct_140c3cd10_l
 extern "C" void* hkPackfileSectionHeader_getExports(hkPackfileSectionHeader*, void*, void*);  // 140ca15f0
 extern "C" void* hkPackfileSectionHeader_getImports(hkPackfileSectionHeader*, void*, void*);  // 140ca16d0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140c3cd10(Struct_140c3cd10_loadedBuffer* loadedBuffer /* name src: FO4_PDB */, __int64 expOut /* name src: FO4_PDB */, __int64 impOut /* name src: FO4_PDB */) {
     int index = 0;
     __int64 result;
     if (loadedBuffer->unk20 > 0) {
         __int64 offset = 0;
         do {
-            hkPackfileSectionHeader* v8 = (hkPackfileSectionHeader*)(offset + loadedBuffer->unk18);
-            char* sectionBegin = (char*)loadedBuffer + v8->absoluteDataStart;
-            hkPackfileSectionHeader_getExports(v8, sectionBegin, (void*)expOut);
-            result = (__int64)hkPackfileSectionHeader_getImports(v8, sectionBegin, (void*)impOut);
+            hkPackfileSectionHeader* section = (hkPackfileSectionHeader*)(offset + loadedBuffer->unk18);
+            char* sectionBegin = (char*)loadedBuffer + section->absoluteDataStart;
+            hkPackfileSectionHeader_getExports(section, sectionBegin, (void*)expOut);
+            result = (__int64)hkPackfileSectionHeader_getImports(section, sectionBegin, (void*)impOut);
             ++index;
             offset += 0x30;
         } while (index < loadedBuffer->unk20);

@@ -5,14 +5,14 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1413e2410(void** a1, long long capacity /* src: GUESS (medium) */) {
-    unsigned long long size = (char*)a1[1] - (char*)a1[0];
+extern "C" void* sub_1413e2410(void** self /* src: GUESS (medium) */, long long capacity /* src: GUESS (medium) */) {
+    unsigned long long size = (char*)self[1] - (char*)self[0];
     unsigned long long n = (unsigned long long)capacity << 5;
     try {
         void* newbuf = ((void* (*)(unsigned long long))g_bnet_ModDetails_dtor_pItem)(n);
-        unsigned long long* src = (unsigned long long*)a1[0];
+        unsigned long long* src = (unsigned long long*)self[0];
         unsigned long long* dst = (unsigned long long*)newbuf;
-        unsigned long long* end = (unsigned long long*)a1[1];
+        unsigned long long* end = (unsigned long long*)self[1];
         if (src != end) {
             do {
                 dst[0] = src[0];
@@ -23,13 +23,13 @@ extern "C" void* sub_1413e2410(void** a1, long long capacity /* src: GUESS (medi
                 dst += 4;
             } while (src != end);
         }
-        void* old = a1[0];
+        void* old = self[0];
         if (old && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(old);
-        a1[0] = newbuf;
-        a1[1] = (char*)newbuf + (size & 0xFFFFFFFFFFFFFFE0ULL);
-        a1[2] = (char*)newbuf + n;
-        return a1[2];
+        self[0] = newbuf;
+        self[1] = (char*)newbuf + (size & 0xFFFFFFFFFFFFFFE0ULL);
+        self[2] = (char*)newbuf + n;
+        return self[2];
     } catch (...) {
         throw;
     }

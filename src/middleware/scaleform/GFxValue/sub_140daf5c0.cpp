@@ -117,7 +117,7 @@ extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, GASFunctionRe
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
@@ -160,12 +160,12 @@ struct KeyValueRef {
 
 }  // namespace
 
-extern "C" GASFunctionRef* sub_140daf5c0(GASFunctionRef* src /* src: GUESS (medium) */, Struct_140daf5c0_a2* a2) {
+extern "C" GASFunctionRef* sub_140daf5c0(GASFunctionRef* src /* src: GUESS (medium) */, Struct_140daf5c0_a2* globalContext /* src: GUESS (medium) */) {
     ContextRef ctx;
-    ctx.ptr = a2;
+    ctx.ptr = globalContext;
     ctx.flags = 8;
 
-    void* heap = a2->pHeap;
+    void* heap = globalContext->pHeap;
     typedef void*(__fastcall * AllocFn)(void*, size_t, uintptr_t);
     void** ctorObj = (void**)(*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
     if (ctorObj) {
@@ -181,10 +181,10 @@ extern "C" GASFunctionRef* sub_140daf5c0(GASFunctionRef* src /* src: GUESS (medi
     *(void**)&src->Function = ctorObj;
     src->LocalFrame = 0;
 
-    void* heap2 = a2->pHeap;
+    void* heap2 = globalContext->pHeap;
     Struct_140daf5c0_proto* proto = (Struct_140daf5c0_proto*)(*(AllocFn*)(*(char**)heap2 + 0x50))(heap2, 0xA8, 0);
     if (proto) {
-        Struct_140daf5c0_baseProto* baseProto = (Struct_140daf5c0_baseProto*)GASGlobalContext_GetPrototype((char*)a2, 1);
+        Struct_140daf5c0_baseProto* baseProto = (Struct_140daf5c0_baseProto*)GASGlobalContext_GetPrototype((char*)globalContext, 1);
         GASObject_ctor_10ff0((Obj*)proto, &ctx.ptr);
         proto->__vftable = vtbl_141a327d8;
         proto->objectInterfaceVtable = vtbl_141a32820;
@@ -269,7 +269,7 @@ extern "C" GASFunctionRef* sub_140daf5c0(GASFunctionRef* src /* src: GUESS (medi
     h = h * 65599 + kb[1];
     h = h * 65599 + kb[0];
 
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&a2->unk500, &a2->unk500, (void**)&kv, h);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&globalContext->unk500, &globalContext->unk500, (void**)&kv, h);
 
     if (protoRef) {
         uint32_t rc = protoRef->unk10;
@@ -279,16 +279,16 @@ extern "C" GASFunctionRef* sub_140daf5c0(GASFunctionRef* src /* src: GUESS (medi
         }
     }
 
-    Struct_140daf5c0_globalObj* globalObj = (Struct_140daf5c0_globalObj*)a2->FlashGeomPackage;
+    Struct_140daf5c0_globalObj* globalObj = (Struct_140daf5c0_globalObj*)globalContext->FlashGeomPackage;
     unsigned char setFlags = 0;
     Struct_140daf5c0_globalVtbl* globalVtbl = globalObj->unk20;
     ValueSlot fnVal;
     unsigned char* valPtr = GASValue_ctor_0baa0((unsigned char*)&fnVal, src);
     typedef void(__fastcall * SetMemberFn)(char*, void*, char*, unsigned char*, unsigned char*);
     (*(SetMemberFn*)globalVtbl->unk50)(
-        a2->FlashGeomPackage + 0x20,
+        globalContext->FlashGeomPackage + 0x20,
         &ctx,
-        (char*)&a2->unk80,
+        (char*)&globalContext->unk80,
         valPtr,
         &setFlags);
     GASValue_dtor((char*)&fnVal);

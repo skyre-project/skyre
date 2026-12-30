@@ -19,6 +19,7 @@ extern "C" void Json_Reader_ErrorInfo_dtor(void* p);  // 140a7c700
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a7f880(Struct_140a7f880_a1* self /* src: GUESS (medium) */) {
     uint64_t i = self->unk20;
     while (i) {
@@ -30,9 +31,9 @@ extern "C" void sub_140a7f880(Struct_140a7f880_a1* self /* src: GUESS (medium) *
     uint64_t unk10 = self->unk10;
     while (unk10) {
         --unk10;
-        uint64_t v6 = ((uint64_t*)self->unk08)[unk10];
-        if (v6)
-            ((void (*)(void*))operator_delete_sized)((void*)v6);
+        uint64_t block = ((uint64_t*)self->unk08)[unk10];
+        if (block)
+            ((void (*)(void*))operator_delete_sized)((void*)block);
     }
     uint64_t unk08 = self->unk08;
     if (unk08) {

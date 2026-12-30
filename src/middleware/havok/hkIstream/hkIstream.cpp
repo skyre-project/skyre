@@ -30,33 +30,34 @@ extern "C" char DAT_141820b98[];
 
 // sub_140c59d20  name: hkIstream::hkIstream  // src: EXE (RTTI hkIstream; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140c59d20: hkIstream ctor (vptr, flags=0x1ffff, stores arg at +0x10, calls sub_140aa26b0(arg), returns this)
-void* hkIstream::ctor(char* a2) {
+void* hkIstream::ctor(char* reader /* src: GUESS (high) */) {
     SKD_FN(140c59d20);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
     *(void**)this = hkIstream_vftable;
-    *(char**)&this->streamReader = a2;
-    hkReferencedObject_AddReference(a2);
+    *(char**)&this->streamReader = reader;
+    hkReferencedObject_AddReference(reader);
     return this;
 }
 
 // sub_140c59da0  name: hkIstream::hkIstream  // src: EXE (RTTI hkIstream; stores its vtable into this last (constructor), in no vtable slot)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140c59da0: construct hkIstream-like wrapper; alloc 0x28 via TLS manager, init via sub_140cba4d0.
-void* hkIstream::ctor_59da0(void* a2, unsigned int memSize /* src: GUESS (medium) */) {
+void* hkIstream::ctor_59da0(void* buffer /* src: GUESS (high) */, unsigned int memSize /* src: GUESS (medium) */) {
     SKD_FN(140c59da0);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
     *(void**)this = vtbl_141a171a8;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = tls->heap;
-    hkMemoryStreamReader* v7 = (hkMemoryStreamReader*)mgr->blockAlloc(0x28);
-    v7->memSizeAndFlags = 0x28;
-    hkMemoryStreamReader* r = hkMemoryStreamReader_ctor(v7, a2, memSize, 2);
+    hkMemoryStreamReader* readerMem = (hkMemoryStreamReader*)mgr->blockAlloc(0x28);
+    readerMem->memSizeAndFlags = 0x28;
+    hkMemoryStreamReader* r = hkMemoryStreamReader_ctor(readerMem, buffer, memSize, 2);
     this->streamReader = r;
     return this;
 }
 
 // sub_140c59e30  name: hkIstream::hkIstream  // src: EXE (RTTI hkIstream; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140c59e30: hkIstream ctor - sets vtable/flags, allocates 0x28-byte TLS-backed buffer, wraps it via sub_140ab6580.
-char* hkIstream::ctor_59e30(char* a2) {
+char* hkIstream::ctor_59e30(char* source /* src: GUESS (medium) */) {
     SKD_FN(140c59e30);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
     *(char**)this = hkIstream_vftable;
@@ -64,7 +65,7 @@ char* hkIstream::ctor_59e30(char* a2) {
     hkMemoryAllocator* obj = tls->heap;
     Struct_140c59e30_mem* mem = (Struct_140c59e30_mem*)(char*)obj->blockAlloc(0x28);
     mem->unk08 = 0x28;
-    *(char**)&this->streamReader = hkMemoryTrackStreamReader_ctor((char*)mem, a2, (char*)2, nullptr);
+    *(char**)&this->streamReader = hkMemoryTrackStreamReader_ctor((char*)mem, source, (char*)2, nullptr);
     return (char*)this;
 }
 

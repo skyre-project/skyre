@@ -92,7 +92,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" int hkMapBase_findKey(Map* m, unsigned long long key);  // 140aa6700
 extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
-extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* startClass);  // 140ab1720
 extern "C" void hkbBehaviorGraph_setEventIdMap(char* self, void* p);  // 140acd790
 extern "C" void hkbBehaviorGraph_setAttributeIdMap(char* self, void* p);  // 140acd7e0
 extern "C" void hkbBehaviorGraph_setVariableIdMap(char* self, void* p);  // 140acd830
@@ -100,10 +100,10 @@ extern "C" void hkbClipGenerator_setAnimationControl(char* self, void* p);  // 1
 extern "C" void hkbUtils_collectNodesLeafFirst(void* node, void* graph, void* flags, void* nodeInfos, long long context);  // 140aef720
 extern "C" long long* hkaDefaultAnimationControl_ctor_f5ca0(long long* self, long long a, char flag, unsigned c);  // 140bf5ca0
 
-extern "C" void sub_140b2d560(Struct_140b2d560_a1* graph /* src: GUESS (medium) */, char* a2, Map* a3) {
-    char* dst = a2;
-    if (hkMapBase_findKey(a3, (unsigned long long)graph) > ((Struct_140b2d560_a3*)a3)->unk0C) {
-        hkMapBase_insert_a6a60(a3, hkContainerHeapAllocator_s_alloc, (unsigned long long)graph, 1);
+extern "C" void sub_140b2d560(Struct_140b2d560_a1* graph /* src: GUESS (medium) */, char* dstBase /* src: GUESS (medium) */, Map* visited /* src: GUESS (medium) */) {
+    char* dst = dstBase;
+    if (hkMapBase_findKey(visited, (unsigned long long)graph) > ((Struct_140b2d560_a3*)visited)->unk0C) {
+        hkMapBase_insert_a6a60(visited, hkContainerHeapAllocator_s_alloc, (unsigned long long)graph, 1);
         hkbBehaviorGraph_setEventIdMap(dst, graph->unkB8);
         hkbBehaviorGraph_setAttributeIdMap(dst, graph->unkC0);
         hkbBehaviorGraph_setVariableIdMap(dst, graph->unkC8);
@@ -138,7 +138,7 @@ extern "C" void sub_140b2d560(Struct_140b2d560_a1* graph /* src: GUESS (medium) 
                         long long* cloned = hkaDefaultAnimationControl_ctor_f5ca0((long long*)allocated, subObj->unk38, 1, 0xFFFFFFFFu);
                         hkbClipGenerator_setAnimationControl(dstMember, cloned);
                         hkReferencedObject_RemoveReference((RefObj*)cloned);
-                        dst = a2;
+                        dst = dstBase;
                     }
                 } else if (*hkClass_isSuperClass(hkbSequenceClass, &tmp1, typeInfo)) {
                     Struct_140b2d560_memberPtr* memberPtr = (Struct_140b2d560_memberPtr*)((Struct_140b2d560_data*)((char*)arr.data + offset))->unk50;
@@ -160,11 +160,11 @@ extern "C" void sub_140b2d560(Struct_140b2d560_a1* graph /* src: GUESS (medium) 
                         hkReferencedObject_RemoveReference(oldA0);
                     dstMember->unkA0 = refA0;
 
-                    dst = a2;
+                    dst = dstBase;
                 } else if (*hkClass_isSuperClass(hkbBehaviorGraphClass, &tmp2, typeInfo)) {
                     char* memberPtr = ((Struct_140b2d560_data*)((char*)arr.data + offset))->unk50;
                     char* dstMember = dst + (*(int*)&((Struct_140b2d560_data*)((char*)arr.data + offset))->unk50 - (int)(intptr_t)graph);
-                    sub_140b2d560((Struct_140b2d560_a1*)memberPtr, dstMember, a3);
+                    sub_140b2d560((Struct_140b2d560_a1*)memberPtr, dstMember, visited);
                 }
 
                 offset += 0x90;

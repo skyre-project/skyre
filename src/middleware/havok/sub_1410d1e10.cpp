@@ -9,6 +9,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkbParticleSystemEventPayload* sub_1410d1e10(hkbParticleSystemEventPayload* self, char flags) {
     *(void**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
@@ -18,13 +19,13 @@ extern "C" hkbParticleSystemEventPayload* sub_1410d1e10(hkbParticleSystemEventPa
         return self;
     }
     unsigned short sz = self->memSizeAndFlags;
-    unsigned int v4;
+    unsigned int allocSize;
     if (sz == 0xFFFF)
-        v4 = 0x50;
+        allocSize = 0x50;
     else
-        v4 = sz;
+        allocSize = sz;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, allocSize);
     return self;
 }

@@ -41,12 +41,13 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140db8170(GASFnCall* self /* src: GUESS (medium) */) {
     if (self->NArgs >= 1) {
-        char* v2 = (char*)GASFnCall_Arg((char*)self, 0);
-        long long listener = GASValue_ToObjectInterface(v2, (long long)self->Env);
+        char* argumentSlot = (char*)GASFnCall_Arg((char*)self, 0);
+        long long listener = GASValue_ToObjectInterface(argumentSlot, (long long)self->Env);
         char* thisPtr = (char*)self->ThisPtr;
-        long long v5 = listener;
+        long long listenerRef = listener;
         GASEnvironment* environment = self->Env;
         if (thisPtr && listener) {
             char buffer[0x20];
@@ -64,7 +65,7 @@ extern "C" void sub_140db8170(GASFnCall* self /* src: GUESS (medium) */) {
                         if (unk78) {
                             do {
                                 char* existingListener = (char*)((long long*)listenerValue->unk70)[index];
-                                if (existingListener && GASValue_ToObjectInterface(existingListener, (long long)environment) == v5) {
+                                if (existingListener && GASValue_ToObjectInterface(existingListener, (long long)environment) == listenerRef) {
                                     found = true;
                                     break;
                                 }
@@ -74,7 +75,7 @@ extern "C" void sub_140db8170(GASFnCall* self /* src: GUESS (medium) */) {
                         if (!found) {
                             char storage[0x20];
                             storage[0] = 0;
-                            GASValue_SetAsObjectInterface(storage, v5);
+                            GASValue_SetAsObjectInterface(storage, listenerRef);
                             GASArrayObject_PushBack_6cd40((char*)listenerValue, storage);
                             GASValue_dtor(storage);
                         }

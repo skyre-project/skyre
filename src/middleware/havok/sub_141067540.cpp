@@ -169,23 +169,24 @@ typedef void* (*Alloc8)(void*, int);
 typedef void (*Free20)(void*, void*, unsigned);
 }  // namespace
 
-extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUESS (medium) */, bhkCharacterControllerCinfo* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUESS (medium) */, bhkCharacterControllerCinfo* cinfo /* src: GUESS (low) */) {
     unsigned savedTag = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x36;
     alignas(16) char tmp0[16];
     for (unsigned i = 0; i < 2; ++i)
-        setRef(ARRAY_ELEMENT(char*, (&controller->shapes[0]), i), ((char**)(&a2->shapes[0]))[(int64_t)(int)i]);
+        setRef(ARRAY_ELEMENT(char*, (&controller->shapes[0]), i), ((char**)(&cinfo->shapes[0]))[(int64_t)(int)i]);
     int slot = 0;
-    if ((int64_t)a2->niShape == 0) slot = *(int*)&a2->unk58;
+    if ((int64_t)cinfo->niShape == 0) slot = *(int*)&cinfo->unk58;
     if (controller->currentShapeIndex != slot && slot < 2 && ((int64_t*)(&controller->shapes[0]))[(int64_t)slot] != 0) {
         controller->currentShapeIndex = slot;
         (*(Vf10*)(*(char**)controller + 0x10))((char*)controller, tmp0, 0);
         char* r = bhkCharacterController_GetCurrentShape((char*)controller);
         sub_141067bd0((char*)controller, r, tmp0);
     }
-    float cur = ((float (*)(bhkCharacterControllerCinfo*))(*(const bhkCharacterControllerCinfo_vtbl**)a2)->GetContactAngleSensitivityImpl)(a2);
-    if (cur < controller->radius) ((bhkCharacterControllerCinfo*)a2)->SetContactAngleSensitivityImpl();
-    if (((Struct_141067540_a2*)a2)->unkA1) {
+    float cur = ((float (*)(bhkCharacterControllerCinfo*))(*(const bhkCharacterControllerCinfo_vtbl**)cinfo)->GetContactAngleSensitivityImpl)(cinfo);
+    if (cur < controller->radius) ((bhkCharacterControllerCinfo*)cinfo)->SetContactAngleSensitivityImpl();
+    if (((Struct_141067540_a2*)cinfo)->unkA1) {
         alignas(16) char desc[0x70];  // rbp-0x80 .. rbp-0x10
         alignas(16) char tmp1[0x68];
         *(int64_t*)&((Struct_141067540_desc*)desc)->unk18 = 0;
@@ -200,27 +201,27 @@ extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUE
         *(float*)(desc + 0x30) = 1.0f;
         *(float*)(desc + 0x44) = 1.0f;
         *(__m128*)&((Struct_141067540_desc*)desc)->unk60[0] = _mm_setzero_ps();
-        *(unsigned*)(desc + 0x00) = (a2->colFilter & 0xffffff80u) | 0x23;
+        *(unsigned*)(desc + 0x00) = (cinfo->colFilter & 0xffffff80u) | 0x23;
         *(int64_t*)(desc + 0x08) = 0;
-        BSFadeNode* shapeSrc = (BSFadeNode*)(char*)a2->object;
-        float v13;
+        BSFadeNode* shapeSrc = (BSFadeNode*)(char*)cinfo->object;
+        float shapeRadius;
         if (shapeSrc) {
-            v13 = shapeSrc->worldBound.radius;
+            shapeRadius = shapeSrc->worldBound.radius;
         } else {
             (*(Vf10*)(*(char**)controller + 0x10))((char*)controller, tmp1, 0);
-            v13 = kFloat_1_copy10;
-            shapeSrc = (BSFadeNode*)(char*)a2->object;
+            shapeRadius = kFloat_1_copy10;
+            shapeSrc = (BSFadeNode*)(char*)cinfo->object;
         }
-        if (!(v13 > 0.0f)) v13 = kFloat_1_copy10;
+        if (!(shapeRadius > 0.0f)) shapeRadius = kFloat_1_copy10;
         float hx = g_Explosion_TestExplosionUnderWater_float;
         float hy = g_Explosion_TestExplosionUnderWater_float_2;
         float hz = g_Explosion_TestExplosionUnderWater_float_3;
         BSBound* ext = (BSBound*)BSBound_Find(shapeSrc);
         if (ext) {
-            float s = *(float*)&a2->scale;
+            float s = *(float*)&cinfo->scale;
             hz = (s * ext->extents.z) * kSqrt2;
             hx = (s * ext->extents.x) * kSqrt2;
-            hy = v13 * kFloat_0p7071068;
+            hy = shapeRadius * kFloat_0p7071068;
         }
         alignas(16) __m128 he = _mm_set_ps(0.0f, hz * kFloat_0p0142875, hy * kFloat_0p0142875, hx * kFloat_0p0142875);
         hkMemoryRouter* blk = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -250,18 +251,18 @@ extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUE
             (*(Free20*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, *(void**)&((Struct_141067540_desc*)desc)->unk18,
                                                                            (*(unsigned*)&((Struct_141067540_desc*)desc)->unk24 & 0x3fffffff) * 8);
     }
-    alignas(16) __m128 v43[2];
+    alignas(16) __m128 boundsPair[2];
     alignas(16) __m128 box[2];
     alignas(16) __m128 tmpBox[2];
     __m128 mn = *(__m128*)kVec4_Zero_copy2;
     __m128 mx = mn;
-    v43[0] = mn;
-    v43[1] = mn;
+    boundsPair[0] = mn;
+    boundsPair[1] = mn;
     bhkRefObject* rs = (bhkRefObject*)bhkCharacterController_GetCurrentShape((char*)controller);
     if (rs) {
         Struct_141067540_rb* rb = (Struct_141067540_rb*)rs->referencedObject;
         if (rb) {
-            (*(Vf38*)(*(char**)rb + 0x38))((char*)rb, hkTransformIdentity, 0.0f, v43);
+            (*(Vf38*)(*(char**)rb + 0x38))((char*)rb, hkTransformIdentity, 0.0f, boundsPair);
             if ((char)controller->hasBumper != 0 && rb->unk18 == 9) {
                 int64_t cnt = ((Struct_141067540_referencedObject*)rs->referencedObject)->unk38;
                 int64_t off = 0;
@@ -280,8 +281,8 @@ extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUE
                     mx = _mm_max_ps(mx, tmpBox[1]);
                 }
             } else {
-                mn = v43[0];
-                mx = v43[1];
+                mn = boundsPair[0];
+                mx = boundsPair[1];
             }
         }
     }
@@ -291,7 +292,7 @@ extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUE
     c1 = _mm_add_ps(_mm_mul_ps(c1, H), *(__m128*)&controller->direction);
     storeK((char*)&controller->collisionBound.center.x, c1);
     storeK((char*)&controller->collisionBound.extents.x, e1);
-    __m128 lo = v43[0], hi = v43[1];
+    __m128 lo = boundsPair[0], hi = boundsPair[1];
     __m128 c2 = _mm_add_ps(hi, lo);
     __m128 e2v = _mm_mul_ps(_mm_sub_ps(hi, lo), H);
     c2 = _mm_add_ps(_mm_mul_ps(c2, H), *(__m128*)&controller->direction);

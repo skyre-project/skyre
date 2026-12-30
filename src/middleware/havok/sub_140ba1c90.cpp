@@ -38,44 +38,45 @@ extern "C" __int64 sub_140b5b4a0(void* a, void* b);
 extern "C" void hkpPhysicsSystem_ctor(void* p);  // 140b7a3a0
 extern "C" void hkpSaveContactPointsUtil_saveContactPoints_a9390(void* a, void* b, void* c);  // 140ba9390
 
-extern "C" __int64 sub_140ba1c90(hkpPhysicsData* a1, hkpWorld* world /* src: GUESS (medium) */, bool saveContactPoints /* src: GUESS (low) */) {
-    hkpPhysicsData* self = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140ba1c90(hkpPhysicsData* physData /* src: GUESS (medium) */, hkpWorld* world /* src: GUESS (medium) */, bool saveContactPoints /* src: GUESS (low) */) {
+    hkpPhysicsData* self = physData;
     __int64 result;
     if (!(void*)self->worldCinfo) {
         Struct_140ba1c90_tls* tls = (Struct_140ba1c90_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        Struct_140ba1c90_v7* v7 = (Struct_140ba1c90_v7*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x100);
-        v7->unk08 = 0x100;
-        *(void**)&self->worldCinfo = hkpWorldCinfo_ctor_4dfa0((char*)v7);
+        Struct_140ba1c90_v7* cinfoRec = (Struct_140ba1c90_v7*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x100);
+        cinfoRec->unk08 = 0x100;
+        *(void**)&self->worldCinfo = hkpWorldCinfo_ctor_4dfa0((char*)cinfoRec);
     }
     _ReadWriteBarrier();
     hkpWorld_getCinfo(world, (void*)self->worldCinfo);
     result = sub_140b5b4a0(world, (long long*)&self->systems.data);
     if (saveContactPoints) {
-        // splitlocal_fix: retail stack record rsp+0x20..0x30 {v14 +0x0, v15 +0x8} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x20..0x30 {scratchCh +0x0, scratchWord +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v14[0x0 + 0x10];
         using slf_v14_t0 = char[8];
-        slf_v14_t0& v14 = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x0 + 0x0);
-        static_assert(sizeof(slf_v14_t0) <= 0x8, "splitlocal_fix: v14 overruns its retail slot");
+        slf_v14_t0& scratchCh = *reinterpret_cast<slf_v14_t0*>(slf_v14 + 0x0 + 0x0);
+        static_assert(sizeof(slf_v14_t0) <= 0x8, "splitlocal_fix: scratchCh overruns its retail slot");
         using slf_v14_t1 = __int64;
-        slf_v14_t1& v15 = *reinterpret_cast<slf_v14_t1*>(slf_v14 + 0x0 + 0x8);
-        static_assert(sizeof(slf_v14_t1) <= 0x8, "splitlocal_fix: v15 overruns its retail slot");
-        v14[0] = 0;
-        v15 = 0;
+        slf_v14_t1& scratchWord = *reinterpret_cast<slf_v14_t1*>(slf_v14 + 0x0 + 0x8);
+        static_assert(sizeof(slf_v14_t1) <= 0x8, "splitlocal_fix: scratchWord overruns its retail slot");
+        scratchCh[0] = 0;
+        scratchWord = 0;
         Struct_140ba1c90_tls* tls = (Struct_140ba1c90_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkpPhysicsSystemWithContacts* v10 = (hkpPhysicsSystemWithContacts*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x78);
-        v10->memSizeAndFlags = 0x78;
-        hkpPhysicsSystem_ctor(v10);
-        *(void**)v10 = hkpPhysicsSystemWithContacts_vftable;
-        v10->contacts.data = 0;
-        v10->contacts.size = 0;
-        v10->contacts.capacityAndFlags = 0x80000000;
-        hkpSaveContactPointsUtil_saveContactPoints_a9390(v14, world, v10);
-        v10->active = 0;
+        hkpPhysicsSystemWithContacts* contSys = (hkpPhysicsSystemWithContacts*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x78);
+        contSys->memSizeAndFlags = 0x78;
+        hkpPhysicsSystem_ctor(contSys);
+        *(void**)contSys = hkpPhysicsSystemWithContacts_vftable;
+        contSys->contacts.data = 0;
+        contSys->contacts.size = 0;
+        contSys->contacts.capacityAndFlags = 0x80000000;
+        hkpSaveContactPointsUtil_saveContactPoints_a9390(scratchCh, world, contSys);
+        contSys->active = 0;
         if (self->systems.size == (self->systems.capacityAndFlags & 0x3FFFFFFF))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)(long long*)&self->systems.data, 8);
         int idx = self->systems.size;
         result = (long long)self->systems.data;
-        ((void**)result)[idx] = v10;
+        ((void**)result)[idx] = contSys;
         (self->systems.size)++;
     }
     return result;

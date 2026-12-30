@@ -93,7 +93,7 @@ struct FixedStr : Base {
 };
 }
 
-extern "C" FixedStr* sub_14128b220(FixedStr* a1, FixedStr* a2) {
-    __assume(a1 != 0);
-    return new (a1) FixedStr(a2);
+extern "C" FixedStr* sub_14128b220(FixedStr* dest /* src: GUESS (high) */, FixedStr* source /* src: GUESS (high) */) {
+    __assume(dest != 0);
+    return new (dest) FixedStr(source);
 }

@@ -12,9 +12,9 @@ struct Struct_141251e50_a1 {
 };
 static_assert(sizeof(Struct_141251e50_a1) == 0x10, "Struct_141251e50_a1 layout");
 }
-extern "C" long long sub_141251e50(Struct_141251e50_a1* a1, PathingStreamLoadGame* arStream /* name src: FO4_PDB */) {
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, a1);
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, &a1->unk04);
-    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, &a1->unk08);
-    return ((long long (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, &a1->unk0C);
+extern "C" long long sub_141251e50(Struct_141251e50_a1* self /* src: GUESS (medium) */, PathingStreamLoadGame* arStream /* name src: FO4_PDB */) {
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, self);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, &self->unk04);
+    ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, &self->unk08);
+    return ((long long (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(arStream))->DoRead_1)(arStream, &self->unk0C);
 }

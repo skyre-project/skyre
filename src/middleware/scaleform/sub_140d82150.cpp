@@ -102,7 +102,7 @@ extern "C" unsigned long long* GString_ToLower(unsigned long long* srcStr, unsig
 extern "C" void GFxResource_AddRef_077d0(void* self);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
-extern "C" bool GFxMovieDefImpl_GetExportedResource(GFxMovieDefImpl* a1, void** pdata, unsigned long long a3, void* a4);  // 140d7f870
+extern "C" bool GFxMovieDefImpl_GetExportedResource(GFxMovieDefImpl* movieDef, void** pdata, unsigned long long bindKey, void* skipMovie);  // 140d7f870
 extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* self, char* handle, unsigned* id);  // 140d80f70
 extern "C" long long GArray_GPtr_GFxMovieDefImpl_PushBack(long long* self, long long* movie);  // 140d81970
 extern "C" void sub_140d81ef0(Struct_140d81ef0* self, void* pheapAddr, unsigned long long newCapacity);
@@ -133,10 +133,10 @@ extern "C" void sub_140d82150(GFxMovieDefImpl__BindTaskData* self, Struct_140d82
     unsigned int symbolIndex = 0;
     unsigned int rid;
     ResBindingPair resBindingPair;
-    ResBindingPair v41;
+    ResBindingPair bindingPair;
     HandleOut phandle;
-    long long v38;
-    unsigned long long v37;
+    long long movieRef;
+    unsigned long long lowerName;
 
     if (pimport->unk08 > 0) {
         uint64_t wideSymbolIndex = 0;
@@ -182,8 +182,8 @@ extern "C" void sub_140d82150(GFxMovieDefImpl__BindTaskData* self, Struct_140d82
             EnterCriticalSection((LPCRITICAL_SECTION)&self->ImportSourceLock);
             if (pdefImpl)
                 GFxResource_AddRef_077d0(pdefImpl);
-            v38 = (long long)pdefImpl;
-            GArray_GPtr_GFxMovieDefImpl_PushBack((long long*)&self->ImportSourceMovies_Data, &v38);
+            movieRef = (long long)pdefImpl;
+            GArray_GPtr_GFxMovieDefImpl_PushBack((long long*)&self->ImportSourceMovies_Data, &movieRef);
             if (pdefImpl)
                 GFxResource_Release_07fb0((void**)pdefImpl);
             LeaveCriticalSection((LPCRITICAL_SECTION)&self->ImportSourceLock);
@@ -197,8 +197,8 @@ extern "C" void sub_140d82150(GFxMovieDefImpl__BindTaskData* self, Struct_140d82
 AFTER_LOCK:
     bool wasInList = false;
     recursive = 0;
-    GString_ToLower(&pimport->unk18, &v37);
-    if (crt_strstr_a97e6(((GString__DataDesc*)(v37 & ~3ULL))->Data, "_glyphs")) {
+    GString_ToLower(&pimport->unk18, &lowerName);
+    if (crt_strstr_a97e6(((GString__DataDesc*)(lowerName & ~3ULL))->Data, "_glyphs")) {
         wasInList = true;
         recursive = 1;
         if (pdefImpl)
@@ -246,11 +246,11 @@ AFTER_LOCK:
                     Struct_140d82150_v25* importedFont = (Struct_140d82150_v25*)unk18->unk08;
                     if ((*(int (**)(void*))(importedFont->unk00)->unk70)(importedFont)) {
                         unsigned int unk1C = importedFont->unk1C;
-                        const char* v31 = (*(const char* (**)(void*))(importedFont->unk00)->unk78)(importedFont);
+                        const char* fontName = (*(const char* (**)(void*))(importedFont->unk00)->unk78)(importedFont);
                         unsigned int styleMask = (unk1C & 0x300) ? 0x303u : 3u;
                         if ((unk08->unk1C & styleMask) == (unk1C & 0x303u)) {
-                            const char* v32 = (*(const char* (**)(void*))(unk08->unk00)->unk78)(unk08);
-                            if (((int (*)(const char*, const char*))GString_CompareNoCase)(v32, v31) == 0)
+                            const char* candidateName = (*(const char* (**)(void*))(unk08->unk00)->unk78)(unk08);
+                            if (((int (*)(const char*, const char*))GString_CompareNoCase)(candidateName, fontName) == 0)
                                 break;
                         }
                     }
@@ -260,26 +260,26 @@ AFTER_LOCK:
                 }
                 unsigned int unk10 = unk18->unk10;
                 GFxResourceBinding* resourceBinding = (GFxResourceBinding*)((Struct_140d82150_unk38*)(*(void**)&pdefImpl->pBindData))->unk30;
-                v41.res = nullptr;
-                v41.bind = nullptr;
+                bindingPair.res = nullptr;
+                bindingPair.bind = nullptr;
                 void* res;
                 if (resourceBinding->Frozen && unk10 < resourceBinding->ResourceCount) {
                     ResBindingPair* bindingEntry = &((ResBindingPair*)resourceBinding->pResources)[(uint64_t)unk10];
                     if (bindingEntry->res)
                         GFxResource_AddRef_077d0(bindingEntry->res);
-                    if (v41.res)
-                        GFxResource_Release_07fb0((void**)v41.res);
+                    if (bindingPair.res)
+                        GFxResource_Release_07fb0((void**)bindingPair.res);
                     res = bindingEntry->res;
-                    v41.res = res;
-                    v41.bind = bindingEntry->bind;
+                    bindingPair.res = res;
+                    bindingPair.bind = bindingEntry->bind;
                 } else {
-                    GFxResourceBinding_GetResourceData_Locked_153d0(resourceBinding, &v41.res, unk10);
-                    res = v41.res;
+                    GFxResourceBinding_GetResourceData_Locked_153d0(resourceBinding, &bindingPair.res, unk10);
+                    res = bindingPair.res;
                 }
                 if (res) {
-                    GFxResourceBinding_SetBindData((Obj*)&self->ResourceBinding_pHeap, fontNode->unk10, &v41.res);
-                    if (v41.res)
-                        GFxResource_Release_07fb0((void**)v41.res);
+                    GFxResourceBinding_SetBindData((Obj*)&self->ResourceBinding_pHeap, fontNode->unk10, &bindingPair.res);
+                    if (bindingPair.res)
+                        GFxResource_Release_07fb0((void**)bindingPair.res);
                 }
             }
         NEXT_FONT:
@@ -287,7 +287,7 @@ AFTER_LOCK:
         }
     }
 
-    GString__DataDesc* strBuf = (GString__DataDesc*)(v37 & ~3ULL);
+    GString__DataDesc* strBuf = (GString__DataDesc*)(lowerName & ~3ULL);
     if (_InterlockedExchangeAdd((volatile long*)(int*)&strBuf->RefCount, -1) == 1) {
         GMemoryHeap* heap = GMemory_pGlobalHeap;
         heap->vtbl->Free(heap, strBuf);

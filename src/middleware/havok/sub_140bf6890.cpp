@@ -11,23 +11,24 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" __int64 sub_140bf6890(__int64 a1, char a2) {
-    hkReferencedObject* const self_ = (hkReferencedObject*)a1;
-    hkaDefaultAnimationControl_dtor_f5e50((void*)a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(__int64, unsigned int))crt_global_delete)(a1, 0xC0);
-        return a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" __int64 sub_140bf6890(__int64 self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkReferencedObject* const self_ = (hkReferencedObject*)self;
+    hkaDefaultAnimationControl_dtor_f5e50((void*)self);
+    if ((deleteFlags & 1) == 0)
+        return self;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(__int64, unsigned int))crt_global_delete)(self, 0xC0);
+        return self;
     }
-    unsigned short v4 = self_->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0xC0;
+    unsigned short storedSize = self_->memSizeAndFlags;
+    unsigned int blockSize;
+    if (storedSize == 0xFFFF)
+        blockSize = 0xC0;
     else
-        v5 = v4;
+        blockSize = storedSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree((void*)a1, v5);
-    return a1;
+    obj->blockFree((void*)self, blockSize);
+    return self;
 }

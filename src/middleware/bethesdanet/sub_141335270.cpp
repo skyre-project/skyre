@@ -4,33 +4,34 @@
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void std_vector_Xlen_3c710(long long* self);  // 14133c710
 
-extern "C" long long* sub_141335270(long long* a1, long long* a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long* sub_141335270(long long* dest /* src: GUESS (high) */, long long* source /* src: GUESS (high) */) {
     unsigned long long i = 0;
-    a1[0] = 0;
-    a1[1] = 0;
-    a1[2] = 0;
-    long long n = (a2[1] - a2[0]) >> 3;
+    dest[0] = 0;
+    dest[1] = 0;
+    dest[2] = 0;
+    long long n = (source[1] - source[0]) >> 3;
     if (n) {
         if ((unsigned long long)n > 0x1FFFFFFFFFFFFFFFULL)
-            std_vector_Xlen_3c710(a1);
+            std_vector_Xlen_3c710(dest);
         long long bytes = 8 * n;
         long long* p = (long long*)g_bnet_ModDetails_dtor_pItem(bytes);
-        a1[0] = (long long)p;
-        a1[1] = (long long)p;
-        long long* v8 = (long long*)a1[0];
-        a1[2] = bytes + a1[0];
-        unsigned long long cnt = (unsigned long long)(a2[1] - a2[0] + 7) >> 3;
-        if (a2[0] > a2[1])
+        dest[0] = (long long)p;
+        dest[1] = (long long)p;
+        long long* cursor = (long long*)dest[0];
+        dest[2] = bytes + dest[0];
+        unsigned long long cnt = (unsigned long long)(source[1] - source[0] + 7) >> 3;
+        if (source[0] > source[1])
             cnt = 0;
         if (cnt) {
-            long long d = a2[0] - (long long)v8;
+            long long d = source[0] - (long long)cursor;
             do {
-                *v8 = *(long long*)((char*)v8 + d);
-                ++v8;
+                *cursor = *(long long*)((char*)cursor + d);
+                ++cursor;
                 ++i;
             } while (i != cnt);
         }
-        a1[1] = (long long)v8;
+        dest[1] = (long long)cursor;
     }
-    return a1;
+    return dest;
 }

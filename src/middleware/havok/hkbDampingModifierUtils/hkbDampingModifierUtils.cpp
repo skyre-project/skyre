@@ -1,5 +1,6 @@
 // hkbDampingModifierUtils: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/hkbDampingModifierUtils.h
+// locals: src: GUESS (confidence: low) (named from their use)
 #include "types/hkbDampingModifierUtils.h"
 #include "types/hkbDampingModifier.h"
 #include <xmmintrin.h>
@@ -23,17 +24,17 @@ void hkbDampingModifierUtils::modifyInternal(hkbDampingModifier* self /* src: GU
     if (self->enableVectorDamping) {
         __m128* q = (__m128*)self;  // src: GUESS (medium)
         __m128 laneDelta = _mm_sub_ps(q[7], q[8]);  // src: GUESS (low)
-        __m128 v0 = _mm_add_ps(q[9], laneDelta);
-        q[9] = v0;
+        __m128 lanePos = _mm_add_ps(q[9], laneDelta);
+        q[9] = lanePos;
         __m128 laneVel = _mm_sub_ps(laneDelta, q[0xa]);  // src: GUESS (low)
-        __m128 v1 = _mm_mul_ps(_mm_shuffle_ps(_mm_load_ss(&floats[0x54 / 4]), _mm_load_ss(&floats[0x54 / 4]), 0), v0);
+        __m128 lanePull = _mm_mul_ps(_mm_shuffle_ps(_mm_load_ss(&floats[0x54 / 4]), _mm_load_ss(&floats[0x54 / 4]), 0), lanePos);
         laneVel = _mm_mul_ps(laneVel, _mm_shuffle_ps(_mm_load_ss(&floats[0x58 / 4]), _mm_load_ss(&floats[0x58 / 4]), 0));
         __m128 w = _mm_mul_ps(_mm_shuffle_ps(_mm_load_ss(&floats[0x50 / 4]), _mm_load_ss(&floats[0x50 / 4]), 0), laneDelta);  // src: GUESS (low)
         w = _mm_add_ps(w, q[8]);
         q[8] = w;
-        v1 = _mm_add_ps(v1, w);
-        v1 = _mm_add_ps(v1, laneVel);
-        q[8] = v1;
+        lanePull = _mm_add_ps(lanePull, w);
+        lanePull = _mm_add_ps(lanePull, laneVel);
+        q[8] = lanePull;
         q[0xa] = laneDelta;
     }
 }

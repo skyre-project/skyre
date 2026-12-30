@@ -17,10 +17,10 @@ extern "C" int ParseFloatFromStringSpan(void* span, void* floatOut);  // 140cc13
 struct Opaque_140cc0e60_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140cc0e60_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140cc0e60_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_140cc0e60(Opaque_140cc0e60_a1* a1, Opaque_140cc0e60_a2* key /* src: GUESS (medium) */, Opaque_140cc0e60_a3* floatOut /* src: GUESS (medium) */) {
+extern "C" int sub_140cc0e60(Opaque_140cc0e60_a1* parser /* src: GUESS (high) */, Opaque_140cc0e60_a2* key /* src: GUESS (medium) */, Opaque_140cc0e60_a3* floatOut /* src: GUESS (medium) */) {
     __m128i v = _mm_setzero_si128();
     Struct_140cc0e60_s* s = (Struct_140cc0e60_s*)&v;
-    if (hkXmlStreamParser_getValue(a1, key, &v))
+    if (hkXmlStreamParser_getValue(parser, key, &v))
         return 1;
     char* b = (char*)s->unk00;
     if (*b != 0x22)

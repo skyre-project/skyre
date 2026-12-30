@@ -9,22 +9,23 @@ extern "C" char DAT_143356368[];
 
 // Retail takes TWO arguments (rcx, rdx) and tail-calls sub_1412f0d00 with four; an invented 5th parameter was read
 // from the caller's frame and passed on.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" size_t sub_1412ee950(char** a1, size_t size /* src: GUESS (medium) */) {
-    char* v7 = a1[1];
-    char* v8 = a1[0];
-    size_t result = (size_t)a1[2] - (size_t)v8;
-    size_t v9 = (size_t)v7 - (size_t)v8;
+    char* oldEnd = a1[1];
+    char* begin = a1[0];
+    size_t result = (size_t)a1[2] - (size_t)begin;
+    size_t oldSize = (size_t)oldEnd - (size_t)begin;
     if (size <= result) {
-        if (size <= v9) {
-            if (size != v9) {
-                result = (size_t)v8 + size;
-                a1[1] = v8 + size;
+        if (size <= oldSize) {
+            if (size != oldSize) {
+                result = (size_t)begin + size;
+                a1[1] = begin + size;
             }
         } else {
-            char* v17 = v8 + size;
-            crt_memset(v7, 0, v17 - v7);
-            result = (size_t)v17;
-            a1[1] = v17;
+            char* newEnd = begin + size;
+            crt_memset(oldEnd, 0, newEnd - oldEnd);
+            result = (size_t)newEnd;
+            a1[1] = newEnd;
         }
         return result;
     }
@@ -40,7 +41,7 @@ extern "C" size_t sub_1412ee950(char** a1, size_t size /* src: GUESS (medium) */
         newcap = size;
     }
     char* nb = (char*)(*(void* (**)(size_t))g_bnet_ModDetails_dtor_pItem)(newcap);
-    crt_memset(nb + v9, 0, size - v9);
+    crt_memset(nb + oldSize, 0, size - oldSize);
     size_t cnt = (size_t)a1[1] - (size_t)a1[0];
     if ((size_t)a1[0] > (size_t)a1[1])
         cnt = 0;

@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_14130fee0_b) == 0xC, "Struct_14130fee0_b layout");
 }
 
 extern "C" void* DAT_143356368;
-extern "C" void* bnet_Wallet_BalanceRequest_ctor_9d300(void* ctx, void* pair, long long key, void* flags, long long a4);  // 14139d300
+extern "C" void* bnet_Wallet_BalanceRequest_ctor_9d300(void* ctx, void* pair, long long key, void* flags, long long contentType);  // 14139d300
 
 namespace {
 struct Pair {
@@ -26,21 +26,21 @@ struct Flags {
 };
 }
 
-extern "C" void* sub_14130fee0(Pair* a1, long long* a2, unsigned char* a3, long long a4) {
+extern "C" void* sub_14130fee0(Pair* sharedSession /* src: GUESS (medium) */, long long* key /* src: GUESS (medium) */, unsigned char* flag /* src: GUESS (medium) */, long long contentType /* src: GUESS (medium) */) {
     void* ctx = ((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x23040);
-    Struct_14130fee0_b* b = (Struct_14130fee0_b*)a1->b;
+    Struct_14130fee0_b* b = (Struct_14130fee0_b*)sharedSession->b;
     Flags f;
     f.one = 1;
-    f.v = *a3;
+    f.v = *flag;
     Pair v;
     v.a = 0;
     v.b = 0;
     if (b) {
         _InterlockedIncrement((volatile long*)&b->unk08);
-        b = (Struct_14130fee0_b*)a1->b;
+        b = (Struct_14130fee0_b*)sharedSession->b;
     }
-    void* first = a1->a;
+    void* first = sharedSession->a;
     v.b = (char*)b;
     v.a = first;
-    return bnet_Wallet_BalanceRequest_ctor_9d300(ctx, &v, *a2, &f, a4);
+    return bnet_Wallet_BalanceRequest_ctor_9d300(ctx, &v, *key, &f, contentType);
 }

@@ -24,8 +24,8 @@ struct DerivedObj : BaseObj {
 };
 }  // namespace
 
-extern "C" __int64* sub_14126be10(__int64* a1, __int64* a2) {
-    __assume(a1 != nullptr);
-    ::new ((void*)a1) DerivedObj(a2);
-    return a1;
+extern "C" __int64* sub_14126be10(__int64* dest /* src: GUESS (medium) */, __int64* source /* src: GUESS (medium) */) {
+    __assume(dest != nullptr);
+    ::new ((void*)dest) DerivedObj(source);
+    return dest;
 }

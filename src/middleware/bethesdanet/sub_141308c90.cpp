@@ -41,11 +41,11 @@ struct SrwReleaseGuard {
 };
 }
 
-extern "C" const char* sub_141308c90(Struct_141308c90_a1* a1) {
-    void* lock = &a1->unk18;
+extern "C" const char* sub_141308c90(Struct_141308c90_a1* self /* src: GUESS (medium) */) {
+    void* lock = &self->unk18;
     if (lock) ((void (*)(void*))bnet_SharedMutex_lock_shared)(lock);
     SrwReleaseGuard g{lock};
-    Struct_141308c90_p* p = (Struct_141308c90_p*)a1->unk20;
+    Struct_141308c90_p* p = (Struct_141308c90_p*)self->unk20;
     const char* v;
     if (p) {
         v = p->unk960;

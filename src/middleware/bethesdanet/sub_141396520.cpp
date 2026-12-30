@@ -53,9 +53,10 @@ struct Locked {
 }
 
 // weak_ptr-style lock of self, run callbacks on the locked object, release, then finish via sub_141390aa0
-extern "C" void* sub_141396520(Struct_141396520_self* self, void* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141396520(Struct_141396520_self* self, void* source /* src: GUESS (medium) */) {
     char buf[0xA38];
-    void* v3 = bnet_CallbackParams_CallbackParams_CopyResponse(buf, a2);
+    void* copiedResponse = bnet_CallbackParams_CallbackParams_CopyResponse(buf, source);
     {
         Locked L;
         L.p = 0;
@@ -74,8 +75,8 @@ extern "C" void* sub_141396520(Struct_141396520_self* self, void* a2) {
             }
         }
         if (L.p) {
-            sub_141397b40((void*)bnet_Session_GetNotifications(((Struct_141396520_p*)L.p)->unk18), v3);
+            sub_141397b40((void*)bnet_Session_GetNotifications(((Struct_141396520_p*)L.p)->unk18), copiedResponse);
         }
     }
-    return bnet_Response_dtor(v3);
+    return bnet_Response_dtor(copiedResponse);
 }

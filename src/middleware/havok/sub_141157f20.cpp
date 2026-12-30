@@ -49,6 +49,7 @@ struct Obj_sub_141157f20 {
     void* __vftable;
 };
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141157f20(Obj_sub_141157f20* self, Struct_141157f20_a2* item /* src: GUESS (medium) */) {
     if (item) {
         hkgpTriangulatorBase_DefaultEdgeData_delete(item, 0);
@@ -60,9 +61,9 @@ extern "C" void sub_141157f20(Obj_sub_141157f20* self, Struct_141157f20_a2* item
                 r8->unk610 = unk610;
             else
                 self->__vftable = unk610;
-            Struct_141157f20_v8* v8 = (Struct_141157f20_v8*)unk20->unk610;
-            if (v8)
-                v8->unk608 = unk20->unk608;
+            Struct_141157f20_v8* nextLink = (Struct_141157f20_v8*)unk20->unk610;
+            if (nextLink)
+                nextLink->unk608 = unk20->unk608;
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(unk20, 0x620);
         }
     }

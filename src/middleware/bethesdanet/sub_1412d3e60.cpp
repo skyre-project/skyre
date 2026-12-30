@@ -50,14 +50,14 @@ static_assert(sizeof(Struct_1412d3e60_up) == 0xA0, "Struct_1412d3e60_up layout")
 
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" long long BSPlatform_OnUploadStarted(unsigned long long a1, int a2, char* a3);  // 1412d3900
+extern "C" long long BSPlatform_OnUploadStarted(unsigned long long requestId, int status, char* uploadTask);  // 1412d3900
 extern "C" __int64 std_shared_ptr_dtor_d1b40(__int64 a1);  // 1412d1b40
 extern "C" __int64 sub_14133e500(__int64 self, __int64 a2, __int64 a3);
 extern "C" void DestroyObject_d3a90(void*** a);  // 1412d3a90
 extern "C" void sub_1412b71c0();
 extern "C" void sub_1412deef0(void* out, long long ctx, unsigned long long arg, void* cb);
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" void BSPlatform_BSUploadRequest_UploadNextChunk(void* a1);  // 1412d4060
+extern "C" void BSPlatform_BSUploadRequest_UploadNextChunk(void* uploadTask);  // 1412d4060
 
 extern "C" char desc_14217baf8[];
 extern "C" char desc_1421864c8[];
@@ -104,35 +104,35 @@ struct CallbackVoid {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1412d3e60(unsigned long long* a1, long long* a2) {
-    void* req = BSPlatform_BSAsyncRequestMap_Find(a1[3]);
+extern "C" void sub_1412d3e60(unsigned long long* uploadTask /* src: GUESS (medium) */, long long* chunkResult /* src: GUESS (medium) */) {
+    void* req = BSPlatform_BSAsyncRequestMap_Find(uploadTask[3]);
     if (req) {
         Struct_1412d3e60_up* up = (Struct_1412d3e60_up*)RTDynamicCast_a97da(req, 0, desc_14217baf8, desc_1421864c8, 0);
         if (up) {
-            up->unk90 = *(long long*)(a1[0] + 0x38);
+            up->unk90 = *(long long*)(uploadTask[0] + 0x38);
             if (up->unk98 != 0) {
-                BSPlatform_OnUploadStarted(a1[3], 0x33, (char*)a1);
-                std_shared_ptr_dtor_d1b40((__int64)a2);
+                BSPlatform_OnUploadStarted(uploadTask[3], 0x33, (char*)uploadTask);
+                std_shared_ptr_dtor_d1b40((__int64)chunkResult);
                 return;
             }
         }
     }
 
-    Struct_1412d3e60_rcx_val* rcx_val = (Struct_1412d3e60_rcx_val*)a2[0];
+    Struct_1412d3e60_rcx_val* rcx_val = (Struct_1412d3e60_rcx_val*)chunkResult[0];
     if (rcx_val->unk38 != 0) {
-        Struct_1412d3e60_rdx_ptr* rdx_ptr = (Struct_1412d3e60_rdx_ptr*)a1[0];
+        Struct_1412d3e60_rdx_ptr* rdx_ptr = (Struct_1412d3e60_rdx_ptr*)uploadTask[0];
         long long r8_val = rdx_ptr->unk20;
         if (r8_val != 0) {
             sub_14133e500((long long)rcx_val, rdx_ptr->unk30, r8_val);
         } else {
-            BSPlatform_OnUploadStarted(a1[3], 0, (char*)a1);
+            BSPlatform_OnUploadStarted(uploadTask[3], 0, (char*)uploadTask);
         }
     } else {
-        Struct_1412d3e60_rcx_ptr* rcx_ptr = (Struct_1412d3e60_rcx_ptr*)a1[0];
+        Struct_1412d3e60_rcx_ptr* rcx_ptr = (Struct_1412d3e60_rcx_ptr*)uploadTask[0];
         if (rcx_ptr->unk18 >= rcx_ptr->unk10 &&
             rcx_ptr->unk38 == rcx_ptr->unk28) {
             CallbackVoid cb;
-            cb.captured_a1 = a1;
+            cb.captured_a1 = uploadTask;
             cb.callable_vtbl = vtbl_141ae18e0;
             cb.target = &cb.callable_vtbl;
             cb.deleter = &DestroyObject_d3a90;
@@ -147,21 +147,21 @@ extern "C" void sub_1412d3e60(unsigned long long* a1, long long* a2) {
             cb.f_520 = 0;
             cb.vtbl = vtbl_141ad4928;
 
-            unsigned long long parameter = a1[1];
-            long long* v8 = ((long long* (*)())sub_1412b71c0)();
+            unsigned long long parameter = uploadTask[1];
+            long long* globalContext = ((long long* (*)())sub_1412b71c0)();
             RetObj ret;
-            sub_1412deef0(&ret, *v8, parameter, &cb);
+            sub_1412deef0(&ret, *globalContext, parameter, &cb);
         } else {
-            BSPlatform_BSUploadRequest_UploadNextChunk(a1);
+            BSPlatform_BSUploadRequest_UploadNextChunk(uploadTask);
         }
     }
 
-    long long v9 = a2[1];
-    if (v9) {
-        if (_InterlockedExchangeAdd((volatile long*)(v9 + 8), -1) == 1) {
-            (*(void (**)(long long))(*(long long*)v9))(v9);
-            if (_InterlockedExchangeAdd((volatile long*)(v9 + 12), -1) == 1) {
-                (*(void (**)(long long))(*(long long*)v9 + 8))(v9);
+    long long controlBlock = chunkResult[1];
+    if (controlBlock) {
+        if (_InterlockedExchangeAdd((volatile long*)(controlBlock + 8), -1) == 1) {
+            (*(void (**)(long long))(*(long long*)controlBlock))(controlBlock);
+            if (_InterlockedExchangeAdd((volatile long*)(controlBlock + 12), -1) == 1) {
+                (*(void (**)(long long))(*(long long*)controlBlock + 8))(controlBlock);
             }
         }
     }

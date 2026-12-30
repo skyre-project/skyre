@@ -21,23 +21,23 @@ extern "C" void bnet_Mods_CollectionInfo_dtor(char* self);  // 14134e120
 extern "C" void bnet_AccountRecord_dtor(char* self) noexcept;  // 14126ee30
 extern "C" void std_vector_dtor_6e760(char* self);  // 14126e760
 
-extern "C" void sub_141358ec0(Struct_141358ec0_a1* a1) {
-    if (!a1) return;
-    if (a1->unk1478 == a1->unk1480) {
+extern "C" void sub_141358ec0(Struct_141358ec0_a1* self /* src: GUESS (high) */) {
+    if (!self) return;
+    if (self->unk1478 == self->unk1480) {
         unsigned long long i = 0;
-        if (a1->unk1490) {
-            char* p = (char*)&a1->unk1498;
+        if (self->unk1490) {
+            char* p = (char*)&self->unk1498;
             do {
                 bnet_AccountRecord_dtor(p);
                 ++i;
                 p += 0x5a8;
-            } while (i < a1->unk1490);
+            } while (i < self->unk1490);
         }
     } else {
-        std_vector_0x5A8_clear((char*)&a1->unk1478);
+        std_vector_0x5A8_clear((char*)&self->unk1478);
     }
-    a1->unk1490 = 0;
-    std_vector_dtor_6e760((char*)&a1->unk1478);
-    bnet_AccountRecord_dtor((char*)&a1->unkED0);
-    bnet_Mods_CollectionInfo_dtor((char*)a1);
+    self->unk1490 = 0;
+    std_vector_dtor_6e760((char*)&self->unk1478);
+    bnet_AccountRecord_dtor((char*)&self->unkED0);
+    bnet_Mods_CollectionInfo_dtor((char*)self);
 }

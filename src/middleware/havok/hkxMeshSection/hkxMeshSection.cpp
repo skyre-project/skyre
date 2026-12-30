@@ -50,12 +50,13 @@ __forceinline DeclElem* findDecl(VertexBuffer* vb, uint16_t usage, int targetIdx
 }
 
 // sub_140cc7630  name: hkxMeshSection::collectVertexPositions  // src: FO4_PDB (hkxMeshSection::collectVertexPositions, tufill sim 1.00)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140cc7630: appends vertex position elements (usage=1, index=0) from an hkxVertexBuffer to an hkArray<hkVector4>
 void hkxMeshSection::collectVertexPositions(void* a2__p) {
     SKD_FN(140cc7630);
-    hkxMeshSection* a1 = this;
-    ArrData* a2 = (ArrData*)a2__p;
-    VertexBuffer* vb = (VertexBuffer*)a1->vertexBuffer;
+    hkxMeshSection* self = this;
+    ArrData* positions = (ArrData*)a2__p;
+    VertexBuffer* vb = (VertexBuffer*)self->vertexBuffer;
     if (!vb) {
         return;
     }
@@ -64,9 +65,9 @@ void hkxMeshSection::collectVertexPositions(void* a2__p) {
     int numVerts = vb->numVerts;
     if (decl && numVerts > 0) {
         char* src = hkxVertexBuffer_getVertexDataPtr_a3af0(vb, decl);
-        int oldSize = a2->size;
+        int oldSize = positions->size;
         uint32_t stride = decl->byteStride;
-        int cap = a2->capAndFlags & 0x3FFFFFFF;
+        int cap = positions->capAndFlags & 0x3FFFFFFF;
         int newSize = oldSize + numVerts;
         if (cap < newSize) {
             int grow = cap * 2;
@@ -74,13 +75,13 @@ void hkxMeshSection::collectVertexPositions(void* a2__p) {
             if (newSize < grow) {
                 req = grow;
             }
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, a2, req, 0x10);
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, positions, req, 0x10);
         }
-        a2->size = newSize;
+        positions->size = newSize;
         for (int i = 0; i < numVerts; ++i) {
             __m128 v = *(__m128*)src;
             src += stride;
-            a2->data[oldSize + i] = v;
+            positions->data[oldSize + i] = v;
         }
     }
 }

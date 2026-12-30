@@ -19,11 +19,11 @@ struct JsonVal {
 };
 }  // namespace
 
-extern "C" bool sub_1413ee540(char** p1, void* p2, void* p3, bool optional /* src: GUESS (medium) */, bool nullable /* src: GUESS (medium) */) {
+extern "C" bool sub_1413ee540(char** context /* src: GUESS (high) */, void* memberName /* src: GUESS (high) */, void* out /* src: GUESS (high) */, bool optional /* src: GUESS (medium) */, bool nullable /* src: GUESS (medium) */) {
     JsonVal val = {0, 0};
-    int iVar2 = bnet_JsonNode_ReadStringView(p1[1], p2, &val.a);
+    int iVar2 = bnet_JsonNode_ReadStringView(context[1], memberName, &val.a);
     if (iVar2 == 0) {
-        UnescapeJsonText_bf730(&val, p3, 0, 0);
+        UnescapeJsonText_bf730(&val, out, 0, 0);
         return true;
     }
     char* uVar5;
@@ -32,35 +32,35 @@ extern "C" bool sub_1413ee540(char** p1, void* p2, void* p3, bool optional /* sr
     if (iVar2 == 0x22) {
         if (nullable)
             return false;
-        uVar5 = p1[0];
+        uVar5 = context[0];
         fmt = "%s: \"%s\" was null in JSON";
-        uVar3 = p1[3];
+        uVar3 = context[3];
     } else {
         if (optional)
             return false;
-        uVar5 = p1[0];
-        uVar3 = p1[3];
+        uVar5 = context[0];
+        uVar3 = context[3];
         if (iVar2 == 0x21) {
-            FixedText512_Format(uVar3, "%s: \"%s\" not found in JSON", uVar5, p2);
-            *(unsigned long long*)p1[2] = 0x1000000010001ULL;
+            FixedText512_Format(uVar3, "%s: \"%s\" not found in JSON", uVar5, memberName);
+            *(unsigned long long*)context[2] = 0x1000000010001ULL;
             if (bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1))
                 return false;
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
-                bnet_Log_BDK_Internal(1, "JSON response error in %s: \"%s\" not found", p1[0], p2);
+                bnet_Log_BDK_Internal(1, "JSON response error in %s: \"%s\" not found", context[0], memberName);
             if (!bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 return false;
-            bnet_ReportLog_bdk_internal(1, "JSON response error in %s: \"%s\" not found", p1[0], p2);
+            bnet_ReportLog_bdk_internal(1, "JSON response error in %s: \"%s\" not found", context[0], memberName);
             return false;
         }
         fmt = "%s: \"%s\" was invalid in JSON";
     }
-    FixedText512_Format(uVar3, fmt, uVar5, p2);
-    *(unsigned long long*)p1[2] = 0x1000000010002ULL;
+    FixedText512_Format(uVar3, fmt, uVar5, memberName);
+    *(unsigned long long*)context[2] = 0x1000000010002ULL;
     if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
-            bnet_Log_BDK_Internal(1, "JSON response error in %s", p1[3] + 0x10);
+            bnet_Log_BDK_Internal(1, "JSON response error in %s", context[3] + 0x10);
         if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
-            bnet_ReportLog_bdk_internal(1, "JSON response error in %s", p1[3] + 0x10);
+            bnet_ReportLog_bdk_internal(1, "JSON response error in %s", context[3] + 0x10);
     }
     return false;
 }

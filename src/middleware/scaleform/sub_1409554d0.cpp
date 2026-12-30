@@ -45,11 +45,11 @@ struct Loc {
 };
 }
 
-extern "C" char* sub_1409554d0(Struct_1409554d0_a1* object /* src: GUESS (low) */, void** a2, Struct_1405759c0* a3) {
-    void* unk00 = *a2;
+extern "C" char* sub_1409554d0(Struct_1409554d0_a1* object /* src: GUESS (low) */, void** sourceHandle /* src: GUESS (low) */, Struct_1405759c0* argsRec /* src: GUESS (low) */) {
+    void* unk00 = *sourceHandle;
     if (unk00) {
         RefCountImpl_AddRef(unk00);
-        unk00 = *a2;
+        unk00 = *sourceHandle;
     }
     object->unk00 = unk00;
     object->unk08 = 0;
@@ -63,8 +63,8 @@ extern "C" char* sub_1409554d0(Struct_1409554d0_a1* object /* src: GUESS (low) *
     loc.a = 0;
     loc.b = 0;
     loc.c = 0;
-    GFxValue_assign(&object->unk08, a3);
-    bool flag = (a3->unk08 & 0x8F) == 8;
-    GFxValue_ObjectInterface_GetMember((void**)a3->unk00, (VObj*)a3->unk10, str_entryList, (char*)&object->unk20, flag);
+    GFxValue_assign(&object->unk08, argsRec);
+    bool flag = (argsRec->unk08 & 0x8F) == 8;
+    GFxValue_ObjectInterface_GetMember((void**)argsRec->unk00, (VObj*)argsRec->unk10, str_entryList, (char*)&object->unk20, flag);
     return (char*)object;
 }

@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_141290db0_p) == 0xDA28, "Struct_141290db0_p layout")
 extern "C" unsigned char bnet_Library_IsRunning(long long);  // 1412fce70
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 
-extern "C" unsigned long long sub_141290db0(long long a1) {
-    char b = a1;
-    if (!bnet_Library_IsRunning(a1))
+extern "C" unsigned long long sub_141290db0(long long libraryHandle /* src: GUESS (medium) */) {
+    char b = libraryHandle;
+    if (!bnet_Library_IsRunning(libraryHandle))
         return 0x1000000000006ULL;
     Struct_141290db0_p* p = (Struct_141290db0_p*)*(long long*)((char*)bnet_GetGlobalContext() + 0x1a70);
     _InterlockedExchange8((char*)&p->unkDA21, b);

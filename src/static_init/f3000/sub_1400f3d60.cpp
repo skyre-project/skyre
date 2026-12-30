@@ -35,19 +35,20 @@ extern "C" char DAT_141ac6620[];
 extern "C" char DAT_141ac6660[];
 extern "C" char DAT_1420b80b4[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400f3d60() {
   try {
-    long long v0 = MovementTweenerAgentFixedDelta_QClassAgentType();
+    long long agentType = MovementTweenerAgentFixedDelta_QClassAgentType();
     DAT_143350fa0 = (long long)AutoRegisterFactory_BSTDerivedCreator_MovementTweenerAgentFixedDelta_MovementAgent_BSTCreateFactoryManager_BSF;
     unsigned int idx = g_tls_index;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);
     if (MovementControllerAI_LoadSet_guard_2 > tls->initThreadEpoch)
       goto init_path;
   back:
-    long long* v4 = &DAT_143350fa0;
-    BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)v0, (long long*)&v4);
+    long long* factorySlot = &DAT_143350fa0;
+    BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)agentType, (long long*)&factorySlot);
     DAT_143350fa0 = (long long)AutoRegisterMovementAgentCreator_MovementTweenerAgentFixedDelta_vftable;
-    MovementAgent_RegisterSaveType((char)0x13, (void*)v0);
+    MovementAgent_RegisterSaveType((char)0x13, (void*)agentType);
     return crt_atexit(sub_1417b7250);
   init_path:
     crt_Init_thread_header(&MovementControllerAI_LoadSet_guard_2);

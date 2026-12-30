@@ -79,6 +79,7 @@ extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_buildBranch(void* a
 extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_refitNode(void* a, void* b, unsigned int c, int d);  // 141135c80
 extern "C" void* sub_141134cf0(void* a, void* b, int c);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1411331d0(Struct_1411331d0_a1* self, Struct_1411331d0_a2* volumes /* src: GUESS (medium) */, long long* userDatas /* src: GUESS (medium) */, int numLeaves /* src: GUESS (medium) */, ArrData* leavesOut /* src: GUESS (medium) */) {
     void* result = _AddressOfReturnAddress();
     self->unk1C = numLeaves;
@@ -86,9 +87,9 @@ extern "C" void* sub_1411331d0(Struct_1411331d0_a1* self, Struct_1411331d0_a2* v
         int leafCapacity = leavesOut->cap & 0x3fffffff;
         if (leafCapacity < numLeaves) {
             int doubledCapacity = 2 * leafCapacity;
-            int v12 = numLeaves;
-            if (numLeaves < doubledCapacity) v12 = doubledCapacity;
-            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, leavesOut, v12, 4);
+            int reqCap = numLeaves;
+            if (numLeaves < doubledCapacity) reqCap = doubledCapacity;
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, leavesOut, reqCap, 4);
         }
         leavesOut->count = numLeaves;
         hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_reserve(((Struct_1411331d0_a1_2*)self)->unk20, 2 * numLeaves - 1, &self->unk10, &self->unk18);
@@ -107,10 +108,10 @@ extern "C" void* sub_1411331d0(Struct_1411331d0_a1* self, Struct_1411331d0_a2* v
             intptr_t nd = -(intptr_t)volumes;
             do {
                 __m128 boundsMaximum = *(__m128*)volumes->unk10;
-                Struct_1411331d0_v17* v17 = (Struct_1411331d0_v17*)((char*)arrData.data + nd + (intptr_t)volumes);
+                Struct_1411331d0_v17* volRec = (Struct_1411331d0_v17*)((char*)arrData.data + nd + (intptr_t)volumes);
                 ++volumes;
-                *(__m128*)&v17->unk10 = boundsMaximum;
-                *(__m128*)v17 = *(__m128*)((char*)volumes - 0x20);
+                *(__m128*)&volRec->unk10 = boundsMaximum;
+                *(__m128*)volRec = *(__m128*)((char*)volumes - 0x20);
                 --remaining;
             } while (remaining);
         }

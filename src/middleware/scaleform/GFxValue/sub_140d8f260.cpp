@@ -18,19 +18,20 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" long long GASAsBroadcaster_BroadcastMessage(long long a, long long b, long long out, int idx, int off);  // 140db8f50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d8f260(GASFnCall* self /* src: GUESS (medium) */) {
     GASEnvironment* environment = self->Env;
-    char* v3 = GASFnCall_Arg((char*)self, 0);
+    char* eventArg = GASFnCall_Arg((char*)self, 0);
     long long eventName;
-    GASValue_ToStringImpl(v3, &eventName, (long long)environment, -1, 0);
+    GASValue_ToStringImpl(eventArg, &eventName, (long long)environment, -1, 0);
     long long result = GASAsBroadcaster_BroadcastMessage(
         (long long)self->Env,
         (long long)self->ThisPtr,
         (long long)&eventName,
         self->NArgs - 1,
         0x20 * environment->Stack_Pages_Size - 0x21 + (int)(((long long)(int64_t)environment->Stack - (long long)(int64_t)environment->Stack_pPageStart) >> 5));
-    Struct_140d8f260_v5* v5 = (Struct_140d8f260_v5*)eventName;
-    if ((v5->unk10)-- == 1)
-        return reinterpret_cast<long long (*)(Obj*)>(GASStringNode_ReleaseNode)((Obj*)v5);
+    Struct_140d8f260_v5* eventNameNode = (Struct_140d8f260_v5*)eventName;
+    if ((eventNameNode->unk10)-- == 1)
+        return reinterpret_cast<long long (*)(Obj*)>(GASStringNode_ReleaseNode)((Obj*)eventNameNode);
     return result;
 }

@@ -4,18 +4,18 @@
 extern "C" char DAT_1419f5b68[];
 extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
 
-extern "C" hkpBallSocketChainData* sub_140b76830(hkpBallSocketChainData* a1) {
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1FFFF;
-    a1->userData = 0;
-    *(void**)a1 = hkpBallSocketChainData_vftable;
-    a1->atoms.bridgeAtom.type = 1;
-    a1->infos.data = 0;
-    a1->infos.size = 0;
-    a1->infos.capacityAndFlags = 0x80000000u;
-    *(unsigned int*)&a1->tau = 0x3F19999Au;
-    *(unsigned int*)&a1->damping = 0x3F800000u;
-    *(unsigned int*)&a1->cfm = 0x324CCCCDu;
-    *(unsigned int*)&a1->maxErrorDistance = 0x3DCCCCCDu;
-    hkpBridgeConstraintAtom_init((char*)&a1->atoms, (char*)a1);
-    return a1;
+extern "C" hkpBallSocketChainData* sub_140b76830(hkpBallSocketChainData* self /* src: GUESS (high) */) {
+    *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
+    self->userData = 0;
+    *(void**)self = hkpBallSocketChainData_vftable;
+    self->atoms.bridgeAtom.type = 1;
+    self->infos.data = 0;
+    self->infos.size = 0;
+    self->infos.capacityAndFlags = 0x80000000u;
+    *(unsigned int*)&self->tau = 0x3F19999Au;
+    *(unsigned int*)&self->damping = 0x3F800000u;
+    *(unsigned int*)&self->cfm = 0x324CCCCDu;
+    *(unsigned int*)&self->maxErrorDistance = 0x3DCCCCCDu;
+    hkpBridgeConstraintAtom_init((char*)&self->atoms, (char*)self);
+    return self;
 }

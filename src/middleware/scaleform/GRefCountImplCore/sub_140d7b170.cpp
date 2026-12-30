@@ -35,6 +35,7 @@ struct Args {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxMovieBindProcess* sub_140d7b170(GFxMovieBindProcess* self, GFxLoadStates* pls, GFxMovieDefImpl* pdefImpl, void* ploadStack) {
     GFxLoaderTask_ctor(self, pls, 0x20003);
     *(void**)self = DAT_141a2df78;
@@ -82,11 +83,11 @@ extern "C" GFxMovieBindProcess* sub_140d7b170(GFxMovieBindProcess* self, GFxLoad
         char* newPacker = (char*)(*(void* (**)(void*, void*, void*, Args*))(packerVtable + 0x10))(
             imagePackParams, &self->GlyphTextureIdGen, pls->pBindStates->pImageCreator, &s);
         char* imagePacker = (char*)self->pImagePacker;
-        char* v16 = newPacker;
+        char* packerRef = newPacker;
         if (imagePacker)
             GRefCountNTSImpl_Release(imagePacker);
-        *(void**)&self->pImagePacker = v16;
-        (*(void (**)(void*, void*))(*(char**)v16 + 8))(v16, self->pBindData);
+        *(void**)&self->pImagePacker = packerRef;
+        (*(void (**)(void*, void*))(*(char**)packerRef + 8))(packerRef, self->pBindData);
         GMemoryHeap* mm = GMemory_pGlobalHeap;
         Struct_140d7c1b0* sharedState = (Struct_140d7c1b0*)mm->vtbl->Alloc_A(mm, 8, 0);
         if (sharedState) {

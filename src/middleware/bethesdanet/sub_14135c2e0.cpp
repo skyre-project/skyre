@@ -83,6 +83,7 @@ extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 extern "C" void JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_5c820(char* self);  // 14135c820
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_14135c2e0(Struct_14135c2e0_a1* self, void** session /* src: GUESS (low) */, Struct_14135c2e0_a3* object /* src: GUESS (low) */, void** callback /* src: GUESS (low) */) {
     void* destination[506];
     volatile int st = 0;
@@ -105,8 +106,8 @@ extern "C" char* sub_14135c2e0(Struct_14135c2e0_a1* self, void** session /* src:
     callback[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_5c820((char*)self);
-    const wchar_t* v12 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&v12);
+    const wchar_t* acceptType = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, L"Accept", (void**)&acceptType);
     if (destination[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(destination[0]);
@@ -114,17 +115,17 @@ extern "C" char* sub_14135c2e0(Struct_14135c2e0_a1* self, void** session /* src:
     }
     self->unk00 = DAT_141af5950;
     bnet_Request_AddStandardHeaders(self);
-    SP v13;
-    v13.p = 0;
-    v13.c = 0;
+    SP sessionToken;
+    sessionToken.p = 0;
+    sessionToken.c = 0;
     Struct_14135c2e0_v9* sessionBlock = (Struct_14135c2e0_v9*)session[1];
     if (sessionBlock) {
         _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
         sessionBlock = (Struct_14135c2e0_v9*)session[1];
     }
-    v13.p = session[0];
-    v13.c = (volatile long*)sessionBlock;
-    bnet_Request_AddSessionToken((Client*)self, v13, false);
+    sessionToken.p = session[0];
+    sessionToken.c = (volatile long*)sessionBlock;
+    bnet_Request_AddSessionToken((Client*)self, sessionToken, false);
     volatile Struct_14135c2e0_v10* releasedBlock = (Struct_14135c2e0_v10*)session[1];
     if (releasedBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk08, -1) == 1) {

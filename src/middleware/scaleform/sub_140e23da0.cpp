@@ -127,7 +127,7 @@ extern "C" void GFxSwfPathData_PathsIterator_ctor(char* it, char* shapeBase);  /
 extern "C" long long GFxSwfPathData_PathsIterator_AddForTessellation(char* it, unsigned long long* compoundShape);  // 140e25f90
 extern "C" void GFxSwfPathData_PathsIterator_ReadNext(char* it);  // 140e2a5f0
 extern "C" void GCompoundShape_ExpandPathBounds(char* a1, float* a2, float* a3, float* a4, float* a5);  // 140e62d40
-extern "C" void GCompoundShape_PerceiveBounds(char* a1, float* minX, float* minY, float* maxX, float* maxY);  // 140e62fa0
+extern "C" void GCompoundShape_PerceiveBounds(char* points, float* minX, float* minY, float* maxX, float* maxY);  // 140e62fa0
 extern "C" long long GCompoundShape_BeginPath_628b0(char* self, int a2, int a3, int a4);  // 140e628b0
 extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long idx);  // 140e2bf20
 extern "C" void GCompoundShape_ClosePath(char* a);  // 140e62c80
@@ -160,12 +160,13 @@ void pushPt(char* r, float x, float y) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tolerance, GFxDisplayContext* renderInfo, GFxScale9GridInfo* scale9GridInfo, float maxStrokeExtent) {
     Struct_140e23da0_rsi* rsi = (Struct_140e23da0_rsi*)renderInfo->pMeshCacheManager->pRenderGen;
     char* em = (char*)&rsi->unk10;
     Iter iter;
     Iter pathsIterator;
-    float v71[6];
+    float boundsOut[6];
     float maximumY, minimumY, maximumX, minimumX;
     int cnt9;
     unsigned char al;
@@ -179,7 +180,7 @@ extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tol
     if (scale9GridInfo) {
         GFxScale9GridInfo_Compute(scale9GridInfo);
         if (((char*)self)[0x38] & 0x10) {
-            float* m = GFxScale9GridInfo_AdjustBounds(scale9GridInfo, v71, (float*)&self->unk08);
+            float* m = GFxScale9GridInfo_AdjustBounds(scale9GridInfo, boundsOut, (float*)&self->unk08);
             ComputeQuantizationScale(meshSet, m, maxStrokeExtent);
         }
         if (((char*)self)[0x38] & 0x40) {
@@ -253,9 +254,9 @@ extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tol
                                 adjustedBounds[2] = 0.0f;
                                 adjustedBounds[5] = 0.0f;
                                 one = 0x3f800000;
-                                GMatrix2D_Transform(adjustedBounds, v71, &one);
-                                if (!(fabs(v71[0]) > 9.999999974752427e-07) ||
-                                    !(fabs(v71[1]) > 9.999999974752427e-07)) {
+                                GMatrix2D_Transform(adjustedBounds, boundsOut, &one);
+                                if (!(fabs(boundsOut[0]) > 9.999999974752427e-07) ||
+                                    !(fabs(boundsOut[1]) > 9.999999974752427e-07)) {
                                     GFxMatrix2D_SetIdentity(adjustedBounds);
                                     const float k = 0.0099999998f;
                                     float* dst = (float*)&object->unk20;

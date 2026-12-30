@@ -103,7 +103,8 @@ extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(void* a, void* b, unsign
 extern "C" long long hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, unsigned int d);  // 140bf9980
 
 struct Opaque_14110b820_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_14110b820(char** a1, Opaque_14110b820_a2* object /* src: GUESS (low) */, Struct_14110b820_a3* oldJob) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14110b820(char** solverCtx /* src: GUESS (medium) */, Opaque_14110b820_a2* object /* src: GUESS (low) */, Struct_14110b820_a3* oldJob) {
     Struct_14110b820_Value* Value = (Struct_14110b820_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b820_v7* unk08 = (Struct_14110b820_v7*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
@@ -115,17 +116,17 @@ extern "C" long long sub_14110b820(char** a1, Opaque_14110b820_a2* object /* src
     long long unk5A = oldJob->unk5A;
     Struct_14110a1b0* unk20 = (Struct_14110a1b0*)oldJob->unk20;
     unsigned int numEntities = oldJob->unk58;
-    char* v12 = (char*)&((hkpVelocityAccumulator*)unk20->unk40)[(long long)(int)(unk5A + 1)];
+    char* accumBase = (char*)&((hkpVelocityAccumulator*)unk20->unk40)[(long long)(int)(unk5A + 1)];
     char* entityBatch = (char*)&((Struct_hkLiquidAction_entity*)unk20->unk78)[unk5A];
-    Struct_14110b820_v14* threadContext = (Struct_14110b820_v14*)*a1;
+    Struct_14110b820_v14* threadContext = (Struct_14110b820_v14*)*solverCtx;
     char* unk2B0 = (char*)&threadContext->unk2B0;
-    int v16;
+    int stepResult;
     if (*(char*)&oldJob->unk60)
-        v16 = hkRigidMotionUtilStep_838a0(&threadContext->unk2C0, unk2B0, &threadContext->unk2E0, entityBatch, numEntities, 0x150);
+        stepResult = hkRigidMotionUtilStep_838a0(&threadContext->unk2C0, unk2B0, &threadContext->unk2E0, entityBatch, numEntities, 0x150);
     else
-        v16 = hkRigidMotionUtilApplyAccumulators(&threadContext->unk2C0, unk2B0, v12, entityBatch, numEntities, 0x150);
-    oldJob->unk5C = v16;
-    hkpEntityAabbUtil_entityBatchRecalcAabb(((Struct_14110b820_a1*)(*a1))->unkC8, entityBatch, numEntities);
+        stepResult = hkRigidMotionUtilApplyAccumulators(&threadContext->unk2C0, unk2B0, accumBase, entityBatch, numEntities, 0x150);
+    oldJob->unk5C = stepResult;
+    hkpEntityAabbUtil_entityBatchRecalcAabb(((Struct_14110b820_a1*)(*solverCtx))->unkC8, entityBatch, numEntities);
     Struct_14110b820_v17* monitorStream = (Struct_14110b820_v17*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b820_v18* timerCommand = (Struct_14110b820_v18*)monitorStream->unk08;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {

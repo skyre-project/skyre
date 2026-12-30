@@ -99,11 +99,11 @@ extern "C" void* InventoryEntryData_ctor(char* self, void* a, unsigned b);  // 1
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" long long** InventoryChanges_RemoveGold(char* self, long long* a2, unsigned int count, long long* a4);  // 140239cd0
-extern "C" __int64 ItemList_GetSelectedItem(char* a1);  // 140905290
+extern "C" __int64 ItemList_GetSelectedItem(char* itemList);  // 140905290
 extern "C" void BSTEventSource_SendEvent_054c0(char* src, void* evt);  // 1409054c0
 extern "C" char* TimesBartered_QEventSource();  // 140905840
 extern "C" void ItemList_FillItemReference(void* a1, void* containerMenuItemEntry);  // 140940270
-extern "C" void* InventoryListUtils_GetTransferExtra(void* a1, unsigned int a2, unsigned int a3);  // 140941290
+extern "C" void* InventoryListUtils_GetTransferExtra(void* entry, unsigned int requiredCount, unsigned int allowUnequip);  // 140941290
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(char* a, void* b);  // 14098dea0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 
@@ -150,6 +150,7 @@ struct TagScope {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1409014e0(FxDelegateArgs* self) {
     Struct_1409014e0_menu* menu = (Struct_1409014e0_menu*)self->_handler;
     InventoryEntryData* entry = nullptr;
@@ -165,7 +166,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
 
     GFxValue* args = self->_args;
     __int64 count64 = *(double*)&args->Value;
-    __int64 v37 = count64;
+    __int64 countCopy = count64;
     unsigned int count = count64;
 
     HandleGuard guard;
@@ -202,7 +203,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
                 ItemList_FillItemReference(&menu->unk60, (void*)item);
             }
             char* mgr = TimesBartered_QEventSource();
-            BSTEventSource_SendEvent_054c0(mgr, &v37);
+            BSTEventSource_SendEvent_054c0(mgr, &countCopy);
         }
     } else {
         char* player = g_pPlayer;
@@ -213,10 +214,10 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
         char* player2 = g_pPlayer;
         char* form = (char*)entry->object;
         Struct_1409014e0_vtbl2* vtbl2 = (Struct_1409014e0_vtbl2*)*(void***)player2;
-        void* extra = InventoryListUtils_GetTransferExtra(entry, v37, 0);
+        void* extra = InventoryListUtils_GetTransferExtra(entry, countCopy, 0);
         unsigned int outHandle = 0;
         (*(void (**)(char*, unsigned int*, char*, unsigned int, int, void*, char*, void*, void*))vtbl2->unk2B0)(
-            player2, &outHandle, form, v37, 2, extra, target, nullptr, nullptr);
+            player2, &outHandle, form, countCopy, 2, extra, target, nullptr, nullptr);
 
         char* player3 = g_pPlayer;
         (*(void (**)(char*, char*, bool, void*))(*(char**)player3 + 0x518))(player3, (char*)entry->object, false, nullptr);
@@ -234,9 +235,9 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
             __int64 item = ItemList_GetSelectedItem((char*)menu->unk30);
             ItemList_FillItemReference(&menu->unk60, (void*)item);
         }
-        __int64 v38;
+        __int64 eventPayload;
         char* mgr = TimesBartered_QEventSource();
-        BSTEventSource_SendEvent_054c0(mgr, &v38);
+        BSTEventSource_SendEvent_054c0(mgr, &eventPayload);
     }
 
     char* playerEnd = g_pPlayer;

@@ -13,17 +13,17 @@ static_assert(sizeof(Struct_140668500_a2) == 0xC, "Struct_140668500_a2 layout");
 extern "C" void TaskQueueInterface_TryQueueTask(char* self, void* arg);  // 14066bfc0
 
 // Null-guarded AddRef on arg2 followed by a call to sub_14066bfc0 with a {0x23, arg2, arg3} record.
-extern "C" void sub_140668500(char* object /* src: GUESS (low) */, Struct_140668500_a2* a2, int a3) {
-    if (a2) {
-        _InterlockedIncrement((volatile long*)&a2->unk08);
+extern "C" void sub_140668500(char* object /* src: GUESS (low) */, Struct_140668500_a2* taskRef /* src: GUESS (medium) */, int taskArg /* src: GUESS (medium) */) {
+    if (taskRef) {
+        _InterlockedIncrement((volatile long*)&taskRef->unk08);
         struct L {
             int v4;
             void* v5;
             int v6;
         } l;
         l.v4 = 0x23;
-        l.v5 = a2;
-        l.v6 = a3;
+        l.v5 = taskRef;
+        l.v6 = taskArg;
         TaskQueueInterface_TryQueueTask(object, &l);
     }
 }

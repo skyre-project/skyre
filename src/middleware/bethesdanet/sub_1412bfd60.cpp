@@ -25,35 +25,36 @@ struct Rec;
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 
-extern "C" long long sub_1412bfd60(Struct_1412bfd60_a1* a1, Rec* src /* src: GUESS (medium) */, Struct_1412bfd60_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412bfd60(Struct_1412bfd60_a1* owner /* src: GUESS (medium) */, Rec* src /* src: GUESS (medium) */, Struct_1412bfd60_a3* callback /* src: GUESS (medium) */) {
     long long r = -1;
     try {
-        char* obj = a1->unk00;
-        if (obj && obj[0xA] && a1->unk18) {
-            char* r14 = *(char**)a1->unk08;
+        char* obj = owner->unk00;
+        if (obj && obj[0xA] && owner->unk18) {
+            char* r14 = *(char**)owner->unk08;
             if (r14) {
-                alignas(8) unsigned char v13_ff[0x40];  // frame_fix: retail frame object v13 (v13,v14), class 25
+                alignas(8) unsigned char v13_ff[0x40];  // frame_fix: retail frame object buffer (buffer,callbackCopy), class 25
                 typedef char v13_ff_t[56];
-                v13_ff_t& v13 = *reinterpret_cast<v13_ff_t*>(v13_ff + 0x0);
+                v13_ff_t& buffer = *reinterpret_cast<v13_ff_t*>(v13_ff + 0x0);
                 typedef void* v14_ff_t;
-                v14_ff_t& v14 = *reinterpret_cast<v14_ff_t*>(v13_ff + 0x38);
-                char v12[40];
-                v14 = 0;
-                char* h = a3->unk38;
+                v14_ff_t& callbackCopy = *reinterpret_cast<v14_ff_t*>(v13_ff + 0x38);
+                char recordCopy[40];
+                callbackCopy = 0;
+                char* h = callback->unk38;
                 if (h)
-                    v14 = (*(void* (**)(void*, void*))(*(char**)h))(h, v13);
-                Rec* t = BSPlatform_ContentId_ContentId_Copy((Rec*)v12, src);
-                r = (*(long long (**)(void*, void*, void*))(*(char**)r14 + 0x70))(r14, t, v13);
+                    callbackCopy = (*(void* (**)(void*, void*))(*(char**)h))(h, buffer);
+                Rec* t = BSPlatform_ContentId_ContentId_Copy((Rec*)recordCopy, src);
+                r = (*(long long (**)(void*, void*, void*))(*(char**)r14 + 0x70))(r14, t, buffer);
             }
         }
     } catch (...) {
         throw;
     }
     BSPlatform_ContentId_dtor((char*)src);
-    char* o = a3->unk38;
+    char* o = callback->unk38;
     if (o) {
-        (*(void (**)(void*, bool))(*(char**)o + 0x20))(o, o != (char*)a3);
-        a3->unk38 = 0;
+        (*(void (**)(void*, bool))(*(char**)o + 0x20))(o, o != (char*)callback);
+        callback->unk38 = 0;
     }
     return r;
 }

@@ -202,7 +202,7 @@ extern "C" char* DAT_14369ad38;
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);
 extern "C" char* StringIntern_GetOrAdd(const void* unused, const char* s);
 extern "C" char* StringInternMap_CreateNode(void* a, void* b, void* c);
-extern "C" void* MapU64_InsertHint(void* a1, void* out, void* where, void* key, void* nn);
+extern "C" void* MapU64_InsertHint(void* treeRoot, void* out, void* where, void* key, void* nn);
 
 // sub_140eb0d60  name: BSStringPool::Iterate  // src: LE_MAP (?Iterate@BSStringPool@@YAXAAVIterationCallback@1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140eb0d60: iterate 64K hash buckets under striped recursive spinlock

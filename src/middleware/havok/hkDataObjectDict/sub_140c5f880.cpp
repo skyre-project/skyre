@@ -34,10 +34,10 @@ struct OutRec {
 }
 
 struct Opaque_140c5f880_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c5f880(hkDataObjectDict* a1 /* src: LE_MAP */, Opaque_140c5f880_a2* handle /* name src: FO4_PDB */) {
+extern "C" long long sub_140c5f880(hkDataObjectDict* self /* src: LE_MAP */, Opaque_140c5f880_a2* handle /* name src: FO4_PDB */) {
     OutRec o;
-    hkDataObjectDict_readAccess(a1, &o, handle, 0);
+    hkDataObjectDict_readAccess(self, &o, handle, 0);
     if ((unsigned int)(o.p->unk18 - 1) > 1)
         return 0;
-    return ((Struct_140c5f880_unk18_el*)((char*)a1->unk18))[(long long)o.v].unk08;
+    return ((Struct_140c5f880_unk18_el*)((char*)self->unk18))[(long long)o.v].unk08;
 }

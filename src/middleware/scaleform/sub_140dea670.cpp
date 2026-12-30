@@ -2,10 +2,10 @@
 #include "types/GFxAmpViewStats.h"
 #include <windows.h>
 
-extern "C" unsigned int sub_140dea670(GFxAmpViewStats* a1) {
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&a1->ViewLock_cs;
+extern "C" unsigned int sub_140dea670(GFxAmpViewStats* self /* src: GUESS (high) */) {
+    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&self->ViewLock_cs;
     EnterCriticalSection(cs);
-    unsigned int v = a1->ViewHandle;
+    unsigned int v = self->ViewHandle;
     LeaveCriticalSection(cs);
     return v;
 }

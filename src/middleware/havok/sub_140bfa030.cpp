@@ -16,12 +16,13 @@ static_assert(sizeof(Struct_140bfa030_self) == 0x10, "Struct_140bfa030_self layo
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140bfa030(Struct_140bfa030_self* self) {
-    unsigned int v1 = self->unk08;
-    if (v1) {
+    unsigned int count = self->unk08;
+    if (count) {
         long long rbx = self->unk00;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
-        obj->blockFree((void*)rbx, v1 << 8);
+        obj->blockFree((void*)rbx, count << 8);
     }
 }

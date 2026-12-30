@@ -14,7 +14,7 @@ struct BSStr {
 };
 }
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" bool ContentMenu_GetMovieMember(void* a1, void* a2, void* pval);  // 1405702b0
+extern "C" bool ContentMenu_GetMovieMember(void* a1, void* key, void* pval);  // 1405702b0
 extern "C" long long ModManager_SaveLoadOrder(char flag);  // 1405b4af0
 extern "C" unsigned char BNETRequester_CompleteRequest(void* self, unsigned int a2, void* a3);  // 1405f6bc0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -23,7 +23,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(void* a, void* b);  // 140cf54a0
-extern "C" char GFxValue_ObjectInterface_GetElement(void* a1, void* a2, int a3, void* tag);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void* rootHandle, void* arrayObj, int index, void* tag);  // 140cf5820
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);  // 140cf8350

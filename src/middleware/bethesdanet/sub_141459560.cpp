@@ -23,17 +23,17 @@ struct Struct_141459560_a1 {
 };
 static_assert(sizeof(Struct_141459560_a1) == 0x38, "Struct_141459560_a1 layout");
 }
-extern "C" __int64 sub_141459560(Struct_141459560_a1* a1) {
-    char* rdx = a1->unk10;
+extern "C" __int64 sub_141459560(Struct_141459560_a1* self /* src: GUESS (low) */) {
+    char* rdx = self->unk10;
     __int64 rdi = 0;
-    char* r9 = a1->unk18;
+    char* r9 = self->unk18;
     Struct_141459560_rbx* rbx = (Struct_141459560_rbx*)rdx;
     if (rdx == r9)
-        rbx = (Struct_141459560_rbx*)&a1->unk30;
-    unsigned long long rax = a1->unk28;
+        rbx = (Struct_141459560_rbx*)&self->unk30;
+    unsigned long long rax = self->unk28;
     char* rsi;
     if (rdx == r9)
-        rsi = (char*)&a1->unk30 + rax * 0x50;
+        rsi = (char*)&self->unk30 + rax * 0x50;
     else
         rsi = rdx + rax * 0x50;
     for (; (char*)rbx != rsi; ++rbx) {

@@ -3,10 +3,11 @@
 #include "types/hkBufferedStreamWriter.h"
 extern "C" void* hkBufferedStreamWriter_flushBuffer(hkBufferedStreamWriter* p);  // 140aaccf0
 
-extern "C" void* sub_140aacac0(hkBufferedStreamWriter* a1) {
-    void* result = hkBufferedStreamWriter_flushBuffer(a1);
-    hkStreamWriter* v3 = a1->stream;
-    if (v3)
-        return ((void* (*)(void*))(*(hkStreamWriter_vtbl**)v3)->flush)(v3);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140aacac0(hkBufferedStreamWriter* writer /* src: GUESS (high) */) {
+    void* result = hkBufferedStreamWriter_flushBuffer(writer);
+    hkStreamWriter* innerStream = writer->stream;
+    if (innerStream)
+        return ((void* (*)(void*))(*(hkStreamWriter_vtbl**)innerStream)->flush)(innerStream);
     return result;
 }

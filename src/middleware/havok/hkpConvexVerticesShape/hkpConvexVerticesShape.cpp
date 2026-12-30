@@ -62,7 +62,7 @@ struct LocalArray {
 }
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkVector4_setRotatedDir(void* result, void* columns, void* direction);  // 140aa7180
 extern "C" __m128 DAT_141864da0;
 extern "C" unsigned int DAT_14325a844;
@@ -121,9 +121,9 @@ extern "C" void sub_1410eec00(char* a, char* b);
 extern "C" void sub_1410eec30(char* a, char* b);
 extern "C" void sub_1410eec60(char* a, char* b);
 extern "C" void hkgpConvexHull_BuildConfig_ctor(void* self);  // 1410f0e20
-extern "C" void* hkgpConvexHull_ctor(void* a1);  // 1410f0e90
-extern "C" void** hkgpConvexHull_dtor_f0f00(void** a1);  // 1410f0f00
-extern "C" unsigned int hkgpConvexHull_build_f1130(void* a1, ArrSrc* points, void* config);  // 1410f1130
+extern "C" void* hkgpConvexHull_ctor(void* self);  // 1410f0e90
+extern "C" void** hkgpConvexHull_dtor_f0f00(void** self);  // 1410f0f00
+extern "C" unsigned int hkgpConvexHull_build_f1130(void* hull, ArrSrc* points, void* config);  // 1410f1130
 extern "C" char* hkgpConvexHull_decimateVertices(char* self, char* out, unsigned int v, char flag);  // 1410f1ba0
 extern "C" long long hkgpConvexHull_buildIndices(char* self, float minCosAngle, bool forceRebuild);  // 1410f2f40
 extern "C" void sub_1410f2fa0(char* a);
@@ -168,38 +168,40 @@ long long hkpConvexVerticesShape::getOriginalVertices(char* verticesOut) {
 }
 
 // sub_140c3aca0  name: hkpConvexVerticesShape::setPlaneEquations  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.736))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c3aca0: grow/realloc 16-byte element buffer at a1+0x78 if needed, copy a2's data into it, call optional callback a1+0x88.
 long long hkpConvexVerticesShape::setPlaneEquations(char* object /* src: GUESS (low) */) {
     SKD_FN(140c3aca0);
     if ((this->planeEquations.capacityAndFlags & 0x3FFFFFFF) < ((Struct_140c3aca0_a2*)object)->unk08) {
         if (this->planeEquations.capacityAndFlags >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(this->planeEquations.data, (unsigned)(0x10 * this->planeEquations.capacityAndFlags));
-        int v7 = 0x10 * ((Struct_140c3aca0_a2*)object)->unk08;
-        this->planeEquations.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&v7);
-        this->planeEquations.capacityAndFlags = v7 / 0x10;
+        int allocBytes = 0x10 * ((Struct_140c3aca0_a2*)object)->unk08;
+        this->planeEquations.data = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&allocBytes);
+        this->planeEquations.capacityAndFlags = allocBytes / 0x10;
     }
     char* result = (char*)this->planeEquations.data;
     long long unk08 = ((Struct_140c3aca0_a2*)object)->unk08;
     this->planeEquations.size = (int)unk08;
-    long long v6 = *(long long*)object;
+    long long srcOffset = *(long long*)object;
     if ((int)unk08 > 0) {
-        v6 -= (long long)result;
+        srcOffset -= (long long)result;
         do {
-            *(__m128*)result = *(__m128*)(result + v6);
+            *(__m128*)result = *(__m128*)(result + srcOffset);
             result += 0x10;
             --unk08;
         } while (unk08);
     }
     if ((void*)this->connectivity)
-        return hkpConvexVerticesShape_sortPlanes((char*)this, unk08, v6);
+        return hkpConvexVerticesShape_sortPlanes((char*)this, unk08, srcOffset);
     return (long long)result;
 }
 
 // sub_140c3ad80  name: hkpConvexVerticesShape::transformVerticesAndPlaneEquations  // src: HAVOK_SDK (declared in hkpConvexVerticesShape.h; transforms the vertices and the planes in place)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140c3ad80: transforms convex shape vertices and planes in-place.
 void hkpConvexVerticesShape::transformVerticesAndPlaneEquations(void* a2__p) {
     SKD_FN(140c3ad80);
-    __m128* a2 = (__m128*)a2__p;
+    __m128* transform = (__m128*)a2__p;
     int count = (int)this->getNumCollisionSpheresImpl();
 
     LocalArray arr;
@@ -228,10 +230,10 @@ void hkpConvexVerticesShape::transformVerticesAndPlaneEquations(void* a2__p) {
 
     this->getOriginalVertices((char*)&arr);
 
-    __m128 c0 = a2[0];
-    __m128 c1 = a2[1];
-    __m128 c2 = a2[2];
-    __m128 c3 = a2[3];
+    __m128 c0 = transform[0];
+    __m128 c1 = transform[1];
+    __m128 c2 = transform[2];
+    __m128 c3 = transform[3];
 
     intptr_t i = (intptr_t)(arr.m_size - 1);
     __m128* v = arr.m_data + i;
@@ -247,12 +249,12 @@ void hkpConvexVerticesShape::transformVerticesAndPlaneEquations(void* a2__p) {
 
     this->copyVertexData((char*)arr.m_data, 0x10, arr.m_size);
 
-    __m128 r1 = a2[1];
-    __m128 r2 = a2[2];
-    __m128 r0 = a2[0];
+    __m128 r1 = transform[1];
+    __m128 r2 = transform[2];
+    __m128 r0 = transform[0];
     __m128* planes = (__m128*)this->planeEquations.data;
     __m128* curPlane = planes;
-    __m128 negT = _mm_xor_ps(a2[3], kMask_AllS);
+    __m128 negT = _mm_xor_ps(transform[3], kMask_AllS);
     int planeIdx = this->planeEquations.size - 1;
 
     __m128 rot[3];
@@ -317,50 +319,52 @@ void hkpConvexVerticesShape::transformVerticesAndPlaneEquations(void* a2__p) {
 }
 
 // sub_140c3b380  name: hkpConvexVerticesShape::getCentreImpl  // src: LE_MAP (?getCentreImpl@hkpConvexVerticesShape@@UBEXAAVhkVector4@@@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
-// sub_140c3b380: copy the 16-byte aligned vector at this+0x40 to *a2
+// locals: src: GUESS (confidence: high) (named from their use)
+// sub_140c3b380: copy the 16-byte aligned vector at this+0x40 to *centreOut
 void hkpConvexVerticesShape::Unk_11(void* a2__p) {
     SKD_FN(140c3b380);
-    __m128* a2 = (__m128*)a2__p;
-    *a2 = *(const __m128*)&this->aabbCenter.x;
+    __m128* centreOut = (__m128*)a2__p;
+    *centreOut = *(const __m128*)&this->aabbCenter.x;
 }
 
 // sub_140c3b510  name: hkpConvexVerticesShape::getAabbImpl  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x7 of hkpShape; Havok's name for it; CommonLib: GetAabbImpl)
+// locals: src: GUESS (confidence: high) (named from their use)
 // Transform AABB (center + extents + margin) by a 3x4 matrix into world min/max bounds.
-void hkpConvexVerticesShape::getAabbImpl(void* a2__p, float a3, void* a4__p) {
+void hkpConvexVerticesShape::getAabbImpl(void* a2__p, float tolerance /* src: GUESS (high) */, void* a4__p) {
     SKD_FN(140c3b510);
-    const __m128* a1 = (const __m128*)this;
-    const __m128* a2 = (const __m128*)a2__p;
-    __m128* a4 = (__m128*)a4__p;
-    __m128 pad = _mm_set_ss(a3 + a1[2].m128_f32[0]);
+    const __m128* shape = (const __m128*)this;
+    const __m128* localToWorld = (const __m128*)a2__p;
+    __m128* aabbOut = (__m128*)a4__p;
+    __m128 pad = _mm_set_ss(tolerance + shape[2].m128_f32[0]);
     pad = _mm_shuffle_ps(pad, pad, 0);
 
-    __m128 ext = a1[3];
+    __m128 ext = shape[3];
     __m128 absMask = xmmword_1417F3DB0;
 
-    __m128 ex = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(ext, ext, 0x00), a2[0]), absMask);
-    __m128 ey = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(ext, ext, 0x55), a2[1]), absMask);
-    __m128 ez = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(ext, ext, 0xAA), a2[2]), absMask);
+    __m128 ex = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(ext, ext, 0x00), localToWorld[0]), absMask);
+    __m128 ey = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(ext, ext, 0x55), localToWorld[1]), absMask);
+    __m128 ez = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(ext, ext, 0xAA), localToWorld[2]), absMask);
     __m128 worldExt = _mm_add_ps(_mm_add_ps(ex, ey), _mm_add_ps(ez, pad));
 
-    __m128 ctr = a1[4];
-    __m128 cx = _mm_mul_ps(_mm_shuffle_ps(ctr, ctr, 0x00), a2[0]);
-    __m128 cy = _mm_mul_ps(_mm_shuffle_ps(ctr, ctr, 0x55), a2[1]);
-    __m128 cz = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(ctr, ctr, 0xAA), a2[2]), a2[3]);
+    __m128 ctr = shape[4];
+    __m128 cx = _mm_mul_ps(_mm_shuffle_ps(ctr, ctr, 0x00), localToWorld[0]);
+    __m128 cy = _mm_mul_ps(_mm_shuffle_ps(ctr, ctr, 0x55), localToWorld[1]);
+    __m128 cz = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(ctr, ctr, 0xAA), localToWorld[2]), localToWorld[3]);
     __m128 worldCtr = _mm_add_ps(_mm_add_ps(cx, cy), cz);
 
-    a4[0] = _mm_add_ps(_mm_xor_ps(worldExt, xmmword_141864DA0), worldCtr);
-    a4[1] = _mm_add_ps(worldCtr, worldExt);
+    aabbOut[0] = _mm_add_ps(_mm_xor_ps(worldExt, xmmword_141864DA0), worldCtr);
+    aabbOut[1] = _mm_add_ps(worldCtr, worldExt);
 }
 
 // sub_140c3b990  name: hkpConvexVerticesShape::copyVertexData  // src: HAVOK_SDK (declared in hkpConvexVerticesShape.h; stores the vertices in groups of four, transposed)
 // sub_140c3b990: hkpConvexVerticesShape::setVertices-style builder.
-// Stores the vertex count at this+0x60, packs the points (xyz, byte stride a3) into the
+// Stores the vertex count at this+0x60, packs the points (xyz, byte stride byteStride) into the
 // 4-wide SoA blocks of the array at this+0x50 (0x30 bytes per block of 4 points, last point replicated
 // into the padding lanes), then derives half-extents (this+0x30) and centre (this+0x40) from the AABB.
-void hkpConvexVerticesShape::copyVertexData(char* pts /* src: GUESS (medium) */, int a3, int a4) {
+void hkpConvexVerticesShape::copyVertexData(char* pts /* src: GUESS (medium) */, int byteStride /* src: GUESS (medium) */, int vertexCount /* src: GUESS (medium) */) {
     SKD_FN(140c3b990);
-    long long stride = a3;
-    int count = a4;
+    long long stride = byteStride;
+    int count = vertexCount;
     this->numVertices = count;
     int padded = (count + 3) & ~3;
     int blocks = padded / 4;
@@ -450,16 +454,16 @@ char* hkpConvexVerticesShape::ctor(void* a2__p, char* config /* src: GUESS (low)
     hkgpConvexHull_fetchBevelPlanes((char*)builder, ((Struct_1410ee650_a3*)config)->unk14, planeEqs);
 
     if (hkgpConvexHull_getDimensions((char*)builder) == 2) {
-        __m128 v8 = *(__m128*)hkgpConvexHull_getProjectionPlane((char*)builder);
-        __m128 v9 = _mm_xor_ps(v8, kMask_AllS);
+        __m128 projPlane = *(__m128*)hkgpConvexHull_getProjectionPlane((char*)builder);
+        __m128 projPlaneNeg = _mm_xor_ps(projPlane, kMask_AllS);
         if (planeEqs->size == (int)(planeEqs->capAndFlags & 0x3FFFFFFF)) {
             hkArrayUtil_reserveMore(&(*(void***)&hkContainerHeapAllocator_s_alloc), planeEqs, 0x10);
         }
-        ((__m128*)planeEqs->data)[planeEqs->size++] = v8;
+        ((__m128*)planeEqs->data)[planeEqs->size++] = projPlane;
         if (planeEqs->size == (int)(planeEqs->capAndFlags & 0x3FFFFFFF)) {
             hkArrayUtil_reserveMore(&(*(void***)&hkContainerHeapAllocator_s_alloc), planeEqs, 0x10);
         }
-        ((__m128*)planeEqs->data)[planeEqs->size++] = v9;
+        ((__m128*)planeEqs->data)[planeEqs->size++] = projPlaneNeg;
     }
 
     int idx = 0;

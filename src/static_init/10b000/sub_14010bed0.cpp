@@ -10,8 +10,8 @@ struct MemberTeardown {
 };
 }
 
-extern "C" char* sub_14010bed0(char* a1) {
-    MemberTeardown g{a1};
-    BSTArrayHeapAllocator_ctor(a1);
-    return a1;
+extern "C" char* sub_14010bed0(char* arrayStorage /* src: GUESS (low) */) {
+    MemberTeardown g{arrayStorage};
+    BSTArrayHeapAllocator_ctor(arrayStorage);
+    return arrayStorage;
 }

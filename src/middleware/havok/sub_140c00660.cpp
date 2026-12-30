@@ -18,21 +18,22 @@ extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSiz
 extern "C" void* hkString_memCpy(void* dst, const void* src, int count);  // 140aa5f70
 
 struct Opaque_140c00660_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140c00660(void** self, const Opaque_140c00660_a2* data, int size) {
-    long long v3 = size;
-    hkaQuantizedAnimationBuilder_align_005d0(self, v3);
+    long long byteCount = size;
+    hkaQuantizedAnimationBuilder_align_005d0(self, byteCount);
     Struct_140c00660_v6* object = (Struct_140c00660_v6*)*self;
-    int unk08 = (int)v3 + object->unk08;
+    int unk08 = (int)byteCount + object->unk08;
     int capacity = object->unk0C & 0x3fffffff;
     if (capacity < unk08) {
         int doubledCapacity = 2 * capacity;
-        int v10 = unk08;
+        int newCapacity = unk08;
         if (unk08 < doubledCapacity)
-            v10 = doubledCapacity;
-        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, object, v10, 1);
+            newCapacity = doubledCapacity;
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, object, newCapacity, 1);
     }
     object->unk08 = unk08;
     Struct_140c00660_v6* d2 = (Struct_140c00660_v6*)*self;
-    char* p = (char*)d2->unk00 + (long long)d2->unk08 - v3;
-    return hkString_memCpy(p, data, v3);
+    char* p = (char*)d2->unk00 + (long long)d2->unk08 - byteCount;
+    return hkString_memCpy(p, data, byteCount);
 }

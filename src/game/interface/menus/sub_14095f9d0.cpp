@@ -34,7 +34,7 @@ extern "C" char* GetConsoleCommandQueue(void);  // 140992740
 struct Struct_141169d20;
 extern "C" UIMessageQueueNode* Console_ProcessConsoleCommandQueue(void* p);  // 1409928f0
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* lookupKey);  // 141169530
-extern "C" void* ButtonEvent_Init(ButtonEvent* self, int a2, int a3, float a4, float a5);  // 140cfb060
+extern "C" void* ButtonEvent_Init(ButtonEvent* self, int deviceType, int buttonCode, float a4, float a5);  // 140cfb060
 struct IUIMessageData;
 struct UIMessageQueue;
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0

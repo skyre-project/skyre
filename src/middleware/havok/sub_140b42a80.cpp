@@ -35,6 +35,7 @@ __forceinline float dot3(__m128 a, __m128 b) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b42a80(hkpCylinderShape* self, const __m128* direction, __m128* out) {
     __m128 dir = *direction;
     __m128 perp1 = (*(const __m128*)&self->perpendicular1);
@@ -56,11 +57,11 @@ extern "C" void sub_140b42a80(hkpCylinderShape* self, const __m128* direction, _
     }
 
     unsigned pos2 = d2 >= 0.0f;
-    __m128 a2 = _mm_and_ps(_mm_set_ss(d2), *(const __m128*)kMask_AllA);
+    __m128 yWeight = _mm_and_ps(_mm_set_ss(d2), *(const __m128*)kMask_AllA);
     unsigned pos1 = d1 >= 0.0f;
-    __m128 a1 = _mm_and_ps(_mm_set_ss(d1), *(const __m128*)kMask_AllA);
-    float abs2 = _mm_cvtss_f32(a2);
-    float abs1 = _mm_cvtss_f32(a1);
+    __m128 xWeight = _mm_and_ps(_mm_set_ss(d1), *(const __m128*)kMask_AllA);
+    float abs2 = _mm_cvtss_f32(yWeight);
+    float abs1 = _mm_cvtss_f32(xWeight);
     unsigned swap = abs1 >= abs2;
     if (!swap)
         abs2 = abs1;

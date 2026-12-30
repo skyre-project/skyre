@@ -76,7 +76,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 14
 extern "C" void* hkLifoAllocator_slowBlockFree(void* self, void* ptr, int size);  // 140aa3430
 extern "C" void hkString_memSet(void* dst, int fill, int n);  // 140aa5f90
 extern "C" void hkbClipGenerator_copyTracksToFloatSlots(int numTracks, void* tracks, int numSlots, hkaAnimationBinding* binding, void* slots);  // 140b1d920
-extern "C" void hkbGeneratorOutput_AccumulateFloats(int a1, void* a2, int a3, void* a4, float a5, void* a6);  // 140b1da70
+extern "C" void hkbGeneratorOutput_AccumulateFloats(int a1, void* source, int boundCount, void* indexTable, float weight, void* dest);  // 140b1da70
 extern "C" void* hkbCharacterSetup_getMirroredSkeleton(void* self);  // 140affeb0
 extern "C" void hkaSkeletonMapperUtils_mapPoseLocalSpace(void* a, void* b, void* c, void* d, void* e, char f);  // 140bed6a0
 extern "C" void hkbClipGenerator_copyTracksToPose(int n, void* tracks, unsigned numBones, void* pose, void* filled, void* trackToBone, char b, void* mirroredSkeleton, char one);  // 140b1d750
@@ -112,7 +112,7 @@ struct Opaque_140aeab00_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140aeab00_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140aeab00_a8;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140aeab00(hkbClipGenerator* self, char** a2, Opaque_140aeab00_a3* pose /* src: GUESS (medium) */, unsigned a4, Opaque_140aeab00_a5* slots /* src: GUESS (medium) */, int numSlots /* src: GUESS (medium) */, void* a7, Opaque_140aeab00_a8* filled /* src: GUESS (medium) */) {
+extern "C" void sub_140aeab00(hkbClipGenerator* self, char** ctxRef /* src: GUESS (medium) */, Opaque_140aeab00_a3* pose /* src: GUESS (medium) */, unsigned numBones /* src: GUESS (medium) */, Opaque_140aeab00_a5* slots /* src: GUESS (medium) */, int numSlots /* src: GUESS (medium) */, void* a7, Opaque_140aeab00_a8* filled /* src: GUESS (medium) */) {
     hkaAnimationBinding* animationBinding = (hkaAnimationBinding*)*(char**)&self->animationControl->binding;
     hkaAnimationBinding* object = animationBinding;
     hkaAnimation* animation;
@@ -134,13 +134,13 @@ extern "C" void sub_140aeab00(hkbClipGenerator* self, char** a2, Opaque_140aeab0
     if (self->mapperData)
         numberOfTransformTracks = animation->numberOfTransformTracks;
     else
-        numberOfTransformTracks = hkaSampleAndCombineUtils_getMaxTrackIndex(animationBinding->transformTrackToBoneIndices.data, 0, a4, animation->numberOfTransformTracks) + 1;
-    short numPosedBones = ((Struct_140aeab00_a2*)(*a2))->unk22;
+        numberOfTransformTracks = hkaSampleAndCombineUtils_getMaxTrackIndex(animationBinding->transformTrackToBoneIndices.data, 0, numBones, animation->numberOfTransformTracks) + 1;
+    short numPosedBones = ((Struct_140aeab00_a2*)(*ctxRef))->unk22;
     if (numPosedBones > (short)-1 && (int)numPosedBones < numberOfTransformTracks)
         numberOfTransformTracks = numPosedBones;
 
-    int v21;
-    __m128* poseA = (__m128*)lifoAlloc(0x30 * numberOfTransformTracks, v21);
+    int poseToken;
+    __m128* poseA = (__m128*)lifoAlloc(0x30 * numberOfTransformTracks, poseToken);
     int numTracks = (numSlots <= 0) ? 0 : animation->numberOfFloatTracks;
     int tracksAllocated;
     char* tracks = lifoAlloc(4 * numTracks, tracksAllocated);
@@ -177,28 +177,28 @@ extern "C" void sub_140aeab00(hkbClipGenerator* self, char** a2, Opaque_140aeab0
             float currentWeight = (index >= self->echos.size) ? 0.0f : wt;
             usedWeight = usedWeight + currentWeight;
             sampledAnimation->samplePartialTracks(echoTime, numberOfTransformTracks, echoPose, numTracks, tracks, a7);
-            __m128 v41 = _mm_shuffle_ps(_mm_set_ss(wt), _mm_set_ss(wt), 0);
+            __m128 weightVec = _mm_shuffle_ps(_mm_set_ss(wt), _mm_set_ss(wt), 0);
             for (int j = 0; j < numberOfTransformTracks; ++j) {
                 __m128* d = poseA + 3 * j;
                 const __m128* s = (const __m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)echoPose)[j];
-                d[0] = _mm_add_ps(_mm_mul_ps(v41, s[0]), d[0]);
-                d[2] = _mm_add_ps(_mm_mul_ps(s[2], v41), d[2]);
+                d[0] = _mm_add_ps(_mm_mul_ps(weightVec, s[0]), d[0]);
+                d[2] = _mm_add_ps(_mm_mul_ps(s[2], weightVec), d[2]);
                 __m128 sampledRotation = s[1];
                 __m128 m = _mm_mul_ps(sampledRotation, d[1]);
                 __m128 a = _mm_add_ps(_mm_shuffle_ps(m, m, 0x4e), m);
                 float dot = _mm_cvtss_f32(_mm_add_ss(_mm_shuffle_ps(a, a, 0xb1), a));
                 __m128 sel;
                 if (dot >= 0.0f) {
-                    sel = v41;
+                    sel = weightVec;
                 } else {
-                    __m128 x = _mm_sub_ps(V(kVec4_Zero), v41);
+                    __m128 x = _mm_sub_ps(V(kVec4_Zero), weightVec);
                     sel = _mm_shuffle_ps(x, x, 0);
                 }
                 d[1] = _mm_add_ps(_mm_mul_ps(sel, sampledRotation), d[1]);
             }
             if (numSlots > 0)
                 hkbGeneratorOutput_AccumulateFloats(numTracks, tracks, numSlots, object, wt, slots);
-            lifoFree(echoPose, v21);
+            lifoFree(echoPose, poseToken);
             ++index;
             offset += 0x10;
             cnt = self->echos.size + 1;
@@ -248,34 +248,34 @@ extern "C" void sub_140aeab00(hkbClipGenerator* self, char** a2, Opaque_140aeab0
         }
     }
 
-    void* v99 = nullptr;
+    void* mirrorSkel = nullptr;
     if (self->flags & 4)
-        v99 = hkbCharacterSetup_getMirroredSkeleton(((Struct_140aeab00_a2*)(*a2))->unk50);
+        mirrorSkel = hkbCharacterSetup_getMirroredSkeleton(((Struct_140aeab00_a2*)(*ctxRef))->unk50);
     hkaDefaultAnimationControlMapperData* mapperData = self->mapperData;
-    char* v68;
+    char* mappedPose;
     int poseAllocated = 0;
     if (mapperData) {
         numberOfTransformTracks = mapperData->dstTrackToBoneIndices.size;
         Struct_140aeab00_v94* v94 = (Struct_140aeab00_v94*)*(char**)&mapperData->mapper;
-        v68 = lifoAlloc(0x30 * numberOfTransformTracks, poseAllocated);
+        mappedPose = lifoAlloc(0x30 * numberOfTransformTracks, poseAllocated);
         hkaSkeleton* unk18 = (hkaSkeleton*)v94->unk18;
         for (int j = 0; j < numberOfTransformTracks; ++j) {
             const __m128* s = (const __m128*)&((Struct_140aeab00_data_el*)(*(char**)((char*)unk18 + offsetof(hkaSkeleton, referencePose.data))))[((short*)(*(char**)((char*)mapperData + offsetof(hkaDefaultAnimationControlMapperData, dstTrackToBoneIndices.data))))[j]];
-            __m128* d = (__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)v68)[j];
+            __m128* d = (__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)mappedPose)[j];
             d[0] = s[0];
             d[1] = s[1];
             d[2] = s[2];
         }
-        hkaSkeletonMapperUtils_mapPoseLocalSpace(v94, poseA, v68, self->mapperData->srcBoneToTrackIndices.data, self->mapperData->dstBoneToTrackIndices.data,
+        hkaSkeletonMapperUtils_mapPoseLocalSpace(v94, poseA, mappedPose, self->mapperData->srcBoneToTrackIndices.data, self->mapperData->dstBoneToTrackIndices.data,
                                                  *(char*)&((hkaAnimationBinding*)(*(char**)&self->animationControl->binding))->blendHint == 1);
     } else {
-        v68 = (char*)poseA;
+        mappedPose = (char*)poseA;
     }
-    Struct_140aeab00_v77* v77 = (Struct_140aeab00_v77*)*(char**)&self->mapperData;
-    char* trackToBone = v77 ? (char*)&v77->unk38 : (char*)&object->transformTrackToBoneIndices;
-    hkbClipGenerator_copyTracksToPose(numberOfTransformTracks, v68, a4, pose, filled, trackToBone, (char)object->blendHint == 1, v99, 1);
+    Struct_140aeab00_v77* boneMap = (Struct_140aeab00_v77*)*(char**)&self->mapperData;
+    char* trackToBone = boneMap ? (char*)&boneMap->unk38 : (char*)&object->transformTrackToBoneIndices;
+    hkbClipGenerator_copyTracksToPose(numberOfTransformTracks, mappedPose, numBones, pose, filled, trackToBone, (char)object->blendHint == 1, mirrorSkel, 1);
     if (self->mapperData)
-        lifoFree(v68, poseAllocated);
+        lifoFree(mappedPose, poseAllocated);
     lifoFree(tracks, tracksAllocated);
-    lifoFree((char*)poseA, v21);
+    lifoFree((char*)poseA, poseToken);
 }

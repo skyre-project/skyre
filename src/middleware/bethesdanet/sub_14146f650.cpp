@@ -19,17 +19,17 @@ struct Vec16 {
 };
 }
 
-extern "C" Vec16* sub_14146f650(Vec16* a1, const Vec16* a2) {
-    if (a1 == a2)
-        return a1;
+extern "C" Vec16* sub_14146f650(Vec16* dest /* src: GUESS (medium) */, const Vec16* source /* src: GUESS (medium) */) {
+    if (dest == source)
+        return dest;
 
-    uint16_t* src_last = a2->last;
-    uint16_t* src_first = a2->first;
-    uint16_t* dst_first = a1->first;
+    uint16_t* src_last = source->last;
+    uint16_t* src_first = source->first;
+    uint16_t* dst_first = dest->first;
     intptr_t src_bytes = (char*)src_last - (char*)src_first;
     size_t new_size = src_bytes >> 1;
-    size_t cur_size = ((char*)a1->last - (char*)dst_first) >> 1;
-    size_t cur_cap = ((char*)a1->end - (char*)dst_first) >> 1;
+    size_t cur_size = ((char*)dest->last - (char*)dst_first) >> 1;
+    size_t cur_cap = ((char*)dest->end - (char*)dst_first) >> 1;
 
     if (new_size > cur_cap) {
         if (new_size > 0x7FFFFFFFFFFFFFFFULL)
@@ -43,8 +43,8 @@ extern "C" Vec16* sub_14146f650(Vec16* a1, const Vec16* a2) {
         }
         if (dst_first && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(dst_first);
-        std_vector_Buy_6fd20((__int64*)a1, new_size);
-        uint16_t* dst = a1->first;
+        std_vector_Buy_6fd20((__int64*)dest, new_size);
+        uint16_t* dst = dest->first;
         size_t count = (size_t)(src_bytes + 1) >> 1;
         if ((uintptr_t)src_first > (uintptr_t)src_last)
             count = 0;
@@ -57,14 +57,14 @@ extern "C" Vec16* sub_14146f650(Vec16* a1, const Vec16* a2) {
                 ++dst;
             } while (i != count);
         }
-        a1->last = dst;
-        return a1;
+        dest->last = dst;
+        return dest;
     }
 
     if (new_size > cur_size) {
         size_t copy_bytes = cur_size * 2;
         crt_memmove(dst_first, src_first, copy_bytes);
-        uint16_t* dst = a1->last;
+        uint16_t* dst = dest->last;
         uint16_t* rem_first = (uint16_t*)((char*)src_first + copy_bytes);
         size_t count = ((uintptr_t)src_last - (uintptr_t)rem_first + 1) >> 1;
         if ((uintptr_t)rem_first > (uintptr_t)src_last)
@@ -78,12 +78,12 @@ extern "C" Vec16* sub_14146f650(Vec16* a1, const Vec16* a2) {
                 ++dst;
             } while (i != count);
         }
-        a1->last = dst;
-        return a1;
+        dest->last = dst;
+        return dest;
     }
 
     uint16_t* new_last = dst_first + new_size;
     crt_memmove(dst_first, src_first, src_bytes);
-    a1->last = new_last;
-    return a1;
+    dest->last = new_last;
+    return dest;
 }

@@ -13,7 +13,7 @@ extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int cat);  // 14128
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int cat, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" size_t bnet_WideToUtf8(char* Dst, size_t SizeInBytes, wchar_t* a3, size_t Size);  // 14128f120
+extern "C" size_t bnet_WideToUtf8(char* Dst, size_t SizeInBytes, wchar_t* source, size_t Size);  // 14128f120
 extern "C" int crt_memcpy_s_6e6c0(void* to, size_t room, const void* from, size_t size);  // 14146e6c0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 

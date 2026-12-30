@@ -26,27 +26,28 @@ static_assert(sizeof(Struct_1412beba0_a2) == 0x18, "Struct_1412beba0_a2 layout")
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void sub_14132df90(void* obj, void* holder);
 
-extern "C" long long sub_1412beba0(Struct_1412beba0_a1* a1, Struct_1412beba0_a2* a2) {
-    char* v3 = a2->unk00;
-    if (v3) {
-        unsigned int n = a2->unk10;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412beba0(Struct_1412beba0_a1* owner /* src: GUESS (medium) */, Struct_1412beba0_a2* requests /* src: GUESS (medium) */) {
+    char* cursor = requests->unk00;
+    if (cursor) {
+        unsigned int n = requests->unk10;
         if (n) {
             size_t cnt = n;
             do {
-                (*(void (**)(void*, int))(*(char**)v3))(v3, 0);
-                v3 += 0x198;
+                (*(void (**)(void*, int))(*(char**)cursor))(cursor, 0);
+                cursor += 0x198;
                 --cnt;
             } while (cnt);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)a2);
-        a2->unk10 = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)requests);
+        requests->unk10 = 0;
     }
-    char* p = a1->unk00;
-    if (p && p[0xA] && a1->unk18) {
-        char** q = (char**)a1->unk08;
-        void* v7 = q ? (void*)*q : (void*)0;
-        if (v7) {
-            sub_14132df90(v7, a2);
+    char* p = owner->unk00;
+    if (p && p[0xA] && owner->unk18) {
+        char** q = (char**)owner->unk08;
+        void* target = q ? (void*)*q : (void*)0;
+        if (target) {
+            sub_14132df90(target, requests);
         } else {
             return 2;
         }

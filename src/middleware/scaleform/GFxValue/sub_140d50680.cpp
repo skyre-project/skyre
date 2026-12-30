@@ -81,51 +81,52 @@ inline void HFree(void* p) {
 }
 }  // namespace
 
-extern "C" void sub_140d50680(Struct_140d50680_a1* self /* src: GUESS (medium) */, char* a2) {
-    for (unsigned int v2 = 0; v2 < self->FocusGroupsCnt; ++v2) {
-        Struct_140d50680_v11* v5 = 0;
-        char** slot = (char**)((Struct_140d50680_a1_el*)self)[(unsigned long long)(v2 + 0x7bULL)].unk00;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d50680(Struct_140d50680_a1* self /* src: GUESS (medium) */, char* matchTarget /* src: GUESS (medium) */) {
+    for (unsigned int groupIndex = 0; groupIndex < self->FocusGroupsCnt; ++groupIndex) {
+        Struct_140d50680_v11* focusHandle = 0;
+        char** slot = (char**)((Struct_140d50680_a1_el*)self)[(unsigned long long)(groupIndex + 0x7bULL)].unk00;
         Struct_140d50680_e2* entry = (Struct_140d50680_e2*)*slot;
         if (entry) {
             char* obj = (char*)entry->unk08;
             if (obj) {
-                v5 = (Struct_140d50680_v11*)obj;
-                v5->unk08 = v5->unk08 + 1;
-                v5->unk08 = v5->unk08 + 1;
-                GRefCountNTSImpl_Release(v5);
-                GRefCountNTSImpl_Release(v5);
+                focusHandle = (Struct_140d50680_v11*)obj;
+                focusHandle->unk08 = focusHandle->unk08 + 1;
+                focusHandle->unk08 = focusHandle->unk08 + 1;
+                GRefCountNTSImpl_Release(focusHandle);
+                GRefCountNTSImpl_Release(focusHandle);
             } else {
                 int old = (entry->unk00)--;
                 if (old == 1) HFree(entry);
                 *slot = 0;
             }
         }
-        if ((char*)v5 == a2) {
+        if ((char*)focusHandle == matchTarget) {
             Struct_140d50680_e2* e2 = (Struct_140d50680_e2*)*slot;
-            Struct_140d50680_v11* v11 = 0;
+            Struct_140d50680_v11* focusTarget = 0;
             if (e2) {
                 char* obj2 = (char*)e2->unk08;
                 if (obj2) {
-                    v11 = (Struct_140d50680_v11*)obj2;
-                    v11->unk08 = v11->unk08 + 1;
-                    v11->unk08 = v11->unk08 + 1;
-                    GRefCountNTSImpl_Release(v11);
-                    unsigned int mask = (self->unk2B4C == v2);
-                    if (self->unk2B4D == v2) mask |= 0x2;
-                    if (self->unk2B4E == v2) mask |= 0x4;
-                    if (self->unk2B4F == v2) mask |= 0x8;
-                    if (self->unk2B50 == v2) mask |= 0x10;
-                    if (self->unk2B51 == v2) mask |= 0x20;
-                    if (self->unk2B52 == v2) mask |= 0x40;
-                    if (self->unk2B53 == v2) mask |= 0x80;
-                    if (self->unk2B54 == v2) mask |= 0x100;
-                    if (self->unk2B55 == v2) mask |= 0x200;
-                    if (self->unk2B56 == v2) mask |= 0x400;
-                    if (self->unk2B57 == v2) mask |= 0x800;
-                    if (self->unk2B58 == v2) mask |= 0x1000;
-                    if (self->unk2B59 == v2) mask |= 0x2000;
-                    if (self->unk2B5A == v2) mask |= 0x4000;
-                    if (self->unk2B5B == v2) mask |= 0x8000;
+                    focusTarget = (Struct_140d50680_v11*)obj2;
+                    focusTarget->unk08 = focusTarget->unk08 + 1;
+                    focusTarget->unk08 = focusTarget->unk08 + 1;
+                    GRefCountNTSImpl_Release(focusTarget);
+                    unsigned int mask = (self->unk2B4C == groupIndex);
+                    if (self->unk2B4D == groupIndex) mask |= 0x2;
+                    if (self->unk2B4E == groupIndex) mask |= 0x4;
+                    if (self->unk2B4F == groupIndex) mask |= 0x8;
+                    if (self->unk2B50 == groupIndex) mask |= 0x10;
+                    if (self->unk2B51 == groupIndex) mask |= 0x20;
+                    if (self->unk2B52 == groupIndex) mask |= 0x40;
+                    if (self->unk2B53 == groupIndex) mask |= 0x80;
+                    if (self->unk2B54 == groupIndex) mask |= 0x100;
+                    if (self->unk2B55 == groupIndex) mask |= 0x200;
+                    if (self->unk2B56 == groupIndex) mask |= 0x400;
+                    if (self->unk2B57 == groupIndex) mask |= 0x800;
+                    if (self->unk2B58 == groupIndex) mask |= 0x1000;
+                    if (self->unk2B59 == groupIndex) mask |= 0x2000;
+                    if (self->unk2B5A == groupIndex) mask |= 0x4000;
+                    if (self->unk2B5B == groupIndex) mask |= 0x8000;
                     unsigned int count = (*(unsigned int (**)(char*))(self->unk00)->unk1D8)((char*)self);
                     unsigned int i = 0;
                     if (mask) {
@@ -149,7 +150,7 @@ extern "C" void sub_140d50680(Struct_140d50680_a1* self /* src: GUESS (medium) *
                 if (old == 1) HFree(e3);
             }
             *slot = 0;
-            if (v11) GRefCountNTSImpl_Release(v11);
+            if (focusTarget) GRefCountNTSImpl_Release(focusTarget);
         }
     }
 }

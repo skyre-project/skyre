@@ -241,7 +241,7 @@ extern "C" void GArrayDataBase_char_Reserve(long long* self, long long pheapAddr
 extern "C" long long GFxMovieRoot_GetTopMostEntity(char* self, float* mouse, int controller, bool testsAll, long long ignored);  // 140d48ea0
 extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
 extern "C" long long GASArrayObject_PushBack_6cd40(char* self, char* value);  // 140d6cd40
-extern "C" void* GASBitmapFilterObject_CreateFromDesc(char* a1, char* a2);  // 140ddd9e0
+extern "C" void* GASBitmapFilterObject_CreateFromDesc(char* environment, char* sourceRecord);  // 140ddd9e0
 
 namespace {
 __forceinline void InitPropGeom(PropGeom& g) {
@@ -270,14 +270,14 @@ __forceinline void AssignStringNode(unsigned char* a3, Obj* node) {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, int a2, unsigned char* a3, bool a4) {
-    long long prop = a2;
-    if (a4 && (unsigned int)a2 > 0x15u) {
+extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, int propIndex /* src: GUESS (medium) */, unsigned char* outValue /* src: GUESS (medium) */, bool logErrors /* src: GUESS (medium) */) {
+    long long prop = propIndex;
+    if (logErrors && (unsigned int)propIndex > 0x15u) {
         char* r = ((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         GASEnvironment_LogScriptError(r, "Invalid GetProperty query, property number %d\n", (int)prop);
         return false;
     }
-    if (a2 == -1 || a2 > 0x1F)
+    if (propIndex == -1 || propIndex > 0x1F)
         return false;
 
     int mask = ((int (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf46)(self);
@@ -290,39 +290,39 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         PropGeom g;
         InitPropGeom(g);
         int* res = (int*)GFxASCharacter_GetGeomData((char*)self, (char*)&g);
-        GASValue_SetNumber(a3, (double)res[0] / 20.0);
+        GASValue_SetNumber(outValue, (double)res[0] / 20.0);
         return true;
     }
     case 1: {
         PropGeom g;
         InitPropGeom(g);
         int* res = (int*)GFxASCharacter_GetGeomData((char*)self, (char*)&g);
-        GASValue_SetNumber(a3, (double)res[1] / 20.0);
+        GASValue_SetNumber(outValue, (double)res[1] / 20.0);
         return true;
     }
     case 2: {
         PropGeom g;
         InitPropGeom(g);
         char* res = (char*)GFxASCharacter_GetGeomData((char*)self, (char*)&g);
-        GASValue_SetNumber(a3, *(double*)&((GFxASCharacter__GeomDataType*)res)->XScale);
+        GASValue_SetNumber(outValue, *(double*)&((GFxASCharacter__GeomDataType*)res)->XScale);
         return true;
     }
     case 3: {
         PropGeom g;
         InitPropGeom(g);
         char* res = (char*)GFxASCharacter_GetGeomData((char*)self, (char*)&g);
-        GASValue_SetNumber(a3, *(double*)&((GFxASCharacter__GeomDataType*)res)->YScale);
+        GASValue_SetNumber(outValue, *(double*)&((GFxASCharacter__GeomDataType*)res)->YScale);
         return true;
     }
     case 6: {
-        GASValue_SetNumber(a3, self->unk50 * 100.0f);
+        GASValue_SetNumber(outValue, self->unk50 * 100.0f);
         return true;
     }
     case 7: {
         unsigned char b = ((unsigned char (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf4)(self);
-        GASValue_DropRefs(a3);
-        *a3 = 2;
-        a3[8] = b;
+        GASValue_DropRefs(outValue);
+        *outValue = 2;
+        outValue[8] = b;
         return true;
     }
     case 8: {
@@ -341,7 +341,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         PropGeom g;
         InitPropGeom(g);
         char* res = (char*)GFxASCharacter_GetGeomData((char*)self, (char*)&g);
-        GASValue_SetNumber(a3, *(double*)&((GFxASCharacter__GeomDataType*)res)->Rotation);
+        GASValue_SetNumber(outValue, *(double*)&((GFxASCharacter__GeomDataType*)res)->Rotation);
         return true;
     }
     case 11: {
@@ -351,15 +351,15 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         if (stop)
             ++stop->unk08;
         for (Struct_140d346e0_cur* cur = (Struct_140d346e0_cur*)self; (char*)cur != (char*)stop;) {
-            Struct_140d346e0_v25* v25 = (Struct_140d346e0_v25*)cur->unkD0;
-            if (!v25) {
-                v25 = (Struct_140d346e0_v25*)GFxASCharacter_CreateCharacterHandle((GFxASCharacter*)cur);
-                if (!v25) {
+            Struct_140d346e0_v25* nameHandle = (Struct_140d346e0_v25*)cur->unkD0;
+            if (!nameHandle) {
+                nameHandle = (Struct_140d346e0_v25*)GFxASCharacter_CreateCharacterHandle((GFxASCharacter*)cur);
+                if (!nameHandle) {
                     Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)(*(char* (**)(char*))(*(char**)cur + 0xD8))((char*)cur);
-                    v25 = (Struct_140d346e0_v25*)d8->unkF0;
+                    nameHandle = (Struct_140d346e0_v25*)d8->unkF0;
                 }
             }
-            GStringBuffer_Insert(sb, *(char**)v25->unk10, 0, -1);
+            GStringBuffer_Insert(sb, *(char**)nameHandle->unk10, 0, -1);
             GStringBuffer_Insert(sb, "/", 0, -1);
             cur = cur->unk30;
             if (!cur)
@@ -370,27 +370,27 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         long long mgr = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk4F8;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, const_cast<char*>(str), len);
-        AssignStringNode(a3, node);
+        AssignStringNode(outValue, node);
         if (stop)
             GRefCountNTSImpl_Release(stop);
         sub_140cfd1d0((char*)sb);
         return true;
     }
     case 13: {
-        long long v20 = (long long)self->pNameHandle;
-        if (!v20) {
-            v20 = GFxASCharacter_CreateCharacterHandle(self);
-            if (!v20) {
+        long long handleRef = (long long)self->pNameHandle;
+        if (!handleRef) {
+            handleRef = GFxASCharacter_CreateCharacterHandle(self);
+            if (!handleRef) {
                 Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
-                v20 = d8->unkF0;
+                handleRef = d8->unkF0;
             }
         }
-        GASValue_SetString(a3, (long long*)&((GFxCharacterHandle*)v20)->Name);
+        GASValue_SetString(outValue, (long long*)&((GFxCharacterHandle*)handleRef)->Name);
         return true;
     }
     case 14: {
-        GASValue_DropRefs(a3);
-        *a3 = 0;
+        GASValue_DropRefs(outValue);
+        *outValue = 0;
         char* d8 = ((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         Struct_140d346e0_v33* movieRoot = (Struct_140d346e0_v33*)GASEnvironment_GetMovieRoot(d8);
         float pt[2];
@@ -400,15 +400,15 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         long long sb[6];
         GStringBuffer_ctor_fcaa0((char*)sb, (char*)GMemory_pGlobalHeap);
         for (; cur; cur = cur->unk30) {
-            Struct_140d346e0_v37* v37 = (Struct_140d346e0_v37*)cur->unkD0;
-            if (!v37) {
-                v37 = (Struct_140d346e0_v37*)GFxASCharacter_CreateCharacterHandle((GFxASCharacter*)cur);
-                if (!v37) {
+            Struct_140d346e0_v37* pathHandle = (Struct_140d346e0_v37*)cur->unkD0;
+            if (!pathHandle) {
+                pathHandle = (Struct_140d346e0_v37*)GFxASCharacter_CreateCharacterHandle((GFxASCharacter*)cur);
+                if (!pathHandle) {
                     Struct_140d346e0_cd8* cd8 = (Struct_140d346e0_cd8*)(*(char* (**)(char*))(*(char**)cur + 0xD8))((char*)cur);
-                    v37 = cd8->unkF0;
+                    pathHandle = cd8->unkF0;
                 }
             }
-            GStringBuffer_Insert(sb, *(char**)v37->unk10, 0, -1);
+            GStringBuffer_Insert(sb, *(char**)pathHandle->unk10, 0, -1);
             GStringBuffer_Insert(sb, "/", 0, -1);
         }
         const char* str = sb[0] ? (const char*)sb[0] : "";
@@ -416,7 +416,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         Struct_140d346e0_ad8* ad8 = (Struct_140d346e0_ad8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         long long mgr = ad8->unkF0->unk4F8;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, const_cast<char*>(str), len);
-        AssignStringNode(a3, node);
+        AssignStringNode(outValue, node);
         sub_140cfd1d0((char*)sb);
         return true;
     }
@@ -447,7 +447,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         unsigned long long sptr = strObj & ~3ull;
         long long mgr = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk4F8;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)sptr)->Data[0], *(unsigned long long*)sptr & 0x7FFFFFFFFFFFFFFFull);
-        AssignStringNode(a3, node);
+        AssignStringNode(outValue, node);
         unsigned long long sptr2 = strObj & ~3ull;
         if (_InterlockedExchangeAdd(&((GString__DataDesc*)sptr2)->RefCount, -1) == 1) {
             void* heap = GMemory_pGlobalHeap;
@@ -458,25 +458,25 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         return true;
     }
     case 16: {
-        GASValue_DropRefs(a3);
-        *a3 = 2;
-        a3[8] = 1;
+        GASValue_DropRefs(outValue);
+        *outValue = 2;
+        outValue[8] = 1;
         return true;
     }
     case 17: {
         unsigned int flags = self->unkE8;
-        GASValue_DropRefs(a3);
+        GASValue_DropRefs(outValue);
         unsigned int f = flags & 0x180;
         if (f) {
-            a3[8] = (f == 0x180);
-            *a3 = 2;
+            outValue[8] = (f == 0x180);
+            *outValue = 2;
         } else {
-            *a3 = 1;
+            *outValue = 1;
         }
         return true;
     }
     case 18: {
-        GASValue_SetNumber(a3, 0.0);
+        GASValue_SetNumber(outValue, 0.0);
         return true;
     }
     case 19: {
@@ -484,7 +484,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         const char* s = "HIGH";
         long long mgr = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk4F8;
         Obj* node = GASStringManager_CreateStringNode_09c80(mgr, s);
-        AssignStringNode(a3, node);
+        AssignStringNode(outValue, node);
         return true;
     }
     case 20: {
@@ -510,16 +510,16 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         GMatrix2D_TransformByInverse(mat, outPt, inPt);
         val = (double)outPt[1] + 0.5;
     floor_div20:
-        GASValue_SetNumber(a3, floor(val) / 20.0);
+        GASValue_SetNumber(outValue, floor(val) / 20.0);
         return true;
     }
     case 22: {
         long long* p = (long long*)self->pParent;
         if (p) {
-            GASValue_SetAsCharacter(a3, p);
+            GASValue_SetAsCharacter(outValue, p);
         } else {
-            GASValue_DropRefs(a3);
-            *a3 = 0;
+            GASValue_DropRefs(outValue);
+            *outValue = 0;
         }
         return true;
     }
@@ -529,7 +529,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         long long mgr = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk4F8;
         Obj* node = GASStringManager_CreateStringNode_09c80(mgr, s);
-        AssignStringNode(a3, node);
+        AssignStringNode(outValue, node);
         return true;
     }
     case 25: {
@@ -557,7 +557,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
                 }
             }
         }
-        GASValue_SetAsObject((char*)a3, (char*)arrObj);
+        GASValue_SetAsObject((char*)outValue, (char*)arrObj);
         if (arrObj) {
             int rc = arrObj->unk10;
             if (rc & 0x3FFFFFF) {
@@ -569,41 +569,41 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
     }
     case 26: {
         unsigned int v = self->unkE8 >> 4;
-        GASValue_DropRefs(a3);
-        *a3 = 2;
-        a3[8] = v & 1;
+        GASValue_DropRefs(outValue);
+        *outValue = 2;
+        outValue[8] = v & 1;
         return true;
     }
     case 27: {
         unsigned int v = self->unkE8 >> 13;
-        GASValue_DropRefs(a3);
-        *a3 = 2;
-        a3[8] = v & 1;
+        GASValue_DropRefs(outValue);
+        *outValue = 2;
+        outValue[8] = v & 1;
         return true;
     }
     case 29: {
         unsigned int flags = self->unkE8;
-        GASValue_DropRefs(a3);
+        GASValue_DropRefs(outValue);
         unsigned int f = flags & 0x60;
         if (f) {
-            a3[8] = (f == 0x60);
-            *a3 = 2;
+            outValue[8] = (f == 0x60);
+            *outValue = 2;
         } else {
-            *a3 = 0;
+            *outValue = 0;
         }
         return true;
     }
     case 30: {
-        GASValue_SetNumber(a3, (double)(short)self->TabIndex);
+        GASValue_SetNumber(outValue, (double)(short)self->TabIndex);
         return true;
     }
     case 31: {
         unsigned int f = self->unkE8 & 0x600;
         if (!f)
             return false;
-        GASValue_DropRefs(a3);
-        *a3 = 2;
-        a3[8] = (f == 0x600);
+        GASValue_DropRefs(outValue);
+        *outValue = 2;
+        outValue[8] = (f == 0x600);
         return true;
     }
     default:

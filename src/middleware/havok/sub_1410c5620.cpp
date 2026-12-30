@@ -81,7 +81,7 @@ __forceinline const __m128* getTransformPos(void** a3, int idx, Xf* (*getter)(vo
 
 extern "C" Xf* hkaPose_calculateBoneModelSpace(void** self, int idx);  // 140aa0650
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" char* IsBoundingBoxValid(void* aabb, char* outFlag);  // 141101660
 extern "C" void hkpAabbPhantom_setAabb(hkpAabbPhantom* self, void* aabb);  // 140b4ef10
 extern "C" void sub_1410c5510(void* entry);
@@ -91,84 +91,85 @@ extern "C" __m128 DAT_141867480;
 extern "C" __m128 DAT_141867490;
 extern "C" void** DAT_1420bce08;
 
-extern "C" unsigned char* sub_1410c5620(hkaDetectRagdollPenetration* a1, uint8_t* outFlag /* src: GUESS (low) */, void** pose /* src: GUESS (low) */, ArrData* a4) {
-    a4->size = 0;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned char* sub_1410c5620(hkaDetectRagdollPenetration* ragdollDetect /* src: GUESS (low) */, uint8_t* outFlag /* src: GUESS (low) */, void** pose /* src: GUESS (low) */, ArrData* boneList /* src: GUESS (low) */) {
+    boneList->size = 0;
     int idx = 1;
-    if (!a1->ragdollIsOut) {
+    if (!ragdollDetect->ragdollIsOut) {
         short i = 1;
         Aabb aabb;
         aabb.min = kVec4_3p40282e38;
         aabb.max = kVec4_Neg3p40282e38;
-        if (a1->numBones > 1) {
+        if (ragdollDetect->numBones > 1) {
             do {
-                short parent = ((short*)a1->setup.ragdollSkeleton->parentIndices.data)[i];
-                if (((int*)a1->boneStates.data)[parent]) {
-                    __m128 p0 = *getTransformPos(pose, parent, hkaPose_calculateBoneModelSpace);
-                    __m128 p1 = *getTransformPos(pose, idx, hkaPose_calculateBoneModelSpace);
-                    aabb.min = _mm_min_ps(_mm_min_ps(aabb.min, p0), p1);
-                    aabb.max = _mm_max_ps(_mm_max_ps(aabb.max, p0), p1);
+                short parent = ((short*)ragdollDetect->setup.ragdollSkeleton->parentIndices.data)[i];
+                if (((int*)ragdollDetect->boneStates.data)[parent]) {
+                    __m128 parentPos = *getTransformPos(pose, parent, hkaPose_calculateBoneModelSpace);
+                    __m128 childPos = *getTransformPos(pose, idx, hkaPose_calculateBoneModelSpace);
+                    aabb.min = _mm_min_ps(_mm_min_ps(aabb.min, parentPos), childPos);
+                    aabb.max = _mm_max_ps(_mm_max_ps(aabb.max, parentPos), childPos);
                 }
                 idx = ++i;
-            } while (idx < a1->numBones);
+            } while (idx < ragdollDetect->numBones);
             idx = 1;
         }
         char flag;
         if (*IsBoundingBoxValid(&aabb, &flag))
-            hkpAabbPhantom_setAabb(a1->setup.ragdollPhantom, &aabb);
+            hkpAabbPhantom_setAabb(ragdollDetect->setup.ragdollPhantom, &aabb);
         short j = 1;
-        if (a1->numBones > 1) {
+        if (ragdollDetect->numBones > 1) {
             do {
-                short parent = ((short*)a1->setup.ragdollSkeleton->parentIndices.data)[j];
-                if (((int*)a1->boneStates.data)[parent]) {
+                short parent = ((short*)ragdollDetect->setup.ragdollSkeleton->parentIndices.data)[j];
+                if (((int*)ragdollDetect->boneStates.data)[parent]) {
                     __m128 posParent = *getTransformPos(pose, parent, hkaPose_calculateBoneModelSpace);
                     __m128 posCur = *getTransformPos(pose, idx, hkaPose_calculateBoneModelSpace);
                     __m128 out1;
                     __m128 out2;
-                    hkaRagdollRaycastInterface* obj = a1->setup.raycastInterface;
-                    hkpAabbPhantom* arg3 = a1->setup.ragdollPhantom;
-                    ((void (*)(hkaRagdollRaycastInterface*, char*, void*, __m128*, __m128*, __m128*, __m128*))(*(const hkaRagdollRaycastInterface_vtbl**)obj)->castRay)(obj, &flag, arg3, &posParent, &posCur, &out1, &out2);
+                    hkaRagdollRaycastInterface* obj = ragdollDetect->setup.raycastInterface;
+                    hkpAabbPhantom* phantomObj = ragdollDetect->setup.ragdollPhantom;
+                    ((void (*)(hkaRagdollRaycastInterface*, char*, void*, __m128*, __m128*, __m128*, __m128*))(*(const hkaRagdollRaycastInterface_vtbl**)obj)->castRay)(obj, &flag, phantomObj, &posParent, &posCur, &out1, &out2);
                     if (flag) {
                         sub_1410c5510(&aabb);
-                        __m128 v1 = out1;
-                        int cap = a4->capAndFlags & 0x3FFFFFFF;
-                        __m128 v2 = out2;
+                        __m128 hitPosA = out1;
+                        int cap = boneList->capAndFlags & 0x3FFFFFFF;
+                        __m128 hitPosB = out2;
                         *(short*)((char*)&aabb.min + 0) = parent;
                         ((Struct_1410c5620_min*)(&aabb.min))->unk02 = j;
-                        if (a4->size == cap)
-                            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, a4, 0x30);
-                        OutEntry* dst = (OutEntry*)(a4->data)[a4->size].unk00;
+                        if (boneList->size == cap)
+                            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, boneList, 0x30);
+                        OutEntry* dst = (OutEntry*)(boneList->data)[boneList->size].unk00;
                         if (dst) {
                             dst->head = aabb.min;
-                            dst->v1 = v1;
-                            dst->v2 = v2;
+                            dst->v1 = hitPosA;
+                            dst->v2 = hitPosB;
                         }
-                        ++a4->size;
+                        ++boneList->size;
                     }
                 }
                 idx = ++j;
-            } while (idx < a1->numBones);
+            } while (idx < ragdollDetect->numBones);
         }
     }
     int k = 0;
-    if (a1->boneStates.size > 0) {
+    if (ragdollDetect->boneStates.size > 0) {
         __int64 off = 0;
         do {
             ++k;
-            *(int*)((char*)a1->boneStates.data + off) = 0;
+            *(int*)((char*)ragdollDetect->boneStates.data + off) = 0;
             off += 4;
-        } while (k < a1->boneStates.size);
+        } while (k < ragdollDetect->boneStates.size);
     }
-    int count = a4->size;
+    int count = boneList->size;
     if (count) {
         int m = 0;
         if (count > 0) {
             __int64 itemOff = 0;
             do {
-                int* states = (int*)a1->boneStates.data;
-                __int64 bIdx = *(short*)((char*)a4->data + itemOff);
+                int* states = (int*)ragdollDetect->boneStates.data;
+                __int64 bIdx = *(short*)((char*)boneList->data + itemOff);
                 if (states[bIdx] != 2)
                     states[bIdx] = 1;
-                hkaSkeleton* skel = a1->setup.ragdollSkeleton;
+                hkaSkeleton* skel = ragdollDetect->setup.ragdollSkeleton;
                 ArrData children;
                 children.data = nullptr;
                 children.size = 0;
@@ -180,7 +181,7 @@ extern "C" unsigned char* sub_1410c5620(hkaDetectRagdollPenetration* a1, uint8_t
                     __int64 cOff = 0;
                     do {
                         __int64 childBone = *(short*)((char*)children.data + cOff);
-                        int* st = (int*)a1->boneStates.data;
+                        int* st = (int*)ragdollDetect->boneStates.data;
                         if (st[childBone] != 2) {
                             st[childBone] = 2;
                             numChildren = children.size;
@@ -199,11 +200,11 @@ extern "C" unsigned char* sub_1410c5620(hkaDetectRagdollPenetration* a1, uint8_t
                 children.data = nullptr;
                 itemOff += 0x30;
                 children.capAndFlags = 0x80000000u;
-            } while (m < a4->size);
+            } while (m < boneList->size);
         }
         *outFlag = 1;
     } else {
-        a1->ragdollIsOut = 1;
+        ragdollDetect->ragdollIsOut = 1;
         *outFlag = 0;
     }
     return outFlag;

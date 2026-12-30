@@ -24,6 +24,7 @@ extern "C" char DAT_141a1a928[];
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkpMultiRayConvexAgent* sub_140c89310(hkpMultiRayConvexAgent* self, void** bodyA, void* bodyB, void* input, void* mgr) {
     int i = 0;
     *(void**)&self->contactMgr = mgr;
@@ -36,10 +37,10 @@ extern "C" hkpMultiRayConvexAgent* sub_140c89310(hkpMultiRayConvexAgent* self, v
     int capacity = self->contactInfo.capacityAndFlags & 0x3FFFFFFF;
     if (capacity < numRays) {
         int doubledCapacity = 2 * capacity;
-        int v10 = ((Struct_140c89310_bodyA*)(*(char**)bodyA))->unk28;
+        int newCap = ((Struct_140c89310_bodyA*)(*(char**)bodyA))->unk28;
         if (numRays < doubledCapacity)
-            v10 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->contactInfo, v10, 2);
+            newCap = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->contactInfo, newCap, 2);
     }
     self->contactInfo.size = numRays;
     if (numRays > 0) {

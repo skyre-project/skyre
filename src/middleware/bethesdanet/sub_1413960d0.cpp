@@ -21,7 +21,7 @@ struct Struct_1413960d0_a1 {
 static_assert(sizeof(Struct_1413960d0_a1) == 0x10, "Struct_1413960d0_a1 layout");
 }
 
-extern "C" long long FixedString_FixedString_Move_86720(long long dst, long long a2);  // 141386720
+extern "C" long long FixedString_FixedString_Move_86720(long long dst, long long source);  // 141386720
 extern "C" long long bnet_NotificationUser_OnConnectFailed(void* self, long long a2, void* text);  // 141397730
 
 extern "C" void* DAT_143356368;
@@ -37,6 +37,7 @@ struct Payload {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413960d0(Struct_1413960d0_a1* self /* src: GUESS (medium) */, uint64_t* disconnectInfo /* src: GUESS (medium) */) {
     Payload local;
     local.f0 = disconnectInfo[0];
@@ -46,11 +47,11 @@ extern "C" void sub_1413960d0(Struct_1413960d0_a1* self /* src: GUESS (medium) *
 
     Struct_1413960d0_v4* unk08 = (Struct_1413960d0_v4*)self->unk08;
     if (local.f10) {
-        void* v5 = &local.buf[4];
+        void* textPointer = &local.buf[4];
         if (local.buf[2] != local.buf[0]) {
-            v5 = (void*)local.buf[0];
+            textPointer = (void*)local.buf[0];
         }
-        bnet_NotificationUser_OnConnectFailed(unk08, local.f10, v5);
+        bnet_NotificationUser_OnConnectFailed(unk08, local.f10, textPointer);
     } else {
         if (_InterlockedExchange8((volatile char*)&unk08->unk11, 1) == 0) {
             (*(void (**)(void*))(*(uint64_t*)unk08 + 0x20))(unk08);

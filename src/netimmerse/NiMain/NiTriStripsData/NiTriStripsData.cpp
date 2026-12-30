@@ -463,17 +463,17 @@ unsigned long long NiTriStripsData::RecalcVertexNormals() {
                     size_t secondOffset = 3 * (size_t)secondIndex;  // src: GUESS (medium)
                     size_t thirdOffset = 3 * (size_t)thirdIndex;  // src: GUESS (medium)
 
-                    float v1x = vertices[secondOffset];  // src: GUESS (medium)
-                    float v1y = vertices[secondOffset + 1];  // src: GUESS (medium)
-                    float v1z = vertices[secondOffset + 2];  // src: GUESS (medium)
+                    float secondX = vertices[secondOffset];  // src: GUESS (medium)
+                    float secondY = vertices[secondOffset + 1];  // src: GUESS (medium)
+                    float secondZ = vertices[secondOffset + 2];  // src: GUESS (medium)
 
-                    float edgeAx = v1x - vertices[firstOffset];  // src: GUESS (medium)
-                    float edgeAy = v1y - vertices[firstOffset + 1];  // src: GUESS (medium)
-                    float edgeAz = v1z - vertices[firstOffset + 2];  // src: GUESS (medium)
+                    float edgeAx = secondX - vertices[firstOffset];  // src: GUESS (medium)
+                    float edgeAy = secondY - vertices[firstOffset + 1];  // src: GUESS (medium)
+                    float edgeAz = secondZ - vertices[firstOffset + 2];  // src: GUESS (medium)
 
-                    float edgeBy = vertices[thirdOffset + 1] - v1y;  // src: GUESS (medium)
-                    float edgeBx = vertices[thirdOffset] - v1x;  // src: GUESS (medium)
-                    float edgeBz = vertices[thirdOffset + 2] - v1z;  // src: GUESS (medium)
+                    float edgeBy = vertices[thirdOffset + 1] - secondY;  // src: GUESS (medium)
+                    float edgeBx = vertices[thirdOffset] - secondX;  // src: GUESS (medium)
+                    float edgeBz = vertices[thirdOffset + 2] - secondZ;  // src: GUESS (medium)
 
                     float ny = edgeBx * edgeAz - edgeBz * edgeAx;  // src: GUESS (medium)
                     float nx = edgeBz * edgeAy - edgeBy * edgeAz;  // src: GUESS (medium)

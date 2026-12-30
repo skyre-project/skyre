@@ -71,7 +71,7 @@ extern "C" bool Actor_IsPointSubmergedMoreThan(Actor* a, char* b, TESObjectCELL*
 extern "C" void IAnimationGraphManagerHolder_InitRagdoll(IAnimationGraphManagerHolder* self, void* arg);  // 1406b8190
 extern "C" void TESActionData_Process(char* a);  // 14078db80
 extern "C" void VATS_SetMagicTimeSlowdown(char* self, float a, float b);  // 140808210
-extern "C" void hkpWorld_LinearCast(hkpWorld* self, void* param_2, void* param_3, void* param_4, void* param_5);  // 140b59d80
+extern "C" void hkpWorld_LinearCast(hkpWorld* self, void* collidable, void* castInput, void* collector, void* startCollector);  // 140b59d80
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0

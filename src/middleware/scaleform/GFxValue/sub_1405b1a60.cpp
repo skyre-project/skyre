@@ -32,12 +32,12 @@ struct Frame {
 };
 }
 
-extern "C" long long sub_1405b1a60(Struct_1405b1a60_a1* a1) {
+extern "C" long long sub_1405b1a60(Struct_1405b1a60_a1* movieObject /* src: GUESS (medium) */) {
     Frame o;
     o.a = 0;
     o.b = 0;
-    bool f = (a1->unk08 & 0x8F) == 8;
-    if (GFxValue_ObjectInterface_GetMember((void**)a1->unk00, (VObj*)a1->unk10, str_contentId, (char*)&o, f)) {
+    bool f = (movieObject->unk08 & 0x8F) == 8;
+    if (GFxValue_ObjectInterface_GetMember((void**)movieObject->unk00, (VObj*)movieObject->unk10, str_contentId, (char*)&o, f)) {
         void* p = (o.b & 0x40) ? *(void**)o.c : o.c;
         BNETRequester_StartRequest_f4ee0(g_pRequester, 11u, p, 0);
     }

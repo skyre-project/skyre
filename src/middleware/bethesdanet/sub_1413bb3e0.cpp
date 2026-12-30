@@ -29,26 +29,27 @@ extern "C" char str_141b0d650[];
 extern "C" char DAT_141b069d8[];
 extern "C" char DAT_141b04038[];
 
-extern "C" void* sub_1413bb3e0(void* object /* src: GUESS (low) */, void* a2, void** a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413bb3e0(void* object /* src: GUESS (low) */, void* accountName /* src: GUESS (medium) */, void** ownedSlot /* src: GUESS (medium) */) {
     unsigned char v7 = 0;
     Struct_1413bb3e0_self* self = (Struct_1413bb3e0_self*)object;
-    const wchar_t* v8;
+    const wchar_t* contentType;
     bnet_Request_ctor_d39a0(object, 1, str_accountsRecoverPassword, 1, 0, v7);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    ((void**)self)[0x4605] = a3[0];
-    ((void**)self)[0x4606] = a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    ((void**)self)[0x4605] = ownedSlot[0];
+    ((void**)self)[0x4606] = ownedSlot[1];
+    ownedSlot[0] = 0;
+    ownedSlot[1] = 0;
     ((void**)self)[0x4607] = 0;
     bnet_Request_AddAgentHeader_4a520(object);
-    v8 = (const wchar_t*)wstr_ApplicationJson;
-    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&v8);
+    contentType = (const wchar_t*)wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&contentType);
     self->unk00 = DAT_141b069d8;
     bnet_Request_AddStandardHeaders(object);
     bnet_Request_AddHeader_d4050(object, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_username, a2);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_username, accountName);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     return object;
 }

@@ -3,11 +3,11 @@
 #include "types/hkpBinaryAction.h"
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 
-extern "C" void sub_140c2e560(hkpBinaryAction* a1) {
-    char* v = (char*)a1->entityA;
+extern "C" void sub_140c2e560(hkpBinaryAction* action /* src: GUESS (high) */) {
+    char* v = (char*)action->entityA;
     if (v)
         hkReferencedObject_AddReference(v);
-    v = (char*)a1->entityB;
+    v = (char*)action->entityB;
     if (v)
         hkReferencedObject_AddReference(v);
 }

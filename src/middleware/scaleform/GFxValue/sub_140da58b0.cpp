@@ -60,6 +60,7 @@ struct Str {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" GASFunctionRef* sub_140da58b0(GASFunctionRef* constructor /* src: GUESS (medium) */, GASGlobalContext* globalContext) {
     Str s;
     s.p = (long long*)globalContext;
@@ -90,10 +91,10 @@ extern "C" GASFunctionRef* sub_140da58b0(GASFunctionRef* constructor /* src: GUE
     }
     long long savedObject = (long long)object;
     int nameKey = 0x10;
-    long long v20[7];
-    v20[0] = (long long)&nameKey;
-    v20[1] = (long long)&savedObject;
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((long long*)globalContext + 0xA0), (long long*)globalContext + 0xA0, (void**)v20, 0xB8908FFCB768F015ULL);
+    long long keyValues[7];
+    keyValues[0] = (long long)&nameKey;
+    keyValues[1] = (long long)&savedObject;
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((long long*)globalContext + 0xA0), (long long*)globalContext + 0xA0, (void**)keyValues, 0xB8908FFCB768F015ULL);
     Struct_140da58b0_v11* releasedProto = (Struct_140da58b0_v11*)savedObject;
     if (releasedProto) {
         unsigned int unk10 = releasedProto->unk10;
@@ -105,10 +106,10 @@ extern "C" GASFunctionRef* sub_140da58b0(GASFunctionRef* constructor /* src: GUE
     GASCFunctionObject* flashGeomPackage = (GASCFunctionObject*)globalContext->FlashGeomPackage;
     *(char*)&nameKey = 0;
     Struct_140da58b0_v14* unk20 = (Struct_140da58b0_v14*)flashGeomPackage->objectInterfaceVtable;
-    unsigned char* value = GASValue_ctor_0baa0((unsigned char*)v20, constructor);
+    unsigned char* value = GASValue_ctor_0baa0((unsigned char*)keyValues, constructor);
     (*(void (**)(void*, void*, void*, unsigned char*, int*))unk20->unk50)(
         (char*)&globalContext->FlashGeomPackage->objectInterfaceVtable, &s, (long long*)globalContext + 0x12, value, &nameKey);
-    GASValue_dtor((char*)v20);
+    GASValue_dtor((char*)keyValues);
     if (object) {
         unsigned int unk10 = object->unk10;
         if (unk10 & 0x3FFFFFF) {

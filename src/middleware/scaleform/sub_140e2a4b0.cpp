@@ -40,7 +40,7 @@ struct Vec3 {
 };
 }
 
-extern "C" long long sub_140e2a4b0(GFxConstShapeWithStyles* self, Struct_140e05a40* a2, int tagType /* src: GUESS (medium) */, int lenInBytes /* src: GUESS (medium) */, char withStyle /* src: GUESS (medium) */) {
+extern "C" long long sub_140e2a4b0(GFxConstShapeWithStyles* self, Struct_140e05a40* process /* src: GUESS (medium) */, int tagType /* src: GUESS (medium) */, int lenInBytes /* src: GUESS (medium) */, char withStyle /* src: GUESS (medium) */) {
     unsigned index = 0;
     unsigned innerIndex;
     char* newFillStyles;
@@ -54,8 +54,8 @@ extern "C" long long sub_140e2a4b0(GFxConstShapeWithStyles* self, Struct_140e05a
     vector.data = 0;
     vector.count = 0;
     vector.cap = 0;
-    GFxShapeBase_Read(self, a2, tagType, lenInBytes, withStyle, &vec, &vector, nullptr);
-    char* heap = *(char**)&((Struct_140e05f90*)a2->unk38)->unk38;
+    GFxShapeBase_Read(self, process, tagType, lenInBytes, withStyle, &vec, &vector, nullptr);
+    char* heap = *(char**)&((Struct_140e05f90*)process->unk38)->unk38;
     if (vec.count) {
         unsigned count = vec.count;
         self->FillStylesNum = count;

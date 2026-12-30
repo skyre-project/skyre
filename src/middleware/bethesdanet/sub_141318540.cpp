@@ -11,7 +11,8 @@ static_assert(sizeof(Struct_141318540_a1) == 0x190, "Struct_141318540_a1 layout"
 }
 extern "C" long long bnet_FixedVector_push_back_18ca0(void* p, int* pv);  // 141318ca0
 
-extern "C" long long sub_141318540(Struct_141318540_a1* self /* src: GUESS (medium) */, int a2) {
-    int v3 = a2;
-    return bnet_FixedVector_push_back_18ca0(&self->unk188, &v3);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141318540(Struct_141318540_a1* self /* src: GUESS (medium) */, int number /* src: GUESS (medium) */) {
+    int entry = number;
+    return bnet_FixedVector_push_back_18ca0(&self->unk188, &entry);
 }

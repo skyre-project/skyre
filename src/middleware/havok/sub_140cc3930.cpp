@@ -18,22 +18,23 @@ struct alignas(16) TempPacket {
 };
 }
 
-extern "C" void sub_140cc3930(hkpSymmetricAgentFlipCollector* a1, const __m128* a2) {
-    __m128 v3 = a2[1];
-    hkpCdPointCollector* child = a1->collector;
-    uint64_t q0 = ((const uint64_t*)(a2 + 3))[1];
-    uint64_t q1 = ((const uint64_t*)(a2 + 3))[0];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140cc3930(hkpSymmetricAgentFlipCollector* flipCollector /* src: GUESS (medium) */, const __m128* flipIn /* src: GUESS (medium) */) {
+    __m128 flipVec = flipIn[1];
+    hkpCdPointCollector* child = flipCollector->collector;
+    uint64_t q0 = ((const uint64_t*)(flipIn + 3))[1];
+    uint64_t q1 = ((const uint64_t*)(flipIn + 3))[0];
 
     TempPacket pkt;
-    __m128 neg = _mm_xor_ps(v3, kMask_SSS0);
+    __m128 neg = _mm_xor_ps(flipVec, kMask_SSS0);
     pkt.q0 = q0;
     pkt.v1 = neg;
     pkt.q1 = q1;
     pkt.v2 = neg;
-    pkt.v0 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v3, v3, 0xFF), v3), a2[0]);
+    pkt.v0 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(flipVec, flipVec, 0xFF), flipVec), flipIn[0]);
 
     child->addCdPoint(&pkt);
 
-    hkpCdPointCollector* childAfter = a1->collector;
-    a1->earlyOutDistance = childAfter->earlyOutDistance;
+    hkpCdPointCollector* childAfter = flipCollector->collector;
+    flipCollector->earlyOutDistance = childAfter->earlyOutDistance;
 }

@@ -43,10 +43,10 @@ extern "C" char str_1419bee6c[];
 extern "C" char str_1419bee70[];
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
-extern "C" unsigned int hkString_strCmp(unsigned char* a1, const char* a2);  // 140aa58f0
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
+extern "C" unsigned int hkString_strCmp(unsigned char* a1, const char* second);  // 140aa58f0
 extern "C" void* hkString_strDup_a5d70(unsigned char* src, void** alloc);  // 140aa5d70
-extern "C" long long hkNativeFileSystem_nativeHavokToPlatformConvertPath(const char* a1, char* a2);  // 140aa6150
+extern "C" long long hkNativeFileSystem_nativeHavokToPlatformConvertPath(const char* source, char* dest);  // 140aa6150
 extern "C" void* hkStringBuf_ctor_ad370(char* self, const char* src);  // 140aad370
 extern "C" unsigned int hkStringBuf_endsWith(void* self, const char* str);  // 140aadaa0
 extern "C" char* hkStringBuf_add(char* self, const char* str);  // 140aadff0

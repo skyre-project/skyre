@@ -50,7 +50,7 @@ struct TmpStr {
 struct Opaque_14054fac0_v23;
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" char BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(char* s, int* key);  // 1405503f0
-extern "C" void BGSSynchronizedAnimationManager_CreateInstance(char* self, long long* out, unsigned a3);  // 14054f7d0
+extern "C" void BGSSynchronizedAnimationManager_CreateInstance(char* self, long long* out, unsigned numCharacters);  // 14054f7d0
 extern "C" char BGSSynchronizedAnimationInstance_AddCharacter(char* self, unsigned* handle, long long animEvent);  // 14054d0f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void PrepareActorForSyncAnim(char* self);  // 140551e40
@@ -345,7 +345,7 @@ void BGSSynchronizedAnimationManager::InspectAction(TESActionData* rec /* src: G
 // on both sub-checks sub_14054d0f0; otherwise scans a1's vector for an entry that holds both handles (sub_14054d4c0).
 unsigned char BGSSynchronizedAnimationManager::EvaluateAction(TESActionData* request /* src: GUESS (medium) */) {
     SKD_FN(14054fac0);
-    unsigned sourceHandle = 0, v37, v38, v24, v25, v26, v27, v28;
+    unsigned sourceHandle = 0, targetHandle, sourceKey, targetKey, sourceCharKey, targetCharKey, sourceScanKey, targetScanKey;
     unsigned esi, edi;
     TESObjectREFR* sourceRef = (TESObjectREFR*)(*(char**)&request->source);
     if (!sourceRef || (sourceRef->_refCount & 0x3ff) != 0) {
@@ -359,23 +359,23 @@ unsigned char BGSSynchronizedAnimationManager::EvaluateAction(TESActionData* req
     }
     TESObjectREFR* targetRef = (TESObjectREFR*)(*(char**)&request->target);
     if (!targetRef || (targetRef->_refCount & 0x3ff) != 0) {
-        CreateRefHandle(&v37, targetRef);
-        edi = v37;
+        CreateRefHandle(&targetHandle, targetRef);
+        edi = targetHandle;
     } else {
-        v37 = edi;
+        targetHandle = edi;
     }
     if (((int (*)(char* self))BSFixedString_length)((char*)&request->targetAnimEvent)) {
-        v38 = esi;
-        if (!BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene((char*)this, (int*)&v38)) {
-            v24 = edi;
-            if (!BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene((char*)this, (int*)&v24)) {
+        sourceKey = esi;
+        if (!BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene((char*)this, (int*)&sourceKey)) {
+            targetKey = edi;
+            if (!BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene((char*)this, (int*)&targetKey)) {
                 long long sceneInstance = 0;
                 BGSSynchronizedAnimationManager_CreateInstance(*(char**)BGSSynchronizedAnimationManager_pInstance, &sceneInstance, 2);
-                v25 = esi;
+                sourceCharKey = esi;
                 char* instance = (char*)sceneInstance;
-                unsigned char hasSourceCharacter = BGSSynchronizedAnimationInstance_AddCharacter(instance, &v25, (long long)(&request->animEvent));
-                v26 = edi;
-                unsigned char hasTargetCharacter = BGSSynchronizedAnimationInstance_AddCharacter(instance, &v26, (long long)(&request->targetAnimEvent));
+                unsigned char hasSourceCharacter = BGSSynchronizedAnimationInstance_AddCharacter(instance, &sourceCharKey, (long long)(&request->animEvent));
+                targetCharKey = edi;
+                unsigned char hasTargetCharacter = BGSSynchronizedAnimationInstance_AddCharacter(instance, &targetCharKey, (long long)(&request->targetAnimEvent));
                 unsigned char areMarksValid = BGSSynchronizedAnimationInstance_AreCharacterMarksValid(instance);
                 if (areMarksValid) {
                     if (hasSourceCharacter && hasTargetCharacter) {
@@ -385,7 +385,7 @@ unsigned char BGSSynchronizedAnimationManager::EvaluateAction(TESActionData* req
                         if ((char)sourceActor->formType == 0x3e) c = sourceActor;
                         if (c) PrepareActorForSyncAnim((char*)c);
                         Actor* targetActor = 0;
-                        BSPointerHandleManagerInterface_GetSmartPointer(&v37, (char**)&targetActor);
+                        BSPointerHandleManagerInterface_GetSmartPointer(&targetHandle, (char**)&targetActor);
                         c = 0;
                         if ((char)targetActor->formType == 0x3e) c = targetActor;
                         if (c) PrepareActorForSyncAnim((char*)c);
@@ -441,11 +441,11 @@ unsigned char BGSSynchronizedAnimationManager::EvaluateAction(TESActionData* req
             hkReferencedObject_AddReference((char*)activeInstance);
             activeInstance = (Opaque_14054fac0_v23*)*entry;
         }
-        v27 = esi;
+        sourceScanKey = esi;
         hasPair = false;
-        if (BGSSynchronizedAnimationInstance_ContainsCharacterRefr((char*)activeInstance, (int*)&v27)) {
-            v28 = edi;
-            if (BGSSynchronizedAnimationInstance_ContainsCharacterRefr((char*)activeInstance, (int*)&v28)) hasPair = true;
+        if (BGSSynchronizedAnimationInstance_ContainsCharacterRefr((char*)activeInstance, (int*)&sourceScanKey)) {
+            targetScanKey = edi;
+            if (BGSSynchronizedAnimationInstance_ContainsCharacterRefr((char*)activeInstance, (int*)&targetScanKey)) hasPair = true;
         }
         if (activeInstance) hkReferencedObject_RemoveReference((char*)activeInstance);
         ++entry;

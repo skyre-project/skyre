@@ -11,22 +11,23 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void* sub_140ad1c70(hkbBehaviorGraph* self, char a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140ad1c70(hkbBehaviorGraph* self, char deleteFlags /* src: GUESS (high) */) {
     hkbBehaviorGraph_dtor_cb5a0(self);
-    if (!(a2 & 1))
+    if (!(deleteFlags & 1))
         return self;
-    if (a2 & 4) {
+    if (deleteFlags & 4) {
         ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x130);
         return self;
     }
-    unsigned short v4 = self->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0x130;
+    unsigned short memSize = self->memSizeAndFlags;
+    unsigned int allocSize;
+    if (memSize == 0xFFFF)
+        allocSize = 0x130;
     else
-        v5 = v4;
+        allocSize = memSize;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, allocSize);
     return self;
 }

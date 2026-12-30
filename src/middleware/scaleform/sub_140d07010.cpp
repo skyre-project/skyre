@@ -43,8 +43,8 @@ struct Struct_140d07010_rec {
 };
 static_assert(sizeof(Struct_140d07010_rec) == 0x38, "Struct_140d07010_rec layout");
 }
-extern "C" unsigned long long sub_140d07010(GFxResourceWeakLib__ResourceNode__HashOp* a1, Struct_140d07010_key* key) {
-    (void)(void*)a1;
+extern "C" unsigned long long sub_140d07010(GFxResourceWeakLib__ResourceNode__HashOp* hashOp /* src: GUESS (high) */, Struct_140d07010_key* key) {
+    (void)(void*)hashOp;
     Struct_140d07010_rec* rec = (Struct_140d07010_rec*)*(void***)&key->unk08;
     void* pair[2];  // rsp+0x20
     void* tmp[2];  // rsp+0x30 (kind 0: filled by the type object's vfunc[1])

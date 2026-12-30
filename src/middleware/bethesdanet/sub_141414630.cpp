@@ -26,31 +26,32 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 }  // namespace
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141414630(char* self /* src: GUESS (medium) */) {
-    unsigned long long v9[1016];
-    void* b = bnet_Request_BuildAgentText((WOut*)v9);
-    Hdr v5;
-    v5.lo = 0;
-    v5.hi = 0;
-    v5.v6 = 0;
-    v5.v7 = 0;
-    v5.v8 = 0;
+    unsigned long long agentStorage[1016];
+    void* b = bnet_Request_BuildAgentText((WOut*)agentStorage);
+    Hdr headerName;
+    headerName.lo = 0;
+    headerName.hi = 0;
+    headerName.v6 = 0;
+    headerName.v7 = 0;
+    headerName.v8 = 0;
     unsigned long long n = wcslen16(L"X-BNET-Agent");
-    FixedStringW_48_Append((long long*)&v5, (const unsigned short*)L"X-BNET-Agent", n);
-    bnet_Request_AddHeader_49860(self, &v5, b);
+    FixedStringW_48_Append((long long*)&headerName, (const unsigned short*)L"X-BNET-Agent", n);
+    bnet_Request_AddHeader_49860(self, &headerName, b);
     void* result = g_bnet_ModDetails_dtor_ptr;
-    if (v5.lo) {
+    if (headerName.lo) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
-            ((fn_t)g_bnet_ModDetails_dtor_ptr)((void*)v5.lo);
+            ((fn_t)g_bnet_ModDetails_dtor_ptr)((void*)headerName.lo);
             result = g_bnet_ModDetails_dtor_ptr;
         }
-        v5.lo = 0;
-        v5.hi = 0;
-        v5.v6 = 0;
+        headerName.lo = 0;
+        headerName.hi = 0;
+        headerName.v6 = 0;
     }
-    if (v9[0] && g_bnet_ModDetails_dtor_pItem) {
+    if (agentStorage[0] && g_bnet_ModDetails_dtor_pItem) {
         if (result)
-            return ((fn_t)result)((void*)v9[0]);
+            return ((fn_t)result)((void*)agentStorage[0]);
     }
     return result;
 }

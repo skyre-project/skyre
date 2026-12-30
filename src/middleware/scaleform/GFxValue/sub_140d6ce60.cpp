@@ -6,9 +6,9 @@
 extern "C" void GFxLogBase_GFxLog_LogScriptError(void* a, const char* msg);  // 140d0a640
 extern "C" char DAT_141a2ca80[];
 
-extern "C" char sub_140d6ce60(GASArrayObject* a1) {
-    if (a1->unk90 < 0xFF)
+extern "C" char sub_140d6ce60(GASArrayObject* self /* src: GUESS (medium) */) {
+    if (self->unk90 < 0xFF)
         return 0;
-    GFxLogBase_GFxLog_LogScriptError(a1->unk68 + 0x18, str_256LevelsOfRecursionIsReached);
+    GFxLogBase_GFxLog_LogScriptError(self->unk68 + 0x18, str_256LevelsOfRecursionIsReached);
     return 1;
 }

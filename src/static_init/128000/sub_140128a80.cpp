@@ -15,12 +15,13 @@ extern "C" RbNode* std_Tree_Extract_28b10(RbTree* tree, RbNode* z);  // 140128b1
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 }  // namespace
-extern "C" RbNode** sub_140128a80(RbTree* object /* src: GUESS (low) */, RbNode** out /* src: GUESS (medium) */, RbNode* a3) {
-    RbNode* i = a3->r;
-    RbNode* child = a3;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" RbNode** sub_140128a80(RbTree* object /* src: GUESS (low) */, RbNode** out /* src: GUESS (medium) */, RbNode* victim /* src: GUESS (medium) */) {
+    RbNode* i = victim->r;
+    RbNode* child = victim;
     RbNode* leftmost;
     if (i->isnil) {
-        for (i = a3->p; !i->isnil; i = i->p) {
+        for (i = victim->p; !i->isnil; i = i->p) {
             if (child != i->r)
                 break;
             child = i;
@@ -34,8 +35,8 @@ extern "C" RbNode** sub_140128a80(RbTree* object /* src: GUESS (low) */, RbNode*
             } while (!leftmost->isnil);
         }
     }
-    RbNode* v8 = std_Tree_Extract_28b10(object, a3);
-    operator_delete_sized(v8, 0x30u);
+    RbNode* extracted = std_Tree_Extract_28b10(object, victim);
+    operator_delete_sized(extracted, 0x30u);
     *out = i;
     return out;
 }

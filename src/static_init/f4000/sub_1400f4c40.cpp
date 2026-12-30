@@ -35,9 +35,10 @@ extern "C" int DAT_14324f738;
 extern "C" int DAT_14369a278;
 extern "C" void* DAT_143351100;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400f4c40() {
   try {
-    void* v0 = StrafingController_GetSingleton();
+    void* controllerRef = StrafingController_GetSingleton();
     DAT_143351100 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementHandlerAgentStrafing_MovementAgent_BSTCreateFactoryManager_BSFix;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
     if (MovementControllerAI_LoadSet_guard_2 > tls->initThreadEpoch) {
@@ -52,10 +53,10 @@ extern "C" int sub_1400f4c40() {
         crt_Init_thread_footer(&MovementControllerAI_LoadSet_guard_2);
       }
     }
-    long long* v4 = (long long*)&DAT_143351100;
-    BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)v0, (long long*)&v4);
+    long long* factorySlot = (long long*)&DAT_143351100;
+    BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)controllerRef, (long long*)&factorySlot);
     DAT_143351100 = (void*)AutoRegisterMovementAgentCreator_MovementHandlerAgentStrafing_vftable;
-    MovementAgent_RegisterSaveType((char)8, v0);
+    MovementAgent_RegisterSaveType((char)8, controllerRef);
     return crt_atexit(dtor_1417b75b0);
   } catch (...) {
     throw;

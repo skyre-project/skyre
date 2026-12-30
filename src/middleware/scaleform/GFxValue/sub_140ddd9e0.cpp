@@ -110,13 +110,14 @@ static_assert(sizeof(Struct_140ddd9e0_a1) == 0xF8, "Struct_140ddd9e0_a1 layout")
 
 extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 
-extern "C" void* sub_140ddd9e0(Struct_140ddd9e0_a1* a1, Struct_140ddd9e0_a2* a2) {
-    unsigned char v3 = a2->unk00 & 0xF;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140ddd9e0(Struct_140ddd9e0_a1* environment /* src: GUESS (medium) */, Struct_140ddd9e0_a2* sourceRecord /* src: GUESS (medium) */) {
+    unsigned char shapeKind = sourceRecord->unk00 & 0xF;
     unsigned long long off;
-    if (v3 == 1) {
+    if (shapeKind == 1) {
         off = 0x150;
-    } else if (v3) {
-        switch (v3) {
+    } else if (shapeKind) {
+        switch (shapeKind) {
         case 2:
             off = 0x148;
             break;
@@ -132,44 +133,44 @@ extern "C" void* sub_140ddd9e0(Struct_140ddd9e0_a1* a1, Struct_140ddd9e0_a2* a2)
     } else {
         off = 0x140;
     }
-    Struct_140ddd9e0_p* p = (Struct_140ddd9e0_p*)a1->unkF0;
-    Struct_140ddd9e0_v* v = (Struct_140ddd9e0_v*)GASEnvironment_OperatorNew_2c5e0(a1, p->unk548, (char*)p + off, 0, 0xFFFFFFFF);
+    Struct_140ddd9e0_p* p = (Struct_140ddd9e0_p*)environment->unkF0;
+    Struct_140ddd9e0_v* v = (Struct_140ddd9e0_v*)GASEnvironment_OperatorNew_2c5e0(environment, p->unk548, (char*)p + off, 0, 0xFFFFFFFF);
     if (v) {
-        v->unk68 = a2->unk00;
-        v->unk6A = a2->unk02;
-        v->unk6C = a2->unk04;
-        v->unk70 = a2->unk08;
-        v->unk74 = a2->unk0C;
-        v->unk78 = a2->unk10;
-        v->unk7C = a2->unk14;
-        unsigned int t = a2->unk18;
-        v->unk84 = a2->unk1C;
+        v->unk68 = sourceRecord->unk00;
+        v->unk6A = sourceRecord->unk02;
+        v->unk6C = sourceRecord->unk04;
+        v->unk70 = sourceRecord->unk08;
+        v->unk74 = sourceRecord->unk0C;
+        v->unk78 = sourceRecord->unk10;
+        v->unk7C = sourceRecord->unk14;
+        unsigned int t = sourceRecord->unk18;
+        v->unk84 = sourceRecord->unk1C;
         v->unk80 = t;
-        v->unk88 = a2->unk20;
-        v->unk8C = a2->unk24;
-        v->unk90 = a2->unk28;
-        _mm_storeu_si128((__m128i*)&v->unk94, _mm_loadu_si128((const __m128i*)&a2->unk2C));
-        _mm_storeu_si128((__m128i*)&v->unkA4, _mm_loadu_si128((const __m128i*)&a2->unk3C));
-        v->unkB4 = a2->unk4C;
-        v->unkB8 = a2->unk50;
-        v->unkBC = a2->unk54;
-        v->unkC0 = a2->unk58;
-        v->unkC4 = a2->unk5C;
-        v->unkC8 = a2->unk60;
-        v->unkCC = a2->unk64;
-        v->unkD0 = a2->unk68;
-        v->unkD4 = a2->unk6C;
-        v->unkD8 = a2->unk70;
-        v->unkDC = a2->unk74;
-        v->unkE0 = a2->unk78;
-        v->unkE4 = a2->unk7C;
-        v->unkE8 = a2->unk80;
-        v->unkEC = a2->unk84;
-        v->unkF0 = a2->unk88;
-        v->unkF4 = a2->unk8C;
-        v->unkF8 = a2->unk90;
-        v->unkFC = a2->unk94;
-        v->unk100 = a2->unk98;
+        v->unk88 = sourceRecord->unk20;
+        v->unk8C = sourceRecord->unk24;
+        v->unk90 = sourceRecord->unk28;
+        _mm_storeu_si128((__m128i*)&v->unk94, _mm_loadu_si128((const __m128i*)&sourceRecord->unk2C));
+        _mm_storeu_si128((__m128i*)&v->unkA4, _mm_loadu_si128((const __m128i*)&sourceRecord->unk3C));
+        v->unkB4 = sourceRecord->unk4C;
+        v->unkB8 = sourceRecord->unk50;
+        v->unkBC = sourceRecord->unk54;
+        v->unkC0 = sourceRecord->unk58;
+        v->unkC4 = sourceRecord->unk5C;
+        v->unkC8 = sourceRecord->unk60;
+        v->unkCC = sourceRecord->unk64;
+        v->unkD0 = sourceRecord->unk68;
+        v->unkD4 = sourceRecord->unk6C;
+        v->unkD8 = sourceRecord->unk70;
+        v->unkDC = sourceRecord->unk74;
+        v->unkE0 = sourceRecord->unk78;
+        v->unkE4 = sourceRecord->unk7C;
+        v->unkE8 = sourceRecord->unk80;
+        v->unkEC = sourceRecord->unk84;
+        v->unkF0 = sourceRecord->unk88;
+        v->unkF4 = sourceRecord->unk8C;
+        v->unkF8 = sourceRecord->unk90;
+        v->unkFC = sourceRecord->unk94;
+        v->unk100 = sourceRecord->unk98;
     }
     return v;
 }

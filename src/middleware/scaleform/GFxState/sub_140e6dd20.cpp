@@ -69,6 +69,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_141a3bc78[];
 extern "C" char DAT_141a3fd60[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e6dd20(GFxFontCacheManagerImpl* self) {
     GFxFontCacheManagerImpl_Clear(self);
     GLock_dtor((LPCRITICAL_SECTION)&self->unkEB0);  // retail: lea rcx,[rdi+0xeb0]
@@ -104,13 +105,13 @@ extern "C" void* sub_140e6dd20(GFxFontCacheManagerImpl* self) {
     }
     Struct_140e6dd20_v8* unkD20 = (Struct_140e6dd20_v8*)self->KnownFonts;
     if (unkD20) {
-        long long v9 = 0;
+        long long batchOffset = 0;
         unsigned long long remaining = unkD20->unk08 + 1;
         do {
             char* batchEntries = (char*)self->KnownFonts;
-            if (((Struct_140e6dd20_batchEntries*)((char*)batchEntries + v9))->unk10 != 0xFFFFFFFFFFFFFFFEull)
-                *(unsigned long long*)(batchEntries + v9 + 0x10) = 0xFFFFFFFFFFFFFFFEull;
-            v9 += 0x18;
+            if (((Struct_140e6dd20_batchEntries*)((char*)batchEntries + batchOffset))->unk10 != 0xFFFFFFFFFFFFFFFEull)
+                *(unsigned long long*)(batchEntries + batchOffset + 0x10) = 0xFFFFFFFFFFFFFFFEull;
+            batchOffset += 0x18;
             --remaining;
         } while (remaining);
         void* obj = GMemory_pGlobalHeap;

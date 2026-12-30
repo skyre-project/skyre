@@ -34,6 +34,7 @@ inline void setMember(V& obj, const char* name, V& val) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409280e0(CraftingSubMenus__EnchantConstructMenu* self /* src: GUESS (medium) */) {
     V arr;
     try {
@@ -42,8 +43,8 @@ extern "C" void sub_1409280e0(CraftingSubMenus__EnchantConstructMenu* self /* sr
         void* host = self->view;
         (*(void (**)(void*, V*))(*(char**)host + 0x70))(host, &arr);
         char* item = (char*)self->selected.item;
-        const char* v4 = item ? (*(const char* (**)(void*))(*(char**)item + 0x18))(item) : sItem_value;
-        CraftingSubMenus_CraftingSubMenu_AddRequirement(self, &arr, v4, 1, item != 0);
+        const char* itemName = item ? (*(const char* (**)(void*))(*(char**)item + 0x18))(item) : sItem_value;
+        CraftingSubMenus_CraftingSubMenu_AddRequirement(self, &arr, itemName, 1, item != 0);
         unsigned size = self->selected.effects.size;
         for (unsigned i = 0; i < self->selected.numEnchantmentsAllowed; ++i) {
             char* ingredient;

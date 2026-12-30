@@ -8,10 +8,10 @@ struct ClearOnExit {
     ~ClearOnExit() { *p = 0; }
 };
 }
-extern "C" void* sub_141354400(void** a1) {
-    ClearOnExit g(a1);
-    void* (*fn)(void*) = (void* (*)(void*))a1[1];
+extern "C" void* sub_141354400(void** ownedSlot /* src: GUESS (medium) */) {
+    ClearOnExit g(ownedSlot);
+    void* (*fn)(void*) = (void* (*)(void*))ownedSlot[1];
     if (fn)
-        return fn(a1[0]);
+        return fn(ownedSlot[0]);
     return fn;
 }

@@ -68,11 +68,11 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1405fa930(int a1, void* key /* src: GUESS (medium) */, void* items /* src: GUESS (medium) */) {
-    // retail: ONE record at rsp+0x68 {tag +0 (v17), BSString +8 (v18, rsp+0x70), int +0x18 (v19, rsp+0x80),
-    // int +0x1c (v20, rsp+0x84), BSString +0x20 (v21, rsp+0x88)}: sub_1405fbe40 constructs all of it through &v17
-    // (tag = -1, a 1-byte heap string at +8, null string at +0x20) and sub_1405f7950 fills it. v22 is a separate int
-    // (rsp+0xc0). With v18 / v19 / v21 as separate locals the code read nulls and never freed the strings.
+extern "C" void sub_1405fa930(int requestKind /* src: GUESS (low) */, void* key /* src: GUESS (medium) */, void* items /* src: GUESS (medium) */) {
+    // retail: ONE record at rsp+0x68 {tag +0 (recordTag), BSString +8 (v18, rsp+0x70), int +0x18 (recordSlotA, rsp+0x80),
+    // int +0x1c (recordSlotB, rsp+0x84), BSString +0x20 (v21, rsp+0x88)}: sub_1405fbe40 constructs all of it through &recordTag
+    // (tag = -1, a 1-byte heap string at +8, null string at +0x20) and sub_1405f7950 fills it. kindArg is a separate int
+    // (rsp+0xc0). With v18 / recordSlotA / v21 as separate locals the code read nulls and never freed the strings.
     struct Rec17 {
         int v17;
         int pad4;
@@ -86,33 +86,33 @@ extern "C" void sub_1405fa930(int a1, void* key /* src: GUESS (medium) */, void*
     static_assert(offsetof(Rec17, v18) == 8 && offsetof(Rec17, v19) == 0x18 && offsetof(Rec17, v20) == 0x1c &&
                       offsetof(Rec17, v21) == 0x20 && sizeof(Rec17) == 0x30,
                   "record layout");
-    int& v17 = rec17.v17;
+    int& recordTag = rec17.v17;
     const char*& recordName = rec17.v18;
     int& unk20 = rec17.v19;
     int& unk24 = rec17.v20;
     char*& recordText = rec17.v21;
-    int v22;
-    const char* v14;
+    int kindArg;
+    const char* recordNamePtrCopy;
     unsigned long long pair[2];
     unsigned long long sharedOut[2];
 
-    BSStringRecord_InitEmpty(&v17);
-    if (BNETRequestList_Take(((Struct_1405fa930_DAT_1432049c0*)g_pRequester)->unk08, key, &v17)) {
-        v22 = a1;
+    BSStringRecord_InitEmpty(&recordTag);
+    if (BNETRequestList_Take(((Struct_1405fa930_DAT_1432049c0*)g_pRequester)->unk08, key, &recordTag)) {
+        kindArg = requestKind;
         Struct_1405fa930_v6* requester = (Struct_1405fa930_v6*)g_pRequester;
-        char* v7 = str_Empty_19;
+        char* defaultText = str_Empty_19;
         const char* chars = str_Empty_19;
         if (recordName)
             chars = recordName;
-        v14 = chars;
-        std_make_shared_BNETRequester_CollectionListRequestResponse(sharedOut, &v17, &v14, &v22, items);
+        recordNamePtrCopy = chars;
+        std_make_shared_BNETRequester_CollectionListRequestResponse(sharedOut, &recordTag, &recordNamePtrCopy, &kindArg, items);
         Struct_1405fa930_v9* sharedData = (Struct_1405fa930_v9*)sharedOut[0];
         sharedData->unk20 = unk20;
         sharedData->unk24 = unk24;
         char* unk28 = (char*)&sharedData->unk28;
         if (recordText)
-            v7 = recordText;
-        BSString_Set_0d710((BSStr*)unk28, v7, 0);
+            defaultText = recordText;
+        BSString_Set_0d710((BSStr*)unk28, defaultText, 0);
         pair[0] = 0;
         pair[1] = 0;
         Struct_1405fa930_v11* controlBlock = (Struct_1405fa930_v11*)sharedOut[1];

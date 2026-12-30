@@ -23,13 +23,14 @@ struct SpTemp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_141290410(void* self) {
     SpTemp s;
     bnet_UserRegistry_FindSession(&s, self);
-    unsigned char v0;
+    unsigned char sessionFlag;
     if (s.p)
-        v0 = bnet_Session_GetFlagOf30_Locked(s.p);
+        sessionFlag = bnet_Session_GetFlagOf30_Locked(s.p);
     else
-        v0 = 0;
-    return v0;
+        sessionFlag = 0;
+    return sessionFlag;
 }

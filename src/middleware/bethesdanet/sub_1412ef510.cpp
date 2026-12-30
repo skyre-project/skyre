@@ -45,72 +45,73 @@ struct OutRec {
 
 }  // namespace
 
-extern "C" void* sub_1412ef510(Struct_1412ef510_a1* a1, void* a2, int a3, int a4, void* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412ef510(Struct_1412ef510_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, int a3, int a4, void* factory /* src: GUESS (medium) */) {
     char inl[0x20400];
     OutRec out23;
     OutRec out21;
-    VecBuf v26;
-    unsigned long long v20;
+    VecBuf headerVec;
+    unsigned long long contextRef;
     char* p;
 
-    v20 = (unsigned long long)a2;
-    if (!bnet_Library_IsRunning(a1)) {
-        void* r = (void*)(*(unsigned long long (**)(void*, OutRec*))(*(char**)a5 + 0x18))(a5, &out21);
-        bnet_MakeOperation_AndQueueCallback_db1b0(a2, 0x1000000000006ULL, r);
+    contextRef = (unsigned long long)out;
+    if (!bnet_Library_IsRunning(self)) {
+        void* r = (void*)(*(unsigned long long (**)(void*, OutRec*))(*(char**)factory + 0x18))(factory, &out21);
+        bnet_MakeOperation_AndQueueCallback_db1b0(out, 0x1000000000006ULL, r);
         if (out21.d) out21.d(out21.h);
-        return a2;
+        return out;
     }
-    v26.begin = 0;
-    v26.end = 0;
-    v26.extra = 0;
-    v26.count = 0;
-    char* src = a1->unk48;
-    if (a1->unk58 == src)
-        src = (char*)&a1->unk68;
-    bnet_HttpRequest_HttpRequest_FromUrl(&out23, src, &v26, a5);
-    char* b = v26.begin;
-    char* e = v26.end;
+    headerVec.begin = 0;
+    headerVec.end = 0;
+    headerVec.extra = 0;
+    headerVec.count = 0;
+    char* src = self->unk48;
+    if (self->unk58 == src)
+        src = (char*)&self->unk68;
+    bnet_HttpRequest_HttpRequest_FromUrl(&out23, src, &headerVec, factory);
+    char* b = headerVec.begin;
+    char* e = headerVec.end;
     if (b == e) {
         unsigned long long i = 0;
-        if (v26.count) {
+        if (headerVec.count) {
             p = inl;
             do {
                 bnet_HeaderPair_dtor((void**)p);
                 ++i;
                 p += 0x2040;
-            } while (i < v26.count);
-            b = v26.begin;
-            e = v26.end;
+            } while (i < headerVec.count);
+            b = headerVec.begin;
+            e = headerVec.end;
         }
     } else {
         do {
             if (b) bnet_HeaderPair_dtor((void**)b);
             b += 0x2040;
         } while (b != e);
-        b = v26.begin;
+        b = headerVec.begin;
         e = b;
-        v26.end = b;
+        headerVec.end = b;
     }
-    v26.count = 0;
+    headerVec.count = 0;
     if (b) {
         if (b != e) {
             do {
                 if (b) bnet_HeaderPair_dtor((void**)b);
                 b += 0x2040;
             } while (b != e);
-            b = v26.begin;
+            b = headerVec.begin;
         }
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(char*))g_bnet_ModDetails_dtor_ptr)(b);
-        v26.begin = 0;
-        v26.end = 0;
+        headerVec.begin = 0;
+        headerVec.end = 0;
     }
-    v20 = *(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70) + 0x6b0ULL;
+    contextRef = *(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70) + 0x6b0ULL;
     unsigned long long mem = ((unsigned long long (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x11f0);
-    out21.h = ((unsigned long long (*)(unsigned long long, void*, int, int, void*))bnet_StreamRequest_ctor)(mem, &out23, a3, a4, &v20);
+    out21.h = ((unsigned long long (*)(unsigned long long, void*, int, int, void*))bnet_StreamRequest_ctor)(mem, &out23, a3, a4, &contextRef);
     out21.d = (void (*)(unsigned long long))bnet_DeleteObject_eded0;
-    bnet_Client_QueueTask_ee6b0((char*)*(void**)(bnet_GetGlobalContext() + 0x1a70), (void**)a2, (void**)&out21);
+    bnet_Client_QueueTask_ee6b0((char*)*(void**)(bnet_GetGlobalContext() + 0x1a70), (void**)out, (void**)&out21);
     if (out21.d) out21.d(out21.h);
     if (out23.d) out23.d(out23.h);
-    return a2;
+    return out;
 }

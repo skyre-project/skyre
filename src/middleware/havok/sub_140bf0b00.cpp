@@ -34,16 +34,16 @@ static_assert(sizeof(Struct_140bf0b00_a1) == 0x48, "Struct_140bf0b00_a1 layout")
 extern "C" void hkpLimitedHingeConstraintData_setMotorEnabled(char* a, char* b, char* c);  // 140b64c60
 extern "C" void hkpRagdollConstraintData_setMotorsEnabled(char* a, char* b, char* c);  // 140b65880
 
-extern "C" char sub_140bf0b00(Struct_140bf0b00_a1* a1) {
-    Struct_140bf0b00_p* p = (Struct_140bf0b00_p*)a1->unk40;
+extern "C" char sub_140bf0b00(Struct_140bf0b00_a1* self /* src: GUESS (high) */) {
+    Struct_140bf0b00_p* p = (Struct_140bf0b00_p*)self->unk40;
     long long n = p->unk30;
     char r = (char)(unsigned long long)(unsigned long long)p;
     long long i = 0;
     if (n > 0) {
         do {
-            int idx = ((int*)a1->unk30)[i] - 1;
+            int idx = ((int*)self->unk30)[i] - 1;
             if (idx >= 0) {
-                Struct_140bf0b00_o* o = (Struct_140bf0b00_o*)((char**)a1->unk20)[idx];
+                Struct_140bf0b00_o* o = (Struct_140bf0b00_o*)((char**)self->unk20)[idx];
                 if (o) {
                     char* d = o->unk18;
                     if (d) {

@@ -56,20 +56,21 @@ static __forceinline char Chain(char* n) {
     return 0;
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned long long sub_141055690(NiNode* self_, Struct_141055690_sa* sa, unsigned limit, unsigned depth) {
-    NiCollisionObject* v8 = self_->collisionObject;
-    unsigned long long v9;
-    if (!v8) {
-        v9 = 0;
+    NiCollisionObject* collObj = self_->collisionObject;
+    unsigned long long matchedObj;
+    if (!collObj) {
+        matchedObj = 0;
         goto walk;
     }
     {
-        char* n = (char*)v8->GetRTTI();
-        char v11 = Chain(n);
-        v9 = 0;
-        if (v11) v9 = (unsigned long long)v8;
+        char* n = (char*)collObj->GetRTTI();
+        char chainHit = Chain(n);
+        matchedObj = 0;
+        if (chainHit) matchedObj = (unsigned long long)collObj;
     }
-    if (!v9) {
+    if (!matchedObj) {
     walk:
         if (self_->AsNode()) {
             if (depth < limit) {
@@ -95,7 +96,7 @@ extern "C" unsigned long long sub_141055690(NiNode* self_, Struct_141055690_sa* 
         }
     }
     unsigned sz = sa->unk18;
-    if (!sz || v9) return v9;
+    if (!sz || matchedObj) return matchedObj;
     unsigned idx = sz - 1;
     Entry e = ((Entry*)sa->unk08)[idx];
     sa->unk18 = idx;

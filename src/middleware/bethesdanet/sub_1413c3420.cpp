@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(size_t);
-extern "C" void* bnet_Account_ExternalAccount_ExternalAccount_Move(char* self, char* a2);  // 1413c1f20
+extern "C" void* bnet_Account_ExternalAccount_ExternalAccount_Move(char* self, char* source);  // 1413c1f20
 extern "C" char* std_vector_Change_array_c3320(char** self, char* items, long long size, long long capacity);  // 1413c3320
 
 extern "C" char* sub_1413c3420(char** self, long long new_cap) {

@@ -46,25 +46,26 @@ inline __m128 qmul(__m128 q, __m128 p) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __m128** sub_140c07230(__m128** body /* src: GUESS (medium) */, Struct_140c07230_a2* bodies /* src: GUESS (medium) */, __m128* motions /* src: GUESS (medium) */, long long maxBodies /* src: GUESS (medium) */, char* flag /* src: GUESS (medium) */) {
     (void)maxBodies;
-    __m128* v5 = *body;
+    __m128* current = *body;
     __m128** v6 = body;
-    if (((int*)&v5[1])[2] == 0xF) {
+    if (((int*)&current[1])[2] == 0xF) {
         __m128* o = motions;
         do {
-            __m128* v8 = v6[2];
-            __m128 r0 = v8[0], r1 = v8[1], r2 = v8[2];
+            __m128* srcMotion = v6[2];
+            __m128 r0 = srcMotion[0], r1 = srcMotion[1], r2 = srcMotion[2];
             for (int j = 3; j >= 0; --j)
-                o[j] = xf3(v5[5 + j], r0, r1, r2);
-            o[3] = _mm_add_ps(v8[3], o[3]);
-            o[4] = v8[4];
-            o[5] = v8[5];
-            o[6] = qmul(v5[4], v8[6]);
-            o[7] = qmul(v5[4], v8[7]);
+                o[j] = xf3(current[5 + j], r0, r1, r2);
+            o[3] = _mm_add_ps(srcMotion[3], o[3]);
+            o[4] = srcMotion[4];
+            o[5] = srcMotion[5];
+            o[6] = qmul(current[4], srcMotion[6]);
+            o[7] = qmul(current[4], srcMotion[7]);
             {
-                __m128 a = v5[5], b = v5[6], c = v5[7];
-                __m128 t = _mm_sub_ps(v8[8], v5[8]);
+                __m128 a = current[5], b = current[6], c = current[7];
+                __m128 t = _mm_sub_ps(srcMotion[8], current[8]);
                 __m128 u = _mm_unpacklo_ps(a, b);
                 __m128 m0 = _mm_movelh_ps(u, c);
                 __m128 m1 = _mm_shuffle_ps(_mm_movehl_ps(m0, u), c, 0xD4);
@@ -73,21 +74,21 @@ extern "C" __m128** sub_140c07230(__m128** body /* src: GUESS (medium) */, Struc
                                              _mm_mul_ps(_mm_shuffle_ps(t, t, 0), m0)),
                                   _mm_mul_ps(_mm_shuffle_ps(t, t, 0xAA), m2));
             }
-            o[9] = v8[9];
-            ((int*)&o[10])[0] = ((int*)&v8[10])[0];
+            o[9] = srcMotion[9];
+            ((int*)&o[10])[0] = ((int*)&srcMotion[10])[0];
             if (bodies) {
                 bodies->unk18 = v6;
                 bodies->unk10 = o;
             }
-            __m128* nxt = (__m128*)((Struct_140c07230_v5*)v5)->unk28;
+            __m128* nxt = (__m128*)((Struct_140c07230_v5*)current)->unk28;
             v6 = (__m128**)bodies;
             *(__m128**)bodies = nxt;
             o += 11;
             bodies->unk08 = 0;
             ++bodies;
-            v5 = *v6;
+            current = *v6;
             *flag = 8;
-        } while (((int*)&v5[1])[2] == 0xF);
+        } while (((int*)&current[1])[2] == 0xF);
     }
     return v6;
 }

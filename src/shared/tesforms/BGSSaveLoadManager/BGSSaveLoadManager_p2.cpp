@@ -449,18 +449,18 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
     Struct_140626380_saveInfo* saveInfo = (Struct_140626380_saveInfo*)*request;  // src: GUESS (medium)
     if (saveInfo && sub_14159b4f0((char*)request) == 0) {
         BSStringPool__Entry* saveList = (BSStringPool__Entry*)sub_14159b400((char*)payload);  // src: GUESS (low)
-        char Destination[272], Source[272], v49[272], FileName[272], NewFilename[272], v55[272];
+        char Destination[272], Source[272], savePathBase[272], FileName[272], NewFilename[272], statsPath[272];
         char entryBuffer[0x1a0];
         const char* name = (const char*)saveInfo->unkBB0;
         strcpy_s(Destination, 0x104, name ? name : "");
         bool isLocalCharacterData = strstr((char*)&saveInfo->unk64, sLocalCharacterDataPath_General) != 0;
         BSWin32SaveDataSystemUtility* util = BSWin32SaveDataSystemUtility::GetSingleton();
         ((void (*)(void*, char*, char*, int, bool))(*(BSWin32SaveDataSystemUtility_vtbl**)(util))->PrepareFileSavePath)(util, Destination, Source, 1, isLocalCharacterData);
-        strcpy_s(v49, 0x104, Source);
-        size_t len = strlen(v49);
-        v49[len - 4] = 0;
+        strcpy_s(savePathBase, 0x104, Source);
+        size_t len = strlen(savePathBase);
+        savePathBase[len - 4] = 0;
         for (int i = *(int*)iSaveGameBackupCount_SaveGame - 1; i >= 0; --i) {
-            strcpy_s(FileName, 0x104, v49);
+            strcpy_s(FileName, 0x104, savePathBase);
             for (int j = i; j > 0; --j) strcat_s(FileName, 0x104, ".bak");
             strcpy_s(NewFilename, 0x104, FileName);
             strcat_s(NewFilename, 0x104, ".bak");
@@ -469,14 +469,14 @@ BSEventNotifyControl BGSSaveLoadManager::ProcessSaveLoadRequest(void** request /
                 rename(FileName, NewFilename);
             }
         }
-        rename(Source, v49);
-        strcpy_s(Source, 0x104, v49);
+        rename(Source, savePathBase);
+        strcpy_s(Source, 0x104, savePathBase);
         const char* saveName = "";  // src: GUESS (medium)
         if (sub_14159b410(sub_14159b4e0((char*)request)) != 0) {
             BSWin32SaveDataSystemUtility* util2 = BSWin32SaveDataSystemUtility::GetSingleton();
             const char* nm = (const char*)saveInfo->unkBB0;
-            ((void (*)(void*, const char*, char*, int, int))(*(BSWin32SaveDataSystemUtility_vtbl**)(util2))->PrepareFileSavePath)(util2, nm ? nm : "", v55, 0, 0);
-            BGSSaveLoadStatsMap_OutputSaveLoadStats(v55, sub_14159b410((char*)payload));
+            ((void (*)(void*, const char*, char*, int, int))(*(BSWin32SaveDataSystemUtility_vtbl**)(util2))->PrepareFileSavePath)(util2, nm ? nm : "", statsPath, 0, 0);
+            BGSSaveLoadStatsMap_OutputSaveLoadStats(statsPath, sub_14159b410((char*)payload));
         }
         if (this->isSaveListBuilt) {
             BSSaveDataSystemUtility_Entry_ctor(entryBuffer);

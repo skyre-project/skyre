@@ -2,13 +2,13 @@
 // sub_14141d640: call sub_14141e510(a1), clear *a1 (qword), return the call result.
 #include <windows.h>
 extern "C" long long bnet_HeaderArray_clear(void* p);  // 14141e510
-extern "C" long long sub_14141d640(long long* a1) {
+extern "C" long long sub_14141d640(long long* self /* src: GUESS (high) */) {
     long long result;
     try {
-        result = bnet_HeaderArray_clear(a1);
+        result = bnet_HeaderArray_clear(self);
     } catch (...) {
         throw;
     }
-    *a1 = 0;
+    *self = 0;
     return result;
 }

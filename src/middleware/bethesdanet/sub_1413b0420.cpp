@@ -22,19 +22,20 @@ struct PairRef {
 };
 }
 
-extern "C" long long sub_1413b0420(long long* a1, long long* a2, long long callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1413b0420(long long* sessionPair /* src: GUESS (medium) */, long long* tokenRef /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23048);
     PairRef pairRef;
     pairRef.lo = 0;
     pairRef.hi = 0;
-    Struct_1413b0420_v7* v7 = (Struct_1413b0420_v7*)a1[1];
-    if (v7) {
-        _InterlockedIncrement((volatile long*)&v7->unk08);
-        v7 = (Struct_1413b0420_v7*)a1[1];
+    Struct_1413b0420_v7* controlBlock = (Struct_1413b0420_v7*)sessionPair[1];
+    if (controlBlock) {
+        _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+        controlBlock = (Struct_1413b0420_v7*)sessionPair[1];
     }
-    long long v9 = *a1;
-    long long v10 = *a2;
-    pairRef.hi = (long long)v7;
-    pairRef.lo = v9;
-    return bnet_Session_AnonymousAuthRequest_ctor(obj, &pairRef, v10, callback);
+    long long sessionObject = *sessionPair;
+    long long tokenId = *tokenRef;
+    pairRef.hi = (long long)controlBlock;
+    pairRef.lo = sessionObject;
+    return bnet_Session_AnonymousAuthRequest_ctor(obj, &pairRef, tokenId, callback);
 }

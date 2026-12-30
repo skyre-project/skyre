@@ -31,16 +31,16 @@ static_assert(sizeof(Struct_140c87820_shapeB) == 0x38, "Struct_140c87820_shapeB 
 
 extern "C" int hkpCollideTriangleUtil_closestPointTriangle(__m128* point, __m128* vertices, float* cache, __m128* result, char* featureOut);  // 140c93a60
 
-extern "C" void sub_140c87820(hkpMultiSphereTriangleAgent* a1, hkpCdBody* a2, hkpCdBody* a3, void* a4, hkpCdBodyPairCollector* a5) {
+extern "C" void sub_140c87820(hkpMultiSphereTriangleAgent* agent /* src: GUESS (low) */, hkpCdBody* bodyA /* src: GUESS (low) */, hkpCdBody* bodyB /* src: GUESS (low) */, void* a4, hkpCdBodyPairCollector* collector /* src: GUESS (low) */) {
     (void)a4;
-    Struct_140c87820_shapeA* shapeA = (Struct_140c87820_shapeA*)a2->shape;
-    Struct_140c87820_shapeB* shapeB = (Struct_140c87820_shapeB*)a3->shape;
+    Struct_140c87820_shapeA* shapeA = (Struct_140c87820_shapeA*)bodyA->shape;
+    Struct_140c87820_shapeB* shapeB = (Struct_140c87820_shapeB*)bodyB->shape;
 
     __m128 outDist[2];
     __m128 triVerts[3];
     __m128 sphereVerts[9];
 
-    __m128* xfB = (__m128*)a3->motion;
+    __m128* xfB = (__m128*)bodyB->motion;
     __m128 b0 = xfB[0];
     __m128 b1 = xfB[1];
     __m128 b2 = xfB[2];
@@ -56,7 +56,7 @@ extern "C" void sub_140c87820(hkpMultiSphereTriangleAgent* a1, hkpCdBody* a2, hk
             _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), b2), b3));
     }
 
-    __m128* xfA = (__m128*)a2->motion;
+    __m128* xfA = (__m128*)bodyA->motion;
     int64_t count = shapeA->unk20;
     __m128 a0 = xfA[0];
     __m128 a1_m = xfA[1];
@@ -78,9 +78,9 @@ extern "C" void sub_140c87820(hkpMultiSphereTriangleAgent* a1, hkpCdBody* a2, hk
         float* radiusPtr = (float*)&shapeA->unk3C;
         for (int64_t j = 0; j < count; ++j, ++idx, radiusPtr += 4) {
             float radSum = *radiusPtr + shapeB->unk20;
-            hkpCollideTriangleUtil_closestPointTriangle(&sphereVerts[idx], triVerts, (float*)&a1->closestPointTriangleCache, outDist, nullptr);
+            hkpCollideTriangleUtil_closestPointTriangle(&sphereVerts[idx], triVerts, (float*)&agent->closestPointTriangleCache, outDist, nullptr);
             if (*(float*)&outDist[1] < radSum) {
-                a5->addCdBodyPair(a2, a3);
+                collector->addCdBodyPair(bodyA, bodyB);
                 return;
             }
         }

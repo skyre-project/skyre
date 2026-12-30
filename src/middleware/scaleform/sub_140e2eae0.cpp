@@ -35,6 +35,7 @@ struct Arr {
 };
 
 }  // namespace
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e2eae0(GFxFontLib* self, Struct_140e2eae0_a2* movieDef /* src: GUESS (medium) */, char pin /* src: GUESS (medium) */) {
     Arr* impl = (Arr*)self->pImpl;
     if (!impl || !movieDef)
@@ -46,8 +47,8 @@ extern "C" void sub_140e2eae0(GFxFontLib* self, Struct_140e2eae0_a2* movieDef /*
         impl = (Arr*)self->pImpl;
     }
     unsigned long long size = impl->size;
-    unsigned long long v10 = size + 1;
-    if (v10 < size) {
+    unsigned long long newSize = size + 1;
+    if (newSize < size) {
         unsigned long long n = size;
         void** p = impl->data + (size - 1);
         if (n) {
@@ -58,16 +59,16 @@ extern "C" void sub_140e2eae0(GFxFontLib* self, Struct_140e2eae0_a2* movieDef /*
                 n--;
             } while (n);
         }
-        if (v10 >= (impl->cap >> 1))
+        if (newSize >= (impl->cap >> 1))
             goto label15;
-        GArrayDataBase_GPtr_GAllocatorGH_GArrayDefaultPolicy_Reserve_2f290(impl, impl, v10);
-    } else if (v10 >= impl->cap) {
-        GArrayDataBase_GPtr_GAllocatorGH_GArrayDefaultPolicy_Reserve_2f290(impl, impl, v10 + (v10 >> 2));
+        GArrayDataBase_GPtr_GAllocatorGH_GArrayDefaultPolicy_Reserve_2f290(impl, impl, newSize);
+    } else if (newSize >= impl->cap) {
+        GArrayDataBase_GPtr_GAllocatorGH_GArrayDefaultPolicy_Reserve_2f290(impl, impl, newSize + (newSize >> 2));
     }
 label15:
     void** data = impl->data;
-    impl->size = v10;
-    void** slot = data + v10;
+    impl->size = newSize;
+    void** slot = data + newSize;
     if (unk18)
         GFxResource_AddRef_077d0(unk18);
     slot[-1] = unk18;

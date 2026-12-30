@@ -91,7 +91,7 @@ static_assert(sizeof(Struct_14118c140_v11) == 0x78, "Struct_14118c140_v11 layout
 extern "C" void GRenderTargetD3D1x_ReleaseTargets(void* self);  // 14118ebd0
 extern "C" void GTexture_CallHandlers(void* self, int flag);  // 1411a4490
 
-extern "C" char sub_14118c140(GVClass_141ab7728* self /* src: GUESS (medium) */, Struct_14118c140_a2* object /* src: GUESS (low) */, Struct_14118c140_a3* a3, Struct_14118c140_a4* a4) {
+extern "C" char sub_14118c140(GVClass_141ab7728* self /* src: GUESS (medium) */, Struct_14118c140_a2* object /* src: GUESS (low) */, Struct_14118c140_a3* primaryTarget /* src: GUESS (low) */, Struct_14118c140_a4* fallbackTarget /* src: GUESS (low) */) {
     GRenderTargetD3D1x_ReleaseTargets(self);
     if (object)
         _InterlockedExchangeAdd((volatile long*)&object->unk08, 1);
@@ -107,18 +107,18 @@ extern "C" char sub_14118c140(GVClass_141ab7728* self /* src: GUESS (medium) */,
                 obj, object->unk70, 0, &self->unk50) < 0)
             return 0;
     }
-    if (a3) {
-        _InterlockedExchangeAdd((volatile long*)&a3->unk08, 1);
+    if (primaryTarget) {
+        _InterlockedExchangeAdd((volatile long*)&primaryTarget->unk08, 1);
         Struct_14118c140_v9* unk40 = (Struct_14118c140_v9*)self->unk40;
         if (unk40 && _InterlockedExchangeAdd((volatile long*)&unk40->unk08, -1) == 1)
             (*(void (**)(void*, int))(unk40->unk00))(unk40, 1);
-        self->unk40 = a3;
-    } else if (a4) {
-        _InterlockedExchangeAdd((volatile long*)&a4->unk08, 1);
+        self->unk40 = primaryTarget;
+    } else if (fallbackTarget) {
+        _InterlockedExchangeAdd((volatile long*)&fallbackTarget->unk08, 1);
         Struct_14118c140_v10* unk40 = (Struct_14118c140_v10*)self->unk40;
         if (unk40 && _InterlockedExchangeAdd((volatile long*)&unk40->unk08, -1) == 1)
             (*(void (**)(void*, int))(unk40->unk00))(unk40, 1);
-        self->unk40 = a4;
+        self->unk40 = fallbackTarget;
     }
     Struct_14118c140_v11* targetTexture = (Struct_14118c140_v11*)self->unk40;
     if (targetTexture) {

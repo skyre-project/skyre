@@ -12,9 +12,9 @@ static_assert(sizeof(Struct_140a6c730_a1) == 0x18, "Struct_140a6c730_a1 layout")
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" long long sub_140a6c730(Struct_140a6c730_a1* self /* src: GUESS (medium) */, char a2) {
+extern "C" long long sub_140a6c730(Struct_140a6c730_a1* self /* src: GUESS (medium) */, char freeSelf /* src: GUESS (medium) */) {
     long long result = ((long long (*)(char*))BSPlatform_ContentId_dtor)((char*)&self->unk10);
-    if (a2)
+    if (freeSelf)
         return ((long long (*)(char*, unsigned int))operator_delete_sized)((char*)self, 0x38);
     return result;
 }

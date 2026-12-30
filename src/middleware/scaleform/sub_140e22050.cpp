@@ -160,7 +160,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);  // 140cf3270
 extern "C" void GFxScale9GridInfo_Scale9Grid_TransformPoint(float* self, float* x, float* y);  // 140deefe0
 extern "C" void* GFxPathData_EdgesIterator_ctor(void* self, GFxPathData__PathsIterator* pathDataPathsIterator);  // 140e24520
-extern "C" char* GFxRenderGenStroker_ctor(char* a1);  // 140e247d0
+extern "C" char* GFxRenderGenStroker_ctor(char* styleState);  // 140e247d0
 extern "C" unsigned char GFxShape_CheckCurveCrossing(float x0, float y0, float x1, float y1, float x2, float y2, float px, float py);  // 140e26a70
 extern "C" char GFxPathData_PathsIterator_EdgesIterator_GetEdge(DecodeState* s, DecodeOut* out, char half);  // 140e27bd0
 extern "C" short GFxPathData_PathsIterator_SkipComplex(void* self);  // 140e2bc10
@@ -168,29 +168,30 @@ extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsig
 extern "C" long long GCompoundShape_AddCurve(long long* self, float controlX, float controlY, float endX, float endY);  // 140e62780
 extern "C" long long GCompoundShape_BeginPath_629a0(long long shape, int lStyle, int rStyle, int lineStyle, float startX, float startY);  // 140e629a0
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
-extern "C" bool GCompoundShape_PointInShape(const PathContainer* a1, float x, float y, bool nonZero);  // 140e630a0
+extern "C" bool GCompoundShape_PointInShape(const PathContainer* pathContainer, float x, float y, bool nonZero);  // 140e630a0
 extern "C" void GCompoundShape_SetCurveTolerance(float* dst, float value);  // 140e636a0
 extern "C" void sub_140e84130(void* stroker, void* srcPath, void* dstPath, bool closed);
 
-extern "C" bool sub_140e22050(char* a1, Struct_140e22050_v6* a2, float* a3, float a4, float a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e22050_v6* pathsIterator /* src: GUESS (medium) */, float* transform /* src: GUESS (medium) */, float pointX /* src: GUESS (medium) */, float pointY /* src: GUESS (medium) */) {
     uint32_t numStrokeStyles = 0;
-    GFxPathData__PathsIterator* v6 = (GFxPathData__PathsIterator*)a2;
-    char* strokeStyles = (*(char* (**)(char*, uint32_t*))(*(uintptr_t*)a1 + 0x50))(a1, &numStrokeStyles);
+    GFxPathData__PathsIterator* iter = (GFxPathData__PathsIterator*)pathsIterator;
+    char* strokeStyles = (*(char* (**)(char*, uint32_t*))(*(uintptr_t*)shape + 0x50))(shape, &numStrokeStyles);
 
     bool testStrokes;
-    if (numStrokeStyles != 0 && (a1[0x38] & 0x40) != 0)
+    if (numStrokeStyles != 0 && (shape[0x38] & 0x40) != 0)
         testStrokes = true;
     else
         testStrokes = false;
 
-    uint32_t curPath = v6->CurIndex;
-    uint32_t numPaths = (v6->Count);
+    uint32_t curPath = iter->CurIndex;
+    uint32_t numPaths = (iter->Count);
     Struct_140e22050_helper* helper = nullptr;
     int inside = 0;
 
     if (curPath < numPaths) {
         do {
-            Struct_140e22050_p* p = (Struct_140e22050_p*)v6->CurPathsPtr;
+            Struct_140e22050_p* p = (Struct_140e22050_p*)iter->CurPathsPtr;
             uint8_t b = p->unk00;
             if ((b & 7) != 0) {
                 uint32_t f0, f1, ls;
@@ -211,14 +212,14 @@ extern "C" bool sub_140e22050(char* a1, Struct_140e22050_v6* a2, float* a3, floa
                 }
 
                 if (ls == 0 && (f0 == 0) == (f1 == 0)) {
-                    GFxPathData_PathsIterator_SkipComplex(v6);
+                    GFxPathData_PathsIterator_SkipComplex(iter);
                 } else {
                     DecodeState dec;
-                    GFxPathData_EdgesIterator_ctor(&dec, v6);
+                    GFxPathData_EdgesIterator_ctor(&dec, iter);
                     float x0 = (float)dec.startX * dec.mul;
                     float y0 = (float)dec.startY * dec.mul;
-                    if (a3)
-                        GFxScale9GridInfo_Scale9Grid_TransformPoint(a3, &x0, &y0);
+                    if (transform)
+                        GFxScale9GridInfo_Scale9Grid_TransformPoint(transform, &x0, &y0);
 
                     if (testStrokes && ls != 0) {
                         if (!helper) {
@@ -239,8 +240,8 @@ extern "C" bool sub_140e22050(char* a1, Struct_140e22050_v6* a2, float* a3, floa
                         do {
                             DecodeOut out;
                             GFxPathData_PathsIterator_EdgesIterator_GetEdge(&dec, &out, 0);
-                            if (a3)
-                                GFxScale9GridInfo_Scale9Grid_TransformPoint(a3, &out.ax, &out.ay);
+                            if (transform)
+                                GFxScale9GridInfo_Scale9Grid_TransformPoint(transform, &out.ax, &out.ay);
 
                             float yLow = y0;
                             float outAy = out.ay;
@@ -257,20 +258,20 @@ extern "C" bool sub_140e22050(char* a1, Struct_140e22050_v6* a2, float* a3, floa
 
                             char isCurve = out.isCurve;
                             if (isCurve) {
-                                if (a3) {
-                                    GFxScale9GridInfo_Scale9Grid_TransformPoint(a3, &out.cx, &out.cy);
+                                if (transform) {
+                                    GFxScale9GridInfo_Scale9Grid_TransformPoint(transform, &out.cx, &out.cy);
                                     isCurve = out.isCurve;
                                     outAy = out.ay;
                                     outAx = out.ax;
                                 }
                                 if (f0Zero != f1Zero &&
-                                    GFxShape_CheckCurveCrossing(xLow, yLow, out.cx, out.cy, xHigh, yHigh, a4, a5)) {
+                                    GFxShape_CheckCurveCrossing(xLow, yLow, out.cx, out.cy, xHigh, yHigh, pointX, pointY)) {
                                     inside ^= 1;
                                 }
                             } else {
                                 if (f0Zero != f1Zero &&
-                                    a5 >= yLow && yHigh > a5 &&
-                                    ((a4 - xHigh) * (yHigh - yLow) - (xHigh - xLow) * (a5 - yHigh)) > 0.0f) {
+                                    pointY >= yLow && yHigh > pointY &&
+                                    ((pointX - xHigh) * (yHigh - yLow) - (xHigh - xLow) * (pointY - yHigh)) > 0.0f) {
                                     inside ^= 1;
                                 }
                             }
@@ -298,20 +299,20 @@ extern "C" bool sub_140e22050(char* a1, Struct_140e22050_v6* a2, float* a3, floa
                             x0 = outAx;
                             y0 = outAy;
                         } while (dec.curEdge < dec.numEdges);
-                        v6 = (GFxPathData__PathsIterator*)a2;
+                        iter = (GFxPathData__PathsIterator*)pathsIterator;
                     }
 
                     char* nextP = dec.nextPos0 ? dec.nextPos0 : dec.nextPos1;
-                    Struct_140e22050_pageBase* pageBase = (Struct_140e22050_pageBase*)((char*)v6->Paths - v6->Paths_PathsPageOffset);
-                    (*(unsigned int*)&v6->CurIndex)++;
-                    v6->CurPathsPtr = nextP;
+                    Struct_140e22050_pageBase* pageBase = (Struct_140e22050_pageBase*)((char*)iter->Paths - iter->Paths_PathsPageOffset);
+                    (*(unsigned int*)&iter->CurIndex)++;
+                    iter->CurPathsPtr = nextP;
                     if ((nextP - (char*)pageBase - 0x0C) >= (ptrdiff_t)pageBase->unk08) {
                         char* nextBlock = *(char**)pageBase;
                         char* newP = nextBlock ? (nextBlock + 0x0C) : nullptr;
-                        v6->CurPathsPtr = newP;
+                        iter->CurPathsPtr = newP;
                         if (nextBlock) {
-                            *(void**)&v6->Paths = newP;
-                            v6->Paths_PathsPageOffset = (uintptr_t)newP - (uintptr_t)nextBlock;
+                            *(void**)&iter->Paths = newP;
+                            iter->Paths_PathsPageOffset = (uintptr_t)newP - (uintptr_t)nextBlock;
                         }
                     }
                 }
@@ -320,24 +321,24 @@ extern "C" bool sub_140e22050(char* a1, Struct_140e22050_v6* a2, float* a3, floa
                     goto hit;
                 if (curPath < numPaths) {
                     char* nextP = &p->unk01;
-                    Struct_140e22050_pageBase* pageBase = (Struct_140e22050_pageBase*)v6->Paths;
-                    v6->CurPathsPtr = nextP;
-                    v6->CurIndex = curPath + 1;
-                    pageBase = (Struct_140e22050_pageBase*)((char*)pageBase - v6->Paths_PathsPageOffset);
+                    Struct_140e22050_pageBase* pageBase = (Struct_140e22050_pageBase*)iter->Paths;
+                    iter->CurPathsPtr = nextP;
+                    iter->CurIndex = curPath + 1;
+                    pageBase = (Struct_140e22050_pageBase*)((char*)pageBase - iter->Paths_PathsPageOffset);
                     if ((nextP - (char*)pageBase - 0x0C) >= (ptrdiff_t)pageBase->unk08) {
                         char* nextBlock = *(char**)pageBase;
                         char* newP = nextBlock ? (nextBlock + 0x0C) : nullptr;
-                        v6->CurPathsPtr = newP;
+                        iter->CurPathsPtr = newP;
                         if (nextBlock) {
-                            *(void**)&v6->Paths = newP;
-                            v6->Paths_PathsPageOffset = (uintptr_t)newP - (uintptr_t)nextBlock;
+                            *(void**)&iter->Paths = newP;
+                            iter->Paths_PathsPageOffset = (uintptr_t)newP - (uintptr_t)nextBlock;
                         }
                     }
                 }
                 inside = 0;
             }
-            curPath = v6->CurIndex;
-            numPaths = (v6->Count);
+            curPath = iter->CurIndex;
+            numPaths = (iter->Count);
         } while (curPath < numPaths);
 
         if (inside)
@@ -388,7 +389,7 @@ extern "C" bool sub_140e22050(char* a1, Struct_140e22050_v6* a2, float* a3, floa
 
                     GCompoundShape_ctor((char*)&helper->unkC0);
                     sub_140e84130(&helper->unk10, pathEntry, &helper->unkC0, true);
-                    if (GCompoundShape_PointInShape((const PathContainer*)&helper->unkC0, a4, a5, true))
+                    if (GCompoundShape_PointInShape((const PathContainer*)&helper->unkC0, pointX, pointY, true))
                         goto hit;
                     ++i;
                 } while (i < helper->unk78);

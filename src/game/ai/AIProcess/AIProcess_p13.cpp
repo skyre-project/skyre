@@ -1074,7 +1074,7 @@ extern "C" long long* IntrusivePtr_Assign(long long* self, long long* p);  // 14
 extern "C" void sub_14064e660(char* self, char** pp);
 extern "C" void sub_14064e780(char* self, char** pp);
 extern "C" void sub_140736230(void* self, void* arg);
-extern "C" void GetWeaponDamageForDisplay(void* p1, float* out1, unsigned* out2);  // 140941c50
+extern "C" void GetWeaponDamageForDisplay(void* entry, float* out1, unsigned* out2);  // 140941c50
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void* QueuedFile_ctor(QueuedFile* self, unsigned char prio, QueuedReference* arg);  // 140fc7900
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60

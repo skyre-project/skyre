@@ -64,7 +64,7 @@ extern "C" void ScopeFunctionTimer_dtor(void* a1);  // 140de7760
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
-extern "C" void GFxMovieRoot_ASValue2GFxValue(GFxMovieRoot* a1, void* env, const unsigned char* a3, char* tag);  // 140cf3700
+extern "C" void GFxMovieRoot_ASValue2GFxValue(GFxMovieRoot* a1, void* env, const unsigned char* source, char* tag);  // 140cf3700
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 namespace {
@@ -73,35 +73,36 @@ inline void DecStr(long long p) {
 }
 }  // namespace
 
-extern "C" void sub_140dc2040(GASFnCall* a1) {
-    GFxMovieRoot* root = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)a1->Env);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140dc2040(GASFnCall* fnCall /* src: GUESS (medium) */) {
+    GFxMovieRoot* root = (GFxMovieRoot*)GASEnvironment_GetMovieRoot((char*)fnCall->Env);
     if (root->pExtIntfHandler == nullptr) {
-        GFxLogBase_GASFnCall_LogScriptWarning((char*)a1, (__int64)"Warning: ExternalInterface.call - handler is not installed.\n");
-        GASValue* rv = a1->Result;
+        GFxLogBase_GASFnCall_LogScriptWarning((char*)fnCall, (__int64)"Warning: ExternalInterface.call - handler is not installed.\n");
+        GASValue* rv = fnCall->Result;
         GASValue_DropRefs((unsigned char*)rv);
         rv->T = 0;
         return;
     }
 
-    unsigned char v22[24];
-    ScopeFunctionTimer_ctor((char*)v22, root->AdvanceStats, 1, 0x15, 1);
+    unsigned char timerBuffer[24];
+    ScopeFunctionTimer_ctor((char*)timerBuffer, root->AdvanceStats, 1, 0x15, 1);
     unsigned int count = 0;
-    Struct_140dc2040_name* name = (Struct_140dc2040_name*)*(long long*)&a1->Env->StringContext_pContext->Builtins;
+    Struct_140dc2040_name* name = (Struct_140dc2040_name*)*(long long*)&fnCall->Env->StringContext_pContext->Builtins;
     ++name->unk10;
     unsigned long long stackBuf[30];  // 10 x 0x18-byte values
     char* buf = (char*)stackBuf;
-    if (a1->NArgs >= 1) {
-        GASEnvironment* env = a1->Env;
-        long long v21;
-        GASValue_ToStringImpl(GASFnCall_Arg((char*)a1, 0), &v21, (long long)env, -1, 0);
-        Struct_140dc2040_v8* v8 = (Struct_140dc2040_v8*)v21;
-        ++v8->unk10;
+    if (fnCall->NArgs >= 1) {
+        GASEnvironment* env = fnCall->Env;
+        long long argString;
+        GASValue_ToStringImpl(GASFnCall_Arg((char*)fnCall, 0), &argString, (long long)env, -1, 0);
+        Struct_140dc2040_v8* argNode = (Struct_140dc2040_v8*)argString;
+        ++argNode->unk10;
         DecStr((long long)name);
-        name = (Struct_140dc2040_name*)v8;
-        DecStr(v21);
-        count = a1->NArgs - 1;
+        name = (Struct_140dc2040_name*)argNode;
+        DecStr(argString);
+        count = fnCall->NArgs - 1;
         if (count > 0xa) {
-            GMemoryHeap* heap = (GMemoryHeap*)(*(char**)&a1->Env->StringContext_pContext->pHeap);
+            GMemoryHeap* heap = (GMemoryHeap*)(*(char**)&fnCall->Env->StringContext_pContext->pHeap);
             buf = (char*)heap->vtbl->Alloc_A(heap, 0x18ULL * count, 0);
         }
     }
@@ -111,20 +112,20 @@ extern "C" void sub_140dc2040(GASFnCall* a1) {
         Struct_140dc2040_e* e = (Struct_140dc2040_e*)buf;
         do {
             ++i;
-            char* arg = GASFnCall_Arg((char*)a1, i);
+            char* arg = GASFnCall_Arg((char*)fnCall, i);
             *(long long*)e = 0;
             e->unk08 = 0;
-            GFxMovieRoot_ASValue2GFxValue(root, a1->Env, (const unsigned char*)arg, (char*)e);
+            GFxMovieRoot_ASValue2GFxValue(root, fnCall->Env, (const unsigned char*)arg, (char*)e);
             ++e;
         } while (i < count);
     }
     GASValue_DropRefs(&root->ExternalIntfRetVal_T);
-    long long v16 = 0;
+    long long nameText = 0;
     root->ExternalIntfRetVal_T = 0;
-    if (name->unk18) v16 = name->unk00;
+    if (name->unk18) nameText = name->unk00;
     FxDelegate* handler = (FxDelegate*)root->pExtIntfHandler;
-    handler->Callback((GFxMovieView*)root, (const char*)v16, buf, count);
-    GASValue_assign((unsigned char*)a1->Result, &root->ExternalIntfRetVal_T);
+    handler->Callback((GFxMovieView*)root, (const char*)nameText, buf, count);
+    GASValue_assign((unsigned char*)fnCall->Result, &root->ExternalIntfRetVal_T);
     if (count) {
         Struct_140dc2040_e* e = (Struct_140dc2040_e*)buf;
         unsigned long long n = count;
@@ -142,5 +143,5 @@ extern "C" void sub_140dc2040(GASFnCall* a1) {
         h->vtbl->Free(h, buf);
     }
     DecStr((long long)name);
-    ScopeFunctionTimer_dtor(v22);
+    ScopeFunctionTimer_dtor(timerBuffer);
 }

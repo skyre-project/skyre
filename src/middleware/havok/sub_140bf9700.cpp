@@ -6,10 +6,10 @@ extern "C" hkJobQueue__DynamicData* hkJobQueue_lockQueue(void*, void*, unsigned,
 extern "C" void hkJobQueue_addJobQueueLocked(void*, void*, __int64, unsigned);  // 140bf9770
 extern "C" void hkJobQueue_unlockQueue();  // 140bf9f80
 
-extern "C" void sub_140bf9700(hkJobQueue* cs, __int64 job /* src: GUESS (medium) */, unsigned a3, __int64 a4) {
+extern "C" void sub_140bf9700(hkJobQueue* cs, __int64 job /* src: GUESS (medium) */, unsigned priority /* src: GUESS (medium) */, __int64 a4) {
     char buf[688];
-    unsigned v = a3;
-    hkJobQueue__DynamicData* r = hkJobQueue_lockQueue(cs, buf, a3, a4);
+    unsigned v = priority;
+    hkJobQueue__DynamicData* r = hkJobQueue_lockQueue(cs, buf, priority, a4);
     hkJobQueue_addJobQueueLocked(cs, r, job, v);
     ((void (*)(void*, void*))hkJobQueue_unlockQueue)(cs, r);
 }

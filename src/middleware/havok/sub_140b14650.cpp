@@ -33,11 +33,12 @@ extern "C" __int64 hkbCharacterSetup_getMirroredSkeleton(void* obj);  // 140affe
 extern "C" __int64 hkbMirrorModifierUtils_modifyInternal(void* a1, __int64 r, void* p1, void* p2, void* a3);  // 140b27e90
 
 struct Opaque_140b14650_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_140b14650(hkbMirrorModifier* a1, void** context /* name src: FO4_PDB */, Opaque_140b14650_a3* inOut /* name src: FO4_PDB */) {
-    Struct_140b14650_v6* v6 = (Struct_140b14650_v6*)((Struct_140b14650_context*)(*context))->unk50;
-    __int64 result = hkbCharacterSetup_getMirroredSkeleton(v6);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" __int64 sub_140b14650(hkbMirrorModifier* modifier /* src: GUESS (high) */, void** context /* name src: FO4_PDB */, Opaque_140b14650_a3* inOut /* name src: FO4_PDB */) {
+    Struct_140b14650_v6* charSetup = (Struct_140b14650_v6*)((Struct_140b14650_context*)(*context))->unk50;
+    __int64 result = hkbCharacterSetup_getMirroredSkeleton(charSetup);
     if (result)
-        return hkbMirrorModifierUtils_modifyInternal(a1, result, v6->animationSkeleton->unk38,
+        return hkbMirrorModifierUtils_modifyInternal(modifier, result, charSetup->animationSkeleton->unk38,
                                                      ((Struct_140b14650_context*)(*context))->unk88, inOut);
     return result;
 }

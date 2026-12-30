@@ -35,7 +35,7 @@ extern "C" long long readString_621d0(void* file, void* text);  // 140e621d0
 // locals: src: GUESS (confidence: medium) (named from their use)
 #define RDV(o, b, n) ((*(void (**)(void*, void*, unsigned int))(*(char**)(o) + 0x50))((o), (b), (n)))
 
-extern "C" __int64 sub_140e5cad0(Struct_140e5cad0_a1* self /* src: GUESS (medium) */, void** a2, unsigned int a3) {
+extern "C" __int64 sub_140e5cad0(Struct_140e5cad0_a1* self /* src: GUESS (medium) */, void** stream /* src: GUESS (medium) */, unsigned int version /* src: GUESS (medium) */) {
     __int64 unk68;
     __int64 result;
     unsigned long long remaining;
@@ -45,23 +45,23 @@ extern "C" __int64 sub_140e5cad0(Struct_140e5cad0_a1* self /* src: GUESS (medium
     unsigned int size;
 
     *(unsigned int*)&unk68 = 0;
-    RDV(a2, &unk68, 4);
+    RDV(stream, &unk68, 4);
     self->unk10 = *(unsigned int*)&unk68;
 
-    if (a3 >= 0x14) {
+    if (version >= 0x14) {
         *(unsigned int*)&unk68 = 0;
-        RDV(a2, &unk68, 4);
+        RDV(stream, &unk68, 4);
         self->unk74 = *(unsigned int*)&unk68;
     }
-    readString_621d0(a2, &self->unk18);
-    if (a3 >= 5)
-        readString_621d0(a2, &self->unk20);
-    readString_621d0(a2, &self->unk28);
-    readString_621d0(a2, &self->unk30);
-    readString_621d0(a2, &self->unk38);
+    readString_621d0(stream, &self->unk18);
+    if (version >= 5)
+        readString_621d0(stream, &self->unk20);
+    readString_621d0(stream, &self->unk28);
+    readString_621d0(stream, &self->unk30);
+    readString_621d0(stream, &self->unk38);
 
     *(unsigned int*)&unk68 = 0;
-    RDV(a2, &unk68, 4);
+    RDV(stream, &unk68, 4);
     size = *(unsigned int*)&unk68;
     remaining = size;
     GArray_GString_Resize(&self->unk40, size);
@@ -71,12 +71,12 @@ extern "C" __int64 sub_140e5cad0(Struct_140e5cad0_a1* self /* src: GUESS (medium
             char* unk40 = (char*)self->unk40;
             *(unsigned int*)&unk68 = 0;
             imageInfo = unk40 + offset;
-            RDV(a2, &unk68, 4);
+            RDV(stream, &unk68, 4);
             if (*(unsigned int*)&unk68) {
                 charsLeft = *(unsigned int*)&unk68;
                 do {
                     *(char*)&unk68 = 0;
-                    RDV(a2, &unk68, 1);
+                    RDV(stream, &unk68, 1);
                     GString_AppendChar((unsigned long long*)imageInfo, (unsigned int)(int)*(char*)&unk68);
                     --charsLeft;
                 } while (charsLeft);
@@ -87,27 +87,27 @@ extern "C" __int64 sub_140e5cad0(Struct_140e5cad0_a1* self /* src: GUESS (medium
     }
 
     *(unsigned int*)&unk68 = 0;
-    RDV(a2, &unk68, 4);
+    RDV(stream, &unk68, 4);
     self->unk58 = *(unsigned int*)&unk68;
     *(unsigned int*)&unk68 = 0;
-    RDV(a2, &unk68, 4);
+    RDV(stream, &unk68, 4);
     self->unk5C = *(unsigned int*)&unk68;
     *(unsigned int*)&unk68 = 0;
-    RDV(a2, &unk68, 4);
+    RDV(stream, &unk68, 4);
     self->unk60 = *(unsigned int*)&unk68;
 
     *(unsigned int*)&unk68 = 0;
-    result = (*(__int64 (**)(void*, void*, unsigned int))((char*)*a2 + 0x50))(a2, &unk68, 4);
+    result = (*(__int64 (**)(void*, void*, unsigned int))((char*)*stream + 0x50))(stream, &unk68, 4);
     self->unk64 = *(unsigned int*)&unk68;
 
-    if (a3 >= 0xA) {
+    if (version >= 0xA) {
         unk68 = 0;
-        RDV(a2, &unk68, 8);
+        RDV(stream, &unk68, 8);
         self->unk68 = unk68;
-        a3 = 0;
-        RDV(a2, &a3, 4);
-        result = a3;
-        self->unk70 = a3;
+        version = 0;
+        RDV(stream, &version, 4);
+        result = version;
+        self->unk70 = version;
     }
     return result;
 }

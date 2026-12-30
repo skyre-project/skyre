@@ -67,12 +67,13 @@ struct Struct_140ddd410_v7 {
 };
 static_assert(sizeof(Struct_140ddd410_v7) == 0x20, "Struct_140ddd410_v7 layout");
 }
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long owner, long long p2);  // 140d10210
 extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long long ctx);  // 140d15c20
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ddd410(void* object /* src: GUESS (low) */, long long prcc /* src: GUESS (medium) */) {
     Struct_140ddd240* self = (Struct_140ddd240*)object;
-    Struct_140ddd410_p2* p2 = (Struct_140ddd410_p2*)prcc;
+    Struct_140ddd410_p2* collector = (Struct_140ddd410_p2*)prcc;
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)object, prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk110), prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk128), prcc);
@@ -80,19 +81,19 @@ extern "C" void sub_140ddd410(void* object /* src: GUESS (low) */, long long prc
     if (unk140) {
         unsigned long long unk08 = unk140->unk08;
         for (unsigned long long i = 0; i < unk08; ++i) {
-            Struct_140ddd410_v7* v7 = (Struct_140ddd410_v7*)((char**)(*(char**)(self->unk140)))[i];
-            if (v7) {
-                unsigned newRefCount = ++v7->unk10;
+            Struct_140ddd410_v7* listener = (Struct_140ddd410_v7*)((char**)(*(char**)(self->unk140)))[i];
+            if (listener) {
+                unsigned newRefCount = ++listener->unk10;
                 if (newRefCount & 0x70000000) {
                     unsigned unk10 = newRefCount & 0x8fffffff;
-                    v7->unk10 = unk10;
+                    listener->unk10 = unk10;
                     if (unk10 & 0x8000000) {
-                        ((Struct_140ddd410_unk18*)v7->unk18)->unk08 = v7->unk08;
-                        ((Struct_140ddd410_unk08*)v7->unk08)->unk18 = v7->unk18;
-                        v7->unk18 = ((Struct_140ddd410_unk08_2*)p2->unk58->unk08)->unk18;
-                        v7->unk08 = p2->unk58->unk08;
-                        ((Struct_140ddd410_unk08_2*)p2->unk58->unk08)->unk18 = v7;
-                        *(void**)&p2->unk58->unk08 = v7;
+                        ((Struct_140ddd410_unk18*)listener->unk18)->unk08 = listener->unk08;
+                        ((Struct_140ddd410_unk08*)listener->unk08)->unk18 = listener->unk18;
+                        listener->unk18 = ((Struct_140ddd410_unk08_2*)collector->unk58->unk08)->unk18;
+                        listener->unk08 = collector->unk58->unk08;
+                        ((Struct_140ddd410_unk08_2*)collector->unk58->unk08)->unk18 = listener;
+                        *(void**)&collector->unk58->unk08 = listener;
                     }
                 }
             }

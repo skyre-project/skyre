@@ -51,31 +51,32 @@ extern "C" void GFxLogBase_GFxStream_LogError(void*, const char*, ...);  // 140d
 extern "C" int GFxStream_ReadToBuffer(void*, void*, int);  // 140d798a0
 extern "C" void GFxCompactedFont_AcquireFont_18ff0(void*, int);  // 140e18ff0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e1c390(Struct_140e1c390_a1* self, GFxLoadProcess* process /* src: GUESS (medium) */, GFxTagInfo* tagInfo) {
     void* unk3E8 = process->pAltStream;
     if (!unk3E8)
         unk3E8 = &process->ProcessInfo_Stream___vftable;
     GFxLogBase_LogParse_634c0(unk3E8, str_readingDefineCompactedFont);
-    int v6 = (int)tagInfo->TagLength - 2;
+    int dataSize = (int)tagInfo->TagLength - 2;
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, 0);
     int allocInfo = 2;
     char* pdestBuf = (char*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x1000, &allocInfo);
-    if ((unsigned long long)(long long)v6 > self->unk38) {
+    if ((unsigned long long)(long long)dataSize > self->unk38) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk28);
-        self->unk38 = (long long)v6;
-        void* v8;
-        if (v6) {
-            int v26 = 0x105;
-            v8 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, &self->unk28, v6, &v26);
+        self->unk38 = (long long)dataSize;
+        void* fontBuffer;
+        if (dataSize) {
+            int statId = 0x105;
+            fontBuffer = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, &self->unk28, dataSize, &statId);
         } else {
-            v8 = 0;
+            fontBuffer = 0;
         }
-        self->unk28 = v8;
+        self->unk28 = fontBuffer;
     }
     self->unk30 = 0;
     int sum = 0;
     for (;;) {
-        int chunkSize = v6 - sum;
+        int chunkSize = dataSize - sum;
         if (chunkSize > 0x1000)
             chunkSize = 0x1000;
         int toBuffer = GFxStream_ReadToBuffer(unk3E8, pdestBuf, chunkSize);
@@ -93,7 +94,7 @@ extern "C" long long sub_140e1c390(Struct_140e1c390_a1* self, GFxLoadProcess* pr
         }
         if ((int)savedToBuffer != chunkSize)
             break;
-        if (sum >= v6)
+        if (sum >= dataSize)
             goto LABEL_18;
     }
     GFxLogBase_GFxStream_LogError(unk3E8, str_CouldNotReadTagDefineCompactedFontBroken);
@@ -103,12 +104,12 @@ LABEL_18:
     void* (*function)(void*) = *(void* (**)(void*))(self->unk00)->unk78;
     if (unk84) {
         float emScale = 1024.0f / (float)(long long)unk84;
-        float v21 = emScale * self->unk90;
-        float v22 = emScale * self->unk88;
-        float v23 = emScale * self->unk8C;
-        self->Leading = v21;
-        self->Ascent = v22;
-        self->Descent = v23;
+        float leading = emScale * self->unk90;
+        float ascent = emScale * self->unk88;
+        float descent = emScale * self->unk8C;
+        self->Leading = leading;
+        self->Ascent = ascent;
+        self->Descent = descent;
         void* s = function(self);
         GFxLogBase_LogParse_634c0(unk3E8, str_readFont, s);
         self->Flags = self->unk80;

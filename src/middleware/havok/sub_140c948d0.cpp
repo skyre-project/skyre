@@ -21,15 +21,15 @@ struct SegDistOut {
 };
 }  // namespace
 
-extern "C" __int64 sub_140c948d0(__m128* startA /* src: GUESS (medium) */, float a2, __m128* startB /* src: GUESS (medium) */, float a4, float a5, __m128* a6) {
+extern "C" __int64 sub_140c948d0(__m128* startA /* src: GUESS (medium) */, float radiusA /* src: GUESS (low) */, __m128* startB /* src: GUESS (medium) */, float radiusB /* src: GUESS (low) */, float tolCap /* src: GUESS (low) */, __m128* dirOut /* src: GUESS (low) */) {
     __m128 d1 = _mm_sub_ps(startA[1], startA[0]);
     __m128 d2 = _mm_sub_ps(startB[1], startB[0]);
     SegDistOut out;
 
     int res = hkLineSegmentUtil_closestLineSegLineSeg(startA, &d1, startB, &d2, &out.p);
     float distSq = _mm_cvtss_f32(out.distSq);
-    float rSum = a2 + a4;
-    float maxDist = rSum + a5;
+    float rSum = radiusA + radiusB;
+    float maxDist = rSum + tolCap;
     if (distSq > maxDist * maxDist) {
         return 1;
     }
@@ -42,20 +42,20 @@ extern "C" __int64 sub_140c948d0(__m128* startA /* src: GUESS (medium) */, float
             _mm_mul_ps(_mm_shuffle_ps(d1, d1, 0xC9), _mm_shuffle_ps(d2, d2, 0xD2)),
             _mm_mul_ps(_mm_shuffle_ps(d1, d1, 0xD2), _mm_shuffle_ps(d2, d2, 0xC9)));
         __m128 crossSq = _mm_mul_ps(cross, cross);
-        a5 = _mm_cvtss_f32(_mm_shuffle_ps(crossSq, crossSq, 0xAA)) +
+        tolCap = _mm_cvtss_f32(_mm_shuffle_ps(crossSq, crossSq, 0xAA)) +
              (_mm_cvtss_f32(_mm_shuffle_ps(crossSq, crossSq, 0x55)) + _mm_cvtss_f32(crossSq));
-        if (a5 > kFloat_1p192093em7) {
+        if (tolCap > kFloat_1p192093em7) {
             __m128 dotVec = _mm_mul_ps(cross, out.diff);
-            a5 = _mm_cvtss_f32(_mm_shuffle_ps(dotVec, dotVec, 0xAA)) +
+            tolCap = _mm_cvtss_f32(_mm_shuffle_ps(dotVec, dotVec, 0xAA)) +
                  (_mm_cvtss_f32(_mm_shuffle_ps(dotVec, dotVec, 0x55)) + _mm_cvtss_f32(dotVec));
-            if (a5 < 0.0f) {
+            if (tolCap < 0.0f) {
                 cross = _mm_xor_ps(cross, kMask_AllS);
             }
-            a6[1] = cross;
+            dirOut[1] = cross;
             goto normalize_dir;
         }
     } else if (distSq > 0.0f) {
-        a6[1] = out.diff;
+        dirOut[1] = out.diff;
         goto normalize_dir;
     }
 
@@ -83,12 +83,12 @@ extern "C" __int64 sub_140c948d0(__m128* startA /* src: GUESS (medium) */, float
             _mm_add_ss(_mm_shuffle_ps(c2Sq, c2Sq, 0x55), c2Sq));
 
         __m128 cmp = _mm_cmplt_ps(_mm_shuffle_ps(len1, len1, 0x00), _mm_shuffle_ps(len2, len2, 0x00));
-        a6[1] = _mm_or_ps(_mm_and_ps(cmp, c2), _mm_andnot_ps(cmp, c1));
+        dirOut[1] = _mm_or_ps(_mm_and_ps(cmp, c2), _mm_andnot_ps(cmp, c1));
     }
 
 normalize_dir:
-    __m128 dir = a6[1];
-    float pen = a4 - dist;
+    __m128 dir = dirOut[1];
+    float pen = radiusB - dist;
     float gap = dist - rSum;
 
     __m128 dirSq = _mm_mul_ps(dir, dir);
@@ -111,9 +111,9 @@ normalize_dir:
     invLen = _mm_shuffle_ps(invLen, invLen, 0x00);
 
     __m128 normDir = _mm_mul_ps(invLen, dir);
-    a6[1] = normDir;
-    a6[0] = _mm_add_ps(_mm_mul_ps(penVec, normDir), out.p);
-    *((float*)&a6[1] + 3) = gap;
+    dirOut[1] = normDir;
+    dirOut[0] = _mm_add_ps(_mm_mul_ps(penVec, normDir), out.p);
+    *((float*)&dirOut[1] + 3) = gap;
 
     return 0;
 }

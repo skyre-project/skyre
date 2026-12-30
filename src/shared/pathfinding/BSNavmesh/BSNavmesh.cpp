@@ -1297,12 +1297,12 @@ char BSNavmesh::RemoveTrianglesFromGrid(unsigned short firstTri /* src: GUESS (h
             float* vertexB = vertBase + 3ull * triVerts[1];  // src: GUESS (medium) vertex 1 of triangle
             float* vertexC = vertBase + 3ull * triVerts[2];  // src: GUESS (medium) vertex 2 of triangle
 
-            float v0x = vertexA[0];  // src: GUESS (medium) vertex 0 x
-            float v0y = vertexA[1];  // src: GUESS (medium) vertex 0 y
-            float minX = mn_1411e1ee0(vertexC[0], mn_1411e1ee0(vertexB[0], mn_1411e1ee0(v0x, kFloat_Max)));  // src: GUESS (high) xy bounds
-            float maxX = mx_1411e1ee0(vertexC[0], mx_1411e1ee0(vertexB[0], mx_1411e1ee0(v0x, kFloat_NegMax)));  // src: GUESS (high) xy bounds
-            float minY = mn_1411e1ee0(vertexC[1], mn_1411e1ee0(vertexB[1], mn_1411e1ee0(v0y, kFloat_Max)));  // src: GUESS (high) xy bounds
-            float maxY = mx_1411e1ee0(vertexC[1], mx_1411e1ee0(vertexB[1], mx_1411e1ee0(v0y, kFloat_NegMax)));  // src: GUESS (high) xy bounds
+            float startX = vertexA[0];  // src: GUESS (medium) vertex 0 x
+            float startY = vertexA[1];  // src: GUESS (medium) vertex 0 y
+            float minX = mn_1411e1ee0(vertexC[0], mn_1411e1ee0(vertexB[0], mn_1411e1ee0(startX, kFloat_Max)));  // src: GUESS (high) xy bounds
+            float maxX = mx_1411e1ee0(vertexC[0], mx_1411e1ee0(vertexB[0], mx_1411e1ee0(startX, kFloat_NegMax)));  // src: GUESS (high) xy bounds
+            float minY = mn_1411e1ee0(vertexC[1], mn_1411e1ee0(vertexB[1], mn_1411e1ee0(startY, kFloat_Max)));  // src: GUESS (high) xy bounds
+            float maxY = mx_1411e1ee0(vertexC[1], mx_1411e1ee0(vertexB[1], mx_1411e1ee0(startY, kFloat_NegMax)));  // src: GUESS (high) xy bounds
 
             float gridOriginX = this->meshGrid.gridBoundsMin.x;  // src: GUESS (medium) grid origin x
             float gridOriginY = this->meshGrid.gridBoundsMin.y;  // src: GUESS (medium) grid origin y
@@ -1452,6 +1452,7 @@ void BSNavmesh::IsPointInsideTriangle(unsigned short flags /* src: GUESS (low) *
 }
 
 // sub_1411e38d0  name: BSNavmesh::IsPointInsideTriangle  // src: FO4_PDB (order: between 1411e38a0 and 1411e3a50; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 419, here 369)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1411e38d0 -- fetch triangle param_2's 3 verts, test against a ray (sub_1411fa5f0); on hit
 //   build the result point (param_3 offset by *param_5 in z) and dispatch via param_4 vtable[1].
 // sub_1411fa5f0 is IsPointInTriangleXYWithHeightRange.
@@ -1459,24 +1460,24 @@ char BSNavmesh::IsPointInsideTriangle(unsigned short tri_index /* src: GUESS (hi
     SKD_FN(1411e38d0);
     struct V {
         int x, y, z;
-    } v0, v1, v2;  // src: GUESS (low) (triangle vertex copies)
+    } cornerA, cornerB, cornerC;  // src: GUESS (low) (triangle vertex copies)
     long long verts = (long long)this->vertices.data;  // src: GUESS (medium) (vertex buffer)
     unsigned short* idx = (unsigned short*)&((clib::BSNavmeshTriangle*)this->triangles.data)[(unsigned long long)tri_index];  // src: GUESS (medium) (index buffer)
     unsigned long long u;  // src: GUESS (low) (vertex index)
     u = idx[0];
-    v0.x = ((Struct_1411e38d0_verts_el*)verts)[u].unk00;
-    v0.y = ((Struct_1411e38d0_verts_el*)verts)[u].unk04;
-    v0.z = ((Struct_1411e38d0_verts_el*)verts)[u].unk08;
+    cornerA.x = ((Struct_1411e38d0_verts_el*)verts)[u].unk00;
+    cornerA.y = ((Struct_1411e38d0_verts_el*)verts)[u].unk04;
+    cornerA.z = ((Struct_1411e38d0_verts_el*)verts)[u].unk08;
     u = idx[1];
-    v1.x = ((Struct_1411e38d0_verts_el*)verts)[u].unk00;
-    v1.y = ((Struct_1411e38d0_verts_el*)verts)[u].unk04;
-    v1.z = ((Struct_1411e38d0_verts_el*)verts)[u].unk08;
+    cornerB.x = ((Struct_1411e38d0_verts_el*)verts)[u].unk00;
+    cornerB.y = ((Struct_1411e38d0_verts_el*)verts)[u].unk04;
+    cornerB.z = ((Struct_1411e38d0_verts_el*)verts)[u].unk08;
     u = idx[2];
-    v2.x = ((Struct_1411e38d0_verts_el*)verts)[u].unk00;
-    v2.y = ((Struct_1411e38d0_verts_el*)verts)[u].unk04;
-    v2.z = ((Struct_1411e38d0_verts_el*)verts)[u].unk08;
+    cornerC.x = ((Struct_1411e38d0_verts_el*)verts)[u].unk00;
+    cornerC.y = ((Struct_1411e38d0_verts_el*)verts)[u].unk04;
+    cornerC.z = ((Struct_1411e38d0_verts_el*)verts)[u].unk08;
 
-    char hit = BSNavmeshMath_IsPointInsideTriangle(&v0, &v1, &v2, ray_point, ray_dist, 0x7f7fffff, 0x7f7fffff);  // src: GUESS (medium) (ray test result)
+    char hit = BSNavmeshMath_IsPointInsideTriangle(&cornerA, &cornerB, &cornerC, ray_point, ray_dist, 0x7f7fffff, 0x7f7fffff);  // src: GUESS (medium) (ray test result)
     if (hit != '\0') {
         // Result point: ray_point xyz with z offset by *ray_dist.
         struct {
@@ -1505,14 +1506,14 @@ long long BSNavmesh::ComputeTriangleZForLocation(unsigned short triIndex /* src:
     unsigned short* tri = (unsigned short*)&((clib::BSNavmeshTriangle*)this->triangles.data)[(unsigned long long)triIndex];  // src: GUESS (medium) triangle record
     unsigned long long firstIndex = tri[0];  // src: GUESS (medium) vertex index 0
     unsigned long long secondIndex = tri[1];  // src: GUESS (medium) vertex index 1
-    float v0y = ((Struct_1411e3a50_verts_el*)verts)[firstIndex].unk04;  // src: GUESS (medium) vertex 0 y
-    float v0x = ((Struct_1411e3a50_verts_el*)verts)[firstIndex].unk00;  // src: GUESS (medium) vertex 0 x
+    float originY = ((Struct_1411e3a50_verts_el*)verts)[firstIndex].unk04;  // src: GUESS (medium) vertex 0 y
+    float originX = ((Struct_1411e3a50_verts_el*)verts)[firstIndex].unk00;  // src: GUESS (medium) vertex 0 x
     unsigned long long thirdIndex = tri[2];  // src: GUESS (medium) vertex index 2
-    float v1x = ((Struct_1411e3a50_verts_el*)verts)[secondIndex].unk00;  // src: GUESS (medium) vertex 1 x
-    float v1y = ((Struct_1411e3a50_verts_el*)verts)[secondIndex].unk04;  // src: GUESS (medium) vertex 1 y
-    float v2y = ((Struct_1411e3a50_verts_el*)verts)[thirdIndex].unk04;  // src: GUESS (medium) vertex 2 y
-    float v2x = ARRAY_ELEMENT(Struct_1411e3a50_verts_el_b, verts, thirdIndex)->unk00;  // src: GUESS (medium) vertex 2 x
-    float cross = (v1x - v0x) * (v2y - v0y) - (v2x - v0x) * (v1y - v0y);  // src: GUESS (high) twice-area cross product
+    float secondX = ((Struct_1411e3a50_verts_el*)verts)[secondIndex].unk00;  // src: GUESS (medium) vertex 1 x
+    float secondY = ((Struct_1411e3a50_verts_el*)verts)[secondIndex].unk04;  // src: GUESS (medium) vertex 1 y
+    float thirdY = ((Struct_1411e3a50_verts_el*)verts)[thirdIndex].unk04;  // src: GUESS (medium) vertex 2 y
+    float thirdX = ARRAY_ELEMENT(Struct_1411e3a50_verts_el_b, verts, thirdIndex)->unk00;  // src: GUESS (medium) vertex 2 x
+    float cross = (secondX - originX) * (thirdY - originY) - (thirdX - originX) * (secondY - originY);  // src: GUESS (high) twice-area cross product
     unsigned long long flags = (unsigned long long)(unsigned char)(tri[2] >> 8);  // src: GUESS (medium) triangle flag byte
 
     float absCross = cross;  // src: GUESS (medium) |cross| for degeneracy test
@@ -1525,17 +1526,17 @@ long long BSNavmesh::ComputeTriangleZForLocation(unsigned short triIndex /* src:
         float qx = *query;  // src: GUESS (medium) query x
         ret = (flags << 8) | 1;
         float qy = query[1];  // src: GUESS (medium) query y
-        v1x = v1x - qx;
-        v2x = v2x - qx;
-        v2y = v2y - qy;
-        v1y = v1y - qy;
+        secondX = secondX - qx;
+        thirdX = thirdX - qx;
+        thirdY = thirdY - qy;
+        secondY = secondY - qy;
         cross = 1.0f / cross;
         // barycentric weights scaled by 1/cross, interpolate z from vertex z (offset 8)
-        *outHeight = ((v0y - qy) * v2x - (v0x - qx) * v2y) * cross *
+        *outHeight = ((originY - qy) * thirdX - (originX - qx) * thirdY) * cross *
                          ((Struct_1411e3a50_verts_el*)verts)[secondIndex].unk08 +
-                     (v2y * v1x - v1y * v2x) * cross *
+                     (thirdY * secondX - secondY * thirdX) * cross *
                          ((Struct_1411e3a50_verts_el*)verts)[firstIndex].unk08 +
-                     ((v0x - qx) * v1y - (v0y - qy) * v1x) * cross *
+                     ((originX - qx) * secondY - (originY - qy) * secondX) * cross *
                          ((Struct_1411e3a50_verts_el*)verts)[thirdIndex].unk08;
     }
     return ret;

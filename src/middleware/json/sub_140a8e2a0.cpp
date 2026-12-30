@@ -36,22 +36,22 @@ extern "C" void* Json_Value_at_7da10(void*, unsigned int);  // 140a7da10
 extern "C" void* Json_Value_find(void*, void*, void*);  // 140a844e0
 extern "C" void* DAT_14325a7f0;
 
-extern "C" __int64 sub_140a8e2a0(Struct_140a8e2a0_a1* a1, Struct_140a8e2a0_a2* a2) {
-    Struct_140a8e2a0_i* i = (Struct_140a8e2a0_i*)a1->unk00;
-    while ((char*)i != (char*)a1->unk08) {
+extern "C" __int64 sub_140a8e2a0(Struct_140a8e2a0_a1* path /* src: GUESS (high) */, Struct_140a8e2a0_a2* current /* src: GUESS (high) */) {
+    Struct_140a8e2a0_i* i = (Struct_140a8e2a0_i*)path->unk00;
+    while ((char*)i != (char*)path->unk08) {
         unsigned int v = i->unk24;
         if (v == 1) {
-            if (a2->unk08 == 6)
-                Json_Value_size(a2);
-            a2 = (Struct_140a8e2a0_a2*)Json_Value_at_7da10(a2, i->unk20);
+            if (current->unk08 == 6)
+                Json_Value_size(current);
+            current = (Struct_140a8e2a0_a2*)Json_Value_at_7da10(current, i->unk20);
         } else if (v == 2) {
             unsigned long long cap = i->unk18;
             char* begin = (cap >= 0x10) ? *(char**)i : (char*)i;
             unsigned long long size = i->unk10;
-            void* r = Json_Value_find(a2, begin, begin + size);
-            a2 = (Struct_140a8e2a0_a2*)(r ? (__int64)r : (__int64)Json_Value_nullRef);
+            void* r = Json_Value_find(current, begin, begin + size);
+            current = (Struct_140a8e2a0_a2*)(r ? (__int64)r : (__int64)Json_Value_nullRef);
         }
         ++i;
     }
-    return (__int64)a2;
+    return (__int64)current;
 }

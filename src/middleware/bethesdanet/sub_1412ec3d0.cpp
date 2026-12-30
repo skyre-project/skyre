@@ -66,14 +66,14 @@ struct SharedPtrVoid {
 
 }  // namespace
 
-extern "C" void sub_1412ec3d0(unsigned long long key /* src: GUESS (medium) */, int a2, long long* a3) {
+extern "C" void sub_1412ec3d0(unsigned long long key /* src: GUESS (medium) */, int status /* src: GUESS (medium) */, long long* chunks /* src: GUESS (medium) */) {
     void* req = BSPlatform_BSAsyncRequestMap_Find(key);
     if (req) {
         Struct_1412ec3d0_castReq* castReq = (Struct_1412ec3d0_castReq*)RTDynamicCast_a97da(req, 0, desc_14217baf8, desc_14218ecd0, 0);
         if (castReq && castReq->unk80) {
             unsigned long long totalSize = 0;
-            unsigned long long* szBegin = (unsigned long long*)a3[3];
-            unsigned long long* szEnd = (unsigned long long*)a3[4];
+            unsigned long long* szBegin = (unsigned long long*)chunks[3];
+            unsigned long long* szEnd = (unsigned long long*)chunks[4];
             for (long long count = szEnd - szBegin; count; --count) {
                 totalSize += *szBegin++;
             }
@@ -87,27 +87,27 @@ extern "C" void sub_1412ec3d0(unsigned long long key /* src: GUESS (medium) */, 
             std_shared_ptr_ctor_eb860((void**)&sp, mem);
 
             char* dst = (char*)sp.ptr;
-            unsigned long long numChunks = (a3[1] - a3[0]) >> 3;
+            unsigned long long numChunks = (chunks[1] - chunks[0]) >> 3;
             if (numChunks) {
                 for (unsigned long long i = 0; i < numChunks; ++i) {
-                    unsigned long long chunkSize = ((unsigned long long*)a3[3])[i];
-                    memcpy(dst, ((const void**)a3[0])[i], chunkSize);
-                    dst += ((unsigned long long*)a3[3])[i];
+                    unsigned long long chunkSize = ((unsigned long long*)chunks[3])[i];
+                    memcpy(dst, ((const void**)chunks[0])[i], chunkSize);
+                    dst += ((unsigned long long*)chunks[3])[i];
                 }
             }
 
             {
                 SharedPtrVoid spCopy(sp);
                 unsigned long long totalSize2 = 0;
-                unsigned long long* szBegin2 = (unsigned long long*)a3[3];
-                unsigned long long* szEnd2 = (unsigned long long*)a3[4];
+                unsigned long long* szBegin2 = (unsigned long long*)chunks[3];
+                unsigned long long* szEnd2 = (unsigned long long*)chunks[4];
                 for (long long count = szEnd2 - szBegin2; count; --count) {
                     totalSize2 += *szBegin2++;
                 }
 
                 unsigned long long sizeArg = totalSize2;
                 unsigned long long keyArg = key;
-                int resArg = a2;
+                int resArg = status;
 
                 void* target = castReq->unk80;
                 if (!target) {
@@ -119,8 +119,8 @@ extern "C" void sub_1412ec3d0(unsigned long long key /* src: GUESS (medium) */, 
         }
         BSPlatform_BSAsyncRequestMap_Remove(key);
     }
-    if (a3) {
-        sub_1412ebae0(a3);
-        operator_delete_sized(a3, 0x40);
+    if (chunks) {
+        sub_1412ebae0(chunks);
+        operator_delete_sized(chunks, 0x40);
     }
 }

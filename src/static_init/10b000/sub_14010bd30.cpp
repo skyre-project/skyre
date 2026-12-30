@@ -20,8 +20,8 @@ struct Obj;
 extern "C" char vtbl_141b59768[];
 extern "C" void sub_1415e45a0(Obj* self);
 
-extern "C" void sub_14010bd30(void* a1) {
-  Struct_14010bd30_p* p = (Struct_14010bd30_p*)a1;
+extern "C" void sub_14010bd30(void* refObject /* src: GUESS (low) */) {
+  Struct_14010bd30_p* p = (Struct_14010bd30_p*)refObject;
   if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1) {
     char* vt = p->unk00;
     void (*destroy)(void*) = *(void (**)(void*))vt;

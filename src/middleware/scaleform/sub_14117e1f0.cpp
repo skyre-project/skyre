@@ -32,6 +32,7 @@ extern "C" void GHeapRoot_DestroyArena(void* self, unsigned long long idx);  // 
 extern "C" void GHeapBookkeeper_Free(void* dst, void* src, unsigned long long n);  // 141192b60
 extern "C" void GLock_dtor();  // 140d6eb90
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14117e1f0() {
     Struct_14117e1f0_rdi* rdi = (Struct_14117e1f0_rdi*)Scaleform_HeapPT_GlobalRoot;
     if (rdi) {
@@ -69,11 +70,11 @@ extern "C" void sub_14117e1f0() {
             rdi->unk8B8 = 0;
         }
         LeaveCriticalSection((LPCRITICAL_SECTION)&rdi->unk888);
-        void** v4 = (void**)Scaleform_HeapPT_GlobalRoot;
+        void** rootBlock = (void**)Scaleform_HeapPT_GlobalRoot;
         Scaleform_HeapPT_GlobalPageTable = 0;
         ((void (*)(void*))GLock_dtor)(((Struct_14117e1f0_DAT_14333fdf0*)Scaleform_HeapPT_GlobalRoot)->unk888);
-        v4[1] = GSysAllocBase_vftable;
-        v4[0] = GSysAllocBase_vftable;
+        rootBlock[1] = GSysAllocBase_vftable;
+        rootBlock[0] = GSysAllocBase_vftable;
         Scaleform_HeapPT_GlobalRoot = 0;
     }
 }

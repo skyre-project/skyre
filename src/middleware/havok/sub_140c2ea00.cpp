@@ -22,17 +22,18 @@ static_assert(sizeof(Struct_140c2ea00_a2) == 0x22, "Struct_140c2ea00_a2 layout")
 }
 extern "C" void SmallU32Array_RemoveSwapLast(void* a2, unsigned int idx, unsigned short key, unsigned long long pos);  // 140c901e0
 
-extern "C" void sub_140c2ea00(Struct_140c2ea00_a1* self /* src: GUESS (medium) */, Struct_140c2ea00_a2* object /* src: GUESS (low) */, unsigned short a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c2ea00(Struct_140c2ea00_a1* self /* src: GUESS (medium) */, Struct_140c2ea00_a2* object /* src: GUESS (low) */, unsigned short shapeKey /* src: GUESS (medium) */) {
     unsigned int innerIndex = 0;
-    long long v6 = 0;
+    long long keyPos = 0;
     long long cnt = object->unk21;
     if (cnt > 0) {
-        for (unsigned short* i = (unsigned short*)&object->unk02; *i != a3; i += 2) {
+        for (unsigned short* i = (unsigned short*)&object->unk02; *i != shapeKey; i += 2) {
             innerIndex = innerIndex + 1;
-            if (++v6 >= cnt)
+            if (++keyPos >= cnt)
                 return;
         }
-        SmallU32Array_RemoveSwapLast(object, innerIndex, a3, v6);
+        SmallU32Array_RemoveSwapLast(object, innerIndex, shapeKey, keyPos);
         --self->unk02;
     }
 }

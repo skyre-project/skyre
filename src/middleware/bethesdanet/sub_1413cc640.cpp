@@ -104,9 +104,10 @@ __forceinline const char* c_str(const TempStr* s) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413cc640(Struct_1413cc640_a1* req /* src: GUESS (medium) */, SP* session /* src: GUESS (medium) */, int64_t parameter /* src: GUESS (medium) */, uint64_t* callback /* src: GUESS (medium) */) {
     StrBuf url;
-    StrBuf* v8 = reinterpret_cast<StrBuf*>(bnet_Url_ctor(reinterpret_cast<char*>(&url), "/entitlements/products/"));
+    StrBuf* urlBuilder = reinterpret_cast<StrBuf*>(bnet_Url_ctor(reinterpret_cast<char*>(&url), "/entitlements/products/"));
 
     {
         TempStr tmp("%lli", parameter);
@@ -115,7 +116,7 @@ extern "C" void* sub_1413cc640(Struct_1413cc640_a1* req /* src: GUESS (medium) *
 
     bnet_Url_AppendPath(reinterpret_cast<char*>(&url), str_entitlements);
 
-    void* url_arg = const_cast<char*>(c_str(v8));
+    void* url_arg = const_cast<char*>(c_str(urlBuilder));
     bnet_Request_ctor_d39a0(req, 5, url_arg, 0, 0, 1);
 
     *reinterpret_cast<void***>(req) = vtbl_141b09e98;

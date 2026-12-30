@@ -36,11 +36,11 @@ struct CtrlRelease {
 };
 }
 
-extern "C" void sub_141285500(Struct_141285500_a1* self /* src: GUESS (medium) */, int* a2, Struct_141285500_a3* object /* src: GUESS (low) */) {
+extern "C" void sub_141285500(Struct_141285500_a1* self /* src: GUESS (medium) */, int* keyId /* src: GUESS (low) */, Struct_141285500_a3* object /* src: GUESS (low) */) {
     CtrlRelease g;
     void* unk00 = object->unk00;
     g.cb = (volatile long*)object->unk08;
     object->unk00 = 0;
     object->unk08 = 0;
-    BSPlatform_BSTitleStorage_ParseUsers(self->unk08, *a2, unk00);
+    BSPlatform_BSTitleStorage_ParseUsers(self->unk08, *keyId, unk00);
 }

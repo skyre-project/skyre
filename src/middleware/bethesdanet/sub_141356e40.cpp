@@ -63,12 +63,12 @@ extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
-extern "C" void* Delete_VectorHolder_568c0(void** a1);  // 1413568c0
-extern "C" void bnet_Mods_LookupContentRequest_StoreErrorMessage(void* a1, void* a2);  // 1413571e0
+extern "C" void* Delete_VectorHolder_568c0(void** self);  // 1413568c0
+extern "C" void bnet_Mods_LookupContentRequest_StoreErrorMessage(void* self, void* httpReply);  // 1413571e0
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" char bnet_Mods_ConvertGetContentIdFromLegacyIdResponse(const char* a1, long long* contentId, unsigned long long* out, const char* a4);  // 1413ffa10
+extern "C" char bnet_Mods_ConvertGetContentIdFromLegacyIdResponse(const char* json, long long* contentId, unsigned long long* out, const char* request);  // 1413ffa10
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
@@ -91,18 +91,18 @@ struct ErrorBuf {
 };
 }
 
-extern "C" void** sub_141356e40(void** a1, void** a2, Struct_14134a900* a3) {
-    void* jsonNode = a2;
-    bnet_Mods_LookupContentRequest_StoreErrorMessage(a1, a3);
+extern "C" void** sub_141356e40(void** self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* httpReply /* src: GUESS (medium) */) {
+    void* jsonNode = out;
+    bnet_Mods_LookupContentRequest_StoreErrorMessage(self, httpReply);
 
-    long long status = bnet_Mods_MapError(a3->unk0C, a3->unk10, a3->unk1E30);
-    if (bnet_HttpResponse_HasError((char*)a3)) {
-        (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, status);
+    long long status = bnet_Mods_MapError(httpReply->unk0C, httpReply->unk10, httpReply->unk1E30);
+    if (bnet_HttpResponse_HasError((char*)httpReply)) {
+        (*(void (**)(void**, void**, long long))(*(char**)self + 0x20))(self, out, status);
     } else {
-        char* root = bnet_HttpResponse_GetJson((char*)a3);
+        char* root = bnet_HttpResponse_GetJson((char*)httpReply);
         int err = ((int (*)(char*, const char*, void**))FindJsonMemberDefault)(root, "platform.response", &jsonNode);
         if (err) {
-            (*(void (**)(void**, const char*))(*(char**)a1 + 0x30))(a1, "\"platform.response\" not found in Json");
+            (*(void (**)(void**, const char*))(*(char**)self + 0x30))(self, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in SearchCollectionRequest: \"platform.response\" not found");
@@ -111,7 +111,7 @@ extern "C" void** sub_141356e40(void** a1, void** a2, Struct_14134a900* a3) {
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in SearchCollectionRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, 0x1000000010001LL);
+            (*(void (**)(void**, void**, long long))(*(char**)self + 0x20))(self, out, 0x1000000010001LL);
         } else {
             Struct_141356e40_obj* obj = (Struct_141356e40_obj*)g_bnet_ModDetails_dtor_pItem(0x48);
             *(uint64_t*)((Struct_141356e40_obj_2*)obj)->unk21 = 0;
@@ -141,12 +141,12 @@ extern "C" void** sub_141356e40(void** a1, void** a2, Struct_14134a900* a3) {
             unsigned long long parseErr;
             bnet_Mods_ConvertGetContentIdFromLegacyIdResponse((const char*)jsonNode, (long long*)obj, &parseErr, (const char*)&errBuf);
             if (parseErr) {
-                (*(void (**)(void**, char*))(*(char**)a1 + 0x30))(a1, errBuf.msg);
-                (*(void (**)(void**, void**, unsigned long long))(*(char**)a1 + 0x20))(a1, a2, parseErr);
+                (*(void (**)(void**, char*))(*(char**)self + 0x30))(self, errBuf.msg);
+                (*(void (**)(void**, void**, unsigned long long))(*(char**)self + 0x20))(self, out, parseErr);
                 Delete_VectorHolder_568c0((void**)obj);
                 guard.deleter = nullptr;
             } else {
-                Struct_141356e40_sub* sub = (Struct_141356e40_sub*)a1[0x4605];
+                Struct_141356e40_sub* sub = (Struct_141356e40_sub*)self[0x4605];
                 void* (*oldDel)(void**) = *(void* (**)(void**))((Struct_141356e40_sub_2*)sub)->unk88;
                 *(void* (**)(void**))((Struct_141356e40_sub_2*)sub)->unk88 = Delete_VectorHolder_568c0;
                 guard.deleter = oldDel;
@@ -160,11 +160,11 @@ extern "C" void** sub_141356e40(void** a1, void** a2, Struct_14134a900* a3) {
                 }
 
                 sub->unk4C8 = 1;
-                *(uint64_t*)((char*)a1[0x4605] + 0x90) = 0;
-                void* res = a1[0x4605];
-                a1[0x4605] = nullptr;
-                a2[0] = res;
-                a2[1] = (void*)bnet_DeleteObject_09e30;
+                *(uint64_t*)((char*)self[0x4605] + 0x90) = 0;
+                void* res = self[0x4605];
+                self[0x4605] = nullptr;
+                out[0] = res;
+                out[1] = (void*)bnet_DeleteObject_09e30;
 
                 if (oldDel) {
                     oldDel(nullptr);
@@ -173,5 +173,5 @@ extern "C" void** sub_141356e40(void** a1, void** a2, Struct_14134a900* a3) {
             }
         }
     }
-    return a2;
+    return out;
 }

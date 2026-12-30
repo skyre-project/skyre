@@ -13,10 +13,10 @@ struct Owned {
 };
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void* sub_14125b360(void* self, int* contentType /* src: GUESS (medium) */, void* a3) {
+extern "C" void* sub_14125b360(void* self, int* contentType /* src: GUESS (medium) */, void* contentName /* src: GUESS (medium) */) {
     Owned g = {(char*)contentType};
     unsigned kind = *(unsigned*)contentType;
     BSPlatform_ContentId_ctor_5ac80(self);
-    BSPlatform_ContentId_Set(self, kind, 0, a3);
+    BSPlatform_ContentId_Set(self, kind, 0, contentName);
     return self;
 }

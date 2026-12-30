@@ -64,6 +64,7 @@ __forceinline void TimerEnd() {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char* sub_140b43160(__m128* self, unsigned char* ret, __m128* input, __m128* output) {
     unsigned long long* t = (unsigned long long*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b43160_p* p = (Struct_140b43160_p*)t[1];
@@ -76,10 +77,10 @@ extern "C" unsigned char* sub_140b43160(__m128* self, unsigned char* ret, __m128
     const __m128 ones = *(const __m128*)kVec4_1_copy2;
     const float convexRadius = self[2].m128_f32[0];
     float r = convexRadius + self[2].m128_f32[2];
-    __m128 p1 = self[5];
-    __m128 p2 = self[6];
-    __m128 c = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(p2, p2, 0xc9), _mm_shuffle_ps(p1, p1, 0xd2)),
-                          _mm_mul_ps(_mm_shuffle_ps(p2, p2, 0xd2), _mm_shuffle_ps(p1, p1, 0xc9)));
+    __m128 capA = self[5];
+    __m128 capB = self[6];
+    __m128 c = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(capB, capB, 0xc9), _mm_shuffle_ps(capA, capA, 0xd2)),
+                          _mm_mul_ps(_mm_shuffle_ps(capB, capB, 0xd2), _mm_shuffle_ps(capA, capA, 0xc9)));
     c = _mm_mul_ps(c, _mm_set1_ps(convexRadius));
 
     alignas(16) __m128 a = _mm_add_ps(self[3], c);  // rsp+0x60

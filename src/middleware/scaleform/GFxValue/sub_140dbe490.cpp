@@ -36,7 +36,7 @@ struct Struct_140dbe490_a1 {
 static_assert(sizeof(Struct_140dbe490_a1) == 0x120, "Struct_140dbe490_a1 layout");
 }
 extern "C" void GASCFunctionObject_ctor_16080(char* self, void** str, void* fn);  // 140d16080
-extern "C" char GASKeyCtorFunction_GlobalCtor(char* a1);  // 140dbf350
+extern "C" char GASKeyCtorFunction_GlobalCtor(char* stateObject);  // 140dbf350
 extern "C" void GASAsBroadcaster_InitializeInstance_b95c0(void** stringContext, char* sub20);  // 140db95c0
 extern "C" long long GASStringManager_CreateConstStringNode(void* strMgr, const char* s, unsigned long long, int flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0

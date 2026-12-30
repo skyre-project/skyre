@@ -6,9 +6,9 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char DAT_1419f6900[];
 extern "C" char DAT_141820b98[];
 
-extern "C" void* sub_140b97840(void** a1) {
-    a1[0] = hkpCharacterContext_vftable;
-    hkReferencedObject_RemoveReference((RefObj*)a1[3]);
-    a1[0] = hkBaseObject_vftable;
+extern "C" void* sub_140b97840(void** self /* src: GUESS (high) */) {
+    self[0] = hkpCharacterContext_vftable;
+    hkReferencedObject_RemoveReference((RefObj*)self[3]);
+    self[0] = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

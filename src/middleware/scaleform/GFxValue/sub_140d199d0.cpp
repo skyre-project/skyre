@@ -30,6 +30,7 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" void* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d199d0(GASFnCall* fnCall) {
     if (fnCall->NArgs >= 2) {
         GFxASCharacter* obj = (GFxASCharacter*)(((char*)fnCall->Env->Target));
@@ -37,18 +38,18 @@ extern "C" void sub_140d199d0(GASFnCall* fnCall) {
         char* imeManager = (char*)(*(void* (**)(void*, int))(owner->unk10 + 0x18))(&owner->unk10, 0x1b);
         if (imeManager) {
             long long environment = (long long)fnCall->Env;
-            char* v5 = (char*)GASFnCall_Arg((char*)fnCall, 1);
+            char* argSlot = (char*)GASFnCall_Arg((char*)fnCall, 1);
             Struct_140d199d0_v11* commandText;
-            GASValue_ToStringImpl(v5, (long long*)&commandText, environment, -1, 0);
+            GASValue_ToStringImpl(argSlot, (long long*)&commandText, environment, -1, 0);
             long long reloadedEnvironment = (long long)fnCall->Env;
             long long unk00 = commandText->unk00;
             char* windowArgument = (char*)GASFnCall_Arg((char*)fnCall, 0);
             Struct_140d199d0_v11* windowText;
             GASValue_ToStringImpl(windowArgument, (long long*)&windowText, reloadedEnvironment, -1, 0);
             (*(void (**)(void*, void*, long long, long long))(*(char**)imeManager + 0xc8))(imeManager, owner, windowText->unk00, unk00);
-            Struct_140d199d0_v11* v9 = windowText;
-            if ((v9->unk10)-- == 1)
-                GASStringNode_ReleaseNode((Obj*)v9);
+            Struct_140d199d0_v11* windowNode = windowText;
+            if ((windowNode->unk10)-- == 1)
+                GASStringNode_ReleaseNode((Obj*)windowNode);
             Struct_140d199d0_v11* commandNode = commandText;
             if ((commandNode->unk10)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)commandNode);

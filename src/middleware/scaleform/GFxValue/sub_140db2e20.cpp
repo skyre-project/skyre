@@ -21,11 +21,11 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 extern "C" char DAT_141a33310[];
 extern "C" char DAT_141a33358[];
 
-extern "C" void** sub_140db2e20(GVClass_141a33310* self, GASEnvironment* environment, long long* a3) {
+extern "C" void** sub_140db2e20(GVClass_141a33310* self, GASEnvironment* environment, long long* valueSource /* src: GUESS (medium) */) {
     GASObject_ctor_10f50((void**)self, environment);
     ((void**)self)[0] = GASStringObject_vftable;
     self->unk20 = GASStringObject_vftable_GASObjectInterface;
-    Struct_140d15e20* unk68 = (Struct_140d15e20*)*a3;
+    Struct_140d15e20* unk68 = (Struct_140d15e20*)*valueSource;
     self->unk68 = unk68;
     ++unk68->unk10;
     unsigned long long prototype = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 3);

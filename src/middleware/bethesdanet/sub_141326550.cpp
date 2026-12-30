@@ -22,19 +22,19 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" void* sub_141326550(Struct_141326550_a1* a1) {
+extern "C" void* sub_141326550(Struct_141326550_a1* self /* src: GUESS (high) */) {
     try {
-        a1->unk00 = 0;
-        a1->unk08 = 0;
-        a1->unk10 = 3;
-        a1->unk18 = 0;
-        a1->unk20 = 0;
-        BSString_Set_0d710((BSStr*)&a1->unk18, str_Empty_19, 0);
-        a1->unk28 = 0;
-        a1->unk30 = 0;
-        BSString_Set_0d710((BSStr*)&a1->unk28, str_Empty_19, 0);
+        self->unk00 = 0;
+        self->unk08 = 0;
+        self->unk10 = 3;
+        self->unk18 = 0;
+        self->unk20 = 0;
+        BSString_Set_0d710((BSStr*)&self->unk18, str_Empty_19, 0);
+        self->unk28 = 0;
+        self->unk30 = 0;
+        BSString_Set_0d710((BSStr*)&self->unk28, str_Empty_19, 0);
     } catch (...) {
         throw;
     }
-    return a1;
+    return self;
 }

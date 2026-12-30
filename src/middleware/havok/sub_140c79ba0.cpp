@@ -16,15 +16,15 @@ static_assert(sizeof(Struct_140c79ba0_p) == 0x28, "Struct_140c79ba0_p layout");
 }
 
 extern "C" void* hkpBoxBoxAgent_createBoxBoxAgent(void* bodyA, void* bodyB, void* input, void* mgr);  // 140c7a280
-extern "C" void* hkpBoxBoxAgent_staticGetPenetrations_79ff0(void* a1, void* a2, void* a3, void* a4);  // 140c79ff0
+extern "C" void* hkpBoxBoxAgent_staticGetPenetrations_79ff0(void* boxA, void* boxB, void* settings, void* pairCollector);  // 140c79ff0
 extern "C" void* hkpGskBaseAgent_staticGetClosestPoints(void* a1, void* a2, void* a3, void* a4);  // 140cc2b00
 extern "C" void* hkpIterativeLinearCastAgent_staticLinearCast(void* a1, void* a2, void* a3, void* a4);  // 140cc2120
 
-extern "C" void sub_140c79ba0(Struct_140c79ba0_p* a1) {
-    Struct_140c79ba0_p* p = a1;
+extern "C" void sub_140c79ba0(Struct_140c79ba0_p* table /* src: GUESS (medium) */) {
+    Struct_140c79ba0_p* p = table;
     p->unk00 = (void*)&hkpBoxBoxAgent_createBoxBoxAgent;
     p->unk08 = (void*)&hkpBoxBoxAgent_staticGetPenetrations_79ff0;
     p->unk10 = (void*)&hkpGskBaseAgent_staticGetClosestPoints;
     p->unk18 = (void*)&hkpIterativeLinearCastAgent_staticLinearCast;
-    a1->unk20 = 0;
+    table->unk20 = 0;
 }

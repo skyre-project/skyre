@@ -221,7 +221,7 @@ struct LocalBuf {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" uint8_t* sub_140c2f410(float* a1, uint8_t* entry /* src: GUESS (medium) */, Struct_140c2f410_a3* cache /* src: GUESS (medium) */, float* separatingNormal /* src: GUESS (medium) */, Struct_140c2f410* output /* src: GUESS (medium) */) {
+extern "C" uint8_t* sub_140c2f410(float* agentInput /* src: GUESS (medium) */, uint8_t* entry /* src: GUESS (medium) */, Struct_140c2f410_a3* cache /* src: GUESS (medium) */, float* separatingNormal /* src: GUESS (medium) */, Struct_140c2f410* output /* src: GUESS (medium) */) {
     Struct_140c2f410_tls* tls = (Struct_140c2f410_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c2f410_cur* cur = (Struct_140c2f410_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -232,15 +232,15 @@ extern "C" uint8_t* sub_140c2f410(float* a1, uint8_t* entry /* src: GUESS (mediu
     }
 
     Struct_140c2f410_rdi* rdi = (Struct_140c2f410_rdi*)&cache->unk0C;
-    float xmm3 = a1[0x1C];
+    float xmm3 = agentInput[0x1C];
     int ebx = 0;
-    Struct_140c2f410_r8* r8 = (Struct_140c2f410_r8*)*(uint8_t**)&((Struct_140c2f410_a1*)(*((uint64_t*)a1 + 3)))->unk70;
+    Struct_140c2f410_r8* r8 = (Struct_140c2f410_r8*)*(uint8_t**)&((Struct_140c2f410_a1*)(*((uint64_t*)agentInput + 3)))->unk70;
 
     if (r8->unk10 != 0) {
-        Struct_140c2f410_rcx* rcx = (Struct_140c2f410_rcx*)*(uint8_t**)a1;
+        Struct_140c2f410_rcx* rcx = (Struct_140c2f410_rcx*)*(uint8_t**)agentInput;
         for (Struct_140c2f410_i* i = (Struct_140c2f410_i*)rcx->unk18; i; i = (Struct_140c2f410_i*)i->unk18)
             rcx = (Struct_140c2f410_rcx*)i;
-        Struct_140c2f410_rdx* rdx = (Struct_140c2f410_rdx*)*((uint8_t**)a1 + 1);
+        Struct_140c2f410_rdx* rdx = (Struct_140c2f410_rdx*)*((uint8_t**)agentInput + 1);
         for (Struct_140c2f410_j* j = (Struct_140c2f410_j*)rdx->unk18; j; j = (Struct_140c2f410_j*)j->unk18)
             rdx = (Struct_140c2f410_rdx*)j;
 
@@ -257,22 +257,22 @@ extern "C" uint8_t* sub_140c2f410(float* a1, uint8_t* entry /* src: GUESS (mediu
             __m128 u3 = _mm_add_ss(_mm_mul_ss(s1, _mm_load_ss((const float*)&r8->unk2C)), _mm_set_ss(xmm4));
             __m128 u0 = _mm_mul_ss(s1, _mm_load_ss((const float*)&r8->unk28));
             float toiSeparation = _mm_cvtss_f32(_mm_min_ss(u3, u0));
-            havok_processToi(a1, xmm1, xmm2, toiSeparation, cache, separatingNormal, output);
+            havok_processToi(agentInput, xmm1, xmm2, toiSeparation, cache, separatingNormal, output);
             goto call_a890;
         }
     }
 
     if (xmm3 <= r8->unk0C || (((uint8_t*)cache)[0xB] & 0x10) != 0) {
     call_a890:
-        hkGskAgentUtil_processCollisionNoTim(a1, entry, cache, cache, rdi, separatingNormal, ebx, output);
+        hkGskAgentUtil_processCollisionNoTim(agentInput, entry, cache, cache, rdi, separatingNormal, ebx, output);
     } else {
         separatingNormal[3] = xmm3;
         uint8_t dl = rdi->unk02;
         if (dl != 0) {
             LocalBuf buf;
-            Struct_140c2f410_bodyB* bodyB = (Struct_140c2f410_bodyB*)*((uint64_t**)a1 + 1);
-            Struct_140c2f410_bodyA* bodyA = (Struct_140c2f410_bodyA*)*(uint64_t**)a1;
-            float f2 = ((Struct_140c2f410_a1*)(*((uint64_t*)a1 + 3)))->unk10;
+            Struct_140c2f410_bodyB* bodyB = (Struct_140c2f410_bodyB*)*((uint64_t**)agentInput + 1);
+            Struct_140c2f410_bodyA* bodyA = (Struct_140c2f410_bodyA*)*(uint64_t**)agentInput;
+            float f2 = ((Struct_140c2f410_a1*)(*((uint64_t*)agentInput + 3)))->unk10;
             buf.f2 = f2;
             Struct_140c2f410_shapeA* shapeA = (Struct_140c2f410_shapeA*)bodyA->unk00;
             Struct_140c2f410_shapeB* shapeB = (Struct_140c2f410_shapeB*)bodyB->unk00;
@@ -330,7 +330,7 @@ extern "C" uint8_t* sub_140c2f410(float* a1, uint8_t* entry /* src: GUESS (mediu
                 --idxB;
             } while (idxB >= 0);
 
-            ebx = hkGskManifold_verifyAndGetPoints(rdi, buf.v, 0, output, (void*)*((uint64_t*)a1 + 4));
+            ebx = hkGskManifold_verifyAndGetPoints(rdi, buf.v, 0, output, (void*)*((uint64_t*)agentInput + 4));
             if (ebx != 0 && (int8_t)((uint8_t*)cache)[0xB] < 0) {
                 output->unk00 += (uint64_t)((intptr_t)rdi->unk02 * -0x30);
                 goto call_a890;

@@ -103,26 +103,27 @@ struct PtrPair {
 
 }  // namespace
 
-extern "C" void sub_14146cbd0(Struct_14146cbd0_a1* a1, __m128i* a2) {
-    __m128i v14 = _mm_loadu_si128(a2);
-    Struct_14146cbd0_raw* raw = (Struct_14146cbd0_raw*)*(uint8_t**)a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14146cbd0(Struct_14146cbd0_a1* self /* src: GUESS (medium) */, __m128i* frameRef /* src: GUESS (medium) */) {
+    __m128i frameCopy = _mm_loadu_si128(frameRef);
+    Struct_14146cbd0_raw* raw = (Struct_14146cbd0_raw*)*(uint8_t**)frameRef;
     uint8_t len_byte = ((uint8_t*)raw)[1] & 0x7F;
 
     const uint16_t* payload = nullptr;
     uint64_t payload_len = 0;
 
     if (len_byte <= 0x7D) {
-        payload = (const uint16_t*)(*(char**)&v14 + 2);
+        payload = (const uint16_t*)(*(char**)&frameCopy + 2);
         payload_len = len_byte;
     } else if (len_byte == 0x7E) {
         payload_len = call_ntohs(raw->unk02);
-        payload = (const uint16_t*)(*(char**)&v14 + 4);
+        payload = (const uint16_t*)(*(char**)&frameCopy + 4);
     } else if (len_byte == 0x7F) {
         payload_len = ByteSwap64_6e830(*(const uint64_t*)((uint8_t*)raw + 2));
-        payload = (const uint16_t*)(*(char**)&v14 + 10);
+        payload = (const uint16_t*)(*(char**)&frameCopy + 10);
     }
 
-    ((Struct_14146cbd0_unk60*)a1->unk60)->unk108 = 0x2000000000013ULL;
+    ((Struct_14146cbd0_unk60*)self->unk60)->unk108 = 0x2000000000013ULL;
 
     StrBuf unused_str;
 
@@ -172,18 +173,18 @@ extern "C" void sub_14146cbd0(Struct_14146cbd0_a1* a1, __m128i* a2) {
 
     {
         CloseEvent ev(status_code, buf);
-        bnet_SetCloseEvent((void*)a1->unk60, &ev);
+        bnet_SetCloseEvent((void*)self->unk60, &ev);
     }
 
-    v14 = _mm_loadu_si128(a2);
-    WebSocket_ConsumeFrame((long long*)a1->unk40, (__int64)&v14);
+    frameCopy = _mm_loadu_si128(frameRef);
+    WebSocket_ConsumeFrame((long long*)self->unk40, (__int64)&frameCopy);
 
     {
         PtrPair tmp;
-        tmp.ptr = a1->unk60;
-        tmp.deleter = a1->unk68;
-        a1->unk60 = 0;
-        a1->unk68 = 0;
-        bnet_JobQueueSet_Push_dd9e0((char**)&a1->unk58, &tmp.ptr);
+        tmp.ptr = self->unk60;
+        tmp.deleter = self->unk68;
+        self->unk60 = 0;
+        self->unk68 = 0;
+        bnet_JobQueueSet_Push_dd9e0((char**)&self->unk58, &tmp.ptr);
     }
 }

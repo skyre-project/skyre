@@ -15,10 +15,10 @@ extern "C" void* hkpSymmetricAgentLinearCast_staticGetPenetrations_804a0(hkpCdBo
 extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_80460(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector);  // 140c80460
 extern "C" void hkpSymmetricAgentLinearCast_hkpMoppAgent_staticLinearCast();  // 140c804e0
 extern "C" __int64 hkpBvTreeStreamAgent_createShapeBvAgent(__int64 bodyA, __int64 bodyB, void* input, __int64 mgr);  // 140c7f660
-extern "C" void hkpBvTreeAgent_staticGetPenetrations(char* a1, char* a2, long long* a3, char* a4);  // 140c7bff0
+extern "C" void hkpBvTreeAgent_staticGetPenetrations(char* bodyA, char* bodyB, long long* input, char* collector);  // 140c7bff0
 extern "C" void hkpBvTreeAgent_staticGetClosestPoints();  // 140c7c290
 extern "C" void hkpMoppAgent_staticLinearCast();  // 140c806c0
-extern "C" void* hkpMoppAgent_createBvBvAgent(void* a1, void* a2, void* a3, void* contactMgr);  // 140c808c0
+extern "C" void* hkpMoppAgent_createBvBvAgent(void* bodyA, void* bodyB, void* a3, void* contactMgr);  // 140c808c0
 
 extern "C" void sub_140c80360(hkpCollisionDispatcher* reg) {
     Rec r;

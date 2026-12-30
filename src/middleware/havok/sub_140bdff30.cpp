@@ -147,7 +147,7 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);  // 140aa3780
-extern "C" char* hkbStringEventPayload_ctor(hkbStringEventPayload* a1);  // 140be2e30
+extern "C" char* hkbStringEventPayload_ctor(hkbStringEventPayload* self);  // 140be2e30
 extern "C" unsigned long long* hkStringPtr_ctor_a77f0(unsigned long long* self, unsigned long long v, int unused);  // 140aa77f0
 extern "C" void hkReferencedObject_AddReference(void* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
@@ -172,40 +172,40 @@ inline bool lookup(char* map, unsigned long long key, unsigned hash, unsigned* o
 
 struct Opaque_140bdff30_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low) */, int a2, long long a3, char* table /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
+extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low) */, int bindingIndex /* src: GUESS (medium) */, long long rootContainer /* src: GUESS (medium) */, char* table /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
     long long result = (long long)hkbCharacter_accessAnimationBindingSet(cont);
-    Struct_140bdff30_v9* v9;
+    Struct_140bdff30_v9* binding;
     if (result) {
         result = ((Struct_140bdff30_result*)result)->unk10;
-        v9 = (Struct_140bdff30_v9*)((char**)result)[a2];
+        binding = (Struct_140bdff30_v9*)((char**)result)[bindingIndex];
     } else {
-        v9 = 0;
+        binding = 0;
     }
-    Struct_140bdff30_v10* v10 = 0;
-    if (a3) {
+    Struct_140bdff30_v10* matchedEntry = 0;
+    if (rootContainer) {
         unsigned long long typeName = hkClass_getName(g_hkClass_2);
-        result = hkRootLevelContainer_findObjectByType((long long*)a3, (void*)typeName, 0);
+        result = hkRootLevelContainer_findObjectByType((long long*)rootContainer, (void*)typeName, 0);
         if (result) {
             if (((Struct_140bdff30_result*)result)->unk38 > 0) {
                 result = ((Struct_140bdff30_result*)result)->unk30;
-                v10 = (Struct_140bdff30_v10*)*(long long*)result;
+                matchedEntry = (Struct_140bdff30_v10*)*(long long*)result;
             }
         }
     }
-    if (!v9) return result;
-    v9->unk10 = (long long)v10;
-    if (!flag || !v10) return result;
-    Struct_140bdff30_v12* v12 = v10->unk18;
-    if (!v12) return result;
-    unsigned int nOuter = v12->unk30;
+    if (!binding) return result;
+    binding->unk10 = (long long)matchedEntry;
+    if (!flag || !matchedEntry) return result;
+    Struct_140bdff30_v12* groups = matchedEntry->unk18;
+    if (!groups) return result;
+    unsigned int nOuter = groups->unk30;
     result = 0;
     for (int i = 0; (unsigned int)result < nOuter;) {
-        char* v14 = v12->unk28;
+        char* groupArray = groups->unk28;
         long long off = 3LL * (int)result;
-        unsigned int nInner = ((Struct_140bdff30_v14_el*)v14)[(int)result].unk10;
+        unsigned int nInner = ((Struct_140bdff30_v14_el*)groupArray)[(int)result].unk10;
         for (unsigned int j = 0; j < nInner; ++j) {
-            Struct_140bdff30_v16* v16 = &((Struct_140bdff30_v16*)(((char**)((Struct_140bdff30_v14_h*)v14)->unk08)[off]))[(int)j];
-            const char* name = (const char*)(v16->unk08 & 0xFFFFFFFFFFFFFFFEull);
+            Struct_140bdff30_v16* nameEntry = &((Struct_140bdff30_v16*)(((char**)((Struct_140bdff30_v14_h*)groupArray)->unk08)[off]))[(int)j];
+            const char* name = (const char*)(nameEntry->unk08 & 0xFFFFFFFFFFFFFFFEull);
             char* key42;
             BSFixedString_ctor_b0f90(&key42, name);
             if (!name) {
@@ -217,22 +217,22 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low)
             BSCRC32_CRC_8Bytes(&h43, (unsigned long long)key42);
             bool found = lookup(table, (unsigned long long)key42, h43, &idx);
             if (found) {
-                int w = v16->unk00;
-                int cnt = v9->unk20;
-                if (cnt == (v9->unk24 & 0x3FFFFFFF)) {
-                    hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (char*)&v9->unk18, 0x18);
-                    cnt = v9->unk20;
+                int w = nameEntry->unk00;
+                int cnt = binding->unk20;
+                if (cnt == (binding->unk24 & 0x3FFFFFFF)) {
+                    hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (char*)&binding->unk18, 0x18);
+                    cnt = binding->unk20;
                 }
-                Struct_140bdff30_slot* slot = (Struct_140bdff30_slot*)(v9->unk18)[cnt].unk00;
+                Struct_140bdff30_slot* slot = (Struct_140bdff30_slot*)(binding->unk18)[cnt].unk00;
                 if (slot) {
                     *(int*)slot = w;
                     *(unsigned*)&slot->unk08 = idx;
                     slot->unk10 = 0;
-                    cnt = v9->unk20;
+                    cnt = binding->unk20;
                 }
-                v9->unk20 = cnt + 1;
+                binding->unk20 = cnt + 1;
             } else {
-                const char* nm = (const char*)(v16->unk08 & 0xFFFFFFFFFFFFFFFEull);
+                const char* nm = (const char*)(nameEntry->unk08 & 0xFFFFFFFFFFFFFFFEull);
                 const char* dot = crt_strchr_a97e0(nm, 0x2E);
                 if (dot) {
                     char dest[304];
@@ -249,33 +249,33 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low)
                         char* alloc = (char*)tls->heap;
                         hkbStringEventPayload* obj = (hkbStringEventPayload*)(char*)((hkMemoryAllocator*)alloc)->blockAlloc(0x18);
                         obj->memSizeAndFlags = 0x18;
-                        Struct_140bdff30_v34* v34 = (Struct_140bdff30_v34*)hkbStringEventPayload_ctor(obj);
-                        hkStringPtr_ctor_a77f0((unsigned long long*)&v34->unk10, (unsigned long long)(dot + 1), 0);
+                        Struct_140bdff30_v34* payload = (Struct_140bdff30_v34*)hkbStringEventPayload_ctor(obj);
+                        hkStringPtr_ctor_a77f0((unsigned long long*)&payload->unk10, (unsigned long long)(dot + 1), 0);
                         // temporary entry: ref held by two smart pointers, then one released
-                        int w = v16->unk00;
-                        if (v34) hkReferencedObject_AddReference(v34);
-                        if (v34) hkReferencedObject_AddReference(v34);
-                        if (v34) hkReferencedObject_RemoveReference(v34);
-                        int cnt = v9->unk20;
-                        if (cnt == (v9->unk24 & 0x3FFFFFFF)) {
-                            hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (char*)&v9->unk18, 0x18);
-                            cnt = v9->unk20;
+                        int w = nameEntry->unk00;
+                        if (payload) hkReferencedObject_AddReference(payload);
+                        if (payload) hkReferencedObject_AddReference(payload);
+                        if (payload) hkReferencedObject_RemoveReference(payload);
+                        int cnt = binding->unk20;
+                        if (cnt == (binding->unk24 & 0x3FFFFFFF)) {
+                            hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (char*)&binding->unk18, 0x18);
+                            cnt = binding->unk20;
                         }
-                        Struct_140bdff30_slot* slot = (Struct_140bdff30_slot*)(v9->unk18)[cnt].unk00;
+                        Struct_140bdff30_slot* slot = (Struct_140bdff30_slot*)(binding->unk18)[cnt].unk00;
                         if (slot) {
                             *(int*)slot = w;
                             *(unsigned*)&slot->unk08 = idx;
                             slot->unk10 = 0;
-                            if (v34) {
-                                hkReferencedObject_AddReference(v34);
+                            if (payload) {
+                                hkReferencedObject_AddReference(payload);
                                 char* old = *(char**)&slot->unk10;
                                 if (old) hkReferencedObject_RemoveReference(old);
                             }
-                            *(char**)&slot->unk10 = (char*)v34;
-                            cnt = v9->unk20;
+                            *(char**)&slot->unk10 = (char*)payload;
+                            cnt = binding->unk20;
                         }
-                        v9->unk20 = cnt + 1;
-                        if (v34) hkReferencedObject_RemoveReference(v34);
+                        binding->unk20 = cnt + 1;
+                        if (payload) hkReferencedObject_RemoveReference(payload);
                     }
                     BSFixedString_Release(&key47);
                 }
@@ -284,7 +284,7 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low)
         }
         result = (unsigned int)(i + 1);
         i = (int)result;
-        v12 = v10->unk18;
+        groups = matchedEntry->unk18;
     }
     return result;
 }

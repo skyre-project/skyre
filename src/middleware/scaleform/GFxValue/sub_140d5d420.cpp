@@ -38,6 +38,7 @@ extern "C" long long GFxLogBase_GFxCharacter_LogError(char* self, const char* pf
 extern "C" int GFxMovieRoot_ActionQueueType_StartNewSession(char* p, int* out);  // 140d53920
 extern "C" char DAT_141a2c438[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d5d420(GFxSprite* sprite, unsigned int frameNumber) {
     GFxSprite* self = sprite;
     if (frameNumber == 0xFFFFFFFFu) goto err;
@@ -60,8 +61,8 @@ err: {
                                             *(const char**)characterHandle->unk18, frameNumber);
 }
 ok: {
-    int v13;
-    int sessionId = GFxMovieRoot_ActionQueueType_StartNewSession((char*)&self->pRoot->ActionQueue, &v13);
+    int currentSession;
+    int sessionId = GFxMovieRoot_ActionQueueType_StartNewSession((char*)&self->pRoot->ActionQueue, &currentSession);
     struct {
         long long list;
         unsigned int count;
@@ -75,7 +76,7 @@ ok: {
         if ((*(unsigned char (**)(char*))(*(char**)action + 0x20))(action))
             (*(void (**)(char*, char*))(*(char**)action + 8))(action, (char*)self);
     }
-    *(int*)&self->pRoot->ActionQueue_CurrentSessionId = v13;
+    *(int*)&self->pRoot->ActionQueue_CurrentSessionId = currentSession;
     return sub_140d46c50((char*)self->pRoot, sessionId);
 }
 }

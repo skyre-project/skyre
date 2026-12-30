@@ -27,24 +27,24 @@ extern "C" IterBool* MapU64_InsertUnique(void*, IterBool*, void*, unsigned long 
 // key comparison: a < b
 static inline bool less(unsigned long long a, unsigned long long b) { return a < b; }
 
-extern "C" Node** sub_140116050(Opaque_140116050_a1* a1, Node** out, Node* where, u64* key, Node* nn)
+extern "C" Node** sub_140116050(Opaque_140116050_a1* treeRoot /* src: GUESS (medium) */, Node** out, Node* where, u64* key, Node* nn)
 {
     try {
         if (g_std_Tree_clear_13b70_ptr == 0) {
-            RBTree_InsertNode(a1, out, 1, g_pNode_3, 0, nn);
+            RBTree_InsertNode(treeRoot, out, 1, g_pNode_3, 0, nn);
             return out;
         }
         if (where == g_pNode_3->left) {
             // hint is begin()
             if (less(*key, where->key)) {
-                RBTree_InsertNode(a1, out, 1, where, 0, nn);
+                RBTree_InsertNode(treeRoot, out, 1, where, 0, nn);
                 return out;
             }
         } else if (where == g_pNode_3) {
             // hint is end(): compare against the rightmost element
             Node* last = g_pNode_3->right;
             if (less(last->key, *key)) {
-                RBTree_InsertNode(a1, out, 0, last, 0, nn);
+                RBTree_InsertNode(treeRoot, out, 0, last, 0, nn);
                 return out;
             }
         } else {
@@ -74,10 +74,10 @@ extern "C" Node** sub_140116050(Opaque_140116050_a1* a1, Node** out, Node* where
                 }
                 if (less(prev->key, *key)) {
                     if (prev->right->isnil != 0) {
-                        RBTree_InsertNode(a1, out, 0, prev, 0, nn);
+                        RBTree_InsertNode(treeRoot, out, 0, prev, 0, nn);
                         return out;
                     }
-                    RBTree_InsertNode(a1, out, 1, where, 0, nn);
+                    RBTree_InsertNode(treeRoot, out, 1, where, 0, nn);
                     return out;
                 }
             }
@@ -103,16 +103,16 @@ extern "C" Node** sub_140116050(Opaque_140116050_a1* a1, Node** out, Node* where
                 }
                 if (next == g_pNode_3 || less(*key, next->key)) {
                     if (rightNil) {
-                        RBTree_InsertNode(a1, out, 0, where, 0, nn);
+                        RBTree_InsertNode(treeRoot, out, 0, where, 0, nn);
                         return out;
                     }
-                    RBTree_InsertNode(a1, out, 1, next, 0, nn);
+                    RBTree_InsertNode(treeRoot, out, 1, next, 0, nn);
                     return out;
                 }
             }
         }
         IterBool tmp;
-        IterBool* r = MapU64_InsertUnique(a1, &tmp, 0, key, nn);
+        IterBool* r = MapU64_InsertUnique(treeRoot, &tmp, 0, key, nn);
         *out = r->it;
         return out;
     } catch (...) {

@@ -65,7 +65,7 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" unsigned int bnet_Json_CollectElements_4(void* root, void* path, void* a3);  // 1413f1260
+extern "C" unsigned int bnet_Json_CollectElements_4(void* root, void* path, void* members);  // 1413f1260
 extern "C" void std_vector_reserve_05f40(void* storage, unsigned long long newCap);  // 141405f40
 extern "C" void* bnet_FixedVector_emplace_back_05470(void* self);  // 141405470
 extern "C" char* ElementBuffer_GetLast(void* buffer);

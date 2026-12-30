@@ -37,8 +37,8 @@ struct hkTrackerLayoutCalculator : public hkReferencedObject {
     clib::hkMapOf sizeMap;                    // 50
 
     // ---- class methods ----
-    static SKD_METHOD uint32_t calcBasicAlignment(int a1); // sub_140ac3940
-    static SKD_METHOD unsigned __int64 calcBasicSize(int a1); // sub_140ac39c0
+    static SKD_METHOD uint32_t calcBasicAlignment(int typeCode /* src: GUESS (high) */); // sub_140ac3940
+    static SKD_METHOD unsigned __int64 calcBasicSize(int typeCode /* src: GUESS (high) */); // sub_140ac39c0
 };
 
 static_assert(sizeof(hkTrackerLayoutCalculator) == 0x60, "hkTrackerLayoutCalculator layout");

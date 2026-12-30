@@ -40,7 +40,7 @@ struct hkXmlStreamParser : public hkReferencedObject {
     unsigned char _pad_B4[0x4];
 
     // ---- class methods ----
-    SKD_METHOD int64_t* getBlockName(int64_t* a2);      // sub_140cc0d30
+    SKD_METHOD int64_t* getBlockName(int64_t* bounds /* src: GUESS (high) */);      // sub_140cc0d30
 };
 
 static_assert(sizeof(hkXmlStreamParser) == 0xB8, "hkXmlStreamParser layout");

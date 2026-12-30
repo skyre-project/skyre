@@ -7,11 +7,11 @@ struct ClrSlot {
 };
 }
 typedef void* (*Fn)(void*);
-extern "C" Fn sub_1413bc390(void** a1) {
-    ClrSlot g{a1};
-    Fn r = (Fn)a1[1];
+extern "C" Fn sub_1413bc390(void** ownedSlot /* src: GUESS (medium) */) {
+    ClrSlot g{ownedSlot};
+    Fn r = (Fn)ownedSlot[1];
     if (r) {
-        r = (Fn)r(a1[0]);
+        r = (Fn)r(ownedSlot[0]);
     }
     return r;
 }

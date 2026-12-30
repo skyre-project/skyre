@@ -55,9 +55,10 @@ extern "C" unsigned char GASEnvironment_GetVariable(long long ctx, long long* a,
 extern "C" char DAT_141a293e8[];
 extern "C" char DAT_141a23598[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d1f110(GASExecutionContext* self, int action /* src: GUESS (low) */) {
     char buffer[40];
-    char v17[32];
+    char boolSlot[32];
     char presult[32];
     long long varname;
     void* visitorStorage[3];
@@ -70,14 +71,14 @@ extern "C" void sub_140d1f110(GASExecutionContext* self, int action /* src: GUES
     *(long long*)&((Struct_140d1f110_v4*)unk00)->unk10 -= 0x20;
     if ((unsigned long long)((Struct_140d1f110_v4*)unk00)->unk10 < ((Struct_140d1f110_v4*)unk00)->unk18)
         GASPagedStack_GASValue_32_PopPage((long long*)&((Struct_140d1f110_v4*)unk00)->unk10);
-    v17[0] = 0;
-    GASValue_DropRefs((unsigned char*)v17);
+    boolSlot[0] = 0;
+    GASValue_DropRefs((unsigned char*)boolSlot);
     environment = (long long)self->environment;
-    v17[0] = 1;
+    boolSlot[0] = 1;
     ((Struct_140d1f110_v5*)environment)->unk10 += 0x20;
     if (((Struct_140d1f110_v5*)environment)->unk10 >= ((Struct_140d1f110_v5*)environment)->unk20)
         GASPagedStack_GASValue_32_PushPage((long long*)&((Struct_140d1f110_v5*)environment)->unk10);
-    GASValue_ctor_0b700((char*)((Struct_140d1f110_v5*)environment)->unk10, v17);
+    GASValue_ctor_0b700((char*)((Struct_140d1f110_v5*)environment)->unk10, boolSlot);
     if (action == 0x55) {
         enumeratedObject = GASValue_ToObjectInterface(buffer, (long long)self->environment);
         if (enumeratedObject)
@@ -85,9 +86,9 @@ extern "C" void sub_140d1f110(GASExecutionContext* self, int action /* src: GUES
     } else {
         GASValue_ToStringImpl(buffer, &varname, (long long)self->environment, -1, 0);
         long long pwithStack = (long long)self->unk38;
-        long long v9 = (long long)self->environment;
+        long long envRaw = (long long)self->environment;
         presult[0] = 0;
-        if (GASEnvironment_GetVariable(v9, &varname, presult, pwithStack, 0, 0, 0)) {
+        if (GASEnvironment_GetVariable(envRaw, &varname, presult, pwithStack, 0, 0, 0)) {
             enumeratedObject = GASValue_ToObjectInterface(presult, (long long)self->environment);
             if (enumeratedObject) {
                 GASValue_dtor(presult);
@@ -102,7 +103,7 @@ extern "C" void sub_140d1f110(GASExecutionContext* self, int action /* src: GUES
         if ((*rc2)-- == 1)
             GASStringNode_ReleaseNode((Obj*)varname);
     }
-    GASValue_dtor(v17);
+    GASValue_dtor(boolSlot);
     GASValue_dtor(buffer);
     return;
 
@@ -115,6 +116,6 @@ LABEL_12: {
         (void*)enumeratedObject, (void*)(environmentPointer + 0xF0), visitorStorage, 0xB, 0);
     visitorStorage[0] = GASObjectInterface_MemberVisitor_vftable;
 }
-    GASValue_dtor(v17);
+    GASValue_dtor(boolSlot);
     GASValue_dtor(buffer);
 }

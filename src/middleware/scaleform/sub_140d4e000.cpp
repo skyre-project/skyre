@@ -166,7 +166,7 @@ extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" long long GFxLogBase_GFxLog_LogScriptWarning(void* self, const char* format, ...);  // 140d4c2b0
-extern "C" GFxSprite* GFxSprite_ctor(char* self, char* a2, long long pbindingDefImpl, GFxMovieRoot* a4, char* pparent, int* a6, bool a7);  // 140d5a340
+extern "C" GFxSprite* GFxSprite_ctor(char* self, char* spriteDef, long long pbindingDefImpl, GFxMovieRoot* movieRoot, char* pparent, int* characterId, bool isRootSprite);  // 140d5a340
 extern "C" long long* GFxMovieDefImpl_GetCharacterCreateInfo(char* self, long long* result, int* characterId);  // 140d7f720
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
 extern "C" long long GFxMovieRoot_ResolveStickyVariables(GFxMovieRoot* self, long long* character);  // 140d510a0
@@ -175,8 +175,8 @@ extern "C" void GFxASCharacter_AddToPlayList(char* a, GFxMovieRoot* b);  // 140d
 extern "C" void GFxASCharacter_RemoveFromOptimizedPlayList(char* a, GFxMovieRoot* b);  // 140d36b00
 extern "C" void GFxASCharacter_AddToOptimizedPlayList(GFxSprite* a, GFxMovieRoot* b);  // 140d310b0
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
-extern "C" long long GFxSprite_ExecuteFrame0Events(GFxSprite* a1);  // 140d5df40
-extern "C" long long GFxMovieRoot_DoActions(char* a1);  // 140d46b60
+extern "C" long long GFxSprite_ExecuteFrame0Events(GFxSprite* sprite);  // 140d5df40
+extern "C" long long GFxMovieRoot_DoActions(char* movieRoot);  // 140d46b60
 extern "C" long long GFxMovieRoot_MemoryContextImpl_HeapLimit_Collect(char* self, char* heap);  // 140d45630
 extern "C" unsigned long long GFxSprite_SetLevel(GFxSprite* a1, unsigned int a2);  // 140d65cc0
 extern "C" char GFxMovieRoot_SetLevelMovie(char* self, unsigned int level, int* psprite);  // 140d52090
@@ -228,12 +228,13 @@ inline const char* chars(u64 tagged) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxLoadStates* pls, GString* level0Path) {
-    u64 v67;
+    u64 urlStr;
     unsigned createFlags;
-    u64 v72;
-    u64 v69;
-    u64 v78, shortPrefix, longPrefix;
+    u64 fileName;
+    u64 gfxName;
+    u64 lowerUrl, shortPrefix, longPrefix;
     Req q1, q2;
     int prefixOrder;
     int id, rid, newCharacterId;
@@ -246,13 +247,13 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
     bool isSet = false;
     int unk20 = -1;
     long long plog;
-    unsigned v74;
+    unsigned baseLoadFlags;
     Struct_140d3f930* curPentry = pentry;
 
-    GString_ctor_fc640(&v67, &pentry->unk10);
-    GString_ctor_fc9d0(&v72);
+    GString_ctor_fc640(&urlStr, &pentry->unk10);
+    GString_ctor_fc9d0(&fileName);
     plog = (long long)pls->pLog;
-    v74 = *(unsigned*)&self->pLevel0Def->pBindData->LoadFlags;
+    baseLoadFlags = *(unsigned*)&self->pLevel0Def->pBindData->LoadFlags;
 
     if (pentry->unk20 != nullptr) {
         object = (Struct_140d4e000_v7*)sub_140d33260((char*)pentry->unk20, (char*)self);
@@ -297,20 +298,20 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
     // L19
     createFlags = 0;
     if (isSet) {
-        GString_ctor_fc9d0(&v69);
-        GString__DataDesc* b = (GString__DataDesc*)(v67 & ~3ULL);
+        GString_ctor_fc9d0(&gfxName);
+        GString__DataDesc* b = (GString__DataDesc*)(urlStr & ~3ULL);
         u64 len = *(u64*)b & 0x7FFFFFFFFFFFFFFFULL;
         if (len > 4 && !GString_CompareNoCase((char*)&b->RefCount + len, ".swf")) {
-            GString_Clear(&v69);
-            GString_AppendString_fdd30(&v69, (char*)&((GString__DataDesc*)(v67 & ~3ULL))->Data[0],
-                                       (*(u64*)(v67 & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL) - 4);
-            GString_AppendString_fdd30(&v69, ".gfx", -1);
+            GString_Clear(&gfxName);
+            GString_AppendString_fdd30(&gfxName, (char*)&((GString__DataDesc*)(urlStr & ~3ULL))->Data[0],
+                                       (*(u64*)(urlStr & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL) - 4);
+            GString_AppendString_fdd30(&gfxName, ".gfx", -1);
         }
-        GString_assign_fd1f0(&v72, &v69);
-        relStr(v69);
+        GString_assign_fd1f0(&fileName, &gfxName);
+        relStr(gfxName);
     }
 
-    if (!GString_GetLength(&v67)) {
+    if (!GString_GetLength(&urlStr)) {
         // empty URL: flag every pending entry of the same target
         Struct_140d4e000_v45* loadQueueMTHead = (Struct_140d4e000_v45*)self->pLoadQueueMTHead;
         if (loadQueueMTHead) {
@@ -348,11 +349,11 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
     } else {
         bool imageUrl;
         bilinear = 0;
-        if ((((unsigned char)((GString__DataDesc*)(v67 & ~3ULL))->Data[0] - 0x49) & 0xDF) != 0) {
+        if ((((unsigned char)((GString__DataDesc*)(urlStr & ~3ULL))->Data[0] - 0x49) & 0xDF) != 0) {
             imageUrl = false;
         } else {
-            GString_ToLower(&v67, &v78);
-            u64* shortPrefixPtr = (u64*)GString_Substring(&v78, (void**)&shortPrefix, 0, 6);
+            GString_ToLower(&urlStr, &lowerUrl);
+            u64* shortPrefixPtr = (u64*)GString_Substring(&lowerUrl, (void**)&shortPrefix, 0, 6);
             const char* lit = "img://";
             unsigned long long idx = 0;
             int byteDifference;
@@ -363,7 +364,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
             relStr(shortPrefix);
             bool isImageUrl;
             if (byteDifference) {
-                u64* longPrefixPtr = (u64*)GString_Substring(&v78, (void**)&longPrefix, 0, 8);
+                u64* longPrefixPtr = (u64*)GString_Substring(&lowerUrl, (void**)&longPrefix, 0, 8);
                 prefixOrder = crt_strcmp(((GString__DataDesc*)(*longPrefixPtr & ~3ULL))->Data, "imgps://");
                 relStr(longPrefix);
                 isImageUrl = (prefixOrder == 0);
@@ -371,19 +372,19 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
                 bilinear = 1;
                 isImageUrl = true;
             }
-            relStr(v78);
+            relStr(lowerUrl);
             imageUrl = isImageUrl;
         }
 
         if (imageUrl) {
             void* iface = &self->pStateBag->unk10;
             void* ploder = (*(VfGet*)(*(char**)iface + 0x18))(iface, 5);
-            long long movieImage = GFxLoaderImpl_LoadMovieImage(chars(v67), ploder, (void*)plog, self->pHeap);
+            long long movieImage = GFxLoaderImpl_LoadMovieImage(chars(urlStr), ploder, (void*)plog, self->pHeap);
             if (movieImage) {
-                imageMovieDef = (Struct_140d4e000_v9*)GFxMovieRoot_CreateImageMovieDef(self, movieImage, bilinear, chars(v67), pls);
+                imageMovieDef = (Struct_140d4e000_v9*)GFxMovieRoot_CreateImageMovieDef(self, movieImage, bilinear, chars(urlStr), pls);
                 GFxResource_Release_07fb0((void*)movieImage);
             } else if (plog) {
-                GFxLogBase_GFxLog_LogScriptWarning((void*)(plog + 0x18), "LoadMovieImageCallback failed to load image \"%s\"\n", chars(v67));
+                GFxLogBase_GFxLog_LogScriptWarning((void*)(plog + 0x18), "LoadMovieImageCallback failed to load image \"%s\"\n", chars(urlStr));
             }
             if (ploder)
                 RefCountImpl_Release(ploder);
@@ -393,10 +394,10 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
             unsigned extraConstants = 0x210001;
             if (!pentry->unk28)
                 extraConstants = 0x10001;
-            unsigned loadConstants = v74 | extraConstants;
-            if (GString_GetLength(&v72)) {
+            unsigned loadConstants = baseLoadFlags | extraConstants;
+            if (GString_GetLength(&fileName)) {
                 q1.kind = 3;
-                GString_ctor_fc640(&q1.url, &v72);
+                GString_ctor_fc640(&q1.url, &fileName);
                 GString_ctor_fc640(&q1.orig, (u64*)level0Path);
                 imageMovieDef = (Struct_140d4e000_v9*)GFxLoaderImpl_CreateMovie_LoadState_f4840(pls, &q1, loadConstants, 0, (long long)sprite);
                 relStr(q1.orig);
@@ -405,7 +406,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
                     goto L76;
             }
             q2.kind = 3;
-            GString_ctor_fc640(&q2.url, &v67);
+            GString_ctor_fc640(&q2.url, &urlStr);
             GString_ctor_fc640(&q2.orig, (u64*)level0Path);
             imageMovieDef = (Struct_140d4e000_v9*)GFxLoaderImpl_CreateMovie_LoadState_f4840(pls, &q2, loadConstants, 0, (long long)sprite);
             relStr(q2.orig);
@@ -414,7 +415,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
             L76:
                 createFlags = *(unsigned*)&((Struct_140d4e000_unk40*)(((Struct_140d4e000_unk18*)imageMovieDef->unk38->unk18)->unk40))->unk50;
             } else if (plog && !pentry->unk28) {
-                GFxLogBase_GFxLog_LogScriptWarning((void*)(plog + 0x18), "Error loading URL \"%s\"\n", chars(v67));
+                GFxLogBase_GFxLog_LogScriptWarning((void*)(plog + 0x18), "Error loading URL \"%s\"\n", chars(urlStr));
             }
         }
 
@@ -483,23 +484,23 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
         goto L122;
 
     L104: {
-        void* v60 = (*(VfE0*)(*(char**)level0Movie + 0xE0))(level0Movie);
-        void** clipListener = (void**)GASValue_ToObject((char*)((Struct_140d4e000_a2*)pentry)->unk30, (long long*)v60);
+        void* asContext = (*(VfE0*)(*(char**)level0Movie + 0xE0))(level0Movie);
+        void** clipListener = (void**)GASValue_ToObject((char*)((Struct_140d4e000_a2*)pentry)->unk30, (long long*)asContext);
         if (loadedSprite) {
             if (clipListener) {
-                (*(VfCb48*)((char*)*clipListener + 0x48))(clipListener, v60, sprite);
-                (*(VfCb68*)((char*)*clipListener + 0x68))(clipListener, v60, sprite, createFlags, createFlags);
-                (*(VfCb50*)((char*)*clipListener + 0x50))(clipListener, v60, sprite, 0);
+                (*(VfCb48*)((char*)*clipListener + 0x48))(clipListener, asContext, sprite);
+                (*(VfCb68*)((char*)*clipListener + 0x68))(clipListener, asContext, sprite, createFlags, createFlags);
+                (*(VfCb50*)((char*)*clipListener + 0x50))(clipListener, asContext, sprite, 0);
             }
             GFxSprite_ExecuteFrame0Events(sprite);
             GFxMovieRoot_DoActions((char*)self);
             if (clipListener)
-                (*(VfCb58*)((char*)*clipListener + 0x58))(clipListener, v60, sprite);
+                (*(VfCb58*)((char*)*clipListener + 0x58))(clipListener, asContext, sprite);
         } else if (clipListener) {
-            const char* errorText = GString_GetLength(&v67) ? "URLNotFound" : "Unknown error";
-            (*(VfCb60*)((char*)*clipListener + 0x60))(clipListener, v60, sprite, errorText, 0);
+            const char* errorText = GString_GetLength(&urlStr) ? "URLNotFound" : "Unknown error";
+            (*(VfCb60*)((char*)*clipListener + 0x60))(clipListener, asContext, sprite, errorText, 0);
         }
-        if (!GString_GetLength(&v67)) {
+        if (!GString_GetLength(&urlStr)) {
             if (object)
                 GRefCountNTSImpl_Release(object);
             object = 0;
@@ -516,9 +517,9 @@ L126:
     if (object)
         GRefCountNTSImpl_Release(object);
 L128:
-    relStr(v72);
+    relStr(fileName);
     {
-        u64 p = v67 & ~3ULL;
+        u64 p = urlStr & ~3ULL;
         int old = _InterlockedExchangeAdd(&((GString__DataDesc*)p)->RefCount, -1);
         long long result = (unsigned)(old - 1);
         if (old == 1) {

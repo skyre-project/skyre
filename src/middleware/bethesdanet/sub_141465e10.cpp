@@ -12,10 +12,10 @@ static_assert(sizeof(Struct_141465e10_a1) == 0x170, "Struct_141465e10_a1 layout"
 }
 extern "C" bool bnet_Task_IsFinished(void* p);  // 141382d00
 
-extern "C" bool sub_141465e10(Struct_141465e10_a1* a1) {
-    if (!bnet_Task_IsFinished(a1))
+extern "C" bool sub_141465e10(Struct_141465e10_a1* self /* src: GUESS (high) */) {
+    if (!bnet_Task_IsFinished(self))
         return false;
-    if (a1->unk168 != 0)
+    if (self->unk168 != 0)
         return false;
-    return *(char*)&a1->unk148 != 0;
+    return *(char*)&self->unk148 != 0;
 }

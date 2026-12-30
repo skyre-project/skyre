@@ -11,10 +11,10 @@ struct Guard {
     }
 };
 }
-extern "C" long long* sub_14125a660(void* unusedArg /* src: GUESS (low) */, long long* out /* src: GUESS (medium) */, void* a3, unsigned long long room /* src: GUESS (medium) */) {
+extern "C" long long* sub_14125a660(void* unusedArg /* src: GUESS (low) */, long long* out /* src: GUESS (medium) */, void* callable /* src: GUESS (low) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
     long long* p = out;
-    long long* copiedInto = bnet_std_Functional_CopyableCallable_CopyInto_588d0(&g.v, &p, a3, room);
+    long long* copiedInto = bnet_std_Functional_CopyableCallable_CopyInto_588d0(&g.v, &p, callable, room);
     out[0] = copiedInto[0];
     out[1] = copiedInto[1];
     copiedInto[0] = 0;

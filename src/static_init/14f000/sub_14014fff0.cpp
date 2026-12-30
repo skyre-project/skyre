@@ -30,21 +30,21 @@ extern "C" char* BGSKeywordForm_ctor(char* a);  // 1401d85e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 
-extern "C" char* sub_14014fff0(Struct_14014fff0_a1* a1)
+extern "C" char* sub_14014fff0(Struct_14014fff0_a1* self /* src: GUESS (medium) */)
 {
-    MagicItem* const self_ = (MagicItem*)a1;
+    MagicItem* const self_ = (MagicItem*)self;
     self_->TESBoundObject::Construct();
-    a1->unk30 = TESFullName_vftable;
-    BGSLocalizedString_ctor((char*)&a1->unk38);
-    BGSKeywordForm_ctor((char*)&a1->unk40);
-    a1->unk00 = MagicItem_vftable;
-    a1->unk30 = MagicItem_vftable_TESFullName;
-    a1->unk40 = MagicItem_vftable_BGSKeywordForm;
-    BSTArrayHeapAllocator_ctor((char*)&a1->effects);
-    BSTArrayBase_ctor((char*)&a1->unk68);
+    self->unk30 = TESFullName_vftable;
+    BGSLocalizedString_ctor((char*)&self->unk38);
+    BGSKeywordForm_ctor((char*)&self->unk40);
+    self->unk00 = MagicItem_vftable;
+    self->unk30 = MagicItem_vftable_TESFullName;
+    self->unk40 = MagicItem_vftable_BGSKeywordForm;
+    BSTArrayHeapAllocator_ctor((char*)&self->effects);
+    BSTArrayBase_ctor((char*)&self->unk68);
     self_->hostileCount = 0;
     *(long long*)&self_->avEffectSetting = 0;
     *(int*)&self_->preloadCount = 0;
     *(long long*)&self_->preloadedItem = 0;
-    return (char*)a1;
+    return (char*)self;
 }

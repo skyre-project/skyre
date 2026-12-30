@@ -77,16 +77,17 @@ inline void growIfNeeded(BlockArr* a1, int need) {
 }
 }
 
-extern "C" int64_t sub_140c9d9f0(BlockArr* a1, const void* a2, ItemFn a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int64_t sub_140c9d9f0(BlockArr* blockArr /* src: GUESS (low) */, const void* matSrc /* src: GUESS (low) */, ItemFn itemFn /* src: GUESS (low) */) {
     int off = 0;
     char* spare = nullptr;
     int doneCnt = 0;
-    Struct_140c9d9f0_inBlk* inBlk = (Struct_140c9d9f0_inBlk*)a1->data[0];
+    Struct_140c9d9f0_inBlk* inBlk = (Struct_140c9d9f0_inBlk*)blockArr->data[0];
     Struct_140c9d9f0_out* out = (Struct_140c9d9f0_out*)allocBlock();
     bool spill = false;
     int64_t idx69 = 0;
-    int v12 = 1;
-    int64_t v66 = 1;
+    int blockIdx = 1;
+    int64_t dataIdx = 1;
     char* inEnd = (char*)&inBlk->unk10 + inBlk->unk00;
     char* cur = (char*)&inBlk->unk10;
     char* limit = (char*)&out->unk200;
@@ -104,7 +105,7 @@ extern "C" int64_t sub_140c9d9f0(BlockArr* a1, const void* a2, ItemFn a3) {
         copyUnits(w, cur, ((unsigned char)cur[3]) >> 4);
         unsigned size = (unsigned char)cur[3];
         cur += size;
-        memcpy(mat, a2, 0x40);
+        memcpy(mat, matSrc, 0x40);
         int step = 0x10;
         switch (((unsigned char)w[0]) & 0xF7) {
         case 1:
@@ -113,12 +114,12 @@ extern "C" int64_t sub_140c9d9f0(BlockArr* a1, const void* a2, ItemFn a3) {
         case 4:
         case 5:
             step = 0x20;
-            w = a3(mat, w, w + step);
+            w = itemFn(mat, w, w + step);
             break;
         case 2:
         case 3:
         case 6:
-            w = a3(mat, w, w + step);
+            w = itemFn(mat, w, w + step);
             break;
         default:
             break;
@@ -127,13 +128,13 @@ extern "C" int64_t sub_140c9d9f0(BlockArr* a1, const void* a2, ItemFn a3) {
             if (spare)
                 freeBlock(spare);
             spare = (char*)inBlk;
-            if (v12 >= a1->size)
+            if (blockIdx >= blockArr->size)
                 break;
-            ++v12;
-            inBlk = (Struct_140c9d9f0_inBlk*)a1->data[v66];
+            ++blockIdx;
+            inBlk = (Struct_140c9d9f0_inBlk*)blockArr->data[dataIdx];
             inEnd = (char*)&inBlk->unk10 + inBlk->unk00;
             cur = (char*)&inBlk->unk10;
-            ++v66;
+            ++dataIdx;
         }
         if (!(w + 0x80 > limit))
             continue;
@@ -156,19 +157,19 @@ extern "C" int64_t sub_140c9d9f0(BlockArr* a1, const void* a2, ItemFn a3) {
         }
         // finalize the output block
         out->unk00 = off;
-        if (idx69 >= v66) {
-            int sz = a1->size;
+        if (idx69 >= dataIdx) {
+            int sz = blockArr->size;
             int ebx = sz + 1;
-            int tail = sz - v12;
-            growIfNeeded(a1, ebx);
-            uint32_t** p = &a1->data[v12];
+            int tail = sz - blockIdx;
+            growIfNeeded(blockArr, ebx);
+            uint32_t** p = &blockArr->data[blockIdx];
             hkMemUtil_MemMove(p + 1, p, tail * 8);
-            ++v12;
-            ++v66;
-            a1->size = ebx;
+            ++blockIdx;
+            ++dataIdx;
+            blockArr->size = ebx;
         }
         ++doneCnt;
-        a1->data[idx69] = (uint32_t*)out;
+        blockArr->data[idx69] = (uint32_t*)out;
         ++idx69;
         if (spare) {
             out = (Struct_140c9d9f0_out*)spare;
@@ -195,8 +196,8 @@ extern "C" int64_t sub_140c9d9f0(BlockArr* a1, const void* a2, ItemFn a3) {
     }
     out->unk00 = newOff;
     int ebx = doneCnt + 1;
-    growIfNeeded(a1, ebx);
-    a1->size = ebx;
-    a1->data[doneCnt] = (uint32_t*)out;
+    growIfNeeded(blockArr, ebx);
+    blockArr->size = ebx;
+    blockArr->data[doneCnt] = (uint32_t*)out;
     return freeBlock(inBlk);
 }

@@ -10,6 +10,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkNativeFileSystem* sub_1403fe990(hkNativeFileSystem* self, unsigned char flags) {
     try {
         *(void**)self = hkBaseObject_vftable;
@@ -26,8 +27,8 @@ extern "C" hkNativeFileSystem* sub_1403fe990(hkNativeFileSystem* self, unsigned 
         else
             n = w;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryAllocator* v5 = tls->heap;
-        v5->blockFree(self, n);
+        hkMemoryAllocator* allocator = tls->heap;
+        allocator->blockFree(self, n);
         return self;
     } catch (...) {
         throw;

@@ -5,9 +5,9 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_1419189f8[];
 
-extern "C" void* sub_14066f970(hkpWorldPostSimulationListener* a1, char a2) {
-    *(char**)a1 = hkpWorldPostSimulationListener_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 8);
-    return a1;
+extern "C" void* sub_14066f970(hkpWorldPostSimulationListener* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    *(char**)self = hkpWorldPostSimulationListener_vftable;
+    if ((deleteFlags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 8);
+    return self;
 }

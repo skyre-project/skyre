@@ -13,13 +13,13 @@ static_assert(sizeof(Struct_141186b80_a2) == 0x638, "Struct_141186b80_a2 layout"
 extern "C" void sub_1411a3d10(void*, void*);
 extern "C" char DAT_141ab7728[];
 
-extern "C" void* sub_141186b80(GVClass_141ab7728* self, Struct_141186b80_a2* a2) {
+extern "C" void* sub_141186b80(GVClass_141ab7728* self, Struct_141186b80_a2* parentNode /* src: GUESS (low) */) {
     GVClass_141ab7728* p = self;
-    sub_1411a3d10(self, &a2->unk630);
+    sub_1411a3d10(self, &parentNode->unk630);
     *(void**)p = DAT_141ab7728;
     p->unk38 = 0;
     p->unk40 = 0;
-    p->unk48 = a2;
+    p->unk48 = parentNode;
     *(void**)&p->unk50 = 0;
     *(void**)&p->unk58 = 0;
     return self;

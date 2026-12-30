@@ -7,10 +7,10 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(size_t);
-extern "C" void* bnet_Account_ExternalServiceRetrieveAccountRequest_ctor(char* req, char* token, int platform, const char*** a4, void** a5);  // 1413c1fe0
+extern "C" void* bnet_Account_ExternalServiceRetrieveAccountRequest_ctor(char* req, char* token, int platform, const char*** externalIds, void** ownedSlot);  // 1413c1fe0
 
-extern "C" void* sub_14131e030(char** a1, int* a2, const __m128i* a3, void** a4) {
+extern "C" void* sub_14131e030(char** session /* src: GUESS (medium) */, int* platform /* src: GUESS (medium) */, const __m128i* accountRef /* src: GUESS (medium) */, void** callbackList /* src: GUESS (medium) */) {
     char* mem = (char*)g_bnet_ModDetails_dtor_pItem(0x23040);
-    __m128i accountCopy = _mm_loadu_si128(a3);
-    return bnet_Account_ExternalServiceRetrieveAccountRequest_ctor(mem, *a1, *a2, (const char***)&accountCopy, a4);
+    __m128i accountCopy = _mm_loadu_si128(accountRef);
+    return bnet_Account_ExternalServiceRetrieveAccountRequest_ctor(mem, *session, *platform, (const char***)&accountCopy, callbackList);
 }

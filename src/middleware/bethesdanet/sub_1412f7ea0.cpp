@@ -34,13 +34,14 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void bnet_FixedVector_dtor_f99b0(void* p);  // 1412f99b0
 extern "C" void* bnet_Network_dtor(void* p);  // 141346800
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412f7ea0(Struct_1412f7ea0_self* self) {
     void* result = nullptr;
     if (self) {
-        void* v2 = self->unkD9D0;
-        if (v2) {
+        void* buffer = self->unkD9D0;
+        if (buffer) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v2);
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
             self->unkD9D0 = nullptr;
             self->unkD9D8 = nullptr;
             self->unkD9E0 = nullptr;

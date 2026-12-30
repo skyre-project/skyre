@@ -36,15 +36,16 @@ static_assert(sizeof(Struct_140da9b00_v5) == 0x10, "Struct_140da9b00_v5 layout")
 extern "C" void GASTransformObject_ForEachChild_GC_a9bc0(void* self, GRefCountCollector_323*);  // 140da9bc0
 extern "C" void* GASFunctionRefBase_ForEachChild_GC_15850(void* pair, void* ctx);  // 140d15850
 
-extern "C" void* sub_140da9b00(void* a1, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
-    Struct_140da9b00* p = (Struct_140da9b00*)a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140da9b00(void* objectBase /* src: GUESS (medium) */, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
+    Struct_140da9b00* p = (Struct_140da9b00*)objectBase;
     Struct_140da9b00_result* result;
-    GASTransformObject_ForEachChild_GC_a9bc0(a1, prcc);
+    GASTransformObject_ForEachChild_GC_a9bc0(objectBase, prcc);
     GASFunctionRefBase_ForEachChild_GC_15850(((Struct_140da9b00_p*)p)->unk98, prcc);
     result = (Struct_140da9b00_result*)GASFunctionRefBase_ForEachChild_GC_15850(((Struct_140da9b00_p*)p)->unkB0, prcc);
-    Struct_140da9b00_v5* v5 = (Struct_140da9b00_v5*)p->unkC8;
-    if (v5) {
-        unsigned long long n = v5->unk08;
+    Struct_140da9b00_v5* nodeArray = (Struct_140da9b00_v5*)p->unkC8;
+    if (nodeArray) {
+        unsigned long long n = nodeArray->unk08;
         for (unsigned long long i = 0; i < n; ++i) {
             result = (Struct_140da9b00_result*)(*(void***)p->unkC8)[i];
             if (result) {

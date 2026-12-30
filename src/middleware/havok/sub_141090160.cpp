@@ -28,13 +28,14 @@ struct TagScope {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141090160(HavokConstraintCinfoRecord* self /* src: GUESS (medium) */) {
     TagScope tag(0x32);
     if (self->constraintData == 0) {
         hkMemoryAllocator* allocator = (hkMemoryAllocator*)(*(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58));
-        Struct_141090160_v5* v5 = (Struct_141090160_v5*)allocator->blockAlloc(0x40);
-        v5->unk08 = 0x40;
-        self->constraintData = ahkpMalleableConstraintData_ctor(v5);
+        Struct_141090160_v5* dataRec = (Struct_141090160_v5*)allocator->blockAlloc(0x40);
+        dataRec->unk08 = 0x40;
+        self->constraintData = ahkpMalleableConstraintData_ctor(dataRec);
     }
     return 0x40;
 }

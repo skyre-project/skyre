@@ -21,11 +21,11 @@ typedef unsigned long long u64;
 
 extern "C" void std_string_Reallocate(char* s, u64 n);  // 14013d230
 extern "C" void** std_string_Reallocate_grow_by(void** Src, u64 extraSize, long long a3, char character);  // 140115710
-extern "C" char Json_OurReader_decodeUnicodeCodePoint(long long a1, __m128i* tok, const char** a3, const char* textEnd, unsigned int* a5);  // 140a836c0
+extern "C" char Json_OurReader_decodeUnicodeCodePoint(long long self, __m128i* tok, const char** current, const char* textEnd, unsigned int* codePoint);  // 140a836c0
 extern "C" char* Json_codePointToUTF8(char* out, unsigned int cp);  // 140a81710
 extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count);  // 140114530
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, u64 n);  // 14010d1b0
-extern "C" char Json_OurReader_addError(long long a1, void* msg, void* tok, long long a4);  // 140a7fca0
+extern "C" char Json_OurReader_addError(long long self, void* msg, void* tok, long long a4);  // 140a7fca0
 extern "C" void operator_delete_sized(void* p, u64 size);  // 1415a743c
 extern "C" __m128i DAT_141b5c0d0;
 
@@ -67,7 +67,7 @@ __forceinline void push(u64* a3, char c) {
 }
 }
 
-extern "C" char sub_140a82b60(long long a1, Struct_140a82b60_a2* tok /* src: GUESS (medium) */, u64* decoded /* src: GUESS (medium) */) {
+extern "C" char sub_140a82b60(long long self /* src: GUESS (high) */, Struct_140a82b60_a2* tok /* src: GUESS (medium) */, u64* decoded /* src: GUESS (medium) */) {
     std_string_Reallocate((char*)decoded, (u64)tok->unk10 - (u64)tok->unk08 - 2);
     const char* cur = (const char*)((u64)tok->unk08 + 1);
     const char* end = (const char*)((u64)tok->unk10 - 1);
@@ -84,7 +84,7 @@ extern "C" char sub_140a82b60(long long a1, Struct_140a82b60_a2* tok /* src: GUE
                 msg.cap = kInt4_0_0_f_0.m128i_u64[1];
                 msg.u.b[0] = 0;
                 std_string_assign_0d1b0((long long*)&msg, "Empty escape sequence in string", 0x1F);
-                return Json_OurReader_addError(a1, &msg, tok, (long long)cur);
+                return Json_OurReader_addError(self, &msg, tok, (long long)cur);
             }
             int esc = *cur++;
             switch (esc) {
@@ -99,7 +99,7 @@ extern "C" char sub_140a82b60(long long a1, Struct_140a82b60_a2* tok /* src: GUE
             case 'u': {
                 unsigned int cp;
                 const char* loc = cur;
-                if (!Json_OurReader_decodeUnicodeCodePoint(a1, (__m128i*)tok, &loc, end, &cp)) return 0;
+                if (!Json_OurReader_decodeUnicodeCodePoint(self, (__m128i*)tok, &loc, end, &cp)) return 0;
                 JStr tmp;
                 u64* t = (u64*)Json_codePointToUTF8((char*)&tmp, cp);
                 const char* tp = (const char*)t;
@@ -114,7 +114,7 @@ extern "C" char sub_140a82b60(long long a1, Struct_140a82b60_a2* tok /* src: GUE
                 msg.cap = kInt4_0_0_f_0.m128i_u64[1];
                 msg.u.b[0] = 0;
                 std_string_assign_0d1b0((long long*)&msg, "Bad escape sequence in string", 0x1D);
-                return Json_OurReader_addError(a1, &msg, tok, (long long)cur);
+                return Json_OurReader_addError(self, &msg, tok, (long long)cur);
             }
             }
         }

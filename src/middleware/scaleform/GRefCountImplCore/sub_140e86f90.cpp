@@ -9,4 +9,4 @@ struct Struct_140e86f90_a2 {
 };
 static_assert(sizeof(Struct_140e86f90_a2) == 0x8, "Struct_140e86f90_a2 layout");
 }
-extern "C" unsigned sub_140e86f90(void* a1, Struct_140e86f90_a2* a2) { return a2->unk04; }
+extern "C" unsigned sub_140e86f90(void* a1, Struct_140e86f90_a2* fieldPtr /* src: GUESS (high) */) { return fieldPtr->unk04; }

@@ -21,14 +21,14 @@ struct Rec {
 };
 }
 
-extern "C" bool sub_14057c7a0(int a1) {
+extern "C" bool sub_14057c7a0(int platformError /* src: GUESS (medium) */) {
     try {
         Rec r;
         r.a = 0;
         r.b = 4;
         r.c = "BNET_UNKNOWN_ERROR";
-        g_BNetAccountMenu_OnLoginPlatformError_int = a1;
-        if (a1) {
+        g_BNetAccountMenu_OnLoginPlatformError_int = platformError;
+        if (platformError) {
             unsigned int valueType = g_LoginMenu_ResetGlobals_int & 0x8f;
             if (valueType >= 2) {
                 GFxValue_ObjectInterface_Invoke((void**)g_LoginMenu_ResetGlobals_pGFxValue, (char*)g_pVObj, 0,

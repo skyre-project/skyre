@@ -27,6 +27,7 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140da56e0(GASFnCall* fnCall) {
     GASObjectInterface* thisPtr = (GASObjectInterface*)fnCall->ThisPtr;
     if (thisPtr && ((unsigned (*)(GASObjectInterface*))thisPtr->vtbl->GASObjectInterface_02)(thisPtr) == 0x12) {
@@ -37,8 +38,8 @@ extern "C" void sub_140da56e0(GASFnCall* fnCall) {
             object->unk10 = (object->unk10 + 1) & 0x8FFFFFFF;
         GASValue_SetAsObject((char*)fnCall->Result, (char*)object);
         if (fnCall->NArgs > 7) {
-            char* v5 = GASFnCall_Arg((char*)fnCall, 0);
-            float unk68 = GASValue_ToNumber((Val*)v5, (char*)fnCall->Env);
+            char* argValue = GASFnCall_Arg((char*)fnCall, 0);
+            float unk68 = GASValue_ToNumber((Val*)argValue, (char*)fnCall->Env);
             object->unk68 = unk68;
             char* greenMultiplier = GASFnCall_Arg((char*)fnCall, 1);
             float unk70 = GASValue_ToNumber((Val*)greenMultiplier, (char*)fnCall->Env);

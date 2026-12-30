@@ -62,19 +62,19 @@ extern "C" void hkp3AxisSweep_hkpBpAxis_insert(ArrData* arr, void* unused, unsig
                                                uint16_t* outMinIdx, uint16_t* outMaxIdx);
 extern "C" void hkp3AxisSweep_updateNodesAfterInsert(void* a1, uint8_t* a2, int a3, const uint16_t* a4);  // 140c111d0
 
-extern "C" __int64 sub_140c07e90(hkp3AxisSweep* a1, unsigned int* a2, unsigned int* a3, ArrData* a4) {
-    unsigned int e4 = a3[4] >> 15;
+extern "C" __int64 sub_140c07e90(hkp3AxisSweep* sweep /* src: GUESS (medium) */, unsigned int* outHandle /* src: GUESS (medium) */, unsigned int* bounds /* src: GUESS (medium) */, ArrData* newPairs /* src: GUESS (medium) */) {
+    unsigned int e4 = bounds[4] >> 15;
     unsigned int m0 = (e4 != 0xffff ? e4 + 1 : e4) | 1;
-    unsigned int e5 = a3[5] >> 15;
+    unsigned int e5 = bounds[5] >> 15;
     unsigned int m1 = (e5 != 0xffff ? e5 + 1 : e5) | 1;
-    unsigned int e6 = a3[6] >> 15;
+    unsigned int e6 = bounds[6] >> 15;
     unsigned int m2 = (e6 != 0xffff ? e6 + 1 : e6) | 1;
 
-    unsigned int id = *(unsigned int*)&a1->nodes.size;
-    ArrData* nodes = (ArrData*)&a1->nodes;
-    unsigned int lo0 = (a3[0] >> 15) & 0xfffe;
-    unsigned int lo1 = (a3[1] >> 15) & 0xfffe;
-    unsigned int lo2 = (a3[2] >> 15) & 0xfffe;
+    unsigned int id = *(unsigned int*)&sweep->nodes.size;
+    ArrData* nodes = (ArrData*)&sweep->nodes;
+    unsigned int lo0 = (bounds[0] >> 15) & 0xfffe;
+    unsigned int lo1 = (bounds[1] >> 15) & 0xfffe;
+    unsigned int lo2 = (bounds[2] >> 15) & 0xfffe;
 
     if ((int)id == (nodes->capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, nodes, 0x18);
@@ -83,17 +83,17 @@ extern "C" __int64 sub_140c07e90(hkp3AxisSweep* a1, unsigned int* a2, unsigned i
     nodes->size = (int)idx + 1;
     uint8_t* base = (uint8_t*)nodes->data;
 
-    hkp3AxisSweep_hkpBpAxis_insert((ArrData*)&a1->axis[0], base, id, (uint16_t)lo0, (uint16_t)m0, (uint16_t*)&node->unk08,
+    hkp3AxisSweep_hkpBpAxis_insert((ArrData*)&sweep->axis[0], base, id, (uint16_t)lo0, (uint16_t)m0, (uint16_t*)&node->unk08,
                                    (uint16_t*)&node->unk0A);
-    hkp3AxisSweep_hkpBpAxis_insert((ArrData*)((char*)&a1->axis[1].endPoints.data), base, id, (uint16_t)lo1, (uint16_t)m1, (uint16_t*)node,
+    hkp3AxisSweep_hkpBpAxis_insert((ArrData*)((char*)&sweep->axis[1].endPoints.data), base, id, (uint16_t)lo1, (uint16_t)m1, (uint16_t*)node,
                                    (uint16_t*)&node->unk04);
-    hkp3AxisSweep_hkpBpAxis_insert((ArrData*)((char*)&a1->axis[2].endPoints.data), base, id, (uint16_t)lo2, (uint16_t)m2, (uint16_t*)((uint8_t*)node + 2),
+    hkp3AxisSweep_hkpBpAxis_insert((ArrData*)((char*)&sweep->axis[2].endPoints.data), base, id, (uint16_t)lo2, (uint16_t)m2, (uint16_t*)((uint8_t*)node + 2),
                                    (uint16_t*)((uint8_t*)node + 6));
-    hkp3AxisSweep_updateNodesAfterInsert((char*)a1, base, (int)id, (const uint16_t*)node);
-    node->unk10 = a2;
-    *a2 = id;
+    hkp3AxisSweep_updateNodesAfterInsert((char*)sweep, base, (int)id, (const uint16_t*)node);
+    node->unk10 = outHandle;
+    *outHandle = id;
 
-    int count = a1->nodes.size;
+    int count = sweep->nodes.size;
     int n = (count >> 5) + 8;
     int* buf;
     if (n == 0) {
@@ -105,10 +105,10 @@ extern "C" __int64 sub_140c07e90(hkp3AxisSweep* a1, unsigned int* a2, unsigned i
         n = bytes / 4;
     }
     int cap = n ? n : (int)0x80000000;
-    a1->setBitsBasedOnXInterval(count, (int)lo0, (char*)node, (uint16_t)id, (unsigned int*)buf);
+    sweep->setBitsBasedOnXInterval(count, (int)lo0, (char*)node, (uint16_t)id, (unsigned int*)buf);
 
     unsigned int* w = (unsigned int*)buf;
-    unsigned int* wend = w + (((long long)a1->nodes.size >> 5) + 1);
+    unsigned int* wend = w + (((long long)sweep->nodes.size >> 5) + 1);
     uint8_t* row = (uint8_t*)nodes->data;
     if (w < wend) {
         do {
@@ -123,7 +123,7 @@ extern "C" __int64 sub_140c07e90(hkp3AxisSweep* a1, unsigned int* a2, unsigned i
                               0x80008000u) == 0)) {
                             long long h = (long long)e->unk10;
                             if (h & 1) {
-                                Struct_140c07e90_lst* lst = (Struct_140c07e90_lst*)((h & ~1LL) + *(long long*)&a1->markers);
+                                Struct_140c07e90_lst* lst = (Struct_140c07e90_lst*)((h & ~1LL) + *(long long*)&sweep->markers);
                                 ArrData* list = (ArrData*)&lst->unk08;
                                 if (list->size == (list->capacityAndFlags & 0x3fffffff))
                                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, list, 2);
@@ -131,16 +131,16 @@ extern "C" __int64 sub_140c07e90(hkp3AxisSweep* a1, unsigned int* a2, unsigned i
                                 list->size++;
                             } else {
                                 unsigned long long pair[2];
-                                pair[0] = (unsigned long long)a2;
+                                pair[0] = (unsigned long long)outHandle;
                                 pair[1] = *(unsigned long long*)&e->unk10;
-                                if (a4->size == (a4->capacityAndFlags & 0x3fffffff))
-                                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a4, 0x10);
-                                unsigned long long* dst = (unsigned long long*)&((Struct_140c07e90_data_el*)a4->data)[(long long)a4->size];
+                                if (newPairs->size == (newPairs->capacityAndFlags & 0x3fffffff))
+                                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, newPairs, 0x10);
+                                unsigned long long* dst = (unsigned long long*)&((Struct_140c07e90_data_el*)newPairs->data)[(long long)newPairs->size];
                                 if (dst) {
                                     dst[0] = pair[0];
                                     dst[1] = pair[1];
                                 }
-                                a4->size++;
+                                newPairs->size++;
                             }
                         }
                         e = (Struct_140c07e90_e*)((uint8_t*)e + 0x18);

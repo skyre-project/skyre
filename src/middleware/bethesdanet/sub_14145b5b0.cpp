@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_14145b5b0_v3) == 0x2280, "Struct_14145b5b0_v3 layout
 
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 extern "C" void* FixedString_ctor_90280(void* self, long long text);  // 141390280
-extern "C" long long FixedString_FixedString_Copy_627a0(long long a1, long long a2);  // 1414627a0
+extern "C" long long FixedString_FixedString_Copy_627a0(long long dest, long long source);  // 1414627a0
 extern "C" __int64 crt_Query_perf_counter();  // 1415a6ee4
 extern "C" __int64 crt_Query_perf_frequency();  // 1415a6eea
 
@@ -46,59 +46,60 @@ struct UniquePtrPair {
 };
 }  // namespace
 
-extern "C" void sub_14145b5b0(char** a1, uint64_t* a2) {
-    Struct_14145b5b0_v3* v3 = (Struct_14145b5b0_v3*)*a1;
-    uint64_t v4 = a2[2];
-    v3->unk2220 = (v4 == 0);
-    if (v4 == 0) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14145b5b0(char** queue /* src: GUESS (medium) */, uint64_t* record /* src: GUESS (medium) */) {
+    Struct_14145b5b0_v3* task = (Struct_14145b5b0_v3*)*queue;
+    uint64_t stage = record[2];
+    task->unk2220 = (stage == 0);
+    if (stage == 0) {
         __int64 freq1 = crt_Query_perf_frequency();
         __int64 cnt1 = crt_Query_perf_counter();
-        v3->unk2270 = (cnt1 / freq1) * 1000000000LL + ((cnt1 % freq1) * 1000000000LL) / freq1;
+        task->unk2270 = (cnt1 / freq1) * 1000000000LL + ((cnt1 % freq1) * 1000000000LL) / freq1;
 
         __int64 freq2 = crt_Query_perf_frequency();
         __int64 cnt2 = crt_Query_perf_counter();
-        v3->unk2278 = (cnt2 / freq2) * 1000000000LL + ((cnt2 % freq2) * 1000000000LL) / freq2;
+        task->unk2278 = (cnt2 / freq2) * 1000000000LL + ((cnt2 % freq2) * 1000000000LL) / freq2;
     } else {
-        (*(void (**)(char*, uint64_t))(*(uint64_t*)v3 + 0x28))((char*)v3, v4);
+        (*(void (**)(char*, uint64_t))(*(uint64_t*)task + 0x28))((char*)task, stage);
     }
 
-    Struct_14145b5b0_req* req = (Struct_14145b5b0_req*)v3->unk2260;
-    req->unk78 = a2[0];
-    req = (Struct_14145b5b0_req*)v3->unk2260;
-    req->unk88 = a2[2];
+    Struct_14145b5b0_req* req = (Struct_14145b5b0_req*)task->unk2260;
+    req->unk78 = record[0];
+    req = (Struct_14145b5b0_req*)task->unk2260;
+    req->unk88 = record[2];
 
-    long long src = a2[3];
-    if (a2[5] == (uint64_t)src) {
-        src = (long long)(a2 + 7);
+    long long src = record[3];
+    if (record[5] == (uint64_t)src) {
+        src = (long long)(record + 7);
     }
 
     uint64_t temp_buf[68];
     FixedString_ctor_90280(temp_buf, src);
-    FixedString_FixedString_Copy_627a0((long long)(v3->unk2260 + 0x90), (long long)temp_buf);
+    FixedString_FixedString_Copy_627a0((long long)(task->unk2260 + 0x90), (long long)temp_buf);
 
     if (temp_buf[0] && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
         g_bnet_ModDetails_dtor_ptr((void*)temp_buf[0]);
     }
 
     UniquePtrPair pair;
-    pair.ptr = (long long)v3->unk2260;
-    pair.deleter = (void (*)(long long))v3->unk2268;
-    v3->unk2260 = 0;
-    v3->unk2268 = 0;
+    pair.ptr = (long long)task->unk2260;
+    pair.deleter = (void (*)(long long))task->unk2268;
+    task->unk2260 = 0;
+    task->unk2268 = 0;
 
-    bnet_JobQueueSet_Push_dd9e0((char**)&v3->unk2258, (long long*)&pair);
+    bnet_JobQueueSet_Push_dd9e0((char**)&task->unk2258, (long long*)&pair);
 
     if (pair.deleter) {
         pair.deleter(pair.ptr);
     }
 
-    void* v11 = (void*)a2[3];
-    if (v11) {
+    void* oldText = (void*)record[3];
+    if (oldText) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
-            g_bnet_ModDetails_dtor_ptr(v11);
+            g_bnet_ModDetails_dtor_ptr(oldText);
         }
-        a2[3] = 0;
-        a2[4] = 0;
-        a2[5] = 0;
+        record[3] = 0;
+        record[4] = 0;
+        record[5] = 0;
     }
 }

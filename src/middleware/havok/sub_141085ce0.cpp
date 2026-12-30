@@ -28,23 +28,24 @@ extern "C" char DAT_141a83ef0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiObject_ctor(void** self);  // 140edcbc0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkPackedNiTriStripsData* sub_141085ce0() {
-    Struct_141085ce0_v1* v1;
+    Struct_141085ce0_v1* newObj;
     try {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void* result = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x40, 0, 0);
-        v1 = (Struct_141085ce0_v1*)result;
+        newObj = (Struct_141085ce0_v1*)result;
         if (result) {
-            NiObject_ctor((void**)v1);
-            v1->unk00 = hkPackedNiTriStripsData_vftable;
-            v1->unk10 = 0;
-            v1->unk18 = 0;
-            v1->unk20 = 0;
-            v1->unk28 = 0;
-            v1->unk30 = 0;
-            v1->unk38 = 0;
-            return (hkPackedNiTriStripsData*)v1;
+            NiObject_ctor((void**)newObj);
+            newObj->unk00 = hkPackedNiTriStripsData_vftable;
+            newObj->unk10 = 0;
+            newObj->unk18 = 0;
+            newObj->unk20 = 0;
+            newObj->unk28 = 0;
+            newObj->unk30 = 0;
+            newObj->unk38 = 0;
+            return (hkPackedNiTriStripsData*)newObj;
         }
         return (hkPackedNiTriStripsData*)result;
     } catch (...) {

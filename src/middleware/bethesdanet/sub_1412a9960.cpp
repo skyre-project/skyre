@@ -20,7 +20,7 @@ extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 14
 extern "C" void* bnet_DeleteObject_a9220(void* p);  // 1412a9220
 extern "C" void DestroyObject_b1170(void*** a);  // 1412b1170
 
-extern "C" void** sub_1412a9960(void** self, void** a2, void** buffer /* src: GUESS (medium) */, size_t room /* src: GUESS (medium) */) {
+extern "C" void** sub_1412a9960(void** self, void** payload /* src: GUESS (low) */, void** buffer /* src: GUESS (medium) */, size_t room /* src: GUESS (medium) */) {
     if (room < 0x10) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkMemory) <= 0)
@@ -31,14 +31,14 @@ extern "C" void** sub_1412a9960(void** self, void** a2, void** buffer /* src: GU
         void** copy = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
         self[0] = copy;
         copy[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_20;
-        copy[1] = *a2;
+        copy[1] = *payload;
         copy[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_21;
         self[1] = (void*)bnet_DeleteObject_a9220;
         return self;
     } else {
         self[0] = buffer;
         buffer[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_20;
-        buffer[1] = *a2;
+        buffer[1] = *payload;
         self[1] = (void*)DestroyObject_b1170;
         buffer[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_21;
         return self;

@@ -39,7 +39,7 @@ struct Obj14129b5b0 {
 };
 }  // namespace
 
-extern "C" void* sub_14129b5b0(Obj14129b5b0* a1, uint64_t a2) {
-    __assume(a1 != nullptr);
-    return new (a1) Obj14129b5b0(a2);
+extern "C" void* sub_14129b5b0(Obj14129b5b0* self /* src: GUESS (medium) */, uint64_t handle /* src: GUESS (medium) */) {
+    __assume(self != nullptr);
+    return new (self) Obj14129b5b0(handle);
 }

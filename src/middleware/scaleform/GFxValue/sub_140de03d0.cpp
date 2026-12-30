@@ -4,7 +4,7 @@
 #include "global_names.h"
 // Opaque_140de03d0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140de03d0_a2;
-extern "C" void GASBitmapFilterObject_ctor(void* self, void* environment, unsigned int a3, unsigned int blurMode);  // 140ddd540
+extern "C" void GASBitmapFilterObject_ctor(void* self, void* environment, unsigned int filterFlags, unsigned int blurMode);  // 140ddd540
 extern "C" char DAT_141a3a248[];
 extern "C" char DAT_141a3a290[];
 

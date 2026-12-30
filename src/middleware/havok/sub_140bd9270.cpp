@@ -32,8 +32,9 @@ __forceinline void relBlock(char* a, unsigned ptrOff, unsigned capOff, unsigned 
 }
 
 // Tears down the Havok array members of hkBaseObject-derived object and resets its vptr.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140bd9270(hkaSkeleton* self) {
-    hkaSkeleton* a1 = self;
+    hkaSkeleton* skeleton = self;
     long long j = self->localFrames.size - 1;
     if ((int)j >= 0) {
         char* p = (char*)((Struct_140bd9270_data_el*)self->localFrames.data)[j].unk00;
@@ -46,7 +47,7 @@ extern "C" void* sub_140bd9270(hkaSkeleton* self) {
         } while (j >= 0);
     }
     self->localFrames.size = 0;
-    relBlock((char*)a1, 0x68, 0x74, 16);
+    relBlock((char*)skeleton, 0x68, 0x74, 16);
 
     long long k = self->floatSlots.size - 1;
     if ((int)k >= 0) {
@@ -58,13 +59,13 @@ extern "C" void* sub_140bd9270(hkaSkeleton* self) {
         } while (k >= 0);
     }
     self->floatSlots.size = 0;
-    relBlock((char*)a1, 0x58, 0x64, 8);
+    relBlock((char*)skeleton, 0x58, 0x64, 8);
 
     self->referenceFloats.size = 0;
-    relBlock((char*)a1, 0x48, 0x54, 4);
+    relBlock((char*)skeleton, 0x48, 0x54, 4);
 
     self->referencePose.size = 0;
-    relBlock((char*)a1, 0x38, 0x44, 0x30);
+    relBlock((char*)skeleton, 0x38, 0x44, 0x30);
 
     long long m = self->bones.size - 1;
     if ((int)m >= 0) {
@@ -76,12 +77,12 @@ extern "C" void* sub_140bd9270(hkaSkeleton* self) {
         } while (m >= 0);
     }
     self->bones.size = 0;
-    relBlock((char*)a1, 0x28, 0x34, 16);
+    relBlock((char*)skeleton, 0x28, 0x34, 16);
 
     self->parentIndices.size = 0;
-    relBlock((char*)a1, 0x18, 0x24, 2);
+    relBlock((char*)skeleton, 0x18, 0x24, 2);
 
-    hkStringPtr_dtor(&a1->name._data);
-    (*(void**)a1) = hkBaseObject_vftable;
+    hkStringPtr_dtor(&skeleton->name._data);
+    (*(void**)skeleton) = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }

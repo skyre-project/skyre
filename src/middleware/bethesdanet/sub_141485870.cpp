@@ -36,7 +36,8 @@ extern "C" long long bnet_SecureSocket_HandshakeStep(char* self);  // 141483810
 extern "C" long long DAT_143356368;
 extern "C" long long DAT_143356370;
 
-extern "C" long long sub_141485870(Struct_141485870_a1* self /* src: GUESS (medium) */, Struct_141485870_a2* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_141485870(Struct_141485870_a1* self /* src: GUESS (medium) */, Struct_141485870_a2* handshake /* src: GUESS (low) */) {
     struct Ctx {
         long long q0, q1, q2, q3;
     };
@@ -44,17 +45,17 @@ extern "C" long long sub_141485870(Struct_141485870_a1* self /* src: GUESS (medi
         long long v11[4];
         char v12;
     };
-    Ctx c = *(Ctx*)a2;
+    Ctx c = *(Ctx*)handshake;
     Frame f;
-    FixedString_FixedString_Move_60320(f.v11, (long long*)a2 + 4);
-    volatile long long unk240 = a2->unk240;
+    FixedString_FixedString_Move_60320(f.v11, (long long*)handshake + 4);
+    volatile long long unk240 = handshake->unk240;
     Struct_141485870_v6* unk08 = (Struct_141485870_v6*)self->unk08;
     long long result;
     if (c.q3) {
-        char* v7 = &f.v12;
+        char* message = &f.v12;
         if (f.v11[2] != f.v11[0])
-            v7 = (char*)f.v11[0];
-        Operation_SetError_86700((char*)unk08, c.q3, v7);
+            message = (char*)f.v11[0];
+        Operation_SetError_86700((char*)unk08, c.q3, message);
     } else {
         FixedVector_resize_6e500(&unk08->unk108, unk08->unk1128 + c.q2);
         result = bnet_SecureSocket_HandshakeStep((char*)unk08);

@@ -32,7 +32,7 @@ struct Struct_140dc3b80_v4 {
 };
 static_assert(sizeof(Struct_140dc3b80_v4) == 0x10, "Struct_140dc3b80_v4 layout");
 }
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, GRefCountCollector_323* p2);  // 140d10210
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long owner, GRefCountCollector_323* p2);  // 140d10210
 extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long long ctx);  // 140d15c20
 
 extern "C" void sub_140dc3b80(Struct_140d0fdd0* object, GRefCountCollector_323* prcc) {

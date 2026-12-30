@@ -37,21 +37,21 @@ extern "C" void sub_140c350a0();
 extern "C" void hkpAgent_WarpTime_350c0();  // 140c350c0
 extern "C" void sub_140c31000();
 
-extern "C" void* sub_140c34f30(Struct_140c34f30_a1* a1) {
-    a1->unk00 = (void*)hkListAgent3_create;
-    a1->unk58 = (void*)hkBvTreeAgent3_process;
-    a1->unk60 = (void*)hkBvTreeAgent3_process_midphase;
-    a1->unk68 = (void*)hkBvTreeAgent3_process_postMidphase;
-    a1->unk30 = (void*)hkBvTreeAgent3_updateFilter;
-    a1->unk38 = (void*)hkBvTreeAgent3_calcStatistics;
-    a1->unk40 = (void*)sub_140c350a0;
-    a1->unk48 = (void*)hkpAgent_WarpTime_350c0;
-    a1->unk08 = (void*)sub_140c31000;
-    a1->unk50 = 0;
-    a1->unk10 = 0;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
-    a1->unk28 = 0;
-    a1->unk70 = 1;
+extern "C" void* sub_140c34f30(Struct_140c34f30_a1* funcTable /* src: GUESS (high) */) {
+    funcTable->unk00 = (void*)hkListAgent3_create;
+    funcTable->unk58 = (void*)hkBvTreeAgent3_process;
+    funcTable->unk60 = (void*)hkBvTreeAgent3_process_midphase;
+    funcTable->unk68 = (void*)hkBvTreeAgent3_process_postMidphase;
+    funcTable->unk30 = (void*)hkBvTreeAgent3_updateFilter;
+    funcTable->unk38 = (void*)hkBvTreeAgent3_calcStatistics;
+    funcTable->unk40 = (void*)sub_140c350a0;
+    funcTable->unk48 = (void*)hkpAgent_WarpTime_350c0;
+    funcTable->unk08 = (void*)sub_140c31000;
+    funcTable->unk50 = 0;
+    funcTable->unk10 = 0;
+    funcTable->unk18 = 0;
+    funcTable->unk20 = 0;
+    funcTable->unk28 = 0;
+    funcTable->unk70 = 1;
     return (void*)sub_140c31000;
 }

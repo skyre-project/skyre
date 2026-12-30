@@ -27,11 +27,11 @@ struct Struct_140131560_rdi {
 };
 static_assert(sizeof(Struct_140131560_rdi) == 0x40, "Struct_140131560_rdi layout");
 }
-extern "C" void sub_140131560(Struct_140131560_a1* object /* src: GUESS (low) */, Struct_140131560_a2* a2) {
+extern "C" void sub_140131560(Struct_140131560_a1* object /* src: GUESS (low) */, Struct_140131560_a2* source /* src: GUESS (medium) */) {
   try {
     Struct_140131560_rdi* rdi = (Struct_140131560_rdi*)object->unk08;
     rdi->unk38 = 0;
-    void* obj = a2->unk38;
+    void* obj = source->unk38;
     if (obj)
       rdi->unk38 = (*(void* (**)(void*, void*))(*(char**)obj + 0))(obj, rdi);
     object->unk08 += 0x40;

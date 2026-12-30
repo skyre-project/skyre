@@ -14,15 +14,15 @@ struct ArrObj {
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
-extern "C" unsigned __int64 sub_140c005d0(ArrObj** a1, int size /* name src: FO4_PDB */) {
+extern "C" unsigned __int64 sub_140c005d0(ArrObj** arrRef /* src: GUESS (medium) */, int size /* name src: FO4_PDB */) {
     ArrObj* arrObj;
-    int reloadedSize = (*a1)->size;
+    int reloadedSize = (*arrRef)->size;
     unsigned __int64 result = (unsigned)~(unsigned)(size - 1);
     int alignedCount = result & (unsigned)(reloadedSize + size - 1);
     if (reloadedSize < alignedCount) {
         unsigned remaining = alignedCount - reloadedSize;
         do {
-            arrObj = *a1;
+            arrObj = *arrRef;
             if (arrObj->size == (int)(arrObj->cap & 0x3FFFFFFF))
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arrObj, 1);
             result = (unsigned __int64)(arrObj->data + arrObj->size);

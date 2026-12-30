@@ -611,7 +611,7 @@ struct Guard_140bc0480 {
     }
 };
 }
-extern "C" bool BShkbAnimationGraph_NotifyAnimationGraph(BShkbAnimationGraph* self, unsigned long long* a2);  // 140bcf690
+extern "C" bool BShkbAnimationGraph_NotifyAnimationGraph(BShkbAnimationGraph* self, unsigned long long* eventKey);  // 140bcf690
 extern "C" unsigned char BSAnimationGraphManager_SendEventToSubManagers(BSAnimationGraphManager* self, unsigned long long* visitCtx);  // 140bc1600
 namespace {
 struct LockGuard {  // src: GUESS (medium)

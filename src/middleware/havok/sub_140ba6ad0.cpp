@@ -5,13 +5,13 @@
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 extern "C" char DAT_1419fb218[];
 
-extern "C" hkpFirstPersonGun* sub_140ba6ad0(hkpFirstPersonGun* a1, volatile int a2) {
-    *(void**)a1 = hkpFirstPersonGun_vftable;
-    hkStringPtr_ctor_a77c0((char*)&a1->name);
-    a1->listeners.capacityAndFlags = 0x80000000;
-    a1->listeners.data = 0;
-    a1->listeners.size = 0;
-    if (a2)
-        a1->type = 0;
-    return a1;
+extern "C" hkpFirstPersonGun* sub_140ba6ad0(hkpFirstPersonGun* self /* src: GUESS (high) */, volatile int resetType /* src: GUESS (high) */) {
+    *(void**)self = hkpFirstPersonGun_vftable;
+    hkStringPtr_ctor_a77c0((char*)&self->name);
+    self->listeners.capacityAndFlags = 0x80000000;
+    self->listeners.data = 0;
+    self->listeners.size = 0;
+    if (resetType)
+        self->type = 0;
+    return self;
 }

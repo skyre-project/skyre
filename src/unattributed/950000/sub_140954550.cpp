@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140954550_menu) == 0x38, "Struct_140954550_menu layo
 
 struct VObj;
 
-extern "C" long long MagicItemList_GetSelectedItem(void* a1);  // 140956c10
-extern "C" unsigned int MagicFavoriteEntry_GetFilterFlag(MagicFavoriteEntry* a1);  // 140956d10
+extern "C" long long MagicItemList_GetSelectedItem(void* menuList);  // 140956c10
+extern "C" unsigned int MagicFavoriteEntry_GetFilterFlag(MagicFavoriteEntry* favoriteEntry);  // 140956d10
 extern "C" long long MagicItemList_Update_Impl(void* self, TESObjectREFR* a2);  // 140956ef0
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890

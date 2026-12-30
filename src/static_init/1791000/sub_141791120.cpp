@@ -8,17 +8,18 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void BSFixedString_Release(void);  // 140eb1100
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141791120() {
   try {
-    char* v0 = (char*)g_FormArray_ReleaseGlobalEntries_BSTArrayHeapAllocator;
-    if (v0) {
-      unsigned int v1 = g_FormArray_ReleaseGlobalEntries_BSTArrayBase;
-      if (v1) {
+    char* entryBase = (char*)g_FormArray_ReleaseGlobalEntries_BSTArrayHeapAllocator;
+    if (entryBase) {
+      unsigned int entryCount = g_FormArray_ReleaseGlobalEntries_BSTArrayBase;
+      if (entryCount) {
         do {
-          ((void (*)(void*))BSFixedString_Release)(v0);
-          v0 += 8;
-          --v1;
-        } while (v1);
+          ((void (*)(void*))BSFixedString_Release)(entryBase);
+          entryBase += 8;
+          --entryCount;
+        } while (entryCount);
       }
       BSTArrayHeapAllocator_Deallocate((void**)&g_FormArray_ReleaseGlobalEntries_BSTArrayHeapAllocator);
       g_FormArray_ReleaseGlobalEntries_BSTArrayBase = 0;

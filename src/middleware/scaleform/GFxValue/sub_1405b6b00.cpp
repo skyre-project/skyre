@@ -21,7 +21,7 @@ struct Struct_1405b6b00_s {
 static_assert(sizeof(Struct_1405b6b00_s) == 0x10, "Struct_1405b6b00_s layout");
 }
 
-extern "C" char ModManagerMenu_OnDetails(void* tmp, char* a2);  // 1405b5ff0
+extern "C" char ModManagerMenu_OnDetails(void* tmp, char* succeeded);  // 1405b5ff0
 extern "C" char UpdateGFxEntryDetails(void* tmp, char* a2);  // 1405b5a10
 
 namespace {
@@ -49,7 +49,7 @@ struct ReleaseGuard {
 };
 }
 
-extern "C" char sub_1405b6b00(Struct_1405b6b00_s* self, char* a2) {
+extern "C" char sub_1405b6b00(Struct_1405b6b00_s* self, char* details /* src: GUESS (low) */) {
     Struct_1405b6b00_s* s = self;
     void* obj = s->unk00;
     int tag = *(int*)obj - 0xA;
@@ -63,7 +63,7 @@ extern "C" char sub_1405b6b00(Struct_1405b6b00_s* self, char* a2) {
         }
         t.obj = s->unk00;
         t.rc = (RC*)rc;
-        r = UpdateGFxEntryDetails(&t, a2);
+        r = UpdateGFxEntryDetails(&t, details);
     } else if (tag == 1) {
         Tmp t = {0, 0};
         Struct_1405b6b00_rc* rc = (Struct_1405b6b00_rc*)s->unk08;
@@ -73,7 +73,7 @@ extern "C" char sub_1405b6b00(Struct_1405b6b00_s* self, char* a2) {
         }
         t.obj = s->unk00;
         t.rc = (RC*)rc;
-        r = ModManagerMenu_OnDetails(&t, a2);
+        r = ModManagerMenu_OnDetails(&t, details);
     }
     ReleaseGuard g((RC*)s->unk08);
     return r;

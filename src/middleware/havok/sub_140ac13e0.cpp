@@ -62,10 +62,10 @@ extern "C" void* sub_140ac13e0(hkMemoryTracker* memoryTracker, void** clsDef, hk
     d.data[0] = rootNode;
     d.count = 1;
     do {
-        void* v11 = curClsDef[4];
-        if (!v11)
+        void* parentDef = curClsDef[4];
+        if (!parentDef)
             break;
-        char* key = ((FnAbe)hkTrackerTypeTreeCache_getNamedNode)((char*)typeCache, (char*)v11);
+        char* key = ((FnAbe)hkTrackerTypeTreeCache_getNamedNode)((char*)typeCache, (char*)parentDef);
         if (key) {
             int index = hkMapBase_findKey(typeIndexMap, key);
             if (index <= typeIndexMap->unk0C) {
@@ -93,7 +93,7 @@ extern "C" void* sub_140ac13e0(hkMemoryTracker* memoryTracker, void** clsDef, hk
             d.data[count] = key;
             ++d.count;
         }
-        result = (Struct_140ac13e0_result_el*)hkMemoryTracker_findClassDefinition_c2210(memoryTracker, v11);
+        result = (Struct_140ac13e0_result_el*)hkMemoryTracker_findClassDefinition_c2210(memoryTracker, parentDef);
         curClsDef = (void**)result;
     } while (result);
     d.count = 0;

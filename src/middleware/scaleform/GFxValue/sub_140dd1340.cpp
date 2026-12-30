@@ -13,7 +13,7 @@ struct Struct_140dd1340_v3 {
 static_assert(sizeof(Struct_140dd1340_v3) == 0x18, "Struct_140dd1340_v3 layout");
 }
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" char* GASFnCall_Arg(char* a, int b);  // 140d0c7f0
 extern "C" void RefCountImpl_Release(char* p);  // 140cf3250

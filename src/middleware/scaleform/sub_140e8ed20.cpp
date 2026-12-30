@@ -5,6 +5,7 @@
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e8ed20(Struct_140e8ed20* self, unsigned long long idx /* src: GUESS (low) */) {
     unsigned long long cap = self->unk10;
     if (idx >= cap) {
@@ -14,15 +15,15 @@ extern "C" void* sub_140e8ed20(Struct_140e8ed20* self, unsigned long long idx /*
         if (arr) {
             p = mm->vtbl->Realloc(mm, arr, 8 * cap + 0x200);
         } else {
-            int v8 = 0x85;
-            p = mm->vtbl->AllocAutoHeap_E(mm, self, 0x200, &v8);
+            int statId = 0x85;
+            p = mm->vtbl->AllocAutoHeap_E(mm, self, 0x200, &statId);
         }
         self->unk18 = p;
         self->unk10 += 0x40;
     }
-    int v8 = 0x85;
+    int statId = 0x85;
     GMemoryHeap* mm2 = GMemory_pGlobalHeap;
-    void* result = mm2->vtbl->AllocAutoHeap_E(mm2, self, 0x6000, &v8);
+    void* result = mm2->vtbl->AllocAutoHeap_E(mm2, self, 0x6000, &statId);
     ((void**)self->unk18)[idx] = result;
     ++self->unk08;
     return result;

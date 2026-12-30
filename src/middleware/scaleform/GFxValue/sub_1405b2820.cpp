@@ -3,7 +3,7 @@
 // Nothing happens if the entry has no content id or is syncing already.
 #include "mods_sync_request.h"
 
-extern "C" long long BSPlatform_BSBethesdaPlatform_Unsubscribe(char* self, char* a2, char* a3);  // 141254f60
+extern "C" long long BSPlatform_BSBethesdaPlatform_Unsubscribe(char* self, char* a2, char* callbackHolder);  // 141254f60
 
 extern "C" void sub_1405b2820(const gfx::PlayerValue* entry /* src: GUESS (high) (the GFxValue of the list entry) */) {
     mods::RequestChange(*entry, "subscribeSyncing", mods::kRequestUnsubscribe, BSPlatform_BSBethesdaPlatform_Unsubscribe);

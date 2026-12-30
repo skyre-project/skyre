@@ -30,11 +30,11 @@ struct ShLockGuard {
 };
 }
 
-extern "C" bool sub_141421690(Struct_141421690_a1* a1) {
+extern "C" bool sub_141421690(Struct_141421690_a1* self /* src: GUESS (high) */) {
     bool v;
     {
-        ShLockGuard g((char*)&a1->unkE0);
-        v = bnet_Task_IsFinished(a1);
+        ShLockGuard g((char*)&self->unkE0);
+        v = bnet_Task_IsFinished(self);
     }
-    return v && a1->unk1C0 == 0;
+    return v && self->unk1C0 == 0;
 }

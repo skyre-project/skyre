@@ -52,7 +52,7 @@ extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 14
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
 extern "C" void BSPlatform_BNet_FillUploadOptions(long long content, void* options, void* platforms, void* fileName);  // 141260a00
 extern "C" void* bnet_Buffer_Close_6dff0(void** self);  // 14126dff0
-extern "C" void FixedString_Append_70a00(long long* p1, long long from, unsigned long long size);  // 141270a00
+extern "C" void FixedString_Append_70a00(long long* target, long long from, unsigned long long size);  // 141270a00
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
@@ -133,22 +133,22 @@ struct FuncGuard {
 
 extern "C" long long sub_1412ceef0(
     Struct_1412ceef0_a1* a1,
-    Struct_1412ceef0_a2* a2,
-    void* a3,
+    Struct_1412ceef0_a2* modInfo /* src: GUESS (medium) */,
+    void* filePath /* src: GUESS (medium) */,
     void* fileName /* src: GUESS (medium) */,
-    const char* a5,
+    const char* overridePath /* src: GUESS (medium) */,
     void* platforms /* src: GUESS (medium) */,
-    long long a7) {
-    FuncGuard guard{a7};
+    long long progressCallback /* src: GUESS (medium) */) {
+    FuncGuard guard{progressCallback};
     long long result = -1;
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
-        const char* modPath = a2->unkE8;
+        const char* modPath = modInfo->unkE8;
         if (modPath && *modPath) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Storage* rawStorage = (Storage*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x38, 0, false);
-            Storage* storage = rawStorage ? BSSystemFileStorage_ctor(rawStorage, a3, 0, 0) : nullptr;
+            Storage* storage = rawStorage ? BSSystemFileStorage_ctor(rawStorage, filePath, 0, 0) : nullptr;
             if (storage) {
                 if (BSSystemFileStorage_IsGood((char*)storage)) {
                     long long totalSize = 0;
@@ -221,17 +221,17 @@ extern "C" long long sub_1412ceef0(
                             req.f138 = 0;
                             req.f140 = 0;
 
-                            BSPlatform_BNet_FillUploadOptions((long long)a2, &req, platforms, fileName);
+                            BSPlatform_BNet_FillUploadOptions((long long)modInfo, &req, platforms, fileName);
                             req.f140 = 1;
                             req.f138 = handle->stream->numChunks;
                             req.f130 = totalSize;
 
                             BSStr pathStr{nullptr, 0, 0};
                             const char* strPtr = str_Empty_19;
-                            if (a5) {
-                                BSString_Set_0d710(&pathStr, a5, 0);
+                            if (overridePath) {
+                                BSString_Set_0d710(&pathStr, overridePath, 0);
                             } else {
-                                const char* src = a2->unkE8;
+                                const char* src = modInfo->unkE8;
                                 if (!src)
                                     src = str_Empty_19;
                                 BSString_Set_0d710(&pathStr, src, 0);
@@ -263,13 +263,13 @@ extern "C" long long sub_1412ceef0(
                                 }
                             }
 
-                            char* token = BSPlatform_ContentId_GetText((char*)&a2->unkD0);
+                            char* token = BSPlatform_ContentId_GetText((char*)&modInfo->unkD0);
                             UploadResult upRes;
                             BSPlatform_BSUploadRequest_UploadChunk((__int64)&upRes, (long long)(&req), (long long)token, (__int64)handle);
                             result = upRes.id;
                             if (result != -1) {
                                 void* taskMem = MemoryManager_Allocate_0b9f0(0xA0);
-                                unsigned long long task = taskMem ? BSPlatform_BSUploadWithProgressRequest_ctor(taskMem, totalSize, &upRes, a7) : 0;
+                                unsigned long long task = taskMem ? BSPlatform_BSUploadWithProgressRequest_ctor(taskMem, totalSize, &upRes, progressCallback) : 0;
                                 BSPlatform_BSAsyncRequestMap_Add(result, task);
                                 BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::StartMultipartUpload", 0, 0);
                             }

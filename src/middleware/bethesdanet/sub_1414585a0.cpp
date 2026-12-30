@@ -29,16 +29,16 @@ extern "C" char DAT_141b1a888[];
 extern "C" void std_vector_ctor_58310(void* dst, void* src);  // 141458310
 extern "C" void bnet_FixedVector_unsigned_char_assign(void* dst, void* src);  // 1414588c0
 
-extern "C" long long sub_1414585a0(Struct_1414585a0_a1* a1, Struct_1414585a0_a2* a2) {
+extern "C" long long sub_1414585a0(Struct_1414585a0_a1* self /* src: GUESS (medium) */, Struct_1414585a0_a2* source /* src: GUESS (medium) */) {
     try {
-        a1->unk00 = bnet_CustomData_Value_vftable;
-        a1->unk08 = a2->unk08;
-        a1->unk00 = DAT_141b1a888;
-        std_vector_ctor_58310(&a1->unk10, &a2->unk10);
-        a1->unk18 = 0;
-        bnet_FixedVector_unsigned_char_assign(&a1->unk10, &a2->unk10);
+        self->unk00 = bnet_CustomData_Value_vftable;
+        self->unk08 = source->unk08;
+        self->unk00 = DAT_141b1a888;
+        std_vector_ctor_58310(&self->unk10, &source->unk10);
+        self->unk18 = 0;
+        bnet_FixedVector_unsigned_char_assign(&self->unk10, &source->unk10);
     } catch (...) {
         throw;
     }
-    return (long long)a1;
+    return (long long)self;
 }

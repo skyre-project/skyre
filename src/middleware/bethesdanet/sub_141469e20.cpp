@@ -25,9 +25,9 @@ extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  //
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
 extern "C" const char* BNetErrorCodeToString(unsigned long long err);  // 141326980
 extern "C" void* FixedString_ctor_90280(void* self, long long text);  // 141390280
-extern "C" long long FixedString_FixedString_Copy_627a0(long long a1, long long a2);  // 1414627a0
+extern "C" long long FixedString_FixedString_Copy_627a0(long long dest, long long source);  // 1414627a0
 extern "C" void bnet_WebSocketJob_CheckReceiveFrame(void* self);  // 141464840
-extern "C" void bnet_WebSocketJob_Terminate(long long a1);  // 14146ced0
+extern "C" void bnet_WebSocketJob_Terminate(long long self);  // 14146ced0
 extern "C" char* FixedVector_resize_6e500(long long* a1, unsigned long long a2, long long a3, long long a4);  // 14146e500
 
 extern "C" unsigned int DAT_1420d5020;
@@ -71,6 +71,7 @@ struct TempHandle {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141469e20(unsigned long long* self /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (low) */) {
     unsigned long long err = key[3];
     if (err == 0x2000000000013ULL) {
@@ -138,17 +139,17 @@ extern "C" void sub_141469e20(unsigned long long* self /* src: GUESS (medium) */
         }
     } else {
         if (key[2] <= 0) {
-            Struct_141469e20_v12* v12 = (Struct_141469e20_v12*)self[8];
-            if (!v12->unk2222) {
-                void* v13 = v12->unk2280;
-                if (v13) {
-                    (*(void (**)(void*))(*(char**)v13 + 0x20))(v13);
+            Struct_141469e20_v12* jobState = (Struct_141469e20_v12*)self[8];
+            if (!jobState->unk2222) {
+                void* innerSock = jobState->unk2280;
+                if (innerSock) {
+                    (*(void (**)(void*))(*(char**)innerSock + 0x20))(innerSock);
                 }
             }
         }
         *(unsigned long long*)(self[8] + 0x11F8) += key[2];
-        Struct_141469e20_v12* v12 = (Struct_141469e20_v12*)self[8];
-        FixedVector_resize_6e500((long long*)((unsigned long long)v12 + 0x1D8), v12->unk11F8, 0, 0);
+        Struct_141469e20_v12* jobState = (Struct_141469e20_v12*)self[8];
+        FixedVector_resize_6e500((long long*)((unsigned long long)jobState + 0x1D8), jobState->unk11F8, 0, 0);
         bnet_WebSocketJob_CheckReceiveFrame(self);
     }
 }

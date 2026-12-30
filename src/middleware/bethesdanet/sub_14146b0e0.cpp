@@ -23,19 +23,20 @@ static_assert(sizeof(Struct_14146b0e0_a1) == 0x18, "Struct_14146b0e0_a1 layout")
 extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 typedef void (*CSFn)(void*);
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14146b0e0(Struct_14146b0e0_a1* self /* src: GUESS (medium) */) {
     try {
         Struct_14146b0e0_v2* unk10 = (Struct_14146b0e0_v2*)self->unk10;
-        char* v3;
+        char* guardAddr;
         if (unk10) {
-            v3 = (char*)&unk10->unk10;
-            ((CSFn)bnet_CriticalSection_Lock)(v3);
+            guardAddr = (char*)&unk10->unk10;
+            ((CSFn)bnet_CriticalSection_Lock)(guardAddr);
         } else {
-            v3 = (char*)0x10;
+            guardAddr = (char*)0x10;
         }
         *(uintptr_t*)&self->unk08 = 0;
         if (unk10)
-            ((CSFn)bnet_CriticalSection_Unlock)(v3);
+            ((CSFn)bnet_CriticalSection_Unlock)(guardAddr);
     } catch (...) {
         throw;
     }

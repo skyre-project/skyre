@@ -56,29 +56,30 @@ static_assert(sizeof(Struct_140ad0ea0_src) == 0x50, "Struct_140ad0ea0_src layout
 }
 extern "C" float hkMath_TruncateToFloat(float x);  // 140aabc70
 extern "C" void hkbGeneratorSyncInfo_findActiveInterval(void* self, float time, void* interval);  // 140adc520
-extern "C" int hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition(char* a1, void* req, float* a3);  // 140adc8d0
+extern "C" int hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition(char* syncInfo, void* req, float* a3);  // 140adc8d0
 extern "C" int hkbBehaviorGraph_getMirroredExternalEventId(hkbBehaviorGraph* self, int idx);  // 140acd8d0
 extern "C" float DAT_141829404;
 
-extern "C" void sub_140ad0ea0(hkbBehaviorGraph* graph /* src: GUESS (low) */, float seconds /* src: GUESS (low) */, float* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ad0ea0(hkbBehaviorGraph* graph /* src: GUESS (low) */, float seconds /* src: GUESS (low) */, float* outTimes /* src: GUESS (medium) */) {
     Struct_140acbb50* arr = graph->activeNodes;
     int size = arr->unk08;
     long long last = size - 1;
-    a3[last] = seconds;
+    outTimes[last] = seconds;
     int idx = size - 2;
-    a3[last] = seconds;
+    outTimes[last] = seconds;
     long long i = idx;
     if (idx < 0)
         return;
     long long off = 0x90LL * i;
     for (; i >= 0; --i, off -= 0x90) {
         if (seconds == 0.0f) {
-            a3[i] = 0.0f;
+            outTimes[i] = 0.0f;
             continue;
         }
         Struct_140ad0ea0_node* node = (Struct_140ad0ea0_node*)((char*)arr->unk00 + off);
         if (node->unk87) {
-            a3[i] = 0.0f;
+            outTimes[i] = 0.0f;
             continue;
         }
         long long p = node->unk78;
@@ -93,43 +94,43 @@ extern "C" void sub_140ad0ea0(hkbBehaviorGraph* graph /* src: GUESS (low) */, fl
         float pf;
         if (!node->unk86 || src->unk40 == 0.0f || (pf = par->unk40) == 0.0f) {
             if (src->unk48 == 0.0f && node->unk85)
-                a3[i] = 0.0f;
+                outTimes[i] = 0.0f;
             else
-                a3[i] = a3[p];
+                outTimes[i] = outTimes[p];
             continue;
         }
-        float v20 = a3[p];
-        float v21 = 1.0f / pf;
-        float v22 = 0.0f;
-        if (v20 >= v21) {
-            v22 = hkMath_TruncateToFloat(v20 / v21);
-            v20 = v20 - (v22 * v21);
+        float phase = outTimes[p];
+        float period = 1.0f / pf;
+        float cycles = 0.0f;
+        if (phase >= period) {
+            cycles = hkMath_TruncateToFloat(phase / period);
+            phase = phase - (cycles * period);
         }
-        float v23 = v20 + par->unk44;
-        if (v23 > v21) {
-            float r = hkMath_TruncateToFloat(v23 / v21);
+        float wrapped = phase + par->unk44;
+        if (wrapped > period) {
+            float r = hkMath_TruncateToFloat(wrapped / period);
             float lim = par->unk44;
-            v23 = v23 - (r * v21);
-            if (v23 >= lim)
-                v23 = lim - kFloat_1em5;
+            wrapped = wrapped - (r * period);
+            if (wrapped >= lim)
+                wrapped = lim - kFloat_1em5;
         }
         int req[4];
-        hkbGeneratorSyncInfo_findActiveInterval(par, v23, req);
+        hkbGeneratorSyncInfo_findActiveInterval(par, wrapped, req);
         if (((char*)par)[0x4e] && req[0] != -1) {
             for (long long k = 0; k < 2; ++k)
                 req[k] = hkbBehaviorGraph_getMirroredExternalEventId(graph, req[k]);
         }
-        float v25 = 1.0f / src->unk40;
-        float v29;
-        if (hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition((char*)src, req, &v29)) {
-            a3[i] = v20;
+        float invLen = 1.0f / src->unk40;
+        float syncTime;
+        if (hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition((char*)src, req, &syncTime)) {
+            outTimes[i] = phase;
         } else {
-            float v26 = src->unk44;
-            float v27 = v29;
-            if (v27 < v26)
-                v27 = v27 + v25;
-            v29 = v27 + (v25 * v22);
-            a3[i] = v29 - v26;
+            float srcOffset = src->unk44;
+            float localTime = syncTime;
+            if (localTime < srcOffset)
+                localTime = localTime + invLen;
+            syncTime = localTime + (invLen * cycles);
+            outTimes[i] = syncTime - srcOffset;
         }
     }
 }

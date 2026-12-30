@@ -43,58 +43,59 @@ extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a);  // 140aa77f0
 extern "C" int hkString_strCmp(void* a, void* b);  // 140aa58f0
 extern "C" char DAT_1420bce08[];
 
-extern "C" unsigned int sub_14115a590(Struct_14115a590_a1* a1, void* viewerName /* name src: FO4_PDB */, void* creationFunction /* name src: FO4_PDB */) {
-    EnterCriticalSection(*(LPCRITICAL_SECTION*)&a1->criticalSection);
-    int v7 = 0;
-    Struct_14115a590_v11* v11;
-    if (a1->unk20 <= 0)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_14115a590(Struct_14115a590_a1* factory /* src: GUESS (medium) */, void* viewerName /* name src: FO4_PDB */, void* creationFunction /* name src: FO4_PDB */) {
+    EnterCriticalSection(*(LPCRITICAL_SECTION*)&factory->criticalSection);
+    int matchIdx = 0;
+    Struct_14115a590_v11* entryRef;
+    if (factory->unk20 <= 0)
         goto L11;
     {
-        intptr_t v8 = 0;
+        intptr_t byteOff = 0;
         for (;;) {
-            uintptr_t p = *(uintptr_t*)(a1->name2creationFunction + v8) & ~(uintptr_t)1;
-            int v10;
+            uintptr_t p = *(uintptr_t*)(factory->name2creationFunction + byteOff) & ~(uintptr_t)1;
+            int cmpRes;
             if (p) {
                 if (!viewerName)
                     goto next;
-                v10 = hkString_strCmp((void*)p, viewerName);
+                cmpRes = hkString_strCmp((void*)p, viewerName);
             } else {
-                v10 = -(viewerName != 0);
+                cmpRes = -(viewerName != 0);
             }
-            if (!v10) {
-                v11 = (Struct_14115a590_v11*)&((Struct_14115a590_unk18_el*)a1->name2creationFunction)[v7];
-                if (v11)
+            if (!cmpRes) {
+                entryRef = (Struct_14115a590_v11*)&((Struct_14115a590_unk18_el*)factory->name2creationFunction)[matchIdx];
+                if (entryRef)
                     goto L18;
                 goto L11;
             }
         next:
-            ++v7;
-            v8 += 0x18;
-            if (v7 >= a1->unk20)
+            ++matchIdx;
+            byteOff += 0x18;
+            if (matchIdx >= factory->unk20)
                 break;
         }
     }
 L11: {
-    int cnt0 = a1->unk20;
-    int cap = a1->unk24 & 0x3FFFFFFF;
-    int v14 = cnt0 + 1;
-    if (cap < v14) {
-        int v15 = 2 * cap;
-        if (v14 < v15)
-            v14 = v15;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->name2creationFunction, v14, 0x18);
+    int cnt0 = factory->unk20;
+    int cap = factory->unk24 & 0x3FFFFFFF;
+    int newCap = cnt0 + 1;
+    if (cap < newCap) {
+        int doubledCap = 2 * cap;
+        if (newCap < doubledCap)
+            newCap = doubledCap;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&factory->name2creationFunction, newCap, 0x18);
     }
-    char* e = (char*)&((Struct_14115a590_unk18_el*)a1->name2creationFunction)[a1->unk20];
+    char* e = (char*)&((Struct_14115a590_unk18_el*)factory->name2creationFunction)[factory->unk20];
     if (e)
         hkStringPtr_ctor_a76c0(e);
-    ++a1->unk20;
-    v11 = (Struct_14115a590_v11*)&((Struct_14115a590_unk18_el*)a1->name2creationFunction)[cnt0];
-    hkStringPtr_ctor_a77f0(v11, viewerName);
-    v11->unk08 = creationFunction;
-    v11->unk10 = a1->freeTag;
-    ++a1->freeTag;
+    ++factory->unk20;
+    entryRef = (Struct_14115a590_v11*)&((Struct_14115a590_unk18_el*)factory->name2creationFunction)[cnt0];
+    hkStringPtr_ctor_a77f0(entryRef, viewerName);
+    entryRef->unk08 = creationFunction;
+    entryRef->unk10 = factory->freeTag;
+    ++factory->freeTag;
 }
 L18:
-    LeaveCriticalSection(*(LPCRITICAL_SECTION*)&a1->criticalSection);
-    return v11->unk10;
+    LeaveCriticalSection(*(LPCRITICAL_SECTION*)&factory->criticalSection);
+    return entryRef->unk10;
 }

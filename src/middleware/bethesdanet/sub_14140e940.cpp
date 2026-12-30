@@ -27,18 +27,19 @@ extern "C" long long std_vector_Reallocate_a0260(long long* self, unsigned long 
 extern "C" __declspec(noreturn) void std_vector_Xlen_a0400();
 extern "C" int FindJsonMember_e6be0(char* root, char* path, void** result, int wanted);  // 1413e6be0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_14140e940(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, long long* outVec /* src: GUESS (low) */) {
-    void* v17;
-    unsigned long long v18;
+    void* lookup;
+    unsigned long long item;
 
     if (outVec[0] != outVec[1])
         outVec[1] = outVec[0];
     unsigned long long cap = 2;
     outVec[3] = 0;
 
-    int res = FindJsonMember_e6be0(root, path, &v17, 2);
+    int res = FindJsonMember_e6be0(root, path, &lookup, 2);
     if (res == 0) {
-        Struct_14140e940_rec* rec = (Struct_14140e940_rec*)v17;
+        Struct_14140e940_rec* rec = (Struct_14140e940_rec*)lookup;
         long long first = outVec[0];
         unsigned long long cur = rec->unk38;
         unsigned long long count = rec->unk30;
@@ -49,7 +50,7 @@ extern "C" int sub_14140e940(char* root /* src: GUESS (medium) */, char* path /*
                 if (count > 0x1FFFFFFFFFFFFFFFULL)
                     std_vector_Xlen_a0400();
                 std_vector_Reallocate_a0260(outVec, count);
-                rec = (Struct_14140e940_rec*)v17;
+                rec = (Struct_14140e940_rec*)lookup;
             }
         }
 
@@ -57,7 +58,7 @@ extern "C" int sub_14140e940(char* root /* src: GUESS (medium) */, char* path /*
         if (cur != end) {
             do {
                 unsigned long long* last = (unsigned long long*)outVec[1];
-                v18 = cur;
+                item = cur;
                 if ((unsigned long long*)outVec[0] == last) {
                     unsigned long long newSize = (unsigned long long)outVec[3] + 1;
                     if (newSize <= 2) {
@@ -113,7 +114,7 @@ extern "C" int sub_14140e940(char* root /* src: GUESS (medium) */, char* path /*
                 } else {
                     if ((unsigned long long*)outVec[2] == last) {
                     emplace_val:
-                        std_vector_Emplace_reallocate_9ece0((unsigned long long*)outVec, (unsigned long long)last, &v18);
+                        std_vector_Emplace_reallocate_9ece0((unsigned long long*)outVec, (unsigned long long)last, &item);
                         outVec[3] = (outVec[1] - outVec[0]) >> 3;
                         goto next_iter;
                     }
@@ -122,7 +123,7 @@ extern "C" int sub_14140e940(char* root /* src: GUESS (medium) */, char* path /*
                     outVec[3] = (outVec[1] - outVec[0]) >> 3;
                 }
             next_iter:
-                rec = (Struct_14140e940_rec*)v17;
+                rec = (Struct_14140e940_rec*)lookup;
                 cur += 0x48;
             } while (cur != rec->unk38 + rec->unk30 * 0x48ULL);
         }

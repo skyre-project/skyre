@@ -94,7 +94,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a03f80[];
 extern "C" char DAT_1419c09c0[];
 extern "C" __int64 hkbContext_getWorldUpWS(__int64* self);  // 140acaea0
-extern "C" void BSDirectAtModifierUtils_modifyInternal(long long a1, __int64 a2, __int64 a3, __int64 a4, __int64 output);  // 140bbdc20
+extern "C" void BSDirectAtModifierUtils_modifyInternal(long long self, __int64 a2, __int64 refFrame, __int64 forwardDir, __int64 output);  // 140bbdc20
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" void BSDirectAtModifier_dtor(void*, unsigned int);  // 140bb6a60
 namespace {

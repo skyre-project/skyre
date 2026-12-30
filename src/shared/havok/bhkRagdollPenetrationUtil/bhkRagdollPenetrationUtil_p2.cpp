@@ -686,7 +686,7 @@ struct WorldLockGuard {
 };
 }
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
 extern "C" void sub_140bf3c40(char* a, char* b);
 extern "C" HavokCollidableRecord* bhkWorldObject_GetCollidable(bhkRefObject* self);  // 141047b20
@@ -748,7 +748,7 @@ struct Struct_141060470_entries {
 static_assert(sizeof(Struct_141060470_entries) == 0x10, "Struct_141060470_entries layout");
 }
 struct IAllocatorFunctor;
-extern "C" void* hkpConstraintInstance_isEnabled(void* p1, unsigned char* p2);  // 140b642c0
+extern "C" void* hkpConstraintInstance_isEnabled(void* constr, unsigned char* outFlag);  // 140b642c0
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 namespace {
@@ -888,8 +888,8 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                 ScrapArr sa_1a0 = {};
                 long long &local_1a0 = sa_1a0.a, &lStack_198 = sa_1a0.data;
                 unsigned& local_190 = sa_1a0.cap;
-                unsigned(&local_188)[2] = sa_1a0.size;  // src: GUESS (low)
-                BSTArrayBase_ctor(local_188);
+                unsigned(&leafList)[2] = sa_1a0.size;  // src: GUESS (low)
+                BSTArrayBase_ctor(leafList);
                 this->FindLeaves(&sA, (clib::BSScrapArray<void>*)&sa_1a0);
                 long long skeletonRef = 0;  // src: GUESS (low)
                 if (((long long*)lStack_1b8)[(unsigned long long)idx] == 0 || sB.count != sA.count - 1 ||
@@ -1006,9 +1006,9 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
                 }
                 if (lStack_198 != 0) {
                     BSScrapArrayAllocator_Deallocate(&sa_1a0);
-                    local_188[0] = 0;
+                    leafList[0] = 0;
                 }
-                BSTArrayBase_dtor_e0ca0(local_188);
+                BSTArrayBase_dtor_e0ca0(leafList);
 
                 localRel(sB);
                 localRel(sA);

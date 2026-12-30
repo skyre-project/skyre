@@ -19,13 +19,13 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkpPhantom_CleanupPhantomListeners(void*);  // 140b6ff00
 
 // sub_140b6f5c0  name: hkpPhantom::addPhantomListener  // src: HAVOK_SDK (matching code (stage callgraph, score 0.929))
-long long hkpPhantom::addPhantomListener(long long a2) {
+long long hkpPhantom::addPhantomListener(long long listener /* src: GUESS (high) */) {
     SKD_FN(140b6f5c0);
     Struct_140b6f5c0_v2* phantomListeners = (Struct_140b6f5c0_v2*)&this->phantomListeners;
     if ((unsigned)this->phantomListeners.size == ((unsigned)this->phantomListeners.capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)phantomListeners, 8);
     long long result = phantomListeners->unk00;
-    ((long long*)phantomListeners->unk00)[(long long)phantomListeners->unk08] = a2;
+    ((long long*)phantomListeners->unk00)[(long long)phantomListeners->unk08] = listener;
     (phantomListeners->unk08)++;
     return result;
 }
@@ -47,16 +47,17 @@ void hkpPhantom::firePhantomAdded() {
 }
 
 // sub_140b6fe70  name: hkpPhantom::updateBroadPhase_Pairs  // src: GUESS (confidence: low) (part of hkpPhantom::updateBroadPhase, which calls it)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b6fe70: remove null entries from the pointer array (data +0xd0, count +0xd8), scanning from the back
 void hkpPhantom::sub_140b6fe70() {
     SKD_FN(140b6fe70);
-    int v2 = this->overlapListeners.size - 1;
-    for (long long i = v2; i >= 0; --i) {
+    int lastIdx = this->overlapListeners.size - 1;
+    for (long long i = lastIdx; i >= 0; --i) {
         long long* base = (long long*)this->overlapListeners.data;
         if (base[i] == 0) {
             --this->overlapListeners.size;
             long long* p = base + i;
-            int bytes = 8 * (this->overlapListeners.size - v2);
+            int bytes = 8 * (this->overlapListeners.size - lastIdx);
             if (bytes > 0) {
                 unsigned long long n = ((unsigned)(bytes - 1) >> 3) + 1;
                 do {
@@ -66,7 +67,7 @@ void hkpPhantom::sub_140b6fe70() {
                 } while (n);
             }
         }
-        --v2;
+        --lastIdx;
     }
 }
 

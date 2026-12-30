@@ -72,39 +72,40 @@ struct ScrapGuard {
 };
 }
 
-extern "C" unsigned long long* sub_14059cc40(unsigned long long* a1, Struct_14059cc40_a2* imageRequest /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned long long* sub_14059cc40(unsigned long long* imageOut /* src: GUESS (low) */, Struct_14059cc40_a2* imageRequest /* src: GUESS (medium) */) {
     char blob[0xD0];
-    int v23;
+    int channelCount;
     long long unk20;
     int byteCount;
-    long long v7;
+    long long byteTotal;
     unsigned int unk34;
     unsigned int unk14;
     bool needsResize;
 
     *(long long*)&imageRequest->unk34 = 0;
-    v23 = 0;
+    channelCount = 0;
     unk20 = imageRequest->unk20;
     ((Struct_14059cc40_blob*)blob)->unkC8 = unk20;
     ((Struct_14059cc40_blob*)blob)->unkB8 = unk20;
     ((Struct_14059cc40_blob*)blob)->unkC0 = unk20 + imageRequest->unk30;
     ((Struct_14059cc40_blob*)blob)->unk10 = 0;
     ((Struct_14059cc40_blob*)blob)->unk30 = 0;
-    char* v5 = (char*)stbi_load_and_postprocess_8bit(blob, &imageRequest->unk34, &imageRequest->unk38, &v23, 0);
+    char* decodedPixels = (char*)stbi_load_and_postprocess_8bit(blob, &imageRequest->unk34, &imageRequest->unk38, &channelCount, 0);
     byteCount = (imageRequest->unk34 * imageRequest->unk38) << 2;
     if (byteCount <= 0) {
-        *(long long*)a1 = 0;
+        *(long long*)imageOut = 0;
     } else {
-        v7 = byteCount;
+        byteTotal = byteCount;
         ScrapGuard g;
-        MemoryManager_AutoScrapBuffer_ctor((unsigned long long*)&g.buf, v7, 8);
-        if (v23 == 4) {
-            crt_memcpy_s_0c240(g.buf, v7, v5, v7);
-        } else if (v23 == 3) {
+        MemoryManager_AutoScrapBuffer_ctor((unsigned long long*)&g.buf, byteTotal, 8);
+        if (channelCount == 4) {
+            crt_memcpy_s_0c240(g.buf, byteTotal, decodedPixels, byteTotal);
+        } else if (channelCount == 3) {
             int remaining = imageRequest->unk34 * imageRequest->unk38;
             if (remaining > 0) {
                 unsigned char* d = ((Struct_14059cc40_buf*)g.buf)->unk02;
-                const unsigned char* s = (const unsigned char*)v5 + 2;
+                const unsigned char* s = (const unsigned char*)decodedPixels + 2;
                 do {
                     d[-2] = s[-2];
                     d[-1] = s[-1];
@@ -128,15 +129,15 @@ extern "C" unsigned long long* sub_14059cc40(unsigned long long* a1, Struct_1405
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(v5, false);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(decodedPixels, false);
         unk34 = imageRequest->unk34;
         unk14 = imageRequest->unk14;
         needsResize = unk34 != unk14 || imageRequest->unk38 != imageRequest->unk18;
         if (imageRequest->unk10 && needsResize) {
-            CreateImageOnBlurredBackground(a1, g.buf, unk34, imageRequest->unk38, unk14, imageRequest->unk18);
+            CreateImageOnBlurredBackground(imageOut, g.buf, unk34, imageRequest->unk38, unk14, imageRequest->unk18);
         } else {
-            BSScaleformImageLoader_CreateImageFromPixels(((Struct_14059cc40_DAT_14369b060*)BSScaleformManager_pInstance)->unk20, (long long*)a1, (long long)g.buf, unk34, imageRequest->unk38);
+            BSScaleformImageLoader_CreateImageFromPixels(((Struct_14059cc40_DAT_14369b060*)BSScaleformManager_pInstance)->unk20, (long long*)imageOut, (long long)g.buf, unk34, imageRequest->unk38);
         }
     }
-    return a1;
+    return imageOut;
 }

@@ -88,36 +88,36 @@ static inline void releaseCtrl(CtrlBlock* b) {
 }
 }
 
-extern "C" void sub_141275330(Struct_141275330_a1* a1) {
-    BSString_Set_0d710(&a1->unk08, str_Empty_19, 0);
-    BSString_Set_0d710(&a1->unk18, str_Empty_19, 0);
-    BSString_Set_0d710(&a1->unk28, str_Empty_19, 0);
-    BSString_Set_0d710(&a1->unk38, str_Empty_19, 0);
-    BSString_Set_0d710(&a1->unk48, str_Empty_19, 0);
-    BSString_Set_0d710(&a1->unk58, str_Empty_19, 0);
-    BSString_Set_0d710(&a1->unk68, str_Empty_19, 0);
-    BSString_Set_0d710(&a1->timeText, str_Empty_19, 0);
-    sub_140ce80e0(&a1->downloadFilePath);
-    BSString_Set_0d710(&a1->unkA0, str_Empty_19, 0);
-    BSPlatform_ContentId_Clear(&a1->unkB0);
-    a1->unkD8 = 0;
-    a1->unkE8 = 0;
-    a1->unkE0 = 0;
-    a1->unkE4 = 0;
-    a1->unkEC = 1;
-    a1->unk100 = 0;
-    CtrlBlock* c1 = (CtrlBlock*)a1->unk108;
-    a1->unk108 = 0;
+extern "C" void sub_141275330(Struct_141275330_a1* self /* src: GUESS (medium) */) {
+    BSString_Set_0d710(&self->unk08, str_Empty_19, 0);
+    BSString_Set_0d710(&self->unk18, str_Empty_19, 0);
+    BSString_Set_0d710(&self->unk28, str_Empty_19, 0);
+    BSString_Set_0d710(&self->unk38, str_Empty_19, 0);
+    BSString_Set_0d710(&self->unk48, str_Empty_19, 0);
+    BSString_Set_0d710(&self->unk58, str_Empty_19, 0);
+    BSString_Set_0d710(&self->unk68, str_Empty_19, 0);
+    BSString_Set_0d710(&self->timeText, str_Empty_19, 0);
+    sub_140ce80e0(&self->downloadFilePath);
+    BSString_Set_0d710(&self->unkA0, str_Empty_19, 0);
+    BSPlatform_ContentId_Clear(&self->unkB0);
+    self->unkD8 = 0;
+    self->unkE8 = 0;
+    self->unkE0 = 0;
+    self->unkE4 = 0;
+    self->unkEC = 1;
+    self->unk100 = 0;
+    CtrlBlock* c1 = (CtrlBlock*)self->unk108;
+    self->unk108 = 0;
     releaseCtrl(c1);
-    a1->unk110 = 0;
-    CtrlBlock* c2 = (CtrlBlock*)a1->unk118;
-    a1->unk118 = 0;
+    self->unk110 = 0;
+    CtrlBlock* c2 = (CtrlBlock*)self->unk118;
+    self->unk118 = 0;
     releaseCtrl(c2);
-    BSTArray_ReleaseRefEntries(&a1->unk120, 1);
+    BSTArray_ReleaseRefEntries(&self->unk120, 1);
 
-    char* e = a1->unk138;
+    char* e = self->unk138;
     if (e) {
-        unsigned n = a1->unk148;
+        unsigned n = self->unk148;
         if (n) {
             unsigned long long k = n;
             do {
@@ -127,12 +127,12 @@ extern "C" void sub_141275330(Struct_141275330_a1* a1) {
                 --k;
             } while (k);
         }
-        BSTArrayHeapAllocator_Deallocate(&a1->unk138);
-        a1->unk148 = 0;
+        BSTArrayHeapAllocator_Deallocate(&self->unk138);
+        self->unk148 = 0;
     }
-    e = a1->unk150;
+    e = self->unk150;
     if (e) {
-        unsigned n = a1->unk160;
+        unsigned n = self->unk160;
         if (n) {
             unsigned long long k = n;
             do {
@@ -142,14 +142,14 @@ extern "C" void sub_141275330(Struct_141275330_a1* a1) {
                 --k;
             } while (k);
         }
-        BSTArrayHeapAllocator_Deallocate(&a1->unk150);
-        a1->unk160 = 0;
+        BSTArrayHeapAllocator_Deallocate(&self->unk150);
+        self->unk160 = 0;
     }
-    if (a1->unk168) {
-        BSTArrayHeapAllocator_Deallocate(&a1->unk168);
-        a1->unk178 = 0;
+    if (self->unk168) {
+        BSTArrayHeapAllocator_Deallocate(&self->unk168);
+        self->unk178 = 0;
     }
-    Struct_141275330_arr* arr = (Struct_141275330_arr*)&a1->unk180;
+    Struct_141275330_arr* arr = (Struct_141275330_arr*)&self->unk180;
     e = arr->unk00;
     if (e) {
         unsigned n = arr->unk10;

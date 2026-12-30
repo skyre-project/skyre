@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_140e14dd0_v1) == 0x10, "Struct_140e14dd0_v1 layout")
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_140e14dd0(GMutex* a1) {
-    Struct_140e14dd0_v1* impl = (Struct_140e14dd0_v1*)a1->pImpl;
+extern "C" char sub_140e14dd0(GMutex* self /* src: GUESS (medium) */) {
+    Struct_140e14dd0_v1* impl = (Struct_140e14dd0_v1*)self->pImpl;
     if (WaitForSingleObject((HANDLE)impl->unk00, 0))
         return 0;
     ++impl->unk0C;

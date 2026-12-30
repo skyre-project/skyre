@@ -78,6 +78,7 @@ extern "C" void PagedStack_PopPage(void* a);  // 140d17220
 extern "C" void GArrayData_Resize_2dc40(long long* self, unsigned long long size);  // 140d2dc40
 extern "C" char* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d2da00(Struct_140d2da00_a1* environment /* src: GUESS (medium) */) {
     char* unk10 = (char*)environment->unk10;
     int i = (((long long)(unk10 - (char*)environment->unk18)) >> 5) + 0x20 * *(int*)&environment->unk38 - 0x20;
@@ -93,12 +94,12 @@ extern "C" char sub_140d2da00(Struct_140d2da00_a1* environment /* src: GUESS (me
     GASValue_dtor(unk10);
     unsigned char* unk50 = (unsigned char*)&environment->unk50;
     long long registersLeft = 4;
-    Struct_140d2da00_v6* v6 = (Struct_140d2da00_v6*)*(char**)((char*)environment->unk30 + 8 * environment->unk38 - 8);
-    environment->unk18 = v6;
-    environment->unk10 = v6;
-    environment->unk28 = v6;
-    environment->unk20 = &v6->unk400;
-    v6->unk00 = 0;
+    Struct_140d2da00_v6* rootPage = (Struct_140d2da00_v6*)*(char**)((char*)environment->unk30 + 8 * environment->unk38 - 8);
+    environment->unk18 = rootPage;
+    environment->unk10 = rootPage;
+    environment->unk28 = rootPage;
+    environment->unk20 = &rootPage->unk400;
+    rootPage->unk00 = 0;
     do {
         GASValue_DropRefs(unk50);
         *unk50 = 0;
@@ -132,12 +133,12 @@ extern "C" char sub_140d2da00(Struct_140d2da00_a1* environment /* src: GUESS (me
     int j = (((long long)unk100 - (long long)environment->unk108) >> 3) + 0x20 * *(int*)&environment->unk128 - 0x20;
     for (; j; j = j - 1) {
         long long* frameSlot = (long long*)*callStackPtr;
-        Struct_140d2da00_v14* v14 = (Struct_140d2da00_v14*)*(long long*)*callStackPtr;
-        if (v14) {
-            int refCount = v14->unk10;
+        Struct_140d2da00_v14* popFrame = (Struct_140d2da00_v14*)*(long long*)*callStackPtr;
+        if (popFrame) {
+            int refCount = popFrame->unk10;
             if ((refCount & 0x3FFFFFF) != 0) {
-                v14->unk10 = refCount - 1;
-                GRefCountBaseGC_323_ReleaseInternal((char*)v14);
+                popFrame->unk10 = refCount - 1;
+                GRefCountBaseGC_323_ReleaseInternal((char*)popFrame);
                 frameSlot = (long long*)*callStackPtr;
             }
         }
@@ -156,12 +157,12 @@ extern "C" char sub_140d2da00(Struct_140d2da00_a1* environment /* src: GUESS (me
             GRefCountBaseGC_323_ReleaseInternal((char*)frameObject);
         }
     }
-    Struct_140d2da00_v18* v18 = (Struct_140d2da00_v18*)*(long long**)((char*)environment->unk120 + 8 * environment->unk128 - 8);
-    environment->unk108 = v18;
-    *callStackPtr = v18;
-    environment->unk118 = v18;
-    environment->unk110 = &v18->unk100;
-    *(long long*)v18 = 0;
+    Struct_140d2da00_v18* baseFrame = (Struct_140d2da00_v18*)*(long long**)((char*)environment->unk120 + 8 * environment->unk128 - 8);
+    environment->unk108 = baseFrame;
+    *callStackPtr = baseFrame;
+    environment->unk118 = baseFrame;
+    environment->unk110 = &baseFrame->unk100;
+    *(long long*)baseFrame = 0;
     GArrayData_GPtr_Resize_177d0((char*)&environment->unk188, (long long)&environment->unk188, 0);
     environment->unk184 = 0;
     GArrayData_Resize_2dc40(&environment->unk148, 0);

@@ -21,7 +21,7 @@ extern "C" __declspec(dllimport) void* malloc(size_t);
 extern "C" void* (*DAT_143280d98)(size_t);
 extern "C" void MemFree_a7e90(long long a1, void* p, int flag);  // 140ea7e90
 
-extern "C" void* sub_140ea59f0(s64 a1) {
+extern "C" void* sub_140ea59f0(s64 heapOwner /* src: GUESS (medium) */) {
     Struct_140ea59f0_result* result;
     if (g_scePad_Shutdown_ptr)
         result = (Struct_140ea59f0_result*)g_scePad_Shutdown_ptr(0x40);
@@ -32,7 +32,7 @@ extern "C" void* sub_140ea59f0(s64 a1) {
         result->unk08 = result;
         result->unk10 = result;
     } catch (...) {
-        MemFree_a7e90(a1, result, 1);
+        MemFree_a7e90(heapOwner, result, 1);
         throw;
     }
     result->unk18 = 0x101;

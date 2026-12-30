@@ -14,26 +14,27 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GImage* sub_141186630(GImage* str /* src: GUESS (medium) */, long long stream /* src: GUESS (medium) */) {
     struct Tmp {
         void* d[2];
         void* p;
     };
     Tmp t;
-    void* v7;
-    char* v3;
-    GString_ctor_fc860(&v7, (char*)str);
-    GSysFile_ctor_9bd40(&t, &v7, 0x21u, 0x1B6u);
-    if (_InterlockedExchangeAdd((volatile long*)((char*)((uintptr_t)v7 & ~(uintptr_t)3) + 8), -1) == 1) {
+    void* pathString;
+    char* imageData;
+    GString_ctor_fc860(&pathString, (char*)str);
+    GSysFile_ctor_9bd40(&t, &pathString, 0x21u, 0x1B6u);
+    if (_InterlockedExchangeAdd((volatile long*)((char*)((uintptr_t)pathString & ~(uintptr_t)3) + 8), -1) == 1) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
-        obj->vtbl->Free(obj, (void*)((uintptr_t)v7 & ~(uintptr_t)3));
+        obj->vtbl->Free(obj, (void*)((uintptr_t)pathString & ~(uintptr_t)3));
     }
     if (GSysFile_IsValid(&t))
-        v3 = (char*)(GImage_ReadPng_863d0((long long*)&t, stream));
+        imageData = (char*)(GImage_ReadPng_863d0((long long*)&t, stream));
     else
-        v3 = nullptr;
+        imageData = nullptr;
     if (t.p)
         RefCountImpl_Release(t.p);
     GRefCountImplCore_dtor_f3100((void**)&t);
-    return (GImage*)v3;
+    return (GImage*)imageData;
 }

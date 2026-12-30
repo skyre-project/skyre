@@ -9,6 +9,7 @@ extern "C" char* sub_140c1ecb0(char* a);
 extern "C" char* DAT_143271430;
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140c1ece0() {
     char* g = hkMemoryExceptionTestingUtil_s_instance;
     if (g) {
@@ -16,8 +17,8 @@ extern "C" char* sub_140c1ece0() {
         hkMemoryAllocator* obj = p->heap;
         obj->blockFree(g, 0x3C);
     }
-    hkMemoryRouter* v2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator* obj2 = v2->heap;
+    hkMemoryRouter* memBlock = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    hkMemoryAllocator* obj2 = memBlock->heap;
     char* result = (char*)obj2->blockAlloc(0x3C);
     if (result) {
         result = sub_140c1ecb0(result);

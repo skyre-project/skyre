@@ -19,7 +19,7 @@ struct Slot {
 };
 }
 
-extern "C" void** sub_1412c6950(void** a1, Struct_14127e0a0* object /* src: GUESS (low) */) {
+extern "C" void** sub_1412c6950(void** dest /* src: GUESS (medium) */, Struct_14127e0a0* object /* src: GUESS (low) */) {
     try {
         Struct_14127e350* newCallback = (Struct_14127e350*)g_bnet_ModDetails_dtor_pItem(0x4D0);
         newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_Content_bnet_HttpResponseInfo_vftable;
@@ -67,9 +67,9 @@ extern "C" void** sub_1412c6950(void** a1, Struct_14127e0a0* object /* src: GUES
         newCallback->unk78 = object->unk78;
         newCallback->unk4C0 = object->unk4C0;
         newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_Content_bnet_HttpResponseInfo_vftable;
-        a1[0] = newCallback;
-        a1[1] = (void*)bnet_DeleteObject_c6ce0;
-        return a1;
+        dest[0] = newCallback;
+        dest[1] = (void*)bnet_DeleteObject_c6ce0;
+        return dest;
     } catch (...) {
         throw;
     }

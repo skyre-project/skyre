@@ -32,24 +32,25 @@ static_assert(sizeof(Struct_141083f30_stripData) == 0x70, "Struct_141083f30_stri
 
 extern "C" unsigned long long NiTriStripsData_GetStripLists(char* a);  // 140f18fb0
 
-extern "C" uint32_t sub_141083f30(hkNiTriStripsShape* a1, uint32_t a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" uint32_t sub_141083f30(hkNiTriStripsShape* stripShape /* src: GUESS (low) */, uint32_t triCursor /* src: GUESS (low) */) {
     while (true) {
-        uint64_t arr = a1->unk90;
-        ++a2;
-        uint32_t part = a2 >> 20;
+        uint64_t arr = stripShape->unk90;
+        ++triCursor;
+        uint32_t part = triCursor >> 20;
         Struct_141083f30_stripData* stripData = (Struct_141083f30_stripData*)((Struct_141083f30_arr_el*)arr)[part].unk00;
         uint32_t numTris = *(uint16_t*)&stripData->unk68;
-        if ((a2 & 0xFFFFF) >= numTris) {
-            a2 = (part + 1) << 20;
+        if ((triCursor & 0xFFFFF) >= numTris) {
+            triCursor = (part + 1) << 20;
         }
-        if (static_cast<int32_t>(a2 >> 20) >= a1->unk9C) {
+        if (static_cast<int32_t>(triCursor >> 20) >= stripShape->unk9C) {
             break;
         }
-        Struct_141083f30_data* data = (Struct_141083f30_data*)((Struct_141083f30_arr_el*)arr)[(static_cast<uint64_t>(a2) >> 20)].unk00;
+        Struct_141083f30_data* data = (Struct_141083f30_data*)((Struct_141083f30_arr_el*)arr)[(static_cast<uint64_t>(triCursor) >> 20)].unk00;
         uint16_t numStrips = *(uint16_t*)&data->unk70;
         uint16_t* indices = reinterpret_cast<uint16_t*>(NiTriStripsData_GetStripLists((char*)data));
         uint16_t* stripLengths = *(uint16_t**)&data->pusStripLengths;
-        uint32_t triIdx = a2 & 0xFFFFF;
+        uint32_t triIdx = triCursor & 0xFFFFF;
         for (uint16_t i = 0; i < numStrips; ++i) {
             uint32_t len = stripLengths[i];
             if (triIdx < len - 2) {
@@ -59,12 +60,12 @@ extern "C" uint32_t sub_141083f30(hkNiTriStripsShape* a1, uint32_t a2) {
             triIdx += 2 - len;
         }
         uint16_t* tri = indices + triIdx;
-        uint16_t v0 = tri[0];
-        uint16_t v1 = tri[1];
-        if (v0 != v1) {
-            uint16_t v2 = tri[2];
-            if (v0 != v2 && v1 != v2) {
-                return a2;
+        uint16_t vertexA = tri[0];
+        uint16_t vertexB = tri[1];
+        if (vertexA != vertexB) {
+            uint16_t vertexC = tri[2];
+            if (vertexA != vertexC && vertexB != vertexC) {
+                return triCursor;
             }
         }
     }

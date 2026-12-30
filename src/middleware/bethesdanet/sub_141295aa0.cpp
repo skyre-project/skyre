@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_141295aa0_dlReq) == 0x90, "Struct_141295aa0_dlReq la
 }
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" void* BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* a1);  // 141293b10
+extern "C" void* BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* self);  // 141293b10
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_dtor(char* self);  // 141293e60
 extern "C" void** BSPlatform_BSBNETFile_DownloadContext_dtor(void** self, char flags);  // 141294680
 extern "C" void ParseDelimitedRecord_95180(char* self, char* record);  // 141295180
@@ -117,7 +117,7 @@ struct FuncBuf {
 
 }  // namespace
 
-extern "C" void sub_141295aa0(unsigned long long key /* src: GUESS (medium) */, int a2, void** download /* src: GUESS (low) */) {
+extern "C" void sub_141295aa0(unsigned long long key /* src: GUESS (medium) */, int failCode /* src: GUESS (low) */, void** download /* src: GUESS (low) */) {
     void* req = BSPlatform_BSAsyncRequestMap_Find(key);
     if (!req)
         return;
@@ -147,12 +147,12 @@ extern "C" void sub_141295aa0(unsigned long long key /* src: GUESS (medium) */, 
         if (fn) {
             char* pStr1 = str1.c_str();
             unsigned long long k = key;
-            a2 = a2;
-            (*(void (**)(void*, int*, unsigned long long*, char**))(*(char**)fn + 0x10))(fn, &a2, &k, &pStr1);
+            failCode = failCode;
+            (*(void (**)(void*, int*, unsigned long long*, char**))(*(char**)fn + 0x10))(fn, &failCode, &k, &pStr1);
         }
     }
 
-    if (!a2) {
+    if (!failCode) {
         LocalObj obj;
         ParseDelimitedRecord_95180((char*)&obj, str2.c_str());
         OutStruct out = {0, 0, 0};

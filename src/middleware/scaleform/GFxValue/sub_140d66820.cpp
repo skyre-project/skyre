@@ -24,9 +24,10 @@ extern "C" char* GFxDrawingContext_ctor(char* a);  // 140e06900
 extern "C" void GRefCountNTSImpl_Release(char* a);  // 140cf3270
 extern "C" void GFxDrawingContext_AcquirePath(char* a, int b);  // 140e06ae0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140d66820(GFxSprite* self) {
     char* drawingContext = (char*)self->pDrawingAPI;
-    char* v2 = 0;
+    char* newDrawingContext = 0;
     if (!drawingContext) {
         char* obj = (char*)self->pRoot->pHeap;
         char* contextMemory = (char*)((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0xC0, 0);
@@ -45,11 +46,11 @@ extern "C" __int64 sub_140d66820(GFxSprite* self) {
             char* obj = (char*)self->pRoot->pHeap;
             char* secondMemory = (char*)((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0xC0, 0);
             if (secondMemory)
-                v2 = GFxDrawingContext_ctor(secondMemory);
+                newDrawingContext = GFxDrawingContext_ctor(secondMemory);
             char* drawingAPI = (char*)self->pDrawingAPI;
             if (drawingAPI)
                 GRefCountNTSImpl_Release(drawingAPI);
-            *(void**)&self->pDrawingAPI = v2;
+            *(void**)&self->pDrawingAPI = newDrawingContext;
         }
         self->pRoot->Flags |= 0x400u;
         sub_140d35d50((char*)self);

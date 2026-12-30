@@ -36,14 +36,14 @@ struct Rec {
 };
 }
 
-extern "C" long long sub_1413aac90(Struct_1413aac90_a1* a1, Struct_1413aac90_a2* a2) {
+extern "C" long long sub_1413aac90(Struct_1413aac90_a1* recordQueue /* src: GUESS (medium) */, Struct_1413aac90_a2* source /* src: GUESS (medium) */) {
     Rec r;
-    r.a = a2->unk00;
-    r.b = ((char*)a2)[8];
-    r.c = a2->unk10;
-    bnet_DownloadParams_DownloadParams_Move(r.buf, (char*)&a2->unk18);
-    r.v11 = a2->unk440;
-    unsigned n = a1->unk10;
-    char* self = a1->unk08;
+    r.a = source->unk00;
+    r.b = ((char*)source)[8];
+    r.c = source->unk10;
+    bnet_DownloadParams_DownloadParams_Move(r.buf, (char*)&source->unk18);
+    r.v11 = source->unk440;
+    unsigned n = recordQueue->unk10;
+    char* self = recordQueue->unk08;
     return sub_1413ab5b0(self, &r, n);
 }

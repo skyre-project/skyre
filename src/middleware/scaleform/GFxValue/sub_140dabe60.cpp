@@ -52,22 +52,22 @@ extern "C" long long GFxLoaderImpl_LoadMovieImage(const char* url, void* loader,
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASBitmapData* sub_140dabe60(GASEnvironment* environment /* src: GUESS (medium) */, unsigned long long* srcStr /* src: GUESS (medium) */) {
     void** result = nullptr;
-    void* v32;
-    ResourceBindData v33;
-    unsigned long long v34;
-    void* v35;
-    void* v36;
+    void* prefixHolder;
+    ResourceBindData resourceBinding;
+    unsigned long long lowerString;
+    void* symbolName;
+    void* prefixString;
 
     void* movieSub = (void*)environment->Target;
-    void** v6 = (void**)((*(void***(__fastcall**)(void*))(*(uintptr_t*)movieSub + 0xB8))(movieSub));
-    if (v6) {
-        GFxResource_AddRef_077d0(v6);
-        GString__DataDesc* v7 = (GString__DataDesc*)(*srcStr & ~3ULL);
-        if ((((unsigned char)v7->Data[0] - 0x49) & 0xDF) == 0) {
-            GString_ToLower(srcStr, &v34);
-            unsigned long long* v8 = (unsigned long long*)GString_Substring(&v34, &v36, 0, 6);
-            int cmp1 = strcmp(((GString__DataDesc*)(*v8 & ~3ULL))->Data, "img://");
-            uintptr_t d36 = (uintptr_t)v36 & ~3ULL;
+    void** movieDef = (void**)((*(void***(__fastcall**)(void*))(*(uintptr_t*)movieSub + 0xB8))(movieSub));
+    if (movieDef) {
+        GFxResource_AddRef_077d0(movieDef);
+        GString__DataDesc* srcNode = (GString__DataDesc*)(*srcStr & ~3ULL);
+        if ((((unsigned char)srcNode->Data[0] - 0x49) & 0xDF) == 0) {
+            GString_ToLower(srcStr, &lowerString);
+            unsigned long long* shortPrefix = (unsigned long long*)GString_Substring(&lowerString, &prefixString, 0, 6);
+            int cmp1 = strcmp(((GString__DataDesc*)(*shortPrefix & ~3ULL))->Data, "img://");
+            uintptr_t d36 = (uintptr_t)prefixString & ~3ULL;
             if (_InterlockedExchangeAdd(&((GString__DataDesc*)d36)->RefCount, -1) == 1) {
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)d36);
             }
@@ -75,32 +75,32 @@ extern "C" GASBitmapData* sub_140dabe60(GASEnvironment* environment /* src: GUES
             if (cmp1 == 0) {
                 isImg = true;
             } else {
-                unsigned long long* v15 = (unsigned long long*)GString_Substring(&v34, &v32, 0, 8);
-                int cmp2 = strcmp(((GString__DataDesc*)(*v15 & ~3ULL))->Data, "imgps://");
-                uintptr_t d32 = (uintptr_t)v32 & ~3ULL;
+                unsigned long long* longPrefix = (unsigned long long*)GString_Substring(&lowerString, &prefixHolder, 0, 8);
+                int cmp2 = strcmp(((GString__DataDesc*)(*longPrefix & ~3ULL))->Data, "imgps://");
+                uintptr_t d32 = (uintptr_t)prefixHolder & ~3ULL;
                 if (_InterlockedExchangeAdd(&((GString__DataDesc*)d32)->RefCount, -1) == 1) {
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)d32);
                 }
                 isImg = (cmp2 == 0);
             }
-            uintptr_t d34 = v34 & ~3ULL;
+            uintptr_t d34 = lowerString & ~3ULL;
             if (_InterlockedExchangeAdd(&((GString__DataDesc*)d34)->RefCount, -1) == 1) {
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)d34);
             }
             if (isImg) {
                 Struct_140dabe60_r* r = (Struct_140dabe60_r*)GASEnvironment_GetMovieRoot((char*)environment);
-                uintptr_t v18 = *(uintptr_t*)r->pStateBag;
-                void* v19 = v18 ? (void*)(v18 + 0x10) : nullptr;
-                void* v20 = ((Struct_140dabe60_unkF0*)(void*)environment->StringContext_pContext)->unk520;
-                RefObj* log = (*(RefObj * (__fastcall**)(void*, int))(*(uintptr_t*)v19 + 0x18))(v19, 4);
-                RefObj* loader = (*(RefObj * (__fastcall**)(void*, int))(*(uintptr_t*)v19 + 0x18))(v19, 5);
-                void** pimg = (void**)GFxLoaderImpl_LoadMovieImage((const char*)(unsigned char*)&v7->Data[0], loader, log, v20);
+                uintptr_t stateBagValue = *(uintptr_t*)r->pStateBag;
+                void* stateBag = stateBagValue ? (void*)(stateBagValue + 0x10) : nullptr;
+                void* heapRef = ((Struct_140dabe60_unkF0*)(void*)environment->StringContext_pContext)->unk520;
+                RefObj* log = (*(RefObj * (__fastcall**)(void*, int))(*(uintptr_t*)stateBag + 0x18))(stateBag, 4);
+                RefObj* loader = (*(RefObj * (__fastcall**)(void*, int))(*(uintptr_t*)stateBag + 0x18))(stateBag, 5);
+                void** pimg = (void**)GFxLoaderImpl_LoadMovieImage((const char*)(unsigned char*)&srcNode->Data[0], loader, log, heapRef);
                 if (loader)
                     RefCountImpl_Release(loader);
                 if (log)
                     RefCountImpl_Release(log);
                 if (pimg) {
-                    void* mem = (*(void*(__fastcall**)(void*, size_t, size_t))(*(uintptr_t*)v20 + 0x50))(v20, 0x78, 0);
+                    void* mem = (*(void*(__fastcall**)(void*, size_t, size_t))(*(uintptr_t*)heapRef + 0x50))(heapRef, 0x78, 0);
                     if (mem)
                         result = GASRectangleObject_GetProperties_ac1e0(mem, (char*)environment);
                     GASBitmapData_SetImage(result, (char*)environment, pimg, nullptr);
@@ -109,35 +109,35 @@ extern "C" GASBitmapData* sub_140dabe60(GASEnvironment* environment /* src: GUES
                     GASEnvironment_LogScriptWarning(
                         (char*)environment,
                         "GASBitmapData::LoadBitmap: LoadMovieImageCallback failed to load image \"%s\"\n",
-                        (const char*)(unsigned char*)&v7->Data[0]);
+                        (const char*)(unsigned char*)&srcNode->Data[0]);
                 }
                 goto done;
             }
         }
-        v33.pResource = nullptr;
-        v33.pBinding = nullptr;
-        GString_ctor_fc860(&v35, ((GString__DataDesc*)(*srcStr & ~3ULL))->Data);
+        resourceBinding.pResource = nullptr;
+        resourceBinding.pBinding = nullptr;
+        GString_ctor_fc860(&symbolName, ((GString__DataDesc*)(*srcStr & ~3ULL))->Data);
         char* r = GASEnvironment_GetMovieRoot((char*)environment);
-        bool failed = (GFxMovieRoot_FindExportedResource(r, v6, &v33, &v35) == 0);
-        uintptr_t d35 = (uintptr_t)v35 & ~3ULL;
+        bool failed = (GFxMovieRoot_FindExportedResource(r, movieDef, &resourceBinding, &symbolName) == 0);
+        uintptr_t d35 = (uintptr_t)symbolName & ~3ULL;
         if (_InterlockedExchangeAdd(&((GString__DataDesc*)d35)->RefCount, -1) == 1) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)d35);
         }
-        if (!failed && (((*(unsigned int(__fastcall**)(void**))(*(uintptr_t*)v33.pResource + 0x10))(v33.pResource) & 0xFF00) == 0x100)) {
-            void** res = v33.pResource;
+        if (!failed && (((*(unsigned int(__fastcall**)(void**))(*(uintptr_t*)resourceBinding.pResource + 0x10))(resourceBinding.pResource) & 0xFF00) == 0x100)) {
+            void** res = resourceBinding.pResource;
             if (!res)
                 goto done;
             void* heap = ((Struct_140dabe60_unkF0*)(void*)environment->StringContext_pContext)->unk520;
             void* mem = (*(void*(__fastcall**)(void*, size_t, size_t))(*(uintptr_t*)heap + 0x50))(heap, 0x78, 0);
             if (mem)
                 result = GASRectangleObject_GetProperties_ac1e0(mem, (char*)environment);
-            GASBitmapData_SetImage(result, (char*)environment, res, v6);
+            GASBitmapData_SetImage(result, (char*)environment, res, movieDef);
         }
-        if (v33.pResource)
-            GFxResource_Release_07fb0(v33.pResource);
+        if (resourceBinding.pResource)
+            GFxResource_Release_07fb0(resourceBinding.pResource);
     }
 done:
-    if (v6)
-        GFxResource_Release_07fb0(v6);
+    if (movieDef)
+        GFxResource_Release_07fb0(movieDef);
     return (GASBitmapData*)result;
 }

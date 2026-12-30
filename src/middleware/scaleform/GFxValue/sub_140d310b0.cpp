@@ -15,21 +15,21 @@ __forceinline bool test_bit4(uint16_t v) {
 }
 }
 
-extern "C" void sub_140d310b0(GFxSprite* a1, GFxMovieRoot* a2) {
-    if (test_bit19(a1->unkE8))
+extern "C" void sub_140d310b0(GFxSprite* sprite /* src: GUESS (high) */, GFxMovieRoot* movieRoot /* src: GUESS (high) */) {
+    if (test_bit19(sprite->unkE8))
         return;
-    if (test_bit19(a2->Flags))
+    if (test_bit19(movieRoot->Flags))
         return;
 
-    uint16_t f96 = a1->Flags;
+    uint16_t f96 = sprite->Flags;
     if (test_bit4(f96))
         return;
     if ((f96 & 0x100) != 0)
         return;
-    if (a1->Depth < -1)
+    if (sprite->Depth < -1)
         return;
 
-    Struct_140d310b0* cur = (Struct_140d310b0*)a1->pPlayPrev;
+    Struct_140d310b0* cur = (Struct_140d310b0*)sprite->pPlayPrev;
     if (cur) {
         do {
             if (test_bit19(cur->unkE8))
@@ -38,16 +38,16 @@ extern "C" void sub_140d310b0(GFxSprite* a1, GFxMovieRoot* a2) {
         } while (cur);
 
         if (cur) {
-            a1->pPlayNextOpt = cur->unkC0;
-            cur->unkC0 = a1;
-            a1->unkE8 |= 0x80000u;
-            a2->Flags |= 0x400u;
+            sprite->pPlayNextOpt = cur->unkC0;
+            cur->unkC0 = sprite;
+            sprite->unkE8 |= 0x80000u;
+            movieRoot->Flags |= 0x400u;
             return;
         }
     }
 
-    a1->pPlayNextOpt = a2->pPlayListOptHead;
-    *(void**)&a2->pPlayListOptHead = a1;
-    a1->unkE8 |= 0x80000u;
-    a2->Flags |= 0x400u;
+    sprite->pPlayNextOpt = movieRoot->pPlayListOptHead;
+    *(void**)&movieRoot->pPlayListOptHead = sprite;
+    sprite->unkE8 |= 0x80000u;
+    movieRoot->Flags |= 0x400u;
 }

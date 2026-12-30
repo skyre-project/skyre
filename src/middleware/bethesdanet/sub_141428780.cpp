@@ -20,21 +20,21 @@ extern "C" char std_vector_Buy_2aef0(void** self, unsigned long long capacity); 
 extern "C" void std_vector_Destroy_2b1b0(__int64 a1, void** first, void** last);  // 14142b1b0
 extern "C" void FixedVector_clear_2b920(void* p);  // 14142b920
 extern "C" void std_vector_Xlen_2b870();  // 14142b870
-extern "C" void std_Copy_bnet_OwnedPointer(void** a1, void** a2, void** a3);  // 1414271d0
-extern "C" void** std_Uninitialized_copy_bnet_OwnedPointer(__int64 a1, void** a2, void** a3, void** a4);  // 141427cd0
+extern "C" void std_Copy_bnet_OwnedPointer(void** a1, void** end, void** dest);  // 1414271d0
+extern "C" void** std_Uninitialized_copy_bnet_OwnedPointer(__int64 allocator, void** a2, void** last, void** dest);  // 141427cd0
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" __int64* sub_141428780(__int64* a1, Struct_141428780_a2* a2) {
-    FixedVector_clear_2b920(a1);
-    if (a1 != (__int64*)a2) {
-        char* myFirst = (char*)a1[0];
-        void** otherLast = (void**)a2->unk08;
-        void** myLast = (void**)a1[1];
-        void** otherFirst = (void**)a2->unk00;
+extern "C" __int64* sub_141428780(__int64* self /* src: GUESS (medium) */, Struct_141428780_a2* other /* src: GUESS (medium) */) {
+    FixedVector_clear_2b920(self);
+    if (self != (__int64*)other) {
+        char* myFirst = (char*)self[0];
+        void** otherLast = (void**)other->unk08;
+        void** myLast = (void**)self[1];
+        void** otherFirst = (void**)other->unk00;
         uint64_t newSize = ((int64_t)otherLast - (int64_t)otherFirst) >> 4;
         uint64_t oldSize = ((int64_t)myLast - (int64_t)myFirst) >> 4;
-        uint64_t oldCap = ((int64_t)a1[2] - (int64_t)myFirst) >> 4;
+        uint64_t oldCap = ((int64_t)self[2] - (int64_t)myFirst) >> 4;
 
         if (newSize > oldCap) {
             if (newSize > 0xFFFFFFFFFFFFFFFULL) {
@@ -49,30 +49,30 @@ extern "C" __int64* sub_141428780(__int64* a1, Struct_141428780_a2* a2) {
                 newSize = grown;
             }
             if (myFirst) {
-                std_vector_Destroy_2b1b0((__int64)a1, (void**)myFirst, myLast);
+                std_vector_Destroy_2b1b0((__int64)self, (void**)myFirst, myLast);
                 if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
-                    g_bnet_ModDetails_dtor_ptr((void*)a1[0]);
+                    g_bnet_ModDetails_dtor_ptr((void*)self[0]);
                 }
             }
-            std_vector_Buy_2aef0((void**)a1, newSize);
-            a1[1] = (__int64)std_Uninitialized_copy_bnet_OwnedPointer((__int64)a1, otherFirst, otherLast, (void**)a1[0]);
+            std_vector_Buy_2aef0((void**)self, newSize);
+            self[1] = (__int64)std_Uninitialized_copy_bnet_OwnedPointer((__int64)self, otherFirst, otherLast, (void**)self[0]);
         } else if (newSize > oldSize) {
             void** mid = otherFirst + (oldSize * 2);
             std_Copy_bnet_OwnedPointer(otherFirst, mid, (void**)myFirst);
-            a1[1] = (__int64)std_Uninitialized_copy_bnet_OwnedPointer((__int64)a1, mid, otherLast, (void**)a1[1]);
+            self[1] = (__int64)std_Uninitialized_copy_bnet_OwnedPointer((__int64)self, mid, otherLast, (void**)self[1]);
         } else {
             void** newLast = (void**)(myFirst + (newSize << 4));
             std_Copy_bnet_OwnedPointer(otherFirst, otherLast, (void**)myFirst);
-            std_vector_Destroy_2b1b0((__int64)a1, newLast, (void**)a1[1]);
-            a1[1] = (__int64)newLast;
+            std_vector_Destroy_2b1b0((__int64)self, newLast, (void**)self[1]);
+            self[1] = (__int64)newLast;
         }
     }
 
-    if ((long long)a2->unk00 == (long long)a2->unk08) {
+    if ((long long)other->unk00 == (long long)other->unk08) {
         uint64_t idx = 0;
-        if (a2->unk18 > 0) {
-            int64_t diff = (char*)a1 - (char*)a2;
-            uint64_t** srcPtr = (uint64_t**)&a2->unk20;
+        if (other->unk18 > 0) {
+            int64_t diff = (char*)self - (char*)other;
+            uint64_t** srcPtr = (uint64_t**)&other->unk20;
             do {
                 uint64_t* item = *srcPtr;
                 uint64_t* copy = (uint64_t*)g_bnet_ModDetails_dtor_pItem(0x10);
@@ -82,9 +82,9 @@ extern "C" __int64* sub_141428780(__int64* a1, Struct_141428780_a2* a2) {
                 copy[1] = item[1];
                 *(uint64_t**)((char*)srcPtr + diff - 0x10) = copy;
                 *(void (**)(char*))((char*)srcPtr + diff - 0x8) = &bnet_JsonValue_FreeCallback;
-            } while (idx < a2->unk18);
+            } while (idx < other->unk18);
         }
     }
-    a1[3] = a2->unk18;
-    return a1;
+    self[3] = other->unk18;
+    return self;
 }

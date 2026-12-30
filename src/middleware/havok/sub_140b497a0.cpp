@@ -40,26 +40,27 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419eb3e0[];
 extern "C" char DAT_1419c09c0[];
 
-extern "C" float sub_140b497a0(Struct_140b497a0_a1* a1, void* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" float sub_140b497a0(Struct_140b497a0_a1* coll /* src: GUESS (medium) */, void* projAxis /* src: GUESS (medium) */) {
     char buf[512];
     Struct_140b497a0_value* value = (Struct_140b497a0_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b497a0_cur* cur = (Struct_140b497a0_cur*)value->unk08;
-    unsigned long long v4 = 0;
+    unsigned long long timeStamp = 0;
     if ((unsigned long long)cur < value->unk18) {
         *(const char**)&cur->unk00 = str_TthkpShapeCollectionGetMaximumProjection;
         unsigned long long t = __rdtsc();
-        v4 = (t >> 32) << 32;
+        timeStamp = (t >> 32) << 32;
         cur->unk08 = (unsigned)t;
         value->unk08 = (unsigned long long)&cur->unk10;
     }
-    char* obj = (char*)&a1->unk20;
-    float v10 = -3.40282e38f;
-    unsigned i = (*(unsigned (**)(void*, unsigned long long, void*))(*(char**)obj + 0x10))(obj, v4, value);
+    char* obj = (char*)&coll->unk20;
+    float maxProj = -3.40282e38f;
+    unsigned i = (*(unsigned (**)(void*, unsigned long long, void*))(*(char**)obj + 0x10))(obj, timeStamp, value);
     while (i != 0xFFFFFFFFu) {
         char* e = (*(char* (**)(void*, unsigned, void*))(*(char**)obj + 0x28))(obj, i, buf);
-        float v13 = (*(float (**)(void*, void*))(*(char**)e + 0x18))(e, a2);
-        if (v10 <= v13)
-            v10 = v13;
+        float childProj = (*(float (**)(void*, void*))(*(char**)e + 0x18))(e, projAxis);
+        if (maxProj <= childProj)
+            maxProj = childProj;
         i = (*(unsigned (**)(void*, unsigned))(*(char**)obj + 0x18))(obj, i);
     }
     value = (Struct_140b497a0_value*)TlsGetValue(hkMonitorStream_m_instance);
@@ -70,5 +71,5 @@ extern "C" float sub_140b497a0(Struct_140b497a0_a1* a1, void* a2) {
         cur->unk08 = (unsigned)t;
         value->unk08 = (unsigned long long)&cur->unk10;
     }
-    return v10;
+    return maxProj;
 }

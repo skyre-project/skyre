@@ -34,6 +34,7 @@ struct Struct_14119ea10_png {
 };
 static_assert(sizeof(Struct_14119ea10_png) == 0x410, "Struct_14119ea10_png layout");
 }
+// locals: src: GUESS (confidence: low) (named from their use)
 #define CC(a, b) ((unsigned short)(((unsigned)(a) << 8) | (b)))
 extern "C" unsigned sub_14119ea10(Struct_14119ea10_png* png, Struct_14119ea10_ri* ri, unsigned char* row) {
     unsigned width = *(unsigned*)ri;
@@ -180,9 +181,9 @@ extern "C" unsigned sub_14119ea10(Struct_14119ea10_png* png, Struct_14119ea10_ri
                     do {
                         b_c = CC(*src, src[1]);
                         if (b_c != CC(src[2], src[3]) || b_c != CC(src[4], src[5])) rc = 1;
-                        unsigned v2 = CC(src[4], src[5]) * bc + CC(src[2], src[3]) * g_c + b_c * r_c >> 0xf;
-                        *row = v2 >> 8;
-                        row[1] = v2;
+                        unsigned pixelSum = CC(src[4], src[5]) * bc + CC(src[2], src[3]) * g_c + b_c * r_c >> 0xf;
+                        *row = pixelSum >> 8;
+                        row[1] = pixelSum;
                         row[2] = src[6];
                         row[3] = src[7];
                         row = row + 4;
@@ -200,13 +201,13 @@ extern "C" unsigned sub_14119ea10(Struct_14119ea10_png* png, Struct_14119ea10_ri
                         if (b_c != w1 || b_c != w2) {
                             long long t = png->unk2C8;
                             unsigned char sh = png->unk290;
-                            unsigned v2 = *(unsigned short*)(((long long*)t)[(((unsigned long long)b_c & 0xff) >> (sh & 0x3f))] + (unsigned long long)*src * 2) * r_c +
+                            unsigned pixelSum = *(unsigned short*)(((long long*)t)[(((unsigned long long)b_c & 0xff) >> (sh & 0x3f))] + (unsigned long long)*src * 2) * r_c +
                                                   ((unsigned short*)(*(long long*)(t + (((unsigned long long)w1 & 0xff) >> (sh & 0x3f)) * 8)))[(unsigned long long)src[2]] * g_c +
                                                   ((unsigned short*)(*(long long*)(t + (((unsigned long long)w2 & 0xff) >> (sh & 0x3f)) * 8)))[(unsigned long long)src[4]] * bc >>
                                               0xf &
                                           0xffff;
                             rc = 1;
-                            b_c = *(unsigned short*)(((long long*)png->unk2C0)[(((unsigned long long)v2 & 0xff) >> (sh & 0x3f))] + (unsigned long long)(v2 >> 8) * 2);
+                            b_c = *(unsigned short*)(((long long*)png->unk2C0)[(((unsigned long long)pixelSum & 0xff) >> (sh & 0x3f))] + (unsigned long long)(pixelSum >> 8) * 2);
                         }
                         *row = b_c >> 8;
                         row[1] = b_c;

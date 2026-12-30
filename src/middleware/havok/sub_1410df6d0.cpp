@@ -60,9 +60,10 @@ extern "C" void hkpCharacterRigidBodyListener_processVerticalContactPoints(void*
 extern "C" void sub_1410dfb20(void* a, char* b, hkpCharacterRigidBody* c);
 
 struct Opaque_1410df6d0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned __int64 sub_1410df6d0(Opaque_1410df6d0_a1* a1, hkpWorld* a2, hkpCharacterRigidBody* characterRB) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned __int64 sub_1410df6d0(Opaque_1410df6d0_a1* listener /* src: GUESS (medium) */, hkpWorld* world /* src: GUESS (medium) */, hkpCharacterRigidBody* characterRB) {
     unsigned __int64 result;
-    unsigned* cnt = (unsigned*)&a2->criticalOperationsLockCount;
+    unsigned* cnt = (unsigned*)&world->criticalOperationsLockCount;
     ++*cnt;
     Struct_1410df6d0_value* value = (Struct_1410df6d0_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410df6d0_cur* cur = (Struct_1410df6d0_cur*)value->unk08;
@@ -73,24 +74,24 @@ extern "C" unsigned __int64 sub_1410df6d0(Opaque_1410df6d0_a1* a1, hkpWorld* a2,
         value->unk08 = &cur->unk10;
     }
     char* junk;
-    hkpCharacterRigidBodyListener_processVerticalContactPoints(a1, characterRB, junk, (char*)value);
-    sub_1410dfb20(a1, (char*)a2, characterRB);
+    hkpCharacterRigidBodyListener_processVerticalContactPoints(listener, characterRB, junk, (char*)value);
+    sub_1410dfb20(listener, (char*)world, characterRB);
     result = (unsigned __int64)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410df6d0_v11* v11 = (Struct_1410df6d0_v11*)result;
-    Struct_1410df6d0_cur2* cur2 = (Struct_1410df6d0_cur2*)v11->unk08;
-    if ((char*)cur2 < (char*)v11->unk18) {
+    Struct_1410df6d0_v11* monitorRec = (Struct_1410df6d0_v11*)result;
+    Struct_1410df6d0_cur2* cur2 = (Struct_1410df6d0_cur2*)monitorRec->unk08;
+    if ((char*)cur2 < (char*)monitorRec->unk18) {
         cur2->unk00 = str_Et;
         result = __rdtsc();
         cur2->unk08 = result;
-        v11->unk08 = &cur2->unk10;
+        monitorRec->unk08 = &cur2->unk10;
     }
     bool zf = (*cnt)-- == 1;
-    if (zf && !*((char*)&a2->blockExecutingPendingOperations)) {
-        if (a2->pendingOperationsCount)
-            hkpWorld_executePendingOperations((char*)a2);
-        if (a2->pendingOperationQueueCount == 1) {
-            if (a2->pendingBodyOperationsCount)
-                hkpWorld_executePendingBodyOperations((char*)a2);
+    if (zf && !*((char*)&world->blockExecutingPendingOperations)) {
+        if (world->pendingOperationsCount)
+            hkpWorld_executePendingOperations((char*)world);
+        if (world->pendingOperationQueueCount == 1) {
+            if (world->pendingBodyOperationsCount)
+                hkpWorld_executePendingBodyOperations((char*)world);
         }
     }
     return result;

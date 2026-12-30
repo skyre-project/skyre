@@ -2,8 +2,9 @@
 // sub_1410d0b00: calls sub_1410e6e20(buf, 0) on a 39-qword stack buffer and returns buf[0].
 extern "C" void hkpCompressedMeshShape_ctor_e6e20(void*, int);  // 1410e6e20
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1410d0b00(void) {
-    long long v1[39];
-    hkpCompressedMeshShape_ctor_e6e20(v1, 0);
-    return v1[0];
+    long long shapeStorage[39];
+    hkpCompressedMeshShape_ctor_e6e20(shapeStorage, 0);
+    return shapeStorage[0];
 }

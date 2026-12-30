@@ -5,10 +5,10 @@
 
 extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
 
-extern "C" char* sub_140c5b010(hkDataArray__Value* element /* src: GUESS (medium) */, char* a2) {
+extern "C" char* sub_140c5b010(hkDataArray__Value* element /* src: GUESS (medium) */, char* outRef /* src: GUESS (medium) */) {
     hkDataArrayImpl* inner = (hkDataArrayImpl*)element->unk00;
     unsigned v = element->unk08;
     char* r = (char*)inner->asObject(v);
-    hkRefPtr_ctor(a2, r);
-    return a2;
+    hkRefPtr_ctor(outRef, r);
+    return outRef;
 }

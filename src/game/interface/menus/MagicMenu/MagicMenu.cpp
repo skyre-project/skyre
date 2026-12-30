@@ -220,8 +220,8 @@ extern "C" bool MagicFavorites_IsFavorite(void* self, long long a2);  // 1409512
 extern "C" void MagicMenu_RestoreIndices(IMenu* self);  // 1409547b0
 extern "C" void* SpendSoulCallback_delete(void* self, char deleteFlags);  // 140956770
 extern "C" void MagicItemList_Clear(void* self);  // 140956980
-extern "C" long long MagicItemList_GetSelectedItem(char* a1);  // 140956c10
-extern "C" unsigned int MagicFavoriteEntry_GetFilterFlag(MagicFavoriteEntry* a1);  // 140956d10
+extern "C" long long MagicItemList_GetSelectedItem(char* menuList);  // 140956c10
+extern "C" unsigned int MagicFavoriteEntry_GetFilterFlag(MagicFavoriteEntry* favoriteEntry);  // 140956d10
 extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
 extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
 extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* self, void** a2);  // 140966cc0

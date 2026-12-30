@@ -17,6 +17,7 @@ extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void sub_140b0f6f0(void* a, void* b);
 extern "C" void hkbFootIkModifier_Leg_assign(void* a, void* b);  // 140b0f5d0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140b0aaf0(hkbFootIkModifier* footIkModifier /* src: GUESS (medium) */, char* mod /* name src: FO4_PDB */) {
     hkbFootIkModifier* self = footIkModifier;
     hkbFootIkModifier* src = (hkbFootIkModifier*)mod;
@@ -56,10 +57,10 @@ extern "C" void* sub_140b0aaf0(hkbFootIkModifier* footIkModifier /* src: GUESS (
     int capacity = (int)(unsigned int)footIkModifier->legs.capacityAndFlags & 0x3FFFFFFF;
     if (capacity < size) {
         int doubledCapacity = 2 * capacity;
-        int v10 = size;
+        int newCapacity = size;
         if (size < doubledCapacity)
-            v10 = doubledCapacity;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (unsigned long long*)&footIkModifier->legs.data, v10, 0xA0);
+            newCapacity = doubledCapacity;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (unsigned long long*)&footIkModifier->legs.data, newCapacity, 0xA0);
     }
     int lastRemovedLeg = unk88 - size - 1;
     long long remaining = lastRemovedLeg;
@@ -83,14 +84,14 @@ extern "C" void* sub_140b0aaf0(hkbFootIkModifier* footIkModifier /* src: GUESS (
             --copiesLeft;
         } while (copiesLeft);
     }
-    char* v17 = (char*)(0xA0LL * curSize) + (long long)(*unk80);
+    char* legCursor = (char*)(0xA0LL * curSize) + (long long)(*unk80);
     if (size - curSize > 0) {
         long long legOffset = (long long)src->legs.data - (long long)(*unk80);
         unsigned long long newLegsLeft = (unsigned)(size - curSize);
         do {
-            if (v17)
-                hkbFootIkModifier_Leg_assign(v17, (char*)(legOffset + (long long)v17));
-            v17 += 0xA0;
+            if (legCursor)
+                hkbFootIkModifier_Leg_assign(legCursor, (char*)(legOffset + (long long)legCursor));
+            legCursor += 0xA0;
             --newLegsLeft;
         } while (newLegsLeft);
     }

@@ -12,6 +12,7 @@ extern "C" void _invalid_parameter_noinfo_noreturn();
 
 typedef void (*FreeFn)(void*, unsigned long long);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a7c090(Struct_140a7c090* self) {
     long long unk20 = self->unk20;
     if (unk20) {
@@ -24,9 +25,9 @@ extern "C" void sub_140a7c090(Struct_140a7c090* self) {
     unsigned long long unk10 = self->unk10;
     while (unk10) {
         --unk10;
-        long long v4 = ((long long*)self->unk08)[unk10];
-        if (v4)
-            ((FreeFn)operator_delete_sized)((void*)v4, 16);
+        long long ptrSlot = ((long long*)self->unk08)[unk10];
+        if (ptrSlot)
+            ((FreeFn)operator_delete_sized)((void*)ptrSlot, 16);
     }
     long long unk08 = self->unk08;
     if (unk08) {

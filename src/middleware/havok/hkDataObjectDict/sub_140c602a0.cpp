@@ -15,17 +15,17 @@ struct Struct_140c602a0_tbl_el {
 extern "C" void hkDataObjectDict_writeAccess(char* a, char* b, void* c, unsigned int d);  // 140c5f220
 
 struct Opaque_140c602a0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140c602a0(hkDataObjectDict* a1, Opaque_140c602a0_a2* handle /* name src: FO4_PDB */, short r /* name src: FO4_PDB */) {
+extern "C" char* sub_140c602a0(hkDataObjectDict* self /* src: GUESS (high) */, Opaque_140c602a0_a2* handle /* name src: FO4_PDB */, short r /* name src: FO4_PDB */) {
     struct Out {
         void* p;
         int v;
         int pad;
     };  // 0x10 at rsp+0x20 (callee writes qword +0, dword +8)
     Out out;
-    hkDataObjectDict_writeAccess((char*)a1, (char*)&out, handle, 3);
+    hkDataObjectDict_writeAccess((char*)self, (char*)&out, handle, 3);
     int bits = (int)r << 0x10;
     long long idx = out.v;
-    char* tbl = (char*)a1->unk18;
+    char* tbl = (char*)self->unk18;
     ((Struct_140c602a0_tbl_el*)tbl)[idx].unk08 = bits;
     return tbl;
 }

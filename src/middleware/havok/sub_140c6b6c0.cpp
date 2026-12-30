@@ -45,7 +45,7 @@ struct Struct_140c6b6c0_details {
 static_assert(sizeof(Struct_140c6b6c0_details) == 0x14, "Struct_140c6b6c0_details layout");
 }
 extern "C" char DAT_1420bce00[];
-extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
+extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 buffer, unsigned int a3);  // 140aa3b30
 extern "C" void hkDataObject_getClass(void* a, char* b);  // 140c5ae00
 extern "C" void Writer_MemberWriteFlags_fromBytes(char* a, char* b, unsigned c);  // 140c6bc60
 extern "C" void hkDataClass_dtor();  // 140c5b3e0
@@ -64,21 +64,22 @@ struct Vec {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c6b6c0(Struct_140c6b6c0_a1* self /* src: GUESS (medium) */, hkDataObject* obj /* src: FO4_PDB */ /* name src: FO4_PDB */, Struct_140c6b6c0_details* details /* name src: FO4_PDB */) {
     Vec a;
     Vec b;
     char memberValue[16];
-    __int64 v27;
-    int v26;
+    __int64 classHandle;
+    int allocBytes;
 
-    hkDataObject_getClass(obj, (char*)&v27);
-    int n = ((int (*)(char*))hkDataClass_getNumMembers)((char*)&v27);
+    hkDataObject_getClass(obj, (char*)&classHandle);
+    int n = ((int (*)(char*))hkDataClass_getNumMembers)((char*)&classHandle);
     Writer_MemberWriteFlags_ctor((char*)&a, n);
 
     __int64 bitFieldStart = self->unk68 + details->unk10;
-    int v9 = ((a.count + 7) & ~7) / 8;
-    ((void (*)(char*, char*, int))hkOArchive_writeRaw)((char*)self, (char*)bitFieldStart, v9);
-    Writer_MemberWriteFlags_fromBytes((char*)&a, (char*)bitFieldStart, v9);
+    int bitBytes = ((a.count + 7) & ~7) / 8;
+    ((void (*)(char*, char*, int))hkOArchive_writeRaw)((char*)self, (char*)bitFieldStart, bitBytes);
+    Writer_MemberWriteFlags_fromBytes((char*)&a, (char*)bitFieldStart, bitBytes);
 
     b.cap = 0x80000000;
     b.data = 0;
@@ -86,9 +87,9 @@ extern "C" void sub_140c6b6c0(Struct_140c6b6c0_a1* self /* src: GUESS (medium) *
     int curN = n;
     char* data;
     if (n) {
-        v26 = 0x30 * n;
-        data = (char*)((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufAlloc(&v26);
-        curN = v26 / 0x30;
+        allocBytes = 0x30 * n;
+        data = (char*)((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufAlloc(&allocBytes);
+        curN = allocBytes / 0x30;
     } else {
         data = 0;
     }
@@ -113,7 +114,7 @@ extern "C" void sub_140c6b6c0(Struct_140c6b6c0_a1* self /* src: GUESS (medium) *
         } while (i);
     }
 
-    hkDataClass_getAllMemberInfo((char*)&v27, (char*)&b);
+    hkDataClass_getAllMemberInfo((char*)&classHandle, (char*)&b);
 
     if (n > 0) {
         __int64 i = 0;
@@ -139,5 +140,5 @@ extern "C" void sub_140c6b6c0(Struct_140c6b6c0_a1* self /* src: GUESS (medium) *
 
     a.data = 0;
     a.cap = 0x80000000;
-    ((void (*)(char*))hkDataClass_dtor)((char*)&v27);
+    ((void (*)(char*))hkDataClass_dtor)((char*)&classHandle);
 }

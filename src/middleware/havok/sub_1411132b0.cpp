@@ -8,13 +8,14 @@ extern "C" void* hkgpConvexHull_dtor_f0f00(void*);  // 1410f0f00
 
 struct Opaque_1411132b0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1411132b0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1411132b0(Opaque_1411132b0_a1* points, Opaque_1411132b0_a2* geometryOut /* src: GUESS (medium) */) {
     unsigned long long config[2];
-    unsigned long long v6[7];
-    hkgpConvexHull_ctor(v6);
+    unsigned long long hullObj[7];
+    hkgpConvexHull_ctor(hullObj);
     hkgpConvexHull_BuildConfig_ctor(config);
     ((unsigned char*)config)[0] = 1;
-    if (hkgpConvexHull_build_f1130(v6, points, config) != -1)
-        hkgpConvexHull_generateGeometry(v6, 1, geometryOut);
-    return hkgpConvexHull_dtor_f0f00(v6);
+    if (hkgpConvexHull_build_f1130(hullObj, points, config) != -1)
+        hkgpConvexHull_generateGeometry(hullObj, 1, geometryOut);
+    return hkgpConvexHull_dtor_f0f00(hullObj);
 }

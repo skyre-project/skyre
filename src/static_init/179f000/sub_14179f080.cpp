@@ -16,11 +16,12 @@ struct SettingGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14179f080(void) {
     SettingGuard g = { fLookGraphY1_Controls_Setting };
     *(void**)fLookGraphY1_Controls_Setting = (void*)SettingT_INISettingCollection_vftable;
-    INISettingCollection* v0 = (INISettingCollection*)SettingT_INISettingCollection_InitCollection();
-    v0->RemoveSetting((void*)fLookGraphY1_Controls_Setting);
+    INISettingCollection* iniCollection = (INISettingCollection*)SettingT_INISettingCollection_InitCollection();
+    iniCollection->RemoveSetting((void*)fLookGraphY1_Controls_Setting);
 }
 
 #pragma comment(linker, "/include:sub_14019d780")

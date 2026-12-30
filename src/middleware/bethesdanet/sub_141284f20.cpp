@@ -34,7 +34,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned lo
 extern "C" void* sub_141281400(void* a1p, char* a2, char* a3);
 extern "C" void DestroyObject_84e30(void*** a);  // 141284e30
 // a3/a4 are the two 64-bit fields obj[0] and obj[3] (retail: mov r8,[r8] / mov r9,[r8+0x18]), not ints.
-extern "C" void* bnet_StartChunkedDownload(void* a1, void* a2, uint64_t a3, uint64_t a4, void* a5);  // 1412ef510
+extern "C" void* bnet_StartChunkedDownload(void* self, void* out, uint64_t a3, uint64_t a4, void* factory);  // 1412ef510
 
 namespace {
 struct RefBlock {
@@ -79,7 +79,7 @@ __forceinline void ReleaseRef(RefBlock* r) {
 }
 }  // namespace
 
-extern "C" void* sub_141284f20(void* a1, char* a2, Struct_141284f20_a3* a3) {
+extern "C" void* sub_141284f20(void* owner /* src: GUESS (low) */, char* requestText /* src: GUESS (low) */, Struct_141284f20_a3* source /* src: GUESS (low) */) {
     if (MemoryManager_Instance_uiinitFence != 2) {
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
@@ -90,11 +90,11 @@ extern "C" void* sub_141284f20(void* a1, char* a2, Struct_141284f20_a3* a3) {
         rb->vtbl = vtbl_141ad19f0;
         FuncCopy fc;
         fc.fn = nullptr;
-        void* f = a3->unk38;
+        void* f = source->unk38;
         if (f) {
             fc.fn = (*(void* (**)(void*, char*))(*(void***)f))(f, fc.buf);
         }
-        sub_141281400(((Struct_141284f20_rb*)rb)->unk10, a2, fc.buf);
+        sub_141281400(((Struct_141284f20_rb*)rb)->unk10, requestText, fc.buf);
     } else {
         rb = nullptr;
     }
@@ -124,7 +124,7 @@ extern "C" void* sub_141284f20(void* a1, char* a2, Struct_141284f20_a3* a3) {
     cb.f_470[0] = 0;
     cb.vtbl = vtbl_141ad1568;
 
-    bnet_StartChunkedDownload(a2, a1, obj[0], obj[3], &cb);
+    bnet_StartChunkedDownload(requestText, owner, obj[0], obj[3], &cb);
 
     ReleaseRef(cb.f_30);
 
@@ -135,11 +135,11 @@ extern "C" void* sub_141284f20(void* a1, char* a2, Struct_141284f20_a3* a3) {
 
     ReleaseRef(rb);
 
-    void* f2 = a3->unk38;
+    void* f2 = source->unk38;
     if (f2) {
-        (*(void (**)(void*, bool))(*(char**)f2 + 0x20))(f2, f2 != (void*)a3);
-        a3->unk38 = nullptr;
+        (*(void (**)(void*, bool))(*(char**)f2 + 0x20))(f2, f2 != (void*)source);
+        source->unk38 = nullptr;
     }
 
-    return a1;
+    return owner;
 }

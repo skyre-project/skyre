@@ -11,7 +11,7 @@ extern "C" char* bnet_Url_ctor(void* self, const void* text);
 extern "C" void bnet_Url_AppendPath(void* self, const char* s);
 extern "C" void bnet_Url_AppendQuery(void* a1, const void* text, void* list);
 extern "C" void ListWriter_EndList(void* self);
-extern "C" void bnet_QueryArray_Open(void* a1);
+extern "C" void bnet_QueryArray_Open(void* self);
 extern "C" void bnet_Url_AppendListItem(void* a1, void* a2, unsigned char a3);
 extern "C" unsigned char DAT_141b0fde6;
 extern "C" void* DAT_143356368;

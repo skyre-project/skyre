@@ -48,22 +48,22 @@ struct SmallBuf {
 };
 }
 
-extern "C" long long* sub_1413a3680(long long* a1, long long* session /* src: GUESS (low) */, long long a3, const char* text /* src: GUESS (medium) */, char* a5, long long* a6) {
+extern "C" long long* sub_1413a3680(long long* self /* src: GUESS (medium) */, long long* session /* src: GUESS (low) */, long long creditAmount /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */, char* globalFlag /* src: GUESS (medium) */, long long* source /* src: GUESS (medium) */) {
     try {
-        bnet_Request_ctor_d39a0(a1, 0x13, str_walletServerlessDebit, 1, 0, 0);
-        *a1 = (long long)bnet_Wallet_ServerlessRequest_Base_vftable;
-        void* w = a1 + 0x43f7;
+        bnet_Request_ctor_d39a0(self, 0x13, str_walletServerlessDebit, 1, 0, 0);
+        *self = (long long)bnet_Wallet_ServerlessRequest_Base_vftable;
+        void* w = self + 0x43f7;
         JsonWriter_ctor_ffec0(w);
-        a1[0x4605] = a6[0];
-        a1[0x4606] = a6[1];
-        a6[0] = 0;
-        a6[1] = 0;
-        a1[0x4607] = 0;
-        bnet_Request_AddAgentHeader_a2e00(a1);
+        self[0x4605] = source[0];
+        self[0x4606] = source[1];
+        source[0] = 0;
+        source[1] = 0;
+        self[0x4607] = 0;
+        bnet_Request_AddAgentHeader_a2e00(self);
         const void* accept = wstr_ApplicationJson;
-        bnet_Request_AddHeader_49740(a1, wstr_Accept, &accept);
-        *a1 = (long long)DAT_141b02120;
-        bnet_Request_AddStandardHeaders(a1);
+        bnet_Request_AddHeader_49740(self, wstr_Accept, &accept);
+        *self = (long long)DAT_141b02120;
+        bnet_Request_AddStandardHeaders(self);
         long long sp[2] = {0, 0};
         Ctrl* c = (Ctrl*)session[1];
         if (c) {
@@ -72,9 +72,9 @@ extern "C" long long* sub_1413a3680(long long* a1, long long* session /* src: GU
         }
         sp[0] = session[0];
         sp[1] = (long long)c;
-        bnet_Request_AddSessionToken(a1, sp, 0);
-        sub_1413d4070(a1);
-        bnet_Request_AddHeader_d4050(a1, str_ApplicationJson);
+        bnet_Request_AddSessionToken(self, sp, 0);
+        sub_1413d4070(self);
+        bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
         JsonWriter_BeginObject(w);
         JsonWriter_BeginMember(w);
         JsonWriter_WriteKey(w, str_currencyExternalId);
@@ -86,9 +86,9 @@ extern "C" long long* sub_1413a3680(long long* a1, long long* session /* src: GU
         FixedString_Append_8b8d0(w, sv);
         if (tmp.data && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(tmp.data);
-        JsonWriter_WriteNumberMember(w, str_amount, a3);
-        if (a5[1])
-            JsonWriter_WriteKeyAndText(w, str_globalWallet, a5[0] ? str_true : str_false);
+        JsonWriter_WriteNumberMember(w, str_amount, creditAmount);
+        if (globalFlag[1])
+            JsonWriter_WriteKeyAndText(w, str_globalWallet, globalFlag[0] ? str_true : str_false);
         JsonWriter_EndObject(w);
         Ctrl* cb = (Ctrl*)session[1];
         if (cb) {
@@ -98,8 +98,8 @@ extern "C" long long* sub_1413a3680(long long* a1, long long* session /* src: GU
                     ((void (*)(void*))cb->vt[1])(cb);
             }
         }
-        if (a5[1])
-            a5[1] = 0;
-        return a1;
+        if (globalFlag[1])
+            globalFlag[1] = 0;
+        return self;
     } catch (...) { throw; }
 }

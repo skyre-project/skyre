@@ -60,20 +60,21 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" void* bnet_Url_Url_WithFlags(void* buf, const char* s, char c);  // 1413e59d0
 extern "C" void bnet_Wallet_ListWalletsRequest_Base_ctor(void* self, int id, void* p, int z, const wchar_t* w, bool b1, bool b2);  // 14139f230
 
-extern "C" unsigned long long* sub_14139f2e0(unsigned long long* self, unsigned long long* pair /* src: GUESS (low) */, Vec* val /* src: GUESS (low) */, unsigned char* flag /* src: GUESS (low) */, const wchar_t* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long* sub_14139f2e0(unsigned long long* self, unsigned long long* pair /* src: GUESS (low) */, Vec* val /* src: GUESS (low) */, unsigned char* flag /* src: GUESS (low) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     char ch;
     char hasFlag;
     volatile int cleanupState = 0;
-    unsigned long long v27[506];
-    SP v20;
+    unsigned long long urlBuffer[506];
+    SP sessionToken;
     Vec vector;
     hasFlag = flag[1];
     if (hasFlag)
         ch = flag[0];
-    v20.p = &ch;
+    sessionToken.p = &ch;
     vector = *val;
     Vec vectorCopy = vector;
-    Struct_14139f2e0_v9* urlWithFlags = (Struct_14139f2e0_v9*)bnet_Url_Url_WithFlags(v27, "/wallet/user_wallets", 0x26);
+    Struct_14139f2e0_v9* urlWithFlags = (Struct_14139f2e0_v9*)bnet_Url_Url_WithFlags(urlBuffer, "/wallet/user_wallets", 0x26);
     cleanupState = 1;
     Struct_14139f2e0_v10* unk70 = (Struct_14139f2e0_v10*)vectorCopy.p;
     unsigned char* systemsEnd = vectorCopy.p + 0x70 * vectorCopy.n;
@@ -82,40 +83,40 @@ extern "C" unsigned long long* sub_14139f2e0(unsigned long long* self, unsigned 
             void* unk20 = ((Struct_14139f2e0_v10_2*)unk70)->unk20;
             if (unk70->unk10 != *(unsigned long long*)unk70)
                 unk20 = *(void**)unk70;
-            bnet_Url_AppendParameter(v27, "currency_external_id", unk20);
+            bnet_Url_AppendParameter(urlBuffer, "currency_external_id", unk20);
             unk70 = (Struct_14139f2e0_v10*)((Struct_14139f2e0_v10_2*)unk70)->unk70;
         } while ((unsigned char*)unk70 != systemsEnd);
     }
     if (hasFlag) {
-        const char* v13 = "false";
+        const char* boolText = "false";
         if (ch)
-            v13 = "true";
-        bnet_Url_AppendParameter(v27, "global_wallet", (void*)v13);
+            boolText = "true";
+        bnet_Url_AppendParameter(urlBuffer, "global_wallet", (void*)boolText);
     }
     hasFlag = 0;
-    void* v14 = (void*)((unsigned long long*)urlWithFlags)[0];
+    void* urlText = (void*)((unsigned long long*)urlWithFlags)[0];
     if (((unsigned long long*)urlWithFlags)[2] == ((unsigned long long*)urlWithFlags)[0])
-        v14 = &urlWithFlags->unk20;
-    bnet_Wallet_ListWalletsRequest_Base_ctor(self, 0x13, v14, 0, a5, false, false);
-    if (v27[0]) {
+        urlText = &urlWithFlags->unk20;
+    bnet_Wallet_ListWalletsRequest_Base_ctor(self, 0x13, urlText, 0, contentType, false, false);
+    if (urlBuffer[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            g_bnet_ModDetails_dtor_ptr((void*)v27[0]);
-        v27[0] = 0;
-        v27[1] = 0;
-        v27[2] = 0;
+            g_bnet_ModDetails_dtor_ptr((void*)urlBuffer[0]);
+        urlBuffer[0] = 0;
+        urlBuffer[1] = 0;
+        urlBuffer[2] = 0;
     }
     *(void**)self = DAT_141b01680;
     bnet_Request_AddStandardHeaders(self);
-    v20.p = 0;
-    v20.rc = 0;
+    sessionToken.p = 0;
+    sessionToken.rc = 0;
     unsigned long long controlBlock = pair[1];
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
         controlBlock = pair[1];
     }
-    v20.p = (void*)pair[0];
-    v20.rc = (RC*)controlBlock;
-    bnet_Request_AddSessionToken((Client*)self, v20, false);
+    sessionToken.p = (void*)pair[0];
+    sessionToken.rc = (RC*)controlBlock;
+    bnet_Request_AddSessionToken((Client*)self, sessionToken, false);
     sub_1413d4070();
     RC* releasedBlock = (RC*)pair[1];
     if (releasedBlock) {

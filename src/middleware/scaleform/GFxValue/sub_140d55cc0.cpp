@@ -51,9 +51,10 @@ extern "C" long long GFx_SpriteGetTarget(GASFnCall* self);  // 140d606c0
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" char DAT_141a2b280[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d55cc0(GASFnCall* fnCall) {
     Struct_140d55cc0_result* result = (Struct_140d55cc0_result*)GFx_SpriteGetTarget(fnCall);
-    Struct_140d55cc0_v3* v3 = (Struct_140d55cc0_v3*)result;
+    Struct_140d55cc0_v3* spriteChar = (Struct_140d55cc0_v3*)result;
     unsigned frameNumber;
     long long labelText;
     bool r;
@@ -63,18 +64,18 @@ extern "C" long long sub_140d55cc0(GASFnCall* fnCall) {
     if (fnCall->NArgs < 1) {
         Struct_140d55cc0_v4* characterHandle = (Struct_140d55cc0_v4*)result->unkD0;
         if (!characterHandle)
-            characterHandle = (Struct_140d55cc0_v4*)GFxASCharacter_CreateCharacterHandle((long long*)v3);
-        return GFxLogBase_GFxCharacter_LogScriptError((char*)&v3->unk18, (long long)str_ErrorGFxSpriteGotoAndPlayNeedsOneArg, *(const char**)characterHandle->unk18);
+            characterHandle = (Struct_140d55cc0_v4*)GFxASCharacter_CreateCharacterHandle((long long*)spriteChar);
+        return GFxLogBase_GFxCharacter_LogScriptError((char*)&spriteChar->unk18, (long long)str_ErrorGFxSpriteGotoAndPlayNeedsOneArg, *(const char**)characterHandle->unk18);
     }
-    char* v5 = GASFnCall_Arg((char*)fnCall, 0);
+    char* labelOrFrame = GASFnCall_Arg((char*)fnCall, 0);
     long long environment = (long long)fnCall->Env;
     frameNumber = 0xFFFFFFFF;
-    if (*v5 != 5) {
-        frameNumber = GASValue_ToUInt32(v5, environment) - 1;
+    if (*labelOrFrame != 5) {
+        frameNumber = GASValue_ToUInt32(labelOrFrame, environment) - 1;
         goto LABEL_13;
     }
-    GASValue_ToStringImpl(v5, &labelText, environment, -1, 0);
-    r = (*(bool (**)(char*, long long, unsigned*, bool))(*(char**)v3 + 0x280))((char*)v3, *(long long*)labelText, &frameNumber, true);
+    GASValue_ToStringImpl(labelOrFrame, &labelText, environment, -1, 0);
+    r = (*(bool (**)(char*, long long, unsigned*, bool))(*(char**)spriteChar + 0x280))((char*)spriteChar, *(long long*)labelText, &frameNumber, true);
     result = (Struct_140d55cc0_result*)r;
     object = (Struct_140d55cc0_v8*)labelText;
     if (r) {
@@ -86,6 +87,6 @@ extern "C" long long sub_140d55cc0(GASFnCall* fnCall) {
         GASStringNode_ReleaseNode((Obj*)object);
     return (long long)result;
 LABEL_13:
-    (*(void (**)(char*, unsigned))(*(char**)v3 + 0x288))((char*)v3, frameNumber);
-    return (*(long long (**)(char*, int))(*(char**)v3 + 0x290))((char*)v3, 1);
+    (*(void (**)(char*, unsigned))(*(char**)spriteChar + 0x288))((char*)spriteChar, frameNumber);
+    return (*(long long (**)(char*, int))(*(char**)spriteChar + 0x290))((char*)spriteChar, 1);
 }

@@ -31,12 +31,12 @@ struct ScopedHolder {
 };
 }
 
-extern "C" void* sub_1412efa10(void* a1, void* download /* src: GUESS (medium) */, void* a3, void* callback /* src: GUESS (medium) */) {
+extern "C" void* sub_1412efa10(void* self /* src: GUESS (medium) */, void* download /* src: GUESS (medium) */, void* a3, void* callback /* src: GUESS (medium) */) {
     void** mem = (void**)g_bnet_ModDetails_dtor_pItem(0x23040);
     ScopedHolder h;
     h.ptr = bnet_DownloadToFileRequest_ctor_78090(mem, download, a3, callback);
     h.deleter = bnet_DeleteObject_ede90;
     Struct_1412efa10_ctx* ctx = (Struct_1412efa10_ctx*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest(ctx->unk1A70, a1, &h);
-    return a1;
+    bnet_Network_StartRequest(ctx->unk1A70, self, &h);
+    return self;
 }

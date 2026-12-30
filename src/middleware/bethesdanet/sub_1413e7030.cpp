@@ -16,16 +16,16 @@ extern "C" int bnet_JsonNode_Find(void* json, void* str, unsigned long long* out
 extern "C" void FixedString_Append_bae20(unsigned long long* self, const char* text, unsigned long long length);  // 1413bae20
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" int sub_1413e7030(void* object /* src: GUESS (low) */, void* str /* src: GUESS (medium) */, Struct_1413e7030_a3* a3) {
+extern "C" int sub_1413e7030(void* object /* src: GUESS (low) */, void* str /* src: GUESS (medium) */, Struct_1413e7030_a3* dest /* src: GUESS (medium) */) {
     unsigned long long out[2] = {0, 0};
     int r = bnet_JsonNode_Find(object, str, out, 1);
     if (r == 0) {
         unsigned long long stringStart = out[0];
         unsigned long long length = out[1];
-        ((unsigned long long*)a3)[3] = 0;
-        *(unsigned char*)&a3->unk20 = r;
-        ((unsigned long long*)a3)[1] = ((unsigned long long*)a3)[0];
-        FixedString_Append_bae20((unsigned long long*)a3, (const char*)stringStart, length);
+        ((unsigned long long*)dest)[3] = 0;
+        *(unsigned char*)&dest->unk20 = r;
+        ((unsigned long long*)dest)[1] = ((unsigned long long*)dest)[0];
+        FixedString_Append_bae20((unsigned long long*)dest, (const char*)stringStart, length);
         return 0;
     }
     return r;

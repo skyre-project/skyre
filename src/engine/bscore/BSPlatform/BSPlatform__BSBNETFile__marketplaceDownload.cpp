@@ -99,7 +99,7 @@ extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char*
 extern "C" void** BSAsyncRequestBase_ctor(BSPlatform__BSAsyncRequestBase* self, void** initArg);  // 1412b1fc0
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" unsigned long long sub_1412b71a0();
-extern "C" long long BSPlatform_Mods_Telemetry_SendBinaryDownloadBeginEvent(void** a1, char* a2);  // 1412b9fa0
+extern "C" long long BSPlatform_Mods_Telemetry_SendBinaryDownloadBeginEvent(void** owner, char* a2);  // 1412b9fa0
 extern "C" __declspec(noreturn) void std_Xbad_function_call();
 extern "C" char DAT_141b58020[];
 extern "C" char vtbl_141ad3e98[];

@@ -34,40 +34,41 @@ struct TagScope {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140147dc0(Struct_140147dc0_a1* a1) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned int sub_140147dc0(Struct_140147dc0_a1* mapTable /* src: GUESS (low) */) {
     TagScope tag;
-    unsigned char bp = a1->unk110 != 0;
-    if (a1->unk110) {
+    unsigned char bp = mapTable->unk110 != 0;
+    if (mapTable->unk110) {
         unsigned idx = 0;
-        unsigned n = a1->unk120;
+        unsigned n = mapTable->unk120;
         void** node = nullptr;
         if (n) {
             while (1) {
-                node = (void**)(((void**)a1->unk128)[idx]);
+                node = (void**)(((void**)mapTable->unk128)[idx]);
                 if (node) break;
                 idx++;
                 if (idx >= n) goto done;
             }
             do {
-                void* v9 = node[2];
+                void* entryItem = node[2];
                 if (node[0]) {
                     node = (void**)node[0];
                 } else {
-                    unsigned j = (*(unsigned(**)(void*, void*))(a1->unk118 + 8))((char*)&a1->unk118, node[1]) + 1;
-                    unsigned cnt = a1->unk120;
+                    unsigned j = (*(unsigned(**)(void*, void*))(mapTable->unk118 + 8))((char*)&mapTable->unk118, node[1]) + 1;
+                    unsigned cnt = mapTable->unk120;
                     if (j >= cnt) {
                         node = nullptr;
                     } else {
                         while (1) {
-                            node = (void**)(((void**)a1->unk128)[j]);
+                            node = (void**)(((void**)mapTable->unk128)[j]);
                             if (node) break;
                             j++;
                             if (j >= cnt) { node = nullptr; break; }
                         }
                     }
                 }
-                if (v9)
-                    bp &= (*(unsigned char (**)(void*, void*))(*(char**)a1 + 0x20))(a1, v9);
+                if (entryItem)
+                    bp &= (*(unsigned char (**)(void*, void*))(*(char**)mapTable + 0x20))(mapTable, entryItem);
             } while (node);
         }
     }

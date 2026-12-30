@@ -2,8 +2,8 @@
 // sub_1412db8a0: forwards (a1, 0x3000000000000, a2) to sub_1412daef0 and returns a1.
 extern "C" void bnet_MakeOperation_AndQueueCallback_daef0(void* self, unsigned long long flags, void* a2);  // 1412daef0
 
-extern "C" void* sub_1412db8a0(void* object /* src: GUESS (low) */, void* a2) {
+extern "C" void* sub_1412db8a0(void* object /* src: GUESS (low) */, void* callback /* src: GUESS (medium) */) {
     void* r = object;
-    bnet_MakeOperation_AndQueueCallback_daef0(object, 0x3000000000000ULL, a2);
+    bnet_MakeOperation_AndQueueCallback_daef0(object, 0x3000000000000ULL, callback);
     return r;
 }

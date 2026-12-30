@@ -104,12 +104,13 @@ struct GskWorkBuffer {
 };
 }
 
-extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* shapeRayCastInput /* src: GUESS (medium) */, unsigned char* a2, __m128* shapeRayCastOutput /* src: GUESS (medium) */, Struct_140c3b5c0_a4* a4) {
-    float v43;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* shapeRayCastInput /* src: GUESS (medium) */, unsigned char* hitFlag /* src: GUESS (medium) */, __m128* shapeRayCastOutput /* src: GUESS (medium) */, Struct_140c3b5c0_a4* castOut /* src: GUESS (medium) */) {
+    float hitFraction;
     if (shapeRayCastInput->planeEquations.size == 0) {
-        void* v8 = shapeRayCastInput->externalObject;
-        void (*v9)(void*, void*) = (void (*)(void*, void*))shapeRayCastInput->getFaceNormals;
-        if (!v8 || !v9) {
+        void* externalObj = shapeRayCastInput->externalObject;
+        void (*faceNormalsFn)(void*, void*) = (void (*)(void*, void*))shapeRayCastInput->getFaceNormals;
+        if (!externalObj || !faceNormalsFn) {
             uint64_t* tls = static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance));
             uint64_t cur = tls[1];
             if (cur < tls[3]) {
@@ -119,7 +120,7 @@ extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* shapeRayCastInpu
             }
             GskWorkBuffer work;
             work.field10 = 0;
-            unsigned char res = *hkpGsk_castRay(&work, &v43, shapeRayCastInput, shapeRayCastOutput, a4);
+            unsigned char res = *hkpGsk_castRay(&work, &hitFraction, shapeRayCastInput, shapeRayCastOutput, castOut);
             Struct_140c3b5c0_tls2* tls2 = (Struct_140c3b5c0_tls2*)(static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance)));
             uint64_t cur2 = tls2->unk08;
             if (cur2 < tls2->unk18) {
@@ -127,10 +128,10 @@ extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* shapeRayCastInpu
                 *(uint32_t*)&((Struct_140c3b5c0_unk08*)cur2)->unk08 = static_cast<uint32_t>(__rdtsc());
                 tls2->unk08 = cur2 + 0x10;
             }
-            *a2 = res;
-            return a2;
+            *hitFlag = res;
+            return hitFlag;
         }
-        v9(v8, (char*)&shapeRayCastInput->planeEquations);
+        faceNormalsFn(externalObj, (char*)&shapeRayCastInput->planeEquations);
     }
 
     uint64_t* tls = static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance));
@@ -144,7 +145,7 @@ extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* shapeRayCastInpu
     __m128 bestPlane = _mm_setzero_ps();
     int countM1 = shapeRayCastInput->planeEquations.size - 1;
     float maxEnter = -1.0f;
-    float minExit = a4->unk10;
+    float minExit = castOut->unk10;
 
     if (countM1 >= 0) {
         __m128 zero = _mm_setzero_ps();
@@ -164,8 +165,8 @@ extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* shapeRayCastInpu
             __m128 prod2 = _mm_mul_ps(plane, rayTo);
             __m128 sum2a = _mm_add_ss(_mm_shuffle_ps(prod2, prod2, 0xAA), w);
             __m128 sum2b = _mm_add_ss(_mm_shuffle_ps(prod2, prod2, 0x55), prod2);
-            v43 = _mm_cvtss_f32(_mm_add_ps(sum2a, sum2b));
-            float distTo = v43;
+            hitFraction = _mm_cvtss_f32(_mm_add_ps(sum2a, sum2b));
+            float distTo = hitFraction;
 
             if (distFrom < _mm_cvtss_f32(zero)) {
                 if (distTo >= _mm_cvtss_f32(zero)) {
@@ -196,10 +197,10 @@ extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* shapeRayCastInpu
         } while (idx >= 0);
 
         if (maxEnter >= _mm_cvtss_f32(zero)) {
-            int64_t hitIdx = a4->unk40;
-            a4->unk10 = maxEnter;
-            *reinterpret_cast<__m128*>(a4) = bestPlane;
-            ((uint32_t*)((Struct_140c3b5c0_a4_h*)a4)->unk20)[hitIdx] = 0xFFFFFFFF;
+            int64_t hitIdx = castOut->unk40;
+            castOut->unk10 = maxEnter;
+            *reinterpret_cast<__m128*>(castOut) = bestPlane;
+            ((uint32_t*)((Struct_140c3b5c0_a4_h*)castOut)->unk20)[hitIdx] = 0xFFFFFFFF;
 
             Struct_140c3b5c0_tlsHit* tlsHit = (Struct_140c3b5c0_tlsHit*)(static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance)));
             uint64_t curHit = tlsHit->unk08;
@@ -208,8 +209,8 @@ extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* shapeRayCastInpu
                 *(uint32_t*)&((Struct_140c3b5c0_unk08_2*)curHit)->unk08 = static_cast<uint32_t>(__rdtsc());
                 tlsHit->unk08 = curHit + 0x10;
             }
-            *a2 = 1;
-            return a2;
+            *hitFlag = 1;
+            return hitFlag;
         }
     }
 
@@ -222,6 +223,6 @@ miss:
         *reinterpret_cast<void**>(curMiss) = str_Et;
         tlsMiss->unk08 = curMiss + 0x10;
     }
-    *a2 = 0;
-    return a2;
+    *hitFlag = 0;
+    return hitFlag;
 }

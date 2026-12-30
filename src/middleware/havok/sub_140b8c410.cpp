@@ -54,26 +54,27 @@ struct ArrData;
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" unsigned int sub_140b8c410(Struct_140b8c410_a1* a1, unsigned char a2, double a3) {
-    Struct_140b8c410_p* p = (Struct_140b8c410_p*)a1->unk08;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140b8c410(Struct_140b8c410_a1* self /* src: GUESS (medium) */, unsigned char axisIdx /* src: GUESS (medium) */, double angleIn /* src: GUESS (medium) */) {
+    Struct_140b8c410_p* p = (Struct_140b8c410_p*)self->unk08;
     if (p->unk28 == (p->unk2C & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&p->unk20, 4);
     ((int*)p->unk20)[(p->unk28)++] = 0x15;
 
-    p = (Struct_140b8c410_p*)a1->unk08;
+    p = (Struct_140b8c410_p*)self->unk08;
     if (p->unk28 == (p->unk2C & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&p->unk20, 4);
-    __m128 v7 = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_castpd_ps(_mm_set_sd(a3)), _mm_setzero_ps()), _mm_setzero_ps());
-    ((int*)p->unk20)[(p->unk28)++] = a2;
+    __m128 angleVec = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_castpd_ps(_mm_set_sd(angleIn)), _mm_setzero_ps()), _mm_setzero_ps());
+    ((int*)p->unk20)[(p->unk28)++] = axisIdx;
 
-    Struct_140b8c410_q* q = (Struct_140b8c410_q*)a1->unk08;
+    Struct_140b8c410_q* q = (Struct_140b8c410_q*)self->unk08;
     Struct_140b8c410_b* b = (Struct_140b8c410_b*)&q->unk10;
     unsigned int r = q->unk18;
     if (r == (q->unk1C & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)b, 16);
-    *ARRAY_ELEMENT(__m128, (*(char**)b), (b->unk08)++) = v7;
+    *ARRAY_ELEMENT(__m128, (*(char**)b), (b->unk08)++) = angleVec;
 
-    Struct_140b8c410_p* s = (Struct_140b8c410_p*)a1->unk08;
+    Struct_140b8c410_p* s = (Struct_140b8c410_p*)self->unk08;
     s->unk04 += 0x40;
     ++s->unk08;
     s->unk0C += 2;

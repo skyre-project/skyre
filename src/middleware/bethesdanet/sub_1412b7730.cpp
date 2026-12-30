@@ -19,12 +19,12 @@ struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
-extern "C" unsigned sub_1412b7730(Struct_1412b7730_a1* a1) {
+extern "C" unsigned sub_1412b7730(Struct_1412b7730_a1* owner /* src: GUESS (medium) */) {
     try {
         void* f[2];
         f[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f[1] = a1;
-        return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)f, a1->unk08, 8u);
+        f[1] = owner;
+        return BSTArrayBase_AddUninitialized((unsigned*)&owner->unk10, (IAllocatorFunctor*)f, owner->unk08, 8u);
     } catch (...) {
         throw;
     }

@@ -18,13 +18,14 @@ extern "C" void BSTArray_dtor_85690(void*);  // 140585690
 extern "C" void bnet_SearchParams_dtor(void*);  // 141282420
 extern "C" void BSFixedString_Release(void);  // 140eb1100
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14133bf30(_Ref_count_obj* p) {
     Struct_14133bf30_rbx* rbx = (Struct_14133bf30_rbx*)&p->unk10;
     BSTArray_dtor_85690(&rbx->unk6C8);
     bnet_SearchParams_dtor(&rbx->unk48);
-    char* v3 = rbx->unk40;
-    if (v3) {
-        (*(void (**)(void*, bool))(*(char**)v3 + 0x20))(v3, v3 != (char*)&rbx->unk08);
+    char* heldRef = rbx->unk40;
+    if (heldRef) {
+        (*(void (**)(void*, bool))(*(char**)heldRef + 0x20))(heldRef, heldRef != (char*)&rbx->unk08);
         rbx->unk40 = 0;
     }
     ((void (*)(void*))BSFixedString_Release)(rbx);

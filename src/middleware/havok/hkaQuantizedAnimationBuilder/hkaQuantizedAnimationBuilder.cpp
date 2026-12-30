@@ -26,55 +26,56 @@ extern "C" __m128 DAT_141b5c730;
 extern "C" void** DAT_1420bce08;
 
 // sub_140c00340  name: hkaQuantizedAnimationBuilder::identifyRotations  // src: FO4_PDB (order: between 140c000f0 and 140c005d0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 659, here 606)
-// sub_140c00340: bound/frustum test and SIMD vector normalize, pushing to BSTArray a6 or a7
+// locals: src: GUESS (confidence: low) (named from their use)
+// sub_140c00340: bound/frustum test and SIMD vector normalize, pushing to BSTArray normalsOut or pairsOut
 // static
-void hkaQuantizedAnimationBuilder::identifyRotations(uint16_t a1, uint16_t a2, const float* a3, const float* a4, float a5, void* a6__p, void* a7__p) {
+void hkaQuantizedAnimationBuilder::identifyRotations(uint16_t firstBone /* src: GUESS (low) */, uint16_t secondBone /* src: GUESS (low) */, const float* transforms /* src: GUESS (low) */, const float* bounds /* src: GUESS (low) */, float tolerance /* src: GUESS (low) */, void* a6__p, void* a7__p) {
     SKD_FN(140c00340);
-    ArrData* a6 = (ArrData*)a6__p;
-    ArrData* a7 = (ArrData*)a7__p;
+    ArrData* normalsOut = (ArrData*)a6__p;
+    ArrData* pairsOut = (ArrData*)a7__p;
     bool over = false;
     ptrdiff_t i = 0;
     uint8_t f0[4] = {0, 0, 0, 0};
     uint8_t f1[4] = {0, 0, 0, 0};
-    int idx = 12 * (int)a1 + 4;
-    double limit = (double)a5 * kDouble_2;
+    int idx = 12 * (int)firstBone + 4;
+    double limit = (double)tolerance * kDouble_2;
     __m128 negMask = kMask_AllS_copy3;
 
-    alignas(16) float v33[4];
-    alignas(16) float v34[4];
+    alignas(16) float widths[4];
+    alignas(16) float centers[4];
 
     for (;;) {
-        float w = a3[idx * 2 + 1];
-        float b = a3[idx * 2];
-        v34[i] = b;
-        v33[i] = w;
+        float w = transforms[idx * 2 + 1];
+        float b = transforms[idx * 2];
+        centers[i] = b;
+        widths[i] = w;
         if ((double)w > limit) {
             over = true;
             break;
         }
-        float c = a4[idx];
-        if (b >= c - a5 && w + b <= c + a5)
+        float c = bounds[idx];
+        if (b >= c - tolerance && w + b <= c + tolerance)
             f0[i] = 1;
         float negC = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(c), negMask));
-        if (b >= negC - a5 && w + b <= a5 - c)
+        if (b >= negC - tolerance && w + b <= tolerance - c)
             f1[i] = 1;
         ++idx;
         if (++i >= 4)
             break;
     }
 
-    uint16_t idx2 = 3 * a2 + 1;
+    uint16_t idx2 = 3 * secondBone + 1;
     if (over) {
         uint32_t pair;
-        uint16_t idx1 = 3 * a1 + 1;
+        uint16_t idx1 = 3 * firstBone + 1;
         *(uint16_t*)((char*)&pair + 2) = idx2;
         *(uint16_t*)&pair = idx1;
-        if (a7->size == (a7->cap & 0x3FFFFFFF))
-            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, a7, 4);
-        uint32_t* dst = (uint32_t*)a7->data + (int32_t)a7->size;
+        if (pairsOut->size == (pairsOut->cap & 0x3FFFFFFF))
+            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, pairsOut, 4);
+        uint32_t* dst = (uint32_t*)pairsOut->data + (int32_t)pairsOut->size;
         if (dst)
             *dst = pair;
-        ++a7->size;
+        ++pairsOut->size;
         return;
     }
 
@@ -82,7 +83,7 @@ void hkaQuantizedAnimationBuilder::identifyRotations(uint16_t a1, uint16_t a2, c
         (!f1[0] || !f1[1] || !f1[2] || !f1[3])) {
         alignas(16) uint16_t tail[8];
         tail[0] = idx2;
-        __m128 vec = _mm_add_ps(_mm_mul_ps(kVec4_0p5, _mm_load_ps(v33)), _mm_load_ps(v34));
+        __m128 vec = _mm_add_ps(_mm_mul_ps(kVec4_0p5, _mm_load_ps(widths)), _mm_load_ps(centers));
         __m128 sq = _mm_mul_ps(vec, vec);
         __m128 s1 = _mm_add_ps(_mm_shuffle_ps(sq, sq, 0x4E), sq);
         __m128 zero = _mm_setzero_ps();
@@ -97,15 +98,15 @@ void hkaQuantizedAnimationBuilder::identifyRotations(uint16_t a1, uint16_t a2, c
         __m128 invLen = _mm_andnot_ps(eqZero, t2);
         __m128 norm = _mm_mul_ps(vec, _mm_shuffle_ps(invLen, invLen, 0));
 
-        if (a6->size == (a6->cap & 0x3FFFFFFF))
-            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, a6, 0x20);
-        Entry32* dst = (Entry32*)a6->data + (int32_t)a6->size;
+        if (normalsOut->size == (normalsOut->cap & 0x3FFFFFFF))
+            hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, normalsOut, 0x20);
+        Entry32* dst = (Entry32*)normalsOut->data + (int32_t)normalsOut->size;
         if (dst) {
             __m128 extra = _mm_load_ps((const float*)tail);
             dst->v = norm;
             dst->extra = extra;
         }
-        ++a6->size;
+        ++normalsOut->size;
     }
 }
 

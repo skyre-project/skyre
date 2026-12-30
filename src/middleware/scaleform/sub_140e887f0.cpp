@@ -29,6 +29,7 @@ static_assert(sizeof(Struct_140e887f0_a5) == 0x40, "Struct_140e887f0_a5 layout")
 extern "C" long long GStrokerAA_addTriangle(char* self, unsigned int firstVertex, unsigned int secondVertex, int thirdVertex);  // 140e87b80
 extern "C" unsigned int GStrokerAA_addVertex(void* self, float a2, float a3, int id);  // 140e87bf0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e887f0(GStrokerAA* self, float* firstVertex /* src: GUESS (medium) */, float* secondVertex /* src: GUESS (medium) */, float length /* src: GUESS (medium) */, Struct_140e887f0_a5* widths /* src: GUESS (medium) */, bool endFlag /* src: GUESS (medium) */) {
     float startWidth = endFlag ? widths->unk04 : widths->unk00;
     float unk00, unk10, unk0C;
@@ -91,22 +92,22 @@ extern "C" void sub_140e887f0(GStrokerAA* self, float* firstVertex /* src: GUESS
     }
 
     if (!endFlag) {
-        unsigned int v32 = GStrokerAA_addVertex(self, firstVertex[0] - leftX, firstVertex[1] - leftY, self->StyleLeft);
-        self->SolidL = v32;
+        unsigned int solidLeftIdx = GStrokerAA_addVertex(self, firstVertex[0] - leftX, firstVertex[1] - leftY, self->StyleLeft);
+        self->SolidL = solidLeftIdx;
         if (widths->unk36)
-            v32 = GStrokerAA_addVertex(self, firstVertex[0] - totalLeftX, firstVertex[1] - totalLeftY, -1);
-        self->TotalL = v32;
+            solidLeftIdx = GStrokerAA_addVertex(self, firstVertex[0] - totalLeftX, firstVertex[1] - totalLeftY, -1);
+        self->TotalL = solidLeftIdx;
 
-        unsigned int v33;
+        unsigned int solidRightIdx;
         if (widths->unk38)
-            v33 = GStrokerAA_addVertex(self, firstVertex[0] + rightX, firstVertex[1] + rightY, self->StyleRight);
+            solidRightIdx = GStrokerAA_addVertex(self, firstVertex[0] + rightX, firstVertex[1] + rightY, self->StyleRight);
         else
-            v33 = self->SolidL;
-        self->SolidR = v33;
+            solidRightIdx = self->SolidL;
+        self->SolidR = solidRightIdx;
 
         if (widths->unk37)
-            v33 = GStrokerAA_addVertex(self, firstVertex[0] + totalRightX, firstVertex[1] + totalRightY, -1);
-        self->TotalR = v33;
+            solidRightIdx = GStrokerAA_addVertex(self, firstVertex[0] + totalRightX, firstVertex[1] + totalRightY, -1);
+        self->TotalR = solidRightIdx;
     } else {
         unsigned int t1 = self->TotalL;
         self->TotalL = self->TotalR;

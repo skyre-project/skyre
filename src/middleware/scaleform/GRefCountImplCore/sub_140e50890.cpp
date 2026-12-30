@@ -8,15 +8,15 @@
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a3f448[];
 
-extern "C" GFxTextEditorKit* sub_140e50890(GFxTextEditorKit* self, BSTask* a2) {
+extern "C" GFxTextEditorKit* sub_140e50890(GFxTextEditorKit* self, BSTask* taskRef /* src: GUESS (medium) */) {
     *(void**)self = vtbl_1418ef390;
     _ReadWriteBarrier();
     *(void**)self = vtbl_141a3f448;
     self->RefCount = 1;
-    if (a2) {
-        *(uint32_t*)&a2->refCount += 1;
+    if (taskRef) {
+        *(uint32_t*)&taskRef->refCount += 1;
     }
-    *(char**)&self->pDocView = (char*)a2;
+    *(char**)&self->pDocView = (char*)taskRef;
     self->pClipboard = 0;
     self->pKeyMap = 0;
     self->pComposStr = 0;

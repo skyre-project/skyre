@@ -34,13 +34,14 @@ static_assert(sizeof(Struct_140113b70_v1) == 0x10, "Struct_140113b70_v1 layout")
 extern "C" void std_Tree_Erase_14110(void* root, long long* node);  // 140114110
 extern "C" char DAT_14369ad38[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140113b70(void* root /* src: GUESS (medium) */) {
     try {
-        Struct_140113b70_v1* v1 = (Struct_140113b70_v1*)*(char**)g_pNode_3;
-        std_Tree_Erase_14110(root, (long long*)v1->unk08);
-        ((Struct_g_pNode_3*)(*(char**)g_pNode_3))->unk08 = (char*)v1;
-        *(char**)(*(char**)g_pNode_3) = (char*)v1;
-        ((Struct_g_pNode_3*)(*(char**)g_pNode_3))->unk10 = (char*)v1;
+        Struct_140113b70_v1* headNode = (Struct_140113b70_v1*)*(char**)g_pNode_3;
+        std_Tree_Erase_14110(root, (long long*)headNode->unk08);
+        ((Struct_g_pNode_3*)(*(char**)g_pNode_3))->unk08 = (char*)headNode;
+        *(char**)(*(char**)g_pNode_3) = (char*)headNode;
+        ((Struct_g_pNode_3*)(*(char**)g_pNode_3))->unk10 = (char*)headNode;
         ((Struct_140113b70_DAT_14369ad38*)g_pNode_3)->unk08 = 0;
         return (long long)*(char**)g_pNode_3;
     } catch (...) {

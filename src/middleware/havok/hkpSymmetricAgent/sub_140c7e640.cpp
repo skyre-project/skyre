@@ -12,35 +12,36 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkpBvTreeAgent* sub_140c7e640(hkpBvTreeAgent* a1, char flags) {
-    int v4;
-    unsigned short v5;
-    unsigned int v6;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpBvTreeAgent* sub_140c7e640(hkpBvTreeAgent* self /* src: GUESS (high) */, char flags) {
+    int capacity;
+    unsigned short memSize;
+    unsigned int allocSize;
     hkMemoryAllocator* obj;
     hkMemoryRouter* tls;
 
-    *(void**)a1 = hkpBvTreeAgent_vftable;
-    v4 = a1->collisionPartners.capacityAndFlags;
-    a1->collisionPartners.size = 0;
-    if (v4 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->collisionPartners.data, (unsigned int)(0x10 * v4));
+    *(void**)self = hkpBvTreeAgent_vftable;
+    capacity = self->collisionPartners.capacityAndFlags;
+    self->collisionPartners.size = 0;
+    if (capacity >= 0) {
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->collisionPartners.data, (unsigned int)(0x10 * capacity));
     }
-    a1->collisionPartners.data = 0;
-    a1->collisionPartners.capacityAndFlags = 0x80000000;
-    *(void**)a1 = hkBaseObject_vftable;
+    self->collisionPartners.data = 0;
+    self->collisionPartners.capacityAndFlags = 0x80000000;
+    *(void**)self = hkBaseObject_vftable;
     if ((flags & 1) == 0)
-        return a1;
+        return self;
     if ((flags & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x50);
-        return a1;
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x50);
+        return self;
     }
-    v5 = a1->memSizeAndFlags;
-    if (v5 == 0xFFFF)
-        v6 = 0x50;
+    memSize = self->memSizeAndFlags;
+    if (memSize == 0xFFFF)
+        allocSize = 0x50;
     else
-        v6 = v5;
+        allocSize = memSize;
     tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     obj = tls->heap;
-    obj->blockFree(a1, v6);
-    return a1;
+    obj->blockFree(self, allocSize);
+    return self;
 }

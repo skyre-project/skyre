@@ -43,7 +43,7 @@ struct RefObj;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" char* ahkpMalleableConstraintData_ctor(char* a1);  // 141090810
+extern "C" char* ahkpMalleableConstraintData_ctor(char* self);  // 141090810
 extern "C" long long bhkConstraintManager_Clone(char* newChild, char* a2);  // 1410cf530
 extern "C" void ahkpMalleableConstraintData_SetChild(char* self, char* obj);  // 14108fed0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
@@ -62,27 +62,27 @@ struct TagScope {
 };
 }  // namespace
 
-extern "C" void sub_14108ff60(hkMalleableConstraintCinfo* a1, Struct_14108ff60_a2* a2, char* a3) {
+extern "C" void sub_14108ff60(hkMalleableConstraintCinfo* cinfoIn /* src: GUESS (medium) */, Struct_14108ff60_a2* dataOut /* src: GUESS (medium) */, char* cloneOpts /* src: GUESS (medium) */) {
     TagScope scope(0x32);
-    Struct_14108ff60_src* src = (Struct_14108ff60_src*)a1->unk08;
-    if (!a2) {
+    Struct_14108ff60_src* src = (Struct_14108ff60_src*)cinfoIn->unk08;
+    if (!dataOut) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* heap = tls->heap;
         Struct_14108ff60_mem* mem = (Struct_14108ff60_mem*)(char*)heap->blockAlloc(0x40);
         mem->unk08 = 0x40;
-        a2 = (Struct_14108ff60_a2*)ahkpMalleableConstraintData_ctor((char*)mem);
+        dataOut = (Struct_14108ff60_a2*)ahkpMalleableConstraintData_ctor((char*)mem);
     }
 
     char* sub = (char*)src->unk18;
     if (sub) {
-        char* cloned = (char*)bhkConstraintManager_Clone(sub, a3);
+        char* cloned = (char*)bhkConstraintManager_Clone(sub, cloneOpts);
         if (cloned) {
-            ahkpMalleableConstraintData_SetChild((char*)a2, cloned);
+            ahkpMalleableConstraintData_SetChild((char*)dataOut, cloned);
             hkReferencedObject_RemoveReference((RefObj*)cloned);
         }
     }
 
-    a2->unk38 = src->unk38;
-    hkpBridgeConstraintAtom_init((char*)&a2->unk20, (char*)a2);
-    ((void(__fastcall*)(char*, char*, char*))hkConstraintCinfo_CloneData)((char*)a1, (char*)a2, a3);
+    dataOut->unk38 = src->unk38;
+    hkpBridgeConstraintAtom_init((char*)&dataOut->unk20, (char*)dataOut);
+    ((void(__fastcall*)(char*, char*, char*))hkConstraintCinfo_CloneData)((char*)cinfoIn, (char*)dataOut, cloneOpts);
 }

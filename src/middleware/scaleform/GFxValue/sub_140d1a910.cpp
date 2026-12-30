@@ -112,9 +112,10 @@ union CurPair {
 };
 }
 
-extern "C" long long sub_140d1a910(Struct_140d1a910_a1* a1, Struct_140d1a910_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d1a910(Struct_140d1a910_a1* owner /* src: GUESS (medium) */, Struct_140d1a910_a2* collector /* src: GUESS (medium) */) {
     CurPair cur;
-    Struct_140d1a910_node* node = a1->unk20;
+    Struct_140d1a910_node* node = owner->unk20;
     if (node) {
         unsigned long long idx = 0;
         unsigned long long cnt = node->unk08;
@@ -125,43 +126,43 @@ extern "C" long long sub_140d1a910(Struct_140d1a910_a1* a1, Struct_140d1a910_a2*
             ++idx;
             p += 6;
         } while (idx <= cnt);
-        cur.s.p = (char*)&a1->unk20;
+        cur.s.p = (char*)&owner->unk20;
         cur.s.i = idx;
     } else {
         cur.v = _mm_setzero_si128();
     }
     CurPair w;
     w.v = cur.v;
-    unsigned long long v10 = w.s.i;
+    unsigned long long walkIdx = w.s.i;
     while (w.s.p) {
         Struct_140d1a910_c* c = (Struct_140d1a910_c*)*(char**)w.s.p;
-        if (!c || v10 > c->unk08)
+        if (!c || walkIdx > c->unk08)
             break;
-        GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor((char*)&((Struct_140d1a910_a0_el*)(((Struct_140d1a910_c_2*)c)->unk20))[v10], a2);
-        unsigned long long v12 = ((Struct_140d1a910_p*)(*(char**)w.s.p))->unk08;
-        if (v10 <= v12 && ++v10 <= v12) {
-            unsigned long long* p = (unsigned long long*)&((Struct_140d1a910_p_el*)(*(char**)w.s.p))[v10].unk10[0];
+        GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor((char*)&((Struct_140d1a910_a0_el*)(((Struct_140d1a910_c_2*)c)->unk20))[walkIdx], collector);
+        unsigned long long lastIdx = ((Struct_140d1a910_p*)(*(char**)w.s.p))->unk08;
+        if (walkIdx <= lastIdx && ++walkIdx <= lastIdx) {
+            unsigned long long* p = (unsigned long long*)&((Struct_140d1a910_p_el*)(*(char**)w.s.p))[walkIdx].unk10[0];
             do {
                 if (*p != 0xFFFFFFFFFFFFFFFEull)
                     break;
-                ++v10;
+                ++walkIdx;
                 p += 6;
-            } while (v10 <= v12);
+            } while (walkIdx <= lastIdx);
         }
     }
-    Struct_140d1a910* obj = (Struct_140d1a910*)a1->unk28;
+    Struct_140d1a910* obj = (Struct_140d1a910*)owner->unk28;
     if (obj) {
         int v = (int)obj->unk10 - 1;
         obj->unk10 = v;
         if (((unsigned)v & 0x8000000u) == 0) {
-            *(unsigned long long*)&obj->unk18 = ((Struct_140d1a910_unk08*)(((Struct_140d1a910_unk58*)a2->unk58)->unk08))->unk18;
-            obj->unk08 = ((Struct_140d1a910_unk58*)a2->unk58)->unk08;
-            *(char**)&((Struct_140d1a910_unk08*)(((Struct_140d1a910_unk58*)a2->unk58)->unk08))->unk18 = (char*)obj;
-            ((Struct_140d1a910_unk58*)a2->unk58)->unk08 = (char*)obj;
-            a2->unk58 = obj;
+            *(unsigned long long*)&obj->unk18 = ((Struct_140d1a910_unk08*)(((Struct_140d1a910_unk58*)collector->unk58)->unk08))->unk18;
+            obj->unk08 = ((Struct_140d1a910_unk58*)collector->unk58)->unk08;
+            *(char**)&((Struct_140d1a910_unk08*)(((Struct_140d1a910_unk58*)collector->unk58)->unk08))->unk18 = (char*)obj;
+            ((Struct_140d1a910_unk58*)collector->unk58)->unk08 = (char*)obj;
+            collector->unk58 = obj;
             *(int*)&obj->unk10 |= 0x8000000;
         }
     }
-    GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(((Struct_140d1a910_a1_2*)a1)->unk48, a2);
-    return GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(((Struct_140d1a910_a1_2*)a1)->unk68, a2);
+    GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(((Struct_140d1a910_a1_2*)owner)->unk48, collector);
+    return GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(((Struct_140d1a910_a1_2*)owner)->unk68, collector);
 }

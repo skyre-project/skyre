@@ -9,11 +9,11 @@ struct Clr {
 };
 }
 
-extern "C" void* sub_1413c9d70(void** a1) {
-    Clr g{a1};
-    void* r = a1[1];
+extern "C" void* sub_1413c9d70(void** self /* src: GUESS (medium) */) {
+    Clr g{self};
+    void* r = self[1];
     if (r) {
-        r = ((void* (*)(void*))r)(*a1);
+        r = ((void* (*)(void*))r)(*self);
     }
     return r;
 }

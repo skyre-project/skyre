@@ -49,7 +49,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
 extern "C" char GASAsBroadcaster_BroadcastMessageWithCallback(GASEnvironment* self, long long* p, long long q, void* ctx);  // 140db8f90
 
-extern "C" char sub_140dc0fd0(long long a1, GASEnvironment* environment, int mouseIndex, int button, Struct_140dc0fd0_a5* ptarget) {
+extern "C" char sub_140dc0fd0(long long rootBase /* src: GUESS (medium) */, GASEnvironment* environment, int mouseIndex, int button, Struct_140dc0fd0_a5* ptarget) {
     if (ptarget) {
         Struct_140dc0fd0_v9* characterHandle = (Struct_140dc0fd0_v9*)ptarget->unkD0;
         if (!characterHandle)
@@ -60,7 +60,7 @@ extern "C" char sub_140dc0fd0(long long a1, GASEnvironment* environment, int mou
         ptarget = (Struct_140dc0fd0_a5*)unk18;
         c.ref = (long long*)&ptarget;
         ++unk18->unk10;
-        long long t = a1 - 0x70;
+        long long t = rootBase - 0x70;
         long long* pthis = t ? (long long*)(t + 0x20) : nullptr;
         long long eventName = (long long)(*(int64_t*)&environment->StringContext_pContext) + 0x350;
         c.f1c = 0;
@@ -77,7 +77,7 @@ extern "C" char sub_140dc0fd0(long long a1, GASEnvironment* environment, int mou
         Ctx c;
         c.f8 = mouseIndex;
         c.vt = GASMouseCtorFunction_LocalInvokeCallback_vftable;
-        long long t = a1 - 0x70;
+        long long t = rootBase - 0x70;
         long long* pthis = t ? (long long*)(t + 0x20) : nullptr;
         c.fc = 0x68;
         long long eventName = globalContext + 0x350;

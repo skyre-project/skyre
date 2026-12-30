@@ -39,15 +39,15 @@ __forceinline void Unlink(unsigned long long* bins, unsigned long long i, char* 
 }
 }  // namespace
 
-extern "C" void sub_141191880(unsigned long long* a1, Struct_141191880* object /* src: GUESS (low) */) {
+extern "C" void sub_141191880(unsigned long long* binTable /* src: GUESS (medium) */, Struct_141191880* object /* src: GUESS (low) */) {
     unsigned long long size = object->unk18;
     if (size >= 0x41)
         size = object->unk20;
-    a1[0xC3] -= size;
+    binTable[0xC3] -= size;
     if (size <= 0x40)
-        Unlink(a1, size - 1, (char*)object);
+        Unlink(binTable, size - 1, (char*)object);
     else if (size <= 0x80)
-        Unlink(a1 + 0x41, size - 0x41, (char*)object);
+        Unlink(binTable + 0x41, size - 0x41, (char*)object);
     else
-        GHeapTreeBin_Pull(a1 + 0x82, (char*)object);
+        GHeapTreeBin_Pull(binTable + 0x82, (char*)object);
 }

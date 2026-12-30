@@ -64,12 +64,13 @@ __forceinline void PushArr(char* a1, void* v) {
 }
 
 // Dispatch on type-tag globals: allocate/construct a node, push to array, update in/out pointers.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char* sub_140b97c10(hkpHavokSnapshot__ConvertListener* self, void** objectPtr /* src: GUESS (medium) */, void** classPtr /* src: GUESS (medium) */) {
     char isSubclass;
     unsigned char* result;
     if (*hkClass_isSuperClass(hkpMeshShapeClass, &isSubclass, *classPtr) && *classPtr != (void*)hkpStorageMeshShapeClass) {
-        void* v6 = *objectPtr;
-        hkpStorageMeshShape* storageMeshShape = hkpStorageMeshShape_ctor_28510(NewObj(0x90), v6);
+        void* srcObj = *objectPtr;
+        hkpStorageMeshShape* storageMeshShape = hkpStorageMeshShape_ctor_28510(NewObj(0x90), srcObj);
         PushArr((char*)self, storageMeshShape);
         *objectPtr = storageMeshShape;
         *classPtr = hkpStorageMeshShapeClass;

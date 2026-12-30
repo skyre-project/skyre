@@ -1,7 +1,7 @@
 // name: BSInterpValueModifier_RegisterType  // src: GUESS (confidence: medium) (static init that calls sub_140ab1660 with a 0x68-byte "BSInterpValueModifier" type record and return)
 // sub_1400dd0e0: registers the "BSInterpValueModifier" type record via sub_140ab1660 and returns its result.
 #include "global_names.h"  // global names
-extern "C" long long hkClass_ctor(void* self, const char* a2, void* a3, unsigned size, void* a5, unsigned a6, void* a7, unsigned a8, void* a9, unsigned a10, void* a11, void* a12, unsigned a13, unsigned a14);  // 140ab1660
+extern "C" long long hkClass_ctor(void* self, const char* a2, void* a3, unsigned size, void* a5, unsigned numInterfaces, void* enums, unsigned a8, void* members, unsigned a10, void* a11, void* a12, unsigned a13, unsigned version);  // 140ab1660
 extern "C" char DAT_143266ca0[];
 extern "C" char DAT_14325f770[];
 extern "C" char DAT_141a025f0[];

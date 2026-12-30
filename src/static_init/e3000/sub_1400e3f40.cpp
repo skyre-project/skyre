@@ -20,13 +20,14 @@ struct AllocFunctorLocal {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400e3f40() {
     try {
         BSResource_ID_ctor((long long*)DAT_143273b48, str_wav);
-        AllocFunctorLocal v4;
-        v4.vt = (void*)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
-        v4.pcap = &g_RegisterFuzFileExtension_data;
-        unsigned r = BSTArrayBase_AddUninitialized((unsigned*)g_InitGuardedStaticGlobal_BSTArrayBase, (IAllocatorFunctor*)&v4,
+        AllocFunctorLocal allocFunctor;
+        allocFunctor.vt = (void*)BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
+        allocFunctor.pcap = &g_RegisterFuzFileExtension_data;
+        unsigned r = BSTArrayBase_AddUninitialized((unsigned*)g_InitGuardedStaticGlobal_BSTArrayBase, (IAllocatorFunctor*)&allocFunctor,
                                    (unsigned)g_RegisterFuzFileExtension_data & 0x7FFFFFFFu, 12u);
         unsigned res = r;
         if (res != 0xFFFFFFFFu) {

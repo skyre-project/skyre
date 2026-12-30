@@ -18,6 +18,7 @@ extern "C" char DAT_1419e6840[];
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140b345a0(hkpCollisionDispatcher* self) {
     hkpCollisionDispatcher* collisionDispatcher = self;
     *(void**)collisionDispatcher = hkpCollisionDispatcher_vftable;
@@ -25,13 +26,13 @@ extern "C" void* sub_140b345a0(hkpCollisionDispatcher* self) {
     void** cursor = (void**)&collisionDispatcher->contactMgrFactory[0];
     int remaining = 8;
     do {
-        int v4 = 8;
+        int slotCount = 8;
         do {
             if (*cursor)
                 hkReferencedObject_RemoveReference((RefObj*)*cursor);
             ++cursor;
-            --v4;
-        } while (v4);
+            --slotCount;
+        } while (slotCount);
         --remaining;
     } while (remaining);
     int capacityAndFlags = collisionDispatcher->shapeInheritance.capacityAndFlags;

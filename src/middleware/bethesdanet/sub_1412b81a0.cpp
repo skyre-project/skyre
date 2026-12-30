@@ -72,24 +72,24 @@ struct AllocFunctor : IAllocatorFunctor {
 };
 }  // namespace
 
-extern "C" uint32_t sub_1412b81a0(Struct_1412b81a0_a1* a1, DstArray* a2) {
-    if ((int64_t)a1->unk08 != -1) {
+extern "C" uint32_t sub_1412b81a0(Struct_1412b81a0_a1* source /* src: GUESS (medium) */, DstArray* dest /* src: GUESS (medium) */) {
+    if ((int64_t)source->unk08 != -1) {
         return 0x2F;
     }
 
-    if (a1->unk28 > 0) {
-        uint32_t count = a1->unk28;
+    if (source->unk28 > 0) {
+        uint32_t count = source->unk28;
         if (count != 0) {
-            SrcItem* cur = (SrcItem*)a1->unk18;
+            SrcItem* cur = (SrcItem*)source->unk18;
             SrcItem* end = cur + count;
             for (; cur != end; ++cur) {
                 uint32_t idx;
                 {
-                    AllocFunctor func(a2);
-                    idx = BSTArrayBase_AddUninitialized(&a2->size, &func, a2->capacity, 0x28);
+                    AllocFunctor func(dest);
+                    idx = BSTArrayBase_AddUninitialized(&dest->size, &func, dest->capacity, 0x28);
                 }
                 if (idx != 0xFFFFFFFFu) {
-                    DstItem* dst = &a2->data[idx];
+                    DstItem* dst = &dest->data[idx];
                     dst->f0 = cur->f0;
                     dst->f4 = cur->f4;
 
@@ -107,5 +107,5 @@ extern "C" uint32_t sub_1412b81a0(Struct_1412b81a0_a1* a1, DstArray* a2) {
         }
     }
 
-    return a1->unk10;
+    return source->unk10;
 }

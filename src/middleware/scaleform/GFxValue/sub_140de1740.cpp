@@ -57,61 +57,61 @@ namespace {
 struct Val;
 }
 
-extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* operand, long long environment);  // 140d0dde0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" unsigned long long GASValue_ToUInt32(char* v, char* env);  // 140d0eff0
-extern "C" char GASObject_SetMember(char* a1, char* environment, long long* a3, char* a4, char* a5);  // 140d13d30
+extern "C" char GASObject_SetMember(char* owner, char* environment, long long* a3, char* newVal, char* propFlags);  // 140d13d30
 
-extern "C" char sub_140de1740(Struct_140de1740_a1_2* a1, GASEnvironment* env /* src: GUESS (medium) */, GASString* a3, GASValue* a4, GASPropFlags* a5) {
-    const char* name = *(const char**)a3->pNode;
+extern "C" char sub_140de1740(Struct_140de1740_a1_2* filterBase /* src: GUESS (medium) */, GASEnvironment* env /* src: GUESS (medium) */, GASString* propName /* src: GUESS (medium) */, GASValue* valueArg /* src: GUESS (medium) */, GASPropFlags* propFlags /* src: GUESS (medium) */) {
+    const char* name = *(const char**)propName->pNode;
     if (strcmp(name, "alpha") == 0) {
-        float v = GASValue_ToNumber((Val*)a4, (char*)env);
-        a1->unk6B = (uint8_t)(int)(v * 255.0f);
+        float v = GASValue_ToNumber((Val*)valueArg, (char*)env);
+        filterBase->unk6B = (uint8_t)(int)(v * 255.0f);
         return 1;
     }
     if (strcmp(name, "blurX") == 0) {
-        float v = GASValue_ToNumber((Val*)a4, (char*)env);
-        (((Struct_140de1740_a1_3*)a1)->unk54) = v;
+        float v = GASValue_ToNumber((Val*)valueArg, (char*)env);
+        (((Struct_140de1740_a1_3*)filterBase)->unk54) = v;
         return 1;
     }
     if (strcmp(name, "blurY") == 0) {
-        float v = GASValue_ToNumber((Val*)a4, (char*)env);
-        (((Struct_140de1740_a1_3*)a1)->unk58) = v;
+        float v = GASValue_ToNumber((Val*)valueArg, (char*)env);
+        (((Struct_140de1740_a1_3*)filterBase)->unk58) = v;
         return 1;
     }
     if (strcmp(name, "color") == 0) {
-        uint32_t c = GASValue_ToUInt32((char*)a4, (char*)env);
-        uint8_t oldAlpha = a1->unk6B;
-        (((Struct_140de1740_a1_3*)a1)->unk68) = c;
-        a1->unk6B = oldAlpha;
+        uint32_t c = GASValue_ToUInt32((char*)valueArg, (char*)env);
+        uint8_t oldAlpha = filterBase->unk6B;
+        (((Struct_140de1740_a1_3*)filterBase)->unk68) = c;
+        filterBase->unk6B = oldAlpha;
         return 1;
     }
     if (strcmp(name, "inner") == 0) {
-        if (GASValue_ToBool((char*)a4, (long long)env))
-            (((Struct_140de1740_a1_3*)a1)->unk50) |= 0x200u;
+        if (GASValue_ToBool((char*)valueArg, (long long)env))
+            (((Struct_140de1740_a1_3*)filterBase)->unk50) |= 0x200u;
         else
-            (((Struct_140de1740_a1_3*)a1)->unk50) &= ~0x200u;
+            (((Struct_140de1740_a1_3*)filterBase)->unk50) &= ~0x200u;
         return 1;
     }
     if (strcmp(name, "knockout") == 0) {
-        bool b = GASValue_ToBool((char*)a4, (long long)env);
+        bool b = GASValue_ToBool((char*)valueArg, (long long)env);
         if (b) {
-            (((Struct_140de1740_a1_3*)a1)->unk50) |= 0x100u;
-            (((Struct_140de1740_a1_3*)a1)->unk48) |= 0x20u;
+            (((Struct_140de1740_a1_3*)filterBase)->unk50) |= 0x100u;
+            (((Struct_140de1740_a1_3*)filterBase)->unk48) |= 0x20u;
         } else {
-            (((Struct_140de1740_a1_3*)a1)->unk50) &= ~0x100u;
-            (((Struct_140de1740_a1_3*)a1)->unk48) &= ~0x20u;
+            (((Struct_140de1740_a1_3*)filterBase)->unk50) &= ~0x100u;
+            (((Struct_140de1740_a1_3*)filterBase)->unk48) &= ~0x20u;
         }
         return 1;
     }
     if (strcmp(name, "quality") == 0) {
-        (((Struct_140de1740_a1_3*)a1)->unk5C) = (int32_t)(int64_t)GASValue_ToNumber((Val*)a4, (char*)env);
+        (((Struct_140de1740_a1_3*)filterBase)->unk5C) = (int32_t)(int64_t)GASValue_ToNumber((Val*)valueArg, (char*)env);
         return 1;
     }
     if (strcmp(name, "strength") == 0) {
-        float v = GASValue_ToNumber((Val*)a4, (char*)env);
-        (((Struct_140de1740_a1_3*)a1)->unk70) = v;
+        float v = GASValue_ToNumber((Val*)valueArg, (char*)env);
+        (((Struct_140de1740_a1_3*)filterBase)->unk70) = v;
         return 1;
     }
-    return GASObject_SetMember((char*)a1, (char*)env, (long long*)a3, (char*)a4, (char*)a5);
+    return GASObject_SetMember((char*)filterBase, (char*)env, (long long*)propName, (char*)valueArg, (char*)propFlags);
 }

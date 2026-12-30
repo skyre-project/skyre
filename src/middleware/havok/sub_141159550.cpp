@@ -55,27 +55,27 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);  // 140aa3a10
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void** alloc, void* p);  // 140aa3a70
 
-extern "C" __int64 sub_141159550(Stream* a1, void** a2, unsigned int* a3, ArrData* a4, void* a5) {
+extern "C" __int64 sub_141159550(Stream* stream /* src: GUESS (medium) */, void** bufOut /* src: GUESS (medium) */, unsigned int* dataSizeOut /* src: GUESS (medium) */, ArrData* elemArr /* src: GUESS (medium) */, void* headerOut /* src: GUESS (medium) */) {
     int count1;
     int count2;
     __int64 resultHeader;
     ArrData localArr;
     char okBuf;
 
-    a1->vtbl->read(a1, &resultHeader, 8);
-    if (!*a1->vtbl->isOk(a1, &okBuf))
+    stream->vtbl->read(stream, &resultHeader, 8);
+    if (!*stream->vtbl->isOk(stream, &okBuf))
         return 0;
 
-    a1->vtbl->read(a1, a5, 8);
-    if (!*a1->vtbl->isOk(a1, &okBuf))
+    stream->vtbl->read(stream, headerOut, 8);
+    if (!*stream->vtbl->isOk(stream, &okBuf))
         return 0;
 
     localArr.data = nullptr;
     localArr.size = 0;
     localArr.capAndFlags = 0x80000000;
 
-    a1->vtbl->read(a1, &count1, 4);
-    if (*a1->vtbl->isOk(a1, &okBuf)) {
+    stream->vtbl->read(stream, &count1, 4);
+    if (*stream->vtbl->isOk(stream, &okBuf)) {
         int req1 = count1;
         int newSize1 = count1;
         int cap1 = localArr.capAndFlags & 0x3FFFFFFF;
@@ -91,49 +91,49 @@ extern "C" __int64 sub_141159550(Stream* a1, void** a2, unsigned int* a3, ArrDat
         if (req1) {
             while (1) {
                 Struct_141159550_elem* elem = (Struct_141159550_elem*)&((Struct_141159550_data_el*)localArr.data)[i];
-                a1->vtbl->read(a1, elem, 4);
-                a1->vtbl->read(a1, &elem->unk04, 4);
-                if (!*a1->vtbl->isOk(a1, &okBuf))
+                stream->vtbl->read(stream, elem, 4);
+                stream->vtbl->read(stream, &elem->unk04, 4);
+                if (!*stream->vtbl->isOk(stream, &okBuf))
                     break;
                 if (++i >= static_cast<unsigned int>(count1))
                     goto READ_SECOND_ARRAY;
             }
         } else {
         READ_SECOND_ARRAY:
-            a1->vtbl->read(a1, &count2, 4);
-            if (*a1->vtbl->isOk(a1, &okBuf)) {
+            stream->vtbl->read(stream, &count2, 4);
+            if (*stream->vtbl->isOk(stream, &okBuf)) {
                 int req2 = count2;
                 int newSize2 = count2;
-                int cap2 = a4->capAndFlags & 0x3FFFFFFF;
+                int cap2 = elemArr->capAndFlags & 0x3FFFFFFF;
                 if (cap2 < count2) {
                     int doubleCap2 = 2 * cap2;
                     if (count2 < doubleCap2)
                         req2 = doubleCap2;
-                    hkArrayUtil_reserve(reinterpret_cast<void***>(hkContainerHeapAllocator_s_alloc), a4, req2, 0x18);
+                    hkArrayUtil_reserve(reinterpret_cast<void***>(hkContainerHeapAllocator_s_alloc), elemArr, req2, 0x18);
                     req2 = count2;
                 }
                 int j = 0;
-                a4->size = newSize2;
+                elemArr->size = newSize2;
                 if (req2) {
                     while (1) {
-                        Struct_141159550_elem2* elem2 = &((Struct_141159550_elem2*)a4->data)[j];
-                        a1->vtbl->read(a1, elem2, 4);
-                        a1->vtbl->read(a1, &elem2->unk08, 8);
-                        a1->vtbl->read(a1, &elem2->unk10, 8);
-                        if (!*a1->vtbl->isOk(a1, &okBuf))
+                        Struct_141159550_elem2* elem2 = &((Struct_141159550_elem2*)elemArr->data)[j];
+                        stream->vtbl->read(stream, elem2, 4);
+                        stream->vtbl->read(stream, &elem2->unk08, 8);
+                        stream->vtbl->read(stream, &elem2->unk10, 8);
+                        if (!*stream->vtbl->isOk(stream, &okBuf))
                             break;
                         if (++j >= static_cast<unsigned int>(count2))
                             goto READ_DATA_BLOCK;
                     }
                 } else {
                 READ_DATA_BLOCK:
-                    a1->vtbl->read(a1, a3, 4);
-                    if (*a1->vtbl->isOk(a1, &okBuf)) {
-                        unsigned int dataSize = *a3;
+                    stream->vtbl->read(stream, dataSizeOut, 4);
+                    if (*stream->vtbl->isOk(stream, &okBuf)) {
+                        unsigned int dataSize = *dataSizeOut;
                         void*** tls = static_cast<void***>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
                         char* buf = static_cast<char*>(hkMemoryRouter_easyAlloc(tls[0xB], dataSize));
-                        a1->vtbl->read(a1, buf, *a3);
-                        if (*a1->vtbl->isOk(a1, &okBuf)) {
+                        stream->vtbl->read(stream, buf, *dataSizeOut);
+                        if (*stream->vtbl->isOk(stream, &okBuf)) {
                             unsigned int fixupCount = count1;
                             for (int k = 0; static_cast<unsigned int>(k) < fixupCount; ++k) {
                                 int* pair = reinterpret_cast<int*>((int*)&((Struct_141159550_data_el*)localArr.data)[k]);
@@ -144,7 +144,7 @@ extern "C" __int64 sub_141159550(Stream* a1, void** a2, unsigned int* a3, ArrDat
                                 }
                             }
                             __int64 retVal = resultHeader;
-                            *a2 = buf;
+                            *bufOut = buf;
                             goto CLEANUP;
                         }
                         void*** tls2 = static_cast<void***>(TlsGetValue(hkMemoryRouter_s_memoryRouter));

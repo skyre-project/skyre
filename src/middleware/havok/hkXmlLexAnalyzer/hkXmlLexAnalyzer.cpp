@@ -6,13 +6,13 @@
 #include "global_names.h"
 extern "C" char DAT_141a1f1d0[];
 struct hkStreamReader;
-extern "C" hkParserBuffer* hkParserBuffer_ctor(hkParserBuffer* a1, hkStreamReader* reader);  // 140cc07f0
+extern "C" hkParserBuffer* hkParserBuffer_ctor(hkParserBuffer* parser, hkStreamReader* reader);  // 140cc07f0
 extern "C" int hkParserBuffer_read(void* self, int size);
 extern "C" void hkParserBuffer_lexemeCommit(void* self);
 extern "C" unsigned int hkXmlLexAnalyzer_lexQuotedString(void* self);
 extern "C" unsigned int hkXmlLexAnalyzer_handleError(void* self, const char* msg);
 extern "C" __int64 hkXmlLexAnalyzer_lexIdentifier(__int64 self);
-extern "C" __int64 hkXmlLexAnalyzer_lexWhiteSpace(__int64 a1);
+extern "C" __int64 hkXmlLexAnalyzer_lexWhiteSpace(__int64 lexer);
 // 140cc80e0
 namespace {
 

@@ -13,11 +13,11 @@ static_assert(sizeof(Struct_140aa6440_a1) == 0x10, "Struct_140aa6440_a1 layout")
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(void*, void*, unsigned int);  // 140aa6d10
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_140aa6440(Struct_140aa6440_a1* a1, unsigned int a2) {
-    a1->unk0C = 0xFFFFFFFFu;
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    if (a2)
-        hkMapBase_unsigned_long_long_unsigned_long_long_reserve(a1, hkContainerHeapAllocator_s_alloc, a2);
-    return a1;
+extern "C" void* sub_140aa6440(Struct_140aa6440_a1* map /* src: GUESS (high) */, unsigned int capacity /* src: GUESS (high) */) {
+    map->unk0C = 0xFFFFFFFFu;
+    map->unk00 = 0;
+    map->unk08 = 0;
+    if (capacity)
+        hkMapBase_unsigned_long_long_unsigned_long_long_reserve(map, hkContainerHeapAllocator_s_alloc, capacity);
+    return map;
 }

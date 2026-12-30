@@ -104,14 +104,14 @@ extern "C" void GASNameFunction_AddConstMembers(void** reg, long long* ctx, long
 extern "C" GASValue* GASValue_ctor_0bc20(char* self, void** str, void* owner);  // 140d0bc20
 extern "C" void GASMouseCtorFunction_SetCursorType_c1a10(char* fnCall);  // 140dc1a10
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, int flag);  // 140d0df40
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 extern "C" void* GASObject_ctor_10ff0(void* self, void** src);  // 140d10ff0
 extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long owner, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
 extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, GASFunctionRef* src);  // 140d0baa0
 
@@ -151,10 +151,11 @@ inline void release(long long o) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASFunctionRef* sub_140dc1600(GASFunctionRef* functionRef, Struct_140dc1600_a2* object /* src: GUESS (low) */) {
     CtxVal stringContext;
     Slot slot;
-    Var v31;
+    Var callbackValue;
     int propertyFlags;
     long long copy;
     KV kv;
@@ -178,7 +179,7 @@ extern "C" GASFunctionRef* sub_140dc1600(GASFunctionRef* functionRef, Struct_140
         GASAsBroadcaster_InitializeInstance_b95c0((long long*)&stringContext, (long long*)&mouseCtorFunction->unk20);
         GASMouseCtorFunction_UpdateListenersArray(mouseCtorFunction, (long long*)&stringContext, 0);
         GASNameFunction_AddConstMembers(&mouseCtorFunction->unk20, (long long*)&stringContext, (long long*)DAT_141a35b00, 7);
-        GASValue* t = GASValue_ctor_0bc20((char*)&v31, (void**)&stringContext, (void*)GASMouseCtorFunction_SetCursorType_c1a10);
+        GASValue* t = GASValue_ctor_0bc20((char*)&callbackValue, (void**)&stringContext, (void*)GASMouseCtorFunction_SetCursorType_c1a10);
         long long* r = GASValue_ToFunction((char*)t, (long long*)&slot, 0);
         GASFunctionRefBase_Assign((long long*)&mouseCtorFunction->SetCursorTypeFunc_Function, r);
         unsigned char f = slot.f;
@@ -203,7 +204,7 @@ extern "C" GASFunctionRef* sub_140dc1600(GASFunctionRef* functionRef, Struct_140
             }
         }
         slot.b = 0;
-        GASValue_dtor((char*)&v31);
+        GASValue_dtor((char*)&callbackValue);
         mouseCtorFunction->LastClickTime = 0;
     } else {
         mouseCtorFunction = 0;
@@ -264,9 +265,9 @@ extern "C" GASFunctionRef* sub_140dc1600(GASFunctionRef* functionRef, Struct_140
     GASMouseCtorFunction* objectProto = (GASMouseCtorFunction*)((long long*)object)[0xAA];
     unsigned char mode2 = 0;
     Struct_140dc1600_vt* vt = (Struct_140dc1600_vt*)objectProto->unk20;
-    unsigned char* var = GASValue_ctor_0baa0((unsigned char*)&v31, functionRef);
+    unsigned char* var = GASValue_ctor_0baa0((unsigned char*)&callbackValue, functionRef);
     (*(IfaceFn*)vt->unk50)(&objectProto->unk20, &stringContext, (long long*)object + 0x1D, var, &mode2);
-    GASValue_dtor((char*)&v31);
+    GASValue_dtor((char*)&callbackValue);
     release((long long)pthis);
     return functionRef;
 }

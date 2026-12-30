@@ -4,7 +4,7 @@
 
 extern "C" void GFxResourceKey_ctor_068f0(void* dst, void* src);  // 140d068f0
 
-extern "C" void* sub_140e1b120(GFxFontResource* a1, void* a2) {
-    GFxResourceKey_ctor_068f0(a2, &a1->unk30);
-    return a2;
+extern "C" void* sub_140e1b120(GFxFontResource* fontResource /* src: GUESS (medium) */, void* keyOut /* src: GUESS (medium) */) {
+    GFxResourceKey_ctor_068f0(keyOut, &fontResource->unk30);
+    return keyOut;
 }

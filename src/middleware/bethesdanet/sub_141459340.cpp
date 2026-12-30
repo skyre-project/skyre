@@ -40,7 +40,7 @@ __forceinline int cmp_icase(const char* a, const char* b) {
 }
 }  // namespace
 
-extern "C" uint64_t sub_141459340(uint64_t* a1, const char* text /* src: GUESS (medium) */) {
+extern "C" uint64_t sub_141459340(uint64_t* node /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
     uint64_t result = 0;
     TempStr key;
 
@@ -58,14 +58,14 @@ extern "C" uint64_t sub_141459340(uint64_t* a1, const char* text /* src: GUESS (
         rest = nullptr;
     }
 
-    uint64_t cur_raw = a1[2];
+    uint64_t cur_raw = node[2];
     uint64_t* it = reinterpret_cast<uint64_t*>(cur_raw);
     uint64_t end_raw;
-    if (cur_raw == a1[3]) {
-        it = a1 + 6;
-        end_raw = reinterpret_cast<uint64_t>(a1 + 6) + 0x50ULL * a1[5];
+    if (cur_raw == node[3]) {
+        it = node + 6;
+        end_raw = reinterpret_cast<uint64_t>(node + 6) + 0x50ULL * node[5];
     } else {
-        end_raw = cur_raw + 0x50ULL * a1[5];
+        end_raw = cur_raw + 0x50ULL * node[5];
     }
 
     uint64_t* end = reinterpret_cast<uint64_t*>(end_raw);

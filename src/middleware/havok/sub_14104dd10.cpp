@@ -12,9 +12,9 @@ static_assert(sizeof(Struct_14104dd10_a2) == 0x14, "Struct_14104dd10_a2 layout")
 extern "C" void bhkBlendCollisionObject_AddRef(char* a);  // 14108d720
 extern "C" void sub_14108d760(char* a);
 
-extern "C" void sub_14104dd10(char* a1, Struct_14104dd10_a2* visitData /* src: GUESS (medium) */) {
-    if (a1) {
-        char* v = (*(char* (**)(void*))(*(char**)a1 + 0x98))(a1);
+extern "C" void sub_14104dd10(char* colObj /* src: GUESS (high) */, Struct_14104dd10_a2* visitData /* src: GUESS (medium) */) {
+    if (colObj) {
+        char* v = (*(char* (**)(void*))(*(char**)colObj + 0x98))(colObj);
         if (v) {
             if (visitData->unk10 != 0)
                 bhkBlendCollisionObject_AddRef(v);

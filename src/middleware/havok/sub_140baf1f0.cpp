@@ -29,22 +29,23 @@ extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a);  // 140aa77f0
 
 struct Opaque_140baf1f0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140baf1f0(Struct_140baf1f0_a1* a1, float a2, int a3, Opaque_140baf1f0_a4* a4) {
-    a1->unk00 = a2;
-    a1->unk08 = a3;
-    a1->unk10 = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140baf1f0(Struct_140baf1f0_a1* self /* src: GUESS (medium) */, float timeScale /* src: GUESS (medium) */, int eventId /* src: GUESS (medium) */, Opaque_140baf1f0_a4* a4) {
+    self->unk00 = timeScale;
+    self->unk08 = eventId;
+    self->unk10 = 0;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
-    hkbStringEventPayload* v7 = (hkbStringEventPayload*)mm->blockAlloc(0x18);
-    *(int*)&v7->memSizeAndFlags = 0x1ffff;
-    *(void**)v7 = hkbStringEventPayload_vftable;
-    hkStringPtr_ctor_a76c0((char*)&v7->data);
-    hkStringPtr_ctor_a77f0(&v7->data, a4);
-    v7->AddReference();
-    char* old = (char*)a1->unk10;
+    hkbStringEventPayload* payload = (hkbStringEventPayload*)mm->blockAlloc(0x18);
+    *(int*)&payload->memSizeAndFlags = 0x1ffff;
+    *(void**)payload = hkbStringEventPayload_vftable;
+    hkStringPtr_ctor_a76c0((char*)&payload->data);
+    hkStringPtr_ctor_a77f0(&payload->data, a4);
+    payload->AddReference();
+    char* old = (char*)self->unk10;
     if (old)
         hkReferencedObject_RemoveReference((RefObj*)old);
-    a1->unk10 = v7;
-    hkReferencedObject_RemoveReference((RefObj*)v7);
-    return a1;
+    self->unk10 = payload;
+    hkReferencedObject_RemoveReference((RefObj*)payload);
+    return self;
 }

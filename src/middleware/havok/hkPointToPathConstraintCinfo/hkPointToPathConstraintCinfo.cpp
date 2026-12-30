@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141103a20_a1) == 0x10, "Struct_141103a20_a1 layout")
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_14325a844;
-extern "C" char* hkpPointToPathConstraintData_ctor_73660(void* a1);
+extern "C" char* hkpPointToPathConstraintData_ctor_73660(void* self);
 // 140b73660
 namespace {
 
@@ -55,13 +55,14 @@ struct HkObj {
 }
 
 // sub_141103a20  name: hkPointToPathConstraintCinfo::CreateData  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of hkConstraintCinfo; the LE vtable of the class has the same number of slots and this function there; 2 of 2 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_141103a20: lazy-allocates the 0xC0-byte Havok object at [rcx+8] under TLS alloc tag 0x32
 __int64 hkPointToPathConstraintCinfo::CreateData_141103a20() {
     SKD_FN(141103a20);
-    Struct_141103a20_a1* a1 = (Struct_141103a20_a1*)this;
+    Struct_141103a20_a1* self = (Struct_141103a20_a1*)this;
     TagScope scope(0x32);
-    if (!a1->unk08) {
-        a1->unk08 = new HkObj();
+    if (!self->unk08) {
+        self->unk08 = new HkObj();
     }
     return 0xC0;
 }

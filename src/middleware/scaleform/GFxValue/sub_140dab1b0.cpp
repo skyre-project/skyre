@@ -64,6 +64,7 @@ extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(l
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 extern "C" void* GASTransformProto_ctor(void* self, void** a, unsigned long long b, void* c);  // 140daa390
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASFunctionRef* sub_140dab1b0(GASFunctionRef* constructor, GASGlobalContext* globalContext) {
     struct {
         long long* p;
@@ -76,9 +77,9 @@ extern "C" GASFunctionRef* sub_140dab1b0(GASFunctionRef* constructor, GASGlobalC
     void* protoMemory;
     unsigned int nameKey;
     unsigned long long curObject;
-    alignas(8) unsigned char v20_ff[0x20];  // frame_fix: retail frame object v20 (v20), class 20
+    alignas(8) unsigned char v20_ff[0x20];  // frame_fix: retail frame object keyValues (keyValues), class 20
     typedef void* v20_ff_t[2];
-    v20_ff_t& v20 = *reinterpret_cast<v20_ff_t*>(v20_ff + 0x0);
+    v20_ff_t& keyValues = *reinterpret_cast<v20_ff_t*>(v20_ff + 0x0);
 
     GMemoryHeap* o = globalContext->pHeap;
     void* r = o->vtbl->Alloc_A(o, 0x70, 0);
@@ -105,11 +106,11 @@ extern "C" GASFunctionRef* sub_140dab1b0(GASFunctionRef* constructor, GASGlobalC
     }
     curObject = (unsigned long long)object;
     nameKey = 0xC;
-    v20[0] = &nameKey;
-    v20[1] = &curObject;
+    keyValues[0] = &nameKey;
+    keyValues[1] = &curObject;
     unsigned char* vb = (unsigned char*)&nameKey;
     unsigned long long h = 0xB8908FFCB768F005ULL + ((((unsigned long long)vb[3] * 0x1003f + vb[2]) * 0x1003f + vb[1]) * 0x1003f) + 0xC;
-    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&globalContext->Prototypes, &globalContext->Prototypes, v20, h);
+    GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)&globalContext->Prototypes, &globalContext->Prototypes, keyValues, h);
     {
         Struct_140dab1b0_v11* releasedProto = (Struct_140dab1b0_v11*)curObject;
         if (releasedProto) {
@@ -123,14 +124,14 @@ extern "C" GASFunctionRef* sub_140dab1b0(GASFunctionRef* constructor, GASGlobalC
     GASObject* flashGeomPackage = globalContext->FlashGeomPackage;
     *(unsigned char*)&nameKey = 0;
     char* packageVtable = (char*)flashGeomPackage->objectInterfaceVtable;
-    unsigned char* value = GASValue_ctor_0baa0((unsigned char*)v20, constructor);
+    unsigned char* value = GASValue_ctor_0baa0((unsigned char*)keyValues, constructor);
     (*(void (**)(void*, void*, void*, void*, void*))(packageVtable + 0x50))(
         (char*)&globalContext->FlashGeomPackage->objectInterfaceVtable,
         &stringContext,
         ((Struct_140dab1b0_a2_2*)globalContext)->unk70,
         value,
         &nameKey);
-    GASValue_dtor((char*)v20);
+    GASValue_dtor((char*)keyValues);
     if (object) {
         int unk10 = object->unk10;
         if ((unk10 & 0x3ffffff) != 0) {

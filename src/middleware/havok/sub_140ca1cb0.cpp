@@ -5,9 +5,9 @@
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" char DAT_141a1b2a0[];
 
-extern "C" hkAlignSceneToNodeOptions* sub_140ca1cb0(hkAlignSceneToNodeOptions* a1) {
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1ffff;
-    *(void**)a1 = hkAlignSceneToNodeOptions_vftable;
-    hkStringPtr_ctor_a76c0((char*)&a1->nodeName);
-    return a1;
+extern "C" hkAlignSceneToNodeOptions* sub_140ca1cb0(hkAlignSceneToNodeOptions* options /* src: GUESS (high) */) {
+    *(unsigned int*)&options->memSizeAndFlags = 0x1ffff;
+    *(void**)options = hkAlignSceneToNodeOptions_vftable;
+    hkStringPtr_ctor_a76c0((char*)&options->nodeName);
+    return options;
 }

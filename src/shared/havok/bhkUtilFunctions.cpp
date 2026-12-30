@@ -467,11 +467,11 @@ unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* 
                             (*(void(__fastcall**)(char*, char*))(*(char**)bodyA + 0x1D0))((char*)bodyA, matA);
                             (*(void(__fastcall**)(char*, char*))(*(char**)bodyB + 0x1D0))((char*)bodyB, matB);
 
-                            __m128 pivotDelta, v70;
+                            __m128 pivotDelta, worldPivotB;
                             hkVector4_setTransformedPos_a71c0(&pivotDelta, matA, &pivotA);
-                            hkVector4_setTransformedPos_a71c0(&v70, matB, &pivotB);
+                            hkVector4_setTransformedPos_a71c0(&worldPivotB, matB, &pivotB);
 
-                            pivotDelta = _mm_sub_ps(pivotDelta, v70);
+                            pivotDelta = _mm_sub_ps(pivotDelta, worldPivotB);
                             __m128 diffSq = _mm_mul_ps(pivotDelta, pivotDelta);
                             __m128 diffSqLow = _mm_add_ss(_mm_shuffle_ps(diffSq, diffSq, 0x55), diffSq);
                             __m128 diffSqTotal = _mm_add_ss(_mm_shuffle_ps(diffSq, diffSq, 0xAA), diffSqLow);

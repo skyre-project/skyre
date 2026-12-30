@@ -10,12 +10,12 @@ extern "C" void* crt_memset(void* dst, int c, size_t n);  // 1415a97f8: memset
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void sub_1412dbe30(unsigned long long* a1, unsigned long long n) {
+extern "C" void sub_1412dbe30(unsigned long long* vector /* src: GUESS (medium) */, unsigned long long n) {
     try {
-        unsigned short* oldEnd = (unsigned short*)a1[1];
-        unsigned short* oldBegin = (unsigned short*)a1[0];
+        unsigned short* oldEnd = (unsigned short*)vector[1];
+        unsigned short* oldBegin = (unsigned short*)vector[0];
         long long size = oldEnd - oldBegin;
-        unsigned long long cap = (unsigned short*)a1[2] - oldBegin;
+        unsigned long long cap = (unsigned short*)vector[2] - oldBegin;
         if (n > cap) {
             if (n > 0x7FFFFFFFFFFFFFFFULL)
                 std_vector_Xlen_ea3d0(0x7FFFFFFFFFFFFFFFULL);
@@ -32,30 +32,30 @@ extern "C" void sub_1412dbe30(unsigned long long* a1, unsigned long long n) {
             crt_memset(nb + size, 0, 2 * (n - size));
             unsigned short* d = nb;
             unsigned long long i = 0;
-            unsigned long long cnt = ((unsigned long long)((char*)a1[1] - (char*)a1[0]) + 1) >> 1;
-            if (a1[0] > a1[1])
+            unsigned long long cnt = ((unsigned long long)((char*)vector[1] - (char*)vector[0]) + 1) >> 1;
+            if (vector[0] > vector[1])
                 cnt = 0;
             if (cnt) {
-                long long delta = (char*)a1[0] - (char*)nb;
+                long long delta = (char*)vector[0] - (char*)nb;
                 do {
                     *d = *(unsigned short*)((char*)d + delta);
                     ++d;
                     ++i;
                 } while (i != cnt);
             }
-            if (a1[0] && g_bnet_ModDetails_dtor_pItem) {
+            if (vector[0] && g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
-                    g_bnet_ModDetails_dtor_ptr((void*)a1[0]);
+                    g_bnet_ModDetails_dtor_ptr((void*)vector[0]);
             }
-            a1[0] = (unsigned long long)nb;
-            a1[1] = (unsigned long long)(nb + n);
-            a1[2] = (unsigned long long)nb + bytes;
+            vector[0] = (unsigned long long)nb;
+            vector[1] = (unsigned long long)(nb + n);
+            vector[2] = (unsigned long long)nb + bytes;
         } else if (n > (unsigned long long)size) {
             unsigned long long bytes = 2 * (n - size);
             crt_memset(oldEnd, 0, bytes);
-            a1[1] = (unsigned long long)oldEnd + bytes;
+            vector[1] = (unsigned long long)oldEnd + bytes;
         } else if (n != (unsigned long long)size) {
-            a1[1] = (unsigned long long)(oldBegin + n);
+            vector[1] = (unsigned long long)(oldBegin + n);
         }
     } catch (...) {
         throw;

@@ -25,7 +25,7 @@ extern "C" long long GArray_GPtr_dtor_87470(void** self);  // 141187470
 extern "C" void GArrayDataBase_Reserve_8_8f600(long long* array, long long a2, unsigned long long newCapacity);  // 14118f600
 extern "C" void GArrayDataBase_Reserve_8_8f740(void** a1, long long a2, unsigned long long a3);  // 14118f740
 extern "C" void GArrayData_GPtr_Resize_8f9e0(void* p, long long heapOwner, unsigned long long size);  // 14118f9e0
-extern "C" void GArrayDataBase_GPtr_GRenderTarget_Resize(Struct_14118f7e0* a1, Struct_14118f7e0* a2, unsigned long long newCapacity);  // 14118faa0
+extern "C" void GArrayDataBase_GPtr_GRenderTarget_Resize(Struct_14118f7e0* refArray, Struct_14118f7e0* a2, unsigned long long newCapacity);  // 14118faa0
 
 namespace {
 struct RefObj {

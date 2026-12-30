@@ -83,10 +83,10 @@ struct Struct_140e61a80_a1 {
 static_assert(sizeof(Struct_140e61a80_a1) == 0x78, "Struct_140e61a80_a1 layout");
 }
 
-extern "C" unsigned long long writeString(char* a1, unsigned long long* taggedPtr);  // 140e626f0
+extern "C" unsigned long long writeString(char* stream, unsigned long long* taggedPtr);  // 140e626f0
 extern "C" unsigned long long GFxAmpMovieFunctionStats_Write(char* self, char* stream, unsigned version);  // 140e60d00
 extern "C" unsigned long long MovieSourceLineStats_Write(char* self, char* file, unsigned version);  // 140e61e80
-extern "C" unsigned long long GFxAmpFunctionTreeStats_Write(char* a1, char* text, unsigned version);  // 140e60440
+extern "C" unsigned long long GFxAmpFunctionTreeStats_Write(char* stats, char* text, unsigned version);  // 140e60440
 
 namespace {
 union Val {

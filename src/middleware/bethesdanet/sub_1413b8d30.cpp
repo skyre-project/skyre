@@ -41,6 +41,7 @@ struct Rec {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_1413b8d30(char** a1, HttpResponse* object /* src: GUESS (low) */) {
     char tmp[24];
     char outc[8];
@@ -84,11 +85,11 @@ extern "C" long long sub_1413b8d30(char** a1, HttpResponse* object /* src: GUESS
                 }
                 outc[0] = unescapedChar;
             append:
-                unsigned long long v12 = 0x1FF - length;
-                if (v12 > 1)
-                    v12 = 1;
-                crt_memcpy_s_b9020(&A.s.data[length], v12, outc, v12);
-                A.s.len += v12;
+                unsigned long long chunkLen = 0x1FF - length;
+                if (chunkLen > 1)
+                    chunkLen = 1;
+                crt_memcpy_s_b9020(&A.s.data[length], chunkLen, outc, chunkLen);
+                A.s.len += chunkLen;
                 A.s.data[A.s.len] = 0;
             }
             length = A.s.len;

@@ -63,18 +63,19 @@ struct Val32 {
 };
 }
 
-extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* a2, uint32_t* a3) {
-    Struct_140d95fd0_v6* v6 = (Struct_140d95fd0_v6*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
-    int v9_off = ((signed char*)a2)[0xB];
-    uint64_t keyboardGroup = *(uint8_t*)&((Struct_140d95fd0_v6_b*)((char*)v6 + v9_off))->unk2B4C;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* eventData /* src: GUESS (low) */, uint32_t* keyMaskWord /* src: GUESS (low) */) {
+    Struct_140d95fd0_v6* movieRoot = (Struct_140d95fd0_v6*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
+    int v9_off = ((signed char*)eventData)[0xB];
+    uint64_t keyboardGroup = *(uint8_t*)&((Struct_140d95fd0_v6_b*)((char*)movieRoot + v9_off))->unk2B4C;
     uint32_t keyMaskBit = 1u << (uint8_t)keyboardGroup;
 
-    if ((uint16_t)(*a3 & keyMaskBit) != 0 || !v6)
+    if ((uint16_t)(*keyMaskWord & keyMaskBit) != 0 || !movieRoot)
         return 0;
 
     uint64_t groupOffset = (keyboardGroup + 0x7B) * 10;
     GFxEditTextCharacter* editTextCharacter = nullptr;
-    Struct_140d95fd0_v12* object = (Struct_140d95fd0_v12*)((char**)v6)[groupOffset];
+    Struct_140d95fd0_v12* object = (Struct_140d95fd0_v12*)((char**)movieRoot)[groupOffset];
     if (object) {
         GFxEditTextCharacter* unk08 = (GFxEditTextCharacter*)object->unk08;
         if (unk08) {
@@ -87,20 +88,20 @@ extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* a2, uint32_t* a3)
             if (--(object->unk00) == 0) {
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
             }
-            ((char**)v6)[groupOffset] = (char*)editTextCharacter;
+            ((char**)movieRoot)[groupOffset] = (char*)editTextCharacter;
         }
     }
 
     if ((char*)editTextCharacter != (char*)self)
         return 0;
 
-    int eventType = *a2;
+    int eventType = *eventData;
     if (((eventType - 0x40) & 0xFFFFFFBF) != 0)
         return 0;
 
-    Struct_140d8f0a0* p118 = (Struct_140d8f0a0*)self->unk118;
-    if (p118->unk180 != nullptr && (!sub_140d94d30(self) || GFxEditTextCharacter_IsSelectable(self))) {
-        int32_t keyData = ((int32_t)((uint8_t*)a2)[0xD] << 16) | (int32_t)((int16_t*)a2)[4];
+    Struct_140d8f0a0* docViewRef = (Struct_140d8f0a0*)self->unk118;
+    if (docViewRef->unk180 != nullptr && (!sub_140d94d30(self) || GFxEditTextCharacter_IsSelectable(self))) {
+        int32_t keyData = ((int32_t)((uint8_t*)eventData)[0xD] << 16) | (int32_t)((int16_t*)eventData)[4];
         Array24 arr;
         arr.data = nullptr;
         arr.size = 0;
@@ -108,31 +109,31 @@ extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* a2, uint32_t* a3)
 
         uint64_t size;
         if (eventType == 0x40) {
-            Val32 v25;
-            v25.val = 0;
-            v25.type = 4;
+            Val32 pressedValue;
+            pressedValue.val = 0;
+            pressedValue.type = 4;
             GArrayDataBase_GASValue_ResizeNoConstruct((long long*)&arr, (long long)&arr, 1);
             size = arr.size;
-            GASValue_ctor_0b700(arr.data - 0x20 + (size << 5), (char*)&v25);
-            GASValue_dtor((char*)&v25);
+            GASValue_ctor_0b700(arr.data - 0x20 + (size << 5), (char*)&pressedValue);
+            GASValue_dtor((char*)&pressedValue);
         } else {
-            Val32 v27;
-            v27.type = 4;
-            v27.val = 1;
+            Val32 releasedValue;
+            releasedValue.type = 4;
+            releasedValue.val = 1;
             GArrayDataBase_GASValue_ResizeNoConstruct((long long*)&arr, (long long)&arr, 1);
             size = arr.size;
-            GASValue_ctor_0b700(arr.data - 0x20 + (size << 5), (char*)&v27);
-            GASValue_dtor((char*)&v27);
+            GASValue_ctor_0b700(arr.data - 0x20 + (size << 5), (char*)&releasedValue);
+            GASValue_dtor((char*)&releasedValue);
         }
 
-        Val32 v29;
-        v29.type = 4;
-        v29.val = keyData;
+        Val32 keyCodeValue;
+        keyCodeValue.type = 4;
+        keyCodeValue.val = keyData;
         GArrayDataBase_GASValue_ResizeNoConstruct((long long*)&arr, (long long)&arr, size + 1);
-        GASValue_ctor_0b700(arr.data - 0x20 + (arr.size << 5), (char*)&v29);
-        GASValue_dtor((char*)&v29);
+        GASValue_ctor_0b700(arr.data - 0x20 + (arr.size << 5), (char*)&keyCodeValue);
+        GASValue_dtor((char*)&keyCodeValue);
 
-        Struct_140d4aca0* queuedAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&v6->unk2510, 4);
+        Struct_140d4aca0* queuedAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->unk2510, 4);
         queuedAction->unk08 = 4;
         *(uint32_t*)&self->RefCount += 1;
         void* unk10 = queuedAction->unk10;
@@ -148,6 +149,6 @@ extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* a2, uint32_t* a3)
         GArray_GASValue_2_GArrayDefaultPolicy_dtor((char*)&arr);
     }
 
-    *a3 |= (uint16_t)keyMaskBit;
+    *keyMaskWord |= (uint16_t)keyMaskBit;
     return 1;
 }

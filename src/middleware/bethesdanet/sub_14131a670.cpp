@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_14131a670_q) == 0x28, "Struct_14131a670_q layout");
 
 extern "C" void FixedString_Append_1b000(void* dst, void* src, long long n);  // 14131b000
 
-extern "C" void* sub_14131a670(void* self, void* a2) {
+extern "C" void* sub_14131a670(void* self, void* source /* src: GUESS (high) */) {
     Struct_14131a670_p* p = (Struct_14131a670_p*)self;
-    Struct_14131a670_q* q = (Struct_14131a670_q*)a2;
+    Struct_14131a670_q* q = (Struct_14131a670_q*)source;
     try {
         p->unk00 = 0;
         p->unk08 = 0;
@@ -43,7 +43,7 @@ extern "C" void* sub_14131a670(void* self, void* a2) {
         if (q->unk10 == q->unk00) {
             FixedString_Append_1b000(self, &q->unk20, q->unk18);
         } else {
-            if (self != a2) {
+            if (self != source) {
                 p->unk00 = q->unk00;
                 p->unk08 = q->unk08;
                 p->unk10 = q->unk10;

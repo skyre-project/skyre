@@ -9,21 +9,21 @@ struct ArrData {
     unsigned cap;
 };
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" void* sub_140b32860(hkResourceContainer* a1, ArrData* resourcesOut);
+extern "C" void* sub_140b32860(hkResourceContainer* self, ArrData* resourcesOut);
 
-extern "C" void* sub_140b32860(hkResourceContainer* a1, ArrData* resourcesOut /* name src: FO4_PDB */) {
-    void* i = ((void* (*)(void*, unsigned, void*))(*(hkResourceContainer_vtbl**)a1)->findContainerByName)(a1, 0, 0);
+extern "C" void* sub_140b32860(hkResourceContainer* self /* src: GUESS (medium) */, ArrData* resourcesOut /* name src: FO4_PDB */) {
+    void* i = ((void* (*)(void*, unsigned, void*))(*(hkResourceContainer_vtbl**)self)->findContainerByName)(self, 0, 0);
     while (i) {
         sub_140b32860((hkResourceContainer*)i, resourcesOut);
-        i = ((void* (*)(void*, unsigned, void*))(*(hkResourceContainer_vtbl**)a1)->findContainerByName)(a1, 0, i);
+        i = ((void* (*)(void*, unsigned, void*))(*(hkResourceContainer_vtbl**)self)->findContainerByName)(self, 0, i);
     }
-    void* result = ((void* (*)(void*, unsigned, void*, void*))(*(hkResourceContainer_vtbl**)a1)->findResourceByName)(a1, 0, 0, 0);
+    void* result = ((void* (*)(void*, unsigned, void*, void*))(*(hkResourceContainer_vtbl**)self)->findResourceByName)(self, 0, 0, 0);
     void* j = result;
     while (result) {
         if (resourcesOut->size == (int)(resourcesOut->cap & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, resourcesOut, 8);
         resourcesOut->data[resourcesOut->size++] = j;
-        result = ((void* (*)(void*, unsigned, void*, void*))(*(hkResourceContainer_vtbl**)a1)->findResourceByName)(a1, 0, 0, j);
+        result = ((void* (*)(void*, unsigned, void*, void*))(*(hkResourceContainer_vtbl**)self)->findResourceByName)(self, 0, 0, j);
         j = result;
     }
     return result;

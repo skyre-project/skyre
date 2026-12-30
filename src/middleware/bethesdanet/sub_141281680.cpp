@@ -19,14 +19,15 @@ struct Struct_141281680_self {
 };
 static_assert(sizeof(Struct_141281680_self) == 0x50, "Struct_141281680_self layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141281680(Struct_141281680_self* self, long long a2) {
-    Struct_141281680_v2* v2 = (Struct_141281680_v2*)&self->unk10;
-    char* v3 = self->unk48;
+    Struct_141281680_v2* innerSlot = (Struct_141281680_v2*)&self->unk10;
+    char* innerCallable = self->unk48;
     long long result;
-    if (v3) {
-        bool b = v3 != (char*)v2;
-        result = (*(long long (**)(void*, bool))(*(char**)v3 + 0x20))(v3, b);
-        v2->unk38 = 0;
+    if (innerCallable) {
+        bool b = innerCallable != (char*)innerSlot;
+        result = (*(long long (**)(void*, bool))(*(char**)innerCallable + 0x20))(innerCallable, b);
+        innerSlot->unk38 = 0;
     }
     return result;
 }

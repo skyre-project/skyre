@@ -14,19 +14,20 @@ extern "C" int crt_strcpy_s(char* dst, size_t cap, const char* src);  // 1415a98
 extern "C" void crt_sprintf_s_0aef0(char* dst, size_t cap, const char* fmt, ...);  // 140d0aef0
 extern "C" char* GASNumberUtil_IntToString_0af60(int v, char* dst, size_t cap);  // 140d0af60
 
-extern "C" char* sub_140d0b270(double a1, char* dst /* src: GUESS (medium) */, size_t sizeInBytes /* src: GUESS (medium) */, int a4) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" char* sub_140d0b270(double number /* src: GUESS (high) */, char* dst /* src: GUESS (medium) */, size_t sizeInBytes /* src: GUESS (medium) */, int numberBase /* src: GUESS (high) */) {
     const char* fmt = DAT_141a27b78;
-    int radix = a4;
-    if (a4 <= 0) {
+    int radix = numberBase;
+    if (numberBase <= 0) {
         int idx;
-        if (a4 < -14)
+        if (numberBase < -14)
             idx = 14;
         else
-            idx = -a4;
+            idx = -numberBase;
         radix = 10;
         fmt = DAT_141a27b10[idx - 1];
     }
-#define BITS (*(unsigned long long*)&a1)
+#define BITS (*(unsigned long long*)&number)
     if ((BITS & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL) {
         if ((BITS & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL && (BITS & 0xfffffffffffffULL) != 0) {
             crt_strcpy_s(dst, sizeInBytes, str_NaN);
@@ -42,11 +43,11 @@ extern "C" char* sub_140d0b270(double a1, char* dst /* src: GUESS (medium) */, s
         }
         return dst;
     }
-    unsigned int v11 = (unsigned int)(int)a1;
+    unsigned int wholePart = (unsigned int)(int)number;
     if (radix == 10) {
-        if ((double)(int)v11 == a1)
-            return GASNumberUtil_IntToString_0af60(v11, dst, sizeInBytes);
-        crt_sprintf_s_0aef0(dst, sizeInBytes, fmt, a1);
+        if ((double)(int)wholePart == number)
+            return GASNumberUtil_IntToString_0af60(wholePart, dst, sizeInBytes);
+        crt_sprintf_s_0aef0(dst, sizeInBytes, fmt, number);
         char* p = dst;
         char c = *p;
         if (c) {
@@ -61,42 +62,42 @@ extern "C" char* sub_140d0b270(double a1, char* dst /* src: GUESS (medium) */, s
     }
     unsigned long long cap1 = sizeInBytes - 1;
     dst[cap1] = 0;
-    char* v15 = &dst[cap1];
+    char* digitEnd = &dst[cap1];
     switch (radix) {
     case 2: {
-        char* v21 = 0;
+        char* outStart = 0;
         unsigned int mask = 1;
         unsigned int n = 0;
         do {
             if (n >= cap1)
                 break;
-            char* t = --v15;
-            if ((v11 & mask) == 0)
-                t = v21;
-            v21 = t;
+            char* t = --digitEnd;
+            if ((wholePart & mask) == 0)
+                t = outStart;
+            outStart = t;
             ++n;
-            *v15 = ((v11 & mask) != 0) + 0x30;
+            *digitEnd = ((wholePart & mask) != 0) + 0x30;
             unsigned int m2 = 2 * mask;
             mask = 1;
             if (m2)
                 mask = m2;
         } while (n < 0x20);
-        if (!v21)
+        if (!outStart)
             return &dst[sizeInBytes - 2];
-        return v21;
+        return outStart;
     }
     case 8: {
         unsigned int n = 0;
         if (cap1 != 0) {
             for (;;) {
-                --v15;
-                char d = v11 & 7;
-                v11 >>= 3;
-                *v15 = d + 0x30;
-                if (!v11)
+                --digitEnd;
+                char d = wholePart & 7;
+                wholePart >>= 3;
+                *digitEnd = d + 0x30;
+                if (!wholePart)
                     break;
                 if (++n >= cap1)
-                    return v15;
+                    return digitEnd;
             }
         }
         break;
@@ -105,23 +106,23 @@ extern "C" char* sub_140d0b270(double a1, char* dst /* src: GUESS (medium) */, s
         unsigned int n = 0;
         if (cap1 != 0) {
             for (;;) {
-                --v15;
-                char d = v11 & 0xf;
+                --digitEnd;
+                char d = wholePart & 0xf;
                 char base = 0x30;
-                if ((v11 & 0xf) > 9)
+                if ((wholePart & 0xf) > 9)
                     base = 0x57;
-                v11 >>= 4;
-                *v15 = d + base;
-                if (!v11)
+                wholePart >>= 4;
+                *digitEnd = d + base;
+                if (!wholePart)
                     break;
                 if (++n >= cap1)
-                    return v15;
+                    return digitEnd;
             }
         }
         break;
     }
     default:
-        return GASNumberUtil_IntToString_0af60(v11, dst, sizeInBytes);
+        return GASNumberUtil_IntToString_0af60(wholePart, dst, sizeInBytes);
     }
-    return v15;
+    return digitEnd;
 }

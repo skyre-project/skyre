@@ -59,7 +59,7 @@ struct Pos {
 };
 }
 
-extern "C" GFxTextDocView* sub_141181360(Struct_141181360* self, GFxDrawTextManager__TextParams* cfg /* src: GUESS (medium) */, Struct_140dff030* p3 /* src: GUESS (low) */, GFxTextParagraphFormat* p4 /* src: GUESS (low) */, float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */) {
+extern "C" GFxTextDocView* sub_141181360(Struct_141181360* self, GFxDrawTextManager__TextParams* cfg /* src: GUESS (medium) */, Struct_140dff030* format /* src: GUESS (low) */, GFxTextParagraphFormat* paragraphFormat /* src: GUESS (low) */, float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */) {
     GFxTextDocView* obj = 0;  // src: GUESS (medium) -- constructed widget
     void* h = 0;  // src: GUESS (medium) -- provider handle #4
     bool ok = false;  // src: GUESS (high)
@@ -71,8 +71,8 @@ extern "C" GFxTextDocView* sub_141181360(Struct_141181360* self, GFxDrawTextMana
         ok = true;
     }
     if (ok && h) RefCountImpl_Release(h);  // release the handle
-    GFxTextFormat_InitByDefaultValues(p3);
-    GFxTextParagraphFormat_InitByDefaultValues((char*)p4);
+    GFxTextFormat_InitByDefaultValues(format);
+    GFxTextParagraphFormat_InitByDefaultValues((char*)paragraphFormat);
     Pos pos;  // src: GUESS (medium) -- placement position
     pos.z = 0;
     pos.x = x + 0.0f;

@@ -107,33 +107,34 @@ extern "C" GFxTaggedValueSlot* GASValue_ctor_0bc90(void* self, long long asChara
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, long long env);  // 140d0df40
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* dest, long long* other);  // 140d16820
 
-extern "C" void sub_140d364b0(GFxASCharacter* a1, int a2, GFxASCharacter* a3, int a4) {
-    char v46[32];
-    char v47[32];
-    char v48[32];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d364b0(GFxASCharacter* target /* src: GUESS (medium) */, int scopeKind /* src: GUESS (medium) */, GFxASCharacter* argCharacter /* src: GUESS (medium) */, int argExtra /* src: GUESS (medium) */) {
+    char funcVal[32];
+    char returnVal[32];
+    char receiverSlot[32];
     GASFuncRef funcRef;
     union {
         GASFuncRef ref;
         char val[32];
     } temp;
     GASFnCall fnCall;
-    char* v49;
+    char* nameHold;
 
-    v46[0] = 0;
-    Struct_140d364b0_env* env = (Struct_140d364b0_env*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf1C)(a1);
+    funcVal[0] = 0;
+    Struct_140d364b0_env* env = (Struct_140d364b0_env*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)target)->vf1C)(target);
     if (env) {
-        long long scOffset = (a2 == 1) ? 0x2D0 : 0x2D8;
+        long long scOffset = (scopeKind == 1) ? 0x2D0 : 0x2D8;
         char* sc = (char*)env->unkF0;
         Struct_140d364b0_nameObj* nameObj = (Struct_140d364b0_nameObj*)*(char**)(sc + scOffset);
-        v49 = (char*)nameObj;
+        nameHold = (char*)nameObj;
         ++nameObj->unk10;
 
-        char* member = (char*)&a1->unk98;
+        char* member = (char*)&target->unk98;
         if ((*(unsigned char (**)(char*, char*, char**, char*))(*(long long*)member + 0x58))(
-                member, (char*)&env->unkF0, &v49, v46)) {
-            GASValue_ToFunction(v46, (long long*)&funcRef, 0);
+                member, (char*)&env->unkF0, &nameHold, funcVal)) {
+            GASValue_ToFunction(funcVal, (long long*)&funcRef, 0);
             Struct_140d364b0_fn* fn = (Struct_140d364b0_fn*)funcRef.fn;
             if (fn) {
                 int nargs = 1;
@@ -144,19 +145,19 @@ extern "C" void sub_140d364b0(GFxASCharacter* a1, int a2, GFxASCharacter* a3, in
                         GASPagedStack_GASValue_32_PushPage((long long*)&env->unk10);
                         sp = (Struct_140d364b0_sp*)env->unk10;
                     }
-                    sp->unk08 = a4;
+                    sp->unk08 = argExtra;
                     nargs = 2;
                     *(char*)sp = 3;
                 }
-                if (a3) {
-                    char* v16 = (char*)GASValue_ctor_0bc90(&temp, (long long)a3);
+                if (argCharacter) {
+                    char* charValue = (char*)GASValue_ctor_0bc90(&temp, (long long)argCharacter);
                     *(long long*)&env->unk10 += 0x20;
                     char* sp = (char*)env->unk10;
                     if ((unsigned long long)sp >= env->unk20) {
                         GASPagedStack_GASValue_32_PushPage((long long*)&env->unk10);
                         sp = (char*)env->unk10;
                     }
-                    GASValue_ctor_0b700(sp, v16);
+                    GASValue_ctor_0b700(sp, charValue);
                     GASValue_dtor((char*)&temp);
                 } else {
                     *(long long*)&env->unk10 += 0x20;
@@ -169,11 +170,11 @@ extern "C" void sub_140d364b0(GFxASCharacter* a1, int a2, GFxASCharacter* a3, in
                 }
 
                 int firstArgIdx = (int)(((long long)env->unk10 - env->unk18) >> 5) - 0x20 + (env->unk38 << 5);
-                v47[0] = 0;
-                GFxTaggedValueSlot* v20 = GASValue_ctor_0bc90(v48, (long long)a1);
+                returnVal[0] = 0;
+                GFxTaggedValueSlot* receiverVal = GASValue_ctor_0bc90(receiverSlot, (long long)target);
                 fnCall.vtbl = vtbl_141a23588;
-                fnCall.result = v47;
-                fnCall.thisPtr = GASValue_ToObjectInterface((char*)v20, (long long)env);
+                fnCall.result = returnVal;
+                fnCall.thisPtr = GASValue_ToObjectInterface((char*)receiverVal, (long long)env);
                 fnCall.thisFuncRef_fn = 0;
                 fnCall.thisFuncRef_frame = 0;
                 fnCall.thisFuncRef_flags = 0;
@@ -181,9 +182,9 @@ extern "C" void sub_140d364b0(GFxASCharacter* a1, int a2, GFxASCharacter* a3, in
                 fnCall.nargs = nargs;
                 fnCall.firstArgBottomIndex = firstArgIdx;
 
-                unsigned char t = v20->valueType;
+                unsigned char t = receiverVal->valueType;
                 if (t == 8 || t == 0xB) {
-                    long long* r = GASValue_ToFunction((char*)v20, (long long*)&temp.ref, (long long)env);
+                    long long* r = GASValue_ToFunction((char*)receiverVal, (long long*)&temp.ref, (long long)env);
                     GASFunctionRefBase_Assign(&fnCall.thisFuncRef_fn, r);
                     unsigned char fl = temp.ref.flags;
                     if ((fl & 2) == 0) {
@@ -214,7 +215,7 @@ extern "C" void sub_140d364b0(GFxASCharacter* a1, int a2, GFxASCharacter* a3, in
                 (*(void (**)(char*, GASFnCall*, char*, long long))(*(long long*)funcRef.fn + 0x50))(
                     funcRef.fn, &fnCall, funcRef.localFrame, 0);
                 GASFnCall_dtor((char*)&fnCall);
-                GASValue_dtor(v48);
+                GASValue_dtor(receiverSlot);
                 do {
                     GASValue_dtor((char*)env->unk10);
                     *(long long*)&env->unk10 -= 0x20;
@@ -222,7 +223,7 @@ extern "C" void sub_140d364b0(GFxASCharacter* a1, int a2, GFxASCharacter* a3, in
                         GASPagedStack_GASValue_32_PopPage((long long*)&env->unk10);
                     --nargs;
                 } while (nargs);
-                GASValue_dtor(v47);
+                GASValue_dtor(returnVal);
                 fn = (Struct_140d364b0_fn*)funcRef.fn;
             }
 
@@ -250,9 +251,9 @@ extern "C" void sub_140d364b0(GFxASCharacter* a1, int a2, GFxASCharacter* a3, in
             }
         }
 
-        Struct_140d364b0_obj* obj = (Struct_140d364b0_obj*)v49;
+        Struct_140d364b0_obj* obj = (Struct_140d364b0_obj*)nameHold;
         if (--obj->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)obj);
     }
-    GASValue_dtor(v46);
+    GASValue_dtor(funcVal);
 }

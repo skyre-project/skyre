@@ -12,25 +12,26 @@ extern "C" void hkxAttributeHolder_dtor_a1fb0(hkxAttributeHolder* p);  // 140ca1
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_140c482c0(hkxMesh__UserChannelInfo* a1, unsigned char a2) {
-    hkxMesh__UserChannelInfo* self = a1;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" void* sub_140c482c0(hkxMesh__UserChannelInfo* channel /* src: GUESS (high) */, unsigned char deleteFlags /* src: GUESS (high) */) {
+    hkxMesh__UserChannelInfo* self = channel;
     hkStringPtr_dtor(&self->className);
     hkStringPtr_dtor(&self->name);
     hkxAttributeHolder_dtor_a1fb0(self);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x30);
-        return a1;
+    if ((deleteFlags & 1) == 0)
+        return channel;
+    if ((deleteFlags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(channel, 0x30);
+        return channel;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v10;
+    unsigned int blockBytes;
     if (w == 0xFFFF)
-        v10 = 0x30;
+        blockBytes = 0x30;
     else
-        v10 = w;
+        blockBytes = w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v10);
-    return a1;
+    obj->blockFree(channel, blockBytes);
+    return channel;
 }

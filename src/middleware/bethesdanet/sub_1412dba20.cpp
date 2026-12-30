@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(size_t);
-extern "C" void* bnet_HeaderPair_HeaderPair_Move(void* a1v, void* other);  // 1412dbfa0
+extern "C" void* bnet_HeaderPair_HeaderPair_Move(void* dest, void* other);  // 1412dbfa0
 extern "C" __int64 std_vector_Change_array_ea160(char* self, __int64 items, __int64 size, __int64 capacity);  // 1412ea160
 extern "C" __declspec(noreturn) void std_vector_Xlen_ea390();
 
@@ -21,17 +21,17 @@ struct Vec2040 {
 };
 }
 
-extern "C" Elem2040* sub_1412dba20(Vec2040* a1, Elem2040* a2, void* other /* src: GUESS (medium) */) {
+extern "C" Elem2040* sub_1412dba20(Vec2040* vector /* src: GUESS (medium) */, Elem2040* position /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     try {
-        Elem2040* first = a1->first;
-        ptrdiff_t off = a2 - first;
-        size_t old_size = a1->last - first;
+        Elem2040* first = vector->first;
+        ptrdiff_t off = position - first;
+        size_t old_size = vector->last - first;
 
         if (old_size == 0x7F01FC07F01FCULL)
             std_vector_Xlen_ea390();
 
         size_t new_size = old_size + 1;
-        size_t old_cap = a1->end - first;
+        size_t old_cap = vector->end - first;
         size_t half_cap = old_cap >> 1;
         size_t new_cap;
         if (old_cap <= 0x7F01FC07F01FCULL - half_cap) {
@@ -48,9 +48,9 @@ extern "C" Elem2040* sub_1412dba20(Vec2040* a1, Elem2040* a2, void* other /* src
 
         bnet_HeaderPair_HeaderPair_Move(ins_ptr, other);
 
-        Elem2040* last = a1->last;
-        if (a2 == last) {
-            Elem2040* cur = a1->first;
+        Elem2040* last = vector->last;
+        if (position == last) {
+            Elem2040* cur = vector->first;
             if (cur != last) {
                 ptrdiff_t delta = reinterpret_cast<char*>(new_vec) - reinterpret_cast<char*>(cur);
                 do {
@@ -59,18 +59,18 @@ extern "C" Elem2040* sub_1412dba20(Vec2040* a1, Elem2040* a2, void* other /* src
                 } while (cur != last);
             }
         } else {
-            Elem2040* cur = a1->first;
-            if (cur != a2) {
+            Elem2040* cur = vector->first;
+            if (cur != position) {
                 ptrdiff_t delta = reinterpret_cast<char*>(new_vec) - reinterpret_cast<char*>(cur);
                 do {
                     bnet_HeaderPair_HeaderPair_Move(reinterpret_cast<char*>(cur) + delta, cur);
                     ++cur;
-                } while (cur != a2);
-                last = a1->last;
+                } while (cur != position);
+                last = vector->last;
             }
-            if (a2 != last) {
-                ptrdiff_t delta = reinterpret_cast<char*>(new_vec) + byte_off - reinterpret_cast<char*>(a2) + sizeof(Elem2040);
-                Elem2040* cur2 = a2;
+            if (position != last) {
+                ptrdiff_t delta = reinterpret_cast<char*>(new_vec) + byte_off - reinterpret_cast<char*>(position) + sizeof(Elem2040);
+                Elem2040* cur2 = position;
                 do {
                     bnet_HeaderPair_HeaderPair_Move(reinterpret_cast<char*>(cur2) + delta, cur2);
                     ++cur2;
@@ -78,8 +78,8 @@ extern "C" Elem2040* sub_1412dba20(Vec2040* a1, Elem2040* a2, void* other /* src
             }
         }
 
-        std_vector_Change_array_ea160(reinterpret_cast<char*>(a1), reinterpret_cast<__int64>(new_vec), new_size, new_cap);
-        return reinterpret_cast<Elem2040*>(reinterpret_cast<char*>(a1->first) + byte_off);
+        std_vector_Change_array_ea160(reinterpret_cast<char*>(vector), reinterpret_cast<__int64>(new_vec), new_size, new_cap);
+        return reinterpret_cast<Elem2040*>(reinterpret_cast<char*>(vector->first) + byte_off);
     } catch (...) {
         throw;
     }

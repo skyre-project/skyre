@@ -52,26 +52,27 @@ extern "C" void FixedVector_resize_6e500(void*, unsigned long long);  // 14146e5
 extern "C" long long WebSocket_ConsumeFrame(void*, void*);  // 141465510
 extern "C" void* crt_memmove(void*, const void*, unsigned long long);  // 1415a97f2
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141465af0(Struct_141465af0_a1* self /* src: GUESS (medium) */, long long* frameHeader /* src: GUESS (medium) */) {
     Struct_141465af0_p* p = (Struct_141465af0_p*)*frameHeader;
     unsigned char payloadLength = ((char*)p)[1] & 0x7f;
-    __m128i v14 = _mm_loadu_si128((const __m128i*)frameHeader);
-    char* v6;
+    __m128i headerCopy = _mm_loadu_si128((const __m128i*)frameHeader);
+    char* payloadStart;
     unsigned long long v7;
     if (payloadLength > 0x7d) {
         if (payloadLength == 0x7e) {
-            v6 = *(char**)&v14 + 4;
+            payloadStart = *(char**)&headerCopy + 4;
             unsigned short w = p->unk02;
             v7 = ((unsigned short (*)(unsigned short))sub_14146e8c0)(w);
         } else if (payloadLength == 0x7f) {
             v7 = ByteSwap64_6e830(*(unsigned long long*)&p->unk02);
-            v6 = *(char**)&v14 + 0xA;
+            payloadStart = *(char**)&headerCopy + 0xA;
         } else {
-            v6 = 0;
+            payloadStart = 0;
             v7 = 0;
         }
     } else {
-        v6 = *(char**)&v14 + 2;
+        payloadStart = *(char**)&headerCopy + 2;
         v7 = payloadLength;
     }
     Struct_141465af0_o1* o1 = (Struct_141465af0_o1*)self->unk40;
@@ -81,8 +82,8 @@ extern "C" long long sub_141465af0(Struct_141465af0_a1* self /* src: GUESS (medi
     unsigned long long unk1200 = o2->unk1200;
     if (unk1200 == o2->unk1208)
         unk1200 = (unsigned long long)&o2->unk1220;
-    crt_memmove((void*)(unk1200 + unk1218), v6, v7);
-    v14 = _mm_loadu_si128((const __m128i*)frameHeader);
+    crt_memmove((void*)(unk1200 + unk1218), payloadStart, v7);
+    headerCopy = _mm_loadu_si128((const __m128i*)frameHeader);
     void* o3 = self->unk40;
-    return WebSocket_ConsumeFrame(o3, &v14);
+    return WebSocket_ConsumeFrame(o3, &headerCopy);
 }

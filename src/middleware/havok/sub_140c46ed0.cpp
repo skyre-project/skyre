@@ -13,10 +13,10 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" long long hkStringPtr_dtor(void* self);  // 140aa77d0
 
-extern "C" long long sub_140c46ed0(Struct_140c46ed0_a1* a1) {
-    void* v = a1->unk08;
+extern "C" long long sub_140c46ed0(Struct_140c46ed0_a1* str /* src: GUESS (medium) */) {
+    void* v = str->unk08;
     if (v)
         hkReferencedObject_RemoveReference((RefObj*)v);
-    a1->unk08 = 0;
-    return hkStringPtr_dtor(a1);
+    str->unk08 = 0;
+    return hkStringPtr_dtor(str);
 }

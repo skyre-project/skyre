@@ -25,6 +25,7 @@ struct Node {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140422c70(Struct_1404229c0* self /* src: GUESS (medium) */) {
     int unk04 = self->unk04;
     Node* unk318 = (Node*)self->unk318;
@@ -51,10 +52,10 @@ extern "C" unsigned long long sub_140422c70(Struct_1404229c0* self /* src: GUESS
             if (unk318->next) {
                 unsigned h;
                 BSCRC32_CRC_8Bytes(&h, unk318->key);
-                Node* v8 = (Node*)self->unk318;
-                if (v8) {
+                Node* buckets = (Node*)self->unk318;
+                if (buckets) {
                     unsigned mask = self->unk04 - 1;
-                    Node* object = v8 + (h & mask);
+                    Node* object = buckets + (h & mask);
                     if (object->next) {
                         int unk08 = self->unk08;
                         Node* next = nullptr;
@@ -64,7 +65,7 @@ extern "C" unsigned long long sub_140422c70(Struct_1404229c0* self /* src: GUESS
                             do {
                                 unk0C = mask & (unk0C - 1);
                                 self->unk0C = unk0C;
-                                freeNode = v8 + unk0C;
+                                freeNode = buckets + unk0C;
                                 if (freeNode->next) freeNode = next;
                                 next = freeNode;
                             } while (!freeNode);
@@ -72,7 +73,7 @@ extern "C" unsigned long long sub_140422c70(Struct_1404229c0* self /* src: GUESS
                         }
                         unsigned h2;
                         BSCRC32_CRC_8Bytes(&h2, object->key);
-                        Node* entry = v8 + (h2 & (unsigned)(self->unk04 - 1));
+                        Node* entry = buckets + (h2 & (unsigned)(self->unk04 - 1));
                         if (object == entry) {
                             if (next) {
                                 *next = *unk318;

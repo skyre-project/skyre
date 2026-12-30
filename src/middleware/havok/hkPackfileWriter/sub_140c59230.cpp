@@ -10,23 +10,24 @@ extern "C" unsigned long long hkClass_getParent_b16d0(char* a);  // 140ab16d0
 extern "C" long long hkPackfileWriter_sectionTagToIndex(char* a, void* b);  // 140c599f0
 
 struct Opaque_140c59230_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c59230(hkPackfileWriter* a1, unsigned long long pointer /* name src: FO4_PDB */, hkClass* klass /* name src: FO4_PDB */, Opaque_140c59230_a4* sectionTag /* name src: FO4_PDB */) {
-    long long result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&a1->sectionOverrideByPointer.elem, (void*)pointer, 0xFFFFFFFFu);
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_140c59230(hkPackfileWriter* self /* src: GUESS (high) */, unsigned long long pointer /* name src: FO4_PDB */, hkClass* klass /* name src: FO4_PDB */, Opaque_140c59230_a4* sectionTag /* name src: FO4_PDB */) {
+    long long result = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&self->sectionOverrideByPointer.elem, (void*)pointer, 0xFFFFFFFFu);
     if ((unsigned int)result == 0xFFFFFFFFu) {
-        void* v8 = (void*)hkClass_getName((char*)klass);
-        result = (long long)hkCachedHashMap_getWithDefault(&a1->sectionOverrideByType, v8, (void*)(unsigned long long)0xFFFFFFFFu);
+        void* className = (void*)hkClass_getName((char*)klass);
+        result = (long long)hkCachedHashMap_getWithDefault(&self->sectionOverrideByType, className, (void*)(unsigned long long)0xFFFFFFFFu);
         if ((unsigned int)result == 0xFFFFFFFFu) {
             for (;;) {
-                unsigned long long v9 = hkClass_getParent_b16d0((char*)klass);
-                klass = (hkClass*)v9;
-                if (!v9)
+                unsigned long long parentClass = hkClass_getParent_b16d0((char*)klass);
+                klass = (hkClass*)parentClass;
+                if (!parentClass)
                     break;
-                void* v10 = (void*)hkClass_getName((char*)v9);
-                result = (long long)hkCachedHashMap_getWithDefault(&a1->sectionOverrideByType, v10, (void*)-1);
+                void* parentName = (void*)hkClass_getName((char*)parentClass);
+                result = (long long)hkCachedHashMap_getWithDefault(&self->sectionOverrideByType, parentName, (void*)-1);
                 if ((unsigned int)result != 0xFFFFFFFFu)
                     return result;
             }
-            return hkPackfileWriter_sectionTagToIndex((char*)a1, sectionTag);
+            return hkPackfileWriter_sectionTagToIndex((char*)self, sectionTag);
         }
     }
     return result;

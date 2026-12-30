@@ -105,7 +105,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* ptr, int size);
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);
-extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);
+extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);
 extern "C" __m128i DAT_1419ba680;
 namespace {
 struct TransformEntry {

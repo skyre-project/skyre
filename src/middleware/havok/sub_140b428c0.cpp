@@ -24,23 +24,23 @@ extern "C" void* DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 }  // namespace
-extern "C" void sub_140b428c0(Struct_140b428c0_a1* a1, const unsigned short* a2, int a3) {
-    ArrData* countsArr = (ArrData*)&a1->unk20;
+extern "C" void sub_140b428c0(Struct_140b428c0_a1* self /* src: GUESS (medium) */, const unsigned short* idxSrc /* src: GUESS (medium) */, int vertCount /* src: GUESS (medium) */) {
+    ArrData* countsArr = (ArrData*)&self->unk20;
     if (countsArr->size == (countsArr->cap & 0x3FFFFFFF)) {
         hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, countsArr, 1);
     }
-    *((unsigned char*)countsArr->data + countsArr->size) = a3;
+    *((unsigned char*)countsArr->data + countsArr->size) = vertCount;
     ++countsArr->size;
 
-    if (a3 > 0) {
-        ArrData* idxArr = (ArrData*)&a1->unk10;
-        long long count = (unsigned int)a3;
+    if (vertCount > 0) {
+        ArrData* idxArr = (ArrData*)&self->unk10;
+        long long count = (unsigned int)vertCount;
         do {
-            unsigned short val = *a2;
+            unsigned short val = *idxSrc;
             if (idxArr->size == (idxArr->cap & 0x3FFFFFFF)) {
                 hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, idxArr, 2);
             }
-            a2 += 2;
+            idxSrc += 2;
             *((unsigned short*)idxArr->data + idxArr->size) = val;
             ++idxArr->size;
             --count;

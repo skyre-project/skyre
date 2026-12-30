@@ -15,23 +15,24 @@ static_assert(sizeof(Struct_140e8ee60_a1) == 0x20, "Struct_140e8ee60_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e8ee60(Struct_140e8ee60_a1* self, unsigned __int64 idx) {
-    Struct_140e8ee60_a1* a1 = self;
-    unsigned __int64 v2 = a1->unk10;
-    if (idx >= v2) {
-        void* v6;
-        if (a1->unk18) {
-            v6 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)a1->unk18, 8 * v2 + 0x200);
+    Struct_140e8ee60_a1* container = self;
+    unsigned __int64 capacity = container->unk10;
+    if (idx >= capacity) {
+        void* pageData;
+        if (container->unk18) {
+            pageData = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)container->unk18, 8 * capacity + 0x200);
         } else {
             int tag = 0x85;
-            v6 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a1, 0x200, &tag);
+            pageData = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, container, 0x200, &tag);
         }
-        a1->unk18 = (unsigned __int64)v6;
-        a1->unk10 += 0x40;
+        container->unk18 = (unsigned __int64)pageData;
+        container->unk10 += 0x40;
     }
     int tag2 = 0x85;
-    __int64 result = (__int64)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a1, 0x300, &tag2);
-    ((__int64*)a1->unk18)[idx] = result;
-    ++a1->unk08;
+    __int64 result = (__int64)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, container, 0x300, &tag2);
+    ((__int64*)container->unk18)[idx] = result;
+    ++container->unk08;
     return result;
 }

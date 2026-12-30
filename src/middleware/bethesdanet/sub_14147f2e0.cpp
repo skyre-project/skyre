@@ -167,23 +167,24 @@ struct LockGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_14147f2e0(
-    uint64_t a1,
-    uint64_t a2,
-    uint64_t a3,
-    uint64_t a4,
-    uint64_t* a5,
-    uint64_t* a6,
-    uint64_t* a7) {
+    uint64_t socket /* src: GUESS (low) */,
+    uint64_t onConnect /* src: GUESS (low) */,
+    uint64_t onReceive /* src: GUESS (low) */,
+    uint64_t onClose /* src: GUESS (low) */,
+    uint64_t* sessionRef /* src: GUESS (low) */,
+    uint64_t* timeoutRef /* src: GUESS (low) */,
+    uint64_t* callback /* src: GUESS (low) */) {
     Struct_14147f2e0_obj* obj = (Struct_14147f2e0_obj*)g_bnet_ModDetails_dtor_pItem(0x2198);
-    StackFunctor functor(*a7);
-    uint64_t v_a5 = *a5;
+    StackFunctor functor(*callback);
+    uint64_t v_a5 = *sessionRef;
 
     *(uint64_t*)&obj->unk08 = 0;
     *(uint16_t*)&obj->unk10 = 0;
     *reinterpret_cast<void**>((char*)((Struct_14147f2e0_obj_2*)obj)->unk00) = vtbl_141b20a08;
     *(uint16_t*)&obj->unk18 = 0;
-    *(uint64_t*)&obj->unk20 = *a6;
+    *(uint64_t*)&obj->unk20 = *timeoutRef;
 
     bnet_Callback_MoveToHeap_65000(reinterpret_cast<long long*>(&functor), reinterpret_cast<long long*>((char*)&obj->unk28));
     bnet_SharedMutex_ctor(&obj->unk38);
@@ -192,16 +193,16 @@ extern "C" void* sub_14147f2e0(
 
     *reinterpret_cast<void**>((char*)((Struct_14147f2e0_obj_2*)obj)->unk00) = vtbl_141b20a88;
     *(void**)&obj->unk40 = vtbl_141b20ac8;
-    *(uint64_t*)&obj->unk68 = a1;
-    *(uint64_t*)&obj->unk70 = a2;
-    *(uint64_t*)&obj->unk78 = a3;
+    *(uint64_t*)&obj->unk68 = socket;
+    *(uint64_t*)&obj->unk70 = onConnect;
+    *(uint64_t*)&obj->unk78 = onReceive;
     *(uint64_t*)&obj->unk80 = v_a5;
-    *(uint64_t*)&obj->unk88 = a4;
+    *(uint64_t*)&obj->unk88 = onClose;
 
-    Struct_14147f2e0_p90* p90 = (Struct_14147f2e0_p90*)&obj->unk90;
-    *(uint32_t*)&p90->unk20 = 0;
-    *(uint32_t*)&p90->unk24 = 2;
-    *(void**)&p90->unk28 = p90;
+    Struct_14147f2e0_p90* listNode = (Struct_14147f2e0_p90*)&obj->unk90;
+    *(uint32_t*)&listNode->unk20 = 0;
+    *(uint32_t*)&listNode->unk24 = 2;
+    *(void**)&listNode->unk28 = listNode;
 
     Struct_14147f2e0_pC0* pC0 = (Struct_14147f2e0_pC0*)&obj->unkC0;
     *(uint32_t*)&pC0->unk30 = 0;
@@ -220,12 +221,12 @@ extern "C" void* sub_14147f2e0(
     *reinterpret_cast<uint64_t*>((char*)((Struct_14147f2e0_obj_2*)obj)->unk1148) = 0;
     *(uint64_t*)&obj->unk2150 = 0;
 
-    uint64_t v13 = *reinterpret_cast<uint64_t*>((char*)((Struct_14147f2e0_obj_2*)obj)->unk48);
+    uint64_t taskId = *reinterpret_cast<uint64_t*>((char*)((Struct_14147f2e0_obj_2*)obj)->unk48);
     {
         LockGuard guard((char*)&obj->unk38);
-        Struct_14147f2e0_v14* v14 = (Struct_14147f2e0_v14*)*reinterpret_cast<char**>((char*)((Struct_14147f2e0_obj_2*)obj)->unk28);
-        if (v14) {
-            *(uint64_t*)&v14->unk78 = v13;
+        Struct_14147f2e0_v14* shared = (Struct_14147f2e0_v14*)*reinterpret_cast<char**>((char*)((Struct_14147f2e0_obj_2*)obj)->unk28);
+        if (shared) {
+            *(uint64_t*)&shared->unk78 = taskId;
         }
     }
 

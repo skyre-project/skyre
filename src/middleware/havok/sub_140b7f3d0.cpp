@@ -20,16 +20,16 @@ struct Struct_140b7f3d0_a1 {
 static_assert(sizeof(Struct_140b7f3d0_a1) == 0x38, "Struct_140b7f3d0_a1 layout");
 }
 
-extern "C" char* sub_140b7f3d0(Struct_140b7f3d0_a1* a1, hkpWorld* world) {
-    a1->unk0C = 0x80000000u;
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
-    a1->unk24 = 0x80000000u;
-    a1->unk28 = 0;
-    a1->unk30 = 0;
-    a1->unk34 = 0x80000000u;
-    a1->unk10 = world;
-    return (char*)a1;
+extern "C" char* sub_140b7f3d0(Struct_140b7f3d0_a1* list /* src: GUESS (high) */, hkpWorld* world) {
+    list->unk0C = 0x80000000u;
+    list->unk00 = 0;
+    list->unk08 = 0;
+    list->unk18 = 0;
+    list->unk20 = 0;
+    list->unk24 = 0x80000000u;
+    list->unk28 = 0;
+    list->unk30 = 0;
+    list->unk34 = 0x80000000u;
+    list->unk10 = world;
+    return (char*)list;
 }

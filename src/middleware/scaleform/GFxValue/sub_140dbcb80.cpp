@@ -19,7 +19,7 @@ extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 extern "C" void GASDate_SetFromMilliseconds(char* self, char* ctx);  // 140dbd9c0
 
-extern "C" GASDate* sub_140dbcb80(GASDate* self, GASEnvironment* environment, char* a3) {
+extern "C" GASDate* sub_140dbcb80(GASDate* self, GASEnvironment* environment, char* milliseconds /* src: GUESS (medium) */) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
     *(char**)self = GASDate_vftable;
     self->unk20 = GASDate_vftable_GASObjectInterface;
@@ -31,6 +31,6 @@ extern "C" GASDate* sub_140dbcb80(GASDate* self, GASEnvironment* environment, ch
     self->LJDate = 0;
     unsigned long long prototype = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x14);
     (*(void (**)(void*, char*, unsigned long long))((Struct_140dbcb80_unk20*)self->unk20)->unk68)(&self->unk20, (char*)&environment->StringContext_pContext, prototype);
-    GASDate_SetFromMilliseconds((char*)self, a3);
+    GASDate_SetFromMilliseconds((char*)self, milliseconds);
     return self;
 }

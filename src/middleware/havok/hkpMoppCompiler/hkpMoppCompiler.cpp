@@ -147,20 +147,20 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);
 extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* self, char* text);
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);
 extern "C" void hkString_memCpy(char* a, char* b, char* c);
-extern "C" char* hkpMoppCostFunction_ctor(char* a1, char* a2);
+extern "C" char* hkpMoppCostFunction_ctor(char* self, char* costSetup);
 extern "C" unsigned int hkpMoppCompiler_calculateRequiredBufferSize(void* self, void* a2);
 extern "C" unsigned int sub_141117b80(char* a);
 extern "C" void WriteBigEndianUInt32(char* a, unsigned int b);
 extern "C" void hkpMoppDefaultSplitter_ctor(void* a);
 extern "C" void hkBaseObject_dtor_29550(void** a);
 extern "C" void* hkpMoppDefaultSplitter_buildTree(void* splitter, void* a2, void* a3, void* a4, void* a5, void** a6);
-extern "C" void* hkpMoppCodeGenerator_ctor(char* self, unsigned int a2);
+extern "C" void* hkpMoppCodeGenerator_ctor(char* self, unsigned int bufBytes);
 extern "C" void** hkpMoppCodeGenerator_dtor_2b050(char* self);
-extern "C" void* hkpMoppDefaultCodeGenerator_CreateMoppCode(char* a1);
-extern "C" void* hkpMoppDefaultAssembler_ctor(Assembler* self, void* state, void* a3, void* a4);
-extern "C" void** hkpMoppDefaultAssembler_dtor_2b650(char* a1);
+extern "C" void* hkpMoppDefaultCodeGenerator_CreateMoppCode(char* codeBuf);
+extern "C" void* hkpMoppDefaultAssembler_ctor(Assembler* self, void* state, void* codeGen, void* mediator);
+extern "C" void** hkpMoppDefaultAssembler_dtor_2b650(char* self);
 
 // sub_141117570  name: hkpMoppCompiler::hkpMoppCompiler  // src: LE_MAP (??0hkpMoppCompiler@@QAE@W4hkpMoppMeshType@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.2, 5.9 above the next one)
 // Initialises the sub-objects at +0x10 and +0x28, then sets default float and flag fields.
@@ -195,62 +195,63 @@ unsigned int hkpMoppCompiler::calculateRequiredBufferSize(void* arg /* src: GUES
 }
 
 // sub_1411176b0  name: hkpMoppCompiler::compile  // src: LE_MAP (?compile@hkpMoppCompiler@@QAEPAVhkpMoppCode@@PAVhkpMoppMediator@@PADH@Z, matched by call graph: the one unmatched caller of a matched callee)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1411176b0 — hkpMoppCompiler::compile
-hkpMoppCode* hkpMoppCompiler::compile(void* a2, char* a3, int a4) {
+hkpMoppCode* hkpMoppCompiler::compile(void* source /* src: GUESS (low) */, char* buffer /* src: GUESS (low) */, int bufferSize /* src: GUESS (low) */) {
     SKD_FN(1411176b0);
-    Struct_1411176b0_a1* a1 = (Struct_1411176b0_a1*)this;
-    int count = a1->unk14 + (*(int (**)(void*))(*(char**)a2 + 0x20))(a2);
+    Struct_1411176b0_a1* self = (Struct_1411176b0_a1*)this;
+    int count = self->unk14 + (*(int (**)(void*))(*(char**)source + 0x20))(source);
 
     char codeGen[48];
     hkpMoppCodeGenerator_ctor(codeGen, 12 * count);
 
     void* costFunc[5];
-    hkpMoppCostFunction_ctor((char*)costFunc, (char*)&a1->unk28);
+    hkpMoppCostFunction_ctor((char*)costFunc, (char*)&self->unk28);
 
     Assembler assembler;
-    hkpMoppDefaultAssembler_ctor(&assembler, &a1->unk40, codeGen, a2);
+    hkpMoppDefaultAssembler_ctor(&assembler, &self->unk40, codeGen, source);
 
-    char* vtableA2 = *(char**)a2;
-    assembler.chunkInfo = a1->unk08;
-    unsigned int arg3 = (*(unsigned int (**)(Assembler*))(assembler.vftable)->unk18)(&assembler);
-    Opaque_1411176b0_arg2* arg2 = (Opaque_1411176b0_arg2*)(*(void* (**)(Assembler*))(assembler.vftable)->unk20)(&assembler);
-    (*(void (**)(void*, void*, unsigned int))(vtableA2 + 0x18))(a2, arg2, arg3);
+    char* vtableA2 = *(char**)source;
+    assembler.chunkInfo = self->unk08;
+    unsigned int chunkCount = (*(unsigned int (**)(Assembler*))(assembler.vftable)->unk18)(&assembler);
+    Opaque_1411176b0_arg2* chunkData = (Opaque_1411176b0_arg2*)(*(void* (**)(Assembler*))(assembler.vftable)->unk20)(&assembler);
+    (*(void (**)(void*, void*, unsigned int))(vtableA2 + 0x18))(source, chunkData, chunkCount);
 
-    int reqSize = hkpMoppCompiler_calculateRequiredBufferSize(a1, a2);
+    int reqSize = hkpMoppCompiler_calculateRequiredBufferSize(self, source);
     char* buf;
-    if (a3 && a4 >= reqSize) {
-        buf = a3;
+    if (buffer && bufferSize >= reqSize) {
+        buf = buffer;
     } else {
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         buf = (char*)hkMemoryRouter_easyAlloc((void**)tls[11], reqSize);
     }
 
     s64 origCount = count;
-    if (a1->unk24 != 0)
+    if (self->unk24 != 0)
         count = 0x1000;
 
     BufferTriplet triplet;
     triplet.p0 = buf;
-    char* p1 = buf + origCount * 20;
-    triplet.p1 = p1;
-    triplet.p2 = p1 + (intptr_t)count * 0x98;
+    char* tripletMid = buf + origCount * 20;
+    triplet.p1 = tripletMid;
+    triplet.p2 = tripletMid + (intptr_t)count * 0x98;
 
-    (*(void (**)(void*, char*))(*(char**)a2 + 0x28))(a2, buf);
+    (*(void (**)(void*, char*))(*(char**)source + 0x28))(source, buf);
 
     void* splitter[22];
     hkpMoppDefaultSplitter_ctor(splitter);
-    Opaque_1411176b0_tree* tree = (Opaque_1411176b0_tree*)hkpMoppDefaultSplitter_buildTree(splitter, a2, costFunc, &assembler, &a1->unk10, (void**)&triplet);
+    Opaque_1411176b0_tree* tree = (Opaque_1411176b0_tree*)hkpMoppDefaultSplitter_buildTree(splitter, source, costFunc, &assembler, &self->unk10, (void**)&triplet);
     hkBaseObject_dtor_29550(splitter);
 
-    if (buf != a3) {
+    if (buf != buffer) {
         void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator_SizedHeaderFree(tls[11], buf);
     }
 
     hkpMoppCode* result;
     if (tree) {
-        Struct_1411176b0_ciCur* ci = (Struct_1411176b0_ciCur*)a1->unk08;
-        a1->unk00 = tree;
+        Struct_1411176b0_ciCur* ci = (Struct_1411176b0_ciCur*)self->unk08;
+        self->unk00 = tree;
         hkpMoppCode* moppCode;
         if (ci) {
             ArrData offsets;
@@ -265,13 +266,13 @@ hkpMoppCode* hkpMoppCompiler::compile(void* a2, char* a3, int a4) {
             offsets.size = numChunksPlus1;
             *(int*)offsets.data = 0;
 
-            Struct_1411176b0_ciCur* ci2 = (Struct_1411176b0_ciCur*)a1->unk08;
+            Struct_1411176b0_ciCur* ci2 = (Struct_1411176b0_ciCur*)self->unk08;
             if (ci2->unk20 > 0) {
                 int i = 0;
                 intptr_t idx = 0;
                 intptr_t byteOff = 0;
                 do {
-                    Struct_1411176b0_ciCur* ciCur = (Struct_1411176b0_ciCur*)a1->unk08;
+                    Struct_1411176b0_ciCur* ciCur = (Struct_1411176b0_ciCur*)self->unk08;
                     unsigned int sz;
                     if (ciCur->unk28 != nullptr) {
                         sz = ciCur->unk00;
@@ -285,15 +286,15 @@ hkpMoppCode* hkpMoppCompiler::compile(void* a2, char* a3, int a4) {
                     int* data = (int*)offsets.data;
                     data[idx + 1] = data[idx] + sz;
                     ++idx;
-                } while (i < a1->unk08->unk20);
+                } while (i < self->unk08->unk20);
             }
 
-            Struct_1411176b0_ciCur* ci3 = (Struct_1411176b0_ciCur*)a1->unk08;
+            Struct_1411176b0_ciCur* ci3 = (Struct_1411176b0_ciCur*)self->unk08;
             int i = 0;
             if (ci3->unk20 > 0) {
                 intptr_t byteOff = 0;
                 do {
-                    char* arr = a1->unk08->unk18;
+                    char* arr = self->unk08->unk18;
                     Struct_1411176b0_elem* elem = (Struct_1411176b0_elem*)*(char**)(arr + byteOff);
                     int j = 0;
                     if (elem->unk28 > 0) {
@@ -301,9 +302,9 @@ hkpMoppCode* hkpMoppCompiler::compile(void* a2, char* a3, int a4) {
                         do {
                             Struct_1411176b0_elemCur* elemCur = (Struct_1411176b0_elemCur*)*(char**)(arr + byteOff);
                             char* subArr = elem->unk20;
-                            intptr_t v1 = elemCur->unk10;
-                            intptr_t v2 = *(int*)(subArr + jOff);
-                            Opaque_1411176b0_ptr* ptr = (Opaque_1411176b0_ptr*)((char*)elemCur->unk18 + (v1 - v2));
+                            intptr_t elemBase = elemCur->unk10;
+                            intptr_t subOffset = *(int*)(subArr + jOff);
+                            Opaque_1411176b0_ptr* ptr = (Opaque_1411176b0_ptr*)((char*)elemCur->unk18 + (elemBase - subOffset));
                             int idx = sub_141117b80((char*)ptr);
                             unsigned int val = ((unsigned int*)offsets.data)[idx];
                             WriteBigEndianUInt32((char*)ptr, val);
@@ -313,7 +314,7 @@ hkpMoppCode* hkpMoppCompiler::compile(void* a2, char* a3, int a4) {
                     }
                     ++i;
                     byteOff += 0x10;
-                } while (i < a1->unk08->unk20);
+                } while (i < self->unk08->unk20);
             }
 
             int totalSize = ((int*)offsets.data)[offsets.size - 1];
@@ -347,22 +348,22 @@ hkpMoppCode* hkpMoppCompiler::compile(void* a2, char* a3, int a4) {
             }
             codeArr->size = totalSize;
 
-            if (a1->unk08->unk20 > 0) {
+            if (self->unk08->unk20 > 0) {
                 intptr_t byteOff = 0;
                 intptr_t idxOff = 0;
                 int k = 0;
                 do {
                     char* copyDst = (char*)codeArr->data + *(int*)((char*)offsets.data + idxOff);
-                    char* elem = *(char**)(a1->unk08->unk18 + byteOff);
+                    char* elem = *(char**)(self->unk08->unk18 + byteOff);
                     hkpMoppCode* subCode = (hkpMoppCode*)hkpMoppDefaultCodeGenerator_CreateMoppCode(elem);
                     hkString_memCpy(copyDst, (char*)subCode->data.data, (char*)(uintptr_t)((unsigned int)subCode->data.size));
                     ((PolymorphicObject*)((char*)subCode))->DeletingDtor(1);  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
-                    RefObj* ro = *(RefObj**)(a1->unk08->unk18 + byteOff);
+                    RefObj* ro = *(RefObj**)(self->unk08->unk18 + byteOff);
                     hkReferencedObject_RemoveReference(ro);
                     idxOff += 4;
                     ++k;
                     byteOff += 0x10;
-                } while (k < a1->unk08->unk20);
+                } while (k < self->unk08->unk20);
             }
 
             int capFlags = offsets.capAndFlags;

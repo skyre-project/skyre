@@ -16,31 +16,32 @@ extern "C" void hkpWorld_removeAction(char* w, void* arg);  // 140b55e20
 extern "C" void hkpEaseConstraintsAction_restoreConstraints(char* self, float v);  // 140c40e50
 extern "C" int hkpEaseConstraintsAction_partiallyRestoreConstraint(void* obj, void* p, float t);  // 140c41290
 
-extern "C" void sub_140c40e80(hkpEaseConstraintsAction* a1, hkStepInfo* a2) {
-    float v2 = a1->duration;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c40e80(hkpEaseConstraintsAction* self /* src: GUESS (medium) */, hkStepInfo* stepInfo /* src: GUESS (medium) */) {
+    float v2 = self->duration;
     if (v2 > 0.0f) {
-        float v3 = a2->deltaTime;
-        float t = v3 / (v2 - a1->timePassed);
-        float v4 = v3 + a1->timePassed;
-        a1->timePassed = v4;
-        if (v4 < v2) {
+        float v3 = stepInfo->deltaTime;
+        float t = v3 / (v2 - self->timePassed);
+        float passedTime = v3 + self->timePassed;
+        self->timePassed = passedTime;
+        if (passedTime < v2) {
             int sum = 0;
             int i = 0;
-            if (a1->originalConstraints.size > 0) {
+            if (self->originalConstraints.size > 0) {
                 ptrdiff_t off = 0;
                 do {
-                    sum += hkpEaseConstraintsAction_partiallyRestoreConstraint(*(void**)((char*)a1->originalConstraints.data + off),
-                                                                               (char*)&((unsigned int*)a1->originalLimits.data)[(ptrdiff_t)sum], t);
+                    sum += hkpEaseConstraintsAction_partiallyRestoreConstraint(*(void**)((char*)self->originalConstraints.data + off),
+                                                                               (char*)&((unsigned int*)self->originalLimits.data)[(ptrdiff_t)sum], t);
                     off += 8;
                     ++i;
-                } while (i < a1->originalConstraints.size);
+                } while (i < self->originalConstraints.size);
             }
         } else {
-            hkpEaseConstraintsAction_restoreConstraints((char*)a1, 0.0f);
-            char* o = (char*)a1->entities.data;
-            hkpWorld_removeAction(((Struct_140c40e80_140c40e80*)(*(char**)o))->unk10, a1);
+            hkpEaseConstraintsAction_restoreConstraints((char*)self, 0.0f);
+            char* o = (char*)self->entities.data;
+            hkpWorld_removeAction(((Struct_140c40e80_140c40e80*)(*(char**)o))->unk10, self);
         }
     } else if (v2 == 0.0f) {
-        hkpWorld_removeAction((char*)a1->world, a1);
+        hkpWorld_removeAction((char*)self->world, self);
     }
 }

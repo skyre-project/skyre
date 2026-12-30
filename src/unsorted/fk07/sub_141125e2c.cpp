@@ -2,7 +2,7 @@
 // sub_141125e2c: adjustor thunk (-8) to sub_141125e80
 #include "types/hkKdTreeCastCollector.h"
 
-extern "C" void* hkCpuWorldLinearCastCollector_dtor(void* a1, char a2);  // 141125e80
+extern "C" void* hkCpuWorldLinearCastCollector_dtor(void* collector, char deleteFlags);  // 141125e80
 
 extern "C" void* sub_141125e2c(hkKdTreeCastCollector* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return hkCpuWorldLinearCastCollector_dtor((char*)subobject - 8, deleteFlags);

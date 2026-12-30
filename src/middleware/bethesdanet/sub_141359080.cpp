@@ -1,13 +1,13 @@
 // name: bnet::OwnedPointer::OwnedPointer_WithDeleter_141359080  // src: GUESS (confidence: high) (takes the object of another pointer over and stores the given deleter)
-// sub_141359080: move-construct {ptr, extra} from *a2 (zeroing *a2), returns a1.
+// sub_141359080: move-construct {ptr, extra} from *source (zeroing *source), returns a1.
 #include <windows.h>
 
-extern "C" void* sub_141359080(void* self, void** a2, void* a3) {
+extern "C" void* sub_141359080(void* self, void** source /* src: GUESS (medium) */, void* deleter /* src: GUESS (medium) */) {
     try {
-        void* v = *a2;
-        *a2 = 0;
+        void* v = *source;
+        *source = 0;
         *(void**)self = v;
-        *((void**)self + 1) = a3;
+        *((void**)self + 1) = deleter;
         return self;
     } catch (...) {
         throw;

@@ -87,7 +87,7 @@ struct ObjB0 : BasePart {
 
 }  // namespace
 
-extern "C" void* sub_141298670(void* a1, void* a2) {
-    __assume(a1 != nullptr);
-    return new (a1) ObjB0(a2);
+extern "C" void* sub_141298670(void* dest /* src: GUESS (high) */, void* source /* src: GUESS (high) */) {
+    __assume(dest != nullptr);
+    return new (dest) ObjB0(source);
 }

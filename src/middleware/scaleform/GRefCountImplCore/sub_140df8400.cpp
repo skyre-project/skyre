@@ -111,6 +111,7 @@ struct Result {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140df8400(GFxLoadProcess* self, unsigned int* rid, unsigned long long pimage) {
     Struct_140df8400_v4* unk18 = (Struct_140df8400_v4*)self->pLoadStates;
     Struct_140df8400_v7* unk20;
@@ -140,10 +141,10 @@ extern "C" void sub_140df8400(GFxLoadProcess* self, unsigned int* rid, unsigned 
             r.flag = 1;
             r.a3 = pimage;
         }
-        char* v14 = (char*)(*(void* (**)(void*, void*))(unk20->unk00)->unk08)(unk20, &r);
-        void* v15 = (*(void* (**)(void*, unsigned long long, void*))(*(char**)r.alloc + 0x50))(r.alloc, 0x38, 0);  // Alloc(size, info=0): retail xor r8d
-        if (v15)
-            imageResource = GFxImageResource_ctor(v15, v14, 1);
+        char* createdImage = (char*)(*(void* (**)(void*, void*))(unk20->unk00)->unk08)(unk20, &r);
+        void* resourceRecord = (*(void* (**)(void*, unsigned long long, void*))(*(char**)r.alloc + 0x50))(r.alloc, 0x38, 0);  // Alloc(size, info=0): retail xor r8d
+        if (resourceRecord)
+            imageResource = GFxImageResource_ctor(resourceRecord, createdImage, 1);
         if (!self->LoadState) {
             void* loadTask = (Struct_140df8400_v8*)self->pLoadData;
             unsigned int k = *rid;
@@ -151,8 +152,8 @@ extern "C" void sub_140df8400(GFxLoadProcess* self, unsigned int* rid, unsigned 
         }
         if (imageResource)
             GFxResource_Release_07fb0(imageResource);
-        if (v14)
-            GRefCountNTSImpl_Release(v14);
+        if (createdImage)
+            GRefCountNTSImpl_Release(createdImage);
     } else {
         if (GFxLoadProcess_AddImageResource_guard > *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2a08)) {
             crt_Init_thread_header(&GFxLoadProcess_AddImageResource_guard);

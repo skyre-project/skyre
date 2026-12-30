@@ -6,7 +6,7 @@
 
 extern "C" void* bnet_CustomData_Entry_dtor(void** item);  // 141458850
 extern "C" char std_vector_Buy_59940(long long* a1, unsigned long long a2, void* a3);  // 141459940
-extern "C" void* std_Copy_bnet_CustomData_Entry(void* a1, void* a2, void* a3);  // 141457f40
+extern "C" void* std_Copy_bnet_CustomData_Entry(void* a1, void* last, void* dest);  // 141457f40
 extern "C" void* UninitializedCopy_PairSmallStringCloneable(void* allocator, void* first, void* last, void* dst);  // 1414581e0
 extern "C" __declspec(noreturn) void std_vector_Xlen_59c20();
 
@@ -19,10 +19,10 @@ struct Elem50 {
 };
 }
 
-extern "C" void* sub_141457d80(Elem50** allocator /* src: GUESS (medium) */, Elem50* a2, Elem50* last /* src: GUESS (medium) */) {
+extern "C" void* sub_141457d80(Elem50** allocator /* src: GUESS (medium) */, Elem50* source /* src: GUESS (medium) */, Elem50* last /* src: GUESS (medium) */) {
     Elem50* mylast = allocator[1];
     Elem50* myfirst = allocator[0];
-    uint64_t newsize = last - a2;
+    uint64_t newsize = last - source;
     uint64_t oldsize = mylast - myfirst;
     uint64_t cap = allocator[2] - myfirst;
     void* result;
@@ -59,16 +59,16 @@ extern "C" void* sub_141457d80(Elem50** allocator /* src: GUESS (medium) */, Ele
             }
         }
         std_vector_Buy_59940((long long*)allocator, newcap, 0);
-        result = UninitializedCopy_PairSmallStringCloneable(allocator, a2, last, allocator[0]);
+        result = UninitializedCopy_PairSmallStringCloneable(allocator, source, last, allocator[0]);
         allocator[1] = (Elem50*)result;
     } else if (newsize > oldsize) {
-        Elem50* mid = a2 + oldsize;
-        std_Copy_bnet_CustomData_Entry(a2, mid, myfirst);
+        Elem50* mid = source + oldsize;
+        std_Copy_bnet_CustomData_Entry(source, mid, myfirst);
         result = UninitializedCopy_PairSmallStringCloneable(allocator, mid, last, allocator[1]);
         allocator[1] = (Elem50*)result;
     } else {
         Elem50* newlast = myfirst + newsize;
-        result = std_Copy_bnet_CustomData_Entry(a2, last, myfirst);
+        result = std_Copy_bnet_CustomData_Entry(source, last, myfirst);
         Elem50* end = allocator[1];
         for (Elem50* p = newlast; p != end; ++p) {
             if (p) {

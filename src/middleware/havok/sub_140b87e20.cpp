@@ -36,12 +36,13 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char* hkpRagdollConstraintData_ctor_64e80(char* a);  // 140b64e80
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
-extern "C" char* sub_140b87e20(Struct_140b87e20_a1* a1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" char* sub_140b87e20(Struct_140b87e20_a1* src /* src: GUESS (high) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    Struct_140b87e20_v3* v3 = (Struct_140b87e20_v3*)(char*)obj->blockAlloc(0x180);
-    v3->unk08 = 0x180;
-    Struct_140b87e20_v4* v4 = (Struct_140b87e20_v4*)hkpRagdollConstraintData_ctor_64e80((char*)v3);
-    hkString_memCpy((char*)&v4->unk20, (char*)&a1->unk20, (char*)0x158);
-    return (char*)v4;
+    Struct_140b87e20_v3* ragMem = (Struct_140b87e20_v3*)(char*)obj->blockAlloc(0x180);
+    ragMem->unk08 = 0x180;
+    Struct_140b87e20_v4* ragRec = (Struct_140b87e20_v4*)hkpRagdollConstraintData_ctor_64e80((char*)ragMem);
+    hkString_memCpy((char*)&ragRec->unk20, (char*)&src->unk20, (char*)0x158);
+    return (char*)ragRec;
 }

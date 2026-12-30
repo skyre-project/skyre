@@ -37,29 +37,30 @@ extern "C" void* hkObjectCopier_ctor(char* a, int* b, int* c, int d);  // 140b2f
 extern "C" char* hkPlatformObjectWriter_getLayout(char* a);  // 140cba340
 extern "C" char* hkPlatformObjectWriter_Cache_ctor(char* a);  // 140cb9e00
 
-extern "C" hkPlatformObjectWriter* sub_140cb9ff0(hkPlatformObjectWriter* a1, int* layout /* name src: FO4_PDB */, hkReferencedObject* cache /* name src: FO4_PDB */, int flags /* name src: FO4_PDB */) {
-    int v13;
-    *(int*)&a1->memSizeAndFlags = 0x1ffff;
-    *(void**)a1 = hkPlatformObjectWriter_vftable;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkPlatformObjectWriter* sub_140cb9ff0(hkPlatformObjectWriter* writer /* src: GUESS (medium) */, int* layout /* name src: FO4_PDB */, hkReferencedObject* cache /* name src: FO4_PDB */, int flags /* name src: FO4_PDB */) {
+    int ruleLayout;
+    *(int*)&writer->memSizeAndFlags = 0x1ffff;
+    *(void**)writer = hkPlatformObjectWriter_vftable;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
-    Struct_140cb9ff0_v8* v8 = (Struct_140cb9ff0_v8*)(char*)mm->blockAlloc(0x20);
-    v8->unk08 = 0x20;
-    hkStructureLayout_ctor((char*)&v13, hkStructureLayout_HostLayoutRules);
-    *(void**)&a1->copier = hkObjectCopier_ctor((char*)v8, &v13, layout, flags);
-    Struct_140cb9ff0_v9* v9 = (Struct_140cb9ff0_v9*)hkPlatformObjectWriter_getLayout((char*)a1);
-    if (v9->unk00 == hkStructureLayout_HostLayoutRules[0] && v9->unk01 == hkStructureLayout_HostLayoutRules[1] &&
-        v9->unk02 == hkStructureLayout_HostLayoutRules[2] && v9->unk03 == hkStructureLayout_HostLayoutRules[3]) {
-        a1->cache = 0;
+    Struct_140cb9ff0_v8* copierBlk = (Struct_140cb9ff0_v8*)(char*)mm->blockAlloc(0x20);
+    copierBlk->unk08 = 0x20;
+    hkStructureLayout_ctor((char*)&ruleLayout, hkStructureLayout_HostLayoutRules);
+    *(void**)&writer->copier = hkObjectCopier_ctor((char*)copierBlk, &ruleLayout, layout, flags);
+    Struct_140cb9ff0_v9* layoutRec = (Struct_140cb9ff0_v9*)hkPlatformObjectWriter_getLayout((char*)writer);
+    if (layoutRec->unk00 == hkStructureLayout_HostLayoutRules[0] && layoutRec->unk01 == hkStructureLayout_HostLayoutRules[1] &&
+        layoutRec->unk02 == hkStructureLayout_HostLayoutRules[2] && layoutRec->unk03 == hkStructureLayout_HostLayoutRules[3]) {
+        writer->cache = 0;
     } else if (cache) {
         cache->AddReference();
-        *(char**)&a1->cache = (char*)cache;
+        *(char**)&writer->cache = (char*)cache;
     } else {
         hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mm2 = tls2->heap;
-        hkPlatformObjectWriter__Cache* v11 = (hkPlatformObjectWriter__Cache*)(char*)mm2->blockAlloc(0x40);
-        v11->memSizeAndFlags = 0x40;
-        *(char**)&a1->cache = hkPlatformObjectWriter_Cache_ctor((char*)v11);
+        hkPlatformObjectWriter__Cache* cacheMem = (hkPlatformObjectWriter__Cache*)(char*)mm2->blockAlloc(0x40);
+        cacheMem->memSizeAndFlags = 0x40;
+        *(char**)&writer->cache = hkPlatformObjectWriter_Cache_ctor((char*)cacheMem);
     }
-    return a1;
+    return writer;
 }

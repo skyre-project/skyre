@@ -6,7 +6,7 @@ extern "C" char* hkpShapeCollection_ctor(char* a, char* b, char* c);  // 140b492
 extern "C" char DAT_141a98958[];
 extern "C" char DAT_141a989c8[];
 
-extern "C" hkpSimpleMeshShape* sub_1411280c0(hkpSimpleMeshShape* self, float a2) {
+extern "C" hkpSimpleMeshShape* sub_1411280c0(hkpSimpleMeshShape* self, float meshRadius /* src: GUESS (medium) */) {
     hkpShapeCollection_ctor((char*)self, (char*)0x18, (char*)4);
     *(void**)self = hkpSimpleMeshShape_vftable;
     *(void**)&static_cast<hkpShapeContainer&>(*self) = hkpSimpleMeshShape_vftable_20;
@@ -19,7 +19,7 @@ extern "C" hkpSimpleMeshShape* sub_1411280c0(hkpSimpleMeshShape* self, float a2)
     self->materialIndices.data = 0;
     self->materialIndices.size = 0;
     self->materialIndices.capacityAndFlags = 0x80000000u;
-    self->radius = a2;
+    self->radius = meshRadius;
     self->weldingType = 6;
     return self;
 }

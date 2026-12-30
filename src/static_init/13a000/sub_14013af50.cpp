@@ -4,23 +4,24 @@ extern "C" void UI_MarkdownText_DestroyRecordRange(char* first, char* last);  //
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
-extern "C" long long sub_14013af50(long long* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14013af50(long long* vecFields /* src: GUESS (medium) */) {
   long long result = 0;
-  if (*a1) {
-    UI_MarkdownText_DestroyRecordRange((char*)*a1, (char*)a1[1]);
-    long long v3 = *a1;
-    long long cap = 0x58 * ((a1[2] - *a1) / 0x58);
+  if (*vecFields) {
+    UI_MarkdownText_DestroyRecordRange((char*)*vecFields, (char*)vecFields[1]);
+    long long bufferBegin = *vecFields;
+    long long cap = 0x58 * ((vecFields[2] - *vecFields) / 0x58);
     if ((unsigned long long)cap >= 0x1000) {
-      unsigned long long hdr = *(unsigned long long*)(v3 - 8);
-      if ((unsigned long long)(v3 - (long long)hdr - 8) > 0x1f)
+      unsigned long long hdr = *(unsigned long long*)(bufferBegin - 8);
+      if ((unsigned long long)(bufferBegin - (long long)hdr - 8) > 0x1f)
         _invalid_parameter_noinfo_noreturn();
-      v3 = (long long)hdr;
+      bufferBegin = (long long)hdr;
     }
-    ((void (*)(long long))operator_delete_sized)(v3);
+    ((void (*)(long long))operator_delete_sized)(bufferBegin);
     result = 0;
-    a1[0] = 0;
-    a1[1] = 0;
-    a1[2] = 0;
+    vecFields[0] = 0;
+    vecFields[1] = 0;
+    vecFields[2] = 0;
   }
   return result;
 }

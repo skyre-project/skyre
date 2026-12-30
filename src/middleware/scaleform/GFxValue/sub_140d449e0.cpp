@@ -31,22 +31,23 @@ extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dd
 extern "C" void* GASStringManager_CreateStringNode_09c80(void* a, void* b);  // 140d09c80
 extern "C" char GASEnvironment_GetVariable(GASEnvironment* o, void* pp, void* out, void* pwithStack, void* ppnewTarget, void* powner, unsigned excludeFlags);  // 140d27e80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d449e0(GFxMovieRoot* self, void* pathToObject, void* callback, void* userPtr) {
     GFxSprite* level0Movie = self->pLevel0Movie;
     if (!level0Movie)
         return 0;
-    GASEnvironment* v10 = (GASEnvironment*)((void* (*)(void*))level0Movie->vtbl->vf1C)(level0Movie);
+    GASEnvironment* baseEnv = (GASEnvironment*)((void* (*)(void*))level0Movie->vtbl->vf1C)(level0Movie);
     void* presult[4];
     *(char*)presult = 0;
-    Struct_140d449e0_v18* varname = (Struct_140d449e0_v18*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)v10->StringContext_pContext))->StringManager, pathToObject);
+    Struct_140d449e0_v18* varname = (Struct_140d449e0_v18*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)baseEnv->StringContext_pContext))->StringManager, pathToObject);
     ++varname->unk10;
-    char variable = GASEnvironment_GetVariable(v10, &varname, presult, nullptr, nullptr, nullptr, 0);
-    Struct_140d449e0_v12* v12 = (Struct_140d449e0_v12*)varname;
-    if (--v12->unk10 == 0)
-        GASStringNode_ReleaseNode((Obj*)v12);
+    char variable = GASEnvironment_GetVariable(baseEnv, &varname, presult, nullptr, nullptr, nullptr, 0);
+    Struct_140d449e0_v12* releaseVar = (Struct_140d449e0_v12*)varname;
+    if (--releaseVar->unk10 == 0)
+        GASStringNode_ReleaseNode((Obj*)releaseVar);
     char result = 0;
     if (variable) {
-        GFxASCharacter* asCharacter = GASValue_ToASCharacter((char*)presult, v10);
+        GFxASCharacter* asCharacter = GASValue_ToASCharacter((char*)presult, baseEnv);
         if (asCharacter) {
             ((void (*)(GFxASCharacter*, void*, void*))(*(const GFxASCharacter_vtbl**)asCharacter)->vf44)(asCharacter, callback, userPtr);
             result = 1;

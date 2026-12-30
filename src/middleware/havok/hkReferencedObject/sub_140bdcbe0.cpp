@@ -16,12 +16,12 @@ static_assert(sizeof(Struct_140bdcbe0_a1) == 0x58, "Struct_140bdcbe0_a1 layout")
 
 extern "C" char CopyTrimmed(char* Destination, char* Source, unsigned int MaxCount, int toBytes);  // 140bdcce0
 
-extern "C" char sub_140bdcbe0(Struct_140bdcbe0_a1* a1) {
-    uint64_t* ptr = (uint64_t*)a1->unk00;
-    char* buf54 = (char*)&a1->unk54;
-    char* buf34 = (char*)&a1->unk34;
+extern "C" char sub_140bdcbe0(Struct_140bdcbe0_a1* pathSplit /* src: GUESS (medium) */) {
+    uint64_t* ptr = (uint64_t*)pathSplit->unk00;
+    char* buf54 = (char*)&pathSplit->unk54;
+    char* buf34 = (char*)&pathSplit->unk34;
     *buf54 = 0;
-    char* buf14 = (char*)&a1->unk14;
+    char* buf14 = (char*)&pathSplit->unk14;
     *buf34 = 0;
     *buf14 = 0;
 

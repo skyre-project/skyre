@@ -67,11 +67,12 @@ extern "C" char DAT_1417c8ee8[];
 extern "C" char DAT_1417c8ee0[];
 extern "C" long long DAT_14325a7f0;
 
-extern "C" long long sub_140a7da10(Struct_140a7da10_a1* a1, unsigned int idx /* src: GUESS (medium) */) {
-    unsigned char v3 = a1->unk08;
-    if (!v3)
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_140a7da10(Struct_140a7da10_a1* arrNode /* src: GUESS (low) */, unsigned int idx /* src: GUESS (medium) */) {
+    unsigned char typeTag = arrNode->unk08;
+    if (!typeTag)
         return Json_Value_nullRef;
-    if (v3 != 6) {
+    if (typeTag != 6) {
         char ss[0xf8];
         char* ostr = ss + 0x10;
         ((void (*)(void*))(*(void**)import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ))(ss + 0x98);
@@ -87,42 +88,42 @@ extern "C" long long sub_140a7da10(Struct_140a7da10_a1* a1, unsigned int idx /* 
         std_write_82b80((long long*)ostr, str_inJsonValueOperatorArrayIndexConst);
         ((void (*)(const wchar_t*, const wchar_t*, unsigned))(*(void**)DAT_1417c8ee8))(
             (const wchar_t*)wstr_falseOssStrCStr, (const wchar_t*)wstr_eSkyrim10Sdk10JsoncppSrcLibJsonJsoncpp, 0xd04u);
-        a1 = (Struct_140a7da10_a1*)((void* (*)(void))(*(void**)import_abort))();
+        arrNode = (Struct_140a7da10_a1*)((void* (*)(void))(*(void**)import_abort))();
     }
 
-    long long** v4 = (long long**)a1->unk00;
-    Struct_140a7da10_v5* v5 = (Struct_140a7da10_v5*)*(long long*)a1->unk00;
-    long long* v7 = (long long*)v5;
-    Struct_140a7da10_v6* v6 = (Struct_140a7da10_v6*)((long long*)v5)[1];
-    if (!v6->unk19) {
+    long long** mapRoot = (long long**)arrNode->unk00;
+    Struct_140a7da10_v5* bestNode = (Struct_140a7da10_v5*)*(long long*)arrNode->unk00;
+    long long* headNode = (long long*)bestNode;
+    Struct_140a7da10_v6* cursorNode = (Struct_140a7da10_v6*)((long long*)bestNode)[1];
+    if (!cursorNode->unk19) {
         do {
-            const void* key = (const void*)v6->unk20;
+            const void* key = (const void*)cursorNode->unk20;
             if (!key) {
-                if (v6->unk28 < idx) {
-                    v6 = (Struct_140a7da10_v6*)v6->unk10;
+                if (cursorNode->unk28 < idx) {
+                    cursorNode = (Struct_140a7da10_v6*)cursorNode->unk10;
                 } else {
-                    v5 = (Struct_140a7da10_v5*)v6;
-                    v6 = (Struct_140a7da10_v6*)v6->unk00;
+                    bestNode = (Struct_140a7da10_v5*)cursorNode;
+                    cursorNode = (Struct_140a7da10_v6*)cursorNode->unk00;
                 }
             } else {
-                unsigned v10 = v6->unk28 >> 2;
+                unsigned keyLen = cursorNode->unk28 >> 2;
                 size_t n = idx >> 2;
-                if ((idx >> 2) >= v10)
-                    n = v10;
+                if ((idx >> 2) >= keyLen)
+                    n = keyLen;
                 int c = crt_memcmp(key, nullptr, n);
-                if (c < 0 || (c == 0 && v10 < (idx >> 2))) {
-                    v6 = (Struct_140a7da10_v6*)v6->unk10;
+                if (c < 0 || (c == 0 && keyLen < (idx >> 2))) {
+                    cursorNode = (Struct_140a7da10_v6*)cursorNode->unk10;
                 } else {
-                    v5 = (Struct_140a7da10_v5*)v6;
-                    v6 = (Struct_140a7da10_v6*)v6->unk00;
+                    bestNode = (Struct_140a7da10_v5*)cursorNode;
+                    cursorNode = (Struct_140a7da10_v6*)cursorNode->unk00;
                 }
             }
-        } while (!v6->unk19);
+        } while (!cursorNode->unk19);
     }
 
-    if ((long long*)v5 == v7 || idx < v5->unk28)
-        v5 = (Struct_140a7da10_v5*)v7;
-    if ((long long*)v5 == *v4)
+    if ((long long*)bestNode == headNode || idx < bestNode->unk28)
+        bestNode = (Struct_140a7da10_v5*)headNode;
+    if ((long long*)bestNode == *mapRoot)
         return Json_Value_nullRef;
-    return (long long)((long long*)v5 + 6);
+    return (long long)((long long*)bestNode + 6);
 }

@@ -6,8 +6,8 @@
 
 extern "C" char DAT_1420bce00[];
 
-extern "C" __int64 sub_140be36e0(clib::hkArray* a1) {
-    clib::hkArray* p = a1;
+extern "C" __int64 sub_140be36e0(clib::hkArray* self /* src: GUESS (high) */) {
+    clib::hkArray* p = self;
     try {
         p->size = 0;
         unsigned v = p->capacityAndFlags;

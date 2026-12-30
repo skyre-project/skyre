@@ -54,10 +54,10 @@ struct BigObj {
 };
 }
 
-extern "C" void sub_14129fdb0(Struct_14129fdb0_a1* self /* src: GUESS (medium) */, long long* a2) {
-    ((void (*)(long long, long long, long long*))BSPlatform_LogOperationResult_Stripped)(a2[0], a2[3], a2 + 4);
-    BSPlatform_BSAsyncRequestMap_Remove_Thunk(*(char**)self->unk00, (char*)a2[0]);
-    int status = BSPlatform_GetBNetResultFromError(a2[3]);
+extern "C" void sub_14129fdb0(Struct_14129fdb0_a1* self /* src: GUESS (medium) */, long long* record /* src: GUESS (medium) */) {
+    ((void (*)(long long, long long, long long*))BSPlatform_LogOperationResult_Stripped)(record[0], record[3], record + 4);
+    BSPlatform_BSAsyncRequestMap_Remove_Thunk(*(char**)self->unk00, (char*)record[0]);
+    int status = BSPlatform_GetBNetResultFromError(record[3]);
     if (status) {
         BigObj bigObj;
         memset(bigObj.base, 0, 0x5660);
@@ -70,7 +70,7 @@ extern "C" void sub_14129fdb0(Struct_14129fdb0_a1* self /* src: GUESS (medium) *
         {
             Guard10 guard;
             void* modDetails = BSPlatform_Vccs_BundlePreviewInfo_ctor(guard.buf, &bigObj);
-            long long operationId = a2[0];
+            long long operationId = record[0];
             int noError = status;
             void* unk40 = self->unk40;
             if (!unk40)
@@ -79,16 +79,16 @@ extern "C" void sub_14129fdb0(Struct_14129fdb0_a1* self /* src: GUESS (medium) *
         }
     } else {
         Guard10 guard;
-        void* modDetails = BSPlatform_Vccs_BundlePreviewInfo_ctor(guard.buf, (void*)a2[1]);
-        long long operationId = a2[0];
+        void* modDetails = BSPlatform_Vccs_BundlePreviewInfo_ctor(guard.buf, (void*)record[1]);
+        long long operationId = record[0];
         int noError = 0;
         void* unk40 = self->unk40;
         if (!unk40)
             std_Xbad_function_call();
         (*(void (**)(void*, int*, long long*, void*))(*(char**)unk40 + 0x10))(unk40, &noError, &operationId, modDetails);
     }
-    void (*fn)(long long) = (void (*)(long long))a2[2];
+    void (*fn)(long long) = (void (*)(long long))record[2];
     if (fn)
-        fn(a2[1]);
-    a2[1] = 0;
+        fn(record[1]);
+    record[1] = 0;
 }

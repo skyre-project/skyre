@@ -35,12 +35,12 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_1420bce08;
 
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void* hkJobQueueHwSetup_ctor(void* self);  // 140bf84e0
-extern "C" hkJobQueue* hkJobQueue_ctor(char* a1, char* cinfo);  // 140bf8530
-extern "C" void hkJobQueueHwSetup_dtor(void* a1);  // 140bfa080
+extern "C" hkJobQueue* hkJobQueue_ctor(char* self, char* cinfo);  // 140bf8530
+extern "C" void hkJobQueueHwSetup_dtor(void* cacheSet);  // 140bfa080
 extern "C" long long RegisterPhysicsJobs(void* queue);  // 1410e4a20
-extern "C" long long hkbBehaviorJobQueueUtils_registerWithJobQueue(long long a1);  // 1410e4b50
+extern "C" long long hkbBehaviorJobQueueUtils_registerWithJobQueue(long long jobQueue);  // 1410e4b50
 extern "C" char* HavokWorkerThreadInfo_ctor(char* self);  // 1410e4c60
 
 namespace {
@@ -137,18 +137,18 @@ struct Obj420 {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1410a1c10(Struct_1410a1c10_a1* a1) {
+extern "C" void sub_1410a1c10(Struct_1410a1c10_a1* jobState /* src: GUESS (low) */) {
     DWORD tid = GetCurrentThreadId();
-    if (a1->unk20 == 0) {
+    if (jobState->unk20 == 0) {
         TagScope tag(0x2F);
-        a1->unk20 = tid;
+        jobState->unk20 = tid;
 
         CInfo1 ci1;
-        ci1.f0 = a1->unk10;
+        ci1.f0 = jobState->unk10;
 
-        hkCpuJobThreadPool* p1 = (hkCpuJobThreadPool*)hkTlsAlloc(0x340);
-        p1->memSizeAndFlags = 0x340;
-        a1->unk30 = p1->ctor((char*)&ci1);
+        hkCpuJobThreadPool* threadPool = (hkCpuJobThreadPool*)hkTlsAlloc(0x340);
+        threadPool->memSizeAndFlags = 0x340;
+        jobState->unk30 = threadPool->ctor((char*)&ci1);
 
         {
             CInfo2 ci2;
@@ -157,9 +157,9 @@ extern "C" void sub_1410a1c10(Struct_1410a1c10_a1* a1) {
             ci2.f4 = 0;
 
             Obj420* queue = new Obj420(ci2);
-            a1->unk28 = queue;
+            jobState->unk28 = queue;
             RegisterPhysicsJobs(queue);
-            hkbBehaviorJobQueueUtils_registerWithJobQueue((long long)a1->unk28);
+            hkbBehaviorJobQueueUtils_registerWithJobQueue((long long)jobState->unk28);
         }
     }
 }

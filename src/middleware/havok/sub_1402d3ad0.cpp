@@ -9,9 +9,9 @@ struct Obj_sub_1402d3ad0 {
     void* __vftable;
 };
 }
-extern "C" void* sub_1402d3ad0(Obj_sub_1402d3ad0* a1, char a2) {
-    a1->__vftable = hkpEntityListener_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned long long))operator_delete_sized)(a1, 8);
-    return a1;
+extern "C" void* sub_1402d3ad0(Obj_sub_1402d3ad0* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    self->__vftable = hkpEntityListener_vftable;
+    if ((deleteFlags & 1) != 0)
+        ((void (*)(void*, unsigned long long))operator_delete_sized)(self, 8);
+    return self;
 }

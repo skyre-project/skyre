@@ -21,28 +21,29 @@ struct Struct_140c052e0_v4 {
 };
 static_assert(sizeof(Struct_140c052e0_v4) == 0x1C, "Struct_140c052e0_v4 layout");
 }
-extern "C" float sub_140c052e0(hkpWorldLinearCaster* a1, void* a2);
+extern "C" float sub_140c052e0(hkpWorldLinearCaster* caster, void* candidate);
 
-extern "C" float sub_140c052e0(hkpWorldLinearCaster* a1, void* a2) {
-    hkpWorldLinearCaster* self = (hkpWorldLinearCaster*)a1;
-    Struct_140c052e0_p* p = (Struct_140c052e0_p*)a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" float sub_140c052e0(hkpWorldLinearCaster* caster /* src: GUESS (medium) */, void* candidate /* src: GUESS (medium) */) {
+    hkpWorldLinearCaster* self = (hkpWorldLinearCaster*)caster;
+    Struct_140c052e0_p* p = (Struct_140c052e0_p*)candidate;
     char tmp;
-    char* v3 = (char*)p + p->unk05;
-    Struct_140c052e0_v4* v4 = (Struct_140c052e0_v4*)*(char**)v3;
-    if (v4 != 0) {
-        char* v5 = (char*)self->collidableA;
-        if (v5 != v3) {
+    char* partner = (char*)p + p->unk05;
+    Struct_140c052e0_v4* partnerShape = (Struct_140c052e0_v4*)*(char**)partner;
+    if (partnerShape != 0) {
+        char* ownCollidable = (char*)self->collidableA;
+        if (ownCollidable != partner) {
             hkpCollidableCollidableFilter* vt = (hkpCollidableCollidableFilter*)self->filter;
-            char* res = ((char* (*)(void*, char*, void*, void*))(*(hkpCollidableCollidableFilter_vtbl**)vt)->isCollisionEnabled)((char*)vt, &tmp, v5, v3);
+            char* res = ((char* (*)(void*, char*, void*, void*))(*(hkpCollidableCollidableFilter_vtbl**)vt)->isCollisionEnabled)((char*)vt, &tmp, ownCollidable, partner);
             if (*res) {
                 char* base = (char*)self->shapeInput.dispatcher;
-                unsigned char b = *(unsigned char*)(base + v4->unk18 + ((long long)self->typeA << 5) + 0x2b0);
+                unsigned char b = *(unsigned char*)(base + partnerShape->unk18 + ((long long)self->typeA << 5) + 0x2b0);
                 (*(void (**)(void*, void*, void*, void*, void*))(base + 0x28 * ((long long)b + 0x45)))(
-                    (void*)self->collidableA, v3, (char*)&self->shapeInput,
+                    (void*)self->collidableA, partner, (char*)&self->shapeInput,
                     (void*)self->castCollector, (void*)self->startPointCollector);
             }
         }
     }
-    hkpCdPointCollector* v6 = self->castCollector;
-    return v6->earlyOutDistance;
+    hkpCdPointCollector* collector = self->castCollector;
+    return collector->earlyOutDistance;
 }

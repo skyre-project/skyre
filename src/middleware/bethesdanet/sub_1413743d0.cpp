@@ -13,8 +13,9 @@ struct Q;
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 
-extern "C" void sub_1413743d0(Struct_1413743d0_a1* a1) {
-    char* v1 = (char*)&a1->unk21FB8;
-    JsonWriter_BeginObject(v1);
-    return JsonWriter_EndObject((Q*)v1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1413743d0(Struct_1413743d0_a1* self /* src: GUESS (medium) */) {
+    char* jsonWriter = (char*)&self->unk21FB8;
+    JsonWriter_BeginObject(jsonWriter);
+    return JsonWriter_EndObject((Q*)jsonWriter);
 }

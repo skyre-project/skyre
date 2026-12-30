@@ -11,10 +11,10 @@ static_assert(sizeof(Struct_140b2f1a0_a1) == 0x10, "Struct_140b2f1a0_a1 layout")
 }
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 
-extern "C" char* sub_140b2f1a0(Struct_140b2f1a0_a1* a1, unsigned int a2) {
-    if (a1) {
-        ((char* (*)(char*, unsigned int))hkStringPtr_ctor_a77c0)((char*)a1, a2);
-        return ((char* (*)(char*, unsigned int))hkStringPtr_ctor_a77c0)((char*)&a1->unk08, a2);
+extern "C" char* sub_140b2f1a0(Struct_140b2f1a0_a1* self /* src: GUESS (medium) */, unsigned int src /* src: GUESS (medium) */) {
+    if (self) {
+        ((char* (*)(char*, unsigned int))hkStringPtr_ctor_a77c0)((char*)self, src);
+        return ((char* (*)(char*, unsigned int))hkStringPtr_ctor_a77c0)((char*)&self->unk08, src);
     }
     return 0;
 }

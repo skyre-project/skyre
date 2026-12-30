@@ -23,12 +23,12 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14091ea40(Struct_14091ea40_a1* a1) {
+extern "C" unsigned sub_14091ea40(Struct_14091ea40_a1* holder /* src: GUESS (high) */) {
     try {
         AllocFunctor f;
         f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        f.arr = a1;  // functor+8 = the array (retail: the first argument)
-        return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk18, (IAllocatorFunctor*)&f, a1->unk10, 8);
+        f.arr = holder;  // functor+8 = the array (retail: the first argument)
+        return BSTArrayBase_AddUninitialized((unsigned*)&holder->unk18, (IAllocatorFunctor*)&f, holder->unk10, 8);
     } catch (...) {
         throw;
     }

@@ -23,22 +23,23 @@ struct Struct_140c46390_a1 {
 static_assert(sizeof(Struct_140c46390_a1) == 0x10, "Struct_140c46390_a1 layout");
 }
 
-extern "C" __m128* hkVectorN_length(void* self, __m128* a2);  // 140c46360
+extern "C" __m128* hkVectorN_length(void* self, __m128* outVec);  // 140c46360
 extern "C" void sub_140c46150(void* self, void* v);
 extern "C" char DAT_14181aba0[];
 extern "C" char DAT_1419ba680[];
 extern "C" float DAT_1419f6244;
 
 // Conditional vector fill/normalise helper: zero-fills an array tail or dispatches a divided vector to sub_140c46150.
-extern "C" __m128* sub_140c46390(Struct_140c46390_a1* self, __m128* a2) {
-    hkVectorN_length(self, a2);
-    __m128 v1 = *a2;
-    volatile float s = _mm_cvtss_f32(v1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __m128* sub_140c46390(Struct_140c46390_a1* self, __m128* outVec /* src: GUESS (medium) */) {
+    hkVectorN_length(self, outVec);
+    __m128 lengthVal = *outVec;
+    volatile float s = _mm_cvtss_f32(lengthVal);
     if (s > DAT_1419f6244) {
-        __m128 inverseLength = _mm_div_ps(*(__m128*)kVec4_1_copy3, v1);
+        __m128 inverseLength = _mm_div_ps(*(__m128*)kVec4_1_copy3, lengthVal);
         __m128 scaleVector = _mm_shuffle_ps(inverseLength, inverseLength, 0);
         sub_140c46150(self, &scaleVector);
-        return a2;
+        return outVec;
     } else {
         long long byteCount = 0x10LL * ((self->unk08 + 3) >> 2);
         *(__m128*)self->unk00 = *(__m128*)kVec4_1_0_0_0;
@@ -50,6 +51,6 @@ extern "C" __m128* sub_140c46390(Struct_140c46390_a1* self, __m128* a2) {
             unsigned long long n = (((vectorEnd - (unsigned long long)unk10) - 1) >> 3) & 0x1ffffffffffffffeULL;
             __movsq((unsigned long long*)unk20, (unsigned long long*)unk10, n);
         }
-        return a2;
+        return outVec;
     }
 }

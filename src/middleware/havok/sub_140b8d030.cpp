@@ -35,13 +35,13 @@ struct ArrData {
 
 extern "C" void** DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void sub_140b70500(Node* node, void* a2, float a3, void* a4, void* a5, void* a6, void* a7);
 extern "C" void EmptyFunction_706f0();  // 140b706f0
-extern "C" void sub_140b707f0(Node* node, void* a2, float a3, void* a4, void* a5, void* a6, void* a7);
+extern "C" void sub_140b707f0(Node* node, void* a2, float a3, void* infoA, void* rotA, void* infoB, void* rotB);
 extern "C" void sub_140b70910(Node* node, void* other, float a3, void* a4, void* a5, void* a6, void* result);
 
-extern "C" void sub_140b8d030(hkpSimpleContactConstraintData* self, hkContactPoint* other /* src: LE_MAP */, float a3, hkpSimpleConstraintInfoInitInput* a4 /* src: LE_MAP */, hkpBodyVelocity* a5 /* src: LE_MAP */, hkpSimpleConstraintInfoInitInput* a6 /* src: LE_MAP */, hkpBodyVelocity* a7 /* src: LE_MAP */) {
+extern "C" void sub_140b8d030(hkpSimpleContactConstraintData* self, hkContactPoint* other /* src: LE_MAP */, float stepDt /* src: GUESS (high) */, hkpSimpleConstraintInfoInitInput* infoA /* src: LE_MAP */, hkpBodyVelocity* velA /* src: LE_MAP */, hkpSimpleConstraintInfoInitInput* infoB /* src: LE_MAP */, hkpBodyVelocity* velB /* src: LE_MAP */) {
     hkpConstraintInstance* root = self->constraint;
     if (!(Node*)root->constraintModifiers)
         return;
@@ -62,16 +62,16 @@ extern "C" void sub_140b8d030(hkpSimpleContactConstraintData* self, hkContactPoi
         Node* n = arr.data[idx];
         switch (n->type) {
         case 0x1A:
-            sub_140b70500(n, other, a3, a4, a5, a6, a7);
+            sub_140b70500(n, other, stepDt, infoA, velA, infoB, velB);
             break;
         case 0x1B:
-            ((void (*)(Node*, void*, float, void*, void*, void*, void*))EmptyFunction_706f0)(n, other, a3, a4, a5, a6, a7);
+            ((void (*)(Node*, void*, float, void*, void*, void*, void*))EmptyFunction_706f0)(n, other, stepDt, infoA, velA, infoB, velB);
             break;
         case 0x1D:
-            sub_140b70910(n, other, a3, a4, a5, a6, a7);
+            sub_140b70910(n, other, stepDt, infoA, velA, infoB, velB);
             break;
         case 0x1F:
-            sub_140b707f0(n, other, a3, a4, a5, a6, a7);
+            sub_140b707f0(n, other, stepDt, infoA, velA, infoB, velB);
             break;
         default:
             break;

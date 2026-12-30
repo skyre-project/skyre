@@ -23,6 +23,7 @@ extern "C" GFxTaggedValueSlot* GASValue_ctor_0bb00(unsigned char* out, char* o);
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned char* sub_140d2cbc0(GASEnvironment* self, GASValue* out /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */) {
     unsigned char ch = *(unsigned char*)src;
     long long prototypeOffset;
@@ -38,12 +39,12 @@ extern "C" unsigned char* sub_140d2cbc0(GASEnvironment* self, GASValue* out /* s
         prototypeOffset = 0x30;
     }
     *(long long*)&self->Stack += 0x20;
-    long long v8 = (long long)(*(void**)&self->Stack);
-    if (v8 >= (long long)(*(void**)&self->Stack_pPageEnd)) {
+    long long stackTop = (long long)(*(void**)&self->Stack);
+    if (stackTop >= (long long)(*(void**)&self->Stack_pPageEnd)) {
         GASPagedStack_GASValue_32_PushPage((long long*)&self->Stack);
-        v8 = (long long)(*(void**)&self->Stack);
+        stackTop = (long long)(*(void**)&self->Stack);
     }
-    GASValue_ctor_0b700((char*)v8, src);
+    GASValue_ctor_0b700((char*)stackTop, src);
     GASObject* object = GASEnvironment_OperatorNew_2c5e0(self,
                                                          ((Struct_140d2cbc0_unkF0*)(*(int64_t*)&self->StringContext_pContext))->unk550,
                                                          (char*)(*(int64_t*)&self->StringContext_pContext) + prototypeOffset,

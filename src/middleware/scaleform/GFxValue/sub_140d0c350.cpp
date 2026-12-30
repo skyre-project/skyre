@@ -58,7 +58,7 @@ static inline void dropRefs(Value* v) {
 }
 }
 
-extern "C" void sub_140d0c350(Value* self /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (low) */, Value* a3) {
+extern "C" void sub_140d0c350(Value* self /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (low) */, Value* rightOperand /* src: GUESS (high) */) {
     GASEnvironment* env = (GASEnvironment*)environment;
     Value l, r;
     union {
@@ -69,7 +69,7 @@ extern "C" void sub_140d0c350(Value* self /* src: GUESS (medium) */, GASEnvironm
     r.type = 0;
     GASValue_assign(&l, GASValue_ToPrimitive(self, &tmp, env, 0));
     if (tmp.type >= 5) GASValue_DropRefs(&tmp);
-    GASValue_assign(&r, GASValue_ToPrimitive(a3, &tmp, env, 0));
+    GASValue_assign(&r, GASValue_ToPrimitive(rightOperand, &tmp, env, 0));
     if (tmp.type >= 5) GASValue_DropRefs(&tmp);
     if (l.type == 5 || r.type == 5) {
         unsigned char kind = env->StringContext_SWFVersion;

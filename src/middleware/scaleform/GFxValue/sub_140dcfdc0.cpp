@@ -26,18 +26,18 @@ static_assert(sizeof(Struct_140dcfdc0_a1) == 0x20, "Struct_140dcfdc0_a1 layout")
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 
-extern "C" long long sub_140dcfdc0(Struct_140dcfdc0_a1* a1) {
-    if (_InterlockedExchangeAdd(&((GString__DataDesc*)(a1->unk18 & ~3LL))->RefCount, -1) == 1) {
+extern "C" long long sub_140dcfdc0(Struct_140dcfdc0_a1* charRefs /* src: GUESS (medium) */) {
+    if (_InterlockedExchangeAdd(&((GString__DataDesc*)(charRefs->unk18 & ~3LL))->RefCount, -1) == 1) {
         GMemoryHeap* mm = GMemory_pGlobalHeap;
-        mm->vtbl->Free(mm, (void*)(a1->unk18 & ~3LL));
+        mm->vtbl->Free(mm, (void*)(charRefs->unk18 & ~3LL));
     }
-    unsigned long long v2 = a1->unk08;
-    long long* i = (long long*)(a1->unk00 + 0x10 * v2 - 0x10);
+    unsigned long long v2 = charRefs->unk08;
+    long long* i = (long long*)(charRefs->unk00 + 0x10 * v2 - 0x10);
     for (; v2; --v2) {
         if (*i)
             GRefCountNTSImpl_Release((void*)*i);
         i -= 2;
     }
     GMemoryHeap* mm2 = GMemory_pGlobalHeap;
-    return ((long long (*)(void*, void*))mm2->vtbl->Free)(mm2, (void*)(a1->unk00));
+    return ((long long (*)(void*, void*))mm2->vtbl->Free)(mm2, (void*)(charRefs->unk00));
 }

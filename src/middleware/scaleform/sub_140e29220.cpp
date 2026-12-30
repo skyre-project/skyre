@@ -119,65 +119,66 @@ inline unsigned int bitLength(unsigned int v) {
 }
 }  // namespace
 
-extern "C" void sub_140e29220(Struct_140e29220_a1* path /* src: GUESS (medium) */, Struct_140e29220_a2* a2, Struct_140e29220_a3* a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140e29220(Struct_140e29220_a1* path /* src: GUESS (medium) */, Struct_140e29220_a2* allocator /* src: GUESS (low) */, Struct_140e29220_a3* pageRecord /* src: GUESS (low) */) {
     unsigned int bits = bitLength(path->unk04 | path->unk00 | path->unk08);
     Struct_140e29220_r12* r12;
     unsigned int ebp = 0;
     if (path->unk45) {
-        r12 = (Struct_140e29220_r12*)GFxPathAllocator_AllocMemoryBlock((char*)a2, 1, 1);
+        r12 = (Struct_140e29220_r12*)GFxPathAllocator_AllocMemoryBlock((char*)allocator, 1, 1);
         r12->unk00 = 0;
     } else if (bits > 8 || path->unk44 > 0x10 || (ebp = path->unk38) > 4) {
         unsigned int esi = 2;
-        unsigned int v19 = 1;
-        unsigned char v20;
+        unsigned int alignSize = 1;
+        unsigned char headerByte;
         if (bits > 8) {
             if (bits > 0x10) {
-                v20 = 6;
-                v19 = 4;
+                headerByte = 6;
+                alignSize = 4;
             } else {
-                v20 = 4;
-                v19 = 2;
+                headerByte = 4;
+                alignSize = 2;
             }
         } else {
-            v20 = 2;
+            headerByte = 2;
         }
         unsigned int cl = path->unk44;
         unsigned int r8d = path->unk38;
         if (cl > 0x10 || r8d > 0xffff) {
-            v20 |= 8;
+            headerByte |= 8;
             esi = 4;
         }
         if (r8d < 0x10)
-            v20 |= (unsigned char)(r8d << 4);
+            headerByte |= (unsigned char)(r8d << 4);
         unsigned int r9d = (r8d >= 0x10) ? esi : 0;
-        unsigned int v24;
+        unsigned int flagBytes;
         if (cl > 0x10)
-            v24 = ((r8d + 0x1f) >> 5) << 2;
+            flagBytes = ((r8d + 0x1f) >> 5) << 2;
         else
-            v24 = ((r8d + 0xf) >> 4) * 2;
-        unsigned int size = r9d + 2 * esi * (path->unk40 + 2 * path->unk3C + 1) + v24;
-        r12 = (Struct_140e29220_r12*)GFxPathAllocator_AllocPath((char*)a2, size, v19, esi);
-        r12->unk00 = v20;
-        Struct_140e29220_r8p* r8p = (Struct_140e29220_r8p*)(((unsigned long long)r12 + v19) & (0 - (unsigned long long)v19));
-        if (v19 == 1) {
+            flagBytes = ((r8d + 0xf) >> 4) * 2;
+        unsigned int size = r9d + 2 * esi * (path->unk40 + 2 * path->unk3C + 1) + flagBytes;
+        r12 = (Struct_140e29220_r12*)GFxPathAllocator_AllocPath((char*)allocator, size, alignSize, esi);
+        r12->unk00 = headerByte;
+        Struct_140e29220_r8p* r8p = (Struct_140e29220_r8p*)(((unsigned long long)r12 + alignSize) & (0 - (unsigned long long)alignSize));
+        if (alignSize == 1) {
             ((unsigned char*)r8p)[0] = *(unsigned char*)path;
             ((unsigned char*)r8p)[1] = *(unsigned char*)&path->unk04;
             *(unsigned char*)&r8p->unk02 = *(unsigned char*)&path->unk08;
-        } else if (v19 == 2) {
+        } else if (alignSize == 2) {
             r8p->unk00 = *(unsigned short*)path;
             r8p->unk02 = *(unsigned short*)&path->unk04;
             r8p->unk04 = *(unsigned short*)&path->unk08;
-        } else if (v19 == 4) {
+        } else if (alignSize == 4) {
             *(unsigned int*)r8p = path->unk00;
             *(unsigned int*)&r8p->unk04 = path->unk04;
             r8p->unk08 = path->unk08;
         }
-        unsigned int v26 = path->unk38;
+        unsigned int recordCount = path->unk38;
         Struct_140e29220_p* p =
-            (Struct_140e29220_p*)(((unsigned long long)r8p + 3 * v19 + esi - 1) & (0 - (unsigned long long)esi));
+            (Struct_140e29220_p*)(((unsigned long long)r8p + 3 * alignSize + esi - 1) & (0 - (unsigned long long)esi));
         if (esi == 2) {
-            if (v26 >= 0x10) {
-                *(unsigned short*)p = v26;
+            if (recordCount >= 0x10) {
+                *(unsigned short*)p = recordCount;
                 p = (Struct_140e29220_p*)&p->unk02;
             }
             *(unsigned short*)p = path->unk0C;
@@ -210,8 +211,8 @@ extern "C" void sub_140e29220(Struct_140e29220_a1* path /* src: GUESS (medium) *
                 } while (k < path->unk38);
             }
         } else {
-            if (v26 >= 0x10) {
-                *(unsigned int*)p = v26;
+            if (recordCount >= 0x10) {
+                *(unsigned int*)p = recordCount;
                 p = (Struct_140e29220_p*)&p->unk04;
             }
             *(unsigned int*)p = *(unsigned int*)&path->unk0C;
@@ -249,7 +250,7 @@ extern "C" void sub_140e29220(Struct_140e29220_a1* path /* src: GUESS (medium) *
         unsigned char flags = 0;
         unsigned char hdr = 2 * (((unsigned char)ebp - 1) & 3);
         r12 = (Struct_140e29220_r12*)GFxPathAllocator_AllocPath(
-            (char*)a2, 4 * (path->unk40 + 2 * path->unk3C) + 4, 1, 2);
+            (char*)allocator, 4 * (path->unk40 + 2 * path->unk3C) + 4, 1, 2);
         unsigned char k = 0;
         unsigned char bit = 1;
         r12->unk01 = *(unsigned char*)path;
@@ -281,14 +282,14 @@ extern "C" void sub_140e29220(Struct_140e29220_a1* path /* src: GUESS (medium) *
         ebp = 0;
     }
 
-    if (a3) {
-        if (a3->unk00 == 0) {
-            a3->unk10 = (unsigned short)(unsigned long long)r12 - a2->unk08;
-            a3->unk00 = (unsigned long long)r12;
+    if (pageRecord) {
+        if (pageRecord->unk00 == 0) {
+            pageRecord->unk10 = (unsigned short)(unsigned long long)r12 - allocator->unk08;
+            pageRecord->unk00 = (unsigned long long)r12;
         }
         if (path->unk45)
-            ++a3->unk0C;
-        ++a3->unk08;
+            ++pageRecord->unk0C;
+        ++pageRecord->unk08;
     }
     *(unsigned long long*)&path->unk3C = 0;
     path->unk38 = ebp;

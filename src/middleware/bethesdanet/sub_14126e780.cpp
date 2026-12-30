@@ -2,9 +2,9 @@
 // sub_14126e780: thunk forwarding its single argument to sub_141273ee0 under an EH frame
 extern "C" void std_vector_dtor_73ee0(long long self);  // 141273ee0
 
-extern "C" void sub_14126e780(long long a1) {
+extern "C" void sub_14126e780(long long self /* src: GUESS (medium) */) {
     try {
-        std_vector_dtor_73ee0(a1);
+        std_vector_dtor_73ee0(self);
     } catch (...) {
         throw;
     }

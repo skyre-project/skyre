@@ -53,28 +53,28 @@ extern "C" void     BSString_Set_0d710(void*, void*, long long);  // 14010d710
 
 struct Functor { void* vtbl; void* owner; };
 
-extern "C" void* sub_14011f410(long long* param_1, Struct_14011f410_param_2* param_2) {
-    Struct_14011f410_self* self = (Struct_14011f410_self*)param_1;
+extern "C" void* sub_14011f410(long long* arrayRoot /* src: GUESS (medium) */, Struct_14011f410_param_2* sourceList /* src: GUESS (medium) */) {
+    Struct_14011f410_self* self = (Struct_14011f410_self*)arrayRoot;
     try {
-        BSTArrayHeapAllocator_ctor(param_1);
+        BSTArrayHeapAllocator_ctor(arrayRoot);
         BSTArrayBase_ctor((char*)&self->unk10);
 
         Functor f;
         f.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.owner = param_1;
-        BSTArrayBase_InitialReserve((char*)&self->unk10, &f, param_2->unk10, 0x28);
+        f.owner = arrayRoot;
+        BSTArrayBase_InitialReserve((char*)&self->unk10, &f, sourceList->unk10, 0x28);
 
-        unsigned count = param_2->unk10;
+        unsigned count = sourceList->unk10;
         if (count != 0) {
-            long long* src = (long long*)*(long long*)param_2;
+            long long* src = (long long*)*(long long*)sourceList;
             long long* end = src + (unsigned long long)count * 5;
             for (; src != end; src += 5) {
                 f.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                f.owner = param_1;
+                f.owner = arrayRoot;
                 unsigned idx = BSTArrayBase_AddUninitialized((char*)&self->unk10, &f, self->unk08, 0x28);
                 f.vtbl = &BSTArrayBase_IAllocatorFunctor_vftable;
                 if (idx != 0xffffffff) {
-                    Struct_14011f410_dst* dst = (Struct_14011f410_dst*)((char*)*param_1 + (unsigned long long)idx * 0x28);
+                    Struct_14011f410_dst* dst = (Struct_14011f410_dst*)((char*)*arrayRoot + (unsigned long long)idx * 0x28);
                     dst->unk00 = 0;
                     dst->unk08 = 0;
                     void* s1 = (src[0] != 0) ? (void*)src[0] : (void*)&str_Empty_19;
@@ -90,5 +90,5 @@ extern "C" void* sub_14011f410(long long* param_1, Struct_14011f410_param_2* par
     } catch (...) {
         throw;
     }
-    return param_1;
+    return arrayRoot;
 }

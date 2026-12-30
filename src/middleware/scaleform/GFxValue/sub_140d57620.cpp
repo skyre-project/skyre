@@ -29,6 +29,7 @@ extern "C" long long GASFnCall_Arg(char* self, int flag);  // 140d0c7f0
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" void GMatrix2D_TransformByInverse(float* a, float* b, float* c);  // 140d03ee0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d57620(GASFnCall* fnCall) {
     GASValue* result = fnCall->Result;
     GASValue_DropRefs((unsigned char*)result);
@@ -38,8 +39,8 @@ extern "C" void sub_140d57620(GASFnCall* fnCall) {
     if (fnCall->NArgs < 1) return;
     GASEnvironment* environment = fnCall->Env;
     long long* unkF0 = (long long*)(Struct_140d67a50**)&environment->StringContext_pContext;
-    char* v7 = (char*)GASFnCall_Arg((char*)fnCall, 0);
-    char* pointObject = (char*)GASValue_ToObjectInterface(v7, (long long)environment);
+    char* pointArgument = (char*)GASFnCall_Arg((char*)fnCall, 0);
+    char* pointObject = (char*)GASValue_ToObjectInterface(pointArgument, (long long)environment);
     if (!pointObject) return;
     alignas(8) unsigned char storage[32];
     alignas(8) unsigned char memberY[32];

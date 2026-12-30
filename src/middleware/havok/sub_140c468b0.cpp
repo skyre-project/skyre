@@ -10,6 +10,7 @@
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkVectorN_isOk(Struct_140c465c0* self, bool* out);
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool* sub_140c468b0(Struct_140c465c0* self, void* vecs, unsigned int size) {
     if (self->unk0C < 0) {
         void* unk00 = self->unk00;
@@ -21,6 +22,6 @@ extern "C" bool* sub_140c468b0(Struct_140c465c0* self, void* vecs, unsigned int 
     self->unk00 = vecs;
     self->unk08 = size;
     self->unk0C = 0;
-    bool v10;
-    return (bool*)hkVectorN_isOk(self, &v10);
+    bool okFlag;
+    return (bool*)hkVectorN_isOk(self, &okFlag);
 }

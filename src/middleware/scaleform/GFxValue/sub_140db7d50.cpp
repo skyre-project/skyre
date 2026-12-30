@@ -46,6 +46,7 @@ extern "C" unsigned long strtoul(const char* s, char** e, int base);
 extern "C" char DAT_141a34180[];
 extern "C" char DAT_141a279a8[];
 extern "C" GMemoryHeap* DAT_143275ae0;
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140db7d50(Struct_140db7d50_a1* proot) {
     char* M = proot->unk10;
     Struct_140db7d50_p* p = (Struct_140db7d50_p*)(*(void* (**)(void*, unsigned int))(M + 0x18))(&proot->unk10, 0x24);
@@ -53,24 +54,24 @@ extern "C" unsigned int sub_140db7d50(Struct_140db7d50_a1* proot) {
         return RandomCMWCNext();
     RefCountImpl_Release(p);
     if (p->unk18 != 0) {
-        void* v6[2];
-        GString_ctor_fc9d0(v6);
-        (*(void (**)(void*, const char*, void*))(p->unk00)->unk08)(p, str_random, v6);
-        unsigned int result = strtoul((const char*)(((uintptr_t)v6[0] & 0xFFFFFFFFFFFFFFFCull) + 0xC), nullptr, 10);
+        void* stringBuffer[2];
+        GString_ctor_fc9d0(stringBuffer);
+        (*(void (**)(void*, const char*, void*))(p->unk00)->unk08)(p, str_random, stringBuffer);
+        unsigned int result = strtoul((const char*)(((uintptr_t)stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull) + 0xC), nullptr, 10);
         unsigned int randomValue = result;
-        if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)v6[0] & 0xFFFFFFFFFFFFFFFCull) + 8), -1) == 1) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)v6[0] & 0xFFFFFFFFFFFFFFFCull));
+        if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull) + 8), -1) == 1) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)stringBuffer[0] & 0xFFFFFFFFFFFFFFFCull));
             return randomValue;
         }
         return result;
     } else {
         unsigned int seedText = RandomCMWCNext();
-        void* v7[12];
-        BSMemStream_ctor(v7, seedText);
-        GLongFormatter_Convert(v7);
-        (*(void (**)(void*, const char*, void*))(p->unk00)->unk10)(p, str_random, v7[5]);
-        v7[3] = vftable_GString_InitStruct;
-        sub_140d70770(v7);
+        void* streamBuffer[12];
+        BSMemStream_ctor(streamBuffer, seedText);
+        GLongFormatter_Convert(streamBuffer);
+        (*(void (**)(void*, const char*, void*))(p->unk00)->unk10)(p, str_random, streamBuffer[5]);
+        streamBuffer[3] = vftable_GString_InitStruct;
+        sub_140d70770(streamBuffer);
         return seedText;
     }
 }

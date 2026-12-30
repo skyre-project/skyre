@@ -38,9 +38,9 @@ extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c3
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" unsigned long long wcslen16(const unsigned short* s);  // 14128ebf0
-extern "C" __int64 sub_141418900(__int64* a1, __int64 proxyOut, const unsigned short* urlText, int a4, const wchar_t* a5, __m128i* callbackPtr, __int64 a7, __int64 onDone);
+extern "C" __int64 sub_141418900(__int64* socket, __int64 proxyOut, const unsigned short* urlText, int port, const wchar_t* text, __m128i* callbackPtr, __int64 queue, __int64 onDone);
 extern "C" void FixedString_Append_1dc00(long long* self, const unsigned short* text, unsigned long long length);  // 14141dc00
-extern "C" void* bnet_WebSocket_FillConnectHeaders(void* a1, __int64 a2);  // 14141ef00
+extern "C" void* bnet_WebSocket_FillConnectHeaders(void* a1, __int64 user);  // 14141ef00
 extern "C" void bnet_FixedString_1024_wchar_t_Assign(void* self, const char* source, unsigned long long count);  // 14141fc80
 extern "C" void* sub_141420330(void* result, void* list);
 
@@ -139,7 +139,7 @@ struct QueryStringBuf {
 
 }  // namespace
 
-extern "C" __int64 sub_14141e800(__int64* socket /* src: GUESS (low) */, __int64 proxyOut /* src: GUESS (medium) */, __int64 address /* src: GUESS (low) */, __int64 settings /* src: GUESS (low) */, __int64 a5, __int64 onDone /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14141e800(__int64* socket /* src: GUESS (low) */, __int64 proxyOut /* src: GUESS (medium) */, __int64 address /* src: GUESS (low) */, __int64 settings /* src: GUESS (low) */, __int64 queue /* src: GUESS (medium) */, __int64 onDone /* src: GUESS (medium) */) {
     __m128i view;
     *reinterpret_cast<__int64*>(&view) = proxyOut;
 
@@ -198,7 +198,7 @@ extern "C" __int64 sub_14141e800(__int64* socket /* src: GUESS (low) */, __int64
         *(unsigned short*)&cfg->unk440,
         L"/v1/connect",
         &view,
-        a5,
+        queue,
         onDone);
 
     return proxyOut;

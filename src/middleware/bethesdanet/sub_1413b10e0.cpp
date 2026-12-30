@@ -4,7 +4,7 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long ClaimSessionRequest_ctor(void* p, unsigned long long v, long long a2);  // 141435180
 
-extern "C" long long sub_1413b10e0(unsigned long long* a1, long long a2) {
+extern "C" long long sub_1413b10e0(unsigned long long* sessionKey /* src: GUESS (medium) */, long long a2) {
     void* v = g_bnet_ModDetails_dtor_pItem(0x23048);
-    return ClaimSessionRequest_ctor(v, *a1, a2);
+    return ClaimSessionRequest_ctor(v, *sessionKey, a2);
 }

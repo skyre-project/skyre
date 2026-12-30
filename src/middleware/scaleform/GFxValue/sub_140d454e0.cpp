@@ -15,14 +15,14 @@ static_assert(sizeof(Struct_140d454e0_item) == 0x60, "Struct_140d454e0_item layo
 
 extern "C" void sub_140d76fd0(char* a);
 
-extern "C" void sub_140d454e0(GFxMovieRoot* a1, int a2) {
-    uint64_t count = a1->IntervalTimers_Size;
+extern "C" void sub_140d454e0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, int timerId /* src: GUESS (medium) */) {
+    uint64_t count = movieRoot->IntervalTimers_Size;
     uint64_t i = 0;
     if (count) {
-        char** arr = (char**)a1->IntervalTimers;
+        char** arr = (char**)movieRoot->IntervalTimers;
         while (true) {
             Struct_140d454e0_item* item = (Struct_140d454e0_item*)arr[i];
-            if (item && item->unk58 == a2) {
+            if (item && item->unk58 == timerId) {
                 sub_140d76fd0((char*)item);
                 return;
             }

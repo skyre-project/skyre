@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140c780f0_a1) == 0x10, "Struct_140c780f0_a1 layout")
 // sub_140c780f0: indexed 24-byte element copy from container; returns 1 if index out of range, else 0
 extern "C" int hkMapBase_findKey_77f50(void* self, int key);  // 140c77f50
 
-extern "C" int sub_140c780f0(Struct_140c780f0_a1* map /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, Struct_140c780f0_a3* a3) {
+extern "C" int sub_140c780f0(Struct_140c780f0_a1* map /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, Struct_140c780f0_a3* outValue /* src: GUESS (high) */) {
     int idx = hkMapBase_findKey_77f50(map, key);
     if (idx > map->unk0C)
         return 1;
@@ -39,7 +39,7 @@ extern "C" int sub_140c780f0(Struct_140c780f0_a1* map /* src: GUESS (medium) */,
     long long off = (long long)idx << 5;
     __m128 v = _mm_loadu_ps((float*)&((Struct_140c780f0_base*)((char*)base + off))->unk08[0]);
     double d = ((Struct_140c780f0_base*)((char*)base + off))->unk18;
-    _mm_storeu_ps((float*)a3, v);
-    a3->unk10 = d;
+    _mm_storeu_ps((float*)outValue, v);
+    outValue->unk10 = d;
     return 0;
 }

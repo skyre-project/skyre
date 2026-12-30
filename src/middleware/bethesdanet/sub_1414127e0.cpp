@@ -61,26 +61,26 @@ const long long kElem = 0x970;
 const unsigned long long kInline = 1;
 }
 
-extern "C" long long sub_1414127e0(Struct_1414127e0_a1* a1) {
-    char* end = (char*)((long long*)a1)[1];
-    if ((char*)((long long*)a1)[0] != end) {
-        if ((char*)((long long*)a1)[2] == end) {
-            bnet_FixedVector_T970_1_EmplaceReallocate(a1, (void*)((long long*)a1)[1]);
+extern "C" long long sub_1414127e0(Struct_1414127e0_a1* elements /* src: GUESS (medium) */) {
+    char* end = (char*)((long long*)elements)[1];
+    if ((char*)((long long*)elements)[0] != end) {
+        if ((char*)((long long*)elements)[2] == end) {
+            bnet_FixedVector_T970_1_EmplaceReallocate(elements, (void*)((long long*)elements)[1]);
         } else {
             memset(end, 0, kElem);
             bnet_Messages_MessagePart_ctor(end);
-            ((long long*)a1)[1] += kElem;
+            ((long long*)elements)[1] += kElem;
         }
-        ((long long*)a1)[3] = (((long long*)a1)[1] - ((long long*)a1)[0]) / kElem;
-        return ((long long*)a1)[1] - kElem;
+        ((long long*)elements)[3] = (((long long*)elements)[1] - ((long long*)elements)[0]) / kElem;
+        return ((long long*)elements)[1] - kElem;
     }
 
-    unsigned long long n = (unsigned long long)((long long*)a1)[3] + 1;
+    unsigned long long n = (unsigned long long)((long long*)elements)[3] + 1;
     if (n <= kInline) {
-        char* slot = (char*)&a1->unk20 + (n - 1) * kElem;
+        char* slot = (char*)&elements->unk20 + (n - 1) * kElem;
         memset(slot, 0, kElem);
         bnet_Messages_MessagePart_ctor(slot);
-        ++((long long*)a1)[3];
+        ++((long long*)elements)[3];
         return (long long)slot;
     }
 
@@ -90,33 +90,33 @@ extern "C" long long sub_1414127e0(Struct_1414127e0_a1* a1) {
         if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
             bnet_ReportLog_bdk_memory(3, str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, (const char*)str_FixedVectorSizeExceededOriginalCapacity);
     }
-    if (n > (unsigned long long)((((long long*)a1)[2] - ((long long*)a1)[0]) / kElem)) {
+    if (n > (unsigned long long)((((long long*)elements)[2] - ((long long*)elements)[0]) / kElem)) {
         if (n > 0x1b2036406c80d9ULL)
             std_vector_Xlen_12200();
-        std_vector_Reallocate_11ff0((long long*)a1, n);
+        std_vector_Reallocate_11ff0((long long*)elements, n);
     }
-    unsigned long long count = ((long long*)a1)[3];
+    unsigned long long count = ((long long*)elements)[3];
     if (count) {
-        Struct_1414127e0_src* src = (Struct_1414127e0_src*)&a1->unk20;
+        Struct_1414127e0_src* src = (Struct_1414127e0_src*)&elements->unk20;
         for (unsigned long long i = 0; i < count; ++i, ++src) {
-            Struct_1414127e0_dst* dst = (Struct_1414127e0_dst*)((long long*)a1)[1];
-            if ((char*)((long long*)a1)[2] == (char*)dst) {
-                std_vector_0x970_Emplace_reallocate(a1, dst, src);
+            Struct_1414127e0_dst* dst = (Struct_1414127e0_dst*)((long long*)elements)[1];
+            if ((char*)((long long*)elements)[2] == (char*)dst) {
+                std_vector_0x970_Emplace_reallocate(elements, dst, src);
             } else {
                 bnet_Messages_MessagePart_MessagePart_MoveMembers(dst, src);
                 dst->unk968 = src->unk968;
                 dst->unk96C = src->unk96C;
-                ((long long*)a1)[1] += kElem;
+                ((long long*)elements)[1] += kElem;
             }
-            count = ((long long*)a1)[3];
+            count = ((long long*)elements)[3];
         }
     }
     if (count) {
-        char* p = (char*)&a1->unk20;
-        for (unsigned long long i = 0; i < (unsigned long long)((long long*)a1)[3]; ++i, p += kElem)
+        char* p = (char*)&elements->unk20;
+        for (unsigned long long i = 0; i < (unsigned long long)((long long*)elements)[3]; ++i, p += kElem)
             bnet_Messages_MessagePart_dtor(p);
     }
-    std_vector_0x970_emplace_back(a1);
-    ((long long*)a1)[3] = (((long long*)a1)[1] - ((long long*)a1)[0]) / kElem;
-    return ((long long*)a1)[1] - kElem;
+    std_vector_0x970_emplace_back(elements);
+    ((long long*)elements)[3] = (((long long*)elements)[1] - ((long long*)elements)[0]) / kElem;
+    return ((long long*)elements)[1] - kElem;
 }

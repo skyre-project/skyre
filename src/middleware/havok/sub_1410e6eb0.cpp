@@ -9,18 +9,18 @@ extern "C" void hkpCompressedMeshShapeData_dtor(void*, unsigned int);  // 1410ab
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
-extern "C" hkpCompressedMeshShape* sub_1410e6eb0(hkpCompressedMeshShape* a1, unsigned int flags) {
-    hkpCompressedMeshShapeData_dtor(a1, flags);
+extern "C" hkpCompressedMeshShape* sub_1410e6eb0(hkpCompressedMeshShape* self /* src: GUESS (high) */, unsigned int flags) {
+    hkpCompressedMeshShapeData_dtor(self, flags);
     if (!(flags & 1))
-        return a1;
+        return self;
     if (flags & 4) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x130);
-        return a1;
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x130);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
+    unsigned short w = self->memSizeAndFlags;
     unsigned int v = (w == 0xFFFF) ? 0x130u : (unsigned int)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, v);
-    return a1;
+    obj->blockFree(self, v);
+    return self;
 }

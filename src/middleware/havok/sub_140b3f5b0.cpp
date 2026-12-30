@@ -21,7 +21,7 @@ extern "C" uint32_t DAT_14325a844;
 extern "C" void hkBaseObject_dtor_46df0(void** a);  // 140b46df0
 extern "C" void crt_global_delete(__int64 aw1);  // 141177a80
 
-extern "C" hkpStorageSampledHeightFieldShape* sub_140b3f5b0(hkpStorageSampledHeightFieldShape* self, uint32_t a2) {
+extern "C" hkpStorageSampledHeightFieldShape* sub_140b3f5b0(hkpStorageSampledHeightFieldShape* self, uint32_t flags /* src: GUESS (high) */) {
     int32_t cap = self->storage.capacityAndFlags;
     self->storage.size = 0;
     if (cap >= 0) {
@@ -32,8 +32,8 @@ extern "C" hkpStorageSampledHeightFieldShape* sub_140b3f5b0(hkpStorageSampledHei
     self->storage.data = nullptr;
     self->storage.capacityAndFlags = 0x80000000u;
     hkBaseObject_dtor_46df0((void**)self);
-    if (a2 & 1) {
-        if (a2 & 4) {
+    if (flags & 1) {
+        if (flags & 4) {
             ((void (*)(void*, uint32_t))crt_global_delete)(self, 0x90);
         } else {
             uint16_t memSize = self->memSizeAndFlags;

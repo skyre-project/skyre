@@ -53,23 +53,23 @@ inline void push(char* arr, int v) {
 }
 }
 
-extern "C" void sub_140b49a00(hkpTriSampledHeightFieldBvTreeShape* a1, __m128* a2, Struct_140b49a00_a3* a3) {
+extern "C" void sub_140b49a00(hkpTriSampledHeightFieldBvTreeShape* bvShape /* src: GUESS (medium) */, __m128* queryAabb /* src: GUESS (medium) */, Struct_140b49a00_a3* outList /* src: GUESS (medium) */) {
     __m128 box[2];
     unsigned int xmax, ymax, ymin, xmin;
     unsigned int flag;
-    box[0] = a2[0];
-    box[1] = a2[1];
-    hkpTriSampledHeightFieldBvTreeShape_getExtentsForQueryAabb((unsigned char*)&flag, box, (char*)a1->childContainer.childShape, &xmin, &xmax, &ymin, &ymax);
+    box[0] = queryAabb[0];
+    box[1] = queryAabb[1];
+    hkpTriSampledHeightFieldBvTreeShape_getExtentsForQueryAabb((unsigned char*)&flag, box, (char*)bvShape->childContainer.childShape, &xmin, &xmax, &ymin, &ymax);
     if (!(unsigned char)flag) return;
-    char* shape = (char*)hkpTriSampledHeightFieldCollection_GetHeightfield((char*)a1->childContainer.childShape);
-    int savedSize = a3->unk08;
-    if ((char)a1->wantAabbRejectionTest == 0) {
+    char* shape = (char*)hkpTriSampledHeightFieldCollection_GetHeightfield((char*)bvShape->childContainer.childShape);
+    int savedSize = outList->unk08;
+    if ((char)bvShape->wantAabbRejectionTest == 0) {
         for (unsigned int x = xmin; x <= xmax; ++x) {
             if (ymin <= ymax) {
                 int idx = 2 * (int)(x + (ymin << 15));
                 for (unsigned int n = ymax - ymin + 1; n; --n) {
-                    push((char*)a3, idx);
-                    push((char*)a3, idx | 1);
+                    push((char*)outList, idx);
+                    push((char*)outList, idx | 1);
                     idx += 0x10000;
                 }
             }
@@ -83,8 +83,8 @@ extern "C" void sub_140b49a00(hkpTriSampledHeightFieldBvTreeShape* a1, __m128* a
         if (ymin <= ymax) {
             int idx = 2 * (int)(x + (ymin << 15));
             for (unsigned int y = ymin; y <= ymax; ++y) {
-                push((char*)a3, idx);
-                push((char*)a3, idx | 1);
+                push((char*)outList, idx);
+                push((char*)outList, idx | 1);
                 if (okA || okB) {
                     float h = heightAt(shape, x, y);
                     if (h > lo) okA = 0;
@@ -106,12 +106,12 @@ extern "C" void sub_140b49a00(hkpTriSampledHeightFieldBvTreeShape* a1, __m128* a
         if (hi > h) okB = 0;
     }
     if (okA || okB) {
-        int cap = a3->unk0C & 0x3FFFFFFF;
+        int cap = outList->unk0C & 0x3FFFFFFF;
         if (cap < savedSize) {
             int n = 2 * cap;
             if (savedSize >= n) n = savedSize;
-            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, a3, n, 4);
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, outList, n, 4);
         }
-        a3->unk08 = savedSize;
+        outList->unk08 = savedSize;
     }
 }

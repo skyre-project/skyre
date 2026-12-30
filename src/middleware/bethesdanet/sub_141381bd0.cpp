@@ -67,7 +67,7 @@ extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" void FixedString_Append_f5ae0(unsigned long long* self, const char* text, unsigned long long length);  // 1412f5ae0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_ResultFromCoreError(int status, int code, unsigned long long errorBody);  // 1413401a0
-extern "C" void bnet_SessionRequest_StoreErrorMessage(void* a1, void* a2);  // 141381e40
+extern "C" void bnet_SessionRequest_StoreErrorMessage(void* self, void* response);  // 141381e40
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 
 extern "C" unsigned int DAT_1420d5024;

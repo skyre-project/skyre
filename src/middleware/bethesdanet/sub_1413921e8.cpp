@@ -6,6 +6,6 @@ struct Opaque_1413921e8_self;
 
 extern "C" char* bnet_Task_delete_92b80(Opaque_1413921e8_self* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */);  // 141392b80
 
-extern "C" char* sub_1413921e8(char* a1 /* src: GUESS (high) (this pointer of the subobject at +0x18) */, char flags /* src: GUESS (medium) (second argument, passed through) */) {
-    return bnet_Task_delete_92b80((Opaque_1413921e8_self*)(a1 - 0x18), flags);
+extern "C" char* sub_1413921e8(char* self /* src: GUESS (high) (this pointer of the subobject at +0x18) */, char flags /* src: GUESS (medium) (second argument, passed through) */) {
+    return bnet_Task_delete_92b80((Opaque_1413921e8_self*)(self - 0x18), flags);
 }

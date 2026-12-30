@@ -7,14 +7,14 @@ struct SlotSub1412dcfc0 {
 };
 
 }  // namespace
-extern "C" void* sub_1412dcfc0(SlotSub1412dcfc0* a1) {
+extern "C" void* sub_1412dcfc0(SlotSub1412dcfc0* self /* src: GUESS (medium) */) {
     try {
-        void* (*fn)(void*) = a1->fn;
+        void* (*fn)(void*) = self->fn;
         void* r = 0;
         if (fn) {
-            r = fn(a1->obj);
+            r = fn(self->obj);
         }
-        a1->obj = 0;
+        self->obj = 0;
         return r;
     } catch (...) {
         throw;

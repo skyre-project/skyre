@@ -99,7 +99,7 @@ extern "C" unsigned long long* GHashsetCachedNodeEntry_ctor(unsigned long long* 
 extern "C" unsigned long long GHashsetCachedNodeEntry_GStringLH_HashNode_GStringLH_HashNode_NodeHashF_Clear(void* self);  // 140d8fa70
 extern "C" void* GFxTextDocView_CreateImageSubstitutor(char* self);  // 140d90780
 extern "C" char* GFxShapeWithStyles_ctor_249e0(void* self, unsigned int bitFlags);  // 140e249e0
-extern "C" long GFxResource_AddRef_26370(void* a1);  // 140e26370
+extern "C" long GFxResource_AddRef_26370(void* self);  // 140e26370
 extern "C" void GFxResource_Release_2b2b0(void* shape);  // 140e2b2b0
 extern "C" long long GFxShapeWithStyles_SetToImage(char* self, char* pimage, char bilinear);  // 140e2b960
 extern "C" void GFxTextDocView_ImageSubstitutor_RemoveImageDesc(long long* records, long long key);  // 140e4f830

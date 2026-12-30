@@ -7,10 +7,10 @@ struct ClearGuard {
     ~ClearGuard() { slot[0] = 0; }
 };
 }
-extern "C" void* sub_14131ffc0(void** a1) {
-    ClearGuard g{a1};
-    void* r = a1[1];
+extern "C" void* sub_14131ffc0(void** self /* src: GUESS (high) */) {
+    ClearGuard g{self};
+    void* r = self[1];
     if (r)
-        r = ((void* (*)(void*))r)(a1[0]);
+        r = ((void* (*)(void*))r)(self[0]);
     return r;
 }

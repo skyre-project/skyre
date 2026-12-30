@@ -129,14 +129,15 @@ struct CastWrapper {
 }
 
 // sub_140b3e490  name: hkpConvexTransformShape::calcSizeForSpu  // src: HAVOK_SDK (vtable slot 0x6 of hkpConvexTransformShape, declared by hkpShape: std::int32_t calcSizeForSpu(hkpShape__CalcSizeForSpuInput* input, std::int32_t spuBufferSizeLeft))
-// sub_140b3e490: forwards (a3-0x80) to vfunc+0x30 of [self+0x30], clamps result, updates self+0x38.
-__int64 hkpConvexTransformShape::calcSizeForSpu_140b3e490(void* a2, int a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140b3e490: forwards (spuBudget-0x80) to vfunc+0x30 of [self+0x30], clamps result, updates self+0x38.
+__int64 hkpConvexTransformShape::calcSizeForSpu_140b3e490(void* sizeInput /* src: GUESS (medium) */, int spuBudget /* src: GUESS (medium) */) {
     SKD_FN(140b3e490);
-    hkpConvexTransformShape* a1 = this;
-    int edi = a3 - 0x80;
-    hkpConvexTransformShape* self = a1;
+    hkpConvexTransformShape* shape = this;
+    int edi = spuBudget - 0x80;
+    hkpConvexTransformShape* self = shape;
     hkpShape* child = self->childShape.childShape;
-    int v = child->calcSizeForSpu(a2, edi);
+    int v = child->calcSizeForSpu(sizeInput, edi);
     if (v < 0 || v > edi)
         return 0xFFFFFFFFULL;
     if ((char*)self->childShape.childShape == (char*)((Struct_140b3e490_self*)self)->unk80) {
@@ -183,12 +184,12 @@ long long hkpConvexTransformShape::getCollisionSpheresImpl_140b41b30(long long s
 // sub_140b41c00  name: hkpConvexTransformShape::getAabbImpl  // src: HAVOK_SDK (vtable slot 0x7 of hkpConvexTransformShape, declared by hkpShape: void getAabbImpl(void* localToWorld, float tolerance, hkAabb* out))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Fills a temp from this+0x40, then forwards it to vfunc +0x38 of this->+0x30 (float arg in xmm2).
-long long hkpConvexTransformShape::getAabbImpl_140b41c00(void* a2, float value /* src: GUESS (low) */, void* a4) {
+long long hkpConvexTransformShape::getAabbImpl_140b41c00(void* parentToWorld /* src: GUESS (medium) */, float value /* src: GUESS (low) */, void* aabbOut /* src: GUESS (medium) */) {
     SKD_FN(140b41c00);
     __m128 childToWorld[4];
-    hkTransform_setMul(childToWorld, a2, &this->transform);
+    hkTransform_setMul(childToWorld, parentToWorld, &this->transform);
     hkpShape* obj = this->childShape.childShape;
-    return ((long long (*)(hkpShape*, void*, float, void*))(*(const hkpShape_vtbl**)obj)->getAabbImpl)(obj, childToWorld, value, a4);
+    return ((long long (*)(hkpShape*, void*, float, void*))(*(const hkpShape_vtbl**)obj)->getAabbImpl)(obj, childToWorld, value, aabbOut);
 }
 
 // sub_140b41c60  name: hkpConvexTransformShape::castRayImpl  // src: HAVOK_SDK (vtable slot 0x8 of hkpConvexTransformShape, declared by hkpShape)
@@ -261,24 +262,25 @@ float hkpConvexTransformShape::getMaximumProjection(void* dir__p) {
 }
 
 // sub_140b42120  name: hkpConvexTransformShape::calcContentStatistics  // src: HAVOK_SDK (vtable slot 0x2 of hkpConvexTransformShape, declared by hkReferencedObject: void calcContentStatistics(hkStatisticsCollector* collector, hkClass* cls))
-// sub_140b42120: calls a2->vtbl[0x18](a2, "Child", *(a1+0x30), 0), then tail-calls sub_140aa2c40(a1, a2, &DAT_143262090).
-void hkpConvexTransformShape::calcContentStatistics_140b42120(void* a2) {
+// sub_140b42120: calls collector->vtbl[0x18](collector, "Child", *(a1+0x30), 0), then tail-calls sub_140aa2c40(a1, collector, &DAT_143262090).
+void hkpConvexTransformShape::calcContentStatistics_140b42120(void* collector /* src: GUESS (high) */) {
     SKD_FN(140b42120);
-    (*(void (**)(void*, const char*, void*, int))(*(char**)a2 + 0x18))(
-        a2,
+    (*(void (**)(void*, const char*, void*, int))(*(char**)collector + 0x18))(
+        collector,
         str_Child,
         this->childShape.childShape,
         0);
-    return this->hkReferencedObject::calcContentStatistics(a2, hkpConvexShapeClass);
+    return this->hkReferencedObject::calcContentStatistics(collector, hkpConvexShapeClass);
 }
 
 // sub_140b41e20  name: hkpConvexTransformShape::castRayWithCollectorImpl  // src: LE_MAP (?castRayWithCollectorImpl@hkpConvexTransformShape@@UBEXABUhkpShapeRayCastInput@@ABVhkpCdBody@@AAVhkpRayHitCollector@@@Z, matched by vtable slot 0x9 of hkpConvexTransformShape)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b41e20: transforms ray/cast endpoints into child shape space and dispatches virtual cast (+0x48)
-void hkpConvexTransformShape::castRayWithCollectorImpl_140b41e20(void* a2__p, void* a3__p, hkpRayHitCollector* a4) {
+void hkpConvexTransformShape::castRayWithCollectorImpl_140b41e20(void* a2__p, void* a3__p, hkpRayHitCollector* collector /* src: GUESS (medium) */) {
     SKD_FN(140b41e20);
-    __m128* a1 = (__m128*)this;
-    const __m128* a2 = (const __m128*)a2__p;
-    Struct_140b41e20_a3* a3 = (Struct_140b41e20_a3*)a3__p;  // src: GUESS (confidence: low) (read off the code: a4 -> hkpRayHitCollector)
+    __m128* shape = (__m128*)this;
+    const __m128* rayIn = (const __m128*)a2__p;
+    Struct_140b41e20_a3* castCtx = (Struct_140b41e20_a3*)a3__p;  // src: GUESS (confidence: low) (read off the code: collector -> hkpRayHitCollector)
     Struct_140b41e20_tls* tls = (Struct_140b41e20_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b41e20_cur* cur = (Struct_140b41e20_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -290,20 +292,20 @@ void hkpConvexTransformShape::castRayWithCollectorImpl_140b41e20(void* a2__p, vo
     __m128 localRay[3];
     __m128 localTransform[4];
 
-    const __m128* t = a1 + 4;
-    __m128 c2 = a1[6];
+    const __m128* t = shape + 4;
+    __m128 c2 = shape[6];
     __m128 c0 = t[0];
-    __m128 r2 = a2[2];
+    __m128 r2 = rayIn[2];
     __m128 lo0 = _mm_unpacklo_ps(c0, t[1]);
     __m128 hi0 = _mm_unpackhi_ps(c0, t[1]);
-    __m128 d0 = _mm_sub_ps(a2[0], t[3]);
-    const Opaque_140b41e20_parentTransform* parentTransform = (Opaque_140b41e20_parentTransform*)a3->unk10;
+    __m128 d0 = _mm_sub_ps(rayIn[0], t[3]);
+    const Opaque_140b41e20_parentTransform* parentTransform = (Opaque_140b41e20_parentTransform*)castCtx->unk10;
     localRay[2] = r2;
 
     __m128 row2_a = _mm_shuffle_ps(hi0, c2, 0xE4);
     __m128 row0_a = _mm_movelh_ps(lo0, c2);
     __m128 row1_a = _mm_shuffle_ps(_mm_movehl_ps(row0_a, lo0), c2, 0xD4);
-    __m128 p0 = _mm_add_ps(
+    __m128 rayOrigin = _mm_add_ps(
         _mm_mul_ps(row1_a, _mm_shuffle_ps(d0, d0, 0x55)),
         _mm_mul_ps(_mm_shuffle_ps(d0, d0, 0x00), row0_a));
     __m128 p0_z = _mm_mul_ps(_mm_shuffle_ps(d0, d0, 0xAA), row2_a);
@@ -313,9 +315,9 @@ void hkpConvexTransformShape::castRayWithCollectorImpl_140b41e20(void* a2__p, vo
     __m128 lo1 = _mm_unpacklo_ps(c0_b, t[1]);
     __m128 row2_b = _mm_shuffle_ps(hi1, c2, 0xE4);
     __m128 row0_b = _mm_movelh_ps(lo1, c2);
-    p0 = _mm_add_ps(p0, p0_z);
-    __m128 d1 = _mm_sub_ps(a2[1], t[3]);
-    localRay[0] = p0;
+    rayOrigin = _mm_add_ps(rayOrigin, p0_z);
+    __m128 d1 = _mm_sub_ps(rayIn[1], t[3]);
+    localRay[0] = rayOrigin;
 
     __m128 row1_b = _mm_shuffle_ps(_mm_movehl_ps(row0_b, lo1), c2, 0xD4);
     localRay[1] = _mm_add_ps(
@@ -326,15 +328,15 @@ void hkpConvexTransformShape::castRayWithCollectorImpl_140b41e20(void* a2__p, vo
 
     ((void (*)(void* outTransform, const void* parentTransform, const void* localTransform))hkTransform_setMul)(localTransform, parentTransform, t);
 
-    void* child = (void*)a1[3].m128_u64[0];
+    void* child = (void*)shape[3].m128_u64[0];
     CastWrapper wrapper;
-    wrapper.parentCtx = a3;
+    wrapper.parentCtx = castCtx;
     wrapper.transform = localTransform;
     wrapper.childShape = child;
     wrapper.shapeKey = 0;
 
     ((void(__fastcall*)(void*, __m128*, CastWrapper*, hkpRayHitCollector*))(*(const hkpShape_vtbl**)child)->castRayWithCollectorImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
-        child, localRay, &wrapper, a4);
+        child, localRay, &wrapper, collector);
 
     Struct_140b41e20_tls* tlsEnd = (Struct_140b41e20_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b41e20_curEnd* curEnd = (Struct_140b41e20_curEnd*)tlsEnd->unk08;

@@ -59,12 +59,12 @@ struct RemapHandler {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1409a8af0(RemapHandler* entry /* src: GUESS (medium) */, InputEvent** a2) {
-    InputEvent* ev = *a2;
+extern "C" long long sub_1409a8af0(RemapHandler* entry /* src: GUESS (medium) */, InputEvent** eventRef /* src: GUESS (medium) */) {
+    InputEvent* ev = *eventRef;
     if (ev && ev->eventType == 0) {
         bool validDevice = false;
         if (BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
-            ev = *a2;
+            ev = *eventRef;
             if (ev->deviceType == 2) {
                 validDevice = true;
             }
@@ -73,7 +73,7 @@ extern "C" long long sub_1409a8af0(RemapHandler* entry /* src: GUESS (medium) */
             if (BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
                 return 0;
             }
-            ev = *a2;
+            ev = *eventRef;
             if (ev->deviceType != 0 && ev->deviceType != 1) {
                 return 0;
             }

@@ -10,11 +10,11 @@ struct MemGuard {
 };
 }
 
-extern "C" void sub_141336e30(char* a1) {
+extern "C" void sub_141336e30(char* self /* src: GUESS (high) */) {
     {
-        MemGuard g = {a1};
+        MemGuard g = {self};
     }
-    if (a1[0x359])
-        a1[0x359] = 0;
-    bnet_SearchParams_Clear(a1);
+    if (self[0x359])
+        self[0x359] = 0;
+    bnet_SearchParams_Clear(self);
 }

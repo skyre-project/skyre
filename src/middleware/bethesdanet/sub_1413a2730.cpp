@@ -53,15 +53,15 @@ struct Flags {
 extern "C" char DAT_141836cb8[];  // "true"
 extern "C" char DAT_141836cb0[];  // "false"
 
-extern "C" char* sub_1413a2730(Struct_14134dc00* self, SharedPtr* a2, unsigned long long a3, void* text /* src: GUESS (medium) */, Flags* a5, SharedPtr* a6) {
+extern "C" char* sub_1413a2730(Struct_14134dc00* self, SharedPtr* sessionPair /* src: GUESS (medium) */, unsigned long long creditAmount /* src: GUESS (medium) */, void* text /* src: GUESS (medium) */, Flags* globalFlag /* src: GUESS (medium) */, SharedPtr* source /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 0x13, "/wallet/serverless/credit", 1, 0, 0);
     self->unk00 = bnet_Wallet_ServerlessRequest_Base_vftable;
     char* json = (char*)&self->unk21FB8;
     JsonWriter_ctor_ffec0(json);
-    self->unk23028 = a6->ptr;
-    self->unk23030 = a6->ctl;
-    a6->ptr = 0;
-    a6->ctl = 0;
+    self->unk23028 = source->ptr;
+    self->unk23030 = source->ctl;
+    source->ptr = 0;
+    source->ctl = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_a2e00(self);
     const wchar_t* ct = L"application/json";
@@ -71,10 +71,10 @@ extern "C" char* sub_1413a2730(Struct_14134dc00* self, SharedPtr* a2, unsigned l
     SharedPtr copy;
     copy.ptr = 0;
     copy.ctl = 0;
-    if (a2->ctl)
-        _InterlockedIncrement(&a2->ctl->uses);
-    copy.ptr = a2->ptr;
-    copy.ctl = a2->ctl;
+    if (sessionPair->ctl)
+        _InterlockedIncrement(&sessionPair->ctl->uses);
+    copy.ptr = sessionPair->ptr;
+    copy.ctl = sessionPair->ctl;
     bnet_Request_AddSessionToken(self, &copy, 0);
     sub_1413d4070(self);
     bnet_Request_AddHeader_d4050(self, "application/json");
@@ -90,11 +90,11 @@ extern "C" char* sub_1413a2730(Struct_14134dc00* self, SharedPtr* a2, unsigned l
     void* t0 = *(void**)tmp;
     if (t0 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
         g_bnet_ModDetails_dtor_ptr(t0);
-    JsonWriter_WriteNumberMember(json, "amount", (void*)a3);
-    if (a5->present)
-        JsonWriter_WriteKeyAndText(json, "global_wallet", a5->value ? str_true : str_false);
+    JsonWriter_WriteNumberMember(json, "amount", (void*)creditAmount);
+    if (globalFlag->present)
+        JsonWriter_WriteKeyAndText(json, "global_wallet", globalFlag->value ? str_true : str_false);
     JsonWriter_EndObject(json);
-    SharedCtl* c = a2->ctl;
+    SharedCtl* c = sessionPair->ctl;
     if (c) {
         if (_InterlockedExchangeAdd(&c->uses, -1) == 1) {
             ((void (*)(SharedCtl*))c->vtbl[0])(c);
@@ -102,7 +102,7 @@ extern "C" char* sub_1413a2730(Struct_14134dc00* self, SharedPtr* a2, unsigned l
                 ((void (*)(SharedCtl*))c->vtbl[1])(c);
         }
     }
-    if (a5->present)
-        a5->present = 0;
+    if (globalFlag->present)
+        globalFlag->present = 0;
     return (char*)self;
 }

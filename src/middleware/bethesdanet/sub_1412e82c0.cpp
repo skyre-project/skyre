@@ -125,33 +125,34 @@ extern "C" bool bnet_Library_IsRunning(char* a1);  // 1412fce70
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" char* bnet_Mods_UpdateCollectionPreferenceRequest_ctor(void* mem, SP* sp, char* a3, Holder* h);  // 14136ef70
+extern "C" char* bnet_Mods_UpdateCollectionPreferenceRequest_ctor(void* mem, SP* sp, char* preferenceQuery, Holder* h);  // 14136ef70
 
-extern "C" char* sub_1412e82c0(char* a1, unsigned long long key /* src: GUESS (medium) */, Struct_1412e82c0_a3* a3, void* a4) {
-    bool ok = bnet_Library_IsRunning(a1);
-    Struct_1412e82c0_vtbl* vtbl = (Struct_1412e82c0_vtbl*)*(void**)a4;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_1412e82c0(char* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, Struct_1412e82c0_a3* info /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
+    bool ok = bnet_Library_IsRunning(self);
+    Struct_1412e82c0_vtbl* vtbl = (Struct_1412e82c0_vtbl*)*(void**)factory;
     if (!ok) {
         Holder h26;
-        Holder* r = (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(a4, &h26);
-        bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000006ULL, r);
+        Holder* r = (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(factory, &h26);
+        bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x1000000000006ULL, r);
     } else {
         Holder h19;
-        (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(a4, &h19);
+        (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(factory, &h19);
         ((Struct_1412e82c0_ptr*)h19.ptr)->unk4B8 = key;
 
-        structOutGuard v21;
-        bnet_UserRegistry_Find(&v21.o, key);
+        structOutGuard registryGuard;
+        bnet_UserRegistry_Find(&registryGuard.o, key);
 
-        SP v25(v21.o);
-        if (std_shared_ptr_ReleaseAndTest(&v25)) {
-            char* s = a3->unk20;
+        SP checkRef(registryGuard.o);
+        if (std_shared_ptr_ReleaseAndTest(&checkRef)) {
+            char* s = info->unk20;
             if (s && *s != 0) {
                 void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
-                SP v22(v21.o);
-                char* obj = bnet_Mods_UpdateCollectionPreferenceRequest_ctor(mem, &v22, (char*)a3, &h19);
+                SP requestRef(registryGuard.o);
+                char* obj = bnet_Mods_UpdateCollectionPreferenceRequest_ctor(mem, &requestRef, (char*)info, &h19);
                 Holder h23(obj, (void (*)(char*))bnet_DeleteObject_d7b00);
                 Struct_1412e82c0_mgr* mgr = (Struct_1412e82c0_mgr*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest(mgr->unk1A70, a1, &h23);
+                bnet_Network_StartRequest(mgr->unk1A70, self, &h23);
                 if (h23.deleter) {
                     h23.deleter(h23.ptr);
                 }
@@ -166,11 +167,11 @@ extern "C" char* sub_1412e82c0(char* a1, unsigned long long key /* src: GUESS (m
                         bnet_ReportLog_bdk_internal((void*)4, "info.collectionId cannot be null or empty.");
                     }
                 }
-                bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000001ULL, &h19);
+                bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x1000000000001ULL, &h19);
             }
         } else {
-            bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, &h19);
+            bnet_MakeErrorResult_AndQueueCallback_da290(self, (void*)0x3000000000000ULL, &h19);
         }
     }
-    return a1;
+    return self;
 }

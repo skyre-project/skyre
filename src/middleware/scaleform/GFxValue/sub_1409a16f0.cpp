@@ -207,15 +207,15 @@ struct FxResponseArgs5 : FxResponseArgsBase {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1409a16f0(Journal_QuestsTab* a1) {
+extern "C" void sub_1409a16f0(Journal_QuestsTab* tabMenu /* src: GUESS (medium) */) {
     TagScope tag(0x46);
 
-    Struct_1409a16f0* questsTab = (Struct_1409a16f0*)a1->titleList.objectInterface;
+    Struct_1409a16f0* questsTab = (Struct_1409a16f0*)tabMenu->titleList.objectInterface;
     GFxValue entryList;
     ScrapArray visited;
     bool has_type6 = false;
 
-    GFxValue_assign((long long*)&questsTab->unk18, (long long*)a1->titleList.value);
+    GFxValue_assign((long long*)&questsTab->unk18, (long long*)tabMenu->titleList.value);
 
     bool flag = ((questsTab->unk20 & 0x8F) == 8);
     GFxValue_ObjectInterface_GetMember((void**)questsTab->unk18, (VObj*)questsTab->unk28, "entryList", (char*)&entryList, flag);
@@ -298,6 +298,6 @@ extern "C" void sub_1409a16f0(Journal_QuestsTab* a1) {
         bool b4 = !UI_QPauseMenuDisabled(UI_pInstance) && ((Struct_1409a16f0_DAT_1431dfd78*)g_pMenuControls)->unk81 == 0;
         args.Add(GFxValue(b4));
 
-        FxDelegateArgs_Respond((long long)a1, (long long*)&args);
+        FxDelegateArgs_Respond((long long)tabMenu, (long long*)&args);
     }
 }

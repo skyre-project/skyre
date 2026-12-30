@@ -42,13 +42,13 @@ struct StrView {
 }
 
 extern "C" char str_141a28e88[];
-extern "C" long long G_Format(void* src, const char* fmt, long long a3, unsigned long long* extra);  // 140d1ad40
+extern "C" long long G_Format(void* src, const char* fmt, long long formatCtx, unsigned long long* extra);  // 140d1ad40
 
-extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* a1, const char* a2, ...) {
+extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* logger /* src: GUESS (high) */, const char* fmt /* src: GUESS (high) */, ...) {
     va_list va;
-    va_start(va, a2);
+    va_start(va, fmt);
 
-    Struct_140d2bb70_sinkHolder* sinkHolder = (Struct_140d2bb70_sinkHolder*)a1->pASLogger;
+    Struct_140d2bb70_sinkHolder* sinkHolder = (Struct_140d2bb70_sinkHolder*)logger->pASLogger;
     if (sinkHolder) {
         void* sink = sinkHolder->unk08;
         if (sink) {
@@ -56,15 +56,15 @@ extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* a1, const char* a2, ...) {
                 uint64_t len = ~0ULL;
                 do {
                     ++len;
-                } while (a2[len] != 0);
+                } while (fmt[len] != 0);
 
                 char outBuf[256];
                 FmtBuf fb;
                 StrView sv;
                 fb.buf = outBuf;
                 uint64_t adjLen = len - 1;
-                sv.ptr = a2;
-                if (a2[len - 1] != '\n')
+                sv.ptr = fmt;
+                if (fmt[len - 1] != '\n')
                     adjLen = len;
                 fb.type = 2;
                 sv.len = adjLen;
@@ -74,15 +74,15 @@ extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* a1, const char* a2, ...) {
                 void* s = sinkHolder->unk08;
                 (*(void (**)(void*, uint32_t, const char*, va_list))(*(char**)s + 8))(s, 0x22, outBuf, va);
             } else {
-                (*(void (**)(void*, uint32_t, const char*, va_list))(*(char**)sink + 8))(sink, 0x22, a2, va);
+                (*(void (**)(void*, uint32_t, const char*, va_list))(*(char**)sink + 8))(sink, 0x22, fmt, va);
             }
         }
     } else {
-        void* prov = a1->Target;
+        void* prov = logger->Target;
         if ((*(void* (**)(void*))(*(char**)prov + 0x150))(prov)) {
-            void* prov2 = a1->Target;
+            void* prov2 = logger->Target;
             void* sink = (*(void* (**)(void*))(*(char**)prov2 + 0x150))(prov2);
-            (*(void (**)(void*, uint32_t, const char*, va_list))(*(char**)sink + 8))(sink, 0x22, a2, va);
+            (*(void (**)(void*, uint32_t, const char*, va_list))(*(char**)sink + 8))(sink, 0x22, fmt, va);
         }
     }
 }

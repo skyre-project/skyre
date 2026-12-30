@@ -47,6 +47,7 @@ extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* src, long long
 extern "C" int crt_memcpy_s_5f280(void* dest, size_t destSize, const void* src, size_t count);  // 14135f280
 extern "C" long long* bnet_HttpResponse_GetErrorMessage(char* self, long long* out);  // 1413e07b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, HttpResponse* response /* src: GUESS (medium) */) {
     char c1[8];
     long long tmp[3];
@@ -62,7 +63,7 @@ extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, HttpResponse* re
         char buf[512];
     } nxt;
 
-    unsigned long long v5 = 0;
+    unsigned long long textLength = 0;
     u.len = 0;
     u.buf[0] = 0;
     long long* r = bnet_HttpResponse_GetErrorMessage((char*)response, tmp);
@@ -100,13 +101,13 @@ extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, HttpResponse* re
                 c1[0] = c;
             }
             {
-                unsigned long long n = 0x1FF - v5;
+                unsigned long long n = 0x1FF - textLength;
                 if (n > 1) n = 1;
-                crt_memcpy_s_5f280(&u.buf[v5], n, c1, n);
+                crt_memcpy_s_5f280(&u.buf[textLength], n, c1, n);
                 u.len += n;
                 u.buf[u.len] = 0;
             }
-            v5 = u.len;
+            textLength = u.len;
         next:
             if (++p == end) break;
         }
@@ -115,7 +116,7 @@ extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, HttpResponse* re
     cur.v26 = response->code;
     cur.s.len = 0;
     cur.s.buf[0] = 0;
-    FixedString_Append_8baf0((char*)&cur.s, u.buf, v5);
+    FixedString_Append_8baf0((char*)&cur.s, u.buf, textLength);
     nxt.len = 0;
     nxt.buf[0] = 0;
     Struct_14135ef90_rec* rec = (Struct_14135ef90_rec*)self->unk23028;

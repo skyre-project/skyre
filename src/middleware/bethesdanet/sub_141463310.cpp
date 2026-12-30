@@ -2,8 +2,8 @@
 // sub_141463310: if (flag & 1) sub_1415a743c(this, 8); return this;
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141463310(void* self /* src: GUESS (medium) */, bool a2) {
-    if (a2)
+extern "C" void* sub_141463310(void* self /* src: GUESS (medium) */, bool shouldFree /* src: GUESS (high) */) {
+    if (shouldFree)
         ((void (*)(void*, int))operator_delete_sized)(self, 8);
     return self;
 }

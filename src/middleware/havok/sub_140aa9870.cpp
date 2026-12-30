@@ -7,20 +7,20 @@ extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 extern "C" void* DAT_14325a8f8;
 
-extern "C" void sub_140aa9870(clib::hkMultiThreadCheck* a1, int a2) {
-    if (!(a1->markCount & 0x8000)) {
+extern "C" void sub_140aa9870(clib::hkMultiThreadCheck* check /* src: GUESS (high) */, int a2) {
+    if (!(check->markCount & 0x8000)) {
         void* cs = hkMultiThreadCheck_m_criticalSection;
         if (cs) {
             EnterCriticalSection(cs);
-            unsigned int x = a1->threadId;
+            unsigned int x = check->threadId;
             if (((x + 0x3F) & 0xFFFFFFCF) == 0 && x != 0xFFFFFFD1) {
                 unsigned int v = 0xFFFFFFC1;
                 if (a2 == 1)
                     v = 0xFFFFFFE1;
-                a1->threadId = v;
+                check->threadId = v;
             }
-            a1->markBitStack *= 2;
-            ++a1->markCount;
+            check->markBitStack *= 2;
+            ++check->markCount;
             LeaveCriticalSection(cs);
         }
     }

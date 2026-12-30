@@ -44,32 +44,33 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" long long sub_140c9caf0(Struct_140c9caf0_self* a1) {
-    Struct_140c9caf0_self* self = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140c9caf0(Struct_140c9caf0_self* listObj /* src: GUESS (medium) */) {
+    Struct_140c9caf0_self* self = listObj;
     self->unk08 = 0;
     if ((int)(self->unk0C & 0x3fffffffu) < 4) {
-        int v2 = 4;
+        int newCap = 4;
         int t = 2 * (int)(self->unk0C & 0x3fffffffu);
         if (t > 4)
-            v2 = t;
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)a1, v2, 8);
+            newCap = t;
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)listObj, newCap, 8);
     }
     if (self->unk08 == (int)(self->unk0C & 0x3fffffffu))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)a1, 8);
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)listObj, 8);
     ++self->unk08;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    void* v4 = obj->blockAlloc(0x200);
-    Struct_140c9caf0_v5* v5 = (Struct_140c9caf0_v5*)v4;
-    if (v4)
-        *(unsigned*)v4 = 0;
+    void* blockMem = obj->blockAlloc(0x200);
+    Struct_140c9caf0_v5* blockRec = (Struct_140c9caf0_v5*)blockMem;
+    if (blockMem)
+        *(unsigned*)blockMem = 0;
     else
-        v5 = 0;
-    long long result = a1->unk00;
-    *(void**)result = v5;
-    v5->unk13 = 0x10;
-    v5->unk10 = 1;
-    *(long long*)((Struct_140c9caf0_v5_2*)v5)->unk14 = -1LL;
-    v5->unk00 = 0x10;
+        blockRec = 0;
+    long long result = listObj->unk00;
+    *(void**)result = blockRec;
+    blockRec->unk13 = 0x10;
+    blockRec->unk10 = 1;
+    *(long long*)((Struct_140c9caf0_v5_2*)blockRec)->unk14 = -1LL;
+    blockRec->unk00 = 0x10;
     return result;
 }

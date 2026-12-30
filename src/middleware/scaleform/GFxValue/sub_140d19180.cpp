@@ -42,6 +42,7 @@ struct Frame {
 };
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d19180(GASFnCall* fnCall) {
     GASValue* result = fnCall->Result;
     GASValue_DropRefs((unsigned char*)result);
@@ -56,10 +57,10 @@ extern "C" char sub_140d19180(GASFnCall* fnCall) {
         flag = eff((char*)secondArgument, fnCall->Env);
         if (majorNumber == 0x320 && flag == 2) {
             char* contextHeap = *(char**)&fnCall->Env->StringContext_pContext->pHeap;
-            void** v8 = (void**)(*(void* (**)(void*, unsigned int, unsigned int))(*(char**)contextHeap + 0x50))(contextHeap, 0x70, 0);
+            void** fnMem = (void**)(*(void* (**)(void*, unsigned int, unsigned int))(*(char**)contextHeap + 0x50))(contextHeap, 0x70, 0);
             GASCFunctionObject* cFunctionObject;
-            if (v8)
-                cFunctionObject = GASCFunctionObject_ctor_16080(v8, (void**)&fnCall->Env->StringContext_pContext, (void*)&GAS_ASnativeMouseButtonStates);
+            if (fnMem)
+                cFunctionObject = GASCFunctionObject_ctor_16080(fnMem, (void**)&fnCall->Env->StringContext_pContext, (void*)&GAS_ASnativeMouseButtonStates);
             else
                 cFunctionObject = nullptr;
             Frame f;

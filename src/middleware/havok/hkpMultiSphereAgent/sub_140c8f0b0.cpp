@@ -80,9 +80,9 @@ struct TempCdBody {
 };
 }  // namespace
 
-extern "C" void sub_140c8f0b0(Struct_140c8f0b0_a1* a1, void** a2, char** a3, void* a4) {
-    const MotionBlock* srcMotion = static_cast<const MotionBlock*>(a1->unk10);
-    Struct_140c8f0b0_shapeList* shapeList = (Struct_140c8f0b0_shapeList*)a1->unk00;
+extern "C" void sub_140c8f0b0(Struct_140c8f0b0_a1* owner /* src: GUESS (medium) */, void** pairIn /* src: GUESS (medium) */, char** dispRef /* src: GUESS (medium) */, void* collectorOut /* src: GUESS (medium) */) {
+    const MotionBlock* srcMotion = static_cast<const MotionBlock*>(owner->unk10);
+    Struct_140c8f0b0_shapeList* shapeList = (Struct_140c8f0b0_shapeList*)owner->unk00;
 
     MotionBlock localMotion;
     __m128 c0 = srcMotion->col0;
@@ -111,20 +111,20 @@ extern "C" void sub_140c8f0b0(Struct_140c8f0b0_a1* a1, void** a2, char** a3, voi
     hkpSphereShape_ctor(reinterpret_cast<char*>(&sphereShape), 0.0f);
 
     TempCdBody cdBody;
-    cdBody.parent = a1;
+    cdBody.parent = owner;
     cdBody.motion = &localMotion;
 
     int32_t i = 0;
     if (*(int32_t*)&shapeList->unk20 > 0) {
         const __m128* sphPtr = reinterpret_cast<const __m128*>((char*)&shapeList->unk30);
-        intptr_t otherType = *(int32_t*)&((Struct_140c8f0b0_a2*)a2[0])->unk18;
+        intptr_t otherType = *(int32_t*)&((Struct_140c8f0b0_a2*)pairIn[0])->unk18;
         do {
-            char* disp = *a3;
+            char* disp = *dispRef;
             __m128 sph = *sphPtr;
             __m128 x = _mm_mul_ps(_mm_shuffle_ps(sph, sph, 0x00), localMotion.col0);
             __m128 y = _mm_mul_ps(_mm_shuffle_ps(sph, sph, 0x55), localMotion.col1);
             __m128 z = _mm_mul_ps(_mm_shuffle_ps(sph, sph, 0xAA), localMotion.col2);
-            const MotionBlock* curMotion = static_cast<const MotionBlock*>(a1->unk10);
+            const MotionBlock* curMotion = static_cast<const MotionBlock*>(owner->unk10);
             localMotion.pos = _mm_add_ps(_mm_add_ps(_mm_add_ps(y, x), z), curMotion->pos);
 
             float rad = reinterpret_cast<const float*>(sphPtr)[3];
@@ -136,7 +136,7 @@ extern "C" void sub_140c8f0b0(Struct_140c8f0b0_a1* a1, void** a2, char** a3, voi
             uint8_t idx = *reinterpret_cast<uint8_t*>(disp + (selfType << 5) + otherType + 0x2B0);
             using Fn = void (*)(TempCdBody*, void**, char**, void*);
             Fn fn = *(Fn*)&((Struct_140c8f0b0_disp*)((char*)disp + static_cast<size_t>(idx) * 0x28))->unkAC0[0];
-            fn(&cdBody, a2, a3, a4);
+            fn(&cdBody, pairIn, dispRef, collectorOut);
 
             ++i;
             ++sphPtr;

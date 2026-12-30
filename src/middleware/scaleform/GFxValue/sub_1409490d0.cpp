@@ -67,35 +67,35 @@ __forceinline void SetMember(char* a1, const char* name, GFxValue& val) {
 }
 }  // namespace
 
-extern "C" void sub_1409490d0(Struct_1409490d0_a1* a1, Struct_1409490d0_a2* a2, __int64 a3) {
-    void* mgr = a1->unk38;
-    (*(void(__fastcall**)(void*, char*, void*, void*, int))(*(char**)mgr + 0x68))(mgr, (char*)a1, nullptr, nullptr, 0);
+extern "C" void sub_1409490d0(Struct_1409490d0_a1* entry /* src: GUESS (medium) */, Struct_1409490d0_a2* source /* src: GUESS (medium) */, __int64 displayName /* src: GUESS (medium) */) {
+    void* mgr = entry->unk38;
+    (*(void(__fastcall**)(void*, char*, void*, void*, int))(*(char**)mgr + 0x68))(mgr, (char*)entry, nullptr, nullptr, 0);
 
     {
         GFxValue v(14.0);
-        SetMember((char*)a1, "type", v);
+        SetMember((char*)entry, "type", v);
     }
     {
-        GFxValue v(a3, 0);
-        SetMember((char*)a1, "name", v);
+        GFxValue v(displayName, 0);
+        SetMember((char*)entry, "name", v);
     }
     {
         GFxValue v(false);
-        SetMember((char*)a1, "upperCaseName", v);
+        SetMember((char*)entry, "upperCaseName", v);
     }
 
-    if (a2->unk18 > 0) {
+    if (source->unk18 > 0) {
         GFxValue arr;
-        void* mgr2 = a1->unk38;
+        void* mgr2 = entry->unk38;
         (*(void(__fastcall**)(void*, GFxValue*))(*(char**)mgr2 + 0x70))(mgr2, &arr);
-        GFxValue_ObjectInterface_SetArraySize(arr.pInterface, arr.value, a2->unk18);
+        GFxValue_ObjectInterface_SetArraySize(arr.pInterface, arr.value, source->unk18);
         unsigned int i = 0;
-        if (a2->unk18 > 0) {
+        if (source->unk18 > 0) {
             do {
-                GFxValue_ObjectInterface_SetElement((__int64*)arr.pInterface, arr.value, i, a2->unk08 + 0x18LL * i);
+                GFxValue_ObjectInterface_SetElement((__int64*)arr.pInterface, arr.value, i, source->unk08 + 0x18LL * i);
                 ++i;
-            } while (i < a2->unk18);
+            } while (i < source->unk18);
         }
-        SetMember((char*)a1, "listItems", arr);
+        SetMember((char*)entry, "listItems", arr);
     }
 }

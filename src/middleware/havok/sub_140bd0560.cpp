@@ -26,16 +26,17 @@ extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" unsigned long long DAT_14326fb40;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned char sub_140bd0560(BShkbAnimationGraph* self_, char* nameOut /* src: GUESS (medium) */, unsigned long long unusedArg2 /* src: GUESS (low) */, unsigned long long unusedArg3 /* src: GUESS (low) */) {
     unsigned char result = 0;
     BShkbGraphVariableValueTable* lazyVariableValueSet = (BShkbGraphVariableValueTable*)BShkbUtils_GetCurrentVariableSetFromGraph(self_->behaviorGraph);
     if (lazyVariableValueSet) {
         BShkbHkxDB__ProjectDBData* projectDBData = self_->projectDBData;
-        unsigned v15;
-        BSCRC32_CRC_8Bytes(&v15, g_striState);
+        unsigned hash;
+        BSCRC32_CRC_8Bytes(&hash, g_striState);
         char* unk98 = (char*)projectDBData->unk98;
         if (unk98) {
-            unsigned long long idx = (unsigned long long)(projectDBData->unk7C - 1) & (unsigned long long)v15;
+            unsigned long long idx = (unsigned long long)(projectDBData->unk7C - 1) & (unsigned long long)hash;
             Struct_140bd0560_v10* unk10 = &((Struct_140bd0560_v10*)unk98)[idx];
             if (unk10->unk10) {
                 unsigned long long key = g_striState;

@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_140a7c160_a1) == 0x18, "Struct_140a7c160_a1 layout")
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" __declspec(dllimport) void free(void* p);
 
-extern "C" void sub_140a7c160(Struct_140a7c160_a1* a1) {
-    Json_Value_dtor((char*)&a1->unk10);
-    if (a1->unk00) {
-        if ((a1->unk08 & 3) == 1)
-            free(a1->unk00);
+extern "C" void sub_140a7c160(Struct_140a7c160_a1* dataSlot /* src: GUESS (medium) */) {
+    Json_Value_dtor((char*)&dataSlot->unk10);
+    if (dataSlot->unk00) {
+        if ((dataSlot->unk08 & 3) == 1)
+            free(dataSlot->unk00);
     }
 }

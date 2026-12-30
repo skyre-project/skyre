@@ -10,18 +10,19 @@ extern "C" void hkpLimitedHingeConstraintData_dtor_64520(void*);  // 140b64520
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" __int64 sub_140b52100(hkpLimitedHingeConstraintData* self, char a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" __int64 sub_140b52100(hkpLimitedHingeConstraintData* self, char flags /* src: GUESS (high) */) {
     hkpLimitedHingeConstraintData_dtor_64520(self);
-    if ((a2 & 1) == 0)
+    if ((flags & 1) == 0)
         return ((__int64)self);
-    if ((a2 & 4) != 0) {
+    if ((flags & 4) != 0) {
         ((void (*)(__int64, unsigned int))crt_global_delete)((__int64)self, 0x110);
         return ((__int64)self);
     }
-    unsigned short v4 = self->memSizeAndFlags;
-    unsigned int v5 = (v4 == 0xFFFF) ? 0x110u : (unsigned int)v4;
+    unsigned short sizeField = self->memSizeAndFlags;
+    unsigned int allocSize = (sizeField == 0xFFFF) ? 0x110u : (unsigned int)sizeField;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, allocSize);
     return ((__int64)self);
 }

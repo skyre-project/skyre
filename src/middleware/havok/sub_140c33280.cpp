@@ -81,12 +81,12 @@ extern "C" uint32_t DAT_14325a844;
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
-extern "C" int hkpCollectionCollectionAgent3_process_gatherShapeKeys(const CollInput* a1, void* shapes, void* a3, void* a4);  // 140c32100
+extern "C" int hkpCollectionCollectionAgent3_process_gatherShapeKeys(const CollInput* collPair, void* shapes, void* shapeFirst, void* pairsOut);  // 140c32100
 extern "C" void hkAgent1nMachine_Process(char* a1, CollInput* a2, void* a3, void* a4, void* a5);  // 140c9df80
 extern "C" void hkAgent1nMachine_ProcessPairs(char* a1, const CollInput* a2, void* a3, void* a4, void* a5, void* a6);  // 140c9f1b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char* sub_140c33280(const CollInput* a1, void* a2, Struct_140c33280_a3* a3, void* a4, clib::hkVector4f* a5) {
+extern "C" char* sub_140c33280(const CollInput* collInput /* src: GUESS (medium) */, void* a2, Struct_140c33280_a3* agentSlot /* src: GUESS (medium) */, void* a4, clib::hkVector4f* outBuf /* src: GUESS (medium) */) {
     (void)a2;
     (void)a4;
     MonitorStream* mon = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
@@ -99,11 +99,11 @@ extern "C" char* sub_140c33280(const CollInput* a1, void* a2, Struct_140c33280_a
     }
 
     // hkfix: f00/f08 point AT the object pointer (mov rax,[r14]; mov rcx,[rax]; mov rax,[rcx]): one deref, not two.
-    hkpShape* obj0 = *(hkpShape**)a1->f00;
+    hkpShape* obj0 = *(hkpShape**)collInput->f00;
     void* shapes = obj0->getContainer();
 
-    hkpShape* obj1 = *(hkpShape**)a1->f08;
-    void* v11 = obj1->getContainer();
+    hkpShape* obj1 = *(hkpShape**)collInput->f08;
+    void* shapesB = obj1->getContainer();
 
     hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_140c33280_buf1* buf1 = (Struct_140c33280_buf1*)lifo->stack.cur;
@@ -121,7 +121,7 @@ extern "C" char* sub_140c33280(const CollInput* a1, void* a2, Struct_140c33280_a
         mon->m_current = (char*)&cur->unk10;
     }
 
-    int64_t count = hkpCollectionCollectionAgent3_process_gatherShapeKeys(a1, shapes, v11, buf1);
+    int64_t count = hkpCollectionCollectionAgent3_process_gatherShapeKeys(collInput, shapes, shapesB, buf1);
     if (count >= 0) {
         cur = (Struct_140c33280_cur*)mon->m_current;
         if ((char*)cur < mon->m_capacityMinus16) {
@@ -130,7 +130,7 @@ extern "C" char* sub_140c33280(const CollInput* a1, void* a2, Struct_140c33280_a
             mon->m_current = (char*)&cur->unk10;
         }
 
-        if (a1->f10) {
+        if (collInput->f10) {
             cur = (Struct_140c33280_cur*)mon->m_current;
             if ((char*)cur < mon->m_capacityMinus16) {
                 cur->unk00 = "Stshrink";
@@ -159,25 +159,25 @@ extern "C" char* sub_140c33280(const CollInput* a1, void* a2, Struct_140c33280_a
             }
 
             CollInput localInput;
-            __m128 v30 = a1->f60;
+            __m128 rowE = collInput->f60;
             cur = (Struct_140c33280_cur*)mon->m_current;
-            __m128 v32 = a1->f30;
-            __m128 v33 = a1->f40;
-            __m128 v34 = a1->f50;
-            localInput.f08 = a1->f08;
-            localInput.f18 = a1->f18;
-            uint64_t v35 = a1->f20;
-            localInput.f60 = v30;
-            float v30_f = a1->f70;
-            localInput.f20 = v35;
-            uint64_t v36 = a1->f10;
+            __m128 rowA = collInput->f30;
+            __m128 rowB = collInput->f40;
+            __m128 rowC = collInput->f50;
+            localInput.f08 = collInput->f08;
+            localInput.f18 = collInput->f18;
+            uint64_t filterWord = collInput->f20;
+            localInput.f60 = rowE;
+            float v30_f = collInput->f70;
+            localInput.f20 = filterWord;
+            uint64_t shrinkPtr = collInput->f10;
             localInput.f70 = v30_f;
-            __m128 v37 = a1->f80;
-            localInput.f00 = v36;
-            localInput.f30 = v32;
-            localInput.f40 = v33;
-            localInput.f50 = v34;
-            localInput.f80 = v37;
+            __m128 extraVec = collInput->f80;
+            localInput.f00 = shrinkPtr;
+            localInput.f30 = rowA;
+            localInput.f40 = rowB;
+            localInput.f50 = rowC;
+            localInput.f80 = extraVec;
             localInput.f10 = 0;
 
             if ((char*)cur < mon->m_capacityMinus16) {
@@ -186,7 +186,7 @@ extern "C" char* sub_140c33280(const CollInput* a1, void* a2, Struct_140c33280_a
                 mon->m_current = (char*)&cur->unk10;
             }
 
-            hkAgent1nMachine_Process((char*)&a3->unk08, &localInput, v11, buf2, a5);
+            hkAgent1nMachine_Process((char*)&agentSlot->unk08, &localInput, shapesB, buf2, outBuf);
 
             cur = (Struct_140c33280_cur*)mon->m_current;
             if ((char*)cur < mon->m_capacityMinus16) {
@@ -203,7 +203,7 @@ extern "C" char* sub_140c33280(const CollInput* a1, void* a2, Struct_140c33280_a
                 lifo3->stack.cur = buf2;
             }
         } else {
-            hkAgent1nMachine_ProcessPairs((char*)&a3->unk08, a1, shapes, v11, buf1, a5);
+            hkAgent1nMachine_ProcessPairs((char*)&agentSlot->unk08, collInput, shapes, shapesB, buf1, outBuf);
         }
 
         cur = (Struct_140c33280_cur*)mon->m_current;
@@ -228,5 +228,5 @@ extern "C" char* sub_140c33280(const CollInput* a1, void* a2, Struct_140c33280_a
         mon->m_current = (char*)&cur->unk10;
     }
 
-    return (char*)&a3->unk20;
+    return (char*)&agentSlot->unk20;
 }

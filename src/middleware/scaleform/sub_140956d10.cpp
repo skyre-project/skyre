@@ -8,25 +8,26 @@ extern "C" bool GFxValue_ObjectInterface_GetMember(Struct_140cf5a40* ctx, VObj* 
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" char DAT_14196f618[];
 
-extern "C" unsigned int sub_140956d10(MagicFavoriteEntry* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140956d10(MagicFavoriteEntry* favoriteEntry /* src: GUESS (medium) */) {
     struct Var {
         void* p;
         unsigned t;
         unsigned pad;
         double d;
     };
-    unsigned int v1 = 0;
+    unsigned int filterResult = 0;
     Var v;
     v.p = 0;
     v.t = 0;
     try {
-        GFxValue_ObjectInterface_GetMember(a1->unk20, (VObj*)a1->unk30, str_filterFlag, (char*)&v, (a1->unk28 & 0x8f) == 8);
+        GFxValue_ObjectInterface_GetMember(favoriteEntry->unk20, (VObj*)favoriteEntry->unk30, str_filterFlag, (char*)&v, (favoriteEntry->unk28 & 0x8f) == 8);
         if ((v.t & 0x8f) == 3)
-            v1 = (unsigned int)(int)v.d;
+            filterResult = (unsigned int)(int)v.d;
         if ((v.t & 0x40) != 0)
             GFxValue_ObjectInterface_ObjectRelease(v.p, (char*)&v, *(int**)&v.d);
     } catch (...) {
         throw;
     }
-    return v1;
+    return filterResult;
 }

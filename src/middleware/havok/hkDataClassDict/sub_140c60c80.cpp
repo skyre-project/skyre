@@ -27,21 +27,22 @@ extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 
 struct Tab140ab5b10;
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" int sub_140c60c80(hkDataClassDict* self /* src: GUESS (medium) */, void* nameIn /* name src: FO4_PDB */) {
     hkDataClassDict* unk28 = self;
     Struct_140c60c80_v4* unk10;
-    void* v5;
+    void* internedName;
     int unk48, index, innerIndex;
     char* unk40;
     if (nameIn) {
         unk10 = (Struct_140c60c80_v4*)((Struct_140c60c80_v3_unk10*)self->world)->unk10;
-        v5 = hkCachedHashMap_getWithDefault(&unk10->unk78, nameIn, 0);
-        if (!v5) {
-            v5 = ((void* (*)(void*))hkString_strDup_a5e80)(nameIn);
-            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&unk10->unk78, (const char*)v5, v5);
+        internedName = hkCachedHashMap_getWithDefault(&unk10->unk78, nameIn, 0);
+        if (!internedName) {
+            internedName = ((void* (*)(void*))hkString_strDup_a5e80)(nameIn);
+            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&unk10->unk78, (const char*)internedName, internedName);
         }
     } else {
-        v5 = 0;
+        internedName = 0;
     }
     if (!unk28)
         return -1;
@@ -51,7 +52,7 @@ extern "C" int sub_140c60c80(hkDataClassDict* self /* src: GUESS (medium) */, vo
         innerIndex = 0;
         if (unk48 > 0) {
             unk40 = (char*)(void*)unk28->memberInfo;
-            while (*(void**)unk40 != v5) {
+            while (*(void**)unk40 != internedName) {
                 ++index;
                 ++innerIndex;
                 unk40 += 0x28;

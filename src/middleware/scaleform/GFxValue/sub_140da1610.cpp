@@ -54,7 +54,7 @@ using Val = GASValue;
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
-extern "C" void GASValue_Add_0c350(Value* self, void* a2, Value* a3);  // 140d0c350
+extern "C" void GASValue_Add_0c350(Value* self, void* a2, Value* rightOperand);  // 140d0c350
 extern "C" char* GASFnCall_Arg(void* self, unsigned int idx);  // 140d0c7f0
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
@@ -112,20 +112,21 @@ struct GASFnCall {
 
 }  // namespace
 
-extern "C" void sub_140da1610(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(reinterpret_cast<void**>(a1), 0xF)) {
-        GASFnCall_ThisPtrError(reinterpret_cast<char*>(a1), "Matrix", 0, 0);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140da1610(GASFnCall* fnCall /* src: GUESS (low) */) {
+    if (!GASFnCall_CheckThisPtr(reinterpret_cast<void**>(fnCall), 0xF)) {
+        GASFnCall_ThisPtrError(reinterpret_cast<char*>(fnCall), "Matrix", 0, 0);
         return;
     }
 
-    char* this_raw = a1->this_ptr;
+    char* this_raw = fnCall->this_ptr;
     char* mat_obj = this_raw ? (this_raw - 0x20) : nullptr;
-    if (!mat_obj || a1->nargs <= 0) {
+    if (!mat_obj || fnCall->nargs <= 0) {
         return;
     }
 
-    char* arg0 = GASFnCall_Arg(a1, 0);
-    GASPointObject* pt_obj = (GASPointObject*)GASValue_ToObject(arg0, reinterpret_cast<long long*>(a1->env));
+    char* pointArg = GASFnCall_Arg(fnCall, 0);
+    GASPointObject* pt_obj = (GASPointObject*)GASValue_ToObject(pointArg, reinterpret_cast<long long*>(fnCall->env));
     if (!pt_obj) {
         return;
     }
@@ -137,33 +138,33 @@ extern "C" void sub_140da1610(GASFnCall* a1) {
     }
 
     float m[6];
-    GASMatrixObject_GetMatrixTwips(mat_obj, m, a1->env);
+    GASMatrixObject_GetMatrixTwips(mat_obj, m, fnCall->env);
 
     GASValue pt[2];
-    GASPointObject_GetProperties_af380((char*)pt_obj, reinterpret_cast<__int64*>(a1->env + 0xF0), reinterpret_cast<__int64>(pt));
+    GASPointObject_GetProperties_af380((char*)pt_obj, reinterpret_cast<__int64*>(fnCall->env + 0xF0), reinterpret_cast<__int64>(pt));
 
-    void* heap_ctx = ((Struct_140da1610_xF0*)(((Struct_140da1610_env*)a1->env)->unkF0))->unk520;
+    void* heap_ctx = ((Struct_140da1610_xF0*)(((Struct_140da1610_env*)fnCall->env)->unkF0))->unk520;
     void** raw_mem = (*reinterpret_cast<void** (**)(void*, uintptr_t, uintptr_t)>(*reinterpret_cast<uintptr_t*>(heap_ctx) + 0x50))(heap_ctx, 0x68, 0);
-    GASPointPtr new_pt(raw_mem ? reinterpret_cast<char*>(GASPointObject_ctor_ae910(raw_mem, a1->env)) : nullptr);
+    GASPointPtr new_pt(raw_mem ? reinterpret_cast<char*>(GASPointObject_ctor_ae910(raw_mem, fnCall->env)) : nullptr);
 
     GASValue out[2];
-    char* env = a1->env;
-    GASValue v21(static_cast<double>(m[0]));
+    char* env = fnCall->env;
+    GASValue partialValue(static_cast<double>(m[0]));
 
-    double x_part = GASValue_ToNumber(&v21, env) * GASValue_ToNumber(&pt[0], env);
-    v21.SetNumber(x_part);
+    double x_part = GASValue_ToNumber(&partialValue, env) * GASValue_ToNumber(&pt[0], env);
+    partialValue.SetNumber(x_part);
     out[0] = GASValue(static_cast<double>(m[1]));
-    GASValue_Mul(&out[0], a1->env, &pt[1]);
-    GASValue_Add_0c350(&out[0], a1->env, &v21);
+    GASValue_Mul(&out[0], fnCall->env, &pt[1]);
+    GASValue_Add_0c350(&out[0], fnCall->env, &partialValue);
 
-    v21 = GASValue(static_cast<double>(m[3]));
-    char* env2 = a1->env;
-    double y_part = GASValue_ToNumber(&v21, env2) * GASValue_ToNumber(&pt[0], env2);
-    v21.SetNumber(y_part);
+    partialValue = GASValue(static_cast<double>(m[3]));
+    char* env2 = fnCall->env;
+    double y_part = GASValue_ToNumber(&partialValue, env2) * GASValue_ToNumber(&pt[0], env2);
+    partialValue.SetNumber(y_part);
     out[1] = GASValue(static_cast<double>(m[4]));
-    GASValue_Mul(&out[1], a1->env, &pt[1]);
-    GASValue_Add_0c350(&out[1], a1->env, &v21);
+    GASValue_Mul(&out[1], fnCall->env, &pt[1]);
+    GASValue_Add_0c350(&out[1], fnCall->env, &partialValue);
 
-    GASPointObject_SetProperties_afa20(new_pt.p, reinterpret_cast<long long*>(a1->env + 0xF0), reinterpret_cast<char*>(out));
-    GASValue_SetAsObject(a1->env_or_ret, new_pt.p);
+    GASPointObject_SetProperties_afa20(new_pt.p, reinterpret_cast<long long*>(fnCall->env + 0xF0), reinterpret_cast<char*>(out));
+    GASValue_SetAsObject(fnCall->env_or_ret, new_pt.p);
 }

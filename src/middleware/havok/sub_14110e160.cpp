@@ -62,10 +62,11 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" unsigned long long sub_1411111b0(char* a);
 extern "C" void hkAlgorithm_quickSortRecursive_111e0(char* records, int first, int last, unsigned char compare);  // 1411111e0
-extern "C" void hkAlgorithm_quickSortRecursive_141112f0(char* a1, int a2, int a3, unsigned char a4);  // 1411112f0
+extern "C" void hkAlgorithm_quickSortRecursive_141112f0(char* elems, int lowIdx, int highIdx, unsigned char a4);  // 1411112f0
 
-extern "C" void sub_14110e160(Struct_14110e160_a1* a1) {
-    int count = a1->unk18;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14110e160(Struct_14110e160_a1* meshIn /* src: GUESS (low) */) {
+    int count = meshIn->unk18;
     int newCount = count;
     int allocCount = count;
     SortEntry* entries;
@@ -85,9 +86,9 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* a1) {
         entriesCap = allocCount;
 
     int i = 0;
-    if (a1->unk18 > 0) {
+    if (meshIn->unk18 > 0) {
         do {
-            TriQuad* src = (TriQuad*)((Struct_14110e160_unk10_el*)a1->unk10)[(int64_t)i].unk00;
+            TriQuad* src = (TriQuad*)((Struct_14110e160_unk10_el*)meshIn->unk10)[(int64_t)i].unk00;
             TriQuad q = *src;
             int a = q.v0;
             int b = q.v1;
@@ -113,7 +114,7 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* a1) {
             entries[i].origIdx = i;
             entries[i].hash = h;
             ++i;
-        } while (i < a1->unk18);
+        } while (i < meshIn->unk18);
     }
 
     if (newCount > 1)
@@ -134,14 +135,14 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* a1) {
                 do {
                     if (curHash != prevEntry->hash)
                         break;
-                    int* t1 = (int*)((Struct_14110e160_unk10_el*)a1->unk10)[(int64_t)curEntry->origIdx].unk00;
-                    int* t2 = (int*)((Struct_14110e160_unk10_el*)a1->unk10)[(int64_t)prevEntry->origIdx].unk00;
+                    int* t1 = (int*)((Struct_14110e160_unk10_el*)meshIn->unk10)[(int64_t)curEntry->origIdx].unk00;
+                    int* t2 = (int*)((Struct_14110e160_unk10_el*)meshIn->unk10)[(int64_t)prevEntry->origIdx].unk00;
                     int u0 = t1[0];
-                    int v0 = t2[0];
-                    if (u0 != v0 || t1[1] != t2[1] || t1[2] != t2[2]) {
-                        int v1 = t2[1];
-                        if ((u0 != v1 || t1[1] != t2[2] || t1[2] != v0) &&
-                            (u0 != t2[2] || t1[1] != v0 || t1[2] != v1)) {
+                    int prevVertA = t2[0];
+                    if (u0 != prevVertA || t1[1] != t2[1] || t1[2] != t2[2]) {
+                        int prevVertB = t2[1];
+                        if ((u0 != prevVertB || t1[1] != t2[2] || t1[2] != prevVertA) &&
+                            (u0 != t2[2] || t1[1] != prevVertA || t1[2] != prevVertB)) {
                             break;
                         }
                     }
@@ -179,7 +180,7 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* a1) {
             int* pIdx = &entries[0].origIdx;
             uint64_t cnt = (unsigned int)newCount;
             do {
-                __m128i* srcQuad = (__m128i*)((Struct_14110e160_unk10_el*)a1->unk10)[(int64_t)(*pIdx)].unk00;
+                __m128i* srcQuad = (__m128i*)((Struct_14110e160_unk10_el*)meshIn->unk10)[(int64_t)(*pIdx)].unk00;
                 if (sz == (tempArr.capacityAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &tempArr, 16);
                     sz = tempArr.size;
@@ -193,22 +194,22 @@ extern "C" void sub_14110e160(Struct_14110e160_a1* a1) {
     }
 
     int finalSize = tempArr.size;
-    int oldCap = a1->unk1C;
+    int oldCap = meshIn->unk1C;
     if ((oldCap & 0x3FFFFFFF) < finalSize) {
         if (oldCap >= 0) {
             (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_14110e160_DAT_1420bce00*)hkContainerHeapAllocator_s_alloc)->unk20)(
-                &hkContainerHeapAllocator_s_alloc, a1->unk10, (oldCap & 0x3FFFFFFF) * 16);
+                &hkContainerHeapAllocator_s_alloc, meshIn->unk10, (oldCap & 0x3FFFFFFF) * 16);
             finalSize = tempArr.size;
         }
         tmpBytes = finalSize * 16;
         void* newBuf = (*(void*(__fastcall**)(void***, int*))((Struct_14110e160_DAT_1420bce00*)hkContainerHeapAllocator_s_alloc)->unk18)(&hkContainerHeapAllocator_s_alloc, &tmpBytes);
         finalSize = tempArr.size;
-        a1->unk10 = newBuf;
-        a1->unk1C = tmpBytes / 16;
+        meshIn->unk10 = newBuf;
+        meshIn->unk1C = tmpBytes / 16;
     }
 
-    __m128i* dst = (__m128i*)a1->unk10;
-    a1->unk18 = finalSize;
+    __m128i* dst = (__m128i*)meshIn->unk10;
+    meshIn->unk18 = finalSize;
     int64_t copyCnt = finalSize;
     if (finalSize > 0) {
         __m128i* src = (__m128i*)tempArr.data;

@@ -60,7 +60,7 @@ struct Entry40 {
 }
 extern "C" void* off_1420BCE08;
 extern "C" char DAT_14325b1b0[];
-extern "C" long long hkPackfileWriter_findSectionFor(char* a1, unsigned long long pointer, char* klass, void* sectionTag);  // 140c59230
+extern "C" long long hkPackfileWriter_findSectionFor(char* self, unsigned long long pointer, char* klass, void* sectionTag);  // 140c59230
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 // sub_140b98340  name: hkPackfileWriter::AddObjectListener::~AddObjectListener  // src: EXE (RTTI: slot 0 of hkPackfileWriter::AddObjectListener's vtable, the deleting destructor)
@@ -103,23 +103,25 @@ int hkPackfileWriter::setContentsWithRegistry(unsigned long long pointer /* name
 }
 
 // sub_140c59040  name: hkPackfileWriter::setContents  // src: HAVOK_SDK (vtable slot 0x4 of hkPackfileWriter, declared by hkPackfileWriter: void setContents(void* object, hkClass* klass, hkPackfileWriter__AddObjectListener* addListen))
-// Thin vtable dispatcher: calls singleton vfunc +0x28, then vfunc +0x18 on a1 with the result.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// Thin vtable dispatcher: calls singleton vfunc +0x28, then vfunc +0x18 on writer with the result.
 long long hkPackfileWriter::setContents(void* object /* name src: FO4_PDB */, hkClass* klass /* src: FO4_PDB */ /* name src: FO4_PDB */, void* addListen /* name src: FO4_PDB */) {
     SKD_FN(140c59040);
-    void** a1 = (void**)this;
-    char* v8 = *(char**)a1;
+    void** writer = (void**)this;
+    char* vtbl = *(char**)writer;
     void* obj = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-    void* v9 = (void*)(*(long long (**)(void*))(*(char**)obj + 0x28))(obj);
-    return (*(long long (**)(void*, void*, void*, void*, void*))(v8 + 0x18))(a1, object, klass, v9, addListen);
+    void* typeRegistry = (void*)(*(long long (**)(void*))(*(char**)obj + 0x28))(obj);
+    return (*(long long (**)(void*, void*, void*, void*, void*))(vtbl + 0x18))(writer, object, klass, typeRegistry, addListen);
 }
 
 // sub_140c590b0  name: hkPackfileWriter::addImport  // src: HAVOK_SDK (vtable slot 0x5 of hkPackfileWriter, declared by hkPackfileWriter: void addImport(void* object, const char* id))
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140c590b0: lookup index in table at +0x20, mark slot as -2 if found, then register two entries (tail call)
 long long hkPackfileWriter::addImport(unsigned long long object /* name src: FO4_PDB */, unsigned long long id /* name src: FO4_PDB */) {
     SKD_FN(140c590b0);
-    int v6 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&this->knownObjects, object, 0xFFFFFFFFFFFFFFFFull);
-    if (v6 >= 0)
-        ((Struct_140c590b0_data_el*)this->pendingWrites.data)[(long long)v6].unk20 = 0xFFFFFFFEu;
+    int slotIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&this->knownObjects, object, 0xFFFFFFFFFFFFFFFFull);
+    if (slotIndex >= 0)
+        ((Struct_140c590b0_data_el*)this->pendingWrites.data)[(long long)slotIndex].unk20 = 0xFFFFFFFEu;
     hkMapBase_insert_a6a60((Map*)&this->knownObjects, hkContainerHeapAllocator_s_alloc, object, 0xFFFFFFFFFFFFFFFEull);
     return hkMapBase_insert_a6a60((Map*)&this->imports, hkContainerHeapAllocator_s_alloc, object, id);
 }
@@ -134,13 +136,13 @@ int hkPackfileWriter::setSectionForPointer(unsigned long long ptr /* name src: F
 
 // sub_140c591c0  name: hkPackfileWriter::setSectionForClass  // src: HAVOK_SDK (vtable slot 0xa of hkPackfileWriter, declared by hkPackfileWriter: void setSectionForClass(hkClass* k, const char* sectionTag))
 // locals: src: GUESS (confidence: medium) (named from their use)
-// sub_140c591c0: forwards (this+0xE8) table insert with key from a2 and 32-bit value from sub_140c599f0(a1,a3).
+// sub_140c591c0: forwards (this+0xE8) table insert with key from a2 and 32-bit value from sub_140c599f0(self,a3).
 void hkPackfileWriter::setSectionForClass(char* k /* name src: FO4_PDB */, char* sectionTag /* name src: FO4_PDB */) {
     SKD_FN(140c591c0);
-    Struct_140c591c0_a1* a1 = (Struct_140c591c0_a1*)this;
-    unsigned int val = ((unsigned int (*)(char* a, char* b))hkPackfileWriter_sectionTagToIndex)((char*)a1, sectionTag);
+    Struct_140c591c0_a1* self = (Struct_140c591c0_a1*)this;
+    unsigned int val = ((unsigned int (*)(char* a, char* b))hkPackfileWriter_sectionTagToIndex)((char*)self, sectionTag);
     unsigned long long key = hkClass_getName(k);
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&a1->sectionOverrideByType, (const char*)key, (void*)(uintptr_t)val);
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->sectionOverrideByType, (const char*)key, (void*)(uintptr_t)val);
 }
 
 // sub_140c59740  name: hkPackfileWriter::addPendingWrite  // src: FO4_PDB (hkPackfileWriter::addPendingWrite, tufill sim 0.70)

@@ -24,27 +24,27 @@ static_assert(sizeof(Struct_141334a00_rdi) == 0x40, "Struct_141334a00_rdi layout
 extern "C" void** BSAsyncRequestBase_ctor(void** self, void*);  // 1412b1fc0
 extern "C" char DAT_141aef7e0[];
 
-extern "C" void** sub_141334a00(BSAsyncRequest* self, void* a2, Struct_141334a00_a3* a3) {
+extern "C" void** sub_141334a00(BSAsyncRequest* self, void* base /* src: GUESS (medium) */, Struct_141334a00_a3* source /* src: GUESS (medium) */) {
     void* r;
     void* rcx;
     Struct_141334a00_rdi* rdi;
-    BSAsyncRequestBase_ctor((void**)self, a2);
+    BSAsyncRequestBase_ctor((void**)self, base);
     *(void**)self = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserConten;
     rdi = (Struct_141334a00_rdi*)&self->unk48;
     rdi->unk38 = 0;
-    rcx = a3->unk38;
+    rcx = source->unk38;
     if (rcx) {
-        if (rcx != (void*)a3) {
+        if (rcx != (void*)source) {
             rdi->unk38 = rcx;
-            a3->unk38 = 0;
+            source->unk38 = 0;
             return (void**)self;
         }
         r = (*(void* (**)(void*, void*))(*(char**)rcx + 8))(rcx, rdi);
         rdi->unk38 = r;
-        rcx = a3->unk38;
+        rcx = source->unk38;
         if (rcx) {
-            (*(void (**)(void*, unsigned char))(*(char**)rcx + 0x20))(rcx, rcx != (void*)a3);
-            a3->unk38 = 0;
+            (*(void (**)(void*, unsigned char))(*(char**)rcx + 0x20))(rcx, rcx != (void*)source);
+            source->unk38 = 0;
         }
     }
     return (void**)self;

@@ -115,11 +115,12 @@ extern "C" char vtbl_141b18ac8[];
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** pair /* src: GUESS (low) */, Struct_141442f70_a3* object /* src: GUESS (low) */, bool includeDetails /* src: GUESS (medium) */, uint64_t* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** pair /* src: GUESS (low) */, Struct_141442f70_a3* object /* src: GUESS (low) */, bool includeDetails /* src: GUESS (medium) */, uint64_t* body /* src: GUESS (medium) */) {
     Arg3Copy arg3Copy;
     BigBuf bigBuf;
 
-    void* v15 = &arg3Copy;
+    void* jsonType = &arg3Copy;
     uint8_t b8 = object->unk08;
     arg3Copy.f8 = b8;
     if (b8) {
@@ -151,16 +152,16 @@ extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** pair /* src: GU
     self->unk00 = vtbl_141b18a40;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
 
-    self->unk23028 = a5[0];
-    self->unk23030 = a5[1];
-    a5[0] = 0;
-    a5[1] = 0;
+    self->unk23028 = body[0];
+    self->unk23030 = body[1];
+    body[0] = 0;
+    body[1] = 0;
     self->unk23038 = 0;
 
     bnet_Request_AddAgentHeader_43930(self);
 
-    v15 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, L"Accept", &v15);
+    jsonType = L"application/json";
+    bnet_Request_AddHeader_49740((char*)self, L"Accept", &jsonType);
 
     if (bigBuf.p0) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

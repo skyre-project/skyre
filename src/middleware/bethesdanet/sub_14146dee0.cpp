@@ -19,11 +19,11 @@ extern "C" char DAT_141b1c918[];
 extern "C" char DAT_141b1c828[];
 extern "C" volatile long long DAT_143356640;
 
-extern "C" long long sub_14146dee0(Struct_14146dee0_a1* a1) {
+extern "C" long long sub_14146dee0(Struct_14146dee0_a1* self /* src: GUESS (high) */) {
     long long result;
-    bnet_OwnedPointer_dtor_81d80(&a1->unk20);
-    a1->unk18 = bnet_SecureSocket_CounterBase_vftable;
+    bnet_OwnedPointer_dtor_81d80(&self->unk20);
+    self->unk18 = bnet_SecureSocket_CounterBase_vftable;
     result = _InterlockedExchangeAdd64(&g_bnet_SecureSocketCount, -1);
-    a1->unk10 = bnet_SocketInterface_vftable;
+    self->unk10 = bnet_SocketInterface_vftable;
     return result;
 }

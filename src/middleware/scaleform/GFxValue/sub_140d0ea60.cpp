@@ -6,20 +6,20 @@
 // Opaque_140d0ea60_r: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d0ea60_r;
 extern "C" void GASFunctionRefBase_SetLocalFrame(GFxValueTaggedSlot* v, char* ref, char weak);  // 140d17890
-extern "C" GFxValueTaggedSlot* sub_140d0ea60(GASValue* a1, GFxValueTaggedSlot* handler /* src: GUESS (low) */) {
-    char c = a1->T;
+extern "C" GFxValueTaggedSlot* sub_140d0ea60(GASValue* source /* src: GUESS (high) */, GFxValueTaggedSlot* handler /* src: GUESS (low) */) {
+    char c = source->T;
     handler->type = 0;
     if (c == 0xC) {
-        Struct_140d0da30* p = (Struct_140d0da30*)a1->unk08;
+        Struct_140d0da30* p = (Struct_140d0da30*)source->unk08;
         *(void**)&handler->objectInterface = p;
         if (!(handler->type & 2)) {
             if (p)
                 p->unk10 = (p->unk10 + 1) & 0x8fffffffu;
         }
         *(void**)&handler->value = 0;
-        Opaque_140d0ea60_r* r = (Opaque_140d0ea60_r*)a1->unk10;
+        Opaque_140d0ea60_r* r = (Opaque_140d0ea60_r*)source->unk10;
         if (r) {
-            GASFunctionRefBase_SetLocalFrame(handler, (char*)r, (char)a1->unk18 & 1);
+            GASFunctionRefBase_SetLocalFrame(handler, (char*)r, (char)source->unk18 & 1);
             return handler;
         }
     } else {

@@ -38,13 +38,13 @@ struct PtrArray {
 };
 }  // namespace
 
-extern "C" void sub_1412c1180(Struct_1412c1180_a1* a1, void* a2) {
-    PtrArray* arr = (PtrArray*)&a1->unk60;
+extern "C" void sub_1412c1180(Struct_1412c1180_a1* self /* src: GUESS (medium) */, void* item /* src: GUESS (medium) */) {
+    PtrArray* arr = (PtrArray*)&self->unk60;
     {
         Functor func(arr);
         unsigned int idx = BSTArrayBase_AddUninitialized(&arr->size, &func, arr->cap, 8u);
         if (idx != 0xFFFFFFFFu)
-            arr->data[idx] = a2;
+            arr->data[idx] = item;
     }
-    a1->unk58 = a2;
+    self->unk58 = item;
 }

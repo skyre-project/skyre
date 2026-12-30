@@ -27,12 +27,12 @@ __forceinline void relArr(char* self, int dOff, int sOff, int cOff) {
 }
 }
 
-extern "C" void** sub_140bfb190(char* a1) {
-    relArr(a1, 0x50, 0x58, 0x5c);
-    relArr(a1, 0x40, 0x48, 0x4c);
-    relArr(a1, 0x30, 0x38, 0x3c);
-    relArr(a1, 0x20, 0x28, 0x2c);
-    relArr(a1, 0x10, 0x18, 0x1c);
-    *(void**)a1 = hkBaseObject_vftable;
+extern "C" void** sub_140bfb190(char* self /* src: GUESS (high) */) {
+    relArr(self, 0x50, 0x58, 0x5c);
+    relArr(self, 0x40, 0x48, 0x4c);
+    relArr(self, 0x30, 0x38, 0x3c);
+    relArr(self, 0x20, 0x28, 0x2c);
+    relArr(self, 0x10, 0x18, 0x1c);
+    *(void**)self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

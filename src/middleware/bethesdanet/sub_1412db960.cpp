@@ -2,7 +2,7 @@
 // sub_1412db960: forwards (this, 0x3000000000000, arg) to sub_1412db310 and returns this.
 extern "C" void bnet_FailOperation_C8(void* self, unsigned long long flags, void* arg);  // 1412db310
 
-extern "C" void* sub_1412db960(void* a1, void* a2) {
-    bnet_FailOperation_C8(a1, 0x3000000000000ULL, a2);
-    return a1;
+extern "C" void* sub_1412db960(void* dest /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
+    bnet_FailOperation_C8(dest, 0x3000000000000ULL, callback);
+    return dest;
 }

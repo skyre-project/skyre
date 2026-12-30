@@ -82,8 +82,8 @@ static inline char* Ctx(void* o) {
 static inline float Mn(float a, float b) { return a < b ? a : b; }
 static inline float Mx(float a, float b) { return a > b ? a : b; }
 
-extern "C" void* sub_140d321a0(GFxASCharacter* a1) {
-    Struct_140d321a0_ctx* ctx = (Struct_140d321a0_ctx*)Ctx(a1);
+extern "C" void* sub_140d321a0(GFxASCharacter* character /* src: GUESS (medium) */) {
+    Struct_140d321a0_ctx* ctx = (Struct_140d321a0_ctx*)Ctx(character);
     char bounded = ctx->unk24E9;
     float xmin = ctx->unk24EC;
     float ymin = ctx->unk24F0;
@@ -91,7 +91,7 @@ extern "C" void* sub_140d321a0(GFxASCharacter* a1) {
     float ymax = ctx->unk24F8;
     float offx = ctx->unk24FC;
     float offy = ctx->unk2500;
-    if ((void**)a1 != (void**)ctx->unk24E0)
+    if ((void**)character != (void**)ctx->unk24E0)
         return ctx;
 
     float mouse[2];
@@ -99,7 +99,7 @@ extern "C" void* sub_140d321a0(GFxASCharacter* a1) {
     mouse[1] = ctx->unk9CC;
     float m[6];
     GFxMatrix2D_SetIdentity(m);
-    Struct_140d321a0_parent* parent = (Struct_140d321a0_parent*)a1->pParent;
+    Struct_140d321a0_parent* parent = (Struct_140d321a0_parent*)character->pParent;
     Slot t;
     if (parent) {
         GFxMatrix2D_SetIdentity(t.m);
@@ -116,38 +116,38 @@ extern "C" void* sub_140d321a0(GFxASCharacter* a1) {
     }
     float out[2];
     GMatrix2D_TransformByInverse(m, out, mouse);
-    if ((a1->pMatrix3D_1) || (a1->pParent && GFxASCharacter_IsUsedAsMask(a1->pParent, 1))) {
-        long long z = (long long)(a1->pPerspectiveMatrix3D);
+    if ((character->pMatrix3D_1) || (character->pParent && GFxASCharacter_IsUsedAsMask(character->pParent, 1))) {
+        long long z = (long long)(character->pPerspectiveMatrix3D);
         long long y = 0;
         if (!z) {
-            if (a1->pParent) {
-                z = GFxCharacter_GetPerspective3D(a1->pParent, 1);
-            } else if (Ctx(a1)) {
-                z = ((Struct_140d321a0_ret*)(Ctx(a1)))->unk100;
+            if (character->pParent) {
+                z = GFxCharacter_GetPerspective3D(character->pParent, 1);
+            } else if (Ctx(character)) {
+                z = ((Struct_140d321a0_ret*)(Ctx(character)))->unk100;
             } else {
                 z = 0;
             }
         }
-        long long w = (long long)(a1->pViewMatrix3D);
+        long long w = (long long)(character->pViewMatrix3D);
         if (!w) {
-            if (!a1->pParent) {
-                if (Ctx(a1))
-                    y = ((Struct_140d321a0_ret*)(Ctx(a1)))->unk108;
+            if (!character->pParent) {
+                if (Ctx(character))
+                    y = ((Struct_140d321a0_ret*)(Ctx(character)))->unk108;
                 goto have_y;
             }
-            w = GFxCharacter_GetView3D(a1->pParent, 1);
+            w = GFxCharacter_GetView3D(character->pParent, 1);
         }
         y = w;
     have_y:
         if (z)
-            *(long long*)(Ctx(a1) + 0x120) = z;
+            *(long long*)(Ctx(character) + 0x120) = z;
         if (y)
-            *(long long*)(Ctx(a1) + 0x128) = y;
-        void* pn = a1->pParent;
+            *(long long*)(Ctx(character) + 0x128) = y;
+        void* pn = character->pParent;
         NiMatrix4_SetIdentity(t.m);
         GFxCharacter_GetWorldMatrix3D(pn, t.m);
-        ((Struct_140d321a0_ret*)(Ctx(a1)))->unk130 = t.m;
-        GScreenToWorld_GetWorldPoint(Ctx(a1) + 0x110, out);
+        ((Struct_140d321a0_ret*)(Ctx(character)))->unk130 = t.m;
+        GScreenToWorld_GetWorldPoint(Ctx(character) + 0x110, out);
     }
     float x = offx + out[0];
     float yv = offy + out[1];
@@ -157,14 +157,14 @@ extern "C" void* sub_140d321a0(GFxASCharacter* a1) {
         out[0] = Mx(xmin, Mn(x, xmax));
         out[1] = Mx(ymin, Mn(yv, ymax));
     }
-    ((void (*)(GFxASCharacter*, int))(*(const GFxASCharacter_vtbl**)a1)->vf8)(a1, 0);
+    ((void (*)(GFxASCharacter*, int))(*(const GFxASCharacter_vtbl**)character)->vf8)(character, 0);
     Slot v;
     v.v.type = 3;
     v.v.d = (double)out[0] / kDouble_20;
-    ((void (*)(void*, int, Value*, int))(((void**)(*(void**)a1)))[0x238 / 8])(a1, 0, &v.v, 0);
+    ((void (*)(void*, int, Value*, int))(((void**)(*(void**)character)))[0x238 / 8])(character, 0, &v.v, 0);
     GASValue_dtor(&v.v);
     v.v.type = 3;
     v.v.d = (double)out[1] / kDouble_20;
-    ((void (*)(void*, int, Value*, int))(((void**)(*(void**)a1)))[0x238 / 8])(a1, 1, &v.v, 0);
+    ((void (*)(void*, int, Value*, int))(((void**)(*(void**)character)))[0x238 / 8])(character, 1, &v.v, 0);
     return GASValue_dtor(&v.v);
 }

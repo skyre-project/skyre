@@ -2,15 +2,15 @@
 // Reset {obj, fn} pair: if fn is set, call fn(obj); then clear obj. Returns fn result (or fn).
 #include <windows.h>
 
-extern "C" void* sub_1413d8950(void** a1) {
+extern "C" void* sub_1413d8950(void** self /* src: GUESS (high) */) {
     void* result;
     try {
-        result = a1[1];
+        result = self[1];
         if (result) {
-            result = ((void* (*)(void*))result)(*a1);
-            *a1 = 0;
+            result = ((void* (*)(void*))result)(*self);
+            *self = 0;
         } else {
-            *a1 = 0;
+            *self = 0;
         }
     } catch (...) {
         throw;

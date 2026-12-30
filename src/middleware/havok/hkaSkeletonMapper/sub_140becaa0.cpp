@@ -186,7 +186,7 @@ __forceinline void MulQsT(QsT* out, const QsT* A, const QsT* B) {
 }
 }  // namespace
 
-extern "C" void sub_140becaa0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseBLocal, QsT* poseOut, int constraintSource) {
+extern "C" void sub_140becaa0(hkaSkeletonMapper* mapper /* src: GUESS (high) */, QsT* poseA, QsT* poseBLocal, QsT* poseOut, int constraintSource) {
     {
         Struct_140becaa0_s* s = (Struct_140becaa0_s*)Tls(hkMonitorStream_m_instance);
         Struct_140becaa0_cur* cur = (Struct_140becaa0_cur*)s->unk08;
@@ -201,10 +201,10 @@ extern "C" void sub_140becaa0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseBLocal
 
     // simple mappings: B[boneB] = A[boneA] * aFromB
     {
-        long long n = a1->mapping.simpleMappings.size;
+        long long n = mapper->mapping.simpleMappings.size;
         int i = 0;
         for (long long off = 0; n > 0; --n, off += 0x40, ++i) {
-            char* base = (char*)a1->mapping.simpleMappings.data;
+            char* base = (char*)mapper->mapping.simpleMappings.data;
             _mm_prefetch((char*)&((Struct_140becaa0_base_el*)base)[((long long)i + 2)], _MM_HINT_NTA);
             Struct_140becaa0_m* m = (Struct_140becaa0_m*)(base + off);
             QsT* src = &poseA[m->unk00];
@@ -216,10 +216,10 @@ extern "C" void sub_140becaa0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseBLocal
 
     Profile("StchainMappings");
     {
-        long long nChains = a1->mapping.chainMappings.size;
+        long long nChains = mapper->mapping.chainMappings.size;
         long long off = 0;
         for (; nChains > 0; --nChains, off += 0x70) {
-            Struct_140becaa0_c* c = (Struct_140becaa0_c*)((char*)a1->mapping.chainMappings.data + off);
+            Struct_140becaa0_c* c = (Struct_140becaa0_c*)((char*)mapper->mapping.chainMappings.data + off);
             short startA = c->unk00;
             short endA = c->unk02;
             short startB = c->unk04;
@@ -250,7 +250,7 @@ extern "C" void sub_140becaa0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseBLocal
             chain.capAndFlags = n | (int)0x80000000;
             chain.origData = p;
             bool ok;
-            hkaSkeletonUtils_getBoneChain(&ok, a1->mapping.skeletonB, startB, endB, &chain);
+            hkaSkeletonUtils_getBoneChain(&ok, mapper->mapping.skeletonB, startB, endB, &chain);
 
             // end bone position in startB's local frame (walk the chain from end back to start)
             __m128 endPos = poseBLocal[endB].t;
@@ -298,11 +298,11 @@ extern "C" void sub_140becaa0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseBLocal
     }
 
     Profile("StunmappedBones");
-    if ((char)a1->mapping.keepUnmappedLocal != 0) {
-        long long n = a1->mapping.unmappedBones.size;
+    if ((char)mapper->mapping.keepUnmappedLocal != 0) {
+        long long n = mapper->mapping.unmappedBones.size;
         for (long long i = 0; i < n; ++i) {
-            short bone = ((short*)a1->mapping.unmappedBones.data)[i];
-            short parent = ((short*)a1->mapping.skeletonB->parentIndices.data)[bone];
+            short bone = ((short*)mapper->mapping.unmappedBones.data)[i];
+            short parent = ((short*)mapper->mapping.skeletonB->parentIndices.data)[bone];
             if (parent == -1)
                 poseOut[bone] = poseBLocal[bone];
             else
@@ -312,8 +312,8 @@ extern "C" void sub_140becaa0(hkaSkeletonMapper* a1, QsT* poseA, QsT* poseBLocal
 
     Profile("StenforceConstraints");
     if (constraintSource == 1)
-        hkaSkeletonUtils_enforceSkeletonConstraintsModelSpace(a1->mapping.skeletonB, poseOut);
+        hkaSkeletonUtils_enforceSkeletonConstraintsModelSpace(mapper->mapping.skeletonB, poseOut);
     else if (constraintSource == 2)
-        hkaSkeletonUtils_enforcePoseConstraintsModelSpace(a1->mapping.skeletonB, poseBLocal, poseOut);
+        hkaSkeletonUtils_enforcePoseConstraintsModelSpace(mapper->mapping.skeletonB, poseBLocal, poseOut);
     Profile("lt");
 }

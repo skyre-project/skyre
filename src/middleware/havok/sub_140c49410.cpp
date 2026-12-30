@@ -11,28 +11,29 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkxVertexSelectionChannel* sub_140c49410(hkxVertexSelectionChannel* a1, char a2) {
-    unsigned int n = a1->selectedVertices.capacityAndFlags;
-    a1->selectedVertices.size = 0;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkxVertexSelectionChannel* sub_140c49410(hkxVertexSelectionChannel* chan /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    unsigned int n = chan->selectedVertices.capacityAndFlags;
+    chan->selectedVertices.size = 0;
     if ((int)n >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->selectedVertices.data, (n & 0x3fffffff) << 2);
-    a1->selectedVertices.data = 0;
-    a1->selectedVertices.capacityAndFlags = 0x80000000;
-    *(char**)a1 = hkBaseObject_vftable;
-    if (!(a2 & 1))
-        return a1;
-    if (a2 & 4) {
-        ((void (*)(char*, int))crt_global_delete)((char*)a1, 0x20);
-        return a1;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(chan->selectedVertices.data, (n & 0x3fffffff) << 2);
+    chan->selectedVertices.data = 0;
+    chan->selectedVertices.capacityAndFlags = 0x80000000;
+    *(char**)chan = hkBaseObject_vftable;
+    if (!(deleteFlags & 1))
+        return chan;
+    if (deleteFlags & 4) {
+        ((void (*)(char*, int))crt_global_delete)((char*)chan, 0x20);
+        return chan;
     }
-    unsigned short v5 = a1->memSizeAndFlags;
-    unsigned int v6;
-    if (v5 == 0xFFFF)
-        v6 = 0x20;
+    unsigned short memSize = chan->memSizeAndFlags;
+    unsigned int blockBytes;
+    if (memSize == 0xFFFF)
+        blockBytes = 0x20;
     else
-        v6 = v5;
+        blockBytes = memSize;
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = v->heap;
-    obj->blockFree(a1, v6);
-    return a1;
+    obj->blockFree(chan, blockBytes);
+    return chan;
 }

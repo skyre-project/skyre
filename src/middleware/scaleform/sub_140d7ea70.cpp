@@ -26,16 +26,17 @@ extern "C" char str_141a2e280[];
 extern "C" char str_141b588fc[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxMovieView* sub_140d7ea70(GFxMovieDefImpl* self, GFxMovieDef__MemoryParams* movieDefMemoryParams, unsigned char initFirstFrame) {
-    unsigned long long v11;
+    unsigned long long viewName;
     void* heapName = ((void* (*)(GFxMovieDefImpl*))(*(const GFxMovieDefImpl_vtbl**)self)->vfC)(self);
     void* viewHeap = GFxGetShortFilename(heapName);
-    Scaleform_String_ctor(&v11, str_MovieView, viewHeap, str_141b588fc);
+    Scaleform_String_ctor(&viewName, str_MovieView, viewHeap, str_141b588fc);
     GFxMovieDefImpl* p = self;
-    void* v8 = ((void* (*)(GFxMovieDefImpl*, unsigned long long, long long, bool))(*(const GFxMovieDefImpl_vtbl**)self)->vf16)(self, (v11 & 0xFFFFFFFFFFFFFFFCULL) + 0xC, (long long)movieDefMemoryParams, (p->pBindData->LoadFlags & 0x10000000) != 0);
-    void* v9 = ((void* (*)(GFxMovieDefImpl*, void*, unsigned char))(*(const GFxMovieDefImpl_vtbl**)self)->vf17)(self, v8, initFirstFrame);
-    RefCountImpl_Release(v8);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d7ea70_xFFFFFFFFFFFFFFFCULL*)(v11 & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v11 & 0xFFFFFFFFFFFFFFFCULL));
-    return (GFxMovieView*)v9;
+    void* viewRoot = ((void* (*)(GFxMovieDefImpl*, unsigned long long, long long, bool))(*(const GFxMovieDefImpl_vtbl**)self)->vf16)(self, (viewName & 0xFFFFFFFFFFFFFFFCULL) + 0xC, (long long)movieDefMemoryParams, (p->pBindData->LoadFlags & 0x10000000) != 0);
+    void* viewObj = ((void* (*)(GFxMovieDefImpl*, void*, unsigned char))(*(const GFxMovieDefImpl_vtbl**)self)->vf17)(self, viewRoot, initFirstFrame);
+    RefCountImpl_Release(viewRoot);
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d7ea70_xFFFFFFFFFFFFFFFCULL*)(viewName & 0xFFFFFFFFFFFFFFFCULL))->unk08[0], -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(viewName & 0xFFFFFFFFFFFFFFFCULL));
+    return (GFxMovieView*)viewObj;
 }

@@ -8,6 +8,7 @@ extern "C" char DAT_141820b98[];
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void* sub_140a9ef70(hkaFootPlacementIkSolver* self, char flags) {
     hkaFootPlacementIkSolver* p = self;
     *(void**)p = hkBaseObject_vftable;
@@ -18,9 +19,9 @@ extern "C" void* sub_140a9ef70(hkaFootPlacementIkSolver* self, char flags) {
         return self;
     }
     unsigned short w = p->memSizeAndFlags;
-    unsigned int v4 = (w == 0xFFFF) ? 0xF0u : (unsigned int)w;
+    unsigned int allocSize = (w == 0xFFFF) ? 0xF0u : (unsigned int)w;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, allocSize);
     return self;
 }

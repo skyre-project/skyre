@@ -5,14 +5,15 @@
 extern "C" void* DAT_1431df3d0;
 extern "C" void BipedAnim_dtor(char* self);  // 140217d30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141749550() {
-  char* v0 = (char*)g_TESObjectREFR_GetBiped2_data;
+  char* bipedAnim = (char*)g_TESObjectREFR_GetBiped2_data;
   unsigned r = 0;
-  if (v0) {
-    r = (unsigned)_InterlockedExchangeAdd((volatile long*)v0, -1);
+  if (bipedAnim) {
+    r = (unsigned)_InterlockedExchangeAdd((volatile long*)bipedAnim, -1);
     if (r == 1) {
-      BipedAnim_dtor(v0);
-      return ((long long (*)(char*, unsigned))operator_delete_sized)(v0, 0x2778);
+      BipedAnim_dtor(bipedAnim);
+      return ((long long (*)(char*, unsigned))operator_delete_sized)(bipedAnim, 0x2778);
     }
   }
   return r;

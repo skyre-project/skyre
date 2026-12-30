@@ -145,8 +145,8 @@ struct Out {
 };
 }
 
-extern "C" Out* sub_140c5edb0(hkDataObjectDict* a1, Out* a2, long long a3) {
-    Struct_140c5edb0_owner* owner = (Struct_140c5edb0_owner*)(Struct_140c5edb0_a1_unk10*)a1->unk10;
+extern "C" Out* sub_140c5edb0(hkDataObjectDict* dict /* src: GUESS (medium) */, Out* outRecord /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */) {
+    Struct_140c5edb0_owner* owner = (Struct_140c5edb0_owner*)(Struct_140c5edb0_a1_unk10*)dict->unk10;
     Struct_140c5edb0_node* node = (Struct_140c5edb0_node*)owner;
     int i = 0;
     bool hit = false;
@@ -157,7 +157,7 @@ extern "C" Out* sub_140c5edb0(hkDataObjectDict* a1, Out* a2, long long a3) {
             long long* p = (long long*)node->unk40;
             long long j = 0;
             for (;;) {
-                if (*p == a3) {
+                if (*p == key) {
                     hit = true;
                     break;
                 }
@@ -170,24 +170,24 @@ extern "C" Out* sub_140c5edb0(hkDataObjectDict* a1, Out* a2, long long a3) {
         if (!hit) node = (Struct_140c5edb0_node*)node->unk28;
     }
     if (!hit) {
-        a2->node = 0;
-        a2->idx = -1;
-        return a2;
+        outRecord->node = 0;
+        outRecord->idx = -1;
+        return outRecord;
     }
     {
         Struct_140c5edb0_ent* ent = &((Struct_140c5edb0_ent*)node->unk40)[i];
         if (!ent) {
-            a2->node = 0;
-            a2->idx = -1;
-            return a2;
+            outRecord->node = 0;
+            outRecord->idx = -1;
+            return outRecord;
         }
-        int cnt = a1->unk20;
+        int cnt = dict->unk20;
         unsigned idx = 0xFFFFFFFFu;
         int k = 0;
         if (cnt > 0) {
-            long long* q = (long long*)(Struct_140c5edb0_a1_unk18*)a1->unk18;
+            long long* q = (long long*)(Struct_140c5edb0_a1_unk18*)dict->unk18;
             do {
-                bool eq = *q == a3;
+                bool eq = *q == key;
                 q += 2;
                 if (eq) idx = k;
                 ++k;
@@ -195,35 +195,35 @@ extern "C" Out* sub_140c5edb0(hkDataObjectDict* a1, Out* a2, long long a3) {
         }
         if (idx == 0xFFFFFFFFu) {
             idx = cnt;
-            if (cnt == (int)(a1->unk24 & 0x3FFFFFFF))
-                hkArrayUtil_reserveMore(owner->unk10->unk18, (Struct_140c5edb0_a1_unk18**)&a1->unk18, 0x10);
-            long long* slot = (long long*)((Struct_140c5edb0_unk18_el*)(Struct_140c5edb0_a1_unk18*)a1->unk18)[a1->unk20].unk00;
+            if (cnt == (int)(dict->unk24 & 0x3FFFFFFF))
+                hkArrayUtil_reserveMore(owner->unk10->unk18, (Struct_140c5edb0_a1_unk18**)&dict->unk18, 0x10);
+            long long* slot = (long long*)((Struct_140c5edb0_unk18_el*)(Struct_140c5edb0_a1_unk18*)dict->unk18)[dict->unk20].unk00;
             if (slot) *slot = 0;
-            int c2 = a1->unk20;
-            Struct_140c5edb0_s* s = (Struct_140c5edb0_s*)((Struct_140c5edb0_unk18_el*)(Struct_140c5edb0_a1_unk18*)a1->unk18)[c2].unk00;
-            a1->unk20 = c2 + 1;
-            ((long long*)s)[0] = a3;
+            int c2 = dict->unk20;
+            Struct_140c5edb0_s* s = (Struct_140c5edb0_s*)((Struct_140c5edb0_unk18_el*)(Struct_140c5edb0_a1_unk18*)dict->unk18)[c2].unk00;
+            dict->unk20 = c2 + 1;
+            ((long long*)s)[0] = key;
             unsigned ty = ent->unk18;
-            void** sysobj = (void**)((Struct_140c5edb0_a1_unk10*)a1->unk10)->unk10;
+            void** sysobj = (void**)((Struct_140c5edb0_a1_unk10*)dict->unk10)->unk10;
             if (ty & 0x10) {
                 long long r = (*(long long (**)(void*, void*))((char*)*sysobj + 0x48))(sysobj, ent->unk08->unk10);
-                Struct_140c5edb0_v* v = (Struct_140c5edb0_v*)hkDataArrayDict_create(((Struct_140c5edb0_a1_unk10*)a1->unk10)->unk10->unk18, ty & ~0x10u, r, 0, 0);
+                Struct_140c5edb0_v* v = (Struct_140c5edb0_v*)hkDataArrayDict_create(((Struct_140c5edb0_a1_unk10*)dict->unk10)->unk10->unk18, ty & ~0x10u, r, 0, 0);
                 ((long long*)s)[1] = (long long)v;
-                a2->node = (char*)ent;
+                outRecord->node = (char*)ent;
                 ++v->unk0C;
-                a2->idx = idx;
-                return a2;
+                outRecord->idx = idx;
+                return outRecord;
             }
             if (ty & 0x20) {
                 long long r = (*(long long (**)(void*, void*))((char*)*sysobj + 0x48))(sysobj, ent->unk08->unk10);
-                Struct_140c5edb0_v* v = (Struct_140c5edb0_v*)hkDataArrayDict_create(((Struct_140c5edb0_a1_unk10*)a1->unk10)->unk10->unk18, ty & ~0x20u, r, 0, 0);
+                Struct_140c5edb0_v* v = (Struct_140c5edb0_v*)hkDataArrayDict_create(((Struct_140c5edb0_a1_unk10*)dict->unk10)->unk10->unk18, ty & ~0x20u, r, 0, 0);
                 ((long long*)s)[1] = (long long)v;
                 (*(void (**)(void*, unsigned))(*(char**)v + 0x20))(v, ent->unk1C);
                 v = (Struct_140c5edb0_v*)((long long*)s)[1];
-                a2->node = (char*)ent;
-                a2->idx = idx;
+                outRecord->node = (char*)ent;
+                outRecord->idx = idx;
                 ++v->unk0C;
-                return a2;
+                return outRecord;
             }
             if (ty == 8) {
                 ((long long*)s)[1] = 0;
@@ -258,8 +258,8 @@ extern "C" Out* sub_140c5edb0(hkDataObjectDict* a1, Out* a2, long long a3) {
                 }
             }
         }
-        a2->node = (char*)ent;
-        a2->idx = idx;
-        return a2;
+        outRecord->node = (char*)ent;
+        outRecord->idx = idx;
+        return outRecord;
     }
 }

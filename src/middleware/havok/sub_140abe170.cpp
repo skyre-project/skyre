@@ -20,22 +20,23 @@ extern "C" char* hkFreeList_addSpace(char* p);  // 140abbf50
 extern "C" char* hkTrackerTypeTreeNode_ctor(char* a, char* b);  // 140abb950
 
 // Pool allocator fast path: free-list pop, bump-allocate, or refill, then forward to sub_140abb950.
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkTrackerTypeTreeNode* /* src: FO4_PDB */ sub_140abe170(hkTrackerTypeTreeCache* cache /* src: GUESS (medium) */, int type /* name src: FO4_PDB */) {
     hkFreeList* r8 = &cache->nodeFreeList;
-    char* v3 = (char*)r8->free;
-    if (v3) {
+    char* memory = (char*)r8->free;
+    if (memory) {
         --*(long long*)&r8->numFreeElements;
-        *(void**)&r8->free = *(char**)v3;
+        *(void**)&r8->free = *(char**)memory;
     } else {
-        v3 = (char*)r8->top;
-        if ((unsigned long long)v3 < (unsigned long long)r8->blockEnd) {
+        memory = (char*)r8->top;
+        if ((unsigned long long)memory < (unsigned long long)r8->blockEnd) {
             --*(long long*)&r8->numFreeElements;
-            *(void**)&r8->top = v3 + (long long)r8->elementSize;
+            *(void**)&r8->top = memory + (long long)r8->elementSize;
         } else {
-            v3 = hkFreeList_addSpace((char*)r8);
+            memory = hkFreeList_addSpace((char*)r8);
         }
     }
-    if (v3)
-        return (hkTrackerTypeTreeNode*)hkTrackerTypeTreeNode_ctor(v3, (char*)(unsigned long long)(unsigned int)type);
+    if (memory)
+        return (hkTrackerTypeTreeNode*)hkTrackerTypeTreeNode_ctor(memory, (char*)(unsigned long long)(unsigned int)type);
     return nullptr;
 }

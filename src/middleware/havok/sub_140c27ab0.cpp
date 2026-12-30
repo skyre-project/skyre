@@ -1,13 +1,14 @@
 // name: hkSimpleConstraintUtil_getPointVelocity  // src: GUESS (confidence: medium) (the relative velocity of two bodies at the contact, in the contact frame (declared in hkpSimpleConstraintUtil.h))
+// locals: src: GUESS (confidence: high) (named from their use)
 // SIMD 3x3 matrix-vector combination with inline transpose transform.
 #include <intrin.h>
 
-extern "C" void sub_140c27ab0(const __m128* a1, const __m128* velocityA /* src: GUESS (low) */, const __m128* velocityB /* src: GUESS (low) */, __m128* velocity /* src: GUESS (low) */) {
-    __m128 v1 = velocityA[1];
-    __m128 v3 = velocityB[1];
-    __m128 m10 = a1[0x10];
-    __m128 m11 = a1[0x11];
-    __m128 m12 = a1[0x12];
+extern "C" void sub_140c27ab0(const __m128* matrix /* src: GUESS (high) */, const __m128* velocityA /* src: GUESS (low) */, const __m128* velocityB /* src: GUESS (low) */, __m128* velocity /* src: GUESS (low) */) {
+    __m128 angVelA = velocityA[1];
+    __m128 angVelB = velocityB[1];
+    __m128 m10 = matrix[0x10];
+    __m128 m11 = matrix[0x11];
+    __m128 m12 = matrix[0x12];
 
     __m128 diff = _mm_sub_ps(velocityA[0], velocityB[0]);
 
@@ -19,15 +20,15 @@ extern "C" void sub_140c27ab0(const __m128* a1, const __m128* velocityA /* src: 
 
     __m128 r1 = _mm_add_ps(
         _mm_add_ps(
-            _mm_mul_ps(_mm_shuffle_ps(v1, v1, 0x55), a1[1]),
-            _mm_mul_ps(_mm_shuffle_ps(v1, v1, 0x00), a1[0])),
-        _mm_mul_ps(_mm_shuffle_ps(v1, v1, 0xAA), a1[2]));
+            _mm_mul_ps(_mm_shuffle_ps(angVelA, angVelA, 0x55), matrix[1]),
+            _mm_mul_ps(_mm_shuffle_ps(angVelA, angVelA, 0x00), matrix[0])),
+        _mm_mul_ps(_mm_shuffle_ps(angVelA, angVelA, 0xAA), matrix[2]));
 
     __m128 r2 = _mm_add_ps(
         _mm_add_ps(
-            _mm_mul_ps(_mm_shuffle_ps(v3, v3, 0x55), a1[9]),
-            _mm_mul_ps(_mm_shuffle_ps(v3, v3, 0x00), a1[8])),
-        _mm_mul_ps(_mm_shuffle_ps(v3, v3, 0xAA), a1[10]));
+            _mm_mul_ps(_mm_shuffle_ps(angVelB, angVelB, 0x55), matrix[9]),
+            _mm_mul_ps(_mm_shuffle_ps(angVelB, angVelB, 0x00), matrix[8])),
+        _mm_mul_ps(_mm_shuffle_ps(angVelB, angVelB, 0xAA), matrix[10]));
 
     __m128 r3 = _mm_add_ps(
         _mm_add_ps(

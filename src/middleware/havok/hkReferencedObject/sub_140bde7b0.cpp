@@ -85,7 +85,7 @@ extern "C" int BShkbHkxDB_Request_c5230(long long* id, long long* out, unsigned 
 extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long node, unsigned int selector);  // 140bc8620
 extern "C" bool sub_140be5130(long long* handle, void* graph, Struct_140bde7b0* list, hkbCharacter* character, void* events, void* variables, long long* characterProperties);
 extern "C" void* hkbSymbolLinker_link(void* a, unsigned long long* src, int n);  // 140c01090
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* dirPath, const void* src, char* outPath);  // 140ec0e50
 extern "C" bool BSResource_NormalizePath(const char* src, char* dst, char flag);  // 140ec1280
 extern "C" void* BSResource_ID_ctor(long long* self, const void* arg);  // 140ed3e80
 
@@ -178,74 +178,75 @@ struct PathBuf {
 
 struct Opaque_140bde7b0_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140bde7b0_a6;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140bde7b0(hkbBehaviorGraph* graph /* src: GUESS (medium) */, Struct_140bde7b0* list /* src: GUESS (medium) */, const char* a3, hkbCharacter* character /* src: GUESS (medium) */, Opaque_140bde7b0_a5* events /* src: GUESS (medium) */, Opaque_140bde7b0_a6* variables /* src: GUESS (medium) */) {
-    Sub46 v46;
-    void* v39 = &v46;
-    (void)v39;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_140bde7b0(hkbBehaviorGraph* graph /* src: GUESS (medium) */, Struct_140bde7b0* list /* src: GUESS (medium) */, const char* projectDir /* src: GUESS (low) */, hkbCharacter* character /* src: GUESS (medium) */, Opaque_140bde7b0_a5* events /* src: GUESS (medium) */, Opaque_140bde7b0_a6* variables /* src: GUESS (medium) */) {
+    Sub46 linkTable;
+    void* linkTarget = &linkTable;
+    (void)linkTarget;
 
-    // (fix: the +0x20 member was a separate local v51[3]; sub_140adb640 destroyed the stack slot after v46 instead)
-    hkCachedHashMap_ctor_b5560(v46.member);
+    // (fix: the +0x20 member was a separate local v51[3]; sub_140adb640 destroyed the stack slot after linkTable instead)
+    hkCachedHashMap_ctor_b5560(linkTable.member);
 
-    HandleGuard v38;
-    FixedStrBuf v58;
-    FixedStrBuf v55;
+    HandleGuard handleGuard;
+    FixedStrBuf resolvedPath;
+    FixedStrBuf normalizedPath;
 
-    uint64_t p2 = (uint64_t)(**(uint64_t***)&(void*)((hkbCharacterData*)(*(uint64_t*)&character->setup->data))->stringData);
-    (void)p2;
+    uint64_t stringsPtr = (uint64_t)(**(uint64_t***)&(void*)((hkbCharacterData*)(*(uint64_t*)&character->setup->data))->stringData);
+    (void)stringsPtr;
     const void* masked = (const void*)(*(uint64_t*)&(unsigned long long)((hkbCharacterStringData*)(*(uint64_t*)&((Struct_140bde7b0_x40*)(*(uint64_t*)&character->setup->data))->unk98))->behaviorFilename._data & ~1ULL);
-    BShkbUtils_BuildResourcePath(a3, masked, v58.buf);
+    BShkbUtils_BuildResourcePath(projectDir, masked, resolvedPath.buf);
 
-    const char* s1 = v58.data ? v58.data : str_Empty_19;
-    if (!BSResource_NormalizePath(s1, v55.buf, 1)) {
-        const char* s2 = v58.data ? v58.data : str_Empty_19;
-        BSString_Assign_9ebc0(v55.buf, s2, 0);
+    const char* s1 = resolvedPath.data ? resolvedPath.data : str_Empty_19;
+    if (!BSResource_NormalizePath(s1, normalizedPath.buf, 1)) {
+        const char* s2 = resolvedPath.data ? resolvedPath.data : str_Empty_19;
+        BSString_Assign_9ebc0(normalizedPath.buf, s2, 0);
     }
 
-    char* d1 = v55.data;
-    uint32_t idx1 = v55.length() - 1;
+    char* d1 = normalizedPath.data;
+    uint32_t idx1 = normalizedPath.length() - 1;
     if (d1) {
-        if (idx1 < v55.length()) {
+        if (idx1 < normalizedPath.length()) {
             d1[idx1] = 't';
-            d1 = v55.data;
+            d1 = normalizedPath.data;
         }
     }
     if (!d1)
         d1 = str_Empty_19;
 
-    PathBuf v61;
-    BShkbHkxDB_NameContext_ctor(v61.buf, d1);
-    long long v52[2];
-    BSResource_ID_ctor(v52, v61.ptr);
+    PathBuf nameCtxA;
+    BShkbHkxDB_NameContext_ctor(nameCtxA.buf, d1);
+    long long idA[2];
+    BSResource_ID_ctor(idA, nameCtxA.ptr);
 
-    OutArg v40;
-    v40.f0 = 0;
-    v40.f8 = 0x100;
-    v40.fa = 0;
-    if (BShkbHkxDB_Request_c5230(v52, &v38.val, 0, 0, (long long)&v40)) {
-        char* d2 = v55.data;
-        uint32_t idx2 = v55.length() - 1;
+    OutArg reqArgsA;
+    reqArgsA.f0 = 0;
+    reqArgsA.f8 = 0x100;
+    reqArgsA.fa = 0;
+    if (BShkbHkxDB_Request_c5230(idA, &handleGuard.val, 0, 0, (long long)&reqArgsA)) {
+        char* d2 = normalizedPath.data;
+        uint32_t idx2 = normalizedPath.length() - 1;
         if (d2) {
-            if (idx2 < v55.length()) {
+            if (idx2 < normalizedPath.length()) {
                 d2[idx2] = 'x';
-                d2 = v55.data;
+                d2 = normalizedPath.data;
             }
         }
         if (!d2)
             d2 = str_Empty_19;
 
-        PathBuf v63;
-        BShkbHkxDB_NameContext_ctor(v63.buf, d2);
-        long long v53[2];
-        BSResource_ID_ctor(v53, v63.ptr);
+        PathBuf nameCtxB;
+        BShkbHkxDB_NameContext_ctor(nameCtxB.buf, d2);
+        long long idB[2];
+        BSResource_ID_ctor(idB, nameCtxB.ptr);
 
-        OutArg v43;
-        v43.f0 = 0;
-        v43.f8 = 0x100;
-        v43.fa = 0;
-        BShkbHkxDB_Request_c5230(v53, &v38.val, 0, 0, (long long)&v43);
+        OutArg reqArgsB;
+        reqArgsB.f0 = 0;
+        reqArgsB.f8 = 0x100;
+        reqArgsB.fa = 0;
+        BShkbHkxDB_Request_c5230(idB, &handleGuard.val, 0, 0, (long long)&reqArgsB);
     }
 
-    if (sub_140be5130(&v38.val, graph, list, character, events, variables, &v46.f0)) {
+    if (sub_140be5130(&handleGuard.val, graph, list, character, events, variables, &linkTable.f0)) {
         uint32_t count = list->unk18;
         for (uint32_t i = 0; i < count; ++i) {
             Struct_140bde7b0_item* item = (Struct_140bde7b0_item*)((char**)list->unk08)[i];
@@ -258,14 +259,14 @@ extern "C" void* sub_140bde7b0(hkbBehaviorGraph* graph /* src: GUESS (medium) */
             if (!sub2)
                 continue;
 
-            v39 = nullptr;
+            linkTarget = nullptr;
             RefObj* r1 = (RefObj*)hkbSymbolLinker_link(variables, (unsigned long long*)sub2->unk30, sub2->unk38);
-            v39 = r1;
+            linkTarget = r1;
             RefObj* r2 = (RefObj*)hkbSymbolLinker_link(events, (unsigned long long*)sub2->unk10, sub2->unk18);
             if (r1 && r1 != r2)
                 hkReferencedObject_RemoveReference(r1);
-            v39 = r2;
-            RefObj* r3 = (RefObj*)hkbSymbolLinker_link(&v46.f0, (unsigned long long*)sub2->unk40, sub2->unk48);
+            linkTarget = r2;
+            RefObj* r3 = (RefObj*)hkbSymbolLinker_link(&linkTable.f0, (unsigned long long*)sub2->unk40, sub2->unk48);
             if (r2 && r2 != r3)
                 hkReferencedObject_RemoveReference(r2);
             if (r3)
@@ -276,13 +277,13 @@ extern "C" void* sub_140bde7b0(hkbBehaviorGraph* graph /* src: GUESS (medium) */
     }
 
     void* result = nullptr;
-    hkbCharacterSetup* p50 = character->setup;
-    if (p50) {
-        hkbCharacterData* p40 = p50->data;
-        if (p40) {
-            hkbCharacterStringData* p98 = p40->stringData;
+    hkbCharacterSetup* characterSetup = character->setup;
+    if (characterSetup) {
+        hkbCharacterData* charData = characterSetup->data;
+        if (charData) {
+            hkbCharacterStringData* p98 = charData->stringData;
             if (p98) {
-                result = hkbSymbolLinker_link(&v46.f0, (unsigned long long*)p98->characterPropertyNames.data, p98->characterPropertyNames.size);
+                result = hkbSymbolLinker_link(&linkTable.f0, (unsigned long long*)p98->characterPropertyNames.data, p98->characterPropertyNames.size);
             }
         }
     }

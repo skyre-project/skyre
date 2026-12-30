@@ -6,7 +6,8 @@ extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_collectNodes(void
 extern "C" char DAT_1420bce08[];
 
 struct Opaque_1411357f0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_1411357f0(Opaque_1411357f0_a1* a1, int firstNode /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_1411357f0(Opaque_1411357f0_a1* bvh /* src: GUESS (medium) */, int firstNode /* src: GUESS (medium) */) {
     struct Rec {
         void* p;
         unsigned int u;
@@ -15,10 +16,10 @@ extern "C" unsigned int sub_1411357f0(Opaque_1411357f0_a1* a1, int firstNode /* 
     rec.p = 0;
     rec.u = 0;
     rec.v = 0x80000000;
-    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_collectNodes(a1, firstNode, 0, &rec);
-    unsigned int v2 = rec.u;
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_collectNodes(bvh, firstNode, 0, &rec);
+    unsigned int resultCount = rec.u;
     rec.u = 0;
     if (rec.v >= 0)
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(rec.p, (unsigned int)(rec.v & 0x3fffffff) << 2);
-    return v2;
+    return resultCount;
 }

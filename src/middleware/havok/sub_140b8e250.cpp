@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140b8e250_a2) == 0x10, "Struct_140b8e250_a2 layout")
 }
 extern "C" long long hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree(void* a, void* b, unsigned long long c, void* d);  // 140b8fb70
 extern "C" char DAT_1419f6880[];
-extern "C" long long sub_140b8e250(__m128* moppCode /* src: GUESS (medium) */, __m128* a2, long long query /* src: GUESS (medium) */, long long a4) {
+extern "C" long long sub_140b8e250(__m128* moppCode /* src: GUESS (medium) */, __m128* queryPt /* src: GUESS (medium) */, long long query /* src: GUESS (medium) */, long long queryCtx /* src: GUESS (medium) */) {
     struct Frame {
         long long v10;
         __m128i si;
@@ -49,14 +49,14 @@ extern "C" long long sub_140b8e250(__m128* moppCode /* src: GUESS (medium) */, _
     unsigned long long unk20 = ((Struct_140b8e250_a1*)moppCode)->unk20;
     f.v10 = 0;
     f.v14 = *(int*)&inv;
-    f.v15 = a4;
+    f.v15 = queryCtx;
     f.si = _mm_load_si128((const __m128i*)DAT_1419f6880);
     f.v12[0] = _mm_setzero_ps();
     __m128 scaled = _mm_mul_ss(_mm_set_ss(inv), _mm_set_ss(16777216.0f));
     f.v12[1] = _mm_shuffle_ps(scaled, scaled, 0);
-    __m128 offset = _mm_sub_ps(*a2, moppCode[1]);
+    __m128 offset = _mm_sub_ps(*queryPt, moppCode[1]);
     __m128 scaledOffset = _mm_add_ps(offset, offset);
     f.v16 = _mm_shuffle_ps(scaledOffset, _mm_unpackhi_ps(scaledOffset, f.v16), 0xC4);
-    ((Struct_140b8e250_v16*)(&f.v16))->unk0C = ((Struct_140b8e250_a2*)a2)->unk0C * 2.0f;
+    ((Struct_140b8e250_v16*)(&f.v16))->unk0C = ((Struct_140b8e250_a2*)queryPt)->unk0C * 2.0f;
     return hkpMoppUsingFloatAabbVirtualMachine_queryMoppTree(f.v13, &f.v10, unk20, f.v12);
 }

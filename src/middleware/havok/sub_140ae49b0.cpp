@@ -10,17 +10,17 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned int);
 extern "C" void hkStringPtr_dtor(void*);  // 140aa77d0
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkbNamedStringEventPayload* sub_140ae49b0(hkbNamedStringEventPayload* a1, char a2) {
-    hkStringPtr_dtor(&a1->data);
-    hkStringPtr_dtor(&a1->name);
-    *(void**)a1 = hkBaseObject_vftable;
-    if (!(a2 & 1))
-        return a1;
-    if (a2 & 4) {
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x20);
-        return a1;
+extern "C" hkbNamedStringEventPayload* sub_140ae49b0(hkbNamedStringEventPayload* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    hkStringPtr_dtor(&self->data);
+    hkStringPtr_dtor(&self->name);
+    *(void**)self = hkBaseObject_vftable;
+    if (!(deleteFlags & 1))
+        return self;
+    if (deleteFlags & 4) {
+        ((void (*)(void*, int))crt_global_delete)(self, 0x20);
+        return self;
     }
-    unsigned short w = a1->memSizeAndFlags;
+    unsigned short w = self->memSizeAndFlags;
     unsigned int n;
     if (w == 0xFFFF)
         n = 0x20;
@@ -28,6 +28,6 @@ extern "C" hkbNamedStringEventPayload* sub_140ae49b0(hkbNamedStringEventPayload*
         n = w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(a1, n);
-    return a1;
+    obj->blockFree(self, n);
+    return self;
 }

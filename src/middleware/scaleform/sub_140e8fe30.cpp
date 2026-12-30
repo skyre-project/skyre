@@ -76,6 +76,7 @@ inline void Link(char* a1, char* node, unsigned v) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int* sub_140e8fe30(GTessellator* self, GTessellator__ScanChainType* chain, unsigned int* upperBase, unsigned int targetVertex) {
     GTessellator__ScanChainType* currentChain = chain;
     char* curChain;
@@ -91,9 +92,9 @@ extern "C" unsigned int* sub_140e8fe30(GTessellator* self, GTessellator__ScanCha
     unsigned int chainIndex = upperBase[4];
     unsigned int unk10 = ((Struct_140e8fe30_unk220_el*)self->ChainsAbove)[chainIndex].unk10;
     unsigned int unk14 = ((Struct_140e8fe30_unk08*)(void*)chain->monotone)->unk14;
-    char* v14 = GTessellator_startMonotone_92f80((char*)self, 0);
+    char* newMonotone = GTessellator_startMonotone_92f80((char*)self, 0);
     Struct_140e900e0* headMonotone = (Struct_140e900e0*)(void*)chain->monotone;
-    *(B32*)v14 = *(B32*)headMonotone;
+    *(B32*)newMonotone = *(B32*)headMonotone;
     Struct_140e8fe30_v16* clearedMonotone = (Struct_140e8fe30_v16*)(void*)chain->monotone;
     clearedMonotone->unk00 = 0;
     clearedMonotone->unk08 = 0xFFFFFFFFFFFFFFFFull;
@@ -116,9 +117,9 @@ extern "C" unsigned int* sub_140e8fe30(GTessellator* self, GTessellator__ScanCha
                 if (unk10 != 0xFFFFFFFFu) Link((char*)self, unk08, unk10 & 0xBFFFFFFFu);
             }
         } else {
-            *(void**)&currentChain->monotone = v14;
-            if (lowerVertex != 0xFFFFFFFFu) Link((char*)self, v14, lowerVertex | 0x40000000u);
-            if (unk10 != 0xFFFFFFFFu) Link((char*)self, v14, unk10 & 0xBFFFFFFFu);
+            *(void**)&currentChain->monotone = newMonotone;
+            if (lowerVertex != 0xFFFFFFFFu) Link((char*)self, newMonotone, lowerVertex | 0x40000000u);
+            if (unk10 != 0xFFFFFFFFu) Link((char*)self, newMonotone, unk10 & 0xBFFFFFFFu);
         }
         if (style != unk14 || !(void*)currentChain->monotone) {
             if (*(unsigned char*)(style + (char*)self->VisibleStyles)) {

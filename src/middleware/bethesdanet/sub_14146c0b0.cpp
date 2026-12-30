@@ -26,18 +26,18 @@ extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_14146c0b0(void** a1) {
-    Struct_14146c0b0_p* p = (Struct_14146c0b0_p*)a1[1];
+extern "C" void sub_14146c0b0(void** self /* src: GUESS (high) */) {
+    Struct_14146c0b0_p* p = (Struct_14146c0b0_p*)self[1];
     if (p) {
         void* cs = &p->unk10;
         ((void (*)(void*))bnet_CriticalSection_Lock)(cs);
-        if (a1[0]) {
-            void* o = a1[0];
+        if (self[0]) {
+            void* o = self[0];
             (*(void (**)(void*))(*(char**)o + 0x10))(o);
         }
-        a1[0] = 0;
+        self[0] = 0;
         ((void (*)(void*))bnet_CriticalSection_Unlock)(cs);
-        Struct_14146c0b0_obj* obj = (Struct_14146c0b0_obj*)a1[1];
+        Struct_14146c0b0_obj* obj = (Struct_14146c0b0_obj*)self[1];
         long old = _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1);
         if (old - 1 <= 0) {
             if (obj) {
@@ -48,6 +48,6 @@ extern "C" void sub_14146c0b0(void** a1) {
                 }
             }
         }
-        a1[1] = 0;
+        self[1] = 0;
     }
 }

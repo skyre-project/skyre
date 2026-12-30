@@ -57,6 +57,7 @@ struct CleanupGuard {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_1405f4380(Struct_1405f4380_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, Struct_1405f4380_a4* request /* src: GUESS (medium) */) {
     if (((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F == 0) {
         BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 0x30);
@@ -88,12 +89,12 @@ extern "C" long long sub_1405f4380(Struct_1405f4380_a1* self /* src: GUESS (medi
     messageText.n = 0;
     char* src2 = o.p2 ? o.p2 : str_Empty_19;
     BSString_Set_0d710(&messageText, src2, 0);
-    long long v11 = (*(long long (**)(long long, void*, void*))request)(
+    long long platformHandle = (*(long long (**)(long long, void*, void*))request)(
         g_pBSPlatform_BSBethesdaPlatform + request->unk08, contentId, fobj);
-    long long result = v11;
-    if (v11 == -1)
+    long long result = platformHandle;
+    if (platformHandle == -1)
         BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
     else
-        BNETRequestList_AddWithText(&self->unk08, requestCode, srcName, v11, srcName);
+        BNETRequestList_AddWithText(&self->unk08, requestCode, srcName, platformHandle, srcName);
     return result;
 }

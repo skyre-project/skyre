@@ -80,6 +80,7 @@ inline unsigned char cmpConverted(unsigned char* obj, char* ctx, bool objFirst, 
 }
 }
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned char sub_140d0d0d0(GASValue* self, GASEnvironment* environment, GASValue* object /* src: GUESS (low) */) {
     unsigned char t1 = ((unsigned char*)self)[0];
     bool isEmpty = t1 <= 1 || t1 == 0xa;
@@ -93,17 +94,17 @@ extern "C" unsigned char sub_140d0d0d0(GASValue* self, GASEnvironment* environme
     case 3: {
         if (isObjLike(t2))
             return cmpConverted((unsigned char*)object, (char*)environment, false, (unsigned char*)self);
-        double v23 = GASValue_ToNumber(object, (char*)environment);
+        double rhsNumber = GASValue_ToNumber(object, (char*)environment);
         double numberValue = *(double*)(long long*)&self->unk08;
         bool nan1 = Scaleform_GFx_NumberUtil_IsNaN(numberValue) != 0;
         if (nan1) {
-            if (Scaleform_GFx_NumberUtil_IsNaN(v23))
+            if (Scaleform_GFx_NumberUtil_IsNaN(rhsNumber))
                 return 1;
             return 0;
         }
-        if (Scaleform_GFx_NumberUtil_IsNaN(v23))
+        if (Scaleform_GFx_NumberUtil_IsNaN(rhsNumber))
             return 0;
-        return numberValue == v23;
+        return numberValue == rhsNumber;
     }
     case 4:
         if (t2 == 3)

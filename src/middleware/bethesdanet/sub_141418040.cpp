@@ -14,7 +14,7 @@ struct Struct_141418040_a1 {
 static_assert(sizeof(Struct_141418040_a1) == 0x14, "Struct_141418040_a1 layout");
 }
 
-extern "C" long long* std_make_shared_bnet_Subscription_17aa0(void* out, void* p2, long long* a2, long long counter, unsigned short* p5, short* p6, short* p7);  // 141417aa0
+extern "C" long long* std_make_shared_bnet_Subscription_17aa0(void* out, void* p2, long long* a2, long long counter, unsigned short* system, short* message, short* version);  // 141417aa0
 extern "C" long long bnet_DeleteSubscriptionHolder(void* p);  // 141417720
 extern "C" void bnet_std_Functional_assign_17e00(void* target, void* pp);  // 141417e00
 extern "C" void* (*DAT_143356368)(unsigned int);
@@ -31,7 +31,8 @@ __forceinline void relref(volatile long* v) {
 }
 }
 
-extern "C" void* sub_141418040(Struct_141418040_a1* self /* src: GUESS (medium) */, long long* a2, long long counter /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141418040(Struct_141418040_a1* self /* src: GUESS (medium) */, long long* session /* src: GUESS (medium) */, long long counter /* src: GUESS (medium) */) {
     // splitlocal_fix: retail stack record rsp+0x44..0x4c {v12 +0x0, v13 +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x4 + 0x10];
     using slf_v12_t0 = unsigned short;
@@ -44,10 +45,10 @@ extern "C" void* sub_141418040(Struct_141418040_a1* self /* src: GUESS (medium) 
     short anyPort;
     short firstMessageId;
     long long allocatorTag;
-    long long v17[2];
+    long long sharedPair[2];
     long long* newShared;
     long long* subscriptionHolder;
-    long long* v15;
+    long long* holderRef;
     void (*function)(void*);
     volatile long* sharedBlock;
     volatile long* sessionBlock;
@@ -61,7 +62,7 @@ extern "C" void* sub_141418040(Struct_141418040_a1* self /* src: GUESS (medium) 
     ((long long*)self)[1] = 0;
     self->unk10 = 0;
 
-    newShared = std_make_shared_bnet_Subscription_17aa0(v17, &allocatorTag, a2, counter, &anySystemId, &firstMessageId, &anyPort);
+    newShared = std_make_shared_bnet_Subscription_17aa0(sharedPair, &allocatorTag, session, counter, &anySystemId, &firstMessageId, &anyPort);
     subscriptionHolder = (long long*)g_bnet_ModDetails_dtor_pItem(16);
     subscriptionHolder[0] = 0;
     subscriptionHolder[1] = 0;
@@ -69,16 +70,16 @@ extern "C" void* sub_141418040(Struct_141418040_a1* self /* src: GUESS (medium) 
     subscriptionHolder[1] = newShared[1];
     newShared[0] = 0;
     newShared[1] = 0;
-    v15 = subscriptionHolder;
+    holderRef = subscriptionHolder;
     function = (void (*)(void*))bnet_DeleteSubscriptionHolder;
-    bnet_std_Functional_assign_17e00(self, &v15);
+    bnet_std_Functional_assign_17e00(self, &holderRef);
     if (function)
-        function(v15);
+        function(holderRef);
 
-    sharedBlock = (volatile long*)v17[1];
+    sharedBlock = (volatile long*)sharedPair[1];
     relref(sharedBlock);
 
-    sessionBlock = (volatile long*)a2[1];
+    sessionBlock = (volatile long*)session[1];
     relref(sessionBlock);
 
     return self;

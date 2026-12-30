@@ -17,7 +17,7 @@ struct CdCollector {
 };
 }
 
-extern "C" long long sub_140b9d2b0(long long a1, long long a2, long long a3) {
+extern "C" long long sub_140b9d2b0(long long character /* src: GUESS (low) */, long long input /* src: GUESS (low) */, long long output /* src: GUESS (low) */) {
     char buf[0x200];
     CdCollector c;
     c.early = kFloat_3p40282e38;
@@ -25,7 +25,7 @@ extern "C" long long sub_140b9d2b0(long long a1, long long a2, long long a3) {
     c.buf = buf;
     c.cap = 0x80000008;
     c.count = 0;
-    long long result = hkpCharacterProxy_checkSupport(a1, a2, a3, &c);
+    long long result = hkpCharacterProxy_checkSupport(character, input, output, &c);
     c.vt = hkpAllCdPointCollector_vftable;
     c.count = 0;
     if (c.cap >= 0) {

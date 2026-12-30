@@ -26,14 +26,14 @@ struct Struct_140c7a200_self {
 };
 static_assert(sizeof(Struct_140c7a200_self) == 0x48, "Struct_140c7a200_self layout");
 }
-extern "C" __int64 sub_140c7a200(hkpBoxBoxAgent* a1, __int64 a2) {
-    hkpBoxBoxAgent* self = a1;
+extern "C" __int64 sub_140c7a200(hkpBoxBoxAgent* agent /* src: GUESS (medium) */, __int64 collisionCtx /* src: GUESS (medium) */) {
+    hkpBoxBoxAgent* self = agent;
     int i = 0;
     if ((((Struct_140c7a200_self_2*)self)->unk41)) {
         char* p = (char*)&(*(unsigned char(*)[31])((Struct_140c7a200_self_2*)self)->unk22);
         do {
             hkpContactMgr* o = (hkpContactMgr*)self->contactMgr;
-            o->removeContactPointImpl(*(unsigned short*)p, (void*)a2);
+            o->removeContactPointImpl(*(unsigned short*)p, (void*)collisionCtx);
             p += 4;
             i++;
         } while (i < (int)(unsigned char)(((Struct_140c7a200_self_2*)self)->unk41));

@@ -9,22 +9,23 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void hkpConstraintInstance_dtor_63740(hkpConstraintInstance*);  // 140b63740
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" __int64 sub_140b51d50(hkpConstraintInstance* self, char a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" __int64 sub_140b51d50(hkpConstraintInstance* self, char flags /* src: GUESS (high) */) {
     hkpConstraintInstance_dtor_63740(self);
-    if (!(a2 & 1))
+    if (!(flags & 1))
         return ((__int64)self);
-    if (a2 & 4) {
+    if (flags & 4) {
         ((void (*)(__int64, unsigned))crt_global_delete)((__int64)self, 0x70);
         return ((__int64)self);
     }
-    unsigned short v4 = self->memSizeAndFlags;
-    unsigned v5;
-    if (v4 == 0xFFFF)
-        v5 = 0x70;
+    unsigned short sizeField = self->memSizeAndFlags;
+    unsigned allocSize;
+    if (sizeField == 0xFFFF)
+        allocSize = 0x70;
     else
-        v5 = v4;
+        allocSize = sizeField;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v5);
+    obj->blockFree(self, allocSize);
     return ((__int64)self);
 }

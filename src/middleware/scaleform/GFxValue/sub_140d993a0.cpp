@@ -19,6 +19,7 @@ static_assert(sizeof(Struct_140d993a0_v6) == 0x25E8, "Struct_140d993a0_v6 layout
 extern "C" void sub_140e538a0(char* a, char* b);
 extern "C" long long GRefCountNTSImpl_Release(char* a);  // 140cf3270
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d993a0(GFxEditTextCharacter* self, char* text /* src: GUESS (low) */) {
     Struct_140d8f0a0* result = (Struct_140d8f0a0*)self->unk118;
     Struct_140d8f7e0* unk180 = result->unk180;
@@ -27,9 +28,9 @@ extern "C" long long sub_140d993a0(GFxEditTextCharacter* self, char* text /* src
         if (unk28) {
             ++unk28->unk08;
             sub_140e538a0((char*)unk28, text);
-            Struct_140d993a0_v6* v6 = (Struct_140d993a0_v6*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
-            if (v6)
-                v6->unk25E0 |= 0x400u;
+            Struct_140d993a0_v6* movieRoot = (Struct_140d993a0_v6*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
+            if (movieRoot)
+                movieRoot->unk25E0 |= 0x400u;
             return GRefCountNTSImpl_Release((char*)unk28);
         }
     }

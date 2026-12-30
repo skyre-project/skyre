@@ -67,18 +67,18 @@ struct ParseContext {
 }  // namespace
 
 extern "C" bool sub_1413e82a0(
-    ParseContext* a1,
+    ParseContext* context /* src: GUESS (medium) */,
     const char* path /* src: GUESS (medium) */,
     void (*a3)(void*, unsigned long long, uint64_t*, char*),
-    TargetVec* a4,
-    bool a5,
-    bool a6) {
+    TargetVec* items /* src: GUESS (medium) */,
+    bool optional /* src: GUESS (medium) */,
+    bool allowNull /* src: GUESS (medium) */) {
     FixedVec vec;
-    unsigned err = bnet_Json_CollectElements_4(a1->json, (void*)path, &vec);
+    unsigned err = bnet_Json_CollectElements_4(context->json, (void*)path, &vec);
     if (!err) {
-        size_t cap = (a4->begin == a4->end) ? 4 : static_cast<size_t>(a4->cap - a4->begin);
+        size_t cap = (items->begin == items->end) ? 4 : static_cast<size_t>(items->cap - items->begin);
         if (vec.size > cap) {
-            std_vector_reserve_05e80(a4, vec.size);
+            std_vector_reserve_05e80(items, vec.size);
         }
         void** cur = vec.inline_buf;
         void** finish;
@@ -89,10 +89,10 @@ extern "C" bool sub_1413e82a0(
             finish = vec.inline_buf + vec.size;
         }
         for (; cur != finish; ++cur) {
-            FixedVector_emplace_back_04d50(a4);
-            unsigned long long item = sub_141404390((char*)a4);
-            a3(*cur, item, a1->err, a1->err_buf);
-            if (*a1->err != 0) {
+            FixedVector_emplace_back_04d50(items);
+            unsigned long long item = sub_141404390((char*)items);
+            a3(*cur, item, context->err, context->err_buf);
+            if (*context->err != 0) {
                 return false;
             }
         }
@@ -100,28 +100,28 @@ extern "C" bool sub_1413e82a0(
     }
 
     if (err == 0x22) {
-        if (!a6) {
-            FixedText512_Format(a1->err_buf, "%s: \"%s\" was null in JSON", a1->name, path);
-            *a1->err = 0x1000000010002ULL;
+        if (!allowNull) {
+            FixedText512_Format(context->err_buf, "%s: \"%s\" was null in JSON", context->name, path);
+            *context->err = 0x1000000010002ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", a1->err_buf + 0x10);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", context->err_buf + 0x10);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", a1->err_buf + 0x10);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", context->err_buf + 0x10);
                 }
             }
         }
     } else {
-        if (!a5) {
-            FixedText512_Format(a1->err_buf, "%s: \"%s\" not found in JSON", a1->name, path);
-            *a1->err = 0x1000000010001ULL;
+        if (!optional) {
+            FixedText512_Format(context->err_buf, "%s: \"%s\" not found in JSON", context->name, path);
+            *context->err = 0x1000000010001ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1->name, path);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", context->name, path);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1->name, path);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", context->name, path);
                 }
             }
         }

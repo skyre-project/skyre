@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_140b1d200_v) == 0x10, "Struct_140b1d200_v layout");
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" char* sub_140b1d200(hkbMessageLog* a1) {
-    a1->maxMessages = 0x7FFFFFFF;
+extern "C" char* sub_140b1d200(hkbMessageLog* self /* src: GUESS (high) */) {
+    self->maxMessages = 0x7FFFFFFF;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140b1d200_v* v = (Struct_140b1d200_v*)obj->blockAlloc(0x10);
@@ -29,9 +29,9 @@ extern "C" char* sub_140b1d200(hkbMessageLog* a1) {
         v->unk00 = 0;
         v->unk08 = 0;
         v->unk0C = 0x80000000;
-        a1->messages = v;
+        self->messages = v;
     } else {
-        *(unsigned long long*)&a1->messages = 0;
+        *(unsigned long long*)&self->messages = 0;
     }
-    return (char*)a1;
+    return (char*)self;
 }

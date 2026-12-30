@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_140d08590_unk20) == 0x10, "Struct_140d08590_unk20 la
 }
 extern "C" unsigned char GEvent_Wait(char* t, int timeout);  // 140d769d0
 
-extern "C" GFxResource* sub_140d08590(GFxResourceLib__ResourceSlot* a1) {
-    GEvent_Wait((char*)((Struct_140d08590_a1*)a1)->unk40, -1);
-    if (a1->pResource)
-        _InterlockedExchangeAdd((volatile long*)((Struct_140d08590_unk20*)a1->pResource)->unk08, 1);
-    return (GFxResource*)a1->pResource;
+extern "C" GFxResource* sub_140d08590(GFxResourceLib__ResourceSlot* resourceSlot /* src: GUESS (high) */) {
+    GEvent_Wait((char*)((Struct_140d08590_a1*)resourceSlot)->unk40, -1);
+    if (resourceSlot->pResource)
+        _InterlockedExchangeAdd((volatile long*)((Struct_140d08590_unk20*)resourceSlot->pResource)->unk08, 1);
+    return (GFxResource*)resourceSlot->pResource;
 }

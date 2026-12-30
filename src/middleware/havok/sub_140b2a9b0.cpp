@@ -20,19 +20,20 @@ extern "C" char DAT_141820b98[];
 extern "C" DWORD DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkbDefaultRaycastInterface* sub_140b2a9b0(hkbDefaultRaycastInterface* self, char a2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkbDefaultRaycastInterface* sub_140b2a9b0(hkbDefaultRaycastInterface* self, char deleteFlags /* src: GUESS (high) */) {
     ((Struct_140b2a9b0_self*)self)->unk10 = hkaRaycastInterface_vftable;
     *(void**)self = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
+    if ((deleteFlags & 1) == 0)
         return self;
-    if ((a2 & 4) != 0) {
+    if ((deleteFlags & 4) != 0) {
         ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x28);
         return self;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v4 = (w == 0xFFFF) ? 0x28u : (unsigned int)w;
+    unsigned int allocSize = (w == 0xFFFF) ? 0x28u : (unsigned int)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    obj->blockFree(self, v4);
+    obj->blockFree(self, allocSize);
     return self;
 }

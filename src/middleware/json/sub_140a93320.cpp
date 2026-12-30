@@ -21,8 +21,8 @@ struct Writer {
 }
 extern "C" void Json_StyledWriter_writeIndent(Writer* self);  // 140a93630: writeIndent
 
-extern "C" void sub_140a93320(Writer* self /* src: GUESS (medium) */, Struct_140a93320_a2* a2) {
-    const char** holder = (const char**)a2->unk10;
+extern "C" void sub_140a93320(Writer* self /* src: GUESS (medium) */, Struct_140a93320_a2* comment /* src: GUESS (medium) */) {
+    const char** holder = (const char**)comment->unk10;
     if (holder && *holder) {
         self->doc += "\n";
         Json_StyledWriter_writeIndent(self);

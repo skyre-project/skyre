@@ -16,7 +16,7 @@ extern "C" void* DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" unsigned int ReadPackedInt(char* self);  // 140c68470
-extern "C" unsigned int hkBinaryTagfileReader_ReadPackedInt32(char* a1);  // 140c685d0
+extern "C" unsigned int hkBinaryTagfileReader_ReadPackedInt32(char* archive);  // 140c685d0
 extern "C" void* Reader_readString(char* reader);  // 140c6a500
 
 namespace {

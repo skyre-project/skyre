@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_140d7dba0_a2) == 0x10, "Struct_140d7dba0_a2 layout")
 }
 typedef void* (*Fn_140d7dba0)(void*, void*, void*);
 
-extern "C" void* sub_140d7dba0(GFxDataAllocator* self, Struct_140d7dba0_a2* a2) {
+extern "C" void* sub_140d7dba0(GFxDataAllocator* self, Struct_140d7dba0_a2* allocRequest /* src: GUESS (medium) */) {
     GMemoryHeap* obj = self->pHeap;
     void** vt = *(void***)obj;
-    void** r = (void**)((Fn_140d7dba0)vt[0x50 / 8])(obj, &a2->unk08, nullptr);
+    void** r = (void**)((Fn_140d7dba0)vt[0x50 / 8])(obj, &allocRequest->unk08, nullptr);
     if (r) {
         *r = self->pAllocations;
         *(void**)&self->pAllocations = r;

@@ -62,10 +62,11 @@ inline void HFree(void* p) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d42820(GFxMovieRoot* self, Struct_140d3db60* pentry) {
     if (!pentry) return 0;
     int index = 0;
-    unsigned long long v15 = 0;
+    unsigned long long lowerStr = 0;
     unsigned long long longPrefix;
     unsigned long long shortPrefix;
     char matches = 0;
@@ -73,9 +74,9 @@ extern "C" long long sub_140d42820(GFxMovieRoot* self, Struct_140d3db60* pentry)
     char cleanupFlags;
     if (GString_GetLength(&pentry->unk10) &&
         (((unsigned char)((GString__DataDesc*)(pentry->unk10 & ~3ULL))->Data[0] - 0x49) & 0xdf) == 0) {
-        GString_ToLower(&pentry->unk10, &v15);
+        GString_ToLower(&pentry->unk10, &lowerStr);
         cleanupFlags = 1;
-        unsigned long long prefixData = *(unsigned long long*)GString_Substring(&v15, (void**)&shortPrefix, 0, 6) & ~3ULL;
+        unsigned long long prefixData = *(unsigned long long*)GString_Substring(&lowerStr, (void**)&shortPrefix, 0, 6) & ~3ULL;
         bool match = false;
         for (;;) {
             unsigned char c = ((Struct_140d42820_prefixData*)((char*)prefixData + index))->unk0C;
@@ -89,7 +90,7 @@ extern "C" long long sub_140d42820(GFxMovieRoot* self, Struct_140d3db60* pentry)
         if (match) {
             matches = 1;
         } else {
-            unsigned long long* longPrefixPtr = (unsigned long long*)GString_Substring(&v15, (void**)&longPrefix, 0, 8);
+            unsigned long long* longPrefixPtr = (unsigned long long*)GString_Substring(&lowerStr, (void**)&longPrefix, 0, 8);
             cleanupFlags = 3;
             matches = strcmp(((GString__DataDesc*)(*longPrefixPtr & ~3ULL))->Data, "imgps://") == 0 ? 1 : 0;
         }
@@ -104,7 +105,7 @@ extern "C" long long sub_140d42820(GFxMovieRoot* self, Struct_140d3db60* pentry)
             if (_InterlockedExchangeAdd((volatile long*)blk->unk08, -1) == 1) HFree(blk);
         }
         {
-            Struct_140d42820_blk* blk = (Struct_140d42820_blk*)(v15 & ~3ULL);
+            Struct_140d42820_blk* blk = (Struct_140d42820_blk*)(lowerStr & ~3ULL);
             if (_InterlockedExchangeAdd((volatile long*)blk->unk08, -1) == 1) HFree(blk);
         }
     }
@@ -112,7 +113,7 @@ extern "C" long long sub_140d42820(GFxMovieRoot* self, Struct_140d3db60* pentry)
     unsigned long long taskManager;
     char isThreaded;
     if (!GString_GetLength(&pentry->unk10) || matches) {
-        taskManager = v15;
+        taskManager = lowerStr;
         isThreaded = 0;
     } else {
         remainingFlags |= 4;

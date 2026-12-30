@@ -6,7 +6,7 @@
 // sub_140cc33f0: zero a 16-bit slot, fill a 32-byte record via sub_140cc33b0, then forward it to sub_140b34770 with tag 0x13.
 struct hkpCollisionDispatcher;
 struct Rec;
-extern "C" void hkpCollisionDispatcher_registerCollisionAgent(hkpCollisionDispatcher* self, Rec* rec, unsigned p3, unsigned p4);
+extern "C" void hkpCollisionDispatcher_registerCollisionAgent(hkpCollisionDispatcher* self, Rec* rec, unsigned typeA, unsigned typeB);
 extern "C" void sub_140cc33b0(void* p);
 namespace {
 // Struct_140cc36a0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)

@@ -27,13 +27,13 @@ struct Key16 {
     unsigned long long lo, hi;
 };
 
-extern "C" long long sub_140cbf1b0(Struct_140cbf1b0_a1* a1, void* a2, void* a3) {
-    Key16 k = *(Key16*)a2;
-    int idx = hkMapBase_hkDataObject_Handle_int_findKey_669b0(a1, &k);
-    if (idx > a1->unk0C)
+extern "C" long long sub_140cbf1b0(Struct_140cbf1b0_a1* mapObj /* src: GUESS (medium) */, void* keyIn /* src: GUESS (medium) */, void* valueOut /* src: GUESS (medium) */) {
+    Key16 k = *(Key16*)keyIn;
+    int idx = hkMapBase_hkDataObject_Handle_int_findKey_669b0(mapObj, &k);
+    if (idx > mapObj->unk0C)
         return 1;
     long long i = idx;
-    char* base = (char*)a1->unk00;
-    *(int*)a3 = ((Struct_140cbf1b0_base_el*)base)[i].unk10;
+    char* base = (char*)mapObj->unk00;
+    *(int*)valueOut = ((Struct_140cbf1b0_base_el*)base)[i].unk10;
     return 0;
 }

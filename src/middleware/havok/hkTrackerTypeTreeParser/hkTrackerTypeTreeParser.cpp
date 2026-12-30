@@ -30,7 +30,7 @@ struct TokenRange {
 };
 
 }
-extern "C" unsigned char* hkTrackerTypeTreeParser_parseTokens(void* a1, void* str, void* container);
+extern "C" unsigned char* hkTrackerTypeTreeParser_parseTokens(void* okFlag, void* str, void* container);
 extern "C" void* hkTrackerTypeTreeParser_parseType_ba580(TokenRange* tokens, void* cache);
 
 // sub_140ab9c00  name: hkTrackerTypeTreeParser::parseNewType  // src: LE_MAP (?parseNewType@hkTrackerTypeTreeParser@@SAPBVhkTrackerTypeTreeNode@@ABUhkSubString@@AAVhkTrackerTypeTreeCache@@@Z, matched by call graph: the one unmatched caller of a matched callee)

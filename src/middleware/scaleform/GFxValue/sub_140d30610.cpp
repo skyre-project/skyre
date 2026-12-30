@@ -19,14 +19,15 @@ struct ArrHdr {
     unsigned long long size;
 };
 
-extern "C" long long sub_140d30610(ArrHdr* a1) {
-    unsigned long long v1 = a1->size;
-    char* i = a1->data + (v1 << 5) - 32;
-    for (; v1; --v1) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" long long sub_140d30610(ArrHdr* arrHdr /* src: GUESS (high) */) {
+    unsigned long long remaining = arrHdr->size;
+    char* i = arrHdr->data + (remaining << 5) - 32;
+    for (; remaining; --remaining) {
         GASValue_dtor(i);
         i -= 32;
     }
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     Struct_140d30610_vt* vt = (Struct_140d30610_vt*)*(void***)obj;
-    return (*(long long (**)(void*, void*))vt->unk60)(obj, a1->data);
+    return (*(long long (**)(void*, void*))vt->unk60)(obj, arrHdr->data);
 }

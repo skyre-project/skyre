@@ -59,26 +59,27 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" unsigned int hkClass_getObjectSize(char* a);  // 140ab1cb0
 extern "C" unsigned int hkClass_getDescribedVersion(char* a);  // 140ab2140
-extern "C" char* hkDataObject_getClass(char** a1, char* a2);  // 140c5ae00
+extern "C" char* hkDataObject_getClass(char** implRef, char* a2);  // 140c5ae00
 extern "C" void hkDataClass_dtor();  // 140c5b3e0
 extern "C" unsigned int hkDataClass_isNull(char* a);  // 140c5b3f0
 extern "C" void hkDataClass_getName(char* a);  // 140c5b400
 extern "C" void sub_140c5b410(char* a);
-extern "C" unsigned int sub_140c66110(char* a1, void* a2);
+extern "C" unsigned int sub_140c66110(char* a1, void* dataObj);
 
 extern "C" void** DAT_1420bce00;
 extern "C" uint32_t DAT_14325a844;
 
-extern "C" OutPair* sub_140cba850(void*** a1, OutPair* a2, char** a3, Struct_140cba850_a4* a4) {
-    uint64_t v24 = 0;
-    OutPair v25;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" OutPair* sub_140cba850(void*** allocRef /* src: GUESS (low) */, OutPair* resultPair /* src: GUESS (low) */, char** dataObj /* src: GUESS (low) */, Struct_140cba850_a4* copyInfo /* src: GUESS (low) */) {
+    uint64_t classHandle = 0;
+    OutPair pairHandle;
 
     uint8_t flags = 1;
-    char* r1 = hkDataObject_getClass(a3, (char*)&v25);
+    char* r1 = hkDataObject_getClass(dataObj, (char*)&pairHandle);
     bool fail = true;
     if (!hkDataClass_isNull(r1)) {
         flags = 3;
-        char* r2 = hkDataObject_getClass(a3, (char*)&v24);
+        char* r2 = hkDataObject_getClass(dataObj, (char*)&classHandle);
         auto fn400 = reinterpret_cast<void* (*)(char*)>(&hkDataClass_getName);
         if (fn400(r2) != nullptr) {
             fail = false;
@@ -86,31 +87,31 @@ extern "C" OutPair* sub_140cba850(void*** a1, OutPair* a2, char** a3, Struct_140
     }
     auto fn3e0 = reinterpret_cast<void (*)(void*)>(&hkDataClass_dtor);
     if (flags & 2) {
-        fn3e0(&v24);
+        fn3e0(&classHandle);
     }
-    fn3e0(&v25);
+    fn3e0(&pairHandle);
 
     if (!fail) {
-        void** obj = *a1;
+        void** obj = *allocRef;
         Struct_140cba850_vtbl* vtbl = (Struct_140cba850_vtbl*)*obj;
-        char* r3 = hkDataObject_getClass(a3, (char*)&v25);
+        char* r3 = hkDataObject_getClass(dataObj, (char*)&pairHandle);
         auto fn400 = reinterpret_cast<void* (*)(char*)>(&hkDataClass_getName);
-        void* arg2 = fn400(r3);
-        char* rsi = (*reinterpret_cast<char* (**)(void**, void*)>((char*)vtbl->unk20))(*a1, arg2);
-        fn3e0(&v25);
+        void* klassName = fn400(r3);
+        char* rsi = (*reinterpret_cast<char* (**)(void**, void*)>((char*)vtbl->unk20))(*allocRef, klassName);
+        fn3e0(&pairHandle);
         if (rsi) {
-            char* r4 = hkDataObject_getClass(a3, (char*)&v24);
+            char* r4 = hkDataObject_getClass(dataObj, (char*)&classHandle);
             sub_140c5b410(r4);
             hkClass_getDescribedVersion(rsi);
-            fn3e0(&v24);
+            fn3e0(&classHandle);
             unsigned int sz1 = hkClass_getObjectSize(rsi);
-            unsigned int totalSize = sz1 + sub_140c66110(rsi, a3);
+            unsigned int totalSize = sz1 + sub_140c66110(rsi, dataObj);
             void** tls = reinterpret_cast<void**>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
             void* allocObj = tls[11];
             Struct_140cba850_allocVtbl* allocVtbl = (Struct_140cba850_allocVtbl*)*reinterpret_cast<void**>(allocObj);
             char* buf = (*reinterpret_cast<char* (**)(void*, uint64_t)>((char*)allocVtbl->unk08))(allocObj, totalSize);
 
-            ArrData* arr = reinterpret_cast<ArrData*>((char*)&a4->unk10);
+            ArrData* arr = reinterpret_cast<ArrData*>((char*)&copyInfo->unk10);
             if (arr->size == (arr->capAndFlags & 0x3FFFFFFF)) {
                 hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, arr, 0x10);
             }
@@ -121,14 +122,14 @@ extern "C" OutPair* sub_140cba850(void*** a1, OutPair* a2, char** a3, Struct_140
             elem->unk08 = totalSize;
 
             hkString_memSet(buf, nullptr, reinterpret_cast<char*>((uintptr_t)totalSize));
-            v25.first = buf;
-            v25.second = rsi;
-            *a2 = v25;
-            return a2;
+            pairHandle.first = buf;
+            pairHandle.second = rsi;
+            *resultPair = pairHandle;
+            return resultPair;
         }
     }
 
-    a2->first = nullptr;
-    a2->second = nullptr;
-    return a2;
+    resultPair->first = nullptr;
+    resultPair->second = nullptr;
+    return resultPair;
 }

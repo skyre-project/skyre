@@ -3,8 +3,8 @@
 #include "types/Effect.h"
 extern "C" void EffectItem_RecalculateRawCost(Effect* p);  // 140148bf0
 
-extern "C" void sub_140148c90(Effect* self, __int64 a2, float magnitude /* src: GUESS (medium) */, int a4, int a5) {
-    *(__int64*)&self->baseEffect = a2;
+extern "C" void sub_140148c90(Effect* self, __int64 setting /* src: GUESS (medium) */, float magnitude /* src: GUESS (medium) */, int a4, int a5) {
+    *(__int64*)&self->baseEffect = setting;
     EffectItem_RecalculateRawCost(self);
     *(int*)&self->effectItem.area = a5;
     *(float*)self = magnitude;

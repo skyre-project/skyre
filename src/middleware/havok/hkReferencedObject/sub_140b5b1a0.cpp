@@ -5,10 +5,11 @@
 extern "C" void hkpWorld_lock(hkpWorld* a);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
-extern "C" unsigned int sub_140b5b1a0(hkpWorld* a1) {
-    unsigned int v2;
-    hkpWorld_lock(a1);
-    v2 = a1->simulation->collide();
-    hkpWorld_unlock((char*)a1);
-    return v2;
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" unsigned int sub_140b5b1a0(hkpWorld* self /* src: GUESS (high) */) {
+    unsigned int result;
+    hkpWorld_lock(self);
+    result = self->simulation->collide();
+    hkpWorld_unlock((char*)self);
+    return result;
 }

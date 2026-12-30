@@ -25,11 +25,11 @@ struct SharedLockGuard {
 };
 }
 
-extern "C" void** sub_141308bb0(Struct_141308bb0_a1* a1, void** a2) {
-    void* lock = (void*)((uintptr_t)a1 + 0x18);
+extern "C" void** sub_141308bb0(Struct_141308bb0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
+    void* lock = (void*)((uintptr_t)self + 0x18);
     SharedLockGuard g = {lock};
     if (lock)
         ((void (*)(void*))bnet_SharedMutex_lock_shared)(lock);
-    *a2 = a1->unkA8;
-    return a2;
+    *out = self->unkA8;
+    return out;
 }

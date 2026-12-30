@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_140b883d0_v) == 0xA8, "Struct_140b883d0_v layout");
 extern "C" unsigned long long hkpMalleableConstraintData_GetConstraintData(char* a);  // 140b79bd0
 extern "C" char DAT_1419ba670[];
 
-extern "C" char* sub_140b883d0(char* a1) {
-    Struct_140b883d0_v* v = (Struct_140b883d0_v*)a1;
-    int s = (*(int (**)(char*))(*(char**)a1 + 0x58))(a1);
+extern "C" char* sub_140b883d0(char* self /* src: GUESS (high) */) {
+    Struct_140b883d0_v* v = (Struct_140b883d0_v*)self;
+    int s = (*(int (**)(char*))(*(char**)self + 0x58))(self);
     for (;;) {
         switch (s) {
         case 0:

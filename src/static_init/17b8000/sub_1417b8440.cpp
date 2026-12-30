@@ -5,15 +5,16 @@
 
 extern "C" void* DAT_143356388;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1417b8440() {
-  NiRefObject* v0 = (NiRefObject*)DAT_143356388;
+  NiRefObject* refBase = (NiRefObject*)DAT_143356388;
   unsigned int result = 0;
-  if (v0) {
-    result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&v0->_refCount, -1);
+  if (refBase) {
+    result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refBase->_refCount, -1);
     if (result == 1) {
-      ((void (*)(void*))(*(NiRefObject_vtbl**)v0)->__vecDelDtor)((char*)v0);
-      if (_InterlockedExchangeAdd((volatile long*)&v0->unk0C, -1) == 1)  // src: GUESS (confidence: low) (read off the code: member none)
-        v0->DeleteThis();
+      ((void (*)(void*))(*(NiRefObject_vtbl**)refBase)->__vecDelDtor)((char*)refBase);
+      if (_InterlockedExchangeAdd((volatile long*)&refBase->unk0C, -1) == 1)  // src: GUESS (confidence: low) (read off the code: member none)
+        refBase->DeleteThis();
     }
   }
   return (long long)result;

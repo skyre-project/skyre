@@ -9,10 +9,10 @@ struct Struct_141336c10_a1 {
 };
 static_assert(sizeof(Struct_141336c10_a1) == 0xA, "Struct_141336c10_a1 layout");
 }
-extern "C" void sub_141336c10(Struct_141336c10_a1* a1) {
+extern "C" void sub_141336c10(Struct_141336c10_a1* self /* src: GUESS (high) */) {
     try {
-        if (a1->unk09)
-            a1->unk09 = 0;
+        if (self->unk09)
+            self->unk09 = 0;
     } catch (...) {
         throw;
     }

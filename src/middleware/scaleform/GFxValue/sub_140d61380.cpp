@@ -163,7 +163,7 @@ extern "C" char GFxASCharacter_IsStandardMember(long long* memberName, long long
 extern "C" long long GFxDisplayList_GetCharacterByName(long long* self, long long strings, long long* name);  // 140d3ab60
 extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
 extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
-extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* src);  // 140d6d860
+extern "C" void GASArrayObject_SetElement(char* self, int a2, unsigned char* src);  // 140d6d860
 extern "C" void** GASTransformObject_ctor(void** self, char* environment, void* pcharacter);  // 140daa200
 
 namespace {
@@ -197,12 +197,12 @@ __forceinline void InitStackBlock(StackBlock& blk) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, GASEnvironment* a2, char* a3, long long* a4, GASValue* a5) {
+extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, char* globalScope /* src: GUESS (medium) */, long long* memberName /* src: GUESS (medium) */, GASValue* resultSlot /* src: GUESS (medium) */) {
     StackBlock blk;
 
-    if (GFxASCharacter_IsStandardMember(a4, nullptr)) {
-        int prop = GFxASCharacter_GetStandardMemberConstant((long long*)pcharacter, a4);
-        if (((unsigned char (*)(GFxSprite*, int, unsigned char*, int))pcharacter->vtbl->vf48)(pcharacter, prop, (unsigned char*)a5, 0))
+    if (GFxASCharacter_IsStandardMember(memberName, nullptr)) {
+        int prop = GFxASCharacter_GetStandardMemberConstant((long long*)pcharacter, memberName);
+        if (((unsigned char (*)(GFxSprite*, int, unsigned char*, int))pcharacter->vtbl->vf48)(pcharacter, prop, (unsigned char*)resultSlot, 0))
             return true;
 
         switch (prop) {
@@ -217,7 +217,7 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
             } else {
                 obj = nullptr;
             }
-            GASValue_SetAsObject(a5, obj);
+            GASValue_SetAsObject(resultSlot, obj);
             ReleaseRef(obj);
             return true;
         }
@@ -228,10 +228,10 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
             char* pool = ((Struct_140d61380_unkF0_2*)r0->unkF0)->unk4F8;
             Struct_140d61380_s* s = (Struct_140d61380_s*)GASStringManager_CreateConstStringNode(pool, "WIN 8,0,0,0", 0xb, 0);
             ++s->unk10;
-            if (a5->T >= 5u)
-                GASValue_DropRefs(a5);
-            a5->T = 5;
-            a5->unk08 = s;
+            if (resultSlot->T >= 5u)
+                GASValue_DropRefs(resultSlot);
+            resultSlot->T = 5;
+            resultSlot->unk08 = s;
             int rc = s->unk10;
             s->unk10 = rc;
             if (!rc)
@@ -242,7 +242,7 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
             const float* src = (const float*)(pcharacter->pMatrix3D_1);
             if (!src)
                 src = g_GMatrix3D_MatrixInverse_vector;
-            char* heap = ((Struct_140d61380_unkF0*)(*(int64_t*)&a2->StringContext_pContext))->unk520;
+            char* heap = ((Struct_140d61380_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk520;
             char* mem = (*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x98, 0);
             char* arr;
             if (mem) {
@@ -259,38 +259,38 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
                 GASArrayObject_SetElement(arr, i, (unsigned char*)&blk.p0);
                 GASValue_dtor((char*)&blk.p0);
             }
-            GASValue_SetAsObject(a5, arr);
+            GASValue_SetAsObject(resultSlot, arr);
             ReleaseRef(arr);
             return true;
         }
         case 0x71: {
             InitStackBlock(blk);
             float f = GFxCharacter_GetPerspectiveFOV((char*)pcharacter, false);
-            GASValue_SetNumber((unsigned char*)a5, f);
+            GASValue_SetNumber((unsigned char*)resultSlot, f);
             return true;
         }
         case 0x6c: {
             InitStackBlock(blk);
             Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
-            GASValue_SetNumber((unsigned char*)a5, res->unk38);
+            GASValue_SetNumber((unsigned char*)resultSlot, res->unk38);
             return true;
         }
         case 0x6d: {
             InitStackBlock(blk);
             Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
-            GASValue_SetNumber((unsigned char*)a5, res->unk40);
+            GASValue_SetNumber((unsigned char*)resultSlot, res->unk40);
             return true;
         }
         case 0x6e: {
             InitStackBlock(blk);
             Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
-            GASValue_SetNumber((unsigned char*)a5, res->unk48);
+            GASValue_SetNumber((unsigned char*)resultSlot, res->unk48);
             return true;
         }
         case 0x6f: {
             InitStackBlock(blk);
             Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
-            GASValue_SetNumber((unsigned char*)a5, res->unk50);
+            GASValue_SetNumber((unsigned char*)resultSlot, res->unk50);
             return true;
         }
         default:
@@ -298,9 +298,9 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
         }
     }
 
-    if ((a2 && *a4 == ((Struct_140d61380_unkF0*)(*(int64_t*)&a2->StringContext_pContext))->unk280) ||
-        (a3 && *a4 == ((Struct_140d61380_a3*)(*(char**)a3))->unk280)) {
-        GASValue_SetAsObject(a5, (char*)pcharacter->pProto);
+    if ((environment && *memberName == ((Struct_140d61380_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk280) ||
+        (globalScope && *memberName == ((Struct_140d61380_a3*)(*(char**)globalScope))->unk280)) {
+        GASValue_SetAsObject(resultSlot, (char*)pcharacter->pProto);
         return true;
     }
 
@@ -315,12 +315,12 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
         asMovieClipObj->unk30 = nullptr;
 
         int ok = 0;
-        if (a2 && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)pcharacter->ASMovieClipObj->unk20) + 0x20))(
-                      (char*)&pcharacter->ASMovieClipObj->unk20, (char*)a2, a4, (unsigned char*)a5)) {
+        if (environment && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)pcharacter->ASMovieClipObj->unk20) + 0x20))(
+                      (char*)&pcharacter->ASMovieClipObj->unk20, (char*)environment, memberName, (unsigned char*)resultSlot)) {
             ok = 1;
-        } else if (a3) {
+        } else if (globalScope) {
             if ((*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)pcharacter->ASMovieClipObj->unk20) + 0x58))(
-                    (char*)&pcharacter->ASMovieClipObj->unk20, a3, a4, (unsigned char*)a5)) {
+                    (char*)&pcharacter->ASMovieClipObj->unk20, globalScope, memberName, (unsigned char*)resultSlot)) {
                 ok = 1;
             }
         }
@@ -347,26 +347,26 @@ extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, G
         ReleaseRef(saved);
     }
 
-    long long found = GFxDisplayList_GetCharacterByName((long long*)&pcharacter->DisplayList_DisplayObjectArray, (long long)&pcharacter->ASEnvironment_StringContext_pContext, a4);
+    long long found = GFxDisplayList_GetCharacterByName((long long*)&pcharacter->DisplayList_DisplayObjectArray, (long long)&pcharacter->ASEnvironment_StringContext_pContext, memberName);
     if (found) {
-        GASValue_SetAsCharacter(a5, (long long*)found);
+        GASValue_SetAsCharacter(resultSlot, (long long*)found);
         return true;
     }
 
     GASObject* pa8 = pcharacter->pProto;
     if (pa8) {
-        if (a2 && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))((char*)pa8->objectInterfaceVtable + 0x20))(
-                      (char*)&(char*)pa8->objectInterfaceVtable, (char*)a2, a4, (unsigned char*)a5))
+        if (environment && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))((char*)pa8->objectInterfaceVtable + 0x20))(
+                      (char*)&(char*)pa8->objectInterfaceVtable, (char*)environment, memberName, (unsigned char*)resultSlot))
             return true;
-        if (a3 && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))((char*)pa8->objectInterfaceVtable + 0x58))(
-                      (char*)&(char*)pa8->objectInterfaceVtable, a3, a4, (unsigned char*)a5))
+        if (globalScope && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))((char*)pa8->objectInterfaceVtable + 0x58))(
+                      (char*)&(char*)pa8->objectInterfaceVtable, globalScope, memberName, (unsigned char*)resultSlot))
             return true;
     }
 
-    if (GASString_GetLength(a4) && **(unsigned char**)a4 == 0x5f) {
+    if (GASString_GetLength(memberName) && **(unsigned char**)memberName == 0x5f) {
         unsigned char out_flag[4];
-        blk.p0 = a4;
-        *(unsigned char**)&blk.m1 = (unsigned char*)a5;
+        blk.p0 = memberName;
+        *(unsigned char**)&blk.m1 = (unsigned char*)resultSlot;
         blk.sub_obj[0] = 0;
         *(int*)&blk.sub_obj[1] = 0;
         _mm_storeu_si128((__m128i*)&((Struct_140d61380_p0*)(&blk.p0))->unk10[0], _mm_setzero_si128());

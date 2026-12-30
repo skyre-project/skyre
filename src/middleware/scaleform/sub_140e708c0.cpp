@@ -115,6 +115,7 @@ extern "C" long long GFxFontCacheManagerImpl_setRenderer(char* self, char* rende
 
 extern "C" unsigned int DAT_1420ce7f4[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e708c0(Struct_140e708c0_a1* self, Struct_140e708c0* object /* src: GUESS (low) */, GFxDisplayContext* context /* src: GUESS (medium) */, float heightRatio /* src: GUESS (medium) */) {
     GFxFontCacheManagerImpl_setRenderer((char*)self, ((Struct_140e708c0_unk68*)(void*)context->pRenderConfig)->unk18);
     if (!object || (char*)object->unk18 != (char*)self)
@@ -139,13 +140,13 @@ extern "C" char sub_140e708c0(Struct_140e708c0_a1* self, Struct_140e708c0* objec
         if (glyphNode) {
             if (unk00->unk00 != glyphNode->unk00 || unk00->unk08 != glyphNode->unk08 || unk00->unk0A != glyphNode->unk0A || unk00->unk0B != glyphNode->unk0B || unk00->unk0C != glyphNode->unk0C || unk00->unk0D != glyphNode->unk0D || unk00->unk0E != glyphNode->unk0E || unk00->unk0F != glyphNode->unk0F)
                 return 0;
-            Struct_140e708c0_v14* v14 = (Struct_140e708c0_v14*)glyphNode->unk10;
-            ((Struct_140e708c0_unk00*)v14->unk00)->unk08 = v14->unk08;
-            *(void**)v14->unk08 = v14->unk00;
-            v14->unk00 = self->unkB60;
-            v14->unk08 = &self->unkB60;
-            ((Struct_140e708c0_unk00*)self->unkB60)->unk08 = v14;
-            self->unkB60 = v14;
+            Struct_140e708c0_v14* freeNode = (Struct_140e708c0_v14*)glyphNode->unk10;
+            ((Struct_140e708c0_unk00*)freeNode->unk00)->unk08 = freeNode->unk08;
+            *(void**)freeNode->unk08 = freeNode->unk00;
+            freeNode->unk00 = self->unkB60;
+            freeNode->unk08 = &self->unkB60;
+            ((Struct_140e708c0_unk00*)self->unkB60)->unk08 = freeNode;
+            self->unkB60 = freeNode;
             if (((char*)self)[0x48])
                 ((Struct_140e708c0_unk10_2*)unk00->unk10->unk10)->unk40 |= 0x8000u;
         }

@@ -12,14 +12,14 @@ struct Struct_140c8e090_unk18 {
 };
 }
 
-extern "C" void* sub_140c8e090(hkpShapeCollectionAgent* self, hkpConstraintOwner* a2) {
+extern "C" void* sub_140c8e090(hkpShapeCollectionAgent* self, hkpConstraintOwner* owner /* src: GUESS (high) */) {
     hkpShapeCollectionAgent* p = self;
     if (p->agents.size > 0) {
         int i = 0;
         size_t off = 0;
         do {
             hkpCollisionAgent* e = *(hkpCollisionAgent**)&((Struct_140c8e090_unk18*)((char*)p->agents.data + off))->unk08;
-            (*(const hkpCollisionAgent_vtbl**)e)->cleanup(e, a2);
+            (*(const hkpCollisionAgent_vtbl**)e)->cleanup(e, owner);
             ++i;
             off += 0x10;
         } while (i < p->agents.size);

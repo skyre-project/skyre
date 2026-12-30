@@ -164,7 +164,7 @@ extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void bhkWorld_AddBatchedConstraints(char* self);  // 14104f0a0
 extern "C" unsigned long long hkpConstraintProjector_project(void* self, void* constraints, void* root, float timestep);  // 1410a2190
-extern "C" void hkReferencedObject_removeReferences(char* a1, int a2, int a3);  // 140aa29b0
+extern "C" void hkReferencedObject_removeReferences(char* a1, int a2, int elemStride);  // 140aa29b0
 extern "C" unsigned int hkpWorld_advanceTime(char* self);  // 140b5b1e0
 extern "C" float sub_140b5b3c0(char* a);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520

@@ -16,16 +16,16 @@ extern "C" char DAT_141acd260[];
 extern "C" char DAT_141acd2d8[];
 extern "C" char DAT_141acd2e8[];
 
-extern "C" __int64 sub_14129ad50(Struct_14129ad50_a1* a1) {
-    if (!a1->unk68 &&
+extern "C" __int64 sub_14129ad50(Struct_14129ad50_a1* self /* src: GUESS (medium) */) {
+    if (!self->unk68 &&
         bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe,
                           str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x164)) {
         __debugbreak();
     }
-    if (!a1->unk68 &&
+    if (!self->unk68 &&
         bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe,
                           str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x16A)) {
         __debugbreak();
     }
-    return (__int64)a1;
+    return (__int64)self;
 }

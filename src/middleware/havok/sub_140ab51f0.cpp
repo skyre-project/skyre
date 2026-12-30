@@ -10,9 +10,9 @@ struct Struct_140ab51f0_buf {
 };
 static_assert(sizeof(Struct_140ab51f0_buf) == 0x38, "Struct_140ab51f0_buf layout");
 }
-extern "C" __int64 sub_140ab51f0(hkLocalFrame* a1, __m128i* position /* name src: FO4_PDB */) {
+extern "C" __int64 sub_140ab51f0(hkLocalFrame* frame /* src: GUESS (high) */, __m128i* position /* name src: FO4_PDB */) {
     __declspec(align(16)) char buf[0x40];
-    __int64 result = ((__int64 (*)(void*, void*))(*(hkLocalFrame_vtbl**)a1)->getLocalTransform)(a1, buf);
+    __int64 result = ((__int64 (*)(void*, void*))(*(hkLocalFrame_vtbl**)frame)->getLocalTransform)(frame, buf);
     *position = *(__m128i*)((Struct_140ab51f0_buf*)buf)->unk30;
     return result;
 }

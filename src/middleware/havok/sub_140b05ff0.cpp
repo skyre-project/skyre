@@ -12,18 +12,18 @@ extern "C" char DAT_1419de6c8[];
 extern "C" char DAT_1419deec8[];
 extern "C" char DAT_1419ba670[];
 
-extern "C" char* sub_140b05ff0(hkbCharacterControllerModifier* a1, hkbCharacterControllerModifier* mod /* name src: FO4_PDB */) {
-    hkbNode_ctor((void**)a1, (char*)mod);
-    (*(char**)a1) = hkbModifier_vftable;
-    ((char*)a1)[0x48] = mod->enable;
-    (*(char**)a1) = hkbCharacterControllerModifier_vftable;
-    (*(__m128*)(unsigned char*)&a1->controlData) = *(__m128*)kVec4_Zero_copy2;
-    *(int*)&a1->controlData.verticalGain = 0x3F800000;
-    *(long long*)&a1->controlData.horizontalCatchUpGain = 0x3F800000LL;
-    *(int*)&a1->controlData.maxHorizontalSeparation = 0;
-    (*(__m128*)(unsigned char*)&a1->gravity) = *(__m128*)kVec4_Zero_copy2;
-    *(int*)&a1->timestep = 0;
-    ((char*)a1)[0xA4] = 0;
-    hkString_memCpy((char*)(unsigned char*)&a1->controlData, (char*)&mod->controlData, (char*)0x36);
-    return (char*)a1;
+extern "C" char* sub_140b05ff0(hkbCharacterControllerModifier* self /* src: GUESS (high) */, hkbCharacterControllerModifier* mod /* name src: FO4_PDB */) {
+    hkbNode_ctor((void**)self, (char*)mod);
+    (*(char**)self) = hkbModifier_vftable;
+    ((char*)self)[0x48] = mod->enable;
+    (*(char**)self) = hkbCharacterControllerModifier_vftable;
+    (*(__m128*)(unsigned char*)&self->controlData) = *(__m128*)kVec4_Zero_copy2;
+    *(int*)&self->controlData.verticalGain = 0x3F800000;
+    *(long long*)&self->controlData.horizontalCatchUpGain = 0x3F800000LL;
+    *(int*)&self->controlData.maxHorizontalSeparation = 0;
+    (*(__m128*)(unsigned char*)&self->gravity) = *(__m128*)kVec4_Zero_copy2;
+    *(int*)&self->timestep = 0;
+    ((char*)self)[0xA4] = 0;
+    hkString_memCpy((char*)(unsigned char*)&self->controlData, (char*)&mod->controlData, (char*)0x36);
+    return (char*)self;
 }

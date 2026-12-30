@@ -146,12 +146,12 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void* hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void hkpWorld_addEntityBatch(char* w, long long* ents, int n, int mode);  // 140b54e20
 extern "C" void hkpWorld_removeEntityBatch(char* self, void** ents, int n);  // 140b55500
 extern "C" void hkpWorld_addPhantomBatch(char* self, char* arr, unsigned n);  // 140b56160
 extern "C" void hkpWorld_removePhantomBatch(char* self, long long* ents, unsigned n);  // 140b56780
-extern "C" void hkpWorld_shiftBroadPhase(char* self, unsigned long long p2, float* p3, int p4);  // 140b5ac50
+extern "C" void hkpWorld_shiftBroadPhase(char* self, unsigned long long shiftVec, float* extentDelta, int recalcIslands);  // 140b5ac50
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t n);  // 1415a97ec

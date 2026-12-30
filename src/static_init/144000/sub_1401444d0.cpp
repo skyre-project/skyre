@@ -6,10 +6,10 @@
 extern "C" char DAT_141b5b908[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_1401444d0(LoadOrderEntry_CC* self, char a2) {
+extern "C" void* sub_1401444d0(LoadOrderEntry_CC* self, char freeFlag /* src: GUESS (medium) */) {
     *(void**)self = LoadOrderEntry_CC_vftable;
     self->Destruct_141600d50();
-    if ((a2 & 1) != 0)
+    if ((freeFlag & 1) != 0)
         operator_delete_sized((void*)self, 0xe0u);
     return (void*)self;
 }

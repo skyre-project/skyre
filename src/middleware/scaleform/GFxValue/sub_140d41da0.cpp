@@ -52,6 +52,7 @@ struct TempName {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d41da0(GFxMovieRoot* self, GFxASCharacter* ptarget, const char* purl, int method, GASMovieClipLoader* pmovieClipLoader) {
     if (!ptarget) return;
     Struct_140d3db60* pentry;
@@ -76,12 +77,12 @@ extern "C" void sub_140d41da0(GFxMovieRoot* self, GFxASCharacter* ptarget, const
             pentry->unkC0 = nullptr;
             pentry->unk08 = ((nm.v & ~3ULL) + 12) == 0;
             if (characterHandle) ++*(int*)characterHandle;
-            int* v16 = (int*)pentry->unk20;
-            if (v16) {
-                if (--*v16 <= 0) {
-                    GFxCharacterHandle_dtor(v16);
+            int* oldHandle = (int*)pentry->unk20;
+            if (oldHandle) {
+                if (--*oldHandle <= 0) {
+                    GFxCharacterHandle_dtor(oldHandle);
                     GMemoryHeap* g = GMemory_pGlobalHeap;
-                    g->vtbl->Free(g, v16);
+                    g->vtbl->Free(g, oldHandle);
                 }
             }
             pentry->unk20 = characterHandle;

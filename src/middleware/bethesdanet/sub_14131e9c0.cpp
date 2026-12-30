@@ -4,7 +4,8 @@
 extern "C" __int64 bnet_Account_ResendVerificationRequest_ctor(void*, __int64, __int64);  // 1413bb920
 extern "C" void* DAT_143356368;
 
-extern "C" __int64 sub_14131e9c0(__int64* a1, __int64 a2) {
-    void* v4 = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
-    return bnet_Account_ResendVerificationRequest_ctor(v4, *a1, a2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_14131e9c0(__int64* sharedSession /* src: GUESS (medium) */, __int64 request /* src: GUESS (medium) */) {
+    void* requestMem = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
+    return bnet_Account_ResendVerificationRequest_ctor(requestMem, *sharedSession, request);
 }

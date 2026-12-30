@@ -189,9 +189,9 @@ inline void growTo(char* arr, int want, int elem) {
 }  // namespace
 
 struct Opaque_140c097c0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097c0_a3* pairs /* src: GUESS (medium) */) {
-    long long n = a2->size;
-    int oldCount = a1->nodes.size;
+extern "C" long long sub_140c097c0(hkp3AxisSweep* sweep /* src: GUESS (medium) */, IdList* ids /* src: GUESS (medium) */, Opaque_140c097c0_a3* pairs /* src: GUESS (medium) */) {
+    long long n = ids->size;
+    int oldCount = sweep->nodes.size;
     int sentinel = 0;
 
     int cap138;
@@ -200,8 +200,8 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097
     // first node header: bounds seed
     uint16_t seed[8];
     {
-        char* nodes0 = *(char**)&a1->nodes.data;
-        const unsigned long long* s = (const unsigned long long*)&((Struct_140c097c0_nodes0_el*)nodes0)[**a2->data];
+        char* nodes0 = *(char**)&sweep->nodes.data;
+        const unsigned long long* s = (const unsigned long long*)&((Struct_140c097c0_nodes0_el*)nodes0)[**ids->data];
         ((unsigned long long*)seed)[0] = s[0];
         ((unsigned long long*)seed)[1] = s[1];
     }
@@ -211,9 +211,9 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097
     uint16_t maxW5 = seed[5];
     if (n > 0) {
         uint16_t mW0 = seed[0], mW1 = seed[1], xW2 = seed[2], xW3 = seed[3];
-        char* nodes = *(char**)&a1->nodes.data;
+        char* nodes = *(char**)&sweep->nodes.data;
         for (long long i = 0; i < n; ++i) {
-            long long id = *a2->data[i];
+            long long id = *ids->data[i];
             uint16_t* nd = (uint16_t*)&((Struct_140c097c0_nodes_el*)nodes)[id];
             keys[2 * i + 1] = (uint16_t)id;
             keys[2 * i] = nd[4];
@@ -238,7 +238,7 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097
     hkRadixSort_sort16(keys, ((int)n + 3) & ~3, scratch);
 
     {
-        char* nodes = *(char**)&a1->nodes.data;
+        char* nodes = *(char**)&sweep->nodes.data;
         char* dst = tmpNodes;
         for (long long i = 0; i < n; ++i) {
             long long id = keys[2 * i + 1];
@@ -260,7 +260,7 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097
     moved.data = 0;
     moved.size = 0;
     moved.capacityAndFlags = (int)0x80000000;
-    int want = (int)n + a1->numMarkers;
+    int want = (int)n + sweep->numMarkers;
     if (want > 0)
         hkArrayUtil_reserve((void***)hkContainerTempAllocator_s_alloc, &moved, want, 4);
 
@@ -273,7 +273,7 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097
     map[0] = 0;
     int last = oldCount - 1;
     int cur = 1;
-    char* nodesArr = (char*)&a1->nodes;
+    char* nodesArr = (char*)&sweep->nodes;
     if (last >= 1) {
         uint16_t xW2 = seed[2];
         uint16_t* out = rec;
@@ -306,7 +306,7 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097
                         *(int*)cn->unk10 = cur;
                         testIt = true;
                     } else {
-                        *(uint16_t*)(((long long)*(int*)&cn->unk10 & ~1LL) + *(long long*)&a1->markers) = (uint16_t)cur;
+                        *(uint16_t*)(((long long)*(int*)&cn->unk10 & ~1LL) + *(long long*)&sweep->markers) = (uint16_t)cur;
                     }
                 }
                 if (testIt) {
@@ -331,7 +331,7 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097
     }
     int newCount = last + 1;
     growTo(nodesArr, newCount, 0x18);
-    a1->nodes.size = newCount;
+    sweep->nodes.size = newCount;
 
     int cap130;
     char* candNodes = (char*)allocN(candidates + 1, 0x18, &cap130);
@@ -353,12 +353,12 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097
     if (cap68 >= 0)
         freeN(scratch2, (int)(4 * (unsigned)cap68));
 
-    hkp3AxisSweep_collide1Axis_10610((long long)((char*)a1), tmpNodes, (int)n, pairs);
-    hkp3AxisSweep_collide1Axis_102c0(a1, tmpNodes, (int)n, candNodes, candidates, 1, pairs);
+    hkp3AxisSweep_collide1Axis_10610((long long)((char*)sweep), tmpNodes, (int)n, pairs);
+    hkp3AxisSweep_collide1Axis_102c0(sweep, tmpNodes, (int)n, candNodes, candidates, 1, pairs);
 
     // renumber the three endpoint arrays
     for (int axis = 0; axis < 3; ++axis) {
-        Struct_140c097c0_arr* arr = &((Struct_140c097c0_arr*)a1->axis)[axis];
+        Struct_140c097c0_arr* arr = &((Struct_140c097c0_arr*)sweep->axis)[axis];
         unsigned int* start = (unsigned int*)arr->unk00;
         unsigned int* p = start;
         unsigned int* e = (unsigned int*)((char*)&((unsigned int*)start)[arr->unk08]);
@@ -380,13 +380,13 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097
         arr->unk08 = outIdx;
     }
 
-    int nb = a1->numMarkers;
+    int nb = sweep->numMarkers;
     if (nb) {
         if (nb > 0) {
             long long off = 0;
             int bi = 0;
             do {
-                hkp3AxisSweep__hkpBpMarker* bk = (hkp3AxisSweep__hkpBpMarker*)(off + *(long long*)&a1->markers);
+                hkp3AxisSweep__hkpBpMarker* bk = (hkp3AxisSweep__hkpBpMarker*)(off + *(long long*)&sweep->markers);
                 int kept = 0;
                 long long k = bk->nodeIndex;
                 char* nodes = *(char**)nodesArr;
@@ -410,12 +410,12 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097
                 ++bi;
                 bk->overlappingObjects.size = kept;
                 off += 0x18;
-            } while (bi < a1->numMarkers);
+            } while (bi < sweep->numMarkers);
         }
     }
 
     for (int i = 0; i < moved.size; ++i)
-        sub_140c10f90(a1, ((unsigned int*)moved.data)[i]);
+        sub_140c10f90(sweep, ((unsigned int*)moved.data)[i]);
 
     if (cap130 >= 0)
         freeN(candNodes, (int)(0x18 * (unsigned)(cap130 & 0x3fffffff)));

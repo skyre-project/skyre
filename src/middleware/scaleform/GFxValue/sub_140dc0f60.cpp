@@ -26,11 +26,11 @@ struct Args {
 };
 }
 
-extern "C" char sub_140dc0f60(char* a1, GASEnvironment* environment /* src: GUESS (medium) */, int a3) {
+extern "C" char sub_140dc0f60(char* rootBase /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, int mouseIndex /* src: GUESS (medium) */) {
     Args args;
-    args.a = a3;
+    args.a = mouseIndex;
     args.z0 = 0;
-    Struct_140dc0f60_rc* rc = (Struct_140dc0f60_rc*)(a1 - 0x70);
+    Struct_140dc0f60_rc* rc = (Struct_140dc0f60_rc*)(rootBase - 0x70);
     args.z1 = 0;
     args.f = 0;
     args.vt = GASMouseCtorFunction_LocalInvokeCallback_vftable;

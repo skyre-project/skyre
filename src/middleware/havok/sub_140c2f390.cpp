@@ -22,14 +22,14 @@ static_assert(sizeof(Struct_140c2f390_v9) == 0x1C, "Struct_140c2f390_v9 layout")
 extern "C" void hkpGskCache_initTriangle(void* a, long long b, void* c, void* d);  // 140c95900
 extern "C" void hkpGskCache_init(void* a, long long b, void* c, void* d);  // 140c95760
 
-extern "C" long long sub_140c2f390(long long** a1, char* out /* src: GUESS (medium) */, Struct_140c2f390_a3* object /* src: GUESS (low) */) {
-    long long shapeA = **a1;
-    long long* shapePtr = a1[1];
+extern "C" long long sub_140c2f390(long long** shapePair /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */, Struct_140c2f390_a3* object /* src: GUESS (low) */) {
+    long long shapeA = **shapePair;
+    long long* shapePtr = shapePair[1];
     Struct_140c2f390_v9* shapeB = (Struct_140c2f390_v9*)*shapePtr;
     if (shapeB->unk18 == 3)
-        hkpGskCache_initTriangle(object, shapeA, shapeB, a1 + 6);
+        hkpGskCache_initTriangle(object, shapeA, shapeB, shapePair + 6);
     else
-        hkpGskCache_init(object, shapeA, shapeB, a1 + 6);
+        hkpGskCache_init(object, shapeA, shapeB, shapePair + 6);
     out[2] = 0;
     ((char*)object)[0xB] &= ~0x10;
     object->unk0C = 0;

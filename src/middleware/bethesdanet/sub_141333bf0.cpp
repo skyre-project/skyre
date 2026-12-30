@@ -45,7 +45,7 @@ struct Tmp {
     }
 };
 }
-extern "C" void* sub_141333bf0(void** a1) {
+extern "C" void* sub_141333bf0(void** source /* src: GUESS (medium) */) {
     Struct_1412a0270* result = (Struct_1412a0270*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     result->unk00 = bnet_ListBundlesResponse_bnet_HttpResponseInfo_vftable;
     {
@@ -53,7 +53,7 @@ extern "C" void* sub_141333bf0(void** a1) {
         g.flags = 0;
         void** copiedOwner;
         void* unk08;
-        void* obj = a1[1];
+        void* obj = source[1];
         if (obj) {
             copiedOwner = (void**)(*(void* (**)(void*, void*, void*, int))(*(char**)obj + 0x10))(obj, &g.t2, ((Struct_141333bf0_v2*)result)->unk18, 0x60);
             g.flags = 1;
@@ -80,8 +80,8 @@ extern "C" void* sub_141333bf0(void** a1) {
     result->unk2C0 = 0;
     result->unk4C0 = 0;
     result->unk4C8 = 0;
-    *(void**)&result->unk78 = a1[0xF];
-    *(void**)&result->unk4C0 = a1[0x98];
+    *(void**)&result->unk78 = source[0xF];
+    *(void**)&result->unk4C0 = source[0x98];
     result->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListBundlesResponse_bnet_HttpResponseInfo_vftable;
     return result;
 }

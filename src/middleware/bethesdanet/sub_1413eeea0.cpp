@@ -23,44 +23,44 @@ extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" long long UnescapeJsonUnicode_Append_f3de0(unsigned char* a1, long long textLength, char* a3);  // 1413f3de0
+extern "C" long long UnescapeJsonUnicode_Append_f3de0(unsigned char* text, long long textLength, char* a3);  // 1413f3de0
 extern "C" void FixedString_WarnUnless_720d0(void* a1, char condition, const char* message);  // 1412720d0
 extern "C" int crt_memcpy_s_06000(void* to, size_t room, const void* from, size_t size);  // 141406000
 extern "C" int DAT_1420d5040;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" char sub_1413eeea0(const char** a1, char* a2, Struct_1413eeea0_a3* a3, char optional /* src: GUESS (low) */, char nullable /* src: GUESS (low) */) {
+extern "C" char sub_1413eeea0(const char** context /* src: GUESS (high) */, char* memberName /* src: GUESS (high) */, Struct_1413eeea0_a3* out /* src: GUESS (high) */, char optional /* src: GUESS (low) */, char nullable /* src: GUESS (low) */) {
     unsigned long long span[2] = {0, 0};
-    int v10 = bnet_JsonNode_ReadStringView((void*)a1[1], a2, &span[0]);
-    if (v10) {
-        if (v10 == 0x22) {
+    int status = bnet_JsonNode_ReadStringView((void*)context[1], memberName, &span[0]);
+    if (status) {
+        if (status == 0x22) {
             if (nullable)
                 return 0;
-            FixedText512_Format((char*)a1[3], "%s: \"%s\" was null in JSON", *a1, a2);
+            FixedText512_Format((char*)context[3], "%s: \"%s\" was null in JSON", *context, memberName);
         } else {
             if (optional)
                 return 0;
-            const char* v19 = *a1;
-            char* buf = (char*)a1[3];
-            if (v10 == 0x21) {
-                FixedText512_Format(buf, "%s: \"%s\" not found in JSON", v19, a2);
-                *(unsigned long long*)a1[2] = 0x1000000010001ULL;
+            const char* contextName = *context;
+            char* buf = (char*)context[3];
+            if (status == 0x21) {
+                FixedText512_Format(buf, "%s: \"%s\" not found in JSON", contextName, memberName);
+                *(unsigned long long*)context[2] = 0x1000000010001ULL;
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned)g_bnet_LogCategory_BdkInternal) <= 1)
-                        bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", *a1, a2);
+                        bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", *context, memberName);
                     if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
-                        bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", *a1, a2);
+                        bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", *context, memberName);
                 }
                 return 0;
             }
-            FixedText512_Format(buf, "%s: \"%s\" was invalid in JSON", v19, a2);
+            FixedText512_Format(buf, "%s: \"%s\" was invalid in JSON", contextName, memberName);
         }
-        *(unsigned long long*)a1[2] = 0x1000000010002ULL;
+        *(unsigned long long*)context[2] = 0x1000000010002ULL;
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned)g_bnet_LogCategory_BdkInternal) <= 1)
-                bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
+                bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", context[3] + 0x10);
             if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
-                bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", a1[3] + 0x10);
+                bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", context[3] + 0x10);
         }
         return 0;
     }
@@ -72,7 +72,7 @@ extern "C" char sub_1413eeea0(const char** a1, char* a2, Struct_1413eeea0_a3* a3
         char ch = *p;
         if (esc) {
             if (ch == 'u') {
-                p += UnescapeJsonUnicode_Append_f3de0(p - 1, 6, (char*)a3) - 2;
+                p += UnescapeJsonUnicode_Append_f3de0(p - 1, 6, (char*)out) - 2;
                 esc = false;
                 continue;
             }
@@ -93,14 +93,14 @@ extern "C" char sub_1413eeea0(const char** a1, char* a2, Struct_1413eeea0_a3* a3
             }
             outCh = ch;
         }
-        FixedString_WarnUnless_720d0(a3, 1, "Source is bigger than available space on buffer");
-        unsigned long long len = a3->unk08;
+        FixedString_WarnUnless_720d0(out, 1, "Source is bigger than available space on buffer");
+        unsigned long long len = out->unk08;
         unsigned long long n = 0x4f - len;
         if (n > 1)
             n = 1;
-        crt_memcpy_s_06000((char*)a3 + len + 0x10, n, &outCh, n);
-        a3->unk08 += n;
-        ((char*)a3)[a3->unk08 + 0x10] = 0;
+        crt_memcpy_s_06000((char*)out + len + 0x10, n, &outCh, n);
+        out->unk08 += n;
+        ((char*)out)[out->unk08 + 0x10] = 0;
     }
     return 1;
 }

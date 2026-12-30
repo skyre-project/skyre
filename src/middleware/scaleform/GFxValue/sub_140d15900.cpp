@@ -15,7 +15,7 @@ struct Struct_140d15900_p {
 static_assert(sizeof(Struct_140d15900_p) == 0x20, "Struct_140d15900_p layout");
 }
 
-extern "C" void GASObject_ForEachChild_GC(long long p1, GRefCountCollector_323* collector);  // 140d0fbb0
+extern "C" void GASObject_ForEachChild_GC(long long owner, GRefCountCollector_323* collector);  // 140d0fbb0
 extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* pair, long long ctx);  // 140d15850
 
 extern "C" long long sub_140d15900(GVClass_141a288b0* self, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {

@@ -27,6 +27,7 @@ static_assert(sizeof(Struct_140e92900_result) == 0x20, "Struct_140e92900_result 
 
 extern "C" void* GTessellator_startMonotone_92f80(void*, unsigned int);  // 140e92f80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e92900(GTessellator* self, GTessellator__ScanChainType* object /* src: GUESS (low) */, unsigned int style /* src: GUESS (medium) */) {
     Struct_140e92900_result* result = (Struct_140e92900_result*)self->VisibleStyles;
     if (((char*)result)[style]) {
@@ -34,10 +35,10 @@ extern "C" __int64 sub_140e92900(GTessellator* self, GTessellator__ScanChainType
         if (result) {
             if (result->unk14 != style) {
                 if (result->unk00) {
-                    __m128i* v6 = (__m128i*)GTessellator_startMonotone_92f80(self, style);
+                    __m128i* newMonotone = (__m128i*)GTessellator_startMonotone_92f80(self, style);
                     __m128i* unk08 = (__m128i*)(void*)object->monotone;
-                    *v6 = *unk08;
-                    v6[1] = unk08[1];
+                    *newMonotone = *unk08;
+                    newMonotone[1] = unk08[1];
                     result = (Struct_140e92900_result*)(void*)object->monotone;
                     result->unk00 = 0;
                     result->unk08 = -1;

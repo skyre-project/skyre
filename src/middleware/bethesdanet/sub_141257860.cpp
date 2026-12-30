@@ -25,7 +25,8 @@ extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" long long sub_1412bfc80(void* a, Rec* b, void* c);
 
-extern "C" long long sub_141257860(Struct_141257860_a1* self /* src: GUESS (medium) */, Rec* object /* src: GUESS (low) */, Struct_141257860_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141257860(Struct_141257860_a1* self /* src: GUESS (medium) */, Rec* object /* src: GUESS (low) */, Struct_141257860_a3* callbackHolder /* src: GUESS (medium) */) {
     long long callProviderWithId = -1;
     if (*(char*)&self->unk09 && self->unkC8) {
         alignas(8) unsigned char v13_ff[0x40];  // frame_fix: retail frame object v13 (v13,v14), class 25
@@ -34,19 +35,19 @@ extern "C" long long sub_141257860(Struct_141257860_a1* self /* src: GUESS (medi
         typedef volatile long long v14_ff_t;
         v14_ff_t& copy = *reinterpret_cast<v14_ff_t*>(v13_ff + 0x38);
         copy = 0;
-        char* unk38 = a3->unk38;
-        char v12[40];
+        char* unk38 = callbackHolder->unk38;
+        char contentBuffer[40];
         if (unk38)
             copy = (long long)(*(void* (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
-        Rec* contentCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)v12, object);
+        Rec* contentCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)contentBuffer, object);
         callProviderWithId = sub_1412bfc80(self->unkC8, contentCopy, buffer);
     }
     BSPlatform_ContentId_dtor((char*)object);
-    char* function = a3->unk38;
+    char* function = callbackHolder->unk38;
     if (function) {
-        bool b = (function != (char*)a3);
+        bool b = (function != (char*)callbackHolder);
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, b);
-        a3->unk38 = 0;
+        callbackHolder->unk38 = 0;
     }
     return callProviderWithId;
 }

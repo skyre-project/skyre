@@ -29,8 +29,8 @@ extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab55
 extern "C" char DAT_141a97e60[];
 extern "C" char DAT_141a97e80[];
 
-extern "C" void* sub_141104610(Struct_141104610_b* a1, long long sendFunc /* name src: FO4_PDB */) {
-    Struct_141104610_b* b = a1;
+extern "C" void* sub_141104610(Struct_141104610_b* self /* src: GUESS (medium) */, long long sendFunc /* name src: FO4_PDB */) {
+    Struct_141104610_b* b = self;
     b->unk08 = 0x1FFFF;
     b->unk18 = sendFunc;
     b->unk00 = hkbBehaviorClient_vftable;
@@ -45,5 +45,5 @@ extern "C" void* sub_141104610(Struct_141104610_b* a1, long long sendFunc /* nam
     hkCachedHashMap_ctor_b5560((void**)&b->unk48);
     hkCachedHashMap_ctor_b5560((void**)&b->unk60);
     b->unk78 = 0;
-    return a1;
+    return self;
 }

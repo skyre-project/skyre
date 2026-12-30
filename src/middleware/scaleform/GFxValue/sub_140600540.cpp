@@ -22,14 +22,15 @@ struct V1Guard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140600540() {
     if (g_uiMarketplaceCurrentHash == -1 && ((Struct_1406003c0*)g_pBSPlatform_BSBethesdaPlatform)->unk0A &&
         ((unsigned char (*)(char*, void*))sub_1412566f0)(g_pBSPlatform_BSBethesdaPlatform, &g_strMarketplaceHashKey)) {
         V1Guard g;
-        Opaque_140600540_v1* v1 = nullptr;
-        g.p = &v1;
-        if (((unsigned char (*)(char*, void*, void*))sub_1412565f0)(g_pBSPlatform_BSBethesdaPlatform, g_strMarketplaceHashKey, &v1)) {
-            BSCRC32_GenerateCRC_e2240((unsigned*)&g_uiMarketplaceCurrentHash, (const char*)v1, 0);
+        Opaque_140600540_v1* text = nullptr;
+        g.p = &text;
+        if (((unsigned char (*)(char*, void*, void*))sub_1412565f0)(g_pBSPlatform_BSBethesdaPlatform, g_strMarketplaceHashKey, &text)) {
+            BSCRC32_GenerateCRC_e2240((unsigned*)&g_uiMarketplaceCurrentHash, (const char*)text, 0);
             if (g_uiMarketplaceCurrentHash != uiMarketplaceUpdatedHash_General)
                 MainMenu_SendMenuProperties_On_5b110();
         }

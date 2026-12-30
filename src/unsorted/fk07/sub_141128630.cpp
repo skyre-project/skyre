@@ -2,7 +2,7 @@
 // sub_141128630: this-adjuster thunk (-0x20) forwarding to sub_141128640
 #include "types/hkpSimpleMeshShape.h"
 #include "skd_derived.h"
-extern "C" void* hkpSimpleMeshShape_dtor_28640(hkpSimpleMeshShape* a1, char a2);  // 141128640
+extern "C" void* hkpSimpleMeshShape_dtor_28640(hkpSimpleMeshShape* self, char deleteFlags);  // 141128640
 
 extern "C" void* sub_141128630(hkpShapeContainer* self, char flags) {
     return hkpSimpleMeshShape_dtor_28640(SKD_DERIVED(hkpSimpleMeshShape, self), flags);

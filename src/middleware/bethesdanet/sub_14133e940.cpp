@@ -17,15 +17,16 @@ struct Ctx {
 };
 }
 
-extern "C" __int64 sub_14133e940(__int64 a1, __int64 a2, __int64 a3, int format /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_14133e940(__int64 dest /* src: GUESS (medium) */, __int64 source /* src: GUESS (medium) */, __int64 length /* src: GUESS (medium) */, int format /* src: GUESS (medium) */) {
     Ctx c;
     bnet_Md5_ctor(&c);
-    ((void (*)(void*, __int64, __int64))md5_process_Thunk)(&c, a2, a3);
+    ((void (*)(void*, __int64, __int64))md5_process_Thunk)(&c, source, length);
     bnet_Md5_Finish(&c, format);
-    char* v8 = c.v13;
+    char* digestText = c.v13;
     if (c.v12 != c.v11)
-        v8 = c.v11;
-    FixedString_ctor_3e780((void*)a1, v8);
+        digestText = c.v11;
+    FixedString_ctor_3e780((void*)dest, digestText);
     bnet_Md5_dtor(&c);
-    return a1;
+    return dest;
 }

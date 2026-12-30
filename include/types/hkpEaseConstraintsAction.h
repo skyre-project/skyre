@@ -47,7 +47,7 @@ struct hkpEaseConstraintsAction : public hkpArrayAction {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* ctor(void* entities, void* userData); // sub_140c40d80
-    SKD_METHOD void* Destruct_140c41520(char a2);       // sub_140c41520
+    SKD_METHOD void* Destruct_140c41520(char deleteFlags /* src: GUESS (medium) */);       // sub_140c41520
     SKD_METHOD unsigned char* collectConstraint(unsigned char* out /* src: GUESS (medium) */, hkpConstraintInstance* constraint); // sub_140c41610
     static SKD_METHOD int _partiallyRestoreConstraint(hkpConstraintInstance* runtimeConstraint, const float* originalLimitsPtr, float restorationWeight); // sub_140c41290
 };

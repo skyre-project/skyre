@@ -95,15 +95,15 @@ __forceinline float HSum3(__m128 v)  // z + (y + x), retail's addss order
 #define SPL(v, i) _mm_shuffle_ps((v), (v), (i) * 0x55)
 }
 
-extern "C" void sub_140c251e0(int n, float a2, float a3, float cfm, const unsigned* bodies, long long accum,
-                              void* a7, void* a8, void** a9) {
+extern "C" void sub_140c251e0(int n, float timeStep /* src: GUESS (low) */, float damping /* src: GUESS (low) */, float cfm, const unsigned* bodies, long long accum,
+                              void* a7, void* a8, void** outCursor /* src: GUESS (low) */) {
     (void)a7;
     (void)a8;
     const float eps = kFloat_1p192093em7;
-    Struct_140c251e0_s* s = (Struct_140c251e0_s*)*a9;
+    Struct_140c251e0_s* s = (Struct_140c251e0_s*)*outCursor;
     s->unk00 = s->unk00 + eps;
-    s->unk08 = a2;
-    s->unk0C = a3;
+    s->unk08 = timeStep;
+    s->unk0C = damping;
     unsigned n16 = (unsigned short)n;
     *(unsigned char*)s = 0x1f;
     s->unk04 = (0x134 * n16 + 0x33) & 0xfffffff0;
@@ -114,7 +114,7 @@ extern "C" void sub_140c251e0(int n, float a2, float a3, float cfm, const unsign
             dst[k] = bodies[k];
     }
     unsigned m16 = ((Struct_140c251e0_s_2*)s)->unk02;
-    Struct_140c251e0_s2* s2 = (Struct_140c251e0_s2*)*a9;
+    Struct_140c251e0_s2* s2 = (Struct_140c251e0_s2*)*outCursor;
     __m128 zero = _mm_setzero_ps();
     __m128 P0 = zero, P1 = zero, P2 = zero;  // previous coupling B_{i-1} (rows)
     __m128 Q0 = zero, Q1 = zero, Q2 = zero;  // previous B_{i-1} D_{i-1}^-1 (rows)
@@ -198,5 +198,5 @@ extern "C" void sub_140c251e0(int n, float a2, float a3, float cfm, const unsign
             ++idx;
         } while (i < n);
     }
-    *a9 = (char*)*a9 + s->unk04;
+    *outCursor = (char*)*outCursor + s->unk04;
 }

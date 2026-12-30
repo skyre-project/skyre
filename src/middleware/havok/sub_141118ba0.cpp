@@ -27,7 +27,7 @@ extern "C" __m128 xmmword_141A98440;
 extern "C" __m128 xmmword_141A98450;
 extern "C" void* hkGeomConvexHullBuilder_buildPlaneEquations(void* tolerances, long long hull, long long usedVertices, long long planarPlaneEquationOut, void* isPlanarOut);  // 141118b10
 
-extern "C" float sub_141118ba0(long long usedVertices /* src: GUESS (medium) */, long long planarPlaneEquationOut /* src: GUESS (medium) */, const Arr128* a3) {
+extern "C" float sub_141118ba0(long long usedVertices /* src: GUESS (medium) */, long long planarPlaneEquationOut /* src: GUESS (medium) */, const Arr128* probeVerts /* src: GUESS (medium) */) {
     float best = kFloat_Neg3p40282e38;
     Arr128 planes;
     ParamBlock params;
@@ -43,10 +43,10 @@ extern "C" float sub_141118ba0(long long usedVertices /* src: GUESS (medium) */,
 
     hkGeomConvexHullBuilder_buildPlaneEquations(&tmp, (long long)(&params), usedVertices, planarPlaneEquationOut, &planes);
 
-    intptr_t nOuter = a3->size;
+    intptr_t nOuter = probeVerts->size;
     __m128* pData = planes.data;
     if (nOuter > 0) {
-        const __m128* pOuter = a3->data;
+        const __m128* pOuter = probeVerts->data;
         intptr_t nInner = planes.size;
         do {
             __m128 v = *pOuter;

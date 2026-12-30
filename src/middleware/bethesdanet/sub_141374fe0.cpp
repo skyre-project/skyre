@@ -10,13 +10,14 @@ struct Struct_141374fe0_a1 {
 static_assert(sizeof(Struct_141374fe0_a1) == 0x10, "Struct_141374fe0_a1 layout");
 }
 
-extern "C" void sub_141374fe0(Struct_141374fe0_a1* a1) {
-    volatile long* v1 = (volatile long*)a1->unk08;
-    if (v1) {
-        if (_InterlockedExchangeAdd(v1 + 2, -1) == 1) {
-            (*(void (**)(volatile long*))(*(char**)v1))(v1);
-            if (_InterlockedExchangeAdd(v1 + 3, -1) == 1)
-                (*(void (**)(volatile long*))(*(char**)v1 + 8))(v1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141374fe0(Struct_141374fe0_a1* self /* src: GUESS (medium) */) {
+    volatile long* controlBlock = (volatile long*)self->unk08;
+    if (controlBlock) {
+        if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
+            (*(void (**)(volatile long*))(*(char**)controlBlock))(controlBlock);
+            if (_InterlockedExchangeAdd(controlBlock + 3, -1) == 1)
+                (*(void (**)(volatile long*))(*(char**)controlBlock + 8))(controlBlock);
         }
     }
 }

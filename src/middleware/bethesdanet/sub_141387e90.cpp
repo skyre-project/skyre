@@ -19,14 +19,14 @@ struct Struct_141387e90_cs {
 static_assert(sizeof(Struct_141387e90_cs) == 0x18, "Struct_141387e90_cs layout");
 }
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
-extern "C" unsigned long long* bnet_SharedState_Lock_87a70(unsigned long long* a1, unsigned long long* out);  // 141387a70
+extern "C" unsigned long long* bnet_SharedState_Lock_87a70(unsigned long long* source, unsigned long long* out);  // 141387a70
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_141387e90(Struct_141387e90_a1* a1) {
+extern "C" unsigned int sub_141387e90(Struct_141387e90_a1* self /* src: GUESS (medium) */) {
     unsigned long long out[2];
     unsigned char r;
-    bnet_SharedState_Lock_87a70(&a1->unk08, out);
+    bnet_SharedState_Lock_87a70(&self->unk08, out);
     char* obj = (char*)out[0];
     if (obj)
         r = (*(unsigned char (**)(void*))(*(char**)obj + 0x30))(obj);

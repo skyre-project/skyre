@@ -6,8 +6,8 @@ extern "C" unsigned long long hkClass_getParent_b16d0(char* a);  // 140ab16d0
 extern "C" int hkString_strCmp(void* a, void* b);  // 140aa58f0
 
 struct Opaque_140ab1720_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140ab1720(Opaque_140ab1720_a1* self, char* out /* src: GUESS (medium) */, char* a3) {
-    char* currentClass = a3;
+extern "C" char* sub_140ab1720(Opaque_140ab1720_a1* self, char* out /* src: GUESS (medium) */, char* startClass /* src: GUESS (high) */) {
+    char* currentClass = startClass;
     if (currentClass) {
         for (;;) {
             unsigned long long wantedName = hkClass_getName(self);

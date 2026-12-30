@@ -162,22 +162,23 @@ struct StringPair {
 
 }  // namespace
 
-extern "C" void* sub_1413290e0(char* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, char** requestTexts /* src: GUESS (medium) */, void* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413290e0(char* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, char** requestTexts /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
     Holder holder;
-    (*(void (**)(void*, Holder*))(*(void***)a4 + 3))(a4, &holder);
+    (*(void (**)(void*, Holder*))(*(void***)factory + 3))(factory, &holder);
     ((Struct_1413290e0_ptr*)holder.ptr)->unk4B8 = key;
 
     Out out;
     bnet_UserRegistry_Find(&out, key);
 
-    SP v36 = {nullptr, nullptr};
+    SP userRef = {nullptr, nullptr};
     if (out.ref) {
         _InterlockedIncrement(&out.ref->use_count);
     }
-    v36.ptr = out.ptr;
-    v36.ref = out.ref;
+    userRef.ptr = out.ptr;
+    userRef.ref = out.ref;
 
-    if (!std_shared_ptr_ReleaseAndTest(&v36)) {
+    if (!std_shared_ptr_ReleaseAndTest(&userRef)) {
         bnet_MakeErrorResult_0003000000000000_db5d0(object, &holder);
     } else {
         InfoStruct infoStruct;
@@ -191,11 +192,11 @@ extern "C" void* sub_1413290e0(char* object /* src: GUESS (low) */, unsigned lon
         JsonWriter_BeginObject((char*)&buffer);
         bnet_Telemetry_WriteCommonFields(&infoStruct.f0, &buffer);
 
-        const char* v8 = requestTexts[1];
+        const char* contentIdText = requestTexts[1];
         JsonWriter_BeginMember((char*)&buffer);
         JsonWriter_WriteKey(&buffer, str_ContentId);
         {
-            TempStr firstText(v8);
+            TempStr firstText(contentIdText);
             const char* s = (const char*)firstText.p0;
             if (firstText.p2 == firstText.p0)
                 s = firstText.inline_buf;
@@ -214,8 +215,8 @@ extern "C" void* sub_1413290e0(char* object /* src: GUESS (low) */, unsigned lon
         }
 
         if (requestTexts[3] && !bnet_IsNullOrEmpty(requestTexts[3])) {
-            char* v15 = bnet_TextOrEmpty(requestTexts[3]);
-            JsonWriter_WriteTextMember(&buffer, str_ContentVersionId, v15);
+            char* versionText = bnet_TextOrEmpty(requestTexts[3]);
+            JsonWriter_WriteTextMember(&buffer, str_ContentVersionId, versionText);
         }
 
         const char* escapedValue = bnet_TextOrEmpty(requestTexts[4]);

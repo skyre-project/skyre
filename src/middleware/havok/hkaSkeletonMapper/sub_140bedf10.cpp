@@ -6,7 +6,7 @@ extern "C" void* hkaPose_getSyncedPoseModelSpace(void* a);  // 140a9f100
 extern "C" void* hkaPose_getSyncedPoseLocalSpace(void* a);  // 140a9f0e0
 extern "C" void* hkaPose_accessSyncedPoseModelSpace(void* a);  // 140aa00a0
 extern "C" void* hkaPose_accessSyncedPoseLocalSpace(void* a);  // 140aa0070
-extern "C" long long hkaSkeletonMapper_mapPose_ecaa0(hkaSkeletonMapper* a1, void* poseA, void* poseBLocal, void* poseOut, int constraintSource);  // 140becaa0
+extern "C" long long hkaSkeletonMapper_mapPose_ecaa0(hkaSkeletonMapper* mapper, void* poseA, void* poseBLocal, void* poseOut, int constraintSource);  // 140becaa0
 extern "C" long long hkaSkeletonMapper_mapPoseLocalSpace(void* self, void* poseALocalSpace, void* poseBLocalSpaceInOut, int additive);  // 140bed670
 
 struct Opaque_140bedf10_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

@@ -49,7 +49,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char vtbl_141a12088[];
 
 struct Opaque_140c3c770_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c3c770(Opaque_140c3c770_a1* a1, int a2, hkTypeInfoRegistry* a3) {
+extern "C" void* sub_140c3c770(Opaque_140c3c770_a1* a1, int sectionFlags /* src: GUESS (medium) */, hkTypeInfoRegistry* a3) {
     ArrData arr;
     arr.capAndFlags = 0x80000000;
     char* buf = nullptr;
@@ -64,7 +64,7 @@ extern "C" void* sub_140c3c770(Opaque_140c3c770_a1* a1, int a2, hkTypeInfoRegist
     }
     arr.size = reqSize;
 
-    void* resObj = hkNativePackfileUtils_LoadSections(a1, a2, buf, reqSize, a3);
+    void* resObj = hkNativePackfileUtils_LoadSections(a1, sectionFlags, buf, reqSize, a3);
 
     hkMemoryRouter* tlsPtr = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* memAlloc = tlsPtr->heap;

@@ -61,12 +61,12 @@ struct hkpConvexTranslateShape : public hkpConvexTransformShapeBase {
     clib::hkVector4f translation;             // 40
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void* getCollisionSpheresImpl_140b42280(char* a2); // sub_140b42280
-    SKD_METHOD char* castRayImpl_140b42370(char* a2, char* object /* src: GUESS (low) */, char* a4); // sub_140b42370
-    SKD_METHOD int64_t castRayWithCollectorImpl_140b42470(void* a2__p, uintptr_t a3, uintptr_t a4); // sub_140b42470
+    SKD_METHOD void* getCollisionSpheresImpl_140b42280(char* outSpheres /* src: GUESS (medium) */); // sub_140b42280
+    SKD_METHOD char* castRayImpl_140b42370(char* hitFlag /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, char* castState /* src: GUESS (medium) */); // sub_140b42370
+    SKD_METHOD int64_t castRayWithCollectorImpl_140b42470(void* a2__p, uintptr_t bodyCtx /* src: GUESS (medium) */, uintptr_t collector /* src: GUESS (medium) */); // sub_140b42470
     SKD_METHOD long long getFirstVertex_140b42540(void* a2__p); // sub_140b42540
-    SKD_METHOD void calcContentStatistics_140b425e0(void* a2); // sub_140b425e0
-    SKD_METHOD long long calcSizeForSpu_140b42640(long long a2, int a3); // sub_140b42640
+    SKD_METHOD void calcContentStatistics_140b425e0(void* collector /* src: GUESS (high) */); // sub_140b425e0
+    SKD_METHOD long long calcSizeForSpu_140b42640(long long sizeInput /* src: GUESS (medium) */, int spuBudget /* src: GUESS (medium) */); // sub_140b42640
 };
 
 static_assert(sizeof(hkpConvexTranslateShape) == 0x50, "hkpConvexTranslateShape layout");

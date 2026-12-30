@@ -67,7 +67,8 @@ struct Assembler {
 }  // namespace
 
 struct Opaque_14112b330_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_14112b330(Assembler* self, Opaque_14112b330_a2* state /* src: GUESS (medium) */, hkpMoppCodeGenerator* a3 /* src: LE_MAP */, hkpMoppMediator* a4 /* src: LE_MAP */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_14112b330(Assembler* self, Opaque_14112b330_a2* state /* src: GUESS (medium) */, hkpMoppCodeGenerator* codeGen /* src: LE_MAP */, hkpMoppMediator* mediator /* src: LE_MAP */) {
     self->memSizeAndFlags = 0x1FFFF;
     self->vftable = vtbl_141a98bc8;
     self->dirs = nullptr;
@@ -131,9 +132,9 @@ extern "C" void* sub_14112b330(Assembler* self, Opaque_14112b330_a2* state /* sr
     do {
         char* base = (char*)self->dirs;
         __m128 v = *(__m128*)(base + offset);
-        __m128 v2 = _mm_mul_ps(v, v);
-        __m128 sum_xy = _mm_add_ss(_mm_shuffle_ps(v2, v2, 0x55), v2);
-        __m128 sum_xyz = _mm_add_ss(_mm_shuffle_ps(v2, v2, 0xAA), sum_xy);
+        __m128 dirSq = _mm_mul_ps(v, v);
+        __m128 sum_xy = _mm_add_ss(_mm_shuffle_ps(dirSq, dirSq, 0x55), dirSq);
+        __m128 sum_xyz = _mm_add_ss(_mm_shuffle_ps(dirSq, dirSq, 0xAA), sum_xy);
         __m128 lenSq = _mm_shuffle_ps(sum_xyz, sum_xyz, 0);
         __m128 rsqrt = _mm_rsqrt_ss(lenSq);
         __m128 isZero = _mm_cmpeq_ss(lenSq, zero);
@@ -146,8 +147,8 @@ extern "C" void* sub_14112b330(Assembler* self, Opaque_14112b330_a2* state /* sr
     } while (idx < 13);
 
     sub_14112b6c0(self, state);
-    self->field20 = a3;
-    self->field10 = a4;
+    self->field20 = codeGen;
+    self->field10 = mediator;
     self->field18 = nullptr;
     return self;
 }

@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_14133c8a0_ctx) == 0x8, "Struct_14133c8a0_ctx layout"
 extern "C" void std_shared_ptr_dtor_84e80(void* self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" void sub_1412b71c0();
-extern "C" long long bnet_Mods_SearchPlayerContent(void* a1, long long key, void* filter, void* a4);  // 1412e6950
+extern "C" long long bnet_Mods_SearchPlayerContent(void* self, long long key, void* filter, void* factory);  // 1412e6950
 extern "C" void DestroyObject_3b870(void*** a);  // 14133b870
 
 extern "C" char vtbl_141ad18c8[];

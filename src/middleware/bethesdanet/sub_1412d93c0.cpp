@@ -16,24 +16,25 @@ static_assert(sizeof(Struct_1412d93c0_v7) == 0xC, "Struct_1412d93c0_v7 layout");
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Mods_PublishContentRequest_ctor(void* self, void* pair, void* x, void* y);  // 141365940
 
-extern "C" void* sub_1412d93c0(void** a1, void** a2, void* callback /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412d93c0(void** sharedRef /* src: GUESS (medium) */, void** collectionIdPtr /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-    Struct_1412d93c0_v7* controlBlock = (Struct_1412d93c0_v7*)a1[1];
+    Struct_1412d93c0_v7* controlBlock = (Struct_1412d93c0_v7*)sharedRef[1];
     union {
         __m128i x;
         struct {
             void* a;
             void* b;
         } s;
-    } v12;
-    v12.x = _mm_setzero_si128();
+    } pair;
+    pair.x = _mm_setzero_si128();
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)&controlBlock->unk08);
-        controlBlock = (Struct_1412d93c0_v7*)a1[1];
+        controlBlock = (Struct_1412d93c0_v7*)sharedRef[1];
     }
-    void* sessionObject = a1[0];
-    void* collectionId = *a2;
-    v12.s.b = controlBlock;
-    v12.s.a = sessionObject;
-    return bnet_Mods_PublishContentRequest_ctor(memory, &v12, collectionId, callback);
+    void* sessionObject = sharedRef[0];
+    void* collectionId = *collectionIdPtr;
+    pair.s.b = controlBlock;
+    pair.s.a = sessionObject;
+    return bnet_Mods_PublishContentRequest_ctor(memory, &pair, collectionId, callback);
 }

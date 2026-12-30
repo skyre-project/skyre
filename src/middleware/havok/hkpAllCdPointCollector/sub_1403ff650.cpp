@@ -168,31 +168,31 @@ struct SimpleShapePhantom {
 
 }  // namespace
 
-extern "C" void sub_1403ff650(Struct_1403ff650_a1* a1, float a2, int a3) {
-    a1->unk22C = a3;
-    CInfo cinfo(a3);
+extern "C" void sub_1403ff650(Struct_1403ff650_a1* self /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, int layer /* src: GUESS (medium) */) {
+    self->unk22C = layer;
+    CInfo cinfo(layer);
 
     unsigned* tlsSlot = &core1_tlsAllocTag;
     unsigned oldTag = *tlsSlot;
     *tlsSlot = 0x35;
 
-    SphereShape* shape = new SphereShape(a2);
+    SphereShape* shape = new SphereShape(radius);
     cinfo.shape = shape->hkObj;
 
     *tlsSlot = 0x34;
 
     SimpleShapePhantom* phantom = new SimpleShapePhantom(&cinfo);
 
-    SimpleShapePhantom* oldPhantom = (SimpleShapePhantom*)a1->unk220;
+    SimpleShapePhantom* oldPhantom = (SimpleShapePhantom*)self->unk220;
     if (oldPhantom != phantom) {
         if (phantom)
             _InterlockedIncrement(&phantom->refCount);
-        a1->unk220 = phantom;
+        self->unk220 = phantom;
         if (oldPhantom && _InterlockedExchangeAdd(&oldPhantom->refCount, -1) == 1) {
             ((void(__fastcall*)(SimpleShapePhantom*))oldPhantom->vftable[1])(oldPhantom);
         }
     }
 
     *tlsSlot = oldTag;
-    a1->unk228 = 1;
+    self->unk228 = 1;
 }

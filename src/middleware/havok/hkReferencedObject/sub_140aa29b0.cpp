@@ -17,9 +17,9 @@ extern "C" void RefCountedObject_Release(void* p);  // 140aa2890
 extern "C" unsigned int DAT_14325a840;
 extern "C" char* DAT_14325a808;
 
-extern "C" void sub_140aa29b0(char* objects /* src: GUESS (low) */, int count /* src: GUESS (low) */, int a3) {
+extern "C" void sub_140aa29b0(char* objects /* src: GUESS (low) */, int count /* src: GUESS (low) */, int elemStride /* src: GUESS (high) */) {
     Struct_140aa26b0* g = (Struct_140aa26b0*)hkSingleton_hkReferencedObjectLock_s_instance;
-    long long stride = a3;
+    long long stride = elemStride;
     if (g->unk10 == 0 || (unsigned int)(size_t)TlsGetValue(hkReferencedObjectLock_s_lockedAll) == 0x23DF4554) {
         if (count > 0) {
             long long n = count;

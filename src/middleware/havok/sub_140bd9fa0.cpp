@@ -36,21 +36,21 @@ extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, s
 extern "C" void* hkbCharacter_accessPoseLocal(hkbCharacter* self);  // 140ad7d00
 
 // Copies the per-entry 0x30-byte table, fills a bitmask span with -1, and stores the entry count as a word.
-extern "C" __int64 sub_140bd9fa0(long long* a1, hkbCharacter* a2) {
+extern "C" __int64 sub_140bd9fa0(long long* outputSlot /* src: GUESS (medium) */, hkbCharacter* character /* src: GUESS (medium) */) {
     try {
-        char* dst = (char*)*a1 + ((Struct_140bd9fa0_a1*)(*a1))->unk34;
-        size_t n = (__int64)(a2->poseLocal.size) * 0x30;
-        void* src = hkbCharacter_accessPoseLocal(a2);
+        char* dst = (char*)*outputSlot + ((Struct_140bd9fa0_a1*)(*outputSlot))->unk34;
+        size_t n = (__int64)(character->poseLocal.size) * 0x30;
+        void* src = hkbCharacter_accessPoseLocal(character);
         crt_memcpy_s_0c240(dst, n, src, n);
-        __int64 cnt = a2->poseLocal.size;
-        Struct_140bd9fa0_base_2* base = (Struct_140bd9fa0_base_2*)*a1;
+        __int64 cnt = character->poseLocal.size;
+        Struct_140bd9fa0_base_2* base = (Struct_140bd9fa0_base_2*)*outputSlot;
         unsigned long* p = (unsigned long*)((char*)base + base->unk34 + 0x30 * cnt);
         int r = ((int)cnt + 0x20) >> 5;
         if (r > 0) {
             __stosd(p, 0xFFFFFFFFUL, r);
         }
-        Struct_140bd9fa0_base* base2 = (Struct_140bd9fa0_base*)*a1;
-        base2->unk32 = a2->poseLocal.size;
+        Struct_140bd9fa0_base* base2 = (Struct_140bd9fa0_base*)*outputSlot;
+        base2->unk32 = character->poseLocal.size;
         return r;
     } catch (...) {
         throw;

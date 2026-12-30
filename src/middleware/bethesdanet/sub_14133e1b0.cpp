@@ -22,13 +22,13 @@ __forceinline int call_vsnprintf(void* buf, size_t sz, const char* fmt, void* ap
 }
 }
 
-extern "C" __int64 sub_14133e1b0(__int64* a1, char* a2, void* a3) {
-    int res = call_vsnprintf(nullptr, 0, a2, a3);
+extern "C" __int64 sub_14133e1b0(__int64* self /* src: GUESS (medium) */, char* format /* src: GUESS (medium) */, void* vaList /* src: GUESS (medium) */) {
+    int res = call_vsnprintf(nullptr, 0, format, vaList);
     if (res < 0)
         return (unsigned int)res;
 
-    __int64 end_ptr = a1[2];
-    __int64 beg_ptr = a1[0];
+    __int64 end_ptr = self[2];
+    __int64 beg_ptr = self[0];
     uint64_t len = (int64_t)res;
     uint64_t def_cap = 0x40;
     uint64_t cap = (end_ptr == beg_ptr) ? def_cap : (uint64_t)(end_ptr - beg_ptr - 1);
@@ -50,36 +50,36 @@ extern "C" __int64 sub_14133e1b0(__int64* a1, char* a2, void* a3) {
                         "FixedString size exceeded original capacity, memory will be allocated");
                 }
             }
-            end_ptr = a1[2];
-            beg_ptr = a1[0];
+            end_ptr = self[2];
+            beg_ptr = self[0];
             if (req > (uint64_t)(end_ptr - beg_ptr)) {
                 if (req > 0x7FFFFFFFFFFFFFFFULL)
                     std_vector_Xlen_74120();
-                std_vector_Reallocate_8d7f0(a1, req);
-                end_ptr = a1[2];
-                beg_ptr = a1[0];
+                std_vector_Reallocate_8d7f0(self, req);
+                end_ptr = self[2];
+                beg_ptr = self[0];
             }
         }
     }
 
     size_t diff = end_ptr - beg_ptr;
     size_t buf_sz = diff ? diff : 0x41;
-    char* buf = diff ? (char*)beg_ptr : (char*)(a1 + 4);
+    char* buf = diff ? (char*)beg_ptr : (char*)(self + 4);
 
-    int written = call_vsnprintf(buf, buf_sz, a2, a3);
+    int written = call_vsnprintf(buf, buf_sz, format, vaList);
     int64_t w64 = written;
     if (written >= 0) {
-        uint64_t d2 = a1[2] - a1[0];
+        uint64_t d2 = self[2] - self[0];
         uint64_t max_len = d2 ? (d2 - 1) : def_cap;
         if ((uint64_t)w64 <= max_len) {
-            a1[3] = w64;
+            self[3] = w64;
             return (unsigned int)w64;
         }
     }
 
-    uint64_t d3 = a1[2] - a1[0];
+    uint64_t d3 = self[2] - self[0];
     if (d3)
         def_cap = d3 - 1;
-    a1[3] = def_cap;
+    self[3] = def_cap;
     return 0xFFFFFFFFULL;
 }

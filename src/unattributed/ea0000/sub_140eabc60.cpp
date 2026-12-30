@@ -79,30 +79,30 @@ extern "C" void sub_140eabc60(Struct_140eab040* self, int axis /* src: GUESS (lo
                         int followingPoint = *ARRAY_ELEMENT(int, (pts[followingIndex >> 6]), (followingIndex & 0x3F));
                         short midCoord = nextPoint;
                         short rightCoord = followingPoint;
-                        short leftCoord, v19, leftLevel, v21;
+                        short leftCoord, farCoord, leftLevel, midLevel;
                         if (axis == 1) {
-                            v19 = followingPoint;
+                            farCoord = followingPoint;
                             leftLevel = currentPoint;
-                            v21 = nextPoint;
+                            midLevel = nextPoint;
                             leftCoord = 0 - (unsigned short)((unsigned int)followingPoint >> 16);
                         } else {
                             leftLevel = (unsigned int)currentPoint >> 16;
-                            v21 = (unsigned int)nextPoint >> 16;
-                            v19 = (unsigned int)followingPoint >> 16;
+                            midLevel = (unsigned int)nextPoint >> 16;
+                            farCoord = (unsigned int)followingPoint >> 16;
                             leftCoord = currentPoint;
                         }
                         char al = 0;
                         bool skip = false;
                         bool toL20 = false;
                         bool toL27 = false;
-                        if (leftLevel >= v21) {
-                            if (v19 >= v21)
+                        if (leftLevel >= midLevel) {
+                            if (farCoord >= midLevel)
                                 toL20 = true;
-                            else if (leftLevel > v21)
+                            else if (leftLevel > midLevel)
                                 skip = true;
                         }
                         if (!skip && !toL20) {
-                            if (v19 > v21)
+                            if (farCoord > midLevel)
                                 toL27 = true;
                             else
                                 toL20 = true;
@@ -110,7 +110,7 @@ extern "C" void sub_140eabc60(Struct_140eab040* self, int axis /* src: GUESS (lo
                         if (!skip) {
                             bool toL26 = false;
                             if (toL20) {
-                                int columnIndex = (int)v21 - rangeStart;
+                                int columnIndex = (int)midLevel - rangeStart;
                                 bool second = true;
                                 if (leftCoord <= midCoord) {
                                     if (midCoord <= rightCoord) {
@@ -131,8 +131,8 @@ extern "C" void sub_140eabc60(Struct_140eab040* self, int axis /* src: GUESS (lo
                                 }
                                 if (toL26 && !al) toL27 = true;
                             }
-                            if (toL27 && leftLevel == v21) {
-                                s64 flagIndex = (int)v21 - rangeStart;
+                            if (toL27 && leftLevel == midLevel) {
+                                s64 flagIndex = (int)midLevel - rangeStart;
                                 if (leftCoord < midCoord) *((unsigned char*)self->unk48 + flagIndex) |= flagA(self);
                                 if (leftCoord > midCoord) *((unsigned char*)self->unk48 + flagIndex) |= flagB(self);
                             }

@@ -16,17 +16,17 @@ struct Struct_140c23b50_a2 {
 static_assert(sizeof(Struct_140c23b50_a2) == 0x40, "Struct_140c23b50_a2 layout");
 }
 
-extern "C" __m128* sub_140c23b50(__m128* a1, Struct_140c23b50_a2* a2, __m128** a3) {
-    __m128* bodyB = (__m128*)a2->unk38;
-    __m128* bodyA = (__m128*)a2->unk30;
-    __m128* out = *a3;
-    float tau = a2->unk24;
-    float invStep = a2->unk20;
+extern "C" __m128* sub_140c23b50(__m128* input /* src: GUESS (medium) */, Struct_140c23b50_a2* ctx /* src: GUESS (medium) */, __m128** outCursor /* src: GUESS (medium) */) {
+    __m128* bodyB = (__m128*)ctx->unk38;
+    __m128* bodyA = (__m128*)ctx->unk30;
+    __m128* out = *outCursor;
+    float tau = ctx->unk24;
+    float invStep = ctx->unk20;
 
-    *out = a1[2];
-    __m128 dir = a1[2];
-    __m128 relA = _mm_sub_ps(a1[0], bodyA[7]);
-    __m128 relB = _mm_sub_ps(a1[1], bodyB[7]);
+    *out = input[2];
+    __m128 dir = input[2];
+    __m128 relA = _mm_sub_ps(input[0], bodyA[7]);
+    __m128 relB = _mm_sub_ps(input[1], bodyB[7]);
 
     __m128 dir_yzx = _mm_shuffle_ps(dir, dir, 0xC9);
     __m128 dir_zxy = _mm_shuffle_ps(dir, dir, 0xD2);
@@ -68,18 +68,18 @@ extern "C" __m128* sub_140c23b50(__m128* a1, Struct_140c23b50_a2* a2, __m128** a
     ((float*)&out[2])[3] = denom;
     ((float*)&out[1])[3] = tau / denom;
 
-    __m128 delta = _mm_mul_ps(_mm_sub_ps(a1[1], a1[0]), a1[2]);
+    __m128 delta = _mm_mul_ps(_mm_sub_ps(input[1], input[0]), input[2]);
     __m128 dot = _mm_add_ss(
         _mm_shuffle_ps(delta, delta, 0xAA),
         _mm_add_ss(_mm_shuffle_ps(delta, delta, 0x55), delta));
     ((float*)&out[0])[3] = dot.m128_f32[0] * invStep;
 
-    float lim0 = ((float*)&a1[3])[0];
-    float lim1 = ((float*)&a1[3])[1];
-    float* dst = (float*)*a3;
-    float negInvStep = -a2->unk20;
+    float lim0 = ((float*)&input[3])[0];
+    float lim1 = ((float*)&input[3])[1];
+    float* dst = (float*)*outCursor;
+    float negInvStep = -ctx->unk20;
     __m128* next = (__m128*)(dst + 16);
-    *a3 = next;
+    *outCursor = next;
     dst[12] = lim0 * negInvStep;
     float head = dst[0] + 1.1920929e-7f;
     dst[13] = lim1 * negInvStep;

@@ -8,7 +8,7 @@
 struct Buf;
 
 extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);  // 14128b8d0
-extern "C" void* JsonText_FromInt64(void* a1, long long a2);  // 141300380
+extern "C" void* JsonText_FromInt64(void* self, long long number);  // 141300380
 extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
@@ -32,10 +32,10 @@ struct TempBuf {
 };
 }
 
-extern "C" void sub_1412f4df0(Buf* object /* src: GUESS (low) */, const void* mid /* src: GUESS (medium) */, long long a3) {
+extern "C" void sub_1412f4df0(Buf* object /* src: GUESS (low) */, const void* mid /* src: GUESS (medium) */, long long number /* src: GUESS (medium) */) {
     JsonWriter_BeginMember((char*)object);
     JsonWriter_WriteKey(object, mid);
-    TempBuf numberText(a3);
+    TempBuf numberText(number);
     const char* s = (const char*)numberText.ptr;
     if ((const char*)numberText.pad[1] == s)
         s = (const char*)&numberText.pad[3];

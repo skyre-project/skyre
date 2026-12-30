@@ -38,7 +38,7 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
 extern "C" void DestroyObject_062d0(void*** a);  // 1413062d0
-extern "C" bool bnet_Session_IsNotificationConnected(void* a1);  // 141308ef0
+extern "C" bool bnet_Session_IsNotificationConnected(void* self);  // 141308ef0
 extern "C" void bnet_SharedMutex_lock(void*);  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock(void*);  // 141382250
 extern "C" void* bnet_Notification_SendLanguage(void* result, void* session, int language, void* unk4, void* unk5, void* unk6);  // 14138a1b0

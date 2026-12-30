@@ -3,9 +3,9 @@
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void bnet_ServerAddress_dtor(void* p);  // 1412f9f40
 
-extern "C" void sub_1412f9d70(void* a1) {
+extern "C" void sub_1412f9d70(void* array /* src: GUESS (medium) */) {
     try {
-        CRT_EHVectorDestructorIterator(a1, 0x448, 0x14, bnet_ServerAddress_dtor);
+        CRT_EHVectorDestructorIterator(array, 0x448, 0x14, bnet_ServerAddress_dtor);
     } catch (...) {
         throw;
     }

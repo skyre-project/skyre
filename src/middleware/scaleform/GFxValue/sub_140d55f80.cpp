@@ -36,18 +36,19 @@ extern "C" unsigned int GFxCharacter_GetVersion(long long self);  // 140d35710
 extern "C" void GASValue_SetAsCharacter(char* p, long long o);  // 140d0d5c0
 extern "C" void GRefCountNTSImpl_Release(long long o);  // 140cf3270
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d55f80(GASFnCall* fnCall) {
     GASValue* resultValue = fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultValue);
     resultValue->T = 0;
-    long long v3 = GFx_SpriteGetTarget(fnCall);
-    if (v3) {
+    long long targetChar = GFx_SpriteGetTarget(fnCall);
+    if (targetChar) {
         int nArgs = fnCall->NArgs;
         if (nArgs >= 2) {
             long long psource;
             if (nArgs == 3) {
-                char* v5 = GASFnCall_Arg((char*)fnCall, 2);
-                psource = GASValue_ToObjectInterface(v5, (long long)fnCall->Env);
+                char* sourceArg = GASFnCall_Arg((char*)fnCall, 2);
+                psource = GASValue_ToObjectInterface(sourceArg, (long long)fnCall->Env);
             } else {
                 psource = 0;
             }
@@ -57,13 +58,13 @@ extern "C" void sub_140d55f80(GASFnCall* fnCall) {
             GASValue_ToStringImpl(nameArgument, &newname, environment, -1, 0);
             char* depthArgument = GASFnCall_Arg((char*)fnCall, 1);
             double depthNumber = GASValue_ToNumber((Val*)depthArgument, (char*)fnCall->Env);
-            Struct_140d55f80_v12* clone = (Struct_140d55f80_v12*)GFxASCharacter_CloneDisplayObject(v3, &newname, (int)depthNumber + 0x4000, psource);
+            Struct_140d55f80_v12* clone = (Struct_140d55f80_v12*)GFxASCharacter_CloneDisplayObject(targetChar, &newname, (int)depthNumber + 0x4000, psource);
             if (clone)
                 ++clone->unk08;
-            Struct_140d55f80_v13* v13 = (Struct_140d55f80_v13*)newname;
-            if (--v13->unk10 == 0)
-                GASStringNode_ReleaseNode((Obj*)v13);
-            if (GFxCharacter_GetVersion(v3) >= 6)
+            Struct_140d55f80_v13* newNameNode = (Struct_140d55f80_v13*)newname;
+            if (--newNameNode->unk10 == 0)
+                GASStringNode_ReleaseNode((Obj*)newNameNode);
+            if (GFxCharacter_GetVersion(targetChar) >= 6)
                 GASValue_SetAsCharacter((char*)fnCall->Result, (long long)clone);
             if (clone)
                 GRefCountNTSImpl_Release((long long)clone);

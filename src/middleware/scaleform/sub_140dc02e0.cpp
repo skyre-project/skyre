@@ -4,13 +4,13 @@
 #include "skd_ints.h"
 extern "C" void GASMouseCtorFunction_ForEachChild_GC_bf990(long long self, long long prcc);  // 140dbf990
 extern "C" void GASMouseCtorFunction_ForEachChild_GC_bf7f0(long long a1, long long prcc);  // 140dbf7f0
-extern "C" void GASMouseCtorFunction_ForEachChild_GC_bfb40(long long a1, long long a2);  // 140dbfb40
+extern "C" void GASMouseCtorFunction_ForEachChild_GC_bfb40(long long objectBase, long long collectorRef);  // 140dbfb40
 
-extern "C" void sub_140dc02e0(s64 a1, s64 prcc, int op) {
+extern "C" void sub_140dc02e0(s64 childObj /* src: GUESS (medium) */, s64 prcc, int op) {
     switch (op) {
-    case 0: GASMouseCtorFunction_ForEachChild_GC_bf990(a1, prcc); return;
-    case 1: GASMouseCtorFunction_ForEachChild_GC_bf7f0(a1, prcc); return;
-    case 2: GASMouseCtorFunction_ForEachChild_GC_bfb40(a1, prcc); return;
+    case 0: GASMouseCtorFunction_ForEachChild_GC_bf990(childObj, prcc); return;
+    case 1: GASMouseCtorFunction_ForEachChild_GC_bf7f0(childObj, prcc); return;
+    case 2: GASMouseCtorFunction_ForEachChild_GC_bfb40(childObj, prcc); return;
     default: return;
     }
 }

@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1412b14d0_v2) == 0x40, "Struct_1412b14d0_v2 layout")
 }
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" long long sub_1412b14d0(Struct_1412b14d0_a1* self /* src: GUESS (medium) */, unsigned char a2) {
+extern "C" long long sub_1412b14d0(Struct_1412b14d0_a1* self /* src: GUESS (medium) */, unsigned char freeSelf /* src: GUESS (medium) */) {
     Struct_1412b14d0_v2* unk10 = (Struct_1412b14d0_v2*)&self->unk10;
     void* unk48 = self->unk48;
     long long result = 0;
@@ -29,7 +29,7 @@ extern "C" long long sub_1412b14d0(Struct_1412b14d0_a1* self /* src: GUESS (medi
         result = (*(long long (**)(void*, bool))(*(char**)unk48 + 0x20))(unk48, unk48 != (void*)unk10);
         unk10->unk38 = 0;
     }
-    if (a2) {
+    if (freeSelf) {
         return ((long long (*)(void*, int))operator_delete_sized)(self, 0x50);
     }
     return result;

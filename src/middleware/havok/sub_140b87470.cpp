@@ -33,6 +33,7 @@ extern "C" char DAT_1419c09c0[];
 extern "C" void* hkpConstraintInstance_FindModifierAtom(void*, int);  // 140b83270
 extern "C" void hkpWorldConstraintUtil_addModifier(void*, void*, void*);  // 140b82f10
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b87470(hkpConstraintInstance* ctx, void** obj) {
     ((void (*)(void*))(*(void***)obj)[0x30 / 8])(obj);
     Struct_140b87470_t* t = (Struct_140b87470_t*)TlsGetValue(hkMonitorStream_m_instance);
@@ -47,12 +48,12 @@ extern "C" void sub_140b87470(hkpConstraintInstance* ctx, void** obj) {
     if (lv == 0) {
         hkMemoryRouter* m = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mgr = m->heap;
-        unsigned short* p5 = (unsigned short*)mgr->blockAlloc(0x30);
-        if (p5 != 0) {
-            p5[0] = 0x1e;
-            p5[8] = 0x30;
+        unsigned short* newAtom = (unsigned short*)mgr->blockAlloc(0x30);
+        if (newAtom != 0) {
+            newAtom[0] = 0x1e;
+            newAtom[8] = 0x30;
         }
-        hkpWorldConstraintUtil_addModifier(ctx, obj, p5);
+        hkpWorldConstraintUtil_addModifier(ctx, obj, newAtom);
     }
     t = (Struct_140b87470_t*)TlsGetValue(hkMonitorStream_m_instance);
     p = (Struct_140b87470_p*)t->unk08;

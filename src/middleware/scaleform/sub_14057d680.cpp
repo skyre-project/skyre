@@ -6,7 +6,7 @@
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
-extern "C" void BNetAccountMenu_OnSteamLoginAnswer(unsigned int a1);  // 14057c650
+extern "C" void BNetAccountMenu_OnSteamLoginAnswer(unsigned int errorCode);  // 14057c650
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" long long BSPlatform_BSBethesdaPlatform_Account_RetrieveExternalAccount(char* self, char* other);  // 141253a80
@@ -36,14 +36,15 @@ struct GFxTemp {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14057d680() {
-    char* v8;
-    char v9;
+    char* accountName;
+    char accountFlag;
 
     void* mgr = BSWin32SystemUtility_func();
-    (*(void(__fastcall**)(void*, char**, char*))(*(uint64_t*)mgr + 0x18))(mgr, &v8, &v9);
+    (*(void(__fastcall**)(void*, char**, char*))(*(uint64_t*)mgr + 0x18))(mgr, &accountName, &accountFlag);
 
-    if (v8 && *v8) {
+    if (accountName && *accountName) {
         uint64_t fn[8];
         fn[0] = (uint64_t)vtbl_1418efac8;
         fn[1] = (uint64_t)&BNetAccountMenu_OnSteamLoginAnswer;

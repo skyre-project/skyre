@@ -22,14 +22,14 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASAsBroadcaster_BroadcastMessage(char* self, char* p, void* pv, unsigned flags, int n);  // 140db8f50
 
-extern "C" char* sub_140d883f0(GASLoadVarsObject* self, GASEnvironment* environment, char a3) {
+extern "C" char* sub_140d883f0(GASLoadVarsObject* self, GASEnvironment* environment, char success /* src: GUESS (medium) */) {
     *(long long*)&environment->Stack += 0x20;
     GFxTaggedValueSlot* stack = environment->Stack;
     if ((unsigned long long)stack >= environment->Stack_pPageEnd) {
         GASPagedStack_GASValue_32_PushPage((long long*)&environment->Stack);
         stack = environment->Stack;
     }
-    ((char*)stack)[8] = a3;
+    ((char*)stack)[8] = success;
     stack->valueType = 2;
     int firstArgBottomIndex = (((long long)environment->Stack - (long long)environment->Stack_pPageStart) >> 5) + 0x20 * environment->Stack_Pages_Size - 0x20;
     Struct_140d883f0_v12* constStringNode = (Struct_140d883f0_v12*)GASStringManager_CreateConstStringNode(

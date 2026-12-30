@@ -81,18 +81,18 @@ struct Fill {
 };
 }
 
-extern "C" unsigned sub_140bdc8b0(Node* a1, Visitor* a2) {
-    Struct_140bdc8b0_holder* holder = (Struct_140bdc8b0_holder*)a2->resolverHolder;
+extern "C" unsigned sub_140bdc8b0(Node* node /* src: GUESS (high) */, Visitor* visitor /* src: GUESS (high) */) {
+    Struct_140bdc8b0_holder* holder = (Struct_140bdc8b0_holder*)visitor->resolverHolder;
     long long resolver;
     if (holder)
         resolver = holder->unk58;
     else
         resolver = 0;
-    if (!a1 || !resolver)
+    if (!node || !resolver)
         return 0;
 
-    unsigned r = ((unsigned (*)(Visitor*, Node*))a2->vt[1])(a2, a1);
-    int n = ((int (*)(Node*, unsigned))a1->vt[8])(a1, a2->index);
+    unsigned r = ((unsigned (*)(Visitor*, Node*))visitor->vt[1])(visitor, node);
+    int n = ((int (*)(Node*, unsigned))node->vt[8])(node, visitor->index);
 
     ScrapArr arr;
     arr.data = 0;
@@ -119,7 +119,7 @@ extern "C" unsigned sub_140bdc8b0(Node* a1, Visitor* a2) {
     Fill fill;
     fill.arr = &arr;
     fill.x = 0;
-    ((void (*)(Node*, unsigned, Fill*))a1->vt[9])(a1, a2->index, &fill);
+    ((void (*)(Node*, unsigned, Fill*))node->vt[9])(node, visitor->index, &fill);
 
     int i = 0;
     if (fill.arr->cnt > 0) {
@@ -128,7 +128,7 @@ extern "C" unsigned sub_140bdc8b0(Node* a1, Visitor* a2) {
             if (r == 1)
                 break;
             long long child = hkbBehaviorGraph_getNodeClone_ce3b0(resolver, *(long long*)(off + fill.arr->data));
-            r = sub_140bdc8b0((Node*)child, a2);
+            r = sub_140bdc8b0((Node*)child, visitor);
             i++;
             off += 0x10;
         } while (i < fill.arr->cnt);

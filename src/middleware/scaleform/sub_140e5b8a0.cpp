@@ -12,16 +12,16 @@ struct Struct_140e5b8a0_self {
 };
 static_assert(sizeof(Struct_140e5b8a0_self) == 0x40, "Struct_140e5b8a0_self layout");
 }
-extern "C" void* sub_140e5b8a0(void* a1, unsigned int a2) {
-    Struct_140e5b8a0_self* self = (Struct_140e5b8a0_self*)a1;
-    if (a2 == self->unk28)
+extern "C" void* sub_140e5b8a0(void* node /* src: GUESS (medium) */, unsigned int targetId /* src: GUESS (medium) */) {
+    Struct_140e5b8a0_self* self = (Struct_140e5b8a0_self*)node;
+    if (targetId == self->unk28)
         return self;
     unsigned long long i = 0;
     if (!self->unk38)
         return 0;
     void* result;
     for (;;) {
-        result = sub_140e5b8a0(((void**)self->unk30)[i], a2);
+        result = sub_140e5b8a0(((void**)self->unk30)[i], targetId);
         if (result)
             break;
         if (++i >= self->unk38)

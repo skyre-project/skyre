@@ -103,7 +103,7 @@ struct CallbackFrame {
 };
 }  // namespace
 
-extern "C" uint64_t sub_14127b630(uint64_t a1, Struct_14127b630_a2* a2) {
+extern "C" uint64_t sub_14127b630(uint64_t contextKey /* src: GUESS (medium) */, Struct_14127b630_a2* callback /* src: GUESS (medium) */) {
     uint64_t reqId = 0xFFFFFFFFFFFFFFFFULL;
     Struct_14127b630_bnet* bnet = (Struct_14127b630_bnet*)g_pBSPlatform_BSBethesdaPlatform;
     if (bnet && bnet->unk0A != 0) {
@@ -116,7 +116,7 @@ extern "C" uint64_t sub_14127b630(uint64_t a1, Struct_14127b630_a2* a2) {
         params.flagD8 = 0;
         params.flagE8 = 0;
 
-        cb.ctx = a1;
+        cb.ctx = contextKey;
         cb.callableVft = vtbl_141ad1b48;
         cb.callablePtr = &cb.callableVft;
         cb.callableDtor = &DestroyObject_84e40;
@@ -154,19 +154,19 @@ extern "C" uint64_t sub_14127b630(uint64_t a1, Struct_14127b630_a2* a2) {
                 asyncReq->unk00 = vtbl_141ad16e8;
                 Struct_14127b630_fnDst* fnDst = (Struct_14127b630_fnDst*)&asyncReq->unk48;
                 fnDst->unk38 = nullptr;
-                char* fnSrc = a2->unk38;
+                char* fnSrc = callback->unk38;
                 if (fnSrc) {
-                    if (fnSrc == (char*)a2) {
+                    if (fnSrc == (char*)callback) {
                         void* cloned = (*(void* (**)(char*, char*))(*(uint64_t*)fnSrc + 0x8))(fnSrc, (char*)fnDst);
                         fnDst->unk38 = cloned;
-                        char* cur = a2->unk38;
+                        char* cur = callback->unk38;
                         if (cur) {
-                            (*(void (**)(char*, bool))(*(uint64_t*)cur + 0x20))(cur, cur != (char*)a2);
-                            a2->unk38 = nullptr;
+                            (*(void (**)(char*, bool))(*(uint64_t*)cur + 0x20))(cur, cur != (char*)callback);
+                            callback->unk38 = nullptr;
                         }
                     } else {
                         fnDst->unk38 = fnSrc;
-                        a2->unk38 = nullptr;
+                        callback->unk38 = nullptr;
                     }
                 }
             } else {
@@ -182,10 +182,10 @@ extern "C" uint64_t sub_14127b630(uint64_t a1, Struct_14127b630_a2* a2) {
         bnet_FixedVector_dtor_81c90(&params);
     }
 
-    char* rem = a2->unk38;
+    char* rem = callback->unk38;
     if (rem) {
-        (*(void (**)(char*, bool))(*(uint64_t*)rem + 0x20))(rem, rem != (char*)a2);
-        a2->unk38 = nullptr;
+        (*(void (**)(char*, bool))(*(uint64_t*)rem + 0x20))(rem, rem != (char*)callback);
+        callback->unk38 = nullptr;
     }
     return reqId;
 }

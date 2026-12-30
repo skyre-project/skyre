@@ -26,6 +26,7 @@ extern "C" void* DAT_1420bce08;
 extern "C" char DAT_141820b98[];
 extern "C" char DAT_1419e6b78[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141128560(hkpSimpleMeshShape* self) {
     int capacityAndFlags = self->materialIndices.capacityAndFlags;
     self->materialIndices.size = 0;
@@ -43,11 +44,11 @@ extern "C" void** sub_141128560(hkpSimpleMeshShape* self) {
     }
     self->triangles.data = 0;
     self->triangles.capacityAndFlags = 0x80000000u;
-    int v4 = self->vertices.capacityAndFlags;
+    int vertCap = self->vertices.capacityAndFlags;
     self->vertices.size = 0;
-    if (v4 >= 0) {
+    if (vertCap >= 0) {
         Struct_141128560_o* o = (Struct_141128560_o*)hkContainerHeapAllocator_s_alloc;
-        (*(void (**)(void*, void*, unsigned))o->unk20)(&hkContainerHeapAllocator_s_alloc, self->vertices.data, ((unsigned)v4 & 0x3fffffffu) << 4);
+        (*(void (**)(void*, void*, unsigned))o->unk20)(&hkContainerHeapAllocator_s_alloc, self->vertices.data, ((unsigned)vertCap & 0x3fffffffu) << 4);
     }
     self->vertices.data = 0;
     self->vertices.capacityAndFlags = 0x80000000u;

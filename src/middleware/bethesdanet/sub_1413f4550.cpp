@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_1413f4550_a1) == 0xA8, "Struct_1413f4550_a1 layout")
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1413f4550(Struct_1413f4550_a1* a1, void* a2) {
+extern "C" void* sub_1413f4550(Struct_1413f4550_a1* a1, void* last /* src: GUESS (high) */) {
     void* rax = a1;
-    if (a1 == a2) return a1;
+    if (a1 == last) return a1;
     char* rbx = (char*)&a1->unkA0;
     do {
         char* rdi = rbx - 0xa0;
@@ -58,6 +58,6 @@ extern "C" void* sub_1413f4550(Struct_1413f4550_a1* a1, void* a2) {
         }
         rbx += 0xe0;
         rax = rbx - 0xa0;
-    } while (rax != a2);
+    } while (rax != last);
     return rax;
 }

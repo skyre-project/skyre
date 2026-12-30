@@ -32,7 +32,7 @@ struct Struct_RelinkSlot_x58_b {
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GRefCountCollector_323_RemoveFromRoots(char* pool, char* e);  // 140cf6f90
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long p1, long long prcc);  // 140d0fee0
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long owner, long long prcc);  // 140d0fee0
 
 namespace {
 __forceinline void RelinkSlot(char* a1, char* a2, int off) {
@@ -54,10 +54,10 @@ __forceinline void RelinkSlot(char* a1, char* a2, int off) {
 }
 }
 
-extern "C" char sub_140da9df0(char* a1, char* a2) {
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)a1, (long long)a2);
-    RelinkSlot(a1, a2, 0x78);
-    RelinkSlot(a1, a2, 0x80);
-    RelinkSlot(a1, a2, 0x88);
+extern "C" char sub_140da9df0(char* objectBase /* src: GUESS (medium) */, char* collector /* src: GUESS (medium) */) {
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)objectBase, (long long)collector);
+    RelinkSlot(objectBase, collector, 0x78);
+    RelinkSlot(objectBase, collector, 0x80);
+    RelinkSlot(objectBase, collector, 0x88);
     return 0;
 }

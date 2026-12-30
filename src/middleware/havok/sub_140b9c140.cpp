@@ -9,23 +9,24 @@ extern "C" void hkpDisplayBindingData_dtor_9bab0(hkpDisplayBindingData*);  // 14
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" DWORD DAT_14325a844;
 
-// Tags/dispatches object a1 via TLS-held handler (size-tagged virtual call), returns a1.
-extern "C" hkpDisplayBindingData* sub_140b9c140(hkpDisplayBindingData* a1, char a2) {
-    hkpDisplayBindingData_dtor_9bab0(a1);
-    if ((a2 & 1) == 0)
-        return a1;
-    if ((a2 & 4) != 0) {
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x30);
-        return a1;
+// Tags/dispatches object self via TLS-held handler (size-tagged virtual call), returns self.
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" hkpDisplayBindingData* sub_140b9c140(hkpDisplayBindingData* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    hkpDisplayBindingData_dtor_9bab0(self);
+    if ((flags & 1) == 0)
+        return self;
+    if ((flags & 4) != 0) {
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x30);
+        return self;
     }
-    unsigned short v4 = a1->memSizeAndFlags;
-    unsigned int v5;
-    if (v4 == 0xFFFF)
-        v5 = 0x30;
+    unsigned short sizeField = self->memSizeAndFlags;
+    unsigned int allocSize;
+    if (sizeField == 0xFFFF)
+        allocSize = 0x30;
     else
-        v5 = v4;
+        allocSize = sizeField;
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tv->heap;
-    obj->blockFree((void*)((long long)a1), v5);
-    return a1;
+    obj->blockFree((void*)((long long)self), allocSize);
+    return self;
 }

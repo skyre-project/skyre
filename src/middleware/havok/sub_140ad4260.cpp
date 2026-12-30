@@ -12,8 +12,8 @@ static_assert(sizeof(Struct_140ad4260_param_1) == 0x4B, "Struct_140ad4260_param_
 }
 extern "C" void hkbFootIkDriver_disableFootIk(void* self);  // 140ad42a0
 
-extern "C" void sub_140ad4260(Struct_140ad4260_param_1* param_1, char abDisabled /* name src: FO4_PDB */) {
-    param_1->unk4A = abDisabled;
+extern "C" void sub_140ad4260(Struct_140ad4260_param_1* driver /* src: GUESS (high) */, char abDisabled /* name src: FO4_PDB */) {
+    driver->unk4A = abDisabled;
     if (abDisabled != 0)
-        hkbFootIkDriver_disableFootIk(param_1);
+        hkbFootIkDriver_disableFootIk(driver);
 }

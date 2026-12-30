@@ -114,12 +114,13 @@ inline float hsum3(__m128 v) {
 }
 }
 
-extern "C" void sub_140c81ff0(Struct_140c81ff0_a1* a1, Struct_140c81ff0_a2* a2, Struct_140c81ff0_a3* a3, char** a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140c81ff0(Struct_140c81ff0_a1* sphereA /* src: GUESS (low) */, Struct_140c81ff0_a2* capsuleB /* src: GUESS (low) */, Struct_140c81ff0_a3* settings /* src: GUESS (low) */, char** collector /* src: GUESS (low) */) {
     timerMark(str_TtSphereCapsule);
-    __m128* rows = (__m128*)a2->unk10;
-    __m128* cap = (__m128*)a2->unk00;
-    Struct_140c81ff0_sphData* sphData = (Struct_140c81ff0_sphData*)a1->unk00;
-    Struct_140c81ff0_v16* v16 = (Struct_140c81ff0_v16*)a1->unk10;
+    __m128* rows = (__m128*)capsuleB->unk10;
+    __m128* cap = (__m128*)capsuleB->unk00;
+    Struct_140c81ff0_sphData* sphData = (Struct_140c81ff0_sphData*)sphereA->unk00;
+    Struct_140c81ff0_v16* sphBase = (Struct_140c81ff0_v16*)sphereA->unk10;
     __m128 pts[2];  // pts[0] = point A, pts[1] = point B
     {
         __m128 r0 = rows[0], r1 = rows[1], r2 = rows[2], r3 = rows[3];
@@ -130,35 +131,35 @@ extern "C" void sub_140c81ff0(Struct_140c81ff0_a1* a1, Struct_140c81ff0_a2* a2, 
         }
     }
     __m128 closest;
-    hkLineSegmentUtil_ClosestPointLineSeg((const __m128*)&v16->unk30, &pts[0], &pts[1], &closest);
-    __m128 v22 = *(__m128*)&v16->unk30;
-    float v23 = ((Struct_140c81ff0_cap*)cap)->unk20;
-    __m128 v24 = _mm_sub_ps(v22, closest);
-    float v25 = v23 + sphData->unk20;
-    float v27 = hsum3(_mm_mul_ps(v24, v24));
-    float lim = v25 + a3->unk10;
-    if (v27 < lim * lim) {
-        float v28 = 0.0f;
-        if (v27 > 0.0f) {
-            v28 = sqrtf(v27);
+    hkLineSegmentUtil_ClosestPointLineSeg((const __m128*)&sphBase->unk30, &pts[0], &pts[1], &closest);
+    __m128 center = *(__m128*)&sphBase->unk30;
+    float capRadius = ((Struct_140c81ff0_cap*)cap)->unk20;
+    __m128 diffVec = _mm_sub_ps(center, closest);
+    float radSum = capRadius + sphData->unk20;
+    float distSq = hsum3(_mm_mul_ps(diffVec, diffVec));
+    float lim = radSum + settings->unk10;
+    if (distSq < lim * lim) {
+        float dist = 0.0f;
+        if (distSq > 0.0f) {
+            dist = sqrtf(distSq);
         } else {
             __m128 c1 = *(const __m128*)kVec4_1_copy3;
             __m128 c2 = *(const __m128*)kVec4_1_0_0_0_copy2;
             __m128 d = _mm_sub_ps(pts[1], pts[0]);
             __m128 dc9 = _mm_shuffle_ps(d, d, 0xc9);
             __m128 dd2 = _mm_shuffle_ps(d, d, 0xd2);
-            __m128 v32 = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(c1, c1, 0xd2), dc9),
+            __m128 crossA = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(c1, c1, 0xd2), dc9),
                                     _mm_mul_ps(_mm_shuffle_ps(c1, c1, 0xc9), dd2));
-            __m128 v35 = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(c2, c2, 0xd2), dc9),
+            __m128 crossB = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(c2, c2, 0xd2), dc9),
                                     _mm_mul_ps(_mm_shuffle_ps(c2, c2, 0xc9), dd2));
-            __m128 n32 = _mm_set1_ps(hsum3(_mm_mul_ps(v32, v32)));
-            __m128 n35 = _mm_set1_ps(hsum3(_mm_mul_ps(v35, v35)));
+            __m128 n32 = _mm_set1_ps(hsum3(_mm_mul_ps(crossA, crossA)));
+            __m128 n35 = _mm_set1_ps(hsum3(_mm_mul_ps(crossB, crossB)));
             __m128 m = _mm_cmplt_ps(n32, n35);
-            v24 = _mm_or_ps(_mm_and_ps(m, v35), _mm_andnot_ps(m, v32));
+            diffVec = _mm_or_ps(_mm_and_ps(m, crossB), _mm_andnot_ps(m, crossA));
         }
-        float v10 = v23 - v28;
-        float w = v28 - v25;
-        float sum = hsum3(_mm_mul_ps(v24, v24));
+        float pointDepth = capRadius - dist;
+        float w = dist - radSum;
+        float sum = hsum3(_mm_mul_ps(diffVec, diffVec));
         __m128 x4 = _mm_set1_ps(sum);
         __m128 r = _mm_rsqrt_ss(x4);
         __m128 m4 = _mm_cmpeq_ss(x4, _mm_setzero_ps());
@@ -170,16 +171,16 @@ extern "C" void sub_140c81ff0(Struct_140c81ff0_a1* a1, Struct_140c81ff0_a2* a2, 
         t1 = _mm_mul_ss(t1, t2);
         __m128 inv = _mm_andnot_ps(m4, t1);
         inv = _mm_shuffle_ps(inv, inv, 0);
-        __m128 n = _mm_mul_ps(v24, inv);
+        __m128 n = _mm_mul_ps(diffVec, inv);
         Contact c;
         c.n0 = n;
         c.n0.m128_f32[3] = w;
         c.n1 = c.n0;
-        c.pos = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(v10), n), v22);
-        c.a1 = a1;
-        c.a2 = a2;
+        c.pos = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(pointDepth), n), center);
+        c.a1 = sphereA;
+        c.a2 = capsuleB;
         typedef void (*Fn)(char**, Contact*);
-        (*(Fn*)((char*)*a4 + 8))(a4, &c);
+        (*(Fn*)((char*)*collector + 8))(collector, &c);
     }
     timerMark(str_Et);
 }

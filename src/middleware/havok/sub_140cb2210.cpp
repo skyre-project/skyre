@@ -18,11 +18,11 @@ __forceinline float rnd_adj(float f) {
 }
 }
 
-extern "C" char* sub_140cb2210(float* a1, char* a2) {
-    float x3 = rnd_adj(a1[3]);
-    float x2 = rnd_adj(a1[2]);
-    float x1 = rnd_adj(a1[1]);
-    float x0 = rnd_adj(a1[0]);
-    hkaNURBS_ControlPoint_ctor(a2, x0, x1, x2, x3);
-    return a2;
+extern "C" char* sub_140cb2210(float* vecIn /* src: GUESS (medium) */, char* ctrlOut /* src: GUESS (medium) */) {
+    float x3 = rnd_adj(vecIn[3]);
+    float x2 = rnd_adj(vecIn[2]);
+    float x1 = rnd_adj(vecIn[1]);
+    float x0 = rnd_adj(vecIn[0]);
+    hkaNURBS_ControlPoint_ctor(ctrlOut, x0, x1, x2, x3);
+    return ctrlOut;
 }

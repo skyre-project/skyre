@@ -9,23 +9,24 @@ struct ArrData {
 
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
-extern "C" int sub_140ab5220(hkLocalFrame* a1, ArrData* descendants /* name src: FO4_PDB */, hkMemoryAllocator* a /* name src: FO4_PDB */) {
-    int result = a1->getNumChildFrames();
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" int sub_140ab5220(hkLocalFrame* frame /* src: GUESS (high) */, ArrData* descendants /* name src: FO4_PDB */, hkMemoryAllocator* a /* name src: FO4_PDB */) {
+    int result = frame->getNumChildFrames();
     if (result) {
-        int v7 = 0;
-        result = a1->getNumChildFrames();
+        int childIndex = 0;
+        result = frame->getNumChildFrames();
         if (result > 0) {
             do {
-                hkLocalFrame* v8 = a1->getChildFrame((unsigned)v7);
-                if (v8) {
+                hkLocalFrame* child = frame->getChildFrame((unsigned)childIndex);
+                if (child) {
                     if (descendants->count == (int)(descendants->cap & 0x3FFFFFFF))
                         hkArrayUtil_reserveMore((void***)a, descendants, 8);
-                    descendants->data[descendants->count++] = v8;
-                    v8->getDescendants(descendants, a);
+                    descendants->data[descendants->count++] = child;
+                    child->getDescendants(descendants, a);
                 }
-                ++v7;
-                result = a1->getNumChildFrames();
-            } while (v7 < result);
+                ++childIndex;
+                result = frame->getNumChildFrames();
+            } while (childIndex < result);
         }
     }
     return result;

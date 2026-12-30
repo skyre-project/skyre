@@ -47,9 +47,10 @@ extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3f960[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e54ce0(GASFnCall* object /* src: GUESS (low) */) {
     unsigned long long unk10 = 0;
-    Struct_140e54ce0_v15* v15 = 0;
+    Struct_140e54ce0_v15* urlNode = 0;
     if (!GASFnCall_CheckThisPtr((void**)object, 0x1F)) {
         reinterpret_cast<void (*)(char*, char*, int, int)>(GASFnCall_ThisPtrError)((char*)object, str_StyleSheet, 0, 0);
         return unk10;
@@ -60,8 +61,8 @@ extern "C" char sub_140e54ce0(GASFnCall* object /* src: GUESS (low) */) {
         return unk10;
     if (object->NArgs != 0) {
         long long unk30 = (long long)object->Env;
-        char* v6 = (char*)GASFnCall_Arg((char*)object, 0);
-        GASValue_ToStringImpl(v6, (long long*)&v15, unk30, -1, 0);
+        char* urlArg = (char*)GASFnCall_Arg((char*)object, 0);
+        GASValue_ToStringImpl(urlArg, (long long*)&urlNode, unk30, -1, 0);
         GMemoryHeap* o = GMemory_pGlobalHeap;
         Struct_140e54ce0_v8* loader = (Struct_140e54ce0_v8*)o->vtbl->Alloc_A(o, 0x28, 0);
         if (loader) {
@@ -74,7 +75,7 @@ extern "C" char sub_140e54ce0(GASFnCall* object /* src: GUESS (low) */) {
         } else {
             loader = 0;
         }
-        char* purl = v15->unk00;
+        char* purl = urlNode->unk00;
         void* movieRoot = ((void* (*)(char*))GASEnvironment_GetMovieRoot)((char*)object->Env);
         GFxMovieRoot_AddCssLoadQueueEntry(movieRoot, pobj, loader, purl, 0);
         unsigned char* unk08 = (unsigned char*)object->Result;
@@ -83,9 +84,9 @@ extern "C" char sub_140e54ce0(GASFnCall* object /* src: GUESS (low) */) {
         unk08[8] = 1;
         if (loader)
             RefCountImpl_Release(loader);
-        int* rc = &v15->unk10;
+        int* rc = &urlNode->unk10;
         if (--(*rc) == 0)
-            GASStringNode_ReleaseNode((Obj*)v15);
+            GASStringNode_ReleaseNode((Obj*)urlNode);
     } else {
         unsigned char* unk08 = (unsigned char*)object->Result;
         GASValue_DropRefs(unk08);

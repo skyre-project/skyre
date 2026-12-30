@@ -20,15 +20,16 @@ extern "C" char DAT_141b5be60[];
 extern "C" char DAT_141b5be14[];
 extern "C" char DAT_1419ba510[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140aeee10(__m128* self, __m128* target /* src: GUESS (medium) */, __m128* interpolation /* src: GUESS (medium) */, __m128* transformOut /* src: GUESS (medium) */) {
-    __m128 v4 = _mm_shuffle_ps(_mm_load_ps((float*)interpolation), _mm_load_ps((float*)interpolation), 0);
-    _mm_store_ps((float*)transformOut, _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_load_ps((float*)kVec4_1_copy2), v4), _mm_load_ps((float*)self)), _mm_mul_ps(_mm_load_ps((float*)target), v4)));
+    __m128 interpVec = _mm_shuffle_ps(_mm_load_ps((float*)interpolation), _mm_load_ps((float*)interpolation), 0);
+    _mm_store_ps((float*)transformOut, _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_load_ps((float*)kVec4_1_copy2), interpVec), _mm_load_ps((float*)self)), _mm_mul_ps(_mm_load_ps((float*)target), interpVec)));
     __m128 rotationFactor = _mm_load_ps((float*)(target + 1));
-    __m128 v6 = _mm_mul_ps(_mm_load_ps((float*)(self + 1)), rotationFactor);
-    if (dot4_spill(v6) < 0.0f)
+    __m128 rotProd = _mm_mul_ps(_mm_load_ps((float*)(self + 1)), rotationFactor);
+    if (dot4_spill(rotProd) < 0.0f)
         rotationFactor = _mm_mul_ps(rotationFactor, _mm_load_ps((float*)kVec4_Neg1));
-    __m128 v8 = _mm_shuffle_ps(_mm_load_ps((float*)interpolation), _mm_load_ps((float*)interpolation), 0);
-    _mm_store_ps((float*)(transformOut + 1), _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_load_ps((float*)kVec4_1_copy2), v8), _mm_load_ps((float*)(self + 1))), _mm_mul_ps(v8, rotationFactor)));
+    __m128 interpSplat = _mm_shuffle_ps(_mm_load_ps((float*)interpolation), _mm_load_ps((float*)interpolation), 0);
+    _mm_store_ps((float*)(transformOut + 1), _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_load_ps((float*)kVec4_1_copy2), interpSplat), _mm_load_ps((float*)(self + 1))), _mm_mul_ps(interpSplat, rotationFactor)));
     __m128 scaleFactor = _mm_shuffle_ps(_mm_load_ps((float*)interpolation), _mm_load_ps((float*)interpolation), 0);
     _mm_store_ps((float*)(transformOut + 2), _mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_load_ps((float*)kVec4_1_copy2), scaleFactor), _mm_load_ps((float*)(self + 2))), _mm_mul_ps(_mm_load_ps((float*)(target + 2)), scaleFactor)));
     __m128 n1 = _mm_load_ps((float*)(transformOut + 1));

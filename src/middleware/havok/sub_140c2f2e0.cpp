@@ -5,7 +5,7 @@ extern "C" void hkpCollisionDispatcher_registerAgent3(void*, void*, int, int);  
 extern "C" void* hkCapsuleTriangleAgent3_create(char* input, char* entry, char* data);  // 140c2eba0
 extern "C" void hkCapsuleTriangleAgent3_process();  // 140c2ebf0
 extern "C" void hkCapsuleTriangleAgent3_sepNormal();  // 140c2f050
-extern "C" unsigned short* hkCapsuleTriangleAgent3_destroy(void* a1, unsigned short* a2, void* contactMgr, void* a4);  // 140c2f1d0
+extern "C" unsigned short* hkCapsuleTriangleAgent3_destroy(void* a1, unsigned short* slots, void* contactMgr, void* a4);  // 140c2f1d0
 extern "C" void hkCapsuleTriangleAgent3_removePoint();  // 140c2f250
 extern "C" void hkCapsuleTriangleAgent3_commitPotential();  // 140c2f280
 extern "C" void EmptyFunction_2f2c0();  // 140c2f2c0

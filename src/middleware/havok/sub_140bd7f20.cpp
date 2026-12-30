@@ -14,15 +14,15 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
-extern "C" void sub_140bd7f20(Struct_140bd7f20_a1* a1) {
+extern "C" void sub_140bd7f20(Struct_140bd7f20_a1* self /* src: GUESS (high) */) {
     try {
-        if (a1->unk00) {
-            BSTArrayHeapAllocator_Deallocate((void**)a1);
-            char* p = (char*)&a1->unk10;
+        if (self->unk00) {
+            BSTArrayHeapAllocator_Deallocate((void**)self);
+            char* p = (char*)&self->unk10;
             *(int*)p = 0;
             ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(p);
         } else {
-            char* p = (char*)&a1->unk10;
+            char* p = (char*)&self->unk10;
             ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(p);
         }
     } catch (...) {

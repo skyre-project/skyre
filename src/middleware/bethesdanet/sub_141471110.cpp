@@ -15,12 +15,12 @@ static_assert(sizeof(Struct_141471110_a1) == 0x28, "Struct_141471110_a1 layout")
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_141471110(Struct_141471110_a1* a1) {
-    if (*(char*)&a1->unk20) {
-        (*(void (**)(void*, void*))(*(char**)((void**)a1)[0] + 8))(((void**)a1)[0], ((void**)a1)[1]);
-        *(char*)&a1->unk20 = 0;
+extern "C" void sub_141471110(Struct_141471110_a1* self /* src: GUESS (high) */) {
+    if (*(char*)&self->unk20) {
+        (*(void (**)(void*, void*))(*(char**)((void**)self)[0] + 8))(((void**)self)[0], ((void**)self)[1]);
+        *(char*)&self->unk20 = 0;
     } else {
-        void* v = ((void**)a1)[1];
+        void* v = ((void**)self)[1];
         if (v && g_bnet_ModDetails_dtor_pItem) {
             void* f = g_bnet_ModDetails_dtor_ptr;
             if (f) {

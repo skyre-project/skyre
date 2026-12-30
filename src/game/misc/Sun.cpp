@@ -891,16 +891,16 @@ unsigned Sun::Update_14041bd90(Sky* sky, float afSecondsPassed /* name src: FO4_
         TESWeather* currentWeatherRef = sky->currentWeather;
         TESWeather* lastWeatherRef = sky->lastWeather;
         float weatherPct = sky->currentWeatherPct;
-        float currentGlare, v49;
+        float currentGlare, lastGlare;
         if (currentWeatherRef)
             currentGlare = ((float)(int)(unsigned char)(char)currentWeatherRef->data.sunGlare * kInv255) * (weatherPct * sunIntensity);
         else
             currentGlare = sunIntensity;
         if (lastWeatherRef)
-            v49 = ((float)(int)(unsigned char)(char)lastWeatherRef->data.sunGlare * kInv255) * ((1.0f - weatherPct) * sunIntensity);
+            lastGlare = ((float)(int)(unsigned char)(char)lastWeatherRef->data.sunGlare * kInv255) * ((1.0f - weatherPct) * sunIntensity);
         else
-            v49 = 0.0f;
-        float totalGlare = v49 + currentGlare;
+            lastGlare = 0.0f;
+        float totalGlare = lastGlare + currentGlare;
 
         BSShaderProperty* sunShaderProp = this->sunBase->shaderProperty;
         if (sunShaderProp) {

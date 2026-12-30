@@ -25,15 +25,15 @@ extern "C" void** GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
 extern "C" void GArrayPagedBase_ClearAndRelease_18070(void** a);  // 140e18070
 
-extern "C" void** sub_140e182f0(GFxFontDataCompactedSwf* a1) {
-    (*(void**)a1) = DAT_141a3dfd0;
+extern "C" void** sub_140e182f0(GFxFontDataCompactedSwf* self /* src: GUESS (high) */) {
+    (*(void**)self) = DAT_141a3dfd0;
     GMemoryHeap* obj = GMemory_pGlobalHeap;
-    obj->vtbl->Free(obj, a1->unk70);
-    GRefCountImplCore_dtor_f3100((void**)a1 + 9);
-    GArrayPagedBase_ClearAndRelease_18070((void**)a1 + 5);
-    Opaque_140e182f0_v* v = (Opaque_140e182f0_v*)(a1->pTextureGlyphData);
+    obj->vtbl->Free(obj, self->unk70);
+    GRefCountImplCore_dtor_f3100((void**)self + 9);
+    GArrayPagedBase_ClearAndRelease_18070((void**)self + 5);
+    Opaque_140e182f0_v* v = (Opaque_140e182f0_v*)(self->pTextureGlyphData);
     if (v)
         GRefCountNTSImpl_Release(v);
-    (*(void**)a1) = GFxFont_vftable;
-    return GRefCountImplCore_dtor_f3100((void**)a1);
+    (*(void**)self) = GFxFont_vftable;
+    return GRefCountImplCore_dtor_f3100((void**)self);
 }

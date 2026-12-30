@@ -45,7 +45,7 @@ extern "C" void* DAT_14325a898;
 
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
@@ -54,10 +54,10 @@ extern "C" void* sub_1410ee610(void* self);
 extern "C" char* ClipConvexVerticesShape(char* shape, void* cutPlane, float planeOffset, float a4);  // 1410eef50
 extern "C" void* hkgpConvexHull_BuildConfig_ctor(void* self);  // 1410f0e20
 extern "C" char* sub_1410f0e70(char* a);
-extern "C" void* hkgpConvexHull_ctor(void* a1);  // 1410f0e90
-extern "C" void** hkgpConvexHull_dtor_f0f00(void** a1);  // 1410f0f00
-extern "C" char* hkgpConvexHull_clone(char* a1);  // 1410f0fe0
-extern "C" unsigned int hkgpConvexHull_build_f1130(void* a1, ArrSrc* points, void* config);  // 1410f1130
+extern "C" void* hkgpConvexHull_ctor(void* self);  // 1410f0e90
+extern "C" void** hkgpConvexHull_dtor_f0f00(void** self);  // 1410f0f00
+extern "C" char* hkgpConvexHull_clone(char* srcHull);  // 1410f0fe0
+extern "C" unsigned int hkgpConvexHull_build_f1130(void* hull, ArrSrc* points, void* config);  // 1410f1130
 extern "C" char* hkgpConvexHull_decimateVertices(char* self, char* out, unsigned int v, char flag);  // 1410f1ba0
 extern "C" void hkgpConvexHull_absoluteScale(void* hull, float a2, void* a3);  // 1410f26e0
 extern "C" unsigned int hkgpConvexHull_getDimensions(char* a);  // 1410f3230

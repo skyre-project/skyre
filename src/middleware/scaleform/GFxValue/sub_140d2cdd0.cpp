@@ -108,9 +108,9 @@ extern "C" void sub_140d2cdd0(GASActionBuffer* self, GASStringContext* stringCon
                 unsigned long long remaining = unk20 - newCapacity;
                 if (unk20 != newCapacity) {
                     do {
-                        Struct_140d2cdd0_v20* v20 = (Struct_140d2cdd0_v20*)*trailingSlot;
-                        if (--v20->unk10 == 0)
-                            GASStringNode_ReleaseNode(v20);
+                        Struct_140d2cdd0_v20* dropEntry = (Struct_140d2cdd0_v20*)*trailingSlot;
+                        if (--dropEntry->unk10 == 0)
+                            GASStringNode_ReleaseNode(dropEntry);
                         --trailingSlot;
                         --remaining;
                     } while (remaining);
@@ -122,9 +122,9 @@ extern "C" void sub_140d2cdd0(GASActionBuffer* self, GASStringContext* stringCon
             if (newCapacity > unk20) {
                 long long* cursor = (long long*)(&((unsigned long long*)unk18->unk00)[unk20]);
                 for (unsigned long long i = newCapacity - unk20; i; --i) {
-                    Struct_140d2cdd0_v24* v24 = (Struct_140d2cdd0_v24*)unk18->unk18;
-                    *cursor++ = (long long)v24;
-                    ++v24->unk10;
+                    Struct_140d2cdd0_v24* fillNode = (Struct_140d2cdd0_v24*)unk18->unk18;
+                    *cursor++ = (long long)fillNode;
+                    ++fillNode->unk10;
                 }
             }
             if (wordCount) {

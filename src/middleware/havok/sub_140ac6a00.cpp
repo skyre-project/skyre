@@ -40,12 +40,12 @@ extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a, void* b);  // 140aa3a
 extern "C" void** sub_140ac6a00(hkbRagdollDriver* self) {
     *(void**)self = hkbRagdollDriver_vftable;
     hkbRagdollDriver_setRagdoll(self, 0);
-    char* v2 = (char*)self->lastPoseLocal;
-    if (v2) {
-        int v3 = *(int*)&self->unkB0;
+    char* poseBuf = (char*)self->lastPoseLocal;
+    if (poseBuf) {
+        int count = *(int*)&self->unkB0;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
-        obj->blockFree(v2, (unsigned)(0x30 * v3));
+        obj->blockFree(poseBuf, (unsigned)(0x30 * count));
     }
     char* text = (char*)self->ragdollPoseHiResLocal;
     if (text) {
@@ -54,11 +54,11 @@ extern "C" void** sub_140ac6a00(hkbRagdollDriver* self) {
     }
     hkMapBase_clearAndDeallocate_a66b0(&self->unk70, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor();
-    int v7 = self->reportingWhenKeyframed.capacityAndFlags;
+    int capFlags = self->reportingWhenKeyframed.capacityAndFlags;
     self->reportingWhenKeyframed.size = 0;
-    if (v7 >= 0) {
+    if (capFlags >= 0) {
         (*(void (**)(void*, void*, unsigned))((Struct_140ac6a00_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
-            &hkContainerHeapAllocator_s_alloc, self->reportingWhenKeyframed.data, ((unsigned)v7 & 0x3fffffffu) << 2);
+            &hkContainerHeapAllocator_s_alloc, self->reportingWhenKeyframed.data, ((unsigned)capFlags & 0x3fffffffu) << 2);
     }
     self->reportingWhenKeyframed.data = 0;
     self->reportingWhenKeyframed.capacityAndFlags = 0x80000000u;

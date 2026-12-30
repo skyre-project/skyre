@@ -33,7 +33,7 @@ struct hkFreeList {
     uint64_t numFreeElements;                 // 68
 
     // ---- class methods (classhdr.py) ----
-    static SKD_METHOD char* bestBlockSize(void* a1__p, uint64_t a2); // sub_140abbed0
+    static SKD_METHOD char* bestBlockSize(void* a1__p, uint64_t blockSize /* src: GUESS (medium) */); // sub_140abbed0
     SKD_METHOD uint64_t _calcNumFreeElements();         // sub_140abc130
     SKD_METHOD int64_t _calculateBlockAllocatedSize(void* a2__p); // sub_140abc2a0
     SKD_METHOD uint64_t _moveTopToFree();               // sub_140abc740

@@ -43,20 +43,20 @@ struct ArrData {
 }
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_insert(__int64* a1, __m128i* keyPtr, __m128i* a3);  // 140c674f0
-extern "C" int hkMapBase_hkDataObject_Handle_Copier_LiveObjectInfo_findKey(__int64* a1, __m128i* a2);  // 140c66ab0
+extern "C" __int64 hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_insert(__int64* a1, __m128i* keyPtr, __m128i* valueIn);  // 140c674f0
+extern "C" int hkMapBase_hkDataObject_Handle_Copier_LiveObjectInfo_findKey(__int64* table, __m128i* keyIn);  // 140c66ab0
 extern "C" void** DAT_1420bce08;
 
-extern "C" int sub_140c67ff0(Struct_140c66710* a1, Struct_140c67ff0_a2* a2, const __m128i* a3) {
-    if ((uint32_t)a1->unk78 != 0 && a2->unk09 != 0) {
-        int32_t count = a1->unk50;
+extern "C" int sub_140c67ff0(Struct_140c66710* copier /* src: GUESS (medium) */, Struct_140c67ff0_a2* outRec /* src: GUESS (medium) */, const __m128i* keyIn /* src: GUESS (medium) */) {
+    if ((uint32_t)copier->unk78 != 0 && outRec->unk09 != 0) {
+        int32_t count = copier->unk50;
         int32_t idx = 0;
         if (count > 0) {
-            uint64_t k0 = ((const uint64_t*)a3)[0];
+            uint64_t k0 = ((const uint64_t*)keyIn)[0];
             int64_t n = count;
-            const uint64_t* p = (const uint64_t*)a1->unk48;
+            const uint64_t* p = (const uint64_t*)copier->unk48;
             int64_t i = 0;
-            while (p[0] != k0 || p[1] != ((const uint64_t*)a3)[1]) {
+            while (p[0] != k0 || p[1] != ((const uint64_t*)keyIn)[1]) {
                 ++idx;
                 ++i;
                 p += 2;
@@ -69,34 +69,34 @@ extern "C" int sub_140c67ff0(Struct_140c66710* a1, Struct_140c67ff0_a2* a2, cons
     }
 
 lookup_table:
-    __m128i key = _mm_loadu_si128(a3);
-    int pos = hkMapBase_hkDataObject_Handle_Copier_LiveObjectInfo_findKey((__int64*)&a1->unk38, &key);
-    if (pos <= a1->unk44) {
-        char* base = (char*)a1->unk38;
+    __m128i key = _mm_loadu_si128(keyIn);
+    int pos = hkMapBase_hkDataObject_Handle_Copier_LiveObjectInfo_findKey((__int64*)&copier->unk38, &key);
+    if (pos <= copier->unk44) {
+        char* base = (char*)copier->unk38;
         int64_t off = (int64_t)pos * 40;
         uint64_t extra = *(uint64_t*)&((Struct_140c67ff0_base*)((char*)base + off))->unk20;
         __m128i val = _mm_loadu_si128((const __m128i*)&((Struct_140c67ff0_base*)((char*)base + off))->unk10[0]);
-        if (a2->unk08 != 0) {
-            _mm_storeu_si128((__m128i*)a2->unk00, val);
+        if (outRec->unk08 != 0) {
+            _mm_storeu_si128((__m128i*)outRec->unk00, val);
         } else {
-            _mm_storel_epi64((__m128i*)a2->unk00, val);
+            _mm_storel_epi64((__m128i*)outRec->unk00, val);
         }
-        char* base2 = (char*)a1->unk38;
-        uint32_t inc = (a2->unk09 != 0) ? 1 : 0;
+        char* base2 = (char*)copier->unk38;
+        uint32_t inc = (outRec->unk09 != 0) ? 1 : 0;
         extra = (extra & 0xFFFFFFFF00000000ULL) | (uint32_t)((uint32_t)extra + inc);
         _mm_storeu_si128((__m128i*)&((Struct_140c67ff0_base2*)((char*)base2 + off))->unk10[0], val);
         *(uint64_t*)&((Struct_140c67ff0_base2*)((char*)base2 + off))->unk20 = extra;
     } else {
-        key = _mm_loadu_si128(a3);
-        if ((uint32_t)hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_insert((__int64*)&a1->unk10, &key, (__m128i*)a2) != 0 && a2->unk09 != 0) {
-            if (a1->unk08 == (a1->unk0C & 0x3FFFFFFF)) {
-                hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)a1, 0x10);
+        key = _mm_loadu_si128(keyIn);
+        if ((uint32_t)hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_insert((__int64*)&copier->unk10, &key, (__m128i*)outRec) != 0 && outRec->unk09 != 0) {
+            if (copier->unk08 == (copier->unk0C & 0x3FFFFFFF)) {
+                hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, (ArrData*)copier, 0x10);
             }
-            __m128i* dst = &((__m128i*)a1->unk00)[(int64_t)a1->unk08];
+            __m128i* dst = &((__m128i*)copier->unk00)[(int64_t)copier->unk08];
             if (dst) {
-                _mm_storeu_si128(dst, _mm_loadu_si128(a3));
+                _mm_storeu_si128(dst, _mm_loadu_si128(keyIn));
             }
-            ++a1->unk08;
+            ++copier->unk08;
         }
     }
     return 0;

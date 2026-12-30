@@ -10,12 +10,12 @@ struct Opaque_140ed1dc0_a2;
 
 typedef unsigned (*Slot5)(void*, void*, void*);
 
-extern "C" unsigned sub_140ed1dc0(BSResource___A0xac99f91c__GlobalLocations* self, Opaque_140ed1dc0_a2* a2, Opaque_140ed1dc0_a3* a3) {
+extern "C" unsigned sub_140ed1dc0(BSResource___A0xac99f91c__GlobalLocations* self, Opaque_140ed1dc0_a2* requestBuf /* src: GUESS (low) */, Opaque_140ed1dc0_a3* requestInfo /* src: GUESS (low) */) {
     LockGuard g(&*(char*)&self->lock[0]);
     unsigned r = 1;
     for (LNode* n = *(LNode**)&self->head; n; n = n->next) {
         if (!r) break;
-        r = ((Slot5)(*(void***)n->obj)[5])(n->obj, a2, a3);
+        r = ((Slot5)(*(void***)n->obj)[5])(n->obj, requestBuf, requestInfo);
     }
     return r;
 }

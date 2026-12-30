@@ -57,6 +57,7 @@ extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
 extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* objectInterface /* src: GUESS (low) */) {
     struct Tmp {
         long long p;
@@ -116,14 +117,14 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* ob
             }
         }
     } else {
-        Struct_140d0d810_v5* v5 = (Struct_140d0d810_v5*)(objectInterface - 0x98);
+        Struct_140d0d810_v5* character = (Struct_140d0d810_v5*)(objectInterface - 0x98);
         char* characterHandle;
-        if (!v5) {
+        if (!character) {
             characterHandle = 0;
         } else {
-            characterHandle = v5->unkD0;
+            characterHandle = character->unkD0;
             if (!characterHandle)
-                characterHandle = (char*)GFxASCharacter_CreateCharacterHandle((long long*)v5);
+                characterHandle = (char*)GFxASCharacter_CreateCharacterHandle((long long*)character);
         }
         if (self->T != 7 || (char*)self->unk08 != characterHandle) {
             GASValue_DropRefs(self);

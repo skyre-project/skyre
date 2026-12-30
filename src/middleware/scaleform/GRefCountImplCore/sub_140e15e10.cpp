@@ -4,8 +4,8 @@
 #include <windows.h>
 #include <stdint.h>
 
-extern "C" void sub_140e15e10(GBufferedFile* a1) {
-    GBufferedFile* p = a1;
+extern "C" void sub_140e15e10(GBufferedFile* bufferedFile /* src: GUESS (high) */) {
+    GBufferedFile* p = bufferedFile;
     if (p->BufferMode == 1) {
         void* obj = (void*)p->pFile;
         unsigned int r = (*(unsigned int (**)(void*, void*, unsigned int))(*(char**)obj + 0x50))(obj, p->pBuffer, 0x1ff8u);

@@ -76,14 +76,15 @@ extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" char* sub_140e03a20(char* a);
 extern "C" long long GFxLineStyle_Read(char* self, Struct_140e05a40* a2, int tagType);  // 140e05f90
 extern "C" long long GFxLogBase_GFxLoadProcess_LogError(long long a1, const char* fmt, ...);  // 140e0ebb0
-extern "C" void GArrayDataBase_GFxLineStyle_Reserve_2b410(Struct_140e279d0* a1, void* a2, size_t a3);  // 140e2b410
+extern "C" void GArrayDataBase_GFxLineStyle_Reserve_2b410(Struct_140e279d0* self, void* a2, size_t newCount);  // 140e2b410
 extern "C" char DAT_141a3e910[];
 extern "C" char DAT_141a3e938[];
 extern "C" char DAT_141a3e960[];
 
-extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (low) */, Struct_140e05a40* a2, unsigned int tagType) {
-    Struct_140e279d0_v3* unk3E8 = (Struct_140e279d0_v3*)a2->unk3E8;
-    if (!unk3E8) unk3E8 = (Struct_140e279d0_v3*)((Struct_140e279d0_a2*)a2)->unk48;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (low) */, Struct_140e05a40* process /* src: GUESS (medium) */, unsigned int tagType) {
+    Struct_140e279d0_v3* unk3E8 = (Struct_140e279d0_v3*)process->unk3E8;
+    if (!unk3E8) unk3E8 = (Struct_140e279d0_v3*)((Struct_140e279d0_a2*)process)->unk48;
     unsigned int unk4C = unk3E8->unk4C;
     int bytesAvailable = unk3E8->unk50 - (int)unk4C;
     unk3E8->unk29 = 0;
@@ -93,14 +94,14 @@ extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (lo
     }
     unsigned int styleCount = *(unsigned char*)(unk3E8->unk60 + unk4C);
     unk3E8->unk4C = unk4C + 1;
-    GFxLogBase_LogParse_2b8b0(((Struct_140e279d0_a2*)a2)->unk20, str_GFxReadLineStylesCount, styleCount);
+    GFxLogBase_LogParse_2b8b0(((Struct_140e279d0_a2*)process)->unk20, str_GFxReadLineStylesCount, styleCount);
     if (styleCount == 0xFF) {
-        styleCount = GFxLoadProcess_ReadU16((char*)a2);
-        GFxLogBase_LogParse_2b8b0(((Struct_140e279d0_a2*)a2)->unk20, str_GFxReadLineStylesCount2, styleCount);
+        styleCount = GFxLoadProcess_ReadU16((char*)process);
+        GFxLogBase_LogParse_2b8b0(((Struct_140e279d0_a2*)process)->unk20, str_GFxReadLineStylesCount2, styleCount);
     }
-    Struct_140e279d0_v10* v10 = (Struct_140e279d0_v10*)a2->unk3E8;
-    if (!v10) v10 = (Struct_140e279d0_v10*)((Struct_140e279d0_a2*)a2)->unk48;
-    unsigned int result = v10->unk4C + v10->unk54 - v10->unk50;
+    Struct_140e279d0_v10* stream = (Struct_140e279d0_v10*)process->unk3E8;
+    if (!stream) stream = (Struct_140e279d0_v10*)((Struct_140e279d0_a2*)process)->unk48;
+    unsigned int result = stream->unk4C + stream->unk54 - stream->unk50;
     if (object) {
         unsigned long long unk08 = object->unk08;
         unsigned int oldCount = unk08;
@@ -132,15 +133,15 @@ extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (lo
             }
         }
         for (unsigned int j = 0; j < styleCount; ++j) {
-            Struct_140e279d0_v20* v20 = (Struct_140e279d0_v20*)a2->unk3E8;
-            if (!v20) v20 = (Struct_140e279d0_v20*)((Struct_140e279d0_a2*)a2)->unk48;
-            v20->unk29 = 0;
-            GFxLineStyle_Read((char*)((Struct_140e279d0_unk00_el_2*)object->unk00)[j + oldCount].unk00, a2, tagType);
+            Struct_140e279d0_v20* styleStream = (Struct_140e279d0_v20*)process->unk3E8;
+            if (!styleStream) styleStream = (Struct_140e279d0_v20*)((Struct_140e279d0_a2*)process)->unk48;
+            styleStream->unk29 = 0;
+            GFxLineStyle_Read((char*)((Struct_140e279d0_unk00_el_2*)object->unk00)[j + oldCount].unk00, process, tagType);
         }
         return result;
     } else {
         if (styleCount)
-            GFxLogBase_GFxLoadProcess_LogError((long long)((Struct_140e279d0_a2*)a2)->unk20, str_ErrorGFxReadLineStylesTryingToRead, styleCount);
+            GFxLogBase_GFxLoadProcess_LogError((long long)((Struct_140e279d0_a2*)process)->unk20, str_ErrorGFxReadLineStylesTryingToRead, styleCount);
         return result;
     }
 }

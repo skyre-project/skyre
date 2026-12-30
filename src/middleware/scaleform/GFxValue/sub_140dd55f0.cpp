@@ -36,9 +36,10 @@ struct GFxValue {
 };
 }  // namespace
 
-extern "C" long long sub_140dd55f0(GVClass_141a38b00* a1, long long a2, long long a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_140dd55f0(GVClass_141a38b00* imeContainer /* src: GUESS (low) */, long long a2, long long targetCharacter /* src: GUESS (low) */) {
     (void)a2;
-    Struct_140dd3870* pContainer = (Struct_140dd3870*)a1->unk78;
+    Struct_140dd3870* pContainer = (Struct_140dd3870*)imeContainer->unk78;
     void* pMovie = pContainer->unk00;
     if (pMovie) {
         GFxValue val;
@@ -48,11 +49,11 @@ extern "C" long long sub_140dd55f0(GVClass_141a38b00* a1, long long a2, long lon
         (*(void(__fastcall**)(void*, const char*, GFxValue*, long long))(*(char**)pMovie + 0x80))(
             pMovie, "_global.gfx_ime_candidate_list_state", &val, 1);
 
-        Struct_140dd3870* pContainer2 = (Struct_140dd3870*)a1->unk78;
+        Struct_140dd3870* pContainer2 = (Struct_140dd3870*)imeContainer->unk78;
         uintptr_t strNode = (uintptr_t)pContainer2->unk18 & ~3ULL;
         if ((val.Type >> 6) & 1) {
             GFxValue_ObjectInterface_ObjectRelease(val.pObjectInterface, (char*)&val, val.pData);
-            pContainer2 = (Struct_140dd3870*)a1->unk78;
+            pContainer2 = (Struct_140dd3870*)imeContainer->unk78;
             val.pObjectInterface = nullptr;
         }
         val.Type = 4;
@@ -65,16 +66,16 @@ extern "C" long long sub_140dd55f0(GVClass_141a38b00* a1, long long a2, long lon
         }
     }
 
-    if (a3) {
-        Struct_140dd55f0_v8* v8 = (Struct_140dd55f0_v8*)(*(char*(__fastcall**)(long long))(*(char**)a3 + 0xB8))(a3);
-        void* v9 = v8->unk10;
-        if (v9) {
-            (*(void(__fastcall**)(void*, char*))(*(char**)v9 + 0x10))(v9, (char*)v8);
+    if (targetCharacter) {
+        Struct_140dd55f0_v8* targetHandle = (Struct_140dd55f0_v8*)(*(char*(__fastcall**)(long long))(*(char**)targetCharacter + 0xB8))(targetCharacter);
+        void* listenerRef = targetHandle->unk10;
+        if (listenerRef) {
+            (*(void(__fastcall**)(void*, char*))(*(char**)listenerRef + 0x10))(listenerRef, (char*)targetHandle);
         }
         uintptr_t pathStr;
         GString_ctor_fc9d0(&pathStr);
-        GFxASCharacter_GetAbsolutePath(a3, (long long)&pathStr);
-        void* pTarget = a1->unk70;
+        GFxASCharacter_GetAbsolutePath(targetCharacter, (long long)&pathStr);
+        void* pTarget = imeContainer->unk70;
         (*(void(__fastcall**)(void*, uintptr_t))(*(char**)pTarget + 0xE0))(
             pTarget, (pathStr & ~3ULL) + 0xC);
         uintptr_t node = pathStr & ~3ULL;
@@ -85,7 +86,7 @@ extern "C" long long sub_140dd55f0(GVClass_141a38b00* a1, long long a2, long lon
         }
         return (unsigned int)prev;
     } else {
-        void* pTarget = a1->unk70;
+        void* pTarget = imeContainer->unk70;
         return (*(long long(__fastcall**)(void*, const char*))(*(char**)pTarget + 0xE0))(pTarget, nullptr);
     }
 }

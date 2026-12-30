@@ -18,11 +18,11 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce08[];
 
 // Find-or-append a __m128 element in a count/capacity array; returns index.
-extern "C" int sub_1410eaff0(hkGeometry* object /* src: GUESS (low) */, __m128* a2) {
+extern "C" int sub_1410eaff0(hkGeometry* object /* src: GUESS (low) */, __m128* pointIn /* src: GUESS (high) */) {
     long long unk08 = object->vertices.size;
     unsigned result = 0;
     if ((int)unk08 > 0) {
-        __m128 key = *a2;
+        __m128 key = *pointIn;
         unsigned long long i = 0;
         __m128* p = (__m128*)(Struct_1410eaff0_unk00_el*)object->vertices.data;
         do {
@@ -35,7 +35,7 @@ extern "C" int sub_1410eaff0(hkGeometry* object /* src: GUESS (low) */, __m128* 
     }
     if ((int)unk08 == (object->vertices.capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, 0x10);
-    *(__m128*)((Struct_1410eaff0_unk00_el*)object->vertices.data)[(long long)object->vertices.size].unk00 = *a2;
+    *(__m128*)((Struct_1410eaff0_unk00_el*)object->vertices.data)[(long long)object->vertices.size].unk00 = *pointIn;
     ++object->vertices.size;
     return object->vertices.size - 1;
 }

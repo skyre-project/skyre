@@ -52,8 +52,8 @@ struct Fn {
 }
 
 extern "C" unsigned char bnet_Library_IsRunning(void* a);  // 1412fce70
-extern "C" void bnet_UploadChunkRequest_ctor_42b60(void* out, void* str, void* p2, void* p3, void* p4, bool b1, bool b2);  // 141342b60
-extern "C" void* bnet_WinHttpTransport_Create(void* a1, long long a2, long long a3, long long a4, void* a5);  // 141343350
+extern "C" void bnet_UploadChunkRequest_ctor_42b60(void* out, void* str, void* chunkSize, void* pathBuf, void* callback, bool b1, bool b2);  // 141342b60
+extern "C" void* bnet_WinHttpTransport_Create(void* self, long long host, long long a3, long long a4, void* options);  // 141343350
 extern "C" void bnet_DeleteObject_d7080(void* p);  // 1412d7080
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" unsigned int sub_1412fe140(char* a);
@@ -62,24 +62,25 @@ extern "C" void bnet_Client_QueueTask_ee740(void* a, void* b, void* c);  // 1412
 extern "C" void* bnet_MakeOperation_AndQueueCallback_db100(void* a, unsigned long long b, void* c);  // 1412db100
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_1412f0ba0(void* object /* src: GUESS (low) */, Struct_1412f0ba0_a2* uploadInfo /* src: GUESS (medium) */, void* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412f0ba0(void* object /* src: GUESS (low) */, Struct_1412f0ba0_a2* uploadInfo /* src: GUESS (medium) */, void* factory /* src: GUESS (medium) */) {
     Fn transportHolder;
     if (bnet_Library_IsRunning(object)) {
         Fn function;
-        bnet_UploadChunkRequest_ctor_42b60(&function, ((void**)uploadInfo)[0], ((void**)uploadInfo)[1], &uploadInfo->unk20, a3, true, true);
+        bnet_UploadChunkRequest_ctor_42b60(&function, ((void**)uploadInfo)[0], ((void**)uploadInfo)[1], &uploadInfo->unk20, factory, true, true);
         Struct_1412f0ba0_base* base = (Struct_1412f0ba0_base*)bnet_GetGlobalContext();
         void* unk6B0 = &base->unk1A70->unk6B0;
         void* p = g_bnet_ModDetails_dtor_pItem(0x31a8);
-        char* v9 = (char*)bnet_WinHttpTransport_Create(p, (long long)(&function), (long long)((void**)uploadInfo)[2], (long long)((void**)uploadInfo)[3], &unk6B0);
-        transportHolder.obj = v9;
+        char* transportObj = (char*)bnet_WinHttpTransport_Create(p, (long long)(&function), (long long)((void**)uploadInfo)[2], (long long)((void**)uploadInfo)[3], &unk6B0);
+        transportHolder.obj = transportObj;
         transportHolder.fn = (void (*)(void*))bnet_DeleteObject_d7080;
         void* c = bnet_GetLibrarySettings();
         if (sub_1412fe140((char*)c))
-            v9[0x200] = 1;
+            transportObj[0x200] = 1;
         Struct_1412f0ba0_b2* b2 = (Struct_1412f0ba0_b2*)bnet_GetGlobalContext();
         bnet_Client_QueueTask_ee740(b2->unk1A70, object, &transportHolder);
     } else {
-        void* r6 = (*(void* (**)(void*, Fn*))(*(char**)a3 + 0x18))(a3, &transportHolder);
+        void* r6 = (*(void* (**)(void*, Fn*))(*(char**)factory + 0x18))(factory, &transportHolder);
         bnet_MakeOperation_AndQueueCallback_db100(object, 0x1000000000006ULL, r6);
     }
     return object;

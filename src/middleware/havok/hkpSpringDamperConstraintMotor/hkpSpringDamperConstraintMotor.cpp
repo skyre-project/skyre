@@ -21,11 +21,12 @@ static_assert(sizeof(Struct_140b79f80_p) == 0x28, "Struct_140b79f80_p layout");
 extern "C" char vtbl_1419f3f78[];
 
 // sub_140b79f80  name: hkpSpringDamperConstraintMotor::hkpSpringDamperConstraintMotor  // src: FO4_PDB (hkpSpringDamperConstraintMotor::hkpSpringDamperConstraintMotor, Diaphora partial match (Same low complexity and names, ratio 0.922), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: high) (named from their use)
 // sub_140b79f80: hkpSpringDamperConstraintMotor constructor
 void* hkpSpringDamperConstraintMotor::Construct_140b79f80() {
     SKD_FN(140b79f80);
-    Struct_140b79f80_p* a1 = (Struct_140b79f80_p*)this;
-    hkpSpringDamperConstraintMotor* p = (hkpSpringDamperConstraintMotor*)a1;
+    Struct_140b79f80_p* self = (Struct_140b79f80_p*)this;
+    hkpSpringDamperConstraintMotor* p = (hkpSpringDamperConstraintMotor*)self;
     (*(unsigned int*)&p->memSizeAndFlags) = 0x1FFFF;
     p->type = 0;
     ((*(void**)p)) = vtbl_1419f3f78;
@@ -34,5 +35,5 @@ void* hkpSpringDamperConstraintMotor::Construct_140b79f80() {
     p->type = 3;
     p->minForce = -1000000.0f;
     *(uint64_t*)&p->maxForce = 0x49742400ULL;
-    return a1;
+    return self;
 }

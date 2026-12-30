@@ -53,7 +53,7 @@ struct Slot {
 };
 }
 
-extern "C" long long* sub_14129a860(long long* a1, long long* out /* src: GUESS (medium) */) {
+extern "C" long long* sub_14129a860(long long* source /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     Slot s1;
     Slot s2;
     Struct_14129a860_obj* obj = (Struct_14129a860_obj*)g_bnet_ModDetails_dtor_pItem(0x4c8);
@@ -61,7 +61,7 @@ extern "C" long long* sub_14129a860(long long* a1, long long* out /* src: GUESS 
     Struct_14129a860_v6* movedPair;
     unsigned char cleanupFlags;
     char* unk00;
-    char* fn = (char*)a1[1];
+    char* fn = (char*)source[1];
     if (fn) {
         movedPair = (Struct_14129a860_v6*)(*(void* (**)(void*, void*, void*, int, int))(*(char**)fn + 0x10))(fn, &s2, &obj->unk18, 0x60, 0);
         cleanupFlags = 4;
@@ -92,8 +92,8 @@ extern "C" long long* sub_14129a860(long long* a1, long long* out /* src: GUESS 
     obj->unk2B8 = 0;
     obj->unk4B8 = 0;
     obj->unk4C0 = 0;
-    obj->unk78 = a1[0xF];
-    obj->unk4B8 = a1[0x97];
+    obj->unk78 = source[0xF];
+    obj->unk4B8 = source[0x97];
     obj->unk00 = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
     out[0] = (long long)obj;
     out[1] = (long long)bnet_DeleteObject_99090;

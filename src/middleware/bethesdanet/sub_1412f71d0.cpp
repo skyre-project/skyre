@@ -7,7 +7,7 @@
 
 extern "C" void* bnet_SharedOperation_GetUser(void* self, void* result);  // 141305700
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede
-extern "C" void* bnet_StartSessionRequest_f5e40(void* a1, long long event, void* session, char* a4, void* ticks, void* a6);  // 1412f5e40
+extern "C" void* bnet_StartSessionRequest_f5e40(void* self, long long event, void* session, char* payload, void* ticks, void* callback);  // 1412f5e40
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
@@ -59,11 +59,11 @@ struct Payload {
 };
 }
 
-extern "C" void* sub_1412f71d0(void* object /* src: GUESS (low) */, void* a2, long long a3, long long a4, void* onSent /* src: GUESS (medium) */) {
+extern "C" void* sub_1412f71d0(void* object /* src: GUESS (low) */, void* a2, long long payloadText /* src: GUESS (medium) */, long long a4, void* onSent /* src: GUESS (medium) */) {
     SharedPtr sp;
     bnet_SharedOperation_GetUser(a2, &sp);
     void* ptr = sp.ptr;
-    Payload payload(a3, a4);
+    Payload payload(payloadText, a4);
     long long ticks = crt_Xtime_get_ticks();
     bnet_StartSessionRequest_f5e40(object, 4, ptr, (char*)&payload, (void*)ticks, onSent);
     return object;

@@ -29,13 +29,13 @@ extern "C" void BSPlatform_NotifyUserContentEvent(unsigned ecx, void* rdx, unsig
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1405958c0(void* unusedArg /* src: GUESS (low) */, Struct_1405958c0_a2* a2) {
+extern "C" void sub_1405958c0(void* unusedArg /* src: GUESS (low) */, Struct_1405958c0_a2* requestRec /* src: GUESS (medium) */) {
     void* what = 0;
-    void** unk08 = (void**)a2->unk08;
+    void** unk08 = (void**)requestRec->unk08;
     char* requestName = (char*)*unk08;
-    char* v5 = requestName ? requestName : str_Empty_19;
-    if (sub_141256710(g_pBSPlatform_BSBethesdaPlatform, v5, &what)) {
-        BNETRequester_RequestCuratedList(g_pRequester, 0x13, what, ((unsigned int*)a2)[0]);
+    char* requestNameText = requestName ? requestName : str_Empty_19;
+    if (sub_141256710(g_pBSPlatform_BSBethesdaPlatform, requestNameText, &what)) {
+        BNETRequester_RequestCuratedList(g_pRequester, 0x13, what, ((unsigned int*)requestRec)[0]);
     } else {
         // one BSTArray (retail rsp+0x28): {data, cap} with the size at +0x10
         struct {
@@ -46,7 +46,7 @@ extern "C" void sub_1405958c0(void* unusedArg /* src: GUESS (low) */, Struct_140
         unsigned(&contentArray)[4] = arrObj.n;
         BSTArrayHeapAllocator_ctor((char*)contents);
         BSTArrayBase_ctor((char*)contentArray);
-        BSPlatform_NotifyUserContentEvent(0x33, contents, ((unsigned int*)a2)[0], true);
+        BSPlatform_NotifyUserContentEvent(0x33, contents, ((unsigned int*)requestRec)[0], true);
         char* p = (char*)contents[0];
         if (p) {
             if (contentArray[0]) {

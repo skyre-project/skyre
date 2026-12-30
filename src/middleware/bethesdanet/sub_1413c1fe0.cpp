@@ -46,7 +46,7 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070(...);
-extern "C" void* bnet_Request_AddHeader_d4890(void* a1, void* token);  // 1413d4890
+extern "C" void* bnet_Request_AddHeader_d4890(void* self, void* token);  // 1413d4890
 extern "C" char* bnet_Url_ctor(char* self, ...);  // 1413e5980
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 
@@ -87,28 +87,29 @@ struct PathBuilder {
 };
 }
 
-extern "C" void* sub_1413c1fe0(Struct_14134dc00* req /* src: GUESS (medium) */, char* token /* src: GUESS (medium) */, int platform /* src: GUESS (medium) */, const char*** a4, void** a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1413c1fe0(Struct_14134dc00* req /* src: GUESS (medium) */, char* token /* src: GUESS (medium) */, int platform /* src: GUESS (medium) */, const char*** externalIds /* src: GUESS (medium) */, void** ownedSlot /* src: GUESS (medium) */) {
     char* sub_obj = (char*)&req->unk21FB8;
     {
-        Struct_1413c1fe0_v10* v10;
-        PathBuilder pb(str_accountsExternalServiceScheme, (char**)&v10);
+        Struct_1413c1fe0_v10* pathNode;
+        PathBuilder pb(str_accountsExternalServiceScheme, (char**)&pathNode);
         const char* s = GetPlatformName_18980(platform);
         bnet_Url_AppendPath((char*)&pb, s);
         bnet_Url_AppendPath((char*)&pb, str_secondaryIds);
 
-        void* v11 = v10->unk00;
-        if (*((void**)v10 + 2) == v11) {
-            v11 = &v10->unk20;
+        void* urlText = pathNode->unk00;
+        if (*((void**)pathNode + 2) == urlText) {
+            urlText = &pathNode->unk20;
         }
 
-        bnet_Request_ctor_d39a0(req, 1, v11, 1, 0, 0);
+        bnet_Request_ctor_d39a0(req, 1, urlText, 1, 0, 0);
         req->unk00 = vtbl_141b07f28;
         JsonWriter_ctor_ffec0(sub_obj);
 
-        req->unk23028 = a5[0];
-        req->unk23030 = a5[1];
-        a5[0] = nullptr;
-        a5[1] = nullptr;
+        req->unk23028 = ownedSlot[0];
+        req->unk23030 = ownedSlot[1];
+        ownedSlot[0] = nullptr;
+        ownedSlot[1] = nullptr;
         req->unk23038 = nullptr;
 
         bnet_Request_AddAgentHeader_c2820((char*)req);
@@ -119,12 +120,12 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* req /* src: GUESS (medium) */, 
     req->unk00 = vtbl_141b07fb0;
     if (*token == 0) {
         *(uint64_t*)&req->unk23038 = 0x1000000000001ULL;
-        Struct_1413c1fe0_v12* v12 = (Struct_1413c1fe0_v12*)req->unk23028;
-        if (v12->unk2B8 == 0) {
-            v12->unk2B8 = 0;
-            v12->unk2C0 = 0;
+        Struct_1413c1fe0_v12* errorOperation = (Struct_1413c1fe0_v12*)req->unk23028;
+        if (errorOperation->unk2B8 == 0) {
+            errorOperation->unk2B8 = 0;
+            errorOperation->unk2C0 = 0;
             unsigned long long len = bnet_StringLength(str_MissingSessionIdSupplyAUserAuthenticated);
-            FixedString_Append_8baf0((char*)&v12->unk2B0, str_MissingSessionIdSupplyAUserAuthenticated, len);
+            FixedString_Append_8baf0((char*)&errorOperation->unk2B0, str_MissingSessionIdSupplyAUserAuthenticated, len);
         }
     }
 
@@ -135,8 +136,8 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* req /* src: GUESS (medium) */, 
     JsonWriter_BeginObject(sub_obj);
     JsonWriter_BeginArray_Named(sub_obj, str_externalId);
 
-    const char** cur = a4[0];
-    uint64_t count_raw = (uint64_t)a4[1];
+    const char** cur = externalIds[0];
+    uint64_t count_raw = (uint64_t)externalIds[1];
     const char** end = cur + count_raw;
     uint64_t count = (count_raw * 8 + 7) >> 3;
     if (cur > end) {

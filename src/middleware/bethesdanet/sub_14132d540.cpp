@@ -6,8 +6,8 @@
 #include "global_names.h"  // global names
 
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
-extern "C" void** std_Func_impl_no_alloc_New_34580(void** a1);  // 141334580
-extern "C" int64_t BSPlatform_Catalog_GetPlayerItem_3ccf0(const char* a1, uint64_t a2);  // 14133ccf0
+extern "C" void** std_Func_impl_no_alloc_New_34580(void** source);  // 141334580
+extern "C" int64_t BSPlatform_Catalog_GetPlayerItem_3ccf0(const char* a1, uint64_t callback);  // 14133ccf0
 
 extern "C" char DAT_141b58020;
 
@@ -56,12 +56,12 @@ struct OuterFunc {
 
 }  // namespace
 
-extern "C" int64_t sub_14132d540(void* a1, StrArg* object /* src: GUESS (low) */, StdFunc* a3) {
+extern "C" int64_t sub_14132d540(void* a1, StrArg* object /* src: GUESS (low) */, StdFunc* callback /* src: GUESS (low) */) {
     int64_t result;
     {
         OuterFunc outerFunc;
         {
-            InnerCapture innerCapture(a1, a3);
+            InnerCapture innerCapture(a1, callback);
             outerFunc.impl = nullptr;
             outerFunc.impl = std_Func_impl_no_alloc_New_34580(&innerCapture.a1);
         }
@@ -71,6 +71,6 @@ extern "C" int64_t sub_14132d540(void* a1, StrArg* object /* src: GUESS (low) */
         result = BSPlatform_Catalog_GetPlayerItem_3ccf0(text, (uint64_t)&outerFunc);
     }
     object->~StrArg();
-    a3->~StdFunc();
+    callback->~StdFunc();
     return result;
 }

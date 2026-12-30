@@ -35,7 +35,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long sub_140e37b00(Struct_140e34760* entryTable /* src: GUESS (medium) */, void* allocCtx /* src: GUESS (low) */, unsigned long long newCount /* src: GUESS (medium) */) {
     long long slotCount;  // src: GUESS (medium)
     void* newArr;  // src: GUESS (medium)
-    int allocFlags;  // src: GUESS (medium)
+    int statId;  // src: GUESS (medium)
     if (!newCount)
         return GHashSetBase_Clear_34980(entryTable);
     if (newCount >= 8) {
@@ -46,9 +46,9 @@ extern "C" long long sub_140e37b00(Struct_140e34760* entryTable /* src: GUESS (m
     } else {
         slotCount = 8;
     }
-    allocFlags = 0x144;
+    statId = 0x144;
     GMemoryHeap* heap = GMemory_pGlobalHeap;  // src: GUESS (medium)
-    newArr = heap->vtbl->AllocAutoHeap_E(heap, allocCtx, 0x28 * slotCount + 0x10, &allocFlags);
+    newArr = heap->vtbl->AllocAutoHeap_E(heap, allocCtx, 0x28 * slotCount + 0x10, &statId);
     unsigned long long* newSlots = (unsigned long long*)newArr;  // src: GUESS (medium)
     newSlots[0] = 0;
     newSlots[1] = slotCount - 1;

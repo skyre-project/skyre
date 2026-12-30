@@ -6,25 +6,25 @@ extern "C" __int64 std_vector_Reallocate_8d7f0(__int64* self, __int64 capacity);
 extern "C" char* bnet_VectorChar_EmplaceReallocate(__int64* self, char* where, const char* val);  // 1413ddc30
 extern "C" __declspec(noreturn) void std_vector_Xlen_74120();
 
-extern "C" void sub_1413de0b0(__int64* a1, uint64_t capacity /* src: GUESS (medium) */) {
-    uint64_t cap = a1[2] - a1[0];
+extern "C" void sub_1413de0b0(__int64* self /* src: GUESS (medium) */, uint64_t capacity /* src: GUESS (medium) */) {
+    uint64_t cap = self[2] - self[0];
     if (capacity > cap) {
         if (capacity > 0x7FFFFFFFFFFFFFFFULL)
             std_vector_Xlen_74120();
-        std_vector_Reallocate_8d7f0(a1, capacity);
+        std_vector_Reallocate_8d7f0(self, capacity);
     }
-    if ((uint64_t)a1[3] > 0) {
-        uint64_t base_neg = -0x20LL - (__int64)a1;
-        const char* p = (const char*)(a1 + 4);
+    if ((uint64_t)self[3] > 0) {
+        uint64_t base_neg = -0x20LL - (__int64)self;
+        const char* p = (const char*)(self + 4);
         do {
-            char* cur = (char*)a1[1];
-            if ((char*)a1[2] == cur) {
-                bnet_VectorChar_EmplaceReallocate(a1, cur, p);
+            char* cur = (char*)self[1];
+            if ((char*)self[2] == cur) {
+                bnet_VectorChar_EmplaceReallocate(self, cur, p);
             } else {
                 *cur = *p;
-                ++a1[1];
+                ++self[1];
             }
             ++p;
-        } while ((uint64_t)(p + base_neg) < (uint64_t)a1[3]);
+        } while ((uint64_t)(p + base_neg) < (uint64_t)self[3]);
     }
 }

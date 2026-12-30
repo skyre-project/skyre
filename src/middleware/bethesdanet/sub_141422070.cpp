@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_141422070_a1) == 0x2090, "Struct_141422070_a1 layout
 extern "C" long long bnet_AsyncOperationProxy_IsPending(char* self);  // 1412ed8d0
 extern "C" void bnet_AsyncOperationProxy_Cancel(void* p);  // 1412ed610
 
-extern "C" void sub_141422070(Struct_141422070_a1* a1) {
-    char* v1 = (char*)&a1->unk2088;
+extern "C" void sub_141422070(Struct_141422070_a1* self /* src: GUESS (high) */) {
+    char* v1 = (char*)&self->unk2088;
     if (bnet_AsyncOperationProxy_IsPending(v1))
         bnet_AsyncOperationProxy_Cancel(v1);
 }

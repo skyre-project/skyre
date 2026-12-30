@@ -31,20 +31,21 @@ struct Struct_140dab860_v5 {
 };
 static_assert(sizeof(Struct_140dab860_v5) == 0x10, "Struct_140dab860_v5 layout");
 }
-extern "C" void GASObject_ForEachChild_GC(long long p1, long long collector);  // 140d0fbb0
+extern "C" void GASObject_ForEachChild_GC(long long owner, long long collector);  // 140d0fbb0
 extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(long long pair, long long ctx);  // 140d15850
 
-extern "C" long long sub_140dab860(long long a1, long long collector /* src: GUESS (medium) */) {
-    Struct_140dab860_self* self = (Struct_140dab860_self*)a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140dab860(long long owner /* src: GUESS (medium) */, long long collector /* src: GUESS (medium) */) {
+    Struct_140dab860_self* self = (Struct_140dab860_self*)owner;
     GRefCountCollector_323* obj = (GRefCountCollector_323*)collector;
     Struct_140dab860_result* result;
-    GASObject_ForEachChild_GC(a1, collector);
-    GASFunctionRefBase_ForEachChild_GC_15850(a1 + 0x80, collector);
-    result = (Struct_140dab860_result*)GASFunctionRefBase_ForEachChild_GC_15850(a1 + 0x98, collector);
-    Struct_140dab860_v5* v5 = (Struct_140dab860_v5*)self->unkB0;
-    if (v5) {
-        unsigned long long v6 = v5->unk08;
-        for (unsigned long long i = 0; i < v6; ++i) {
+    GASObject_ForEachChild_GC(owner, collector);
+    GASFunctionRefBase_ForEachChild_GC_15850(owner + 0x80, collector);
+    result = (Struct_140dab860_result*)GASFunctionRefBase_ForEachChild_GC_15850(owner + 0x98, collector);
+    Struct_140dab860_v5* nodeArray = (Struct_140dab860_v5*)self->unkB0;
+    if (nodeArray) {
+        unsigned long long nodeCount = nodeArray->unk08;
+        for (unsigned long long i = 0; i < nodeCount; ++i) {
             result = (Struct_140dab860_result*)((long long*)(*(long long*)(self->unkB0)))[i];
             if (result) {
                 unsigned* rc = &result->unk10;

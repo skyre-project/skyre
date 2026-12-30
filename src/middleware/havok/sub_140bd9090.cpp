@@ -20,17 +20,17 @@ extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* n
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_140bd9090(Struct_140bd9090_a1* a1) {
+extern "C" void sub_140bd9090(Struct_140bd9090_a1* self /* src: GUESS (high) */) {
     try {
-        if (a1->unk08) {
-            a1->unk00 = 0;
+        if (self->unk08) {
+            self->unk00 = 0;
             return;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
         ScrapHeap* v2 = (ScrapHeap*)MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, nullptr);
-        v2->Deallocate(a1->unk00);
-        a1->unk00 = 0;
+        v2->Deallocate(self->unk00);
+        self->unk00 = 0;
     } catch (...) {
         throw;
     }

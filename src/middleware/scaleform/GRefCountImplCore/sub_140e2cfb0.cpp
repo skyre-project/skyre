@@ -154,7 +154,7 @@ extern "C" void GArrayDataBase_Reserve_0ee10(Struct_140e0ee10* self, long long p
 extern "C" void*** GFxTextureGlyphData_GetTextureGlyph(char* self, unsigned int glyphIndex);  // 140e1b1d0
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" void GFxResource_Release_2b2b0(void* shape);  // 140e2b2b0
-extern "C" void sub_140e2bfc0(void* holder, void* a2, void* a3, uint64_t a4);
+extern "C" void sub_140e2bfc0(void* holder, void* heapOwner, void* pair, uint64_t hashValue);
 extern "C" void ArrayData_Resize(void* a1, void* a2, uint64_t a3);  // 140e2cd90
 
 namespace {
@@ -171,32 +171,33 @@ struct PairArg {
 };
 }  // namespace
 
-extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* buffer /* src: GUESS (medium) */, Struct_140e2cfb0_a3* a3) {
-    void* obj18 = a3->unk18;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) */, Struct_140e2cfb0_a2* buffer /* src: GUESS (medium) */, Struct_140e2cfb0_a3* fontSource /* src: GUESS (low) */) {
+    void* obj18 = fontSource->unk18;
     uint32_t initCount = (*(uint32_t(__fastcall**)(void*))(*(char**)obj18 + 0x70))(obj18);
     if (!initCount)
         return;
 
-    void* heap = a1->heap;
-    Struct_140e2cfb0_v6* v6 = (Struct_140e2cfb0_v6*)(*(char*(__fastcall**)(void*, uint64_t, uint64_t))(*(char**)heap + 0x50))(heap, 0x50, 0);
-    if (v6) {
-        void* obj18_2 = a3->unk18;
+    void* heap = glyphCache->heap;
+    Struct_140e2cfb0_v6* glyphData = (Struct_140e2cfb0_v6*)(*(char*(__fastcall**)(void*, uint64_t, uint64_t))(*(char**)heap + 0x50))(heap, 0x50, 0);
+    if (glyphData) {
+        void* obj18_2 = fontSource->unk18;
         uint32_t count = (*(uint32_t(__fastcall**)(void*))(*(char**)obj18_2 + 0x70))(obj18_2);
         uint64_t newSize = count;
-        Struct_140e0ee10* arr = (Struct_140e0ee10*)&v6->unk28;
+        Struct_140e0ee10* arr = (Struct_140e0ee10*)&glyphData->unk28;
 
-        v6->unk00 = vtbl_1418ef390;
-        v6->unk08 = 1;
-        v6->unk00 = vtbl_141a3ccb8;
-        v6->unk10 = 0x30;
-        v6->unk14 = 3;
-        v6->unk18 = 0x400;
-        v6->unk1C = 0x400;
+        glyphData->unk00 = vtbl_1418ef390;
+        glyphData->unk08 = 1;
+        glyphData->unk00 = vtbl_141a3ccb8;
+        glyphData->unk10 = 0x30;
+        glyphData->unk14 = 3;
+        glyphData->unk18 = 0x400;
+        glyphData->unk1C = 0x400;
         arr->unk00 = 0;
         arr->unk08 = 0;
         arr->unk10 = 0;
-        v6->unk40 = 0;
-        v6->unk48 = 0;
+        glyphData->unk40 = 0;
+        glyphData->unk48 = 0;
 
         uint64_t oldSize = arr->unk08;
         if (newSize < oldSize) {
@@ -237,31 +238,31 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* buffer
             }
         }
 
-        v6->unk20 = 0;
-        v6->unk24 = 1;
+        glyphData->unk20 = 0;
+        glyphData->unk24 = 1;
     } else {
-        v6 = nullptr;
+        glyphData = nullptr;
     }
 
-    uint32_t rc = v6->unk08 + 1;
-    _mm_storeu_ps((float*)&v6->unk10, _mm_loadu_ps((const float*)&a1->nominalGlyphSize));
-    v6->unk08 = rc;
+    uint32_t rc = glyphData->unk08 + 1;
+    _mm_storeu_ps((float*)&glyphData->unk10, _mm_loadu_ps((const float*)&glyphCache->nominalGlyphSize));
+    glyphData->unk08 = rc;
 
-    void* oldObj = a3->unk20;
+    void* oldObj = fontSource->unk20;
     if (oldObj)
         GRefCountNTSImpl_Release(oldObj);
-    a3->unk20 = v6;
+    fontSource->unk20 = glyphData;
 
-    float scale = (float)((int32_t)a1->nominalGlyphSize) / DAT_141a3ebd4;
-    void* obj18_3 = a3->unk18;
+    float scale = (float)((int32_t)glyphCache->nominalGlyphSize) / DAT_141a3ebd4;
+    void* obj18_3 = fontSource->unk18;
     uint32_t total = (*(uint32_t(__fastcall**)(void*))(*(char**)obj18_3 + 0x70))(obj18_3);
 
     for (uint32_t i = 0; i < total; ++i) {
-        void*** entry = GFxTextureGlyphData_GetTextureGlyph((char*)v6, i);
+        void*** entry = GFxTextureGlyphData_GetTextureGlyph((char*)glyphData, i);
         if (*((uint32_t*)entry + 4) != 0 || entry[3] != nullptr)
             continue;
 
-        void* obj18_loop = a3->unk18;
+        void* obj18_loop = fontSource->unk18;
         Struct_140e0ee10* glyph = (Struct_140e0ee10*)(*(void*(__fastcall**)(void*, uint32_t, uint32_t))(*(char**)obj18_loop + 0x30))(obj18_loop, i, 0);
         if (!glyph)
             continue;
@@ -275,7 +276,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* buffer
         float y2 = bounds[3];
 
         if ((x2 - x1) > 0.0f && (y2 - y1) > 0.0f) {
-            float pad = a1->glyphPadding;
+            float pad = glyphCache->glyphPadding;
             x2 = (x2 * scale) + pad;
             x1 = (x1 * scale) - pad;
             y1 = (y1 * scale) - pad;
@@ -283,16 +284,16 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* buffer
 
             if ((x2 - x1) > 0.0f && (y2 - y1) > 0.0f) {
                 uint32_t h = (*(uint32_t(__fastcall**)(void*))((Struct_140e2cfb0_unk00*)glyph->unk00)->unk38)(glyph);
-                Struct_140e2cfb0* table = a1->unk218;
+                Struct_140e2cfb0* table = glyphCache->unk218;
 
                 HashKey key;
-                key.a3 = (uint64_t)a3;
+                key.a3 = (uint64_t)fontSource;
                 key.glyph = glyph;
                 key.hashVal = h;
 
                 Struct_140e2cfb0_foundSlot* foundSlot = nullptr;
                 if (table) {
-                    uint64_t idx = (((uint64_t)a3 >> 6) ^ (uint64_t)h ^ (uint64_t)a3) & table->unk08;
+                    uint64_t idx = (((uint64_t)fontSource >> 6) ^ (uint64_t)h ^ (uint64_t)fontSource) & table->unk08;
                     int64_t cur = idx;
                     Struct_140e2cfb0_node* node = (Struct_140e2cfb0_node*)&((Struct_GlyphTextureCache_unk218_el*)table)[idx].unk10[0];
                     if ((int64_t)node->unk00 != -2 && node->unk08 == idx) {
@@ -301,7 +302,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* buffer
                                 void* nodeGlyph = node->unk18;
                                 if ((*(bool(__fastcall**)(void*, void*))(*(char**)nodeGlyph + 0x40))(nodeGlyph, key.glyph)) {
                                     if (cur >= 0) {
-                                        foundSlot = (Struct_140e2cfb0_foundSlot*)((Struct_140e2cfb0_unk218_el*)a1->unk218)[cur].unk20;
+                                        foundSlot = (Struct_140e2cfb0_foundSlot*)((Struct_140e2cfb0_unk218_el*)glyphCache->unk218)[cur].unk20;
                                     }
                                     break;
                                 }
@@ -309,7 +310,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* buffer
                             cur = node->unk00;
                             if (cur == -1)
                                 break;
-                            node = (Struct_140e2cfb0_node*)((Struct_140e2cfb0_unk218_el*)a1->unk218)[cur].unk10;
+                            node = (Struct_140e2cfb0_node*)((Struct_140e2cfb0_unk218_el*)glyphCache->unk218)[cur].unk10;
                         }
                     }
                 }
@@ -324,7 +325,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* buffer
                     pair.key = &key;
                     pair.val = &curOutLen;
                     uint64_t insHash = ((key.a3 >> 6) ^ (uint64_t)key.hashVal) ^ key.a3;
-                    sub_140e2bfc0(&a1->unk218, &a1->unk218, &pair, insHash);
+                    sub_140e2bfc0(&glyphCache->unk218, &glyphCache->unk218, &pair, insHash);
                     mappedIdx = 0xFFFFFFFF;
                 }
 
@@ -343,7 +344,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* buffer
 
                 buffer->unk08 = nextSize;
                 Struct_140e2cfb0_outElem* outElem = (Struct_140e2cfb0_outElem*)(*(char**)buffer + nextSize * 0x30 - 0x30);
-                outElem->unk00 = (uint64_t)a3;
+                outElem->unk00 = (uint64_t)fontSource;
                 outElem->unk08 = i;
                 outElem->unk0C = mappedIdx;
                 outElem->unk10 = 0xFFFFFFFF;
@@ -358,5 +359,5 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* buffer
         GFxResource_Release_2b2b0(glyph);
     }
 
-    GRefCountNTSImpl_Release(v6);
+    GRefCountNTSImpl_Release(glyphData);
 }

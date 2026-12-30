@@ -3,11 +3,11 @@
 extern "C" void BSPlatform_ContentId_ContentId_FromNumber(void* a, unsigned int b, void* c, void* d);  // 14125b5f0
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
-extern "C" void* sub_14125b3d0(void* self, long long* a2, void* a3) {
+extern "C" void* sub_14125b3d0(void* self, long long* contentRec /* src: GUESS (medium) */, void* contentTag /* src: GUESS (medium) */) {
     try {
-        BSPlatform_ContentId_ContentId_FromNumber(self, *(unsigned int*)a2, nullptr, a3);
-        FreeBlockAndNull((void**)(a2 + 3));
-        FreeBlockAndNull((void**)(a2 + 1));
+        BSPlatform_ContentId_ContentId_FromNumber(self, *(unsigned int*)contentRec, nullptr, contentTag);
+        FreeBlockAndNull((void**)(contentRec + 3));
+        FreeBlockAndNull((void**)(contentRec + 1));
     } catch (...) {
         throw;
     }

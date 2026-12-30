@@ -13,6 +13,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141820b98[];
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" hkaBoneAttachment* sub_140bfb6f0(hkaBoneAttachment* self, unsigned int flags) {
     hkStringPtr_dtor(&self->name);
     RefObj* o = (RefObj*)self->attachment;
@@ -28,9 +29,9 @@ extern "C" hkaBoneAttachment* sub_140bfb6f0(hkaBoneAttachment* self, unsigned in
         return self;
     }
     unsigned short w = self->memSizeAndFlags;
-    unsigned int v11 = (w == 0xFFFF) ? 0x80u : (unsigned int)w;
+    unsigned int blockSize = (w == 0xFFFF) ? 0x80u : (unsigned int)w;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* m = tls->heap;
-    m->blockFree(self, v11);
+    m->blockFree(self, blockSize);
     return self;
 }

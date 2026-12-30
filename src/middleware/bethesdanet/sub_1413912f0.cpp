@@ -2,15 +2,15 @@
 // Releases a {obj, fn} slot: if fn set, returns fn(obj) and nulls obj; else nulls obj.
 typedef void* (*sub_1413912f0_fn)(void*);
 
-extern "C" void* sub_1413912f0(void** a1) {
+extern "C" void* sub_1413912f0(void** ownedSlot /* src: GUESS (medium) */) {
     try {
-        sub_1413912f0_fn f = (sub_1413912f0_fn)a1[1];
+        sub_1413912f0_fn f = (sub_1413912f0_fn)ownedSlot[1];
         if (f) {
-            void* r = f(a1[0]);
-            a1[0] = 0;
+            void* r = f(ownedSlot[0]);
+            ownedSlot[0] = 0;
             return r;
         }
-        a1[0] = 0;
+        ownedSlot[0] = 0;
         return (void*)f;
     } catch (...) {
         throw;

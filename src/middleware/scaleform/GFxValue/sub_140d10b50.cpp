@@ -66,12 +66,12 @@ static_assert(sizeof(Struct_140d10b50_v12) == 0x18, "Struct_140d10b50_v12 layout
 
 extern "C" void GASString_ResolveLowercase_Impl(unsigned long long* self);  // 140d0aa20
 
-extern "C" unsigned long long sub_140d10b50(unsigned long long* a1, unsigned long long* a2) {
-    Struct_140d10b50_v2* tableData = (Struct_140d10b50_v2*)*a1;
+extern "C" unsigned long long sub_140d10b50(unsigned long long* members /* src: GUESS (high) */, unsigned long long* searchKey /* src: GUESS (high) */) {
+    Struct_140d10b50_v2* tableData = (Struct_140d10b50_v2*)*members;
     if (!tableData)
         return -1;
     unsigned long long unk08 = tableData->unk08;
-    Struct_140d10b50_vt* vt = (Struct_140d10b50_vt*)*(char**)(*a2);
+    Struct_140d10b50_vt* vt = (Struct_140d10b50_vt*)*(char**)(*searchKey);
     unsigned long long slotIndex = (unsigned long long)vt->unk14 & unk08;
     unsigned long long unk00 = slotIndex;
     unsigned long long slotOffset = slotIndex + 8 * slotIndex + 2;
@@ -82,7 +82,7 @@ extern "C" unsigned long long sub_140d10b50(unsigned long long* a1, unsigned lon
     for (;;) {
         Struct_140d10b50_v12* entryNode = (Struct_140d10b50_v12*)entry->unk08;
         if ((tableData->unk08 & (unsigned long long)entryNode->unk14) == slotIndex) {
-            unsigned long long searchedNode = *a2;
+            unsigned long long searchedNode = *searchKey;
             if (!entryNode->unk08) {
                 GASString_ResolveLowercase_Impl((unsigned long long*)entry->unk08);
                 entryNode = (Struct_140d10b50_v12*)entry->unk08;
@@ -93,7 +93,7 @@ extern "C" unsigned long long sub_140d10b50(unsigned long long* a1, unsigned lon
         unk00 = entry->unk00;
         if (unk00 == 0xFFFFFFFFFFFFFFFFull)
             return -1;
-        tableData = (Struct_140d10b50_v2*)*a1;
+        tableData = (Struct_140d10b50_v2*)*members;
         entry = (Struct_140d10b50_v11*)&((Struct_140d10b50_tableData_el*)tableData)[(unk00 + 8 * unk00 + 2)];
     }
     return unk00;

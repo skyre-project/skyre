@@ -60,21 +60,21 @@ extern "C" unsigned int hkStackTracer_CallTree_getCallStack_b29c0(char** self, i
 extern "C" HANDLE hkStackTracer_dumpStackTrace(char* self, unsigned long long* trace, int count, long long (*print)(char*, long long), long long context);  // 140ab2eb0
 extern "C" long long hkMapBase_int_int_hkMapOperations_int_clearAndDeallocate(void* self, hkMemoryAllocator* alloc);  // 140c77e00
 extern "C" long long hkMapBase_clearAndDeallocate_77e50(void* self, hkMemoryAllocator* alloc);  // 140c77e50
-extern "C" long long hkMapBase_clearAndDeallocate_77ef0(void* a1, hkMemoryAllocator* a2);  // 140c77ef0
-extern "C" int hkMapBase_get_780f0(char* map, int key, char* a3);  // 140c780f0
+extern "C" long long hkMapBase_clearAndDeallocate_77ef0(void* table, hkMemoryAllocator* allocator);  // 140c77ef0
+extern "C" int hkMapBase_get_780f0(char* map, int key, char* outValue);  // 140c780f0
 extern "C" unsigned int shouldIgnoreCallstack(void* tracer, void* allocator, void* trace, int traceSize);  // 140c79030
 
-extern "C" __int64 sub_140c770f0(hkTempDetectAllocator* a1) {
+extern "C" __int64 sub_140c770f0(hkTempDetectAllocator* self /* src: GUESS (high) */) {
     int found = 0;
     int detected = 0;
 
-    hkMapBase_clearAndDeallocate_77ef0(&a1->allocs, a1->child);
+    hkMapBase_clearAndDeallocate_77ef0(&self->allocs, self->child);
 
     int idx = 0;
-    int maxIdx = a1->freeFromAlloc.hashMod;
+    int maxIdx = self->freeFromAlloc.hashMod;
     if (maxIdx >= 0) {
         long long i = 0;
-        int* p = (int*)a1->freeFromAlloc.elem;
+        int* p = (int*)self->freeFromAlloc.elem;
         do {
             if (*p != -1)
                 break;
@@ -85,10 +85,10 @@ extern "C" __int64 sub_140c770f0(hkTempDetectAllocator* a1) {
     }
 
     int cur = idx;
-    if (idx <= a1->freeFromAlloc.hashMod) {
+    if (idx <= self->freeFromAlloc.hashMod) {
         do {
             long long off = 8LL * cur;
-            char* base = (char*)a1->freeFromAlloc.elem;
+            char* base = (char*)self->freeFromAlloc.elem;
             if (((Struct_140c770f0_base*)((char*)base + off))->unk04 > 0) {
                 int allocId = *(int*)(base + off);
                 TempAllocStat stat;
@@ -96,15 +96,15 @@ extern "C" __int64 sub_140c770f0(hkTempDetectAllocator* a1) {
                 stat.totalSize = 0;
                 stat.hitCount = 0;
 
-                hkMapBase_get_780f0((char*)&a1->sizeFromAlloc, allocId, (char*)&stat);
+                hkMapBase_get_780f0((char*)&self->sizeFromAlloc, allocId, (char*)&stat);
                 if (stat.hitCount >= 5) {
                     long long allocTrace[64];
-                    unsigned int allocDepth = hkStackTracer_CallTree_getCallStack_b29c0((char**)&a1->callTree, allocId, allocTrace, 0x40);
+                    unsigned int allocDepth = hkStackTracer_CallTree_getCallStack_b29c0((char**)&self->callTree, allocId, allocTrace, 0x40);
                     long long allocCount = (int)allocDepth;
-                    if (!shouldIgnoreCallstack(a1->tracer, a1->child, allocTrace, allocDepth)) {
+                    if (!shouldIgnoreCallstack(self->tracer, self->child, allocTrace, allocDepth)) {
                         long long freeTrace[64];
-                        int freeId = ((Struct_140c770f0_elem*)((char*)a1->freeFromAlloc.elem + off))->unk04;
-                        int freeDepth = hkStackTracer_CallTree_getCallStack_b29c0((char**)&a1->callTree, freeId, freeTrace, 0x40);
+                        int freeId = ((Struct_140c770f0_elem*)((char*)self->freeFromAlloc.elem + off))->unk04;
+                        int freeDepth = hkStackTracer_CallTree_getCallStack_b29c0((char**)&self->callTree, freeId, freeTrace, 0x40);
                         long long freeCount = freeDepth;
                         int common = 0;
                         if (allocTrace[allocCount - 1] == freeTrace[freeCount - 1]) {
@@ -120,58 +120,58 @@ extern "C" __int64 sub_140c770f0(hkTempDetectAllocator* a1) {
                         }
 
                         typedef long long (*PrintFn)(char*, long long);
-                        (((void (*)(const char*, long long))a1->outputFunc))("\n\n", (long long)a1->outputFuncArg);
-                        (((void (*)(const char*, long long))a1->outputFunc))(
+                        (((void (*)(const char*, long long))self->outputFunc))("\n\n", (long long)self->outputFuncArg);
+                        (((void (*)(const char*, long long))self->outputFunc))(
                             "\n\n"
                             "********************************************\n"
                             "* Possible temp allocation \n"
                             "********************************************\n",
-                            (long long)a1->outputFuncArg);
+                            (long long)self->outputFuncArg);
 
                         char buffer[128];
                         int avg = stat.totalSize / (unsigned long long)(long long)stat.hitCount;
                         hkString_snprintf(buffer, 0x80, str_HitTimesMinMaxAvg, stat.hitCount, stat.minSize, stat.maxSize, avg);
-                        (((void (*)(char*, long long))a1->outputFunc))(buffer, (long long)a1->outputFuncArg);
+                        (((void (*)(char*, long long))self->outputFunc))(buffer, (long long)self->outputFuncArg);
 
                         int uniqueAlloc = (int)allocCount - common;
                         hkStackTracer_dumpStackTrace(
-                            (char*)a1->tracer,
+                            (char*)self->tracer,
                             (unsigned long long*)&allocTrace[uniqueAlloc - 1],
                             1,
-                            (PrintFn)a1->outputFunc,
-                            (long long)a1->outputFuncArg);
+                            (PrintFn)self->outputFunc,
+                            (long long)self->outputFuncArg);
 
-                        (((void (*)(const char*, long long))a1->outputFunc))(
+                        (((void (*)(const char*, long long))self->outputFunc))(
                             "> alloc >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>\n",
-                            (long long)a1->outputFuncArg);
+                            (long long)self->outputFuncArg);
                         hkStackTracer_dumpStackTrace(
-                            (char*)a1->tracer,
+                            (char*)self->tracer,
                             (unsigned long long*)allocTrace,
                             uniqueAlloc,
-                            (PrintFn)a1->outputFunc,
-                            (long long)a1->outputFuncArg);
+                            (PrintFn)self->outputFunc,
+                            (long long)self->outputFuncArg);
 
-                        (((void (*)(const char*, long long))a1->outputFunc))(
+                        (((void (*)(const char*, long long))self->outputFunc))(
                             "< free <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\n",
-                            (long long)a1->outputFuncArg);
+                            (long long)self->outputFuncArg);
                         hkStackTracer_dumpStackTrace(
-                            (char*)a1->tracer,
+                            (char*)self->tracer,
                             (unsigned long long*)freeTrace,
                             (int)freeCount - common,
-                            (PrintFn)a1->outputFunc,
-                            (long long)a1->outputFuncArg);
+                            (PrintFn)self->outputFunc,
+                            (long long)self->outputFuncArg);
 
-                        (((void (*)(const char*, long long))a1->outputFunc))(
+                        (((void (*)(const char*, long long))self->outputFunc))(
                             "- common prefix -------------------------------\n",
-                            (long long)a1->outputFuncArg);
+                            (long long)self->outputFuncArg);
                         hkStackTracer_dumpStackTrace(
-                            (char*)a1->tracer,
+                            (char*)self->tracer,
                             (unsigned long long*)&allocTrace[uniqueAlloc],
                             common,
-                            (PrintFn)a1->outputFunc,
-                            (long long)a1->outputFuncArg);
+                            (PrintFn)self->outputFunc,
+                            (long long)self->outputFuncArg);
 
-                        (((void (*)(const char*, long long))a1->outputFunc))("\n\n", (long long)a1->outputFuncArg);
+                        (((void (*)(const char*, long long))self->outputFunc))("\n\n", (long long)self->outputFuncArg);
                         detected = 1;
                         found = 1;
                     } else {
@@ -183,10 +183,10 @@ extern "C" __int64 sub_140c770f0(hkTempDetectAllocator* a1) {
             }
 
             int next = cur + 1;
-            int limit = a1->freeFromAlloc.hashMod;
+            int limit = self->freeFromAlloc.hashMod;
             if (next <= limit) {
                 long long j = next;
-                int* p = (int*)(&((unsigned long long*)a1->freeFromAlloc.elem)[next]);
+                int* p = (int*)(&((unsigned long long*)self->freeFromAlloc.elem)[next]);
                 do {
                     if (*p != -1)
                         break;
@@ -196,20 +196,20 @@ extern "C" __int64 sub_140c770f0(hkTempDetectAllocator* a1) {
                 } while (j <= limit);
             }
             cur = next;
-        } while (cur <= a1->freeFromAlloc.hashMod);
+        } while (cur <= self->freeFromAlloc.hashMod);
     }
 
     if (!detected) {
-        (((void (*)(const char*, long long))a1->outputFunc))(
+        (((void (*)(const char*, long long))self->outputFunc))(
             "\n"
             "********************************************\n"
             "* No temp allocations detected\n"
             "********************************************\n",
-            (long long)a1->outputFuncArg);
+            (long long)self->outputFuncArg);
     }
 
-    hkReferencedObject_RemoveReference((RefObj*)a1->tracer);
-    hkMapBase_int_int_hkMapOperations_int_clearAndDeallocate(&a1->freeFromAlloc.elem, a1->child);
-    hkMapBase_clearAndDeallocate_77e50(&a1->sizeFromAlloc, a1->child);
-    return hkStackTracer_CallTree_quit((char*)&a1->callTree);
+    hkReferencedObject_RemoveReference((RefObj*)self->tracer);
+    hkMapBase_int_int_hkMapOperations_int_clearAndDeallocate(&self->freeFromAlloc.elem, self->child);
+    hkMapBase_clearAndDeallocate_77e50(&self->sizeFromAlloc, self->child);
+    return hkStackTracer_CallTree_quit((char*)&self->callTree);
 }

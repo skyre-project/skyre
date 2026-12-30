@@ -35,7 +35,7 @@ struct GFxVal {
 };
 }
 
-extern "C" void sub_14057d2a0(bool a1) {
+extern "C" void sub_14057d2a0(bool newAccount /* src: GUESS (high) */) {
     if ((g_LoginMenu_ResetGlobals_int & 0x8F) < 2)
         return;
 
@@ -46,7 +46,7 @@ extern "C" void sub_14057d2a0(bool a1) {
         GFxValue_ObjectInterface_SetMember(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, "GetNewsByDefault", &val, resolve);
     }
 
-    if (a1) {
+    if (newAccount) {
         bool resolve = ((unsigned char)g_LoginMenu_ResetGlobals_int & 0x8F) == 8;
         GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, "ShowNewAccountPage", nullptr, 0, resolve);
     } else {

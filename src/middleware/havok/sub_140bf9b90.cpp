@@ -47,6 +47,7 @@ extern "C" void hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront(void*, void*);  
 extern "C" int hkJobQueue_findJobInternal(void*, int, void*, int, void*);  // 140bfa570
 
 struct Opaque_140bf9b90_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140bf9b90(hkJobQueue* lpCriticalSection, int oldJobType /* name src: FO4_PDB */, unsigned int priority /* name src: FO4_PDB */, Opaque_140bf9b90_a4* jobInOut /* name src: FO4_PDB */, int waitStatus /* name src: FO4_PDB */) {
     long long savedOldJobType = oldJobType;
     Struct_140bf9b90_Value* Value = (Struct_140bf9b90_Value*)TlsGetValue(hkMonitorStream_m_instance);
@@ -65,11 +66,11 @@ extern "C" int sub_140bf9b90(hkJobQueue* lpCriticalSection, int oldJobType /* na
         if (hasOldJob) {
             --((unsigned short*)queueData)[savedOldJobType];
             int queueIndex = hkJobQueue_getQueueIndexForJob(lpCriticalSection, jobInOut);
-            char* v16 = (char*)&((Struct_140bf9b90_queueData_el*)queueData)[((long long)queueIndex + 2LL * queueIndex + 8)];
+            char* queueEntry = (char*)&((Struct_140bf9b90_queueData_el*)queueData)[((long long)queueIndex + 2LL * queueIndex + 8)];
             if (priority)
-                hkQueue_hkJobQueue_JobQueueEntry_enqueue(v16, jobInOut);
+                hkQueue_hkJobQueue_JobQueueEntry_enqueue(queueEntry, jobInOut);
             else
-                hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront(v16, jobInOut);
+                hkQueue_hkJobQueue_JobQueueEntry_enqueueInFront(queueEntry, jobInOut);
             hasOldJob = false;
         }
         jobQueue = hkJobQueue_findJobInternal(lpCriticalSection, queueData ? (*(int*)0, 0) : 0, 0, 0, 0);

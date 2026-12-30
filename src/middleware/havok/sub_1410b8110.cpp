@@ -9,7 +9,7 @@
 #include "global_names.h"  // global names
 
 extern "C" hkpGenericConstraintData* hkpGenericConstraintData_ctor_78760(hkpGenericConstraintData* self);  // 140b78760
-extern "C" __int64 hkGenericConstraintCinfo_CloneData(__int64 self, __int64 oldData, __int64 a3);  // 1410c3600
+extern "C" __int64 hkGenericConstraintCinfo_CloneData(__int64 self, __int64 oldData, __int64 cloneOpts);  // 1410c3600
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long DAT_14325a844;
 
@@ -22,7 +22,7 @@ struct TagScope {
 };
 }
 
-extern "C" __int64 sub_1410b8110(__int64 a1, __int64 oldData /* src: GUESS (medium) */, __int64 a3) {
+extern "C" __int64 sub_1410b8110(__int64 cinfoIn /* src: GUESS (medium) */, __int64 oldData /* src: GUESS (medium) */, __int64 cloneOpts /* src: GUESS (medium) */) {
     char* tls = *((char**)__readgsqword(0x58) + g_tls_index);
     TagScope g((int*)(tls + 0x768), 0x32);
     __int64 genericConstraintData = oldData;
@@ -32,5 +32,5 @@ extern "C" __int64 sub_1410b8110(__int64 a1, __int64 oldData /* src: GUESS (medi
         memory->memSizeAndFlags = 0x80;
         genericConstraintData = (__int64)hkpGenericConstraintData_ctor_78760(memory);
     }
-    return hkGenericConstraintCinfo_CloneData(a1, genericConstraintData, a3);
+    return hkGenericConstraintCinfo_CloneData(cinfoIn, genericConstraintData, cloneOpts);
 }

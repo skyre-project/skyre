@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140b39dc0_DAT_1420bce08) == 0x28, "Struct_140b39dc0_
 }
 struct ArrData;
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);
-extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);
+extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);
 extern "C" bool* sub_140b39430(void* out, const void* a, const void* b);
 extern "C" void hkAlgorithm_quickSortRecursive_39ad0(void* data, int lo, int hi, char cmp);
 extern "C" void** DAT_1420bce08;

@@ -45,9 +45,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dc1e20(GASFnCall* fnCall) {
     unsigned char result = 0;
-    GASValue* v1 = fnCall->Result;
-    GASValue_DropRefs((unsigned char*)v1);
-    v1->T = 0;
+    GASValue* resultSlot = fnCall->Result;
+    GASValue_DropRefs((unsigned char*)resultSlot);
+    resultSlot->T = 0;
     if (fnCall->NArgs >= 3) {
         Out out;
         Struct_140dc1e20_v29* alias;
@@ -60,9 +60,9 @@ extern "C" char sub_140dc1e20(GASFnCall* fnCall) {
         char* methodArgument = GASFnCall_Arg((char*)fnCall, 1);
         GASEnvironment* reloadedEnvironment = fnCall->Env;
         char ch = *methodArgument;
-        char* v14 = GASFnCall_Arg((char*)fnCall, 1);
+        char* targetArgument = GASFnCall_Arg((char*)fnCall, 1);
         if (ch == 7) {
-            GFxASCharacter* asCharacter = GASValue_ToASCharacter(v14, reloadedEnvironment);
+            GFxASCharacter* asCharacter = GASValue_ToASCharacter(targetArgument, reloadedEnvironment);
             if (asCharacter) {
                 ++asCharacter->RefCount;
                 characterHandle = (int*)asCharacter->pNameHandle;
@@ -71,7 +71,7 @@ extern "C" char sub_140dc1e20(GASFnCall* fnCall) {
                 GRefCountNTSImpl_Release((char*)asCharacter);
             }
         } else {
-            pthisObj = (GASObject*)GASValue_ToObject(v14, (long long*)reloadedEnvironment);
+            pthisObj = (GASObject*)GASValue_ToObject(targetArgument, (long long*)reloadedEnvironment);
             if (pthisObj)
                 pthisObj->RefCount = ((unsigned int)pthisObj->RefCount + 1) & 0x8FFFFFFF;
         }

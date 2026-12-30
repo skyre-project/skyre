@@ -28,9 +28,10 @@ struct SharedLockGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141305b50(Struct_141305b50_self* self) {
     SharedLockGuard g((void*)&self->unk08);
     void* obj = self->unk10;
-    bool v4 = obj && bnet_Session_IsLoggedIn_Locked(obj);
-    return v4;
+    bool loggedIn = obj && bnet_Session_IsLoggedIn_Locked(obj);
+    return loggedIn;
 }

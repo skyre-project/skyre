@@ -29,7 +29,8 @@ struct ArrBuf {
 struct Opaque_140ba5350_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ba5350_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ba5350_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140ba5350(Opaque_140ba5350_a1* a1, Opaque_140ba5350_a2* linkIndex /* src: GUESS (medium) */, Opaque_140ba5350_a3* motorIndex /* src: GUESS (medium) */, float a4, float a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140ba5350(Opaque_140ba5350_a1* a1, Opaque_140ba5350_a2* linkIndex /* src: GUESS (medium) */, Opaque_140ba5350_a3* motorIndex /* src: GUESS (medium) */, float scaleA /* src: GUESS (medium) */, float scaleB /* src: GUESS (medium) */) {
     ArrBuf arr;
     arr.data = 0;
     arr.count = 0;
@@ -38,7 +39,7 @@ extern "C" long long sub_140ba5350(Opaque_140ba5350_a1* a1, Opaque_140ba5350_a2*
     long long result = (unsigned int)arr.count;
     if (arr.count) {
         int i = 0;
-        float v7 = 1.0f / (float)arr.count;
+        float invCount = 1.0f / (float)arr.count;
         if (arr.count > 0) {
             long long off = 0;
             do {
@@ -46,8 +47,8 @@ extern "C" long long sub_140ba5350(Opaque_140ba5350_a1* a1, Opaque_140ba5350_a2*
                 off += 8;
                 ++i;
                 Struct_140ba5350_ent* ent = (Struct_140ba5350_ent*)*(char**)((char*)arr.data + off - 8);
-                ent->unk18 = a4 * v7;
-                ent->unk1C = a5 * v7;
+                ent->unk18 = scaleA * invCount;
+                ent->unk1C = scaleB * invCount;
             } while (i < arr.count);
         }
     }

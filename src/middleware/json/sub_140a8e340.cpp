@@ -103,7 +103,8 @@ struct Cleanup {
 __forceinline unsigned len_of(const CZString& k) { return k.index_ >> 2; }
 }
 
-extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) */, const char* a2, const char* end /* name src: FO4_PDB */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) */, const char* keyBegin /* src: GUESS (medium) */, const char* end /* name src: FO4_PDB */) {
     Cleanup guard;
     void* newMap = 0;
     char type = dst->unk08;
@@ -139,9 +140,9 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) *
     }
 
     CZString actualKey;
-    actualKey.cstr_ = a2;
-    unsigned v9 = (((unsigned)(size_t)end - (unsigned)(size_t)a2) << 2) | 2;
-    actualKey.index_ = v9;
+    actualKey.cstr_ = keyBegin;
+    unsigned keyInfo = (((unsigned)(size_t)end - (unsigned)(size_t)keyBegin) << 2) | 2;
+    actualKey.index_ = keyInfo;
 
     Struct_140a8e340_head* head = (Struct_140a8e340_head*)*(char**)dst->unk00;  // map head node
     Struct_140a8e340_hint* hint = (Struct_140a8e340_hint*)head;  // lower bound candidate (starts at end())
@@ -150,12 +151,12 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) *
         const char* nk = (const char*)node->unk20;
         bool less;
         if (!nk) {
-            less = node->unk28 < v9;
+            less = node->unk28 < keyInfo;
         } else {
             unsigned nl = node->unk28 >> 2;
-            unsigned kl = v9 >> 2;
+            unsigned kl = keyInfo >> 2;
             unsigned n = kl < nl ? kl : nl;
-            int c = memcmp(nk, a2, n);
+            int c = memcmp(nk, keyBegin, n);
             if (c < 0)
                 less = true;
             else if (c > 0)
@@ -176,12 +177,12 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) *
         bool eq;
         if (hk) {
             unsigned hl = hint->unk28 >> 2;
-            eq = hl == (v9 >> 2) && memcmp(hk, a2, hl) == 0;
+            eq = hl == (keyInfo >> 2) && memcmp(hk, keyBegin, hl) == 0;
         } else {
-            eq = hint->unk28 == v9;
+            eq = hint->unk28 == keyInfo;
         }
         if (eq) {
-            if (a2 && (v9 & 3) == 1) free((void*)a2);
+            if (keyBegin && (keyInfo & 3) == 1) free((void*)keyBegin);
             return &hint->unk30;
         }
     }
@@ -201,6 +202,6 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) *
     Struct_140a8e340_result* result = (Struct_140a8e340_result*)out;
     Json_Value_dtor(pair.value);
     if (pair.key.cstr_ && (pair.key.index_ & 3) == 1) free((void*)pair.key.cstr_);
-    if (a2 && (v9 & 3) == 1) free((void*)a2);
+    if (keyBegin && (keyInfo & 3) == 1) free((void*)keyBegin);
     return &result->unk30;
 }

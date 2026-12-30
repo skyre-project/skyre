@@ -5,11 +5,12 @@
 struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
-extern "C" BSStr* sub_14010ccb0(BSStr* text /* src: GUESS (low) */, const char** a2) {
-    const char* chars = *a2;
-    const char* v5 = str_Empty_19;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" BSStr* sub_14010ccb0(BSStr* text /* src: GUESS (low) */, const char** source /* src: GUESS (medium) */) {
+    const char* chars = *source;
+    const char* textChars = str_Empty_19;
     if (chars != nullptr)
-        v5 = chars;
-    BSString_Set_0d710(text, v5, 0);
+        textChars = chars;
+    BSString_Set_0d710(text, textChars, 0);
     return text;
 }

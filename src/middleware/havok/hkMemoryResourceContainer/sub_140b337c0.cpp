@@ -17,36 +17,37 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
-extern "C" hkResourceContainer* /* src: LE_MAP */ sub_140b337c0(hkMemoryResourceContainer* a1, void* name /* name src: FO4_PDB */) {
-    void* result = ((void* (*)(void*, void*, int))(*(hkMemoryResourceContainer_vtbl**)a1)->findContainerByName)(a1, name, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkResourceContainer* /* src: LE_MAP */ sub_140b337c0(hkMemoryResourceContainer* container /* src: GUESS (medium) */, void* name /* name src: FO4_PDB */) {
+    void* result = ((void* (*)(void*, void*, int))(*(hkMemoryResourceContainer_vtbl**)container)->findContainerByName)(container, name, 0);
     if (result)
         return (hkResourceContainer*)result;
 
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* o = Value->heap;
-    hkMemoryResourceContainer* v6 = (hkMemoryResourceContainer*)o->blockAlloc(0x40);
-    v6->memSizeAndFlags = 0x40;
+    hkMemoryResourceContainer* rawMem = (hkMemoryResourceContainer*)o->blockAlloc(0x40);
+    rawMem->memSizeAndFlags = 0x40;
 
     long long v7;
     long long v8;
-    hkMemoryResourceContainer* v10 = (hkMemoryResourceContainer*)v6->ctor((long long)name, v7, v8);
-    if (v10)
-        v10->AddReference();
+    hkMemoryResourceContainer* child = (hkMemoryResourceContainer*)rawMem->ctor((long long)name, v7, v8);
+    if (child)
+        child->AddReference();
 
-    if (a1->children.size == (a1->children.capacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->children, 8);
+    if (container->children.size == (container->children.capacityAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&container->children, 8);
 
-    void** r14 = (void**)(a1->children.data) + a1->children.size;
+    void** r14 = (void**)(container->children.data) + container->children.size;
     if (r14) {
-        if (v10)
-            v10->AddReference();
-        *r14 = v10;
+        if (child)
+            child->AddReference();
+        *r14 = child;
     }
-    ++a1->children.size;
+    ++container->children.size;
 
-    if (v10)
-        hkReferencedObject_RemoveReference((RefObj*)v10);
-    v10->parent = a1;
-    hkReferencedObject_RemoveReference((RefObj*)v10);
-    return v10;
+    if (child)
+        hkReferencedObject_RemoveReference((RefObj*)child);
+    child->parent = container;
+    hkReferencedObject_RemoveReference((RefObj*)child);
+    return child;
 }

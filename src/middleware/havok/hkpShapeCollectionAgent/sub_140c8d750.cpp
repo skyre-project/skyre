@@ -64,7 +64,8 @@ extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_141a1af50[];
 extern "C" char DAT_1419c09c0[];
 
-extern "C" void* sub_140c8d750(hkpShapeCollectionAgent* a1, hkpCdBody* a2, hkpCdBody* a3 /* src: LE_MAP */, hkpLinearCastCollisionInput* a4 /* src: LE_MAP */, hkpCdPointCollector* a5 /* src: LE_MAP */, hkpCdPointCollector* a6 /* src: LE_MAP */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_140c8d750(hkpShapeCollectionAgent* self /* src: GUESS (low) */, hkpCdBody* bodyA /* src: GUESS (low) */, hkpCdBody* bodyB /* src: LE_MAP */, hkpLinearCastCollisionInput* castIn /* src: LE_MAP */, hkpCdPointCollector* collectorA /* src: LE_MAP */, hkpCdPointCollector* collectorB /* src: LE_MAP */) {
     Struct_140c8d750_v* v = (Struct_140c8d750_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8d750_cur* cur = (Struct_140c8d750_cur*)v->unk08;
     if ((char*)cur < (char*)v->unk18) {
@@ -72,37 +73,37 @@ extern "C" void* sub_140c8d750(hkpShapeCollectionAgent* a1, hkpCdBody* a2, hkpCd
         cur->unk08 = __rdtsc();
         v->unk08 = &cur->unk10;
     }
-    hkpShape* obj = a2->shape;
+    hkpShape* obj = bodyA->shape;
     Struct_140c8d750_vobj* vobj = (Struct_140c8d750_vobj*)*(void**)obj;
     long long r14 = (*(long long (**)(void*))vobj->unk20)(obj);
-    Struct_140c8d750_e* e = (Struct_140c8d750_e*)a1->agents.data;
-    long long v15 = r14;
-    int cnt = a1->agents.size - 1;
-    void* a2v = a2->motion;
-    (void)a2v;
+    Struct_140c8d750_e* e = (Struct_140c8d750_e*)self->agents.data;
+    long long subShape = r14;
+    int cnt = self->agents.size - 1;
+    void* motionA = bodyA->motion;
+    (void)motionA;
     for (; cnt >= 0; ++e) {
         unsigned key = *(unsigned*)e;
-        char v27[512];
-        long long v19 = (*(long long (**)(long long, unsigned, char*))(*(char**)v15 + 0x28))(v15, key, v27);
+        char childBuf[512];
+        long long childVal = (*(long long (**)(long long, unsigned, char*))(*(char**)subShape + 0x28))(subShape, key, childBuf);
         struct {
             long long val;
             int key;
         } t;
         t.key = key;
-        t.val = v19;
+        t.val = childVal;
         void* o = e->unk08;
         (*(void (**)(void*, void*, void*, void*, void*, void*))(*(char**)o + 0x28))(
-            o, &t, a3, a4, a5, a6);
+            o, &t, bodyB, castIn, collectorA, collectorB);
         --cnt;
     }
     void* result = TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8d750_v* v21 = (Struct_140c8d750_v*)result;
-    Struct_140c8d750_c2* c2 = (Struct_140c8d750_c2*)v21->unk08;
-    if ((char*)c2 < (char*)v21->unk18) {
+    Struct_140c8d750_v* monStream = (Struct_140c8d750_v*)result;
+    Struct_140c8d750_c2* c2 = (Struct_140c8d750_c2*)monStream->unk08;
+    if ((char*)c2 < (char*)monStream->unk18) {
         c2->unk00 = str_Et;
         result = (void*)__rdtsc();
         c2->unk08 = (unsigned)(uintptr_t)result;
-        v21->unk08 = &c2->unk10;
+        monStream->unk08 = &c2->unk10;
     }
     return result;
 }

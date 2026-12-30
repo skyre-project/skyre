@@ -36,7 +36,7 @@ __forceinline void repSlot(void** dst, void** src) {
 }
 }
 
-extern "C" void* sub_140df75d0(GFxMovieDefBindStates* movieDefBindStates, void** a2) {
+extern "C" void* sub_140df75d0(GFxMovieDefBindStates* movieDefBindStates, void** sourceSlots /* src: GUESS (medium) */) {
     GFxMovieDefBindStates* self = movieDefBindStates;
     *(void* volatile*)&(*(void**)self) = GRefCountImplCore_vftable;
     self->RefCount = 1;
@@ -50,14 +50,14 @@ extern "C" void* sub_140df75d0(GFxMovieDefBindStates* movieDefBindStates, void**
     self->pPreprocessParams = 0;
     self->pFontCompactorParams = 0;
     self->pImagePackParams = 0;
-    repSlot(&*(void**)&self->pFileOpener, a2 + 2);
-    repSlot(&*(void**)&self->pURLBulider, a2 + 3);
-    repSlot(&*(void**)&self->pImageCreator, a2 + 4);
-    repSlot(&*(void**)&self->pImportVisitor, a2 + 5);
-    repSlot(&*(void**)&self->pFontPackParams, a2 + 7);
-    repSlot(&*(void**)&self->pGradientParams, a2 + 6);
-    repSlot(&*(void**)&self->pPreprocessParams, a2 + 8);
-    repSlot(&*(void**)&self->pFontCompactorParams, a2 + 9);
-    repSlot(&*(void**)&self->pImagePackParams, a2 + 10);
+    repSlot(&*(void**)&self->pFileOpener, sourceSlots + 2);
+    repSlot(&*(void**)&self->pURLBulider, sourceSlots + 3);
+    repSlot(&*(void**)&self->pImageCreator, sourceSlots + 4);
+    repSlot(&*(void**)&self->pImportVisitor, sourceSlots + 5);
+    repSlot(&*(void**)&self->pFontPackParams, sourceSlots + 7);
+    repSlot(&*(void**)&self->pGradientParams, sourceSlots + 6);
+    repSlot(&*(void**)&self->pPreprocessParams, sourceSlots + 8);
+    repSlot(&*(void**)&self->pFontCompactorParams, sourceSlots + 9);
+    repSlot(&*(void**)&self->pImagePackParams, sourceSlots + 10);
     return movieDefBindStates;
 }

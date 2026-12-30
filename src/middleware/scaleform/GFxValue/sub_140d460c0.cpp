@@ -87,73 +87,73 @@ inline float clampS16(float v) {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d460c0(GFxMovieRoot* a1, GFxDisplayContext* a2) {
+extern "C" void sub_140d460c0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, GFxDisplayContext* displayCtx /* src: GUESS (medium) */) {
     unsigned long long i = 0;
-    if (a1->FocusGroupsCnt) {
+    if (movieRoot->FocusGroupsCnt) {
         int run = 0;
         do {
-            Struct_140d460c0_slot* slot = (Struct_140d460c0_slot*)((Struct_140d460c0_a1_el*)a1)[i + 0x7B].unk00;
+            Struct_140d460c0_slot* slot = (Struct_140d460c0_slot*)((Struct_140d460c0_a1_el*)movieRoot)[i + 0x7B].unk00;
             if (slot) {
-                unsigned int* v7 = (unsigned int*)slot->unk08;
-                if (v7) {
-                    ++v7[2];
-                    ++v7[2];
-                    GRefCountNTSImpl_Release(v7);
-                    void** vt7 = *(void***)v7;
-                    if (*(char*)&((Struct_140d460c0_a1_el_b*)((Struct_140d460c0_a1_h*)a1)->unk2694)[i].unk00 && ((char (*)(void*))vt7[0x1B0 / 8])(v7)) {
+                unsigned int* charRef = (unsigned int*)slot->unk08;
+                if (charRef) {
+                    ++charRef[2];
+                    ++charRef[2];
+                    GRefCountNTSImpl_Release(charRef);
+                    void** vt7 = *(void***)charRef;
+                    if (*(char*)&((Struct_140d460c0_a1_el_b*)((Struct_140d460c0_a1_h*)movieRoot)->unk2694)[i].unk00 && ((char (*)(void*))vt7[0x1B0 / 8])(charRef)) {
                         alignas(16) float m28[16];
                         alignas(16) float m29[16];
-                        alignas(16) float v27[4];
-                        alignas(16) float v24[4];
+                        alignas(16) float tightBounds[4];
+                        alignas(16) float padBounds[4];
                         float rect[4];
-                        unsigned long long v30[3];
+                        unsigned long long identityMatrix[3];
                         unsigned long long matrix[3];
-                        char v32[0x20];
+                        char nameBuf[0x20];
                         short pts[24];
                         unsigned int color;
 
                         NiMatrix4_SetIdentity(m28);
-                        GFxMatrix2D_SetIdentity(v30);
-                        GFxCharacter_GetWorldMatrix_35960((char*)v7, (unsigned*)v30);
-                        ((void (*)(void*, float*))(*(void***)v7)[0x1E8 / 8])(v7, rect);
+                        GFxMatrix2D_SetIdentity(identityMatrix);
+                        GFxCharacter_GetWorldMatrix_35960((char*)charRef, (unsigned*)identityMatrix);
+                        ((void (*)(void*, float*))(*(void***)charRef)[0x1E8 / 8])(charRef, rect);
                         if (rect[2] == rect[0] && rect[3] == rect[1]) {
-                            GRefCountNTSImpl_Release(v7);
+                            GRefCountNTSImpl_Release(charRef);
                             return;
                         }
                         NiMatrix4_SetIdentity(m29);
-                        GFxCharacter_GetWorldMatrix3D(v7, m29);
+                        GFxCharacter_GetWorldMatrix3D(charRef, m29);
                         for (int k = 0; k < 16; ++k) m28[k] = m29[k];
-                        v27[0] = v27[1] = v27[2] = v27[3] = 0.0f;
-                        GMatrix3D_EncloseTransform(m28, v27, rect, 0);
+                        tightBounds[0] = tightBounds[1] = tightBounds[2] = tightBounds[3] = 0.0f;
+                        GMatrix3D_EncloseTransform(m28, tightBounds, rect, 0);
                         Struct_140d460c0* target;
-                        if (a1->VisibleFrameRect_Bottom < v27[1] || v27[3] < a1->VisibleFrameRect_Top || v27[2] < a1->VisibleFrameRect ||
-                            a1->VisibleFrameRect_Right < v27[0]) {
-                            target = (Struct_140d460c0*)(void*)a2->pRenderConfig;
+                        if (movieRoot->VisibleFrameRect_Bottom < tightBounds[1] || tightBounds[3] < movieRoot->VisibleFrameRect_Top || tightBounds[2] < movieRoot->VisibleFrameRect ||
+                            movieRoot->VisibleFrameRect_Right < tightBounds[0]) {
+                            target = (Struct_140d460c0*)(void*)displayCtx->pRenderConfig;
                             if ((target->unk24 & 0x100) == 0) {
-                                GRefCountNTSImpl_Release(v7);
+                                GRefCountNTSImpl_Release(charRef);
                                 return;
                             }
                         } else {
-                            target = (Struct_140d460c0*)(void*)a2->pRenderConfig;
+                            target = (Struct_140d460c0*)(void*)displayCtx->pRenderConfig;
                         }
                         void* r = target->unk18;
                         Struct_140d460c0_vt* vt = (Struct_140d460c0_vt*)*(void***)r;
-                        v24[0] = v24[1] = v24[2] = v24[3] = 0.0f;
-                        GMatrix3D_EncloseTransform(m28, v24, rect, 0);
+                        padBounds[0] = padBounds[1] = padBounds[2] = padBounds[3] = 0.0f;
+                        GMatrix3D_EncloseTransform(m28, padBounds, rect, 0);
                         float pad = (float)(unsigned int)i * 20.0f;
-                        v24[0] = v24[0] - pad;
-                        v24[2] = v24[2] + pad;
-                        v24[1] = v24[1] - pad;
-                        v24[3] = v24[3] + pad;
-                        char* nm = GRenderer_Cxform_ctor(v32);
+                        padBounds[0] = padBounds[0] - pad;
+                        padBounds[2] = padBounds[2] + pad;
+                        padBounds[1] = padBounds[1] - pad;
+                        padBounds[3] = padBounds[3] + pad;
+                        char* nm = GRenderer_Cxform_ctor(nameBuf);
                         ((SetFn)vt->unk80)(r, nm);
                         GFxMatrix2D_SetIdentity(matrix);
                         ((SetFn)vt->unk70)(r, matrix);
 
-                        short X0 = (short)(int)clampS16(v24[0]);
-                        short Y0 = (short)(int)clampS16(v24[1]);
-                        short X1 = (short)(int)clampS16(v24[2]);
-                        short Y1 = (short)(int)clampS16(v24[3]);
+                        short X0 = (short)(int)clampS16(padBounds[0]);
+                        short Y0 = (short)(int)clampS16(padBounds[1]);
+                        short X1 = (short)(int)clampS16(padBounds[2]);
+                        short Y1 = (short)(int)clampS16(padBounds[3]);
                         pts[0] = X0;
                         pts[1] = Y0;
                         pts[2] = X1;
@@ -186,18 +186,18 @@ extern "C" void sub_140d460c0(GFxMovieRoot* a1, GFxDisplayContext* a2) {
                         ((DrawFn)vt->unkD8)(r, 0, 0, 0, 0);
                         ((DrawFn)vt->unkE0)(r, 0, 0, 0, 0);
                     }
-                    GRefCountNTSImpl_Release(v7);
+                    GRefCountNTSImpl_Release(charRef);
                 } else {
                     unsigned int* rc = (unsigned int*)slot;
                     if ((*rc)-- == 1) {
                         void** gv = *(void***)GMemory_pGlobalHeap;
                         ((void (*)(void*, void*))gv[0x60 / 8])(GMemory_pGlobalHeap, slot);  // rdx = slot passes through
                     }
-                    ((Struct_140d460c0_a1_el*)a1)[i + 0x7B].unk00 = nullptr;
+                    ((Struct_140d460c0_a1_el*)movieRoot)[i + 0x7B].unk00 = nullptr;
                 }
             }
             i = (unsigned int)(i + 1);
             run += 0x1080D0;
-        } while ((unsigned int)i < a1->FocusGroupsCnt);
+        } while ((unsigned int)i < movieRoot->FocusGroupsCnt);
     }
 }

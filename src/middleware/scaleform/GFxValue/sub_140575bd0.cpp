@@ -24,18 +24,19 @@ static_assert(sizeof(Struct_140575bd0_self) == 0x18, "Struct_140575bd0_self layo
 extern "C" char DAT_1417e16e8[];
 struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" unsigned sub_140575bd0(Struct_140575bd0_self* self, unsigned long long* a2) {
-    void* v6[4];
-    v6[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    v6[1] = self;
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&self->unk10, (IAllocatorFunctor*)v6,
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" unsigned sub_140575bd0(Struct_140575bd0_self* self, unsigned long long* entry /* src: GUESS (high) */) {
+    void* allocator[4];
+    allocator[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    allocator[1] = self;
+    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&self->unk10, (IAllocatorFunctor*)allocator,
                                                  self->unk08, 0x10);
     unsigned long long* newElement = (unsigned long long*)&((Struct_140575bd0_self_el*)(*(char**)self))[(unsigned long long)idx];
     newElement[0] = 0;
     newElement[1] = 0;
-    newElement[0] = a2[0];
-    newElement[1] = a2[1];
-    a2[0] = 0;
-    a2[1] = 0;
+    newElement[0] = entry[0];
+    newElement[1] = entry[1];
+    entry[0] = 0;
+    entry[1] = 0;
     return idx;
 }

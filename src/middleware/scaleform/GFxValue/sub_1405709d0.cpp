@@ -33,7 +33,7 @@ struct Struct_1405709d0_a3 {
 static_assert(sizeof(Struct_1405709d0_a3) == 0x18, "Struct_1405709d0_a3 layout");
 }
 
-extern "C" unsigned BSTArray_BSTSmartPointer_Add(char* self, unsigned long long* a2);  // 140575bd0
+extern "C" unsigned BSTArray_BSTSmartPointer_Add(char* self, unsigned long long* entry);  // 140575bd0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" char DAT_1418eeec8[];
@@ -71,10 +71,10 @@ struct Val {
 
 }
 
-extern "C" long long sub_1405709d0(Struct_1405709d0_a1* menu /* src: GUESS (medium) */, char* a2, Struct_1405709d0_a3* movieObject /* src: GUESS (medium) */) {
+extern "C" long long sub_1405709d0(Struct_1405709d0_a1* menu /* src: GUESS (medium) */, char* imageName /* src: GUESS (medium) */, Struct_1405709d0_a3* movieObject /* src: GUESS (medium) */) {
     unsigned int imageIndex;
     {
-        SpTmp g(a2);
+        SpTmp g(imageName);
         imageIndex = BSTArray_BSTSmartPointer_Add((char*)&menu->unkE0, (unsigned long long*)&g);
     }
     Val val;

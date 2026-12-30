@@ -45,6 +45,7 @@ extern "C" GFxSprite* GFx_SpriteGetTarget(char* self);  // 140d606c0
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" long long GFxLogBase_GFxCharacter_LogScriptError(char* logBase, const char* format, ...);  // 140d36170
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d55bb0(GASFnCall* object /* src: GUESS (low) */) {
     GFxSprite* sprite = GFx_SpriteGetTarget((char*)object);
     if (!sprite)
@@ -58,23 +59,23 @@ extern "C" void sub_140d55bb0(GASFnCall* object /* src: GUESS (low) */) {
                                                *(long long*)characterHandle->unk18);
         return;
     }
-    char* v5 = GASFnCall_Arg((char*)object, 0);
+    char* labelOrFrame = GASFnCall_Arg((char*)object, 0);
     long long unk30 = (long long)object->Env;
     unsigned int frameNumber = 0xFFFFFFFFu;
-    if (*v5 == 5) {
+    if (*labelOrFrame == 5) {
         long long labelText;
-        GASValue_ToStringImpl(v5, &labelText, unk30, -1, 0);
+        GASValue_ToStringImpl(labelOrFrame, &labelText, unk30, -1, 0);
         bool ok = ((bool (*)(GFxSprite*, long long, unsigned int*, bool))sprite->vtbl->vf50)(sprite, *(long long*)labelText, &frameNumber, true);
-        Struct_140d55bb0_v8* v8 = (Struct_140d55bb0_v8*)labelText;
+        Struct_140d55bb0_v8* labelNode = (Struct_140d55bb0_v8*)labelText;
         if (!ok) {
-            if (--v8->unk10 == 0)
-                GASStringNode_ReleaseNode((Obj*)v8);
+            if (--labelNode->unk10 == 0)
+                GASStringNode_ReleaseNode((Obj*)labelNode);
             return;
         }
-        if (--v8->unk10 == 0)
-            GASStringNode_ReleaseNode((Obj*)v8);
+        if (--labelNode->unk10 == 0)
+            GASStringNode_ReleaseNode((Obj*)labelNode);
     } else {
-        frameNumber = (unsigned int)GASValue_ToUInt32(v5, unk30) - 1;
+        frameNumber = (unsigned int)GASValue_ToUInt32(labelOrFrame, unk30) - 1;
     }
     ((void (*)(GFxSprite*, unsigned int))sprite->vtbl->vf51)(sprite, frameNumber);
     ((void (*)(GFxSprite*, int))sprite->vtbl->vf52)(sprite, 0);

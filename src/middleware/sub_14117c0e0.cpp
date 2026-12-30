@@ -23,9 +23,10 @@ static_assert(sizeof(Struct_14117c0e0_v1) == 0x890, "Struct_14117c0e0_v1 layout"
 
 extern "C" void* DAT_14333fdf0;
 
-extern "C" void sub_14117c0e0(Struct_14117c0e0_a1* a1) {
-    Struct_14117c0e0_v1* v1 = (Struct_14117c0e0_v1*)Scaleform_HeapPT_GlobalRoot;
-    EnterCriticalSection((LPCRITICAL_SECTION)&v1->unk888);
-    ++a1->unk20;
-    LeaveCriticalSection((LPCRITICAL_SECTION)&v1->unk888);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14117c0e0(Struct_14117c0e0_a1* heapStats /* src: GUESS (low) */) {
+    Struct_14117c0e0_v1* globalRoot = (Struct_14117c0e0_v1*)Scaleform_HeapPT_GlobalRoot;
+    EnterCriticalSection((LPCRITICAL_SECTION)&globalRoot->unk888);
+    ++heapStats->unk20;
+    LeaveCriticalSection((LPCRITICAL_SECTION)&globalRoot->unk888);
 }

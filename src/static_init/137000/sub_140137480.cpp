@@ -24,12 +24,12 @@ namespace {
 struct AllocFn { void* vt; void* arr; };
 }
 
-extern "C" unsigned sub_140137480(Struct_140137480_a1* a1) {
+extern "C" unsigned sub_140137480(Struct_140137480_a1* entryArray /* src: GUESS (medium) */) {
   try {
     AllocFn f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f.arr = (void*)a1;  // functor+8 = the array (retail: the first argument)
-    return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)&f, a1->unk08, 8);
+    f.arr = (void*)entryArray;  // functor+8 = the array (retail: the first argument)
+    return BSTArrayBase_AddUninitialized((unsigned*)&entryArray->unk10, (IAllocatorFunctor*)&f, entryArray->unk08, 8);
   } catch (...) {
     throw;
   }

@@ -49,26 +49,26 @@ struct Struct_140e1a2d0_self {
 };
 static_assert(sizeof(Struct_140e1a2d0_self) == 0x60, "Struct_140e1a2d0_self layout");
 }
-extern "C" void* sub_140e1a2d0(GFxFontData* a1, unsigned int a2, void* a3) {
-    GFxFontData* self = a1;
-    Struct_140e1a2d0_out* out = (Struct_140e1a2d0_out*)a3;
-    if (a2 == 0xFFFFFFFFu) {
+extern "C" void* sub_140e1a2d0(GFxFontData* fontData /* src: GUESS (medium) */, unsigned int glyphIndex /* src: GUESS (medium) */, void* outBounds /* src: GUESS (medium) */) {
+    GFxFontData* self = fontData;
+    Struct_140e1a2d0_out* out = (Struct_140e1a2d0_out*)outBounds;
+    if (glyphIndex == 0xFFFFFFFFu) {
         *(unsigned long long*)out = 0;
         float r0 = (*(float (**)(void*))((Struct_140e1a2d0_unk00*)(*(void**)self))->unk50)(self);
         out->unk08 = r0 + out->unk00;
         float r1 = (*(float (**)(void*, int))((Struct_140e1a2d0_unk00*)(*(void**)self))->unk58)(self, -1);
         out->unk0C = r1 + out->unk04;
-        return a3;
+        return outBounds;
     }
-    unsigned long long idx = a2;
+    unsigned long long idx = glyphIndex;
     if (idx >= (unsigned long long)self->AdvanceTable_Size) {
         *(unsigned long long*)out = 0;
         *(unsigned long long*)&out->unk08 = 0;
         if (idx >= (unsigned long long)self->Glyphs_Size)
-            return a3;
+            return outBounds;
         char* obj = ((char**)self->Glyphs)[idx];
         if (!obj)
-            return a3;
+            return outBounds;
         float v[4];
         v[0] = 0.0f;
         v[1] = 0.0f;
@@ -76,14 +76,14 @@ extern "C" void* sub_140e1a2d0(GFxFontData* a1, unsigned int a2, void* a3) {
         v[3] = 0.0f;
         (*(void (**)(void*, float*))(*(char**)obj + 0x28))(obj, v);
         if (v[2] < v[0])
-            return a3;
+            return outBounds;
         if (v[3] < v[1])
-            return a3;
+            return outBounds;
         out->unk00 = v[0];
         out->unk04 = v[1];
         out->unk08 = (v[2] - v[0]) + v[0];
         out->unk0C = (v[3] - v[1]) + v[1];
-        return a3;
+        return outBounds;
     }
     Struct_140e1a2d0_base* base = (Struct_140e1a2d0_base*)(&((unsigned int*)self->AdvanceTable)[3 * idx]);
     float c = 20.0f;
@@ -97,5 +97,5 @@ extern "C" void* sub_140e1a2d0(GFxFontData* a1, unsigned int a2, void* a3) {
     float x0 = (float)base->unk06 / c;
     out->unk04 = x0;
     out->unk0C = x0 + x2;
-    return a3;
+    return outBounds;
 }

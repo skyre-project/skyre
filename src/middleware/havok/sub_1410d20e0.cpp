@@ -10,11 +10,11 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" hkbSetWordVariableCommand* sub_1410d20e0(hkbSetWordVariableCommand* self, char a2) {
+extern "C" hkbSetWordVariableCommand* sub_1410d20e0(hkbSetWordVariableCommand* self, char freeFlags /* src: GUESS (high) */) {
     *(void**)self = hkBaseObject_vftable;
-    if ((a2 & 1) == 0)
+    if ((freeFlags & 1) == 0)
         return self;
-    if ((a2 & 4) != 0) {
+    if ((freeFlags & 4) != 0) {
         ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x40);
         return self;
     }

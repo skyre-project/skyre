@@ -23,13 +23,13 @@ struct HeapFunctorLocal {
 };
 }
 
-extern "C" unsigned sub_14011ae80(Struct_14011ae80_a1* a1) {
+extern "C" unsigned sub_14011ae80(Struct_14011ae80_a1* entryArray /* src: GUESS (medium) */) {
     HeapFunctorLocal f;
     f.vt = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    f.arr = (void*)a1;  // functor+8 = the array (retail: the first argument)
+    f.arr = (void*)entryArray;  // functor+8 = the array (retail: the first argument)
     try {
-        return BSTArrayBase_AddUninitialized((unsigned*)&a1->unk10, (IAllocatorFunctor*)&f,
-                             a1->unk08, 8);
+        return BSTArrayBase_AddUninitialized((unsigned*)&entryArray->unk10, (IAllocatorFunctor*)&f,
+                             entryArray->unk08, 8);
     } catch (...) {
         throw;
     }

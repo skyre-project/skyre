@@ -44,21 +44,21 @@ struct HolderGuard {
 };
 }
 
-extern "C" void sub_141483f10(char* a1) {
-    if ((*(bool (**)(char*))(*(uint64_t*)a1 + 0x38))(a1) && !((Struct_141483f10_a1*)a1)->unk18) {
-        LockGuard lg(a1 + 0x38);
-        if (((Struct_141483f10_a1*)a1)->unk28) {
-            if (((Struct_141483f10_a1*)a1)->unk08) {
-                uint64_t obj = ((Struct_141483f10_a1*)a1)->unk28;
+extern "C" void sub_141483f10(char* self /* src: GUESS (medium) */) {
+    if ((*(bool (**)(char*))(*(uint64_t*)self + 0x38))(self) && !((Struct_141483f10_a1*)self)->unk18) {
+        LockGuard lg(self + 0x38);
+        if (((Struct_141483f10_a1*)self)->unk28) {
+            if (((Struct_141483f10_a1*)self)->unk08) {
+                uint64_t obj = ((Struct_141483f10_a1*)self)->unk28;
                 if (!(*(uint64_t (**)(uint64_t))(*(uint64_t*)obj + 0x10))(obj)) {
-                    *(uint64_t*)(((Struct_141483f10_a1*)a1)->unk28 + 0x88) = ((Struct_141483f10_a1*)a1)->unk08;
+                    *(uint64_t*)(((Struct_141483f10_a1*)self)->unk28 + 0x88) = ((Struct_141483f10_a1*)self)->unk08;
                 }
             }
-            HolderGuard hg{*(long long*)&((Struct_141483f10_a1*)a1)->unk28, *(void (**)(long long))(a1 + 0x30)};
-            ((Struct_141483f10_a1*)a1)->unk28 = 0;
-            ((Struct_141483f10_a1*)a1)->unk30 = 0;
-            bnet_JobQueueSet_Push_dd9e0((char**)(a1 + 0x20), &hg.p);
+            HolderGuard hg{*(long long*)&((Struct_141483f10_a1*)self)->unk28, *(void (**)(long long))(self + 0x30)};
+            ((Struct_141483f10_a1*)self)->unk28 = 0;
+            ((Struct_141483f10_a1*)self)->unk30 = 0;
+            bnet_JobQueueSet_Push_dd9e0((char**)(self + 0x20), &hg.p);
         }
-        _InterlockedExchange8(a1 + 0x18, 1);
+        _InterlockedExchange8(self + 0x18, 1);
     }
 }

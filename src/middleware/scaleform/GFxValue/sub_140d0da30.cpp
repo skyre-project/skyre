@@ -30,48 +30,48 @@ struct CtxGuard {
 };
 }
 
-extern "C" void sub_140d0da30(GASValue* a1, GASEnvironment* a2, GASObjectInterface* a3, GASValue* newVal /* src: GUESS (low) */) {
-    if (a1->T == 9 && a2) {
-        Struct_140d0da30* obj = (Struct_140d0da30*)a1->unk08;
+extern "C" void sub_140d0da30(GASValue* propertyValue /* src: GUESS (high) */, GASEnvironment* environment /* src: GUESS (high) */, GASObjectInterface* objectInterface /* src: GUESS (high) */, GASValue* newVal /* src: GUESS (low) */) {
+    if (propertyValue->T == 9 && environment) {
+        Struct_140d0da30* obj = (Struct_140d0da30*)propertyValue->unk08;
         if (obj->unk38) {
-            *(long long*)&*(void**)&a2->Stack += 0x20;
-            char* p = (char*)(void*)a2->Stack;
+            *(long long*)&*(void**)&environment->Stack += 0x20;
+            char* p = (char*)(void*)environment->Stack;
             unsigned char buf[32];
             buf[0] = 0;
-            if ((unsigned long long)p >= a2->Stack_pPageEnd) {
-                GASPagedStack_GASValue_32_PushPage((long long*)&(void*)a2->Stack);
-                p = (char*)(void*)a2->Stack;
+            if ((unsigned long long)p >= environment->Stack_pPageEnd) {
+                GASPagedStack_GASValue_32_PushPage((long long*)&(void*)environment->Stack);
+                p = (char*)(void*)environment->Stack;
             }
             GASValue_ctor_0b700(p, (char*)newVal);
-            int edx = a2->Stack_Pages_Size;
-            Struct_140d0da30* r8 = (Struct_140d0da30*)a1->unk08;
-            long long rcx = (long long)(void*)a2->Stack - (long long)(uint64_t)a2->Stack_pPageStart;
+            int edx = environment->Stack_Pages_Size;
+            Struct_140d0da30* r8 = (Struct_140d0da30*)propertyValue->unk08;
+            long long rcx = (long long)(void*)environment->Stack - (long long)(uint64_t)environment->Stack_pPageStart;
             CtxGuard g;
             g.vt = GASFnCall_vftable;
             g.buf = buf;
-            g.a3 = a3;
+            g.a3 = objectInterface;
             g.flag = 0;
             g.v16[0] = 0;
             g.v16[1] = 0;
-            g.ctx = (char*)a2;
+            g.ctx = (char*)environment;
             g.one = 1;
             g.val = (int)(rcx >> 5) + 0x20 * edx - 0x20;
             (*(void (**)(void*, void*, void*, int))(*(char**)(r8->unk38) + 0x50))(
                 r8->unk38, &g, r8->unk40, 0);
             GASFnCall_dtor((char*)&g);
-            unsigned char* q = (unsigned char*)(void*)a2->Stack;
+            unsigned char* q = (unsigned char*)(void*)environment->Stack;
             if (*q >= 5) {
                 GASValue_DropRefs(q);
-                q = (unsigned char*)(void*)a2->Stack;
+                q = (unsigned char*)(void*)environment->Stack;
             }
             char* n = (char*)q - 0x20;
-            *(void**)&a2->Stack = n;
-            if ((unsigned long long)n < (uint64_t)a2->Stack_pPageStart)
-                GASPagedStack_GASValue_32_PopPage((long long*)&(void*)a2->Stack);
+            *(void**)&environment->Stack = n;
+            if ((unsigned long long)n < (uint64_t)environment->Stack_pPageStart)
+                GASPagedStack_GASValue_32_PopPage((long long*)&(void*)environment->Stack);
             if (buf[0] >= 5)
                 GASValue_DropRefs(buf);
-        } else if ((*(unsigned char (**)(char*))(*(char**)a2 + 8))((char*)a2)) {
-            GASEnvironment_LogScriptError((char*)a2, "Error: setter method is null.");
+        } else if ((*(unsigned char (**)(char*))(*(char**)environment + 8))((char*)environment)) {
+            GASEnvironment_LogScriptError((char*)environment, "Error: setter method is null.");
         }
     }
 }

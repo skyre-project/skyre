@@ -299,14 +299,14 @@ static_assert(sizeof(Struct_140d17b10_v70) == 0x18, "Struct_140d17b10_v70 layout
 
 extern "C" unsigned long long GASPagedStack_GPtr_GASFunctionObject_32_PushPage(GASPagedStack_GPtr_GASFunctionObject_32* self);  // 140d17300
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* self);  // 140cf6c80
-extern "C" void* GASEnvironment_CreateNewLocalFrame(GASEnvironment* a1);  // 140d1ef90
+extern "C" void* GASEnvironment_CreateNewLocalFrame(GASEnvironment* environment);  // 140d1ef90
 extern "C" void GArrayData_GPtr_Resize_177d0(Struct_140d17480* self, long long heapOwner, unsigned long long size);  // 140d177d0
 extern "C" void* GASObjectInterface_ToASCharacter_14730(void* self);  // 140d14730
 extern "C" void* GASObjectInterface_ToASObject_14790(void* self);  // 140d14790
 extern "C" void GArrayDataBase_GASValue_Resize_17710(void* self, unsigned long long newSize);  // 140d17710
 extern "C" char* GASEnvironment_LocalRegisterPtr(char* self, unsigned int reg);  // 140d2b780
 extern "C" void GASValue_assign(void* dst, void* src);  // 140d0be80
-extern "C" char GASLocalFrame_SetLocal(char* a1, void* a2, void* src);  // 140d1dac0
+extern "C" char GASLocalFrame_SetLocal(char* a1, void* nameRef, void* src);  // 140d1dac0
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
 extern "C" void* GASObjectInterface_FindOwner(char* a1, void* stringContext, void* name);  // 140d126f0
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
@@ -316,7 +316,7 @@ extern "C" char GASValue_SetAsObjectInterface(char* self, char* a2);  // 140d0d8
 extern "C" void GASValue_DropRefs(void* self);  // 140d0cd70
 extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
 extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
-extern "C" void GASArrayObject_SetElement(char* a1, int a2, void* src);  // 140d6d860
+extern "C" void GASArrayObject_SetElement(char* self, int a2, void* src);  // 140d6d860
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" unsigned char* GASValue_ctor_0bb00(unsigned char* out, char* o);  // 140d0bb00
 extern "C" void GASValue_SetAsCharacter(unsigned char* self, long long* character);  // 140d0d5c0
@@ -367,12 +367,12 @@ inline char* stackTop(char* v98) {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d17b10(long long* a1) {
-    Struct_140d17b10_a1* A = (Struct_140d17b10_a1*)a1;
-    char* function = (char*)a1[0];
-    Struct_140d17b10_v3* v3 = (Struct_140d17b10_v3*)a1[1];
+extern "C" void sub_140d17b10(long long* callFrame /* src: GUESS (medium) */) {
+    Struct_140d17b10_a1* A = (Struct_140d17b10_a1*)callFrame;
+    char* function = (char*)callFrame[0];
+    Struct_140d17b10_v3* scope = (Struct_140d17b10_v3*)callFrame[1];
     if (function) addRef(function);
-    GASPagedStack_GPtr_GASFunctionObject_32* unk100 = (GASPagedStack_GPtr_GASFunctionObject_32*)&v3->unk100;
+    GASPagedStack_GPtr_GASFunctionObject_32* unk100 = (GASPagedStack_GPtr_GASFunctionObject_32*)&scope->unk100;
     unsigned long long* unk00 = (unsigned long long*)((uint64_t)unk100->pCurrent + 8);
     *(uint64_t*)&unk100->pCurrent = (unsigned long long)unk00;
     if ((unsigned long long)unk00 >= unk100->pPageEnd) {
@@ -383,17 +383,17 @@ extern "C" void sub_140d17b10(long long* a1) {
     *unk00 = (unsigned long long)function;
     if (function) dropRef(function);
     int index = 0;
-    GASEnvironment* saved = (GASEnvironment*)a1[1];
+    GASEnvironment* saved = (GASEnvironment*)callFrame[1];
     char* environment = ((Struct_140d17b10_x10*)(*(char**)&A->unk10))->unk10;
     char* contextHeap = ((Struct_140d17b10_xF0*)(*(char**)&saved->StringContext_pContext))->unk520;
     A->unk50 = *(int*)&saved->LocalFrames_Size;
-    if ((unsigned char)(((Struct_140d17b10_a1_b*)a1[0])->unkCA - 1) <= 1u) {
+    if ((unsigned char)(((Struct_140d17b10_a1_b*)callFrame[0])->unkCA - 1) <= 1u) {
         char* newLocalFrame = (char*)GASEnvironment_CreateNewLocalFrame(saved);
         if (newLocalFrame) addRef(newLocalFrame);
-        char* oldLocalFrame = (char*)a1[9];
+        char* oldLocalFrame = (char*)callFrame[9];
         dropRef(oldLocalFrame);
-        a1[9] = (long long)newLocalFrame;
-        char* previousFrame = (char*)a1[3];
+        callFrame[9] = (long long)newLocalFrame;
+        char* previousFrame = (char*)callFrame[3];
         if (previousFrame) addRef(previousFrame);
         dropRef(*(char**)&((GASObject*)newLocalFrame)->pUserDataHolder);
         *(char**)&((GASObject*)newLocalFrame)->pUserDataHolder = previousFrame;
@@ -407,21 +407,21 @@ extern "C" void sub_140d17b10(long long* a1) {
     if (environment) {
         GFxValueSlot* valueSlot = (GFxValueSlot*)GASObjectInterface_ToASCharacter_14730(environment);
         if (valueSlot) ++valueSlot->valueType;
-        GFxValueSlot* v21 = (GFxValueSlot*)a1[7];
-        if (v21) GRefCountNTSImpl_Release(v21);
-        a1[7] = (long long)valueSlot;
+        GFxValueSlot* oldSlot = (GFxValueSlot*)callFrame[7];
+        if (oldSlot) GRefCountNTSImpl_Release(oldSlot);
+        callFrame[7] = (long long)valueSlot;
         char* thisObject = (char*)GASObjectInterface_ToASObject_14790(environment);
         if (thisObject) addRef(thisObject);
-        dropRef((char*)a1[8]);
-        a1[8] = (long long)thisObject;
+        dropRef((char*)callFrame[8]);
+        callFrame[8] = (long long)thisObject;
         if (((unsigned char (*)(void*))VT(environment, 0x78))(environment)) environment = ((Struct_140d17b10_environment*)environment)->unk58;
     }
-    GASEnvironment* registerOwner = (GASEnvironment*)a1[1];
-    if (((Struct_140d17b10_a1_b*)a1[0])->unkCA == 2) {
-        GArrayDataBase_GASValue_Resize_17710(&registerOwner->LocalRegister, registerOwner->LocalRegister_Size + ((Struct_140d17b10_a1_b*)a1[0])->unkCB);
+    GASEnvironment* registerOwner = (GASEnvironment*)callFrame[1];
+    if (((Struct_140d17b10_a1_b*)callFrame[0])->unkCA == 2) {
+        GArrayDataBase_GASValue_Resize_17710(&registerOwner->LocalRegister, registerOwner->LocalRegister_Size + ((Struct_140d17b10_a1_b*)callFrame[0])->unkCB);
         int innerIndex = 0;
-        char* reloadedFunction = (char*)a1[0];
-        long long argumentCount = (long long)((Struct_140d17b10_a1_b*)a1[0])->unkA8;
+        char* reloadedFunction = (char*)callFrame[0];
+        long long argumentCount = (long long)((Struct_140d17b10_a1_b*)callFrame[0])->unkA8;
         if (((Struct_140d17b10_x10*)(*(char**)&A->unk10))->unk38 < (int)argumentCount) argumentCount = ((Struct_140d17b10_x10*)(*(char**)&A->unk10))->unk38;
         long long checkedCount = (int)argumentCount;
         if (checkedCount > 0) {
@@ -429,24 +429,24 @@ extern "C" void sub_140d17b10(long long* a1) {
             long long remaining = checkedCount;
             do {
                 char* unk10 = (char*)A->unk10;
-                char* argumentList = ((Struct_140d17b10_a1_b*)a1[0])->unkA0;
+                char* argumentList = ((Struct_140d17b10_a1_b*)callFrame[0])->unkA0;
                 unsigned reg = *(unsigned*)(argumentList + argumentOffset);
-                char* v57 = (char*)GASFnCall_Arg(unk10, innerIndex);
-                char* v56 = (char*)a1[1];
+                char* argSource = (char*)GASFnCall_Arg(unk10, innerIndex);
+                char* frameOwner = (char*)callFrame[1];
                 if (reg) {
-                    char* v58 = GASEnvironment_LocalRegisterPtr(v56, reg);
-                    GASValue_assign(v58, v57);
+                    char* regSlot = GASEnvironment_LocalRegisterPtr(frameOwner, reg);
+                    GASValue_assign(regSlot, argSource);
                 } else {
-                    GASLocalFrame_SetLocal(v56, (char*)&((Struct_140d17b10_argumentList_el*)argumentList)[innerIndex].unk08[0], v57);
+                    GASLocalFrame_SetLocal(frameOwner, (char*)&((Struct_140d17b10_argumentList_el*)argumentList)[innerIndex].unk08[0], argSource);
                 }
                 ++innerIndex;
                 argumentOffset += 0x10;
                 --remaining;
             } while (remaining);
-            reloadedFunction = (char*)a1[0];
+            reloadedFunction = (char*)callFrame[0];
             curEnvironment = savedEnvironment;
         }
-        long long declaredCount = *(int*)&((Struct_140d17b10_a1_b*)a1[0])->unkA8;
+        long long declaredCount = *(int*)&((Struct_140d17b10_a1_b*)callFrame[0])->unkA8;
         if (innerIndex < declaredCount) {
             long long position = 0x10LL * innerIndex;
             long long remaining = declaredCount - innerIndex;
@@ -454,51 +454,51 @@ extern "C" void sub_140d17b10(long long* a1) {
                 Struct_140d17b10_v62* argumentTable = (Struct_140d17b10_v62*)(((Struct_140d17b10_reloadedFunction*)reloadedFunction)->unkA0);
                 if (!U32(argumentTable, position)) {
                     char* unk08 = (char*)&argumentTable->unk08;
-                    char* v64 = (char*)a1[1];
-                    Val v123;
-                    v123.type = 0;
-                    GASLocalFrame_SetLocal(v64, (char*)&((Struct_140d17b10_a1_el*)unk08)[innerIndex], &v123);
-                    GASValue_dtor(&v123);
-                    reloadedFunction = (char*)a1[0];
+                    char* frameBase = (char*)callFrame[1];
+                    Val undefVal;
+                    undefVal.type = 0;
+                    GASLocalFrame_SetLocal(frameBase, (char*)&((Struct_140d17b10_a1_el*)unk08)[innerIndex], &undefVal);
+                    GASValue_dtor(&undefVal);
+                    reloadedFunction = (char*)callFrame[0];
                 }
                 ++innerIndex;
                 position += 0x10;
                 --remaining;
             } while (remaining);
         }
-        unsigned short functionFlags = ((Struct_140d17b10_a1_b*)a1[0])->unkC8;
+        unsigned short functionFlags = ((Struct_140d17b10_a1_b*)callFrame[0])->unkC8;
         GVClass_141a288b0* object = 0;
         if ((functionFlags & 0x10) != 0 || (functionFlags & 0x20) == 0) {
-            GASObject* v67 = (GASObject*)(((Struct_140d17b10_environment*)curEnvironment)->unk10);
-            if (v67) {
-                addRef((char*)v67);
+            GASObject* thisHolder = (GASObject*)(((Struct_140d17b10_environment*)curEnvironment)->unk10);
+            if (thisHolder) {
+                addRef((char*)thisHolder);
                 RefPair refPair;
-                if (a1[4]) {
-                    char* stringNode = (char*)GASStringManager_CreateStringNode_09c80((long long)((Struct_140d17b10_xF0_b*)(((Struct_140d17b10_a1_e*)a1[1])->unkF0))->unk4F8, (char*)a1[4]);
+                if (callFrame[4]) {
+                    char* stringNode = (char*)GASStringManager_CreateStringNode_09c80((long long)((Struct_140d17b10_xF0_b*)(((Struct_140d17b10_a1_e*)callFrame[1])->unkF0))->unk4F8, (char*)callFrame[4]);
                     ++((Struct_140d17b10_stringNode*)stringNode)->unk10;
-                    Struct_140d17b10_v70* owner = (Struct_140d17b10_v70*)GASObjectInterface_FindOwner((char*)&v67->objectInterfaceVtable, (char*)a1[1] + 0xF0, &stringNode);
+                    Struct_140d17b10_v70* owner = (Struct_140d17b10_v70*)GASObjectInterface_FindOwner((char*)&thisHolder->objectInterfaceVtable, (char*)callFrame[1] + 0xF0, &stringNode);
                     if (owner) addRef((char*)owner);
                     if ((((Struct_140d17b10_stringNode*)stringNode)->unk10)-- == 1) GASStringNode_ReleaseNode(stringNode);
                     if (owner) {
                         unsigned unk10 = (owner->unk10 + 1) & 0x8FFFFFFF;
                         owner->unk10 = unk10;
-                        unsigned refCount = v67->RefCount;
+                        unsigned refCount = thisHolder->RefCount;
                         if ((refCount & 0x3ffffff) != 0) {
-                            v67->RefCount = refCount - 1;
-                            GRefCountBaseGC_323_ReleaseInternal(v67);
+                            thisHolder->RefCount = refCount - 1;
+                            GRefCountBaseGC_323_ReleaseInternal(thisHolder);
                             unk10 = owner->unk10;
                         }
-                        v67 = (GASObject*)owner;
+                        thisHolder = (GASObject*)owner;
                         if ((unk10 & 0x3ffffff) != 0) {
                             owner->unk10 = unk10 - 1;
                             GRefCountBaseGC_323_ReleaseInternal(owner);
                         }
                     }
                 }
-                ((void (*)(void*, void*, void*))(((void**)v67->objectInterfaceVtable)[0x70 / 8]))(&v67->objectInterfaceVtable, &refPair, (char*)a1[1] + 0xF0);
+                ((void (*)(void*, void*, void*))(((void**)thisHolder->objectInterfaceVtable)[0x70 / 8]))(&thisHolder->objectInterfaceVtable, &refPair, (char*)callFrame[1] + 0xF0);
                 object = (GVClass_141a288b0*)((char* (*)(void*, int, int))VT(contextHeap, 0x50))(contextHeap, 0x98, 0);
                 if (object) {
-                    char* proto = (char*)v67->pProto;
+                    char* proto = (char*)thisHolder->pProto;
                     GASObject_ctor_10ed0((char*)object, *(char**)&((GASObject*)proto)->pRCC);
                     *(void**)object = vtbl_141a288b0;
                     object->unk20 = vtbl_141a288f8;
@@ -520,12 +520,12 @@ extern "C" void sub_140d17b10(long long* a1) {
                 }
                 unsigned char flags = refPair.flags;
                 if ((flags & 2) == 0) {
-                    char* v81 = refPair.a;
-                    if (v81) {
-                        unsigned refCount = *(unsigned*)&((Struct_140d17b10_v81*)v81)->unk10;
+                    char* ownedRef = refPair.a;
+                    if (ownedRef) {
+                        unsigned refCount = *(unsigned*)&((Struct_140d17b10_v81*)ownedRef)->unk10;
                         if ((refCount & 0x3ffffff) != 0) {
-                            *(unsigned*)&((Struct_140d17b10_v81*)v81)->unk10 = refCount - 1;
-                            GRefCountBaseGC_323_ReleaseInternal(v81);
+                            *(unsigned*)&((Struct_140d17b10_v81*)ownedRef)->unk10 = refCount - 1;
+                            GRefCountBaseGC_323_ReleaseInternal(ownedRef);
                             flags = refPair.flags;
                         }
                     }
@@ -533,191 +533,191 @@ extern "C" void sub_140d17b10(long long* a1) {
                 refPair.a = 0;
                 if ((flags & 1) == 0) dropRef(refPair.b);
                 refPair.b = 0;
-                dropRef((char*)v67);
+                dropRef((char*)thisHolder);
             }
         }
-        char* argumentsFunction = (char*)a1[0];
+        char* argumentsFunction = (char*)callFrame[0];
         unsigned registerIndex = 1;
         if ((((Struct_140d17b10_argumentsFunction*)argumentsFunction)->unkC8 & 1) != 0) {
-            char* v88 = GASEnvironment_LocalRegisterPtr((char*)a1[1], 1);
+            char* argsReg = GASEnvironment_LocalRegisterPtr((char*)callFrame[1], 1);
             if (environment) {
-                GASValue_SetAsObjectInterface(v88, environment);
+                GASValue_SetAsObjectInterface(argsReg, environment);
             } else {
-                GASValue_DropRefs(v88);
-                *v88 = 0;
+                GASValue_DropRefs(argsReg);
+                *argsReg = 0;
             }
-            argumentsFunction = (char*)a1[0];
+            argumentsFunction = (char*)callFrame[0];
             registerIndex = 2;
         }
         if ((((Struct_140d17b10_argumentsFunction*)argumentsFunction)->unkC8 & 2) == 0) {
-            Val v117;
-            v117.type = 0;
-            if (environment) GASValue_SetAsObjectInterface((char*)&v117, environment);
-            GASLocalFrame_SetLocal((char*)a1[1], ((Struct_140d17b10_a1_c*)a1[1])->unkF0 + 0x1F8, &v117);
-            GASValue_dtor(&v117);
+            Val thisIfaceCopy;
+            thisIfaceCopy.type = 0;
+            if (environment) GASValue_SetAsObjectInterface((char*)&thisIfaceCopy, environment);
+            GASLocalFrame_SetLocal((char*)callFrame[1], ((Struct_140d17b10_a1_c*)callFrame[1])->unkF0 + 0x1F8, &thisIfaceCopy);
+            GASValue_dtor(&thisIfaceCopy);
         }
         GVClass_141a2c670* arrayObject = 0;
-        unsigned short argumentFlags = ((Struct_140d17b10_a1_b*)a1[0])->unkC8;
+        unsigned short argumentFlags = ((Struct_140d17b10_a1_b*)callFrame[0])->unkC8;
         if ((argumentFlags & 4) != 0 || (argumentFlags & 8) == 0) {
-            char* v91 = ((char* (*)(void*, int, int))VT(contextHeap, 0x50))(contextHeap, 0x98, 0);
-            if (v91) arrayObject = GASArrayObject_ctor_6aaf0(v91, (char*)a1[1]);
+            char* arrayMem = ((char* (*)(void*, int, int))VT(contextHeap, 0x50))(contextHeap, 0x98, 0);
+            if (arrayMem) arrayObject = GASArrayObject_ctor_6aaf0(arrayMem, (char*)callFrame[1]);
             GASArrayObject_Resize((char*)arrayObject, *(unsigned*)&((Struct_140d17b10_x10*)(*(char**)&A->unk10))->unk38);
             for (int i = 0; i < ((Struct_140d17b10_x10*)(*(char**)&A->unk10))->unk38; ++i) {
                 void* argumentValue = GASFnCall_Arg((char*)A->unk10, i);
                 GASArrayObject_SetElement((char*)arrayObject, i, argumentValue);
             }
         }
-        char* argumentsOwner = (char*)a1[0];
+        char* argumentsOwner = (char*)callFrame[0];
         if ((*(unsigned char*)&((Struct_140d17b10_argumentsOwner*)argumentsOwner)->unkC8 & 4) != 0) {
-            char* v95 = GASEnvironment_LocalRegisterPtr((char*)a1[1], registerIndex);
-            GASValue_SetAsObject(v95, (char*)arrayObject);
-            argumentsOwner = (char*)a1[0];
+            char* arrayReg = GASEnvironment_LocalRegisterPtr((char*)callFrame[1], registerIndex);
+            GASValue_SetAsObject(arrayReg, (char*)arrayObject);
+            argumentsOwner = (char*)callFrame[0];
             ++registerIndex;
         }
         if ((*(unsigned char*)&((Struct_140d17b10_argumentsOwner*)argumentsOwner)->unkC8 & 8) == 0) {
-            Struct_140d17b10_v96* argumentsContext = (Struct_140d17b10_v96*)(((Struct_140d17b10_a1_c*)a1[1])->unkF0);
-            Val v125;
-            unsigned char* argumentsCopy = GASValue_ctor_0bb00((unsigned char*)&v125, (char*)arrayObject);
-            GASLocalFrame_SetLocal((char*)a1[1], &argumentsContext->unk230, argumentsCopy);
-            GASValue_dtor(&v125);
-            Struct_140d17b10_v98* argumentsEnvironment = (Struct_140d17b10_v98*)a1[1];
+            Struct_140d17b10_v96* argumentsContext = (Struct_140d17b10_v96*)(((Struct_140d17b10_a1_c*)callFrame[1])->unkF0);
+            Val argumentsVal;
+            unsigned char* argumentsCopy = GASValue_ctor_0bb00((unsigned char*)&argumentsVal, (char*)arrayObject);
+            GASLocalFrame_SetLocal((char*)callFrame[1], &argumentsContext->unk230, argumentsCopy);
+            GASValue_dtor(&argumentsVal);
+            Struct_140d17b10_v98* argumentsEnvironment = (Struct_140d17b10_v98*)callFrame[1];
             unsigned lengthFlags;
             *(unsigned char*)&lengthFlags = 7;
-            Val v124;
-            GASValue_ctor_0bb00((unsigned char*)&v124, stackTop((char*)argumentsEnvironment));
+            Val lengthVal;
+            GASValue_ctor_0bb00((unsigned char*)&lengthVal, stackTop((char*)argumentsEnvironment));
             char* ctx = (char*)&argumentsEnvironment->unkF0;
             ((void (*)(void*, void*, void*, void*, void*))(((void**)arrayObject->unk20)[0x50 / 8]))(
-                &arrayObject->unk20, &argumentsEnvironment->unkF0, PTR(ctx, 0) + 0x238, &v124, &lengthFlags);
-            GASValue_dtor(&v124);
-            GASEnvironment* callStackOwner = (GASEnvironment*)a1[1];
+                &arrayObject->unk20, &argumentsEnvironment->unkF0, PTR(ctx, 0) + 0x238, &lengthVal, &lengthFlags);
+            GASValue_dtor(&lengthVal);
+            GASEnvironment* callStackOwner = (GASEnvironment*)callFrame[1];
             char callerFlags = 7;
             long long callStackDepth = ((long long)((unsigned long long)callStackOwner->CallStack - (uint64_t)callStackOwner->CallStack_pPageStart) >> 3) + 0x20 * (*(int32_t*)&callStackOwner->CallStack_Pages_Size - 1);
             Val callerValue;
             if (callStackDepth) {
                 unsigned idx = (unsigned)callStackDepth - 1;
                 GASValue_ctor_0bb00((unsigned char*)&callerValue, ((char**)(((char**)callStackOwner->CallStack_Pages_Data)[idx >> 5]))[(idx & 0x1f)]);
-                callStackOwner = (GASEnvironment*)a1[1];
+                callStackOwner = (GASEnvironment*)callFrame[1];
             } else {
                 callerValue.type = 1;
             }
             ((void (*)(void*, void*, void*, void*, void*))(((void**)arrayObject->unk20)[0x50 / 8]))(
                 &arrayObject->unk20, (void**)&callStackOwner->StringContext_pContext, ((Struct_140d17b10_unkF0*)(void*)callStackOwner->StringContext_pContext)->unk240, &callerValue, &callerFlags);
             GASValue_dtor(&callerValue);
-            argumentsOwner = (char*)a1[0];
+            argumentsOwner = (char*)callFrame[0];
         }
         if ((*(unsigned char*)&((Struct_140d17b10_argumentsOwner*)argumentsOwner)->unkC8 & 0x10) != 0) {
-            char* v101 = GASEnvironment_LocalRegisterPtr((char*)a1[1], registerIndex);
-            GASValue_SetAsObject(v101, (char*)object);
-            argumentsOwner = (char*)a1[0];
+            char* objectReg = GASEnvironment_LocalRegisterPtr((char*)callFrame[1], registerIndex);
+            GASValue_SetAsObject(objectReg, (char*)object);
+            argumentsOwner = (char*)callFrame[0];
             ++registerIndex;
         }
         if ((*(unsigned char*)&((Struct_140d17b10_argumentsOwner*)argumentsOwner)->unkC8 & 0x20) == 0) {
-            Val v119;
-            v119.type = 0;
-            GASValue_SetAsObject((char*)&v119, (char*)object);
-            GASLocalFrame_SetLocal((char*)a1[1], ((Struct_140d17b10_a1_c*)a1[1])->unkF0 + 0x200, &v119);
-            GASValue_dtor(&v119);
-            argumentsOwner = (char*)a1[0];
+            Val objectCopy;
+            objectCopy.type = 0;
+            GASValue_SetAsObject((char*)&objectCopy, (char*)object);
+            GASLocalFrame_SetLocal((char*)callFrame[1], ((Struct_140d17b10_a1_c*)callFrame[1])->unkF0 + 0x200, &objectCopy);
+            GASValue_dtor(&objectCopy);
+            argumentsOwner = (char*)callFrame[0];
         }
         if ((*(unsigned char*)&((Struct_140d17b10_argumentsOwner*)argumentsOwner)->unkC8 & 0x40) != 0) {
-            void* o = ((Struct_140d17b10_a1_c*)a1[1])->unkE8;
+            void* o = ((Struct_140d17b10_a1_c*)callFrame[1])->unkE8;
             long long* character = ((long long* (*)(void*, int))VT(o, 0xD0))(o, 0);
-            char* v103 = GASEnvironment_LocalRegisterPtr((char*)a1[1], registerIndex);
-            GASValue_SetAsCharacter((unsigned char*)v103, character);
-            argumentsOwner = (char*)a1[0];
+            char* charReg = GASEnvironment_LocalRegisterPtr((char*)callFrame[1], registerIndex);
+            GASValue_SetAsCharacter((unsigned char*)charReg, character);
+            argumentsOwner = (char*)callFrame[0];
             ++registerIndex;
         }
         if ((signed char)*(unsigned char*)&((Struct_140d17b10_argumentsOwner*)argumentsOwner)->unkC8 < 0) {
-            GASEnvironment* v104 = (GASEnvironment*)a1[1];
+            GASEnvironment* lookupEnv = (GASEnvironment*)callFrame[1];
             Val presult;
             presult.type = 0;
-            GASEnvironment_GetVariable(v104, ((Struct_140d17b10_unkF0_2*)(void*)v104->StringContext_pContext)->unk218, (unsigned char*)&presult, 0, 0, 0, 0);
-            char* v105 = GASEnvironment_LocalRegisterPtr((char*)a1[1], registerIndex);
-            GASValue_assign(v105, &presult);
+            GASEnvironment_GetVariable(lookupEnv, ((Struct_140d17b10_unkF0_2*)(void*)lookupEnv->StringContext_pContext)->unk218, (unsigned char*)&presult, 0, 0, 0, 0);
+            char* presultReg = GASEnvironment_LocalRegisterPtr((char*)callFrame[1], registerIndex);
+            GASValue_assign(presultReg, &presult);
             ++registerIndex;
             GASValue_dtor(&presult);
-            argumentsOwner = (char*)a1[0];
+            argumentsOwner = (char*)callFrame[0];
         }
         if ((((Struct_140d17b10_argumentsOwner*)argumentsOwner)->unkC8 & 0x100) != 0) {
-            char* nullEnvironment = (char*)a1[1];
+            char* nullEnvironment = (char*)callFrame[1];
             char* nullObjectInterface = ((Struct_140d17b10_xF0_c*)(((Struct_140d17b10_nullEnvironment*)nullEnvironment)->unkF0))->unk550;
-            char* v108 = GASEnvironment_LocalRegisterPtr(nullEnvironment, registerIndex);
-            GASValue_SetAsObject(v108, nullObjectInterface);
+            char* nullReg = GASEnvironment_LocalRegisterPtr(nullEnvironment, registerIndex);
+            GASValue_SetAsObject(nullReg, nullObjectInterface);
         }
         dropRef((char*)arrayObject);
         dropRef((char*)object);
     } else {
         unsigned char unkF8 = registerOwner->StringContext_SWFVersion;
         if (environment) {
-            Val v115;
-            v115.type = 0;
-            GASValue_SetAsObjectInterface((char*)&v115, environment);
-            GASLocalFrame_SetLocal((char*)a1[1], ((Struct_140d17b10_a1_c*)a1[1])->unkF0 + 0x1F8, &v115);
-            GASValue_dtor(&v115);
+            Val thisIfaceSlot;
+            thisIfaceSlot.type = 0;
+            GASValue_SetAsObjectInterface((char*)&thisIfaceSlot, environment);
+            GASLocalFrame_SetLocal((char*)callFrame[1], ((Struct_140d17b10_a1_c*)callFrame[1])->unkF0 + 0x1F8, &thisIfaceSlot);
+            GASValue_dtor(&thisIfaceSlot);
         }
         if (unkF8 >= 6u) {
-            GASObject* object = (GASObject*)a1[9];
+            GASObject* object = (GASObject*)callFrame[9];
             if (object) (*(void**)&object->pProto) = curEnvironment;
         }
-        if (a1[9]) {
+        if (callFrame[9]) {
             char* callerEnvironment = ((Struct_140d17b10_x10*)(*(char**)&A->unk10))->unk30;
             if (callerEnvironment) {
                 if (unkF8 >= 5u) {
-                    if ((char*)a1[1] != callerEnvironment) {
+                    if ((char*)callFrame[1] != callerEnvironment) {
                         char* callerTarget = ((Struct_140d17b10_callerEnvironment*)callerEnvironment)->unkE8;
                         if (callerTarget) ++((Struct_140d17b10_callerTarget*)callerTarget)->unk08;
-                        char* v31 = (char*)a1[6];
-                        if (v31) GRefCountNTSImpl_Release(v31);
-                        a1[6] = (long long)callerTarget;
+                        char* priorTarget = (char*)callFrame[6];
+                        if (priorTarget) GRefCountNTSImpl_Release(priorTarget);
+                        callFrame[6] = (long long)callerTarget;
                     }
-                    ((Struct_140d17b10_a1_d*)a1[9])->unk38 = ((Struct_140d17b10_x10*)(*(char**)&A->unk10))->unk30;
-                    ((Struct_140d17b10_a1_d*)a1[9])->unk40 = ((Struct_140d17b10_x10*)(*(char**)&A->unk10))->unk38;
-                    ((Struct_140d17b10_a1_d*)a1[9])->unk44 = ((Struct_140d17b10_x10*)(*(char**)&A->unk10))->unk3C;
-                    char* calleeEnvironment = (char*)a1[1];
-                    Val v121;
-                    GASValue_ctor_0bb00((unsigned char*)&v121, stackTop(calleeEnvironment));
-                    GASValue_assign((char*)a1[9] + 0x48, &v121);
-                    GASValue_dtor(&v121);
-                    GASEnvironment* calleeStackOwner = (GASEnvironment*)a1[1];
+                    ((Struct_140d17b10_a1_d*)callFrame[9])->unk38 = ((Struct_140d17b10_x10*)(*(char**)&A->unk10))->unk30;
+                    ((Struct_140d17b10_a1_d*)callFrame[9])->unk40 = ((Struct_140d17b10_x10*)(*(char**)&A->unk10))->unk38;
+                    ((Struct_140d17b10_a1_d*)callFrame[9])->unk44 = ((Struct_140d17b10_x10*)(*(char**)&A->unk10))->unk3C;
+                    char* calleeEnvironment = (char*)callFrame[1];
+                    Val calleeTop;
+                    GASValue_ctor_0bb00((unsigned char*)&calleeTop, stackTop(calleeEnvironment));
+                    GASValue_assign((char*)callFrame[9] + 0x48, &calleeTop);
+                    GASValue_dtor(&calleeTop);
+                    GASEnvironment* calleeStackOwner = (GASEnvironment*)callFrame[1];
                     long long calleeStackDepth = ((long long)((unsigned long long)calleeStackOwner->CallStack - (uint64_t)calleeStackOwner->CallStack_pPageStart) >> 3) + 0x20 * (*(int32_t*)&calleeStackOwner->CallStack_Pages_Size - 1);
-                    Val v116;
+                    Val calleeSlot;
                     if (calleeStackDepth) {
                         unsigned idx = (unsigned)calleeStackDepth - 1;
-                        GASValue_ctor_0bb00((unsigned char*)&v116, ((char**)(((char**)calleeStackOwner->CallStack_Pages_Data)[idx >> 5]))[(idx & 0x1f)]);
+                        GASValue_ctor_0bb00((unsigned char*)&calleeSlot, ((char**)(((char**)calleeStackOwner->CallStack_Pages_Data)[idx >> 5]))[(idx & 0x1f)]);
                     } else {
-                        v116.type = 1;
+                        calleeSlot.type = 1;
                     }
-                    GASValue_assign((char*)a1[9] + 0x68, &v116);
-                    GASValue_dtor(&v116);
+                    GASValue_assign((char*)callFrame[9] + 0x68, &calleeSlot);
+                    GASValue_dtor(&calleeSlot);
                 }
             }
         }
         char* unk10 = (char*)A->unk10;
-        char* plainFunction = (char*)a1[0];
+        char* plainFunction = (char*)callFrame[0];
         long long plainArgumentCount = (long long)((Struct_140d17b10_plainFunction*)plainFunction)->unkA8;
         if (*(int*)(uint32_t*)&((GASFnCall*)unk10)->NArgs < (int)plainArgumentCount) plainArgumentCount = *(int*)(uint32_t*)&((GASFnCall*)unk10)->NArgs;
         if ((int)plainArgumentCount > 0) {
             long long offset = 0;
             do {
-                char* plainArgumentName = ((Struct_140d17b10_a1_b*)a1[0])->unkA0 + 8;
-                void* v40 = GASFnCall_Arg((char*)A->unk10, index);
-                GASLocalFrame_SetLocal((char*)a1[1], plainArgumentName + offset, v40);
+                char* plainArgumentName = ((Struct_140d17b10_a1_b*)callFrame[0])->unkA0 + 8;
+                void* argSlot = GASFnCall_Arg((char*)A->unk10, index);
+                GASLocalFrame_SetLocal((char*)callFrame[1], plainArgumentName + offset, argSlot);
                 ++index;
                 offset += 0x10;
             } while (index < (int)plainArgumentCount);
-            plainFunction = (char*)a1[0];
+            plainFunction = (char*)callFrame[0];
         }
         int declaredArguments = *(int*)&((Struct_140d17b10_plainFunction*)plainFunction)->unkA8;
         if (index < declaredArguments) {
             long long position = 0x10LL * index;
             unsigned long long remaining = (unsigned)(declaredArguments - index);
             do {
-                char* missingArguments = (char*)a1[0];
-                char* v45 = (char*)a1[1];
-                Val v122;
-                v122.type = 0;
-                GASLocalFrame_SetLocal(v45, ((Struct_140d17b10_missingArguments*)missingArguments)->unkA0 + position + 8, &v122);
-                GASValue_dtor(&v122);
+                char* missingArguments = (char*)callFrame[0];
+                char* frameEnv = (char*)callFrame[1];
+                Val missingVal;
+                missingVal.type = 0;
+                GASLocalFrame_SetLocal(frameEnv, ((Struct_140d17b10_missingArguments*)missingArguments)->unkA0 + position + 8, &missingVal);
+                GASValue_dtor(&missingVal);
                 position += 0x10;
                 --remaining;
             } while (remaining);

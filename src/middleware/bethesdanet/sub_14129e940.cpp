@@ -34,12 +34,12 @@ static_assert(sizeof(Struct_14129e940_v4) == 0x4D0, "Struct_14129e940_v4 layout"
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141ad5738[];
 extern "C" char DAT_141ad5758[];
-extern "C" void* bnet_DeleteObject_9d590(void* a1);  // 14129d590
+extern "C" void* bnet_DeleteObject_9d590(void* holder);  // 14129d590
 
-extern "C" void** sub_14129e940(void** a1, void** out /* src: GUESS (medium) */) {
+extern "C" void** sub_14129e940(void** source /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     Struct_14129e940_v4* newCallback = (Struct_14129e940_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_GetCuratedListResponse_bnet_HttpResponseInfo_vftable;
-    void* callable = a1[1];
+    void* callable = source[1];
     void* movedCallable[2];
     void* saved[2];
     void** movedPair;
@@ -78,8 +78,8 @@ extern "C" void** sub_14129e940(void** a1, void** out /* src: GUESS (medium) */)
     newCallback->unk2C0 = 0;
     newCallback->unk4C0 = 0;
     newCallback->unk4C8 = 0;
-    *(void**)&newCallback->unk78 = a1[0xF];
-    newCallback->unk4C0 = a1[0x98];
+    *(void**)&newCallback->unk78 = source[0xF];
+    newCallback->unk4C0 = source[0x98];
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_GetCuratedListResponse_bnet_HttpResponseInfo_vftable;
     *out = newCallback;
     out[1] = (void*)bnet_DeleteObject_9d590;

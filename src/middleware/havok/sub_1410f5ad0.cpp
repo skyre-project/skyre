@@ -215,6 +215,7 @@ inline void pushEdge(ArrData& st, unsigned long long link) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
     if (hull->unk1C6)
         return;
@@ -233,9 +234,9 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
             e->tri = (char*)t;
             __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk120;
             __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk100;
-            __m128 p0 = vtxPos(t->unk10, sc, of);
-            __m128 e1 = _mm_sub_ps(vtxPos(t->unk18, sc, of), p0);
-            __m128 e2 = _mm_sub_ps(vtxPos(t->unk20, sc, of), p0);
+            __m128 edgeOrigin = vtxPos(t->unk10, sc, of);
+            __m128 e1 = _mm_sub_ps(vtxPos(t->unk18, sc, of), edgeOrigin);
+            __m128 e2 = _mm_sub_ps(vtxPos(t->unk20, sc, of), edgeOrigin);
             lastArea = _mm_cvtss_f32(_mm_sqrt_ss(len2b(crossDC(e2, e1))));
             e->area = lastArea;
         }
@@ -259,11 +260,11 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
             hkMapBase_insert_a6a60(&map, hkContainerHeapAllocator_s_alloc, (unsigned long long)t, (unsigned long long)(long long)idx);
             __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk120;
             __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk100;
-            __m128 p0 = vtxPos(t->unk10, sc, of);
-            __m128 e5 = _mm_sub_ps(vtxPos(t->unk18, sc, of), p0);
-            __m128 e6 = _mm_sub_ps(vtxPos(t->unk20, sc, of), p0);
+            __m128 edgeOrigin = vtxPos(t->unk10, sc, of);
+            __m128 e5 = _mm_sub_ps(vtxPos(t->unk18, sc, of), edgeOrigin);
+            __m128 e6 = _mm_sub_ps(vtxPos(t->unk20, sc, of), edgeOrigin);
             __m128 nrm = normalizeIfNonZero(crossDC(e6, e5));
-            float d = dot3(nrm, p0);
+            float d = dot3(nrm, edgeOrigin);
             *pl++ = withW(nrm, neg(d));
             t->unk64 = idx++;
             t->unk58 = -1;
@@ -352,15 +353,15 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
         Struct_1410f5ad0* first = (Struct_1410f5ad0*)hull->unk28;
         __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk120;
         __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk100;
-        __m128 p0 = vtxPos((char*)first, sc, of);
+        __m128 edgeOrigin = vtxPos((char*)first, sc, of);
         char* last = (char*)first;
         if (first && first->unk00) {
             for (char* n = (char*)first->unk00; n; n = *(char**)n)
                 last = n;
         }
-        __m128 p1 = vtxPos(last, sc, of);
+        __m128 edgeEnd = vtxPos(last, sc, of);
         int capNow = (((Struct_1410f5ad0_a1*)hull)->unk6C) & 0x3FFFFFFF;
-        __m128 d = _mm_sub_ps(p1, p0);
+        __m128 d = _mm_sub_ps(edgeEnd, edgeOrigin);
         __m128 l2 = len2b(d);
         __m128 r = _mm_rsqrt_ss(l2);
         __m128 zero = _mm_cmpeq_ss(l2, _mm_setzero_ps());
@@ -368,14 +369,14 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
         __m128 f = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(0.5f), r), _mm_sub_ss(_mm_set_ss(3.0f), t));
         f = _mm_andnot_ps(zero, f);
         __m128 nrm = _mm_mul_ps(d, _mm_shuffle_ps(f, f, 0));
-        __m128 plane = withW(nrm, neg(dot3(nrm, p1)));
+        __m128 plane = withW(nrm, neg(dot3(nrm, edgeEnd)));
         ArrData* out = (ArrData*)&hull->unk60;
         if (out->size == capNow)
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, out, 0x10);
         ((__m128*)out->data)[out->size] = plane;
         ++out->size;
         __m128 back = _mm_mul_ps(plane, _mm_set1_ps(-1.0f));
-        back = withW(back, neg(dot3(back, p0)));
+        back = withW(back, neg(dot3(back, edgeOrigin)));
         pushPlane((char*)hull, back);
     }
 

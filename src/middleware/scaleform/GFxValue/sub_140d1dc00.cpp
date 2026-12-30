@@ -90,18 +90,19 @@ static __forceinline void Release(void* p) {
     }
 }
 
-extern "C" GASObject* sub_140d1dc00(void** a1, GASObject* a2, GASObject* a3, const char* a4) {
-    Struct_140d1dc00_v5* v5 = (Struct_140d1dc00_v5*)a2;
-    void** v6 = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GASObject* sub_140d1dc00(void** envHolder /* src: GUESS (medium) */, GASObject* root /* src: GUESS (medium) */, GASObject* prototype /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */) {
+    Struct_140d1dc00_v5* current = (Struct_140d1dc00_v5*)root;
+    void** holderRef = envHolder;
     unsigned long long n = -1;
     do
         ++n;
-    while (a4[n]);
+    while (path[n]);
     unsigned long long len1 = n + 1;
-    const char* cur = a4;
-    if (a2)
-        AddRef(a2);
-    if (a4) {
+    const char* cur = path;
+    if (root)
+        AddRef(root);
+    if (path) {
         char* nxt;
         do {
             char buf[256];
@@ -112,7 +113,7 @@ extern "C" GASObject* sub_140d1dc00(void** a1, GASObject* a2, GASObject* a3, con
                 cnt = (unsigned long long)(dot - cur) + 1;
                 nxt = dot + 1;
             } else {
-                cnt = len1 + (unsigned long long)(a4 - cur);
+                cnt = len1 + (unsigned long long)(path - cur);
             }
             if (cnt > 0x100)
                 cnt = 0x100;
@@ -120,53 +121,53 @@ extern "C" GASObject* sub_140d1dc00(void** a1, GASObject* a2, GASObject* a3, con
             memcpy(buf, cur, m);
             if (m >= 0x100)
                 __report_rangecheckfailure();
-            Struct_140d1dc00_ctx* ctx = (Struct_140d1dc00_ctx*)*v6;
+            Struct_140d1dc00_ctx* ctx = (Struct_140d1dc00_ctx*)*holderRef;
             buf[m] = 0;
             cur = nxt;
             char found[32];
             found[0] = 0;
             Struct_140d1dc00_key* key = (Struct_140d1dc00_key*)GASStringManager_CreateStringNode_09c80(ctx->unk4F8, buf);
             ++key->unk10;
-            char* v16;
-            char* tbl = (char*)&v5->unk20;
-            if ((*(FindFn*)(*(char**)tbl + 0x58))(tbl, v6, (void**)&key, found)) {
-                v16 = (char*)GASValue_ToObject(found, 0);
-                if (v16)
-                    AddRef(v16);
+            char* child;
+            char* tbl = (char*)&current->unk20;
+            if ((*(FindFn*)(*(char**)tbl + 0x58))(tbl, holderRef, (void**)&key, found)) {
+                child = (char*)GASValue_ToObject(found, 0);
+                if (child)
+                    AddRef(child);
             } else {
-                void* heap = ((Struct_140d1dc00_v6*)(*v6))->unk520;  // *(a1[0] + 0x520)
+                void* heap = ((Struct_140d1dc00_v6*)(*holderRef))->unk520;  // *(envHolder[0] + 0x520)
                 void* mem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x68, 0);
                 if (mem)
-                    v16 = (char*)GASObject_ctor_11080(mem, v6, (long long)a3);
+                    child = (char*)GASObject_ctor_11080(mem, holderRef, (long long)prototype);
                 else
-                    v16 = 0;
+                    child = 0;
                 Struct_140d1dc00_vt* vt = (Struct_140d1dc00_vt*)*(char**)tbl;
                 char flag = 0;
                 char tmp[32];
-                void* w = GASValue_ctor_0bb00(tmp, v16);
-                (*(InsertFn*)vt->unk50)(tbl, a1, (void**)&key, w, &flag);
+                void* w = GASValue_ctor_0bb00(tmp, child);
+                (*(InsertFn*)vt->unk50)(tbl, envHolder, (void**)&key, w, &flag);
                 GASValue_dtor(tmp);
-                v6 = a1;
+                holderRef = envHolder;
             }
-            if (v16)
-                AddRef(v16);
+            if (child)
+                AddRef(child);
             {
-                unsigned v20 = v5->unk10;
-                if ((v20 & 0x3FFFFFF) != 0) {
-                    v5->unk10 = v20 - 1;
-                    GRefCountBaseGC_323_ReleaseInternal(v5);
+                unsigned rcBits = current->unk10;
+                if ((rcBits & 0x3FFFFFF) != 0) {
+                    current->unk10 = rcBits - 1;
+                    GRefCountBaseGC_323_ReleaseInternal(current);
                 }
             }
             Struct_140d1dc00_k* k = (Struct_140d1dc00_k*)key;
-            v5 = (Struct_140d1dc00_v5*)v16;
+            current = (Struct_140d1dc00_v5*)child;
             if ((k->unk10)-- == 1)
                 GASStringNode_ReleaseNode(k);
-            if (v16)
-                Release(v16);
+            if (child)
+                Release(child);
             GASValue_dtor(found);
         } while (nxt);
     }
-    if (v5)
-        Release(v5);
-    return (GASObject*)v5;
+    if (current)
+        Release(current);
+    return (GASObject*)current;
 }

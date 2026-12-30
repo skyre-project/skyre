@@ -67,6 +67,7 @@ struct Ctx {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d32fd0(GFxASCharacter* self, GASFunctionRef* function, Struct_140d32fd0_a3* params) {
     if (!function->Function)
         return 0;
@@ -84,10 +85,10 @@ extern "C" char sub_140d32fd0(GFxASCharacter* self, GASFunctionRef* function, St
         do {
             char* unk00 = (char*)params->unk00;
             unk10->pCurrent += 0x20;
-            char* v14 = (char*)position + (long long)unk00;
+            char* argSrc = (char*)position + (long long)unk00;
             if ((unsigned long long)unk10->pCurrent >= (unsigned long long)unk10->pPageEnd)
                 GASPagedStack_GASValue_32_PushPage(unk10);
-            GASValue_ctor_0b700((char*)unk10->pCurrent, v14);
+            GASValue_ctor_0b700((char*)unk10->pCurrent, argSrc);
             position -= 0x20;
             --argumentIndex;
         } while (argumentIndex >= 0);

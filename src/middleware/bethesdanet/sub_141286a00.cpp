@@ -50,7 +50,7 @@ struct OutObj {
 };
 }
 
-extern "C" void* sub_141286a00(void* a1, const unsigned long long* a2) {
-    __assume(a1 != nullptr);
-    return new (a1) OutObj(a2);
+extern "C" void* sub_141286a00(void* dest /* src: GUESS (medium) */, const unsigned long long* source /* src: GUESS (medium) */) {
+    __assume(dest != nullptr);
+    return new (dest) OutObj(source);
 }

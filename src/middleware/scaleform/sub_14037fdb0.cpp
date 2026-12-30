@@ -52,10 +52,10 @@ struct ScopedStorage {
 };
 }  // namespace
 
-extern "C" bool sub_14037fdb0(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* script /* src: GUESS (medium) */, ScriptLocals* a6, double* a7, unsigned* off /* src: GUESS (medium) */) {
+extern "C" bool sub_14037fdb0(SCRIPT_PARAMETER* scriptParams /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (low) */, TESObjectREFR* targetRef /* src: GUESS (low) */, TESObjectREFR* contextRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* scriptLocals /* src: GUESS (low) */, double* a7, unsigned* off /* src: GUESS (medium) */) {
     (void)a7;
     char nameBuf[512];
-    if (!Script_ParseParameters((char*)a1, (char*)a2, off, a3, (long long)a4, script, (char*)a6, nameBuf))
+    if (!Script_ParseParameters((char*)scriptParams, (char*)scriptData, off, targetRef, (long long)contextRef, script, (char*)scriptLocals, nameBuf))
         return false;
 
     FormattedPath manifestPath;

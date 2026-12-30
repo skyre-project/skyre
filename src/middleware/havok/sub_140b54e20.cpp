@@ -167,6 +167,7 @@ struct HkArr {
     }
 };
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) {
     if (n <= 0) return;
     if (self->criticalOperationsLockCount != 0) {
@@ -226,12 +227,12 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
         sub_140c02fc0(0.0f, 0.0f, ((Struct_140b54e20_e_2*)e)->unk170);
         *(unsigned*)&e->unk162 = 0;
         e->unk10 = (char*)self;
-        unsigned a7 = (unsigned char)(char)self->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter;
+        unsigned solverCount = (unsigned char)(char)self->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter;
         unsigned b1 = (unsigned char)((char*)e)[0x161];
         unsigned f5 = (unsigned char)(char)self->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
         unsigned f6 = (unsigned char)(char)self->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[1];
-        if ((a7 & 3) < (b1 & 3)) f5 = ~f5;
-        if ((int)a7 < (int)b1) f6 = ~f6;
+        if ((solverCount & 3) < (b1 & 3)) f5 = ~f5;
+        if ((int)solverCount < (int)b1) f6 = ~f6;
         e->unk162 &= 0x3fff;
         e->unk164 &= 0x3fff;
         e->unk162 |= (unsigned short)(f5 << 0xe);

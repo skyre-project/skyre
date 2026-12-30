@@ -14,12 +14,12 @@ extern "C" unsigned int sub_140c63cd0(char* a);
 extern "C" void hkDataObjectDict_readAccess(char* self, void* out, void* a2, unsigned int r9);  // 140c5edb0
 
 struct Opaque_140c5fbf0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c5fbf0(hkDataObjectDict* self /* src: GUESS (medium) */, Opaque_140c5fbf0_a2* a2, unsigned int a3) {
+extern "C" long long sub_140c5fbf0(hkDataObjectDict* self /* src: GUESS (medium) */, Opaque_140c5fbf0_a2* handle /* src: GUESS (medium) */, unsigned int rawIndex /* src: GUESS (medium) */) {
     struct {
         char v6[8];
         int v7;
     } loc;
-    unsigned int r = sub_140c63cd0((char*)(unsigned long long)a3);
-    hkDataObjectDict_readAccess((char*)self, &loc, a2, r);
+    unsigned int r = sub_140c63cd0((char*)(unsigned long long)rawIndex);
+    hkDataObjectDict_readAccess((char*)self, &loc, handle, r);
     return ((Struct_140c5fbf0_unk18_el*)(char*)self->unk18)[(long long)loc.v7].unk08;
 }

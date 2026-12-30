@@ -115,25 +115,25 @@ extern "C" long long sub_140d2d340(Struct_140d2d340_a1* actionBuffer /* src: GUE
     if (unk08)
         RefCountImpl_Release(unk08);
     actionBuffer->unk08 = bufferData;
-    char* v10 = (char*)loadProcess->unk3E8;
-    if (!v10)
-        v10 = unk48;
-    int tagEndPosition = GFxStream_GetTagEndPosition(v10);
+    char* tagStream = (char*)loadProcess->unk3E8;
+    if (!tagStream)
+        tagStream = unk48;
+    int tagEndPosition = GFxStream_GetTagEndPosition(tagStream);
     Struct_140d2d340_v12* stream = (Struct_140d2d340_v12*)loadProcess->unk3E8;
-    Struct_140d2d340_v13* v13 = (Struct_140d2d340_v13*)actionBuffer->unk08;
+    Struct_140d2d340_v13* bufferHolder = (Struct_140d2d340_v13*)actionBuffer->unk08;
     if (!stream)
         stream = (Struct_140d2d340_v12*)unk48;
     int byteCount = stream->unk50 - stream->unk54 - stream->unk4C;
-    Struct_140d2d340_v13* heldData = v13;
+    Struct_140d2d340_v13* heldData = bufferHolder;
     unsigned int unk18 = byteCount + tagEndPosition;
-    v13->unk18 = unk18;
+    bufferHolder->unk18 = unk18;
     char* pdestBuf = (char*)((void* (*)(GMemoryHeap*, void*, unsigned int, int))mgr->vtbl->AllocAutoHeap_E)(mgr, heldData, unk18, 0);
-    unsigned int size = v13->unk18;
-    v13->unk10 = pdestBuf;
+    unsigned int size = bufferHolder->unk18;
+    bufferHolder->unk10 = pdestBuf;
     GFxStream_ReadToBuffer(unk3E8, pdestBuf, size);
     long long result = GFxStream_TestParseFlagsBit1(unk3E8);
     if ((char)result) {
-        char* unk10 = (char*)v13->unk10;
+        char* unk10 = (char*)bufferHolder->unk10;
         unsigned long long currentPosition = 0;
         char ch;
         do {

@@ -66,30 +66,30 @@ struct EventObj {
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" unsigned long long* GASValueProperty_delete_27890(void* self, unsigned long long* out, char** a3);  // 140d27890
+extern "C" unsigned long long* GASValueProperty_delete_27890(void* self, unsigned long long* out, char** baseRef);  // 140d27890
 extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int kind);  // 140d4aca0
 extern "C" bool GFxMovieRoot_IsKeyboardFocused(char* movieRoot, void* buttonCharacter, unsigned int controllerIndex);  // 140d63150
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* object /* src: GUESS (low) */, uint32_t* a3) {
-    Struct_140dd9260_v6* v6 = (Struct_140dd9260_v6*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
-    Struct_140dd9260_v39* v39;
-    GASValueProperty_delete_27890(object, (unsigned long long*)&v39, (char**)&v6->unkF0);
+extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* object /* src: GUESS (low) */, uint32_t* modifierFlags /* src: GUESS (low) */) {
+    Struct_140dd9260_v6* environment = (Struct_140dd9260_v6*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
+    Struct_140dd9260_v39* keyString;
+    GASValueProperty_delete_27890(object, (unsigned long long*)&keyString, (char**)&environment->unkF0);
     Struct_140dd9260_v7* movieRoot = (Struct_140dd9260_v7*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
 
-    if (v39->unk18 > 0) {
+    if (keyString->unk18 > 0) {
         uint32_t keyType = object->unk00 - 0x40;
         char buffer[32];
         buffer[0] = 0;
         if ((keyType & 0xFFFFFFBF) == 0) {
             char* subObj = (char*)&self->unk98;
             if ((*(bool (**)(char*, char*, unsigned long long*, char*))(*(uint64_t*)subObj + 0x58))(
-                    subObj, (char*)&v6->unkF0, (unsigned long long*)&v39, buffer)) {
-                if (v6->unkF8 >= 6u &&
+                    subObj, (char*)&environment->unkF0, (unsigned long long*)&keyString, buffer)) {
+                if (environment->unkF8 >= 6u &&
                     GFxMovieRoot_IsKeyboardFocused((char*)movieRoot, self, (uint32_t)(int32_t)(int8_t)object->unk0B)) {
                     Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->unk2510, 4);
                     if (actionEntry) {
-                        __m128i v11 = _mm_loadu_si128((const __m128i*)object);
+                        __m128i keyPayload = _mm_loadu_si128((const __m128i*)object);
                         actionEntry->unk08 = 2;
                         self->RefCount += 1;
                         void* unk10 = actionEntry->unk10;
@@ -100,7 +100,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
                         if (unk18)
                             GRefCountNTSImpl_Release(unk18);
                         actionEntry->unk18 = 0;
-                        _mm_storeu_si128((__m128i*)&actionEntry->unk20, v11);
+                        _mm_storeu_si128((__m128i*)&actionEntry->unk20, keyPayload);
                     }
                 }
             }
@@ -109,7 +109,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
     }
 
     if (object->unk00 == 0x40) {
-        if ((*a3 & 0x10000) == 0) {
+        if ((*modifierFlags & 0x10000) == 0) {
             EventObj ev1;
             ev1.keyCode = object->unk08;
             ev1.asciiCode = object->unk0A;
@@ -117,7 +117,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
             ev1.wcharCode = 0;
             ev1.controllerIdx = 0;
             if (((bool (*)(char*, EventObj*))((const GFxButtonCharacter_vtbl*)self->__vftable)->OnButtonEvent)((char*)self, &ev1))
-                *a3 |= 0x10000u;
+                *modifierFlags |= 0x10000u;
         }
         if (GFxMovieRoot_IsKeyboardFocused((char*)movieRoot, self, (uint32_t)(int32_t)(int8_t)object->unk0B)) {
             uint16_t unk08 = object->unk08;
@@ -156,9 +156,9 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
         }
     }
 
-    Obj* v20 = (Obj*)v39;
-    if ((v39->unk10)-- == 1)
-        GASStringNode_ReleaseNode(v20);
+    Obj* stringRef = (Obj*)keyString;
+    if ((keyString->unk10)-- == 1)
+        GASStringNode_ReleaseNode(stringRef);
 
     return true;
 }

@@ -23,7 +23,7 @@ extern "C" char DAT_141b1f438[];
 extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141afd3e0[];
 
-extern "C" char* sub_14147a150(Struct_14147a150_self* self, char a2) {
+extern "C" char* sub_14147a150(Struct_14147a150_self* self, char shouldFree /* src: GUESS (high) */) {
     *(void**)self = bnet_Socket_SendOperation_vftable;
     self->unk18 = bnet_Socket_SendOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
@@ -34,7 +34,7 @@ extern "C" char* sub_14147a150(Struct_14147a150_self* self, char a2) {
     self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
     *(void**)self = bnet_Job_vftable;
-    if (a2 & 1)
+    if (shouldFree & 1)
         operator_delete_sized((char*)self, 0x80);
     return (char*)self;
 }

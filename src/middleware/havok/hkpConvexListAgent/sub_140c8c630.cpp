@@ -87,6 +87,7 @@ struct FlagCollector {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c8c630(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, hkpCdBodyPairCollector* collector /* src: GUESS (medium) */) {
     Struct_140c8c630_v* v = (Struct_140c8c630_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8c630_cur* cur = (Struct_140c8c630_cur*)v->unk08;
@@ -102,24 +103,24 @@ extern "C" void* sub_140c8c630(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCd
     g.vt = hkpFlagCdBodyPairCollector_vftable;
     hkpGskBaseAgent_staticGetPenetrations(bodyA, bodyB, input, &g);
     if (g.done) {
-        Struct_140c8c630_v2* v2 = (Struct_140c8c630_v2*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140c8c630_c2* c2 = (Struct_140c8c630_c2*)v2->unk08;
-        if ((char*)c2 < (char*)v2->unk18) {
+        Struct_140c8c630_v2* childTimer = (Struct_140c8c630_v2*)TlsGetValue(hkMonitorStream_m_instance);
+        Struct_140c8c630_c2* c2 = (Struct_140c8c630_c2*)childTimer->unk08;
+        if ((char*)c2 < (char*)childTimer->unk18) {
             c2->unk00 = "Stchildren";
             unsigned long long t2 = __rdtsc();
             c2->unk08 = t2;
-            v2->unk08 = &c2->unk10;
+            childTimer->unk08 = &c2->unk10;
         }
         hkpSymmetricAgentLinearCast_staticGetPenetrations_8baa0(bodyA, bodyB, input, collector);
     }
-    Struct_140c8c630_v3* v3 = (Struct_140c8c630_v3*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8c630_c3* c3 = (Struct_140c8c630_c3*)v3->unk08;
-    unsigned long long r = (unsigned long long)v3;
-    if ((char*)c3 < (char*)v3->unk18) {
+    Struct_140c8c630_v3* exitTimer = (Struct_140c8c630_v3*)TlsGetValue(hkMonitorStream_m_instance);
+    Struct_140c8c630_c3* c3 = (Struct_140c8c630_c3*)exitTimer->unk08;
+    unsigned long long r = (unsigned long long)exitTimer;
+    if ((char*)c3 < (char*)exitTimer->unk18) {
         c3->unk00 = "lt";
         unsigned long long t3 = __rdtsc();
         c3->unk08 = t3;
-        v3->unk08 = &c3->unk10;
+        exitTimer->unk08 = &c3->unk10;
         r = t3;
     }
     return (void*)r;

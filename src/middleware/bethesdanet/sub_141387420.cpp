@@ -24,10 +24,10 @@ struct CSGuard {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_141387420(Struct_141387420_a1* a1, unsigned char a2) {
+extern "C" unsigned int sub_141387420(Struct_141387420_a1* self /* src: GUESS (medium) */, unsigned char a2) {
     long long out[2];
     CSGuard g;
-    bnet_SharedState_Lock_879b0((char*)&a1->unk08, out);
+    bnet_SharedState_Lock_879b0((char*)&self->unk08, out);
     long long obj = out[0];
     g.p = out[1];
     unsigned char r;

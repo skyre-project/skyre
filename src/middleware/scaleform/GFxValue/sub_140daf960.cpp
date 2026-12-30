@@ -4,14 +4,14 @@
 
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
-extern "C" void sub_140daf960(GASPointObject* a1, GASEnvironment* env /* src: GUESS (medium) */, double* pos /* src: GUESS (low) */) {
+extern "C" void sub_140daf960(GASPointObject* pointObject /* src: GUESS (high) */, GASEnvironment* env /* src: GUESS (medium) */, double* pos /* src: GUESS (low) */) {
     struct Loc {
         char tag;
         double v;
     };
     Loc loc;
     char flag;
-    char* obj = (char*)&a1->unk20;
+    char* obj = (char*)&pointObject->unk20;
     char* p = (char*)&(void*)env->StringContext_pContext;
     char* vt = *(char**)obj;
     loc.v = *pos;

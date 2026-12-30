@@ -80,12 +80,12 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_14325a898;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" int hkString_strCmp(const char* a1, const char* a2);  // 140aa58f0
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* buffer, unsigned int bytes);  // 140aa3c80
+extern "C" int hkString_strCmp(const char* a1, const char* second);  // 140aa58f0
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* a2);  // 140aaf000
-extern "C" void* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* text);  // 140aaf270
+extern "C" void* hkOstream_write_hkStringPtr_const(char* ostream, unsigned long long* text);  // 140aaf270
 extern "C" void* hkaRagdollInstance_ctor_f35c0(char* self, void* a, void* b, void* c, long long* src);  // 140bf35c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)

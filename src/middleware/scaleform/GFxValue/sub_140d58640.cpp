@@ -6,10 +6,11 @@ extern "C" GFxSprite* GFx_SpriteGetTarget(char* self);  // 140d606c0
 extern "C" void GFxMovieRoot_AddLoadQueueEntry(void* a, void* b, void* c, int d, long long e);  // 140d41da0
 extern "C" char DAT_141b58020[];
 
-extern "C" void sub_140d58640(char* a1) {
-    GFxSprite* ptarget = GFx_SpriteGetTarget(a1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d58640(char* fnCall /* src: GUESS (medium) */) {
+    GFxSprite* ptarget = GFx_SpriteGetTarget(fnCall);
     if (ptarget) {
-        void* v3 = ((void* (*)(GFxSprite*))ptarget->vtbl->vf15)(ptarget);
-        GFxMovieRoot_AddLoadQueueEntry(v3, ptarget, str_Empty_19, 0, 0);
+        void* movieRoot = ((void* (*)(GFxSprite*))ptarget->vtbl->vf15)(ptarget);
+        GFxMovieRoot_AddLoadQueueEntry(movieRoot, ptarget, str_Empty_19, 0, 0);
     }
 }

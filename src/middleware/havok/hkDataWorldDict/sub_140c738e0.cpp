@@ -140,12 +140,13 @@ inline void hkFree(char* alloc, void* p, unsigned bytes) {
 typedef void (*ErrFn)(void* self, int id, unsigned code, char* msg, const char* file, int line);
 }
 
-extern "C" unsigned int sub_140c738e0(PatchManager* a1, hkDataWorld* a2, hkClassNameRegistry* a3, ArrData* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140c738e0(PatchManager* patchManager /* src: GUESS (medium) */, hkDataWorld* dataWorld /* src: GUESS (medium) */, hkClassNameRegistry* classRegistry /* src: GUESS (medium) */, ArrData* patchList /* src: GUESS (medium) */) {
     ArrData classArr;  // rbp-0x80, heap 0x1420bce00, 8-byte elements
     classArr.data = 0;
     classArr.size = 0;
     classArr.capacityAndFlags = 0x80000000;
-    a2->findAllClasses(&classArr);
+    dataWorld->findAllClasses(&classArr);
 
     ArrData pairArr;  // rsp+0x70, 0x1420bce08, 16-byte elements
     pairArr.data = 0;
@@ -178,12 +179,12 @@ extern "C" unsigned int sub_140c738e0(PatchManager* a1, hkDataWorld* a2, hkClass
 
     unsigned int result = 1;
 
-    for (int i = 0; i < a1->numPatches; ++i) {
-        PatchInfo* p = a1->patches[i];
+    for (int i = 0; i < patchManager->numPatches; ++i) {
+        PatchInfo* p = patchManager->patches[i];
         if (!isValidPatch(p))
             goto cleanup;
         if (p->newVersion == -1) {
-            unsigned long long uid = hkVersionPatchManager_UidFromClassVersion_get(a1->uidMap, p->newName, p->oldVersion);
+            unsigned long long uid = hkVersionPatchManager_UidFromClassVersion_get(patchManager->uidMap, p->newName, p->oldVersion);
             if ((int)hkMapBase_findKey(&patchIndex, uid) <= patchIndex.hashMod)
                 goto cleanup;
             hkMapBase_insert_a6a60(&patchIndex, hkContainerHeapAllocator_s_alloc, uid, (unsigned long long)(long long)i);
@@ -195,10 +196,10 @@ extern "C" unsigned int sub_140c738e0(PatchManager* a1, hkDataWorld* a2, hkClass
         queue.data = 0;
         queue.size = 0;
         queue.capacityAndFlags = 0x80000000;
-        a4->size = 0;
+        patchList->size = 0;
         for (int i = 0; i < pairArr.size; ++i) {
             NameVer* pp = (NameVer*)pairArr.data + i;
-            setAllDependeciesToDo(&queue, pp->name, pp->version, a2, a1, &patchIndex, &done);
+            setAllDependeciesToDo(&queue, pp->name, pp->version, dataWorld, patchManager, &patchIndex, &done);
         }
 
         while (queue.size != 0) {
@@ -216,27 +217,27 @@ extern "C" unsigned int sub_140c738e0(PatchManager* a1, hkDataWorld* a2, hkClass
 
             long long idx = item.version;
             unsigned long long state = 1;
-            if ((int)idx == -1 || a1->patches[idx]->newVersion != -1)
+            if ((int)idx == -1 || patchManager->patches[idx]->newVersion != -1)
                 state = 2;
             hkMapBase_insert_a6a60(&done, hkContainerHeapAllocator_s_alloc, (unsigned long long)item.name, state);
 
             if ((int)idx >= 0) {
-                PatchInfo* p = a1->patches[idx];
-                if (a4->size == (a4->capacityAndFlags & 0x3FFFFFFF))
-                    hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, a4, 8);
-                ((PatchInfo**)a4->data)[a4->size] = p;
-                a4->size++;
-                PatchInfo* p2 = a1->patches[idx];
-                const char* const* np = p2->newName ? &p2->newName : &p2->oldName;
-                setAllDependeciesToDo(&queue, *np, p2->oldVersion, a2, a1, &patchIndex, &done);
+                PatchInfo* p = patchManager->patches[idx];
+                if (patchList->size == (patchList->capacityAndFlags & 0x3FFFFFFF))
+                    hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, patchList, 8);
+                ((PatchInfo**)patchList->data)[patchList->size] = p;
+                patchList->size++;
+                PatchInfo* idxPatch = patchManager->patches[idx];
+                const char* const* np = idxPatch->newName ? &idxPatch->newName : &idxPatch->oldName;
+                setAllDependeciesToDo(&queue, *np, idxPatch->oldVersion, dataWorld, patchManager, &patchIndex, &done);
                 continue;
             }
 
-            const char* cname = sub_140c73710(a1, item.name);
-            unsigned int cver = sub_140c73720(a1, item.name);
+            const char* cname = sub_140c73710(patchManager, item.name);
+            unsigned int cver = sub_140c73720(patchManager, item.name);
             if (cver == 0xFFFFFFFFu)
                 continue;
-            hkClass* regCls = a3->getClassByName(cname);
+            hkClass* regCls = classRegistry->getClassByName(cname);
             if (!regCls) {
                 OStream os;
                 char msg[0x200];  // rbp+0x30
@@ -284,8 +285,8 @@ extern "C" unsigned int sub_140c738e0(PatchManager* a1, hkDataWorld* a2, hkClass
             hkFree(hkContainerHeapAllocator_s_alloc, queue.data, (queue.capacityAndFlags & 0x3FFFFFFF) << 4);
     }
 
-    for (long long pi = a4->size - 1; pi >= 0; --pi) {
-        PatchInfo* p = ((PatchInfo**)a4->data)[pi];
+    for (long long pi = patchList->size - 1; pi >= 0; --pi) {
+        PatchInfo* p = ((PatchInfo**)patchList->data)[pi];
         const char* const* np = p->newName ? &p->newName : &p->oldName;
         const char* oldName = p->oldName;
         const char* target = *np;
@@ -392,7 +393,7 @@ extern "C" unsigned int sub_140c738e0(PatchManager* a1, hkDataWorld* a2, hkClass
         while (valid) {
             void* v = hkCachedHashMap_getValue(&byName, it);
             const char* k = (*(const char* (**)(void*))(*(char**)v + 0x10))(v);
-            a2->copyClassFromWorld(k, (hkDataWorld*)dict);
+            dataWorld->copyClassFromWorld(k, (hkDataWorld*)dict);
             it = hkCachedHashMap_hkStringMapOperations_getNext(&byName, it);
             hkCachedHashMap_isValid(&byName, &valid, it);
         }

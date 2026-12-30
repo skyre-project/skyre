@@ -15,7 +15,7 @@ struct Struct_140e73ad0_key {
 static_assert(sizeof(Struct_140e73ad0_key) == 0x30, "Struct_140e73ad0_key layout");
 }
 
-extern "C" unsigned long long GFxResourceFileInfo_GetHashCode(char* a1);  // 140d07b90
+extern "C" unsigned long long GFxResourceFileInfo_GetHashCode(char* fileInfo);  // 140d07b90
 
 extern "C" uint64_t sub_140e73ad0(void* ctx /* src: GUESS (low) */, Struct_140e73ad0_key* key /* src: GUESS (medium) */) {
     (void)ctx;

@@ -24,6 +24,7 @@ extern "C" char DAT_1419e6b78[];
 extern "C" char DAT_141820b98[];
 extern "C" void* DAT_1420bce08;
 
+// locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void** sub_140b45150(hkpConvexListShape* self) {
     *(void**)self = hkpConvexListShape_vftable;
     int i = 0;
@@ -36,10 +37,10 @@ extern "C" void** sub_140b45150(hkpConvexListShape* self) {
             off += 8;
         } while (i < self->childShapes.size);
     }
-    int v4 = self->childShapes.capacityAndFlags;
+    int capFlags = self->childShapes.capacityAndFlags;
     self->childShapes.size = 0;
-    if (v4 >= 0) {
-        unsigned sz = ((unsigned)v4 & 0x3fffffffu) << 3;
+    if (capFlags >= 0) {
+        unsigned sz = ((unsigned)capFlags & 0x3fffffffu) << 3;
         char* obj = (char*)hkContainerHeapAllocator_s_alloc;
         (*(void (**)(void*, void*, unsigned))(obj + 0x20))(&hkContainerHeapAllocator_s_alloc, self->childShapes.data, sz);
     }

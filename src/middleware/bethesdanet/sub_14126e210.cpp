@@ -11,9 +11,9 @@ static_assert(sizeof(Struct_14126e210_a1) == 0x10, "Struct_14126e210_a1 layout")
 }
 extern "C" void Entry_dtor_6e8c0(void* p);  // 14126e8c0
 
-extern "C" void sub_14126e210(Struct_14126e210_a1* a1) {
-    char* end = a1->unk08;
-    char* i = a1->unk00;
+extern "C" void sub_14126e210(Struct_14126e210_a1* self /* src: GUESS (medium) */) {
+    char* end = self->unk08;
+    char* i = self->unk00;
     for (; i != end; i += 0x108) {
         if (i)
             Entry_dtor_6e8c0(i);

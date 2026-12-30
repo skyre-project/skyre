@@ -68,7 +68,7 @@ extern "C" char sub_140d2c6d0(void** stringContext, void** varPath, void** path,
     GASStringNode* fullPathNode;
     void* reloadedPathNode;
     void* oldPathNode;
-    Struct_140d2c6d0_v18* v18;
+    Struct_140d2c6d0_v18* pathPrefix;
 
     count = -1;
     str = *(char**)*varPath;
@@ -114,14 +114,14 @@ label12:
             GASStringNode_ReleaseNode((Obj*)oldPathNode);
         *path = fullPathNode;
     } else {
-        v18 = (Struct_140d2c6d0_v18*)GASStringManager_CreateStringNode_0a130(((Struct_140d2c6d0_stringContext*)(*stringContext))->unk4F8, (char*)(Struct_140d09ef0*)fullPathNode->pData, (unsigned long long)(long long)count);
-        v18->unk10 += 2;
+        pathPrefix = (Struct_140d2c6d0_v18*)GASStringManager_CreateStringNode_0a130(((Struct_140d2c6d0_stringContext*)(*stringContext))->unk4F8, (char*)(Struct_140d09ef0*)fullPathNode->pData, (unsigned long long)(long long)count);
+        pathPrefix->unk10 += 2;
         reloadedPathNode = *path;
         if (dec_rc(reloadedPathNode))
             GASStringNode_ReleaseNode((Obj*)reloadedPathNode);
-        *path = v18;
-        if (dec_rc(v18))
-            GASStringNode_ReleaseNode((Obj*)v18);
+        *path = pathPrefix;
+        if (dec_rc(pathPrefix))
+            GASStringNode_ReleaseNode((Obj*)pathPrefix);
     }
     return 1;
 }

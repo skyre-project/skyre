@@ -28,8 +28,8 @@ struct Struct_140e14850_p {
 static_assert(sizeof(Struct_140e14850_p) == 0x58, "Struct_140e14850_p layout");
 }
 
-extern "C" int sub_140e14850(GThread* a1) {
-    Struct_140e14850_p* p = (Struct_140e14850_p*)a1;
+extern "C" int sub_140e14850(GThread* self /* src: GUESS (medium) */) {
+    Struct_140e14850_p* p = (Struct_140e14850_p*)self;
     if ((p->unk30 & 8) != 0) {
         if ((p->unk30 & 1) != 0 &&
             SuspendThread((HANDLE)p->unk48) != 0xFFFFFFFF)
@@ -40,7 +40,7 @@ extern "C" int sub_140e14850(GThread* a1) {
             v = p->unk30;
         } while (v != _InterlockedCompareExchange((long*)&p->unk30, v & 0xFFFFFFF7, v));
     }
-    int r = (*(int (**)(void*))(p->unk00)->unk18)(a1);
+    int r = (*(int (**)(void*))(p->unk00)->unk18)(self);
     p->unk50 = r;
     return r;
 }

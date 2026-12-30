@@ -10,14 +10,14 @@ struct Struct_1412d1a20_a1 {
 };
 static_assert(sizeof(Struct_1412d1a20_a1) == 0x18, "Struct_1412d1a20_a1 layout");
 }
-extern "C" void sub_1412d1a20(Struct_1412d1a20_a1* a1) {
+extern "C" void sub_1412d1a20(Struct_1412d1a20_a1* callable /* src: GUESS (medium) */) {
     try {
-        void (*fn)(void*) = *(void (**)(void*))(&a1->unk10);
+        void (*fn)(void*) = *(void (**)(void*))(&callable->unk10);
         if (fn) {
-            fn(a1->unk08);
-            a1->unk08 = nullptr;
+            fn(callable->unk08);
+            callable->unk08 = nullptr;
         } else {
-            a1->unk08 = nullptr;
+            callable->unk08 = nullptr;
         }
     } catch (...) {
         throw;

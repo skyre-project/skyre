@@ -14,12 +14,12 @@ struct Struct_140121620_v {
 static_assert(sizeof(Struct_140121620_v) == 0x10, "Struct_140121620_v layout");
 }
 
-extern "C" void** sub_140121620(void** a1, void** a2) {
-    if (*a2)
-        _InterlockedExchangeAdd((volatile long*)((char*)*a2 + 8), 1);
+extern "C" void** sub_140121620(void** a1, void** source /* src: GUESS (medium) */) {
+    if (*source)
+        _InterlockedExchangeAdd((volatile long*)((char*)*source + 8), 1);
     Struct_140121620_v* v = (Struct_140121620_v*)*a1;
     if (v && _InterlockedExchangeAdd((volatile long*)&v->unk08, -1) == 1 && v)
         ((PolymorphicObject*)v)->DeletingDtor(1);
-    *a1 = *a2;
+    *a1 = *source;
     return a1;
 }

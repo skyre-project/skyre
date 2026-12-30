@@ -11,26 +11,27 @@ static_assert(sizeof(Struct_141254700_a3) == 0x40, "Struct_141254700_a3 layout")
 }
 extern "C" long long BSPlatform_Mods_DeleteReleaseNote(long long a, void* b);  // 141297710
 
-extern "C" long long sub_141254700(char* a1, long long a2, Struct_141254700_a3* a3) {
-    long long v5 = -1;
-    if (a1[9] && a1[0xA]) {
-        alignas(8) unsigned char v9_ff[0x40];  // frame_fix: retail frame object v9 (v9,v10), class 25
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141254700(char* self /* src: GUESS (medium) */, long long releaseId /* src: GUESS (medium) */, Struct_141254700_a3* callbackHolder /* src: GUESS (medium) */) {
+    long long status = -1;
+    if (self[9] && self[0xA]) {
+        alignas(8) unsigned char v9_ff[0x40];  // frame_fix: retail frame object resultBuffer (resultBuffer,callbackResult), class 25
         typedef char v9_ff_t[56];
-        v9_ff_t& v9 = *reinterpret_cast<v9_ff_t*>(v9_ff + 0x0);
+        v9_ff_t& resultBuffer = *reinterpret_cast<v9_ff_t*>(v9_ff + 0x0);
         typedef volatile long long v10_ff_t;
-        v10_ff_t& v10 = *reinterpret_cast<v10_ff_t*>(v9_ff + 0x38);
-        v10 = 0;
-        char* obj = a3->unk38;
+        v10_ff_t& callbackResult = *reinterpret_cast<v10_ff_t*>(v9_ff + 0x38);
+        callbackResult = 0;
+        char* obj = callbackHolder->unk38;
         if (obj) {
-            v10 = (*(long long (**)(void*, void*))(*(char**)obj))(obj, v9);
+            callbackResult = (*(long long (**)(void*, void*))(*(char**)obj))(obj, resultBuffer);
         }
-        v5 = BSPlatform_Mods_DeleteReleaseNote(a2, v9);
+        status = BSPlatform_Mods_DeleteReleaseNote(releaseId, resultBuffer);
     }
-    char* o = a3->unk38;
+    char* o = callbackHolder->unk38;
     if (o) {
         void** vt = *(void***)o;
-        ((void (*)(void*, bool))vt[4])(o, o != (char*)a3);
-        a3->unk38 = 0;
+        ((void (*)(void*, bool))vt[4])(o, o != (char*)callbackHolder);
+        callbackHolder->unk38 = 0;
     }
-    return v5;
+    return status;
 }

@@ -11,11 +11,12 @@ struct OutSlot {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1412fb6f0(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     try {
         OutSlot o;
-        void** v9 = out;
-        void** functional = bnet_std_Functional_ctor_f83d0((void**)&o, (long long)&v9, buffer, room);
+        void** target = out;
+        void** functional = bnet_std_Functional_ctor_f83d0((void**)&o, (long long)&target, buffer, room);
         out[0] = functional[0];
         out[1] = functional[1];
         functional[0] = 0;

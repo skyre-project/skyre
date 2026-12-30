@@ -25,18 +25,19 @@ static_assert(sizeof(Struct_140e70440_p) == 0x24, "Struct_140e70440_p layout");
 }
 extern "C" void GArrayDataBase_Reserve_70300(Struct_140e70300* self, void* self2, unsigned long long cap);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e70440(Struct_140e70300* self, unsigned long long n) {
     unsigned long long size = self->unk08;
     unsigned long long cap = self->unk10;
-    unsigned long long v6;
+    unsigned long long reserveCount;
     if (n >= size) {
         if (n < cap) goto set_size;
-        v6 = n + (n >> 2);
+        reserveCount = n + (n >> 2);
     } else {
         if (n >= (cap >> 1)) goto set_size;
-        v6 = n;
+        reserveCount = n;
     }
-    GArrayDataBase_Reserve_70300(self, self, v6);
+    GArrayDataBase_Reserve_70300(self, self, reserveCount);
 set_size:
     self->unk08 = n;
     if (n > size) {

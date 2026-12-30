@@ -54,8 +54,8 @@ extern "C" MemoryManager DAT_14369a810;
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" long long std_Tree_Buynode_12970(void* a1, long long a2, void* a3, long long a4);  // 140112970
-extern "C" void* std_Tree_Insert_hint_129d0(void* a1, void* out, void* where, void* key, void* nn);  // 1401129d0
+extern "C" long long std_Tree_Buynode_12970(void* heapOwner, long long a2, void* keySource, long long a4);  // 140112970
+extern "C" void* std_Tree_Insert_hint_129d0(void* treeRoot, void* out, void* where, void* key, void* nn);  // 1401129d0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0

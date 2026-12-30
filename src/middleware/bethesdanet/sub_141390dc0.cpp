@@ -8,11 +8,11 @@ struct Clr {
     ~Clr() { *p = 0; }
 };
 }
-extern "C" Fn sub_141390dc0(void** a1) {
-    Clr g{a1};
-    Fn result = (Fn)a1[1];
+extern "C" Fn sub_141390dc0(void** ownedSlot /* src: GUESS (medium) */) {
+    Clr g{ownedSlot};
+    Fn result = (Fn)ownedSlot[1];
     if (result) {
-        result = (Fn)result(a1[0]);
+        result = (Fn)result(ownedSlot[0]);
     }
     return result;
 }

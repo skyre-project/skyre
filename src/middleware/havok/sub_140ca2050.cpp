@@ -4,20 +4,21 @@
 #include "types/hkxAttributeGroup.h"
 extern "C" int hkString_strCasecmp(const char* a, const char* b);  // 140aa5930
 
-extern "C" unsigned long long* sub_140ca2050(hkxAttributeHolder* a1, const char* name /* name src: FO4_PDB */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long* sub_140ca2050(hkxAttributeHolder* attrHolder /* src: GUESS (medium) */, const char* name /* name src: FO4_PDB */) {
     if (!name)
         return 0;
-    int v5 = 0;
-    if (a1->attributeGroups.size <= 0)
+    int groupIdx = 0;
+    if (attrHolder->attributeGroups.size <= 0)
         return 0;
     size_t i = 0;
     do {
-        hkxAttributeGroup* v7 = (hkxAttributeGroup*)(i + (unsigned long long)a1->attributeGroups.data);
-        const char* p = (const char*)((unsigned long long)v7->name._data & 0xFFFFFFFFFFFFFFFEULL);
+        hkxAttributeGroup* group = (hkxAttributeGroup*)(i + (unsigned long long)attrHolder->attributeGroups.data);
+        const char* p = (const char*)((unsigned long long)group->name._data & 0xFFFFFFFFFFFFFFFEULL);
         if (p != 0 && !hkString_strCasecmp(p, name))
-            return (unsigned long long*)v7;
+            return (unsigned long long*)group;
         i += 0x18;
-        ++v5;
-    } while (v5 < a1->attributeGroups.size);
+        ++groupIdx;
+    } while (groupIdx < attrHolder->attributeGroups.size);
     return 0;
 }

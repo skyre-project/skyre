@@ -9,13 +9,13 @@ struct Struct_1414819e0_a1 {
 };
 static_assert(sizeof(Struct_1414819e0_a1) == 0x18, "Struct_1414819e0_a1 layout");
 }
-extern "C" long long sub_1414819e0(Struct_1414819e0_a1* a1) {
+extern "C" long long sub_1414819e0(Struct_1414819e0_a1* self /* src: GUESS (high) */) {
     long long result;
     try {
-        if (((long long*)a1)[0] != -1 && ((long long*)a1)[1] != -1) {
-            result = (*(long long (**)(void*))(a1->unk10 + 0x20))(a1);
-            ((long long*)a1)[1] = -1;
-            ((long long*)a1)[0] = -1;
+        if (((long long*)self)[0] != -1 && ((long long*)self)[1] != -1) {
+            result = (*(long long (**)(void*))(self->unk10 + 0x20))(self);
+            ((long long*)self)[1] = -1;
+            ((long long*)self)[0] = -1;
         }
     } catch (...) {
         throw;

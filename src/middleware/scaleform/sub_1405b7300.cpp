@@ -32,16 +32,17 @@ struct Holder {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1405b7300() {
     Holder h;
-    unsigned v8[4];
+    unsigned responseList[4];
     BSTArrayHeapAllocator_ctor((char*)h.v);
-    BSTArrayBase_ctor((char*)v8);
+    BSTArrayBase_ctor((char*)responseList);
     BNETRequester_CompleteRequest(g_pRequester, 0xB, h.v);
     if (h.v[0]) {
-        if (v8[0]) {
+        if (responseList[0]) {
             void** e = (void**)((char*)h.v[0] + 8);
-            size_t n = v8[0];
+            size_t n = responseList[0];
             do {
                 Struct_1405b7300_obj* obj = (Struct_1405b7300_obj*)e[0];
                 if (obj) {
@@ -59,13 +60,13 @@ extern "C" void sub_1405b7300() {
             } while (n);
         }
         BSTArrayHeapAllocator_Deallocate(h.v);
-        v8[0] = 0;
+        responseList[0] = 0;
     }
     ContentMenu_DropImageResponses(g_ContentMenu);
     if (h.v[0]) {
-        if (v8[0]) {
+        if (responseList[0]) {
             void** e = (void**)((char*)h.v[0] + 8);
-            size_t n = v8[0];
+            size_t n = responseList[0];
             do {
                 Struct_1405b7300_obj* obj = (Struct_1405b7300_obj*)e[0];
                 if (obj) {
@@ -83,7 +84,7 @@ extern "C" void sub_1405b7300() {
             } while (n);
         }
         BSTArrayHeapAllocator_Deallocate(h.v);
-        v8[0] = 0;
+        responseList[0] = 0;
     }
-    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(v8);
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(responseList);
 }
