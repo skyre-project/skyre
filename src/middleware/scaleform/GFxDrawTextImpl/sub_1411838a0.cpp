@@ -167,7 +167,7 @@ extern "C" void sub_1411838a0(GFxDrawTextImpl* self, GFxDrawText__Filter* filter
         } while (count);
     }
 
-    BSScaleformTextFieldData* dst = (BSScaleformTextFieldData*)((self->unk18));  // src: GUESS (high)
+    BSScaleformTextFieldData* dst = (BSScaleformTextFieldData*)((self->docView));  // src: GUESS (high)
     dst->unk198 = st.f.blurX;
     dst->unk199 = st.f.blurY;
     dst->unk19A = st.f.blurStrength;

@@ -30,21 +30,21 @@ extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);
 
 extern "C" char sub_140d0d660(GASValue* self, GASFunctionRefBase* func) {
     unsigned long long unk00;
-    if (self->T != 8 || (unk00 = (long long)func->Function, (long long)self->unk08 != (long long)unk00)) {
+    if (self->T != 8 || (unk00 = (long long)func->Function, (long long)self->payload != (long long)unk00)) {
         GASValue_DropRefs(self);
         self->T = 8;
-        self->unk18 = 0;
+        self->weakFlags = 0;
         Struct_140d0d660_v5* functionObject = (Struct_140d0d660_v5*)(long long)func->Function;
-        self->unk08 = functionObject;
+        self->payload = functionObject;
         if (functionObject) {
             unsigned int e = (functionObject->refCount + 1) & 0x8fffffffu;
             functionObject->refCount = e;
             unk00 = e;
         }
-        self->unk10 = 0;
+        self->localFrame = 0;
         long long localFrame = (long long)func->LocalFrame;
         if (localFrame)
-            GASFunctionRefBase_SetLocalFrame((char*)&self->unk08, (char*)localFrame, *(long long*)&func->Flags & 1);
+            GASFunctionRefBase_SetLocalFrame((char*)&self->payload, (char*)localFrame, *(long long*)&func->Flags & 1);
     }
     return unk00;
 }

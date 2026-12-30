@@ -143,52 +143,52 @@ extern "C" void sub_140dcaa70(GASTextFormatObject* textFormatObject /* src: GUES
     unsigned flagsDw = 0;
     Val defaultValue;
     GFxTextFormat_assign(&textFormatObject->TextFormat_RefCount, src);
-    unsigned char f42 = *(unsigned char*)&src->unk42;
+    unsigned char f42 = *(unsigned char*)&src->presentMask;
     defaultValue.type = 1;
 
-    boolProp((char*)textFormatObject, (long long*)strings, (char*)src, (f42 >> 4) & 1, src->unk40 & 1, "bold", 4, &defaultValue, &flagsDw);
-    boolProp((char*)textFormatObject, (long long*)strings, (char*)src, (*(unsigned char*)&src->unk42 >> 5) & 1, (src->unk40 >> 1) & 1, "italic",
+    boolProp((char*)textFormatObject, (long long*)strings, (char*)src, (f42 >> 4) & 1, src->formatFlags & 1, "bold", 4, &defaultValue, &flagsDw);
+    boolProp((char*)textFormatObject, (long long*)strings, (char*)src, (*(unsigned char*)&src->presentMask >> 5) & 1, (src->formatFlags >> 1) & 1, "italic",
              6, &defaultValue, &flagsDw);
-    boolProp((char*)textFormatObject, (long long*)strings, (char*)src, (*(unsigned char*)&src->unk42 & 0x40) != 0, (src->unk40 & 4) != 0,
+    boolProp((char*)textFormatObject, (long long*)strings, (char*)src, (*(unsigned char*)&src->presentMask & 0x40) != 0, (src->formatFlags & 4) != 0,
              "underline", 9, &defaultValue, &flagsDw);
     {
-        bool present = (*(unsigned char*)&src->unk42 & 8) != 0;
+        bool present = (*(unsigned char*)&src->presentMask & 8) != 0;
         double v = 0;
         if (present)
-            v = (float)(int)src->unk3E / 20.0f;
+            v = (float)(int)src->fontSize / 20.0f;
         numProp((char*)textFormatObject, (long long*)strings, present, v, "size", 4, &defaultValue, &flagsDw);
     }
     {
-        bool present = (*(unsigned char*)&src->unk42 & 4) != 0;
+        bool present = (*(unsigned char*)&src->presentMask & 4) != 0;
         unsigned long long tagged = 0;
         if (present)
             tagged = *(unsigned long long*)GFxTextFormat_GetFontList((char*)src);
         strProp((char*)textFormatObject, (long long*)strings, present, &tagged, "font", 4, &defaultValue, &flagsDw);
     }
     {
-        bool present = (*(unsigned char*)&src->unk42 & 1) != 0;
+        bool present = (*(unsigned char*)&src->presentMask & 1) != 0;
         double v = 0;
         if (present)
-            v = (double)(long long)(unsigned long long)(src->unk38 & 0xffffff);
+            v = (double)(long long)(unsigned long long)(src->color & 0xffffff);
         numProp((char*)textFormatObject, (long long*)strings, present, v, "color", 5, &defaultValue, &flagsDw);
     }
     {
-        bool present = (*(unsigned char*)&src->unk42 & 2) != 0;
+        bool present = (*(unsigned char*)&src->presentMask & 2) != 0;
         double v = 0;
         if (present)
-            v = (float)(int)(short)src->unk3C / 20.0f;
+            v = (float)(int)(short)src->letterSpacing / 20.0f;
         numProp((char*)textFormatObject, (long long*)strings, present, v, "letterSpacing", 0xd, &defaultValue, &flagsDw);
     }
     {
-        bool present = *(char*)&src->unk42 < 0;
-        boolProp((char*)textFormatObject, (long long*)strings, (char*)src, present, (src->unk40 & 8) != 0, "kerning", 7, &defaultValue, &flagsDw);
+        bool present = *(char*)&src->presentMask < 0;
+        boolProp((char*)textFormatObject, (long long*)strings, (char*)src, present, (src->formatFlags & 8) != 0, "kerning", 7, &defaultValue, &flagsDw);
     }
     {
-        bool present = (src->unk42 & 0x100) != 0 && GString_GetLength(&src->unk18);
-        strProp((char*)textFormatObject, (long long*)strings, present, &src->unk18, "url", 3, &defaultValue, &flagsDw);
+        bool present = (src->presentMask & 0x100) != 0 && GString_GetLength(&src->url);
+        strProp((char*)textFormatObject, (long long*)strings, present, &src->url, "url", 3, &defaultValue, &flagsDw);
     }
     if ((*(unsigned char*)&strings->pContext->GFxExtensions) == 1) {
-        bool present = (*(unsigned char*)&src->unk42 & 1) != 0;
+        bool present = (*(unsigned char*)&src->presentMask & 1) != 0;
         double v = 0;
         if (present)
             v = (double)((Struct_140dcaa70_a3*)src)->unk3B * 100.0 / 255.0;

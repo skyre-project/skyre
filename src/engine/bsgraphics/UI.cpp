@@ -1363,7 +1363,7 @@ void UI::RenderMenus_1415ef5b0() {
     SKD_FN(1415ef5b0);
     UI_Manager* menuMgr = (UI_Manager*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr; // src: GUESS (low) UI manager global
     if (menuMgr->unk88 != 2) {
-        Struct_1415ef5b0_splashMenu* splashMenu = (Struct_1415ef5b0_splashMenu*)(*(void**)&menuMgr->unk80); // src: GUESS (medium) splash screen object
+        Struct_1415ef5b0_splashMenu* splashMenu = (Struct_1415ef5b0_splashMenu*)(*(void**)&menuMgr->splashMenu); // src: GUESS (medium) splash screen object
         if (splashMenu) {
             VCall10(&splashMenu->unk170);
             VCall10(&splashMenu->unk170);
@@ -1405,15 +1405,15 @@ void UI::RenderMenus_1415ef5b0() {
             if (!splashMenu->isReadyToClose && !(t >= 12.0f))
                 return;
 
-            SplashObj* splash = (SplashObj*)(*(void**)&menuMgr->unk80);
+            SplashObj* splash = (SplashObj*)(*(void**)&menuMgr->splashMenu);
             if (splash)
                 delete splash;
-            (*(void**)&menuMgr->unk80) = nullptr;
-            sub_1415ffea0(menuMgr->unk18);
+            (*(void**)&menuMgr->splashMenu) = nullptr;
+            sub_1415ffea0(menuMgr->homePage);
         }
     }
 
-    Opaque_1415ef5b0_overlay* overlay = (Opaque_1415ef5b0_overlay*)menuMgr->unk78; // src: GUESS (low) overlay object
+    Opaque_1415ef5b0_overlay* overlay = (Opaque_1415ef5b0_overlay*)menuMgr->borderImage; // src: GUESS (low) overlay object
     if (overlay) {
         float h = (float)g_MenuManager_UpdateViewportLayout_vector_5[1] / g_MenuManager_UpdateViewportLayout_vector_6[2];
         Rect4 imageRect;
@@ -1421,26 +1421,26 @@ void UI::RenderMenus_1415ef5b0() {
         imageRect.w = 1920.0f;
         imageRect.h = h;
         VCall40(overlay, &imageRect);
-        VCall10((*(void**)&menuMgr->unk78));
+        VCall10((*(void**)&menuMgr->borderImage));
 
         imageRect.x = 3840.0f;
         imageRect.y = 0.0f;
         imageRect.w = 1920.0f;
         imageRect.h = h;
-        VCall40((*(void**)&menuMgr->unk78), &imageRect);
-        VCall10((*(void**)&menuMgr->unk78));
+        VCall40((*(void**)&menuMgr->borderImage), &imageRect);
+        VCall10((*(void**)&menuMgr->borderImage));
     }
 
-    int* arr = (int*)(*(void**)&menuMgr->unk00);
-    uint64_t len = (menuMgr->unk08 - (char*)arr) >> 2;
+    int* arr = (int*)(*(void**)&menuMgr->pageStackBegin);
+    uint64_t len = (menuMgr->pageStackEnd - (char*)arr) >> 2;
     if (len <= 1) {
-        OfflineLoadOrder* mainMenu = (OfflineLoadOrder*)menuMgr->unk70; // src: GUESS (medium) main menu object
+        OfflineLoadOrder* mainMenu = (OfflineLoadOrder*)menuMgr->mainPage; // src: GUESS (medium) main menu object
         Struct_1415ef5b0_vtbl* vtbl = (Struct_1415ef5b0_vtbl*)*(void**)mainMenu;
         void (*fn)(void*) = *(void (**)(void*))vtbl->unk10;
         if (vtbl == (void*)vtbl_141b5ba50) {
             if (mainMenu->visible) {
                 VCall10(mainMenu->loadOrderBox);
-                VCall10(*(void**)&mainMenu->unk70);
+                VCall10(*(void**)&mainMenu->focusedPart);
                 VCall10((void*)mainMenu->unk78);
             }
         } else {
@@ -1451,13 +1451,13 @@ void UI::RenderMenus_1415ef5b0() {
         int prev = arr[len - 2];
         if (last == 2) {
             RenderPrevScreen((char*)menuMgr, prev);
-            VCall10((*(void**)&menuMgr->unk38));
+            VCall10((*(void**)&menuMgr->sideBar));
         } else if (last == 6) {
             RenderPrevScreen((char*)menuMgr, prev);
-            VCall10((*(void**)&menuMgr->unk58));
+            VCall10((*(void**)&menuMgr->filterSideBar));
         } else if (last == 7) {
             RenderPrevScreen((char*)menuMgr, prev);
-            Struct_1415ef5b0_optMenu* optMenu = (Struct_1415ef5b0_optMenu*)menuMgr->unk60; // src: GUESS (medium) mods/options menu
+            Struct_1415ef5b0_optMenu* optMenu = (Struct_1415ef5b0_optMenu*)menuMgr->optionsPage; // src: GUESS (medium) mods/options menu
             Struct_1415ef5b0_vtbl* vtbl = (Struct_1415ef5b0_vtbl*)optMenu->unk00;
             void (*fn)(void*) = *(void (**)(void*))vtbl->unk10;
             if (vtbl == (void*)vtbl_141b5a808) {
@@ -1479,8 +1479,8 @@ void UI::RenderMenus_1415ef5b0() {
             }
         } else if (last == 8) {
             if (prev == 3)
-                VCall10((*(void**)&menuMgr->unk40));
-            Struct_1415ef5b0_loaMenu* loaMenu = (Struct_1415ef5b0_loaMenu*)(*(char**)&menuMgr->unk50); // src: GUESS (medium) load-order menu
+                VCall10((*(void**)&menuMgr->loadOrderPage));
+            Struct_1415ef5b0_loaMenu* loaMenu = (Struct_1415ef5b0_loaMenu*)(*(char**)&menuMgr->archiveMenu); // src: GUESS (medium) load-order menu
             Struct_1415ef5b0_vtbl* vtbl = (Struct_1415ef5b0_vtbl*)*(void**)loaMenu;
             void (*fn)(void*) = *(void (**)(void*))vtbl->unk10;
             if (vtbl == (void*)vtbl_141b5b450) {
@@ -1501,11 +1501,11 @@ void UI::RenderMenus_1415ef5b0() {
                 fn(loaMenu);
             }
         } else {
-            VCall10(menuMgr->unk70);
+            VCall10(menuMgr->mainPage);
         }
     }
 
-    Struct_1415ef5b0* topBar = (Struct_1415ef5b0*)menuMgr->unk68;
+    Struct_1415ef5b0* topBar = (Struct_1415ef5b0*)menuMgr->topBar;
     Struct_1415ef5b0_vtbl* tbVtbl = (Struct_1415ef5b0_vtbl*)topBar->unk00;
     void (*tbFn)(void*) = *(void (**)(void*))tbVtbl->unk10;
     if (tbVtbl == (void*)vtbl_141b5b818) {
@@ -1521,21 +1521,21 @@ void UI::RenderMenus_1415ef5b0() {
         tbFn(topBar);
     }
 
-    char* cur = menuMgr->unk70;
-    Struct_1415ef5b0_screen20* screen20 = (Struct_1415ef5b0_screen20*)(*(char**)&menuMgr->unk20); // src: GUESS (low) screen slot 0x20
+    char* cur = menuMgr->mainPage;
+    Struct_1415ef5b0_screen20* screen20 = (Struct_1415ef5b0_screen20*)(*(char**)&menuMgr->searchResultsPage); // src: GUESS (low) screen slot 0x20
     if (cur == (char*)screen20) {
         VCall10(screen20->unkD0);
         VCall10(screen20->unkE0);
     } else {
-        Struct_1415ee690* screen18 = (Struct_1415ee690*)menuMgr->unk18; // src: GUESS (low) screen slot 0x18
+        Struct_1415ee690* screen18 = (Struct_1415ee690*)menuMgr->homePage; // src: GUESS (low) screen slot 0x18
         if (cur == (char*)screen18) {
             VCall10(screen18->unkB0);
             VCall10(screen18->unkC0);
         }
     }
 
-    char** it = (char**)(*(void**)&menuMgr->unk90);
-    char** end = (char**)(*(void**)&menuMgr->unk98);
+    char** it = (char**)(*(void**)&menuMgr->overlaysBegin);
+    char** end = (char**)(*(void**)&menuMgr->overlaysEnd);
     for (; it != end; ++it) {
         Struct_1415ef5b0_item* item = (Struct_1415ef5b0_item*)*it;
         Struct_1415ef5b0_vtbl* vtbl = (Struct_1415ef5b0_vtbl*)item->unk00;

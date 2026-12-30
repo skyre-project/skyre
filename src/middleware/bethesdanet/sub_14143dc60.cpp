@@ -9,11 +9,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_14143dc60(Struct_141328320* self, char flags) {
     self->unk00 = bnet_Catalog_ListCategoryPathRequest_Base_vftable;
-    void (*v)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*v)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (v)
-        v(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        v(self->callback);
+    self->callback = 0;
+    bnet_TextBuffers_Clear((void**)&self->jsonWriter);
     bnet_Request_dtor_283c0((char*)self);
     if (flags & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x23040);

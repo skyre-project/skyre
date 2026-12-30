@@ -237,29 +237,29 @@ char* GFxTextFormat::sub_140d8e400(GFxTextFormatRecord* src /* src: GUESS (high)
     Struct_140d8e400_s* self /* src: GUESS (high) */ = (Struct_140d8e400_s*)this;
     GFxTextFormatRecord* s = src;  // src: GUESS (medium)
     self->RefCount = s->unk00;
-    GString_assign_fd1f0(&self->FontList_pData, &s->unk08);
-    self->FontList_pHeap = (unsigned long long)s->unk10;
-    GString_assign_fd1f0(&self->Url_pData, &s->unk18);
-    self->urlHeap = s->unk20;
+    GString_assign_fd1f0(&self->FontList_pData, &s->fontList);
+    self->FontList_pHeap = (unsigned long long)s->fontListHeap;
+    GString_assign_fd1f0(&self->Url_pData, &s->url);
+    self->urlHeap = s->urlHeap;
     // take a reference on the source's +0x28 object before releasing the destination's
-    if (char* r = (char*)s->unk28) {  // src: GUESS (medium)
+    if (char* r = (char*)s->imageDesc) {  // src: GUESS (medium)
         int rc = *(volatile int*)((Struct_140d8e400_r*)r)->refCount;  // src: GUESS (medium)
         rc++;
         *(volatile int*)((Struct_140d8e400_r*)r)->refCount = rc;
     }
     if ((self->pImageDesc))
         ((void (*)(void* p))GRefCountNTSImpl_Release)((self->pImageDesc));
-    self->pImageDesc = s->unk28;
-    if (s->unk30)
-        ++*(int*)s->unk30;
+    self->pImageDesc = s->imageDesc;
+    if (s->fontHandle)
+        ++*(int*)s->fontHandle;
     if (self->pFontHandle)
         ((void (*)(void* self))GFxFontHandle_Release)(self->pFontHandle);
-    self->pFontHandle = s->unk30;
-    self->Color = s->unk38;
-    self->LetterSpacing = s->unk3C;
-    self->FontSize = s->unk3E;
-    self->FormatFlags = s->unk40;
-    self->PresentMask = s->unk42;
+    self->pFontHandle = s->fontHandle;
+    self->Color = s->color;
+    self->LetterSpacing = s->letterSpacing;
+    self->FontSize = s->fontSize;
+    self->FormatFlags = s->formatFlags;
+    self->PresentMask = s->presentMask;
     return (char*)self;  // src: GUESS (low)
 }
 

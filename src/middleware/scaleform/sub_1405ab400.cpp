@@ -46,8 +46,8 @@ extern "C" long long sub_1405ab400(Struct_1405869a0* object /* src: GUESS (low) 
     if (namedEntry) {
         if (namedEntry->vf5()) {
             bpl = true;
-            for (unsigned i = 0; i < namedEntry->unkE0.size; ++i) {
-                Struct_1405ab400_v8* unk00 = (Struct_1405ab400_v8*)((Struct_1405ab400_data_el*)namedEntry->unkE0.data)[(size_t)i].entries;
+            for (unsigned i = 0; i < namedEntry->bundleEntries.size; ++i) {
+                Struct_1405ab400_v8* unk00 = (Struct_1405ab400_v8*)((Struct_1405ab400_data_el*)namedEntry->bundleEntries.data)[(size_t)i].entries;
                 // retail: ONE record at rsp+0x28 {u32 a, u32 b, BSString +8, BSString +0x18}; sub_1405891d0 / sub_14125ad10 read it through v14
                 struct {
                     unsigned v14[2];

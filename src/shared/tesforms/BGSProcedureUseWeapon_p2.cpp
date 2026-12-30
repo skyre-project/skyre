@@ -470,14 +470,14 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
     {
         unsigned flags = actor->actorState1.lifeState;
         unsigned st = flags >> 28;
-        int ps = data->unk30;
+        int ps = data->state;
         if (ps == 0x11) {
             if (((st - 2) & 0xfffffff5u) == 0 && st != 0xa) {
-                data->unk30 = 0x12;
-                data->unk3C = settingF((Struct_140491990_settingF_setting*)Setting_fAIUseWeaponAnimationTimeoutSeconds);
-            } else if (st == 0 || 0.0f >= data->unk3C) {
-                data->unk30 = 0xb;
-                *(unsigned int*)&data->unk3C = 0;
+                data->state = 0x12;
+                data->stateTimer = settingF((Struct_140491990_settingF_setting*)Setting_fAIUseWeaponAnimationTimeoutSeconds);
+            } else if (st == 0 || 0.0f >= data->stateTimer) {
+                data->state = 0xb;
+                *(unsigned int*)&data->stateTimer = 0;
             }
         } else if (ps == 0x12) {
             bool advance;
@@ -487,21 +487,21 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
                 advance = flags < 0x10000000u;
             if (advance) {
                 ++data->unk36;
-                data->unk30 = 0xa;
-                *(unsigned int*)&data->unk3C = 0;
-            } else if (0.0f >= data->unk3C) {
-                data->unk30 = 0xb;
-                *(unsigned int*)&data->unk3C = 0;
+                data->state = 0xa;
+                *(unsigned int*)&data->stateTimer = 0;
+            } else if (0.0f >= data->stateTimer) {
+                data->state = 0xb;
+                *(unsigned int*)&data->stateTimer = 0;
             }
         }
     }
 
     // ---- start condition (0x164)
     {
-        char* c = (char*)data->unk08;
+        char* c = (char*)data->location;
         if (!c || !((BGSAIWorldLocation*)c)->IsValid()) {
             ((void (*)(char*, long long*))(*(BGSProcedureUseWeapon_vtbl**)self)->InitExecState)((char*)self, (long long*)procedureContext);
-            c = (char*)data->unk08;
+            c = (char*)data->location;
             if (!c || !((BGSAIWorldLocation*)c)->IsValid()) {
                 BGSProcessContext_SetNodeFailed((char*)procedureContext);
                 return;
@@ -510,7 +510,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
     }
 
     // ---- resolve the weapon (0x1a6)
-    if (data->unk20 == nullptr && data->unk28 == 0) {
+    if (data->wantedObject == nullptr && data->wantedObjectType == 0) {
         Opaque_140491990_pk* pk = (Opaque_140491990_pk*)((Struct_140477f30_unk08*)(BGSProcedureBase_ParameterArray_GetParam((char*)&self->parameters, 1, pkgData)))->unk10;
         TESBoundObject* found = 0;
         bool haveKind = false;
@@ -554,7 +554,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             break;
         }
         case 2:
-            data->unk20 = 0;
+            data->wantedObject = 0;
             kind = PackageTarget_GetTargObjectType((char*)pk);
             haveKind = true;
             break;
@@ -577,12 +577,12 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             break;
         }
         if (haveKind) {
-            data->unk28 = kind;
+            data->wantedObjectType = kind;
         } else if (found) {
-            data->unk20 = found;
-            data->unk28 = TESPackage_GetObjectTypeFromForm((long long*)found);
+            data->wantedObject = found;
+            data->wantedObjectType = TESPackage_GetObjectTypeFromForm((long long*)found);
         }
-        if (data->unk20 == nullptr && data->unk28 == 0) {
+        if (data->wantedObject == nullptr && data->wantedObjectType == 0) {
             BGSProcessContext_SetNodeFailed((char*)procedureContext);
             return;
         }
@@ -604,7 +604,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
     ActionData ad;
 
     // ---- resolve the target (0x3a3)
-    BSPointerHandleManagerInterface_GetSmartPointer(&data->unk2C, (char**)&target);
+    BSPointerHandleManagerInterface_GetSmartPointer(&data->targetHandle, (char**)&target);
     if (!target) {
         ParamCtx pc;
         pc.actor = (char*)actor;
@@ -612,9 +612,9 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
         char* p = BGSProcedureBase_ParameterArray_GetParam((char*)&self->parameters, 2, pkgData);
         char* it = p ? p - 8 : 0;
         unsigned tmp54;
-        data->unk2C =
+        data->targetHandle =
             *((unsigned int* (*)(char*, unsigned int*, ParamCtx*))(*(const IAITarget_vtbl**)it)->GetObjectA)(it, &tmp54, &pc);  // class: GUESS (confidence: medium) (read, not recorded)
-        BSPointerHandleManagerInterface_GetSmartPointer(&data->unk2C, (char**)&target);
+        BSPointerHandleManagerInterface_GetSmartPointer(&data->targetHandle, (char**)&target);
         while (!target) {
             if (!(bool)((IAITarget*)it)->GetHasFurtherTargets()) {  // class: GUESS (confidence: medium) (read, not recorded)
                 BGSProcessContext_SetNodeFailed((char*)procedureContext);
@@ -622,30 +622,30 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             }
             ((IAITarget*)it)->GetCount();  // class: GUESS (confidence: medium) (read, not recorded)
             unsigned tmp58;
-            data->unk2C =
+            data->targetHandle =
                 *((unsigned int* (*)(char*, unsigned int*, ParamCtx*))(*(const IAITarget_vtbl**)it)->GetObjectA)(it, &tmp58, &pc);  // class: GUESS (confidence: medium) (read, not recorded)
-            BSPointerHandleManagerInterface_GetSmartPointer(&data->unk2C, (char**)&target);
+            BSPointerHandleManagerInterface_GetSmartPointer(&data->targetHandle, (char**)&target);
         }
     }
 
     // ---- 0x472
     {
-        unsigned h = data->unk2C;
+        unsigned h = data->targetHandle;
         proc->SetTarget(actor, &h);
     }
     {
-        char* c = (char*)data->unk08;
+        char* c = (char*)data->location;
         if (!((IAIWorldLocation*)c)->IsRefAt((void*)actor)) {  // class: GUESS (confidence: medium) (read, not recorded)
-            BGSProcedureTravelExecState* sp = (BGSProcedureTravelExecState*)data->unk18;
+            BGSProcedureTravelExecState* sp = (BGSProcedureTravelExecState*)data->travelState;
             if (!sp) {
                 BGSProcedureTreeExecStateFactory_DestroySafe(0);
                 BGSProcedureTravelExecState* created = 0;
                 AutoRegisterCreator* factory = (AutoRegisterCreator*)BSTScatterTable_Lookup_5d070((char*)BGSProcedureTreeExecStateFactory_QInstance(), (unsigned long long*)BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);
                 if (factory)
                     created = (BGSProcedureTravelExecState*)((char* (*)(char*))(*(const AutoRegisterCreator_vtbl**)factory)->Create)((char*)factory);
-                data->unk18 = created;
-                created->Init((BGSAIWorldLocationRefRadius*)data->unk08);
-                sp = (BGSProcedureTravelExecState*)data->unk18;
+                data->travelState = created;
+                created->Init((BGSAIWorldLocationRefRadius*)data->location);
+                sp = (BGSProcedureTravelExecState*)data->travelState;
             }
             bool running = false;
             if (sp) {
@@ -658,8 +658,8 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
                 running = (unsigned char)rec.result != 0;
             }
             if (!running) {
-                data->unk30 = 1;
-                *(unsigned int*)&data->unk3C = 0;
+                data->state = 1;
+                *(unsigned int*)&data->stateTimer = 0;
                 goto END;
             }
         }
@@ -692,28 +692,28 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
     }
 
     // ---- weapon kind dispatch (0x627; byte table 0x140493654)
-    kind = data->unk28;
+    kind = data->wantedObjectType;
     flag340 = 1;
     if (kind == 0 || kind == 0x12) {
         flag340 = 0;
     } else if (kind == 0xb || kind == 0xc || kind == 0x13 || kind == 0x14) {
-        if (!Actor_HasObjects(actor, data->unk20, kind, 1, 0, buf90)) {
+        if (!Actor_HasObjects(actor, data->wantedObject, kind, 1, 0, buf90)) {
             BGSProcessContext_SetNodeFailed((char*)procedureContext);
-            data->unk30 = 3;
+            data->state = 3;
             goto END;
         }
     } else {
-        data->unk30 = 2;
+        data->state = 2;
         goto END;
     }
 
     // ---- equip (0x65e)
     {
-        char* form = (char*)data->unk20;
+        char* form = (char*)data->wantedObject;
         if (form) {
             if (equipped != form) {
                 ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, actor, (long long)form, 0, 1, 0, 1, 0, 1, 0);
-                data->unk30 = 4;
+                data->state = 4;
                 goto END;
             }
         } else if (!TESPackage_FormMatchesPackageObjectType((long long*)equipped, kind)) {
@@ -721,7 +721,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             TESBoundObject* f = (TESBoundObject*)InventoryChanges_GetObjectbyPackObjType(inv, kind, &tmp28);
             if (f) {
                 ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, actor, (long long)f, 0, 1, 0, 1, 0, 1, 0);
-                data->unk30 = 4;
+                data->state = 4;
                 goto END;
             }
         }
@@ -741,7 +741,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
                 operator_delete_sized(ammo, 0x18);
             }
             if (actor->GetCurrentAmmo() == nullptr) {
-                data->unk30 = 0x10;
+                data->state = 0x10;
                 goto END;
             }
         }
@@ -781,7 +781,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
     AIProcess_SetMiddleHigh_PreventCombat((char*)proc, p14 ^ 1);
 
     // ---- shot counting (0xa11)
-    shots = data->unk34;
+    shots = data->shotsPerBurst;
     {
         bool count;  // reach 0xab7
         if (shots > 0) {
@@ -789,7 +789,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
         } else if (!weap && flag340) {
             count = false;  // 0xaae: shots <= 0
         } else {
-            data->unk34 = 1;
+            data->shotsPerBurst = 1;
             shots = 1;
             count = true;
             if (p5) {
@@ -811,21 +811,21 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
                 if (n > 0)
                     shots = n;
                 else
-                    shots = data->unk34;
-                data->unk34 = shots;
+                    shots = data->shotsPerBurst;
+                data->shotsPerBurst = shots;
                 count = shots > 0;
             }
         }
         if (count && !((short)data->unk36 < shots)) {
-            short bursts = (unsigned short)data->unk38 + 1;
-            data->unk38 = bursts;
-            *(unsigned int*)&data->unk34 = 0xffff;
+            short bursts = (unsigned short)data->burstCount + 1;
+            data->burstCount = bursts;
+            *(unsigned int*)&data->shotsPerBurst = 0xffff;
             unsigned char wt = weap ? weap->weaponData.animationType : 0;
             if (weap && (unsigned char)(wt - 7) <= 2 && (((unsigned char)(wt - 7)) & 0xfd) != 0 && !keepFiring &&
                 (int)bursts >= burstLimit) {
                 actor->DrawWeaponMagicHands(0);
                 ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, actor, (long long)weap, 0, 1, 0, 1, 0, 1, 0, 0);
-                *(unsigned int*)&data->unk3C = 0;
+                *(unsigned int*)&data->stateTimer = 0;
             } else if (p5) {
                 Struct_140491990_q10* pauseRangeFirstParam = (Struct_140491990_q10*)BGSProcedureBase_ParameterArray_GetParam(params, 9, pkgData);
                 Struct_140491990_q10* pauseRangeSecondParam = (Struct_140491990_q10*)BGSProcedureBase_ParameterArray_GetParam(params, 0xa, pkgData);
@@ -833,7 +833,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
                 float m = pauseRangeSecondParam->floatSetting;
                 float hi = a > m ? a : m;  // maxss xmm1,[pauseRangeSecondParam+0x10]
                 float lo = a < m ? a : m;  // minss xmm0,[pauseRangeSecondParam+0x10]
-                data->unk3C = BSRandom_Float(lo, hi);
+                data->stateTimer = BSRandom_Float(lo, hi);
             }
         }
     }
@@ -852,11 +852,11 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
     }
 
     {
-        unsigned k = data->unk28;
+        unsigned k = data->wantedObjectType;
         if (k == 0x12) {
             if (weap) {
                 ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, actor, (long long)weap, 0, 1, 0, 1, 0, 1, 0, 0);
-                data->unk30 = 4;
+                data->state = 4;
                 goto END;
             }
         } else if (!weap) {
@@ -864,7 +864,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             unsigned tmp24 = 0;
             void** entry = 0;
             char* form = 0;
-            TESBoundObject* wanted = (TESBoundObject*)data->unk20;
+            TESBoundObject* wanted = (TESBoundObject*)data->wantedObject;
             if (wanted) {
                 entry = InventoryChanges_GetInventoryItem((long long)inv, wanted, 0);
                 if (entry)
@@ -881,17 +881,17 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
                 InventoryEntryData_dtor(entry);
                 operator_delete_sized(entry, 0x18);
             }
-            data->unk30 = 4;
+            data->state = 4;
             goto END;
         }
     }
 
     // ---- 0xd2d: ready to fire?
-    flag340 = (0.0f >= data->unk3C) ? 1 : 0;
+    flag340 = (0.0f >= data->stateTimer) ? 1 : 0;
     hit = flag340;
     if (flag340) {
         if (!keepFiring) {
-            if ((int)(short)data->unk38 >= burstLimit) {
+            if ((int)(short)data->burstCount >= burstLimit) {
                 BGSProcessContext_SetNodeSucceeded(procedureContext);
                 goto END;
             }
@@ -899,7 +899,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
         if (target) {
             flag340 = proc->AimAtTarget(actor, target, 0, settingF((Struct_140491990_settingF_setting*)Setting_fAIUseWeaponToleranceDegrees) * deg2rad);
             if (!flag340) {
-                data->unk30 = 5;
+                data->state = 5;
                 hit = 0;
                 goto L10a6;
             }
@@ -909,7 +909,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
             if (fc && target) {
                 flag340 = ((IAIWorldLocation*)fc)->IsRefAt((void*)target);  // class: GUESS (confidence: medium) (read, not recorded)
                 if (!flag340) {
-                    data->unk30 = 6;
+                    data->state = 6;
                     hit = 0;
                     goto L10a6;
                 }
@@ -974,7 +974,7 @@ void BGSProcedureUseWeapon::ProcessHigh(Struct_140491770* procedureContext /* sr
                     }
                     if (blocked) {
                         hit = 0;
-                        data->unk30 = 7;
+                        data->state = 7;
                         AIProcess_SetScriptHeadtrackTarget((char*)proc, (char*)cand);
                         releaseRefr((char*)ref);
                         goto L10a6;
@@ -994,7 +994,7 @@ L10a6:
             AIProcess_SetHigh_DetectAlert((char*)proc, 1);
         else
             AIProcess_SetHigh_FistsDrawn((char*)proc, 1);
-        data->unk30 = 8;
+        data->state = 8;
         goto END;
     }
 
@@ -1003,11 +1003,11 @@ L10a6:
         AIProcess_SetAttackSpeedMultiplier(proc, 0);
         if (target)
             proc->AimAtTarget(actor, target, 0, settingF((Struct_140491990_settingF_setting*)Setting_fAIUseWeaponToleranceDegrees) * deg2rad);
-        float t = data->unk3C - ((Struct_140491990_unk00*)procedureContext->params)->frameDelta;
-        data->unk3C = t;
+        float t = data->stateTimer - ((Struct_140491990_unk00*)procedureContext->params)->frameDelta;
+        data->stateTimer = t;
         if (!(t > 0.0f)) {
-            BGSProcedureTreeExecStateFactory_DestroySafe(data->unk18);
-            data->unk18 = 0;
+            BGSProcedureTreeExecStateFactory_DestroySafe(data->travelState);
+            data->travelState = 0;
         }
         goto END;
     }
@@ -1032,10 +1032,10 @@ L10a6:
                 void* action = BGSDefaultObjectManager_GetDefaultObject(0x31);
                 actionInit(&ad, (char*)actor, action, 0);
                 if (TESActionData_Process((char*)&ad)) {
-                    data->unk3C = 2.0f;
-                    data->unk30 = 9;
+                    data->stateTimer = 2.0f;
+                    data->state = 9;
                 } else {
-                    data->unk30 = 0xb;
+                    data->state = 0xb;
                 }
                 actionDestroy(&ad);
             } else if (st == 0xa && !p15) {
@@ -1043,10 +1043,10 @@ L10a6:
                 void* action = BGSDefaultObjectManager_GetDefaultObject((int)st + 0x29);
                 actionInit(&ad, (char*)actor, action, 0);
                 if (TESActionData_Process((char*)&ad)) {
-                    data->unk3C = settingF((Struct_140491990_settingF_setting*)Setting_fAIUseWeaponAnimationTimeoutSeconds);
-                    data->unk30 = 0x11;
+                    data->stateTimer = settingF((Struct_140491990_settingF_setting*)Setting_fAIUseWeaponAnimationTimeoutSeconds);
+                    data->state = 0x11;
                 } else {
-                    data->unk30 = 0xb;
+                    data->state = 0xb;
                 }
                 actionDestroy(&ad);
             }
@@ -1075,8 +1075,8 @@ L10a6:
                     float roll = (float)(long long)(unsigned long long)r * (100.0f / 4294967296.0f);  // 0x1418d2638
                     if (!(roll > chance)) {
                         ReturnFalse_9fa40((char*)actor, 1);
-                        data->unk3C = 1.2f;
-                        data->unk30 = 0xc;
+                        data->stateTimer = 1.2f;
+                        data->state = 0xc;
                         goto END;
                     }
                 }
@@ -1186,15 +1186,15 @@ L10a6:
         if (p16 && arr.size == 0) {
             void* action = BGSDefaultObjectManager_GetDefaultObject(0x46);
             char* tref = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer(&data->unk2C, &tref);
+            BSPointerHandleManagerInterface_GetSmartPointer(&data->targetHandle, &tref);
             actionInit(&ad, (char*)actor, action, tref);
             unsigned char failed;
             if (TESActionData_Process((char*)&ad)) {
                 failed = 0;
                 keepTrying = 0;
                 flag340 = 1;
-                data->unk3C = settingF((Struct_140491990_settingF_setting*)Setting_fAIUseWeaponAnimationTimeoutSeconds);
-                data->unk30 = 0x11;
+                data->stateTimer = settingF((Struct_140491990_settingF_setting*)Setting_fAIUseWeaponAnimationTimeoutSeconds);
+                data->state = 0x11;
             } else {
                 failed = 1;
             }
@@ -1233,14 +1233,14 @@ L10a6:
                         int id = ((((Struct_140491990_item*)item)->flags >> 2) & 1) ? 0x46 : 0x31;
                         void* action = BGSDefaultObjectManager_GetDefaultObject(id);
                         char* tref = 0;
-                        BSPointerHandleManagerInterface_GetSmartPointer(&data->unk2C, &tref);
+                        BSPointerHandleManagerInterface_GetSmartPointer(&data->targetHandle, &tref);
                         actionInit(&ad, (char*)actor, action, tref);
                         BSFixedString_assign_b11e0((char**)((char*)&ad + 0x28), (char**)&((BGSAttackData*)item)->event.data);
                         if (TESActionData_Process((char*)&ad)) {
                             keepTrying = 0;
                             flag340 = 1;
-                            data->unk3C = settingF((Struct_140491990_settingF_setting*)Setting_fAIUseWeaponAnimationTimeoutSeconds);
-                            data->unk30 = 0x11;
+                            data->stateTimer = settingF((Struct_140491990_settingF_setting*)Setting_fAIUseWeaponAnimationTimeoutSeconds);
+                            data->state = 0x11;
                         }
                         actionDestroy(&ad);
                         if (tref)
@@ -1270,10 +1270,10 @@ L10a6:
         // 0x1b0c
         if (!flag340) {
             if (actor->IsBlocking()) {
-                data->unk30 = 0xe;
+                data->state = 0xe;
                 actor->actorState2.weaponState &= 0xfffffeffu;
             } else {
-                data->unk30 = 0xf;
+                data->state = 0xf;
             }
         }
         {

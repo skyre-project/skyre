@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140d0baa0_o) == 0x18, "Struct_140d0baa0_o layout");
 extern "C" void GASFunctionRefBase_SetLocalFrame(GFxValueTaggedSlot*, void*, unsigned char);  // 140d17890
 extern "C" unsigned char* sub_140d0baa0(GASValue* self, GASFunctionRef* src) {
     self->T = 8;
-    GFxValueTaggedSlot* slot = (GFxValueTaggedSlot*)&self->unk08;
+    GFxValueTaggedSlot* slot = (GFxValueTaggedSlot*)&self->payload;
     slot->type = 0;
     Struct_140d0baa0_o* o = (Struct_140d0baa0_o*)src->Function;
     *(void**)&slot->objectInterface = o;

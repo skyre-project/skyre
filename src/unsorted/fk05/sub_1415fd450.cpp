@@ -120,12 +120,12 @@ extern "C" void sub_1415fd450(UI_homePage* self, UIEvent* uiEvent /* src: GUESS 
         if (list) {
             long long data = CallGetSelectedData(list);
             if (data) {
-                UIPageManager_NavigateToPage_ee420(self->unk60, 1, data, 0);
+                UIPageManager_NavigateToPage_ee420(self->pageHost, 1, data, 0);
             } else {
                 void* label = CallGetSelectedLabel(list);
                 uintptr_t arg4 = 0;
                 *(volatile char*)&arg4 = 0;
-                UIPageManager_OpenSearchResults(self->unk60, 0, label, (void*)arg4);
+                UIPageManager_OpenSearchResults(self->pageHost, 0, label, (void*)arg4);
             }
             SendMarketplaceEvent_c1cc0(3, "UIMenuOK", 0, 0);
         }
@@ -135,17 +135,17 @@ extern "C" void sub_1415fd450(UI_homePage* self, UIEvent* uiEvent /* src: GUESS 
             if (target)
                 UI_Button3_Activate((UIButtonControl*)target);
         } else if (type == 0xE) {
-            int curIdx = (self->unk68);
+            int curIdx = (self->selectedListIndex);
             int newIdx = uiEvent->index;
             if (uiEvent->subType == 2) {
                 if (curIdx != newIdx) {
                     void* oldList = ((void***)((*(uintptr_t*)&self->scrollingLists.data)))[(unsigned)curIdx];
                     (*(void (**)(void*, bool))(*(uintptr_t*)oldList + 0xC0))(oldList, false);
                     unsigned next = uiEvent->index;
-                    self->unk68 = next;
+                    self->selectedListIndex = next;
                     void* newList = ((void***)((*(uintptr_t*)&self->scrollingLists.data)))[next];
                     (*(void (**)(void*, bool))(*(uintptr_t*)newList + 0xC0))(newList, true);
-                    curIdx = (self->unk68);
+                    curIdx = (self->selectedListIndex);
                 }
                 void* activeList = ((void***)((*(uintptr_t*)&self->scrollingLists.data)))[(unsigned)curIdx];
                 CallScrollUp(activeList);
@@ -154,10 +154,10 @@ extern "C" void sub_1415fd450(UI_homePage* self, UIEvent* uiEvent /* src: GUESS 
                     void* oldList = ((void***)((*(uintptr_t*)&self->scrollingLists.data)))[(unsigned)curIdx];
                     (*(void (**)(void*, bool))(*(uintptr_t*)oldList + 0xC0))(oldList, false);
                     unsigned next = uiEvent->index;
-                    self->unk68 = next;
+                    self->selectedListIndex = next;
                     void* newList = ((void***)((*(uintptr_t*)&self->scrollingLists.data)))[next];
                     (*(void (**)(void*, bool))(*(uintptr_t*)newList + 0xC0))(newList, true);
-                    curIdx = (self->unk68);
+                    curIdx = (self->selectedListIndex);
                 }
                 void* activeList = ((void***)((*(uintptr_t*)&self->scrollingLists.data)))[(unsigned)curIdx];
                 CallScrollDown(activeList);

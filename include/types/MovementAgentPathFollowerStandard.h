@@ -84,9 +84,9 @@ struct MovementAgentPathFollowerStandard {
     uint64_t turnToAngleState;                // 60  std::uint64_t  // src: FO4_PDB +0x60 (old: unk60)
     unsigned char _pad_68[0x18];
     uint64_t followPathToParameterState;      // 80  std::uint64_t  // src: FO4_PDB +0x80 (old: unk80)
-    uint32_t unk88;                           // 88  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
+    uint32_t followerState;                   // 88  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: low) (path follower state made current when a target is set)
     unsigned char _pad_8C[0x4];
-    uint64_t unk90;                           // 90  std::uint64_t
+    uint64_t pathNodes;                       // 90  std::uint64_t  // src: GUESS (confidence: medium) (array of path nodes indexed by node and segment)
     unsigned char _pad_98[0x8];
     int32_t unkA0;                            // A0  std::int32_t
     unsigned char _pad_A4[0x1C];
@@ -94,14 +94,14 @@ struct MovementAgentPathFollowerStandard {
     uint32_t parameterReachedFunctorParameter; // C8  std::uint32_t  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerStandard::ParameterReachedFunctor.fParameter (zeroed after the first functor; set to the halfway parameter when starting to move)
     unsigned char _pad_CC[0x4];
     void* goalReachedFunctor;                 // D0  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerStandard::GoalReachedFunctor (same functor built second in the constructor and saved second in SaveGame)
-    uint32_t unkD8;                           // D8  std::uint32_t
+    uint32_t goalReachedParameter;            // D8  std::uint32_t  // src: GUESS (confidence: medium) (parameter of the goal functor, set from the next action parameter)
     unsigned char _pad_DC[0x4];
     void* stoppedMovingFunctor;               // E0  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerStandard::StoppedMovingFunctor (same functor built third and passed when waiting for a path update)
-    float unkE8;                              // E8
+    float lastMovementEulerX;                 // E8  // src: GUESS (confidence: medium) (first part of the zero angle vector, saved before Y)
     float lastMovementEulerY;                 // EC  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerStandard::LastMovementEuler.y (second part of the zero vector passed to the keep last direction state)
-    float unkF0;                              // F0
-    float unkF4;                              // F4
-    float unkF8;                              // F8
+    float lastMovementEulerZ;                 // F0  // src: GUESS (confidence: medium) (third part of the angle vector, set from a heading sum)
+    float lastPointOnPathX;                   // F4  // src: GUESS (confidence: medium) (first part of the infinity point, position is subtracted from it)
+    float lastPointOnPathY;                   // F8  // src: GUESS (confidence: medium) (second part of the infinity point, stands before the Z part)
     float lastPointOnPathZ;                   // FC  // src: FO4_PDB (confidence: high) MovementAgentPathFollowerStandard::LastPointOnPath.z (third part of the infinity point in the constructor)
     float lastParameter;                      // 100  // src: FO4_PDB +0x100 (old: unk100)
     uint32_t myID;                            // 104  std::uint32_t  // src: FO4_PDB +0x104 (old: unk104)
@@ -212,19 +212,19 @@ static_assert(offsetof(MovementAgentPathFollowerStandard, __vftable_IMovementHan
 static_assert(offsetof(MovementAgentPathFollowerStandard, playIdleState) == 0x48, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, turnToAngleState) == 0x60, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, followPathToParameterState) == 0x80, "MovementAgentPathFollowerStandard layout");
-static_assert(offsetof(MovementAgentPathFollowerStandard, unk88) == 0x88, "MovementAgentPathFollowerStandard layout");
-static_assert(offsetof(MovementAgentPathFollowerStandard, unk90) == 0x90, "MovementAgentPathFollowerStandard layout");
+static_assert(offsetof(MovementAgentPathFollowerStandard, followerState) == 0x88, "MovementAgentPathFollowerStandard layout");
+static_assert(offsetof(MovementAgentPathFollowerStandard, pathNodes) == 0x90, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, unkA0) == 0xA0, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, parameterReachedFunctor) == 0xC0, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, parameterReachedFunctorParameter) == 0xC8, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, goalReachedFunctor) == 0xD0, "MovementAgentPathFollowerStandard layout");
-static_assert(offsetof(MovementAgentPathFollowerStandard, unkD8) == 0xD8, "MovementAgentPathFollowerStandard layout");
+static_assert(offsetof(MovementAgentPathFollowerStandard, goalReachedParameter) == 0xD8, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, stoppedMovingFunctor) == 0xE0, "MovementAgentPathFollowerStandard layout");
-static_assert(offsetof(MovementAgentPathFollowerStandard, unkE8) == 0xE8, "MovementAgentPathFollowerStandard layout");
+static_assert(offsetof(MovementAgentPathFollowerStandard, lastMovementEulerX) == 0xE8, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, lastMovementEulerY) == 0xEC, "MovementAgentPathFollowerStandard layout");
-static_assert(offsetof(MovementAgentPathFollowerStandard, unkF0) == 0xF0, "MovementAgentPathFollowerStandard layout");
-static_assert(offsetof(MovementAgentPathFollowerStandard, unkF4) == 0xF4, "MovementAgentPathFollowerStandard layout");
-static_assert(offsetof(MovementAgentPathFollowerStandard, unkF8) == 0xF8, "MovementAgentPathFollowerStandard layout");
+static_assert(offsetof(MovementAgentPathFollowerStandard, lastMovementEulerZ) == 0xF0, "MovementAgentPathFollowerStandard layout");
+static_assert(offsetof(MovementAgentPathFollowerStandard, lastPointOnPathX) == 0xF4, "MovementAgentPathFollowerStandard layout");
+static_assert(offsetof(MovementAgentPathFollowerStandard, lastPointOnPathY) == 0xF8, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, lastPointOnPathZ) == 0xFC, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, lastParameter) == 0x100, "MovementAgentPathFollowerStandard layout");
 static_assert(offsetof(MovementAgentPathFollowerStandard, myID) == 0x104, "MovementAgentPathFollowerStandard layout");

@@ -97,7 +97,7 @@ long long CombatBehaviorTreeCreateContextNode2::Enter_ba5d0(char* ctx /* src: GU
     Struct_14055f110* entry = (Struct_14055f110*)ByteBuffer_ReserveAdvance(ctx, &newSlot, 0x10);  // src: GUESS (low)
     char* dstSlot;  // src: GUESS (low)
     if (*(char**)entry)
-        dstSlot = **(char***)entry + entry->unk08;
+        dstSlot = **(char***)entry + entry->offset;
     else
         dstSlot = 0;
     *(P16*)dstSlot = slot;

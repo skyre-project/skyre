@@ -52,21 +52,21 @@ extern "C" void* DefaultAllocator_Allocate(void*, unsigned long long);  // 140ce
 
 // body: MUDCRAB (unmapped/support/FreeFunction_4ea810.cpp)
 extern "C" NavSearchNodePage* sub_1404ea810(Struct_14021fd70* self) {
-    if (!self->unk10 || self->unk20 == (char*)((Struct_1404ea810_unk10*)self->unk10)->nextPage) {
+    if (!self->lastPage || self->nextFreeSlot == (char*)((Struct_1404ea810_unk10*)self->lastPage)->nextPage) {
         // the current page is full or missing: reuse a recycled page or allocate one, then append it to the page list
-        Struct_1404ea810_page* block = (Struct_1404ea810_page*)self->unk18;
+        Struct_1404ea810_page* block = (Struct_1404ea810_page*)self->freePages;
         if (block) {
-            self->unk18 = *(void**)&block->nextPage;
+            self->freePages = *(void**)&block->nextPage;
         } else {
             block = (Struct_1404ea810_page*)DefaultAllocator_Allocate(self, 0xc008);
         }
-        ((BlockList_1404ea810*)&self->unk00)->Append(block);
-        self->unk10 = block;
-        self->unk20 = block;
-        if (self->unk28 == 0) self->unk28 = block;
+        ((BlockList_1404ea810*)&self->firstPage)->Append(block);
+        self->lastPage = block;
+        self->nextFreeSlot = block;
+        if (self->firstElement == 0) self->firstElement = block;
     }
-    Struct_1404ea810_page* page = (Struct_1404ea810_page*)self->unk20;  // src: GUESS (medium) (current slot pointer)
-    self->unk30 = self->unk30 + 1;  // allocation count
-    self->unk20 = &page->remainingNodes;
+    Struct_1404ea810_page* page = (Struct_1404ea810_page*)self->nextFreeSlot;  // src: GUESS (medium) (current slot pointer)
+    self->elementCount = self->elementCount + 1;  // allocation count
+    self->nextFreeSlot = &page->remainingNodes;
     return (NavSearchNodePage*)page;
 }

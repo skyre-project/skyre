@@ -135,20 +135,20 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
     SKD_FN(1415eaa20);
     Str* text /* src: GUESS (high) */ = (Str*)text__p;
     if (reset) {
-        float a = this->unkA8;
-        (*(u32*)&this->unkA8) = 0;
-        (this->unkAC) = a;
-        this->unkB0 = 0;
-        (*(u64*)&this->unkB4) = 3;
-        (*(u64*)&this->unkBC) = 0;
-        this->unkC8 = 0;
-        float c = this->unkD0;
-        this->unkD0 = 0.6f;
-        (this->unkD4) = c;
-        (*(float*)&this->unkD8) = 0.6f;
-        (*(u64*)&this->unkDC) = 3;
-        (*(u64*)&this->unkE4) = 0;
-        char* btn = (char*)this->unk80;
+        float a = this->scrollOffset;
+        (*(u32*)&this->scrollOffset) = 0;
+        (this->scrollFrom) = a;
+        this->scrollTo = 0;
+        (*(u64*)&this->scrollCurve) = 3;
+        (*(u64*)&this->scrollElapsed) = 0;
+        this->scrollIndex = 0;
+        float c = this->brightness;
+        this->brightness = 0.6f;
+        (this->brightnessFrom) = c;
+        (*(float*)&this->brightnessTo) = 0.6f;
+        (*(u64*)&this->brightnessCurve) = 3;
+        (*(u64*)&this->brightnessElapsed) = 0;
+        char* btn = (char*)this->downButton;
         float bb = F_(float, btn, 0x18), bt = F_(float, btn, 0x10);
         float y = (this->bottom) - (bb - bt) * (g_MenuManager_UpdateViewportLayout_float + 1.0f) * 0.5f;
         float x = (this->left);
@@ -164,7 +164,7 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
             VF(btn, 0x38, void(char*, float, float))(btn, x, y);
         }
     }
-    (*(float*)&this->unkC4) = 250.0f;
+    (*(float*)&this->scrollStep) = 250.0f;
     {
         LStr out;
         out.size = 0;
@@ -200,14 +200,14 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
             while (legal[l]);
             std_string_append_14530(&out, legal, l);
         }
-        UI_MarkdownText_SetText(this->unk58, out.c_str());
-        char* md = (char*)this->unk58;
+        UI_MarkdownText_SetText(this->markdownText, out.c_str());
+        char* md = (char*)this->markdownText;
         float total = 0.0f;
         for (long long k = (F_(char*, md, 0x60) - F_(char*, md, 0x58)) / 0x58, i = 0; k; --k, ++i) {
             Struct_1415eaa20_line* line = (Struct_1415eaa20_line*)(F_(char*, md, 0x58) + i * 0x58);
             total += (line->bottom - line->top) + 40.0f;
         }
-        this->unkCC = total;
+        this->contentHeight = total;
         Rect rc;
         rc.l = (*(float*)((char*)this + offsetof(DescriptionBox, left))) + 50.0f;
         rc.r = (*(float*)((char*)this + offsetof(DescriptionBox, right))) - 50.0f;
@@ -229,7 +229,7 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
             rc.t = h;
             rc.r = w;
             rc.b = h - 480.0f;
-            char* img = (char*)this->unk70;
+            char* img = (char*)this->bottomShade;
             if (Is(img, vtbl_141b59880)) {
                 F_(float, img, 0xc) = 10.0f;
                 F_(float, img, 0x10) = h;
@@ -245,7 +245,7 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
             rc.t = 0.0f;
             rc.r = w;
             rc.b = 480.0f;
-            char* img = (char*)this->unk78;
+            char* img = (char*)this->topShade;
             if (Is(img, vtbl_141b59880)) {
                 F_(float, img, 0xc) = 10.0f;
                 F_(float, img, 0x10) = 0.0f;
@@ -255,7 +255,7 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
                 VF(img, 0x40, void(char*, Rect*))(img, &rc);
             }
         }
-        Struct_1415eaa20_tf* tf = (Struct_1415eaa20_tf*)this->unkA0;
+        Struct_1415eaa20_tf* tf = (Struct_1415eaa20_tf*)this->tagField;
         if (Is(tf, vtbl_141b59a38)) {
             for (u64 i = 0; i < (u64)(((char**)tf->tagsEnd - (char**)tf->tagsBegin)); ++i) {
                 char* child = ((char**)tf->tagsBegin)[i];
@@ -299,7 +299,7 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
             }
             copy.cap = cap;
             copy.size = sz;
-            UI_element* parent = (UI_element*)(this->unkA0);
+            UI_element* parent = (UI_element*)(this->tagField);
             const char* txt = copy.c_str();
             UI_tag* m = (UI_tag*)MMAlloc(0x68);
             UI_tag* tag = m ? (UI_tag*)UI_tag_ctor(m, parent) : 0;  // src: GUESS (confidence: medium) (read off the code: tag -> UI_tag)
@@ -326,22 +326,22 @@ void DescriptionBox::SetContent(void* text__p, char** tags /* src: GUESS (high) 
             }
         }
         {
-            TagField* t = (TagField*)this->unkA0;
-            float need = ((*(float*)((char*)t + offsetof(TagField, bottom))) - (*(float*)((char*)t + offsetof(TagField, top)))) + this->unkCC;
+            TagField* t = (TagField*)this->tagField;
+            float need = ((*(float*)((char*)t + offsetof(TagField, bottom))) - (*(float*)((char*)t + offsetof(TagField, top)))) + this->contentHeight;
             float avail = (*(float*)((char*)this + offsetof(DescriptionBox, bottom))) - (*(float*)((char*)this + offsetof(DescriptionBox, top)));
             float extra = need >= avail ? (need - avail) + 250.0f : 0.0f;
-            this->unkEC = extra > 0.0f;
+            this->canScrollDown = extra > 0.0f;
         }
-        char* b = (char*)this->unk90;
+        char* b = (char*)this->upButton;
         if (Is(b, vtbl_141b59cc8))
             F_(bool, b, 8) = false;
         else
             VF(b, 0x28, void(char*, bool))(b, false);
-        b = (char*)this->unk80;
+        b = (char*)this->downButton;
         if (Is(b, vtbl_141b59cc8))
-            F_(bool, b, 8) = this->unkEC;
+            F_(bool, b, 8) = this->canScrollDown;
         else
-            VF(b, 0x28, void(char*, bool))(b, this->unkEC);
+            VF(b, 0x28, void(char*, bool))(b, this->canScrollDown);
         DescriptionBox_UpdateStyle(this);
     }
     text->Free();

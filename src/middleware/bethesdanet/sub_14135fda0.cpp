@@ -8,10 +8,10 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 
 extern "C" void sub_14135fda0(Struct_141328320* rcx) {
     rcx->unk00 = bnet_Mods_ListCategoriesRequest_Base_vftable;
-    void (*fn)(void*) = *(void (**)(void*))(&rcx->unk23030);
+    void (*fn)(void*) = *(void (**)(void*))(&rcx->callbackDeleter);
     if (fn)
-        fn(rcx->unk23028);
-    rcx->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&rcx->unk21FB8);
+        fn(rcx->callback);
+    rcx->callback = 0;
+    bnet_TextBuffers_Clear((void**)&rcx->jsonWriter);
     return bnet_Request_dtor_283c0((char*)rcx);
 }

@@ -59,20 +59,20 @@ IAllocatorFunctor::~IAllocatorFunctor() {
 }  // namespace
 extern "C" void sub_14124e290(Struct_14124b080* self /* src: GUESS (medium) */) {
     uint32_t i = 0;  // src: GUESS (medium) outer loop index
-    uint32_t count = self->unk20;  // src: GUESS (medium) entry count at +0x20
+    uint32_t count = self->cutVertexCount;  // src: GUESS (medium) entry count at +0x20
     if (!count)
         return;
     do {
-        Struct_14124e290_itemA* itemA = (Struct_14124e290_itemA*)((uint8_t**)self->unk10)[i];  // src: GUESS (medium) entry array at +0x10
+        Struct_14124e290_itemA* itemA = (Struct_14124e290_itemA*)((uint8_t**)self->cutVertices)[i];  // src: GUESS (medium) entry array at +0x10
         if (itemA->unk02) {
             uint32_t j = 0;  // src: GUESS (medium) inner loop index
             if (count) {
                 do {
-                    Struct_14124e290_itemB* itemB = (Struct_14124e290_itemB*)((uint8_t**)self->unk10)[j];  // src: GUESS (medium) inner entry
+                    Struct_14124e290_itemB* itemB = (Struct_14124e290_itemB*)((uint8_t**)self->cutVertices)[j];  // src: GUESS (medium) inner entry
                     if (!itemB->unk06 && (itemB->unk03 || itemB->unk04)) {
                         if (BSNavmeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(self, itemA, itemB)) {
                             char* created = BSNavmeshObstacleCutter_CreateEdge(self, itemA, itemB, 0);  // src: GUESS (low) new entry from pair
-                            Struct_14124e290_arr* arr = (Struct_14124e290_arr*)&self->unk28;  // src: GUESS (medium) BSTArray at +0x28
+                            Struct_14124e290_arr* arr = (Struct_14124e290_arr*)&self->edges;  // src: GUESS (medium) BSTArray at +0x28
                             unsigned idx;  // src: GUESS (medium) index returned by array insert
                             {
                                 IAllocatorFunctor func(vtbl_1417e16e8, (char*)arr);
@@ -83,7 +83,7 @@ extern "C" void sub_14124e290(Struct_14124b080* self /* src: GUESS (medium) */) 
                         }
                     }
                     ++j;
-                    count = self->unk20;
+                    count = self->cutVertexCount;
                 } while (j < count);
             }
         }

@@ -192,9 +192,9 @@ extern "C" void sub_140dca300(GASTextFormatObject* self, GASStringContext* strin
             GASStringNode_ReleaseNode(node);
         GASValue_dtor(&arrayValue);
         if (arrayObject) {
-            int c = arrayObject->unk10;
+            int c = arrayObject->refCount;
             if (c & 0x3ffffff) {
-                arrayObject->unk10 = c - 1;
+                arrayObject->refCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)arrayObject);
             }
         }

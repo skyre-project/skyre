@@ -36,9 +36,9 @@ extern "C" GASValueGuard* sub_140d0c0e0(GASValueGuard* self, GASValue* value) {
     if (oldBuffer)
         GRefCountNTSImpl_Release(oldBuffer);
     if (value->T == 7) {
-        if (self->pEnv && value->unk08) {
+        if (self->pEnv && value->payload) {
             void* poot = sub_140d27d70_v((char*)self->pEnv);
-            Struct_140d0c0e0_v6* character = (Struct_140d0c0e0_v6*)GFxCharacterHandle_ResolveCharacter(value->unk08, poot);
+            Struct_140d0c0e0_v6* character = (Struct_140d0c0e0_v6*)GFxCharacterHandle_ResolveCharacter(value->payload, poot);
             *(void**)&self->pChar = character;
             ++character->unk08;
             return self;

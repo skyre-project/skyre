@@ -119,24 +119,24 @@ extern "C" void sub_1415e6640(UI_bottomBar* self, const char* label, int imageId
         resetText((char*)text);
         text->fontSize = 55.0f;
     }
-    if (text->unkE0 != 1) {
+    if (text->isUpperCase != 1) {
         resetText((char*)text);
-        text->unkE0 = 1;
+        text->isUpperCase = 1;
     }
     if (text->unkBA) {
         resetText((char*)text);
         *(unsigned short*)&text->unkB9 = 0;  // src: GUESS (confidence: medium) (read off the code: member unsigned short* (cast view of the UI_Text3 member unkB9))
     }
-    UI_Text3* curChild = button->unk68;  // src: GUESS (medium) (current child slot of the button)
+    UI_Text3* curChild = button->label;  // src: GUESS (medium) (current child slot of the button)
     if ((char*)curChild != (char*)text) {
         if (curChild) {
             ((void (*)(void*, void*))(*(UI_Button3_vtbl**)button)->vfD)(button, curChild);  // retail: rdx = old child [obj+0x68] (cmp/test before the call)
-            void** prevChild = (void**)button->unk68;  // src: GUESS (medium) (child detached above)
+            void** prevChild = (void**)button->label;  // src: GUESS (medium) (child detached above)
             if (prevChild) ((PolymorphicObject*)prevChild)->DeletingDtor(1);
         }
-        button->unk68 = text;
+        button->label = text;
         text->vf9(button);
-        button->SetState((unsigned int)button->unk64);
+        button->SetState((unsigned int)button->state);
     }
     UI_image3* image;  // src: GUESS (high) (UI_image3 allocated below)
     block = mmAlloc(0xb8);
@@ -154,7 +154,7 @@ extern "C" void sub_1415e6640(UI_bottomBar* self, const char* label, int imageId
             break;
         }
     }
-    image->unkB0 = imageDef;
+    image->picture = imageDef;
     float defW = 50.0f, defH = 50.0f;  // src: GUESS (medium) (default size when no definition)
     if (imageDef) {
         defH = imageDef->height;
@@ -168,7 +168,7 @@ extern "C" void sub_1415e6640(UI_bottomBar* self, const char* label, int imageId
     rect.h = defH;
     image->vf8(&rect);
     if (*(void***)button == vtbl_141b59cc8) {
-        if (button->unk68) labelWidth = vc<float, 0x58>(button->unk68);
+        if (button->label) labelWidth = vc<float, 0x58>(button->label);
         Struct_1415e6640_im* im = (Struct_1415e6640_im*)button->image3;
         if (im) labelWidth += im->right - im->left;
     } else {

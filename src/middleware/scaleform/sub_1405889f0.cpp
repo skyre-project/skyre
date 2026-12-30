@@ -100,23 +100,23 @@ extern "C" void** sub_1405889f0(void** dest /* src: GUESS (medium) */, const cha
         if (isalpha(t)) {
             if (t == 'B') {
                 SP sp;
-                take(&sp, (const SP*)&rec->unkB8);
+                take(&sp, (const SP*)&rec->bannerImage);
                 std_shared_ptr_assign_8eec0(dest, &sp);
                 release(sp.c);
             } else if (t == 'P') {
                 SP sp;
-                take(&sp, (const SP*)&rec->unkA8);
+                take(&sp, (const SP*)&rec->previewImage);
                 std_shared_ptr_assign_8eec0(dest, &sp);
                 release(sp.c);
                 if (!(*dest && (*(char (**)(void*))(*(char**)*dest))(*dest))) {
-                    int cnt = rec->unkD8;
+                    int cnt = rec->screenshotCount;
                     if (cnt) {
                         SP sp2;
                         if (cnt <= 0) {
                             sp2.p = 0;
                             sp2.c = 0;
                         } else {
-                            take(&sp2, *(const SP**)&rec->unkC8);
+                            take(&sp2, *(const SP**)&rec->screenshots);
                         }
                         std_shared_ptr_assign_8eec0(dest, &sp2);
                         release(sp2.c);
@@ -126,11 +126,11 @@ extern "C" void** sub_1405889f0(void** dest /* src: GUESS (medium) */, const cha
         } else {
             int idx = atoi(dot + 1);
             SP sp;
-            if (idx < 0 || idx >= *(int*)&rec->unkD8) {
+            if (idx < 0 || idx >= *(int*)&rec->screenshotCount) {
                 sp.p = 0;
                 sp.c = 0;
             } else {
-                take(&sp, (const SP*)&((Struct_MarketplaceContent_unkC8_el*)(*(char**)&rec->unkC8))[(unsigned)idx]);
+                take(&sp, (const SP*)&((Struct_MarketplaceContent_unkC8_el*)(*(char**)&rec->screenshots))[(unsigned)idx]);
             }
             std_shared_ptr_assign_8eec0(dest, &sp);
             release(sp.c);

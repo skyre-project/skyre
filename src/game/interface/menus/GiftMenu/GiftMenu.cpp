@@ -759,12 +759,12 @@ void GiftMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (medium) */) {
 
     Struct_140228200* node = (Struct_140228200*)cachePair->extraLists;  // src: GUESS (low) linked list walk
     if (node) {
-        while (node->unk00) {
-            if ((*(unsigned char*)&GiftMenu_bShowStolenItems) || !ExtraDataList_GetOwner(node->unk00)) {
-                candidate = (Struct_14022af40*)node->unk00;
+        while (node->extraList) {
+            if ((*(unsigned char*)&GiftMenu_bShowStolenItems) || !ExtraDataList_GetOwner(node->extraList)) {
+                candidate = (Struct_14022af40*)node->extraList;
                 break;
             }
-            node = node->unk08;
+            node = node->next;
             if (!node)
                 break;
         }

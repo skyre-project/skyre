@@ -160,8 +160,8 @@ extern "C" void sub_14124eef0(Struct_14124b080* self /* src: GUESS (medium) */, 
     sc.cap = 0;
     BSTArrayBase_ctor((char*)&sc.size);
 
-    for (unsigned i = 0; i < self->unk38; ++i) {
-        Struct_14124eef0_e* e = (Struct_14124eef0_e*)((char**)self->unk28)[i];
+    for (unsigned i = 0; i < self->edgeCount; ++i) {
+        Struct_14124eef0_e* e = (Struct_14124eef0_e*)((char**)self->edges)[i];
         if (e->edgeType != 4)
             continue;
         unsigned short linkId = e->linkId;  // src: GUESS (medium) edge link vertex id
@@ -176,13 +176,13 @@ extern "C" void sub_14124eef0(Struct_14124b080* self /* src: GUESS (medium) */, 
         o.a.id = e->unk38;
         o.a.val = e->unk40;
         o.flag = 1;
-        pushEntry((char*)&((BSNavmeshObstacleUndoData*)self->unk50)->replacedBorderEdges, o.a, o.b);
+        pushEntry((char*)&((BSNavmeshObstacleUndoData*)self->undoData)->replacedBorderEdges, o.a, o.b);
         AddUniqueEntryIndex(&o, outArrays, &sc);
     }
 
-    for (unsigned i = 0; i < ((BSNavmeshObstacleUndoData*)self->unk50)->touchedTriangles.size; ++i) {
+    for (unsigned i = 0; i < ((BSNavmeshObstacleUndoData*)self->undoData)->touchedTriangles.size; ++i) {
         for (int k = 0; k < 3; ++k) {
-            BSNavmeshObstacleUndoData* L = (BSNavmeshObstacleUndoData*)*(char**)&self->unk50;
+            BSNavmeshObstacleUndoData* L = (BSNavmeshObstacleUndoData*)*(char**)&self->undoData;
             unsigned short triVert = (((unsigned short*)L->touchedTriangles.data))[i];  // src: GUESS (medium) vertex index of triangle i
             unsigned mask = 1u << k;
             if (!(mask & *(unsigned*)&((Struct_BSNavmesh_triangles_data_el_2*)(((BSNavmesh*)self->navmesh)->triangles.data))[triVert].unk0C))

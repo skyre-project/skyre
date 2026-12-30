@@ -26,7 +26,7 @@ extern "C" unsigned int sub_1416005e0(LoadOrderEntry* loadOrderEntry, const floa
     if (x <= loadOrderEntry->right && x >= loadOrderEntry->left &&
         y <= loadOrderEntry->bottom && y >= loadOrderEntry->top) {
         out->loadOrderEntry = loadOrderEntry;
-        out->unk14 = loadOrderEntry->unk50;
+        out->unk14 = loadOrderEntry->hitKind;
         return (unsigned int)(bool)(true);
     }
     return (unsigned int)(bool)(false);

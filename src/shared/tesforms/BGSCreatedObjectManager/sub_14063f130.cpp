@@ -23,8 +23,8 @@ extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 
 extern "C" EnchantmentItem* /* src: FO4_PDB */ sub_14063f130(Struct_14063e910* self /* src: GUESS (medium) */, Struct_140640850* arEffectDataA /* name src: FO4_PDB */ /* src: GUESS (low) */) {
     Struct_14063f130_lockOwner* guard;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&guard, &self->unkC8);
-    __int64 result = BGSCreatedObjectManager_FindOrCreateCreatedObject(&self->unk08, (__int64)arEffectDataA, (void*)MagicItemCreationHelpers_CreateNewEnchantment, true);
+    BSAutoLock_BSSpinLock_ctor(&guard, &self->lock);
+    __int64 result = BGSCreatedObjectManager_FindOrCreateCreatedObject(&self->weaponEnchantments, (__int64)arEffectDataA, (void*)MagicItemCreationHelpers_CreateNewEnchantment, true);
     __int64 savedResult = result;  // src: GUESS (medium)
     Struct_14063f130_lockOwner* lockOwner = guard;  // src: GUESS (medium)
     if (lockOwner) {

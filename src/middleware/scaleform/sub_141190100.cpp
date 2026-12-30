@@ -13,10 +13,10 @@ struct Struct_141190100_self_h {
 }
 
 extern "C" void sub_141190100(GVClass_141ab7768* self, int index) {
-    int idx = self->unk618 ? (index + 6) : index;
-    if (self->unkCC != idx) {
-        self->unkCC = idx;
-        void* target = self->unk498;
+    int idx = self->worldMatrix ? (index + 6) : index;
+    if (self->vertexShaderIndex != idx) {
+        self->vertexShaderIndex = idx;
+        void* target = self->deviceContext;
         void* item = ((void**)((Struct_141190100_self_h*)self)->unk148)[(intptr_t)idx];
         ((void (*)(void*, void*, uint64_t, uint64_t))(*(ID3D11DeviceContext_vtbl**)target)->VSSetShader)(target, item, 0, 0);
     }

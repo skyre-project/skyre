@@ -6,7 +6,7 @@ extern "C" int GFxStream_ReadUInt1(Struct_140d271d0* self);  // 140d79970
 extern "C" int GFxStream_ReadUInt(Struct_140d271d0* self, int nbits);  // 140d79a00
 
 extern "C" int sub_140d789a0(Struct_140d271d0* self, float* pcxform /* src: GUESS (medium) */) {
-    self->unk29 = 0;
+    self->unusedBitCount = 0;
     int uInt = GFxStream_ReadUInt1(self);
     int hasAlpha = GFxStream_ReadUInt1(self);
     unsigned bitcount = (unsigned)GFxStream_ReadUInt(self, 4);

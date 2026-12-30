@@ -24,7 +24,7 @@ extern "C" char sub_140dc4e60(GASFnCall* fnCall) {
     double savedResult = (double)(long long)result;
     if (groupResult->T >= 5u)
         GASValue_DropRefs((unsigned char*)fnCall->Result);
-    *(double*)&groupResult->unk08 = savedResult;
+    *(double*)&groupResult->payload = savedResult;
     groupResult->T = 3;
     return result;
 }

@@ -7,10 +7,10 @@ extern "C" long long DescriptionBox_ScrollUp(DescriptionBox* p);  // 1415ea740
 extern "C" long long LoadOrderBox_SwapLastTwoEntries(LoadOrderBox* p);  // 141602c20
 
 extern "C" long long sub_1415f71f0(LoadOrder* self) {
-    unsigned int state = (unsigned int)self->unk70;  // src: GUESS (medium) state word at +0x70
+    unsigned int state = (unsigned int)self->focusedPart;  // src: GUESS (medium) state word at +0x70
     if (state == 1)
-        return DescriptionBox_ScrollUp(self->unk98);
-    if ((char)self->unk88)
+        return DescriptionBox_ScrollUp(self->descriptionBox);
+    if ((char)self->isMovingEntry)
         return LoadOrderBox_SwapLastTwoEntries(self->loadOrderBox);
     if (!state) {
         self->loadOrderBox->UpdateFocusIndex();

@@ -13,11 +13,11 @@ extern "C" void sub_1413c6990(void* self /* src: GUESS (high) */) {
     if (self) {
         Struct_141328320* p = (Struct_141328320*)self;
         p->unk00 = bnet_HttpRequest_SessionAuthResult_vftable;
-        void (*function)(void*) = *(void (**)(void*))(&p->unk23030);
+        void (*function)(void*) = *(void (**)(void*))(&p->callbackDeleter);
         if (function)
-            function(p->unk23028);
-        p->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&p->unk21FB8);
+            function(p->callback);
+        p->callback = 0;
+        bnet_TextBuffers_Clear((void**)&p->jsonWriter);
         bnet_Request_dtor_283c0((char*)p);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)

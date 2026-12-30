@@ -8,10 +8,10 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 
 extern "C" void sub_141378910(Struct_14134b620* self /* src: GUESS (high) */) {
     self->unk00 = bnet_DownloadRequest_Base_vftable;
-    void (*f)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*f)(void*) = *(void (**)(void*))(&self->releaseFunction);
     if (f)
-        f(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        f(self->ownedResource);
+    self->ownedResource = 0;
+    bnet_TextBuffers_Clear((void**)&self->textBuffers);
     bnet_Request_dtor_283c0((char*)self);
 }

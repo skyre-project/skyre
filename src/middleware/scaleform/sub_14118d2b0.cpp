@@ -17,16 +17,16 @@ static_assert(sizeof(Struct_14118d2b0_a1) == 0x78, "Struct_14118d2b0_a1 layout")
 extern "C" void* D3D1xRenderer_LockVertices(Struct_14118b320*, unsigned, unsigned);  // 14118d6b0
 
 extern "C" char sub_14118d2b0(Struct_14118b320* self /* src: GUESS (medium) */, int firstVertex /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
-    void* destination = D3D1xRenderer_LockVertices(self, count, self->unk2C);
+    void* destination = D3D1xRenderer_LockVertices(self, count, self->vertexSize);
     if (destination) {
         memcpy(destination,
-               (char*)self->unk18 + (unsigned)(firstVertex * (int)self->unk2C),
-               (size_t)(unsigned)(count * self->unk2C));
-        char* obj = (char*)self->unk08;
-        (*(void (**)(void*, void*, unsigned))(*(char**)obj + 0x78))(obj, self->unk40, 0);
-        obj = (char*)self->unk08;
+               (char*)self->vertices + (unsigned)(firstVertex * (int)self->vertexSize),
+               (size_t)(unsigned)(count * self->vertexSize));
+        char* obj = (char*)self->deviceContext;
+        (*(void (**)(void*, void*, unsigned))(*(char**)obj + 0x78))(obj, self->vertexBuffer, 0);
+        obj = (char*)self->deviceContext;
         (*(void (**)(void*, unsigned, int, void*, void*, void*))(*(char**)obj + 0x90))(
-            obj, 0, 1, &self->unk40, ((Struct_14118d2b0_a1*)self)->unk70, ((Struct_14118d2b0_a1*)self)->unk64);
+            obj, 0, 1, &self->vertexBuffer, ((Struct_14118d2b0_a1*)self)->unk70, ((Struct_14118d2b0_a1*)self)->unk64);
         *(char*)&destination = 1;
     }
     return *(char*)&destination;

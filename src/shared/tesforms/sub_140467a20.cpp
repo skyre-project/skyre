@@ -28,10 +28,10 @@ extern "C" long long sub_140467a20(void) {
     unsigned hash;  // src: GUESS (medium)
     // CRC32 of the global key selects the starting bucket.
     BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_BGSProcedureBase_kProcedureEscortParamTypes_ProcedureTypeName);
-    char* bucketTable = (char*)self->unk1820;  // src: GUESS (medium)
+    char* bucketTable = (char*)self->buckets;  // src: GUESS (medium)
     if (!bucketTable)
         return result;
-    unsigned long long bucketSlot = (unsigned long long)hash & (unsigned long long)(self->unk0C - 1);  // src: GUESS (low)
+    unsigned long long bucketSlot = (unsigned long long)hash & (unsigned long long)(self->bucketCount - 1);  // src: GUESS (low)
     bucketSlot = bucketSlot * 3;
     if (!*(long long*)(bucketTable + bucketSlot * 8 + 0x10))
         return result;
@@ -42,7 +42,7 @@ extern "C" long long sub_140467a20(void) {
         if (node->unk00 == key)
             goto found;
         node = node->next;
-    } while ((char*)node != (char*)self->unk18);
+    } while ((char*)node != (char*)self->endMarker);
     return key;
 found: {
     char* handler = (char*)node->handler;  // src: GUESS (medium)

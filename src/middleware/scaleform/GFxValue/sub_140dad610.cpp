@@ -52,6 +52,6 @@ extern "C" char sub_140dad610(GASFnCall* fnCall) {
     GASValue* resultValue = fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultValue);
     resultValue->T = 2;
-    *(uint8_t*)&resultValue->unk08 = (char)unk08;
+    *(uint8_t*)&resultValue->payload = (char)unk08;
     return result;
 }

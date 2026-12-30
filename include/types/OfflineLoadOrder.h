@@ -60,15 +60,15 @@ struct OfflineLoadOrder : public UI_page {
 
     // flat union member was: const OfflineLoadOrder_vtbl* vtbl;            // classhdr: vtable access
 
-    MenuPageHost* unk60;                      // 60  (retail code: MenuPageHost)
+    MenuPageHost* pageHost;                   // 60  (retail code: MenuPageHost)  // src: GUESS (confidence: medium) (owner given at initialisation, used to go to other pages)
     LoadOrderBox* loadOrderBox;               // 68  (retail code: LoadOrderBox)  // src: GUESS (confidence: medium) +0x68 (old: unk68)
-    int32_t unk70;                            // 70  std::int32_t
-    uint8_t unk74;                            // 74  std::uint8_t
+    int32_t focusedPart;                      // 70  std::int32_t  // src: GUESS (confidence: low) (which part has the focus, list or description)
+    uint8_t isMovingEntry;                    // 74  std::uint8_t  // src: GUESS (confidence: medium) (while set, input moves the entry and the other bar shows)
     unsigned char _pad_75[0x3];
     uint64_t unk78;                           // 78  std::uint64_t
-    DescriptionBox* unk80;                    // 80  (retail code: DescriptionBox)
-    LoadOrder_SSB* unk88;                     // 88  (retail code: LoadOrder_SSB)
-    UI_bottomBar* unk90;                      // 90  (retail code: UI_bottomBar)
+    DescriptionBox* descriptionBox;           // 80  (retail code: DescriptionBox)  // src: GUESS (confidence: medium) (description box filled with the selected entry's text)
+    LoadOrder_SSB* storageBar;                // 88  (retail code: LoadOrder_SSB)  // src: GUESS (confidence: medium) (bar set to the selected entry's size, updated and laid out)
+    UI_bottomBar* movingBottomBar;            // 90  (retail code: UI_bottomBar)  // src: GUESS (confidence: medium) (bottom bar shown instead while an entry is moved)
     clib::BSTArray<void> unk98;               // 98  BSTArray<void>
 
     // ---- class methods (classhdr.py) ----
@@ -95,20 +95,20 @@ static_assert(offsetof(OfflineLoadOrder, left) == 0x0C, "OfflineLoadOrder layout
 static_assert(offsetof(OfflineLoadOrder, top) == 0x10, "OfflineLoadOrder layout");
 static_assert(offsetof(OfflineLoadOrder, right) == 0x14, "OfflineLoadOrder layout");
 static_assert(offsetof(OfflineLoadOrder, bottom) == 0x18, "OfflineLoadOrder layout");
-static_assert(offsetof(OfflineLoadOrder, unk20) == 0x20, "OfflineLoadOrder layout");
+static_assert(offsetof(OfflineLoadOrder, viewport) == 0x20, "OfflineLoadOrder layout");
 static_assert(offsetof(OfflineLoadOrder, unk28) == 0x28, "OfflineLoadOrder layout");
 static_assert(offsetof(OfflineLoadOrder, button3) == 0x30, "OfflineLoadOrder layout");
 static_assert(offsetof(OfflineLoadOrder, childrenBegin) == 0x38, "OfflineLoadOrder layout");
 static_assert(offsetof(OfflineLoadOrder, childrenEnd) == 0x40, "OfflineLoadOrder layout");
 static_assert(offsetof(OfflineLoadOrder, childrenCapacityEnd) == 0x48, "OfflineLoadOrder layout");
 static_assert(offsetof(OfflineLoadOrder, unk50) == 0x50, "OfflineLoadOrder layout");
-static_assert(offsetof(OfflineLoadOrder, unk58) == 0x58, "OfflineLoadOrder layout");
-static_assert(offsetof(OfflineLoadOrder, unk60) == 0x60, "OfflineLoadOrder layout");
+static_assert(offsetof(OfflineLoadOrder, bottomBar) == 0x58, "OfflineLoadOrder layout");
+static_assert(offsetof(OfflineLoadOrder, pageHost) == 0x60, "OfflineLoadOrder layout");
 static_assert(offsetof(OfflineLoadOrder, loadOrderBox) == 0x68, "OfflineLoadOrder layout");
-static_assert(offsetof(OfflineLoadOrder, unk70) == 0x70, "OfflineLoadOrder layout");
-static_assert(offsetof(OfflineLoadOrder, unk74) == 0x74, "OfflineLoadOrder layout");
+static_assert(offsetof(OfflineLoadOrder, focusedPart) == 0x70, "OfflineLoadOrder layout");
+static_assert(offsetof(OfflineLoadOrder, isMovingEntry) == 0x74, "OfflineLoadOrder layout");
 static_assert(offsetof(OfflineLoadOrder, unk78) == 0x78, "OfflineLoadOrder layout");
-static_assert(offsetof(OfflineLoadOrder, unk80) == 0x80, "OfflineLoadOrder layout");
-static_assert(offsetof(OfflineLoadOrder, unk88) == 0x88, "OfflineLoadOrder layout");
-static_assert(offsetof(OfflineLoadOrder, unk90) == 0x90, "OfflineLoadOrder layout");
+static_assert(offsetof(OfflineLoadOrder, descriptionBox) == 0x80, "OfflineLoadOrder layout");
+static_assert(offsetof(OfflineLoadOrder, storageBar) == 0x88, "OfflineLoadOrder layout");
+static_assert(offsetof(OfflineLoadOrder, movingBottomBar) == 0x90, "OfflineLoadOrder layout");
 static_assert(offsetof(OfflineLoadOrder, unk98) == 0x98, "OfflineLoadOrder layout");

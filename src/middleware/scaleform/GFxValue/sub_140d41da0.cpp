@@ -67,17 +67,17 @@ extern "C" void sub_140d41da0(GFxMovieRoot* self, GFxASCharacter* ptarget, const
             GString_ctor_fc860((void**)&nm.v, purl);
             long long* characterHandle = (long long*)ptarget->pNameHandle;
             if (!characterHandle) characterHandle = (long long*)GFxASCharacter_CreateCharacterHandle(ptarget);
-            GString_ctor_fc9d0(&pentry->unk10);
-            pentry->unk20 = nullptr;
-            pentry->unk30 = 0;
-            pentry->unk50 = 0;
-            pentry->unk78 = 0;
-            pentry->unk98 = nullptr;
-            pentry->unkA0 = 0;
-            pentry->unkC0 = nullptr;
-            pentry->unk08 = ((nm.v & ~3ULL) + 12) == 0;
+            GString_ctor_fc9d0(&pentry->url);
+            pentry->characterHandle = nullptr;
+            pentry->clipLoader = 0;
+            pentry->variablesTarget = 0;
+            pentry->xmlTarget = 0;
+            pentry->xmlLoader = nullptr;
+            pentry->cssTarget = 0;
+            pentry->cssLoader = nullptr;
+            pentry->loadType = ((nm.v & ~3ULL) + 12) == 0;
             if (characterHandle) ++*(int*)characterHandle;
-            int* oldHandle = (int*)pentry->unk20;
+            int* oldHandle = (int*)pentry->characterHandle;
             if (oldHandle) {
                 if (--*oldHandle <= 0) {
                     GFxCharacterHandle_dtor(oldHandle);
@@ -85,14 +85,14 @@ extern "C" void sub_140d41da0(GFxMovieRoot* self, GFxASCharacter* ptarget, const
                     g->vtbl->Free(g, oldHandle);
                 }
             }
-            pentry->unk20 = characterHandle;
-            pentry->unk0C = method;
-            *(int*)&pentry->unk18 = -1;
-            pentry->unk00 = nullptr;
-            GString_assign_fd1f0(&pentry->unk10, &nm.v);
-            pentry->unk28 = 0;
-            pentry->unkC8 = 0;
-            pentry->unk70 = -1;
+            pentry->characterHandle = characterHandle;
+            pentry->loadMethod = method;
+            *(int*)&pentry->level = -1;
+            pentry->next = nullptr;
+            GString_assign_fd1f0(&pentry->url, &nm.v);
+            pentry->isQuietOpen = 0;
+            pentry->isCanceled = 0;
+            pentry->entryNumber = -1;
         }
     } else {
         char* obj = (char*)(void*)self->pHeap;
@@ -105,7 +105,7 @@ extern "C" void sub_140d41da0(GFxMovieRoot* self, GFxASCharacter* ptarget, const
         }
     }
     if (pentry) {
-        GASValue_SetAsObject(&pentry->unk30, (char*)pmovieClipLoader);
+        GASValue_SetAsObject(&pentry->clipLoader, (char*)pmovieClipLoader);
         GFxMovieRoot_AddMovieLoadQueueEntry(self, pentry);
     }
 }

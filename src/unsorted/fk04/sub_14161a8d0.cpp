@@ -39,18 +39,18 @@ __forceinline void SetFade(FadeElem* e, float target, float dur) {
 }  // namespace
 
 extern "C" void sub_14161a8d0(UI_ScrollingList* self, bool enabled) {
-    self->unk99 = enabled;
+    self->isFocused = enabled;
 
-    FadeElem* a = (FadeElem*)self->unkF0;
+    FadeElem* a = (FadeElem*)self->leftArrow;
     SetFade(a, enabled ? 1.0f : 0.25f, 0.25f);
 
-    FadeElem* b = (FadeElem*)self->unkF8;
+    FadeElem* b = (FadeElem*)self->rightArrow;
     SetFade(b, enabled ? 1.0f : 0.25f, 0.25f);
 
-    int64_t idx = self->unk80;
+    int64_t idx = self->selectedIndex;
     if (idx >= 0) {
-        void** begin = (void**)self->unkA0;
-        void** end = (void**)self->unkA8;
+        void** begin = (void**)self->entriesBegin;
+        void** end = (void**)self->entriesEnd;
         if ((uint64_t)idx < (uint64_t)(end - begin)) {
             void* item = begin[idx];
             (*(void (**)(void*, bool))(*(char**)item + 0x78))(item, enabled);

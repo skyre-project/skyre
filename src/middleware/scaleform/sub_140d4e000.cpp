@@ -461,7 +461,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
                 }
                 (*(VfPlace270*)(*(char**)savedParent + 0x270))(savedParent, object, sprite);
                 GFxMovieRoot_ResolveStickyVariables(self, (long long*)sprite);
-                unsigned playingNow = (sprite->unkE8 >> 0x13) & 1;
+                unsigned playingNow = (sprite->stateFlags >> 0x13) & 1;
                 long long passedAdvanceStatus = GFxSprite_CheckAdvanceStatus(sprite, playingNow);
                 if ((int)passedAdvanceStatus == -1)
                     GFxASCharacter_RemoveFromOptimizedPlayList((char*)sprite, self);

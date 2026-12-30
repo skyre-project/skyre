@@ -112,11 +112,11 @@ extern "C" void BSTArrayBase_RemoveRange_507b0(char* self, int index, int remove
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14124d9a0(Struct_14124b080* self) {
     uint32_t i = 0;
-    uint32_t count = self->unk38;
+    uint32_t count = self->edgeCount;
     if (!count)
         return;
 
-    Struct_14124d9a0_edgeArr* edgeArr = (Struct_14124d9a0_edgeArr*)&self->unk28;
+    Struct_14124d9a0_edgeArr* edgeArr = (Struct_14124d9a0_edgeArr*)&self->edges;
     float eps = kFloat_0p0001;
 
     do {
@@ -156,7 +156,7 @@ extern "C" void sub_14124d9a0(Struct_14124b080* self) {
                         break;
                 }
             }
-            if (++j >= self->unk38)
+            if (++j >= self->edgeCount)
                 goto next_i;
         }
 
@@ -184,7 +184,7 @@ extern "C" void sub_14124d9a0(Struct_14124b080* self) {
             Vec3 newPos = isect;
             unsigned short idx = self->navmesh->AppendRecord((unsigned*)&newPos);
             splitVert = (uint16_t*)sub_14124fc10(self, idx, 1, 0, 1);
-            Struct_14124d9a0_vertArr* vertArr = (Struct_14124d9a0_vertArr*)&self->unk10;
+            Struct_14124d9a0_vertArr* vertArr = (Struct_14124d9a0_vertArr*)&self->cutVertices;
             unsigned vIdx;
             {
                 IAllocatorFunctor fn(((char*)vertArr));
@@ -347,6 +347,6 @@ extern "C" void sub_14124d9a0(Struct_14124b080* self) {
 
     next_i:
         ++i;
-        count = self->unk38;
+        count = self->edgeCount;
     } while (i < count);
 }

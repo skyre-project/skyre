@@ -64,8 +64,8 @@ extern "C" void* sub_141333bf0(void** source /* src: GUESS (medium) */) {
             g.flags = 2;
             unk08 = 0;
         }
-        result->unk08 = unk08;
-        result->unk10 = copiedOwner[1];
+        result->callable = unk08;
+        result->callableDeleter = copiedOwner[1];
         copiedOwner[0] = 0;
         copiedOwner[1] = 0;
     }

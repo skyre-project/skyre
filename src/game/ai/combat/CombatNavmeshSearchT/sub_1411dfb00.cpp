@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1411dfb00_rec) == 0x10, "Struct_1411dfb00_rec layout
 extern "C" char DAT_1431ecc58[];
 
 extern "C" char sub_1411dfb00(CombatNavmeshSearchT* self /* src: GUESS (medium) */, unsigned short entryIndex /* src: GUESS (medium) */, int slot /* src: GUESS (medium) */, Struct_1411dfb00_outPtr* outPtr /* src: GUESS (medium) */, unsigned short* outU16 /* src: GUESS (medium) */) {
-    char* table = (char*)self->unk28;  // src: GUESS (medium)
+    char* table = (char*)self->triangles;  // src: GUESS (medium)
     Struct_1411dfb00_entry* entry = (Struct_1411dfb00_entry*)(table + (unsigned long long)entryIndex * 0x10);  // src: GUESS (medium)
     if (*(unsigned short*)((char*)entry + 2 * (long long)slot + 6) == 0xFFFF)
         return 0;

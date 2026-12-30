@@ -122,7 +122,7 @@ inline char* NewPayload(char* heap) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS (low) */, GMemoryHeap* a2, Struct_140e6ed20_a3* pkg /* src: GUESS (low) */, GFxTextLineBuffer__Iterator* linesIt /* src: GUESS (low) */, GFxDisplayContext* displayCtx /* src: GUESS (medium) */, long long offset /* src: GUESS (low) */, GFxLineBufferGeometry* geom /* src: GUESS (low) */,
                                     GFxTextFieldParam* fieldParam /* src: GUESS (medium) */, int numGlyphs /* src: GUESS (low) */) {
-    EnterCriticalSection(&cache->unkEB0);
+    EnterCriticalSection(&cache->lock);
     if (!a2) a2 = (GMemoryHeap*)(int64_t)cache->pHeap;
     GFxFontCacheManagerImpl_setRenderer((char*)cache, ((Struct_140e6ed20_unk68*)(void*)displayCtx->pRenderConfig)->renderer);
     bool fresh = false;
@@ -134,26 +134,26 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
         fresh = true;
     }
     if (fresh) {
-        pkg = (Struct_140e6ed20_a3*)cache->unk70;
+        pkg = (Struct_140e6ed20_a3*)cache->freeBatchPackages;
         if (pkg) {
-            cache->unk70 = pkg->next;
+            cache->freeBatchPackages = pkg->next;
         } else {
-            unsigned int used = cache->unk68;
+            unsigned int used = cache->batchPackagePageUsed;
             if (used >= 0x7F) {
                 unsigned int flags = 0xC2;
                 typedef long long* (*PageAlloc)(void* self, long long heap, long long size, unsigned int* f);
                 pkg = (Struct_140e6ed20_a3*)((PageAlloc)(*(void***)GMemory_pGlobalHeap)[0x70 / 8])(GMemory_pGlobalHeap, cache->unk78, 0xFE8, &flags);
                 pkg->nextPage = 0;
-                Struct_140e708c0* tail = (Struct_140e708c0*)cache->unk60;
+                Struct_140e708c0* tail = (Struct_140e708c0*)cache->batchPackagePage;
                 if (tail)
                     tail->unkFE0 = (long long)pkg;
                 else
                     *(int64_t*)&cache->BatchPackageStorage = (long long)pkg;
-                cache->unk60 = (long long)pkg;
-                cache->unk68 = 1;
+                cache->batchPackagePage = (long long)pkg;
+                cache->batchPackagePageUsed = 1;
             } else {
-                pkg = (Struct_140e6ed20_a3*)&((Struct_140e71250_unk70_el*)cache->unk60)[used];
-                cache->unk68 = used + 1;
+                pkg = (Struct_140e6ed20_a3*)&((Struct_140e71250_unk70_el*)cache->batchPackagePage)[used];
+                cache->batchPackagePageUsed = used + 1;
             }
         }
         pkg->cache = (long long)cache;
@@ -193,6 +193,6 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
     }
     GFxFontCacheManagerImpl_fillBatchPackage(cache, (char*)pkg->batchData, (long long)linesIt, displayCtx, offset, (long long)geom, (long long)fieldParam, numGlyphs);
     GFxGlyphRasterCache_UpdateTextures((unsigned int*)((long long*)cache + 0x12), ((Struct_140e6ed20_unk68*)(void*)displayCtx->pRenderConfig)->renderer);
-    LeaveCriticalSection(&cache->unkEB0);
+    LeaveCriticalSection(&cache->lock);
     return (long long*)pkg;
 }

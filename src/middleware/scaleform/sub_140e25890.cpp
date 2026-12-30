@@ -11,14 +11,14 @@ extern "C" void crt_global_delete();  // 141177a80
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxShapeBase* sub_140e25890(GFxShapeBase* p, char flags) {
     *(void**)p = GFxShapeBase_vftable;
-    void* meshCache = p->unk20;
+    void* meshCache = p->meshCache;
     if (meshCache)
         GFxMeshCache_AddShapeToKillList(meshCache, p);
-    void** meshSet = (void**)p->unk30;
-    p->unk20 = 0;
+    void** meshSet = (void**)p->meshSet;
+    p->meshCache = 0;
     if (meshSet)
         ((void (*)(GFxMeshSet*, int))((GFxMeshSet*)meshSet)->vtbl->vf0)((GFxMeshSet*)meshSet, 1);
-    p->unk30 = 0;
+    p->meshSet = 0;
     if (flags & 1) {
         if ((flags & 4) == 0) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);

@@ -19,13 +19,13 @@ extern "C" void GFxTextDocView_ParseHtml_4f730(char* owner /* src: GUESS (medium
 
 extern "C" long long sub_1411843b0(GFxDrawTextImpl* self, unsigned short* name /* src: GUESS (low) */, unsigned long long id /* src: GUESS (low) */) {
     long long dispatchCtx[4];  // src: GUESS (low) -- scratch block shared by Dispatch, ProcessImageTags and the final call
-    ((void (*)(char* provider /* src: GUESS (low) */))GFxDrawTextManager_CheckFontStatesChange)((char*)self->unk10);
-    dispatchCtx[3] = ((Struct_1411843b0_unk10*)self->unk10)->unk20;
+    ((void (*)(char* provider /* src: GUESS (low) */))GFxDrawTextManager_CheckFontStatesChange)((char*)self->drawTextManager);
+    dispatchCtx[3] = ((Struct_1411843b0_unk10*)self->drawTextManager)->unk20;
     dispatchCtx[0] = 0;
     dispatchCtx[1] = 0;
     dispatchCtx[2] = 0;
-    GFxTextDocView_ParseHtml_4f730((char*)((self->unk18)), name, id, 0, &dispatchCtx[0], 0, 0, 0);
+    GFxTextDocView_ParseHtml_4f730((char*)((self->docView)), name, id, 0, &dispatchCtx[0], 0, 0, 0);
     if (dispatchCtx[1])
-        ((void (*)(char* owner /* src: GUESS (medium) */, char* provider /* src: GUESS (medium) */, long long* ctx /* src: GUESS (medium) */))GFxDrawText_ProcessImageTags)((char*)((self->unk18)), (char*)self->unk10, &dispatchCtx[0]);
+        ((void (*)(char* owner /* src: GUESS (medium) */, char* provider /* src: GUESS (medium) */, long long* ctx /* src: GUESS (medium) */))GFxDrawText_ProcessImageTags)((char*)((self->docView)), (char*)self->drawTextManager, &dispatchCtx[0]);
     return ((long long (*)(long long* ctx /* src: GUESS (medium) */))GArray_GFxStyledText_HTMLImageTagInfo_dtor)(&dispatchCtx[0]);
 }

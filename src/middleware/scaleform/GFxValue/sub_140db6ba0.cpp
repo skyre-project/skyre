@@ -19,6 +19,6 @@ extern "C" void sub_140db6ba0(GASFnCall* self /* src: GUESS (medium) */) {
     GASValue* resultValue = self->Result;
     if (resultValue->T >= 5u)
         GASValue_DropRefs((unsigned char*)resultValue);
-    *(double*)&resultValue->unk08 = cosine;
+    *(double*)&resultValue->payload = cosine;
     resultValue->T = 3;
 }

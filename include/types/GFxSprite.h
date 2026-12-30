@@ -154,7 +154,7 @@ struct GFxSprite {
     GFxMovieDefImpl* pDefImpl;                // C8  // src: SCALEFORM_SDK +0xC8 (old: unkC8)
     GFxCharacterHandle* pNameHandle;          // D0  // src: SCALEFORM_SDK (type)
     unsigned char _pad_D8[0x10];
-    uint32_t unkE8;                           // E8
+    uint32_t stateFlags;                      // E8  // src: GUESS (confidence: medium) (bits for visible, no advance, hit test and used as mask)
     uint16_t TabIndex;                        // EC  // src: SCALEFORM_SDK +0xEC (old: unkEC)
     uint16_t FocusGroupMask;                  // EE  // src: SCALEFORM_SDK +0xEE (old: unkEE)
     unsigned char _pad_F0[0x1];
@@ -193,7 +193,7 @@ struct GFxSprite {
     GFxCharacterHandle* pHitAreaHandle;       // 330  // src: SCALEFORM_SDK (type)
     GFxSprite* pHitAreaHolder;                // 338  // src: SCALEFORM_SDK (type)
     void* pUserData;                          // 340  // src: SCALEFORM_SDK +0x340 (old: unk340)
-    uint8_t unk348;                           // 348
+    uint8_t frameFlags;                       // 348  // src: GUESS (confidence: low) (bits set when frame tags ran or playback wrapped around)
     uint8_t FocusEnabled;                     // 349  // src: SCALEFORM_SDK +0x349 (old: unk349)
     char TabChildren;                         // 34A  // src: SCALEFORM_SDK +0x34A (old: unk34A)
     unsigned char _pad_34B[0x1];
@@ -225,7 +225,7 @@ static_assert(offsetof(GFxSprite, pPlayPrev) == 0xB8, "GFxSprite layout");
 static_assert(offsetof(GFxSprite, pPlayNextOpt) == 0xC0, "GFxSprite layout");
 static_assert(offsetof(GFxSprite, pDefImpl) == 0xC8, "GFxSprite layout");
 static_assert(offsetof(GFxSprite, pNameHandle) == 0xD0, "GFxSprite layout");
-static_assert(offsetof(GFxSprite, unkE8) == 0xE8, "GFxSprite layout");
+static_assert(offsetof(GFxSprite, stateFlags) == 0xE8, "GFxSprite layout");
 static_assert(offsetof(GFxSprite, TabIndex) == 0xEC, "GFxSprite layout");
 static_assert(offsetof(GFxSprite, RollOverCnt) == 0xF1, "GFxSprite layout");
 static_assert(offsetof(GFxSprite, pFilters) == 0xF8, "GFxSprite layout");
@@ -252,7 +252,7 @@ static_assert(offsetof(GFxSprite, pMaskCharacter) == 0x328, "GFxSprite layout");
 static_assert(offsetof(GFxSprite, pHitAreaHandle) == 0x330, "GFxSprite layout");
 static_assert(offsetof(GFxSprite, pHitAreaHolder) == 0x338, "GFxSprite layout");
 static_assert(offsetof(GFxSprite, pUserData) == 0x340, "GFxSprite layout");
-static_assert(offsetof(GFxSprite, unk348) == 0x348, "GFxSprite layout");
+static_assert(offsetof(GFxSprite, frameFlags) == 0x348, "GFxSprite layout");
 static_assert(offsetof(GFxSprite, FocusEnabled) == 0x349, "GFxSprite layout");
 static_assert(offsetof(GFxSprite, TabChildren) == 0x34A, "GFxSprite layout");
 static_assert(offsetof(GFxSprite, MouseStatePriv) == 0x34C, "GFxSprite layout");

@@ -20,7 +20,7 @@ UI_bar* UI_bar::MenuBase() {
     // initialise the object's vtable pointers and cleared fields
     bytes->visible = 1;
     *(void**)self = UI_bar_vftable;
-    *(void**)&bytes->unk20 = g_MenuManager_UpdateViewportLayout_vector_4;
+    *(void**)&bytes->viewport = g_MenuManager_UpdateViewportLayout_vector_4;
     bytes->button3 = 0;
     bytes->unk50 = 0;
     bytes->unk60 = 0;

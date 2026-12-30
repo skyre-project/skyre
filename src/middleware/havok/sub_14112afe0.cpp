@@ -12,12 +12,12 @@ extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);  // 140aa3a10
 extern "C" void* sub_14112afe0(hkpMoppCodeGenerator* self, unsigned int bufBytes /* src: GUESS (medium) */) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
     (*(void**)self) = hkpMoppCodeGenerator_vftable;
-    self->unk20 = 0;
+    self->jumpCommands = 0;
     self->unk28 = 0;
-    self->unk2C = 0x80000000;
+    self->jumpCommandCapacity = 0x80000000;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    self->unk18 = hkMemoryRouter_easyAlloc((void**)Value->heap, bufBytes);
-    self->unk10 = bufBytes;
-    self->unk14 = 0;
+    self->codeBuffer = hkMemoryRouter_easyAlloc((void**)Value->heap, bufBytes);
+    self->bufferSize = bufBytes;
+    self->codeSize = 0;
     return self;
 }

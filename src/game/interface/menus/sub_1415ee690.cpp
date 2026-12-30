@@ -69,25 +69,25 @@ extern "C" void sub_1415ee690(Opaque_1415d2bb0_owner* unused /* src: GUESS (low)
         void** vtable = *(void***)widget;  // src: GUESS (medium) (object vtable)
         void (*setFloatFn)(void*, float) = (void (*)(void*, float))vtable[0xb0 / 8];  // src: GUESS (low) (vfn 0xb0 float setter)
         if (vtable == (void**)vtbl_141b5b570) {
-            widget->unk58 = 3840.0f;
+            widget->itemSpacing = 3840.0f;
         } else {
             setFloatFn(widget, kFloat_3840);
             vtable = *(void***)widget;
         }
         if (vtable == (void**)vtbl_141b5b570)
-            widget->unk84 = -1920.0f;
+            widget->originX = -1920.0f;
         else
             ((void (*)(void*, float))vtable[0xa0 / 8])(widget, kFloat_Neg1920);
-        widget->unk8C = 350.0f;
-        widget->unk90 = 0.0f;
+        widget->itemOffsetY = 350.0f;
+        widget->scrollBase = 0.0f;
         (*(float*)&widget->unk94) = 400.0f;
         float oldY = widget->top;  // src: GUESS (medium) (y position before shift)
         widget->top = oldY - 800.0f;
         widget->bottom = (oldY + 900.0f) - 800.0f;
-        float savedValue = widget->unk5C;  // src: GUESS (low) (value swapped into +0x60)
-        widget->unk5C = 3840.0f;
-        widget->unk60 = savedValue;
-        widget->unk64 = 3840.0f;
+        float savedValue = widget->scrollOffset;  // src: GUESS (low) (value swapped into +0x60)
+        widget->scrollOffset = 3840.0f;
+        widget->scrollFrom = savedValue;
+        widget->scrollTo = 3840.0f;
         (*(unsigned long long*)&widget->unk68) = 3;
         (*(unsigned long long*)&widget->unk70) = 0;
         rootNode = (Struct_1415ee690*)uiManager->rootNode;

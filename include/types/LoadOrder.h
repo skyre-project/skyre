@@ -60,19 +60,19 @@ struct LoadOrder : public UI_page {
 
     // flat union member was: const LoadOrder_vtbl* vtbl;                   // classhdr: vtable access
 
-    MenuPageHost* unk60;                      // 60  (retail code: MenuPageHost)
+    MenuPageHost* pageHost;                   // 60  (retail code: MenuPageHost)  // src: GUESS (confidence: medium) (parent given at initialisation, used to go to other pages)
     LoadOrderBox* loadOrderBox;               // 68  (retail code: LoadOrderBox)  // src: GUESS (confidence: medium) +0x68 (old: unk68)
-    int32_t unk70;                            // 70  std::int32_t
+    int32_t focusedPart;                      // 70  std::int32_t  // src: GUESS (confidence: medium) (which part has the focus, list or description)
     unsigned char _pad_74[0x4];
-    UI_Text3* unk78;                          // 78  (retail code: UI_Text3)
-    int32_t unk80;                            // 80  std::int32_t
-    uint32_t unk84;                           // 84  std::uint32_t
-    uint8_t unk88;                            // 88  std::uint8_t
+    UI_Text3* enabledCountText;               // 78  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (label showing the enabled and total count text)
+    int32_t modCount;                         // 80  std::int32_t  // src: GUESS (confidence: medium) (number of list entries, shown as total in the indicator)
+    uint32_t enabledModCount;                 // 84  std::uint32_t  // src: GUESS (confidence: medium) (number of enabled entries shown first in the indicator)
+    uint8_t isMovingEntry;                    // 88  std::uint8_t  // src: GUESS (confidence: medium) (while set, input moves the selected entry instead of focus)
     unsigned char _pad_89[0x7];
     uint64_t unk90;                           // 90  std::uint64_t
-    DescriptionBox* unk98;                    // 98  (retail code: DescriptionBox)
-    LoadOrder_SSB* unkA0;                     // A0  (retail code: LoadOrder_SSB)
-    UI_bottomBar* unkA8;                      // A8  (retail code: UI_bottomBar)
+    DescriptionBox* descriptionBox;           // 98  (retail code: DescriptionBox)  // src: GUESS (confidence: medium) (description box filled with the selected entry's text)
+    LoadOrder_SSB* storageBar;                // A0  (retail code: LoadOrder_SSB)  // src: GUESS (confidence: medium) (storage space bar laid out and drawn on the page)
+    UI_bottomBar* movingBottomBar;            // A8  (retail code: UI_bottomBar)  // src: GUESS (confidence: medium) (bottom bar shown instead while an entry is moved)
     clib::BSTArray<void> unkB0;               // B0  BSTArray<void>
 
     // ---- class methods (classhdr.py) ----
@@ -100,23 +100,23 @@ static_assert(offsetof(LoadOrder, left) == 0x0C, "LoadOrder layout");
 static_assert(offsetof(LoadOrder, top) == 0x10, "LoadOrder layout");
 static_assert(offsetof(LoadOrder, right) == 0x14, "LoadOrder layout");
 static_assert(offsetof(LoadOrder, bottom) == 0x18, "LoadOrder layout");
-static_assert(offsetof(LoadOrder, unk20) == 0x20, "LoadOrder layout");
+static_assert(offsetof(LoadOrder, viewport) == 0x20, "LoadOrder layout");
 static_assert(offsetof(LoadOrder, unk28) == 0x28, "LoadOrder layout");
 static_assert(offsetof(LoadOrder, button3) == 0x30, "LoadOrder layout");
 static_assert(offsetof(LoadOrder, childrenBegin) == 0x38, "LoadOrder layout");
 static_assert(offsetof(LoadOrder, childrenEnd) == 0x40, "LoadOrder layout");
 static_assert(offsetof(LoadOrder, childrenCapacityEnd) == 0x48, "LoadOrder layout");
 static_assert(offsetof(LoadOrder, unk50) == 0x50, "LoadOrder layout");
-static_assert(offsetof(LoadOrder, unk58) == 0x58, "LoadOrder layout");
-static_assert(offsetof(LoadOrder, unk60) == 0x60, "LoadOrder layout");
+static_assert(offsetof(LoadOrder, bottomBar) == 0x58, "LoadOrder layout");
+static_assert(offsetof(LoadOrder, pageHost) == 0x60, "LoadOrder layout");
 static_assert(offsetof(LoadOrder, loadOrderBox) == 0x68, "LoadOrder layout");
-static_assert(offsetof(LoadOrder, unk70) == 0x70, "LoadOrder layout");
-static_assert(offsetof(LoadOrder, unk78) == 0x78, "LoadOrder layout");
-static_assert(offsetof(LoadOrder, unk80) == 0x80, "LoadOrder layout");
-static_assert(offsetof(LoadOrder, unk84) == 0x84, "LoadOrder layout");
-static_assert(offsetof(LoadOrder, unk88) == 0x88, "LoadOrder layout");
+static_assert(offsetof(LoadOrder, focusedPart) == 0x70, "LoadOrder layout");
+static_assert(offsetof(LoadOrder, enabledCountText) == 0x78, "LoadOrder layout");
+static_assert(offsetof(LoadOrder, modCount) == 0x80, "LoadOrder layout");
+static_assert(offsetof(LoadOrder, enabledModCount) == 0x84, "LoadOrder layout");
+static_assert(offsetof(LoadOrder, isMovingEntry) == 0x88, "LoadOrder layout");
 static_assert(offsetof(LoadOrder, unk90) == 0x90, "LoadOrder layout");
-static_assert(offsetof(LoadOrder, unk98) == 0x98, "LoadOrder layout");
-static_assert(offsetof(LoadOrder, unkA0) == 0xA0, "LoadOrder layout");
-static_assert(offsetof(LoadOrder, unkA8) == 0xA8, "LoadOrder layout");
+static_assert(offsetof(LoadOrder, descriptionBox) == 0x98, "LoadOrder layout");
+static_assert(offsetof(LoadOrder, storageBar) == 0xA0, "LoadOrder layout");
+static_assert(offsetof(LoadOrder, movingBottomBar) == 0xA8, "LoadOrder layout");
 static_assert(offsetof(LoadOrder, unkB0) == 0xB0, "LoadOrder layout");

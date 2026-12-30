@@ -11,11 +11,11 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void sub_1414161a0(Struct_141328320* self) {
     try {
         self->unk00 = bnet_Notifications_ListSystemRequest_Base_vftable;
-        void (*f)(void*) = *(void (**)(void*))(&self->unk23030);
+        void (*f)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (f)
-            f(self->unk23028);
-        self->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+            f(self->callback);
+        self->callback = 0;
+        bnet_TextBuffers_Clear((void**)&self->jsonWriter);
         return bnet_Request_dtor_283c0((char*)self);
     } catch (...) {
         throw;

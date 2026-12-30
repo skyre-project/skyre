@@ -308,7 +308,7 @@ void UI_listEntry::Render() {
         return;
     }
 
-    Struct_1416264e0* ctx = (Struct_1416264e0*)this->unk20;  // src: GUESS (medium)
+    Struct_1416264e0* ctx = (Struct_1416264e0*)this->viewport;  // src: GUESS (medium)
     if ((float)ctx->unk0C > this->unk7C) {
         return;
     }
@@ -332,15 +332,15 @@ void UI_listEntry::Render() {
     mat[1] = 0.0f;
     mat[3] = 0.0f;
 
-    float f10c = this->unk10C;  // src: GUESS (low)
+    float f10c = this->highlight;  // src: GUESS (low)
     float negScaled = f10c * -0.30000001f;  // src: GUESS (low)
     float posScaled = f10c * 0.30000001f;  // src: GUESS (low)
 
     mat[0] = posScaled + 0.80000001f;
     mat[4] = posScaled + 0.80000001f;
 
-    float tx = ((scale * this->unk80) * ctx->unk2C) / width;  // src: GUESS (low)
-    float ty = ((scale + scale) * this->unk84) / (float)ctx->unk14;  // src: GUESS (low)
+    float tx = ((scale * this->centerX) * ctx->unk2C) / width;  // src: GUESS (low)
+    float ty = ((scale + scale) * this->centerY) / (float)ctx->unk14;  // src: GUESS (low)
 
     mat[2] = ((tx + tx) - 0.19999999f) + posScaled;
     mat[5] = ((1.0f - ty) + negScaled) - 0.80000001f;
@@ -352,19 +352,19 @@ void UI_listEntry::Render() {
         (*(void (**)(void*, float*))(*(char**)dev + 0x78))(dev, mat);
     }
 
-    CallVFunc10(this->unkB8);
-    CallVFunc10(this->unkC8);
-    CallVFunc10(this->unkD0);
-    CallVFunc10(this->unkD8);
-    CallVFunc10(this->unkB0);
-    CallVFunc10(this->unkF8);
-    CallVFunc10(this->unk100);
+    CallVFunc10(this->shadowImage);
+    CallVFunc10(this->pictureImage);
+    CallVFunc10(this->loadingImage);
+    CallVFunc10(this->ownedFrame);
+    CallVFunc10(this->textPanel);
+    CallVFunc10(this->priceIcon);
+    CallVFunc10(this->officialIcon);
     CallVFunc10(this->unkF0);
-    CallVFunc10(this->unkE0);
-    CallVFunc10(this->unk98);
+    CallVFunc10(this->glowImage);
+    CallVFunc10(this->priceText);
 
-    if ((char)this->unk145 != 0) {
-        Struct_141624050_onSale* onSale = (Struct_141624050_onSale*)this->unkC0;  // src: GUESS (medium)
+    if ((char)this->isOnSale != 0) {
+        Struct_141624050_onSale* onSale = (Struct_141624050_onSale*)this->saleBadge;  // src: GUESS (medium)
         // Sub-object with the known vtable is a composite; dispatch its parts directly.
         if (onSale->unk00 == (void*)vtbl_141b5bb10) {
             CallVFunc10(onSale->unk58);
@@ -373,12 +373,12 @@ void UI_listEntry::Render() {
         } else {
             CallVFunc10(onSale);
         }
-        CallVFunc10(this->unkA0);
+        CallVFunc10(this->salePriceText);
     }
 
-    CallVFunc10(this->unk90);
-    CallVFunc10(this->unkE8);
-    CallVFunc10(this->unkA8);
+    CallVFunc10(this->titleText);
+    CallVFunc10(this->bundleIcon);
+    CallVFunc10(this->bundleLabel);
 
     FlushRenderState();
 
@@ -397,7 +397,7 @@ long long UI_listEntry::SetSelected(bool active /* src: GUESS (medium) */) {
 
     // Block A: restart its transition only when the target actually changes.
     if (targetA != this->unk114) {
-        float currentA = this->unk10C;  // src: GUESS (medium)
+        float currentA = this->highlight;  // src: GUESS (medium)
         float durationA = 0.15f;  // src: GUESS (medium)
         float startA;  // src: GUESS (medium)
         if (currentA == targetA) {
@@ -407,7 +407,7 @@ long long UI_listEntry::SetSelected(bool active /* src: GUESS (medium) */) {
             startA = currentA;
         }
         this->unk11C = durationA;
-        this->unk10C = startA;
+        this->highlight = startA;
         this->unk110 = currentA;
         this->unk114 = targetA;
         this->unk118 = 1;
@@ -415,7 +415,7 @@ long long UI_listEntry::SetSelected(bool active /* src: GUESS (medium) */) {
     }
 
     // Block B: always updated, with separate timing for fade-in and fade-out.
-    float currentB = this->unk128;  // src: GUESS (medium)
+    float currentB = this->glow;  // src: GUESS (medium)
     float startB;  // src: GUESS (medium)
     float targetB;  // src: GUESS (medium)
     float durationB;  // src: GUESS (medium)
@@ -442,7 +442,7 @@ long long UI_listEntry::SetSelected(bool active /* src: GUESS (medium) */) {
         }
     }
 
-    this->unk128 = startB;
+    this->glow = startB;
     this->unk12C = currentB;
     *(float*)&this->unk130 = targetB;
     this->unk134 = 2;
@@ -462,36 +462,36 @@ void UI_listEntry::UpdateEntryText() {
     if (!primary && !entryData->unkE5) {
         __m128 col = kVec4_0_0_864_190;
         (*(void(__fastcall**)(char*, void*, const char*, int, __m128*, int))(*(u64*)this + 0x80))(
-            (char*)this, this->unk98, "", 0x3F, &col, 1);
+            (char*)this, this->priceText, "", 0x3F, &col, 1);
         UI_listEntry_Deactivate(this);
     } else if (entryData->unkDB) {
         __m128 col = kVec4_0_0_864_190;
         u64 vft = *(u64*)this;
         u64* sOwned = StringInternMap_GetOrInsert("Owned");
         (*(void(__fastcall**)(char*, void*, u64*, int, __m128*, int))(vft + 0x80))(
-            (char*)this, this->unk98, sOwned, 0x3F, &col, 1);
+            (char*)this, this->priceText, sOwned, 0x3F, &col, 1);
         UI_listEntry_Deactivate(this);
     } else {
         char textBuf[0x80];  // src: GUESS (medium) formatting buffer for numbers
         crt_sprintf_s_18990(textBuf, 0x80, "%d", primary);
         __m128 col = kVec4_0_0_864_190;
         (*(void(__fastcall**)(char*, void*, const char*, int, __m128*, int))(*(u64*)this + 0x80))(
-            (char*)this, this->unk98, textBuf, 0x3F, &col, 1);
+            (char*)this, this->priceText, textBuf, 0x3F, &col, 1);
 
         Struct_141624510* curData = this->unk58;  // src: GUESS (medium) list entry data block
         int secondary = curData->unkE8 ? curData->unkD0 : curData->unkC8;  // src: GUESS (low) secondary value
         crt_sprintf_s_18990(textBuf, 0x80, "%d", secondary);
         col = kVec4_0_0_864_190;
         (*(void(__fastcall**)(char*, void*, const char*, int, __m128*, int))(*(u64*)this + 0x80))(
-            (char*)this, this->unkA0, textBuf, 0x3F, &col, 1);
+            (char*)this, this->salePriceText, textBuf, 0x3F, &col, 1);
 
         Struct_141624510* curData2 = this->unk58;  // src: GUESS (medium) list entry data block
         int secondary2 = curData2->unkE8 ? curData2->unkD0 : curData2->unkC8;  // src: GUESS (low) secondary value
         if (curData2->unkCC == secondary2) {
             UI_listEntry_Deactivate(this);
         } else {
-            this->unk145 = 1;
-            Struct_141623c40* textA = this->unk98;  // src: GUESS (medium) text sub-object
+            this->isOnSale = 1;
+            Struct_141623c40* textA = this->priceText;  // src: GUESS (medium) text sub-object
             if (textA->unk98 != 0xFF8C979Au) {
                 Opaque_141623c40_obj* oldA = (Opaque_141623c40_obj*)textA->unkD8;  // src: GUESS (low) cached handle
                 if (oldA)
@@ -499,22 +499,22 @@ void UI_listEntry::UpdateEntryText() {
                 textA->unkD8 = nullptr;
                 *(uint32_t*)&textA->unk98 = 0xFF8C979Au;
             }
-            UI_Text* textB = this->unkA0;  // src: GUESS (medium) text sub-object
-            if ((textB->unk98) != 0xFF14CD71u) {
+            UI_Text* textB = this->salePriceText;  // src: GUESS (medium) text sub-object
+            if ((textB->textColor) != 0xFF14CD71u) {
                 Opaque_141623c40_obj* oldB = (Opaque_141623c40_obj*)textB->debugText;  // src: GUESS (low) cached handle
                 if (oldB)
                     GRefCountNTSImpl_Release(oldB);
                 textB->debugText = nullptr;
-                *(uint32_t*)&*(int32_t*)&textB->unk98 = 0xFF14CD71u;
+                *(uint32_t*)&*(int32_t*)&textB->textColor = 0xFF14CD71u;
             }
-            ((Struct_141624510_unkC0*)this->unkC0)->unk78 = this->unk58->unkD7;
+            ((Struct_141624510_unkC0*)this->saleBadge)->unk78 = this->unk58->unkD7;
             Struct_141624510* data3 = this->unk58;  // src: GUESS (medium) list entry data block
             int secondaryVal = data3->unkE8 ? data3->unkD0 : data3->unkC8;  // src: GUESS (low) secondary value
-            Struct_141624510_bar* bar = (Struct_141624510_bar*)this->unkC0;  // src: GUESS (medium) bar/gauge object
+            Struct_141624510_bar* bar = (Struct_141624510_bar*)this->saleBadge;  // src: GUESS (medium) bar/gauge object
             bar->unk70 = data3->unkCC;
             bar->secondaryVal = secondaryVal;
-            CreationsMenuItem_SetupSaleBadge(this->unkC0);
-            char* barVt = (char*)this->unkC0;  // src: GUESS (medium) bar/gauge object
+            CreationsMenuItem_SetupSaleBadge(this->saleBadge);
+            char* barVt = (char*)this->saleBadge;  // src: GUESS (medium) bar/gauge object
             if (*(void**)barVt == (void*)vtbl_141b5bb10) {
                 barVt[8] = 1;
             } else {
@@ -527,10 +527,10 @@ void UI_listEntry::UpdateEntryText() {
         __m128 col = kVec4_0_0_864_190;
         Str_141624510* entryText = (Str_141624510*)this->unk58;
         (*(void(__fastcall**)(char*, void*, const char*, int, __m128*, int))(*(u64*)this + 0x80))(
-            (char*)this, this->unk90, entryText->c_str(), 0x3F, &col, 0);
+            (char*)this, this->titleText, entryText->c_str(), 0x3F, &col, 0);
     }
 
-    Struct_141626380* textNode = this->unk90;  // src: GUESS (medium) title text node
+    Struct_141626380* textNode = this->titleText;  // src: GUESS (medium) title text node
     float avail = textNode->unk14 - textNode->unk0C;  // src: GUESS (medium) available width
     float measure[2];  // src: GUESS (medium) measured text size out-param
     float measure2[2];  // src: GUESS (medium) measured text size out-param
@@ -548,10 +548,10 @@ void UI_listEntry::UpdateEntryText() {
     bool over = textW > kFloat_190;
     this->unk144 = over;
     if (over) {
-        Struct_141626380* cellRef = this->unk90;  // src: GUESS (medium) title text node
+        Struct_141626380* cellRef = this->titleText;  // src: GUESS (medium) title text node
         UI_Text_full tmpText((char*)cellRef);
 
-        Str_141624510* srcStr = (Str_141624510*)&this->unk90->unk58;
+        Str_141624510* srcStr = (Str_141624510*)&this->titleText->unk58;
         Str_141624510 workStr(srcStr->c_str());
 
         while (true) {
@@ -592,7 +592,7 @@ void UI_listEntry::UpdateEntryText() {
 
         u64 sz = workStr.size;
         char* endPtr = workStr.c_str() + sz;
-        Str_141624510* labelText = (Str_141624510*)&this->unk98->unk58;
+        Str_141624510* labelText = (Str_141624510*)&this->priceText->unk58;
         char* labelChars = labelText->c_str();
         char* base1 = workStr.c_str();
         u64 len98 = -1;
@@ -612,10 +612,10 @@ void UI_listEntry::UpdateEntryText() {
         crt_memmove(base2 + off, base2 + off + cnt, newSz - off + 1);
 
         std_string_append_14530((u64*)&workStr, "...", 3);
-        UI_Text_SetText((char*)this->unk90, &workStr);
+        UI_Text_SetText((char*)this->titleText, &workStr);
     }
 
-    Struct_141626380* textNode2 = this->unk90;  // src: GUESS (medium) title text node
+    Struct_141626380* textNode2 = this->titleText;  // src: GUESS (medium) title text node
     if ((uint8_t)textNode2->unkBA != 1) {
         void* oldPtr = textNode2->unkD8;  // src: GUESS (low) cached handle
         if (oldPtr)
@@ -644,7 +644,7 @@ bool UI_listEntry::HitTest(const float* pt, void* out__p) {
     if (y > this->bottom || y < this->top || x <= 20.0f)
         return false;
     out->unk00 = this;
-    out->unk14 = this->unk50;
+    out->unk14 = this->kind;
     return true;
 }
 
@@ -666,13 +666,13 @@ long long UI_listEntry::SetValue(UI_Text* self /* src: GUESS (medium) */, const 
     }
     key = *srcKey;
     vcallResult = (*(long long (**)(void*, Blk16*))(*(char**)self + 0x40))(self, &key);
-    if (self->unk9C != newIntVal) {
+    if (self->alignment != newIntVal) {
         long long cachedPtr2 = (long long)self->debugText;  // src: GUESS (medium)
         if (cachedPtr2)
             vcallResult = ((long long (*)(void* p))GRefCountNTSImpl_Release)((void*)cachedPtr2);  // src: GUESS (low)
         // reset cached pointer when the int value changes
         self->debugText = nullptr;
-        self->unk9C = newIntVal;
+        self->alignment = newIntVal;
     }
     return vcallResult;  // src: GUESS (low)
 }
@@ -681,8 +681,8 @@ long long UI_listEntry::SetValue(UI_Text* self /* src: GUESS (medium) */, const 
 // Deactivate UI_listEntry::OnSale and release its associated object
 void UI_listEntry::Deactivate() {
     SKD_FN(141623c40);
-    this->unk145 = 0;
-    Struct_141623c40_entry* entry = (Struct_141623c40_entry*)*(char**)&this->unkC0;  // src: GUESS (medium)
+    this->isOnSale = 0;
+    Struct_141623c40_entry* entry = (Struct_141623c40_entry*)*(char**)&this->saleBadge;  // src: GUESS (medium)
     char* vt = entry->unk00;  // src: GUESS (medium)
     if (vt == vtbl_141b5bb10) {
         entry->unk08 = 0;
@@ -690,7 +690,7 @@ void UI_listEntry::Deactivate() {
         (*(void (**)(void*, uint8_t))(vt + 0x28))(entry, 0);
     }
 
-    Struct_141623c40* sub = this->unk98;  // src: GUESS (medium)
+    Struct_141623c40* sub = this->priceText;  // src: GUESS (medium)
     if (sub->unk98 != -1) {
         Opaque_141623c40_obj* obj = (Opaque_141623c40_obj*)sub->unkD8;  // src: GUESS (medium)
         if (obj)
@@ -705,7 +705,7 @@ void UI_listEntry::Deactivate() {
 // sub_141623cc0: layouts three child UI controls (+0x90, +0x98, +0xa0) and adjusts two bounding rects
 void UI_listEntry::LayoutChildren(float* bounds /* src: GUESS (medium) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */) {
     SKD_FN(141623cc0);
-    Control* ctrl90 = (Control*)this->unk90;  // src: GUESS (low)
+    Control* ctrl90 = (Control*)this->titleText;  // src: GUESS (low)
     float right = bounds[2] - 8.0f;  // src: GUESS (medium)
     float left = bounds[0] + 8.0f;  // src: GUESS (medium)
     float top0 = bounds[1];  // src: GUESS (medium)
@@ -718,7 +718,7 @@ void UI_listEntry::LayoutChildren(float* bounds /* src: GUESS (medium) */, float
     rc.bottom = top + 190.0f;
     ctrl90->SetRect(rc);
 
-    Control* ctrl98 = (Control*)this->unk98;  // src: GUESS (low)
+    Control* ctrl98 = (Control*)this->priceText;  // src: GUESS (low)
     top += 150.0f;
     float bottom = top0 + 240.0f;  // src: GUESS (medium)
     rc.left = left;
@@ -727,8 +727,8 @@ void UI_listEntry::LayoutChildren(float* bounds /* src: GUESS (medium) */, float
     rc.bottom = bottom;
     ctrl98->SetRect(rc);
 
-    float textOffset = -(((Control*)this->unk98))->GetTextHeight();  // src: GUESS (low)
-    Control* ctrlA0 = (Control*)this->unkA0;  // src: GUESS (low)
+    float textOffset = -(((Control*)this->priceText))->GetTextHeight();  // src: GUESS (low)
+    Control* ctrlA0 = (Control*)this->salePriceText;  // src: GUESS (low)
     left += textOffset;
     rc.top = top;
     rc.bottom = bottom;
@@ -742,16 +742,16 @@ void UI_listEntry::LayoutChildren(float* bounds /* src: GUESS (medium) */, float
     outB[1] = dy + outB[1];
     outB[3] = dy + outB[3];
 
-    if (this->unk145) {
-        (((Control*)this->unkA0))->GetTextHeight();
+    if (this->isOnSale) {
+        (((Control*)this->salePriceText))->GetTextHeight();
     }
 
-    float textHeight = (((Control*)this->unk98))->GetTextHeight();  // src: GUESS (low)
+    float textHeight = (((Control*)this->priceText))->GetTextHeight();  // src: GUESS (low)
     float shiftB = (right - textHeight) - (outB[2] - outB[0]);  // src: GUESS (low)
     outB[2] = shiftB + outB[2];
     outB[0] = shiftB + outB[0];
 
-    float measuredHeight = (((Control*)this->unk98))->GetTextHeight();  // src: GUESS (low)
+    float measuredHeight = (((Control*)this->priceText))->GetTextHeight();  // src: GUESS (low)
     float shiftA = (right - measuredHeight) - (outA[2] - outA[0]);  // src: GUESS (low)
     outA[2] = shiftA + outA[2];
     outA[0] = shiftA + outA[0];

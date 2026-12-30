@@ -115,38 +115,38 @@ extern "C" char GFxASCharacter_ModifyOptimizedPlayListLocal(void* self, void* p)
 
 extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium) */, int mode /* src: GUESS (medium) */, GFxASCharacter* target /* src: GUESS (low) */, int value /* src: GUESS (low) */, int flag /* src: GUESS (low) */) {
     GFxEditTextCharacter* self = owner;
-    Struct_140d95db0_stateOwner* stateOwner = (Struct_140d95db0_stateOwner*)self->unk118;  // src: GUESS (medium)
+    Struct_140d95db0_stateOwner* stateOwner = (Struct_140d95db0_stateOwner*)self->textDocView;  // src: GUESS (medium)
     Struct_140d95db0_stateNode* stateNode = (Struct_140d95db0_stateNode*)stateOwner->stateNode;  // src: GUESS (medium)
     unsigned short stateWord;  // src: GUESS (medium)
     if (stateNode)
         stateWord = stateNode->editorFlags >> 1;
     else
-        stateWord = ((Struct_140d95db0_self_unk110*)self->unk110)->editFlags >> 5;
+        stateWord = ((Struct_140d95db0_self_unk110*)self->textDefinition)->editFlags >> 5;
     if ((stateWord & 1) == 0)
         goto L18;
     if (mode != 1) {
         if (mode)
             goto L18;
-        self->unk1B0 = -1;
+        self->focusedController = -1;
         Struct_140d95db0_node* node = (Struct_140d95db0_node*)stateOwner->stateNode;  // src: GUESS (medium)
         if (!node)
             goto L18;
-        if ((self->unk160 & 0x200) == 0) {
+        if ((self->textFieldFlags & 0x200) == 0) {
             GFxTextDocView_SetSelection(node->docView, 0, 0);
-            stateOwner = (Struct_140d95db0_stateOwner*)self->unk118;
+            stateOwner = (Struct_140d95db0_stateOwner*)self->textDocView;
         }
         GFxTextEditorKit_OnKillFocus(stateOwner->stateNode);
         goto L16;
     }
     {
         Struct_140d95db0_stateOwner* nodeOwner = stateOwner;  // src: GUESS (medium)
-        unsigned short flags = self->unk160;  // src: GUESS (medium)
+        unsigned short flags = self->textFieldFlags;  // src: GUESS (medium)
         if (((mode & (flags >> 10)) & 1) == 0 && flag != 1) {
             void* handler = StyledText_GetTextLength(stateOwner->styledText);  // src: GUESS (medium)
             ((void (*)(GFxEditTextCharacter*, int, void*))(*(const GFxEditTextCharacter_vtbl**)owner)->SetSelection)(owner, 0, handler);
-            nodeOwner = (Struct_140d95db0_stateOwner*)self->unk118;
+            nodeOwner = (Struct_140d95db0_stateOwner*)self->textDocView;
         }
-        self->unk1B0 = value;
+        self->focusedController = value;
         if (nodeOwner->stateNode) {
             GFxTextEditorKit_OnSetFocus(nodeOwner->stateNode);
         L16: {
@@ -157,15 +157,15 @@ extern "C" char sub_140d95db0(GFxEditTextCharacter* owner /* src: GUESS (medium)
         }
     }
 L18: {
-    Struct_140d95db0* curNode = (Struct_140d95db0*)((Struct_140d95db0_self_unk118*)self->unk118)->editorKit;  // src: GUESS (medium)
+    Struct_140d95db0* curNode = (Struct_140d95db0*)((Struct_140d95db0_self_unk118*)self->textDocView)->editorKit;  // src: GUESS (medium)
     unsigned char stateByte;  // src: GUESS (medium)
     if (curNode)
         stateByte = *(unsigned char*)&curNode->unk88;
     else
-        stateByte = ((Struct_140d95db0_self_unk110*)self->unk110)->editFlags >> 3;
+        stateByte = ((Struct_140d95db0_self_unk110*)self->textDefinition)->editFlags >> 3;
     unsigned long long result = stateByte;  // src: GUESS (medium)
     if ((stateByte & 1) == 0 ||
-        (!curNode ? (result = ((Struct_140d95db0_self_unk110*)self->unk110)->editFlags >> 5)
+        (!curNode ? (result = ((Struct_140d95db0_self_unk110*)self->textDefinition)->editFlags >> 5)
                   : (result = curNode->unk88 >> 1),
          (result & 1) != 0)) {
         if (mode == 1) {
@@ -177,13 +177,13 @@ L18: {
             }
         }
         GFxASCharacter_OnFocus(owner, mode, target, value, flag);
-        result = (unsigned long long)self->unk118;
+        result = (unsigned long long)self->textDocView;
         Struct_140d95db0_node3* node3 = ((Struct_140d95db0_result*)result)->editorKit;  // src: GUESS (medium)
         if (node3) {
             unsigned char inverted = ~node3->editorFlags;  // src: GUESS (low)
             result = inverted;
             if ((node3->editorFlags & 1) == 0) {
-                self->unk160 |= 0x4000;
+                self->textFieldFlags |= 0x4000;
                 void* handler2 = ((void* (*)(GFxEditTextCharacter*))(*(const GFxEditTextCharacter_vtbl**)owner)->GetMovieRoot)(owner);  // src: GUESS (medium)
                 result = (unsigned char)GFxASCharacter_ModifyOptimizedPlayListLocal(owner, handler2);
             }

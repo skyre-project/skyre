@@ -14,8 +14,8 @@ extern "C" int sub_140e009d0(GFxTextFormatRecord* self /* src: GUESS (medium) */
             ++len;
         while (str[len]);
     }
-    GString_Clear((unsigned long long*)&(*(void**)&self->unk18));
-    GString_AppendString_fdd30((unsigned long long*)&(*(void**)&self->unk18), str, len);
-    self->unk42 |= 0x100;
+    GString_Clear((unsigned long long*)&(*(void**)&self->url));
+    GString_AppendString_fdd30((unsigned long long*)&(*(void**)&self->url), str, len);
+    self->presentMask |= 0x100;
     return 0x100;
 }

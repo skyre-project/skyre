@@ -15,7 +15,7 @@ extern "C" char sub_140d581c0(GASFnCall* fnCall) {
         GASValue* resultValue = fnCall->Result;
         if (resultValue->T >= 5)
             GASValue_DropRefs((unsigned char*)resultValue);
-        *(unsigned int*)&resultValue->unk08 = version;
+        *(unsigned int*)&resultValue->payload = version;
         resultValue->T = 4;
         result = (char*)(version);
     }

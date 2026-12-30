@@ -284,7 +284,7 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
                 e.e = 0;
                 (*(void (**)(char*, Ev*))(*(char**)levelCharacter + 0x140))(levelCharacter, &e);
             }
-            if ((*(unsigned char*)(stateOffset + (char*)&self->unk9D4) & 8) != 0) {
+            if ((*(unsigned char*)(stateOffset + (char*)&self->mouseStateFlags) & 8) != 0) {
                 Ev e;
                 e.type = 8;
                 e.a = 0;
@@ -304,7 +304,7 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
         if (focusMode == 3)
             focusMode = -1;
         if (focusMode != 1) {
-            long long focusGroup = *(unsigned char*)(controllerIdx + (char*)&self->unk2B4C);
+            long long focusGroup = *(unsigned char*)(controllerIdx + (char*)&self->controllerFocusGroups);
             Struct_140d4efc0_slot* slot = (Struct_140d4efc0_slot*)((Struct_140d4efc0_a1_el_2*)self)[focusGroup].focusSlot;
             bool clear = true;
             if (slot->isFocusRectShown) {
@@ -388,7 +388,7 @@ extern "C" long long sub_140d4efc0(GFxMovieRoot* self, GASEnvironment* environme
         unsigned short releasedFlags = savedObject->buttonMask;
         if (releasedFlags && (releasedFlags & 1) != 0) {
             char* focusHolder = 0;
-            long long focusSlotIndex = *(unsigned char*)(controllerIdx + (char*)&self->unk2B4C) + 0x7b;
+            long long focusSlotIndex = *(unsigned char*)(controllerIdx + (char*)&self->controllerFocusGroups) + 0x7b;
             char* base = (char*)((Struct_140d4efc0_a1_el_2*)self)[focusSlotIndex].focusSlot;
             Struct_140d4efc0_v54* focusSlot = (Struct_140d4efc0_v54*)*(char**)base;
             if (focusSlot) {

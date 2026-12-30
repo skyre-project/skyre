@@ -23,18 +23,18 @@ extern "C" void* DAT_1433d3b50;
 
 extern "C" unsigned int sub_1414e2220(Struct_141492010* self /* src: GUESS (medium) */, const char** name /* src: GUESS (medium) */, Struct_1414e2220_ctx* ctx /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */) {
     unsigned int result = 1;  // src: GUESS (medium) match state; 1 means keep visiting
-    if ((self->unk20 & 3) != 3)
+    if ((self->packedLinkState & 3) != 3)
         return result;
     if (mode == 0) {
-        Struct_141492010* child = (Struct_141492010*)(*(char**)&self->unk10);  // src: GUESS (medium)
+        Struct_141492010* child = (Struct_141492010*)(*(char**)&self->parentType);  // src: GUESS (medium)
         if (child)
             result = sub_1414e2220(child, name, ctx, mode);
     }
     if (*name == (const char*)sEmptyStateNameC_3) {
         unsigned long long bucket =  // src: GUESS (low) bucket index from packed fields
-            ((((self->unk24) >> 0x14) & 0x1ff)) + (((self->unk20) >> 2) & 0x3f) + 3ULL * (((self->unk24) & 0x3ff) + 3ULL * (((self->unk24) >> 0xa) & 0x3ff)) + 2ULL * (((self->unk20) >> 8) & 0x3ff);
-        void** begin = (void**)((char*)self->unk30 + 8 * bucket);  // src: GUESS (medium)
-        void** end = begin + (self->unk28 & 0x7ff);  // src: GUESS (medium)
+            ((((self->packedVariableCounts) >> 0x14) & 0x1ff)) + (((self->packedLinkState) >> 2) & 0x3f) + 3ULL * (((self->packedVariableCounts) & 0x3ff) + 3ULL * (((self->packedVariableCounts) >> 0xa) & 0x3ff)) + 2ULL * (((self->packedLinkState) >> 8) & 0x3ff);
+        void** begin = (void**)((char*)self->memberEntries + 8 * bucket);  // src: GUESS (medium)
+        void** end = begin + (self->packedFunctionCounts & 0x7ff);  // src: GUESS (medium)
         unsigned int next;  // src: GUESS (low)
         for (; begin != end; result = next) {
             if (result != 1)
@@ -57,7 +57,7 @@ extern "C" unsigned int sub_1414e2220(Struct_141492010* self /* src: GUESS (medi
         }
     }
     if (mode == 2) {
-        Struct_141492010* parent = (Struct_141492010*)(*(char**)&self->unk10);  // src: GUESS (medium)
+        Struct_141492010* parent = (Struct_141492010*)(*(char**)&self->parentType);  // src: GUESS (medium)
         if (parent && result == 1)
             return sub_1414e2220(parent, name, ctx, 2);
     }

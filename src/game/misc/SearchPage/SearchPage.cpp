@@ -170,8 +170,8 @@ struct StdString {
 // sub_141611640: per-frame UI menu cursor update (string erase via memmove, clamp scroll to [1325,2515], vcall dispatch)
 long long SearchPage::Update(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(141611640);
-    if (this->unkE1) {
-        void* o = this->unkD8;
+    if (this->isMissingContentShown) {
+        void* o = this->missingContentPanel;
         (*(void (**)(void*))(*(char**)o + 0x18))(o);
     }
     char eraseRequested = g_SearchPage_Update_flag;  // src: GUESS (medium) pending erase flag
@@ -179,45 +179,45 @@ long long SearchPage::Update(float deltaTime /* src: GUESS (medium) */) {
     g_SearchPage_Update_byte = 0xFF;
     g_SearchPage_Update_flag = 0;
     if (eraseRequested) {
-        unsigned long long cursorPos = (unsigned long long)(long long)this->unk98;  // src: GUESS (medium)
-        unsigned long long size = (unsigned long long)this->unk78;  // src: GUESS (high)
+        unsigned long long cursorPos = (unsigned long long)(long long)this->cursorPosition;  // src: GUESS (medium)
+        unsigned long long size = (unsigned long long)this->searchTextLength;  // src: GUESS (high)
         if (cursorPos < size) {
-            char* text = (char*)&this->unk68;  // src: GUESS (medium) text buffer inline at 0x68
+            char* text = (char*)&this->searchText;  // src: GUESS (medium) text buffer inline at 0x68
             u64 count = 1;  // src: GUESS (medium)
             u64 remaining = size - cursorPos;  // src: GUESS (medium)
             if (remaining < count) count = remaining;
-            if (this->unk80 >= 0x10) text = *(char**)text;  // capacity >= 16 means heap pointer
+            if (this->searchTextCapacity >= 0x10) text = *(char**)text;  // capacity >= 16 means heap pointer
             size = size - count;
-            *(unsigned long long*)&this->unk78 = size;
+            *(unsigned long long*)&this->searchTextLength = size;
             crt_memmove(text + cursorPos, text + cursorPos + count, size - cursorPos + 1);
         }
     }
     if (pendingKey != (char)0xFF) {
-        char* text = (char*)&this->unk68;  // src: GUESS (medium) text buffer inline at 0x68
+        char* text = (char*)&this->searchText;  // src: GUESS (medium) text buffer inline at 0x68
         if (!TextEdit_HandleCharInput(text, pendingKey)) {
             SendMarketplaceEvent(0x17);
-            this->unk98 = 0;
-            this->unk78 = nullptr;
-            if (this->unk80 >= 0x10) text = *(char**)text;
+            this->cursorPosition = 0;
+            this->searchTextLength = nullptr;
+            if (this->searchTextCapacity >= 0x10) text = *(char**)text;
             *text = 0;
             SendMarketplaceEvent_c1cc0(3, str_UIMenuCancel, 0, 0);
         }
     }
-    float scrollBase = this->unk88;  // src: GUESS (medium)
-    float scrollTotal = (float)UI_textField_CursorX(&this->unk68) + scrollBase;  // src: GUESS (medium)
+    float scrollBase = this->textLeft;  // src: GUESS (medium)
+    float scrollTotal = (float)UI_textField_CursorX(&this->searchText) + scrollBase;  // src: GUESS (medium)
     if (scrollTotal > kFloat_2515) {
         float overshoot = kFloat_2515 - scrollTotal;  // src: GUESS (medium)
-        float newOffset = overshoot + this->unk90;  // src: GUESS (medium)
-        this->unk88 = overshoot + this->unk88;
-        this->unk90 = newOffset;
+        float newOffset = overshoot + this->textRight;  // src: GUESS (medium)
+        this->textLeft = overshoot + this->textLeft;
+        this->textRight = newOffset;
     }
     if (scrollTotal < kFloat_1325) {
         float undershoot = kFloat_1325 - scrollTotal;  // src: GUESS (medium)
-        float newOffset = undershoot + this->unk90;  // src: GUESS (medium)
-        this->unk88 = undershoot + this->unk88;
-        this->unk90 = newOffset;
+        float newOffset = undershoot + this->textRight;  // src: GUESS (medium)
+        this->textLeft = undershoot + this->textLeft;
+        this->textRight = newOffset;
     }
-    void* scrollView = this->unk58;
+    void* scrollView = this->bottomBar;
     (*(void (**)(void*, float))(*(char**)scrollView + 0x18))(scrollView, deltaTime);
     void* dispatchObj = this->unkA8;  // src: GUESS (low)
     __m128i constVec = *(const __m128i*)kVec4_1300_870_2540_1030;  // src: GUESS (low)
@@ -238,7 +238,7 @@ char SearchPage::HitTest(float* pt /* src: GUESS (high) */, Struct_141611be0* ou
         return 0;
     }
     // obj is the object held at +0x58; its vfunc slot 4 decides whether to report this
-    void* obj = this->unk58;  // src: GUESS (low)
+    void* obj = this->bottomBar;  // src: GUESS (low)
     if (!(*(unsigned char (**)(void*))(*(char**)obj + 0x20))(obj)) {
         // hit: out record gets this and this->unk50
         out->unk00 = this;
@@ -260,7 +260,7 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
     state->unk178 = false;
     if (cancelPressed) {
         SendMarketplaceEvent(0x17u);
-        Struct_141611c60_str* str = (Struct_141611c60_str*)&this->unk68;  // src: GUESS (medium)
+        Struct_141611c60_str* str = (Struct_141611c60_str*)&this->searchText;  // src: GUESS (medium)
         str->cursorPosition = 0;
         uint64_t cap = str->capacity;  // src: GUESS (medium)
         str->length = 0;
@@ -282,10 +282,10 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
     state->unk60 = false;
     if (stepBackward) {
         if (state->unk27 != 0) {
-            if (*(char*)&this->unkE1 != 0)
-                sub_141621f20(this->unkD8);
+            if (*(char*)&this->isMissingContentShown != 0)
+                sub_141621f20(this->missingContentPanel);
         } else {
-            this->unk98 = 0;
+            this->cursorPosition = 0;
         }
     }
 
@@ -293,48 +293,48 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
     state->unk74 = false;
     if (stepForward) {
         if (state->unk27 != 0) {
-            if (*(char*)&this->unkE1 != 0)
-                sub_141621e10(this->unkD8);
+            if (*(char*)&this->isMissingContentShown != 0)
+                sub_141621e10(this->missingContentPanel);
         } else {
-            this->unk98 = *(uint32_t*)&this->unk78;  // src: GUESS (confidence: medium) (read off the code: member SearchPage)
+            this->cursorPosition = *(uint32_t*)&this->searchTextLength;  // src: GUESS (confidence: medium) (read off the code: member SearchPage)
         }
     }
 
     bool resetCursor = state->unk150;  // src: GUESS (low)
     state->unk150 = false;
     if (resetCursor)
-        this->unk98 = 0;
+        this->cursorPosition = 0;
 
     bool restoreCursor = state->unk164;  // src: GUESS (low)
     state->unk164 = false;
     if (restoreCursor)
-        this->unk98 = *(uint32_t*)&this->unk78;
+        this->cursorPosition = *(uint32_t*)&this->searchTextLength;
 
     bool decrementStep = state->unk38;  // src: GUESS (low)
     state->unk38 = false;
     if (decrementStep) {
-        int cursor = this->unk98;  // src: GUESS (medium)
+        int cursor = this->cursorPosition;  // src: GUESS (medium)
         int newCursor = 0;  // src: GUESS (low)
         if (cursor - 1 >= 0)
             newCursor = cursor - 1;
         if (newCursor != cursor)
-            this->unk98 = newCursor;
+            this->cursorPosition = newCursor;
     }
 
     bool incrementStep = state->unk4C;  // src: GUESS (low)
     state->unk4C = false;
     if (incrementStep) {
-        int curIndex = this->unk98;  // src: GUESS (low)
-        int nextIndex = *(int*)&this->unk78;  // src: GUESS (low)
+        int curIndex = this->cursorPosition;  // src: GUESS (low)
+        int nextIndex = *(int*)&this->searchTextLength;  // src: GUESS (low)
         if (curIndex + 1 <= nextIndex)
             nextIndex = curIndex + 1;
         if (nextIndex != curIndex)
-            this->unk98 = nextIndex;
+            this->cursorPosition = nextIndex;
     }
 
-    if (*(char*)&this->unkE1 != 0) {
+    if (*(char*)&this->isMissingContentShown != 0) {
         while (state->unk08 > 0) {
-            Struct_141611c60_entry* entry = (Struct_141611c60_entry*)this->unkD8;  // src: GUESS (low)
+            Struct_141611c60_entry* entry = (Struct_141611c60_entry*)this->missingContentPanel;  // src: GUESS (low)
             int newCount = 0;  // src: GUESS (low)
             int oldCount = entry->count;  // src: GUESS (low)
             if (oldCount - 1 >= 0)
@@ -362,7 +362,7 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
         }
 
         while (state->unk0C > 0) {
-            sub_141621e10(this->unkD8);
+            sub_141621e10(this->missingContentPanel);
             --state->unk0C;
         }
     }
@@ -376,10 +376,10 @@ void SearchPage::ProcessPendingInput(Struct_141611c60* state /* src: GUESS (medi
             return;
     }
 
-    if ((char)this->unkE0 != 0) {
-        Struct_141611c60_sink* sink = (Struct_141611c60_sink*)this->unkD8;  // src: GUESS (low)
-        bool newFlag = (*(char*)&this->unkE1 == 0);  // src: GUESS (low)
-        this->unkE1 = newFlag;
+    if ((char)this->hasMissingContent != 0) {
+        Struct_141611c60_sink* sink = (Struct_141611c60_sink*)this->missingContentPanel;  // src: GUESS (low)
+        bool newFlag = (*(char*)&this->isMissingContentShown == 0);  // src: GUESS (low)
+        this->isMissingContentShown = newFlag;
         void** vtbl = (void**)sink->unk00;  // src: GUESS (high)
         if ((char*)vtbl == vtbl_141b5ba50)
             sink->isVisible = newFlag;
@@ -394,8 +394,8 @@ void SearchPage::Destruct() {
     SKD_FN(141612270);
     BaseGuard bg{(long long*)this};  // src: GUESS (medium) (runs base dtor on exit)
     *(void***)this = vtbl_141b5aff0;
-    Sizing_mpSizer_DeleteAllChildren((char*)this->unk58);
-    void* obj = this->unkD8;
+    Sizing_mpSizer_DeleteAllChildren((char*)this->bottomBar);
+    void* obj = this->missingContentPanel;
     if (obj) {
         ((PolymorphicObject*)obj)->DeletingDtor(1u);
     }
@@ -419,10 +419,10 @@ void SearchPage::Destruct() {
     this->unkD0 = 0xF;
     this->unkB8 = 0;
 
-    u64 cap2 = this->unk80;  // src: GUESS (medium)
+    u64 cap2 = this->searchTextCapacity;  // src: GUESS (medium)
     if (cap2 >= 0x10) {
         uint64_t sz = cap2 + 1;  // src: GUESS (medium) (allocation size including terminator)
-        uint64_t buf = (uint64_t)this->unk68;  // src: GUESS (low)
+        uint64_t buf = (uint64_t)this->searchText;  // src: GUESS (low)
         if (sz >= 0x1000) {
             // long-string header lives just before the buffer pointer
             uint64_t allocBase = *(uint64_t*)(buf - 8);  // src: GUESS (low)
@@ -433,9 +433,9 @@ void SearchPage::Destruct() {
         }
         operator_delete_sized(buf);
     }
-    this->unk78 = nullptr;
-    this->unk80 = 0xF;
-    *(char*)&this->unk68 = 0;
+    this->searchTextLength = nullptr;
+    this->searchTextCapacity = 0xF;
+    *(char*)&this->searchText = 0;
 }
 
 // sub_1416128f0  name: SearchPage::SearchPage  // src: GUESS (confidence: high) (stores SearchPage vtable after calling UI_element base ctor; folder SearchPage)
@@ -446,13 +446,13 @@ SearchPage* SearchPage::Construct() {
     this->UI_element::Construct(0, 0, (const float*)&rect);
     // vtable pointer for SearchPage, set after the base ctor has run
     (*(void**)this) = SearchPage_vftable;
-    this->unk78 = nullptr;
-    this->unk80 = 0xF;
-    *(uint8_t*)&this->unk68 = 0;
+    this->searchTextLength = nullptr;
+    this->searchTextCapacity = 0xF;
+    *(uint8_t*)&this->searchText = 0;
     // float fields written as raw bit patterns
-    *(unsigned int*)&this->unk88 = 0x44A50000u;
+    *(unsigned int*)&this->textLeft = 0x44A50000u;
     this->unk8C = 0x445D4000u;
-    *(unsigned int*)&this->unk90 = 0x451D8000u;
+    *(unsigned int*)&this->textRight = 0x451D8000u;
     this->unk94 = 0x44A00000u;
     this->unkC8 = nullptr;
     this->unkD0 = 0xF;
@@ -471,7 +471,7 @@ void SearchPage::Render() {
     (*(void (**)(void*))(*(u64*)pA8 + 0x10))(pA8);
 
     ColorBytes dummy_color = 0;
-    sub_141610900((char*)&this->unk68, dummy_color);
+    sub_141610900((char*)&this->searchText, dummy_color);
 
     float baseRect[4];
     float noResultsRect[4];
@@ -498,18 +498,18 @@ void SearchPage::Render() {
         DrawMenuText(labelBounds, noResultsRect, s_nores, 0, 0x46, 2);
     }
 
-    if (self_->unkB0 == 1) {
+    if (self_->searchState == 1) {
         baseRect[1] = baseRect[1] + offset;
         baseRect[3] = baseRect[3] + offset;
         u64* s_searching = StringInternMap_GetOrInsert("Searching...");
         DrawMenuText(labelBounds, baseRect, s_searching, 0, 0x46, 2);
     }
 
-    void* resultsPanel = self_->unk58;
+    void* resultsPanel = self_->bottomBar;
     (*(void (**)(void*))(*(u64*)resultsPanel + 0x10))(resultsPanel);
 
-    if (self_->unkE0 != 0) {
-        Struct_141611410_v14* detailPanel = (Struct_141611410_v14*)self_->unkD8;
+    if (self_->hasMissingContent != 0) {
+        Struct_141611410_v14* detailPanel = (Struct_141611410_v14*)self_->missingContentPanel;
         u64 vtbl = *(u64*)detailPanel;
         void (*fn)(void*) = *(void (**)(void*))(vtbl + 0x10);
         if ((char*)vtbl == vtbl_141b5ba50) {

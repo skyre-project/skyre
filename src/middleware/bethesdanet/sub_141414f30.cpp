@@ -25,12 +25,12 @@ extern "C" char DAT_141b116f0[];
 extern "C" char* sub_141414f30(Struct_14134dc00* self, void* token /* src: GUESS (medium) */, void** callback /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 0x10, "/upgrade-token", 1, 0, 0);
     self->unk00 = bnet_SessionUpgradeRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = callback[0];
-    self->unk23030 = callback[1];
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    self->callback = callback[0];
+    self->callbackDeleter = callback[1];
     callback[0] = 0;
     callback[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_15060(self);
     void* contentType = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, L"Accept", &contentType);
@@ -38,9 +38,9 @@ extern "C" char* sub_141414f30(Struct_14134dc00* self, void* token /* src: GUESS
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070();
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_sessionToken, token);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_desiredTokenType, str_basic);
-    JsonWriter_EndObject((Q*)&self->unk21FB8);
+    JsonWriter_BeginObject((char*)&self->jsonWriter);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_sessionToken, token);
+    JsonWriter_WriteTextMember(&self->jsonWriter, str_desiredTokenType, str_basic);
+    JsonWriter_EndObject((Q*)&self->jsonWriter);
     return (char*)self;
 }

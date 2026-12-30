@@ -416,9 +416,9 @@ char UI_homePage::HitTest(float* point /* src: GUESS (medium) */, Opaque_1415fd2
     if (point[0] < this->left) return 0;
     float y = point[1];  // src: GUESS (medium)
     if (y > this->bottom || y < this->top) return 0;
-    if ((*(char (**)(char*))(*(char**)this->unk58 + 0x20))((char*)this->unk58))
+    if ((*(char (**)(char*))(*(char**)this->bottomBar + 0x20))((char*)this->bottomBar))
         return 1;
-    Struct_1415fd270_child* child = (Struct_1415fd270_child*)this->unkB0;  // src: GUESS (medium)
+    Struct_1415fd270_child* child = (Struct_1415fd270_child*)this->scrollDownButton;  // src: GUESS (medium)
     if (child->unk00 == UI_Button3_vftable) {
         if (((char*)child)[8]) {
             if (((char*)child)[9]) {
@@ -426,27 +426,27 @@ char UI_homePage::HitTest(float* point /* src: GUESS (medium) */, Opaque_1415fd2
                     if (point[0] <= child->right && point[0] >= child->left) {
                         float pointY = point[1];  // src: GUESS (medium)
                         if (pointY <= child->bottom && pointY >= child->top) {
-                            UI_Button3_SetHighlighted((char*)this->unkB0, 1);
+                            UI_Button3_SetHighlighted((char*)this->scrollDownButton, 1);
                             hit->data = child;
                             hit->pad14 = child->buttonID;
-                            this->unkB8 = 1;
+                            this->isDownButtonHovered = 1;
                             return 1;
                         }
                     }
                 }
             }
         }
-        UI_Button3_SetHighlighted((char*)this->unkB0, 0);
+        UI_Button3_SetHighlighted((char*)this->scrollDownButton, 0);
     LABEL_16: {
-        char* sub = (char*)this->unkC0;  // src: GUESS (medium)
-        this->unkB8 = 0;
+        char* sub = (char*)this->scrollUpButton;  // src: GUESS (medium)
+        this->isDownButtonHovered = 0;
         if ((*(char (**)(char*, float*, char*))(*(char**)sub + 0x20))(sub, point, (char*)hit)) {
-            this->unkC8 = 1;
+            this->isUpButtonHovered = 1;
             return 1;
         }
     }
         int pass = 0;  // src: GUESS (medium)
-        this->unkC8 = 0;
+        this->isUpButtonHovered = 0;
         for (;;) {
             size_t idx = 0;  // src: GUESS (medium)
             if ((int)this->scrollingLists.size > 0) {
@@ -469,9 +469,9 @@ char UI_homePage::HitTest(float* point /* src: GUESS (medium) */, Opaque_1415fd2
                 if (n > 0) {
                     bool skip;
                     if (pass) {
-                        skip = (pass != 1 || (int)this->unk68 == (int)idx);
+                        skip = (pass != 1 || (int)this->selectedListIndex == (int)idx);
                     } else {
-                        skip = ((int)this->unk68 != (int)idx);
+                        skip = ((int)this->selectedListIndex != (int)idx);
                     }
                     if (!skip) {
                         if ((*(char (**)(char*, float*, char*))(*(char**)elem + 0x20))((char*)elem, point, (char*)hit)) {
@@ -491,9 +491,9 @@ char UI_homePage::HitTest(float* point /* src: GUESS (medium) */, Opaque_1415fd2
             }
         }
     }
-    if (!(*(char (**)(char*, float*, char*))(child->unk00 + 0x20))((char*)this->unkB0, point, (char*)hit))
+    if (!(*(char (**)(char*, float*, char*))(child->unk00 + 0x20))((char*)this->scrollDownButton, point, (char*)hit))
         goto LABEL_16;
-    this->unkB8 = 1;
+    this->isDownButtonHovered = 1;
     return 1;
 }
 
@@ -516,20 +516,20 @@ void UI_homePage::ProcessStateRequest(unsigned* request /* src: GUESS (medium) r
     }
     if (request[5] != 0xE) {
         char** stateTable = (char**)this->scrollingLists.data;  // src: GUESS (medium) table of state pointers
-        char* curState = stateTable[this->unk68];  // src: GUESS (medium) current state
+        char* curState = stateTable[this->selectedListIndex];  // src: GUESS (medium) current state
         (*(void (**)(void*, bool))(*(char**)curState + 0xC0))(curState, false);
         return;
     }
-    unsigned curIndex = this->unk68;  // src: GUESS (medium) current state index
+    unsigned curIndex = this->selectedListIndex;  // src: GUESS (medium) current state index
     unsigned newIndex = request[4];  // src: GUESS (medium) requested state index
     if (curIndex != newIndex) {
         char* prevState = ((char**)this->scrollingLists.data)[curIndex];  // src: GUESS (medium) previously active state
         (*(void (**)(void*, bool))(*(char**)prevState + 0xC0))(prevState, false);
-        this->unk68 = newIndex;
+        this->selectedListIndex = newIndex;
         if (!newIndex) {
             *(char**)this->scrollingLists.data = *(char**)this->scrollingLists.data;
             (*(char**)(*(char**)this->scrollingLists.data))[0x99] = 1;
-            newIndex = this->unk68;
+            newIndex = this->selectedListIndex;
         }
         char* newState = ((char**)this->scrollingLists.data)[newIndex];  // src: GUESS (medium) state being activated
         (*(void (**)(void*, bool))(*(char**)newState + 0xC0))(newState, true);
@@ -545,7 +545,7 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
     uint8_t pendingOk = state->unk18C;  // src: GUESS (medium)
     state->unk18C = 0;
     if (pendingOk) {
-        Struct_1415fd800_listEntry* listEntry = (Struct_1415fd800_listEntry*)((char**)this->scrollingLists.data)[this->unk68];  // src: GUESS (medium)
+        Struct_1415fd800_listEntry* listEntry = (Struct_1415fd800_listEntry*)((char**)this->scrollingLists.data)[this->selectedListIndex];  // src: GUESS (medium)
         Struct_1415fd800_vtbl* vtbl = (Struct_1415fd800_vtbl*)*(void**)listEntry;  // src: GUESS (high)
         void*(__fastcall * fnE0)(char*) = *(void*(__fastcall**)(char*))vtbl->unkE0;  // src: GUESS (medium)
         Struct_1415cad60* item = nullptr;  // src: GUESS (medium)
@@ -561,10 +561,10 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
         }
 
         if (item) {
-            UI_detailsPage_SetItem(((Struct_1415fd800_unk60*)this->unk60)->detailsPage, item);
-            UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 1, 0, 0);
+            UI_detailsPage_SetItem(((Struct_1415fd800_unk60*)this->pageHost)->detailsPage, item);
+            UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 1, 0, 0);
         } else {
-            Struct_1415fd800_listEntry2* listEntry2 = (Struct_1415fd800_listEntry2*)((char**)this->scrollingLists.data)[this->unk68];  // src: GUESS (medium)
+            Struct_1415fd800_listEntry2* listEntry2 = (Struct_1415fd800_listEntry2*)((char**)this->scrollingLists.data)[this->selectedListIndex];  // src: GUESS (medium)
             Struct_1415fd800_vtbl2* vtbl2 = listEntry2->unk00;  // src: GUESS (high)
             void*(__fastcall * stringGetter)(char*) = *(void*(__fastcall**)(char*))vtbl2->unk88;  // src: GUESS (medium)
             void* strPtr;  // src: GUESS (medium)
@@ -578,7 +578,7 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
                 strPtr = stringGetter((char*)listEntry2);
             }
             *(uint8_t*)&state = 0;
-            UIPageManager_OpenSearchResults(this->unk60, (unsigned)(uintptr_t)stringGetter, strPtr, state);
+            UIPageManager_OpenSearchResults(this->pageHost, (unsigned)(uintptr_t)stringGetter, strPtr, state);
         }
         SendMarketplaceEvent_c1cc0(3, "UIMenuOK", nullptr, nullptr);
     }
@@ -605,7 +605,7 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
     uint8_t pendingC = state->unk38;  // src: GUESS (low)
     state->unk38 = 0;
     if (pendingC) {
-        Struct_1415fd800_listEntry* listEntry = (Struct_1415fd800_listEntry*)((char**)this->scrollingLists.data)[this->unk68];  // src: GUESS (medium)
+        Struct_1415fd800_listEntry* listEntry = (Struct_1415fd800_listEntry*)((char**)this->scrollingLists.data)[this->selectedListIndex];  // src: GUESS (medium)
         Struct_1415fd800_vtbl* vtbl = (Struct_1415fd800_vtbl*)*(void**)listEntry;  // src: GUESS (high)
         void(__fastcall * fnC8)(char*) = *(void(__fastcall**)(char*))vtbl->unkC8;  // src: GUESS (medium)
         if (vtbl == (void*)vtbl_141b5b570) {
@@ -640,28 +640,28 @@ void UI_homePage::ProcessPendingInput(Struct_1415fd800* state /* src: GUESS (med
     uint8_t pendingF = state->unk114;  // src: GUESS (low)
     state->unk114 = 0;
     if (pendingF) {
-        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 7, 0, 0);
+        UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 7, 0, 0);
         SendMarketplaceEvent_c1cc0(3, "UIMenuOK", nullptr, nullptr);
     }
 
     uint8_t pendingG = state->unkC4;  // src: GUESS (low)
     state->unkC4 = 0;
     if (pendingG) {
-        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 2, 0, 0);
+        UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 2, 0, 0);
         SendMarketplaceEvent_c1cc0(3, "UIMenuOK", nullptr, nullptr);
     }
 
     uint8_t pendingH = state->unkD8;  // src: GUESS (low)
     state->unkD8 = 0;
     if (pendingH) {
-        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 3, 0, 0);
+        UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 3, 0, 0);
         SendMarketplaceEvent_c1cc0(3, "UIMenuOK", nullptr, nullptr);
     }
 
     uint8_t pendingI = state->unk88;  // src: GUESS (low)
     state->unk88 = 0;
     if (pendingI) {
-        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 5, 0, 1);
+        UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 5, 0, 1);
         SendMarketplaceEvent_c1cc0(3, "UIMenuOK", nullptr, nullptr);
     }
 
@@ -689,7 +689,7 @@ void UI_homePage::Render() {
             char** itemList = (char**)this->scrollingLists.data;  // src: GUESS (medium) array of list items
             Struct_1415fdb30_listItem* listItem = (Struct_1415fdb30_listItem*)itemList[index];  // src: GUESS (medium) current list item
             int entryCount = (listItem->itemsEnd - listItem->itemsBegin) >> 3;  // src: GUESS (medium) entries in item sub-array
-            if (entryCount > 0 && index != this->unk68) {
+            if (entryCount > 0 && index != this->selectedListIndex) {
                 float itemWidth;  // src: GUESS (low) width of item
                 if (listItem->unk00 == (void*)vtbl_141b5b570) {
                     itemWidth = listItem->itemWidth;
@@ -699,7 +699,7 @@ void UI_homePage::Render() {
                 }
                 Struct_1415fdb30_listItem2* listItem2 = (Struct_1415fdb30_listItem2*)itemList[index];  // src: GUESS (medium) item re-read after virtual call
                 float itemY = listItem2->itemY;  // src: GUESS (low) item Y position
-                float itemExtent = (itemWidth + this->unk88) + itemY;  // src: GUESS (low) far edge of item
+                float itemExtent = (itemWidth + this->rowHeight) + itemY;  // src: GUESS (low) far edge of item
                 if (itemExtent >= (float)g_MenuManager_UpdateViewportLayout_vector_4[3] && itemY <= maxX) {
                     (*(void(__fastcall**)(char*))(*(uint64_t*)listItem2 + 0x10))((char*)listItem2);
                 }
@@ -708,15 +708,15 @@ void UI_homePage::Render() {
         } while (index < this->scrollingLists.size);
 
         if (this->scrollingLists.size) {
-            char* activeItem = ((char**)this->scrollingLists.data)[this->unk68];  // src: GUESS (medium) selected item
+            char* activeItem = ((char**)this->scrollingLists.data)[this->selectedListIndex];  // src: GUESS (medium) selected item
             (*(void(__fastcall**)(char*))(*(uint64_t*)activeItem + 0x10))(activeItem);
         }
     }
 
-    Struct_1415e4ea0* headerA = (Struct_1415e4ea0*)this->unkD0;  // src: GUESS (low) header object
+    Struct_1415e4ea0* headerA = (Struct_1415e4ea0*)this->leftEdgeImage;  // src: GUESS (low) header object
     (*(void(__fastcall**)(char*))((uint64_t)headerA->unk00 + 0x10))((char*)headerA);
 
-    Struct_1415e4ea0* headerB = (Struct_1415e4ea0*)this->unkD8;  // src: GUESS (low) header object
+    Struct_1415e4ea0* headerB = (Struct_1415e4ea0*)this->rightEdgeImage;  // src: GUESS (low) header object
     (*(void(__fastcall**)(char*))((uint64_t)headerB->unk00 + 0x10))((char*)headerB);
 
     if (this->scrollingLists.size > 0) {
@@ -832,7 +832,7 @@ void UI_homePage::Render() {
         } while (elemIndex < this->scrollingLists.size);
     }
 
-    Struct_1415fdb30_bottomBar* bottomBar = (Struct_1415fdb30_bottomBar*)this->unk58;  // src: GUESS (medium) bottom bar object
+    Struct_1415fdb30_bottomBar* bottomBar = (Struct_1415fdb30_bottomBar*)this->bottomBar;  // src: GUESS (medium) bottom bar object
     Struct_1415fdb30_s1Vtbl* bbVtbl = bottomBar->unk00;  // src: GUESS (medium) bottom bar vtable
     void(__fastcall * bbFn)(char*) = *(void(__fastcall**)(char*))bbVtbl->unk10;
     if (bbVtbl == (void*)vtbl_141b59790) {
@@ -859,16 +859,16 @@ void UI_homePage::Render() {
 // sub_1415fdfb0: updates UI scrolling list container layout, arrow buttons, and child scrolling lists
 void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
     SKD_FN(1415fdfb0);
-    AnimatedFloat_Update((char*)&this->unk6C, deltaTime);
+    AnimatedFloat_Update((char*)&this->scrollOffset, deltaTime);
 
-    void* obj58 = this->unk58;
+    void* obj58 = this->bottomBar;
     (*(void(__fastcall**)(void*, float))(*(char**)obj58 + 0x18))(obj58, deltaTime);
 
     float screenH = (float)g_MenuManager_UpdateViewportLayout_vector_5[1] / g_MenuManager_UpdateViewportLayout_vector_6[2];
     *(uint64_t*)&this->left = 0;
     this->right = 3840.0f;
     this->bottom = screenH;
-    *(uint32_t*)&this->unk8C = 0;
+    *(uint32_t*)&this->rowOffset = 0;
 
     float midX1 = (this->right + this->left) * 0.5f;
     float spanY = this->bottom - this->top;
@@ -876,12 +876,12 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
     float y1_a = spanY - 180.0f;
     float x1_b = midX1 + 90.0f;
     float x1_a = midX1 - 90.0f;
-    if (this->unkB8) {
+    if (this->isDownButtonHovered) {
         y1_a += 5.0f;
         y1_b += 5.0f;
     }
 
-    Struct_1415fdfb0_btnB0* btnB0 = (Struct_1415fdfb0_btnB0*)this->unkB0;
+    Struct_1415fdfb0_btnB0* btnB0 = (Struct_1415fdfb0_btnB0*)this->scrollDownButton;
     Struct_1415fdfb0_imgC0* imgB0 = btnB0->icon;
     float iconTop = (y1_b - y1_a) * 0.5f - 35.0f;
     float iconLeft = (x1_b - x1_a) * 0.5f - 80.0f;
@@ -902,7 +902,7 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
         (*(void(__fastcall**)(void*, Rect4*))(imgB0->unk00)->unk40)(imgB0, &rect);
     }
 
-    btnB0 = (Struct_1415fdfb0_btnB0*)this->unkB0;
+    btnB0 = (Struct_1415fdfb0_btnB0*)this->scrollDownButton;
     rect.x1 = x1_a;
     rect.y1 = y1_a;
     rect.x2 = x1_b;
@@ -914,12 +914,12 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
     float y2_b = 125.0f;
     float x2_b = midX2 + 90.0f;
     float x2_a = midX2 - 90.0f;
-    if (this->unkC8) {
+    if (this->isUpButtonHovered) {
         y2_a = 30.0f;
         y2_b = 120.0f;
     }
 
-    Struct_1415fdfb0_btnC0* btnC0 = (Struct_1415fdfb0_btnC0*)this->unkC0;
+    Struct_1415fdfb0_btnC0* btnC0 = (Struct_1415fdfb0_btnC0*)this->scrollUpButton;
     Struct_1415fdfb0_imgC0* imgC0 = btnC0->icon;
     float altIconTop = (y2_b - y2_a) * 0.5f - 35.0f;
     float altIconLeft = (x2_b - x2_a) * 0.5f - 80.0f;
@@ -939,20 +939,20 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
         (*(void(__fastcall**)(void*, Rect4*))(imgC0->unk00)->unk40)(imgC0, &rect);
     }
 
-    btnC0 = (Struct_1415fdfb0_btnC0*)this->unkC0;
+    btnC0 = (Struct_1415fdfb0_btnC0*)this->scrollUpButton;
     rect.x1 = x2_a;
     rect.y1 = y2_a;
     rect.x2 = x2_b;
     rect.y2 = y2_b;
     (*(void(__fastcall**)(void*, Rect4*))(*(char**)btnC0 + 0x40))(btnC0, &rect);
 
-    btnC0 = (Struct_1415fdfb0_btnC0*)this->unkC0;
+    btnC0 = (Struct_1415fdfb0_btnC0*)this->scrollUpButton;
     (*(void(__fastcall**)(void*, float))(*(char**)btnC0 + 0x18))(btnC0, deltaTime);
 
-    btnB0 = (Struct_1415fdfb0_btnB0*)this->unkB0;
+    btnB0 = (Struct_1415fdfb0_btnB0*)this->scrollDownButton;
     (*(void(__fastcall**)(void*, float))(*(char**)btnB0 + 0x18))(btnB0, deltaTime);
 
-    Struct_1415fdfb0_visibleIdx* visibleIdx = (Struct_1415fdfb0_visibleIdx*)&this->unk98;  // src: GUESS (low) (int vector of visible item indices)
+    Struct_1415fdfb0_visibleIdx* visibleIdx = (Struct_1415fdfb0_visibleIdx*)&this->emptyListsBegin;  // src: GUESS (low) (int vector of visible item indices)
     uint32_t listIdx = 0;  // src: GUESS (medium) (loop index over child lists)
     visibleIdx->endPtr = visibleIdx->emptyBegin;
 
@@ -964,7 +964,7 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
             if ((int)count > 0) {
                 size_t skipped = ((char*)visibleIdx->endPtr - (char*)visibleIdx->emptyBegin) >> 2;
                 size_t idx = (size_t)listIdx - skipped;
-                float pos = (float)idx * this->unk88 + this->unk6C + *(float*)&this->unk90 + this->unk8C;
+                float pos = (float)idx * this->rowHeight + this->scrollOffset + *(float*)&this->unk90 + this->rowOffset;
                 if ((void**)item->unk00 == ((void**)vtbl_141b5b570)) {
                     item->positionY = pos;
                     float bottom;
@@ -1014,7 +1014,7 @@ void UI_homePage::UpdateLayout(float deltaTime /* src: GUESS (low) */) {
                     extra2 = (*(float(__fastcall**)(void*))(cur2->unk00)->unk98)(cur2);
                     listArr = (char**)this->scrollingLists.data;
                 }
-                this->unk8C = extra2 + this->unk8C;
+                this->rowOffset = extra2 + this->rowOffset;
             }
 
             char* cur3 = listArr[listIdx];

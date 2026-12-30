@@ -11,6 +11,6 @@ extern "C" void sub_140d0cbb0(GASValue* self, char* env) {
     double asNumber = GASValue_ToNumber((Val*)self, env);
     if (*(unsigned char*)self >= 5u)
         GASValue_DropRefs((unsigned char*)self);
-    *(double*)&self->unk08 = asNumber;
+    *(double*)&self->payload = asNumber;
     *(unsigned char*)self = 3;
 }

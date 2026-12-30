@@ -12,10 +12,10 @@ static_assert(sizeof(Struct_1413a85c0_self) == 0x18, "Struct_1413a85c0_self layo
 }
 extern "C" void* sub_1413a85c0(Struct_141299bd0* self) {
     try {
-        void (*f)(void*) = *(void (**)(void*))(&self->unk88);
+        void (*f)(void*) = *(void (**)(void*))(&self->releaseFunction);
         if (f)
-            f(self->unk80);
-        self->unk80 = 0;
+            f(self->releaseArgument);
+        self->releaseArgument = 0;
         void* (*g)(void*) = *(void* (**)(void*))((Struct_1413a85c0_self*)self)->unk10;
         void* r = 0;
         if (g)

@@ -19,7 +19,7 @@ extern "C" void GFxASCharacter_AddToOptimizedPlayList(GFxSprite* self, void* p);
 extern "C" void sub_140d64890(GFxSprite* self) {
     unsigned long long index = 0;
     unsigned long long unk130 = self->DisplayList_DisplayObjectArray_Size;
-    bool noAdvance = (self->unkE8 & 4) != 0;
+    bool noAdvance = (self->stateFlags & 4) != 0;
     if (unk130) {
         do {
             GFxSprite* sprite = 0;
@@ -27,15 +27,15 @@ extern "C" void sub_140d64890(GFxSprite* self) {
             if (c->unk96 & 0x80)
                 sprite = (GFxSprite*)c;
             if (sprite) {
-                bool childNoAdvance = (self->unkE8 & 4) != 0 || noAdvance;
-                unsigned unkE8 = sprite->unkE8 | 4;
+                bool childNoAdvance = (self->stateFlags & 4) != 0 || noAdvance;
+                unsigned unkE8 = sprite->stateFlags | 4;
                 if (!childNoAdvance)
-                    unkE8 = sprite->unkE8 & 0xFFFFFFFBu;
+                    unkE8 = sprite->stateFlags & 0xFFFFFFFBu;
                 Struct_140d56a90* vt = (Struct_140d56a90*)(*(void**)sprite);
-                sprite->unkE8 = unkE8;
+                sprite->stateFlags = unkE8;
                 (((void (*)(void*))vt->unk258))(sprite);
                 GFxMovieRoot* proot = self->pRoot;
-                bool dl = (sprite->unkE8 & 0x80000) != 0;
+                bool dl = (sprite->stateFlags & 0x80000) != 0;
                 int playState = ((int (*)(GFxSprite*, bool))sprite->vtbl->vf49)(sprite, dl);
                 if (playState == -1) {
                     GFxASCharacter_RemoveFromOptimizedPlayList(sprite, proot);

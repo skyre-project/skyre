@@ -22,7 +22,7 @@ namespace {
 
 __forceinline float TextWidth(const UI_Text* text) {
     Size size;
-    MeasureTextExtent(g_pGFxDrawTextManager, &size, ui::ShownText(text), text->right - text->left, &text->unk98);
+    MeasureTextExtent(g_pGFxDrawTextManager, &size, ui::ShownText(text), text->right - text->left, &text->textColor);
     return size.width;
 }
 

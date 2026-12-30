@@ -385,22 +385,22 @@ unsigned long long SearchResultsPage::ProcessMenuEvent(unsigned int* event /* sr
             payload = sub_141612990(target);
         }
         if (payload)
-            UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 1, (s64)payload, 0);
+            UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 1, (s64)payload, 0);
         SendMarketplaceEvent_c1cc0(3, str_UIMenuOK, 0, 0);
         return 0;
     }
     if ((unsigned int)ret == 0xE) {
         if (event[6] == 2) {
-            InfiniteList* list = this->unk68;  // src: GUESS (medium) list object behind unk68
+            InfiniteList* list = this->resultList;  // src: GUESS (medium) list object behind unk68
             unsigned newIndex = 0;  // src: GUESS (low)
-            int cursor = (list->unk74);  // src: GUESS (medium) current cursor index
+            int cursor = (list->focusedColumn);  // src: GUESS (medium) current cursor index
             ret = (unsigned int)(cursor - 1);
             if ((ret & 0x80000000) == 0)
                 newIndex = cursor - 1;  // wrap: stays 0 when cursor was 0
             if (newIndex != (unsigned)cursor) {
-                int count = list->unk78;  // src: GUESS (low) item count, scales the index
-                list->unk74 = newIndex;
-                return SearchResultsPage_SetFocusIndex((char*)list, (char*)&this->unk80, newIndex + 4 * count);  // src: GUESS (low)
+                int count = list->focusedRow;  // src: GUESS (low) item count, scales the index
+                list->focusedColumn = newIndex;
+                return SearchResultsPage_SetFocusIndex((char*)list, (char*)&this->scrollOffset, newIndex + 4 * count);  // src: GUESS (low)
             }
         } else {
             return SearchResultsPage_MoveSelectionRight(this);
@@ -418,15 +418,15 @@ void SearchResultsPage::HandleSelectionMessage(Struct_141613f90* msg /* src: GUE
     if (msg->unk14 == 3) {
         Struct_141613f90_hdr* hdr = (Struct_141613f90_hdr*)msg->unk00;  // src: GUESS (medium)
         if (hdr) {
-            InfiniteList* target = this->unk68;  // src: GUESS (medium)
+            InfiniteList* target = this->resultList;  // src: GUESS (medium)
             if ((char*)hdr->unk30 == (char*)target) {
                 InfiniteList_SetFocusedIndex(target, msg->unk0C);
                 // re-read unk68: the call above may have changed it
-                InfiniteList* owner = this->unk68;  // src: GUESS (medium)
-                long long idx = owner->unk70;
+                InfiniteList* owner = this->resultList;  // src: GUESS (medium)
+                long long idx = owner->focusedIndex;
                 if (idx >= 0) {
-                    char* beg = ((char*)owner->unk58);
-                    ptrdiff_t n = (((char*)owner->unk60) - beg) >> 3;
+                    char* beg = ((char*)owner->entriesBegin);
+                    ptrdiff_t n = (((char*)owner->entriesEnd) - beg) >> 3;
                     if ((unsigned long long)idx < (unsigned long long)n) {
                         char* entry = *(char**)(beg + idx * 8);  // src: GUESS (medium)
                         return (*(void (**)(void*, bool))(*(char**)entry + 0x78))(entry, true);
@@ -435,11 +435,11 @@ void SearchResultsPage::HandleSelectionMessage(Struct_141613f90* msg /* src: GUE
             }
         }
     } else {
-        InfiniteList* owner = this->unk68;  // src: GUESS (medium)
-        long long idx = owner->unk70;
+        InfiniteList* owner = this->resultList;  // src: GUESS (medium)
+        long long idx = owner->focusedIndex;
         if (idx >= 0) {
-            char* beg = ((char*)owner->unk58);
-            ptrdiff_t n = (((char*)owner->unk60) - beg) >> 3;
+            char* beg = ((char*)owner->entriesBegin);
+            ptrdiff_t n = (((char*)owner->entriesEnd) - beg) >> 3;
             if ((unsigned long long)idx < (unsigned long long)n) {
                 char* entry = *(char**)(beg + idx * 8);  // src: GUESS (medium)
                 return (*(void (**)(void*, bool))(*(char**)entry + 0x78))(entry, false);
@@ -456,34 +456,34 @@ char SearchResultsPage::HitTest(float* pt /* src: GUESS (medium) */, Struct_1416
     if (*pt <= this->right && *pt >= this->left) {
         float py = pt[1];  // src: GUESS (medium)
         if (py <= this->bottom && py >= this->top) {
-            char* hitObj = (char*)this->unk58;  // src: GUESS (low)
+            char* hitObj = (char*)this->bottomBar;  // src: GUESS (low)
             if (!(*(unsigned char (**)(void*))(*(char**)hitObj + 0x20))(hitObj)) {
-                UI_Button3* child = this->unkD0;  // src: GUESS (medium)
+                UI_Button3* child = this->downArrow;  // src: GUESS (medium)
                 if (*(char**)child == UI_Button3_vftable) {
                     if (child->visible && child->enabled && child->unk0A) {
                         if (*pt <= child->right && *pt >= child->left) {
                             float childY = pt[1];  // src: GUESS (medium)
                             if (childY <= child->bottom && childY >= child->top) {
-                                UI_Button3_SetHighlighted((char*)this->unkD0, 1);
+                                UI_Button3_SetHighlighted((char*)this->downArrow, 1);
                                 out->unk00 = child;
                                 out->unk14 = child->unk50;
-                                this->unkD8 = 1;
+                                this->isDownArrowHovered = 1;
                                 return 1;
                             }
                         }
                     }
-                    UI_Button3_SetHighlighted((char*)this->unkD0, 0);
+                    UI_Button3_SetHighlighted((char*)this->downArrow, 0);
                 } else if (child->vf4(pt, out)) {
-                    this->unkD8 = 1;
+                    this->isDownArrowHovered = 1;
                     return 1;
                 }
-                UI_Button3* fallback = this->unkE0;  // src: GUESS (medium)
-                this->unkD8 = 0;
+                UI_Button3* fallback = this->upArrow;  // src: GUESS (medium)
+                this->isDownArrowHovered = 0;
                 if (fallback->vf4(pt, out)) {
-                    this->unkE8 = 1;
+                    this->isUpArrowHovered = 1;
                 } else {
-                    InfiniteList* fallback2 = this->unk68;  // src: GUESS (low)
-                    this->unkE8 = 0;
+                    InfiniteList* fallback2 = this->resultList;  // src: GUESS (low)
+                    this->isUpArrowHovered = 0;
                     if (!fallback2->vf4(pt, out) || out->unk14 != 3) {
                         // no child hit: report this as the hit object with code 0xA
                         out->unk00 = this;
@@ -508,17 +508,17 @@ void SearchResultsPage::ProcessInput(Struct_1416141c0* input /* src: GUESS (medi
     char selectPressed = input->unk18C;
     input->unk18C = 0;
     if (selectPressed) {
-        InfiniteList* grid = this->unk68;  // src: GUESS (medium)
-        int64_t focusSlot = grid->unk70;
-        void** arr = ((void**)grid->unk58);
-        void** end = ((void**)grid->unk60);
+        InfiniteList* grid = this->resultList;  // src: GUESS (medium)
+        int64_t focusSlot = grid->focusedIndex;
+        void** arr = ((void**)grid->entriesBegin);
+        void** end = ((void**)grid->entriesEnd);
         if ((uint64_t)focusSlot < (uint64_t)(end - arr) && focusSlot >= 0) {
             void* elem = arr[focusSlot];
             Struct_1415cad60* focusedItem = (Struct_1415cad60*)(*(void* (**)(void*))(*(char**)elem + 0x88))(elem);
             if (focusedItem) {
-                MenuPageHost* pageHost = this->unk60;
+                MenuPageHost* pageHost = this->pageHost;
                 UI_detailsPage_SetItem(pageHost->detailsPage, focusedItem);
-                UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 1, 0, 0);
+                UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 1, 0, 0);
                 SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", 0, 0);
             }
         }
@@ -527,17 +527,17 @@ void SearchResultsPage::ProcessInput(Struct_1416141c0* input /* src: GUESS (medi
     char cancelPressed = input->unk178;
     input->unk178 = 0;
     if (cancelPressed) {
-        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 0, 0, 1);
+        UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 0, 0, 1);
         SendMarketplaceEvent_c1cc0(3u, "UIMenuCancel", 0, 0);
     }
 
     char upPressed = input->unk60;
     input->unk60 = 0;
     if (upPressed) {
-        SetButtonState((UIButton*)this->unkE0, true);
-        InfiniteList* grid = this->unk68;  // src: GUESS (medium) [retyped grid -> InfiniteList: GUESS (confidence: medium), read off the code]
-        Struct_1416141c0_anim* anim = (Struct_1416141c0_anim*)&this->unk80;
-        int currentRow = grid->unk78;
+        SetButtonState((UIButton*)this->upArrow, true);
+        InfiniteList* grid = this->resultList;  // src: GUESS (medium) [retyped grid -> InfiniteList: GUESS (confidence: medium), read off the code]
+        Struct_1416141c0_anim* anim = (Struct_1416141c0_anim*)&this->scrollOffset;
+        int currentRow = grid->focusedRow;
         int previousRow = currentRow - 1;
         if (previousRow < 0) {
             float cur = anim->currentPos;
@@ -558,25 +558,25 @@ void SearchResultsPage::ProcessInput(Struct_1416141c0* input /* src: GUESS (medi
             *(uint64_t*)((Struct_1416141c0_anim_2*)anim)->elapsedTime = 0;
         } else {
             if (previousRow != currentRow) {
-                int col = grid->unk74;
-                grid->unk78 = previousRow;
+                int col = grid->focusedColumn;
+                grid->focusedRow = previousRow;
                 SearchResultsPage_SetFocusIndex((char*)grid, (char*)anim, col + 4 * previousRow);
             }
         }
-        if ((int)grid->unk78 == 0 && this->unk71 == 0) {
-            SetButtonState((UIButton*)this->unkE0, false);
+        if ((int)grid->focusedRow == 0 && this->isCategoryShown == 0) {
+            SetButtonState((UIButton*)this->upArrow, false);
         }
-        SetButtonState((UIButton*)this->unkD0, true);
+        SetButtonState((UIButton*)this->downArrow, true);
     }
 
     char downPressed = input->unk74;
     input->unk74 = 0;
     if (downPressed) {
-        InfiniteList* grid = this->unk68;  // src: GUESS (medium)
-        int col = grid->unk74;
+        InfiniteList* grid = this->resultList;  // src: GUESS (medium)
+        int col = grid->focusedColumn;
         int new_col = col;
-        int row = grid->unk78;
-        intptr_t count = ((char*)grid->unk60 - (char*)grid->unk58) >> 3;
+        int row = grid->focusedRow;
+        intptr_t count = ((char*)grid->entriesEnd - (char*)grid->entriesBegin) >> 3;
         int new_row = row + 1;
         if ((float)(col + 4 * new_row) >= (float)(int)count) {
             int rem = (int)count % 4;
@@ -592,32 +592,32 @@ void SearchResultsPage::ProcessInput(Struct_1416141c0* input /* src: GUESS (medi
         }
         bool at_end = true;
         if (new_row != row || new_col != col) {
-            grid->unk78 = new_row;
-            grid->unk74 = new_col;
-            SearchResultsPage_SetFocusIndex((char*)grid, (char*)&this->unk80, new_col + 4 * new_row);
-            uint64_t total = ((char*)grid->unk60 - (char*)grid->unk58) >> 3;
+            grid->focusedRow = new_row;
+            grid->focusedColumn = new_col;
+            SearchResultsPage_SetFocusIndex((char*)grid, (char*)&this->scrollOffset, new_col + 4 * new_row);
+            uint64_t total = ((char*)grid->entriesEnd - (char*)grid->entriesBegin) >> 3;
             u64 max_row = (total - 1) >> 2;
-            at_end = ((float)max_row == (float)(int)grid->unk78);
+            at_end = ((float)max_row == (float)(int)grid->focusedRow);
         }
         if (at_end) {
-            SetButtonState((UIButton*)this->unkD0, false);
+            SetButtonState((UIButton*)this->downArrow, false);
         }
-        SetButtonState((UIButton*)this->unkE0, true);
+        SetButtonState((UIButton*)this->upArrow, true);
     }
 
     char leftPressed = input->unk38;
     input->unk38 = 0;
     if (leftPressed) {
-        InfiniteList* grid = this->unk68;  // src: GUESS (medium)
+        InfiniteList* grid = this->resultList;  // src: GUESS (medium)
         int targetCol = 0;
-        int col = grid->unk74;
+        int col = grid->focusedColumn;
         if (col - 1 >= 0) {
             targetCol = col - 1;
         }
         if (targetCol != col) {
-            int row = grid->unk78;
-            grid->unk74 = targetCol;
-            SearchResultsPage_SetFocusIndex((char*)grid, (char*)&this->unk80, targetCol + 4 * row);
+            int row = grid->focusedRow;
+            grid->focusedColumn = targetCol;
+            SearchResultsPage_SetFocusIndex((char*)grid, (char*)&this->scrollOffset, targetCol + 4 * row);
         }
     }
 
@@ -637,35 +637,35 @@ void SearchResultsPage::ProcessInput(Struct_1416141c0* input /* src: GUESS (medi
     char v38 = input->unkC4;
     input->unkC4 = 0;
     if (v38) {
-        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 2, 0, 0);
+        UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 2, 0, 0);
         SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", 0, 0);
     }
 
     char v39 = input->unk88;
     input->unk88 = 0;
     if (v39) {
-        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 5, 0, 0);
+        UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 5, 0, 0);
         SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", 0, 0);
     }
 
     char v40 = input->unkD8;
     input->unkD8 = 0;
     if (v40) {
-        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 3, 0, 0);
+        UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 3, 0, 0);
         SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", 0, 0);
     }
 
     char v41 = input->unk13C;
     input->unk13C = 0;
-    if (v41 && !this->unkE9) {
-        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 6, 0, 0);
+    if (v41 && !this->isInputLocked) {
+        UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 6, 0, 0);
         SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", 0, 0);
     }
 
     char v42 = input->unk114;
     input->unk114 = 0;
     if (v42) {
-        UIPageManager_NavigateToPage_ee420((const void**)this->unk60, 7, 0, 0);
+        UIPageManager_NavigateToPage_ee420((const void**)this->pageHost, 7, 0, 0);
         SendMarketplaceEvent_c1cc0(3u, "UIMenuOK", 0, 0);
     }
 
@@ -684,7 +684,7 @@ void SearchResultsPage::Update() {
     const char* prefix = (const char*)StringInternMap_GetOrInsert("Search results for: ");
     ScopedString query(prefix);
 
-    const RawString* srcStr = (const RawString*)((Struct_141614680_unkA8*)this->unkA8)->text;
+    const RawString* srcStr = (const RawString*)((Struct_141614680_unkA8*)this->titleText)->text;
     const char* srcPtr = srcStr->c_str();
     size_t srcLen = -1;
     do {
@@ -692,7 +692,7 @@ void SearchResultsPage::Update() {
     } while (srcPtr[srcLen] != 0);
     std_string_append_14530((u64*)&query.s, srcPtr, srcLen);
 
-    UI_Text txt((const UI_Text*)this->unkA8);
+    UI_Text txt((const UI_Text*)this->titleText);
 
     const char* qPtr = query.s.c_str();
     const char* tPtr = txt.str58.c_str();
@@ -721,31 +721,31 @@ void SearchResultsPage::Update() {
         PopMenuViewport();
     }
 
-    void* objB0 = this->unkB0;
+    void* objB0 = this->sortText;
     (*(void (**)(void*))(*(char**)objB0 + 0x10))(objB0);
 
-    if (!this->unk70) {
-        InfiniteList* list = this->unk68;
+    if (!this->isFillingList) {
+        InfiniteList* list = this->resultList;
         void** listVptr = *(void***)list;
         void (*vfunc10)(void*) = (void (*)(void*))listVptr[2];
         if (listVptr == vtbl_141b5b218) {
-            void** begin = (void**)list->unk58;
-            void** end = (void**)list->unk60;
+            void** begin = (void**)list->entriesBegin;
+            void** end = (void**)list->entriesEnd;
             ptrdiff_t count = end - begin;
             if ((int)count > 0) {
                 int i = 0;
                 if (count != 0) {
                     do {
-                        if (i != list->unk70) {
+                        if (i != list->focusedIndex) {
                             void* item = begin[i];
                             (*(void (**)(void*))(*(char**)item + 0x10))(item);
                         }
                         ++i;
-                        begin = (void**)list->unk58;
-                        end = (void**)list->unk60;
+                        begin = (void**)list->entriesBegin;
+                        end = (void**)list->entriesEnd;
                     } while ((size_t)(ptrdiff_t)i < (size_t)(end - begin));
                 }
-                int sel = list->unk70;
+                int sel = list->focusedIndex;
                 if (sel != -1) {
                     void* item = begin[sel];
                     (*(void (**)(void*))(*(char**)item + 0x10))(item);
@@ -756,7 +756,7 @@ void SearchResultsPage::Update() {
         }
     }
 
-    void* obj58 = this->unk58;
+    void* obj58 = this->bottomBar;
     (*(void (**)(void*))(*(char**)obj58 + 0x10))(obj58);
 }
 
@@ -765,14 +765,14 @@ void SearchResultsPage::Update() {
 void SearchResultsPage::Destruct() {
     SKD_FN(141615610);
     (*(const SearchResultsPage_vtbl**)this) = (const SearchResultsPage_vtbl*)SearchResultsPage_vftable;
-    Sizing_mpSizer_DeleteAllChildren(*(char**)&this->unk58);
+    Sizing_mpSizer_DeleteAllChildren(*(char**)&this->bottomBar);
     // unkB8 holds a pointer owned by this object; free it and clear it.
-    Opaque_141615610_ownedPtr* ownedPtr = (Opaque_141615610_ownedPtr*)(*(int64_t*)&this->unkB8);  // src: GUESS (medium)
+    Opaque_141615610_ownedPtr* ownedPtr = (Opaque_141615610_ownedPtr*)(*(int64_t*)&this->searchTitle);  // src: GUESS (medium)
     if (ownedPtr) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(ownedPtr, false);
-        this->unkB8 = nullptr;
+        this->searchTitle = nullptr;
     }
     this->UI_element::Destruct();
 }
@@ -786,12 +786,12 @@ SearchResultsPage* SearchResultsPage::Construct() {
     // set vtable after base init, then zero the tail fields
     (*(void**)this) = SearchResultsPage_vftable;
     s64 zero = 0;  // src: GUESS (high)
-    *(int64_t*)&this->unk80 = zero;
-    *(int64_t*)&this->unk88 = zero;
+    *(int64_t*)&this->scrollOffset = zero;
+    *(int64_t*)&this->scrollTo = zero;
     *(int64_t*)&this->unk90 = zero;
     this->unk98 = 0;
-    *(int64_t*)&this->unkB8 = zero;
-    this->unkC0 = 0;
+    *(int64_t*)&this->searchTitle = zero;
+    this->searchTitleLength = 0;
     return this;
 }
 
@@ -800,12 +800,12 @@ SearchResultsPage* SearchResultsPage::Construct() {
 // Advances the column index at +0x74 of the owner at [this+0x68] and updates via sub_141613100.
 void SearchResultsPage::MoveSelectionRight() {
     SKD_FN(141613ba0);
-    InfiniteList* unk68 = this->unk68;
-    int column = (unk68->unk74);
+    InfiniteList* unk68 = this->resultList;
+    int column = (unk68->focusedColumn);
     int curMaxCol = column + 1;
-    int count = ((long long)unk68->unk60 - (long long)unk68->unk58) >> 3;
+    int count = ((long long)unk68->entriesEnd - (long long)unk68->entriesBegin) >> 3;
     int rem = count % 4;
-    int row = unk68->unk78;
+    int row = unk68->focusedRow;
     if (row != count / 4) {
         if (curMaxCol > 3)
             curMaxCol = 3;
@@ -815,8 +815,8 @@ void SearchResultsPage::MoveSelectionRight() {
             curMaxCol = maxCol;
     }
     if (curMaxCol != column) {
-        unk68->unk74 = curMaxCol;
-        ((unsigned long long (*)(void* a1, void* a2, int a3))SearchResultsPage_SetFocusIndex)(unk68, &this->unk80, curMaxCol + 4 * row);
+        unk68->focusedColumn = curMaxCol;
+        ((unsigned long long (*)(void* a1, void* a2, int a3))SearchResultsPage_SetFocusIndex)(unk68, &this->scrollOffset, curMaxCol + 4 * row);
     }
 }
 
@@ -825,22 +825,22 @@ void SearchResultsPage::MoveSelectionRight() {
 // sub_1416149c0: updates UI layout bounds and dispatches virtual update calls (+0x18, +0x40) on child elements.
 void SearchResultsPage::UpdateLayout(float frameDelta /* src: GUESS (medium) */) {
     SKD_FN(1416149c0);
-    Rect7* src = (Rect7*)(&this->unk80);
+    Rect7* src = (Rect7*)(&this->scrollOffset);
     AnimatedFloat_Update(src, frameDelta);
 
     Rect7 tmp;
-    if (!this->unk70) {
-        GridContainer* gc = (GridContainer*)this->unk68;
+    if (!this->isFillingList) {
+        GridContainer* gc = (GridContainer*)this->resultList;
         tmp = *src;
         sub_1416134c0(gc, frameDelta, &tmp.x0);
     }
 
-    float cur = this->unkF0;
+    float cur = this->inputLockElapsed;
     if (cur >= this->unkEC) {
-        this->unkE9 = 0;
+        this->isInputLocked = 0;
     }
-    UIElem* headerPanelElem = (UIElem*)this->unk58;
-    this->unkF0 = cur + frameDelta;
+    UIElem* headerPanelElem = (UIElem*)this->bottomBar;
+    this->inputLockElapsed = cur + frameDelta;
     UpdateElem(headerPanelElem, frameDelta);
 
     float h = (float)g_MenuManager_UpdateViewportLayout_vector_5[1] / g_MenuManager_UpdateViewportLayout_vector_6[2];
@@ -849,8 +849,8 @@ void SearchResultsPage::UpdateLayout(float frameDelta /* src: GUESS (medium) */)
     this->bottom = h;
 
     tmp = *src;
-    InfiniteList* gc = this->unk68;
-    u64 count = (u64)(((((int64_t)gc->unk60) - ((int64_t)gc->unk58)) >> 3) - 1) >> 2;
+    InfiniteList* gc = this->resultList;
+    u64 count = (u64)(((((int64_t)gc->entriesEnd) - ((int64_t)gc->entriesBegin)) >> 3) - 1) >> 2;
     float rows = count;
     float base = tmp.x0 + this->unkA0;
 
@@ -867,7 +867,7 @@ void SearchResultsPage::UpdateLayout(float frameDelta /* src: GUESS (medium) */)
         yStart = 60.0f;
     }
 
-    UIElem* headerLabelElem = (UIElem*)this->unkA8;
+    UIElem* headerLabelElem = (UIElem*)this->titleText;
     float yTop = yStart + base;
     tmp.x0 = 450.0f;
     tmp.y0 = yTop;
@@ -875,7 +875,7 @@ void SearchResultsPage::UpdateLayout(float frameDelta /* src: GUESS (medium) */)
     tmp.y1 = yEnd;
     SetRect(headerLabelElem, tmp);
 
-    UIElem* bestLabelElem = (UIElem*)this->unkB0;
+    UIElem* bestLabelElem = (UIElem*)this->sortText;
     yTop += 60.0f;
     yEnd += 60.0f;
     tmp.x0 = 450.0f;
@@ -890,12 +890,12 @@ void SearchResultsPage::UpdateLayout(float frameDelta /* src: GUESS (medium) */)
     float boxCenterX = (this->right + this->left) * 0.5f;
     float boxRight = boxCenterX + 90.0f;
     float boxLeft = boxCenterX - 90.0f;
-    if (this->unkD8) {
+    if (this->isDownArrowHovered) {
         boxTop += 5.0f;
         boxBottom += 5.0f;
     }
 
-    UIElem* imgD0 = (UIElem*)this->unkD0->image3;
+    UIElem* imgD0 = (UIElem*)this->downArrow->image3;
     float imageY = (boxBottom - boxTop) * 0.5f - 35.0f;
     float imageX = (boxRight - boxLeft) * 0.5f - 80.0f;
     tmp.x0 = imageX;
@@ -904,7 +904,7 @@ void SearchResultsPage::UpdateLayout(float frameDelta /* src: GUESS (medium) */)
     tmp.y1 = imageY + 70.0f;
     SetImageRect(imgD0, tmp);
 
-    UIElem* searchBoxElem = (UIElem*)this->unkD0;
+    UIElem* searchBoxElem = (UIElem*)this->downArrow;
     tmp.x0 = boxLeft;
     tmp.y0 = boxTop;
     tmp.x1 = boxRight;
@@ -916,12 +916,12 @@ void SearchResultsPage::UpdateLayout(float frameDelta /* src: GUESS (medium) */)
     float altCenterX = (this->right + this->left) * 0.5f;
     float altRight = altCenterX + 90.0f;
     float altLeft = altCenterX - 90.0f;
-    if (this->unkE8) {
+    if (this->isUpArrowHovered) {
         altTop = 30.0f;
         altBottom = 120.0f;
     }
 
-    UIElem* imgE0 = (UIElem*)this->unkE0->image3;
+    UIElem* imgE0 = (UIElem*)this->upArrow->image3;
     float altImageY = (altBottom - altTop) * 0.5f - 35.0f;
     float altImageX = (altRight - altLeft) * 0.5f - 80.0f;
     tmp.x0 = altImageX;
@@ -930,17 +930,17 @@ void SearchResultsPage::UpdateLayout(float frameDelta /* src: GUESS (medium) */)
     tmp.y1 = altImageY;
     SetImageRect(imgE0, tmp);
 
-    UIElem* sortBoxElem = (UIElem*)this->unkE0;
+    UIElem* sortBoxElem = (UIElem*)this->upArrow;
     tmp.x0 = altLeft;
     tmp.y0 = altTop;
     tmp.x1 = altRight;
     tmp.y1 = altBottom;
     SetRect(sortBoxElem, tmp);
 
-    UpdateElem((UIElem*)this->unkA8, frameDelta);
-    UpdateElem((UIElem*)this->unkB0, frameDelta);
-    UpdateElem((UIElem*)this->unkE0, frameDelta);
-    UpdateElem((UIElem*)this->unkD0, frameDelta);
+    UpdateElem((UIElem*)this->titleText, frameDelta);
+    UpdateElem((UIElem*)this->sortText, frameDelta);
+    UpdateElem((UIElem*)this->upArrow, frameDelta);
+    UpdateElem((UIElem*)this->downArrow, frameDelta);
 }
 
 // sub_141614ee0  name: SearchResultsPage::SetSortCriteria  // src: GUESS (confidence: medium) (stores two sort fields at +0xc8/+0xcc, rebuilds the sorted list, then calls UpdateSortLabel)
@@ -950,20 +950,20 @@ unsigned char* SearchResultsPage::SetSortCriteria(unsigned sortCriteria /* src: 
     SKD_FN(141614ee0);
     SearchResultsPage* resultsPage = (SearchResultsPage*)this;
     resultsPage->unkC8 = sortCriteria;
-    resultsPage->unkCC = sortOrder;
+    resultsPage->sortDirection = sortOrder;
     if (((char*)resultsPage)[0x71]) {
-        SortContentList(sortCriteria, sortOrder, ((*(Struct_141614ee0_unk78**)&resultsPage->unk78))->unk20);
-        Struct_141614ee0_s* s = (Struct_141614ee0_s*)((*(char**)&resultsPage->unkA8) + 0x58);
+        SortContentList(sortCriteria, sortOrder, ((*(Struct_141614ee0_unk78**)&resultsPage->category))->unk20);
+        Struct_141614ee0_s* s = (Struct_141614ee0_s*)((*(char**)&resultsPage->titleText) + 0x58);
         void* d = s;
         if (s->unk18 >= 0x10)
             d = *(void**)s;
-        SearchResultsPage_SetItems((SearchResultsPage*)resultsPage, (const char*)d, ((*(Struct_141614ee0_unk78**)&resultsPage->unk78))->unk20);
+        SearchResultsPage_SetItems((SearchResultsPage*)resultsPage, (const char*)d, ((*(Struct_141614ee0_unk78**)&resultsPage->category))->unk20);
     } else {
         VecTmp v = {};
         GetSortedSearchResults(sortCriteria, sortOrder, &v);
         ((char*)resultsPage)[0x71] = 0;
         {
-            Struct_141614ee0_s* s = (Struct_141614ee0_s*)((*(char**)&resultsPage->unkA8) + 0x58);
+            Struct_141614ee0_s* s = (Struct_141614ee0_s*)((*(char**)&resultsPage->titleText) + 0x58);
             void* d = s;
             if (s->unk18 >= 0x10)
                 d = *(void**)s;
@@ -980,15 +980,15 @@ unsigned char* SearchResultsPage::SetSortCriteria(unsigned sortCriteria /* src: 
             ((void (*)(void*, unsigned long long))operator_delete_sized)(rcx, n >= 0x1000 ? n + 0x27 : n);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
     }
-    return SearchResultsPage_UpdateSortLabel(resultsPage, resultsPage->unkC8, resultsPage->unkCC);
+    return SearchResultsPage_UpdateSortLabel(resultsPage, resultsPage->unkC8, resultsPage->sortDirection);
 }
 
 // sub_141615940  name: SearchResultsPage::Reset  // src: GUESS (confidence: low) (calls vfunc slot 2 on two owned sub-objects at +0xD0 and +0xE0; action is inferred, not identified)
 // sub_141615940: calls vfunc[2] on this->+0xD0, then tail-calls vfunc[2] on this->+0xE0.
 long long SearchResultsPage::Reset() {
     SKD_FN(141615940);
-    UI_Button3* firstObj = this->unkD0;  // src: GUESS (low)
+    UI_Button3* firstObj = this->downArrow;  // src: GUESS (low)
     firstObj->vf2();
-    UI_Button3* secondObj = this->unkE0;  // src: GUESS (low)
+    UI_Button3* secondObj = this->upArrow;  // src: GUESS (low)
     return secondObj->vf2();
 }

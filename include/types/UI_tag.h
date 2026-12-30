@@ -65,7 +65,7 @@ static_assert(offsetof(UI_tag, left) == 0x0C, "UI_tag layout");
 static_assert(offsetof(UI_tag, top) == 0x10, "UI_tag layout");
 static_assert(offsetof(UI_tag, right) == 0x14, "UI_tag layout");
 static_assert(offsetof(UI_tag, bottom) == 0x18, "UI_tag layout");
-static_assert(offsetof(UI_tag, unk20) == 0x20, "UI_tag layout");
+static_assert(offsetof(UI_tag, viewport) == 0x20, "UI_tag layout");
 static_assert(offsetof(UI_tag, unk28) == 0x28, "UI_tag layout");
 static_assert(offsetof(UI_tag, button3) == 0x30, "UI_tag layout");
 static_assert(offsetof(UI_tag, childrenBegin) == 0x38, "UI_tag layout");

@@ -72,7 +72,7 @@ extern "C" void sub_14064ac70(void* ctx /* src: GUESS (low) */, int mode /* src:
     if (!mode) {
         unsigned int index = 0;  // src: GUESS (medium)
         if (contentList->size > 0) {
-            Struct_14064ac70_slot* slot = (Struct_14064ac70_slot*)&manager->unkD8;  // src: GUESS (medium)
+            Struct_14064ac70_slot* slot = (Struct_14064ac70_slot*)&manager->entries;  // src: GUESS (medium)
             do {
                 char tmp1[0x2A8];  // src: GUESS (low) (scratch buffer for first copy)
                 UserContent* copy = (UserContent*)BSPlatform_BSUserContent_ctor_84ba0(tmp1, ((Struct_14064ac70_data_el*)contentList->data)[index].unk00);  // src: GUESS (medium)

@@ -209,7 +209,7 @@ extern "C" bool sub_14120c1d0(RayInput* input /* src: GUESS (medium) */, void* c
 
         CombatNavmeshSearchT* nextMesh = (CombatNavmeshSearchT*)nextLoc.mesh;
         unsigned short nextTri = nextLoc.tri;
-        Struct_14120c1d0_nextTriPtr* nextTriPtr = (Struct_14120c1d0_nextTriPtr*)&((Struct_CombatNavmeshSearchT_unk28_el_2*)nextMesh->unk28)[(size_t)nextTri];
+        Struct_14120c1d0_nextTriPtr* nextTriPtr = (Struct_14120c1d0_nextTriPtr*)&((Struct_CombatNavmeshSearchT_unk28_el_2*)nextMesh->triangles)[(size_t)nextTri];
 
         bool canEnter = false;
         if (nextTriPtr != nullptr && (!portal || *portal != 1)) {
@@ -276,7 +276,7 @@ extern "C" bool sub_14120c1d0(RayInput* input /* src: GUESS (medium) */, void* c
             curStart.z = pz;
 
             float* verts = (float*)nextMesh->unk10;
-            unsigned short* triPtr = (unsigned short*)&((Struct_CombatNavmeshSearchT_unk28_el_2*)nextMesh->unk28)[(size_t)nextTri];
+            unsigned short* triPtr = (unsigned short*)&((Struct_CombatNavmeshSearchT_unk28_el_2*)nextMesh->triangles)[(size_t)nextTri];
             size_t firstVertex = (size_t)triPtr[0] * 3;
             size_t secondVertex = (size_t)triPtr[1] * 3;
             size_t thirdVertex = (size_t)triPtr[2] * 3;
@@ -309,7 +309,7 @@ extern "C" bool sub_14120c1d0(RayInput* input /* src: GUESS (medium) */, void* c
 
         if (flag56) {
             float* verts = (float*)nextMesh->unk10;
-            unsigned short* triPtr = (unsigned short*)&((Struct_CombatNavmeshSearchT_unk28_el_2*)nextMesh->unk28)[(size_t)nextTri];
+            unsigned short* triPtr = (unsigned short*)&((Struct_CombatNavmeshSearchT_unk28_el_2*)nextMesh->triangles)[(size_t)nextTri];
             size_t firstVertex = (size_t)triPtr[0] * 3;
             size_t secondVertex = (size_t)triPtr[1] * 3;
             size_t thirdVertex = (size_t)triPtr[2] * 3;

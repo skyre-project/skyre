@@ -585,12 +585,12 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         UI_Text_SetText((UI_Text*)(self->bookmarkText), &tmp);
 
         UI_Text* bookmarkText = (UI_Text*)self->bookmarkText;
-        if (bookmarkText->unkE0) {
+        if (bookmarkText->isUpperCase) {
             DebugText* heldRef = bookmarkText->debugText;
             if (heldRef)
                 GRefCountNTSImpl_Release(heldRef);
             bookmarkText->debugText = nullptr;
-            bookmarkText->unkE0 = 0;
+            bookmarkText->isUpperCase = 0;
         }
         Struct_1415cad60_t110* t110b = self->bookmarkText;
         if (t110b->unkBA) {
@@ -709,12 +709,12 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         }
         UI_Text* authorWidget = (UI_Text*)((Struct_1415cad60_unkE0*)self->authorPanel)->authorText;
         UI_Text_SetText(authorWidget, &tmp);
-        if (authorWidget->unkE0) {
+        if (authorWidget->isUpperCase) {
             DebugText* heldRef = authorWidget->debugText;
             if (heldRef)
                 GRefCountNTSImpl_Release(heldRef);
             authorWidget->debugText = nullptr;
-            authorWidget->unkE0 = 0;
+            authorWidget->isUpperCase = 0;
         }
         CreationClubMenu_PopulateItemDetails((char*)self);
         FreeStdStr(tmp);
@@ -767,7 +767,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
                 if ((uint64_t)(int64_t)(int)idx < count)
                     tex = (UIImageTextureSlot*)RecordCache_GetTexture(arr[(int)idx]);
             }
-            img->unkB0 = tex;
+            img->picture = tex;
 
             float w = kFloat_50;
             float h = kFloat_50;
@@ -830,7 +830,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     std_string_append_14530((u64*)&likesStr, buffer, strlen(buffer));
 
     UI_Text* targetText = (UI_Text*)w1f8->targetText;
-    Str* dstStr = (Str*)&targetText->unk58;
+    Str* dstStr = (Str*)&targetText->plainText;
     const char* srcChars = likesStr.cap >= 0x10 ? likesStr.ptr : likesStr.buf;
     const char* dstChars = dstStr->cap >= 0x10 ? dstStr->ptr : dstStr->buf;
     if (dstStr->size != likesStr.size || crt_memcmp(dstChars, srcChars, dstStr->size) != 0) {
@@ -842,8 +842,8 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
             const char* p = likesStr.cap >= 0x10 ? likesStr.ptr : likesStr.buf;
             std_string_assign_0d1b0((long long*)dstStr, p, likesStr.size);
         }
-        if (targetText->unkE0)
-            BSStringUtil_ToUpperUTF8((unsigned long long*)dstStr, (unsigned long long*)&targetText->unk78);
+        if (targetText->isUpperCase)
+            BSStringUtil_ToUpperUTF8((unsigned long long*)dstStr, (unsigned long long*)&targetText->upperText);
     }
     FreeStdStr(likesStr);
 

@@ -7,15 +7,15 @@ extern "C" void* sub_141282c20(void* holder /* src: GUESS (medium) */, char flag
     Struct_1412817b0* self = (Struct_1412817b0*)holder;
     try {
         typedef void (*Fn1)(void*);
-        Fn1 f1 = *(Fn1*)&self->unk88;
+        Fn1 f1 = *(Fn1*)&self->answerDeleter;
         if (f1)
-            f1(self->unk80);
-        self->unk80 = 0;
+            f1(self->answer);
+        self->answer = 0;
 
-        Fn1 f2 = *(Fn1*)&self->unk10;
+        Fn1 f2 = *(Fn1*)&self->functionDeleter;
         if (f2)
-            f2(self->unk08);
-        self->unk08 = 0;
+            f2(self->function);
+        self->function = 0;
 
         if (flags & 1)
             ((void (*)(void*, unsigned int))operator_delete_sized)(holder, 0x4d0);

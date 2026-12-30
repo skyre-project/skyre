@@ -142,7 +142,7 @@ extern "C" void sub_140dbbee0(void** fnFrame /* src: GUESS (medium) */) {
     if (retVal->T >= 5u)
         GASValue_DropRefs((unsigned char*)retVal);
     retVal->T = 5;
-    retVal->unk08 = strObj;
+    retVal->payload = strObj;
 
     int rc = strObj->refCount;
     strObj->refCount = rc;

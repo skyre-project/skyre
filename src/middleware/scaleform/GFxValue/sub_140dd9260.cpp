@@ -90,17 +90,17 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
                     Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->ActionQueue, 4);
                     if (actionEntry) {
                         __m128i keyPayload = _mm_loadu_si128((const __m128i*)object);
-                        actionEntry->unk08 = 2;
+                        actionEntry->actionType = 2;
                         self->RefCount += 1;
-                        void* unk10 = actionEntry->unk10;
+                        void* unk10 = actionEntry->character;
                         if (unk10)
                             GRefCountNTSImpl_Release(unk10);
-                        actionEntry->unk10 = self;
+                        actionEntry->character = self;
                         void* unk18 = actionEntry->unk18;
                         if (unk18)
                             GRefCountNTSImpl_Release(unk18);
                         actionEntry->unk18 = 0;
-                        _mm_storeu_si128((__m128i*)&actionEntry->unk20, keyPayload);
+                        _mm_storeu_si128((__m128i*)&actionEntry->eventId, keyPayload);
                     }
                 }
             }

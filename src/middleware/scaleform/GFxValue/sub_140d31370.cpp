@@ -32,6 +32,6 @@ extern "C" unsigned long long sub_140d31370(GASFnCall* fnCall) {
         GASValue_DropRefs((unsigned char*)resultValue);
     unsigned int result = unk24 - 0x4000;
     resultValue->T = 4;
-    *(unsigned int*)&resultValue->unk08 = result;
+    *(unsigned int*)&resultValue->payload = result;
     return result;
 }

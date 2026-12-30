@@ -79,7 +79,7 @@ extern "C" char sub_140dc1e20(GASFnCall* fnCall) {
         GASValue* resultValue = fnCall->Result;
         GASValue_DropRefs((unsigned char*)resultValue);
         resultValue->T = 2;
-        *(unsigned char*)&resultValue->unk08 = 1;
+        *(unsigned char*)&resultValue->payload = 1;
         if (pthisObj) {
             int refCount = (int)(unsigned int)pthisObj->RefCount;
             if ((refCount & 0x3FFFFFF) != 0) {

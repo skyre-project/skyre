@@ -29,24 +29,24 @@ static_assert(sizeof(Struct_14021fd70_pool) == 0x38, "Struct_14021fd70_pool layo
 }
 extern "C" void* DefaultAllocator_Allocate(void*, unsigned long long);  // 140ce3e60
 extern "C" long long sub_14021fd70(Struct_14021fd70* pool /* src: GUESS (medium) */) {
-    long long block = (long long)pool->unk10;  // src: GUESS (medium) current block
+    long long block = (long long)pool->lastPage;  // src: GUESS (medium) current block
     Struct_14021fd70_cur* cur;  // src: GUESS (medium) slot cursor within the block
-    if (block == 0 || (cur = (Struct_14021fd70_cur*)pool->unk20, (long long)cur == block + 0x80)) {
+    if (block == 0 || (cur = (Struct_14021fd70_cur*)pool->nextFreeSlot, (long long)cur == block + 0x80)) {
         // current block exhausted or none: take one from the free list, else allocate
-        cur = (Struct_14021fd70_cur*)pool->unk18;
+        cur = (Struct_14021fd70_cur*)pool->freePages;
         if (cur == 0) {
             cur = (Struct_14021fd70_cur*)DefaultAllocator_Allocate(pool, 0x88);
         } else {
-            *(long long*)&pool->unk18 = cur->next;
+            *(long long*)&pool->freePages = cur->next;
         }
         cur->next = 0;
-        *(long long*)pool->unk08 = (long long)cur;
-        *(long long*)&pool->unk08 = (long long)&cur->next;
-        pool->unk10 = cur;
-        pool->unk20 = cur;
-        if (pool->unk28 == nullptr) pool->unk28 = cur;
+        *(long long*)pool->pageTailLink = (long long)cur;
+        *(long long*)&pool->pageTailLink = (long long)&cur->next;
+        pool->lastPage = cur;
+        pool->nextFreeSlot = cur;
+        if (pool->firstElement == nullptr) pool->firstElement = cur;
     }
-    pool->unk30 += 1;  // block count
-    pool->unk20 = &cur->items;
+    pool->elementCount += 1;  // block count
+    pool->nextFreeSlot = &cur->items;
     return (long long)cur;
 }

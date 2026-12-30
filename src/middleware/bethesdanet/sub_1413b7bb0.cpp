@@ -15,13 +15,13 @@ struct MemberGuard {
 
 extern "C" void sub_1413b7bb0(Struct_141328320* self) {
     self->unk00 = bnet_Account_CheckDisplayNameRequest_Base_vftable;
-    void (*cb)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*cb)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (cb) {
-        cb(self->unk23028);
+        cb(self->callback);
     }
-    self->unk23028 = 0;
+    self->callback = 0;
     {
-        MemberGuard g{(char*)&self->unk21FB8};
+        MemberGuard g{(char*)&self->jsonWriter};
     }
     bnet_Request_dtor_283c0((char*)self);
 }

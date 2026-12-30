@@ -31,7 +31,7 @@ extern "C" uint16_t* sub_140e1d800(GFxFontData* self, Struct_140d271d0* object /
     GFxLogBase_LogParse_634c0(
         object,
         str_readingCodeTableAtOffset,
-        (unsigned int)(object->unk54 - object->unk50 + (int)object->unk4C));
+        (unsigned int)(object->filePosition - object->bufferedSize + (int)object->bufferPosition));
     unk38 = (unsigned long long)self->Glyphs_Size;
     result = (uint16_t*)(unsigned long long)((unsigned int)self->Flags >> 0xE);
     if (((unsigned int)self->Flags & 0x4000) != 0) {
@@ -39,16 +39,16 @@ extern "C" uint16_t* sub_140e1d800(GFxFontData* self, Struct_140d271d0* object /
             ptrPair.first = &charCode;
             ptrPair.second = &curIndex;
             do {
-                unsigned int unk4C = object->unk4C;
-                int wideBytesLeft = object->unk50 - unk4C;
+                unsigned int unk4C = object->bufferPosition;
+                int wideBytesLeft = object->bufferedSize - unk4C;
                 curIndex = index;
-                object->unk29 = 0;
+                object->unusedBitCount = 0;
                 if (wideBytesLeft < 2) {
                     GFxStream_PopulateBuffer(object, 2);
-                    unk4C = object->unk4C;
+                    unk4C = object->bufferPosition;
                 }
-                uint16_t wideCode = ((unsigned char*)object->unk60)[unk4C] | (((unsigned char*)object->unk60)[unk4C + 1] << 8);
-                object->unk4C = unk4C + 2;
+                uint16_t wideCode = ((unsigned char*)object->buffer)[unk4C] | (((unsigned char*)object->buffer)[unk4C + 1] << 8);
+                object->bufferPosition = unk4C + 2;
                 charCode = wideCode;
                 result = GHashSetBase_add_17770((long long*)&self->CodeTable, (long long)&self->CodeTable, &ptrPair.first, wideCode);
                 ++index;
@@ -58,16 +58,16 @@ extern "C" uint16_t* sub_140e1d800(GFxFontData* self, Struct_140d271d0* object /
         ptrPair.first = &charCode;
         ptrPair.second = &curIndex;
         do {
-            unsigned int unk4C = object->unk4C;
-            int bytesLeft = object->unk50 - unk4C;
+            unsigned int unk4C = object->bufferPosition;
+            int bytesLeft = object->bufferedSize - unk4C;
             curIndex = index;
-            object->unk29 = 0;
+            object->unusedBitCount = 0;
             if (bytesLeft < 1) {
                 GFxStream_PopulateBuffer1((char*)object);
-                unk4C = object->unk4C;
+                unk4C = object->bufferPosition;
             }
-            unsigned long long narrowCode = ((unsigned char*)object->unk60)[unk4C];
-            object->unk4C = unk4C + 1;
+            unsigned long long narrowCode = ((unsigned char*)object->buffer)[unk4C];
+            object->bufferPosition = unk4C + 1;
             charCode = narrowCode;
             result = GHashSetBase_add_17770((long long*)&self->CodeTable, (long long)&self->CodeTable, &ptrPair.first, narrowCode);
             ++index;

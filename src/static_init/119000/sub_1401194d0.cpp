@@ -24,10 +24,10 @@ extern "C" void Sizing_mpSizer_DeleteAllChildren(char* self);  // 1415e6ae0
 
 extern "C" char* sub_1401194d0(UI_detailsPage* self, char flags) {
     *(char**)self = UI_detailsPage_vftable;
-    Sizing_mpSizer_DeleteAllChildren((char*)self->unk58);
-    Struct_1401194d0_b* b = (Struct_1401194d0_b*)self->unk210.data;
+    Sizing_mpSizer_DeleteAllChildren((char*)self->bottomBar);
+    Struct_1401194d0_b* b = (Struct_1401194d0_b*)self->eventHandlers.data;
     if (b) {
-        unsigned n = self->unk210.size;
+        unsigned n = self->eventHandlers.size;
         if (n) {
             char** e = (char**)&b->unk08;
             size_t k = n;
@@ -37,13 +37,13 @@ extern "C" char* sub_1401194d0(UI_detailsPage* self, char flags) {
                 --k;
             } while (k);
         }
-        BSTArrayHeapAllocator_Deallocate((void**)&self->unk210);
-        self->unk210.size = 0;
+        BSTArrayHeapAllocator_Deallocate((void**)&self->eventHandlers);
+        self->eventHandlers.size = 0;
     }
-    ReleaseEntryArray_0bf00((char*)&self->unk210);
-    if (self->unk70.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)&self->unk70);
-        self->unk70.size = 0;
+    ReleaseEntryArray_0bf00((char*)&self->eventHandlers);
+    if (self->buttons.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)&self->buttons);
+        self->buttons.size = 0;
     }
     BSTArrayBase_dtor_e0ca0();
     BSTArrayHeapAllocator_dtor();

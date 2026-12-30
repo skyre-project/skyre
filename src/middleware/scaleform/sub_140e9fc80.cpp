@@ -112,19 +112,19 @@ extern "C" GFxGlyphNode* sub_140e9fc80(GFxGlyphSlotQueue* self, unsigned int gly
     if (unk06 - glyphWidth < glyphWidth)
         slotWidth = band->slotWidth;
     Struct_140ea0ae0* unk0C = (Struct_140ea0ae0*)GFxGlyphSlotQueue_initNewSlot((char*)p, (unsigned short*)band, (short)(p->TextureWidth - unk06), (short)slotWidth);
-    band->slotWidth -= unk0C->unk44;
-    *(char**)&unk0C->unk00 = (char*)p->SlotQueue;
-    *(char**)&unk0C->unk08 = (char*)&p->SlotQueue;
+    band->slotWidth -= unk0C->width;
+    *(char**)&unk0C->prev = (char*)p->SlotQueue;
+    *(char**)&unk0C->next = (char*)&p->SlotQueue;
     ((Struct_140e9fc80_unk48*)p->SlotQueue)->prev = (char*)unk0C;
     p->SlotQueue = unk0C;
     ++p->SlotQueueSize;
-    *(char**)&unk0C->unk18 = (char*)band->lastSlot;
-    *(char**)&unk0C->unk20 = (char*)((Struct_140e9fc80_v9_2*)band)->slotListHead;
+    *(char**)&unk0C->prevInBand = (char*)band->lastSlot;
+    *(char**)&unk0C->nextInBand = (char*)((Struct_140e9fc80_v9_2*)band)->slotListHead;
     ((Struct_140e9fc80_unk20*)band->lastSlot)->nextInBand = (char*)unk0C;
     band->lastSlot = unk0C;
     char* unk90 = (char*)p->unk90;
-    *(char**)&unk0C->unk28 = (char*)&p->ActiveSlots;
-    *(char**)&unk0C->unk30 = unk90;
+    *(char**)&unk0C->prevActive = (char*)&p->ActiveSlots;
+    *(char**)&unk0C->nextActive = unk90;
     ((Struct_140e9fc80_unk90*)p->unk90)->prevActive = (char*)unk0C;
     p->unk90 = unk0C;
     return (GFxGlyphNode*)GFxGlyphSlotQueue_packGlyph_a0f60(p, glyphWidth, slot, unk0C);

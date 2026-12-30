@@ -123,10 +123,10 @@ struct FuncBuf {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415fcc50(SideBar* self /* src: GUESS (high) */, MenuPageHost* parent /* src: GUESS (medium) */) {
-    self->unk60 = parent;
+    self->pageHost = parent;
 
     Obj90A* headerPanel = new Obj90A(self);
-    self->unk58 = headerPanel;
+    self->bottomBar = headerPanel;
     UI_bottomBar_Initialize(headerPanel, parent);
 
     self->vf11();
@@ -136,20 +136,20 @@ extern "C" void sub_1415fcc50(SideBar* self /* src: GUESS (high) */, MenuPageHos
     self->right = 1140.0f;
     self->bottom = bottomEdge;
     self->unk50 = 10;
-    self->unkA4 = 820.0f;
-    self->unkA0 = 100.0f;
-    *(uint64_t*)&self->unk98 = 0;
-    self->unkC0 = 0;
+    self->listTop = 820.0f;
+    self->itemSpacing = 100.0f;
+    *(uint64_t*)&self->scrollDelay = 0;
+    self->hiddenBeforeSelected = 0;
 
-    float savedOffset = self->unk80;
-    *(uint32_t*)&self->unk80 = 0;
-    self->unk84 = savedOffset;
-    *(uint32_t*)&self->unk88 = 0;
-    *(uint64_t*)&self->unk8C = 3;
-    self->unk94 = 0;
+    float savedOffset = self->scrollOffset;
+    *(uint32_t*)&self->scrollOffset = 0;
+    self->scrollFrom = savedOffset;
+    *(uint32_t*)&self->scrollTo = 0;
+    *(uint64_t*)&self->scrollCurve = 3;
+    self->scrollElapsed = 0;
 
     UIImage3* img1 = new UIImage3(self);
-    self->unkA8 = img1;
+    self->backgroundImage = img1;
     TexNode* firstIconNode = (TexNode*)g_pListNode_2;
     float* firstIconData = nullptr;
     if (firstIconNode) {
@@ -176,7 +176,7 @@ done1:
     }
 
     UIImage3* img2 = new UIImage3(self);
-    self->unkB0 = (UI_image*)img2;
+    self->panelImage = (UI_image*)img2;
     TexNode* secondIconNode = (TexNode*)g_pListNode_2;
     float* secondIconData = nullptr;
     if (secondIconNode) {
@@ -203,7 +203,7 @@ done2:
     }
 
     UIImage3* img3 = new UIImage3(self);
-    self->unkB8 = (UI_image*)img3;
+    self->dividerImage = (UI_image*)img3;
     TexNode* barIconNode = (TexNode*)g_pListNode_2;
     float* barIconData = nullptr;
     if (barIconNode) {
@@ -230,9 +230,9 @@ done3:
     }
 
     ArrowScroller* upScroller = new ArrowScroller(self);
-    self->unkE8 = upScroller;
+    self->upArrow = upScroller;
     UIFrame_InitLayout((UI_element*)upScroller, 0);
-    ArrowScroller* upScrollerObj = (ArrowScroller*)self->unkE8;
+    ArrowScroller* upScrollerObj = (ArrowScroller*)self->upArrow;
     if (upScrollerObj->vptr == (void*)vtbl_141b59b80) {
         upScrollerObj->flag8 = 1;
     } else {
@@ -240,9 +240,9 @@ done3:
     }
 
     ArrowScroller* downScroller = new ArrowScroller(self);
-    self->unkF0 = (UI_element*)downScroller;
+    self->downArrow = (UI_element*)downScroller;
     UIFrame_InitLayout((UI_element*)downScroller, 1);
-    ArrowScroller* downScrollerObj = (ArrowScroller*)self->unkF0;
+    ArrowScroller* downScrollerObj = (ArrowScroller*)self->downArrow;
     if (downScrollerObj->vptr == (void*)vtbl_141b59b80) {
         downScrollerObj->flag8 = 1;
     } else {
@@ -254,16 +254,16 @@ done3:
     fn.fn = (void*)&SideBar_MoveToPrevEnabledItem;
     fn.obj = self;
     fn.self = &fn;
-    sub_1415ebed0((char*)self->unkE8, (char*)&fn);
+    sub_1415ebed0((char*)self->upArrow, (char*)&fn);
 
     fn.vptr = vtbl_141b5a538;
     fn.fn = (void*)&SideBar_AdvanceSelection;
     fn.obj = self;
     fn.self = &fn;
-    sub_1415ebed0((char*)self->unkF0, (char*)&fn);
+    sub_1415ebed0((char*)self->downArrow, (char*)&fn);
 
-    Struct_1415fcc50_r* r = (Struct_1415fcc50_r*)self->unkE8;
+    Struct_1415fcc50_r* r = (Struct_1415fcc50_r*)self->upArrow;
     r->unk0C += 10.0f;
     r->unk14 += 10.0f;
-    self->unkC4 = 9;
+    self->dividerRow = 9;
 }

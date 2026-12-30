@@ -89,7 +89,7 @@ struct MaskHitArray {
 }  // namespace
 
 extern "C" bool sub_140d64200(GFxSprite* self /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */, uint8_t hitFlags /* src: GUESS (medium) */) {
-    if ((self->unkE8 >> 11) & 1) {
+    if ((self->stateFlags >> 11) & 1) {
         return false;
     }
 

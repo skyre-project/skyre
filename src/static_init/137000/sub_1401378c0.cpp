@@ -39,7 +39,7 @@ extern "C" void* sub_1401378c0(Options* self, char freeFlag /* src: GUESS (mediu
     g.p = (char*)self;
     g.flag = freeFlag;
     *(void**)self = (void*)Options_vftable;
-    Sizing_mpSizer_DeleteAllChildren((char*)self->unk58);
+    Sizing_mpSizer_DeleteAllChildren((char*)self->bottomBar);
     relvec((char*)self, 0xa8);
     relvec((char*)self, 0x68);
     self->Destruct();

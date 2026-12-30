@@ -4,9 +4,9 @@
 #include "types/LoadOrder.h"
 
 extern "C" long long sub_1415f7110(LoadOrder* self) {
-    self->unk70 = 0;
+    self->focusedPart = 0;
     LoadOrderBox* handle = (LoadOrderBox*)(*(long long*)&self->loadOrderBox);  // src: GUESS (medium) pointer field passed to callees
-    if (self->unk88)
+    if (self->isMovingEntry)
         return handle->MoveSelectedEntryDown();
     handle->MoveFocusNext();
     return self->RefreshModStateTags();

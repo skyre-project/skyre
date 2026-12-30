@@ -56,12 +56,12 @@ int32_t InventoryChanges__FindBestSoulGemVisitor::Visit(InventoryEntryData* entr
             short soulCount;  // src: GUESS (low)
             // Subtract each soul-bearing entry's count from the remaining total.
             while (node) {
-                BaseExtraList* entry = (BaseExtraList*)(node->unk00);  // src: GUESS (medium)
+                BaseExtraList* entry = (BaseExtraList*)(node->extraList);  // src: GUESS (medium)
                 if (!entry) break;
                 if (!((ExtraDataList*)entry)->GetSoul()) break;
                 soulCount = ExtraDataList_GetCount_648f0(entry);
                 remainingCount -= soulCount;
-                node = node->unk08;
+                node = node->next;
             }
             unsigned char skipCheck = Actor_IsNPC((Actor*)this->soulActor);  // src: GUESS (low)
             unsigned int soulSize = Actor_GetSoulLevel(this->soulActor);  // src: GUESS (high)

@@ -21,28 +21,28 @@ extern "C" char DAT_141a2db10[];
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" unsigned int sub_140d78420(Struct_140d271d0* self) {
-    unsigned unk4C = self->unk4C;
-    int bytesAvailable = self->unk50 - (int)unk4C;
-    self->unk29 = 0;
+    unsigned unk4C = self->bufferPosition;
+    int bytesAvailable = self->bufferedSize - (int)unk4C;
+    self->unusedBitCount = 0;
     if (bytesAvailable < 2) {
         GFxStream_PopulateBuffer(self, 2);
-        unk4C = self->unk4C;
+        unk4C = self->bufferPosition;
     }
-    char* unk60 = (char*)self->unk60;
+    char* unk60 = (char*)self->buffer;
     int highByte = (unsigned)(unsigned char)unk60[unk4C + 1] << 8;
     unsigned position = unk4C + 2;
     int lowByte = (unsigned char)unk60[unk4C];
-    self->unk4C = position;
+    self->bufferPosition = position;
     unsigned tagHeader = lowByte | highByte;
     int tagLength = tagHeader & 0x3F;
     unsigned pfmt = tagHeader >> 6;
     if (tagLength == 0x3F) {
-        int bytesLeft = self->unk50 - (int)position;
-        self->unk29 = 0;
+        int bytesLeft = self->bufferedSize - (int)position;
+        self->unusedBitCount = 0;
         if (bytesLeft < 4) {
             GFxStream_PopulateBuffer(self, 4);
-            position = self->unk4C;
-            unk60 = (char*)self->unk60;
+            position = self->bufferPosition;
+            unk60 = (char*)self->buffer;
         }
         unsigned t = (unsigned char)unk60[position + 3];
         t = (t << 8) | (unsigned char)unk60[position + 2];
@@ -50,14 +50,14 @@ extern "C" unsigned int sub_140d78420(Struct_140d271d0* self) {
         t = (t << 8) | (unsigned char)unk60[position];
         tagLength = t;
         position += 4;
-        self->unk4C = position;
+        self->bufferPosition = position;
     }
     if ((self->unk18 & 1) != 0) {
         GFxLogBase_LogParse_634c0((char*)self, str_TagTypeTagLength, pfmt, tagLength);
-        position = self->unk4C;
+        position = self->bufferPosition;
     }
-    unsigned idx = self->unk48;
-    ((int*)(((Struct_140d78420_a1*)self)->unk40))[(size_t)idx] = tagLength + (int)position + self->unk54 - self->unk50;
-    self->unk48 = idx + 1;
+    unsigned idx = self->openTagCount;
+    ((int*)(((Struct_140d78420_a1*)self)->unk40))[(size_t)idx] = tagLength + (int)position + self->filePosition - self->bufferedSize;
+    self->openTagCount = idx + 1;
     return pfmt;
 }

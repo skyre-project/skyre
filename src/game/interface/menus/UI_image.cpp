@@ -87,16 +87,16 @@ UI_image* UI_image::Construct(void* owner /* src: GUESS (low) */) {
     Rect16 rect = *(const Rect16*)kVec4_0_0_1_1;  // src: GUESS (medium) default {0,0,1,1} rect
     self->UI_element::Construct(owner, 0, (const float*)&rect);
     // 0.1f (0x3dcccccd) as the first tuning value
-    *(unsigned long long*)&self->unk88 = 0x3dcccccdull;
+    *(unsigned long long*)&self->bottomBorderInPicture = 0x3dcccccdull;
     _ReadWriteBarrier();
     // install UI_image vtable after base ctor returns
     (*(void**)self) = vtbl_141b5a000;
     _ReadWriteBarrier();
-    this->unkB0 = nullptr;
+    this->picture = nullptr;
     _ReadWriteBarrier();
     this->unk50 = 5;
     _ReadWriteBarrier();
-    *(unsigned short*)&self->unk58 = 1;
+    *(unsigned short*)&self->hasEqualBorders = 1;
     _ReadWriteBarrier();
     this->visible = 1;
     _ReadWriteBarrier();
@@ -105,17 +105,17 @@ UI_image* UI_image::Construct(void* owner /* src: GUESS (low) */) {
     this->unk64 = 0x3f800000;
     this->unk68 = 0x3f800000;
     // 0.1f / 100.0f tuning fields
-    self->unk78 = 0.1f;
-    self->unk74 = 100.0f;
-    self->unk70 = 0.1f;
-    self->unk6C = 100.0f;
-    self->unk84 = 100.0f;
-    self->unk80 = 0.1f;
-    self->unk7C = 100.0f;
-    self->unk9C = 1.0f;
-    self->unkA0 = 1.0f;
-    self->unkA4 = 1.0f;
-    self->unkA8 = 1.0f;
+    self->topBorderInPicture = 0.1f;
+    self->topBorder = 100.0f;
+    self->leftBorderInPicture = 0.1f;
+    self->leftBorder = 100.0f;
+    self->bottomBorder = 100.0f;
+    self->rightBorderInPicture = 0.1f;
+    self->rightBorder = 100.0f;
+    self->alpha = 1.0f;
+    self->red = 1.0f;
+    self->green = 1.0f;
+    self->blue = 1.0f;
     *(unsigned long long*)&self->unk8C = 0;
     this->unk94 = 0x3f800000;
     this->unk98 = 0x3f800000;

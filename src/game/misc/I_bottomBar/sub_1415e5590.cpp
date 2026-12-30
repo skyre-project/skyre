@@ -54,13 +54,13 @@ extern "C" void sub_1415e5590(Struct_1415e5590_self* self /* src: GUESS (medium)
                     UI_Button3* childObj = (UI_Button3*)(child->childObj);  // src: GUESS (medium)
                     if (childObj) {
                         if (childObj->unk50 == 1) {
-                            UI_Text3* nameObj = childObj->unk68;  // src: GUESS (low)
+                            UI_Text3* nameObj = childObj->label;  // src: GUESS (low)
                             const char* nodeName;  // src: GUESS (low)
                             if (nameObj) {
                                 // short strings are stored inline; long ones via pointer
-                                nodeName = (char*)&nameObj->unk58;
-                                if ((size_t)nameObj->unk70 >= 0x10)
-                                    nodeName = (const char*)nameObj->unk58;
+                                nodeName = (char*)&nameObj->plainText;
+                                if ((size_t)nameObj->textCapacity >= 0x10)
+                                    nodeName = (const char*)nameObj->plainText;
                             } else {
                                 nodeName = str_Empty_19;
                             }

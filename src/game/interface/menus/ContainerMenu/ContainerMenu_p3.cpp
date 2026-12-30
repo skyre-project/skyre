@@ -152,12 +152,12 @@ char ContainerMenu::AddDroppedItem(void* handle__p) {
                         Struct_140228200* node = (Struct_140228200*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
                         Struct_140228200* nodeOut = node;  // src: GUESS (low)
                         if (node) {
-                            node->unk00 = (*(void**)list);
-                            node->unk08 = 0;
+                            node->extraList = (*(void**)list);
+                            node->next = 0;
                         } else {
                             nodeOut = nullptr;
                         }
-                        *(void**)&nodeOut->unk08 = list->next;
+                        *(void**)&nodeOut->next = list->next;
                         *(Struct_140228200**)&list->next = nodeOut;
                     }
                     (*(void**)list) = refObj;

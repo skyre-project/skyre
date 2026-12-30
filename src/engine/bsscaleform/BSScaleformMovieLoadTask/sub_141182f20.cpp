@@ -307,7 +307,7 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
             m[14] = scaledTx;
             m[17] = scaledTy;
 
-            self->unk1C8 |= 2u;
+            self->dirtyFlags |= 2u;
             if (imgDesc)
                 GFxResource_Release_2b2b0(imgDesc);
             goto cleanup_iter;

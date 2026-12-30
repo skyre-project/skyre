@@ -90,8 +90,8 @@ void InventoryEntryData::ClearExtraLists() {
     SKD_FN(140228200);
     Struct_140228200* node = (Struct_140228200*)this->extraLists;  // src: GUESS (medium) list cursor over {item,next} nodes
     Struct_14022af40* item;  // src: GUESS (medium) current list entry
-    while (node != 0 && (item = (Struct_14022af40*)node->unk00) != 0) {
-        node = node->unk08;
+    while (node != 0 && (item = (Struct_14022af40*)node->extraList) != 0) {
+        node = node->next;
         {
             Guard g((char*)((Struct_140228200_item*)item)->unk18);  // entry lock is held while the list is reset
             BaseExtraList_RemoveAll(item, true);
@@ -122,12 +122,12 @@ bool InventoryEntryData::HasNonStackableEntry(bool flag /* src: GUESS (low) */) 
     SKD_FN(140228d80);
     Struct_140228200* listNode = (Struct_140228200*)this->extraLists;  // src: GUESS (medium)
     while (listNode) {
-        Struct_14022af40* item = (Struct_14022af40*)listNode->unk00;  // src: GUESS (medium)
+        Struct_14022af40* item = (Struct_14022af40*)listNode->extraList;  // src: GUESS (medium)
         if (!item)
             break;
         if (ExtraDataList_IsWorn((char*)item, 0, flag))
             return ExtraDataList_IsInventoryStackable((char*)item, 1) && !ExtraDataList_GetOwner(item);
-        listNode = listNode->unk08;
+        listNode = listNode->next;
     }
     return true;
 }
@@ -142,7 +142,7 @@ int InventoryEntryData::SumListDeltas() {
     }
     do {
         // each node holds an ExtraDataList* item followed by the next node pointer
-        ExtraDataList* item = (ExtraDataList*)node->unk00;  // src: GUESS (medium)
+        ExtraDataList* item = (ExtraDataList*)node->extraList;  // src: GUESS (medium)
         if (item == nullptr) {
             return sum;
         }
@@ -150,7 +150,7 @@ int InventoryEntryData::SumListDeltas() {
             short value = ExtraDataList_GetCount_648f0(item);  // src: GUESS (low)
             sum += value;
         }
-        node = node->unk08;
+        node = node->next;
     } while (node != nullptr);
     return sum;
 }
@@ -162,13 +162,13 @@ void InventoryEntryData::PruneExtraLists() {
     SKD_FN(1402291a0);
     // extraLists is the head of a singly linked list of nodes: [item, next].
     Struct_140228200* node = (Struct_140228200*)this->extraLists;  // src: GUESS (medium)
-    while (node != nullptr && node->unk00 != nullptr) {
-        BaseExtraList* item = (BaseExtraList*)node->unk00;  // src: GUESS (medium)
+    while (node != nullptr && node->extraList != nullptr) {
+        BaseExtraList* item = (BaseExtraList*)node->extraList;  // src: GUESS (medium)
         char outBuf[8];  // src: GUESS (low)
         int* outFlag = ExtraDataList_GetOriginalReference(item, outBuf);  // src: GUESS (low)
         if (*outFlag != 0) {
             ExtraDataList_RemoveOriginalReferenceExtra(item);
         }
-        node = node->unk08;
+        node = node->next;
     }
 }

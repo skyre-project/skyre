@@ -195,40 +195,40 @@ struct ObjB8 {
 // sub_14161a3c0: UI scroller/carousel update method
 void UI_ScrollingList::UpdateCarousel(float deltaTime /* src: GUESS (high) */) {
     SKD_FN(14161a3c0);
-    AnimatedFloat_Update((char*)&this->unk5C, deltaTime);
+    AnimatedFloat_Update((char*)&this->scrollOffset, deltaTime);
 
-    UIElement* leftArrow = (UIElement*)this->unkF0;  // src: GUESS (medium)
+    UIElement* leftArrow = (UIElement*)this->leftArrow;  // src: GUESS (medium)
     (*(void (**)(void*, float))((Struct_14161a3c0_vtbl*)leftArrow->vtbl)->unk18)(leftArrow, deltaTime);
 
-    UIElement* rightArrow = (UIElement*)this->unkF8;  // src: GUESS (medium)
+    UIElement* rightArrow = (UIElement*)this->rightArrow;  // src: GUESS (medium)
     (*(void (**)(void*, float))((Struct_14161a3c0_vtbl*)rightArrow->vtbl)->unk18)(rightArrow, deltaTime);
 
     // auto-advance timer runs only when neither flag at 0x98/0x99 is set
-    if (!this->unk99 && !this->unk98) {
-        float elapsed = deltaTime + this->unkE8;  // src: GUESS (medium)
-        this->unkE8 = elapsed;
+    if (!this->isFocused && !this->isTileList) {
+        float elapsed = deltaTime + this->autoAdvanceTime;  // src: GUESS (medium)
+        this->autoAdvanceTime = elapsed;
         if (elapsed > 5.5f) {
-            this->unkE8 = 0.0f;
+            this->autoAdvanceTime = 0.0f;
             this->vf1A();
         }
     }
 
     if (this->visible) {
-        UIElement** itemsBegin = (UIElement**)this->unkA0;  // src: GUESS (medium)
-        UIElement** itemsEnd = (UIElement**)this->unkA8;  // src: GUESS (medium)
+        UIElement** itemsBegin = (UIElement**)this->entriesBegin;  // src: GUESS (medium)
+        UIElement** itemsEnd = (UIElement**)this->entriesEnd;  // src: GUESS (medium)
         if ((int)(itemsEnd - itemsBegin) > 0) {
-            UIElement* firstChild = (UIElement*)this->unkB8;  // src: GUESS (low)
+            UIElement* firstChild = (UIElement*)this->titleText;  // src: GUESS (low)
             (*(void (**)(void*, float))((Struct_14161a3c0_vtbl*)firstChild->vtbl)->unk18)(firstChild, deltaTime);
 
-            itemsBegin = (UIElement**)this->unkA0;
-            itemsEnd = (UIElement**)this->unkA8;
+            itemsBegin = (UIElement**)this->entriesBegin;
+            itemsEnd = (UIElement**)this->entriesEnd;
             if ((int)(itemsEnd - itemsBegin) > 0) {
                 int index = 0;  // src: GUESS (medium)
                 intptr_t byteOffset = 0;  // src: GUESS (medium)
                 do {
-                    float spacing = this->unk58;  // src: GUESS (medium)
+                    float spacing = this->itemSpacing;  // src: GUESS (medium)
                     intptr_t byteDiff = (char*)itemsEnd - (char*)itemsBegin;  // src: GUESS (medium)
-                    float posX = (float)index * spacing + this->unk5C + this->unk84;  // src: GUESS (medium)
+                    float posX = (float)index * spacing + this->scrollOffset + this->originX;  // src: GUESS (medium)
                     // wrap item position around the 3840 span
                     if (posX > spacing + 3840.0f) {
                         posX -= (float)(int)(byteDiff >> 3) * spacing;
@@ -238,7 +238,7 @@ void UI_ScrollingList::UpdateCarousel(float deltaTime /* src: GUESS (high) */) {
                     }
 
                     UIElement* elem = *(UIElement**)((char*)itemsBegin + byteOffset);  // src: GUESS (medium)
-                    float posY = this->unk88 + this->unk8C;  // src: GUESS (medium)
+                    float posY = this->originY + this->itemOffsetY;  // src: GUESS (medium)
                     void (*setPos)(void*, float, float) = (void (*)(void*, float, float))elem->vtbl[7];  // src: GUESS (medium)
                     if (setPos == &UI_listEntry_MoveCenterTo) {
                         float elemLeft = elem->x1;
@@ -253,13 +253,13 @@ void UI_ScrollingList::UpdateCarousel(float deltaTime /* src: GUESS (high) */) {
                         elem->y2 = elemBottom + dy;
                     } else {
                         setPos(elem, posX, posY);
-                        itemsBegin = (UIElement**)this->unkA0;
+                        itemsBegin = (UIElement**)this->entriesBegin;
                     }
 
                     elem = *(UIElement**)((char*)itemsBegin + byteOffset);
                     (*(void (**)(void*, float))((Struct_14161a3c0_vtbl*)elem->vtbl)->unk18)(elem, deltaTime);
 
-                    elem = *(UIElement**)((char*)this->unkA0 + byteOffset);
+                    elem = *(UIElement**)((char*)this->entriesBegin + byteOffset);
                     if (!elem->visible) {
                         unsigned char visValue = this->visible;  // src: GUESS (medium)
                         void (*setVis)(char*, unsigned char) = (void (*)(char*, unsigned char))elem->vtbl[5];  // src: GUESS (medium)
@@ -270,16 +270,16 @@ void UI_ScrollingList::UpdateCarousel(float deltaTime /* src: GUESS (high) */) {
                         }
                     }
 
-                    itemsEnd = (UIElement**)this->unkA8;
+                    itemsEnd = (UIElement**)this->entriesEnd;
                     ++index;
-                    itemsBegin = (UIElement**)this->unkA0;
+                    itemsBegin = (UIElement**)this->entriesBegin;
                     byteOffset += 8;
                 } while (index < (int)(itemsEnd - itemsBegin));
             }
         }
 
-        if ((size_t)(itemsEnd - itemsBegin) >= 4 && this->unk98) {
-            UI_element* rArrow = this->unkF8;  // src: GUESS (medium)
+        if ((size_t)(itemsEnd - itemsBegin) >= 4 && this->isTileList) {
+            UI_element* rArrow = this->rightArrow;  // src: GUESS (medium)
             if (!rArrow->visible) {
                 if ((char*)(*(void***)rArrow) == vtbl_141b59b80) {
                     rArrow->visible = 1;
@@ -287,7 +287,7 @@ void UI_ScrollingList::UpdateCarousel(float deltaTime /* src: GUESS (high) */) {
                     (*(void (**)(void*, bool))((Struct_14161a3c0_vtbl_2*)(*(void***)rArrow))->unk28)(rArrow, true);
                 }
 
-                UIElement* lArrow = (UIElement*)this->unkF0;  // src: GUESS (medium)
+                UIElement* lArrow = (UIElement*)this->leftArrow;  // src: GUESS (medium)
                 if ((char*)lArrow->vtbl == vtbl_141b59b80) {
                     lArrow->visible = 1;
                 } else {
@@ -304,8 +304,8 @@ void UI_ScrollingList::Update() {
     SKD_FN(14161a700);
     if (!this->visible)
         return;
-    if ((int)(((long long)this->unkA8 - (long long)this->unkA0) >> 3) <= 0) {
-        if (!this->unk98) {
+    if ((int)(((long long)this->entriesEnd - (long long)this->entriesBegin) >> 3) <= 0) {
+        if (!this->isTileList) {
             UIMenuListNode* node = (UIMenuListNode*)g_pListNode_2;  // src: GUESS (medium)
             UIImageTextureSlot* target;  // src: GUESS (low)
             if (node) {
@@ -324,21 +324,21 @@ void UI_ScrollingList::Update() {
             DrawMenuImage(&this->left, target);
         }
     } else {
-        UI_Text3* owner = this->unkB8;  // src: GUESS (medium)
+        UI_Text3* owner = this->titleText;  // src: GUESS (medium)
         owner->vf2();
-        long long itemsBegin = (long long)this->unkA0;  // src: GUESS (medium)
+        long long itemsBegin = (long long)this->entriesBegin;  // src: GUESS (medium)
         int index = 0;  // src: GUESS (medium)
-        if ((int)(((long long)this->unkA8 - itemsBegin) >> 3) > 0) {
+        if ((int)(((long long)this->entriesEnd - itemsBegin) >> 3) > 0) {
             long long offset = 0;  // src: GUESS (medium)
             do {
-                if (!this->unk98 || index != this->unk80 || !this->unk99) {
-                    char* element = *(char**)((char*)*(long long*)&this->unkA0 + offset);  // src: GUESS (medium)
+                if (!this->isTileList || index != this->selectedIndex || !this->isFocused) {
+                    char* element = *(char**)((char*)*(long long*)&this->entriesBegin + offset);  // src: GUESS (medium)
                     (*(void (**)(void*))(*(char**)element + 0x10))(element);
                 }
-                itemsBegin = (long long)this->unkA0;
+                itemsBegin = (long long)this->entriesBegin;
                 ++index;
                 offset += 8;
-            } while (index < (int)(((long long)this->unkA8 - itemsBegin) >> 3));
+            } while (index < (int)(((long long)this->entriesEnd - itemsBegin) >> 3));
         }
     }
 }
@@ -349,14 +349,14 @@ unsigned long long UI_ScrollingList::SetFlagPropagate(unsigned char flag /* src:
     SKD_FN(14161af90);
     unsigned long long count;  // src: GUESS (medium)
     ((char*)this)[8] = flag;
-    count = (unsigned long long)((long long)this->unkA8 - (long long)this->unkA0) >> 3;
+    count = (unsigned long long)((long long)this->entriesEnd - (long long)this->entriesBegin) >> 3;
     if (count >= 4 && ((char*)this)[0x98]) {
-        UI_element* child1 = this->unkF8;  // src: GUESS (medium)
+        UI_element* child1 = this->rightArrow;  // src: GUESS (medium)
         if ((void**)(*(void**)child1) == (void**)ArrowScroller_vftable)
             child1->visible = flag;
         else
             (*(void (**)(char*, unsigned int))((Struct_14161a3c0_vtbl_2*)(*(void**)child1))->unk28)((char*)child1, flag);
-        Struct_14161af90_child1* child2 = (Struct_14161af90_child1*)this->unkF0;  // src: GUESS (medium)
+        Struct_14161af90_child1* child2 = (Struct_14161af90_child1*)this->leftArrow;  // src: GUESS (medium)
         count = (unsigned long long)child2->unk00;
         if ((void**)child2->unk00 == (void**)ArrowScroller_vftable)
             child2->unk08 = flag;
@@ -372,40 +372,40 @@ unsigned long long UI_ScrollingList::SetFlagPropagate(unsigned char flag /* src:
 char UI_ScrollingList::HitTest(float* point /* src: GUESS (high) */, Opaque_14161b0c0_outRecord__p* outRecord__p /* src: GUESS (high) */) {
     clib::BSTArray<void>* outRecord = (clib::BSTArray<void>*)outRecord__p;
     SKD_FN(14161b0c0);
-    if ((*(unsigned char (**)(void*))(*(char**)this->unkF0 + 0x20))(this->unkF0) || this->unkF8->vf4(point, outRecord)) {
-        this->unk99 = 1;
+    if ((*(unsigned char (**)(void*))(*(char**)this->leftArrow + 0x20))(this->leftArrow) || this->rightArrow->vf4(point, outRecord)) {
+        this->isFocused = 1;
         return 1;
     }
-    if (!this->unk98) {
+    if (!this->isTileList) {
         unsigned char hit;  // src: GUESS (medium)
-        if ((*(unsigned char (**)(void*, float*, char*))(*(char**)this->unkD0 + 0x20))(this->unkD0, point, (char*)outRecord)) {
+        if ((*(unsigned char (**)(void*, float*, char*))(*(char**)this->entryButtons + 0x20))(this->entryButtons, point, (char*)outRecord)) {
             this->unkE0 = outRecord->pad0C;
             hit = 1;
         } else {
             hit = 0;
         }
-        unsigned int curIndex = this->unk80;  // src: GUESS (medium)
+        unsigned int curIndex = this->selectedIndex;  // src: GUESS (medium)
         if (hit) {
-            this->unk99 = 1;
+            this->isFocused = 1;
             outRecord->pad0C = curIndex;
             outRecord->capacity = 0xbb8;
-            I_ScrollingList_SetItemComponentMode(&this->unkD0, this->unk80, true);
+            I_ScrollingList_SetItemComponentMode(&this->entryButtons, this->selectedIndex, true);
             return 1;
         }
-        I_ScrollingList_SetItemComponentMode(&this->unkD0, curIndex, true);
+        I_ScrollingList_SetItemComponentMode(&this->entryButtons, curIndex, true);
     }
-    if (this->unk80 != -1) {
-        char* itemsBegin = (char*)this->unkA0;  // src: GUESS (medium)
-        unsigned long long idx = (unsigned long long)(long long)this->unk80;  // src: GUESS (medium)
-        if (idx < (unsigned long long)(((long long)this->unkA8 - (long long)itemsBegin) >> 3)) {
+    if (this->selectedIndex != -1) {
+        char* itemsBegin = (char*)this->entriesBegin;  // src: GUESS (medium)
+        unsigned long long idx = (unsigned long long)(long long)this->selectedIndex;  // src: GUESS (medium)
+        if (idx < (unsigned long long)(((long long)this->entriesEnd - (long long)itemsBegin) >> 3)) {
             if ((*(unsigned char (**)(void*, float*, char*))(*(char**)*(char**)(itemsBegin + 8 * idx) + 0x20))(*(char**)(itemsBegin + 8 * idx), point, (char*)outRecord)) {
-                outRecord->pad0C = this->unk80;
+                outRecord->pad0C = this->selectedIndex;
                 return 1;
             }
         }
     }
-    char* items = (char*)this->unkA0;  // src: GUESS (medium)
-    for (unsigned long long i = 0; i < (unsigned long long)(((long long)this->unkA8 - (long long)items) >> 3); ++i) {  // src: GUESS (low)
+    char* items = (char*)this->entriesBegin;  // src: GUESS (medium)
+    for (unsigned long long i = 0; i < (unsigned long long)(((long long)this->entriesEnd - (long long)items) >> 3); ++i) {  // src: GUESS (low)
         Struct_14161b0c0_child* child = (Struct_14161b0c0_child*)*(char**)(items + 8 * i);  // src: GUESS (medium)
         void* fn = child->unk00->unk20;  // src: GUESS (medium)
         if (fn == (void*)UI_listEntry_HitTest) {
@@ -421,7 +421,7 @@ char UI_ScrollingList::HitTest(float* point /* src: GUESS (high) */, Opaque_1416
         } else if (((unsigned char (*)(char*, float*, char*))fn)((char*)child, point, (char*)outRecord)) {
             goto LABEL_22;
         }
-        items = (char*)this->unkA0;
+        items = (char*)this->entriesBegin;
         continue;
     LABEL_22:
         outRecord->pad0C = i;
@@ -443,13 +443,13 @@ char UI_ScrollingList::HitTest(float* point /* src: GUESS (high) */, Opaque_1416
 unsigned long long UI_ScrollingList::UpdateItems() {
     SKD_FN(14161b3d0);
     u64 index = 0;  // src: GUESS (high)
-    unsigned long long count = ((unsigned long long)this->unkA8 - (unsigned long long)this->unkA0) >> 3;  // src: GUESS (medium)
+    unsigned long long count = ((unsigned long long)this->entriesEnd - (unsigned long long)this->entriesBegin) >> 3;  // src: GUESS (medium)
     if (count) {
         do {
-            void* element = ((void**)this->unkA0)[index];  // src: GUESS (medium)
+            void* element = ((void**)this->entriesBegin)[index];  // src: GUESS (medium)
             (*(void (**)(void*))(*(char**)element + 0x70))(element);
             ++index;
-            count = ((unsigned long long)this->unkA8 - (unsigned long long)this->unkA0) >> 3;
+            count = ((unsigned long long)this->entriesEnd - (unsigned long long)this->entriesBegin) >> 3;
         } while (index < count);
     }
     return count;  // src: GUESS (low)
@@ -514,14 +514,14 @@ void UI_ScrollingList::CreateListEntry() {
 
     UI_Button3_SetHighlighted(ctrl, 0);
 
-    Struct_141619db0_parentCont* parentCont = (Struct_141619db0_parentCont*)owner->unkD0;  // src: GUESS (medium) (parent container of owner)
+    Struct_141619db0_parentCont* parentCont = (Struct_141619db0_parentCont*)owner->entryButtons;  // src: GUESS (medium) (parent container of owner)
     if (parentCont->childrenStart == parentCont->childrenEnd) {
         UI_Button3_SetHighlighted(ctrl, 1);
-        parentCont = (Struct_141619db0_parentCont*)owner->unkD0;
+        parentCont = (Struct_141619db0_parentCont*)owner->entryButtons;
     }
 
     ctrl->vf9(parentCont);
 
-    char* container = (char*)owner->unkD0;  // src: GUESS (medium) (parent container for attach call)
+    char* container = (char*)owner->entryButtons;  // src: GUESS (medium) (parent container for attach call)
     (*(void (**)(char*, char*, int, int, int))(*(char**)container + 0x78))(container, (char*)ctrl, 1, 1, 0xC);
 }

@@ -22,9 +22,9 @@ extern "C" void* GASEnvironment_GetMovieRoot(void*);  // 140d27d70
 extern "C" void* GFxCharacterHandle_ResolveCharacter(void*, void*);  // 140d37030
 
 extern "C" GFxASCharacter* sub_140d0dda0(GASValue* v, Opaque_140d0dda0_x* x) {
-    if ((char)v->T == 7 && x && v->unk08) {
+    if ((char)v->T == 7 && x && v->payload) {
         Opaque_140d0dda0_y* y = (Opaque_140d0dda0_y*)(GASEnvironment_GetMovieRoot(x));
-        return (GFxASCharacter*)GFxCharacterHandle_ResolveCharacter(v->unk08, y);
+        return (GFxASCharacter*)GFxCharacterHandle_ResolveCharacter(v->payload, y);
     }
     return nullptr;
 }

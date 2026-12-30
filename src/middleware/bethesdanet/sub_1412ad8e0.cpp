@@ -4,14 +4,14 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1412ad8e0(Struct_1412817b0* self, char flag) {
-    void (*f)(void*) = *(void (**)(void*))(&self->unk88);
+    void (*f)(void*) = *(void (**)(void*))(&self->answerDeleter);
     if (f)
-        f(self->unk80);
-    self->unk80 = 0;
-    void (*g)(void*) = *(void (**)(void*))(&self->unk10);
+        f(self->answer);
+    self->answer = 0;
+    void (*g)(void*) = *(void (**)(void*))(&self->functionDeleter);
     if (g)
-        g(self->unk08);
-    self->unk08 = 0;
+        g(self->function);
+    self->function = 0;
     if (flag & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x4d0);
     return self;

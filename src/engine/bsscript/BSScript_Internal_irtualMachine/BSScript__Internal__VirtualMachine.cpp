@@ -3592,7 +3592,7 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
         if ((unsigned char)((long long (*)(char* a1, int* a2, volatile long** a3))BSTHashMap_GetAt_c9f60)((char*)&this->waitingLatentReturns, &stackId, &waitingEntry.p)) {
             BSTScatterTable_Remove_ccc00((char*)&this->waitingLatentReturns, &stackId);
             Struct_14149c7d0* stack = (Struct_14149c7d0*)runningStack.p;  // src: GUESS (medium)
-            BSScript__StackFrame* waitFrame = stack->unk60;  // src: GUESS (medium)
+            BSScript__StackFrame* waitFrame = stack->topFrame;  // src: GUESS (medium)
             Struct_1414b4840_waitedOn* waitedOn = (Struct_1414b4840_waitedOn*)*(char**)&waitFrame->previousFrame;  // src: GUESS (low)
             if (waitedOn) {
                 unsigned* ownerSlot = &((Struct_1414b4840_waitFrame*)waitFrame)->unk28;  // src: GUESS (low)
@@ -3602,8 +3602,8 @@ void BSScript__Internal__VirtualMachine::ReceiveLatentReturn(int stackId /* src:
                     BSScript_Variable_Assign((unsigned long long*)ownerSlot, (unsigned long long*)BSScript_GetNoneVariable());
                 }
             }
-            stack->unk68 = 0;
-            BSScript_Variable_Assign((unsigned long long*)&stack->unk70[0], retValue);
+            stack->state = 0;
+            BSScript_Variable_Assign((unsigned long long*)&stack->returnValue[0], retValue);
             this->ResumeStackFrame(stack, 1, 0);
         } else {
             TagScope_1414b4840 ts(0x14);

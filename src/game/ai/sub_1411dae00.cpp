@@ -43,7 +43,7 @@ extern "C" unsigned int sub_1411dae00(
         if (inRange) {
             int idx = t;  // src: GUESS (medium)
             BSPathingSpline_ctor(segment);
-            Node* nodes = (Node*)self->unk90;  // src: GUESS (medium)
+            Node* nodes = (Node*)self->pathNodes;  // src: GUESS (medium)
             BSPathingSpline_SetKeys(
                 segment,
                 &nodes[(uint32_t)idx],
@@ -57,7 +57,7 @@ extern "C" unsigned int sub_1411dae00(
                 ++idx;
                 inRange = (idx < lastIdx);
                 if (inRange) {
-                    nodes = (Node*)self->unk90;
+                    nodes = (Node*)self->pathNodes;
                     BSPathingSpline_SetKeys(
                         segment,
                         &nodes[(uint32_t)idx],
@@ -80,7 +80,7 @@ extern "C" unsigned int sub_1411dae00(
             uint32_t* startPos = nullptr;  // src: GUESS (medium)
             if (self->unkA0 != 0) {
                 uint32_t n = self->unkA0 - 1;  // src: GUESS (medium)
-                startPos = (uint32_t*)&((Node*)self->unk90)[n];
+                startPos = (uint32_t*)&((Node*)self->pathNodes)[n];
             }
             outPos[0] = startPos[0];
             outPos[1] = startPos[1];
@@ -96,7 +96,7 @@ extern "C" unsigned int sub_1411dae00(
             if (idx >= (int)(nodeCount - 1))
                 --idx;
             BSPathingSpline_ctor(segment);
-            Node* nodes = (Node*)self->unk90;
+            Node* nodes = (Node*)self->pathNodes;
             BSPathingSpline_SetKeys(
                 segment,
                 &nodes[(uint32_t)idx],
@@ -111,7 +111,7 @@ extern "C" unsigned int sub_1411dae00(
                 --idx;
                 inRange = (idx >= 0);
                 if (inRange) {
-                    nodes = (Node*)self->unk90;
+                    nodes = (Node*)self->pathNodes;
                     BSPathingSpline_SetKeys(
                         segment,
                         &nodes[(uint32_t)idx],
@@ -123,7 +123,7 @@ extern "C" unsigned int sub_1411dae00(
                     *outParam = 0.0f;
                     uint32_t* firstPos = nullptr;  // src: GUESS (medium)
                     if (self->unkA0 != 0)
-                        firstPos = (uint32_t*)self->unk90;
+                        firstPos = (uint32_t*)self->pathNodes;
                     outPos[0] = firstPos[0];
                     outPos[1] = firstPos[1];
                     outPos[2] = firstPos[2];
@@ -134,7 +134,7 @@ extern "C" unsigned int sub_1411dae00(
         } else {
             *outParam = 0.0f;
             if (self->unkA0 != 0)
-                startPos = (uint32_t*)self->unk90;
+                startPos = (uint32_t*)self->pathNodes;
             outPos[0] = startPos[0];
             outPos[1] = startPos[1];
             outPos[2] = startPos[2];

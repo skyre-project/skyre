@@ -33,14 +33,14 @@ extern "C" void sub_1411a8880(Struct_141196a30* png, PngInfoStruct* info, unsign
         }
     }
     png->flags |= 2;
-    if ((png->unk256 & 2) == 0) {
+    if ((png->colorType & 2) == 0) {
         png_warning_a16f0(png, "Ignoring PLTE chunk in grayscale PNG");
         png_crc_finish(png, len);
         return;
     }
     if (0x300 < len || len != (len / 3) * 3) {
         err = "Invalid palette chunk";
-        if (png->unk256 != 3) goto Lskip;
+        if (png->colorType != 3) goto Lskip;
         png_error(png, err);
     }
     len = (int)len / 3;
@@ -59,11 +59,11 @@ extern "C" void sub_1411a8880(Struct_141196a30* png, PngInfoStruct* info, unsign
     }
     png_crc_finish(png, 0);
     png_set_PLTE(png, info, pal, len);
-    if ((char)png->unk256 == 3 && info != 0 && (info->bitDepth & 0x10) != 0) {
+    if ((char)png->colorType == 3 && info != 0 && (info->bitDepth & 0x10) != 0) {
         unsigned short us = len;
-        if (us < png->unk24A) {
+        if (us < png->transparencyCount) {
             png_warning_a16f0(png, "Truncating incorrect tRNS chunk length");
-            png->unk24A = us;
+            png->transparencyCount = us;
         }
         if (us < info->unk1A) {
             png_warning_a16f0(png, "Truncating incorrect info tRNS chunk length");

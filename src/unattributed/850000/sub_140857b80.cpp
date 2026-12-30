@@ -66,7 +66,7 @@ extern "C" long long sub_140857b80(Struct_140857b80_self* selfp /* src: GUESS (m
 insert:
     ByteBuffer_ReserveAdvance(&self->valueBuffer, &probeOut, 4);  // src: GUESS (low)
     slotArr = (char*)self->valueBuffer;
-    newOffset = probeOut.unk08;
+    newOffset = probeOut.offset;
     offset = newOffset;
     slotVal = newOffset;
     insertKey = key;

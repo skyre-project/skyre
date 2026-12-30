@@ -26,7 +26,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 
 }  // namespace
 extern "C" unsigned int sub_140cbfcd0(hkPackfileData* self, __int64 symbolName, __int64 object) {
-    ArrData* unk78 = (ArrData*)&self->unk78;
+    ArrData* unk78 = (ArrData*)&self->exports;
     if (unk78->count == (int)(unk78->cap & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unk78, 16);
     Struct_140cbfcd0_v6* entry = &((Struct_140cbfcd0_v6*)unk78->data)[(__int64)unk78->count];

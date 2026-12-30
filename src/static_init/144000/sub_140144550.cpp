@@ -21,9 +21,9 @@ extern "C" void SharedPtrControlBlock_Decref(void* refCount);  // 14010bd30: dro
 extern "C" void BSTArray_ClearOwnedEntries(clib::BSTArray<Entry>* entries);  // 1401446c0: frees what the entries own, then the array's storage
 
 extern "C" MissingContent* sub_140144550(MissingContent* self, unsigned char flags) {
-    auto& shared = (SharedPointer&)self->unk100;
-    auto& text = (msvc::String&)self->unk98;
-    auto& entries = (clib::BSTArray<Entry>&)self->unk80;
+    auto& shared = (SharedPointer&)self->eventHandler;
+    auto& text = (msvc::String&)self->contentListString;
+    auto& entries = (clib::BSTArray<Entry>&)self->contentNames;
 
     *(const void**)self = MissingContent_vftable;
 

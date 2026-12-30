@@ -55,10 +55,10 @@ extern "C" void sub_140d0d6d0(GASValue* var, GASObject* obj) {
     int tc;
     if (obj == 0 ||
         (tc = ((VfType)((void**)obj->objectInterfaceVtable)[0x10 / 8])(&obj->objectInterfaceVtable), tc != 0x17)) {
-        if ((char)var->T != 6 || (char*)var->unk08 != (char*)obj) {
+        if ((char)var->T != 6 || (char*)var->payload != (char*)obj) {
             GASValue_DropRefs(var);
             var->T = 6;
-            var->unk08 = obj;
+            var->payload = obj;
             if (obj != 0)
                 (obj->RefCount) = ((int)(obj->RefCount) + 1) & 0x8fffffff;
         }
@@ -69,18 +69,18 @@ extern "C" void sub_140d0d6d0(GASValue* var, GASObject* obj) {
     Struct_140d0d6d0_inner* inner =
         (Struct_140d0d6d0_inner*)((VfFetch)((void**)obj->objectInterfaceVtable)[0x60 / 8])(&obj->objectInterfaceVtable, &out);
 
-    if ((char)var->T != 8 || (long long)var->unk08 != inner->function) {
+    if ((char)var->T != 8 || (long long)var->payload != inner->function) {
         GASValue_DropRefs(var);
         var->T = 8;
-        var->unk18 = 0;
+        var->weakFlags = 0;
         Struct_140d0d6d0_v* v = (Struct_140d0d6d0_v*)inner->function;
-        var->unk08 = v;
+        var->payload = v;
         if (v != 0)
             v->refCount = ((int)v->refCount + 1) & 0x8fffffff;
-        var->unk10 = 0;
+        var->localFrame = 0;
         long long p = inner->localFrame;
         if (p != 0)
-            GASFunctionRefBase_SetLocalFrame(&var->unk08, (void*)p, inner->functionFlags & 1);
+            GASFunctionRefBase_SetLocalFrame(&var->payload, (void*)p, inner->functionFlags & 1);
     }
 
     if (!(out.f & 2) && out.a != 0 && (out.a->unk10 & 0x3ffffff) != 0) {

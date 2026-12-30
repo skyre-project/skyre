@@ -49,7 +49,7 @@ extern "C" char sub_140de3650(GVClass_141a3aaf0* filterBase /* src: GUESS (mediu
         if (*(unsigned char*)valueSlot >= 5u)
             GASValue_DropRefs((unsigned char*)valueSlot);
         *(unsigned char*)valueSlot = 4;
-        *(int*)(double*)&valueSlot->unk08 = v;
+        *(int*)(double*)&valueSlot->payload = v;
         return 1;
     }
     if (strcmp(name, "blurX") == 0) {
@@ -57,7 +57,7 @@ extern "C" char sub_140de3650(GVClass_141a3aaf0* filterBase /* src: GUESS (mediu
         if (*(unsigned char*)valueSlot >= 5u)
             GASValue_DropRefs((unsigned char*)valueSlot);
         *(unsigned char*)valueSlot = 3;
-        *(double*)&valueSlot->unk08 = v;
+        *(double*)&valueSlot->payload = v;
         return 1;
     }
     if (strcmp(name, "blurY") == 0) {
@@ -100,7 +100,7 @@ extern "C" char sub_140de3650(GVClass_141a3aaf0* filterBase /* src: GUESS (mediu
         bool v = (filterBase->unk48 >> 5) & 1;
         GASValue_DropRefs((unsigned char*)valueSlot);
         *(unsigned char*)valueSlot = 2;
-        *(bool*)(double*)&valueSlot->unk08 = v;
+        *(bool*)(double*)&valueSlot->payload = v;
         return 1;
     }
     if (strcmp(name, "quality") == 0) {
@@ -115,7 +115,7 @@ extern "C" char sub_140de3650(GVClass_141a3aaf0* filterBase /* src: GUESS (mediu
         if (*(unsigned char*)valueSlot >= 5u)
             GASValue_DropRefs((unsigned char*)valueSlot);
         *(unsigned char*)valueSlot = 5;
-        *(Obj**)(double*)&valueSlot->unk08 = s;
+        *(Obj**)(double*)&valueSlot->payload = s;
         if (--s->refCount == 0)
             GASStringNode_ReleaseNode(s);
         return 1;

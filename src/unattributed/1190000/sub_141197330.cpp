@@ -3,5 +3,5 @@
 #include "types/Struct_141196a30.h"
 extern "C" unsigned crc32(unsigned crc, const unsigned char* buf, unsigned len);  // 140a9ac80
 extern "C" void sub_141197330(Struct_141196a30* self) {
-    self->unk238 = crc32(0, 0, 0);
+    self->crc = crc32(0, 0, 0);
 }

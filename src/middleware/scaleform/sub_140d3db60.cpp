@@ -105,11 +105,11 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
 
     styleSheetLoader = (Struct_140d3db60_v13*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
     if (styleSheetLoader) {
-        GASValue_ctor_0b700(buffer, &pqueueEntry->unkA0);
-        unkC0 = pqueueEntry->unkC0;
+        GASValue_ctor_0b700(buffer, &pqueueEntry->cssTarget);
+        unkC0 = pqueueEntry->cssLoader;
         if (unkC0) {
             RefCountImpl_AddRef(unkC0);
-            unkC0 = pqueueEntry->unkC0;
+            unkC0 = pqueueEntry->cssLoader;
         }
         GFxLoadStates* loadStates = self->pLoadStates;
         *(void* volatile*)&styleSheetLoader->unk00 = GRefCountImplCore_vftable;
@@ -122,7 +122,7 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
             RefCountImpl_AddRef(loadStates);
         styleSheetLoader->loadStates = loadStates;
         GString_ctor_fc640(&styleSheetLoader->basePath, &fileName);
-        GString_ctor_fc640(&styleSheetLoader->url, &pqueueEntry->unk10);
+        GString_ctor_fc640(&styleSheetLoader->url, &pqueueEntry->url);
         if (unkC0)
             RefCountImpl_AddRef(unkC0);
         styleSheetLoader->styleSheet = unkC0;

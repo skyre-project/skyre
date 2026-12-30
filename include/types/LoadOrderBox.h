@@ -51,22 +51,22 @@ struct LoadOrderBox : public UI_element {
 
     unsigned char _pad_50[0x8];
     uint32_t selectedIndex;                   // 58  std::uint32_t  // src: GUESS (confidence: medium) +0x58 (old: unk58)
-    float unk5C;                              // 5C
+    float entryHeight;                        // 5C  // src: GUESS (confidence: medium) (multiplied by the row index to place each entry)
     uint8_t unk60;                            // 60  std::uint8_t
     unsigned char _pad_61[0x3];
-    float unk64;                              // 64
-    float unk68;                              // 68
-    uint32_t unk6C;                           // 6C  std::uint32_t
-    uint32_t unk70;                           // 70  std::uint32_t  // src: SHAPE (gap member: 7 accesses in 6 functions, width from our code; no class evidence)
-    uint32_t unk74;                           // 74  std::uint32_t
-    uint8_t unk78[4];                         // 78  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 7 sites in 6 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    float scrollOffset;                       // 64  // src: GUESS (confidence: medium) (current animated offset added to the height of each entry)
+    float scrollStart;                        // 68  // src: GUESS (confidence: medium) (offset the scroll animation starts from)
+    uint32_t scrollTarget;                    // 6C  std::uint32_t  // src: GUESS (confidence: medium) (offset the scroll animation ends at)
+    uint32_t scrollCurve;                     // 70  std::uint32_t  // src: SHAPE (gap member: 7 accesses in 6 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (selects the easing curve of the scroll animation)
+    uint32_t scrollDuration;                  // 74  std::uint32_t  // src: GUESS (confidence: medium) (length of the scroll animation, elapsed time is limited to it)
+    uint8_t scrollElapsed[4];                 // 78  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 7 sites in 6 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (elapsed time of the scroll animation, reset at each start)
     uint32_t unk7C;                           // 7C  std::uint32_t
     clib::BSTArray<void> entries;             // 80  BSTArray<void>  // src: GUESS (confidence: medium) +0x80 (old: unk80)
-    void* unk98;                              // 98
-    uint8_t unkA0;                            // A0  std::uint8_t
+    void* scrollDownButton;                   // 98  // src: GUESS (confidence: medium) (button below the list, enabled while entries follow the selection)
+    uint8_t isScrollDownHovered;              // A0  std::uint8_t  // src: GUESS (confidence: medium) (set when the pointer hits the lower button)
     unsigned char _pad_A1[0x7];
-    void* unkA8;                              // A8
-    uint8_t unkB0;                            // B0  std::uint8_t
+    void* scrollUpButton;                     // A8  // src: GUESS (confidence: medium) (button enabled while entries stand before the selection)
+    uint8_t isScrollUpHovered;                // B0  std::uint8_t  // src: GUESS (confidence: medium) (set when the pointer hits the upper button)
     unsigned char _pad_B1[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -95,24 +95,24 @@ static_assert(offsetof(LoadOrderBox, left) == 0x0C, "LoadOrderBox layout");
 static_assert(offsetof(LoadOrderBox, top) == 0x10, "LoadOrderBox layout");
 static_assert(offsetof(LoadOrderBox, right) == 0x14, "LoadOrderBox layout");
 static_assert(offsetof(LoadOrderBox, bottom) == 0x18, "LoadOrderBox layout");
-static_assert(offsetof(LoadOrderBox, unk20) == 0x20, "LoadOrderBox layout");
+static_assert(offsetof(LoadOrderBox, viewport) == 0x20, "LoadOrderBox layout");
 static_assert(offsetof(LoadOrderBox, unk28) == 0x28, "LoadOrderBox layout");
 static_assert(offsetof(LoadOrderBox, button3) == 0x30, "LoadOrderBox layout");
 static_assert(offsetof(LoadOrderBox, childrenBegin) == 0x38, "LoadOrderBox layout");
 static_assert(offsetof(LoadOrderBox, childrenEnd) == 0x40, "LoadOrderBox layout");
 static_assert(offsetof(LoadOrderBox, childrenCapacityEnd) == 0x48, "LoadOrderBox layout");
 static_assert(offsetof(LoadOrderBox, selectedIndex) == 0x58, "LoadOrderBox layout");
-static_assert(offsetof(LoadOrderBox, unk5C) == 0x5C, "LoadOrderBox layout");
+static_assert(offsetof(LoadOrderBox, entryHeight) == 0x5C, "LoadOrderBox layout");
 static_assert(offsetof(LoadOrderBox, unk60) == 0x60, "LoadOrderBox layout");
-static_assert(offsetof(LoadOrderBox, unk64) == 0x64, "LoadOrderBox layout");
-static_assert(offsetof(LoadOrderBox, unk68) == 0x68, "LoadOrderBox layout");
-static_assert(offsetof(LoadOrderBox, unk6C) == 0x6C, "LoadOrderBox layout");
-static_assert(offsetof(LoadOrderBox, unk70) == 0x70, "LoadOrderBox layout");
-static_assert(offsetof(LoadOrderBox, unk74) == 0x74, "LoadOrderBox layout");
-static_assert(offsetof(LoadOrderBox, unk78) == 0x78, "LoadOrderBox layout");
+static_assert(offsetof(LoadOrderBox, scrollOffset) == 0x64, "LoadOrderBox layout");
+static_assert(offsetof(LoadOrderBox, scrollStart) == 0x68, "LoadOrderBox layout");
+static_assert(offsetof(LoadOrderBox, scrollTarget) == 0x6C, "LoadOrderBox layout");
+static_assert(offsetof(LoadOrderBox, scrollCurve) == 0x70, "LoadOrderBox layout");
+static_assert(offsetof(LoadOrderBox, scrollDuration) == 0x74, "LoadOrderBox layout");
+static_assert(offsetof(LoadOrderBox, scrollElapsed) == 0x78, "LoadOrderBox layout");
 static_assert(offsetof(LoadOrderBox, unk7C) == 0x7C, "LoadOrderBox layout");
 static_assert(offsetof(LoadOrderBox, entries) == 0x80, "LoadOrderBox layout");
-static_assert(offsetof(LoadOrderBox, unk98) == 0x98, "LoadOrderBox layout");
-static_assert(offsetof(LoadOrderBox, unkA0) == 0xA0, "LoadOrderBox layout");
-static_assert(offsetof(LoadOrderBox, unkA8) == 0xA8, "LoadOrderBox layout");
-static_assert(offsetof(LoadOrderBox, unkB0) == 0xB0, "LoadOrderBox layout");
+static_assert(offsetof(LoadOrderBox, scrollDownButton) == 0x98, "LoadOrderBox layout");
+static_assert(offsetof(LoadOrderBox, isScrollDownHovered) == 0xA0, "LoadOrderBox layout");
+static_assert(offsetof(LoadOrderBox, scrollUpButton) == 0xA8, "LoadOrderBox layout");
+static_assert(offsetof(LoadOrderBox, isScrollUpHovered) == 0xB0, "LoadOrderBox layout");

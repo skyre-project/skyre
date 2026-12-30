@@ -81,7 +81,7 @@ extern "C" GFxEditTextCharacter* sub_140d942f0(GFxEditTextCharacter* self, float
     char* perspective3D;
     char* view3D;
 
-    if ((*(unsigned int*)&self->unkE8 >> 11) & 1)
+    if ((*(unsigned int*)&self->stateFlags >> 11) & 1)
         return 0;
     if (!((unsigned char (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetVisible)(self))
         return 0;
@@ -115,7 +115,7 @@ extern "C" GFxEditTextCharacter* sub_140d942f0(GFxEditTextCharacter* self, float
         return 0;
 
     if (!characterTopMostParams->TestAll && !GFxEditTextCharacter_IsSelectable(self)) {
-        if (GFxEditTextCharacter_IsSelectable(self) || !(*(unsigned char*)&self->unk160 & 2) || !(((Struct_140d942f0_unk10*)(((Struct_140d942f0_unk118*)self->unk118)->unk10))->unk40 & 1) || !Scaleform_Render_Text_DocView_IsUrlAtPoint(self->unk118, ptOut[0], ptOut[1], 0)) {
+        if (GFxEditTextCharacter_IsSelectable(self) || !(*(unsigned char*)&self->textFieldFlags & 2) || !(((Struct_140d942f0_unk10*)(((Struct_140d942f0_unk118*)self->textDocView)->unk10))->unk40 & 1) || !Scaleform_Render_Text_DocView_IsUrlAtPoint(self->textDocView, ptOut[0], ptOut[1], 0)) {
             parent = (GFxEditTextCharacter*)parent->pParent;
             if (!parent)
                 return 0;

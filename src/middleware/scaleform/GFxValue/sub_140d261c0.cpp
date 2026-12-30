@@ -30,6 +30,6 @@ extern "C" void sub_140d261c0(GASFnCall* fnCall) {
         int unk9C0 = movieRoot->unk9C0;
         GASValue_DropRefs((unsigned char*)resultValue);
         resultValue->T = 2;
-        *(uint8_t*)&resultValue->unk08 = ((buttonMask & unk9C0) == buttonMask) ? 1 : 0;
+        *(uint8_t*)&resultValue->payload = ((buttonMask & unk9C0) == buttonMask) ? 1 : 0;
     }
 }

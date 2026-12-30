@@ -65,16 +65,16 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
     if (firstIdx <= lastIdx) {
         do {
             Struct_141204a20* store = this->solution;  // src: GUESS (medium) BST container base
-            char* entries = (char*)&store->unk10;  // src: GUESS (low) inline vs heap storage
-            if (store->unk08 >= 0)
-                entries = (char*)store->unk10;
+            char* entries = (char*)&store->virtualNodes;  // src: GUESS (low) inline vs heap storage
+            if (store->virtualNodeCapacity >= 0)
+                entries = (char*)store->virtualNodes;
             long long entryOff = 0x38LL * idx;  // src: GUESS (medium) 0x38-byte entry stride
             char tmpA[48];  // src: GUESS (medium) entry copy
             BSPathingLocation_ctor_b6600(tmpA, entries + entryOff);
             Struct_141204a20* store2 = this->solution;  // src: GUESS (low) container base re-read
-            char* entries2 = (char*)&store2->unk10;  // src: GUESS (low) inline vs heap storage
-            if (store2->unk08 >= 0)
-                entries2 = (char*)store2->unk10;
+            char* entries2 = (char*)&store2->virtualNodes;  // src: GUESS (low) inline vs heap storage
+            if (store2->virtualNodeCapacity >= 0)
+                entries2 = (char*)store2->virtualNodes;
             // flag bit 2 clear: entry needs its owned sub-object resolved first
             if ((((Struct_141207430_entries2*)((char*)entries2 + entryOff))->unk2B & 2) == 0) {
                 unsigned long long resolvedRec = BSPathingLocation_GetBestNavMeshInfo(tmpA);  // src: GUESS (low) owned sub-object handle
@@ -87,8 +87,8 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
             float vecY = g_HighProcessData_ctor_float;
             float vecZ = g_HighProcessData_ctor_float_2;
             args[0] = (long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            args[1] = (long long)&store->unk90;
-            unsigned slot = BSTArrayBase_AddUninitialized(&store->unkA0, args,  // src: GUESS (low) allocator call
+            args[1] = (long long)&store->pathNodes;
+            unsigned slot = BSTArrayBase_AddUninitialized(&store->pathNodeCount, args,  // src: GUESS (low) allocator call
                                                           store->unk98, 0x48);  // src: GUESS (medium) allocated slot index
             unsigned slotIdx = slot;  // src: GUESS (medium) slot index kept for the placement call
             args[0] = (long long)BSTArrayBase_IAllocatorFunctor_vftable;
@@ -99,7 +99,7 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
                 vec[0] = vecX;
                 vec[1] = vecY;
                 vec[2] = vecZ;
-                BSPathBuilder_ctor_03cd0(((Struct_141207430_unk90_el*)store->unk90)[slotIdx].unk00, (void*)payload, (const NiPoint3*)vec);
+                BSPathBuilder_ctor_03cd0(((Struct_141207430_unk90_el*)store->pathNodes)[slotIdx].unk00, (void*)payload, (const NiPoint3*)vec);
                 BSPathingLocation_dtor_b6ab0((char*)payload);
             }
             BSPathingLocation_dtor_b6ab0((char*)insertedEntry);
@@ -108,18 +108,18 @@ char BSPathBuilder::BuildStraightPathForVirtualNodes(unsigned firstIdx /* src: G
         } while (idx <= (unsigned)last);
     }
     Struct_141204a20* tail = this->solution;  // src: GUESS (medium) container base for tail update
-    char* tailEntries = (char*)&tail->unk10;  // src: GUESS (low) inline vs heap storage
-    if (tail->unk08 >= 0)
-        tailEntries = (char*)tail->unk10;
+    char* tailEntries = (char*)&tail->virtualNodes;  // src: GUESS (low) inline vs heap storage
+    if (tail->virtualNodeCapacity >= 0)
+        tailEntries = (char*)tail->virtualNodes;
     if (BSVirtualPathingNode_IsVirtualTeleportDoorNode((char*)&((Struct_1408e0290_a1_el*)tailEntries)[last])) {
         Struct_141204a20* tailStore = this->solution;  // src: GUESS (medium) container base for tail fixup
-        char* tailBase = (char*)&tailStore->unk10;  // src: GUESS (low) inline vs heap storage
-        if (tailStore->unk08 >= 0)
-            tailBase = (char*)tailStore->unk10;
-        unsigned count = tailStore->unkA0;  // src: GUESS (medium) element count
+        char* tailBase = (char*)&tailStore->virtualNodes;  // src: GUESS (low) inline vs heap storage
+        if (tailStore->virtualNodeCapacity >= 0)
+            tailBase = (char*)tailStore->virtualNodes;
+        unsigned count = tailStore->pathNodeCount;  // src: GUESS (medium) element count
         Struct_1411bf0c0* lastSlot;  // src: GUESS (medium) last allocated element or null
         if (count)
-            lastSlot = (Struct_1411bf0c0*)((Struct_141207430_unk90_el*)tailStore->unk90)[(unsigned)(count - 1)].unk00;
+            lastSlot = (Struct_1411bf0c0*)((Struct_141207430_unk90_el*)tailStore->pathNodes)[(unsigned)(count - 1)].unk00;
         else
             lastSlot = 0;
         BSPathingNode_SetActionAtNode(lastSlot, (char*)&((Struct_141204a20_unk10_el_3*)tailBase)[last].unk30[0]);

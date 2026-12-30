@@ -22,9 +22,9 @@ extern "C" void** sub_140d0bce0(GASValueGuard* self, void* environment /* src: G
     *(void**)&self->pEnv = environment;
     GASValue_ctor_0b700(&self->Value_T, (char*)value);
     if (value->T == 7) {
-        if (self->pEnv && value->unk08) {
+        if (self->pEnv && value->payload) {
             poot = ((void* (*)(char*))GASEnvironment_GetMovieRoot)((char*)self->pEnv);
-            character = (Struct_140d0bce0_v6*)GFxCharacterHandle_ResolveCharacter(value->unk08, poot);
+            character = (Struct_140d0bce0_v6*)GFxCharacterHandle_ResolveCharacter(value->payload, poot);
         } else {
             character = 0;
         }

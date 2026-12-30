@@ -53,16 +53,16 @@ UI_Button3* UI_topBar::Create(void** owner /* src: GUESS (low) */, void* c__p) {
     } else {
         obj = 0;
     }
-    if ((void*)obj->unk68 != owner) {
-        if (obj->unk68 != 0) {
-            ((void (*)(void*, void*))((void**)*(void**)obj)[0x68 / 8])(obj, obj->unk68);  // retail: rdx = old child [obj+0x68] (cmp/test before the call)
-            void** old = (void**)obj->unk68;  // this: GUESS (medium) (previous owner, released below)
+    if ((void*)obj->label != owner) {
+        if (obj->label != 0) {
+            ((void (*)(void*, void*))((void**)*(void**)obj)[0x68 / 8])(obj, obj->label);  // retail: rdx = old child [obj+0x68] (cmp/test before the call)
+            void** old = (void**)obj->label;  // this: GUESS (medium) (previous owner, released below)
             if (old) ((PolymorphicObject*)old)->DeletingDtor(1);
         }
-        obj->unk68 = (UI_Text3*)owner;
+        obj->label = (UI_Text3*)owner;
         if (owner) {
             ((void (*)(void*, void*))((void**)*owner)[0x48 / 8])(owner, obj);
-            obj->SetState((unsigned int)obj->unk64);
+            obj->SetState((unsigned int)obj->state);
         }
     }
     tmp = *c;

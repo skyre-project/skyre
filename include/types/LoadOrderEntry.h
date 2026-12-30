@@ -53,22 +53,22 @@ struct LoadOrderEntry : public UI_element {
 
     // flat union member was: const LoadOrderEntry_vtbl* vtbl;              // classhdr: vtable access
 
-    uint32_t unk50;                           // 50  std::uint32_t
+    uint32_t hitKind;                         // 50  std::uint32_t  // src: GUESS (confidence: medium) (copied into the hit result to tell what was hit)
     unsigned char _pad_54[0x4];
-    UI_Text3* unk58;                          // 58  (retail code: UI_Text3)
-    UI_Text3* unk60;                          // 60  (retail code: UI_Text3)
-    UI_Text3* unk68;                          // 68  (retail code: UI_Text3)
-    UI_Text3* unk70;                          // 70  (retail code: UI_Text3)
-    UI_image* unk78;                          // 78  (retail code: UI_image)
-    UI_image* unk80;                          // 80  (retail code: UI_image)
-    void* unk88;                              // 88
-    void* unk90;                              // 90
-    uint8_t unk98;                            // 98  std::uint8_t
+    UI_Text3* titleText;                      // 58  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (label set to the name of the entry)
+    UI_Text3* sizeText;                       // 60  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (label set to the formatted size)
+    UI_Text3* versionText;                    // 68  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (label set to the version in brackets, stands behind the size)
+    UI_Text3* descriptionText;                // 70  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (label set to the description or the no description text)
+    UI_image* previewImage;                   // 78  (retail code: UI_image)  // src: GUESS (confidence: medium) (large picture at the left with the content's texture)
+    UI_image* enabledIcon;                    // 80  (retail code: UI_image)  // src: GUESS (confidence: medium) (picture switched between two textures by the enabled state)
+    void* statusIcon;                         // 88  // src: GUESS (confidence: low) (small picture before the size, shown by a content flag)
+    void* highlightImage;                     // 90  // src: GUESS (confidence: medium) (picture shown only while the entry is highlighted)
+    uint8_t isHighlighted;                    // 98  std::uint8_t  // src: GUESS (confidence: medium) (copied to the visibility of the highlight, cleared on focus loss)
     unsigned char _pad_99[0x7];
-    Struct_1415fff20* unkA0;                  // A0  (retail code: Struct_1415fff20)
-    uint8_t unkA8;                            // A8  std::uint8_t
+    Struct_1415fff20* content;                // A0  (retail code: Struct_1415fff20)  // src: GUESS (confidence: medium) (marketplace content the texts and pictures are taken from)
+    uint8_t ownsContent;                      // A8  std::uint8_t  // src: GUESS (confidence: medium) (set when the entry made the content, then destroys it)
     unsigned char _pad_A9[0x7];
-    void* unkB0;                              // B0
+    void* highlightTexture;                   // B0  // src: GUESS (confidence: medium) (counted reference to the texture of the highlight picture)
     uint64_t unkB8;                           // B8  std::uint64_t
     uint64_t unkC0;                           // C0  std::uint64_t
     uint64_t unkC8;                           // C8  std::uint64_t
@@ -96,25 +96,25 @@ static_assert(offsetof(LoadOrderEntry, left) == 0x0C, "LoadOrderEntry layout");
 static_assert(offsetof(LoadOrderEntry, top) == 0x10, "LoadOrderEntry layout");
 static_assert(offsetof(LoadOrderEntry, right) == 0x14, "LoadOrderEntry layout");
 static_assert(offsetof(LoadOrderEntry, bottom) == 0x18, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unk20) == 0x20, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, viewport) == 0x20, "LoadOrderEntry layout");
 static_assert(offsetof(LoadOrderEntry, unk28) == 0x28, "LoadOrderEntry layout");
 static_assert(offsetof(LoadOrderEntry, button3) == 0x30, "LoadOrderEntry layout");
 static_assert(offsetof(LoadOrderEntry, childrenBegin) == 0x38, "LoadOrderEntry layout");
 static_assert(offsetof(LoadOrderEntry, childrenEnd) == 0x40, "LoadOrderEntry layout");
 static_assert(offsetof(LoadOrderEntry, childrenCapacityEnd) == 0x48, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unk50) == 0x50, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unk58) == 0x58, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unk60) == 0x60, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unk68) == 0x68, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unk70) == 0x70, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unk78) == 0x78, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unk80) == 0x80, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unk88) == 0x88, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unk90) == 0x90, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unk98) == 0x98, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unkA0) == 0xA0, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unkA8) == 0xA8, "LoadOrderEntry layout");
-static_assert(offsetof(LoadOrderEntry, unkB0) == 0xB0, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, hitKind) == 0x50, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, titleText) == 0x58, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, sizeText) == 0x60, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, versionText) == 0x68, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, descriptionText) == 0x70, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, previewImage) == 0x78, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, enabledIcon) == 0x80, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, statusIcon) == 0x88, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, highlightImage) == 0x90, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, isHighlighted) == 0x98, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, content) == 0xA0, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, ownsContent) == 0xA8, "LoadOrderEntry layout");
+static_assert(offsetof(LoadOrderEntry, highlightTexture) == 0xB0, "LoadOrderEntry layout");
 static_assert(offsetof(LoadOrderEntry, unkB8) == 0xB8, "LoadOrderEntry layout");
 static_assert(offsetof(LoadOrderEntry, unkC0) == 0xC0, "LoadOrderEntry layout");
 static_assert(offsetof(LoadOrderEntry, unkC8) == 0xC8, "LoadOrderEntry layout");

@@ -75,88 +75,88 @@ struct SubGroupEntry {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bf8be0(Struct_140bf8530* self /* src: GUESS (medium) */) {
-    int numGroups = self->unk90;
+    int numGroups = self->groupCount;
     int scanIdx = 1;
     int numSub = self->unk418;
     if (!numGroups)
         numGroups = 1;
-    self->unk64 = numSub;
+    self->customJobCount = numSub;
     if (self->unk7C)
-        self->unk44 = 0;
+        self->groupQueuesBegin = 0;
     else
-        self->unk44 = self->unk40;
+        self->groupQueuesBegin = self->threadCount;
 
-    int i = self->unk44;
+    int i = self->groupQueuesBegin;
     int endGroup = i + numGroups;
     int total = endGroup + numSub;
-    self->unk48 = endGroup;
-    self->unk4C = total;
-    self->unk50 = total + self->unk40;
+    self->customQueuesBegin = endGroup;
+    self->threadQueuesBegin = total;
+    self->unk50 = total + self->threadCount;
 
-    for (; i < self->unk48; ++i) {
-        hkQueue_hkJobQueue_JobQueueEntry_setCapacity((char*)ARRAY_ELEMENT(Struct_140bf8be0_unk28_el, self->unk28, (i * 3 + 8)), 0x80);
+    for (; i < self->customQueuesBegin; ++i) {
+        hkQueue_hkJobQueue_JobQueueEntry_setCapacity((char*)ARRAY_ELEMENT(Struct_140bf8be0_unk28_el, self->queueData, (i * 3 + 8)), 0x80);
     }
 
-    self->unk68 = self->unk44;
-    self->unk6C = self->unk4C;
+    self->unk68 = self->groupQueuesBegin;
+    self->unk6C = self->threadQueuesBegin;
 
-    if (self->unk90 > 0) {
-        for (int k = 0; k < self->unk84; ++k) {
-            *(unsigned char*)((char*)&self->unk158 + k) = 0xFF;
+    if (self->groupCount > 0) {
+        for (int k = 0; k < self->jobTypeCount; ++k) {
+            *(unsigned char*)((char*)&self->jobTypeQueueIds + k) = 0xFF;
         }
-        for (int g = 0; g < self->unk90; ++g) {
+        for (int g = 0; g < self->groupCount; ++g) {
             GroupArray* arr = (GroupArray*)self->unk88;
             for (int m = 0; m < arr[g].size; ++m) {
-                unsigned char val = (unsigned char)g + *(unsigned char*)&self->unk44;
+                unsigned char val = (unsigned char)g + *(unsigned char*)&self->groupQueuesBegin;
                 int idx = ((GroupArray*)self->unk88)[g].data[m];
-                *(unsigned char*)((char*)&self->unk158 + idx) = val;
+                *(unsigned char*)((char*)&self->jobTypeQueueIds + idx) = val;
             }
         }
     }
-    if (self->unk90 == 0) {
-        for (int k = 0; k < self->unk84; ++k) {
-            *(unsigned char*)((char*)&self->unk158 + k) = *(unsigned char*)&self->unk44;
+    if (self->groupCount == 0) {
+        for (int k = 0; k < self->jobTypeCount; ++k) {
+            *(unsigned char*)((char*)&self->jobTypeQueueIds + k) = *(unsigned char*)&self->groupQueuesBegin;
         }
     }
 
     for (int j = 0; j < numGroups; ++j) {
-        char* row = (char*)&((Struct_140bf8be0_unkCC_el*)(((Struct_140bf8be0_a1*)self)->queueOrders))[(long long)(self->unk44 + j)];
-        *row = (unsigned char)j + *(unsigned char*)&self->unk44;
+        char* row = (char*)&((Struct_140bf8be0_unkCC_el*)(((Struct_140bf8be0_a1*)self)->queueOrders))[(long long)(self->groupQueuesBegin + j)];
+        *row = (unsigned char)j + *(unsigned char*)&self->groupQueuesBegin;
         unsigned char* dst = (unsigned char*)(row + 1);
-        for (int m = 0; m < self->unk90; ++m) {
+        for (int m = 0; m < self->groupCount; ++m) {
             if (j != m) {
-                *dst++ = (unsigned char)m + *(unsigned char*)&self->unk44;
+                *dst++ = (unsigned char)m + *(unsigned char*)&self->groupQueuesBegin;
             }
         }
-        for (int m = 0; m < self->unk40; ++m) {
-            *dst++ = (unsigned char)m + *(unsigned char*)&self->unk4C;
+        for (int m = 0; m < self->threadCount; ++m) {
+            *dst++ = (unsigned char)m + *(unsigned char*)&self->threadQueuesBegin;
         }
-        if (self->unk78 == 0) {
-            for (int m = 0; m < self->unk40; ++m) {
+        if (self->hwSetup == 0) {
+            for (int m = 0; m < self->threadCount; ++m) {
                 *dst++ = m;
             }
         }
-        for (int m = 0; m < self->unk64; ++m) {
-            *dst++ = (unsigned char)m + *(unsigned char*)&self->unk48;
+        for (int m = 0; m < self->customJobCount; ++m) {
+            *dst++ = (unsigned char)m + *(unsigned char*)&self->customQueuesBegin;
         }
         *dst = 0xFF;
     }
 
-    for (int jj = 0; jj < self->unk64; ++jj) {
+    for (int jj = 0; jj < self->customJobCount; ++jj) {
         Struct_140bf8be0_slot* slot = (Struct_140bf8be0_slot*)(&((unsigned long long*)self)[(long long)jj]);
-        SubGroupEntry* entries = (SubGroupEntry*)self->unk410;
+        SubGroupEntry* entries = (SubGroupEntry*)self->customJobs;
         slot->unk54 = entries[jj].field0;
-        entries = (SubGroupEntry*)self->unk410;
+        entries = (SubGroupEntry*)self->customJobs;
         slot->unk58 = entries[jj].field4;
-        unsigned char id = (unsigned char)jj + *(unsigned char*)&self->unk48;
+        unsigned char id = (unsigned char)jj + *(unsigned char*)&self->customQueuesBegin;
         slot->queueId = id;
-        entries = (SubGroupEntry*)self->unk410;
+        entries = (SubGroupEntry*)self->customJobs;
         int idx = entries[jj].index;
-        int oldId = *(signed char*)((char*)&self->unk158 + idx);
-        *(unsigned char*)((char*)&self->unk158 + idx) = id;
+        int oldId = *(signed char*)((char*)&self->jobTypeQueueIds + idx);
+        *(unsigned char*)((char*)&self->jobTypeQueueIds + idx) = id;
 
-        char* dstRow = (char*)&((Struct_140bf8be0_unkCC_el*)(((Struct_140bf8be0_a1*)self)->queueOrders))[(long long)(self->unk48 + jj)];
-        *dstRow = (unsigned char)jj + *(unsigned char*)&self->unk48;
+        char* dstRow = (char*)&((Struct_140bf8be0_unkCC_el*)(((Struct_140bf8be0_a1*)self)->queueOrders))[(long long)(self->customQueuesBegin + jj)];
+        *dstRow = (unsigned char)jj + *(unsigned char*)&self->customQueuesBegin;
         unsigned char* dst = (unsigned char*)(dstRow + 1);
         signed char* src = (signed char*)&((Struct_140bf8be0_unkCC_el*)(((Struct_140bf8be0_a1*)self)->queueOrders))[(long long)oldId];
         while (*src != -1) {
@@ -169,12 +169,12 @@ extern "C" void sub_140bf8be0(Struct_140bf8530* self /* src: GUESS (medium) */) 
         *dst = 0xFF;
     }
 
-    int firstVal = (signed char)self->unk158;
-    int count = self->unk84;
-    int syncCount = self->unk4C;
+    int firstVal = (signed char)self->jobTypeQueueIds;
+    int count = self->jobTypeCount;
+    int syncCount = self->threadQueuesBegin;
     self->unk70 = firstVal;
     if (count > 1) {
-        unsigned char firstByte = self->unk158;
+        unsigned char firstByte = self->jobTypeQueueIds;
         unsigned char* p = ((Struct_140bf8be0_a1*)self)->queueIds;
         while (*p != firstByte) {
             ++scanIdx;
@@ -182,14 +182,14 @@ extern "C" void sub_140bf8be0(Struct_140bf8530* self /* src: GUESS (medium) */) 
             if (scanIdx >= count)
                 goto after_search;
         }
-        self->unk158 = syncCount;
+        self->jobTypeQueueIds = syncCount;
         ++syncCount;
     }
 
 after_search:
-    if (self->unk98) {
-        for (int k = self->unk44; k < self->unkC8; ++k) {
-            char* ptr = ((char**)(&self->unkA0))[(long long)k];
+    if (self->isInitialized) {
+        for (int k = self->groupQueuesBegin; k < self->semaphoreCount; ++k) {
+            char* ptr = ((char**)(&self->semaphores))[(long long)k];
             if (ptr) {
                 sub_140c03c00(ptr);
                 void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -199,19 +199,19 @@ after_search:
         }
     }
 
-    self->unkC8 = syncCount;
+    self->semaphoreCount = syncCount;
     if (syncCount > 0) {
-        for (int k = 0; k < self->unkC8; ++k) {
-            ((unsigned short*)(((Struct_140bf8be0_unk28*)self->unk28)->jobCounts))[(long long)k] = 0;
-            if (k >= self->unk44) {
+        for (int k = 0; k < self->semaphoreCount; ++k) {
+            ((unsigned short*)(((Struct_140bf8be0_unk28*)self->queueData)->jobCounts))[(long long)k] = 0;
+            if (k >= self->groupQueuesBegin) {
                 void** tls = (void**)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 void* alloc = tls[11];
                 void** mem = (void**)((hkMemoryAllocator*)alloc)->blockAlloc(8);
                 void** obj = mem ? hkSemaphoreBusyWait_ctor(mem, 0, 1000) : nullptr;
-                ((void***)(&self->unkA0))[(long long)k] = obj;
+                ((void***)(&self->semaphores))[(long long)k] = obj;
             }
         }
     }
 
-    self->unk98 = 1;
+    self->isInitialized = 1;
 }

@@ -41,20 +41,20 @@ extern "C" void sub_140a9c660(Struct_140a97980* s /* src: GUESS (high) */, Struc
     int elems = stat->elems;  // src: GUESS (medium) number of elements
     int max_code = -1;  // src: GUESS (medium) largest symbol index with non-zero frequency
     int n = 0;
-    s->unk149C = 0;
-    s->unk14A0 = 0x23d;
+    s->heapLength = 0;
+    s->heapMax = 0x23d;
     for (; n < elems; n++) {
         if (tree[n].fc != 0) {
-            int hl = s->unk149C;  // src: GUESS (medium) heap length
+            int hl = s->heapLength;  // src: GUESS (medium) heap length
             max_code = n;
-            s->unk149C = hl + 1;
+            s->heapLength = hl + 1;
             ((int*)s)[hl + 0x2eb] = n;
             *((unsigned char*)s + n + 0x14a4) = 0;
         } else {
             tree[n].dl = 0;
         }
     }
-    int hl = s->unk149C;  // src: GUESS (medium) heap length
+    int hl = s->heapLength;  // src: GUESS (medium) heap length
     while (hl < 2) {
         int new_max = max_code + 1;  // src: GUESS (medium) forced code index
         int node = max_code + 1;  // src: GUESS (medium) forced code index
@@ -63,33 +63,33 @@ extern "C" void sub_140a9c660(Struct_140a97980* s /* src: GUESS (high) */, Struc
             node = 0;
         }
         max_code = new_max;
-        s->unk149C = hl + 1;
+        s->heapLength = hl + 1;
         ((int*)s)[hl + 0x2eb] = node;
         tree[node].fc = 1;
         *((unsigned char*)s + node + 0x14a4) = 0;
-        --*(int*)&s->unk1700;
-        if (stree) *(int*)&s->unk1704 -= stree[node].dl;
-        hl = s->unk149C;
+        --*(int*)&s->dynamicBitLength;
+        if (stree) *(int*)&s->staticBitLength -= stree[node].dl;
+        hl = s->heapLength;
     }
     desc->unk08 = max_code;
-    int heap_len = s->unk149C;  // src: GUESS (medium) heap length
+    int heap_len = s->heapLength;  // src: GUESS (medium) heap length
     int pqidx = heap_len / 2;  // src: GUESS (medium) sift-down start index
     if (pqidx >= 1) {
         do { pqdownheap(s, tree, pqidx--); } while (pqidx >= 1);
-        heap_len = s->unk149C;
+        heap_len = s->heapLength;
     }
     int node = elems;  // src: GUESS (medium) next internal node index
     do {
-        int firstNode = s->unkBAC;  // src: GUESS (medium) lowest-frequency node popped
-        s->unkBAC = ((int*)s)[heap_len + 0x2ea];
-        --s->unk149C;
+        int firstNode = s->heapTop;  // src: GUESS (medium) lowest-frequency node popped
+        s->heapTop = ((int*)s)[heap_len + 0x2ea];
+        --s->heapLength;
         pqdownheap(s, tree, 1);
-        int secondNode = s->unkBAC;  // src: GUESS (medium) second node popped
-        int heap_max = s->unk14A0;  // src: GUESS (medium) top of the stack of merged nodes
-        s->unk14A0 = heap_max - 1;
+        int secondNode = s->heapTop;  // src: GUESS (medium) second node popped
+        int heap_max = s->heapMax;  // src: GUESS (medium) top of the stack of merged nodes
+        s->heapMax = heap_max - 1;
         ((int*)s)[heap_max + 0x2e9] = firstNode;
-        heap_max = s->unk14A0;
-        s->unk14A0 = heap_max - 1;
+        heap_max = s->heapMax;
+        s->heapMax = heap_max - 1;
         ((int*)s)[heap_max + 0x2e9] = secondNode;
         tree[node].fc = tree[firstNode].fc + tree[secondNode].fc;
         unsigned char depth1 = *((unsigned char*)s + firstNode + 0x14a4);  // src: GUESS (medium) depth of firstNode
@@ -98,14 +98,14 @@ extern "C" void sub_140a9c660(Struct_140a97980* s /* src: GUESS (high) */, Struc
         *((unsigned char*)s + node + 0x14a4) = depth1 + 1;
         tree[secondNode].dl = node;
         tree[firstNode].dl = node;
-        s->unkBAC = node;
+        s->heapTop = node;
         node++;
         pqdownheap(s, tree, 1);
-        heap_len = s->unk149C;
+        heap_len = s->heapLength;
     } while (heap_len >= 2);
-    int heap_max = s->unk14A0;  // src: GUESS (medium) top of the stack of merged nodes
-    s->unk14A0 = heap_max - 1;
-    ((int*)s)[heap_max + 0x2e9] = s->unkBAC;
+    int heap_max = s->heapMax;  // src: GUESS (medium) top of the stack of merged nodes
+    s->heapMax = heap_max - 1;
+    ((int*)s)[heap_max + 0x2e9] = s->heapTop;
     gen_bitlen(s, desc);
     BuildHuffmanCodeTable(tree, max_code, &s->unkB88);
 }

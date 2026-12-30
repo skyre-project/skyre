@@ -4,14 +4,14 @@
 extern "C" long long sub_14129e170(void* self) {
     try {
         Struct_1412817b0* p = (Struct_1412817b0*)self;
-        void (*f1)(void*) = *(void (**)(void*))(&p->unk88);
+        void (*f1)(void*) = *(void (**)(void*))(&p->answerDeleter);
         if (f1)
-            f1(p->unk80);
-        p->unk80 = 0;
-        long long (*f2)(void*) = *(long long (**)(void*))(&p->unk10);
-        long long r = f2 ? f2(p->unk08) : f2 ? 0
+            f1(p->answer);
+        p->answer = 0;
+        long long (*f2)(void*) = *(long long (**)(void*))(&p->functionDeleter);
+        long long r = f2 ? f2(p->function) : f2 ? 0
                                              : 0;
-        p->unk08 = 0;
+        p->function = 0;
         return r;
     } catch (...) {
         throw;

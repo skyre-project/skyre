@@ -67,7 +67,7 @@ extern "C" char sub_140dc3280(GASFnCall* fnCall) {
     GASValue* object = fnCall->Result;
     GASValue_DropRefs((unsigned char*)object);
     object->T = 2;
-    *(char*)&object->unk08 = 0;
+    *(char*)&object->payload = 0;
     if (fnCall->NArgs >= 1 && fnCall->Env) {
         unsigned int controllerIdx = 0;
         GFxASCharacter* targetCharacter = 0;
@@ -120,7 +120,7 @@ extern "C" char sub_140dc3280(GASFnCall* fnCall) {
                 GASValue* focusResult = fnCall->Result;
                 GASValue_DropRefs((unsigned char*)focusResult);
                 focusResult->T = 2;
-                *(char*)&focusResult->unk08 = 1;
+                *(char*)&focusResult->payload = 1;
             }
             return GRefCountNTSImpl_Release(targetCharacter);
         } else {
@@ -129,7 +129,7 @@ extern "C" char sub_140dc3280(GASFnCall* fnCall) {
             GASValue* clearResult = fnCall->Result;
             GASValue_DropRefs((unsigned char*)clearResult);
             clearResult->T = 2;
-            *(char*)&clearResult->unk08 = 1;
+            *(char*)&clearResult->payload = 1;
         }
     }
     return result;

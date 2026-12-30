@@ -13,11 +13,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* sub_1413ccb90(void* self, char flags /* src: GUESS (medium) */) {
     Struct_141328320* p = (Struct_141328320*)self;
     p->unk00 = bnet_Entitlements_ListRequest_Base_vftable;
-    void (*fp)(void*) = *(void (**)(void*))(&p->unk23030);
+    void (*fp)(void*) = *(void (**)(void*))(&p->callbackDeleter);
     if (fp)
-        fp(p->unk23028);
-    p->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&p->unk21FB8);
+        fp(p->callback);
+    p->callback = 0;
+    bnet_TextBuffers_Clear((void**)&p->jsonWriter);
     bnet_Request_dtor_283c0((char*)p);
     if (flags & 1)
         ((void (*)(void*, unsigned))&operator_delete_sized)(self, 0x23040);

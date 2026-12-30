@@ -115,7 +115,7 @@ extern "C" long long sub_140db3780(GASFnCall* fnCall) {
             if ((unsigned char)(char)resultValue->T >= 5u)
                 GASValue_DropRefs(resultValue);
             resultValue->T = 5;
-            resultValue->unk08 = stringNode;
+            resultValue->payload = stringNode;
             result = (Struct_140db3780_result*)stringNode;
             ++stringNode->refCount;
             Struct_140db3780_v16* nodeHandle = (Struct_140db3780_v16*)stringNode;
@@ -128,7 +128,7 @@ extern "C" long long sub_140db3780(GASFnCall* fnCall) {
                 GASValue_DropRefs(emptyResult);
             emptyResult->T = 5;
             result = (Struct_140db3780_result*)unkF0->unk10;
-            emptyResult->unk08 = result;
+            emptyResult->payload = result;
             ++result->refCount;
         }
         return (long long)result;

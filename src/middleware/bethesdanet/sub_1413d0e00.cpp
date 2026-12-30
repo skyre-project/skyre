@@ -16,11 +16,11 @@ struct Guard {
 extern "C" void sub_1413d0e00(Struct_141328320* self) {
     self->unk00 = bnet_Entitlements_ConsumeRequest_Base_vftable;
     {
-        Guard g = {(char*)&self->unk21FB8};
-        void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
+        Guard g = {(char*)&self->jsonWriter};
+        void (*fn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (fn)
-            fn(self->unk23028);
-        self->unk23028 = 0;
+            fn(self->callback);
+        self->callback = 0;
     }
     return bnet_Request_dtor_283c0((char*)self);
 }

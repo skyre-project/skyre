@@ -77,7 +77,7 @@ __forceinline void AskForMore(MarketplaceCategory* category) {
 // the purchase of credits (where that is possible), select and back.
 void SearchResultsPage::FillBottomBar() {
     SKD_FN(141615120);
-    UI_bottomBar* bar = (UI_bottomBar*)this->unk58;  // src: GUESS (high)
+    UI_bottomBar* bar = (UI_bottomBar*)this->bottomBar;  // src: GUESS (high)
     Sizing_mpSizer_DeleteAllChildren(bar);
 
     const float categoryMargin = g_UIPageManager_SetPageState_flag ? 0.0f : 20.0f;  // src: GUESS (medium)
@@ -98,8 +98,8 @@ void SearchResultsPage::FillBottomBar() {
     ui::AddRight(bar, "Back", ui::KeyPicture(0x14, 0x25), ui::PressKey(ui_GoBack, bar), ui::kNoSound);
     ui::LayoutBar(bar);
 
-    this->unkE9 = 1;
-    this->unkF0 = 0.0f;
+    this->isInputLocked = 1;
+    this->inputLockElapsed = 0.0f;
 }
 
 // sub_141615e40  name: SearchResultsPage::ShowSearch  // src: GUESS (confidence: medium) (lists what the search found under a title)
@@ -112,17 +112,17 @@ void SearchResultsPage::ShowSearch(const char* title /* src: GUESS (high) */, in
         order = ui::kSort_3;
         direction = 1;
     }
-    BSString_Set_0d710((BSStringRaw*)&this->unkB8, title, 0);
+    BSString_Set_0d710((BSStringRaw*)&this->searchTitle, title, 0);
     this->unkC8 = order;
-    this->unkCC = direction;
+    this->sortDirection = direction;
 
     msvc::Vector<MarketplaceItem*> items = {};  // src: GUESS (high)
     GetSortedSearchResults(order, direction, &items);
     SearchResultsPage_SetItems(this, title, &items);
     this->UpdateSortLabel(order, direction);
-    this->unk71 = 0;
-    this->unkE9 = 1;
-    this->unkF0 = 0.0f;
+    this->isCategoryShown = 0;
+    this->isInputLocked = 1;
+    this->inputLockElapsed = 0.0f;
     items.Tidy();
 }
 
@@ -134,8 +134,8 @@ void SearchResultsPage::ShowCategory(void* category__p, int order /* src: GUESS 
     MarketplaceCategory* category /* src: GUESS (high) */ = (MarketplaceCategory*)category__p;
     ui::StartFromTop(this);
     this->unkC8 = order;
-    this->unkCC = direction;
-    this->unk78 = category;
+    this->sortDirection = direction;
+    this->category = category;
 
     bool ownOrder = true;  // src: GUESS (medium)
     if (IsCategory(category, kCategory_MostPopularThisMonth) || IsCategory(category, kCategory_MostLikedThisWeek)) {
@@ -153,8 +153,8 @@ void SearchResultsPage::ShowCategory(void* category__p, int order /* src: GUESS 
 
     AskForMore(category);
     if (ownOrder)
-        SortContentList(order, direction, &((MarketplaceCategory*)this->unk78)->items);
+        SortContentList(order, direction, &((MarketplaceCategory*)this->category)->items);
 
-    const MarketplaceCategory* shown = (MarketplaceCategory*)this->unk78;  // src: GUESS (medium)
+    const MarketplaceCategory* shown = (MarketplaceCategory*)this->category;  // src: GUESS (medium)
     SearchResultsPage_SetItems(this, shown->tag.Data(), &shown->items);
 }

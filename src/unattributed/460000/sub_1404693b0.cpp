@@ -21,11 +21,11 @@ extern "C" void* sub_1404693b0(void) {
     Struct_14045c7c0* self = (Struct_14045c7c0*)ProcedureFactory_GetSingleton();
     unsigned keyHash;  // src: GUESS (medium) (output of CRC32 of the lookup key)
     BSCRC32_CRC_8Bytes(&keyHash, BGSProcedureTyped_BGSProcedureBase_kProcedureFindParamTypes_ProcedureTypeName);
-    char* buckets = (char*)self->unk1820;  // src: GUESS (medium) (node array base)
+    char* buckets = (char*)self->buckets;  // src: GUESS (medium) (node array base)
     if (!buckets)
         return 0;
     // Bucket index: hash masked by (count - 1), as in a power-of-two table.
-    unsigned long long bucketIdx = (unsigned long long)(self->unk0C - 1) & (unsigned long long)keyHash;  // src: GUESS (medium)
+    unsigned long long bucketIdx = (unsigned long long)(self->bucketCount - 1) & (unsigned long long)keyHash;  // src: GUESS (medium)
     HNode* node = (HNode*)(buckets + bucketIdx * 0x18);  // src: GUESS (high) (0x18-byte HNode stride)
     if (!node->next)
         return 0;
@@ -34,7 +34,7 @@ extern "C" void* sub_1404693b0(void) {
         if (node->key == lookupKey)
             break;
         node = node->next;
-        if ((char*)node == (char*)self->unk18)
+        if ((char*)node == (char*)self->endMarker)
             return 0;
     }
     void* obj = node->value;  // src: GUESS (low) (matched table value)

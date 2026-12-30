@@ -79,7 +79,7 @@ extern "C" void sub_140d0f9e0(GASFnCall* fnCall) {
         if ((unsigned char)(char)rb->T >= 5) GASValue_DropRefs(rb);
         rb->T = 5;
         Struct_140d0f9e0_v12* unk00 = (Struct_140d0f9e0_v12*)characterNamePath->unk00;
-        rb->unk08 = unk00;
+        rb->payload = unk00;
         ++unk00->refCount;
         GASValue_dtor(buf);
     }

@@ -60,12 +60,12 @@ extern "C" __int64 sub_140d63a60(GFxSprite* self) {
         loadEvent.d = 0xFF000000;
         loadEvent.w = 0;
         queuedAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(actionQueue, 4);
-        queuedAction->unk08 = 2;
+        queuedAction->actionType = 2;
         ++self->RefCount;
-        char* old = (char*)queuedAction->unk10;
+        char* old = (char*)queuedAction->character;
         if (old)
             GRefCountNTSImpl_Release(old);
-        queuedAction->unk10 = self;
+        queuedAction->character = self;
         char* old2 = (char*)queuedAction->unk18;
         if (old2)
             GRefCountNTSImpl_Release(old2);
@@ -76,19 +76,19 @@ extern "C" __int64 sub_140d63a60(GFxSprite* self) {
         initializeEvent.d = 0xFF000000;
         initializeEvent.w = 0;
         queuedAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(actionQueue, 5);
-        queuedAction->unk08 = 2;
+        queuedAction->actionType = 2;
         ++self->RefCount;
-        char* old = (char*)queuedAction->unk10;
+        char* old = (char*)queuedAction->character;
         if (old)
             GRefCountNTSImpl_Release(old);
-        queuedAction->unk10 = self;
+        queuedAction->character = self;
         char* old2 = (char*)queuedAction->unk18;
         if (old2)
             GRefCountNTSImpl_Release(old2);
         eventRecord = _mm_loadu_si128((__m128i*)&initializeEvent);
     }
     queuedAction->unk18 = 0;
-    _mm_storeu_si128((__m128i*)&queuedAction->unk20, eventRecord);
+    _mm_storeu_si128((__m128i*)&queuedAction->eventId, eventRecord);
     self->Flags |= 0x20;
     GFxSprite_ExecuteFrameTags((char*)self, 0);
 

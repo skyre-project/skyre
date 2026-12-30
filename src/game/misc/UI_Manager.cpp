@@ -150,11 +150,11 @@ struct SharedGuard {
 char* UI_Manager::Construct_1415f0720(int menuMode /* src: GUESS (low) */) {
     SKD_FN(1415f0720);
     UI_Manager* object /* src: GUESS (low) */ = this;
-    object->unk00 = 0;
-    object->unk08 = 0;
-    object->unk10 = 0;
-    object->unk90 = 0;
-    object->unk98 = 0;
+    object->pageStackBegin = 0;
+    object->pageStackEnd = 0;
+    object->pageStackCapacityEnd = 0;
+    object->overlaysBegin = 0;
+    object->overlaysEnd = 0;
     object->unkA0 = 0;
     object->unkB0 = 0;
     *(uint64_t*)((Struct_1415f0720_a1_2*)object)->unkBC = 0;
@@ -169,7 +169,7 @@ char* UI_Manager::Construct_1415f0720(int menuMode /* src: GUESS (low) */) {
     UI_image* tileImage = (UI_image*)mm_alloc(0xb8);
     tmp56 = tileImage;
     Struct_1415f0720_v6* unk78 = (Struct_1415f0720_v6*)(tileImage ? tileImage->Construct(nullptr) : nullptr);
-    object->unk78 = (char*)unk78;
+    object->borderImage = (char*)unk78;
 
     UIMenuListNode* next = (UIMenuListNode*)g_pListNode_2;
     UIImageTextureSlot* data;
@@ -204,38 +204,38 @@ found_v8:
     ((UI_image*)unk78)->vf8(&rect0);
 
     object->unk88 = menuMode;
-    int* unk08 = (int*)object->unk08;
+    int* unk08 = (int*)object->pageStackEnd;
     int loadOrderKind;
     char* unk18;
 
     if (menuMode == 2) {
         loadOrderKind = 9;
-        if ((int*)object->unk10 == unk08) {
+        if ((int*)object->pageStackCapacityEnd == unk08) {
             std_vector_int_Emplace_reallocate_2fbb0((long long*)object, (char*)unk08, &loadOrderKind);
         } else {
             *unk08 = 9;
-            object->unk08 += 4;
+            object->pageStackEnd += 4;
         }
-        object->unk18 = 0;
-        object->unk30 = 0;
-        object->unk38 = 0;
-        object->unk40 = 0;
-        object->unk50 = 0;
-        object->unk20 = 0;
-        object->unk28 = 0;
-        object->unk58 = 0;
+        object->homePage = 0;
+        object->detailsPage = 0;
+        object->sideBar = 0;
+        object->loadOrderPage = 0;
+        object->archiveMenu = 0;
+        object->searchResultsPage = 0;
+        object->searchPage = 0;
+        object->filterSideBar = 0;
 
         OfflineLoadOrder* offlineLoadOrder = (OfflineLoadOrder*)mm_alloc(0xb0);
         tmp56 = offlineLoadOrder;
         unk18 = offlineLoadOrder ? (char*)offlineLoadOrder->Construct() : nullptr;
-        object->unk48 = unk18;
+        object->offlineLoadOrder = unk18;
     } else {
         loadOrderKind = 0;
-        if ((int*)object->unk10 == unk08) {
+        if ((int*)object->pageStackCapacityEnd == unk08) {
             std_vector_int_Emplace_reallocate_2fbb0((long long*)object, (char*)unk08, &loadOrderKind);
         } else {
             *unk08 = 0;
-            object->unk08 += 4;
+            object->pageStackEnd += 4;
         }
 
         UI_homePage* uiHomePage = (UI_homePage*)mm_alloc(0x108);
@@ -244,13 +244,13 @@ found_v8:
             __m128 r = kVec4_0_0_1_1;
             uiHomePage->UI_element::Construct(nullptr, 0, (const float*)&r);
             *(void***)uiHomePage = vtbl_141b5a5a8;
-            *(uint64_t*)&uiHomePage->unk6C = 0;
-            *(uint64_t*)&uiHomePage->unk74 = 0;
+            *(uint64_t*)&uiHomePage->scrollOffset = 0;
+            *(uint64_t*)&uiHomePage->scrollTarget = 0;
             *(uint64_t*)&uiHomePage->unk7C = 0;
             uiHomePage->unk84 = 0;
-            uiHomePage->unk98 = 0;
-            uiHomePage->unkA0 = 0;
-            uiHomePage->unkA8 = 0;
+            uiHomePage->emptyListsBegin = 0;
+            uiHomePage->emptyListsEnd = 0;
+            uiHomePage->emptyListsCapacityEnd = 0;
             char* sub = (char*)&uiHomePage->scrollingLists;
             tmp57 = sub;
             BSTArrayHeapAllocator_ctor(sub);
@@ -258,12 +258,12 @@ found_v8:
         } else {
             uiHomePage = nullptr;
         }
-        object->unk18 = (char*)uiHomePage;
+        object->homePage = (char*)uiHomePage;
 
         UI_detailsPage* uiDetailsPage = (UI_detailsPage*)mm_alloc(0x228);
         tmp56 = uiDetailsPage;
         UI_detailsPage* detailsPage = uiDetailsPage ? UI_detailsPage_ctor(uiDetailsPage) : nullptr;
-        *(void**)&object->unk30 = detailsPage;
+        *(void**)&object->detailsPage = detailsPage;
 
         SideBar* sideBar = (SideBar*)mm_alloc(0xf8);
         tmp56 = sideBar;
@@ -271,25 +271,25 @@ found_v8:
             __m128 r = kVec4_0_0_1_1;
             sideBar->UI_element::Construct(nullptr, 0, (const float*)&r);
             *(void***)sideBar = vtbl_141b5a488;
-            sideBar->unk68 = 0;
-            sideBar->unk70 = 0;
-            sideBar->unk78 = 0;
-            *(uint64_t*)&sideBar->unk80 = 0;
-            *(uint64_t*)&sideBar->unk88 = 0;
-            *(uint64_t*)&sideBar->unk90 = 0;
-            sideBar->unk98 = 0;
-            sideBar->unkD0 = 0;
-            sideBar->unkD8 = 0;
+            sideBar->itemsBegin = 0;
+            sideBar->itemsEnd = 0;
+            sideBar->itemsCapacityEnd = 0;
+            *(uint64_t*)&sideBar->scrollOffset = 0;
+            *(uint64_t*)&sideBar->scrollTo = 0;
+            *(uint64_t*)&sideBar->scrollDuration = 0;
+            sideBar->scrollDelay = 0;
+            sideBar->hiddenNamesBegin = 0;
+            sideBar->hiddenNamesEnd = 0;
             sideBar->unkE0 = 0;
         } else {
             sideBar = nullptr;
         }
-        *(char**)&object->unk38 = (char*)sideBar;
+        *(char**)&object->sideBar = (char*)sideBar;
 
         LoadOrder* loadOrder = (LoadOrder*)mm_alloc(0xc8);
         tmp56 = loadOrder;
         char* loadOrderPage = loadOrder ? (char*)loadOrder->Construct() : nullptr;
-        *(char**)&object->unk40 = loadOrderPage;
+        *(char**)&object->loadOrderPage = loadOrderPage;
 
         LoadOrderArchive* loadOrderArchive = (LoadOrderArchive*)mm_alloc(0x100);
         tmp56 = loadOrderArchive;
@@ -297,15 +297,15 @@ found_v8:
             __m128 r = kVec4_0_0_1_1;
             loadOrderArchive->UI_element::Construct(nullptr, 0, (const float*)&r);
             *(void***)loadOrderArchive = vtbl_141b5b450;
-            loadOrderArchive->unk68 = 0;
-            loadOrderArchive->unk70 = 0;
+            loadOrderArchive->entries = 0;
+            loadOrderArchive->entriesEnd = 0;
             loadOrderArchive->unk78 = 0;
             loadOrderArchive->unk80 = 0;
             loadOrderArchive->unk88 = 0;
             loadOrderArchive->unk90 = 0;
-            loadOrderArchive->unkC0 = 0;
-            loadOrderArchive->unkC8 = 0;
-            loadOrderArchive->unkD0 = 0;
+            loadOrderArchive->buttons = 0;
+            loadOrderArchive->buttonsEnd = 0;
+            loadOrderArchive->buttonsCapacityEnd = 0;
             char* sub = (char*)&loadOrderArchive->unkE8;
             tmp57 = sub;
             BSTArrayHeapAllocator_ctor(sub);
@@ -313,7 +313,7 @@ found_v8:
         } else {
             loadOrderArchive = nullptr;
         }
-        *(char**)&object->unk50 = (char*)loadOrderArchive;
+        *(char**)&object->archiveMenu = (char*)loadOrderArchive;
 
         SearchResultsPage* searchResultsPage = (SearchResultsPage*)mm_alloc(0xf8);
         tmp56 = searchResultsPage;
@@ -321,16 +321,16 @@ found_v8:
             __m128 r = kVec4_0_0_1_1;
             searchResultsPage->UI_element::Construct(nullptr, 0, (const float*)&r);
             *(void***)searchResultsPage = vtbl_141b5b168;
-            *(uint64_t*)&searchResultsPage->unk80 = 0;
-            *(uint64_t*)&searchResultsPage->unk88 = 0;
+            *(uint64_t*)&searchResultsPage->scrollOffset = 0;
+            *(uint64_t*)&searchResultsPage->scrollTo = 0;
             *(uint64_t*)&searchResultsPage->unk90 = 0;
             searchResultsPage->unk98 = 0;
-            searchResultsPage->unkB8 = 0;
-            searchResultsPage->unkC0 = 0;
+            searchResultsPage->searchTitle = 0;
+            searchResultsPage->searchTitleLength = 0;
         } else {
             searchResultsPage = nullptr;
         }
-        *(char**)&object->unk20 = (char*)searchResultsPage;
+        *(char**)&object->searchResultsPage = (char*)searchResultsPage;
 
         SearchPage* searchPage = (SearchPage*)mm_alloc(0xe8);
         tmp56 = searchPage;
@@ -338,12 +338,12 @@ found_v8:
             __m128 r = kVec4_0_0_1_1;
             searchPage->UI_element::Construct(nullptr, 0, (const float*)&r);
             *(void***)searchPage = vtbl_141b5aff0;
-            searchPage->unk78 = 0;
-            searchPage->unk80 = 0xf;
-            *(uint8_t*)&searchPage->unk68 = 0;
-            searchPage->unk88 = 1320.0f;
+            searchPage->searchTextLength = 0;
+            searchPage->searchTextCapacity = 0xf;
+            *(uint8_t*)&searchPage->searchText = 0;
+            searchPage->textLeft = 1320.0f;
             searchPage->unk8C = 0x445d4000;
-            searchPage->unk90 = 2520.0f;
+            searchPage->textRight = 2520.0f;
             searchPage->unk94 = 0x44a00000;
             searchPage->unkC8 = 0;
             searchPage->unkD0 = 0xf;
@@ -352,7 +352,7 @@ found_v8:
         } else {
             searchPage = nullptr;
         }
-        *(char**)&object->unk28 = (char*)searchPage;
+        *(char**)&object->searchPage = (char*)searchPage;
 
         FilterSideBar* filterSideBar = (FilterSideBar*)mm_alloc(0xe0);
         tmp56 = filterSideBar;
@@ -360,21 +360,21 @@ found_v8:
             __m128 r = kVec4_0_0_1_1;
             filterSideBar->UI_element::Construct(nullptr, 0, (const float*)&r);
             *(void***)filterSideBar = vtbl_141b5b6d0;
-            filterSideBar->unk68 = 0;
-            filterSideBar->unk70 = 0;
-            filterSideBar->unk78 = 0;
-            *(uint64_t*)&filterSideBar->unk80 = 0;
-            *(uint64_t*)&filterSideBar->unk88 = 0;
-            *(uint64_t*)&filterSideBar->unk90 = 0;
-            filterSideBar->unk98 = 0;
+            filterSideBar->itemsBegin = 0;
+            filterSideBar->itemsEnd = 0;
+            filterSideBar->itemsCapacityEnd = 0;
+            *(uint64_t*)&filterSideBar->scrollOffset = 0;
+            *(uint64_t*)&filterSideBar->scrollTo = 0;
+            *(uint64_t*)&filterSideBar->scrollDuration = 0;
+            filterSideBar->scrollDelay = 0;
         } else {
             filterSideBar = nullptr;
         }
-        *(char**)&object->unk58 = (char*)filterSideBar;
-        object->unk48 = 0;
-        unk18 = object->unk18;
+        *(char**)&object->filterSideBar = (char*)filterSideBar;
+        object->offlineLoadOrder = 0;
+        unk18 = object->homePage;
     }
-    object->unk70 = unk18;
+    object->mainPage = unk18;
 
     Options* options = (Options*)mm_alloc(0xc8);
     tmp56 = options;
@@ -391,7 +391,7 @@ found_v8:
     } else {
         options = nullptr;
     }
-    object->unk60 = (char*)options;
+    object->optionsPage = (char*)options;
 
     UI_topBar* uiTopBar = (UI_topBar*)mm_alloc(0x78);
     tmp56 = uiTopBar;
@@ -407,15 +407,15 @@ found_v8:
     } else {
         uiTopBar = nullptr;
     }
-    object->unk68 = (char*)uiTopBar;
+    object->topBar = (char*)uiTopBar;
 
     if (object->unk88 == 2) {
-        object->unk80 = 0;
+        object->splashMenu = 0;
     } else {
         void* newObj = mm_alloc(0x340);  // src: GUESS (confidence: medium)
         tmp56 = newObj;
         void* warning = newObj ? Warning_ctor(newObj) : nullptr;
-        *(void**)&object->unk80 = warning;
+        *(void**)&object->splashMenu = warning;
     }
 
     {

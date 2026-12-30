@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_141626790_view) == 0x10, "Struct_141626790_view layo
 const unsigned long long kNoPicture = ~0ull;  // src: GUESS (confidence: high)
 
 __forceinline bool IsInView(UI_listEntry* banner) {
-    const Struct_141626790_view* view = (const Struct_141626790_view*)banner->unk20;
+    const Struct_141626790_view* view = (const Struct_141626790_view*)banner->viewport;
     const ui::Rect& visible = ui::VisibleRect(banner);
     if ((float)view->unk0C > visible.bottom)
         return false;
@@ -51,7 +51,7 @@ __forceinline ui::Rect& ShownPart(UI_image* image) { return (ui::Rect&)image->un
 
 // Cuts off what is too much at two sides, so that the picture fills the image without being stretched.
 __forceinline void FillWithPicture(UI_image* image) {
-    const UIImageTextureSlot* picture = image->unkB0;
+    const UIImageTextureSlot* picture = image->picture;
     if (!picture)
         return;
     const float shape = (image->right - image->left) / (image->bottom - image->top);
@@ -76,36 +76,36 @@ __forceinline void FillWithPicture(UI_image* image) {
     if (!(shown < 1.0f || shown > 1.0f))  // all of it, or not a number (a picture without size)
         return;
 
-    image->unk70 = cutX;
-    image->unk78 = cutY;
-    image->unk80 = cutX;
-    image->unk88 = cutY;
-    image->unk58 = 0;
-    image->unk59 = 1;
-    image->unk6C = 0.0f;
-    image->unk74 = 0.0f;
-    image->unk7C = 0.0f;
-    image->unk84 = 0.0f;
+    image->leftBorderInPicture = cutX;
+    image->topBorderInPicture = cutY;
+    image->rightBorderInPicture = cutX;
+    image->bottomBorderInPicture = cutY;
+    image->hasEqualBorders = 0;
+    image->isFrame = 1;
+    image->leftBorder = 0.0f;
+    image->topBorder = 0.0f;
+    image->rightBorder = 0.0f;
+    image->bottomBorder = 0.0f;
 }
 
 __forceinline void UpdatePicture(UI_listEntry* banner) {
     const float top = ui::TileRect(banner).top;
     const float left = ui::TileRect(banner).left;
     const float right = ui::TileRect(banner).right;
-    const float bottom = top + (float&)banner->unk8C;
+    const float bottom = top + (float&)banner->pictureHeight;
 
     if (!sub_1415e3a50(PictureKey(banner))) {
         const float x = (right + left) * 0.5f;
         const float y = (top + bottom) * 0.5f;
-        ui::ShowImage(banner->unkC8, ui::FindPicture(ui::kPicture_Loading), left, top, right, bottom);
-        ui::ShowImage(banner->unkD0, RecordCache_GetTexture(PictureKey(banner)), x - 425.0f, y - 250.0f, x + 425.0f, y + 250.0f);
+        ui::ShowImage(banner->pictureImage, ui::FindPicture(ui::kPicture_Loading), left, top, right, bottom);
+        ui::ShowImage(banner->loadingImage, RecordCache_GetTexture(PictureKey(banner)), x - 425.0f, y - 250.0f, x + 425.0f, y + 250.0f);
         return;
     }
-    UI_image_SetTexture(banner->unkC8, RecordCache_GetTexture(PictureKey(banner)));
-    ui::SetRect(banner->unkC8, left, top, right, bottom);
-    FillWithPicture(banner->unkC8);
-    ui::Slots(banner->unkC8)->Show(true);
-    ui::Slots(banner->unkD0)->Show(false);
+    UI_image_SetTexture(banner->pictureImage, RecordCache_GetTexture(PictureKey(banner)));
+    ui::SetRect(banner->pictureImage, left, top, right, bottom);
+    FillWithPicture(banner->pictureImage);
+    ui::Slots(banner->pictureImage)->Show(true);
+    ui::Slots(banner->loadingImage)->Show(false);
 }
 
 // The icon stands at the right of the title.
@@ -117,13 +117,13 @@ __forceinline void UpdateIcon(UI_listEntry* banner, UI_Text* title) {
 
     const ui::TileContent* content = ui::Content(banner);
     if (content->unkD5 || content->unkE5) {
-        ui::ShowImage(banner->unk100, ui::FindIcon(ui::kIcon_1), titleRight + 1.0f, top, titleRight + 79.0f, bottom);
+        ui::ShowImage(banner->officialIcon, ui::FindIcon(ui::kIcon_1), titleRight + 1.0f, top, titleRight + 79.0f, bottom);
         ui::Slots(banner->unkF0)->Show(false);
     } else if (content->unkD4) {
         ui::ShowImage(banner->unkF0, ui::FindIcon(ui::kIcon_13), titleRight + 1.0f, top, titleRight + 79.0f, bottom);
-        ui::Slots(banner->unk100)->Show(false);
+        ui::Slots(banner->officialIcon)->Show(false);
     } else {
-        ui::Slots(banner->unk100)->Show(false);
+        ui::Slots(banner->officialIcon)->Show(false);
         ui::Slots(banner->unkF0)->Show(false);
     }
 }
@@ -304,24 +304,24 @@ static __forceinline u64 str_len(const char* s /* src: GUESS (medium) */) {
 void UI_bannerEntry::Update_141626790(float seconds /* src: GUESS (high) */) {
     SKD_FN(141626790);
     ui::UpdateTweens(this, seconds);
-    const float highlight = this->unk10C;  // src: GUESS (high)
-    this->unk80 = (this->right + this->left) * 0.5f;
-    this->unk84 = (this->bottom + this->top) * 0.5f;
-    ui::PlaceTile(this, (float&)this->unk88, (float&)this->unk8C);
+    const float highlight = this->highlight;  // src: GUESS (high)
+    this->centerX = (this->right + this->left) * 0.5f;
+    this->centerY = (this->bottom + this->top) * 0.5f;
+    ui::PlaceTile(this, (float&)this->pictureWidth, (float&)this->pictureHeight);
     if (!IsInView(this))
         return;
 
     const ui::Rect tile = ui::TileRect(this);  // src: GUESS (high)
     const float shadow = tile.bottom - tile.top - 100.0f;  // src: GUESS (medium)
-    ui::SetRect(this->unkB8, tile.left, tile.top + shadow, tile.right, tile.top + 250.0f + shadow);
+    ui::SetRect(this->shadowImage, tile.left, tile.top + shadow, tile.right, tile.top + 250.0f + shadow);
 
     UpdatePicture(this);
     UpdateIcon(this, this->unk148);
 
-    UI_Text* text = (UI_Text*)this->unk90;  // src: GUESS (medium)
+    UI_Text* text = (UI_Text*)this->titleText;  // src: GUESS (medium)
     const float textLeft = text->left;  // src: GUESS (high)
     const float textRight = UIText_MeasureSelectedString_f50e0(text) + textLeft;  // src: GUESS (high)
-    const float textTop = ((UI_Text*)this->unk90)->top;  // src: GUESS (high)
+    const float textTop = ((UI_Text*)this->titleText)->top;  // src: GUESS (high)
     UI_image_SetTexture(this->unk170, ui::FindPicture(ui::kPicture_Underline));
     ui::SetRect(this->unk170, textLeft, textTop + 180.0f, textRight, textTop + 187.0f);
 
@@ -343,21 +343,21 @@ void UI_bannerEntry::PopulateItemDetails() {
     if (titleStr->cap >= 0x10) {
         titlePtr = titleStr->ptr;
     }
-    UI_listEntry_SetupText(this, (UI_Text*)self_->unk90, titlePtr, 0x96, &blk, 0);
+    UI_listEntry_SetupText(this, (UI_Text*)self_->titleText, titlePtr, 0x96, &blk, 0);
 
     Struct_141624510* info = self_->unk58;  // src: GUESS (medium) detail info block
     if (info->unkCC != info->unkC8) {
-        self_->unk145 = 1;
+        self_->isOnSale = 1;
 
         blk.v = kVec4_Neg1830_Neg50_Neg1000_70;
         UI_image* obj168 = self_->unk168;  // src: GUESS (low) virtual-call receiver
         (*(void(__fastcall**)(void*, Blk16*))(*(u64*)obj168 + 0x40))(obj168, &blk);
 
         blk.v = kVec4_Neg1825_Neg50_Neg995_70;
-        UI_Text* objA0 = self_->unkA0;  // src: GUESS (low) virtual-call receiver
+        UI_Text* objA0 = self_->salePriceText;  // src: GUESS (low) virtual-call receiver
         (*(void(__fastcall**)(void*, Blk16*))(*(u64*)objA0 + 0x40))(objA0, &blk);
 
-        UI_Text* badge = self_->unkA0;  // src: GUESS (medium) sale badge object
+        UI_Text* badge = self_->salePriceText;  // src: GUESS (medium) sale badge object
         float hund = kFloat_100;  // src: GUESS (medium) constant 100.0
         if (badge->fontSize != hund) {
             void* p = badge->debugText;  // src: GUESS (medium)
@@ -380,9 +380,9 @@ void UI_bannerEntry::PopulateItemDetails() {
         std_string_append_14530((u64*)&saleStr, "% ", 2);
         const char* saleLoc = (const char*)StringInternMap_GetOrInsert("CreationsSaleText");  // src: GUESS (medium) localized label
         std_string_append_14530((u64*)&saleStr, saleLoc, str_len(saleLoc));
-        UI_Text_SetText(self_->unkA0, &saleStr);
+        UI_Text_SetText(self_->salePriceText, &saleStr);
     } else {
-        self_->unk145 = 0;
+        self_->isOnSale = 0;
     }
 
     UI_Text_SetStartMenuFont((char*)self_->unk148);
@@ -417,13 +417,13 @@ void UI_bannerEntry::PopulateItemDetails() {
     UI_listEntry_SetupText(this, self_->unk148, authCStr, 0x50, &blk, 0);
 
     UI_Text* obj148 = self_->unk148;  // src: GUESS (low) detail sub-object
-    if (obj148->unkE0) {
+    if (obj148->isUpperCase) {
         void* p = obj148->debugText;  // src: GUESS (medium)
         if (p) {
             GRefCountNTSImpl_Release(p);
         }
         obj148->debugText = nullptr;
-        obj148->unkE0 = 0;
+        obj148->isUpperCase = 0;
     }
 
     self_->visible = 1;

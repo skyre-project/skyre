@@ -24,22 +24,22 @@ extern "C" unsigned long long DAT_1420da488;
 extern "C" void sub_14118ba30(GVClass_141ab7768* self /* src: GUESS (medium) */) {
     unsigned long long ck;
     ck = security_cookie ^ (unsigned long long)&ck;
-    if (self->unkC0) {
-        bool zf = (self->unk490 == 0);
-        unsigned int edx = self->unk720;
-        self->unk4A0 = 0;
+    if (self->isInitialized) {
+        bool zf = (self->device == 0);
+        unsigned int edx = self->blendMode;
+        self->isSubmittingMask = 0;
         if (!zf) {
-            void* unk498 = self->unk498;
+            void* unk498 = self->deviceContext;
             unsigned int blendState = 0;
             __m128i blendFactor = *(const __m128i*)kVec4_1;
             if (edx < 0xF)
                 blendState = edx;
             ((void (*)(void*, void*, void*, int))(*(ID3D11DeviceContext_vtbl**)unk498)->OMSetBlendState)(unk498, ((void**)((Struct_14118ba30_self_h*)self)->unk3D8)[(long long)kBlendModeToBlendStateIndex[blendState]], &blendFactor, -1);
         }
-        void* deviceContext = self->unk498;
+        void* deviceContext = self->deviceContext;
         void* unk488 = self->unk488;
-        unsigned int unk4A4 = self->unk4A4;
-        self->unk4A8 = unk488;
+        unsigned int unk4A4 = self->stencilReference;
+        self->currentStencilState = unk488;
         ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)deviceContext)->OMSetDepthStencilState)(deviceContext, unk488, unk4A4);
     }
     crt_security_check_cookie(ck ^ (unsigned long long)&ck);

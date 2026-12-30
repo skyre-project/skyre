@@ -28,7 +28,7 @@ extern "C" int sub_140dba050(GASFnCall* fnCall) {
     double hours = *timePtr / 0x36EE80;
     if ((unsigned char)(char)resultValue->T >= 5)
         GASValue_DropRefs((unsigned char*)resultValue);
-    *(double*)&resultValue->unk08 = hours;
+    *(double*)&resultValue->payload = hours;
     resultValue->T = 3;
     return (char)result;
 }

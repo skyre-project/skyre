@@ -91,7 +91,7 @@ struct ScopedRec {
 
 extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */, char* outputBuf /* src: GUESS (low) */) {
     ScopedRec rec(
-        content->unk20 ? (const char*)content->unk20 : str_Empty_19);
+        content->contentIdText ? (const char*)content->contentIdText : str_Empty_19);
     bool ok = MarketplaceContent_RefreshFromLookup(rec.buf);
     char* target;
     if (outputBuf) {
@@ -107,24 +107,24 @@ extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */
     uint8_t flagDB = 1;
     uint8_t flagE1 = 1;
 
-    unsigned int count = content->unkE0.size;
+    unsigned int count = content->bundleEntries.size;
     if (count > 0) {
         unsigned int i = 0;
         do {
-            char* base = (char*)content->unkE0.data;
+            char* base = (char*)content->bundleEntries.data;
             size_t off = (size_t)i * 0x28;
             MarketplaceContent* item = FindMarketplaceContent(base + off);
             if (item) {
                 void** vtbl = *(void***)item;
                 if (!((bool (*)(void*))vtbl[4])(item)) {
                     flagDE = 0;
-                    totalSize += item->unk70;
+                    totalSize += item->totalSize;
                 }
                 vtbl = *(void***)item;
                 if (!((bool (*)(void*))vtbl[1])(item)) {
                     flagDB = 0;
                 }
-                char* arr = (char*)content->unkE0.data;
+                char* arr = (char*)content->bundleEntries.data;
                 const char* subStr = *(const char**)(arr + off + 0x18);
                 ScopedRec subRec(subStr ? subStr : str_Empty_19);
                 if (MarketplaceContent_RefreshFromLookup(subRec.buf) && !subRec.buf[0xE1]) {
@@ -132,13 +132,13 @@ extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */
                 }
             }
             ++i;
-        } while (i < content->unkE0.size);
+        } while (i < content->bundleEntries.size);
     }
 
-    bool changed = ((content->unk70) != totalSize);
+    bool changed = ((content->totalSize) != totalSize);
     if (changed) {
         MarketplaceContentEntry_SetSize((MarketplaceContentEntry*)target, totalSize);
-        (content->unk70) = totalSize;
+        (content->totalSize) = totalSize;
     }
     if (flagDE != (uint8_t)target[0xDE]) {
         MarketplaceContentEntry_SetInstalled((MarketplaceContentEntry*)target, flagDE);

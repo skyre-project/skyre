@@ -37,7 +37,7 @@ extern "C" void sub_140dba540(GASFnCall* self /* src: GUESS (medium) */) {
         double year = unk6C->unk00 - 0x76c;
         if ((unsigned char)(char)rbx->T >= 5)
             GASValue_DropRefs((unsigned char*)rbx);
-        *(double*)&rbx->unk08 = year;
+        *(double*)&rbx->payload = year;
         rbx->T = 3;
     } else {
         GASFnCall_ThisPtrError((char*)self, str_Date, 0, 0);

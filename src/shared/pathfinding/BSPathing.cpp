@@ -2115,18 +2115,18 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(PathingLockData* start
     bool found = BSNavmeshInfoSearch_Pathfind(fwdWalker.b, startA, goalB, goalB2, startB, endA, (long long)outPath, searchFlags, 0) != 0;  // src: GUESS (medium)
     if (!found)
         return found;  // src: GUESS (low)
-    long long fwdEnd = ((long long*)outPath->unk08)[(outPath->unk18 - 1)];  // src: GUESS (medium)
+    long long fwdEnd = ((long long*)outPath->navmeshInfos)[(outPath->navmeshInfoCount - 1)];  // src: GUESS (medium)
     if (fwdEnd == endA)
         return found;  // src: GUESS (low)
 
     Path fwdSnapshot;  // src: GUESS (medium)
     BSScrapArray_Assign((long long)outPath, &fwdSnapshot);
-    BSTArray_BSTSmartPointer_PathNode_Assign((long long)&outPath->unk20, fwdSnapshot.m);
-    if (outPath->unk08)
-        outPath->unk18 = 0;
-    long long* refs = (long long*)outPath->unk28;  // src: GUESS (medium)
+    BSTArray_BSTSmartPointer_PathNode_Assign((long long)&outPath->portalArray, fwdSnapshot.m);
+    if (outPath->navmeshInfos)
+        outPath->navmeshInfoCount = 0;
+    long long* refs = (long long*)outPath->portals;  // src: GUESS (medium)
     if (refs) {
-        unsigned n = outPath->unk38;  // src: GUESS (medium)
+        unsigned n = outPath->portalCount;  // src: GUESS (medium)
         if (n) {
             s64 cnt = n;  // src: GUESS (medium)
             do {
@@ -2137,7 +2137,7 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(PathingLockData* start
                 --cnt;
             } while (cnt);
         }
-        outPath->unk38 = 0;
+        outPath->portalCount = 0;
     }
     Path revResult;  // src: GUESS (medium)
     {
@@ -2369,20 +2369,20 @@ float BSPathing::ComputeApproxPathLengthFromInfoSearchResults(const float* start
     float curY = startPt[1];
     float curZ = startPt[2];
 
-    uint32_t countA = path->unk18;
-    uint32_t countB = path->unk38;
+    uint32_t countA = path->navmeshInfoCount;
+    uint32_t countB = path->portalCount;
 
     if (countB != 0) {
-        void** arrB = (void**)path->unk28;
+        void** arrB = (void**)path->portals;
         uint32_t idx = (arrB[0] == nullptr) ? 1u : 0u;
         for (; idx < countA; ++idx) {
-            if (idx < countB && (((void**)path->unk28))[idx] != nullptr) {
+            if (idx < countB && (((void**)path->portals))[idx] != nullptr) {
                 TempPoint ptA;
                 TempPoint ptB;
-                void* elem = (((void**)path->unk28))[idx];
+                void* elem = (((void**)path->portals))[idx];
                 bool hasFirstPoint = (*(bool (**)(void*, void*))(*(uintptr_t*)elem + 0x50))(elem, &ptA);
                 if (hasFirstPoint) {
-                    void* elem2 = (((void**)path->unk28))[idx];
+                    void* elem2 = (((void**)path->portals))[idx];
                     bool hasSecondPoint = (*(bool (**)(void*, void*))(*(uintptr_t*)elem2 + 0x58))(elem2, &ptB);
                     if (hasSecondPoint) {
                         float dx = curX - ptA.x;
@@ -2395,7 +2395,7 @@ float BSPathing::ComputeApproxPathLengthFromInfoSearchResults(const float* start
                     }
                 }
             } else {
-                const float* node = (((const float**)path->unk08))[idx];
+                const float* node = (((const float**)path->navmeshInfos))[idx];
                 float nx = node[1];
                 float ny = node[2];
                 float nz = node[3];

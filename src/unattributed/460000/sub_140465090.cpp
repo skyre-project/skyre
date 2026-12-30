@@ -21,16 +21,16 @@ extern "C" long long sub_140465090(void) {
     unsigned keyHash;  // src: GUESS (medium) (CRC32 of the key, filled by sub_140ce25f0)
     BSCRC32_CRC_8Bytes(&keyHash, BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName);
     long long ret;  // src: GUESS (low) (return value, defaults to the key when not found)
-    char* buckets = (char*)self->unk1820;  // src: GUESS (medium) (bucket array base)
+    char* buckets = (char*)self->buckets;  // src: GUESS (medium) (bucket array base)
     if (buckets) {
-        unsigned long long bucketIndex = (unsigned long long)keyHash & (unsigned)(self->unk0C - 1);  // src: GUESS (medium) (masked by bucket count - 1)
+        unsigned long long bucketIndex = (unsigned long long)keyHash & (unsigned)(self->bucketCount - 1);  // src: GUESS (medium) (masked by bucket count - 1)
         ret = 3 * bucketIndex;
         Struct_140465090_node* node = (Struct_140465090_node*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium) (chain head node)
         if (node->next) {
             ret = BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName;
             while (node->unk00 != BGSProcedureTyped_BGSProcedureBase_kProcedureEatParamTypes_ProcedureTypeName) {
                 node = (Struct_140465090_node*)node->next;
-                if ((char*)node == (char*)self->unk18)
+                if ((char*)node == (char*)self->endMarker)
                     return ret;  // src: GUESS (low)
             }
             char* object = (char*)node->unk08;  // src: GUESS (low) (value stored in the matching node)

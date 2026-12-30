@@ -21,15 +21,15 @@ extern "C" __int64 sub_140495f90(void) {
     unsigned hash;  // src: GUESS (medium) hash output of CRC32Calculator::SizeOf64
     Struct_14045c7c0* mgr = (Struct_14045c7c0*)ProcedureFactory_GetSingleton();  // src: GUESS (low) manager owning the hash table
     BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName);
-    char* buckets = (char*)mgr->unk1820;  // src: GUESS (medium) bucket array
+    char* buckets = (char*)mgr->buckets;  // src: GUESS (medium) bucket array
     if (buckets) {
-        unsigned long long bucketIndex = (unsigned long long)hash & (unsigned long long)(mgr->unk0C - 1);  // src: GUESS (medium) masked by bucket count - 1
+        unsigned long long bucketIndex = (unsigned long long)hash & (unsigned long long)(mgr->bucketCount - 1);  // src: GUESS (medium) masked by bucket count - 1
         Struct_140495f90_entry* entry = (Struct_140495f90_entry*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium) 0x18-byte bucket node
         if (entry->next) {
             u64 key = BGSProcedureTyped_BGSProcedureBase_kProcedureWanderParamTypes_ProcedureTypeName;
             while (entry->unk00 != key) {
                 entry = (Struct_140495f90_entry*)entry->next;  // walk the collision chain
-                if ((char*)entry == (char*)mgr->unk18) return key;
+                if ((char*)entry == (char*)mgr->endMarker) return key;
             }
             char* handler = (char*)entry->handler;  // src: GUESS (medium) object whose vtable is dispatched
             if (handler) {

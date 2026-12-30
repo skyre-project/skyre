@@ -11,11 +11,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14139f990(Struct_141328320* self, char flags) {
     self->unk00 = bnet_Wallet_ListWalletsRequest_Base_vftable;
-    void (*releaseFn)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*releaseFn)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (releaseFn)
-        releaseFn(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        releaseFn(self->callback);
+    self->callback = 0;
+    bnet_TextBuffers_Clear((void**)&self->jsonWriter);
     bnet_Request_dtor_283c0((char*)self);
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x23040);

@@ -12,6 +12,6 @@ extern "C" void GASValue_DropRefs(GASValue* value);  // 140d0cd70: GASValue::Dro
 extern "C" void sub_140d2e430(GASValue* self, double number) {
     if (self->T >= kFirstTypeWithReference)
         GASValue_DropRefs(self);
-    *(double*)&self->unk08 = number;
+    *(double*)&self->payload = number;
     self->T = kTypeNumber;
 }

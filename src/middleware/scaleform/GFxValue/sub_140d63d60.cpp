@@ -21,16 +21,16 @@ extern "C" int sub_140d63d60(GFxSprite* sprite /* src: GUESS (low) */, int modeF
             void* obj = (*(void* (**)(void*, int))((*(Struct_140d63d60_unk00**)self))->unkC8)(self, 0);
             if (obj) {
                 unsigned char r = (*(unsigned char (**)(void*))(*(char**)obj + 0x1B0))(obj);
-                unsigned v = self->unkE8;
+                unsigned v = self->stateFlags;
                 if (r)
                     v |= 0x180u;
                 else
                     v = (v & 0xFFFFFE7Fu) | 0x100u;
-                self->unkE8 = v;
+                self->stateFlags = v;
             }
         }
     } else {
-        self->unkE8 |= 0x180u;
+        self->stateFlags |= 0x180u;
     }
     GFxASCharacter_AddToPlayList(self, (void*)self->pRoot);
     GFxASCharacter_ModifyOptimizedPlayList_599d0(self, (void*)self->pRoot);

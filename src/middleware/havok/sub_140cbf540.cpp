@@ -23,26 +23,26 @@ extern "C" char* sub_140cbf540(hkPackfileData* self) {
     self->unk28 = 0;
     self->unk2C = 0xFFFFFFFFu;
     hkCachedHashMap_ctor_b5560((void**)&self->unk30);
-    self->unk48 = 0;
+    self->classNameRegistry = 0;
     self->unk50 = 1;
-    self->unk58 = 0;
-    self->unk60 = 0;
-    self->unk64 = 0x80000000u;
-    self->unk68 = 0;
-    self->unk70 = 0;
-    self->unk74 = 0x80000000u;
-    self->unk78 = 0;
-    self->unk80 = 0;
-    self->unk84 = 0x80000000u;
-    self->unk88 = 0;
-    self->unk90 = 0;
-    self->unk94 = 0x80000000u;
+    self->memoryBlocks = 0;
+    self->memoryBlockCount = 0;
+    self->memoryBlockCapacity = 0x80000000u;
+    self->chunks = 0;
+    self->chunkCount = 0;
+    self->chunkCapacity = 0x80000000u;
+    self->exports = 0;
+    self->exportCount = 0;
+    self->exportCapacity = 0x80000000u;
+    self->imports = 0;
+    self->importCount = 0;
+    self->importCapacity = 0x80000000u;
     hkClassNameRegistry* classNameRegistry = ((hkBuiltinTypeRegistry*)hkSingleton_hkBuiltinTypeRegistry_s_instance)->getClassNameRegistry();
     if (classNameRegistry)
         classNameRegistry->AddReference();
-    void* unk48 = self->unk48;
+    void* unk48 = self->classNameRegistry;
     if (unk48)
         hkReferencedObject_RemoveReference((RefObj*)unk48);
-    self->unk48 = classNameRegistry;
+    self->classNameRegistry = classNameRegistry;
     return (char*)self;
 }

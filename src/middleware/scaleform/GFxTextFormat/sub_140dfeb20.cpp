@@ -17,13 +17,13 @@ extern "C" int* sub_140dfeb20(GFxTextFormatRecord* self /* src: GUESS (medium) *
     unsigned char bit;  // src: GUESS (high) // bit 11 of flags16
     releasedValue = 0;
     released.lo = 0;
-    flags16 = self->unk42;
+    flags16 = self->presentMask;
     bit = flags16 >> 11;
     if (bit & 1) {
-        held = (int*)self->unk30;
+        held = (int*)self->fontHandle;
         if (held) {
             ++*held;
-            held = (int*)self->unk30;
+            held = (int*)self->fontHandle;
         }
         releasedValue = (unsigned long long)released.p;
         result = held;

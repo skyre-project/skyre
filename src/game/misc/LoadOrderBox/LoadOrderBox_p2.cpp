@@ -231,17 +231,17 @@ void LoadOrderBox::Initialize() {
     SKD_FN(1416021f0);
     (this->selectedIndex) = 0;
     (this->unk60) = 0;
-    this->unk5C = 275.0f;
-    float oldUnk64 = this->unk64;  // src: GUESS (medium)
-    *(uint32_t*)&this->unk64 = 0;
-    (this->unk68) = oldUnk64;
-    this->unk6C = 0;
-    (*(unsigned long long*)&this->unk70) = 3;
-    (*(unsigned long long*)&this->unk78) = 0;
+    this->entryHeight = 275.0f;
+    float oldUnk64 = this->scrollOffset;  // src: GUESS (medium)
+    *(uint32_t*)&this->scrollOffset = 0;
+    (this->scrollStart) = oldUnk64;
+    this->scrollTarget = 0;
+    (*(unsigned long long*)&this->scrollCurve) = 3;
+    (*(unsigned long long*)&this->scrollElapsed) = 0;
 
-    this->unkA8 = new UIButton(((char*)this));
+    this->scrollUpButton = new UIButton(((char*)this));
     UIButton* btn1 = new UIButton(((char*)this));  // src: GUESS (medium)
-    this->unk98 = btn1;
+    this->scrollDownButton = btn1;
 
     UI_Button3_SetText((char*)btn1, "");
 
@@ -272,13 +272,13 @@ no_tex1:
     r.h = firstHeight;
     (*(void (**)(void*, Rect16*))(*(char**)img1 + 0x40))(img1, &r);
 
-    UIContainer_SetContent((long long*)this->unk98, (long long)img1);
+    UIContainer_SetContent((long long*)this->scrollDownButton, (long long)img1);
     {
-        char* b = (char*)this->unk98;  // src: GUESS (medium)
+        char* b = (char*)this->scrollDownButton;  // src: GUESS (medium)
         (*(void (**)(void*, bool))(*(char**)b + 0x30))(b, true);
     }
     {
-        Struct_1416021f0_b* b = (Struct_1416021f0_b*)this->unk98;  // src: GUESS (medium)
+        Struct_1416021f0_b* b = (Struct_1416021f0_b*)this->scrollDownButton;  // src: GUESS (medium)
         *(__m128*)&r = xmmword_141b5c1f0;
         Struct_1416021f0_sub* sub = (Struct_1416021f0_sub*)b->content;  // src: GUESS (medium)
         if (*(void***)sub == vtbl_141b59880) {
@@ -295,10 +295,10 @@ no_tex1:
         fn.fn = (void*)&LoadOrderBox_MoveFocusNext;
         fn.obj = this;
         fn.self = &fn;
-        UI_Button3_AddCallback((char*)this->unk98, fn);
+        UI_Button3_AddCallback((char*)this->scrollDownButton, fn);
     }
 
-    UI_Button3_SetText((char*)this->unkA8, "");
+    UI_Button3_SetText((char*)this->scrollUpButton, "");
 
     UIImage* img2 = new UIImage();  // src: GUESS (medium)
 
@@ -325,14 +325,14 @@ no_tex2:
     r.h = secondHeight;
     (*(void (**)(void*, Rect16*))(*(char**)img2 + 0x40))(img2, &r);
 
-    UIContainer_SetContent((long long*)this->unkA8, (long long)img2);
+    UIContainer_SetContent((long long*)this->scrollUpButton, (long long)img2);
     {
-        char* b = (char*)this->unkA8;  // src: GUESS (medium)
+        char* b = (char*)this->scrollUpButton;  // src: GUESS (medium)
         (*(void (**)(void*, bool))(*(char**)b + 0x30))(b, true);
     }
     {
         *(__m128*)&r = xmmword_141b5c0e0;
-        Struct_1416021f0_b* b = (Struct_1416021f0_b*)this->unkA8;  // src: GUESS (medium)
+        Struct_1416021f0_b* b = (Struct_1416021f0_b*)this->scrollUpButton;  // src: GUESS (medium)
         Struct_1416021f0_sub* sub = (Struct_1416021f0_sub*)b->content;  // src: GUESS (medium)
         if (*(void***)sub == vtbl_141b59880) {
             sub->leftMargin = 0;
@@ -348,10 +348,10 @@ no_tex2:
         fn.fn = (void*)&LoadOrderBox_UpdateFocusIndex;
         fn.obj = this;
         fn.self = &fn;
-        UI_Button3_AddCallback((char*)this->unkA8, fn);
+        UI_Button3_AddCallback((char*)this->scrollUpButton, fn);
     }
     {
-        Struct_1416021f0_b* b = (Struct_1416021f0_b*)this->unkA8;  // src: GUESS (medium)
+        Struct_1416021f0_b* b = (Struct_1416021f0_b*)this->scrollUpButton;  // src: GUESS (medium)
         if (*(void***)b == vtbl_141b59cc8) {
             b->isVisible = 0;
         } else {
@@ -420,18 +420,18 @@ char LoadOrderBox::HitTest(float* pos /* src: GUESS (high) */, Struct_1415def90*
     float ps[2];  // src: GUESS (medium) offset point relative to this->unk0C/unk10
     ps[0] = pos[0] - this->left;
     ps[1] = pos[1] - this->top;
-    void* hitObj = this->unk98;  // src: GUESS (medium) first hit-test object
+    void* hitObj = this->scrollDownButton;  // src: GUESS (medium) first hit-test object
     if ((*(char (**)(void*, float*))(*(char**)hitObj + 0x20))(hitObj, ps)) {
-        this->unkA0 = 1;
+        this->isScrollDownHovered = 1;
         return 1;
     } else {
-        void* fallbackObj = this->unkA8;  // src: GUESS (medium) fallback hit-test object
-        this->unkA0 = 0;
+        void* fallbackObj = this->scrollUpButton;  // src: GUESS (medium) fallback hit-test object
+        this->isScrollDownHovered = 0;
         if ((*(char (**)(void*, float*, void*))(*(char**)fallbackObj + 0x20))(fallbackObj, ps, arg)) {
-            this->unkB0 = 1;
+            this->isScrollUpHovered = 1;
             return 1;
         } else {
-            this->unkB0 = 0;
+            this->isScrollUpHovered = 0;
             return 0;
         }
     }
@@ -450,7 +450,7 @@ long long LoadOrderBox::MoveSelectedEntryDown() {
             entries[slot] = entries[slot + 1];
             entries[slot + 1] = tmp;
             this->SetFocusIndex((this->selectedIndex) + 1);
-            char* flagObjA = (char*)this->unkA8;  // src: GUESS (low) UI flag object
+            char* flagObjA = (char*)this->scrollUpButton;  // src: GUESS (low) UI flag object
             bool hasMany = this->entries.size > 5u;  // src: GUESS (low) more than five entries
             if (*(void***)flagObjA == (void**)UI_Button3_vftable)
                 flagObjA[8] = hasMany;
@@ -458,16 +458,16 @@ long long LoadOrderBox::MoveSelectedEntryDown() {
                 (*(void (**)(void*, bool))(*(char**)flagObjA + 0x28))(flagObjA, hasMany);
             unsigned int entryCount = this->entries.size;  // src: GUESS (medium) entry count
             bool canStep = (*(int*)&this->selectedIndex) < (int)(entryCount - 1) && entryCount > 5u;  // src: GUESS (low) selection can advance
-            char* flagObjB = (char*)this->unk98;  // src: GUESS (low) UI flag object
+            char* flagObjB = (char*)this->scrollDownButton;  // src: GUESS (low) UI flag object
             if (*(void***)flagObjB == (void**)UI_Button3_vftable)
                 flagObjB[8] = canStep;
             else
                 (*(void (**)(void*, bool))(*(char**)flagObjB + 0x28))(flagObjB, canStep);
             ret = this->selectedIndex;
-            float rowStep = this->unk5C;  // src: GUESS (low) per-slot scroll step
-            float scrollPos = (float)((*(int*)&this->selectedIndex))*rowStep + (*(float*)&this->unk6C);  // src: GUESS (low) scroll offset
+            float rowStep = this->entryHeight;  // src: GUESS (low) per-slot scroll step
+            float scrollPos = (float)((*(int*)&this->selectedIndex))*rowStep + (*(float*)&this->scrollTarget);  // src: GUESS (low) scroll offset
             if (scrollPos >= this->bottom - this->top) {
-                float prevPos = this->unk64;  // src: GUESS (low) previous scroll position
+                float prevPos = this->scrollOffset;  // src: GUESS (low) previous scroll position
                 int stateFlag = 0x3E800000;  // src: GUESS (low) float bit pattern 0.25 or cleared
                 float clampPos = -((float)((int)ret - 4) * rowStep);  // src: GUESS (low) clamped scroll limit
                 float newPos;  // src: GUESS (low) scroll position to store
@@ -475,15 +475,15 @@ long long LoadOrderBox::MoveSelectedEntryDown() {
                     stateFlag = 0;
                     newPos = -((float)((int)ret - 4) * rowStep);
                 } else {
-                    newPos = this->unk64;
+                    newPos = this->scrollOffset;
                 }
                 ret = 0;
-                this->unk64 = newPos;
-                *(long long*)&this->unk78 = 0;
-                this->unk68 = prevPos;
-                *(float*)&this->unk6C = clampPos;
-                this->unk74 = stateFlag;
-                this->unk70 = 1;
+                this->scrollOffset = newPos;
+                *(long long*)&this->scrollElapsed = 0;
+                this->scrollStart = prevPos;
+                *(float*)&this->scrollTarget = clampPos;
+                this->scrollDuration = stateFlag;
+                this->scrollCurve = 1;
             }
         }
     }
@@ -504,22 +504,22 @@ void LoadOrderBox::SwapLastTwoEntries() {
             slots[count - 1] = tmp;
             this->SetFocusIndex((this->selectedIndex) - 1);
             unsigned char flag = ((*(int*)&this->selectedIndex) > 0 && this->entries.size > 5u);  // src: GUESS (medium)
-            char* objA = (char*)this->unkA8;  // src: GUESS (medium)
+            char* objA = (char*)this->scrollUpButton;  // src: GUESS (medium)
             if (*(char**)objA == UI_Button3_vftable)
                 objA[8] = flag;
             else
                 (*(void (**)(void*, unsigned char))(*(char**)objA + 0x28))(objA, flag);
-            char* objB = (char*)this->unk98;  // src: GUESS (medium)
+            char* objB = (char*)this->scrollDownButton;  // src: GUESS (medium)
             flag = (this->entries.size > 5u);
             if (*(char**)objB == UI_Button3_vftable)
                 objB[8] = flag;
             else
                 (*(void (**)(void*, unsigned char))(*(char**)objB + 0x28))(objB, flag);
-            float scaled = (float)(*(int*)&this->selectedIndex) * this->unk5C;  // src: GUESS (low)
+            float scaled = (float)(*(int*)&this->selectedIndex) * this->entryHeight;  // src: GUESS (low)
             // only reset the state when the scaled extent has run out
-            if (!((scaled + (*(float*)&this->unk6C)) > 0.0f)) {
+            if (!((scaled + (*(float*)&this->scrollTarget)) > 0.0f)) {
                 float negScaled = -scaled;  // src: GUESS (low)
-                float prevValue = this->unk64;  // src: GUESS (low)
+                float prevValue = this->scrollOffset;  // src: GUESS (low)
                 int mode = 0x3E800000;  // src: GUESS (low)
                 float newValue;  // src: GUESS (low)
                 if (prevValue == negScaled) {
@@ -528,12 +528,12 @@ void LoadOrderBox::SwapLastTwoEntries() {
                 } else {
                     newValue = prevValue;
                 }
-                this->unk64 = newValue;
-                *(long long*)&this->unk78 = 0;
-                this->unk68 = prevValue;
-                *(float*)&this->unk6C = negScaled;
-                this->unk74 = mode;
-                this->unk70 = 1;
+                this->scrollOffset = newValue;
+                *(long long*)&this->scrollElapsed = 0;
+                this->scrollStart = prevValue;
+                *(float*)&this->scrollTarget = negScaled;
+                this->scrollDuration = mode;
+                this->scrollCurve = 1;
             }
         }
     }
@@ -550,7 +550,7 @@ void LoadOrderBox::MoveFocusNext() {
         if (focusIndex + 1 <= newIndex)
             newIndex = focusIndex + 1;
         if (newIndex == focusIndex) {
-            setBtn((char*)this->unk98, false);
+            setBtn((char*)this->scrollDownButton, false);
         } else {
             if (focusIndex < focusCount)
                 (*(char***)&this->entries)[focusIndex][0x98] = 0;
@@ -563,15 +563,15 @@ void LoadOrderBox::MoveFocusNext() {
                 focusCount = this->entries.size;
             }
             bool canGoPrev = (unsigned)focusCount > 5u;  // src: GUESS (low)
-            setBtn((char*)this->unkA8, canGoPrev);
+            setBtn((char*)this->scrollUpButton, canGoPrev);
             int countNow = this->entries.size;  // src: GUESS (medium)
             bool canGoNext = (newIndex < countNow - 1) && ((unsigned)countNow > 5u);  // src: GUESS (low)
-            setBtn((char*)this->unk98, canGoNext);
-            float stepSize = this->unk5C;  // src: GUESS (medium)
-            if (((float)(*(int*)&this->selectedIndex) * stepSize + (*(float*)&this->unk6C)) >= (this->bottom - this->top)) {
+            setBtn((char*)this->scrollDownButton, canGoNext);
+            float stepSize = this->entryHeight;  // src: GUESS (medium)
+            if (((float)(*(int*)&this->selectedIndex) * stepSize + (*(float*)&this->scrollTarget)) >= (this->bottom - this->top)) {
                 unsigned scrollBits = 0x3E800000u;  // 0.25f  // src: GUESS (low)
                 float scrollTarget = -((float)((*(int*)&this->selectedIndex) - 4) * stepSize);  // src: GUESS (low)
-                float curScroll = this->unk64;  // src: GUESS (medium)
+                float curScroll = this->scrollOffset;  // src: GUESS (medium)
                 float nextScroll;  // src: GUESS (low)
                 if (curScroll == scrollTarget) {
                     scrollBits = 0;
@@ -579,12 +579,12 @@ void LoadOrderBox::MoveFocusNext() {
                 } else {
                     nextScroll = curScroll;
                 }
-                *(unsigned long long*)&this->unk78 = 0;
-                this->unk64 = nextScroll;
-                this->unk68 = curScroll;
-                *(float*)&this->unk6C = scrollTarget;
-                this->unk74 = scrollBits;
-                this->unk70 = 1;
+                *(unsigned long long*)&this->scrollElapsed = 0;
+                this->scrollOffset = nextScroll;
+                this->scrollStart = curScroll;
+                *(float*)&this->scrollTarget = scrollTarget;
+                this->scrollDuration = scrollBits;
+                this->scrollCurve = 1;
             }
         }
     }
@@ -601,7 +601,7 @@ void LoadOrderBox::UpdateFocusIndex() {
         if (focusIndex - 1 >= 0)
             newFocus = focusIndex - 1;
         if (newFocus == focusIndex) {
-            char* widget = (char*)this->unkA8;  // src: GUESS (medium)
+            char* widget = (char*)this->scrollUpButton;  // src: GUESS (medium)
             if (*(char**)widget == UI_Button3_vftable)
                 widget[8] = 0;
             else
@@ -619,21 +619,21 @@ void LoadOrderBox::UpdateFocusIndex() {
                 SendMarketplaceEvent_c1cc0(3u, str_141b58fa0, u, u);  // DispatchUIEvent
             }
             unsigned char enableFlag = (newFocus > 0 && *(int*)&this->entries.size > 5);  // src: GUESS (medium)
-            char* widget = (char*)this->unkA8;  // src: GUESS (medium)
+            char* widget = (char*)this->scrollUpButton;  // src: GUESS (medium)
             if (*(char**)widget == UI_Button3_vftable)
                 widget[8] = enableFlag;
             else
                 (*(void (**)(void*, unsigned char))(*(char**)widget + 0x28))(widget, enableFlag);
-            char* scrollWidget = (char*)this->unk98;  // src: GUESS (medium)
+            char* scrollWidget = (char*)this->scrollDownButton;  // src: GUESS (medium)
             enableFlag = ((int)(this->entries.size) > 5);
             if (*(char**)scrollWidget == UI_Button3_vftable)
                 scrollWidget[8] = enableFlag;
             else
                 (*(void (**)(void*, unsigned char))(*(char**)scrollWidget + 0x28))(scrollWidget, enableFlag);
-            float focusOffset = (float)(*(int*)&this->selectedIndex) * this->unk5C;  // src: GUESS (medium)
-            if (!((focusOffset + (*(float*)&this->unk6C)) > 0.0f)) {
+            float focusOffset = (float)(*(int*)&this->selectedIndex) * this->entryHeight;  // src: GUESS (medium)
+            if (!((focusOffset + (*(float*)&this->scrollTarget)) > 0.0f)) {
                 float negOffset = -focusOffset;  // src: GUESS (medium)
-                float curY = this->unk64;  // src: GUESS (medium)
+                float curY = this->scrollOffset;  // src: GUESS (medium)
                 float scrollStep = 0.25f;  // src: GUESS (low)
                 float target;  // src: GUESS (low)
                 if (curY == negOffset) {
@@ -642,12 +642,12 @@ void LoadOrderBox::UpdateFocusIndex() {
                 } else {
                     target = curY;
                 }
-                this->unk64 = target;
-                this->unk68 = curY;
-                *(float*)&this->unk6C = negOffset;
-                *(float*)&this->unk74 = scrollStep;
-                this->unk70 = 1;
-                *(long long*)&this->unk78 = 0;
+                this->scrollOffset = target;
+                this->scrollStart = curY;
+                *(float*)&this->scrollTarget = negOffset;
+                *(float*)&this->scrollDuration = scrollStep;
+                this->scrollCurve = 1;
+                *(long long*)&this->scrollElapsed = 0;
             }
         }
     }
@@ -775,18 +775,18 @@ void* LoadOrderBox::SetFocusIndex(unsigned newIndex /* src: GUESS (high) */) {
 // two button children (+0x98: enabled if count>5; +0xa8: disabled) and re-select the first entry.
 void LoadOrderBox::ResetSelection() {
     SKD_FN(141603c60);
-    this->unk68 = this->unk64;
-    *(int*)&this->unk64 = 0;
-    this->unk6C = 0;
-    *(long long*)&this->unk78 = 0;
-    *(long long*)&this->unk70 = 3;
-    char** firstBtn = (char**)this->unk98;  // src: GUESS (medium) (child at +0x98)
+    this->scrollStart = this->scrollOffset;
+    *(int*)&this->scrollOffset = 0;
+    this->scrollTarget = 0;
+    *(long long*)&this->scrollElapsed = 0;
+    *(long long*)&this->scrollCurve = 3;
+    char** firstBtn = (char**)this->scrollDownButton;  // src: GUESS (medium) (child at +0x98)
     bool enabled = this->entries.size > 5;  // src: GUESS (medium) (enabled when count > 5)
     if (*firstBtn == ((char*)vtbl_141b59cc8))
         ((char*)firstBtn)[8] = enabled;
     else
         (*(void (**)(void*, bool))(*firstBtn + 0x28))(firstBtn, enabled);
-    char** secondBtn = (char**)this->unkA8;  // src: GUESS (medium) (child at +0xa8)
+    char** secondBtn = (char**)this->scrollUpButton;  // src: GUESS (medium) (child at +0xa8)
     if (*secondBtn == ((char*)vtbl_141b59cc8))
         ((char*)secondBtn)[8] = 0;
     else
@@ -796,10 +796,10 @@ void LoadOrderBox::ResetSelection() {
             *(char*)(*(char**)((char*)(*(void**)&this->entries) + (unsigned long long)this->selectedIndex * 8) + 0x98) = 0;
         *(char*)(*(char**)(*(void**)&this->entries) + 0x98) = 1;
         this->selectedIndex = 0;
-        this->unk68 = this->unk64;
-        *(int*)&this->unk64 = 0;
-        this->unk6C = 0;
-        *(long long*)&this->unk70 = 3;
-        *(long long*)&this->unk78 = 0;
+        this->scrollStart = this->scrollOffset;
+        *(int*)&this->scrollOffset = 0;
+        this->scrollTarget = 0;
+        *(long long*)&this->scrollCurve = 3;
+        *(long long*)&this->scrollElapsed = 0;
     }
 }

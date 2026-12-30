@@ -11,9 +11,9 @@
 
 struct Struct_14127e600 {
     void* unk00;                              // 00
-    long long unk08;                          // 08
-    long long unk10;                          // 10
-    unsigned char unk18[96];                  // 18
+    long long callable;                       // 08  // src: GUESS (confidence: medium) (copy of the source callback's callable, first half of owning pair)
+    long long callableDeleter;                // 10  // src: GUESS (confidence: medium) (function of the owning pair that frees the callable)
+    unsigned char callableStorage[96];        // 18  // src: GUESS (confidence: medium) (inline room given to the callable's copy function with its size)
     long long unk78;                          // 78
     long long unk80;                          // 80
     long long unk88;                          // 88
@@ -33,9 +33,9 @@ struct Struct_14127e600 {
 
 static_assert(sizeof(Struct_14127e600) == 0x4D0, "Struct_14127e600 layout");
 static_assert(offsetof(Struct_14127e600, unk00) == 0x00, "Struct_14127e600 layout");
-static_assert(offsetof(Struct_14127e600, unk08) == 0x08, "Struct_14127e600 layout");
-static_assert(offsetof(Struct_14127e600, unk10) == 0x10, "Struct_14127e600 layout");
-static_assert(offsetof(Struct_14127e600, unk18) == 0x18, "Struct_14127e600 layout");
+static_assert(offsetof(Struct_14127e600, callable) == 0x08, "Struct_14127e600 layout");
+static_assert(offsetof(Struct_14127e600, callableDeleter) == 0x10, "Struct_14127e600 layout");
+static_assert(offsetof(Struct_14127e600, callableStorage) == 0x18, "Struct_14127e600 layout");
 static_assert(offsetof(Struct_14127e600, unk78) == 0x78, "Struct_14127e600 layout");
 static_assert(offsetof(Struct_14127e600, unk80) == 0x80, "Struct_14127e600 layout");
 static_assert(offsetof(Struct_14127e600, unk88) == 0x88, "Struct_14127e600 layout");

@@ -9,11 +9,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" char* sub_1413c43d0(Struct_141328320* self, char flags /* src: GUESS (medium) */) {
     self->unk00 = bnet_Account_UpgradeAnonymousRequest_Base_vftable;
-    void (*cb)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*cb)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (cb)
-        cb(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        cb(self->callback);
+    self->callback = 0;
+    bnet_TextBuffers_Clear((void**)&self->jsonWriter);
     bnet_Request_dtor_283c0((char*)self);
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x23040);

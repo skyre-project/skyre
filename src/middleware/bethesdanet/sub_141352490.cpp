@@ -10,11 +10,11 @@ extern "C" char DAT_141af2038[];
 
 extern "C" void* sub_141352490(Struct_141328320* p, char flags) {
     p->unk00 = bnet_HttpRequest_void_t_vftable;
-    void (*function)(void*) = *(void (**)(void*))(&p->unk23030);
+    void (*function)(void*) = *(void (**)(void*))(&p->callbackDeleter);
     if (function)
-        function(p->unk23028);
-    p->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&p->unk21FB8);
+        function(p->callback);
+    p->callback = 0;
+    bnet_TextBuffers_Clear((void**)&p->jsonWriter);
     bnet_Request_dtor_283c0((char*)p);
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(p, 0x23040);

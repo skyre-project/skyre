@@ -99,9 +99,9 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* sessi
         unk20 = (unsigned long long)&url->unk20;
     bnet_Request_ctor_d39a0(self, 5, (void*)unk20, 0, 0, 1);
     self->unk00 = bnet_Entitlements_ListCombinedRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = callback[0];
-    self->unk23030 = callback[1];
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
+    self->callback = callback[0];
+    self->callbackControl = callback[1];
     callback[0] = 0;
     callback[1] = 0;
     self->unk23038 = 0;

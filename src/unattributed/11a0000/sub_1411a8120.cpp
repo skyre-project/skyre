@@ -18,15 +18,15 @@ static_assert(sizeof(Struct_1411a8120_pass_width) == 0x10, "Struct_1411a8120_pas
 }
 extern "C" unsigned DAT_141ab8140[];
 extern "C" void sub_1411a8120(Struct_141198920* png /* src: GUESS (high) */) {
-    Struct_1411a8120_pass_width* pass_width = (Struct_1411a8120_pass_width*)&png->unk228;  // src: GUESS (high)
-    unsigned flags = png->unk154;  // src: GUESS (medium) (bit 16 = bit-swap)
-    long long row_base = (long long)png->unk200 + 1;  // src: GUESS (medium)
+    Struct_1411a8120_pass_width* pass_width = (Struct_1411a8120_pass_width*)&png->rowWidth;  // src: GUESS (high)
+    unsigned flags = png->transformFlags;  // src: GUESS (medium) (bit 16 = bit-swap)
+    long long row_base = (long long)png->rowBuffer + 1;  // src: GUESS (medium)
     unsigned char pixel_tmp[8];  // src: GUESS (medium) (8-byte stack temp for memcpy)
     unsigned out_width;  // src: GUESS (high) (expanded row width = src_width * replicate)
     if (row_base != 0 && pass_width != 0) {
         unsigned src_width = pass_width->width;  // src: GUESS (high)
         unsigned char bit_depth = *(unsigned char*)&pass_width->pixelDepth;  // src: GUESS (high)
-        unsigned replicate = kInt32_8[png->unk254];  // src: GUESS (medium)
+        unsigned replicate = kInt32_8[png->pass];  // src: GUESS (medium)
         u64 replicate_left = replicate;  // src: GUESS (medium)
         out_width = src_width * replicate;
         switch (bit_depth) {

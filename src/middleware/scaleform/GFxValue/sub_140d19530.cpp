@@ -109,7 +109,7 @@ extern "C" void sub_140d19530(GASFnCall* fnCall /* src: GUESS (high) */) {
         if (dst->T >= 5)
             GASValue_DropRefs(dst);
         dst->T = 5;
-        dst->unk08 = created;
+        dst->payload = created;
 
         int rc = created->RefCount;
         created->RefCount = rc;

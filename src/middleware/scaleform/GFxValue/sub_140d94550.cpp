@@ -19,7 +19,7 @@ extern "C" long long GRefCountNTSImpl_Release(void* a);  // 140cf3270
 // Bump refcount on a sub-object, notify it, flag a virtual-query result, then tail-call release.
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d94550(GFxEditTextCharacter* self, unsigned long long position, unsigned long long highlightLength /* src: GUESS (medium) */, int styleCategory) {
-    Struct_140d8f0a0* result = (Struct_140d8f0a0*)self->unk118;
+    Struct_140d8f0a0* result = (Struct_140d8f0a0*)self->textDocView;
     Struct_140d8f7e0* unk180 = result->unk180;
     if (unk180) {
         Struct_140d90240* unk28 = unk180->unk28;

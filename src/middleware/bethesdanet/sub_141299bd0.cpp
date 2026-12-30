@@ -12,10 +12,10 @@ static_assert(sizeof(Struct_141299bd0_a1) == 0x18, "Struct_141299bd0_a1 layout")
 }
 extern "C" void* sub_141299bd0(Struct_141299bd0* holder /* src: GUESS (medium) */) {
     try {
-        void (*f)(void*) = *(void (**)(void*))(&holder->unk88);
+        void (*f)(void*) = *(void (**)(void*))(&holder->releaseFunction);
         if (f)
-            f(holder->unk80);
-        holder->unk80 = 0;
+            f(holder->releaseArgument);
+        holder->releaseArgument = 0;
         void* (*g)(void*) = *(void* (**)(void*))((Struct_141299bd0_a1*)holder)->unk10;
         void* r = 0;
         if (g)

@@ -52,7 +52,7 @@ extern "C" int sub_140dc0370(GASFnCall* fnCall) {
         if (object->T >= 5u)
             GASValue_DropRefs((unsigned char*)object);
         object->T = 3;
-        *(double*)&object->unk08 = unk08;
+        *(double*)&object->payload = unk08;
     }
     return (char)result;
 }

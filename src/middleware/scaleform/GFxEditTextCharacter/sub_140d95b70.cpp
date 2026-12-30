@@ -103,18 +103,18 @@ extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
     // name (+0x138 -> +0x18 == 0), or no environment, or the variable is not found (sub_140d27e80 == 0). Only an
     // empty definition text takes the "" path. (Was: a field WITHOUT a variable name fell through to the "" path, so
     // every text field lost the initial HTML text / format of its definition.)
-    if (GString_GetLength(&((Struct_140d95b70_unk110*)self->unk110)->initialText)) {
+    if (GString_GetLength(&((Struct_140d95b70_unk110*)self->textDefinition)->initialText)) {
         textSet = 0;
-        if (((Struct_140d95b70_unk138*)self->unk138)->nameLength != 0 && (textOwner = (*(void* (**)(void*))((((Struct_140d95b70_self*)self)->unk00) + 0xe0))(self)) != 0) {
+        if (((Struct_140d95b70_unk138*)self->variableName)->nameLength != 0 && (textOwner = (*(void* (**)(void*))((((Struct_140d95b70_self*)self)->unk00) + 0xe0))(self)) != 0) {
             state[0] = 0;
-            textSet = GASEnvironment_GetVariable(textOwner, &self->unk138, state, 0, 0, 0, 0);
+            textSet = GASEnvironment_GetVariable(textOwner, &self->variableName, state, 0, 0, 0, 0);
             GASValue_dtor(state);
         }
         if (!textSet) {
             (*(void (**)(void*, void*, bool, bool))((((Struct_140d95b70_self*)self)->unk00) + 0x3a8))(
                 self,
-                (void*)&((GString__DataDesc*)(((Struct_140d95b70_unk110*)self->unk110)->initialText & ~3ULL))->Data[0],
-                ((*(unsigned char*)&self->unk160) >> 1) & 1,
+                (void*)&((GString__DataDesc*)(((Struct_140d95b70_unk110*)self->textDefinition)->initialText & ~3ULL))->Data[0],
+                ((*(unsigned char*)&self->textFieldFlags) >> 1) & 1,
                 true);
             GFxEditTextCharacter_UpdateVariable(self);
         }
@@ -122,17 +122,17 @@ extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
         (*(void (**)(void*, void*, bool, bool))((((Struct_140d95b70_self*)self)->unk00) + 0x3a8))(
             self,
             str_Empty_19,
-            ((*(unsigned char*)&self->unk160) >> 1) & 1,
+            ((*(unsigned char*)&self->textFieldFlags) >> 1) & 1,
             false);
     }
     GFxEditTextCharacter_UpdateTextFromVariable(self);
-    Scaleform_Render_Text_DocView_Format((long long)self->unk118);
+    Scaleform_Render_Text_DocView_Format((long long)self->textDocView);
     // vfunc 0x100 draws with the render state filled into the 16-byte buffer below
     *(unsigned long long*)state = 1;
     ((Struct_140d95b70_state*)state)->color = 0xFF000000u;
     ((Struct_140d95b70_state*)state)->unk0C = 0;
     long long result = (*(long long (**)(void*, void*))((((Struct_140d95b70_self*)self)->unk00) + 0x100))(self, state);
-    if (self->unkD8 == nullptr) {
+    if (self->geometryData == nullptr) {
         GFxMatrix2D_SetIdentity(matrix);
         ((Struct_140d95b70_v14*)matrix)->alphaPercent = 0x4059000000000000ULL;
         ((Struct_140d95b70_v14*)matrix)->unk18 = 0;

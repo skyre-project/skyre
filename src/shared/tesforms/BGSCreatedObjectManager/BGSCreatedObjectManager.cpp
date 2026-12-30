@@ -476,24 +476,24 @@ struct TempArray : ArrayAlloc_14063fcd0 {
 void BGSCreatedObjectManager::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, void* r8Arg /* src: GUESS (low) */, void* r9Arg /* src: GUESS (low) */) {
     SKD_FN(14063e910);
     Struct_14063e910* self /* src: GUESS (medium) */ = (Struct_14063e910*)this;
-    unsigned firstCount = self->unk18;  // src: GUESS (low)
+    unsigned firstCount = self->weaponEnchantmentCount;  // src: GUESS (low)
     BGSSaveGameBuffer_SaveVariableSizedValue(buf, firstCount, r8Arg, r9Arg);  // r8/r9 pass through untouched (src: GUESS (low))
     if (firstCount) {
         unsigned long long off = 0;  // src: GUESS (medium)
         unsigned long long n = firstCount;  // src: GUESS (medium)
         do {
-            MagicItemCreationHelpers_SaveCreatedItem(buf, (char*)(off + (unsigned long long)self->unk08));
+            MagicItemCreationHelpers_SaveCreatedItem(buf, (char*)(off + (unsigned long long)self->weaponEnchantments));
             off += 0x10;
             --n;
         } while (n);
     }
-    unsigned secondCount = self->unk30;  // src: GUESS (low)
+    unsigned secondCount = self->armorEnchantmentCount;  // src: GUESS (low)
     BGSSaveGameBuffer_SaveVariableSizedValue(buf, secondCount, 0, 0);  // src: GUESS (low)
     if (secondCount) {
         unsigned long long off = 0;  // src: GUESS (medium)
         unsigned long long n = secondCount;  // src: GUESS (medium)
         do {
-            MagicItemCreationHelpers_SaveCreatedItem(buf, (char*)(off + (unsigned long long)self->unk20));
+            MagicItemCreationHelpers_SaveCreatedItem(buf, (char*)(off + (unsigned long long)self->armorEnchantments));
             off += 0x10;
             --n;
         } while (n);
@@ -511,44 +511,44 @@ uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
     char dummy;  // src: GUESS (low) scratch out-buffer for sub_140640cb0
     EntryVal temp;  // src: GUESS (medium) entry copied before each insert
 
-    uint32_t count1 = self->unk18;  // src: GUESS (medium) element count of list at +0x08
+    uint32_t count1 = self->weaponEnchantmentCount;  // src: GUESS (medium) element count of list at +0x08
     if (count1) {
         size_t off = 0;  // src: GUESS (high) byte offset into list
         uint64_t rem = count1;  // src: GUESS (high) loop countdown
         do {
-            char* elem = (char*)self->unk08 + off;  // src: GUESS (medium) current element
-            BSTSet_std_uint64_t_SetAt(&self->unk98[8], elem, elem, &dummy);
+            char* elem = (char*)self->weaponEnchantments + off;  // src: GUESS (medium) current element
+            BSTSet_std_uint64_t_SetAt(&self->queuedDeletes[8], elem, elem, &dummy);
             off += 0x10;
             --rem;
         } while (rem);
     }
-    if (self->unk08) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk08);
-        self->unk18 = 0;
+    if (self->weaponEnchantments) {
+        BSTArrayHeapAllocator_Deallocate(&self->weaponEnchantments);
+        self->weaponEnchantmentCount = 0;
     }
 
-    uint32_t count2 = self->unk30;  // src: GUESS (medium) element count of list at +0x20
+    uint32_t count2 = self->armorEnchantmentCount;  // src: GUESS (medium) element count of list at +0x20
     if (count2) {
         uint64_t off = 0;  // src: GUESS (high) byte offset into list
         uint64_t rem = count2;  // src: GUESS (high) loop countdown
         do {
-            char* elem = (char*)self->unk20 + off;  // src: GUESS (medium) current element
-            BSTSet_std_uint64_t_SetAt(&self->unk98[8], elem, elem, &dummy);
+            char* elem = (char*)self->armorEnchantments + off;  // src: GUESS (medium) current element
+            BSTSet_std_uint64_t_SetAt(&self->queuedDeletes[8], elem, elem, &dummy);
             off += 0x10;
             --rem;
         } while (rem);
     }
-    if (self->unk20) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk20);
-        self->unk30 = 0;
+    if (self->armorEnchantments) {
+        BSTArrayHeapAllocator_Deallocate(&self->armorEnchantments);
+        self->armorEnchantmentCount = 0;
     }
 
     ScatterEntry* cur1 = nullptr;  // src: GUESS (medium) iterator over scatter table 1
     ScatterEntry* end1 = nullptr;  // src: GUESS (medium) end of scatter table 1
-    ScatterEntry* table1 = (ScatterEntry*)self->unk60;
+    ScatterEntry* table1 = (ScatterEntry*)self->potionEntries;
     if (table1) {
         cur1 = table1;
-        end1 = table1 + self->unk44;
+        end1 = table1 + self->potionCapacity;
         bool found = false;  // src: GUESS (medium) first occupied slot located
         while (cur1 < end1) {
             if (cur1->next) {
@@ -563,11 +563,11 @@ uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
 
     ScatterEntry* base1;  // src: GUESS (medium) start of scatter table 1 for freeing
     for (;;) {
-        ScatterEntry* p = (ScatterEntry*)self->unk60;  // src: GUESS (low) current table pointer
+        ScatterEntry* p = (ScatterEntry*)self->potionEntries;  // src: GUESS (low) current table pointer
         ScatterEntry* curEnd;  // src: GUESS (medium) end of scatter table 1
         if (p) {
             base1 = p;
-            curEnd = p + self->unk44;
+            curEnd = p + self->potionCapacity;
         } else {
             curEnd = nullptr;
             base1 = nullptr;
@@ -579,14 +579,14 @@ uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
         temp.b = 0;
         if (cur1)
             temp = cur1->val;
-        BSTSet_std_uint64_t_SetAt(&self->unk98[8], &temp, &temp, &dummy);
+        BSTSet_std_uint64_t_SetAt(&self->queuedDeletes[8], &temp, &temp, &dummy);
         do {
             ++cur1;
         } while (cur1 < end1 && !cur1->next);
     }
 
     if (base1) {
-        uint32_t cap1 = self->unk44;  // src: GUESS (medium) capacity of table 1
+        uint32_t cap1 = self->potionCapacity;  // src: GUESS (medium) capacity of table 1
         if (cap1) {
             ScatterEntry** nextPtr = &base1->next;  // src: GUESS (medium) walks next-links of table 1
             do {
@@ -598,21 +598,21 @@ uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
                 nextPtr += 4;
             } while (cap1);
         }
-        void* freePtr = self->unk60;  // src: GUESS (medium) table 1 buffer to free
+        void* freePtr = self->potionEntries;  // src: GUESS (medium) table 1 buffer to free
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(freePtr, false);
-        self->unk60 = nullptr;
+        self->potionEntries = nullptr;
     }
-    *(uint64_t*)&self->unk44 = 0;
+    *(uint64_t*)&self->potionCapacity = 0;
     self->unk4C = 0;
 
     ScatterEntry* cur2 = nullptr;  // src: GUESS (medium) iterator over scatter table 2
     ScatterEntry* end2 = nullptr;  // src: GUESS (medium) end of scatter table 2
-    ScatterEntry* table2 = (ScatterEntry*)self->unk90;
+    ScatterEntry* table2 = (ScatterEntry*)self->poisonEntries;
     if (table2) {
         cur2 = table2;
-        end2 = table2 + self->unk74;
+        end2 = table2 + self->poisonCapacity;
         bool found = false;  // src: GUESS (medium) first occupied slot located
         while (cur2 < end2) {
             if (cur2->next) {
@@ -627,11 +627,11 @@ uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
 
     ScatterEntry* base2;  // src: GUESS (medium) start of scatter table 2 for freeing
     for (;;) {
-        ScatterEntry* p = (ScatterEntry*)self->unk90;  // src: GUESS (low) current table pointer
+        ScatterEntry* p = (ScatterEntry*)self->poisonEntries;  // src: GUESS (low) current table pointer
         ScatterEntry* curEnd;  // src: GUESS (medium) end of scatter table 2
         if (p) {
             base2 = p;
-            curEnd = p + self->unk74;
+            curEnd = p + self->poisonCapacity;
         } else {
             curEnd = nullptr;
             base2 = nullptr;
@@ -643,14 +643,14 @@ uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
         temp.b = 0;
         if (cur2)
             temp = cur2->val;
-        BSTSet_std_uint64_t_SetAt(&self->unk98[8], &temp, &temp, &dummy);
+        BSTSet_std_uint64_t_SetAt(&self->queuedDeletes[8], &temp, &temp, &dummy);
         do {
             ++cur2;
         } while (cur2 < end2 && !cur2->next);
     }
 
     if (base2) {
-        uint32_t cap2 = self->unk74;  // src: GUESS (medium) capacity of table 2
+        uint32_t cap2 = self->poisonCapacity;  // src: GUESS (medium) capacity of table 2
         if (cap2) {
             ScatterEntry** nextPtr = &base2->next;  // src: GUESS (medium) walks next-links of table 2
             do {
@@ -662,13 +662,13 @@ uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
                 nextPtr += 4;
             } while (cap2);
         }
-        void* freePtr = self->unk90;  // src: GUESS (medium) table 2 buffer to free
+        void* freePtr = self->poisonEntries;  // src: GUESS (medium) table 2 buffer to free
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(freePtr, false);
-        self->unk90 = nullptr;
+        self->poisonEntries = nullptr;
     }
-    *(uint64_t*)&self->unk74 = 0;
+    *(uint64_t*)&self->poisonCapacity = 0;
     self->unk7C = 0;
 
     uint32_t firstListCount = stream->ReadVarCount();  // src: GUESS (medium) entry count of first list
@@ -714,13 +714,13 @@ uint64_t BGSCreatedObjectManager::LoadGame(BGSLoadGameBuffer* stream /* src: GUE
 void BGSCreatedObjectManager::PerformQueuedDeletes() {
     SKD_FN(14063efc0);
     Struct_14063e910* self /* src: GUESS (high) */ = (Struct_14063e910*)this;
-    char* entryTable = (char*)self->unkC0;  // src: GUESS (high) (table pointer at +0xC0)
+    char* entryTable = (char*)self->queuedDeleteEntries;  // src: GUESS (high) (table pointer at +0xC0)
     char** cursor = 0;  // src: GUESS (medium) (iterator over live entries)
     unsigned long long tableEnd = 0;  // src: GUESS (medium) (end of table bytes)
     char** end;  // src: GUESS (medium) (one past last slot)
     if (entryTable) {
-        cursor = (char**)self->unkC0;
-        tableEnd = (unsigned long long)entryTable + 0x10ULL * self->unkA4;
+        cursor = (char**)self->queuedDeleteEntries;
+        tableEnd = (unsigned long long)entryTable + 0x10ULL * self->queuedDeleteCapacity;
         bool foundLive = false;  // src: GUESS (low) (scan for first non-null entry)
         do {
             if ((unsigned long long)cursor >= tableEnd) break;
@@ -729,7 +729,7 @@ void BGSCreatedObjectManager::PerformQueuedDeletes() {
             else
                 cursor += 2;
         } while (!foundLive);
-        end = (char**)(entryTable + 0x10ULL * self->unkA4);
+        end = (char**)(entryTable + 0x10ULL * self->queuedDeleteCapacity);
     } else {
         end = 0;
     }
@@ -742,9 +742,9 @@ void BGSCreatedObjectManager::PerformQueuedDeletes() {
             cursor += 2;
         } while ((unsigned long long)cursor < tableEnd && !cursor[1]);
     }
-    Struct_14063efc0_slot* slot = (Struct_14063efc0_slot*)self->unkC0;  // src: GUESS (medium) (walks the table to free buffers)
+    Struct_14063efc0_slot* slot = (Struct_14063efc0_slot*)self->queuedDeleteEntries;  // src: GUESS (medium) (walks the table to free buffers)
     if (slot) {
-        unsigned int remaining = self->unkA4;  // src: GUESS (high) (slot count)
+        unsigned int remaining = self->queuedDeleteCapacity;  // src: GUESS (high) (slot count)
         if (remaining) {
             do {
                 --remaining;
@@ -754,15 +754,15 @@ void BGSCreatedObjectManager::PerformQueuedDeletes() {
                 }
                 ++slot;
             } while (remaining);
-            slot = (Struct_14063efc0_slot*)self->unkC0;
+            slot = (Struct_14063efc0_slot*)self->queuedDeleteEntries;
         }
         // Memory manager singleton init guard, then free the array.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(slot, false);
-        self->unkC0 = 0;
+        self->queuedDeleteEntries = 0;
     }
-    *(u64*)&self->unkA4 = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
+    *(u64*)&self->queuedDeleteCapacity = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
     self->unkAC = 0;
 }
 
@@ -782,7 +782,7 @@ void BGSCreatedObjectManager::AddPoison(void* task__p, Struct_1406404d0* context
     SKD_FN(14063f320);
     Struct_14063e910* self = (Struct_14063e910*)this;
     Opaque_14063f320_task* task /* src: GUESS (low) */ = (Opaque_14063f320_task*)task__p;
-    LockGuard guard((volatile unsigned long*)&self->unkC8);  // src: GUESS (medium)
+    LockGuard guard((volatile unsigned long*)&self->lock);  // src: GUESS (medium)
     ((void (*)(void*, void*, void*, void*, char))MagicItemCreationHelpers_AddCreatedItem)(task, &self->poisons[0], context, (void*)MagicItemCreationHelpers_CreateNewPotion, 1);
 }
 
@@ -885,8 +885,8 @@ void BGSCreatedObjectManager::LoadCreatedObject(BGSLoadGameBuffer* buf /* src: G
                     goto mismatch;
             }
             void* holder = obj;  // src: GUESS (low) out-param for registration
-            BSTHashMap_Erase_41700((char*)&((Struct_14063e910*)this)->unk98[0], &holder);
-            sub_1406407e0(isPrimary ? (char*)&((Struct_14063e910*)this)->unk08 : (char*)&((Struct_14063e910*)this)->unk20, obj, val);
+            BSTHashMap_Erase_41700((char*)&((Struct_14063e910*)this)->queuedDeletes[0], &holder);
+            sub_1406407e0(isPrimary ? (char*)&((Struct_14063e910*)this)->weaponEnchantments : (char*)&((Struct_14063e910*)this)->armorEnchantments, obj, val);
             return;
         }
     mismatch:
@@ -896,7 +896,7 @@ void BGSCreatedObjectManager::LoadCreatedObject(BGSLoadGameBuffer* buf /* src: G
     BGSSaveLoadGame_ClearChanges(pSaveLoadGame, key);
     TESForm* created = MagicItemCreationHelpers_CreateNewEnchantment(&arr, isPrimary);  // src: GUESS (medium) newly created form
     created->SetFormID((unsigned)key, true);
-    sub_1406407e0(isPrimary ? (char*)&((Struct_14063e910*)this)->unk08 : (char*)&((Struct_14063e910*)this)->unk20, created, val);
+    sub_1406407e0(isPrimary ? (char*)&((Struct_14063e910*)this)->weaponEnchantments : (char*)&((Struct_14063e910*)this)->armorEnchantments, created, val);
 }
 
 // sub_14063e5f0  name: BGSCreatedObjectManager::~BGSCreatedObjectManager  // src: FO4_PDB (??1BGSCreatedObjectManager@@QEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.4, gap 6.2)

@@ -92,7 +92,7 @@ extern "C" char sub_1412086d0(BSPathBuilder* self, Struct_141207fd0* queryPos /*
         float a[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (low) edge point A
         float b[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (low) edge point B
         BSNavmesh_GetEdgeVertices_df7f0((char*)nav, tri, edge, a, b);
-        const unsigned short* e = (const unsigned short*)((Struct_1412086d0_unk28_el*)nav->unk28)[(unsigned long long)tri].unk00;  // src: GUESS (medium) triangle indices
+        const unsigned short* e = (const unsigned short*)((Struct_1412086d0_unk28_el*)nav->triangles)[(unsigned long long)tri].unk00;  // src: GUESS (medium) triangle indices
         const float* vertexA = Vtx((char*)nav, e[0]);  // src: GUESS (medium)
         const float* vertexB = Vtx((char*)nav, e[1]);  // src: GUESS (medium)
         const float* vertexC = Vtx((char*)nav, e[2]);  // src: GUESS (medium)
@@ -127,7 +127,7 @@ extern "C" char sub_1412086d0(BSPathBuilder* self, Struct_141207fd0* queryPos /*
     if (arr.size) {
         PathingRequest* owner = self->request;  // src: GUESS (medium)
         float ownerVal = owner->actorAttributes.radius;  // src: GUESS (low)
-        char* tris = (char*)nav->unk28;  // src: GUESS (medium) triangle table
+        char* tris = (char*)nav->triangles;  // src: GUESS (medium) triangle table
         const unsigned int* ent = (const unsigned int*)arr.data;  // src: GUESS (medium)
         for (u64 n = arr.size; n; --n, ++ent) {
             unsigned int t = *(const unsigned short*)ent;  // src: GUESS (medium)
@@ -153,7 +153,7 @@ extern "C" char sub_1412086d0(BSPathBuilder* self, Struct_141207fd0* queryPos /*
         return 0;
     }
     IPathBuilderTracker_Message(self->GetNullPathTracker(), "Found valid portal");
-    const unsigned short* e = (const unsigned short*)((Struct_1412086d0_unk28_el*)nav->unk28)[(unsigned long long)(unsigned short)found].unk00;  // src: GUESS (medium)
+    const unsigned short* e = (const unsigned short*)((Struct_1412086d0_unk28_el*)nav->triangles)[(unsigned long long)(unsigned short)found].unk00;  // src: GUESS (medium)
     float p[3];  // src: GUESS (medium) point built from the chosen triangle
     const float* vertexA = Vtx((char*)nav, e[0]);  // src: GUESS (medium)
     p[0] = vertexA[0];

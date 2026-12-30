@@ -12,13 +12,13 @@
 struct Struct_141328320 {
     void* unk00;                              // 00
     unsigned char _pad_8[0x21FB0];
-    unsigned char unk21FB8[4208];             // 21FB8
-    void* unk23028;                           // 23028
-    unsigned char unk23030[8];                // 23030
+    unsigned char jsonWriter[4208];           // 21FB8  // src: GUESS (confidence: medium) (a JSON writer is built here, destructors clear its text buffers)
+    void* callback;                           // 23028  // src: GUESS (confidence: medium) (constructors store the handed over handler here, destructors release it)
+    unsigned char callbackDeleter[8];         // 23030  // src: GUESS (confidence: medium) (function called with the callback before that is set to null)
 };
 
 static_assert(sizeof(Struct_141328320) == 0x23038, "Struct_141328320 layout");
 static_assert(offsetof(Struct_141328320, unk00) == 0x00, "Struct_141328320 layout");
-static_assert(offsetof(Struct_141328320, unk21FB8) == 0x21FB8, "Struct_141328320 layout");
-static_assert(offsetof(Struct_141328320, unk23028) == 0x23028, "Struct_141328320 layout");
-static_assert(offsetof(Struct_141328320, unk23030) == 0x23030, "Struct_141328320 layout");
+static_assert(offsetof(Struct_141328320, jsonWriter) == 0x21FB8, "Struct_141328320 layout");
+static_assert(offsetof(Struct_141328320, callback) == 0x23028, "Struct_141328320 layout");
+static_assert(offsetof(Struct_141328320, callbackDeleter) == 0x23030, "Struct_141328320 layout");

@@ -54,18 +54,18 @@ extern "C" long long* sub_140d93fc0(GFxEditTextCharacter* self, GASEnvironment* 
     long long copy;
     Struct_140d93fc0_v12* stringNode;
     if (wantHtml) {
-        Struct_140d93fc0* unk170 = (Struct_140d93fc0*)self->unk170;
+        Struct_140d93fc0* unk170 = (Struct_140d93fc0*)self->styleSheetHolder;
         if (unk170 && unk170->unk00) {
             GASStringNode* emptyNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
                 ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->stringManager,
-                (char*)((self->unk168 & 0xFFFFFFFFFFFFFFFCull) + 0xC),
-                *(unsigned long long*)(self->unk168 & 0xFFFFFFFFFFFFFFFCull) & 0x7FFFFFFFFFFFFFFFull);
+                (char*)((self->originalText & 0xFFFFFFFFFFFFFFFCull) + 0xC),
+                *(unsigned long long*)(self->originalText & 0xFFFFFFFFFFFFFFFCull) & 0x7FFFFFFFFFFFFFFFull);
             environment->__vftable = emptyNode;
             ++emptyNode->RefCount;
             return (long long*)environment;
         }
-        char htmlFlag = *(unsigned char*)&self->unk160 >> 1;
-        long long unk118 = (long long)self->unk118;
+        char htmlFlag = *(unsigned char*)&self->textFieldFlags >> 1;
+        long long unk118 = (long long)self->textDocView;
         if ((htmlFlag & 1) != 0) {
             long long* html = (long long*)GFxTextDocView_GetHtml(unk118, &htmlHandle);
             stringNode = (Struct_140d93fc0_v12*)GASStringManager_CreateStringNode_0a130(
@@ -84,7 +84,7 @@ extern "C" long long* sub_140d93fc0(GFxEditTextCharacter* self, GASEnvironment* 
             copy = textHandle;
         }
     } else {
-        Struct_140d9e690* text = GFxTextDocView_GetText((long long)self->unk118, &textLength);
+        Struct_140d9e690* text = GFxTextDocView_GetText((long long)self->textDocView, &textLength);
         stringNode = (Struct_140d93fc0_v12*)GASStringManager_CreateStringNode_0a130(
             ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->stringManager,
             (char*)(((long long)text->unk00 & 0xFFFFFFFFFFFFFFFCull) + 0xC),

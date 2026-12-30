@@ -10,10 +10,10 @@ extern "C" __int64 LoadOrderBox_SwapLastTwoEntries(LoadOrderBox* p);  // 141602c
 extern "C" __int64 sub_1415f72d0(LoadOrder* self /* src: GUESS (high) */, char flag /* src: GUESS (medium) */) {
     s64 retval;  // src: GUESS (low) uninitialised fall-through value, kept as-is
     if (flag)
-        return I_detailsPage_StepToPrevIndex(self->unk98);
-    if ((char)self->unk88)
+        return I_detailsPage_StepToPrevIndex(self->descriptionBox);
+    if ((char)self->isMovingEntry)
         return LoadOrderBox_SwapLastTwoEntries(self->loadOrderBox);
-    if (self->unk70 == 0) {
+    if (self->focusedPart == 0) {
         self->loadOrderBox->UpdateFocusIndex();
         return self->RefreshModStateTags();
     }

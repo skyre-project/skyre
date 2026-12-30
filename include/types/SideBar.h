@@ -60,32 +60,32 @@ struct SideBar : public UI_page {
 
     // flat union member was: const SideBar_vtbl* vtbl;                     // classhdr: vtable access
 
-    MenuPageHost* unk60;                      // 60  (retail code: MenuPageHost)
-    void* unk68;                              // 68
-    void* unk70;                              // 70
-    uint64_t unk78;                           // 78  std::uint64_t
-    float unk80;                              // 80
-    float unk84;                              // 84
-    float unk88;                              // 88
-    int32_t unk8C;                            // 8C  std::int32_t
-    float unk90;                              // 90
-    int32_t unk94;                            // 94  std::int32_t
-    uint32_t unk98;                           // 98  std::uint32_t
-    int32_t unk9C;                            // 9C  std::int32_t
-    float unkA0;                              // A0
-    float unkA4;                              // A4
-    void* unkA8;                              // A8
-    UI_image* unkB0;                          // B0  (retail code: UI_image)
-    UI_image* unkB8;                          // B8  (retail code: UI_image)
-    int32_t unkC0;                            // C0  std::int32_t
-    int32_t unkC4;                            // C4  std::int32_t
-    int32_t unkC8;                            // C8  std::int32_t
+    MenuPageHost* pageHost;                   // 60  (retail code: MenuPageHost)  // src: GUESS (confidence: medium) (the page host given at setup, used to navigate between pages)
+    void* itemsBegin;                         // 68  // src: GUESS (confidence: medium) (start of the vector of side bar entries)
+    void* itemsEnd;                           // 70  // src: GUESS (confidence: medium) (end of the entry vector, entry count comes from it)
+    uint64_t itemsCapacityEnd;                // 78  std::uint64_t  // src: GUESS (confidence: medium) (end of the entry buffer, gives its size when freed)
+    float scrollOffset;                       // 80  // src: GUESS (confidence: medium) (current animated scroll position, added to the list top)
+    float scrollFrom;                         // 84  // src: GUESS (confidence: medium) (position the scroll animation starts from)
+    float scrollTo;                           // 88  // src: GUESS (confidence: medium) (target position of the scroll animation)
+    int32_t scrollCurve;                      // 8C  std::int32_t  // src: GUESS (confidence: medium) (easing kind of the scroll tween, one or three)
+    float scrollDuration;                     // 90  // src: GUESS (confidence: medium) (seconds the scroll animation takes, a quarter second)
+    int32_t scrollElapsed;                    // 94  std::int32_t  // src: GUESS (confidence: medium) (time run in the scroll tween, zeroed at each start)
+    uint32_t scrollDelay;                     // 98  std::uint32_t  // src: GUESS (confidence: low) (last member of the scroll tween, always cleared with it)
+    int32_t selectedIndex;                    // 9C  std::int32_t  // src: GUESS (confidence: medium) (index of the focused entry, drawn larger and opened on accept)
+    float itemSpacing;                        // A0  // src: GUESS (confidence: medium) (distance between two entries, multiplied by the index)
+    float listTop;                            // A4  // src: GUESS (confidence: medium) (base height of the list before the scroll offset)
+    void* backgroundImage;                    // A8  // src: GUESS (confidence: medium) (image stretched over the full screen, drawn first)
+    UI_image* panelImage;                     // B0  (retail code: UI_image)  // src: GUESS (confidence: medium) (bordered image behind the side bar, as wide as the bar)
+    UI_image* dividerImage;                   // B8  (retail code: UI_image)  // src: GUESS (confidence: medium) (thin line drawn between the first entries and the rest)
+    int32_t hiddenBeforeSelected;             // C0  std::int32_t  // src: GUESS (confidence: medium) (count of hidden entries up to the selected one)
+    int32_t dividerRow;                       // C4  std::int32_t  // src: GUESS (confidence: medium) (visible entries among the first nine, places the divider line)
+    int32_t hiddenCount;                      // C8  std::int32_t  // src: GUESS (confidence: medium) (count of hidden entries, subtracted from the total when scrolling)
     unsigned char _pad_CC[0x4];
-    uint64_t unkD0;                           // D0  std::uint64_t
-    uint64_t unkD8;                           // D8  std::uint64_t
+    uint64_t hiddenNamesBegin;                // D0  std::uint64_t  // src: GUESS (confidence: medium) (start of the string vector of entry names to hide)
+    uint64_t hiddenNamesEnd;                  // D8  std::uint64_t  // src: GUESS (confidence: medium) (end of the string vector of entry names to hide)
     uint64_t unkE0;                           // E0  std::uint64_t
-    void* unkE8;                              // E8
-    UI_element* unkF0;                        // F0  (retail code: UI_element)
+    void* upArrow;                            // E8  // src: GUESS (confidence: medium) (arrow that moves to the previous entry)
+    UI_element* downArrow;                    // F0  (retail code: UI_element)  // src: GUESS (confidence: medium) (arrow that moves to the next entry)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void UpdateFocus(Struct_1415fad30* focusEntry /* src: GUESS (medium) */); // sub_1415fad30
@@ -111,36 +111,36 @@ static_assert(offsetof(SideBar, left) == 0x0C, "SideBar layout");
 static_assert(offsetof(SideBar, top) == 0x10, "SideBar layout");
 static_assert(offsetof(SideBar, right) == 0x14, "SideBar layout");
 static_assert(offsetof(SideBar, bottom) == 0x18, "SideBar layout");
-static_assert(offsetof(SideBar, unk20) == 0x20, "SideBar layout");
+static_assert(offsetof(SideBar, viewport) == 0x20, "SideBar layout");
 static_assert(offsetof(SideBar, unk28) == 0x28, "SideBar layout");
 static_assert(offsetof(SideBar, button3) == 0x30, "SideBar layout");
 static_assert(offsetof(SideBar, childrenBegin) == 0x38, "SideBar layout");
 static_assert(offsetof(SideBar, childrenEnd) == 0x40, "SideBar layout");
 static_assert(offsetof(SideBar, childrenCapacityEnd) == 0x48, "SideBar layout");
 static_assert(offsetof(SideBar, unk50) == 0x50, "SideBar layout");
-static_assert(offsetof(SideBar, unk58) == 0x58, "SideBar layout");
-static_assert(offsetof(SideBar, unk60) == 0x60, "SideBar layout");
-static_assert(offsetof(SideBar, unk68) == 0x68, "SideBar layout");
-static_assert(offsetof(SideBar, unk70) == 0x70, "SideBar layout");
-static_assert(offsetof(SideBar, unk78) == 0x78, "SideBar layout");
-static_assert(offsetof(SideBar, unk80) == 0x80, "SideBar layout");
-static_assert(offsetof(SideBar, unk84) == 0x84, "SideBar layout");
-static_assert(offsetof(SideBar, unk88) == 0x88, "SideBar layout");
-static_assert(offsetof(SideBar, unk8C) == 0x8C, "SideBar layout");
-static_assert(offsetof(SideBar, unk90) == 0x90, "SideBar layout");
-static_assert(offsetof(SideBar, unk94) == 0x94, "SideBar layout");
-static_assert(offsetof(SideBar, unk98) == 0x98, "SideBar layout");
-static_assert(offsetof(SideBar, unk9C) == 0x9C, "SideBar layout");
-static_assert(offsetof(SideBar, unkA0) == 0xA0, "SideBar layout");
-static_assert(offsetof(SideBar, unkA4) == 0xA4, "SideBar layout");
-static_assert(offsetof(SideBar, unkA8) == 0xA8, "SideBar layout");
-static_assert(offsetof(SideBar, unkB0) == 0xB0, "SideBar layout");
-static_assert(offsetof(SideBar, unkB8) == 0xB8, "SideBar layout");
-static_assert(offsetof(SideBar, unkC0) == 0xC0, "SideBar layout");
-static_assert(offsetof(SideBar, unkC4) == 0xC4, "SideBar layout");
-static_assert(offsetof(SideBar, unkC8) == 0xC8, "SideBar layout");
-static_assert(offsetof(SideBar, unkD0) == 0xD0, "SideBar layout");
-static_assert(offsetof(SideBar, unkD8) == 0xD8, "SideBar layout");
+static_assert(offsetof(SideBar, bottomBar) == 0x58, "SideBar layout");
+static_assert(offsetof(SideBar, pageHost) == 0x60, "SideBar layout");
+static_assert(offsetof(SideBar, itemsBegin) == 0x68, "SideBar layout");
+static_assert(offsetof(SideBar, itemsEnd) == 0x70, "SideBar layout");
+static_assert(offsetof(SideBar, itemsCapacityEnd) == 0x78, "SideBar layout");
+static_assert(offsetof(SideBar, scrollOffset) == 0x80, "SideBar layout");
+static_assert(offsetof(SideBar, scrollFrom) == 0x84, "SideBar layout");
+static_assert(offsetof(SideBar, scrollTo) == 0x88, "SideBar layout");
+static_assert(offsetof(SideBar, scrollCurve) == 0x8C, "SideBar layout");
+static_assert(offsetof(SideBar, scrollDuration) == 0x90, "SideBar layout");
+static_assert(offsetof(SideBar, scrollElapsed) == 0x94, "SideBar layout");
+static_assert(offsetof(SideBar, scrollDelay) == 0x98, "SideBar layout");
+static_assert(offsetof(SideBar, selectedIndex) == 0x9C, "SideBar layout");
+static_assert(offsetof(SideBar, itemSpacing) == 0xA0, "SideBar layout");
+static_assert(offsetof(SideBar, listTop) == 0xA4, "SideBar layout");
+static_assert(offsetof(SideBar, backgroundImage) == 0xA8, "SideBar layout");
+static_assert(offsetof(SideBar, panelImage) == 0xB0, "SideBar layout");
+static_assert(offsetof(SideBar, dividerImage) == 0xB8, "SideBar layout");
+static_assert(offsetof(SideBar, hiddenBeforeSelected) == 0xC0, "SideBar layout");
+static_assert(offsetof(SideBar, dividerRow) == 0xC4, "SideBar layout");
+static_assert(offsetof(SideBar, hiddenCount) == 0xC8, "SideBar layout");
+static_assert(offsetof(SideBar, hiddenNamesBegin) == 0xD0, "SideBar layout");
+static_assert(offsetof(SideBar, hiddenNamesEnd) == 0xD8, "SideBar layout");
 static_assert(offsetof(SideBar, unkE0) == 0xE0, "SideBar layout");
-static_assert(offsetof(SideBar, unkE8) == 0xE8, "SideBar layout");
-static_assert(offsetof(SideBar, unkF0) == 0xF0, "SideBar layout");
+static_assert(offsetof(SideBar, upArrow) == 0xE8, "SideBar layout");
+static_assert(offsetof(SideBar, downArrow) == 0xF0, "SideBar layout");

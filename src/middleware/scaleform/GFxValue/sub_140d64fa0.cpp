@@ -69,12 +69,12 @@ extern "C" char sub_140d64fa0(GFxSprite* self, GFxSprite* poldChar, Struct_140d3
         (*(int (**)(void*))((Struct_140d64fa0_unk98*)poldChar->unk98)->unk10)(&poldChar->unk98) == 2) {
         ch = ((Struct_140d64fa0_unk98_b*)(GASObjectInterface_ToSprite_14810(&poldChar->unk98)))->flags;
         GFxSprite* newSprite = GASObjectInterface_ToSprite_14810(&pnewChar->unk98);
-        unk348 = newSprite->unk348;
+        unk348 = newSprite->frameFlags;
         if (ch & 0x20)
             newFlags = unk348 | 0x20;
         else
             newFlags = unk348 & 0xDF;
-        newSprite->unk348 = newFlags;
+        newSprite->frameFlags = newFlags;
         Struct_140d64fa0_v10* oldHandlers = (Struct_140d64fa0_v10*)((Struct_140d64fa0_unk98_b*)(GASObjectInterface_ToSprite_14810(&poldChar->unk98)))->pFilters;
         if (oldHandlers) {
             if (oldHandlers->hasTempFilter) {

@@ -14,15 +14,15 @@ extern "C" long long hkMemoryAllocator_SizedHeaderFree(void* alloc, void* p);  /
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14112b220(hkpMoppCodeGenerator* self) {
-    unsigned int allocBytes = 2 * (unsigned int)self->unk10;
+    unsigned int allocBytes = 2 * (unsigned int)self->bufferSize;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     char* newBuf = (char*)hkMemoryRouter_easyAlloc((void**)Value->heap, allocBytes);
-    hkString_memSet(newBuf, (char*)0xCD, (char*)(uintptr_t)(unsigned int)self->unk10);
-    hkString_memCpy(newBuf + self->unk10, (char*)self->unk18, (char*)(intptr_t)self->unk10);
-    char* text = (char*)self->unk18;
-    self->unk10 *= 2;
+    hkString_memSet(newBuf, (char*)0xCD, (char*)(uintptr_t)(unsigned int)self->bufferSize);
+    hkString_memCpy(newBuf + self->bufferSize, (char*)self->codeBuffer, (char*)(intptr_t)self->bufferSize);
+    char* text = (char*)self->codeBuffer;
+    self->bufferSize *= 2;
     hkMemoryRouter* Value2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     long long result = hkMemoryAllocator_SizedHeaderFree(Value2->heap, text);
-    self->unk18 = newBuf;
+    self->codeBuffer = newBuf;
     return result;
 }

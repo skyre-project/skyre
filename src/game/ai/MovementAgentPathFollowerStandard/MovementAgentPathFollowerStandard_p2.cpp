@@ -407,7 +407,7 @@ struct Blk {
 void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src: GUESS (medium) */, float* turnRecord /* src: GUESS (medium) */) {
     SKD_FN(1411cd150);
     MovementAgentPathFollowerStandard* follower = this;
-    LockGuard guard(((char*)&follower->unkF8));
+    LockGuard guard(((char*)&follower->lastPointOnPathY));
 
     if (!follower->registerInterface)
         return;
@@ -425,7 +425,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
     ownerObj->DoGetLocation((clib::NiPoint3*)cur);
     ownerObj = (IMovementState*)((Struct_1411cd150_a1_b*)follower)[-1].owner;
     int flag88 = ownerObj->DoGetCharacterState();  // src: GUESS (low) mode flag from owner
-    float* cursor = &follower->unkE8;  // src: GUESS (medium) path cursor
+    float* cursor = &follower->lastMovementEulerX;  // src: GUESS (medium) path cursor
     if (flag88)
         BSPathingSolution_FindClosestPointOnPath(*pathPtrAddr, cur, *cursor, cursor, ((Struct_1411cd150_a1_2*)follower)->closestPoint);
     else
@@ -439,7 +439,7 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
     }
 
     alignas(16) char req[0x50];  // src: GUESS (high) follow request buffer
-    PathFollowerStateUpdateData_ctor(req, (long long*)&follower->registerInterface, pathPtrAddr, *(void**)&((Struct_1411cd150_a1_b*)follower)[-1].owner, *(char**)&follower->unkF0, ((Struct_1411cd150_a1_2*)follower)->closestPoint, clampedCursor, *deltaTime);
+    PathFollowerStateUpdateData_ctor(req, (long long*)&follower->registerInterface, pathPtrAddr, *(void**)&((Struct_1411cd150_a1_b*)follower)[-1].owner, *(char**)&follower->lastMovementEulerZ, ((Struct_1411cd150_a1_2*)follower)->closestPoint, clampedCursor, *deltaTime);
 
     const float zero = 0.0f;  // src: GUESS (high) constant 0
     for (;;) {
@@ -529,11 +529,11 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
             if (!MovementAgentPathFollowerStandard_ShouldRotateAtGoal(agent))
                 goto label69;
             {
-                char* mgr = (*(char**)&follower->unkF0);  // src: GUESS (medium) animation manager
+                char* mgr = (*(char**)&follower->lastMovementEulerZ);  // src: GUESS (medium) animation manager
                 bool ok = mgr != 0;  // src: GUESS (low) manager present
                 if (mgr) {
                     IMovementSelectIdle* selectIdle = (IMovementSelectIdle*)((char* (*)(char*, void*))(*(const MovementControllerAI_vtbl**)mgr)->GetInterface_3)(mgr, IMovementSelectIdle_TypeString);  // src: GUESS (low) first lookup
-                    char* mgr2 = (*(char**)&follower->unkF0);  // src: GUESS (low) manager reloaded
+                    char* mgr2 = (*(char**)&follower->lastMovementEulerZ);  // src: GUESS (low) manager reloaded
                     Opaque_1411cd150_v22* stateInterface = (Opaque_1411cd150_v22*)((char* (*)(char*, void*))(*(const MovementControllerAI_vtbl**)mgr2)->GetInterface_3)(mgr2, MovementManager_CurrentMovementStateInterfaceName);  // src: GUESS (low) second lookup
                     if (!selectIdle || !stateInterface)
                         goto label76;
@@ -600,16 +600,16 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
             MovementAgentPathFollowerStandard_PlayActionAtNode(agent, req, ((MovementPathRecord*)agent->path)->pathNodes.size - 1);
             Struct_1411cd150_p* p = (Struct_1411cd150_p*)*pathPtrAddr;  // src: GUESS (medium) current path
             if (p->hasPathAction) {
-                PathFollower_SetTargetLocation((char*)&follower->unk88, req, (char*)&(*(unsigned int*)&follower->goalReachedFunctor), zero, (unsigned long long)&follower->parameterReachedFunctorParameter);
+                PathFollower_SetTargetLocation((char*)&follower->followerState, req, (char*)&(*(unsigned int*)&follower->goalReachedFunctor), zero, (unsigned long long)&follower->parameterReachedFunctorParameter);
                 *(unsigned int*)&follower->lastParameter = 9;
-                follower->storedIdle = &follower->unk88;
+                follower->storedIdle = &follower->followerState;
             } else if (p->nodeIndex == p->nodeCount - 1) {
                 *(unsigned int*)&follower->lastParameter = 0xc;
                 follower->storedIdle = nullptr;
             } else {
-                PathFollower_SetTargetLocation((char*)&follower->unk88, req, (char*)&(*(unsigned int*)&follower->goalReachedFunctor), zero, (unsigned long long)&follower->parameterReachedFunctorParameter);
+                PathFollower_SetTargetLocation((char*)&follower->followerState, req, (char*)&(*(unsigned int*)&follower->goalReachedFunctor), zero, (unsigned long long)&follower->parameterReachedFunctorParameter);
                 *(unsigned int*)&follower->lastParameter = 0xb;
-                follower->storedIdle = &follower->unk88;
+                follower->storedIdle = &follower->followerState;
             }
             continue;
         }
@@ -682,18 +682,18 @@ void MovementAgentPathFollowerStandard::UpdateSmallDelta(float* deltaTime /* src
         continue;
     label69: {
         float f = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(agent);  // src: GUESS (low) distance value
-        PathFollower_SetTargetLocation((char*)&follower->unk88, req, (char*)&(*(unsigned int*)&follower->goalReachedFunctor), f, (unsigned long long)&follower->parameterReachedFunctorParameter);
+        PathFollower_SetTargetLocation((char*)&follower->followerState, req, (char*)&(*(unsigned int*)&follower->goalReachedFunctor), f, (unsigned long long)&follower->parameterReachedFunctorParameter);
         *(unsigned int*)&follower->lastParameter = 0xa;
-        follower->storedIdle = &follower->unk88;
+        follower->storedIdle = &follower->followerState;
     }
         continue;
     label76:
         MovementAgentPathFollowerStandard_StartRotatingTowardsGoal((char*)agent);
         continue;
     label78:
-        PathFollower_SetTargetLocation((char*)&follower->unk88, req, (char*)&(*(unsigned int*)&follower->goalReachedFunctor), zero, (unsigned long long)&follower->parameterReachedFunctorParameter);
+        PathFollower_SetTargetLocation((char*)&follower->followerState, req, (char*)&(*(unsigned int*)&follower->goalReachedFunctor), zero, (unsigned long long)&follower->parameterReachedFunctorParameter);
         *(unsigned int*)&follower->lastParameter = 8;
-        follower->storedIdle = &follower->unk88;
+        follower->storedIdle = &follower->followerState;
         continue;
     }
 
@@ -701,7 +701,7 @@ done:
     if (!(zero >= turnRecord[0])) {
         (*(unsigned int*)&follower->goalReachedFunctor) = ((unsigned int*)turnRecord)[1];
         (((Struct_1411cd150_a1_2*)follower)->turnDeltaY) = ((unsigned int*)turnRecord)[2];
-        follower->unkD8 = ((unsigned int*)turnRecord)[3];
+        follower->goalReachedParameter = ((unsigned int*)turnRecord)[3];
     }
     PathFollowerStateUpdateData_dtor(req);
 }
@@ -711,7 +711,7 @@ done:
 void MovementAgentPathFollowerStandard::ClearPath() {
     SKD_FN(1411ce290);
     MovementAgentPathFollowerStandard* self = this;
-    LockGuard_1411ce290 g((char*)&(*(unsigned char(*)[8])(&self->unkF0)));  // src: GUESS (medium) (scoped write lock on +0xF0)
+    LockGuard_1411ce290 g((char*)&(*(unsigned char(*)[8])(&self->lastMovementEulerZ)));  // src: GUESS (medium) (scoped write lock on +0xF0)
     Struct_1411ce290_refA* refA = (Struct_1411ce290_refA*)(*(void**)&self->lastParameter);  // src: GUESS (medium) (ref object at +0x100)
     if (refA) {
         (*(void**)&self->lastParameter) = 0;
@@ -728,7 +728,7 @@ void MovementAgentPathFollowerStandard::ClearPath() {
         }
     }
     (*(int*)&self->stoppedMovingFunctor) = 0;
-    switch ((*(int*)&self->unkF8)) {
+    switch ((*(int*)&self->lastPointOnPathY)) {
     case 1:
     case 3:
     case 4:
@@ -745,10 +745,10 @@ void MovementAgentPathFollowerStandard::ClearPath() {
     case 0xF:
         MovementAgentPathFollowerStandard_FlushStoredIdle((MovementAgentPathFollowerStandard*)((char*)self - 0x20));
     LABEL_9:
-        *(int*)&self->unkF8 = 9;
+        *(int*)&self->lastPointOnPathY = 9;
         break;
     case 0xC:
-        *(int*)&self->unkF8 = 0;
+        *(int*)&self->lastPointOnPathY = 0;
         break;
     default:
         break;
@@ -763,8 +763,8 @@ unsigned int MovementAgentPathFollowerStandard::GetCurrentGoalAngle(NiPoint3* po
     MovementAgentPathFollowerStandard* pathFollowerStandard = this;
     unsigned char v;
     {
-        LockGuard_1411ce6f0 g((unsigned*)&pathFollowerStandard->unkE8);
-        v = MovementAgentPathFollowerStandard_TryComputeTargetAngles((char*)pathFollowerStandard - 0x28, (*(char**)&pathFollowerStandard->unkF8) + 0x58, NiPoint3_ZERO, point);
+        LockGuard_1411ce6f0 g((unsigned*)&pathFollowerStandard->lastMovementEulerX);
+        v = MovementAgentPathFollowerStandard_TryComputeTargetAngles((char*)pathFollowerStandard - 0x28, (*(char**)&pathFollowerStandard->lastPointOnPathY) + 0x58, NiPoint3_ZERO, point);
     }
     return (unsigned int)(unsigned char)(v);
 }

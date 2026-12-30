@@ -50,7 +50,7 @@ extern "C" int64_t sub_140d157e0(Struct_140d157e0_a1* object /* src: GUESS (low)
         GASValue_DropRefs(unk08);
     unk08->T = 5;
     Struct_140d157e0_result* result = (Struct_140d157e0_result*)unkF0->functionText;
-    unk08->unk08 = result;
+    unk08->payload = result;
     ++result->refCount;
     return (int64_t)result;
 }

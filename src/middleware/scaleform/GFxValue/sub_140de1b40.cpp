@@ -31,20 +31,20 @@ extern "C" void sub_140de1b40(Struct_140ddd240* objectBase /* src: GUESS (medium
             do {
                 Struct_140d87100* childRef = (Struct_140d87100*)((char**)(*(char**)(objectBase->unk140)))[i];
                 if (childRef) {
-                    if ((--childRef->unk10) & 0x3FFFFFF) {
+                    if ((--childRef->refCount) & 0x3FFFFFF) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)childRef);
                     } else {
                         GRefCountCollector_323_RemoveFromRoots(collector, (char*)childRef);
-                        childRef->unk10 = childRef->unk10 | 0x4000000u;
-                        unsigned f = childRef->unk10;
+                        childRef->refCount = childRef->refCount | 0x4000000u;
+                        unsigned f = childRef->refCount;
                         if (((f >> 0x1B) & 1) == 0) {
                             Struct_140d87100* rcx = (Struct_140d87100*)(char*)collector->pLastPtr->pNext;
-                            childRef->unk18 = rcx->unk18;
-                            childRef->unk08 = rcx;
-                            rcx->unk18 = childRef;
+                            childRef->prev = rcx->prev;
+                            childRef->next = rcx;
+                            rcx->prev = childRef;
                             *(char**)&collector->pLastPtr->pNext = (char*)childRef;
                             collector->pLastPtr = (GRefCountBaseGC_323*)childRef;
-                            childRef->unk10 |= 0x8000000u;
+                            childRef->refCount |= 0x8000000u;
                         }
                     }
                 }

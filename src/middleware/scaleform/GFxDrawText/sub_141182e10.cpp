@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_141182e10_state) == 0x1C5, "Struct_141182e10_state l
 }
 
 extern "C" unsigned long long sub_141182e10(GFxDrawTextImpl* owner /* src: GUESS (high) */) {
-    const int mode = ((((struct Struct_141182e10_state*)owner->unk18)->unk1C4 >> 2) & 3) - 2;
+    const int mode = ((((struct Struct_141182e10_state*)owner->docView)->unk1C4 >> 2) & 3) - 2;
     if (mode == 0)
         return 2;
     if (mode == 1)

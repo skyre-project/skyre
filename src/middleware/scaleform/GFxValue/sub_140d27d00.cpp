@@ -30,7 +30,7 @@ extern "C" char sub_140d27d00(GASGlobalObject* self, void* stringContext, long l
     GASValue_DropRefs((unsigned char*)out);
     if (unk558) {
         out->T = 2;
-        *(unsigned char*)&out->unk08 = (unk558 == 1);
+        *(unsigned char*)&out->payload = (unk558 == 1);
         return 1;
     } else {
         out->T = 0;

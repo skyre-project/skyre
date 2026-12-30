@@ -24,12 +24,12 @@ extern "C" char sub_140dae6b0(Struct_140d0fdd0* objectBase /* src: GUESS (medium
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)objectBase, collector);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->unk70, (char*)collector);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->unk88, (char*)collector);
-    Struct_140dae6b0_holder* holder = (Struct_140dae6b0_holder*)objectBase->unkA0;
+    Struct_140dae6b0_holder* holder = (Struct_140dae6b0_holder*)objectBase->childObjects;
     if (holder) {
         unsigned long long n = holder->unk08;
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
-                Struct_140dae5f0* b = (Struct_140dae5f0*)((char**)(*(char**)(objectBase->unkA0)))[i];
+                Struct_140dae5f0* b = (Struct_140dae5f0*)((char**)(*(char**)(objectBase->childObjects)))[i];
                 if (b) {
                     --b->unk10;
                     if (b->unk10 & 0x3ffffff) {

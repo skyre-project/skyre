@@ -2,5 +2,5 @@
 #include "types/UI_ScrollingList.h"
 
 extern "C" void sub_14161b380(UI_ScrollingList* self, float b) {
-    self->unk84 = b;
+    self->originX = b;
 }

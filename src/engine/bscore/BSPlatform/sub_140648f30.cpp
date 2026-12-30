@@ -29,21 +29,21 @@ struct Functor {
 
 extern "C" unsigned int sub_140648f30(Struct_140648d70* self /* src: GUESS (medium) */, long long param2 /* src: GUESS (low) */, Struct_140648f30_other* other /* src: GUESS (medium) */) {
     unsigned int initStatus = 1;  // src: GUESS (low) 1 = already initialised
-    if (self->unkC8 == -1) {
+    if (self->queryHandle == -1) {
         // first call: set up the lazy handle and resolve it through the manager
         CancelContentUpdates(self);
-        CallableFunction_assign_const_CallableFunction(&self->unk08[0], other);
+        CallableFunction_assign_const_CallableFunction(&self->queryCallbackStorage[0], other);
         Functor f;  // src: GUESS (low)
         f.vt = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable_2;
         f.self = &f;
         long long handle = BSPlatform_BSBethesdaPlatform_SearchContentList(g_pBSPlatform_BSBethesdaPlatform, param2, &f);  // src: GUESS (medium)
-        self->unkC8 = handle;
+        self->queryHandle = handle;
         if (handle == -1) {
-            char* holder = (char*)self->unk40;  // src: GUESS (medium)
+            char* holder = (char*)self->queryCallback;  // src: GUESS (medium)
             if (holder) {
                 // release holder; flag tells it whether it is the inline slot at self+8
-                (*(void (**)(void*, bool))(*(char**)holder + 0x20))(holder, holder != (char*)&self->unk08[0]);
-                self->unk40 = 0;
+                (*(void (**)(void*, bool))(*(char**)holder + 0x20))(holder, holder != (char*)&self->queryCallbackStorage[0]);
+                self->queryCallback = 0;
             }
             initStatus = 4;
         } else {

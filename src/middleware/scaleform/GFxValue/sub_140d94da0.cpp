@@ -55,18 +55,18 @@ extern "C" bool GASValue_ToBool(char* operand, GASEnvironment* environment);  //
 extern "C" bool sub_140d94da0(GFxEditTextCharacter* self) {
     if (!((unsigned char (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetVisible)((char*)self))
         return false;
-    Struct_140d8f0a0* r = (Struct_140d8f0a0*)self->unk118;
+    Struct_140d8f0a0* r = (Struct_140d8f0a0*)self->textDocView;
     Struct_140d8f7e0* c = r->unk180;
     unsigned int t;
     if (c)
         t = c->unk88;
     else
-        t = (((Struct_140d94da0_unk110*)self->unk110)->flags) >> 3;
+        t = (((Struct_140d94da0_unk110*)self->textDefinition)->flags) >> 3;
     if (t & 1)
         return false;
-    unsigned int characterFlags = *(unsigned int*)&self->unkE8;
+    unsigned int characterFlags = *(unsigned int*)&self->stateFlags;
     if ((characterFlags & 0x60) == 0) {
-        GFxValueStorage* unkA8 = (GFxValueStorage*)self->unkA8;
+        GFxValueStorage* unkA8 = (GFxValueStorage*)self->prototype;
         if (unkA8) {
             char buffer[40];
             buffer[0] = 0;
@@ -83,7 +83,7 @@ extern "C" bool sub_140d94da0(GFxEditTextCharacter* self) {
                 return result;
             }
             GASValue_dtor(buffer);
-            characterFlags = *(unsigned int*)&self->unkE8;
+            characterFlags = *(unsigned int*)&self->stateFlags;
         }
     }
     unsigned int tabFlags = characterFlags & 0x60;

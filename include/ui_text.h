@@ -25,7 +25,7 @@ __forceinline void SetFontSize(UI_Text* text, float size) {
 
 // unkE0: the text is first converted to the second string (unk78), which is then the one that is shown.
 __forceinline const char* ShownText(const UI_Text* text) {
-    return ((const msvc::String*)(text->unkE0 ? &text->unk78 : &text->unk58))->Data();
+    return ((const msvc::String*)(text->isUpperCase ? &text->upperText : &text->plainText))->Data();
 }
 
 }  // namespace ui

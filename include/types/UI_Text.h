@@ -48,16 +48,16 @@ struct UI_Text : public UI_element {
 
     uint32_t unk50;                           // 50  std::uint32_t
     unsigned char _pad_54[0x4];
-    void* unk58;                              // 58
+    void* plainText;                          // 58  // src: GUESS (confidence: medium) (string as set, source of the upper case copy)
     unsigned char _pad_60[0x8];
     uint64_t unk68;                           // 68  std::uint64_t
-    uint64_t unk70;                           // 70  std::uint64_t
-    void* unk78;                              // 78
+    uint64_t textCapacity;                    // 70  std::uint64_t  // src: GUESS (confidence: medium) (string capacity, decides between inline and heap characters)
+    void* upperText;                          // 78  // src: GUESS (confidence: medium) (string filled with the upper case form of the text)
     unsigned char _pad_80[0x8];
     uint64_t unk88;                           // 88  std::uint64_t
-    uint64_t unk90;                           // 90  std::uint64_t
-    uint32_t unk98;                           // 98  std::uint32_t
-    uint32_t unk9C;                           // 9C  std::uint32_t
+    uint64_t upperCaseTextCapacity;           // 90  std::uint64_t  // src: GUESS (confidence: medium) (capacity of the converted string, tested against sixteen)
+    uint32_t textColor;                       // 98  std::uint32_t  // src: GUESS (confidence: medium) (colour set by SetColor, alpha kept in the top byte)
+    uint32_t alignment;                       // 9C  std::uint32_t  // src: GUESS (confidence: medium) (small choice set with font and size as text alignment)
     uint32_t unkA0;                           // A0  std::uint32_t
     uint32_t unkA4;                           // A4  std::uint32_t
     float fontSize;                           // A8  // src: GUESS (confidence: low) +0xA8 (old: unkA8)
@@ -72,10 +72,10 @@ struct UI_Text : public UI_element {
     uint32_t unkC4;                           // C4  std::uint32_t
     uint32_t unkC8;                           // C8  std::uint32_t
     unsigned char _pad_CC[0x4];
-    uint32_t unkD0;                           // D0  std::uint32_t
+    uint32_t drawColor;                       // D0  std::uint32_t  // src: GUESS (confidence: low) (colour value handed to the created text object)
     unsigned char _pad_D4[0x4];
     DebugText* debugText;                     // D8  (retail code: DebugText)  // src: GUESS (confidence: medium) +0xD8 (old: unkD8)
-    uint8_t unkE0;                            // E0  std::uint8_t
+    uint8_t isUpperCase;                      // E0  std::uint8_t  // src: GUESS (confidence: medium) (chooses the upper case string for drawing and measuring)
     unsigned char _pad_E1[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -100,21 +100,21 @@ static_assert(offsetof(UI_Text, left) == 0x0C, "UI_Text layout");
 static_assert(offsetof(UI_Text, top) == 0x10, "UI_Text layout");
 static_assert(offsetof(UI_Text, right) == 0x14, "UI_Text layout");
 static_assert(offsetof(UI_Text, bottom) == 0x18, "UI_Text layout");
-static_assert(offsetof(UI_Text, unk20) == 0x20, "UI_Text layout");
+static_assert(offsetof(UI_Text, viewport) == 0x20, "UI_Text layout");
 static_assert(offsetof(UI_Text, unk28) == 0x28, "UI_Text layout");
 static_assert(offsetof(UI_Text, button3) == 0x30, "UI_Text layout");
 static_assert(offsetof(UI_Text, childrenBegin) == 0x38, "UI_Text layout");
 static_assert(offsetof(UI_Text, childrenEnd) == 0x40, "UI_Text layout");
 static_assert(offsetof(UI_Text, childrenCapacityEnd) == 0x48, "UI_Text layout");
 static_assert(offsetof(UI_Text, unk50) == 0x50, "UI_Text layout");
-static_assert(offsetof(UI_Text, unk58) == 0x58, "UI_Text layout");
+static_assert(offsetof(UI_Text, plainText) == 0x58, "UI_Text layout");
 static_assert(offsetof(UI_Text, unk68) == 0x68, "UI_Text layout");
-static_assert(offsetof(UI_Text, unk70) == 0x70, "UI_Text layout");
-static_assert(offsetof(UI_Text, unk78) == 0x78, "UI_Text layout");
+static_assert(offsetof(UI_Text, textCapacity) == 0x70, "UI_Text layout");
+static_assert(offsetof(UI_Text, upperText) == 0x78, "UI_Text layout");
 static_assert(offsetof(UI_Text, unk88) == 0x88, "UI_Text layout");
-static_assert(offsetof(UI_Text, unk90) == 0x90, "UI_Text layout");
-static_assert(offsetof(UI_Text, unk98) == 0x98, "UI_Text layout");
-static_assert(offsetof(UI_Text, unk9C) == 0x9C, "UI_Text layout");
+static_assert(offsetof(UI_Text, upperCaseTextCapacity) == 0x90, "UI_Text layout");
+static_assert(offsetof(UI_Text, textColor) == 0x98, "UI_Text layout");
+static_assert(offsetof(UI_Text, alignment) == 0x9C, "UI_Text layout");
 static_assert(offsetof(UI_Text, unkA0) == 0xA0, "UI_Text layout");
 static_assert(offsetof(UI_Text, unkA4) == 0xA4, "UI_Text layout");
 static_assert(offsetof(UI_Text, fontSize) == 0xA8, "UI_Text layout");
@@ -126,6 +126,6 @@ static_assert(offsetof(UI_Text, unkBC) == 0xBC, "UI_Text layout");
 static_assert(offsetof(UI_Text, unkC0) == 0xC0, "UI_Text layout");
 static_assert(offsetof(UI_Text, unkC4) == 0xC4, "UI_Text layout");
 static_assert(offsetof(UI_Text, unkC8) == 0xC8, "UI_Text layout");
-static_assert(offsetof(UI_Text, unkD0) == 0xD0, "UI_Text layout");
+static_assert(offsetof(UI_Text, drawColor) == 0xD0, "UI_Text layout");
 static_assert(offsetof(UI_Text, debugText) == 0xD8, "UI_Text layout");
-static_assert(offsetof(UI_Text, unkE0) == 0xE0, "UI_Text layout");
+static_assert(offsetof(UI_Text, isUpperCase) == 0xE0, "UI_Text layout");

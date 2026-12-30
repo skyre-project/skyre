@@ -219,25 +219,25 @@ Struct_1401fee00* BGSDecalManager::Construct_1401feba0() {
     void* initArgs2[2];  // src: GUESS (low)
     BGSDecalManager_pInstance = obj;
     *(unsigned long long*)&obj->unk04 = 0;
-    *(unsigned long long*)&obj->unk0C = 0;
-    Struct_1401feba0_listBase* listBase = (Struct_1401feba0_listBase*)&obj->unk18;  // src: GUESS (low)
+    *(unsigned long long*)&obj->simpleDecalCount = 0;
+    Struct_1401feba0_listBase* listBase = (Struct_1401feba0_listBase*)&obj->pendingDecals;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(listBase);
     BSTArrayBase_ctor(&listBase->unk10);
     initArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     initArgs[1] = listBase;
     BSTArrayBase_InitialReserve(&listBase->unk10, initArgs, 0x100, 8);
     initArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-    BSTArrayHeapAllocator_ctor(&obj->unk30);
-    BSTArrayBase_ctor(&obj->unk40);
-    BSTArrayHeapAllocator_ctor(&obj->unk48);
-    BSTArrayBase_ctor(&obj->unk58);
-    BSTArrayHeapAllocator_ctor(&obj->unk60[0]);
+    BSTArrayHeapAllocator_ctor(&obj->decalEmitters);
+    BSTArrayBase_ctor(&obj->decalEmitterCount);
+    BSTArrayHeapAllocator_ctor(&obj->decals);
+    BSTArrayBase_ctor(&obj->decalCount);
+    BSTArrayHeapAllocator_ctor(&obj->occlusionQueryDecals[0]);
     BSTArrayBase_ctor(&obj->unk70[0]);
     initArgs2[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    initArgs2[1] = &obj->unk60[0];
+    initArgs2[1] = &obj->occlusionQueryDecals[0];
     BSTArrayBase_InitialReserve(&obj->unk70[0], initArgs2, 0x10, 8);
-    obj->unk78 = 0;
-    obj->unk80 = 0;
+    obj->camera = 0;
+    obj->shaderAccumulator = 0;
     obj->unk88 = 0;
     unsigned int* tlsSlot = (unsigned int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);  // src: GUESS (medium)
     TagScope_1401feba0 tagGuard(tlsSlot, 0x23);  // thread tag held for the lazy-singleton section (src: GUESS (low))
@@ -249,11 +249,11 @@ Struct_1401fee00* BGSDecalManager::Construct_1401feba0() {
         newObj = allocMem->Construct(0x63);
     else
         newObj = 0;
-    BSShaderAccumulator* oldObj = obj->unk80;  // src: GUESS (low)
+    BSShaderAccumulator* oldObj = obj->shaderAccumulator;  // src: GUESS (low)
     if (oldObj != newObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->_refCount);
-        obj->unk80 = newObj;
+        obj->shaderAccumulator = newObj;
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             ((NiRefObject*)oldObj)->DeleteThis();
     }
@@ -262,11 +262,11 @@ Struct_1401fee00* BGSDecalManager::Construct_1401feba0() {
     NiCamera* camMem = (NiCamera*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x188, 0, 0);  // src: GUESS (low)
     if (camMem)
         cameraRef = camMem->Construct();
-    NiCamera* oldCam = obj->unk78;  // src: GUESS (low)
+    NiCamera* oldCam = obj->camera;  // src: GUESS (low)
     if (oldCam != cameraRef) {
         if (cameraRef)
             _InterlockedIncrement((volatile long*)&cameraRef->_refCount);
-        obj->unk78 = cameraRef;
+        obj->camera = cameraRef;
         if (oldCam && _InterlockedExchangeAdd((volatile long*)&oldCam->_refCount, -1) == 1)
             ((NiRefObject*)oldCam)->DeleteThis();
     }
@@ -295,7 +295,7 @@ void BGSDecalManager::AddDecal(float* src /* src: GUESS (high) */, bool force /*
             if (dist <= fDecalLOD0_Display || ((Struct_1401fef30_src*)src)->unkBB || force) {
                 NiNode* target = (NiNode*)(((void* (*)(char*))(*(const NiObject_vtbl**)owner)->AsNode)(owner));  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
                 if (target) {
-                    u32 c = self->unk08, b = self->unk10, a = self->unk0C;  // src: GUESS (low)
+                    u32 c = self->unk08, b = self->skinnedDecalCount, a = self->simpleDecalCount;  // src: GUESS (low)
                     Req r;  // src: GUESS (medium)
                     r.src = src;
                     r.has = ((Struct_1401fef30_src*)src)->unkC0 > 0;
@@ -411,10 +411,10 @@ BGSDecalNode* BGSDecalManager::CreateDecalNode(NiNode* parent /* src: GUESS (med
         _InterlockedIncrement((volatile long*)&obj->_refCount);
     void* functor[2];  // src: GUESS (low)
     functor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    functor[1] = &self->unk48;
-    unsigned index = BSTArrayBase_AddUninitialized(&self->unk58, functor,  // src: GUESS (low)
+    functor[1] = &self->decals;
+    unsigned index = BSTArrayBase_AddUninitialized(&self->decalCount, functor,  // src: GUESS (low)
                                                    self->unk50, 8);  // src: GUESS (medium)
-    Opaque_1401ff3d0_slotArr* slotArray = (Opaque_1401ff3d0_slotArr*)self->unk48;  // src: GUESS (medium)
+    Opaque_1401ff3d0_slotArr* slotArray = (Opaque_1401ff3d0_slotArr*)self->decals;  // src: GUESS (medium)
     ((void**)slotArray)[index] = obj;
     // extra reference for the array slot
     if (obj)
@@ -449,7 +449,7 @@ void BGSDecalManager::InitializeSkinnedDecal(Struct_1401ff3d0* entry /* src: GUE
             entry->unk90 = (NiNode*)o;
             NiObjectNET_SetName(entry->unk90, (void*)(FixedStrings_GetSingleton() + 0x78));
             parent->AttachChild(entry->unk90, 1);
-            ++*(int*)&((Struct_1401fee00*)this)->unk10;
+            ++*(int*)&((Struct_1401fee00*)this)->skinnedDecalCount;
         }
         NiNode* child = entry->unk90;  // src: GUESS (medium)
         if (ownedRef) {

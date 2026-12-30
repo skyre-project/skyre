@@ -54,7 +54,7 @@ extern "C" bool sub_140d9cd90(GFxEditTextCharacter* displayObj /* src: GUESS (hi
         GMatrix2D_TransformByInverse(&matrix, outPt, inPt);
         inPt[0] = outPt[0];
         inPt[1] = outPt[1];
-        float* origin = GFxTextDocView_GetViewRect(displayObj->unk118);  // src: GUESS (medium)
+        float* origin = GFxTextDocView_GetViewRect(displayObj->textDocView);  // src: GUESS (medium)
         inPt[0] = inPt[0] - *origin;
         GMatrix2D_Transform(&matrix, outPt, inPt);
         inPt[0] = outPt[0];
@@ -66,7 +66,7 @@ extern "C" bool sub_140d9cd90(GFxEditTextCharacter* displayObj /* src: GUESS (hi
             GASValue_dtor(&numVal);
             return false;
         }
-        int* posData = (int*)displayObj->unkD8;  // src: GUESS (medium)
+        int* posData = (int*)displayObj->geometryData;  // src: GUESS (medium)
         if (posData) {
             if (xTwips <= 0.0)
                 *posData = xTwips - 0.5;
@@ -86,7 +86,7 @@ extern "C" bool sub_140d9cd90(GFxEditTextCharacter* displayObj /* src: GUESS (hi
         GMatrix2D_TransformByInverse(&matrix, outPt, inPt);
         inPt[0] = outPt[0];
         inPt[1] = outPt[1];
-        float* origin = GFxTextDocView_GetViewRect(displayObj->unk118);  // src: GUESS (medium)
+        float* origin = GFxTextDocView_GetViewRect(displayObj->textDocView);  // src: GUESS (medium)
         inPt[1] = inPt[1] - origin[1];
         GMatrix2D_Transform(&matrix, outPt, inPt);
         NumVal numVal;  // src: GUESS (medium)
@@ -98,7 +98,7 @@ extern "C" bool sub_140d9cd90(GFxEditTextCharacter* displayObj /* src: GUESS (hi
             GASValue_dtor(&numVal);
             return false;
         }
-        int* posData = (int*)displayObj->unkD8;  // src: GUESS (medium)
+        int* posData = (int*)displayObj->geometryData;  // src: GUESS (medium)
         if (posData) {
             if (yTwips <= 0.0)
                 posData[1] = yTwips - 0.5;
@@ -118,7 +118,7 @@ extern "C" bool sub_140d9cd90(GFxEditTextCharacter* displayObj /* src: GUESS (hi
         return GFxASCharacter_SetStandardMember((char*)displayObj, propId, value, flag) != 0;
     case 8: {
         double widthUnits = GASValue_ToNumber((char*)value, ((void* (*)(void*))(*(const GFxEditTextCharacter_vtbl**)displayObj)->GetASEnvironment_1C)(displayObj));  // src: GUESS (medium)
-        float* shapeRect = GFxTextDocView_GetViewRect(displayObj->unk118);  // src: GUESS (medium)
+        float* shapeRect = GFxTextDocView_GetViewRect(displayObj->textDocView);  // src: GUESS (medium)
         float bounds[4];  // src: GUESS (medium) -- {left, top, right, bottom}
         float bottom = shapeRect[3];  // src: GUESS (medium)
         float top = shapeRect[1];  // src: GUESS (medium)
@@ -126,13 +126,13 @@ extern "C" bool sub_140d9cd90(GFxEditTextCharacter* displayObj /* src: GUESS (hi
         bounds[1] = top;
         bounds[3] = bottom;
         bounds[2] = (float)(widthUnits * 20.0) + bounds[0];
-        Scaleform_Render_Text_DocView_SetViewRect(displayObj->unk118, bounds, 1);
+        Scaleform_Render_Text_DocView_SetViewRect(displayObj->textDocView, bounds, 1);
         ((void (*)(void*))(*(const GFxEditTextCharacter_vtbl**)displayObj)->SetNeedToUpdateGeomData)(displayObj);
         return true;
     }
     case 9: {
         double heightUnits = GASValue_ToNumber((char*)value, ((void* (*)(void*))(*(const GFxEditTextCharacter_vtbl**)displayObj)->GetASEnvironment_1C)(displayObj));  // src: GUESS (medium)
-        float* shapeRect = GFxTextDocView_GetViewRect(displayObj->unk118);  // src: GUESS (medium)
+        float* shapeRect = GFxTextDocView_GetViewRect(displayObj->textDocView);  // src: GUESS (medium)
         float top = shapeRect[1];  // src: GUESS (medium)
         float right = shapeRect[2];  // src: GUESS (medium)
         float bounds[4];  // src: GUESS (medium) -- {left, top, right, bottom}
@@ -140,7 +140,7 @@ extern "C" bool sub_140d9cd90(GFxEditTextCharacter* displayObj /* src: GUESS (hi
         bounds[1] = top;
         bounds[2] = right;
         bounds[3] = (float)(heightUnits * 20.0) + top;
-        Scaleform_Render_Text_DocView_SetViewRect(displayObj->unk118, bounds, 1);
+        Scaleform_Render_Text_DocView_SetViewRect(displayObj->textDocView, bounds, 1);
         ((void (*)(void*))(*(const GFxEditTextCharacter_vtbl**)displayObj)->SetNeedToUpdateGeomData)(displayObj);
         return true;
     }

@@ -24,9 +24,9 @@ int* Scaleform__GFx__TextField::UpdateAndGetGeomData(int* outPoint /* src: GUESS
     SKD_FN(140d9e080);
     GFxEditTextCharacter* self /* src: GUESS (medium) */ = (GFxEditTextCharacter*)this;
     GFxASCharacter_GetGeomData(self, outPoint);  // src: GUESS (low)
-    if (force || (self->unk160 & 0x2000)) {
+    if (force || (self->textFieldFlags & 0x2000)) {
         // sub_140e4df10 is known as BSScaleformMovieLoadTask_FlushPendingAndGetSubobject; its result is read as a float pair
-        float* xform = (float*)GFxTextDocView_GetViewRect(self->unk118);  // src: GUESS (medium)
+        float* xform = (float*)GFxTextDocView_GetViewRect(self->textDocView);  // src: GUESS (medium)
         double px = xform[0];  // src: GUESS (medium)
         double py = xform[1];  // src: GUESS (medium)
         double sx = (((Struct_140d9e080_self*)self)->unk5C) * py + (((Struct_140d9e080_self*)self)->unk58) * px + (((Struct_140d9e080_self*)self)->unk60);  // src: GUESS (medium)
@@ -45,7 +45,7 @@ int* Scaleform__GFx__TextField::UpdateAndGetGeomData(int* outPoint /* src: GUESS
         outPoint[1] = ry;
         GFxASCharacter_SetGeomData(self, outPoint);  // src: GUESS (low)
         // flag 0x2000 is cleared once the point has been resolved
-        self->unk160 &= (unsigned short)0xDFFF;
+        self->textFieldFlags &= (unsigned short)0xDFFF;
     }
     return outPoint;  // src: GUESS (low)
 }

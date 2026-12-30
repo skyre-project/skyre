@@ -112,9 +112,9 @@ extern "C" unsigned char sub_140d53b30(GFxMovieRoot* self, void* pathToCharacter
         GFxMatrix2D_SetIdentity(matrix);
         GFxCharacter_GetWorldMatrix_35960(targetCharacter, (unsigned*)matrix);
         screenMatrix[0] = self->ViewportMatrix_M_;
-        screenMatrix[1] = self->unkF0;
-        translationX = *(int*)&self->unkF8;
-        translationY = *(int*)&self->unkFC;
+        screenMatrix[1] = self->viewportTranslateX;
+        translationX = *(int*)&self->viewportScaleY;
+        translationY = *(int*)&self->viewportTranslateY;
         GMatrix2D_Prepend((float*)screenMatrix, userMatrix);
         GMatrix2D_Prepend((float*)screenMatrix, matrix);
         GMatrix2D_Transform((float*)screenMatrix, &varname, twipsPoint);

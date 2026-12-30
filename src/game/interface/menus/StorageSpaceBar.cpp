@@ -245,7 +245,7 @@ void StorageSpaceBar::InitLayout() {
     {
         Struct_1415f3850_tex* tex = (Struct_1415f3850_tex*)FindTex(0x25);  // src: GUESS (medium)
         UI_image* img = this->unk60;  // src: GUESS (medium)
-        (*(void**)&img->unkB0) = tex;
+        (*(void**)&img->picture) = tex;
         float w = 50.0f;  // src: GUESS (low)
         float h = 50.0f;  // src: GUESS (low)
         if (tex) {
@@ -259,7 +259,7 @@ void StorageSpaceBar::InitLayout() {
     {
         Struct_1415f3850_tex* tex = (Struct_1415f3850_tex*)FindTex(0x25);  // src: GUESS (medium)
         UI_image* img = this->unk68;  // src: GUESS (medium)
-        (*(void**)&img->unkB0) = tex;
+        (*(void**)&img->picture) = tex;
         float w = 50.0f;  // src: GUESS (low)
         float h = 50.0f;  // src: GUESS (low)
         if (tex) {
@@ -305,12 +305,12 @@ void StorageSpaceBar::InitLayout() {
     // Label state resets: when the mode differs, drop the cached text object first.
     {
         UI_Text3* lbl = this->unk70;  // src: GUESS (medium)
-        if ((lbl->unk9C) != 0) {
+        if ((lbl->alignment) != 0) {
             if (lbl->debugText) {
                 GRefCountNTSImpl_Release(lbl->debugText);
             }
             lbl->debugText = nullptr;
-            lbl->unk9C = 0;
+            lbl->alignment = 0;
         }
     }
     {
@@ -325,12 +325,12 @@ void StorageSpaceBar::InitLayout() {
     }
     {
         UI_Text3* lbl = this->unk70;  // src: GUESS (medium)
-        if ((lbl->unkE0) != 0) {
+        if ((lbl->isUpperCase) != 0) {
             if (lbl->debugText) {
                 GRefCountNTSImpl_Release(lbl->debugText);
             }
             lbl->debugText = nullptr;
-            lbl->unkE0 = 0;
+            lbl->isUpperCase = 0;
         }
     }
 
@@ -341,12 +341,12 @@ void StorageSpaceBar::InitLayout() {
     }
     {
         UI_Text3* lbl = this->unk78;  // src: GUESS (medium)
-        if ((lbl->unk9C) != 1) {
+        if ((lbl->alignment) != 1) {
             if (lbl->debugText) {
                 GRefCountNTSImpl_Release(lbl->debugText);
             }
             lbl->debugText = nullptr;
-            lbl->unk9C = 1;
+            lbl->alignment = 1;
         }
     }
     {
@@ -361,12 +361,12 @@ void StorageSpaceBar::InitLayout() {
     }
     {
         UI_Text3* lbl = this->unk78;  // src: GUESS (medium)
-        if ((lbl->unkE0) != 0) {
+        if ((lbl->isUpperCase) != 0) {
             if (lbl->debugText) {
                 GRefCountNTSImpl_Release(lbl->debugText);
             }
             lbl->debugText = nullptr;
-            lbl->unkE0 = 0;
+            lbl->isUpperCase = 0;
         }
     }
 

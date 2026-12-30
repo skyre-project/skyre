@@ -254,13 +254,13 @@ struct BaseGuard {
     __forceinline BaseGuard(char* p) : self(p) {
         *(void**)p = vtbl_1418de218;
         char* inner = (char*)&((AStarSearch*)p)->nodeHeap;  // src: GUESS (low)
-        ((Struct_14021fd70*)inner)->unk00 = nullptr;
-        *(uint64_t*)&((Struct_14021fd70*)inner)->unk08 = (uint64_t)inner;
-        ((Struct_14021fd70*)inner)->unk10 = nullptr;
-        ((Struct_14021fd70*)inner)->unk18 = nullptr;
-        ((Struct_14021fd70*)inner)->unk20 = nullptr;
-        ((Struct_14021fd70*)inner)->unk28 = nullptr;
-        ((Struct_14021fd70*)inner)->unk30 = 0;
+        ((Struct_14021fd70*)inner)->firstPage = nullptr;
+        *(uint64_t*)&((Struct_14021fd70*)inner)->pageTailLink = (uint64_t)inner;
+        ((Struct_14021fd70*)inner)->lastPage = nullptr;
+        ((Struct_14021fd70*)inner)->freePages = nullptr;
+        ((Struct_14021fd70*)inner)->nextFreeSlot = nullptr;
+        ((Struct_14021fd70*)inner)->firstElement = nullptr;
+        ((Struct_14021fd70*)inner)->elementCount = 0;
         *(uint64_t*)&((AStarSearch*)p)->nodeMapCapacity = 0;
         ((AStarSearch*)p)->nodeMapGood = 0;
         *(void**)&((AStarSearch*)p)->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;

@@ -60,15 +60,15 @@ extern "C" char sub_140d956a0(GFxEditTextCharacter* self, const GFxEventId* even
     if ((const unsigned int)eventId->Id != 0x800)
         return 0;
 
-    if (((*(unsigned char*)&self->unk160 >> 1) & 1) != 0) {
-        Struct_140d8f0a0* v_118 = (Struct_140d8f0a0*)self->unk118;
+    if (((*(unsigned char*)&self->textFieldFlags >> 1) & 1) != 0) {
+        Struct_140d8f0a0* v_118 = (Struct_140d8f0a0*)self->textDocView;
         Struct_140d956a0* v_10 = v_118->unk10;
         if ((v_10->unk40 & 1) != 0) {
             float pt[2];
             if ((unsigned char)GFxEditTextCharacter_IsUrlUnderMouseCursor(self, (unsigned int)(int)((const char*)eventId)[0xB], pt, 0)) {
-                unsigned long long idx = Scaleform_Render_Text_DocView_GetCharIndexAtPoint(self->unk118, pt[0], pt[1]);
+                unsigned long long idx = Scaleform_Render_Text_DocView_GetCharIndexAtPoint(self->textDocView, pt[0], pt[1]);
                 if (idx != ~0ULL) {
-                    unsigned long long* pDoc = (unsigned long long*)((Struct_140d956a0_unk118*)self->unk118)->unk10;
+                    unsigned long long* pDoc = (unsigned long long*)((Struct_140d956a0_unk118*)self->textDocView)->unk10;
                     Struct_140d956a0_v20* textFormat;
                     if (GFxStyledText_GetTextAndParagraphFormat(pDoc, (unsigned long long*)&textFormat, nullptr, idx)) {
                         if (GFxTextFormat_IsUrlSet((char*)textFormat)) {

@@ -135,8 +135,8 @@ __forceinline void SetScrollerState(Scroller* s /* src: GUESS (medium) */, bool 
 
 // Writes the scroll interpolation record (current, previous, target, duration) in place.
 __forceinline void SetScrollTarget(FilterSideBar* self, float target /* src: GUESS (medium) */) {
-    if (target != self->unk88) {
-        float cur /* src: GUESS (medium) */ = self->unk80;
+    if (target != self->scrollTo) {
+        float cur /* src: GUESS (medium) */ = self->scrollOffset;
         float dur /* src: GUESS (low) */ = 0.2f;
         float start /* src: GUESS (low) */;
         if (cur == target) {
@@ -145,11 +145,11 @@ __forceinline void SetScrollTarget(FilterSideBar* self, float target /* src: GUE
         } else {
             start = cur;
         }
-        self->unk80 = start;
-        self->unk84 = cur;
-        self->unk88 = target;
-        self->unk90 = dur;
-        self->unk8C = 1;
+        self->scrollOffset = start;
+        self->scrollFrom = cur;
+        self->scrollTo = target;
+        self->scrollDuration = dur;
+        self->scrollCurve = 1;
         *(uint64_t*)((char*)self + 0x94) = 0;
     }
 }
@@ -209,22 +209,22 @@ void FilterSideBar::OnEntryFocusChanged(Struct_14161c500* evt /* src: GUESS (low
     Struct_14161c500_entry* entry = (Struct_14161c500_entry*)evt->unk00;  // src: GUESS (medium)
     if (entry) {
         if (entry->unk50 != 0xe) {
-            char* itemsBegin = (char*)this->unk68;  // src: GUESS (medium)
+            char* itemsBegin = (char*)this->itemsBegin;  // src: GUESS (medium)
             long long index = evt->unk0C;  // src: GUESS (medium)
-            if ((unsigned long long)(((long long)this->unk70 - (long long)itemsBegin) >> 3) > (unsigned long long)index && **(char***)(itemsBegin + 8 * index) == (char*)entry && this->unk9C != (int)index) {
-                this->unk9C = index;
+            if ((unsigned long long)(((long long)this->itemsEnd - (long long)itemsBegin) >> 3) > (unsigned long long)index && **(char***)(itemsBegin + 8 * index) == (char*)entry && this->selectedIndex != (int)index) {
+                this->selectedIndex = index;
                 Opaque_14161c500_argA* argA;  // src: GUESS (low)
                 Opaque_14161c500_argB* argB;  // src: GUESS (low)
                 SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, argA, argB);
-                char* arrowNext = (char*)this->unkD8;  // src: GUESS (medium)
-                long long cnt = ((long long)this->unk70 - (long long)this->unk68) >> 3;  // src: GUESS (medium)
-                bool canAdvance = (unsigned long long)(long long)this->unk9C < (unsigned long long)(cnt - 1);  // src: GUESS (medium)
+                char* arrowNext = (char*)this->downArrow;  // src: GUESS (medium)
+                long long cnt = ((long long)this->itemsEnd - (long long)this->itemsBegin) >> 3;  // src: GUESS (medium)
+                bool canAdvance = (unsigned long long)(long long)this->selectedIndex < (unsigned long long)(cnt - 1);  // src: GUESS (medium)
                 if (*(void**)arrowNext == (void*)ArrowScroller_vftable)
                     arrowNext[8] = canAdvance;
                 else
                     (*(void (**)(void*, bool))(*(char**)arrowNext + 0x28))(arrowNext, canAdvance);
-                char* arrowPrev = (char*)this->unkD0;  // src: GUESS (medium)
-                bool canRetreat = this->unk9C > 0;  // src: GUESS (medium)
+                char* arrowPrev = (char*)this->upArrow;  // src: GUESS (medium)
+                bool canRetreat = this->selectedIndex > 0;  // src: GUESS (medium)
                 if (*(void**)arrowPrev == (void*)ArrowScroller_vftable)
                     arrowPrev[8] = canRetreat;
                 else
@@ -237,7 +237,7 @@ void FilterSideBar::OnEntryFocusChanged(Struct_14161c500* evt /* src: GUESS (low
 namespace {
 // number of child pointers; read again on every pass of the scan
 inline unsigned long long ChildCount_14161c5f0(FilterSideBar* self) {
-    return (unsigned long long)(((char*)self->unk70 - (char*)self->unk68) >> 3);
+    return (unsigned long long)(((char*)self->itemsEnd - (char*)self->itemsBegin) >> 3);
 }
 }
 
@@ -247,20 +247,20 @@ inline unsigned long long ChildCount_14161c5f0(FilterSideBar* self) {
 char FilterSideBar::ContainsPoint(float* pos /* src: GUESS (medium) */, Struct_14161c5f0* outRecord /* src: GUESS (medium) */) {
     SKD_FN(14161c5f0);
     // First probe: an excluded object short-circuits the query as a hit.
-    char* excludeObj = (char*)this->unk58;  // src: GUESS (low)
+    char* excludeObj = (char*)this->bottomBar;  // src: GUESS (low)
     if ((*(unsigned char (**)(void*))(*(char**)excludeObj + 0x20))(excludeObj))
         return 1;
     // Bounds check on x and y against the region rectangle.
     if (*pos <= this->right && *pos >= this->left) {
         float y = pos[1];  // src: GUESS (high)
         if (y <= this->bottom && y >= this->top) {
-            char* regionA = (char*)this->unkD0;  // src: GUESS (low)
+            char* regionA = (char*)this->upArrow;  // src: GUESS (low)
             if (!(*(unsigned char (**)(void*, float*, char*))(*(char**)regionA + 0x20))(regionA, pos, (char*)outRecord)) {
-                char* regionB = (char*)this->unkD8;  // src: GUESS (low)
+                char* regionB = (char*)this->downArrow;  // src: GUESS (low)
                 if (!(*(unsigned char (**)(void*, float*, char*))(*(char**)regionB + 0x20))(regionB, pos, (char*)outRecord)) {
                     // Scan the child list; the first child that accepts the point fills the record.
                     for (unsigned long long index = 0; index < ChildCount_14161c5f0(this); ++index) {
-                        char** item = *(char***)((char*)this->unk68 + 8 * index);  // src: GUESS (medium)
+                        char** item = *(char***)((char*)this->itemsBegin + 8 * index);  // src: GUESS (medium)
                         char* child = *item;
                         if ((*(unsigned char (**)(void*, float*, char*))(*(char**)child + 0x20))(child, pos, (char*)outRecord)) {
                             outRecord->unk0C = index;
@@ -296,7 +296,7 @@ void FilterSideBar::ProcessPendingInput(Struct_14161c710* pendingFlags /* src: G
     pendingFlags->unk178 = 0;
     if (wantsCancel) {
         SendMarketplaceEvent_c1cc0(3u, "UIMenuCancel", 0, 0);
-        Struct_14161c710_list* list = (Struct_14161c710_list*)this->unk60;  // src: GUESS (medium)
+        Struct_14161c710_list* list = (Struct_14161c710_list*)this->pageHost;  // src: GUESS (medium)
         uint64_t itemCount = (int64_t)((uintptr_t)list->last - (uintptr_t)list->first) >> 2;  // src: GUESS (medium)
         int lastIndex = (itemCount <= 1) ? 0 : *(int*)((uintptr_t)list->first + 4 * itemCount - 8);  // src: GUESS (low)
         UIPageManager_NavigateToPage_ee420((const void**)list, lastIndex, 0, 1);
@@ -319,7 +319,7 @@ void FilterSideBar::ProcessPendingInput(Struct_14161c710* pendingFlags /* src: G
     pendingFlags->unk4C = 0;
     if (wantsCancelAlt) {
         SendMarketplaceEvent_c1cc0(3u, "UIMenuCancel", 0, 0);
-        Struct_14161c710_list* listAlt = (Struct_14161c710_list*)this->unk60;  // src: GUESS (medium)
+        Struct_14161c710_list* listAlt = (Struct_14161c710_list*)this->pageHost;  // src: GUESS (medium)
         uint64_t itemCountAlt = (int64_t)((uintptr_t)listAlt->last - (uintptr_t)listAlt->first) >> 2;  // src: GUESS (medium)
         int lastIndexAlt = (itemCountAlt <= 1) ? 0 : *(int*)((uintptr_t)listAlt->first + 4 * itemCountAlt - 8);  // src: GUESS (low)
         UIPageManager_NavigateToPage_ee420((const void**)listAlt, lastIndexAlt, 0, 1);
@@ -327,13 +327,13 @@ void FilterSideBar::ProcessPendingInput(Struct_14161c710* pendingFlags /* src: G
 
     // Scroll-up steps: clamp at the top edge, otherwise focus the scrollers.
     for (; pendingFlags->unk08 > 0; --pendingFlags->unk08) {
-        float offset = this->unk88 + this->unkA0;  // src: GUESS (medium)
+        float offset = this->scrollTo + this->itemSpacing;  // src: GUESS (medium)
         if (offset > 0.0f) {
             offset = 0.0f;
-            SetScrollerState((Scroller*)this->unkD0, false);
+            SetScrollerState((Scroller*)this->upArrow, false);
         } else {
-            SetScrollerState((Scroller*)this->unkD8, true);
-            SetScrollerState((Scroller*)this->unkD0, true);
+            SetScrollerState((Scroller*)this->downArrow, true);
+            SetScrollerState((Scroller*)this->upArrow, true);
             SendMarketplaceEvent_c1cc0(3u, "UIMenuFocus", 0, 0);
         }
         SetScrollTarget(this, offset);
@@ -341,17 +341,17 @@ void FilterSideBar::ProcessPendingInput(Struct_14161c710* pendingFlags /* src: G
 
     // Scroll-down steps: clamp at the bottom edge, otherwise focus the scrollers.
     for (; pendingFlags->unk0C > 0; --pendingFlags->unk0C) {
-        float step = this->unkA0;  // src: GUESS (low)
-        float target = this->unk88 - step;  // src: GUESS (medium)
-        uint64_t count = (((int64_t)this->unk70 - (int64_t)this->unk68) >> 3) - 1;  // src: GUESS (low)
+        float step = this->itemSpacing;  // src: GUESS (low)
+        float target = this->scrollTo - step;  // src: GUESS (medium)
+        uint64_t count = (((int64_t)this->itemsEnd - (int64_t)this->itemsBegin) >> 3) - 1;  // src: GUESS (low)
         float min_val = -((float)count * step);  // src: GUESS (low)
-        Scroller* s_d8 = (Scroller*)this->unkD8;  // src: GUESS (low)
+        Scroller* s_d8 = (Scroller*)this->downArrow;  // src: GUESS (low)
         if (target < min_val) {
             target = min_val;
             SetScrollerState(s_d8, false);
         } else {
             SetScrollerState(s_d8, true);
-            SetScrollerState((Scroller*)this->unkD0, true);
+            SetScrollerState((Scroller*)this->upArrow, true);
             SendMarketplaceEvent_c1cc0(3u, "UIMenuFocus", 0, 0);
         }
         SetScrollTarget(this, target);
@@ -364,20 +364,20 @@ void FilterSideBar::ProcessPendingInput(Struct_14161c710* pendingFlags /* src: G
 void FilterSideBar::UpdateChildren() {
     SKD_FN(14161caa0);
     {
-        void* p = this->unkB0;  // src: GUESS (low) child object at B0
+        void* p = this->backgroundImage;  // src: GUESS (low) child object at B0
         (*(void (**)(void*))(*(char**)p + 0x10))(p);
     }
     {
-        void* p = this->unkB8;  // src: GUESS (low) child object at B8
+        void* p = this->panelImage;  // src: GUESS (low) child object at B8
         (*(void (**)(void*))(*(char**)p + 0x10))(p);
     }
     {
-        void* p = this->unkC0;  // src: GUESS (low) child object at C0
+        void* p = this->dividerImage;  // src: GUESS (low) child object at C0
         (*(void (**)(void*))(*(char**)p + 0x10))(p);
     }
 
-    char*** begin = (char***)this->unk68;  // src: GUESS (medium) child-list begin
-    char*** end = (char***)this->unk70;  // src: GUESS (medium) child-list end
+    char*** begin = (char***)this->itemsBegin;  // src: GUESS (medium) child-list begin
+    char*** end = (char***)this->itemsEnd;  // src: GUESS (medium) child-list end
     size_t count = end - begin;  // src: GUESS (medium) child count
     for (size_t i = 0; i < count; ++i) {  // src: GUESS (medium) loop index
         Struct_14161caa0_obj* obj = (Struct_14161caa0_obj*)*begin[i];  // src: GUESS (medium) child object
@@ -411,13 +411,13 @@ void FilterSideBar::UpdateChildren() {
         } else {
             fn((char*)obj);
         }
-        begin = (char***)this->unk68;
-        end = (char***)this->unk70;
+        begin = (char***)this->itemsBegin;
+        end = (char***)this->itemsEnd;
         count = end - begin;
     }
 
     {
-        Struct_14161caa0_obj* obj = (Struct_14161caa0_obj*)this->unkC8;  // src: GUESS (low) child object
+        Struct_14161caa0_obj* obj = (Struct_14161caa0_obj*)this->sortHeading;  // src: GUESS (low) child object
         char* vtbl = *(char**)obj;  // src: GUESS (medium) child vtable
         void (*fn)(char*) = *(void (**)(char*))(vtbl + 0x10);  // src: GUESS (medium) virtual slot 2
         if (vtbl == vtbl_141b599b8) {
@@ -451,7 +451,7 @@ void FilterSideBar::UpdateChildren() {
     }
 
     {
-        Struct_14161caa0_obj* obj = (Struct_14161caa0_obj*)this->unkD0;  // src: GUESS (low) child object
+        Struct_14161caa0_obj* obj = (Struct_14161caa0_obj*)this->upArrow;  // src: GUESS (low) child object
         char* vtbl = *(char**)obj;  // src: GUESS (medium) child vtable
         void (*fn)(char*) = *(void (**)(char*))(vtbl + 0x10);  // src: GUESS (medium) virtual slot 2
         if (vtbl == vtbl_141b59b80) {
@@ -482,7 +482,7 @@ void FilterSideBar::UpdateChildren() {
     }
 
     {
-        Struct_14161caa0_obj* obj = (Struct_14161caa0_obj*)this->unkD8;  // src: GUESS (low) child object
+        Struct_14161caa0_obj* obj = (Struct_14161caa0_obj*)this->downArrow;  // src: GUESS (low) child object
         char* vtbl = *(char**)obj;  // src: GUESS (medium) child vtable
         void (*fn)(char*) = *(void (**)(char*))(vtbl + 0x10);  // src: GUESS (medium) virtual slot 2
         if (vtbl == vtbl_141b59b80) {
@@ -513,7 +513,7 @@ void FilterSideBar::UpdateChildren() {
     }
 
     {
-        Struct_14161caa0_obj* obj = (Struct_14161caa0_obj*)this->unk58;  // src: GUESS (low) child object
+        Struct_14161caa0_obj* obj = (Struct_14161caa0_obj*)this->bottomBar;  // src: GUESS (low) child object
         char* vtbl = *(char**)obj;  // src: GUESS (medium) child vtable
         void (*fn)(char*) = *(void (**)(char*))(vtbl + 0x10);  // src: GUESS (medium) virtual slot 2
         if (vtbl == vtbl_141b59790) {
@@ -540,13 +540,13 @@ void FilterSideBar::UpdateChildren() {
 // sub_14161ce30: updates UI element layout positions, selection highlight style, and child animations
 void FilterSideBar::UpdateLayout(float dt /* src: GUESS (low) */) {
     SKD_FN(14161ce30);
-    AnimatedFloat_Update((char*)&this->unk80, dt);
+    AnimatedFloat_Update((char*)&this->scrollOffset, dt);
 
-    void* childA = this->unk58;  // src: GUESS (low)
+    void* childA = this->bottomBar;  // src: GUESS (low)
     (*(void (**)(void*, float))(*(char**)childA + 0x18))(childA, dt);
 
-    float base = this->unkA4 + this->unk80;  // src: GUESS (medium)
-    Struct_14161ce30_layoutElem* layoutElem = (Struct_14161ce30_layoutElem*)this->unkC0;  // src: GUESS (medium)
+    float base = this->listTop + this->scrollOffset;  // src: GUESS (medium)
+    Struct_14161ce30_layoutElem* layoutElem = (Struct_14161ce30_layoutElem*)this->dividerImage;  // src: GUESS (medium)
 
     Rect r;  // src: GUESS (medium)
     r.left = 30.0f;
@@ -566,12 +566,12 @@ void FilterSideBar::UpdateLayout(float dt /* src: GUESS (low) */) {
         (*(void (**)(void*, Rect*))(layoutElem->unk00)->unk40)(layoutElem, &r);
     }
 
-    float curY = this->unkA4 + this->unk80;  // src: GUESS (medium)
-    char*** begin = (char***)this->unk68;  // src: GUESS (medium)
+    float curY = this->listTop + this->scrollOffset;  // src: GUESS (medium)
+    char*** begin = (char***)this->itemsBegin;  // src: GUESS (medium)
     ptrdiff_t idx = 0;  // src: GUESS (medium)
     float startY = curY;  // src: GUESS (medium)
     float endY = curY + 100.0f;  // src: GUESS (medium)
-    int64_t count = ((char***)this->unk70 - begin);  // src: GUESS (medium)
+    int64_t count = ((char***)this->itemsEnd - begin);  // src: GUESS (medium)
     float step;  // src: GUESS (medium)
 
     if (count != 0) {
@@ -585,7 +585,7 @@ void FilterSideBar::UpdateLayout(float dt /* src: GUESS (low) */) {
 
             float curSize = item->fontSize;  // src: GUESS (medium)
             // The selected entry (index unk9C) gets the larger size and the sentinel style.
-            if (idx == (int64_t)this->unk9C) {
+            if (idx == (int64_t)this->selectedIndex) {
                 if (curSize != 72.0f) {
                     void* sub = item->textLayout;  // src: GUESS (low)
                     if (sub)
@@ -617,28 +617,28 @@ void FilterSideBar::UpdateLayout(float dt /* src: GUESS (low) */) {
                 }
             }
 
-            step = this->unkA0;
+            step = this->itemSpacing;
             ++idx;
-            begin = (char***)this->unk68;
+            begin = (char***)this->itemsBegin;
             curY += step;
             endY += step;
-        } while ((uint64_t)idx < (uint64_t)((char***)this->unk70 - begin));
+        } while ((uint64_t)idx < (uint64_t)((char***)this->itemsEnd - begin));
     } else {
-        step = this->unkA0;
+        step = this->itemSpacing;
     }
 
     float offset = step * -1.5f;  // src: GUESS (low)
-    UI_Text3* childB = (UI_Text3*)this->unkC8;  // src: GUESS (low)
+    UI_Text3* childB = (UI_Text3*)this->sortHeading;  // src: GUESS (low)
     r.left = 45.0f;
     r.right = 945.0f;
     r.top = offset + startY;
     r.bottom = (startY + 150.0f) + offset;
     childB->vf8(&r);
 
-    void* childC = this->unkD0;  // src: GUESS (low)
+    void* childC = this->upArrow;  // src: GUESS (low)
     (*(void (**)(void*, float))(*(char**)childC + 0x18))(childC, dt);
 
-    void* childD = this->unkD8;  // src: GUESS (low)
+    void* childD = this->downArrow;  // src: GUESS (low)
     (*(void (**)(void*, float))(*(char**)childD + 0x18))(childD, dt);
 }
 
@@ -669,8 +669,8 @@ long long FilterSideBar::InitSideBar() {
         void* self;
     } f;  // src: GUESS (medium) callback record passed to sub_1415e5de0
 
-    Sizing_mpSizer_DeleteAllChildren((char*)this->unk58);
-    subList = (Struct_1415fc130*)*(long long***)&((Struct_14161d870_unk58*)this->unk58)->sizers;
+    Sizing_mpSizer_DeleteAllChildren((char*)this->bottomBar);
+    subList = (Struct_1415fc130*)*(long long***)&((Struct_14161d870_unk58*)this->bottomBar)->sizers;
     firstObj = subList->unk00;
     firstVtbl = (Struct_141611f30*)*(long long*)subList->unk00;
     firstVfn98 = (void (*)(void*, long long))firstVtbl->unk98;
@@ -679,14 +679,14 @@ long long FilterSideBar::InitSideBar() {
     else
         firstVfn98(firstObj, 1);
 
-    secondObj = *(long long*)(((Struct_14161d870_unk58*)this->unk58)->sizers + 8);
+    secondObj = *(long long*)(((Struct_14161d870_unk58*)this->bottomBar)->sizers + 8);
     secondVfn98 = *(void (**)(long long, long long))(*(long long*)secondObj + 0x98);
     if (*(char**)secondObj == Sizing_mpBoxSizer_vftable)
         (*(void (**)(long long, float, float, int, int, int))(*(long long*)secondObj + 0x70))(secondObj, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)
     else
         secondVfn98(secondObj, 1);
 
-    thirdObj = *(long long*)(((Struct_14161d870_unk58*)this->unk58)->sizers + 0x10);
+    thirdObj = *(long long*)(((Struct_14161d870_unk58*)this->bottomBar)->sizers + 0x10);
     thirdVfn98 = *(void (**)(long long, long long))(*(long long*)thirdObj + 0x98);
     if (*(char**)thirdObj == Sizing_mpBoxSizer_vftable)
         (*(void (**)(long long, float, float, int, int, int))(*(long long*)thirdObj + 0x70))(thirdObj, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)
@@ -701,7 +701,7 @@ long long FilterSideBar::InitSideBar() {
     f.fn = (void*)FilterSideBar_ApplySelectedSort;
     f.data = (long long)this;
     selectText = StringInternMap_GetOrInsert(str_Select);
-    UIMenu_AddButtonRow((char*)this->unk58, selectText, selectId, &f, nullptr, nullptr, 1);
+    UIMenu_AddButtonRow((char*)this->bottomBar, selectText, selectId, &f, nullptr, nullptr, 1);
 
     backId = 0x14;
     if (g_UIPageManager_SetPageState_flag)
@@ -709,12 +709,12 @@ long long FilterSideBar::InitSideBar() {
 
     f.vt = (void**)std_Ptr_Ref_void_vftable;
     f.fn = (void*)ui_GoBack;
-    f.data = (long long)this->unk58;
+    f.data = (long long)this->bottomBar;
     backText = StringInternMap_GetOrInsert(str_Back);
-    UIMenu_AddButtonRow((char*)this->unk58, backText, backId, &f, nullptr, nullptr, 0);
+    UIMenu_AddButtonRow((char*)this->bottomBar, backText, backId, &f, nullptr, nullptr, 0);
 
     {
-        char* ob = ((Struct_14161d870_unk58*)this->unk58)->bottomBar;  // src: GUESS (medium) bottom-bar object
+        char* ob = ((Struct_14161d870_unk58*)this->bottomBar)->bottomBar;  // src: GUESS (medium) bottom-bar object
         return (*(long long (**)(char*))(*(char**)ob + 0xB0))(ob);
     }
 }
@@ -727,14 +727,14 @@ FilterSideBar* FilterSideBar::Construct_14161f090() {
     this->UI_element::Construct(nullptr, 0u, (const float*)&rect);
     (*(void**)this) = FilterSideBar_vftable;
     // zero the pointer and 64-bit tail fields
-    this->unk68 = 0;
-    this->unk70 = 0;
-    this->unk78 = 0;
+    this->itemsBegin = 0;
+    this->itemsEnd = 0;
+    this->itemsCapacityEnd = 0;
     // 8-byte stores cover the float pairs at 0x80..0x90
-    *(unsigned long long*)&this->unk80 = 0;
-    *(unsigned long long*)&this->unk88 = 0;
-    *(unsigned long long*)&this->unk90 = 0;
-    this->unk98 = 0;
+    *(unsigned long long*)&this->scrollOffset = 0;
+    *(unsigned long long*)&this->scrollTo = 0;
+    *(unsigned long long*)&this->scrollDuration = 0;
+    this->scrollDelay = 0;
     return this;
 }
 
@@ -742,9 +742,9 @@ FilterSideBar* FilterSideBar::Construct_14161f090() {
 // ArrowScroller: recompute scroll index/state, notify sub-objects, log "UIMenuFocus" on range change.
 long long FilterSideBar::UpdateScrollIndex() {
     SKD_FN(14161d510);
-    int newIndex = this->unk9C + 1;  // src: GUESS (medium)
-    long long span = (long long)this->unk70 - (long long)this->unk68;  // src: GUESS (medium)
-    Struct_14161d510_subObj* subObj = (Struct_14161d510_subObj*)this->unkD8;  // src: GUESS (low)
+    int newIndex = this->selectedIndex + 1;  // src: GUESS (medium)
+    long long span = (long long)this->itemsEnd - (long long)this->itemsBegin;  // src: GUESS (medium)
+    Struct_14161d510_subObj* subObj = (Struct_14161d510_subObj*)this->downArrow;  // src: GUESS (low)
     unsigned long long idx = (unsigned long long)(long long)newIndex;  // src: GUESS (medium)
     unsigned long long maxIdx = (unsigned long long)(span >> 3) - 1;  // src: GUESS (medium)
     char* vt = subObj->unk00;  // src: GUESS (medium)
@@ -754,7 +754,7 @@ long long FilterSideBar::UpdateScrollIndex() {
             subObj->unk08 = f;
         else
             (*(void (**)(void*, unsigned int))(vt + 0x28))(subObj, f);
-        char* p = (char*)this->unkD0;  // src: GUESS (low)
+        char* p = (char*)this->upArrow;  // src: GUESS (low)
         if (*(char**)p == ArrowScroller_vftable) {
             p[8] = 1;
         } else {
@@ -768,12 +768,12 @@ long long FilterSideBar::UpdateScrollIndex() {
         else
             (*(void (**)(void*, unsigned int))(vt + 0x28))(subObj, false);
     }
-    long long result = this->unk9C;  // src: GUESS (medium)
+    long long result = this->selectedIndex;  // src: GUESS (medium)
     if ((long long)idx != result) {
         float resetVal = kFloat_0p25;  // src: GUESS (low)
-        this->unk9C = idx;
-        float prevPos = this->unk80;  // src: GUESS (low)
-        float targetPos = -((float)(int)idx * this->unkA0);  // src: GUESS (low)
+        this->selectedIndex = idx;
+        float prevPos = this->scrollOffset;  // src: GUESS (low)
+        float targetPos = -((float)(int)idx * this->itemSpacing);  // src: GUESS (low)
         float curPos;  // src: GUESS (low)
         if (prevPos == targetPos) {
             resetVal = 0.0f;
@@ -782,12 +782,12 @@ long long FilterSideBar::UpdateScrollIndex() {
             curPos = prevPos;
         }
         result = 0;
-        this->unk80 = curPos;
-        *(long long*)&this->unk94 = 0;  // clears the 8-byte slot at 0x94
-        this->unk84 = prevPos;
-        this->unk88 = targetPos;
-        this->unk90 = resetVal;
-        this->unk8C = 1;
+        this->scrollOffset = curPos;
+        *(long long*)&this->scrollElapsed = 0;  // clears the 8-byte slot at 0x94
+        this->scrollFrom = prevPos;
+        this->scrollTo = targetPos;
+        this->scrollDuration = resetVal;
+        this->scrollCurve = 1;
     }
     return result;
 }

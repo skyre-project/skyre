@@ -111,7 +111,7 @@ __forceinline unsigned nibble(char* a1) {
 
 extern "C" char* sub_140e24b00(GFxSwfPathData__PathsIterator* self, GFxShapeBase* shapeBase) {
     *(void**)&self->pShapeDef = shapeBase;
-    char* unk40 = (char*)shapeBase->unk40;
+    char* unk40 = (char*)shapeBase->pathData;
     self->Stream_pData = unk40;
     self->Stream_DataSize = 0xFFFFFFFFFFFFFFFFull;
     self->Stream_CurByteIndex = 0;
@@ -123,7 +123,7 @@ extern "C" char* sub_140e24b00(GFxSwfPathData__PathsIterator* self, GFxShapeBase
         self->Stream_CurByteIndex = 1;
         self->PathFlags = ch;
         unsigned unk80;
-        if (shapeBase->unk38 & 2) {
+        if (shapeBase->shapeFlags & 2) {
             unk80 = 0x3D4CCCCD;
             self->PathFlags = ch | 0x80;
         } else {

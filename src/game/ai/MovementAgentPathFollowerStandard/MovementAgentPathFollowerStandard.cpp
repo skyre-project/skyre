@@ -1348,15 +1348,15 @@ MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard::Construct_
     this->parameterReachedFunctorParameter = 0;
     ICheckEndReachedFunctor_ctor(&this->goalReachedFunctor);
     this->goalReachedFunctor = CheckGoalReachedFunctor_vftable;
-    this->unkD8 = 0;
+    this->goalReachedParameter = 0;
     ICheckEndReachedFunctor_ctor(&this->stoppedMovingFunctor);
     this->stoppedMovingFunctor = CheckStoppedMovingFunctor_vftable;
     // float defaults
-    this->unkE8 = NiPoint3_ZERO;
+    this->lastMovementEulerX = NiPoint3_ZERO;
     this->lastMovementEulerY = g_HighProcessData_ctor_float;
-    this->unkF0 = g_HighProcessData_ctor_float_2;
-    this->unkF4 = NiPoint3_INFINITY_POINT3;
-    this->unkF8 = g_ConstructElem34Range_float;
+    this->lastMovementEulerZ = g_HighProcessData_ctor_float_2;
+    this->lastPointOnPathX = NiPoint3_INFINITY_POINT3;
+    this->lastPointOnPathY = g_ConstructElem34Range_float;
     this->lastPointOnPathZ = g_ConstructElem34Range_float_2;
     *(long long*)&this->lastParameter = 0x7F7FFFFF;
     this->registerInterface = nullptr;
@@ -1409,8 +1409,8 @@ unsigned int MovementAgentPathFollowerStandard::Init(BSPathingStreamSimpleBuffer
     obj = (IMovementState*)*(void**)&this->movementState;
     ((void (*)(void*, PF*))(*(IMovementState_vtbl**)obj)->DoGetEulerAngles)(obj, &valueA);
     float sum = valueA.f + valueB.f;  // src: GUESS (medium) sum of the two getter floats
-    *(long long*)&this->unkE8 = 0;  // clears unkE8 and lastMovementEulerY together
-    this->unkF0 = sum;
+    *(long long*)&this->lastMovementEulerX = 0;  // clears unkE8 and lastMovementEulerY together
+    this->lastMovementEulerZ = sum;
     arg->DoRead_4(&outValue);
     this->cannedTurnState = outValue;
     return outValue;  // src: GUESS (low)
@@ -1888,7 +1888,7 @@ char MovementAgentPathFollowerStandard::IterateOverNextNodes(char* callback /* s
         MovementAgentPathFollowerStandard* curTable = (MovementAgentPathFollowerStandard*)*(char**)&outer->path;  // src: GUESS (medium)
         if (idx >= (unsigned int)curTable->unkA0)
             break;
-        Opaque_1411cf2f0_entry* entry = (Opaque_1411cf2f0_entry*)ARRAY_ELEMENT(Struct_MovementAgentPathFollowerStandard_unk90_el, curTable->unk90, idx);  // src: GUESS (medium)
+        Opaque_1411cf2f0_entry* entry = (Opaque_1411cf2f0_entry*)ARRAY_ELEMENT(Struct_MovementAgentPathFollowerStandard_unk90_el, curTable->pathNodes, idx);  // src: GUESS (medium)
         float r = BSPathingSolution_ComputeDistanceBetweenParameters(curTable, cur, idx);  // src: GUESS (low)
         acc = acc + r;
         float fi = idx;  // src: GUESS (medium)
@@ -1941,7 +1941,7 @@ unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src:
     LockGuard_1411cf510 guard(((char*)&follower->stoppedMovingFunctor));
     unsigned int result = 0;
     MovementAgentPathFollowerStandard* agent = (MovementAgentPathFollowerStandard*)((char*)follower - 0x30);
-    unsigned int state = *(unsigned int*)&follower->unkE8;
+    unsigned int state = *(unsigned int*)&follower->lastMovementEulerX;
     if ((state - 1) <= 7 || state == 0xd) {
         Struct_1411ce850_target* path = (Struct_1411ce850_target*)((Struct_1411cf510_follower*)follower)->pathSolution;
         if (path && path->nodeCount != 0) {
@@ -1983,7 +1983,7 @@ unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src:
                 else
                     same = false;
                 if (!checkOnly || !same) {
-                    *(unsigned int*)&follower->unkE8 = 9;
+                    *(unsigned int*)&follower->lastMovementEulerX = 9;
                     Struct_1411cf510_ownedRef* ownedRef = (Struct_1411cf510_ownedRef*)((Struct_1411cf510_follower*)follower)->followerSettings;  // src: GUESS (low)
                     if (ownedRef) {
                         ((Struct_1411cf510_follower*)follower)->followerSettings = 0;
@@ -2009,10 +2009,10 @@ unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src:
                     MovementAgentPathFollowerStandard_FlushStoredIdle(agent);
                 } else {
                     alignas(16) char request[0x60];  // src: GUESS (medium)
-                    PathFollowerStateUpdateData_ctor(request, &follower->unkF0, &follower->unkF8, *(void**)&((Struct_1411cf510_follower_b*)follower)[-1].owner, ((Struct_1411cf510_follower*)follower)->unkD8,
+                    PathFollowerStateUpdateData_ctor(request, &follower->lastMovementEulerZ, &follower->lastPointOnPathY, *(void**)&((Struct_1411cf510_follower_b*)follower)[-1].owner, ((Struct_1411cf510_follower*)follower)->unkD8,
                                                      ((Struct_1411cf510_follower_2*)follower)->unkC4, ((Struct_1411cf510_follower*)follower)->pathParameter, 0.0f);
                     float speed = MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(agent);  // src: GUESS (low)
-                    PathFollower_SetTargetLocation((char*)&agent->unkA0, request, (char*)&agent->unkE8, speed, (unsigned long long)&agent->stoppedMovingFunctor);
+                    PathFollower_SetTargetLocation((char*)&agent->unkA0, request, (char*)&agent->lastMovementEulerX, speed, (unsigned long long)&agent->stoppedMovingFunctor);
                     agent->state = 0xa;
                     *(char**)&agent->currentState = (char*)&agent->unkA0;
                     PathFollowerStateUpdateData_dtor(request);
@@ -2033,11 +2033,11 @@ void MovementAgentPathFollowerStandard::SaveGame(PathingStreamSaveGame* archive 
     archive->DoWrite_4(this->state);
     ((void (*)(void*, void*))(*(PathingStreamSaveGame_vtbl**)(archive))->DoWritePathingRequest)(archive, &this->request);
     ((void (*)(void*, void*))(*(PathingStreamSaveGame_vtbl**)(archive))->DoWritePathingSolution)(archive, &this->path);
-    archive->DoWrite_1(this->unkE8);
+    archive->DoWrite_1(this->lastMovementEulerX);
     archive->DoWrite_1(this->lastMovementEulerY);
-    archive->DoWrite_1(this->unkF0);
-    archive->DoWrite_1(this->unkF4);
-    archive->DoWrite_1(this->unkF8);
+    archive->DoWrite_1(this->lastMovementEulerZ);
+    archive->DoWrite_1(this->lastPointOnPathX);
+    archive->DoWrite_1(this->lastPointOnPathY);
     archive->DoWrite_1(this->lastPointOnPathZ);
     archive->DoWrite_1(this->lastParameter);
 
@@ -2125,13 +2125,13 @@ bool MovementAgentPathFollowerStandard::FindCapsuleHitOnPath(float* capsule /* s
         inRange = last > path_param;
         if (!inRange) {
             *out_param = last;
-            const int* p = count ? (const int*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)(*(void**)&this->unk90))[(unsigned)(this->unkA0 - 1)] : 0;
+            const int* p = count ? (const int*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)(*(void**)&this->pathNodes))[(unsigned)(this->unkA0 - 1)] : 0;
             copy3(out_point, p);
             return inRange;
         }
         int seg_index = path_param;  // src: GUESS (high) segment index from integer part
         BSPathingSpline_ctor(seg);
-        char* pts = (char*)(*(void**)&this->unk90);  // src: GUESS (high) control point array
+        char* pts = (char*)(*(void**)&this->pathNodes);  // src: GUESS (high) control point array
         build_seg(seg, pts, seg_index);
         float local_t = path_param - (float)seg_index;  // src: GUESS (high) segment-local parameter
         unsigned char found = BSPathingSpline_FindPointOnSpline(seg, capsule, local_t, radius_a, forward, out_param, out_point, radius_b);
@@ -2141,7 +2141,7 @@ bool MovementAgentPathFollowerStandard::FindCapsuleHitOnPath(float* capsule /* s
             ++seg_index;
             inRange = seg_index < last_index;
             if (inRange) {
-                build_seg(seg, (char*)(*(void**)&this->unk90), seg_index);
+                build_seg(seg, (char*)(*(void**)&this->pathNodes), seg_index);
                 found = BSPathingSpline_FindPointOnSpline(seg, capsule, 0.0f, radius_a, forward, out_param, out_point, radius_b);
             } else {
                 *out_param = last;
@@ -2156,7 +2156,7 @@ bool MovementAgentPathFollowerStandard::FindCapsuleHitOnPath(float* capsule /* s
     inRange = path_param > 0.0f;
     if (!inRange) {
         *out_param = 0.0f;
-        const int* p = (const int*)(*(void**)&this->unk90);
+        const int* p = (const int*)(*(void**)&this->pathNodes);
         copy3(out_point, p);
         return inRange;
     }
@@ -2164,7 +2164,7 @@ bool MovementAgentPathFollowerStandard::FindCapsuleHitOnPath(float* capsule /* s
     int start_idx = int_part >= 0 ? int_part : 0;  // src: GUESS (medium) clamped start segment
     int idx = (start_idx < count - 1) ? start_idx : start_idx - 1;  // src: GUESS (medium) segment to test first
     BSPathingSpline_ctor(seg);
-    build_seg(seg, (char*)(*(void**)&this->unk90), idx);
+    build_seg(seg, (char*)(*(void**)&this->pathNodes), idx);
     float local_t = path_param - (float)idx;  // src: GUESS (medium) segment-local parameter
     unsigned char found = BSPathingSpline_FindPointOnSpline(seg, capsule, local_t, radius_a, 0, out_param, out_point, radius_b);
     while (!found) {
@@ -2174,14 +2174,14 @@ bool MovementAgentPathFollowerStandard::FindCapsuleHitOnPath(float* capsule /* s
         idx = idx - 1;
         inRange = idx >= 0;
         if (inRange) {
-            char* pts = (char*)(*(void**)&this->unk90);
+            char* pts = (char*)(*(void**)&this->pathNodes);
             Struct_1411db230_p0* previousNode = (Struct_1411db230_p0*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)pts)[(unsigned)idx];
             Struct_1411db230_p1* currentNode = (Struct_1411db230_p1*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)pts)[prev];
             BSPathingSpline_SetKeys(seg, (float*)previousNode, &previousNode->unk38, (float*)currentNode, &currentNode->unk38);
             found = BSPathingSpline_FindPointOnSpline(seg, capsule, 1.0f, radius_a, 0, out_param, out_point, radius_b);
         } else {
             *out_param = 0.0f;
-            copy3(out_point, (const int*)(*(void**)&this->unk90));
+            copy3(out_point, (const int*)(*(void**)&this->pathNodes));
         }
     }
     if (found && inRange)
@@ -2259,7 +2259,7 @@ char MovementAgentPathFollowerStandard::AdvanceAlongPathByDistance(float* state 
             if ((int)(long long)t + 1 == (int)(long long)tn) {
                 // step crosses a control point: sample exactly on it
                 unsigned idx = (unsigned)(long long)tn;
-                Struct_1411dbca0_pt* pt = (Struct_1411dbca0_pt*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)(*(void**)&this->unk90))[idx];
+                Struct_1411dbca0_pt* pt = (Struct_1411dbca0_pt*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)(*(void**)&this->pathNodes))[idx];
                 float nx = pt->unk00;
                 float ny = pt->unk04;
                 float nz = pt->unk08;
@@ -2370,7 +2370,7 @@ char MovementAgentPathFollowerStandard::GetMinTurningRadius(float* minRadius /* 
             float tn = pathT + step;
             if ((int)(long long)pathT + 1 == (int)(long long)tn) {
                 unsigned idx = (unsigned)(long long)tn;
-                Struct_1411dbca0_pt* pt = (Struct_1411dbca0_pt*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)(*(void**)&this->unk90))[idx];
+                Struct_1411dbca0_pt* pt = (Struct_1411dbca0_pt*)&((Struct_MovementAgentPathFollowerStandard_unk90_el*)(*(void**)&this->pathNodes))[idx];
                 float nx = pt->unk00;
                 float ny = pt->unk04;
                 float nz = pt->unk08;
@@ -2471,7 +2471,7 @@ unsigned long long MovementAgentPathFollowerStandard::EnterFollowPathState(char*
     SKD_FN(1411d0230);
     float pathSpeed = this->nextActionParameter;  // src: GUESS (low)
     IPathFollowerState* subobj = (IPathFollowerState*)&this->followPathToParameterState;  // src: GUESS (low)  // embedded follower-state subobject
-    *(float*)&this->unkD8 = pathSpeed;  // cache path speed for the follow state
+    *(float*)&this->goalReachedParameter = pathSpeed;  // cache path speed for the follow state
     unsigned long long result = sub_141245e50((char*)subobj, followTarget, *(float*)&floatArg3, *(float*)&floatArg4, pathSpeed, (unsigned long long)(&this->goalReachedFunctor));  // src: GUESS (medium)
     this->currentState = subobj;
     this->state = 0xd;  // state id 13 = follow-path
@@ -2483,7 +2483,7 @@ unsigned long long MovementAgentPathFollowerStandard::EnterFollowPathState(char*
 unsigned long long MovementAgentPathFollowerStandard::BeginPathFollowing(char* target /* src: GUESS (low) */) {
     SKD_FN(1411d0320);
     IPathFollowerState* stateBlock = (IPathFollowerState*)&this->unkA0;  // src: GUESS (low)
-    unsigned long long followResult = PathFollower_SetTargetLocation((char*)stateBlock, target, (char*)&this->unkE8, 0.0f, (unsigned long long)&this->stoppedMovingFunctor);  // src: GUESS (medium)
+    unsigned long long followResult = PathFollower_SetTargetLocation((char*)stateBlock, target, (char*)&this->lastMovementEulerX, 0.0f, (unsigned long long)&this->stoppedMovingFunctor);  // src: GUESS (medium)
     this->currentState = stateBlock;  // stores the state block as the active path-follower state
     this->state = 8;
     return followResult;  // src: GUESS (low)
@@ -2518,7 +2518,7 @@ unsigned int MovementAgentPathFollowerStandard::SetFollowTarget(PathFollowSteeri
 unsigned long long MovementAgentPathFollowerStandard::StartWaitForPathUpdateState(char* target /* src: GUESS (low) */) {
     SKD_FN(1411d0590);
     IPathFollowerState* followerState = (IPathFollowerState*)&this->unkA0;  // src: GUESS (medium) (object at +0xa0, stored to +0x148)
-    unsigned long long result = PathFollower_SetTargetLocation((char*)followerState, target, (char*)&this->unkE8, 0.0f, (unsigned long long)(&this->stoppedMovingFunctor));  // src: GUESS (medium) (callee return value)
+    unsigned long long result = PathFollower_SetTargetLocation((char*)followerState, target, (char*)&this->lastMovementEulerX, 0.0f, (unsigned long long)(&this->stoppedMovingFunctor));  // src: GUESS (medium) (callee return value)
     this->currentState = followerState;
     this->state = 0xb;
     return result;

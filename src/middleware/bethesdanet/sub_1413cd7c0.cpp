@@ -19,13 +19,13 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void* sub_1413cd7c0(Struct_14134dc00* self, int service /* src: GUESS (low) */, void* path /* src: GUESS (low) */, int hasBody /* src: GUESS (low) */, void* callback /* src: GUESS (low) */, unsigned char a6, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, service, path, hasBody, a6, a7);
     self->unk00 = bnet_Entitlements_ListRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&self->unk21FB8);
+    JsonWriter_ctor_ffec0(&self->jsonWriter);
     void** v = (void**)callback;
-    self->unk23028 = v[0];
-    self->unk23030 = v[1];
+    self->callback = v[0];
+    self->callbackDeleter = v[1];
     v[0] = 0;
     v[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_ccc10(self);
     callback = L"application/json";
     bnet_Request_AddHeader_49740((char*)self, L"Accept", &callback);

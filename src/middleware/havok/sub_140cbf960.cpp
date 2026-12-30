@@ -72,6 +72,6 @@ __forceinline void CopyArray(ArrData* dst, char* self, int dataOff, int n) {
 }  // namespace
 
 extern "C" void sub_140cbf960(hkPackfileData* self, ArrData* impOut /* name src: FO4_PDB */, ArrData* expOut /* name src: FO4_PDB */) {
-    CopyArray(impOut, (char*)self, 0x88, self->unk90);
-    CopyArray(expOut, (char*)self, 0x78, self->unk80);
+    CopyArray(impOut, (char*)self, 0x88, self->importCount);
+    CopyArray(expOut, (char*)self, 0x78, self->exportCount);
 }

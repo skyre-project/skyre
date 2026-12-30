@@ -10,11 +10,11 @@ extern "C" char DAT_141af4878[];
 // Vtable-set teardown: call stored fn-ptr, clear slot, member cleanup, optional sized free.
 extern "C" char* sub_141356ca0(Struct_141328320* self, char flags) {
     self->unk00 = bnet_Mods_LookupContentRequest_Base_vftable;
-    void (*function)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*function)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (function)
-        function(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        function(self->callback);
+    self->callback = 0;
+    bnet_TextBuffers_Clear((void**)&self->jsonWriter);
     bnet_Request_dtor_283c0((char*)self);
     if ((flags & 1) != 0)
         ((void (*)(char*, unsigned int))operator_delete_sized)((char*)self, 0x23040u);

@@ -41,11 +41,11 @@ extern "C" void sub_140da7dc0(void* object /* src: GUESS (low) */, GRefCountColl
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)object, prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk70), (long long)prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk88), (long long)prcc);
-    Struct_140da7dc0_v4* unkA0 = (Struct_140da7dc0_v4*)self->unkA0;
+    Struct_140da7dc0_v4* unkA0 = (Struct_140da7dc0_v4*)self->childObjects;
     if (unkA0) {
         unsigned long long n = unkA0->count;
         for (unsigned long long i = 0; i < n; ++i) {
-            Struct_140da7bf0* childNode = (Struct_140da7bf0*)((char**)(*(char**)self->unkA0))[i];
+            Struct_140da7bf0* childNode = (Struct_140da7bf0*)((char**)(*(char**)self->childObjects))[i];
             if (childNode) {
                 int newRefCount = ++*(int*)&childNode->unk10;
                 if ((newRefCount & 0x70000000) != 0) {

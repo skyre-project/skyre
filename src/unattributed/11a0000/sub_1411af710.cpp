@@ -14,9 +14,9 @@ extern "C" long long sub_1411af710(Struct_141196a30* self /* src: GUESS (medium)
     sig[0] = 0x474e5089u;
     sig[1] = 0x0a1a0a0du;
     // Count of signature bytes already consumed; the rest are sent to the reader.
-    unsigned long long prefixLen = (unsigned long long)(unsigned char)(char)self->unk25C;  // src: GUESS (medium)
+    unsigned long long prefixLen = (unsigned long long)(unsigned char)(char)self->signatureByteCount;  // src: GUESS (medium)
     long long result = png_write_data_a1850(self, (char*)sig + prefixLen, 8 - prefixLen);  // src: GUESS (medium)
-    if ((unsigned char)(char)self->unk25C < 3u)
+    if ((unsigned char)(char)self->signatureByteCount < 3u)
         self->flags |= 0x1000u;
     return result;
 }

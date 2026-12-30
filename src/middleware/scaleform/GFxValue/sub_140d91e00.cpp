@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140d91e00_a2) == 0x10, "Struct_140d91e00_a2 layout")
 extern "C" void* GFxTextDocView_GetViewRect(void* p);  // 140e4df10
 extern "C" void GMatrix2D_EncloseTransform(void* a, void* b, void* c);  // 140d035f0
 extern "C" void* sub_140d91e00(GFxEditTextCharacter* self, Struct_140d91e00_a2* out /* src: GUESS (medium) */, Opaque_140d91e00_a3* object /* src: GUESS (low) */) {
-    Opaque_140d91e00_v5* viewRect = (Opaque_140d91e00_v5*)(GFxTextDocView_GetViewRect(self->unk118));
+    Opaque_140d91e00_v5* viewRect = (Opaque_140d91e00_v5*)(GFxTextDocView_GetViewRect(self->textDocView));
     out->unk00 = 0;
     out->unk08 = 0;
     GMatrix2D_EncloseTransform(object, out, viewRect);

@@ -108,7 +108,7 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* po
         GMatrix2D_TransformByInverse(mat0.m, &pt0.x, point);
     }
 
-    Struct_140dd66e0* unk110 = (Struct_140dd66e0*)self->unk110;
+    Struct_140dd66e0* unk110 = (Struct_140dd66e0*)self->buttonDef;
     uint32_t recordIndex = 0;
     if (unk110->unk30 == 0)
         return nullptr;
@@ -116,8 +116,8 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* po
     uint64_t wideIndex = 0;
     while (true) {
         Struct_140dd8890_v13* buttonRecord = &((Struct_140dd8890_v13*)unk110->unk28)[wideIndex];
-        if (buttonRecord->characterId != 0x40000 && (buttonRecord->stateFlags & 1) != 0 && wideIndex < self->unk128) {
-            Struct_140dd8890_v15* childCharacter = (Struct_140dd8890_v15*)((char**)self->unk120)[wideIndex];
+        if (buttonRecord->characterId != 0x40000 && (buttonRecord->stateFlags & 1) != 0 && wideIndex < self->recordCharacterCount) {
+            Struct_140dd8890_v15* childCharacter = (Struct_140dd8890_v15*)((char**)self->recordCharacters)[wideIndex];
             if (childCharacter) {
                 mat1 = *(Matrix2D*)&childCharacter->Matrix_1;
                 if (GFxASCharacter_IsUsedAsMask(childCharacter, true)) {
@@ -146,7 +146,7 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* po
                     return self;
             }
         }
-        unk110 = (Struct_140dd66e0*)self->unk110;
+        unk110 = (Struct_140dd66e0*)self->buttonDef;
         ++recordIndex;
         wideIndex = recordIndex;
         if (wideIndex >= unk110->unk30)

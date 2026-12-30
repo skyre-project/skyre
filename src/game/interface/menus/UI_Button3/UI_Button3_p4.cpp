@@ -118,25 +118,25 @@ char UI_Button3::TestPoint(float* point /* src: GUESS (high) */, Struct_1415f13a
 float UI_Button3::GetLayoutHeight() {
     SKD_FN(1415f15c0);
     float height = 0.0f;  // src: GUESS (medium) accumulated height
-    UI_Text3* textObj = this->unk68;  // src: GUESS (medium) text object at +0x68
+    UI_Text3* textObj = this->label;  // src: GUESS (medium) text object at +0x68
     if (textObj) {
         if (*(void**)textObj == (void*)UI_Text3_vftable) {
             float span = textObj->right - textObj->left;  // src: GUESS (medium) extent of text box
-            if (textObj->unkE0) {
-                char* textPtr = (char*)&textObj->unk78;  // src: GUESS (low) text buffer
-                if (textObj->unk90 >= 0x10)
+            if (textObj->isUpperCase) {
+                char* textPtr = (char*)&textObj->upperText;  // src: GUESS (low) text buffer
+                if (textObj->upperCaseTextCapacity >= 0x10)
                     textPtr = *(char**)textPtr;
                 float out[2];  // src: GUESS (medium) measure output pair
                 // measures via BSScaleformMovieLoadTask::MeasureTextExtent; out[1] is the height
-                MeasureTextExtent((char*)g_pGFxDrawTextManager, out, textPtr, span, (const TC*)&textObj->unk98);
+                MeasureTextExtent((char*)g_pGFxDrawTextManager, out, textPtr, span, (const TC*)&textObj->textColor);
                 height = out[1];
             } else {
-                char* textPtr = (char*)&textObj->unk58;  // src: GUESS (low) text buffer
-                if (textObj->unk70 >= 0x10)
+                char* textPtr = (char*)&textObj->plainText;  // src: GUESS (low) text buffer
+                if (textObj->textCapacity >= 0x10)
                     textPtr = *(char**)textPtr;
                 float out[2];  // src: GUESS (medium) measure output pair
                 // measures via BSScaleformMovieLoadTask::MeasureTextExtent; out[1] is the height
-                MeasureTextExtent((char*)g_pGFxDrawTextManager, out, textPtr, span, (const TC*)&textObj->unk98);
+                MeasureTextExtent((char*)g_pGFxDrawTextManager, out, textPtr, span, (const TC*)&textObj->textColor);
                 height = out[1];
             }
         } else {
@@ -156,7 +156,7 @@ float UI_Button3::GetLayoutHeight() {
 float UI_Button3::sub_1415f16a0() {
     SKD_FN(1415f16a0);
     float fallback = 0.0f;  // src: GUESS (high) returned when +0x70 is null
-    UI_Text3* target = (UI_Text3*)*(void**)(&this->unk68);  // src: GUESS (medium) object whose virtual +0x58 is called
+    UI_Text3* target = (UI_Text3*)*(void**)(&this->label);  // src: GUESS (medium) object whose virtual +0x58 is called
     if (target)
         target->vfB();
     Struct_1415f16a0_range* range = (Struct_1415f16a0_range*)*(char**)(&this->image3);  // src: GUESS (low) sub-object holding two floats
@@ -169,32 +169,32 @@ float UI_Button3::sub_1415f16a0() {
 // sub_1415f16e0: state update on a1 (flag byte at +9, state dword at +0x64), forwarding to sub-objects at +0x68 and +0x70.
 void UI_Button3::sub_1415f16e0(char enable /* src: GUESS (medium) */) {
     SKD_FN(1415f16e0);
-    UI_Text3* subA = this->unk68;  // src: GUESS (low) sub-object at +0x68
+    UI_Text3* subA = this->label;  // src: GUESS (low) sub-object at +0x68
     this->enabled = enable;
     if (enable) {
         if (this->unk61) {
-            this->unk64 = 1;
+            this->state = 1;
             if (subA)
-                UI_Text_SetColor((char*)subA, this->unk94);
+                UI_Text_SetColor((char*)subA, this->highlightTextColor);
             if (this->image3)
-                UI_Button3_SetFromRgba((char*)this, this->unk9C);
+                UI_Button3_SetFromRgba((char*)this, this->highlightImageColor);
         } else {
-            this->unk64 = 0;
+            this->state = 0;
             if (subA) {
-                int stateVal = this->unk98;  // src: GUESS (low) state copied to sub-object
-                if (subA->unk98 != stateVal) {
+                int stateVal = this->normalTextColor;  // src: GUESS (low) state copied to sub-object
+                if (subA->textColor != stateVal) {
                     void* oldPtr = subA->debugText;  // src: GUESS (low) previous child pointer
                     if (oldPtr)
                         GRefCountNTSImpl_Release(oldPtr);
                     subA->debugText = nullptr;
-                    subA->unk98 = stateVal;
+                    subA->textColor = stateVal;
                 }
             }
             if (this->image3)
-                UI_Button3_SetFromRgba((char*)this, this->unkA0);
+                UI_Button3_SetFromRgba((char*)this, this->normalImageColor);
         }
     } else {
-        this->unk64 = 2;
+        this->state = 2;
         if (subA)
             UI_Text_SetColor((char*)subA, 0x61a0a0a0);
         if (this->image3) {

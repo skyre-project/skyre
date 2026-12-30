@@ -14,15 +14,15 @@ static_assert(sizeof(Struct_1415ffea0_slots) == 0x8, "Struct_1415ffea0_slots lay
 extern "C" void sub_1415ffea0(UI_homePage* self /* src: GUESS (medium) */) {
     // Only reset the indexed sub-object when the flag at +0xf0 is set.
     if (self->scrollingLists.size) {
-        void* subObject = ((void**)self->scrollingLists.data)[self->unk68];  // src: GUESS (medium)
+        void* subObject = ((void**)self->scrollingLists.data)[self->selectedListIndex];  // src: GUESS (medium)
         (*(void (**)(void*, bool))(*(char**)subObject + 0xc0))(subObject, false);
         Struct_1415ffea0_slots* slots = (Struct_1415ffea0_slots*)self->scrollingLists.data;  // src: GUESS (medium)
-        self->unk68 = 0;
+        self->selectedListIndex = 0;
         (*(void (**)(void*, bool))(*(char**)(slots->unk00) + 0xc0))(slots->unk00, true);
     }
-    self->unk70 = self->unk6C;
-    *(unsigned int*)&self->unk6C = 0;
-    *(unsigned int*)&self->unk74 = 0;
+    self->unk70 = self->scrollOffset;
+    *(unsigned int*)&self->scrollOffset = 0;
+    *(unsigned int*)&self->scrollTarget = 0;
     *(long long*)&self->unk78 = 3;
     *(void**)&self->unk80 = 0;
 }

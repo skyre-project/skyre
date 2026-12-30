@@ -10,11 +10,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* sub_1414163d0(Struct_141328320* self, char flags /* src: GUESS (medium) */) {
     try {
         self->unk00 = bnet_Notifications_ListSystemRequest_Base_vftable;
-        void (*cb)(void*) = *(void (**)(void*))(&self->unk23030);
+        void (*cb)(void*) = *(void (**)(void*))(&self->callbackDeleter);
         if (cb)
-            cb(self->unk23028);
-        self->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+            cb(self->callback);
+        self->callback = 0;
+        bnet_TextBuffers_Clear((void**)&self->jsonWriter);
         bnet_Request_dtor_283c0((char*)self);
         if (flags & 1)
             ((void (*)(char*, int))operator_delete_sized)((char*)self, 0x23040);

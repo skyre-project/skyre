@@ -35,7 +35,7 @@ struct Buf {
     bool flag;       // 0xE5
     char unkE6[0x168 - 0xE6];
     // the name is the object's own string when set, otherwise the global default
-    __forceinline Buf(MarketplaceContent* self) { MarketplaceContent_ctor_bde20(this, self->unk20 ? (const char*)self->unk20 : str_Empty_19); }
+    __forceinline Buf(MarketplaceContent* self) { MarketplaceContent_ctor_bde20(this, self->contentIdText ? (const char*)self->contentIdText : str_Empty_19); }
     ~Buf() { MarketplaceContent_dtor_bdb80((MarketplaceContent*)this); }
 };
 }

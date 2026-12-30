@@ -222,7 +222,7 @@ float ItemCardUpdater::GetItemCharge(InventoryEntryData* self /* src: GUESS (med
     Struct_140228200* extra = (Struct_140228200*)((long long*)self)[1];  // src: GUESS (medium)
     TESForm* fallback;  // src: GUESS (low)
     if (extra)
-        fallback = (TESForm*)extra->unk00;
+        fallback = (TESForm*)extra->extraList;
     else
         fallback = 0;
     TESForm* resource = (TESForm*)((EnchantmentItem * (*)(TESForm * form, void* fallback)) TESEnchantableForm_GetFormEnchanting)(form, fallback);  // src: GUESS (medium)

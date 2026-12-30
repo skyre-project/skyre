@@ -156,15 +156,15 @@ extern "C" void sub_1416054b0(Struct_1416054b0_page* page /* src: GUESS (high) *
 
     UI_image* highlight = page->highlight;
     ui::SetPicture(highlight, ui::FindPicture(kPicture_Highlight));
-    page->highlight->unk59 = 1;  // drawn in nine parts
-    page->highlight->unk70 = 0.2f;
-    page->highlight->unk78 = 0.2f;
-    page->highlight->unk80 = 0.2f;
-    page->highlight->unk88 = 0.2f;
-    page->highlight->unk6C = 10.0f;
-    page->highlight->unk74 = 10.0f;
-    page->highlight->unk7C = 10.0f;
-    page->highlight->unk84 = 10.0f;
+    page->highlight->isFrame = 1;  // drawn in nine parts
+    page->highlight->leftBorderInPicture = 0.2f;
+    page->highlight->topBorderInPicture = 0.2f;
+    page->highlight->rightBorderInPicture = 0.2f;
+    page->highlight->bottomBorderInPicture = 0.2f;
+    page->highlight->leftBorder = 10.0f;
+    page->highlight->topBorder = 10.0f;
+    page->highlight->rightBorder = 10.0f;
+    page->highlight->bottomBorder = 10.0f;
 
     UIComponent_SetLabelText(page->title, StringInternMap_GetOrInsert("Options"));
     SetFontSize(page->title, 85.0f);

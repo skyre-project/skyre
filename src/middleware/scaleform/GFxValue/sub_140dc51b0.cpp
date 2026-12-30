@@ -117,7 +117,7 @@ extern "C" char sub_140dc51b0(GASFnCall* fnCall) {
             if (resultValue->T >= 5)
                 GASValue_DropRefs((unsigned char*)resultValue);
             resultValue->T = 3;
-            *(double*)&resultValue->unk08 = groupMask;
+            *(double*)&resultValue->payload = groupMask;
             if (searchedCharacter)
                 GRefCountNTSImpl_Release(searchedCharacter);
             return groupMask;

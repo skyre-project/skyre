@@ -445,7 +445,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicyReturnToCom
             CombatNavmeshSearchT* nbrMesh = (CombatNavmeshSearchT*)nbr.mesh;  // src: GUESS (medium)
             uint16_t nbrTri = nbr.tri;  // src: GUESS (medium)
             if (prevMesh != nbrMesh || (uint16_t)prevTri != nbrTri) {
-                uint16_t* triIdx = (uint16_t*)((Struct_1408bf010_unk28_el*)nbrMesh->unk28)[nbrTri].vertexIndices;  // src: GUESS (medium)
+                uint16_t* triIdx = (uint16_t*)((Struct_1408bf010_unk28_el*)nbrMesh->triangles)[nbrTri].vertexIndices;  // src: GUESS (medium)
                 float* verts = (float*)nbrMesh->unk10;  // src: GUESS (medium)
                 size_t firstVertex = 3ULL * triIdx[0];  // src: GUESS (low)
                 size_t secondVertex = 3ULL * triIdx[1];  // src: GUESS (low)
@@ -693,7 +693,7 @@ char CombatNavmeshSearchT::GetNodeConnections_CombatPathingGoalPolicySearchWande
             CombatNavmeshSearchT* nbrMesh = (CombatNavmeshSearchT*)nbr.mesh;  // src: GUESS (low)
             uint16_t nbrTri = nbr.tri;  // src: GUESS (low)
             if (curMesh != nbrMesh || (uint16_t)prevTri != nbrTri) {
-                uint16_t* nbrTriVerts = (uint16_t*)((Struct_1408bf010_unk28_el*)nbrMesh->unk28)[nbrTri].vertexIndices;  // src: GUESS (medium) (triangle vertex indices)
+                uint16_t* nbrTriVerts = (uint16_t*)((Struct_1408bf010_unk28_el*)nbrMesh->triangles)[nbrTri].vertexIndices;  // src: GUESS (medium) (triangle vertex indices)
                 float* verts = (float*)nbrMesh->unk10;  // src: GUESS (medium) (vertex positions)
                 size_t firstVertex = 3ULL * nbrTriVerts[0];
                 size_t secondVertex = 3ULL * nbrTriVerts[1];

@@ -1144,7 +1144,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
                 BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->returnValue, returnSource);
                 Struct_14149c7d0* stack = (Struct_14149c7d0*)(this->stack);
                 BSScript__Internal__VirtualMachine* scriptInternalVirtualMachine = this->vm;
-                if (stack->unk58 <= 1) {
+                if (stack->frameCount <= 1) {
                     BSScript_Internal_VirtualMachine_QueueReturn((char*)scriptInternalVirtualMachine, (char*)stack);
                 } else if (BSScript_Internal_VirtualMachine_AttemptFunctionReturn((char*)scriptInternalVirtualMachine, (char*)stack, 1, 1)) {
                     BSScript_Internal_CodeTasklet_SetupFromStack((char*)this, &cursor);
@@ -1198,7 +1198,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
             BSScript_Variable_Assign(&((Struct_1414ce660_stack*)this->stack)->returnValue, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
             Struct_14149c7d0* stack = (Struct_14149c7d0*)(this->stack);
             BSScript__Internal__VirtualMachine* scriptInternalVirtualMachine = this->vm;
-            if (stack->unk58 <= 1) {
+            if (stack->frameCount <= 1) {
                 BSScript_Internal_VirtualMachine_QueueReturn((char*)scriptInternalVirtualMachine, (char*)stack);
             } else if (BSScript_Internal_VirtualMachine_AttemptFunctionReturn((char*)scriptInternalVirtualMachine, (char*)stack, 1, 1)) {
                 BSScript_Internal_CodeTasklet_SetupFromStack((char*)this, &cursor);
@@ -1732,7 +1732,7 @@ char BSScript__Internal__CodeTasklet::ReturnFromFunction(unsigned long long* arR
     Struct_14149c7d0* impl = (Struct_14149c7d0*)*(char**)&this->stack;  // src: GUESS (low)
     BSScript__Internal__VirtualMachine* target = (BSScript__Internal__VirtualMachine*)(*(char**)&this->vm);  // src: GUESS (low)
     // dispatch on the state word at impl+0x58; small values take the direct path
-    if (impl->unk58 <= 1u) {
+    if (impl->frameCount <= 1u) {
         target->DispatchOrQueueCommand(impl);
         return 0;
     }

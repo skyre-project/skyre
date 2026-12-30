@@ -727,13 +727,13 @@ struct SearchObj {
         AStarSearch* p = (AStarSearch*)raw;
         *(void**)p = vtbl_141acaac8;
         Struct_14021fd70* r8 = (Struct_14021fd70*)&p->nodeHeap;
-        r8->unk00 = nullptr;
-        r8->unk08 = r8;
-        r8->unk10 = nullptr;
-        r8->unk18 = nullptr;
-        r8->unk20 = nullptr;
-        r8->unk28 = nullptr;
-        r8->unk30 = 0;
+        r8->firstPage = nullptr;
+        r8->pageTailLink = r8;
+        r8->lastPage = nullptr;
+        r8->freePages = nullptr;
+        r8->nextFreeSlot = nullptr;
+        r8->firstElement = nullptr;
+        r8->elementCount = 0;
         *(uint64_t*)&p->nodeMapCapacity = 0;
         p->nodeMapGood = 0;
         *(void**)&p->nodeMapSentinel = g_BSPathSmootherPOVSearch_ctor_data;
@@ -2367,24 +2367,24 @@ LABEL_5:
     pool = (Struct_14021fd70*)allocCtx[0];
     payloadValue = payloadRef->unk00;
     payloadInt = payloadRef->unk08;
-    chunkCur = (unsigned long long)pool->unk10;
-    if (!chunkCur || (newTask = (Struct_14123d240_newTask*)pool->unk20, (unsigned long long)newTask == chunkCur + 0x13000)) {
+    chunkCur = (unsigned long long)pool->lastPage;
+    if (!chunkCur || (newTask = (Struct_14123d240_newTask*)pool->nextFreeSlot, (unsigned long long)newTask == chunkCur + 0x13000)) {
         // Current chunk is full or missing: reuse a free chunk or allocate a new one.
-        newTask = (Struct_14123d240_newTask*)pool->unk18;
+        newTask = (Struct_14123d240_newTask*)pool->freePages;
         if (newTask)
-            *(unsigned long long*)&pool->unk18 = newTask->unk13000;
+            *(unsigned long long*)&pool->freePages = newTask->unk13000;
         else
             newTask = (Struct_14123d240_newTask*)DefaultAllocator_Allocate(pool, 0x13008);
         newTask->unk13000 = 0;
-        *(unsigned long long*)pool->unk08 = (unsigned long long)newTask;
-        *(unsigned long long*)&pool->unk08 = (unsigned long long)&newTask->unk13000;
-        pool->unk10 = newTask;
-        pool->unk20 = newTask;
-        if (!pool->unk28)
-            pool->unk28 = newTask;
+        *(unsigned long long*)pool->pageTailLink = (unsigned long long)newTask;
+        *(unsigned long long*)&pool->pageTailLink = (unsigned long long)&newTask->unk13000;
+        pool->lastPage = newTask;
+        pool->nextFreeSlot = newTask;
+        if (!pool->firstElement)
+            pool->firstElement = newTask;
     }
-    ++pool->unk30;
-    pool->unk20 = &newTask->unk98;
+    ++pool->elementCount;
+    pool->nextFreeSlot = &newTask->unk98;
     newTask->unk00 = 0;
     newTask->unk08 = payloadValue;
     newTask->unk10 = payloadInt;

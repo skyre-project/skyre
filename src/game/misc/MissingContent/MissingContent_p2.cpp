@@ -171,10 +171,10 @@ void MissingContent::PopulateList(void* a2, Opaque_141621a00_a3__p* a3__p, int a
     if (a4 != 0)
         return;
 
-    Struct_141621a00_arr* arr = (Struct_141621a00_arr*)&this->unk80[0];
+    Struct_141621a00_arr* arr = (Struct_141621a00_arr*)&this->contentNames[0];
     BSTArray_ClearOwnedEntries((char**)arr);
 
-    Str* dstStr = (Str*)&this->unk98;
+    Str* dstStr = (Str*)&this->contentListString;
     dstStr->size = 0;
     char* p = (char*)dstStr;
     if (dstStr->cap >= 0x10)
@@ -235,8 +235,8 @@ void MissingContent::PopulateList(void* a2, Opaque_141621a00_a3__p* a3__p, int a
         }
     }
 
-    UI_Text_SetText(this->unk78, dstStr);
-    this->unkF4 = 0;
+    UI_Text_SetText(this->listText, dstStr);
+    this->scrollStep = 0;
 }
 
 // sub_141621fb0  name: MissingContent::SetupUI  // src: GUESS (confidence: medium) (sets up two text elements, event callbacks and save-game label)
@@ -245,23 +245,23 @@ void MissingContent::PopulateList(void* a2, Opaque_141621a00_a3__p* a3__p, int a
 void MissingContent::SetupUI(MenuPageHost* parent /* src: GUESS (low) */) {
     SKD_FN(141621fb0);
     *(void**)&this->unk60 = parent;
-    float oldC8 /* src: GUESS (medium) */ = this->unkC8;
-    *(uint32_t*)&this->unkC8 = 0;
-    this->unkCC = oldC8;
-    *(uint32_t*)&this->unkD0 = 0;
+    float oldC8 /* src: GUESS (medium) */ = this->scrollOffset;
+    *(uint32_t*)&this->scrollOffset = 0;
+    this->scrollStart = oldC8;
+    *(uint32_t*)&this->scrollTarget = 0;
     *(uint64_t*)&this->unkD4 = 3;
     *(uint64_t*)&this->unkDC = 0;
-    this->unkF8 = 0x43160000;
-    this->unkF4 = 0;
+    this->scrollStepSize = 0x43160000;
+    this->scrollStep = 0;
 
-    UI_image* old68 = this->unk68;
+    UI_image* old68 = this->backgroundImage;
     if (old68) {
         ((PolymorphicObject*)old68)->DeletingDtor(1);
     }
     UI_image* mem68 = (UI_image*)mm_alloc(0xb8);
-    this->unk68 = mem68 ? mem68->Construct(this) : nullptr;
+    this->backgroundImage = mem68 ? mem68->Construct(this) : nullptr;
 
-    UI_Text* old70 = this->unk70;
+    UI_Text* old70 = this->headerText;
     if (old70) {
         ((PolymorphicObject*)old70)->DeletingDtor(1);
     }
@@ -279,9 +279,9 @@ void MissingContent::SetupUI(MenuPageHost* parent /* src: GUESS (low) */) {
     } else {
         mem70 = nullptr;
     }
-    this->unk70 = (UI_Text*)mem70;
+    this->headerText = (UI_Text*)mem70;
 
-    UI_Text* old78 = this->unk78;
+    UI_Text* old78 = this->listText;
     if (old78) {
         ((PolymorphicObject*)old78)->DeletingDtor(1);
     }
@@ -297,7 +297,7 @@ void MissingContent::SetupUI(MenuPageHost* parent /* src: GUESS (low) */) {
     } else {
         mem78 = nullptr;
     }
-    this->unk78 = (UI_Text*)mem78;
+    this->listText = (UI_Text*)mem78;
 
     UIMenuListNode* node = (UIMenuListNode*)g_pListNode_2;
     UIImageTextureSlot* tex = nullptr;
@@ -309,8 +309,8 @@ void MissingContent::SetupUI(MenuPageHost* parent /* src: GUESS (low) */) {
         tex = node->data;
     }
 no_tex:
-    UI_image* imageWidget = this->unk68;
-    imageWidget->unkB0 = tex;
+    UI_image* imageWidget = this->backgroundImage;
+    imageWidget->picture = tex;
     float w = kFloat_50;
     float h = w;
     if (tex) {
@@ -328,13 +328,13 @@ no_tex:
     imageWidget->vf8(&box);
 
     _mm_storeu_ps((float*)&rect, kVec4_470_1145_3370_1895);
-    imageWidget = this->unk68;
+    imageWidget = this->backgroundImage;
     imageWidget->vf8(&rect);
 
-    this->unkE4 = 470.0f;
-    this->unkE8 = 1145.0f;
+    this->contentLeft = 470.0f;
+    this->contentTop = 1145.0f;
     this->unkEC = 0x4552a000;
-    *(uint32_t*)&this->unkF0 = 0x44ece000;
+    *(uint32_t*)&this->contentBottom = 0x44ece000;
 
     const char* loc = (const char*)StringInternMap_GetOrInsert("SaveGameMissingContent");
     _mm_storeu_si128((__m128i*)&s.size, kInt4_0_0_f_0);
@@ -346,78 +346,78 @@ no_tex:
     std_string_assign_0d1b0((long long*)&s, loc, len);
     StrGuard sg{&s};
 
-    UI_Text_SetText(this->unk70, (Str*)&s);
+    UI_Text_SetText(this->headerText, (Str*)&s);
 
-    UI_Text* headerText = this->unk70;
+    UI_Text* headerText = this->headerText;
     if (headerText->fontSize != kFloat_80) {
         DebugText* releasedText = headerText->debugText;
         if (releasedText) GRefCountNTSImpl_Release(releasedText);
         headerText->debugText = nullptr;
         headerText->fontSize = 80.0f;
     }
-    headerText = this->unk70;
-    if (headerText->unk98 != 0xffffffff) {
+    headerText = this->headerText;
+    if (headerText->textColor != 0xffffffff) {
         DebugText* releasedText = headerText->debugText;
         if (releasedText) GRefCountNTSImpl_Release(releasedText);
         headerText->debugText = nullptr;
-        headerText->unk98 = 0xffffffff;
+        headerText->textColor = 0xffffffff;
     }
-    headerText = this->unk70;
-    if (headerText->unkE0 != 0) {
+    headerText = this->headerText;
+    if (headerText->isUpperCase != 0) {
         DebugText* releasedText = headerText->debugText;
         if (releasedText) GRefCountNTSImpl_Release(releasedText);
         headerText->debugText = nullptr;
-        headerText->unkE0 = 0;
+        headerText->isUpperCase = 0;
     }
-    headerText = this->unk70;
+    headerText = this->headerText;
     void (*fn28)(char*, uint8_t) = *(void (**)(char*, uint8_t))(*(char**)headerText + 0x28);
     if ((void*)fn28 == (void*)&UI_element_SetVisible) {
         headerText->visible = 1;
     } else {
         fn28((char*)headerText, 1);
     }
-    headerText = this->unk70;
+    headerText = this->headerText;
     _mm_storeu_ps((float*)&rect, kVec4_500_1165_2850_1315);
     headerText->vf8(&rect);
 
-    UIComponent_SetLabelText(this->unk78, "");
-    UI_Text* listText = this->unk78;
-    if (listText->unk98 != 0x89ffffff) {
+    UIComponent_SetLabelText(this->listText, "");
+    UI_Text* listText = this->listText;
+    if (listText->textColor != 0x89ffffff) {
         DebugText* releasedText = listText->debugText;
         if (releasedText) GRefCountNTSImpl_Release(releasedText);
         listText->debugText = nullptr;
-        listText->unk98 = 0x89ffffff;
+        listText->textColor = 0x89ffffff;
     }
-    listText = this->unk78;
+    listText = this->listText;
     if (listText->fontSize != kFloat_60) {
         DebugText* releasedText = listText->debugText;
         if (releasedText) GRefCountNTSImpl_Release(releasedText);
         listText->debugText = nullptr;
         listText->fontSize = 60.0f;
     }
-    listText = this->unk78;
-    if (listText->unkE0 != 0) {
+    listText = this->listText;
+    if (listText->isUpperCase != 0) {
         DebugText* releasedText = listText->debugText;
         if (releasedText) GRefCountNTSImpl_Release(releasedText);
         listText->debugText = nullptr;
-        listText->unkE0 = 0;
+        listText->isUpperCase = 0;
     }
-    listText = this->unk78;
+    listText = this->listText;
     fn28 = *(void (**)(char*, uint8_t))(*(char**)listText + 0x28);
     if ((void*)fn28 == (void*)&UI_element_SetVisible) {
         listText->visible = 1;
     } else {
         fn28((char*)listText, 1);
     }
-    listText = this->unk78;
+    listText = this->listText;
     _mm_storeu_ps((float*)&rect, kVec4_510_1265_2860_2465);
     listText->vf8(&rect);
 
-    BSTArray_ClearOwnedEntries((char**)(&this->unk80[0]));
+    BSTArray_ClearOwnedEntries((char**)(&this->contentNames[0]));
     this->unkA8 = 0;
-    char* str98 = (char*)&this->unk98;
-    if (this->unkB0 >= 0x10) {
-        str98 = *(char**)&this->unk98;
+    char* str98 = (char*)&this->contentListString;
+    if (this->contentListCapacity >= 0x10) {
+        str98 = *(char**)&this->contentListString;
     }
     *str98 = 0;
 
@@ -447,13 +447,13 @@ no_tex:
         fn.self = nullptr;
     }
 
-    *(char**)&this->unk100 = (char*)((Struct_141621fb0_cb*)cb)->unk10;
-    Opaque_141621be0_buf* old108 = (Opaque_141621be0_buf*)this->unk108;
-    this->unk108 = cb;
+    *(char**)&this->eventHandler = (char*)((Struct_141621fb0_cb*)cb)->unk10;
+    Opaque_141621be0_buf* old108 = (Opaque_141621be0_buf*)this->eventHandlerControl;
+    this->eventHandlerControl = cb;
     if (old108) {
         SharedPtrControlBlock_Decref(old108);
     }
 
     SendMarketplaceEvent(0x40);
-    UI_Text_SetText(this->unk78, (Str*)&this->unk98);
+    UI_Text_SetText(this->listText, (Str*)&this->contentListString);
 }

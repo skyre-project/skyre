@@ -29,6 +29,6 @@ extern "C" void sub_140d6c0e0(GASFnCall* fnCall /* src: GUESS (high) */) {
     unsigned long long len = *lenPtr;
     if (dst->T >= 5)
         GASValue_DropRefs((unsigned char*)dst);
-    *(unsigned int*)&dst->unk08 = len;
+    *(unsigned int*)&dst->payload = len;
     dst->T = 4;
 }

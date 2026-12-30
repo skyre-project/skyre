@@ -134,10 +134,10 @@ extern "C" long long sub_140dd71a0(GFxButtonCharacter* self, GFxDisplayContext* 
     long long pcxform[5];
     char pmatrix3D[64];
 
-    result = (long long)self->unk110;
+    result = (long long)self->buttonDef;
     if (((Struct_140dd71a0_result*)result)->recordCount) {
         unkB8 = (int64_t)object->pResourceBinding;
-        *(int64_t*)&object->pResourceBinding = ((Struct_140dd71a0_unkC8*)self->unkC8)->movieDef + 0x30;
+        *(int64_t*)&object->pResourceBinding = ((Struct_140dd71a0_unkC8*)self->bindingDef)->movieDef + 0x30;
         result = ((long long (*)(void*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
         curResult = (Struct_140dd71a0_v5*)result;
         if (result) {
@@ -160,13 +160,13 @@ extern "C" long long sub_140dd71a0(GFxButtonCharacter* self, GFxDisplayContext* 
             GRenderer_Cxform_ctor((char*)pcxform);
             GFxMatrix2D_SetIdentity((char*)pmatrix);
             NiMatrix4_SetIdentity(pmatrix3D);
-            unk110 = (Struct_140dd71a0_v10*)self->unk110;
+            unk110 = (Struct_140dd71a0_v10*)self->buttonDef;
             usesFilters = (curResult->pRenderConfig->unk2C & 0x20) != 0;
             if (unk110->recordCount) {
                 curIndex = 0;
                 for (;;) {
                     filters = &((Struct_140dd71a0_v13*)unk110->records)[curIndex];
-                    ch = ((long long*)self->unk120)[curIndex];
+                    ch = ((long long*)self->recordCharacters)[curIndex];
                     stateRecords = (Struct_140dd71a0_v15*)unk110;
                     if (ch)
                         goto L_check;
@@ -178,7 +178,7 @@ extern "C" long long sub_140dd71a0(GFxButtonCharacter* self, GFxDisplayContext* 
                         break;
                     continue;
                 L_check:
-                    unk140 = self->unk140;
+                    unk140 = self->mouseState;
                     if (unk140) {
                         if (unk140 != 1) {
                             if (unk140 == 2 && (filters->stateFlags & 4) != 0)
@@ -204,7 +204,7 @@ extern "C" long long sub_140dd71a0(GFxButtonCharacter* self, GFxDisplayContext* 
                     if (filtersStarted)
                         GFxDisplayContext_EndFilters(object, oldFilters, (char*)ch, (char*)filters, false);
                     ((GRenderer*)renderer)->vtbl->PopBlendMode((GRenderer*)renderer);
-                    stateRecords = (Struct_140dd71a0_v15*)self->unk110;
+                    stateRecords = (Struct_140dd71a0_v15*)self->buttonDef;
                     goto L_next;
                 }
             }

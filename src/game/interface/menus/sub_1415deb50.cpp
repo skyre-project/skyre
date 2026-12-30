@@ -12,8 +12,8 @@ extern "C" void UIPageManager_NavigateToPage_ee420(void* a1, unsigned a2, void* 
 
 // No class headers were provided, so the menu object stays untyped.
 extern "C" void sub_1415deb50(OfflineLoadOrder* menu /* src: GUESS (medium) */) {
-    UI_bottomBar_SetButtonsEnabled(menu->unk58, 0);
+    UI_bottomBar_SetButtonsEnabled(menu->bottomBar, 0);
     OfflineLoadOrder_SaveIfChanged(menu);
-    UIPageManager_NavigateToPage_ee420(menu->unk60, 7, 0, 0);
+    UIPageManager_NavigateToPage_ee420(menu->pageHost, 7, 0, 0);
     ((void (*)(unsigned, const char*))SendMarketplaceEvent_c1cc0)(3u, "UIMenuOK");  // the original passes two arguments
 }

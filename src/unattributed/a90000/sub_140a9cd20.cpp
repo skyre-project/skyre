@@ -45,8 +45,8 @@ extern "C" void sub_140a9cd20(Struct_140a97980* self /* src: GUESS (high) deflat
     int* heap = (int*)&self->unkBA8;  // src: GUESS (medium) heap
     int overflow = 0;  // src: GUESS (medium) Kraft-sum overflow
     for (int i = 16; i != 0; i--) blCount[16 - i] = 0;  // src: GUESS (low) loop counter
-    tree[heap[self->unk14A0]].dl = 0;  // root has length 0
-    int heapStart = self->unk14A0 + 1;  // src: GUESS (medium) first heap index after heap_max
+    tree[heap[self->heapMax]].dl = 0;  // root has length 0
+    int heapStart = self->heapMax + 1;  // src: GUESS (medium) first heap index after heap_max
     if (heapStart < 573) {
         int base = heapStart;  // src: GUESS (medium) first heap index, kept for the repair pass
         int left = 573 - heapStart;  // src: GUESS (medium) remaining heap entries
@@ -67,8 +67,8 @@ extern "C" void sub_140a9cd20(Struct_140a97980* self /* src: GUESS (high) deflat
                 blCount[stored]++;
                 if (extraBase <= n) xbits = extra[n - extraBase];
                 unsigned short f = tree[n].fc;  // src: GUESS (medium) frequency
-                self->unk1700 = self->unk1700 + (stored + xbits) * (unsigned int)f;  // opt_len
-                if (stree != 0) self->unk1704 = self->unk1704 + ((unsigned int)stree[n].dl + xbits) * (unsigned int)f;  // static_len
+                self->dynamicBitLength = self->dynamicBitLength + (stored + xbits) * (unsigned int)f;  // opt_len
+                if (stree != 0) self->staticBitLength = self->staticBitLength + ((unsigned int)stree[n].dl + xbits) * (unsigned int)f;  // static_len
             }
             hp++;
             left--;
@@ -97,7 +97,7 @@ extern "C" void sub_140a9cd20(Struct_140a97980* self /* src: GUESS (high) deflat
                                 Ct* t = &tree[m];  // src: GUESS (low) node
                                 unsigned int len = t->dl;  // src: GUESS (medium) current length
                                 if (len != bitsv) {
-                                    self->unk1700 = self->unk1700 + (bitsv - len) * (unsigned int)t->fc;
+                                    self->dynamicBitLength = self->dynamicBitLength + (bitsv - len) * (unsigned int)t->fc;
                                     t->dl = bitsv;
                                 }
                                 cnt--;

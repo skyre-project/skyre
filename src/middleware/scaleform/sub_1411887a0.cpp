@@ -30,7 +30,7 @@ extern "C" __int64 sub_1411887a0(GVClass_141ab7768* renderer /* src: GUESS (medi
     ((float*)v)[5] = cxformValues->greenOffset * 0.0039215689f;
     ((float*)v)[6] = cxformValues->blueOffset * 0.0039215689f;
     ((float*)v)[7] = cxformValues->alphaOffset * 0.0039215689f;
-    char* obj = (char*)renderer->unk498;
-    char* arg = (char*)renderer->unk3B0;
+    char* obj = (char*)renderer->deviceContext;
+    char* arg = (char*)renderer->pixelConstantBuffer;
     return ((__int64 (*)(void*, void*, int, int, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->UpdateSubresource)(obj, arg, 0, 0, v, 0, 0);
 }

@@ -212,7 +212,7 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
         Struct_140d271d0* stream = (Struct_140d271d0*)(char*)process->pAltStream;
         if (!stream)
             stream = (Struct_140d271d0*)&process->ProcessInfo_Stream___vftable;
-        int offsetPos = (int)(skipOffset - 2) + (stream->unk54 - stream->unk50 + (int)stream->unk4C);
+        int offsetPos = (int)(skipOffset - 2) + (stream->filePosition - stream->bufferedSize + (int)stream->bufferPosition);
         InitRecord(&rec);
         if (GFxButtonRecord_Read(&rec, (char*)process, 0x22, 0)) {
             SkyArr32* arr = (SkyArr32*)&buttonDef->buttonRecords;
@@ -275,16 +275,16 @@ extern "C" void sub_140dd9be0(Struct_140dd9be0_a1* buttonDef /* src: GUESS (low)
                 Struct_140d271d0* s = (Struct_140d271d0*)(char*)process->pAltStream;
                 if (!s)
                     s = (Struct_140d271d0*)&process->ProcessInfo_Stream___vftable;
-                unsigned int pos = s->unk4C;
-                int avail = s->unk50 - (int)pos;
-                s->unk29 = 0;
+                unsigned int pos = s->bufferPosition;
+                int avail = s->bufferedSize - (int)pos;
+                s->unusedBitCount = 0;
                 if (avail < 2) {
                     GFxStream_PopulateBuffer(s, 2);
-                    pos = s->unk4C;
+                    pos = s->bufferPosition;
                 }
-                unsigned char* buf = (unsigned char*)s->unk60;
+                unsigned char* buf = (unsigned char*)s->buffer;
                 unsigned int nextOff = ((unsigned int)buf[pos + 1] << 8) | (unsigned int)buf[pos];
-                s->unk4C = pos + 2;
+                s->bufferPosition = pos + 2;
                 int curPos = Scaleform_GFx_LoadProcess_Tell((char*)process);
                 unsigned long long newActSize = buttonDef->ButtonActions_Size + 1;
                 unsigned long long oldActSize = actArr->size;

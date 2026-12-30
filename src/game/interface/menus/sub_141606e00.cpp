@@ -47,20 +47,20 @@ extern "C" UI_Button3* sub_141606e00(long long parent /* src: GUESS (low) */,
     } else {
         container = 0;
     }
-    char* boundSub = (char*)container->unk68;  // src: GUESS (medium)
+    char* boundSub = (char*)container->label;  // src: GUESS (medium)
     if (boundSub != (char*)subObj) {
         if (boundSub) {
             // release the previously bound sub-object
             container->vfD();
-            boundSub = (char*)container->unk68;
+            boundSub = (char*)container->label;
             if (boundSub)
                 ((PolymorphicObject*)boundSub)->DeletingDtor(1);
         }
-        container->unk68 = subObj;
+        container->label = subObj;
         if (subObj) {
             // attach the new sub-object back to its owner
             subObj->vf9(container);
-            container->SetState(container->unk64);  // src: GUESS (low)
+            container->SetState(container->state);  // src: GUESS (low)
         }
     }
     ((Struct_141606e00_container*)container)->unk5C = 0x42960000u;

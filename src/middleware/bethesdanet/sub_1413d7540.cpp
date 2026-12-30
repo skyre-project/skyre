@@ -97,12 +97,12 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** session /* src: GU
             data = &s->inlineText;
         bnet_Request_ctor_d39a0(self, 0xa, data, 2, 0, 0);
         self->unk00 = bnet_HttpRequest_void_t_vftable;
-        JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
-        self->unk23028 = callback[0];
-        self->unk23030 = callback[1];
+        JsonWriter_ctor_ffec0((char*)&self->jsonWriter);
+        self->callback = callback[0];
+        self->callbackDeleter = callback[1];
         callback[0] = 0;
         callback[1] = 0;
-        self->unk23038 = 0;
+        self->error = 0;
         bnet_Request_AddAgentHeader_4a520(self);
         void* accept = wstr_ApplicationJson;
         bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &accept);
@@ -135,7 +135,7 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** session /* src: GU
     {
         void* body[526];
         JsonWriter_JsonWriter_Clear(body, pair[1]);
-        JsonWriter_assign(&self->unk21FB8, body);
+        JsonWriter_assign(&self->jsonWriter, body);
         bnet_TextBuffers_Clear(body);
     }
 

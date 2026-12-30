@@ -16,7 +16,7 @@ extern "C" __int64 sub_141188340(GVClass_141ab7768* self /* src: GUESS (medium) 
     float red = (float)(int)color[2] * k;
     float green = (float)(int)color[1] * k;
     float blue = (float)(int)color[0] * k;
-    int mode = self->unk720;
+    int mode = self->blendMode;
     u.arr[0] = red;
     u.arr[3] = alpha;
     u.arr[1] = green;
@@ -27,6 +27,6 @@ extern "C" __int64 sub_141188340(GVClass_141ab7768* self /* src: GUESS (medium) 
         u.arr[1] = (float)((float)(green - 1.0f) * alpha) + 1.0f;
         u.arr[2] = (float)((float)(blue - 1.0f) * alpha) + 1.0f;
     }
-    char* obj = (char*)self->unk498;
-    return ((__int64 (*)(void*, void*, int, int, float*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->UpdateSubresource)(obj, self->unk3B0, 0, 0, u.arr, 0, 0);
+    char* obj = (char*)self->deviceContext;
+    return ((__int64 (*)(void*, void*, int, int, float*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->UpdateSubresource)(obj, self->pixelConstantBuffer, 0, 0, u.arr, 0, 0);
 }

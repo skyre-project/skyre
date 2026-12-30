@@ -14,13 +14,13 @@ extern "C" void sub_1413b87d0(Struct_141328320* self) {
         ~MemberGuard() { bnet_TextBuffers_Clear((void**)p); }
     };
     self->unk00 = bnet_HttpRequest_bool_vftable;
-    void (*fp)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*fp)(void*) = *(void (**)(void*))(&self->callbackDeleter);
     if (fp) {
-        fp(self->unk23028);
+        fp(self->callback);
     }
-    self->unk23028 = 0;
+    self->callback = 0;
     {
-        MemberGuard g = {(char*)&self->unk21FB8};
+        MemberGuard g = {(char*)&self->jsonWriter};
         (void)g;
     }
     bnet_Request_dtor_283c0((char*)self);

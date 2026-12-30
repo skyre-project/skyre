@@ -953,12 +953,12 @@ void TESBoundObject::ClearNodeRecycleList(TESObjectREFR* reference /* src: GUESS
     Struct_14021eab0* headSlot = (Struct_14021eab0*)&loaded->nodeQueue;  // src: GUESS (low) (address of the list head field)
     Struct_140218000* cur;  // src: GUESS (medium) (current node in the walk)
     if (loaded->pendingCount == 0) {
-        cur = headSlot->unk00;
+        cur = headSlot->headBlock;
     } else {
         int* pendingCount = &loaded->pendingCount;  // src: GUESS (medium) (pending ring count)
         do {
             ((void (*)(void* p))NiPointer_Release_9adc0)(loaded->readCursor);
-            cur = headSlot->unk00;
+            cur = headSlot->headBlock;
             *(long long*)&loaded->readCursor = (long long)loaded->readCursor + 8;
             if ((unsigned long long)&cur->unk80 <= (unsigned long long)loaded->readCursor) {
                 Struct_140218000* next = cur->unk80;  // src: GUESS (medium) (+0x80 link)
@@ -971,7 +971,7 @@ void TESBoundObject::ClearNodeRecycleList(TESObjectREFR* reference /* src: GUESS
                 }
                 loaded->readCursor = cursor;
                 Free_e3eb0((void**)headSlot, cur);
-                headSlot->unk00 = next;
+                headSlot->headBlock = next;
                 cur = next;
             }
             *pendingCount = *pendingCount - 1;
@@ -987,8 +987,8 @@ void TESBoundObject::ClearNodeRecycleList(TESObjectREFR* reference /* src: GUESS
             cursor = nullptr;
         }
         loaded->readCursor = cursor;
-        Free_e3eb0((void**)headSlot, headSlot->unk00);
-        *(void**)&headSlot->unk00 = next;
+        Free_e3eb0((void**)headSlot, headSlot->headBlock);
+        *(void**)&headSlot->headBlock = next;
         cur = (Struct_140218000*)next;
     }
     char* chain = loaded->freeBlocks;  // src: GUESS (medium) (remaining chain to free)

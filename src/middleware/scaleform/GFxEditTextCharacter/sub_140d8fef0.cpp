@@ -62,7 +62,7 @@ struct PairObj {
 }
 
 extern "C" void sub_140d8fef0(GFxEditTextCharacter* self /* src: GUESS (medium) */) {
-    Struct_140d9d6c0* stateBlock = (Struct_140d9d6c0*)self->unk170;  // src: GUESS (low)
+    Struct_140d9d6c0* stateBlock = (Struct_140d9d6c0*)self->styleSheetHolder;  // src: GUESS (low)
     if (!stateBlock)
         return;
 
@@ -70,9 +70,9 @@ extern "C" void sub_140d8fef0(GFxEditTextCharacter* self /* src: GUESS (medium) 
     stateBlock->unk28 = 0;
     stateBlock->unk30 = 0;
     stateBlock->unk38 = 0;
-    GArray_Resize((long long*)((Struct_140d8fef0_unk170*)self->unk170)->urlZones, 0);
+    GArray_Resize((long long*)((Struct_140d8fef0_unk170*)self->styleSheetHolder)->urlZones, 0);
 
-    GFxStyledText* entries = (GFxStyledText*)((Struct_140d8fef0_unk118*)self->unk118)->styledText;  // src: GUESS (low)
+    GFxStyledText* entries = (GFxStyledText*)((Struct_140d8fef0_unk118*)self->textDocView)->styledText;  // src: GUESS (low)
     unsigned long long strRef;  // src: GUESS (medium)
     GString_ctor_fc9d0(&strRef);
 
@@ -99,8 +99,8 @@ extern "C" void sub_140d8fef0(GFxEditTextCharacter* self /* src: GUESS (medium) 
                             if (curPos != totalLen + startPos) {
                                 PairObj pair;
                                 pair.second = 0;
-                                pair.first = Create_3dac0(((Struct_140d8fef0_unk118*)self->unk118)->styledText, startPos, totalLen + startPos);
-                                GRangeDataArray_UrlZone_InsertRange((long long*)((Struct_140d8fef0_unk170*)self->unk170)->urlZones, startPos, totalLen, (char*)&pair);
+                                pair.first = Create_3dac0(((Struct_140d8fef0_unk118*)self->textDocView)->styledText, startPos, totalLen + startPos);
+                                GRangeDataArray_UrlZone_InsertRange((long long*)((Struct_140d8fef0_unk170*)self->styleSheetHolder)->urlZones, startPos, totalLen, (char*)&pair);
                                 GString_Clear(&strRef);
                                 if (pair.first)
                                     GRefCountNTSImpl_Release(pair.first);
@@ -111,8 +111,8 @@ extern "C" void sub_140d8fef0(GFxEditTextCharacter* self /* src: GUESS (medium) 
                                 if (strcmp(s1, s2) != 0) {
                                     PairObj pair;
                                     pair.second = 0;
-                                    pair.first = Create_3dac0(((Struct_140d8fef0_unk118*)self->unk118)->styledText, startPos, totalLen + startPos);
-                                    GRangeDataArray_UrlZone_InsertRange((long long*)((Struct_140d8fef0_unk170*)self->unk170)->urlZones, startPos, totalLen, (char*)&pair);
+                                    pair.first = Create_3dac0(((Struct_140d8fef0_unk118*)self->textDocView)->styledText, startPos, totalLen + startPos);
+                                    GRangeDataArray_UrlZone_InsertRange((long long*)((Struct_140d8fef0_unk170*)self->styleSheetHolder)->urlZones, startPos, totalLen, (char*)&pair);
                                     GString_Clear(&strRef);
                                     if (pair.first)
                                         GRefCountNTSImpl_Release(pair.first);
@@ -146,8 +146,8 @@ extern "C" void sub_140d8fef0(GFxEditTextCharacter* self /* src: GUESS (medium) 
     if ((*(unsigned long long*)(strRef & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL) != 0) {
         PairObj pair;
         pair.second = 0;
-        pair.first = Create_3dac0(((Struct_140d8fef0_unk118*)self->unk118)->styledText, startPos, totalLen + startPos);
-        GRangeDataArray_UrlZone_InsertRange((long long*)((Struct_140d8fef0_unk170*)self->unk170)->urlZones, startPos, totalLen, (char*)&pair);
+        pair.first = Create_3dac0(((Struct_140d8fef0_unk118*)self->textDocView)->styledText, startPos, totalLen + startPos);
+        GRangeDataArray_UrlZone_InsertRange((long long*)((Struct_140d8fef0_unk170*)self->styleSheetHolder)->urlZones, startPos, totalLen, (char*)&pair);
         if (pair.first)
             GRefCountNTSImpl_Release(pair.first);
     }

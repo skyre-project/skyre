@@ -13,37 +13,37 @@ extern "C" void sub_14119b590(Struct_14119b590* ctx) {
     int i_max;
     int screen_gamma;
     int file_gamma;
-    unsigned char depth = ctx->unk257;
+    unsigned char depth = ctx->bitDepth;
 
     if (depth <= 8) {
-        float scrn = ctx->unk298;
+        float scrn = ctx->screenGamma;
         double g = 1.0;
         if ((double)scrn > 0.000001)
-            g = 1.0 / (double)(scrn * ctx->unk294);
+            g = 1.0 / (double)(scrn * ctx->fileGamma);
 
-        ctx->unk2A0 = png_malloc((char*)ctx, 0x100);
+        ctx->gammaTable = png_malloc((char*)ctx, 0x100);
         for (i = 0; i < 256; i++) {
-            *(unsigned char*)((char*)ctx->unk2A0 + i) =
+            *(unsigned char*)((char*)ctx->gammaTable + i) =
                 pow((double)i / 255.0, g) * 255.0 + 0.5;
         }
 
-        if ((ctx->unk154 & 0x600080) != 0) {
-            g = 1.0 / (double)ctx->unk294;
-            ctx->unk2B0 = png_malloc((char*)ctx, 0x100);
+        if ((ctx->transformations & 0x600080) != 0) {
+            g = 1.0 / (double)ctx->fileGamma;
+            ctx->fileToLinearTable = png_malloc((char*)ctx, 0x100);
             for (i = 0; i < 256; i++) {
-                *(unsigned char*)((char*)ctx->unk2B0 + i) =
+                *(unsigned char*)((char*)ctx->fileToLinearTable + i) =
                     pow((double)i / 255.0, g) * 255.0 + 0.5;
             }
 
-            ctx->unk2A8 = png_malloc((char*)ctx, 0x100);
-            float scrn2 = ctx->unk298;
+            ctx->linearToScreenTable = png_malloc((char*)ctx, 0x100);
+            float scrn2 = ctx->screenGamma;
             if ((double)scrn2 > 0.000001)
                 g = 1.0 / (double)scrn2;
             else
-                g = ctx->unk294;
+                g = ctx->fileGamma;
 
             for (i = 0; i < 256; i++) {
-                *(unsigned char*)((char*)ctx->unk2A8 + i) =
+                *(unsigned char*)((char*)ctx->linearToScreenTable + i) =
                     pow((double)i / 255.0, g) * 255.0 + 0.5;
             }
         }
@@ -53,10 +53,10 @@ extern "C" void sub_14119b590(Struct_14119b590* ctx) {
 
         if ((ctx->unk256 & 2) != 0) {
             sig_bit = ctx->unk2D0;
-            if ((int)ctx->unk2D1 > sig_bit)
-                sig_bit = ctx->unk2D1;
-            if ((int)ctx->unk2D2 > sig_bit)
-                sig_bit = ctx->unk2D2;
+            if ((int)ctx->greenSignificantBits > sig_bit)
+                sig_bit = ctx->greenSignificantBits;
+            if ((int)ctx->blueSignificantBits > sig_bit)
+                sig_bit = ctx->blueSignificantBits;
         } else {
             sig_bit = ctx->unk2D3;
         }
@@ -66,7 +66,7 @@ extern "C" void sub_14119b590(Struct_14119b590* ctx) {
         else
             shift = 0;
 
-        if ((ctx->unk154 & 0x400) != 0) {
+        if ((ctx->transformations & 0x400) != 0) {
             if (shift < 5)
                 shift = 5;
         }
@@ -80,16 +80,16 @@ extern "C" void sub_14119b590(Struct_14119b590* ctx) {
         ctx->unk290 = (unsigned char)shift;
         int num = 1 << (8 - shift);
 
-        float scrn = ctx->unk298;
+        float scrn = ctx->screenGamma;
         double g = 1.0;
         if ((double)scrn > 0.000001)
-            g = 1.0 / (double)(scrn * ctx->unk294);
+            g = 1.0 / (double)(scrn * ctx->fileGamma);
 
-        ctx->unk2B8 = png_malloc((char*)ctx, num * 8);
+        ctx->wideGammaTable = png_malloc((char*)ctx, num * 8);
 
-        if ((ctx->unk154 & 0x480) != 0) {
+        if ((ctx->transformations & 0x480) != 0) {
             for (i = 0; i < num; i++) {
-                ((void**)(ctx->unk2B8))[i] = png_malloc((char*)ctx, 0x200);
+                ((void**)(ctx->wideGammaTable))[i] = png_malloc((char*)ctx, 0x200);
             }
 
             double ig = 1.0 / g;
@@ -99,52 +99,52 @@ extern "C" void sub_14119b590(Struct_14119b590* ctx) {
                 double d = ((double)i + 0.5) / 256.0;
                 unsigned int j = pow(d, ig) * (double)i_max;
                 for (; last <= j; last++) {
-                    uint16_t* table = ((uint16_t**)(ctx->unk2B8))[(int)last & (0xff >> shift)];
+                    uint16_t* table = ((uint16_t**)(ctx->wideGammaTable))[(int)last & (0xff >> shift)];
                     table[last >> (8 - shift)] = (unsigned short)i | ((unsigned short)i << 8);
                 }
             }
             for (; last < (unsigned int)i_max; last++) {
-                uint16_t* table = ((uint16_t**)(ctx->unk2B8))[(int)last & (0xff >> shift)];
+                uint16_t* table = ((uint16_t**)(ctx->wideGammaTable))[(int)last & (0xff >> shift)];
                 table[last >> (8 - shift)] = 0xffff;
             }
         } else {
             for (i = 0; i < num; i++) {
-                ((void**)(ctx->unk2B8))[i] = png_malloc((char*)ctx, 0x200);
+                ((void**)(ctx->wideGammaTable))[i] = png_malloc((char*)ctx, 0x200);
                 unsigned int v = ((unsigned int)i * png_gamma_shift[shift]) >> 4;
                 for (int j = 0; j < 256; j++) {
                     uint16_t val = pow((double)v / 65535.0, g) * 65535.0 + 0.5;
-                    ((uint16_t**)(ctx->unk2B8))[i][j] = val;
+                    ((uint16_t**)(ctx->wideGammaTable))[i][j] = val;
                     v += 0x100;
                 }
             }
         }
 
-        if ((ctx->unk154 & 0x600080) != 0) {
-            g = 1.0 / (double)ctx->unk294;
-            ctx->unk2C8 = png_malloc((char*)ctx, num * 8);
+        if ((ctx->transformations & 0x600080) != 0) {
+            g = 1.0 / (double)ctx->fileGamma;
+            ctx->wideFileToLinearTable = png_malloc((char*)ctx, num * 8);
             for (i = 0; i < num; i++) {
-                ((void**)(ctx->unk2C8))[i] = png_malloc((char*)ctx, 0x200);
+                ((void**)(ctx->wideFileToLinearTable))[i] = png_malloc((char*)ctx, 0x200);
                 unsigned int v = ((unsigned int)i * png_gamma_shift[shift]) >> 4;
                 for (int j = 0; j < 256; j++) {
                     uint16_t val = pow((double)v / 65535.0, g) * 65535.0 + 0.5;
-                    ((uint16_t**)(ctx->unk2C8))[i][j] = val;
+                    ((uint16_t**)(ctx->wideFileToLinearTable))[i][j] = val;
                     v += 0x100;
                 }
             }
 
-            float scrn2 = ctx->unk298;
+            float scrn2 = ctx->screenGamma;
             if ((double)scrn2 > 0.000001)
                 g = 1.0 / (double)scrn2;
             else
-                g = ctx->unk294;
+                g = ctx->fileGamma;
 
-            ctx->unk2C0 = png_malloc((char*)ctx, num * 8);
+            ctx->wideLinearToScreenTable = png_malloc((char*)ctx, num * 8);
             for (i = 0; i < num; i++) {
-                ((void**)(ctx->unk2C0))[i] = png_malloc((char*)ctx, 0x200);
+                ((void**)(ctx->wideLinearToScreenTable))[i] = png_malloc((char*)ctx, 0x200);
                 unsigned int v = ((unsigned int)i * png_gamma_shift[shift]) >> 4;
                 for (int j = 0; j < 256; j++) {
                     uint16_t val = pow((double)v / 65535.0, g) * 65535.0 + 0.5;
-                    ((uint16_t**)(ctx->unk2C0))[i][j] = val;
+                    ((uint16_t**)(ctx->wideLinearToScreenTable))[i][j] = val;
                     v += 0x100;
                 }
             }

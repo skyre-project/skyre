@@ -21,11 +21,11 @@ extern "C" void* sub_1404774b0(void) {
     Struct_14045c7c0* self = (Struct_14045c7c0*)ProcedureFactory_GetSingleton();  // src: GUESS (medium) singleton table owner
     unsigned keyHash;  // src: GUESS (medium) 32-bit hash of DAT_1431ec888 from sub_140ce25f0
     BSCRC32_CRC_8Bytes(&keyHash, BGSProcedureTyped_BGSProcedureBase_kProcedureLockParamTypes_ProcedureTypeName);
-    char* arr = (char*)self->unk1820;  // src: GUESS (medium) bucket array
+    char* arr = (char*)self->buckets;  // src: GUESS (medium) bucket array
     if (!arr)
         return 0;
     // bucket index = hash & (bucketCount - 1)
-    unsigned long long idx = (unsigned long long)(self->unk0C - 1) & (unsigned long long)keyHash;  // src: GUESS (medium) bucket index
+    unsigned long long idx = (unsigned long long)(self->bucketCount - 1) & (unsigned long long)keyHash;  // src: GUESS (medium) bucket index
     HNode* n = (HNode*)(arr + idx * 0x18);  // src: GUESS (medium) current chain node
     if (!n->next)
         return 0;
@@ -35,7 +35,7 @@ extern "C" void* sub_1404774b0(void) {
             break;
         n = n->next;
         // stop when the chain wraps back to the table sentinel
-        if ((char*)n == (char*)self->unk18)
+        if ((char*)n == (char*)self->endMarker)
             return 0;
     }
     void* v = n->value;  // src: GUESS (medium) matched object

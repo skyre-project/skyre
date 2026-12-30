@@ -13,10 +13,10 @@ struct Struct_140d0fdd0 {
     unsigned char _pad_0[0x70];
     unsigned char unk70[24];                  // 70
     unsigned char unk88[24];                  // 88
-    char* unkA0;                              // A0
+    char* childObjects;                       // A0  // src: GUESS (confidence: low) (pointer to an array of counted objects the collector visits)
 };
 
 static_assert(sizeof(Struct_140d0fdd0) == 0xA8, "Struct_140d0fdd0 layout");
 static_assert(offsetof(Struct_140d0fdd0, unk70) == 0x70, "Struct_140d0fdd0 layout");
 static_assert(offsetof(Struct_140d0fdd0, unk88) == 0x88, "Struct_140d0fdd0 layout");
-static_assert(offsetof(Struct_140d0fdd0, unkA0) == 0xA0, "Struct_140d0fdd0 layout");
+static_assert(offsetof(Struct_140d0fdd0, childObjects) == 0xA0, "Struct_140d0fdd0 layout");

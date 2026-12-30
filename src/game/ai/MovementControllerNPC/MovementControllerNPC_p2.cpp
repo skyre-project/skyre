@@ -525,7 +525,7 @@ unsigned MovementControllerNPC::ProcessMessageAndCheckProcessLevel(MovementMessa
 // sub_1412154f0  name: MovementControllerAI::GetMovementArbiter  // src: FO4_PDB (order: between 141213720 and 141215690; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 219, here 200)
 bool MovementControllerNPC::FindMatchingEntry(void* key /* src: GUESS (low) */, unsigned long long* resultRef /* src: GUESS (medium) */) {
     SKD_FN(1412154f0);
-    unsigned int entryCount = this->unk28;  // src: GUESS (medium)
+    unsigned int entryCount = this->arbiterCount;  // src: GUESS (medium)
     unsigned int scanIndex = 0;  // src: GUESS (medium)
     unsigned int matchIndex = 0xFFFFFFFF;  // src: GUESS (medium)
     if (entryCount) {

@@ -20,21 +20,21 @@ extern "C" int DAT_141aafc58[];
 extern "C" char DAT_141829440[];
 
 extern "C" void sub_141189c30(GVClass_141ab7768* self /* src: GUESS (medium) */) {
-    if (self->unkC0) {
-        unsigned unk720 = self->unk720;
+    if (self->isInitialized) {
+        unsigned unk720 = self->blendMode;
         unsigned blendState = 0;
-        self->unk4A0 = 0;
-        self->unk4A4 = 0;
-        if (self->unk490) {
-            char* obj = (char*)self->unk498;
+        self->isSubmittingMask = 0;
+        self->stencilReference = 0;
+        if (self->device) {
+            char* obj = (char*)self->deviceContext;
             __m128i blendFactor = *(const __m128i*)kVec4_1;
             if (unk720 < 0xF)
                 blendState = unk720;
             ((void (*)(void*, void*, void*, unsigned))(*(ID3D11DeviceContext_vtbl**)obj)->OMSetBlendState)(obj, ((void**)((Struct_141189c30_self_h*)self)->unk3D8)[(long long)kBlendModeToBlendStateIndex[blendState]], &blendFactor, 0xFFFFFFFF);
         }
-        char* obj2 = (char*)self->unk498;
-        void* unk468 = self->unk468;
-        self->unk4A8 = unk468;
+        char* obj2 = (char*)self->deviceContext;
+        void* unk468 = self->noMaskStencilState;
+        self->currentStencilState = unk468;
         ((void (*)(void*, void*, unsigned))(*(ID3D11DeviceContext_vtbl**)obj2)->OMSetDepthStencilState)(obj2, unk468, 0);
     }
 }

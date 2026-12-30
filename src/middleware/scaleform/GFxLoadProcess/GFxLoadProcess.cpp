@@ -28,19 +28,19 @@ unsigned int GFxLoadProcess::ReadU32() {
         goto common;
     stream = (Struct_140d271d0*)&self->unk48;
 common:
-    stream->unk29 = 0;
-    unsigned int pos = stream->unk4C;  // src: GUESS (medium) (read cursor)
-    int avail = (unsigned int)stream->unk50 - pos;  // src: GUESS (medium) (end minus cursor)
+    stream->unusedBitCount = 0;
+    unsigned int pos = stream->bufferPosition;  // src: GUESS (medium) (read cursor)
+    int avail = (unsigned int)stream->bufferedSize - pos;  // src: GUESS (medium) (end minus cursor)
     if (avail < 4) {
         GFxStream_PopulateBuffer(stream, 4);
-        pos = stream->unk4C;
+        pos = stream->bufferPosition;
     }
-    char* buffer = (char*)stream->unk60;  // src: GUESS (medium) (data buffer)
+    char* buffer = (char*)stream->buffer;  // src: GUESS (medium) (data buffer)
     unsigned int byte3 = (unsigned char)buffer[pos + 3];  // src: GUESS (medium) (little-endian byte 3)
     unsigned int byte2 = (unsigned char)buffer[pos + 2];  // src: GUESS (medium) (little-endian byte 2)
     unsigned int byte1 = (unsigned char)buffer[pos + 1];  // src: GUESS (medium) (little-endian byte 1)
     unsigned int byte0 = (unsigned char)buffer[pos];  // src: GUESS (medium) (little-endian byte 0)
     unsigned int value = ((((byte3 << 8) | byte2) << 8) | byte1) << 8 | byte0;  // src: GUESS (medium) (assembled uint32)
-    stream->unk4C = pos + 4;
+    stream->bufferPosition = pos + 4;
     return value;  // src: GUESS (low)
 }

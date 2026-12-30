@@ -241,7 +241,7 @@ uint64_t LoadOrderBox::Update() {
         (*(void (**)(Obj*))(child->vftable)->unk10)(child);
     }
 
-    Button3* firstButton = (Button3*)this->unk98;  // src: GUESS (medium)
+    Button3* firstButton = (Button3*)this->scrollDownButton;  // src: GUESS (medium)
     void (*fn1)(Button3*) = *(void (**)(Button3*))(firstButton->vftable)->unk10;  // src: GUESS (medium)
     if ((char*)firstButton->vftable == vtbl_141b59cc8) {
         if (firstButton->active) {
@@ -254,7 +254,7 @@ uint64_t LoadOrderBox::Update() {
         fn1(firstButton);
     }
 
-    Button3* secondButton = (Button3*)this->unkA8;  // src: GUESS (medium)
+    Button3* secondButton = (Button3*)this->scrollUpButton;  // src: GUESS (medium)
     uint64_t (*fn2)(Button3*) = *(uint64_t (**)(Button3*))(secondButton->vftable)->unk10;  // src: GUESS (medium)
     if ((char*)secondButton->vftable != vtbl_141b59cc8) {
         return fn2(secondButton);
@@ -280,13 +280,13 @@ uint64_t LoadOrderBox::Update() {
 // sub_141601df0: updates UI panel elements, buttons, and child controls with time delta
 void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
     SKD_FN(141601df0);
-    AnimatedFloat_Update((char*)&this->unk64, dt);
+    AnimatedFloat_Update((char*)&this->scrollOffset, dt);
 
     // refresh each child element's layout, then its per-frame update
     for (unsigned int i = 0; i < this->entries.size; ++i) {
         char* elem = ((char**)(*(void**)&this->entries))[i];  // src: GUESS (medium)
         float x = (this->right - this->left) * 0.5f;  // src: GUESS (low)
-        float y = ((float)(unsigned int)i + 0.5f) * this->unk5C + this->unk64;  // src: GUESS (low)
+        float y = ((float)(unsigned int)i + 0.5f) * this->entryHeight + this->scrollOffset;  // src: GUESS (low)
         (*(void (**)(void*, float, float))(*(char**)elem + 0x38))(elem, x, y);
 
         char* elem2 = ((char**)(*(void**)&this->entries))[i];  // src: GUESS (medium)
@@ -296,7 +296,7 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
     float rect[4];
     float innerRect[4];
 
-    Struct_141601df0_btn1* btn1 = (Struct_141601df0_btn1*)this->unk98;  // src: GUESS (medium)
+    Struct_141601df0_btn1* btn1 = (Struct_141601df0_btn1*)this->scrollDownButton;  // src: GUESS (medium)
     *(__m128*)innerRect = kVec4_0_0_160_70;
     Struct_141601df0_img1* img1 = btn1->content;  // src: GUESS (low)
     if ((char*)img1->unk00 == vtbl_141b59880) {
@@ -309,7 +309,7 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
 
     float centerLeft = (this->right - this->left) * 0.5f;  // src: GUESS (low)
     float panelHeight = this->bottom - this->top;  // src: GUESS (low)
-    btn1 = (Struct_141601df0_btn1*)this->unk98;
+    btn1 = (Struct_141601df0_btn1*)this->scrollDownButton;
     float y0_1 = panelHeight - 15.0f;  // src: GUESS (low)
     float y1_1 = panelHeight + 75.0f;  // src: GUESS (low)
     float x1_1 = centerLeft + 90.0f;  // src: GUESS (low)
@@ -341,11 +341,11 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
         setRect1(btn1, rect);
     }
 
-    if (this->unkA0) {
-        UI_Button3_CenterImageAt(this->unk98, 80.0f, 45.0f);
+    if (this->isScrollDownHovered) {
+        UI_Button3_CenterImageAt(this->scrollDownButton, 80.0f, 45.0f);
     }
 
-    Struct_141601df0_btn2* btn2 = (Struct_141601df0_btn2*)this->unkA8;  // src: GUESS (medium)
+    Struct_141601df0_btn2* btn2 = (Struct_141601df0_btn2*)this->scrollUpButton;  // src: GUESS (medium)
     *(__m128*)innerRect = kVec4_0_70_160_0;
     Struct_141601df0_img2* img2 = btn2->content;  // src: GUESS (low)
     if ((char*)img2->unk00 == vtbl_141b59880) {
@@ -357,7 +357,7 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
     }
 
     float centerRight = (this->right - this->left) * 0.5f;  // src: GUESS (low)
-    btn2 = (Struct_141601df0_btn2*)this->unkA8;
+    btn2 = (Struct_141601df0_btn2*)this->scrollUpButton;
     rect[1] = -45.0f;
     rect[3] = 45.0f;
     float x1_2 = centerRight + 90.0f;  // src: GUESS (low)
@@ -387,12 +387,12 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
         setRect2(btn2, rect);
     }
 
-    if (this->unkB0) {
-        UI_Button3_CenterImageAt(this->unkA8, 80.0f, 25.0f);
+    if (this->isScrollUpHovered) {
+        UI_Button3_CenterImageAt(this->scrollUpButton, 80.0f, 25.0f);
     }
 
     // per-child update loops; the vtable check selects a direct child walk
-    Struct_141601df0_b1* primaryGroup = (Struct_141601df0_b1*)this->unk98;  // src: GUESS (medium)
+    Struct_141601df0_b1* primaryGroup = (Struct_141601df0_b1*)this->scrollDownButton;  // src: GUESS (medium)
     void (*upd1)(void*, float) = *(void (**)(void*, float))(primaryGroup->unk00 + 0x18);  // src: GUESS (low)
     if (primaryGroup->unk00 == vtbl_141b59cc8) {
         uint64_t count = ((int64_t)primaryGroup->childrenEnd - (int64_t)primaryGroup->childrenBegin) >> 3;  // src: GUESS (low)
@@ -407,7 +407,7 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
         upd1(primaryGroup, dt);
     }
 
-    Struct_141601df0_b2* secondaryGroup = (Struct_141601df0_b2*)this->unkA8;  // src: GUESS (medium)
+    Struct_141601df0_b2* secondaryGroup = (Struct_141601df0_b2*)this->scrollUpButton;  // src: GUESS (medium)
     void (*upd2)(void*, float) = *(void (**)(void*, float))(secondaryGroup->unk00 + 0x18);  // src: GUESS (low)
     if (secondaryGroup->unk00 == vtbl_141b59cc8) {
         uint64_t count = ((int64_t)secondaryGroup->childrenEnd - (int64_t)secondaryGroup->childrenBegin) >> 3;  // src: GUESS (low)

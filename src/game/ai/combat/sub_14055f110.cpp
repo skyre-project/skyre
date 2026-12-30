@@ -43,8 +43,8 @@ extern "C" Struct_14055f110* sub_14055f110(Struct_14055f110_self* self /* src: G
             } catch (...) { throw; }
         }
     }
-    out->unk00 = self;
-    out->unk08 = self->used;
+    out->buffer = self;
+    out->offset = self->used;
     self->used = newUsed;
     return out;
 }

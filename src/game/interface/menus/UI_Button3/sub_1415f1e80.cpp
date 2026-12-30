@@ -42,7 +42,7 @@ struct Fn {
 }
 
 extern "C" void sub_1415f1e80(UI_Button3* self, Fn src /* src: GUESS (high) */) {
-    Struct_1415f1e80_vec* vec = (Struct_1415f1e80_vec*)&self->unk78;  // src: GUESS (medium) pointer to the callable vector header
+    Struct_1415f1e80_vec* vec = (Struct_1415f1e80_vec*)&self->handlers;  // src: GUESS (medium) pointer to the callable vector header
     Fn* last = (Fn*)vec->unk08;  // src: GUESS (medium) current end-of-elements slot
     if ((Fn*)vec->unk10 != last) {
         last->impl = 0;

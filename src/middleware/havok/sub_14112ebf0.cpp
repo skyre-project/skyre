@@ -33,8 +33,8 @@ extern "C" long long sub_14112ebf0(hkpMoppCodeGenerator* self /* src: GUESS (med
     PutByte((char*)self, (unsigned)operand >> 16);
     PutByte((char*)self, (unsigned)operand >> 24);
     PutByte((char*)self, opcode);
-    unsigned int pos = self->unk14;
-    if ((int)pos >= self->unk10)
+    unsigned int pos = self->codeSize;
+    if ((int)pos >= self->bufferSize)
         return hkpMoppCodeGenerator_resize((char*)self);
     return pos;
 }

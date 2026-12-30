@@ -126,7 +126,7 @@ struct Struct_140e0b610;
 
 // sub_141181790: GFxDrawText::Display
 extern "C" void sub_141181790(GFxDrawTextImpl* self) {
-    Struct_141181790_mgr* mgr = (Struct_141181790_mgr*)self->unk10;  // src: GUESS (medium) render manager held at unk10
+    Struct_141181790_mgr* mgr = (Struct_141181790_mgr*)self->drawTextManager;  // src: GUESS (medium) render manager held at unk10
     if (!mgr) {
         return;
     }
@@ -159,7 +159,7 @@ extern "C" void sub_141181790(GFxDrawTextImpl* self) {
         }
     }
 
-    Struct_141181790_mgr2* mgr2 = (Struct_141181790_mgr2*)self->unk10;  // src: GUESS (medium) reloaded after calls
+    Struct_141181790_mgr2* mgr2 = (Struct_141181790_mgr2*)self->drawTextManager;  // src: GUESS (medium) reloaded after calls
     Struct_14117f660* impl2 = (Struct_14117f660*)mgr2->impl;  // src: GUESS (medium)
     void* savedCx = impl2->unk40;  // src: GUESS (low) saved color transform
     char* rectPtr = (char*)((Struct_141181790_self*)self)->viewRect;  // src: GUESS (medium) bounds rect inside this
@@ -168,20 +168,20 @@ extern "C" void sub_141181790(GFxDrawTextImpl* self) {
         (*(void (**)(void*, void*))((char*)*renderer + 0x80))(renderer, rectPtr);
 
         Matrix2F mat;  // src: GUESS (medium) 2x3 text matrix
-        *(__m128*)mat.m = _mm_loadu_ps((const float*)&self->unk20);
+        *(__m128*)mat.m = _mm_loadu_ps((const float*)&self->matrix);
         mat.m[4] = (self->unk30);
         mat.m[5] = (self->unk34);
 
         RectF bounds;  // src: GUESS (medium) document bounds
         *(__m128*)&bounds = _mm_setzero_ps();
 
-        long long docBounds = GFxTextDocView_GetViewRect((long long)self->unk18);  // src: GUESS (low)
+        long long docBounds = GFxTextDocView_GetViewRect((long long)self->docView);  // src: GUESS (low)
         GFx_RecalculateRectToFit16Bit(&mat, (void*)docBounds, &bounds);
         (*(void (**)(void*, void*))((char*)*renderer + 0x70))(renderer, &mat);
 
         Cxform cx;  // src: GUESS (medium) color transform
         NiMatrix4_SetIdentity((char*)&cx);
-        const float* pCx = (const float*)(self->unk38);  // src: GUESS (medium)
+        const float* pCx = (const float*)(self->colorMatrix);  // src: GUESS (medium)
         if (pCx) {
             cx.rows[0] = _mm_loadu_ps(pCx);
             cx.rows[1] = _mm_loadu_ps(pCx + 4);
@@ -234,24 +234,24 @@ extern "C" void sub_141181790(GFxDrawTextImpl* self) {
         (*(void (**)(void*, void*, int, int, void*))((char*)*renderer + 0xD8))(renderer, nullptr, 0, 0, nullptr);
         (*(void (**)(void*, void*, int, int, void*))((char*)*renderer + 0xE0))(renderer, nullptr, 0, 0, nullptr);
 
-        mgr2 = (Struct_141181790_mgr2*)self->unk10;
+        mgr2 = (Struct_141181790_mgr2*)self->drawTextManager;
     }
 
-    Struct_141181790_filter* filter = (Struct_141181790_filter*)(self->unk68);  // src: GUESS (medium) optional filter object
+    Struct_141181790_filter* filter = (Struct_141181790_filter*)(self->userRendererData);  // src: GUESS (medium) optional filter object
     bool pushedFilter;  // src: GUESS (medium) whether a filter was pushed
     if (filter) {
         char* r2 = mgr2->impl->unk98->renderer;  // src: GUESS (low)
         pushedFilter = (*(bool (**)(void*, void*))(*(char**)r2 + 0x98))(r2, &filter->filterParams);
-        mgr2 = (Struct_141181790_mgr2*)self->unk10;
+        mgr2 = (Struct_141181790_mgr2*)self->drawTextManager;
     } else {
         pushedFilter = false;
     }
 
-    GFxTextDocView_Display((self->unk18), &mgr2->impl->unk30, &self->unk20, rectPtr, 0);
+    GFxTextDocView_Display((self->docView), &mgr2->impl->unk30, &self->matrix, rectPtr, 0);
 
     if (pushedFilter) {
         // Pop the filter pushed above.
-        char* r3 = ((Struct_141181790_x98*)(((Struct_141181790_unk18*)(((Struct_141181790_unk98*)self->unk10)->renderer))->renderConfig))->renderer;  // src: GUESS (low)
+        char* r3 = ((Struct_141181790_x98*)(((Struct_141181790_unk18*)(((Struct_141181790_unk98*)self->drawTextManager)->renderer))->renderConfig))->renderer;  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)r3 + 0xA0))(r3);
     }
 

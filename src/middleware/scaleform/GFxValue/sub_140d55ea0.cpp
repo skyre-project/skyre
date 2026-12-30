@@ -62,7 +62,7 @@ extern "C" char sub_140d55ea0(GASFnCall* fnCall) {
         resultValue = fnCall->Result;
         if (resultValue->T >= 5u)
             GASValue_DropRefs((unsigned char*)resultValue);
-        *(int*)&resultValue->unk08 = unk24;
+        *(int*)&resultValue->payload = unk24;
         resultValue->T = 4;
     }
     return (char)(char*)result;

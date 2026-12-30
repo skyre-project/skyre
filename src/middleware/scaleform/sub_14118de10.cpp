@@ -26,54 +26,54 @@ extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  
 extern "C" char sub_14118de10(Struct_14118b320* self /* src: GUESS (medium) */, Struct_14118de10_a2* vertexFormat /* src: GUESS (medium) */) {
     if (self->unk10)
         return 0;
-    _mm_storeu_si128((__m128i*)&self->unk74, _mm_loadu_si128((const __m128i*)vertexFormat));
+    _mm_storeu_si128((__m128i*)&self->baseVertex, _mm_loadu_si128((const __m128i*)vertexFormat));
     unsigned int unk10 = vertexFormat->unk10;
-    unsigned int unk34 = self->unk34;
-    self->unk84 = unk10;
+    unsigned int unk34 = self->vertexCount;
+    self->triangleCount = unk10;
     if (unk34 < 0x20) {
-        self->unk8C = self->unk50 / (3u * self->unk2C);
-        self->unk88 = 3;
+        self->trianglesPerBatch = self->vertexBufferSize / (3u * self->vertexSize);
+        self->drawMode = 3;
         return 1;
     }
-    if (!self->unk60) {
-        unsigned int unk50 = self->unk50;
-        unsigned int unk2C = self->unk2C;
+    if (!self->hasUploadedVertices) {
+        unsigned int unk50 = self->vertexBufferSize;
+        unsigned int unk2C = self->vertexSize;
         if (unk34 * unk2C > unk50) {
-            self->unk8C = unk50 / (3u * unk2C);
-            self->unk88 = 3;
+            self->trianglesPerBatch = unk50 / (3u * unk2C);
+            self->drawMode = 3;
             return 1;
         }
         void* vertexBuf = D3D1xRenderer_LockVertices(self, unk34, unk2C);
         if (!vertexBuf)
             goto LABEL_18;
-        crt_memcpy(vertexBuf, self->unk18,
-                   self->unk2C * self->unk34);
+        crt_memcpy(vertexBuf, self->vertices,
+                   self->vertexSize * self->vertexCount);
         GPrimitiveBufferD3D1x_UnlockAndBindVertices(self);
-        self->unk60 = 1;
+        self->hasUploadedVertices = 1;
     }
-    if (self->unk61) {
+    if (self->hasUploadedIndices) {
     LABEL_17:
-        self->unk88 = 1;
+        self->drawMode = 1;
         return 1;
     }
     {
-        unsigned int stride = (self->unk30 == 0x39) ? 2u : 4u;
-        unsigned int unk38 = self->unk38;
-        unsigned int unk54 = self->unk54;
+        unsigned int stride = (self->indexFormat == 0x39) ? 2u : 4u;
+        unsigned int unk38 = self->indexCount;
+        unsigned int unk54 = self->indexBufferSize;
         if (stride * unk38 > unk54) {
-            self->unk88 = 2;
-            self->unk8C = unk54 / (3u * stride);
+            self->drawMode = 2;
+            self->trianglesPerBatch = unk54 / (3u * stride);
             return 1;
         }
         void* indexBuf = GPrimitiveBufferD3D1x_LockVertices(self, unk38, stride);
         if (indexBuf) {
-            crt_memcpy(indexBuf, self->unk20, stride * self->unk38);
+            crt_memcpy(indexBuf, self->indices, stride * self->indexCount);
             GPrimitiveBufferD3D1x_UnlockAndBindIndices(self);
-            self->unk61 = 1;
+            self->hasUploadedIndices = 1;
             goto LABEL_17;
         }
     }
 LABEL_18:
-    self->unk88 = 0;
+    self->drawMode = 0;
     return 0;
 }

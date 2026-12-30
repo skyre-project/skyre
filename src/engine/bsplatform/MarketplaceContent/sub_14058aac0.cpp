@@ -38,7 +38,7 @@ struct Scrap {
 extern "C" void sub_14058aac0(MarketplaceContent* self /* src: GUESS (high) */, MarketplaceContentRecord* out /* src: GUESS (low) */) {
     Scrap scrap;  // src: GUESS (medium)
     MarketplaceContent_UpdateFromUserContent(self, out);
-    const char* str = (char*)self->unk20;  // src: GUESS (medium)
+    const char* str = (char*)self->contentIdText;  // src: GUESS (medium)
     const char* text = str ? str : str_Empty_19;  // src: GUESS (medium)
     struct {
         long long a;

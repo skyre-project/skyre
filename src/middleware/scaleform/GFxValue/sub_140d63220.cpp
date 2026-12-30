@@ -42,7 +42,7 @@ extern "C" char sub_140d63220(GFxSprite* self) {
     char result = ((char (*)(char*))self->vtbl->vf4)((char*)self);
     if (!result)
         return result;
-    int tabFlags = (int)self->unkE8 & 0x60;
+    int tabFlags = (int)self->stateFlags & 0x60;
     if (tabFlags)
         return tabFlags == 0x60;
     GVClass_141a2c118* proto = (GVClass_141a2c118*)self->pProto;

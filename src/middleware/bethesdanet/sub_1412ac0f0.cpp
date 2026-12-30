@@ -8,17 +8,17 @@ typedef long long (*FnRet)(void*);
 
 extern "C" long long sub_1412ac0f0(Struct_1412817b0* block /* src: GUESS (medium) */) {
     try {
-        FnVoid f1 = *(FnVoid*)&block->unk88;
+        FnVoid f1 = *(FnVoid*)&block->answerDeleter;
         if (f1) {
-            f1(block->unk80);
+            f1(block->answer);
         }
-        block->unk80 = 0;
+        block->answer = 0;
         long long r = 0;
-        FnRet f2 = *(FnRet*)&block->unk10;
+        FnRet f2 = *(FnRet*)&block->functionDeleter;
         if (f2) {
-            r = f2(block->unk08);
+            r = f2(block->function);
         }
-        block->unk08 = 0;
+        block->function = 0;
         return r;
     } catch (...) {
         throw;

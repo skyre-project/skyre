@@ -29,16 +29,16 @@ __forceinline float Probe(char* o /* src: GUESS (low) */, float* b /* src: GUESS
 
 extern "C" float sub_1416217b0(MissingContent* self /* src: GUESS (high) */) {
     float buf[8];  // src: GUESS (medium)
-    UI_Text* child78 = self->unk78;  // src: GUESS (medium)
+    UI_Text* child78 = self->listText;  // src: GUESS (medium)
     float scoreA = Probe((char*)child78, buf);  // src: GUESS (medium)
-    UI_Text* child70 = self->unk70;  // src: GUESS (medium)
+    UI_Text* child70 = self->headerText;  // src: GUESS (medium)
     float scoreB = Probe((char*)child70, buf + 4);  // src: GUESS (medium)
     // threshold against the span stored at +0xf0/+0xe8
-    if (scoreB + scoreA < self->unkF0 - self->unkE8)
+    if (scoreB + scoreA < self->contentBottom - self->contentTop)
         return 0.0f;
-    UI_Text* child78b = self->unk78;  // src: GUESS (medium)
+    UI_Text* child78b = self->listText;  // src: GUESS (medium)
     float scoreC = Probe((char*)child78b, buf);  // src: GUESS (medium)
-    UI_Text* child70b = self->unk70;  // src: GUESS (medium)
+    UI_Text* child70b = self->headerText;  // src: GUESS (medium)
     float scoreD = Probe((char*)child70b, buf + 4);  // src: GUESS (medium)
-    return (scoreD + scoreC - (self->unkF0 - self->unkE8)) + 250.0f;
+    return (scoreD + scoreC - (self->contentBottom - self->contentTop)) + 250.0f;
 }

@@ -20,13 +20,13 @@ extern "C" void* sub_1413b56c0(void* self, char flags) {
         p->unk18 = DAT_141b05600;
         p->unk120 = DAT_141b05610;
         bnet_Subscription_Detach((char*)&p->unk120);
-        void (*f)(void*) = *(void (**)(void*))(&p->unk150);
+        void (*f)(void*) = *(void (**)(void*))(&p->releaseFunction);
         if (f)
-            f(p->unk148);
-        p->unk148 = 0;
+            f(p->releaseArgument);
+        p->releaseArgument = 0;
         p->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
         bnet_Subscription_Detach((char*)&p->unk120);
-        CRT_EHVectorDestructorIterator(&p->unkF0, 0x18, 2, (void (*)(void*))std_vector_dtor_0a340);
+        CRT_EHVectorDestructorIterator(&p->jobBuffers, 0x18, 2, (void (*)(void*))std_vector_dtor_0a340);
         p->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
         bnet_TaskList_dtor((void**)p);
         if (flags & 1)

@@ -44,7 +44,7 @@ extern "C" GFxMorphCharacterDef* sub_140e78050(GFxMorphCharacterDef* self) {
     if (p) {
         GFxShapeBase_ctor(p);
         p->__vftable = DAT_141a3e130;
-        p->unk40 = 0;
+        p->pathData = 0;
     } else {
         p = 0;
     }
@@ -54,7 +54,7 @@ extern "C" GFxMorphCharacterDef* sub_140e78050(GFxMorphCharacterDef* self) {
     if (q) {
         GFxShapeBase_ctor(q);
         q->__vftable = DAT_141a3e130;
-        q->unk40 = 0;
+        q->pathData = 0;
         *(void**)&self->pShape2 = q;
     } else {
         self->pShape2 = 0;

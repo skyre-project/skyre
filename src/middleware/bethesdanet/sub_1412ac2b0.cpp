@@ -5,13 +5,13 @@ typedef void* (*sub_1412ac2b0_fn)(void*);
 
 extern "C" void* sub_1412ac2b0(Struct_1412817b0* self) {
     try {
-        sub_1412ac2b0_fn f = *(sub_1412ac2b0_fn*)&self->unk88;
-        if (f) f(self->unk80);
-        self->unk80 = 0;
-        sub_1412ac2b0_fn g = *(sub_1412ac2b0_fn*)&self->unk10;
+        sub_1412ac2b0_fn f = *(sub_1412ac2b0_fn*)&self->answerDeleter;
+        if (f) f(self->answer);
+        self->answer = 0;
+        sub_1412ac2b0_fn g = *(sub_1412ac2b0_fn*)&self->functionDeleter;
         void* result = 0;
-        if (g) result = g(self->unk08);
-        self->unk08 = 0;
+        if (g) result = g(self->function);
+        self->function = 0;
         return result;
     } catch (...) {
         throw;

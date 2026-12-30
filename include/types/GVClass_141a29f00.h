@@ -106,15 +106,15 @@ static_assert(sizeof(GVClass_141a29f00_vtbl) == 0x2C0, "GVClass_141a29f00 vtable
 struct GVClass_141a29f00 : public GFxCharacter {
     void* unk98;                              // 98
     unsigned char _pad_A0[0x8];
-    void* unkA8;                              // A8
+    void* prototype;                          // A8  // src: GUESS (confidence: medium) (script prototype stored after the character is set up)
     uint64_t unkB0;                           // B0
     uint64_t unkB8;                           // B8
     uint64_t unkC0;                           // C0
-    void* unkC8;                              // C8
-    void* unkD0;                              // D0
-    void* unkD8;                              // D8
+    void* bindingDef;                         // C8  // src: GUESS (confidence: medium) (counted movie definition used to look up characters)
+    void* characterHandle;                    // D0  // src: GUESS (confidence: medium) (handle created on demand, gives the character name)
+    void* geometryData;                       // D8  // src: GUESS (confidence: medium) (optional record copied out as geometry data)
     void* unkE0;                              // E0
-    uint64_t unkE8;                           // E8
+    uint64_t stateFlags;                      // E8  // src: GUESS (confidence: medium) (bits for visible and other states of the character)
     uint16_t unkF0;                           // F0
     unsigned char _pad_F2[0x6];
     void* unkF8;                              // F8
@@ -124,15 +124,15 @@ struct GVClass_141a29f00 : public GFxCharacter {
 
 static_assert(sizeof(GVClass_141a29f00) == 0x110, "GVClass_141a29f00 layout");
 static_assert(offsetof(GVClass_141a29f00, unk98) == 0x98, "GVClass_141a29f00 layout");
-static_assert(offsetof(GVClass_141a29f00, unkA8) == 0xA8, "GVClass_141a29f00 layout");
+static_assert(offsetof(GVClass_141a29f00, prototype) == 0xA8, "GVClass_141a29f00 layout");
 static_assert(offsetof(GVClass_141a29f00, unkB0) == 0xB0, "GVClass_141a29f00 layout");
 static_assert(offsetof(GVClass_141a29f00, unkB8) == 0xB8, "GVClass_141a29f00 layout");
 static_assert(offsetof(GVClass_141a29f00, unkC0) == 0xC0, "GVClass_141a29f00 layout");
-static_assert(offsetof(GVClass_141a29f00, unkC8) == 0xC8, "GVClass_141a29f00 layout");
-static_assert(offsetof(GVClass_141a29f00, unkD0) == 0xD0, "GVClass_141a29f00 layout");
-static_assert(offsetof(GVClass_141a29f00, unkD8) == 0xD8, "GVClass_141a29f00 layout");
+static_assert(offsetof(GVClass_141a29f00, bindingDef) == 0xC8, "GVClass_141a29f00 layout");
+static_assert(offsetof(GVClass_141a29f00, characterHandle) == 0xD0, "GVClass_141a29f00 layout");
+static_assert(offsetof(GVClass_141a29f00, geometryData) == 0xD8, "GVClass_141a29f00 layout");
 static_assert(offsetof(GVClass_141a29f00, unkE0) == 0xE0, "GVClass_141a29f00 layout");
-static_assert(offsetof(GVClass_141a29f00, unkE8) == 0xE8, "GVClass_141a29f00 layout");
+static_assert(offsetof(GVClass_141a29f00, stateFlags) == 0xE8, "GVClass_141a29f00 layout");
 static_assert(offsetof(GVClass_141a29f00, unkF0) == 0xF0, "GVClass_141a29f00 layout");
 static_assert(offsetof(GVClass_141a29f00, unkF8) == 0xF8, "GVClass_141a29f00 layout");
 static_assert(offsetof(GVClass_141a29f00, unk100) == 0x100, "GVClass_141a29f00 layout");

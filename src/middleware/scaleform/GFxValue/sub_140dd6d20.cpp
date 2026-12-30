@@ -25,14 +25,14 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void* sub_140dd6d20(void* self, char flags /* src: GUESS (medium) */) {
     GFxButtonCharacter* p = (GFxButtonCharacter*)self;
     *(char**)p = DAT_141a39110;
-    void* rd = p->unk118;
+    void* rd = p->scaleGrid;
     p->unk98 = DAT_141a393f0;
     p->__vftable_GFxLogBase = DAT_141a393e0;
     {
         void* mm = GMemory_pGlobalHeap;
         ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, rd);
     }
-    Struct_140dd6d20_o* o = (Struct_140dd6d20_o*)p->unk148;
+    Struct_140dd6d20_o* o = (Struct_140dd6d20_o*)p->scriptObject;
     if (o) {
         unsigned int v = o->unk10;
         if (v & 0x3ffffff) {
@@ -40,8 +40,8 @@ extern "C" void* sub_140dd6d20(void* self, char flags /* src: GUESS (medium) */)
             GRefCountBaseGC_323_ReleaseInternal((char*)o);
         }
     }
-    size_t n = p->unk128;
-    void** data = (void**)p->unk120;
+    size_t n = p->recordCharacterCount;
+    void** data = (void**)p->recordCharacters;
     void** q = data + (n - 1);
     if (n) {
         do {
@@ -50,7 +50,7 @@ extern "C" void* sub_140dd6d20(void* self, char flags /* src: GUESS (medium) */)
             q--;
             n--;
         } while (n);
-        data = (void**)p->unk120;
+        data = (void**)p->recordCharacters;
     }
     {
         void* mm = GMemory_pGlobalHeap;

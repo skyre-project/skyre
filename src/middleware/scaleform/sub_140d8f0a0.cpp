@@ -57,42 +57,42 @@ extern "C" void GFxTextEditorKit_Advance(GFxTextEditorKit* self, double now);  /
 
 extern "C" void sub_140d8f0a0(GFxEditTextCharacter* self, bool forceUpdate /* src: GUESS (high) */) {
     if ((((unsigned char (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetStateChangeFlags)(self) & 3) != 0) {
-        Struct_140d8f0a0* unk118 = (Struct_140d8f0a0*)self->unk118;
+        Struct_140d8f0a0* unk118 = (Struct_140d8f0a0*)self->textDocView;
         if (unk118) {
             unk118->unk1C8 |= 2;
             Struct_140d8f0a0_v5* object = (Struct_140d8f0a0_v5*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
             RefObj* refObj = (*(RefObj * (**)(void*, int))(object->stateBag + 0x18))(&object->stateBag, 3);
             if (refObj && ((Struct_140d8f0a0_v6*)refObj)->unk18 != 0)
-                self->unk190 |= 1;
+                self->listenerEventMask |= 1;
             else
-                self->unk190 &= 0xfe;
+                self->listenerEventMask &= 0xfe;
             if (refObj)
                 RefCountImpl_Release(refObj);
             ((void (*)(void*, unsigned long long, bool, bool))((const GFxEditTextCharacter_vtbl*)self->__vftable)->SetTextValue)(
                 self,
-                (self->unk168 & ~3ULL) + 0xc,
-                (unsigned char)(self->unk160 >> 12) & 1,
+                (self->originalText & ~3ULL) + 0xc,
+                (unsigned char)(self->textFieldFlags >> 12) & 1,
                 true);
         }
     }
-    unsigned short unk160 = self->unk160;
-    *(unsigned int*)&self->unkE8 &= 0xfffcffff;
+    unsigned short unk160 = self->textFieldFlags;
+    *(unsigned int*)&self->stateFlags &= 0xfffcffff;
     if ((unsigned char)(unk160 >> 14) & 1) {
         char* characterVtable = *(char**)self;
-        self->unk160 = unk160 & 0xbfff;
+        self->textFieldFlags = unk160 & 0xbfff;
         char* proot = (char*)(*(void* (**)(void*))(characterVtable + 0xa8))(self);
         GFxASCharacter_ModifyOptimizedPlayListLocal((char*)self, proot);
     }
     if (forceUpdate) {
         GFxEditTextCharacter_UpdateTextFromVariable(self);
-        self->unk160 |= 0x40;
+        self->textFieldFlags |= 0x40;
     } else {
-        self->unk160 &= 0xffbf;
+        self->textFieldFlags &= 0xffbf;
     }
-    Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->unk118;
+    Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->textDocView;
     if (documentView->unk180) {
         GFxMovieRoot* movieRoot = (GFxMovieRoot*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
-        GFxTextEditorKit* unk180 = (GFxTextEditorKit*)((Struct_140d8f0a0_unk118*)self->unk118)->editorKit;
+        GFxTextEditorKit* unk180 = (GFxTextEditorKit*)((Struct_140d8f0a0_unk118*)self->textDocView)->editorKit;
         if (GFxMovieRoot_IsFocused(movieRoot, (char*)self) || ((unsigned char)(unk180->Flags >> 5) & 1)) {
             GFxTextEditorKit_Advance(unk180, (double)movieRoot->TimeElapsed / 1000.0);
             if ((unsigned char)~unk180->Flags & 1)

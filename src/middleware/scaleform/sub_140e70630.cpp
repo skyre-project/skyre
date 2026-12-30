@@ -13,10 +13,10 @@ extern "C" long long sub_140e70630(GFxFontCacheManager* self, float value /* src
     cache->FauxItalicAngle = value;
     float unkE9C = crt_tanf(-value);
     float unkEA4 = crt_tanf(0.0f);
-    cache->unkE9C = unkE9C;
+    cache->italicSkewX = unkE9C;
     cache->unkEA0 = 0;
-    cache->unkEA4 = unkEA4;
+    cache->italicSkewY = unkEA4;
     cache->ItalicMtx_M_ = 0x3F800000u;
-    cache->unkEA8 = 0x3F800000ull;
+    cache->italicScaleY = 0x3F800000ull;
     return 0;
 }

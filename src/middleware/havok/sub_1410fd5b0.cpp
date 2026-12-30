@@ -392,7 +392,7 @@ inline V pointF(const char* s, int x, int y, int z) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1410fd5b0(Struct_1410f67e0* s) {
-    const int n0 = s->unk58;
+    const int n0 = s->pendingVertexCount;
     bool found = false;
     alignas(16) char tmpl[0x70];
     memset(tmpl, 0, sizeof(tmpl));
@@ -416,13 +416,13 @@ extern "C" bool sub_1410fd5b0(Struct_1410f67e0* s) {
     _mm_storeu_ps((float*)((Struct_1410fd5b0_s*)s)->flatNormal, _mm_setzero_ps());
 
     for (int i = 0; i < n0; ++i) {
-        const Struct_1410fd5b0_vi* vi = (Struct_1410fd5b0_vi*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)i];
+        const Struct_1410fd5b0_vi* vi = (Struct_1410fd5b0_vi*)&((Struct_1410fd5b0_unk50_el*)s->pendingVertices)[(long long)i];
         const int xi = *(int*)&vi->gridX, yi = *(int*)&vi->gridY, zi = *(int*)&vi->gridZ;
         for (int j = i + 1; j < n0; ++j) {
-            const Struct_1410fd5b0_vj* vj = (Struct_1410fd5b0_vj*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)j];
+            const Struct_1410fd5b0_vj* vj = (Struct_1410fd5b0_vj*)&((Struct_1410fd5b0_unk50_el*)s->pendingVertices)[(long long)j];
             for (int k = j + 1; k < n0; ++k) {
                 const int xj = *(int*)&vj->gridX, yj = *(int*)&vj->gridY, zj = *(int*)&vj->gridZ;
-                const Struct_1410fd5b0_vk* vk = (Struct_1410fd5b0_vk*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)k];
+                const Struct_1410fd5b0_vk* vk = (Struct_1410fd5b0_vk*)&((Struct_1410fd5b0_unk50_el*)s->pendingVertices)[(long long)k];
                 const int xk = *(int*)&vk->gridX, yk = *(int*)&vk->gridY, zk = *(int*)&vk->gridZ;
                 int ax = sub32(xj, xi), ay = sub32(yj, yi), az = sub32(zj, zi);
                 int bx = sub32(xk, xi), by = sub32(yk, yi), bz = sub32(zk, zi);
@@ -460,7 +460,7 @@ extern "C" bool sub_1410fd5b0(Struct_1410f67e0* s) {
                     if (_mm_movemask_ps(_mm_shuffle_ps(diff, diff, 0)) & 1) _mm_storeu_ps((float*)((Struct_1410fd5b0_s*)s)->flatNormal, planeVec);
                 }
                 for (int l = k + 1; l < n0; ++l) {
-                    const Struct_1410fd5b0_vl* vl = (Struct_1410fd5b0_vl*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)l];
+                    const Struct_1410fd5b0_vl* vl = (Struct_1410fd5b0_vl*)&((Struct_1410fd5b0_unk50_el*)s->pendingVertices)[(long long)l];
                     long long side = (u64)(long long)*(int*)&vl->gridX * (u64)NX +
                                      ((u64)(long long)*(int*)&vl->gridY * (u64)NY + d) +
                                      (u64)(long long)*(int*)&vl->gridZ * (u64)NZ;
@@ -471,20 +471,20 @@ extern "C" bool sub_1410fd5b0(Struct_1410f67e0* s) {
                     char* vtxB = newVertex((char*)s, tmpl);
                     char* vtxC = newVertex((char*)s, tmpl);
                     char* vtxD = newVertex((char*)s, tmpl);
-                    copyVertex(vtxA, (char*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)i]);
-                    copyVertex(vtxB, (char*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)j]);
-                    copyVertex(vtxC, (char*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)k]);
-                    copyVertex(vtxD, (char*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)l]);
+                    copyVertex(vtxA, (char*)&((Struct_1410fd5b0_unk50_el*)s->pendingVertices)[(long long)i]);
+                    copyVertex(vtxB, (char*)&((Struct_1410fd5b0_unk50_el*)s->pendingVertices)[(long long)j]);
+                    copyVertex(vtxC, (char*)&((Struct_1410fd5b0_unk50_el*)s->pendingVertices)[(long long)k]);
+                    copyVertex(vtxD, (char*)&((Struct_1410fd5b0_unk50_el*)s->pendingVertices)[(long long)l]);
                     char* a = vtxA;
                     char* b = vtxB;
                     if (side > 0) {
                         a = vtxB;
                         b = vtxA;
                     }
-                    Struct_1410fd5b0_t0* t0 = (Struct_1410fd5b0_t0*)hkgpPooledList_allocCopy_f9eb0((char*)&s->unk38, tmpl);
-                    Struct_1410fd5b0_t1* t1 = (Struct_1410fd5b0_t1*)hkgpPooledList_allocCopy_f9eb0((char*)&s->unk38, tmpl);
-                    Struct_1410fd5b0_t2* t2 = (Struct_1410fd5b0_t2*)hkgpPooledList_allocCopy_f9eb0((char*)&s->unk38, tmpl);
-                    Struct_1410fd5b0_t3* t3 = (Struct_1410fd5b0_t3*)hkgpPooledList_allocCopy_f9eb0((char*)&s->unk38, tmpl);
+                    Struct_1410fd5b0_t0* t0 = (Struct_1410fd5b0_t0*)hkgpPooledList_allocCopy_f9eb0((char*)&s->facePages, tmpl);
+                    Struct_1410fd5b0_t1* t1 = (Struct_1410fd5b0_t1*)hkgpPooledList_allocCopy_f9eb0((char*)&s->facePages, tmpl);
+                    Struct_1410fd5b0_t2* t2 = (Struct_1410fd5b0_t2*)hkgpPooledList_allocCopy_f9eb0((char*)&s->facePages, tmpl);
+                    Struct_1410fd5b0_t3* t3 = (Struct_1410fd5b0_t3*)hkgpPooledList_allocCopy_f9eb0((char*)&s->facePages, tmpl);
                     setTriangle((char*)t0, a, b, vtxC);
                     setTriangle((char*)t1, a, vtxD, b);
                     setTriangle((char*)t2, a, vtxC, vtxD);
@@ -515,9 +515,9 @@ extern "C" bool sub_1410fd5b0(Struct_1410f67e0* s) {
     if (!found) return false;
 
     // ---- insert the remaining points
-    while (s->unk58 > 0) {
-        const Struct_1410fd5b0_p* p = (Struct_1410fd5b0_p*)&((Struct_1410fd5b0_unk50_el*)s->unk50)[(long long)(s->unk58 - 1)];
-        char* t = (char*)s->unk40;
+    while (s->pendingVertexCount > 0) {
+        const Struct_1410fd5b0_p* p = (Struct_1410fd5b0_p*)&((Struct_1410fd5b0_unk50_el*)s->pendingVertices)[(long long)(s->pendingVertexCount - 1)];
+        char* t = (char*)s->faceHead;
         for (; t; t = PTR(t)) {
             long long side =
                 (u64)(long long)I32(t + 0x44) * (u64)(long long)*(int*)&p->gridY +
@@ -558,7 +558,7 @@ extern "C" bool sub_1410fd5b0(Struct_1410f67e0* s) {
                 out.idx = i2;
                 I32(tmpl + 0x58) = -1;
                 if (startKey == tri + (u32)i2) break;
-                char* nt = (char*)hkgpPooledList_allocCopy_f9eb0((char*)&s->unk38, tmpl);
+                char* nt = (char*)hkgpPooledList_allocCopy_f9eb0((char*)&s->facePages, tmpl);
                 setTriangle(nt, (char*)nv, PTR((char*)&((Struct_1410fd5b0_tri_el_b*)((Struct_1410fd5b0_tri_h*)tri)->vertices)[(long long)nextIdx(i2)]), PTR((char*)&((Struct_1410fd5b0_tri*)(&((unsigned long long*)tri)[(long long)i2]))->vertices[0]));
                 PTR((char*)&((Struct_1410fd5b0_tri*)(&((unsigned long long*)tri)[(long long)i2]))->links[0]) = nt + 1;
                 PTR(nt + 0x30) = tri + (u32)i2;
@@ -572,7 +572,7 @@ extern "C" bool sub_1410fd5b0(Struct_1410f67e0* s) {
                 idx = i2;
             }
             I32(tmpl + 0x64) = -1;
-            char* nt = (char*)hkgpPooledList_allocCopy_f9eb0((char*)&s->unk38, tmpl);
+            char* nt = (char*)hkgpPooledList_allocCopy_f9eb0((char*)&s->facePages, tmpl);
             int i2 = out.idx;
             setTriangle(nt, (char*)nv, PTR((char*)&((Struct_1410fd5b0_tri_el_b*)((Struct_1410fd5b0_tri_h*)tri)->vertices)[(long long)nextIdx(i2)]), PTR((char*)&((Struct_1410fd5b0_tri*)(&((unsigned long long*)tri)[(long long)i2]))->vertices[0]));
             PTR((char*)&((Struct_1410fd5b0_tri*)(&((unsigned long long*)tri)[(long long)i2]))->links[0]) = nt + 1;
@@ -582,14 +582,14 @@ extern "C" bool sub_1410fd5b0(Struct_1410f67e0* s) {
             PTR(nt + 0x28) = (char*)&first->thirdEdgeRef;
             if (first) *(char**)&first->thirdLink = nt;
         }
-        --s->unk58;
+        --s->pendingVertexCount;
     }
 
     int cap = s->unk5C;
-    s->unk58 = 0;
+    s->pendingVertexCount = 0;
     if (cap >= 0)
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(s->unk50, (cap & 0x3fffffff) << 6);
-    s->unk50 = 0;
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(s->pendingVertices, (cap & 0x3fffffff) << 6);
+    s->pendingVertices = 0;
     s->unk5C = 0x80000000;
     return found;
 }

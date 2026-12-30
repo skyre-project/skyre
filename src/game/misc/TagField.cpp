@@ -144,7 +144,7 @@ unsigned long long TagField::Update() {
             maxY = maxY + node->offsetY;
             node = node->parent;
         }
-        sceneRoot = (void*)this->unk20;
+        sceneRoot = (void*)this->viewport;
         bounds[0] = minX;
         bounds[1] = minY;
         bounds[2] = maxX;
@@ -183,16 +183,16 @@ unsigned long long TagField::Update() {
 // Walks object list at +0x58/+0x60, dispatching vfunc+0x50; UI_tag objects recurse into their child list.
 unsigned long long TagField::ApplyToChildren(void* ctx /* src: GUESS (low) */) {
     SKD_FN(14160b310);
-    *(void**)&this->unk20 = ctx;
+    *(void**)&this->viewport = ctx;
     u64 i = 0;  // src: GUESS (high)
     unsigned long long result = ((long long)this->unk60 - (long long)this->unk58) >> 3;  // src: GUESS (high)
     if (result) {
         do {
             TagField* obj = ((TagField**)this->unk58)[i];  // src: GUESS (high)
-            void* ctxCur = (void*)this->unk20;  // src: GUESS (medium)
+            void* ctxCur = (void*)this->viewport;  // src: GUESS (medium)
             void (*vfunc)(void*, void*) = (void (*)(void*, void*))(*(const TagField_vtbl**)(obj))->vfA;  // src: GUESS (medium)
             if ((*(void**)(obj)) == (void*)UI_tag_vftable) {
-                *(void**)&obj->unk20 = ctxCur;
+                *(void**)&obj->viewport = ctxCur;
                 u64 j = 0;  // src: GUESS (medium)
                 if (((long long)(*(void**)&obj->childrenEnd) - (long long)obj->childrenBegin) >> 3) {
                     unsigned long long off = 0;  // src: GUESS (medium)

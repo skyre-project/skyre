@@ -13,8 +13,8 @@ extern "C" void GRefCountNTSImpl_Release(long long obj);  // 140cf3270
 
 extern "C" long long sub_140dfef80(GFxTextFormatRecord* self /* src: GUESS (high) */) {
     long long ownerRef = 0;  // src: GUESS (medium) (returned owner pointer, 0 when flag clear)
-    if (((self->unk42) >> 9 & 1) != 0) {
-        Struct_140d8e400* owner = self->unk28;  // src: GUESS (medium)
+    if (((self->presentMask) >> 9 & 1) != 0) {
+        Struct_140d8e400* owner = self->imageDesc;  // src: GUESS (medium)
         if (owner != 0)
             ++(owner->unk08);
         ownerRef = (long long)owner;

@@ -105,17 +105,17 @@ inline void ClearAndFree(char** slot, unsigned stride) {
 }
 
 extern "C" void sub_140e6e9e0(GFxFontCacheManagerImpl* cache /* src: GUESS (low) */) {
-    EnterCriticalSection((LPCRITICAL_SECTION)&cache->unkEB0);
+    EnterCriticalSection((LPCRITICAL_SECTION)&cache->lock);
     GFxFontCacheManagerImpl_InvalidateAll((char*)cache);
     cache->BatchPackageQueue = &cache->BatchPackageQueue;
-    cache->unk88 = &cache->BatchPackageQueue;
+    cache->batchPackageQueueFirst = &cache->BatchPackageQueue;
     FreeChain((char*)cache->BatchPackageStorage, 0xFE0);
-    cache->unk68 = 0x7F;
+    cache->batchPackagePageUsed = 0x7F;
     void** tabSlot = &cache->KnownFonts;
     cache->BatchPackageStorage = 0;
-    cache->unk60 = 0;
+    cache->batchPackagePage = 0;
     unsigned long long idx = 0;
-    cache->unk70 = 0;
+    cache->freeBatchPackages = 0;
     void** it = 0;
     if ((*tabSlot)) {
         unsigned long long cnt = ((Struct_140e6e9e0_tabSlot*)(*tabSlot))->sizeMask;
@@ -143,24 +143,24 @@ extern "C" void sub_140e6e9e0(GFxFontCacheManagerImpl* cache /* src: GUESS (low)
     }
     if ((*tabSlot)) ClearAndFree((char**)tabSlot, 0x18);
     char** head = (char**)&cache->VectorGlyphShapeList;
-    char** node = (char**)cache->unkD58;
+    char** node = (char**)cache->glyphShapeListFirst;
     if (node != head) {
         do {
             void* payload = node[4];
             char** next = (char**)node[1];
             if (payload) GFxResource_Release_2b2b0(payload);
-            node[0] = (char*)cache->unkD40;
-            cache->unkD40 = node;
+            node[0] = (char*)cache->freeGlyphShapes;
+            cache->freeGlyphShapes = node;
             node = next;
         } while (node != head);
     }
     *head = (char*)head;
-    cache->unkD58 = head;
+    cache->glyphShapeListFirst = head;
     FreeChain((char*)cache->VectorGlyphShapeStorage, 0x13D8);
     cache->VectorGlyphShapeStorage = 0;
-    cache->unkD30 = 0;
-    cache->unkD38 = 0x7F;
-    cache->unkD40 = 0;
+    cache->glyphShapePage = 0;
+    cache->glyphShapePageUsed = 0x7F;
+    cache->freeGlyphShapes = 0;
     if (cache->VectorGlyphCache) ClearAndFree((char**)&cache->VectorGlyphCache, 0x28);
-    LeaveCriticalSection((LPCRITICAL_SECTION)&cache->unkEB0);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&cache->lock);
 }

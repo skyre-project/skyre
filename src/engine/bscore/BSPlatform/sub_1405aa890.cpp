@@ -133,7 +133,7 @@ extern "C" void sub_1405aa890(Struct_1405869a0* ref /* src: GUESS (low) */) {
         ScrapArray arr;  // src: GUESS (medium) collected records
         MarketplaceContent* obj = FindMarketplaceContent(ref);  // src: GUESS (medium) object owning the record list
         if (obj && obj->vf5()) {
-            BSScrapArray_CopyFromArray(&obj->unkE0, &arr);
+            BSScrapArray_CopyFromArray(&obj->bundleEntries, &arr);
         } else {
             BSScrapArray_BSPlatform_ContentId_Add(&arr, ref);
         }

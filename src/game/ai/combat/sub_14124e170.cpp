@@ -35,8 +35,8 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" long long sub_14124e170(Struct_14124b080* self /* src: GUESS (medium) */) {
     unsigned int idx;  // src: GUESS (medium)
-    for (idx = 0; idx < self->unk38; ++idx) {
-        Struct_14124e170_entry* entry = (Struct_14124e170_entry*)((char**)*(char**)&self->unk28)[idx];  // src: GUESS (low)
+    for (idx = 0; idx < self->edgeCount; ++idx) {
+        Struct_14124e170_entry* entry = (Struct_14124e170_entry*)((char**)*(char**)&self->edges)[idx];  // src: GUESS (low)
         Struct_14124e170_A* A = (Struct_14124e170_A*)entry->startVertex;  // src: GUESS (low)
         unsigned char flagA = A->unk02;  // src: GUESS (low)
         Struct_14124e170_A* B = 0;  // src: GUESS (low)
@@ -62,12 +62,12 @@ extern "C" long long sub_14124e170(Struct_14124b080* self /* src: GUESS (medium)
         }
     }
         {
-            unsigned int count = self->unk38;  // src: GUESS (medium)
+            unsigned int count = self->edgeCount;  // src: GUESS (medium)
             int moveCount = (count - idx) != 1;  // src: GUESS (low)
-            BSTArrayBase_MoveItems(&self->unk38, (char*)self->unk28, idx, count - moveCount, moveCount, 8);
+            BSTArrayBase_MoveItems(&self->edgeCount, (char*)self->edges, idx, count - moveCount, moveCount, 8);
         }
-        --self->unk38;
+        --self->edgeCount;
         --idx;
     }
-    return self->unk38;
+    return self->edgeCount;
 }

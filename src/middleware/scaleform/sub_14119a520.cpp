@@ -74,7 +74,7 @@ extern "C" void sub_14119a520(Struct_141196a30* readContext /* src: GUESS (mediu
     }
 
     if ((info->unk08 & 0x10) != 0) {
-        if ((readContext->unk154 & 0x80000) != 0 && info->unk1D == 3) {
+        if ((readContext->transformations & 0x80000) != 0 && info->unk1D == 3) {
             int j = 0;
             if (info->unk1A != 0) {
                 do {
@@ -141,7 +141,7 @@ extern "C" void sub_14119a520(Struct_141196a30* readContext /* src: GUESS (mediu
         PngUnknownChunk* unk = (PngUnknownChunk*)info->unkE0;
         for (; unk < (PngUnknownChunk*)info->unkE0 + (size_t)info->unkE8; ++unk) {
             int keep = png_handle_as_unknown((char*)readContext, unk->name);
-            if (keep != 1 && unk->location != 0 && (unk->location & 6) == 2 && ((unk->name[3] & 0x20) != 0 || keep == 3 || (readContext->unk150 & 0x10000) != 0)) {
+            if (keep != 1 && unk->location != 0 && (unk->location & 6) == 2 && ((unk->name[3] & 0x20) != 0 || keep == 3 || (readContext->stateFlags & 0x10000) != 0)) {
                 png_write_chunk_end_ad240(readContext, (long long)unk->name, (long long)unk->data, unk->size);
             }
         }

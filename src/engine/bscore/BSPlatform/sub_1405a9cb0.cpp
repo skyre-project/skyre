@@ -169,7 +169,7 @@ extern "C" bool sub_1405a9cb0(Struct_140575800* req /* src: GUESS (medium) */) {
 
         MarketplaceContent* item = FindMarketplaceContent(&mainRec);  // src: GUESS (medium)
         if (item && item->vf5()) {
-            CopyPlatformEntries(&item->unkE0, &arr.data);
+            CopyPlatformEntries(&item->bundleEntries, &arr.data);
         } else {
             IAllocatorFunctor func;  // src: GUESS (medium)
             func.vtbl = vtbl_1417e16e8;

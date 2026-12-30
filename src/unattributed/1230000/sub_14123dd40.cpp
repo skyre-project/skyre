@@ -53,20 +53,20 @@ extern "C" void sub_14123dd40(long long* pool /* src: GUESS (medium) */) {
     long long chunkNext;  // src: GUESS (medium)
     if (*((int*)pool + 0xC)) {
         do {
-            *(long long*)&((Struct_14021eab0*)pool)->unk28 += 0x98;
+            *(long long*)&((Struct_14021eab0*)pool)->readCursor += 0x98;
             head = pool[0];
             long long* chunkEnd = (long long*)(head + 0x13000);  // src: GUESS (medium)
-            if ((unsigned long long)*(long long*)&((Struct_14021eab0*)pool)->unk28 < (unsigned long long)chunkEnd) {
+            if ((unsigned long long)*(long long*)&((Struct_14021eab0*)pool)->readCursor < (unsigned long long)chunkEnd) {
                 cursor = head;
             } else {
                 cursor = *(long long*)chunkEnd;
-                if (head == *(long long*)&((Struct_14021eab0*)pool)->unk10) {
+                if (head == *(long long*)&((Struct_14021eab0*)pool)->tailBlock) {
                     *(long long*)&((Struct_14021eab0*)pool)->unk20 = 0;
-                    *(long long*)&((Struct_14021eab0*)pool)->unk28 = 0;
-                    *(long long*)&((Struct_14021eab0*)pool)->unk08 = (long long)pool;
-                    *(long long*)&((Struct_14021eab0*)pool)->unk10 = 0;
+                    *(long long*)&((Struct_14021eab0*)pool)->readCursor = 0;
+                    *(long long*)&((Struct_14021eab0*)pool)->tailLink = (long long)pool;
+                    *(long long*)&((Struct_14021eab0*)pool)->tailBlock = 0;
                 } else {
-                    *(long long*)&((Struct_14021eab0*)pool)->unk28 = cursor;
+                    *(long long*)&((Struct_14021eab0*)pool)->readCursor = cursor;
                 }
                 Free_e3eb0(pool, (void*)head);
                 pool[0] = cursor;
@@ -78,29 +78,29 @@ extern "C" void sub_14123dd40(long long* pool /* src: GUESS (medium) */) {
     if (cursor) {
         do {
             nextChunk = ((Struct_14123dd40_cursor*)cursor)->unk13000;
-            if (cursor == *(long long*)&((Struct_14021eab0*)pool)->unk10) {
+            if (cursor == *(long long*)&((Struct_14021eab0*)pool)->tailBlock) {
                 ((Struct_14123dd40_free*)pool)->unk20 = 0;
-                *(long long*)&((Struct_14021eab0*)pool)->unk28 = 0;
-                *(long long*)&((Struct_14021eab0*)pool)->unk08 = (long long)pool;
+                *(long long*)&((Struct_14021eab0*)pool)->readCursor = 0;
+                *(long long*)&((Struct_14021eab0*)pool)->tailLink = (long long)pool;
                 ((Struct_14123dd40_free*)pool)->lastChunk = 0;
             } else {
-                *(long long*)&((Struct_14021eab0*)pool)->unk28 = nextChunk;
+                *(long long*)&((Struct_14021eab0*)pool)->readCursor = nextChunk;
             }
             Free_e3eb0(pool, (void*)cursor);
             pool[0] = nextChunk;
             cursor = nextChunk;
         } while (nextChunk);
     }
-    *(long long*)&((Struct_14021eab0*)pool)->unk08 = (long long)pool;
-    *(long long*)&((Struct_14021eab0*)pool)->unk10 = 0;
+    *(long long*)&((Struct_14021eab0*)pool)->tailLink = (long long)pool;
+    *(long long*)&((Struct_14021eab0*)pool)->tailBlock = 0;
     *(long long*)&((Struct_14021eab0*)pool)->unk20 = 0;
-    *(long long*)&((Struct_14021eab0*)pool)->unk28 = 0;
-    if (*(long long*)&((Struct_14021eab0*)pool)->unk18) {
+    *(long long*)&((Struct_14021eab0*)pool)->readCursor = 0;
+    if (*(long long*)&((Struct_14021eab0*)pool)->freeBlocks) {
         do {
-            chunk = (Struct_14123dd40_chunk*)*(long long*)&((Struct_14021eab0*)pool)->unk18;
+            chunk = (Struct_14123dd40_chunk*)*(long long*)&((Struct_14021eab0*)pool)->freeBlocks;
             chunkNext = chunk->unk13000;
             Free_e3eb0(pool, chunk);
-            *(long long*)&((Struct_14021eab0*)pool)->unk18 = chunkNext;
+            *(long long*)&((Struct_14021eab0*)pool)->freeBlocks = chunkNext;
         } while (chunkNext);
     }
 }

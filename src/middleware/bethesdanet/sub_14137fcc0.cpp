@@ -12,11 +12,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 // Teardown of a large object: vtable reset, optional callback release, member cleanup, conditional sized free.
 extern "C" char* sub_14137fcc0(Struct_14134b620* self, char flags) {
     self->unk00 = bnet_TitleStorageGetRequest_Base_vftable;
-    void (*function)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*function)(void*) = *(void (**)(void*))(&self->releaseFunction);
     if (function)
-        function(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        function(self->ownedResource);
+    self->ownedResource = 0;
+    bnet_TextBuffers_Clear((void**)&self->textBuffers);
     bnet_Request_dtor_283c0((char*)self);
     if ((flags & 1) != 0)
         ((void (*)(char*, unsigned int))operator_delete_sized)((char*)self, 0x23040);

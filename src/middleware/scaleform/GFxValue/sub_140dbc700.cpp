@@ -41,22 +41,22 @@ extern "C" void sub_140dbc700(Struct_140dbc700_self* self, GRefCountCollector_32
         for (unsigned long long i = 0; i < n; ++i) {
             Struct_140d87100* e = (Struct_140d87100*)(*(char***)(self->listeners))[i];
             if (e) {
-                unsigned v = --e->unk10;
+                unsigned v = --e->refCount;
                 if (v & 0x3ffffff) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)e);
                 } else {
                     GRefCountCollector_323_RemoveFromRoots(pool, (char*)e);
-                    unsigned w = e->unk10 | 0x4000000u;
-                    e->unk10 = w;
+                    unsigned w = e->refCount | 0x4000000u;
+                    e->refCount = w;
                     if (!(((w >> 0x1b) & 1))) {
                         GRefCountBaseGC_323* h = pool->pLastPtr;
                         GRefCountBaseGC_323* t = h->pNext;
-                        e->unk18 = (Struct_140d87100*)t->pPrev;
-                        *(char**)&e->unk08 = (char*)pool->pLastPtr->pNext;
+                        e->prev = (Struct_140d87100*)t->pPrev;
+                        *(char**)&e->next = (char*)pool->pLastPtr->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev = (char*)e;
                         *(char**)&pool->pLastPtr->pNext = (char*)e;
                         pool->pLastPtr = (GRefCountBaseGC_323*)e;
-                        e->unk10 |= 0x8000000u;
+                        e->refCount |= 0x8000000u;
                     }
                 }
             }

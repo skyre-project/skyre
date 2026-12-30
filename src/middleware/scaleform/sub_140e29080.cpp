@@ -37,7 +37,7 @@ extern "C" bool sub_140e29080(GFxConstShapeNoStyles* shape /* src: GUESS (medium
         } while (c1);
     }
 
-    uint8_t* otherPaths = (uint8_t*)cmpWith->unk40;
+    uint8_t* otherPaths = (uint8_t*)cmpWith->pathData;
     int sh2 = 0;
     uint8_t* q2 = otherPaths + 1;
     uint32_t n2 = ((*otherPaths >> 3) & 3u) + 1;

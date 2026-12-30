@@ -71,7 +71,7 @@ void** BSPathBuilder::Destruct() {
 int BSPathBuilder::UpdatePathStartingAtVirtualNode(unsigned int startNodeIdx /* src: GUESS (medium) */, unsigned* outRec /* src: GUESS (low) */) {
     SKD_FN(141204a20);
     Struct_141204a20* pathData = this->solution;  // src: GUESS (medium)
-    int totalNodes = pathData->unk80;  // src: GUESS (medium)
+    int totalNodes = pathData->virtualNodeCount;  // src: GUESS (medium)
     Opaque_141204a20_logSink* logSink = (Opaque_141204a20_logSink*)this->GetNullPathTracker();  // src: GUESS (medium)
     IPathBuilderTracker_Message(logSink, (long long)"Update Path starting at virtual node %d (total node count %d)", startNodeIdx, totalNodes - 1);
 
@@ -80,14 +80,14 @@ int BSPathBuilder::UpdatePathStartingAtVirtualNode(unsigned int startNodeIdx /* 
     if (!this->FindLoadedNodeIndices(startNodeIdx, &outVirtIdx, &outIdx)) {
         // no matching entry run: fall back to the path's current node list
         Struct_141204a20* pathNode = this->solution;  // src: GUESS (low)
-        if (pathNode->unkA0 == 0)
+        if (pathNode->pathNodeCount == 0)
             return 0;
         BSPathingSolution_ClearCurrentDetailedPath(pathNode);
         return 1;
     }
 
     Struct_141204a20* pathData2 = this->solution;  // src: GUESS (low)
-    if (pathData2->unkA0 > 0) {
+    if (pathData2->pathNodeCount > 0) {
         int savedIdx = outIdx;  // src: GUESS (medium)
         if (pathData2->lastLoadedVirtualNodeIndex >= savedIdx)
             return 0;
@@ -95,45 +95,45 @@ int BSPathBuilder::UpdatePathStartingAtVirtualNode(unsigned int startNodeIdx /* 
 
         Struct_141204a20* pathData3 = this->solution;  // src: GUESS (low)
         // node storage is inline when the flag at +8 is negative, otherwise heap-allocated
-        char* nodeBase = (char*)&pathData3->unk10;  // src: GUESS (low)
-        if (pathData3->unk08 >= 0)
-            nodeBase = (char*)pathData3->unk10;
+        char* nodeBase = (char*)&pathData3->virtualNodes;  // src: GUESS (low)
+        if (pathData3->virtualNodeCapacity >= 0)
+            nodeBase = (char*)pathData3->virtualNodes;
         s64 nodeOffset = 0x38LL * startNodeIdx;  // src: GUESS (low)
 
         Rec rec(outRec, (long long)(nodeBase + nodeOffset));  // src: GUESS (low)
 
         Struct_141204a20* pathData4 = this->solution;  // src: GUESS (low)
         char* nodeArray;  // src: GUESS (low)
-        if (pathData4->unk08 >= 0)
-            nodeArray = (char*)pathData4->unk10;
+        if (pathData4->virtualNodeCapacity >= 0)
+            nodeArray = (char*)pathData4->virtualNodes;
         else
-            nodeArray = (char*)&pathData4->unk10;
+            nodeArray = (char*)&pathData4->virtualNodes;
         BSVirtualPathingNode_SetLocation(nodeArray + nodeOffset, &rec);
 
         Struct_141204a20* pathData5 = this->solution;  // src: GUESS (low)
-        int oldCount = pathData5->unkA0;  // src: GUESS (medium)
+        int oldCount = pathData5->pathNodeCount;  // src: GUESS (medium)
         unsigned int lastIdx = oldCount - 1;  // src: GUESS (medium)
-        BSTArray_RemoveRange_0a650(&pathData5->unk90, lastIdx, 1);
+        BSTArray_RemoveRange_0a650(&pathData5->pathNodes, lastIdx, 1);
 
         *(int*)((char*)this->solution + 0x8C) = savedIdx;
         this->pathUpdate = 1;
 
         Struct_141204a20* pathData6;  // src: GUESS (low)
-        if (!this->BuildDetailedPathForLoadedVirtualNodes() || (pathData6 = this->solution, (char)pathData6->unkA8 != 0)) {
+        if (!this->BuildDetailedPathForLoadedVirtualNodes() || (pathData6 = this->solution, (char)pathData6->isIncomplete != 0)) {
             return -1;
         }
 
-        if (pathData6->unkA0 == 1) {
-            Struct_1411b6ab0* firstNode = (Struct_1411b6ab0*)(pathData6->unk90);  // src: GUESS (medium)
+        if (pathData6->pathNodeCount == 1) {
+            Struct_1411b6ab0* firstNode = (Struct_1411b6ab0*)(pathData6->pathNodes);  // src: GUESS (medium)
             if (firstNode) {
                 BSPathingNode_dtor(firstNode);
-                pathData6->unkA0 = 0;
+                pathData6->pathNodeCount = 0;
             }
         } else {
             // remove the entry at lastIdx and shift the tail down by one (0x48-byte elements)
-            BSPathingNode_dtor(((Struct_141204a20_unk90_el*)pathData6->unk90)[lastIdx].unk00);
-            BSTArrayBase_MoveItems(&pathData6->unkA0, pathData6->unk90, lastIdx, oldCount, (int)pathData6->unkA0 - lastIdx - 1, 0x48);
-            --pathData6->unkA0;
+            BSPathingNode_dtor(((Struct_141204a20_unk90_el*)pathData6->pathNodes)[lastIdx].unk00);
+            BSTArrayBase_MoveItems(&pathData6->pathNodeCount, pathData6->pathNodes, lastIdx, oldCount, (int)pathData6->pathNodeCount - lastIdx - 1, 0x48);
+            --pathData6->pathNodeCount;
         }
     } else {
         if (!this->BuildDetailedPath(startNodeIdx))

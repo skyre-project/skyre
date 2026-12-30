@@ -31,7 +31,7 @@ extern "C" char sub_140dc4ef0(GASFnCall* fnCall) {
     double savedByteMatchMask = byteMatchMask;
     if (resultValueAgain->T >= 5)
         GASValue_DropRefs((unsigned char*)resultValueAgain);
-    *(double*)&resultValueAgain->unk08 = savedByteMatchMask;
+    *(double*)&resultValueAgain->payload = savedByteMatchMask;
     resultValueAgain->T = 3;
     return byteMatchMask;
 }

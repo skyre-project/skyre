@@ -230,17 +230,17 @@ void MarketplaceContent::CopyEntryFields(MarketplaceContentRecord* source /* src
     SKD_FN(1405898c0);
     {
         TempBlock tb(((char*)source));
-        BSPlatform_ContentId_assign((int*)&this->unk08, &tb.d0);  // src: GUESS (confidence: low) (read off the code: member none)
+        BSPlatform_ContentId_assign((int*)&this->contentId, &tb.d0);  // src: GUESS (confidence: low) (read off the code: member none)
     }
     {
         const char* s = (const char*)source->unk260;
         BSStrGuard tmp(s);
-        BSString_Set_0d710((BSStr*)&this->unk30, tmp.s.data ? tmp.s.data : str_Empty_19, 0);
+        BSString_Set_0d710((BSStr*)&this->description, tmp.s.data ? tmp.s.data : str_Empty_19, 0);
     }
     {
         const char* s = (const char*)source->unk270;
         BSStrGuard tmp(s);
-        BSString_Set_0d710((BSStr*)&this->unk40, tmp.s.data ? tmp.s.data : str_Empty_19, 0);
+        BSString_Set_0d710((BSStr*)&this->title, tmp.s.data ? tmp.s.data : str_Empty_19, 0);
     }
     {
         RecGuard rg((const Rec*)((Struct_1405898c0_a2_2*)source)->unk98);
@@ -249,7 +249,7 @@ void MarketplaceContent::CopyEntryFields(MarketplaceContentRecord* source /* src
     }
 
     this->unk68 = source->unk290;
-    (this->unk70) = source->unk138;
+    (this->totalSize) = source->unk138;
     (this->unk8D) = source->unkF8 != nullptr;
     (this->unk8E) = (source->unk10F != 0 && source->unk101 == 0) ? 1 : 0;
     (this->unk8F) = source->unk112;
@@ -304,7 +304,7 @@ void MarketplaceContent::CopyEntryFields(MarketplaceContentRecord* source /* src
         BSString_Set_0d710((BSStr*)&this->unk78, s ? s : str_Empty_19, 0);
     }
 
-    this->unk8B = source->unk298 ? source->unk105 : source->unk104;
+    this->isOwned = source->unk298 ? source->unk105 : source->unk104;
     this->unk8A = source->unk104;
     this->unk89 = source->unk10C;
 
@@ -320,7 +320,7 @@ void MarketplaceContent::CopyEntryFields(MarketplaceContentRecord* source /* src
         RefPair firstPair;
         firstPair.ptr = source->unk190;
         firstPair.ref = firstHolder;
-        std_shared_ptr_assign_8eec0(&this->unkA8, &firstPair.ptr);
+        std_shared_ptr_assign_8eec0(&this->previewImage, &firstPair.ptr);
     }
 
     {
@@ -332,10 +332,10 @@ void MarketplaceContent::CopyEntryFields(MarketplaceContentRecord* source /* src
         RefPair secondPair;
         secondPair.ptr = source->unk1A0;
         secondPair.ref = secondHolder;
-        std_shared_ptr_assign_8eec0(&this->unkB8, &secondPair.ptr);
+        std_shared_ptr_assign_8eec0(&this->bannerImage, &secondPair.ptr);
     }
 
-    Struct_1405898c0_arr* arr = (Struct_1405898c0_arr*)&this->unkC8;
+    Struct_1405898c0_arr* arr = (Struct_1405898c0_arr*)&this->screenshots;
     BSTArray_ReleaseRefEntries(arr, true);
     uint32_t count = source->unk1C0;
     for (uint32_t i = 0; i < count; ++i) {

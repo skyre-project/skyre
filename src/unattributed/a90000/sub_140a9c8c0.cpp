@@ -44,9 +44,9 @@ inline void send_code(char* s /* src: GUESS (high) */, unsigned int c /* src: GU
 
 extern "C" void sub_140a9c8c0(Struct_140a97980* self /* src: GUESS (high) */, unsigned short* ltree /* src: GUESS (medium) */, unsigned short* dtree /* src: GUESS (medium) */) {
     unsigned int lx = 0;  // src: GUESS (medium) (match index)
-    unsigned int n = self->unk16F4;  // src: GUESS (medium) (match count)
-    unsigned char* lit = (unsigned char*)self->unk16E8;  // src: GUESS (medium) (literal buffer)
-    unsigned short* dist = (unsigned short*)self->unk16F8;  // src: GUESS (medium) (distance buffer)
+    unsigned int n = self->literalCount;  // src: GUESS (medium) (match count)
+    unsigned char* lit = (unsigned char*)self->literalBuffer;  // src: GUESS (medium) (literal buffer)
+    unsigned short* dist = (unsigned short*)self->distanceBuffer;  // src: GUESS (medium) (distance buffer)
     while (lx < n) {
         unsigned short d = dist[lx];  // src: GUESS (medium)
         unsigned int lc = lit[lx];  // src: GUESS (medium)

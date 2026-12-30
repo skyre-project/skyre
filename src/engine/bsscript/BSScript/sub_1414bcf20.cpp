@@ -23,7 +23,7 @@ extern "C" void BSScript_Object_UnlockForRunning(void* a, void* b);  // 14148f38
 extern "C" char BSScript_Stack_PopFrame(void* a);  // 14149e420
 
 extern "C" void sub_1414bcf20(Opaque_1414bcf20_ctx* ctx /* src: GUESS (low) */, Struct_14149c7d0* apStack /* name src: FO4_PDB */) {
-    Struct_1414bcf20_node* node = (Struct_1414bcf20_node*)*(char**)&apStack->unk60;  // src: GUESS (medium)
+    Struct_1414bcf20_node* node = (Struct_1414bcf20_node*)*(char**)&apStack->topFrame;  // src: GUESS (medium)
     while (node) {
         Opaque_1414bcf20_resolved* resolved = (Opaque_1414bcf20_resolved*)*(void**)BSScript_Variable_AsObjectReference(&node->unk28);  // src: GUESS (medium)
         if (resolved)

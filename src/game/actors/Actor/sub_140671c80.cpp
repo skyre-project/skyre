@@ -47,60 +47,60 @@ extern "C" char sub_140671c80(Struct_140671c80_handle* handle /* src: GUESS (low
     unsigned long long link;  // src: GUESS (low) link for the tail walk
     Struct_140218000* freed;  // src: GUESS (low) node taken from list slot 3
     bool stop;  // src: GUESS (low) loop termination flag
-    if (nodeList->unk30) {
+    if (nodeList->count) {
         do {
-            NiPointer_Release_9adc0(nodeList->unk28);
-            head = nodeList->unk00;
-            *(unsigned long long*)&nodeList->unk28 += 8;
-            if ((unsigned long long)nodeList->unk28 < (unsigned long long)&head->unk80) {
+            NiPointer_Release_9adc0(nodeList->readCursor);
+            head = nodeList->headBlock;
+            *(unsigned long long*)&nodeList->readCursor += 8;
+            if ((unsigned long long)nodeList->readCursor < (unsigned long long)&head->unk80) {
                 node = (Struct_140671c80_node*)head;
             } else {
                 node = (Struct_140671c80_node*)head->unk80;
-                if ((unsigned long long)head == (unsigned long long)nodeList->unk10) {
+                if ((unsigned long long)head == (unsigned long long)nodeList->tailBlock) {
                     nodeList->unk20 = 0;
                     nextHead = 0;
-                    nodeList->unk08 = nodeList;
-                    nodeList->unk10 = 0;
+                    nodeList->tailLink = nodeList;
+                    nodeList->tailBlock = 0;
                 } else {
                     nextHead = (unsigned long long)head->unk80;
                 }
-                *(unsigned long long*)&nodeList->unk28 = nextHead;
+                *(unsigned long long*)&nodeList->readCursor = nextHead;
                 Free_e3eb0(nodeList, head);
-                *(unsigned long long*)&nodeList->unk00 = (unsigned long long)node;
+                *(unsigned long long*)&nodeList->headBlock = (unsigned long long)node;
             }
-            stop = (*(unsigned int*)&nodeList->unk30)-- == 1;
+            stop = (*(unsigned int*)&nodeList->count)-- == 1;
         } while (!stop);
     } else {
-        node = (Struct_140671c80_node*)nodeList->unk00;
+        node = (Struct_140671c80_node*)nodeList->headBlock;
     }
     if (node) {
         do {
             nextNode = node->next;
-            if ((unsigned long long)node == (unsigned long long)nodeList->unk10) {
+            if ((unsigned long long)node == (unsigned long long)nodeList->tailBlock) {
                 nodeList->unk20 = 0;
                 nextLink = 0;
-                nodeList->unk08 = nodeList;
-                nodeList->unk10 = 0;
+                nodeList->tailLink = nodeList;
+                nodeList->tailBlock = 0;
             } else {
                 nextLink = node->next;
             }
-            *(unsigned long long*)&nodeList->unk28 = nextLink;
-            Free_e3eb0(nodeList, nodeList->unk00);
-            *(unsigned long long*)&nodeList->unk00 = nextNode;
+            *(unsigned long long*)&nodeList->readCursor = nextLink;
+            Free_e3eb0(nodeList, nodeList->headBlock);
+            *(unsigned long long*)&nodeList->headBlock = nextNode;
             node = (Struct_140671c80_node*)nextNode;
         } while (nextNode);
     }
-    stop = nodeList->unk18 == nullptr;
-    nodeList->unk10 = 0;
+    stop = nodeList->freeBlocks == nullptr;
+    nodeList->tailBlock = 0;
     nodeList->unk20 = 0;
-    nodeList->unk28 = 0;
-    nodeList->unk08 = nodeList;
+    nodeList->readCursor = 0;
+    nodeList->tailLink = nodeList;
     if (!stop) {
         do {
-            freed = nodeList->unk18;
+            freed = nodeList->freeBlocks;
             link = (unsigned long long)freed->unk80;
             Free_e3eb0(nodeList, freed);
-            *(unsigned long long*)&nodeList->unk18 = link;
+            *(unsigned long long*)&nodeList->freeBlocks = link;
         } while (link);
     }
     return 1;

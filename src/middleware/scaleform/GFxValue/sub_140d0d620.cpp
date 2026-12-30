@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_140d0d620_self) == 0x10, "Struct_140d0d620_self layo
 extern "C" void GASValue_DropRefs(GASValue* self);
 
 extern "C" void sub_140d0d620(GASValue* self, int* p) {
-    if (self->T != 7 || (int*)self->unk08 != p) {
+    if (self->T != 7 || (int*)self->payload != p) {
         GASValue_DropRefs(self);
         self->T = 7;
-        self->unk08 = p;
+        self->payload = p;
         if (p)
             ++*p;
     }

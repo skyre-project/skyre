@@ -35,7 +35,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140dd7ef0(GFxButtonCharacter* self) {
-    GVClass_141a38d00* result = self->unk148;
+    GVClass_141a38d00* result = self->scriptObject;
     if (result)
         return result;
     int statId = 0x143;
@@ -50,7 +50,7 @@ extern "C" void* sub_140dd7ef0(GFxButtonCharacter* self) {
         object->unk20 = DAT_141a38d48;
         object->unk68 = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);
         Struct_140dd7ef0_v6* environment = (Struct_140dd7ef0_v6*)((void* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
-        GFxValueStorage* unkA8 = (GFxValueStorage*)self->unkA8;
+        GFxValueStorage* unkA8 = (GFxValueStorage*)self->prototype;
         char* unkF0 = (char*)&environment->unkF0;
         if (!object->unk30) {
             char* unk20 = (char*)object->unk20;
@@ -74,7 +74,7 @@ extern "C" void* sub_140dd7ef0(GFxButtonCharacter* self) {
     } else {
         object = 0;
     }
-    Struct_140dd7ef0_v13* unk148 = (Struct_140dd7ef0_v13*)self->unk148;
+    Struct_140dd7ef0_v13* unk148 = (Struct_140dd7ef0_v13*)self->scriptObject;
     if (unk148) {
         unsigned unk10 = unk148->unk10;
         if (unk10 & 0x3ffffff) {
@@ -82,6 +82,6 @@ extern "C" void* sub_140dd7ef0(GFxButtonCharacter* self) {
             GRefCountBaseGC_323_ReleaseInternal((char*)unk148);
         }
     }
-    self->unk148 = object;
+    self->scriptObject = object;
     return object;
 }

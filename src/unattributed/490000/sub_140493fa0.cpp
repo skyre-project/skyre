@@ -20,15 +20,15 @@ extern "C" long long sub_140493fa0(void) {
     Struct_14045c7c0* owner = (Struct_14045c7c0*)ProcedureFactory_GetSingleton();  // src: GUESS (low) (singleton returned by callee)
     unsigned hash;  // src: GUESS (medium) (CRC32 output of the global key)
     BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName);
-    char* buckets = (char*)owner->unk1820;  // src: GUESS (medium) (bucket array base)
+    char* buckets = (char*)owner->buckets;  // src: GUESS (medium) (bucket array base)
     if (!buckets) return 0;
-    unsigned long long bucketIdx = hash & (owner->unk0C - 1);  // src: GUESS (medium) (masked by bucket count - 1)
+    unsigned long long bucketIdx = hash & (owner->bucketCount - 1);  // src: GUESS (medium) (masked by bucket count - 1)
     Struct_140493fa0_entry* entry = (Struct_140493fa0_entry*)(buckets + bucketIdx * 0x18);  // src: GUESS (medium) (0x18-byte bucket node)
     if (entry->next == 0) return 0;
     for (;;) {
         if (entry->unk00 == BGSProcedureTyped_kProcedureUseWeaponParamTypes_ProcedureTypeName) break;
         entry = (Struct_140493fa0_entry*)entry->next;
-        if ((char*)entry == (char*)owner->unk18) return 0;  // src: GUESS (medium) (end sentinel of chain)
+        if ((char*)entry == (char*)owner->endMarker) return 0;  // src: GUESS (medium) (end sentinel of chain)
     }
     void* handle = entry->unk08;  // src: GUESS (low) (value stored in matched node)
     if (handle) {

@@ -337,7 +337,7 @@ bool MovementAgentPathFollowerStandard::ShouldRotateTowardsPath() {
 
     float R[3];
     loadVec_1411d1240(R);
-    float* t = &this->unkF4;
+    float* t = &this->lastPointOnPathX;
     float D[4];
     D[0] = t[0] - P[0];
     D[1] = t[1] - P[1];

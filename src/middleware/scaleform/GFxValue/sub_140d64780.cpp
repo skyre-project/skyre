@@ -37,7 +37,7 @@ extern "C" void sub_140d64780(GFxSprite* sprite /* src: GUESS (medium) */) {
     GFxSprite* self = sprite;
     unsigned long long i = 0;
     unsigned long long n = self->DisplayList_DisplayObjectArray_Size;
-    bool parentFlag = ((self->unkE8) >> 3) & 1;
+    bool parentFlag = ((self->stateFlags) >> 3) & 1;
     if (n) {
         do {
             GFxSprite* childSprite = 0;
@@ -45,16 +45,16 @@ extern "C" void sub_140d64780(GFxSprite* sprite /* src: GUESS (medium) */) {
             if ((((unsigned char)obj[0x96]) >> 7) & 1)
                 childSprite = (GFxSprite*)obj;
             if (childSprite) {
-                bool inheritFlag = (((self->unkE8) >> 3) & 1) || parentFlag;
-                unsigned childFlags = childSprite->unkE8;
+                bool inheritFlag = (((self->stateFlags) >> 3) & 1) || parentFlag;
+                unsigned childFlags = childSprite->stateFlags;
                 if (inheritFlag)
                     childFlags = childFlags | 8;
                 else
                     childFlags = childFlags & 0xfffffff7;
-                childSprite->unkE8 = childFlags;
+                childSprite->stateFlags = childFlags;
                 ((void (*)(GFxSprite*))childSprite->vtbl->vf4A)(childSprite);
                 char* p = (char*)self->pRoot;
-                bool b = ((childSprite->unkE8) >> 0x13) & 1;
+                bool b = ((childSprite->stateFlags) >> 0x13) & 1;
                 int r = ((int (*)(GFxSprite*, bool))childSprite->vtbl->vf49)(childSprite, b);
                 if (r == -1)
                     GFxASCharacter_RemoveFromOptimizedPlayList(childSprite, p);

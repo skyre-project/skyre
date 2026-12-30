@@ -77,12 +77,12 @@ extern "C" char* sub_1413569e0(Struct_14134dc00* self, unsigned long long legacy
             unk00 = &url->inlineText;
         bnet_Request_ctor_d39a0(self, 0xA, unk00, 0, 0, 0);
         self->unk00 = bnet_Mods_LookupContentRequest_Base_vftable;
-        JsonWriter_ctor_ffec0(&self->unk21FB8);
-        self->unk23028 = callbackRef[0];
-        self->unk23030 = callbackRef[1];
+        JsonWriter_ctor_ffec0(&self->jsonWriter);
+        self->callback = callbackRef[0];
+        self->callbackDeleter = callbackRef[1];
         callbackRef[0] = 0;
         callbackRef[1] = 0;
-        self->unk23038 = 0;
+        self->error = 0;
         bnet_Request_AddAgentHeader_56d20(self);
         acceptType[0] = wstr_ApplicationJson;
         bnet_Request_AddHeader_49740((char*)self, wstr_Accept, acceptType);

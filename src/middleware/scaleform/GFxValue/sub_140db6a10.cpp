@@ -19,6 +19,6 @@ extern "C" void sub_140db6a10(GASFnCall* self /* src: GUESS (medium) */) {
     double absolute = fabs(argument);
     if ((unsigned char)(char)resultValue->T >= 5)
         GASValue_DropRefs(resultValue);
-    *(double*)&resultValue->unk08 = absolute;
+    *(double*)&resultValue->payload = absolute;
     resultValue->T = 3;
 }

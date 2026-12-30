@@ -129,9 +129,9 @@ void ItemChange::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     buf->SaveDataEndian(&list->countDelta, 4);
     unsigned countPos = buf->StartVariableSizedValue();  // src: GUESS (low) stream position of the count field
     Struct_140228200* node = (Struct_140228200*)list->extraLists;  // src: GUESS (medium) head of the node chain
-    for (; node; node = node->unk08) {
-        if (node->unk00) {
-            ExtraDataList_SaveGame(node->unk00, buf);
+    for (; node; node = node->next) {
+        if (node->extraList) {
+            ExtraDataList_SaveGame(node->extraList, buf);
             ++written;
         }
     }
@@ -150,43 +150,43 @@ int ItemChange::GetExtraTotalDefaultCount() {
         char* entry;  // src: GUESS (medium) current list entry
         for (;;) {
             if (!node) return sum;
-            entry = (char*)node->unk00;
+            entry = (char*)node->extraList;
             if (!entry) return sum;
             if (ExtraDataList_IsInventoryStackable(entry, 1)) sum += ExtraDataList_GetCount_648f0(entry);  // IsInventoryStackable check
-            node = node->unk08;
+            node = node->next;
             if (((BaseExtraList*)entry)->data != nullptr) continue;  // entry still has an owner
             break;
         }
         // entry has no owner: unlink it from the list, then free it
         Struct_140228200* listHead = (Struct_140228200*)self->extraLists;  // src: GUESS (medium) list head
-        Struct_140228200* nextNode = listHead->unk08;  // src: GUESS (medium) second node
+        Struct_140228200* nextNode = listHead->next;  // src: GUESS (medium) second node
         Struct_140228200* freeNode = 0;  // src: GUESS (medium) node to release
         bool doFree = false;  // src: GUESS (medium) whether freeNode must be released
-        if (nextNode != 0 || listHead->unk00 != 0) {
+        if (nextNode != 0 || listHead->extraList != 0) {
             Struct_140228200* cur = listHead;  // src: GUESS (medium) search cursor
             Struct_140228200* prev = listHead;  // src: GUESS (medium) node before cursor
             for (;;) {
-                if ((char*)cur->unk00 == entry) {
+                if ((char*)cur->extraList == entry) {
                     if (cur == listHead) {
                         if (nextNode == 0) {
-                            listHead->unk00 = 0;
+                            listHead->extraList = 0;
                         } else {
-                            listHead->unk08 = nextNode->unk08;
-                            listHead->unk00 = nextNode->unk00;
-                            nextNode->unk08 = 0;
+                            listHead->next = nextNode->next;
+                            listHead->extraList = nextNode->extraList;
+                            nextNode->next = 0;
                             freeNode = nextNode;
                             doFree = true;
                         }
                     } else {
-                        prev->unk08 = cur->unk08;
-                        cur->unk08 = 0;
+                        prev->next = cur->next;
+                        cur->next = 0;
                         freeNode = cur;
                         doFree = true;
                     }
                     break;
                 }
                 prev = cur;
-                cur = cur->unk08;
+                cur = cur->next;
                 if (!cur) break;
             }
         }

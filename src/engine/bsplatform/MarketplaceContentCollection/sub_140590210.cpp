@@ -27,8 +27,8 @@ struct Holder {
 extern "C" unsigned char sub_140590210(MarketplaceContentCollection* self /* src: GUESS (high) */) {
     // Fall back to the default string when the object has no name set.
     const char* lookupName = str_Empty_19;  // src: GUESS (medium)
-    if (self->unk20)
-        lookupName = (const char*)self->unk20;
+    if (self->contentIdText)
+        lookupName = (const char*)self->contentIdText;
     unsigned char result = 0;  // src: GUESS (medium)
     BSStr str;  // src: GUESS (medium)
     str.p = 0;

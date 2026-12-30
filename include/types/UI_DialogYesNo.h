@@ -63,7 +63,7 @@ static_assert(offsetof(UI_DialogYesNo, left) == 0x0C, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, top) == 0x10, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, right) == 0x14, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, bottom) == 0x18, "UI_DialogYesNo layout");
-static_assert(offsetof(UI_DialogYesNo, unk20) == 0x20, "UI_DialogYesNo layout");
+static_assert(offsetof(UI_DialogYesNo, viewport) == 0x20, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, unk28) == 0x28, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, button3) == 0x30, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, childrenBegin) == 0x38, "UI_DialogYesNo layout");

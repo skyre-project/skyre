@@ -25,7 +25,7 @@ extern "C" char sub_140d0f550(GASFnCall* fnCall) {
     char result;
     GASValue_DropRefs((unsigned char*)resultValue);
     resultValue->T = 2;
-    *(unsigned char*)&resultValue->unk08 = unk08;
+    *(unsigned char*)&resultValue->payload = unk08;
     Obj* o = (Obj*)propertyName;
     if (o->rc-- == 1)
         GASStringNode_ReleaseNode(o);

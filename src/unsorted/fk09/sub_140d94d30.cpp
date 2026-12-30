@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_140d94d30_p) == 0x90, "Struct_140d94d30_p layout");
 }
 
 extern "C" bool sub_140d94d30(const GFxEditTextCharacter* textField /* src: GUESS (medium) */) {
-    const Struct_140d94d30_p* p = (Struct_140d94d30_p*)((Struct_140d94d30_unk118*)textField->unk118)->unk180;
+    const Struct_140d94d30_p* p = (Struct_140d94d30_p*)((Struct_140d94d30_unk118*)textField->textDocView)->unk180;
     if (p)
         return ((const uint8_t)p->unk88) & 1;
-    const Struct_140d8d660* q = (Struct_140d8d660*)textField->unk110;
+    const Struct_140d8d660* q = (Struct_140d8d660*)textField->textDefinition;
     return (((const uint16_t)q->unk70) >> 3) & 1;
 }

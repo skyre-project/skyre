@@ -16,9 +16,9 @@ extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 
 extern "C" void sub_1415f5170(UI_Text* self, char mode /* src: GUESS (medium) */) {
     // Only swap the cached object when the mode actually changes.
-    if ((char)self->unkE0 != mode) {
+    if ((char)self->isUpperCase != mode) {
         if (self->debugText) GRefCountNTSImpl_Release(self->debugText);
         self->debugText = 0;
-        self->unkE0 = mode;
+        self->isUpperCase = mode;
     }
 }

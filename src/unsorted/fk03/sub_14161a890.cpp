@@ -6,14 +6,14 @@
 
 extern "C" int64_t sub_14161a890(void* self) {
     UI_ScrollingList* p = (UI_ScrollingList*)self;
-    int offset = p->unk7C - 1;
-    int base = p->unk78;
+    int offset = p->selectedColumn - 1;
+    int base = p->firstVisibleIndex;
     if (offset < 0) {
         offset = 0;
-        p->unk78 = --base;
+        p->firstVisibleIndex = --base;
     }
-    p->unk7C = offset;
-    p->unk9A = 1;
+    p->selectedColumn = offset;
+    p->isStepping = 1;
     using Fn = int64_t (*)(void*, int);
     return (*reinterpret_cast<Fn*>(*reinterpret_cast<char**>(p) + 0xb8))(self, offset + base);
 }

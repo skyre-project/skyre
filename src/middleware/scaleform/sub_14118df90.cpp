@@ -31,9 +31,9 @@ extern "C" int DAT_141aafc58[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14118df90(GVClass_141ab7768* self /* src: GUESS (medium) */, int blendMode /* src: GUESS (medium) */) {
-    Struct_14118df90_v2* unk728 = (Struct_14118df90_v2*)&self->unk728;
-    unsigned long long unk730 = self->unk730;
-    unsigned long long unk738 = self->unk738;
+    Struct_14118df90_v2* unk728 = (Struct_14118df90_v2*)&self->blendModeStack;
+    unsigned long long unk730 = self->blendModeCount;
+    unsigned long long unk738 = self->blendModeCapacity;
     unsigned long long newCount = unk730 + 1;
     if (newCount >= unk730) {
         if (newCount >= unk738) {
@@ -44,13 +44,13 @@ extern "C" long long sub_14118df90(GVClass_141ab7768* self /* src: GUESS (medium
     }
     char* unk00 = (char*)unk728->unk00;
     unk728->count = newCount;
-    long long result = self->unk720;
+    long long result = self->blendMode;
     *(unsigned int*)(unk00 + 4 * newCount - 4) = result;
-    if (blendMode > 2 && (int)self->unk720 != blendMode) {
-        bool hasObj = self->unk490 != 0;
-        self->unk720 = blendMode;
-        if (hasObj && !self->unk4A0) {
-            char* obj = (char*)self->unk498;
+    if (blendMode > 2 && (int)self->blendMode != blendMode) {
+        bool hasObj = self->device != 0;
+        self->blendMode = blendMode;
+        if (hasObj && !self->isSubmittingMask) {
+            char* obj = (char*)self->deviceContext;
             unsigned int idx = ((unsigned int)blendMode < 0xF) ? (unsigned int)blendMode : 0u;
             unsigned long long modePair[2];
             __m128i v = _mm_load_si128((__m128i*)kVec4_1);

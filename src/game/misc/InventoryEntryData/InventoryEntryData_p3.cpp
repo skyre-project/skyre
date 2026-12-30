@@ -12,8 +12,8 @@ extern "C" bool ExtraDataList_IsWorn(void*, char, char);  // 140164630
 char InventoryEntryData::HasMatchingExtraList() {
     SKD_FN(140228d30);
     // list head lives at +8 (extraLists); nodes are walked as raw {item, next} pairs
-    for (Struct_140228200* node = (Struct_140228200*)this->extraLists; node && node->unk00; node = node->unk08) {  // src: GUESS (medium)
-        if (ExtraDataList_IsWorn(node->unk00, true, 0)) return 1;
+    for (Struct_140228200* node = (Struct_140228200*)this->extraLists; node && node->extraList; node = node->next) {  // src: GUESS (medium)
+        if (ExtraDataList_IsWorn(node->extraList, true, 0)) return 1;
     }
     return 0;
 }

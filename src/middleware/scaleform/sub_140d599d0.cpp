@@ -28,7 +28,7 @@ struct Ctx {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __declspec(safebuffers) char sub_140d599d0(GFxSprite* self /* src: GUESS (medium) */, void* movieRoot /* src: GUESS (medium) */) {
-    unsigned e = self->unkE8;
+    unsigned e = self->stateFlags;
     unsigned char listenerBit = (e >> 19) & 1;
     unsigned char forceRemove = 0;
     char al = e;

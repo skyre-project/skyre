@@ -13,7 +13,7 @@ extern "C" long long sub_1411ad240(Struct_141196a30* pngCtx /* src: GUESS (mediu
         ((void (*)(char*, long long, long long))png_calculate_crc)((char*)pngCtx, chunkData, length);
         png_write_data_a1850((char*)pngCtx, (const unsigned char*)chunkData, length);
     }
-    unsigned int v = pngCtx->unk238;
+    unsigned int v = pngCtx->crc;
     unsigned char b[4];
     b[0] = v >> 24;
     b[1] = v >> 16;

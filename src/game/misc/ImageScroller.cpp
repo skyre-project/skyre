@@ -138,7 +138,7 @@ void ImageScroller::Draw() {
         r.h = h;
         (*(void (**)(void*, Rect4*))(*(uintptr_t*)&img + 0x40))(&img, &r);
 
-        Struct_1416264e0* scrollMetrics = (Struct_1416264e0*)this->unk20;  // src: GUESS (medium) child of unk20
+        Struct_1416264e0* scrollMetrics = (Struct_1416264e0*)this->viewport;  // src: GUESS (medium) child of unk20
         float val = scrollMetrics->unk14 * 2;  // src: GUESS (low) layout value
         *(uint64_t*)((char*)&img + 0xC) = 0;
         *(float*)((char*)&img + 0x14) = kFloat_3840;

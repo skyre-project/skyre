@@ -57,17 +57,17 @@ extern "C" void sub_140a9bfa0(Struct_140a97980* self, char* buf, u32 stored_len,
     u32 opt_lenb, static_lenb;
     int max_blindex = 0;
     if ((*(int*)&self->unkAC) > 0) {
-        if (F_(int, (*(char**)&self->unk00), 0x48) == 2) F_(int, (*(char**)&self->unk00), 0x48) = DetectDataType((char*)self);
+        if (F_(int, (*(char**)&self->stream), 0x48) == 2) F_(int, (*(char**)&self->stream), 0x48) = DetectDataType((char*)self);
         build_tree((char*)self, &self->unkB40[0]);
         build_tree((char*)self, &self->unkB58[0]);
-        scan_tree(self, &self->unkBC[0], (self->unkB48));
-        scan_tree(self, &self->unk9B0[0], (self->unkB60));
+        scan_tree(self, &self->literalTree[0], (self->unkB48));
+        scan_tree(self, &self->distanceTree[0], (self->unkB60));
         build_tree((char*)self, &self->unkB70[0]);
         for (max_blindex = 18; max_blindex >= 3; --max_blindex)
             if (F_(short, (char*)self, 0xaa6 + Table_send_all_trees[max_blindex] * 4) != 0) break;
-        self->unk1700 += 3 * (max_blindex + 1) + 14;
-        opt_lenb = ((u32)self->unk1700 + 3 + 7) >> 3;
-        static_lenb = ((u32)self->unk1704 + 3 + 7) >> 3;
+        self->dynamicBitLength += 3 * (max_blindex + 1) + 14;
+        opt_lenb = ((u32)self->dynamicBitLength + 3 + 7) >> 3;
+        static_lenb = ((u32)self->staticBitLength + 3 + 7) >> 3;
         if (static_lenb <= opt_lenb) opt_lenb = static_lenb;
     } else {
         opt_lenb = static_lenb = stored_len + 5;
@@ -80,7 +80,7 @@ extern "C" void sub_140a9bfa0(Struct_140a97980* self, char* buf, u32 stored_len,
     } else {
         SendBits((char*)self, (2 << 1) + last, 3);
         send_all_trees((char*)self, (self->unkB48) + 1, (self->unkB60) + 1, max_blindex + 1);
-        compress_block(self, &self->unkBC[0], &self->unk9B0[0]);
+        compress_block(self, &self->literalTree[0], &self->distanceTree[0]);
     }
     init_block((char*)self);
     if (last) bi_windup(self);

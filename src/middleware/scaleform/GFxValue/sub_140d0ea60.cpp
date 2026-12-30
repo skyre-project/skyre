@@ -10,16 +10,16 @@ extern "C" GFxValueTaggedSlot* sub_140d0ea60(GASValue* source /* src: GUESS (hig
     char c = source->T;
     handler->type = 0;
     if (c == 0xC) {
-        Struct_140d0da30* p = (Struct_140d0da30*)source->unk08;
+        Struct_140d0da30* p = (Struct_140d0da30*)source->payload;
         *(void**)&handler->objectInterface = p;
         if (!(handler->type & 2)) {
             if (p)
                 p->unk10 = (p->unk10 + 1) & 0x8fffffffu;
         }
         *(void**)&handler->value = 0;
-        Opaque_140d0ea60_r* r = (Opaque_140d0ea60_r*)source->unk10;
+        Opaque_140d0ea60_r* r = (Opaque_140d0ea60_r*)source->localFrame;
         if (r) {
-            GASFunctionRefBase_SetLocalFrame(handler, (char*)r, (char)source->unk18 & 1);
+            GASFunctionRefBase_SetLocalFrame(handler, (char*)r, (char)source->weakFlags & 1);
             return handler;
         }
     } else {

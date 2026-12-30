@@ -41,14 +41,14 @@ extern "C" void sub_140d8b430(GASFnCall* self /* src: GUESS (medium) */) {
     if (unk10 && (*(int (**)(void*))(*(char**)unk10 + 0x10))(unk10) == 4) {
         char* thisObject = (char*)(void*)self->ThisPtr;
         GFxEditTextCharacter* editTextCharacter = (GFxEditTextCharacter*)(thisObject ? thisObject - 0x98 : 0);
-        char* unk170 = (char*)editTextCharacter->unk170;
+        char* unk170 = (char*)editTextCharacter->styleSheetHolder;
         if ((!unk170 || !*(long long*)unk170) && (*(int*)(uint32_t*)&self->NArgs) >= 1) {
             long long unk30 = (long long)(Struct_140d192f0*)self->Env;
             char* argValue = GASFnCall_Arg(self, 0);
             Struct_140d8b430_v17* object;
             GASValue_ToStringImpl(argValue, (long long*)&object, unk30, -1, 0);
             char* heapRef = (char*)GMemory_pGlobalHeap->vtbl->GetAllocHeap(GMemory_pGlobalHeap, editTextCharacter);
-            char* unk118 = (char*)editTextCharacter->unk118;
+            char* unk118 = (char*)editTextCharacter->textDocView;
             long long pimgInfoArr[4];
             pimgInfoArr[3] = (long long)heapRef;
             pimgInfoArr[0] = 0;

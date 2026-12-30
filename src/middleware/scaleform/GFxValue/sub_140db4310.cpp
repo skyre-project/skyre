@@ -21,7 +21,7 @@ extern "C" void sub_140db4310(GASFnCall* fnCall) {
     GASValue* resultValue = fnCall->Result;
     if (resultValue->T >= 5u)
         GASValue_DropRefs((unsigned char*)resultValue);
-    *(double*)&resultValue->unk08 = number;
+    *(double*)&resultValue->payload = number;
     resultValue->T = 3;
     GASValue_dtor(buffer);
 }

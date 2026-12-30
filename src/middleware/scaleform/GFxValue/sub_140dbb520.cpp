@@ -29,7 +29,7 @@ extern "C" int sub_140dbb520(GASFnCall* fnCall) {
         double seconds = x % 60000 / 1000;
         if (resultValue->T >= 5)
             al = ((char (*)(unsigned char*))GASValue_DropRefs)((unsigned char*)resultValue);
-        *(double*)&resultValue->unk08 = seconds;
+        *(double*)&resultValue->payload = seconds;
         resultValue->T = 3;
         return al;
     }

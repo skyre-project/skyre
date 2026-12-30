@@ -11,11 +11,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* sub_1413ba220(Struct_141328320* self, char flags) {
     typedef void (*ReleaseFn)(void*);
     self->unk00 = bnet_Account_DeviceAuthRequest_Base_vftable;
-    ReleaseFn function = *(ReleaseFn*)&self->unk23030;
+    ReleaseFn function = *(ReleaseFn*)&self->callbackDeleter;
     if (function)
-        function(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        function(self->callback);
+    self->callback = 0;
+    bnet_TextBuffers_Clear((void**)&self->jsonWriter);
     bnet_Request_dtor_283c0((char*)self);
     if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x23040);

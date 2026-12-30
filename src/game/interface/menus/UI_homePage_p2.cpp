@@ -189,11 +189,11 @@ static __forceinline void SetImageColor(char* img, float* color) {
 // sub_1415ff4e0: UI_homePage initialization method
 void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
     SKD_FN(1415ff4e0);
-    *(float**)&this->unk20 = g_MenuManager_UpdateViewportLayout_vector_4;
-    this->unk60 = owner;
+    *(float**)&this->viewport = g_MenuManager_UpdateViewportLayout_vector_4;
+    this->pageHost = owner;
 
     Obj90* footerBar = new Obj90(((char*)this));
-    this->unk58 = footerBar;
+    this->bottomBar = footerBar;
     UI_bottomBar_Initialize(footerBar, owner);
 
     if (*(void***)this == vtbl_141b5a5a8) {
@@ -226,31 +226,31 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         }
     }
 
-    this->unk68 = 0;
+    this->selectedListIndex = 0;
     if (this->scrollingLists.size > 0) {
         char* first = *(char**)this->scrollingLists.data;
         (*(void(__fastcall**)(char*, bool))(*(char**)first + 0xc0))(first, true);
     }
 
-    float tmp6c = this->unk6C;
-    *(uint32_t*)&this->unk6C = 0;
+    float tmp6c = this->scrollOffset;
+    *(uint32_t*)&this->scrollOffset = 0;
     this->unk70 = tmp6c;
-    *(uint32_t*)&this->unk74 = 0;
+    *(uint32_t*)&this->scrollTarget = 0;
     *(uint64_t*)&this->unk78 = 3;
     *(uint64_t*)&this->unk80 = 0;
-    *(uint64_t*)&this->unk88 = 0x442F0000ULL;
+    *(uint64_t*)&this->rowHeight = 0x442F0000ULL;
     this->unk90 = 0x43410000;
 
     UI_homePage_SetSelectedItem((Menu*)this, 0, 0, true);
 
-    float baseHeight = ((Struct_1415ff4e0_unk20*)this->unk20)->height;  // src: GUESS (confidence: low)
-    this->unkD0 = new UI_image3(((char*)this));
-    this->unkD8 = new UI_image3(((char*)this));
+    float baseHeight = ((Struct_1415ff4e0_unk20*)this->viewport)->height;  // src: GUESS (confidence: low)
+    this->leftEdgeImage = new UI_image3(((char*)this));
+    this->rightEdgeImage = new UI_image3(((char*)this));
     float doubleHeight = baseHeight + baseHeight;  // src: GUESS (confidence: low)
 
     {
         Struct_1415ff4e0_tex* tex = (Struct_1415ff4e0_tex*)FindTex(0xf);
-        Struct_1415ff4e0_img* img = (Struct_1415ff4e0_img*)this->unkD0;
+        Struct_1415ff4e0_img* img = (Struct_1415ff4e0_img*)this->leftEdgeImage;
         img->tex = (char*)tex;
         float w = 50.0f, ht = 50.0f;
         if (tex) {
@@ -261,13 +261,13 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         (*(void(__fastcall**)(char*, Rect16*))(*(char**)img + 0x40))((char*)img, &r);
 
         Rect16 iconRect = {-20.0f, 0.0f, 140.0f, doubleHeight};
-        SetImageRect((char*)this->unkD0, iconRect);
-        SetImageColor((char*)this->unkD0, g_MenuManager_UpdateViewportLayout_vector_4);
+        SetImageRect((char*)this->leftEdgeImage, iconRect);
+        SetImageColor((char*)this->leftEdgeImage, g_MenuManager_UpdateViewportLayout_vector_4);
     }
 
     {
         Struct_1415ff4e0_tex* tex = (Struct_1415ff4e0_tex*)FindTex(0xf);
-        Struct_1415ff4e0_img* img = (Struct_1415ff4e0_img*)this->unkD8;
+        Struct_1415ff4e0_img* img = (Struct_1415ff4e0_img*)this->rightEdgeImage;
         img->tex = (char*)tex;
         float w = 50.0f, ht = 50.0f;
         if (tex) {
@@ -278,13 +278,13 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         (*(void(__fastcall**)(char*, Rect16*))(*(char**)img + 0x40))((char*)img, &r);
 
         Rect16 iconRect = {3860.0f, 0.0f, 3700.0f, doubleHeight};
-        SetImageRect((char*)this->unkD8, iconRect);
-        SetImageColor((char*)this->unkD8, g_MenuManager_UpdateViewportLayout_vector_4);
+        SetImageRect((char*)this->rightEdgeImage, iconRect);
+        SetImageColor((char*)this->rightEdgeImage, g_MenuManager_UpdateViewportLayout_vector_4);
     }
 
     {
         UI_Button3* btn = new UI_Button3(((char*)this));
-        this->unkB0 = btn;
+        this->scrollDownButton = btn;
         UI_Button3_SetText((char*)btn, str_Empty_19);
         UI_image3* img = new UI_image3(nullptr);
         Struct_1415ff4e0_tex* tex = (Struct_1415ff4e0_tex*)FindTex(0x1c);
@@ -296,24 +296,24 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         }
         Rect16 r = {0.0f, 0.0f, w, ht};
         (*(void(__fastcall**)(UI_image3*, Rect16*))(*(char**)img + 0x40))(img, &r);
-        UIContainer_SetContent((long long*)this->unkB0, (long long)img);
-        char* primaryButton = (char*)this->unkB0;
+        UIContainer_SetContent((long long*)this->scrollDownButton, (long long)img);
+        char* primaryButton = (char*)this->scrollDownButton;
         (*(void(__fastcall**)(char*, bool))(*(char**)primaryButton + 0x30))(primaryButton, true);
 
         Rect16 iconRect = {0.0f, 0.0f, 160.0f, 70.0f};
-        SetImageRect(((Struct_1415ff4e0_unkB0*)this->unkB0)->image, iconRect);
+        SetImageRect(((Struct_1415ff4e0_unkB0*)this->scrollDownButton)->image, iconRect);
 
         Fn fn;
         fn.vtbl = vtbl_141b5a570;
         fn.fn = (void*)&sub_1415fe5b0;
         fn.obj = this;
         fn.self = &fn;
-        UI_Button3_AddCallback((char*)this->unkB0, &fn);
+        UI_Button3_AddCallback((char*)this->scrollDownButton, &fn);
     }
 
     {
         UI_Button3* btn = new UI_Button3(((char*)this));
-        this->unkC0 = btn;
+        this->scrollUpButton = btn;
         UI_Button3_SetText((char*)btn, str_Empty_19);
         UI_image3* img = new UI_image3(nullptr);
         Struct_1415ff4e0_tex* tex = (Struct_1415ff4e0_tex*)FindTex(0x1c);
@@ -325,27 +325,27 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         }
         Rect16 r = {0.0f, 0.0f, w, ht};
         (*(void(__fastcall**)(UI_image3*, Rect16*))(*(char**)img + 0x40))(img, &r);
-        UIContainer_SetContent((long long*)this->unkC0, (long long)img);
-        char* secondaryButton = (char*)this->unkC0;
+        UIContainer_SetContent((long long*)this->scrollUpButton, (long long)img);
+        char* secondaryButton = (char*)this->scrollUpButton;
         (*(void(__fastcall**)(char*, bool))(*(char**)secondaryButton + 0x30))(secondaryButton, true);
 
         Rect16 iconRect = {0.0f, 70.0f, 160.0f, 0.0f};
-        SetImageRect(((Struct_1415ff4e0_unkB0*)this->unkC0)->image, iconRect);
+        SetImageRect(((Struct_1415ff4e0_unkB0*)this->scrollUpButton)->image, iconRect);
 
         Fn fn;
         fn.vtbl = vtbl_141b5a570;
         fn.fn = (void*)&sub_1415fe6d0;
         fn.obj = this;
         fn.self = &fn;
-        UI_Button3_AddCallback((char*)this->unkC0, &fn);
+        UI_Button3_AddCallback((char*)this->scrollUpButton, &fn);
     }
 
-    char* secondaryButton = (char*)this->unkC0;
+    char* secondaryButton = (char*)this->scrollUpButton;
     if (*(void***)secondaryButton == vtbl_141b59cc8) {
         secondaryButton[8] = 0;
     } else {
         (*(void(__fastcall**)(char*, bool))(*(char**)secondaryButton + 0x28))(secondaryButton, false);
     }
 
-    I_bottomBar_ResetButtonComponentModes((char*)this->unk58);
+    I_bottomBar_ResetButtonComponentModes((char*)this->bottomBar);
 }

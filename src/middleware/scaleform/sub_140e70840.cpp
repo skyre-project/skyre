@@ -26,15 +26,15 @@ static_assert(sizeof(Struct_140e70840_i) == 0x10, "Struct_140e70840_i layout");
 extern "C" void GFxGlyphRasterCache_UnlockAllGlyphs(void*);  // 140e9f7a0
 
 extern "C" void sub_140e70840(GFxFontCacheManagerImpl* p) {
-    EnterCriticalSection((LPCRITICAL_SECTION)&p->unkEB0);
+    EnterCriticalSection((LPCRITICAL_SECTION)&p->lock);
     if (p->LockAllInFrame) {
         if (--p->LockedFrame == 0) {
             p->LockedFrame = p->NumLockedFrames;
-            for (Struct_140e70840_i* i = (Struct_140e70840_i*)p->unkD58; (char*)i != (char*)&p->VectorGlyphShapeList; i = (Struct_140e70840_i*)i->unk08)
+            for (Struct_140e70840_i* i = (Struct_140e70840_i*)p->glyphShapeListFirst; (char*)i != (char*)&p->VectorGlyphShapeList; i = (Struct_140e70840_i*)i->unk08)
                 ((char*)i)[0x1b] &= 0x7f;
             GFxGlyphRasterCache_UnlockAllGlyphs(((Struct_140e70840_p*)p)->unkB18);
         }
     }
     *(unsigned short*)&p->RasterCacheWarning = 0x101;
-    LeaveCriticalSection((LPCRITICAL_SECTION)&p->unkEB0);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&p->lock);
 }

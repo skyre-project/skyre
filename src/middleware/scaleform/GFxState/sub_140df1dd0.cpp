@@ -61,7 +61,7 @@ extern "C" bool GFxMeshSet_MeshKeyFits(void* obj, unsigned keyCat, void* keyData
 extern "C" void GFxMeshCache_deleteMeshSet(GFxMeshCache* self, void* node);  // 140df22c0
 
 extern "C" GFxMeshSet* sub_140df1dd0(GFxMeshCache* self, GFxShapeBase* ownerShape, void* instance, unsigned int keyCat, void* keyData, unsigned int keyLen) {
-    Struct_140df1dd0_v6* unk28 = (Struct_140df1dd0_v6*)(void*)ownerShape->unk28;
+    Struct_140df1dd0_v6* unk28 = (Struct_140df1dd0_v6*)(void*)ownerShape->cachedMeshSets;
     if (unk28) {
         Struct_140df1dd0_v11* unk38 = unk28->listHead;
         void** listEnd = (void**)&unk28->meshList;
@@ -86,7 +86,7 @@ extern "C" GFxMeshSet* sub_140df1dd0(GFxMeshCache* self, GFxShapeBase* ownerShap
                 if ((void**)unk38 == listEnd)
                     return nullptr;
             }
-            Struct_140df1dd0_v15* shapeCache = (Struct_140df1dd0_v15*)(void*)ownerShape->unk28;
+            Struct_140df1dd0_v15* shapeCache = (Struct_140df1dd0_v15*)(void*)ownerShape->cachedMeshSets;
             if (shapeCache) {
                 void** cachedMeshSet = (void**)shapeCache->meshSet;
                 void** ownerListEnd = (void**)&shapeCache->meshList;

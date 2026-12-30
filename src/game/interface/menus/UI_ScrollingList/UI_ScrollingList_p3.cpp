@@ -13,18 +13,18 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 void UI_ScrollingList::Destruct() {
     SKD_FN(14161b5e0);
     *(char**)this = UI_ScrollingList_vftable;
-    long long buffer = (long long)this->unkA0;  // src: GUESS (medium)
+    long long buffer = (long long)this->entriesBegin;  // src: GUESS (medium)
     if (buffer) {
         // Large blocks store the real allocation base just before the user pointer.
-        if ((((unsigned long long)this->unkB0 - (unsigned long long)buffer) & ~7ULL) >= 0x1000) {
+        if ((((unsigned long long)this->entriesCapacityEnd - (unsigned long long)buffer) & ~7ULL) >= 0x1000) {
             if ((unsigned long long)(buffer - *(long long*)(buffer - 8) - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
             buffer = *(long long*)(buffer - 8);
         }
         ((void (*)(long long))operator_delete_sized)(buffer);
-        this->unkA0 = 0;
-        this->unkA8 = 0;
-        this->unkB0 = 0;
+        this->entriesBegin = 0;
+        this->entriesEnd = 0;
+        this->entriesCapacityEnd = 0;
     }
     this->UI_element::Destruct();
 }

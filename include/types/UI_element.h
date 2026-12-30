@@ -59,7 +59,7 @@ struct UI_element {
     float right;                              // 14  // src: GUESS (confidence: medium) +0x14 (old: unk14)
     float bottom;                             // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
     unsigned char _pad_1C[0x4];
-    uint64_t unk20;                           // 20  std::uint64_t
+    uint64_t viewport;                        // 20  std::uint64_t  // src: GUESS (confidence: medium) (pushed as menu viewport before drawing the text)
     uint32_t unk28;                           // 28  std::uint32_t
     unsigned char _pad_2C[0x4];
     UIDisplayNode* button3;                   // 30  (retail code: UIDisplayNode)  // src: GUESS (confidence: medium) +0x30 (old: unk30)
@@ -88,7 +88,7 @@ static_assert(offsetof(UI_element, left) == 0x0C, "UI_element layout");
 static_assert(offsetof(UI_element, top) == 0x10, "UI_element layout");
 static_assert(offsetof(UI_element, right) == 0x14, "UI_element layout");
 static_assert(offsetof(UI_element, bottom) == 0x18, "UI_element layout");
-static_assert(offsetof(UI_element, unk20) == 0x20, "UI_element layout");
+static_assert(offsetof(UI_element, viewport) == 0x20, "UI_element layout");
 static_assert(offsetof(UI_element, unk28) == 0x28, "UI_element layout");
 static_assert(offsetof(UI_element, button3) == 0x30, "UI_element layout");
 static_assert(offsetof(UI_element, childrenBegin) == 0x38, "UI_element layout");

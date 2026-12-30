@@ -76,7 +76,7 @@ static_assert(sizeof(Frame) == 0xa0, "retail size");
 // sub_141183cf0: copies two refcounted handles from self+0x60, runs the resolve chain on self+0x18, then releases all handles.
 extern "C" long long sub_141183cf0(GFxDrawTextImpl* self, char* srcArg /* src: GUESS (low) */, long long ctxA /* src: GUESS (low) */, long long ctxB /* src: GUESS (low) */) {
     Frame f;  // src: GUESS (low)
-    long long handleSrc = (long long)self->unk60;  // src: GUESS (low)
+    long long handleSrc = (long long)self->heap;  // src: GUESS (low)
     f.flags = 1;
     ((void (*)(void*, long long))GFxValue_ctor_fcc30)(&f.handleA, handleSrc);
     ((void (*)(void*, long long))GFxValue_ctor_fcc30)(&f.handleB, handleSrc);
@@ -87,8 +87,8 @@ extern "C" long long sub_141183cf0(GFxDrawTextImpl* self, char* srcArg /* src: G
     f.unkB = 0;
     f.unkC = 0;
     GFxTextFormat_SetFontName(&f.flags, srcArg, -1);
-    ((void (*)(char*, void*, long long, long long))GFxTextDocView_SetTextFormat)(((char*)self->unk18), &f.flags, ctxA, ctxB);
-    BSScaleformTextFieldData* resolveRoot = ((BSScaleformTextFieldData*)self->unk18);  // second-level object reached via unk18 -> +0x10 (src: GUESS (low))
+    ((void (*)(char*, void*, long long, long long))GFxTextDocView_SetTextFormat)(((char*)self->docView), &f.flags, ctxA, ctxB);
+    BSScaleformTextFieldData* resolveRoot = ((BSScaleformTextFieldData*)self->docView);  // second-level object reached via unk18 -> +0x10 (src: GUESS (low))
     unsigned int* resolved = GFxTextFormat_Merge(resolveRoot->owner->unk38, f.buf, (long long)&f.flags);  // src: GUESS (low)
     ((void (*)(void* self, void* src))GFxStyledText_SetDefaultTextFormat_45180)(resolveRoot->owner, resolved);  // src: GUESS (low)
     if (f.ptrD)

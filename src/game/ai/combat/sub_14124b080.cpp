@@ -43,7 +43,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" Struct_14124b080* sub_14124b080(Struct_14124b080* self /* src: GUESS (medium) */) {
-    Struct_14124b080_slotA* slotA = (Struct_14124b080_slotA*)&self->unk10;  // src: GUESS (medium)
+    Struct_14124b080_slotA* slotA = (Struct_14124b080_slotA*)&self->cutVertices;  // src: GUESS (medium)
     struct Fn {
         void** vt;
         void* owner;
@@ -58,14 +58,14 @@ extern "C" Struct_14124b080* sub_14124b080(Struct_14124b080* self /* src: GUESS 
     BSTArrayBase_InitialReserve(&slotA->count, &vtFn, 0x100, 8);
 
     vtFn.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
-    BSTArrayHeapAllocator_ctor(&self->unk28);  // src: GUESS (low)
-    BSTArrayBase_ctor(&self->unk38);  // src: GUESS (low)
-    self->unk38 = 0;
+    BSTArrayHeapAllocator_ctor(&self->edges);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->edgeCount);  // src: GUESS (low)
+    self->edgeCount = 0;
     vtFn.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    vtFn.owner = &self->unk28;
-    BSTArrayBase_InitialReserve(&self->unk38, &vtFn, 0x100, 8);  // src: GUESS (low)
+    vtFn.owner = &self->edges;
+    BSTArrayBase_InitialReserve(&self->edgeCount, &vtFn, 0x100, 8);  // src: GUESS (low)
 
-    self->unk48 = nullptr;
+    self->obstacleData = nullptr;
 
     // Allocate first 0x40-byte node; a null result is stored as-is.
     if (MemoryManager_Instance_uiinitFence != 2)

@@ -41,7 +41,7 @@ extern "C" void sub_1411ae690(Struct_141196a30* stream /* src: GUESS (medium) */
         sub_141196a30_3((char*)stream, str_gAMA, 4);
         sub_141196a30_3((char*)stream, gammaBytes, 4);
         png_write_data_a1850((char*)stream, gammaBytes, 4);
-        unsigned int crc = stream->unk238;  // src: GUESS (medium) running CRC of the stream
+        unsigned int crc = stream->crc;  // src: GUESS (medium) running CRC of the stream
         Struct_1411ae690_crcBytes* crcBytes = (Struct_1411ae690_crcBytes*)&chunkWord;  // src: GUESS (medium) CRC is written big-endian after the data
         crcBytes->unk00 = crc >> 24;
         crcBytes->unk01 = crc >> 16;

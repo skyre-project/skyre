@@ -5,37 +5,37 @@ extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 
 
 // reads 3 bytes from a buffered stream into a color-like struct (b,g,r order), alpha = 0xFF
 extern "C" void sub_140d79230(Struct_140d271d0* s, Struct_140d79230* out) {
-    unsigned idx = s->unk4C;
-    int rem = s->unk50 - (int)idx;
-    s->unk29 = 0;
+    unsigned idx = s->bufferPosition;
+    int rem = s->bufferedSize - (int)idx;
+    s->unusedBitCount = 0;
     if (rem < 1) {
         GFxStream_PopulateBuffer(s, 1);
-        idx = s->unk4C;
+        idx = s->bufferPosition;
     }
-    unsigned char b0 = (((unsigned char*)s->unk60))[idx];
-    s->unk4C = idx + 1;
+    unsigned char b0 = (((unsigned char*)s->buffer))[idx];
+    s->bufferPosition = idx + 1;
     out->unk02 = b0;
 
-    idx = s->unk4C;
-    rem = s->unk50 - (int)idx;
-    s->unk29 = 0;
+    idx = s->bufferPosition;
+    rem = s->bufferedSize - (int)idx;
+    s->unusedBitCount = 0;
     if (rem < 1) {
         GFxStream_PopulateBuffer(s, 1);
-        idx = s->unk4C;
+        idx = s->bufferPosition;
     }
-    unsigned char b1 = (((unsigned char*)s->unk60))[idx];
-    s->unk4C = idx + 1;
+    unsigned char b1 = (((unsigned char*)s->buffer))[idx];
+    s->bufferPosition = idx + 1;
     out->unk01 = b1;
 
-    idx = s->unk4C;
-    rem = s->unk50 - (int)idx;
-    s->unk29 = 0;
+    idx = s->bufferPosition;
+    rem = s->bufferedSize - (int)idx;
+    s->unusedBitCount = 0;
     if (rem < 1) {
         GFxStream_PopulateBuffer(s, 1);
-        idx = s->unk4C;
+        idx = s->bufferPosition;
     }
-    unsigned char b2 = (((unsigned char*)s->unk60))[idx];
-    s->unk4C = idx + 1;
+    unsigned char b2 = (((unsigned char*)s->buffer))[idx];
+    s->bufferPosition = idx + 1;
     out->unk00 = b2;
     out->unk03 = 0xff;
 }

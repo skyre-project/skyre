@@ -33,7 +33,7 @@ extern "C" unsigned int sub_140d0cc40(GASValue* self, GASEnvironment* environmen
     }
     GASValue_DropRefs((unsigned char*)self);
     self->T = 5;
-    self->unk08 = unk1A8;
+    self->payload = unk1A8;
     unsigned int r = unk1A8->unk10;
     unk1A8->unk10 = r;
     if (!r)

@@ -300,7 +300,7 @@ extern "C" float sub_140d43d60(GFxMovieRoot* self, float deltaT, int frameCatchU
         finalFlags = dirtyFlags & 0xFFFFFF83;
     }
     *flagsRef = finalFlags;
-    for (char* i = (char*)self->unk70; i != (char*)&self->RootMovieDefNodes; i = ((Struct_GFxMovieRoot_unk70*)i)->unk08) {
+    for (char* i = (char*)self->firstMovieDefNode; i != (char*)&self->RootMovieDefNodes; i = ((Struct_GFxMovieRoot_unk70*)i)->unk08) {
         if (!((Struct_GFxMovieRoot_unk70*)i)->unk28) {
             char* movieDefinition = ((Struct_GFxMovieRoot_unk70*)i)->unk18;
             *(unsigned*)&((Struct_GFxMovieRoot_unk70*)i)->unk24 = *(unsigned*)&((Struct_140d43d60_x38*)(((Struct_140d43d60_movieDefinition*)movieDefinition)->movieData))->unkEC;

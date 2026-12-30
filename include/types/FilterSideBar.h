@@ -57,28 +57,28 @@ struct FilterSideBar : public UI_page {
 
     // flat union member was: const FilterSideBar_vtbl* vtbl;               // classhdr: vtable access
 
-    void* unk60;                              // 60
-    void* unk68;                              // 68
-    void* unk70;                              // 70
-    uint64_t unk78;                           // 78  std::uint64_t
-    float unk80;                              // 80
-    float unk84;                              // 84
-    float unk88;                              // 88
-    uint32_t unk8C;                           // 8C  std::uint32_t
-    float unk90;                              // 90
-    int32_t unk94;                            // 94  std::int32_t
-    uint32_t unk98;                           // 98  std::uint32_t
-    int32_t unk9C;                            // 9C  std::int32_t
-    float unkA0;                              // A0
-    float unkA4;                              // A4
-    uint16_t unkA8;                           // A8  std::uint16_t
+    void* pageHost;                           // 60  // src: GUESS (confidence: medium) (the page host given at construction, used to change pages)
+    void* itemsBegin;                         // 68  // src: GUESS (confidence: medium) (start of the vector of side bar entries)
+    void* itemsEnd;                           // 70  // src: GUESS (confidence: medium) (end of the entry vector, entry count comes from it)
+    uint64_t itemsCapacityEnd;                // 78  std::uint64_t  // src: GUESS (confidence: medium) (end of the entry buffer, gives its size when freed)
+    float scrollOffset;                       // 80  // src: GUESS (confidence: medium) (current animated scroll position, added to the list top)
+    float scrollFrom;                         // 84  // src: GUESS (confidence: medium) (position the scroll animation starts from)
+    float scrollTo;                           // 88  // src: GUESS (confidence: medium) (target position of the scroll animation)
+    uint32_t scrollCurve;                     // 8C  std::uint32_t  // src: GUESS (confidence: medium) (easing kind of the scroll tween, one or three)
+    float scrollDuration;                     // 90  // src: GUESS (confidence: medium) (seconds the scroll animation takes, a quarter second)
+    int32_t scrollElapsed;                    // 94  std::int32_t  // src: GUESS (confidence: medium) (time run in the scroll tween, zeroed at each start)
+    uint32_t scrollDelay;                     // 98  std::uint32_t  // src: GUESS (confidence: low) (last member of the scroll tween, always cleared with it)
+    int32_t selectedIndex;                    // 9C  std::int32_t  // src: GUESS (confidence: medium) (index of the focused entry, drawn in a larger font)
+    float itemSpacing;                        // A0  // src: GUESS (confidence: medium) (distance between two entries, multiplied by the index)
+    float listTop;                            // A4  // src: GUESS (confidence: medium) (base height of the list before the scroll offset)
+    uint16_t needsLayout;                     // A8  std::uint16_t  // src: GUESS (confidence: low) (low byte: layout runs once while set, then clears it)
     unsigned char _pad_AA[0x6];
-    void* unkB0;                              // B0
-    void* unkB8;                              // B8
-    void* unkC0;                              // C0
-    void* unkC8;                              // C8
-    void* unkD0;                              // D0
-    void* unkD8;                              // D8
+    void* backgroundImage;                    // B0  // src: GUESS (confidence: medium) (image stretched over the full screen)
+    void* panelImage;                         // B8  // src: GUESS (confidence: medium) (bordered image behind the side bar, as wide as the bar)
+    void* dividerImage;                       // C0  // src: GUESS (confidence: low) (third image, placed relative to the scrolled list each frame)
+    void* sortHeading;                        // C8  // src: GUESS (confidence: medium) (text element made with the label Sort Results, above the entries)
+    void* upArrow;                            // D0  // src: GUESS (confidence: medium) (arrow for the previous entry, enabled when the index is above zero)
+    void* downArrow;                          // D8  // src: GUESS (confidence: medium) (arrow for the next entry, enabled until the last one)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void OnEntryFocusChanged(Struct_14161c500* evt /* src: GUESS (low) */); // sub_14161c500
@@ -105,32 +105,32 @@ static_assert(offsetof(FilterSideBar, left) == 0x0C, "FilterSideBar layout");
 static_assert(offsetof(FilterSideBar, top) == 0x10, "FilterSideBar layout");
 static_assert(offsetof(FilterSideBar, right) == 0x14, "FilterSideBar layout");
 static_assert(offsetof(FilterSideBar, bottom) == 0x18, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk20) == 0x20, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, viewport) == 0x20, "FilterSideBar layout");
 static_assert(offsetof(FilterSideBar, unk28) == 0x28, "FilterSideBar layout");
 static_assert(offsetof(FilterSideBar, button3) == 0x30, "FilterSideBar layout");
 static_assert(offsetof(FilterSideBar, childrenBegin) == 0x38, "FilterSideBar layout");
 static_assert(offsetof(FilterSideBar, childrenEnd) == 0x40, "FilterSideBar layout");
 static_assert(offsetof(FilterSideBar, childrenCapacityEnd) == 0x48, "FilterSideBar layout");
 static_assert(offsetof(FilterSideBar, unk50) == 0x50, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk58) == 0x58, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk60) == 0x60, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk68) == 0x68, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk70) == 0x70, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk78) == 0x78, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk80) == 0x80, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk84) == 0x84, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk88) == 0x88, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk8C) == 0x8C, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk90) == 0x90, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk94) == 0x94, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk98) == 0x98, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unk9C) == 0x9C, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unkA0) == 0xA0, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unkA4) == 0xA4, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unkA8) == 0xA8, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unkB0) == 0xB0, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unkB8) == 0xB8, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unkC0) == 0xC0, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unkC8) == 0xC8, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unkD0) == 0xD0, "FilterSideBar layout");
-static_assert(offsetof(FilterSideBar, unkD8) == 0xD8, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, bottomBar) == 0x58, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, pageHost) == 0x60, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, itemsBegin) == 0x68, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, itemsEnd) == 0x70, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, itemsCapacityEnd) == 0x78, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, scrollOffset) == 0x80, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, scrollFrom) == 0x84, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, scrollTo) == 0x88, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, scrollCurve) == 0x8C, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, scrollDuration) == 0x90, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, scrollElapsed) == 0x94, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, scrollDelay) == 0x98, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, selectedIndex) == 0x9C, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, itemSpacing) == 0xA0, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, listTop) == 0xA4, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, needsLayout) == 0xA8, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, backgroundImage) == 0xB0, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, panelImage) == 0xB8, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, dividerImage) == 0xC0, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, sortHeading) == 0xC8, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, upArrow) == 0xD0, "FilterSideBar layout");
+static_assert(offsetof(FilterSideBar, downArrow) == 0xD8, "FilterSideBar layout");

@@ -17,7 +17,7 @@ extern "C" char sub_140de2330(GVClass_141a3a6c0* self, GASEnvironment* environme
         if (*(unsigned char*)value >= 5u)
             GASValue_DropRefs((unsigned char*)value);
         *(unsigned char*)value = 3;
-        *(double*)&value->unk08 = val;
+        *(double*)&value->payload = val;
         return 1;
     }
     if (strcmp(name, "blurY") == 0) {
@@ -25,7 +25,7 @@ extern "C" char sub_140de2330(GVClass_141a3a6c0* self, GASEnvironment* environme
         if (*(unsigned char*)value >= 5u)
             GASValue_DropRefs((unsigned char*)value);
         *(unsigned char*)value = 3;
-        *(double*)&value->unk08 = val;
+        *(double*)&value->payload = val;
         return 1;
     }
     if (strcmp(name, "quality") == 0) {
@@ -33,7 +33,7 @@ extern "C" char sub_140de2330(GVClass_141a3a6c0* self, GASEnvironment* environme
         if (*(unsigned char*)value >= 5u)
             GASValue_DropRefs((unsigned char*)value);
         *(unsigned char*)value = 4;
-        *(uint32_t*)(double*)&value->unk08 = q;
+        *(uint32_t*)(double*)&value->payload = q;
         return 1;
     }
     return ((char (*)(char*, char*, const char***, unsigned char*))GASObjectInterface_GetMember)((char*)self, (char*)environment, namePtr, (unsigned char*)value);

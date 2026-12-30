@@ -34,7 +34,7 @@ extern "C" void sub_140dba230(GASFnCall* fnCall) {
             GASValue* errorResult = fnCall->Result;
             if (errorResult->T >= 5u)
                 GASValue_DropRefs(errorResult);
-            *(uint64_t*)&errorResult->unk08 = 0xBFF0000000000000ULL;
+            *(uint64_t*)&errorResult->payload = 0xBFF0000000000000ULL;
             errorResult->T = 3;
             return;
         }
@@ -42,6 +42,6 @@ extern "C" void sub_140dba230(GASFnCall* fnCall) {
     GASValue* resultValue = fnCall->Result;
     if (resultValue->T >= 5u)
         GASValue_DropRefs((GASValue*)resultValue);
-    *(double*)&resultValue->unk08 = month;
+    *(double*)&resultValue->payload = month;
     resultValue->T = 3;
 }

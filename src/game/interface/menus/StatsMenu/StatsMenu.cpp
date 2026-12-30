@@ -710,7 +710,7 @@ __forceinline void updateScene(char* self) {
 
     // tree highlight fades: {object, mode (1 = in, 2 = out), start ms} at +0x98 + 0x10*n
     for (unsigned n = 0; n < *(unsigned*)&((Struct__A0xd9af04ff__StatsStarSelector_unk08*)self)->unk310; ++n) {
-        char* e = (char*)&((unsigned long long(*)[2])((StatsMenu*)self)->unk098)[(unsigned long long)n];
+        char* e = (char*)&((unsigned long long(*)[2])((StatsMenu*)self)->treeLines)[(unsigned long long)n];
         char* obj = P(e, 0);
         if (!obj)
             continue;
@@ -1696,42 +1696,42 @@ StatsMenu* StatsMenu::Construct() {
     this->skydomeNode = nullptr;
     this->starsNode = nullptr;
     this->linesNode = nullptr;
-    this->unk098[0].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[0].state = 0;
-    this->unk098[1].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[1].state = 0;
-    this->unk098[2].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[2].state = 0;
-    this->unk098[3].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[3].state = 0;
-    this->unk098[4].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[4].state = 0;
-    this->unk098[5].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[5].state = 0;
-    this->unk098[6].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[6].state = 0;
-    this->unk098[7].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[7].state = 0;
-    this->unk098[8].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[8].state = 0;
-    this->unk098[9].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[9].state = 0;
-    this->unk098[10].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[10].state = 0;
-    *(uint64_t*)&this->unk098[11].unk00 = 0;
-    *(uint64_t*)&this->unk098[11].state = 0;
-    this->unk098[12].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[12].state = 0;
-    this->unk098[13].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[13].state = 0;
-    this->unk098[14].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[14].state = 0;
-    this->unk098[15].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[15].state = 0;
-    this->unk098[16].unk00 = nullptr;
-    *(uint64_t*)&this->unk098[16].state = 0;
-    *(uint64_t*)&this->unk098[17].unk00 = 0;
-    *(uint64_t*)&this->unk098[17].state = 0;
+    this->treeLines[0].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[0].state = 0;
+    this->treeLines[1].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[1].state = 0;
+    this->treeLines[2].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[2].state = 0;
+    this->treeLines[3].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[3].state = 0;
+    this->treeLines[4].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[4].state = 0;
+    this->treeLines[5].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[5].state = 0;
+    this->treeLines[6].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[6].state = 0;
+    this->treeLines[7].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[7].state = 0;
+    this->treeLines[8].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[8].state = 0;
+    this->treeLines[9].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[9].state = 0;
+    this->treeLines[10].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[10].state = 0;
+    *(uint64_t*)&this->treeLines[11].unk00 = 0;
+    *(uint64_t*)&this->treeLines[11].state = 0;
+    this->treeLines[12].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[12].state = 0;
+    this->treeLines[13].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[13].state = 0;
+    this->treeLines[14].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[14].state = 0;
+    this->treeLines[15].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[15].state = 0;
+    this->treeLines[16].unk00 = nullptr;
+    *(uint64_t*)&this->treeLines[16].state = 0;
+    *(uint64_t*)&this->treeLines[17].unk00 = 0;
+    *(uint64_t*)&this->treeLines[17].state = 0;
     _ReadWriteBarrier();
 
     this->menuState = 2;
@@ -2005,11 +2005,11 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             match = (*yButtonId == (const void*)v8_ptr->yButton.data);
         }
         if (match) {
-            if (*(unsigned int*)&this->unk098[15].unk00 == 0 && *(uint64_t*)&((Struct_140978580_this*)this)[-1].uiMovie != 0) {
+            if (*(unsigned int*)&this->treeLines[15].unk00 == 0 && *(uint64_t*)&((Struct_140978580_this*)this)[-1].uiMovie != 0) {
                 PlayerCharacter* playerCharacter = (PlayerCharacter*)(*(char**)&g_pPlayer);
                 char* menuBase = (char*)&((Struct_140978580_this*)this)[-1].unk00[0];  // src: GUESS (medium) (object at ((char*)this)-0x30 passed to helpers)
                 uintptr_t avVtable = *(uintptr_t*)&static_cast<ActorValueOwner&>(*playerCharacter);
-                unsigned int tabId = StatsMenu_GetTreeActorValue(menuBase, *(unsigned int*)&this->unk098[15].state);
+                unsigned int tabId = StatsMenu_GetTreeActorValue(menuBase, *(unsigned int*)&this->treeLines[15].state);
                 float skillVal = ((float (*)(char*, unsigned int))((const ActorValueOwner_vtbl*)avVtable)->GetBaseActorValue)((char*)&static_cast<ActorValueOwner&>(*playerCharacter), tabId);
                 if (skillVal >= kFloat_100) {
                     BSStr_140978580 resetText;
@@ -2031,7 +2031,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
 
                     Struct_140978580_v12* memory = (Struct_140978580_v12*)MemoryManager_Allocate_0b9f0(0x20);
                     if (memory) {
-                        unsigned int unk1C = StatsMenu_GetTreeActorValue(menuBase, *(unsigned int*)&this->unk098[15].state);
+                        unsigned int unk1C = StatsMenu_GetTreeActorValue(menuBase, *(unsigned int*)&this->treeLines[15].state);
                         memory->refCount = 0;
                         memory->unk00 = vtbl_1419803d8;
                         memory->menu = menuBase;
@@ -2100,7 +2100,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
         return 1;
     }
 
-    int selIdx = *(int*)&this->unk098[15].unk00;  // src: GUESS (medium) (selection state at +0x188)
+    int selIdx = *(int*)&this->treeLines[15].unk00;  // src: GUESS (medium) (selection state at +0x188)
     if (selIdx == 0 && ((Struct_140978580_a0*)this)->unk2EC == 0) {
         MenuCursorState* rax_ptr = (MenuCursorState*)g_UIManager_ctor_pMenuCursorState;
         float xmm4 = rax_ptr->cursorY;
@@ -2134,7 +2134,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
     }
 
     if (inputEvent[10] != 0.0f && inputEvent[11] == 0.0f && (selIdx != 0 || ((Struct_140978580_a0*)this)->unk2EC == 0)) {
-        unsigned int curIdx = *(unsigned int*)&this->unk098[15].state;  // src: GUESS (medium) (current selection index)
+        unsigned int curIdx = *(unsigned int*)&this->treeLines[15].state;  // src: GUESS (medium) (current selection index)
         int innerIndex = curIdx + 1;
         int trayCapacity = *(int*)&this->unk2D8.capacity;
         if (trayCapacity > 0) {
@@ -2205,13 +2205,13 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
         vector.y = vec.y;
         vector.z = vec.z;
 
-        if (this->unk098[16].unk00 != sel.selected) {
-            SmartPtr_Assign_82010((long long*)&this->unk098[16].unk00, (long long*)&sel.selected);
+        if (this->treeLines[16].unk00 != sel.selected) {
+            SmartPtr_Assign_82010((long long*)&this->treeLines[16].unk00, (long long*)&sel.selected);
             Struct_140978580_v85* nodeInfo = 0;
             long long nodeSlots[25];
-            StatsMenu_GetNodeInfo(menuBase, (long long*)&nodeInfo, nodeSlots, (long long**)&this->unk098[16].unk00);
+            StatsMenu_GetNodeInfo(menuBase, (long long*)&nodeInfo, nodeSlots, (long long**)&this->treeLines[16].unk00);
             if (nodeInfo != 0) {
-                Struct_140978580_v35* selectedStar = (Struct_140978580_v35*)*(char**)&this->unk098[16].unk00;
+                Struct_140978580_v35* selectedStar = (Struct_140978580_v35*)*(char**)&this->treeLines[16].unk00;
                 if (selectedStar != nullptr) {
                     vec.x = nodeInfo->x;
                     vec.y = nodeInfo->y;
@@ -2227,7 +2227,7 @@ char StatsMenu::ProcessButton(float* inputEvent /* src: GUESS (medium) */) {
             StatsMenu_UpdateDescriptionCard((StatsMenu*)menuBase);  // UpdateDescriptionCard
             NiPoint3_Unitize(&vector.x);
             Vec3 crossVec;
-            UnitCross_6f9e0((float*)&this->unk098[16].unk0C, &crossVec.x, &vector.x);
+            UnitCross_6f9e0((float*)&this->treeLines[16].unk0C, &crossVec.x, &vector.x);
             float crossX = (crossVec.y * vector.x) - (crossVec.x * vector.y);
             float crossY = (crossVec.x * vector.z) - (crossVec.z * vector.x);
             float crossZ = (crossVec.z * vector.y) - (crossVec.y * vector.z);
@@ -2438,7 +2438,7 @@ __forceinline const Vector& PlaceOf(const NiAVObject* object) { return (const Ve
 // The lines between the stars of the skill in front fade away.
 __forceinline void HighlightSkill(StatsMenu* menu) {
     const unsigned int kFadeOut = 2;  // src: GUESS (medium)
-    auto& lines = menu->unk098[(int)menu->selectedTree];
+    auto& lines = menu->treeLines[(int)menu->selectedTree];
     BSShaderProperty* const shader = (BSShaderProperty*)lines.unk00;
     if (shader && (lines.state != 0 || shader->QMaterialAlpha() > 0.0f)) {
         lines.unk0C = appTimer;  // now
@@ -2461,7 +2461,7 @@ __forceinline void TurnSky(StatsMenu* menu, float right, float up) {
     }
     menu->RotateSkills(-right);
     const bool isBeast = g_StatsMenu_flag != 0;  // a werewolf's or vampire's perks: there is only one skill
-    if (menu->unk098[(int)menu->selectedTree].unk00 && !isBeast)
+    if (menu->treeLines[(int)menu->selectedTree].unk00 && !isBeast)
         HighlightSkill(menu);
 }
 

@@ -45,12 +45,12 @@ struct InfiniteList : public UI_element {
 
     int32_t unk50;                            // 50  std::int32_t
     unsigned char _pad_54[0x4];
-    void* unk58;                              // 58
-    void* unk60;                              // 60
-    void* unk68;                              // 68
-    int32_t unk70;                            // 70  std::int32_t
-    uint32_t unk74;                           // 74  std::uint32_t
-    uint32_t unk78;                           // 78  std::uint32_t
+    void* entriesBegin;                       // 58  // src: GUESS (confidence: medium) (start of the array of list entries)
+    void* entriesEnd;                         // 60  // src: GUESS (confidence: medium) (end of the array, count comes from the difference)
+    void* entriesCapacityEnd;                 // 68  // src: GUESS (confidence: medium) (third pointer of the array, cleared with begin and end)
+    int32_t focusedIndex;                     // 70  std::int32_t  // src: GUESS (confidence: medium) (index of the entry with the focus, changed with a sound)
+    uint32_t focusedColumn;                   // 74  std::uint32_t  // src: GUESS (confidence: medium) (focused index modulo four)
+    uint32_t focusedRow;                      // 78  std::uint32_t  // src: GUESS (confidence: medium) (focused index divided by four)
     uint32_t unk7C;                           // 7C  std::uint32_t
     uint32_t unk80;                           // 80  std::uint32_t
     unsigned char _pad_84[0xC];
@@ -71,18 +71,18 @@ static_assert(offsetof(InfiniteList, left) == 0x0C, "InfiniteList layout");
 static_assert(offsetof(InfiniteList, top) == 0x10, "InfiniteList layout");
 static_assert(offsetof(InfiniteList, right) == 0x14, "InfiniteList layout");
 static_assert(offsetof(InfiniteList, bottom) == 0x18, "InfiniteList layout");
-static_assert(offsetof(InfiniteList, unk20) == 0x20, "InfiniteList layout");
+static_assert(offsetof(InfiniteList, viewport) == 0x20, "InfiniteList layout");
 static_assert(offsetof(InfiniteList, unk28) == 0x28, "InfiniteList layout");
 static_assert(offsetof(InfiniteList, button3) == 0x30, "InfiniteList layout");
 static_assert(offsetof(InfiniteList, childrenBegin) == 0x38, "InfiniteList layout");
 static_assert(offsetof(InfiniteList, childrenEnd) == 0x40, "InfiniteList layout");
 static_assert(offsetof(InfiniteList, childrenCapacityEnd) == 0x48, "InfiniteList layout");
 static_assert(offsetof(InfiniteList, unk50) == 0x50, "InfiniteList layout");
-static_assert(offsetof(InfiniteList, unk58) == 0x58, "InfiniteList layout");
-static_assert(offsetof(InfiniteList, unk60) == 0x60, "InfiniteList layout");
-static_assert(offsetof(InfiniteList, unk68) == 0x68, "InfiniteList layout");
-static_assert(offsetof(InfiniteList, unk70) == 0x70, "InfiniteList layout");
-static_assert(offsetof(InfiniteList, unk74) == 0x74, "InfiniteList layout");
-static_assert(offsetof(InfiniteList, unk78) == 0x78, "InfiniteList layout");
+static_assert(offsetof(InfiniteList, entriesBegin) == 0x58, "InfiniteList layout");
+static_assert(offsetof(InfiniteList, entriesEnd) == 0x60, "InfiniteList layout");
+static_assert(offsetof(InfiniteList, entriesCapacityEnd) == 0x68, "InfiniteList layout");
+static_assert(offsetof(InfiniteList, focusedIndex) == 0x70, "InfiniteList layout");
+static_assert(offsetof(InfiniteList, focusedColumn) == 0x74, "InfiniteList layout");
+static_assert(offsetof(InfiniteList, focusedRow) == 0x78, "InfiniteList layout");
 static_assert(offsetof(InfiniteList, unk7C) == 0x7C, "InfiniteList layout");
 static_assert(offsetof(InfiniteList, unk80) == 0x80, "InfiniteList layout");

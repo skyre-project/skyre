@@ -55,10 +55,10 @@ extern "C" unsigned char DAT_1419b9860;
 
 extern "C" int sub_140a9a030(Struct_140a97980* self, int flush) {
     for (;;) {
-        u32 lookahead = self->unk9C;
+        u32 lookahead = self->lookahead;
         if (lookahead <= 0x102) {
             deflate_fill_window(self);
-            lookahead = self->unk9C;
+            lookahead = self->lookahead;
             if (lookahead <= 0x102 && flush == 0) {
                 return 0;
             }
@@ -67,13 +67,13 @@ extern "C" int sub_140a9a030(Struct_140a97980* self, int flush) {
             }
         }
 
-        self->unk88 = 0;
+        self->matchLength = 0;
         u32 match_len = 0;
 
         if (lookahead >= 3) {
-            u32 strstart = self->unk94;
+            u32 strstart = self->stringStart;
             if (strstart > 0) {
-                unsigned char* scan = (unsigned char*)self->unk50 + strstart;
+                unsigned char* scan = (unsigned char*)self->window + strstart;
                 unsigned char prev = scan[-1];
                 if (prev == scan[0] && prev == scan[1] && prev == scan[2]) {
                     unsigned char* strend = scan + 0x102;
@@ -85,9 +85,9 @@ extern "C" int sub_140a9a030(Struct_140a97980* self, int flush) {
                              prev == *++scan && prev == *++scan &&
                              scan < strend);
                     match_len = 0x102 - (int)(strend - scan);
-                    self->unk88 = match_len;
+                    self->matchLength = match_len;
                     if (match_len > lookahead) {
-                        self->unk88 = lookahead;
+                        self->matchLength = lookahead;
                         match_len = lookahead;
                     }
                 }
@@ -96,32 +96,32 @@ extern "C" int sub_140a9a030(Struct_140a97980* self, int flush) {
 
         int bflush;
         if (match_len >= 3) {
-            unsigned char len = (u32)self->unk88 - 3;
-            *(uint16_t*)((char*)self->unk16F8 + 2ULL * (u32)self->unk16F4) = 1;
-            *(unsigned char*)((char*)self->unk16E8 + (self->unk16F4)++) = len;
+            unsigned char len = (u32)self->matchLength - 3;
+            *(uint16_t*)((char*)self->distanceBuffer + 2ULL * (u32)self->literalCount) = 1;
+            *(unsigned char*)((char*)self->literalBuffer + (self->literalCount)++) = len;
             (*(uint16_t*)((char*)&self->unk4C0 + 4ULL * Table_deflate_rle[len]))++;
-            (*(uint16_t*)((char*)&self->unk9B0[0] + 4ULL * kInt8_0_copy4))++;
-            bflush = ((u32)self->unk16F4 == (u32)self->unk16F0 - 1);
-            u32 mlen = self->unk88;
-            self->unk88 = 0;
-            self->unk9C -= mlen;
-            self->unk94 += mlen;
+            (*(uint16_t*)((char*)&self->distanceTree[0] + 4ULL * kInt8_0_copy4))++;
+            bflush = ((u32)self->literalCount == (u32)self->literalBufferSize - 1);
+            u32 mlen = self->matchLength;
+            self->matchLength = 0;
+            self->lookahead -= mlen;
+            self->stringStart += mlen;
         } else {
-            unsigned char cc = *(unsigned char*)((char*)self->unk50 + (u32)self->unk94);
-            *(uint16_t*)((char*)self->unk16F8 + 2ULL * (u32)self->unk16F4) = 0;
-            *(unsigned char*)((char*)self->unk16E8 + (self->unk16F4)++) = cc;
-            (*(uint16_t*)((char*)&self->unkBC[0] + 4ULL * cc))++;
-            bflush = ((u32)self->unk16F4 == (u32)self->unk16F0 - 1);
-            (self->unk9C)--;
-            (self->unk94)++;
+            unsigned char cc = *(unsigned char*)((char*)self->window + (u32)self->stringStart);
+            *(uint16_t*)((char*)self->distanceBuffer + 2ULL * (u32)self->literalCount) = 0;
+            *(unsigned char*)((char*)self->literalBuffer + (self->literalCount)++) = cc;
+            (*(uint16_t*)((char*)&self->literalTree[0] + 4ULL * cc))++;
+            bflush = ((u32)self->literalCount == (u32)self->literalBufferSize - 1);
+            (self->lookahead)--;
+            (self->stringStart)++;
         }
 
         if (bflush) {
-            int32_t block_start = self->unk84;
-            char* buf = (block_start >= 0) ? ((char*)self->unk50 + (u32)block_start) : nullptr;
-            crt_tr_flush_block(self, buf, (u32)self->unk94 - (u32)block_start, 0);
-            Struct_140a9a030_strm* strm = (Struct_140a9a030_strm*)self->unk00;
-            self->unk84 = self->unk94;
+            int32_t block_start = self->blockStart;
+            char* buf = (block_start >= 0) ? ((char*)self->window + (u32)block_start) : nullptr;
+            crt_tr_flush_block(self, buf, (u32)self->stringStart - (u32)block_start, 0);
+            Struct_140a9a030_strm* strm = (Struct_140a9a030_strm*)self->stream;
+            self->blockStart = self->stringStart;
             Struct_140a9a030_ds* ds = strm->state;
             bi_flush_Thunk(ds);
             u32 len = ds->length;
@@ -140,7 +140,7 @@ extern "C" int sub_140a9a030(Struct_140a97980* self, int flush) {
                     ds->pendingOut = ds->pendingBuffer;
                 }
             }
-            if (((Struct_140a9a030_unk00*)self->unk00)->availOut == 0) {
+            if (((Struct_140a9a030_unk00*)self->stream)->availOut == 0) {
                 return 0;
             }
         }
@@ -148,22 +148,22 @@ extern "C" int sub_140a9a030(Struct_140a97980* self, int flush) {
 
     self->unk170C = 0;
     if (flush == 4) {
-        int32_t block_start = self->unk84;
-        char* buf = (block_start >= 0) ? ((char*)self->unk50 + (u32)block_start) : nullptr;
-        crt_tr_flush_block(self, buf, (u32)self->unk94 - (u32)block_start, 1);
-        char* strm = (char*)self->unk00;
-        self->unk84 = self->unk94;
+        int32_t block_start = self->blockStart;
+        char* buf = (block_start >= 0) ? ((char*)self->window + (u32)block_start) : nullptr;
+        crt_tr_flush_block(self, buf, (u32)self->stringStart - (u32)block_start, 1);
+        char* strm = (char*)self->stream;
+        self->blockStart = self->stringStart;
         zlib_flush_pending(strm);
-        return (((Struct_140a9a030_unk00*)self->unk00)->availOut != 0) + 2;
+        return (((Struct_140a9a030_unk00*)self->stream)->availOut != 0) + 2;
     } else {
-        if ((u32)self->unk16F4 != 0) {
-            int32_t block_start = self->unk84;
-            char* buf = (block_start >= 0) ? ((char*)self->unk50 + (u32)block_start) : nullptr;
-            crt_tr_flush_block(self, buf, (u32)self->unk94 - (u32)block_start, 0);
-            char* strm = (char*)self->unk00;
-            self->unk84 = self->unk94;
+        if ((u32)self->literalCount != 0) {
+            int32_t block_start = self->blockStart;
+            char* buf = (block_start >= 0) ? ((char*)self->window + (u32)block_start) : nullptr;
+            crt_tr_flush_block(self, buf, (u32)self->stringStart - (u32)block_start, 0);
+            char* strm = (char*)self->stream;
+            self->blockStart = self->stringStart;
             zlib_flush_pending(strm);
-            if (((Struct_140a9a030_unk00*)self->unk00)->availOut == 0) {
+            if (((Struct_140a9a030_unk00*)self->stream)->availOut == 0) {
                 return 0;
             }
         }

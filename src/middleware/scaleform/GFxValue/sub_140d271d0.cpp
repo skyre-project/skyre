@@ -40,17 +40,17 @@ extern "C" void sub_140d271d0(Struct_140d271d0_a1* loadProcess /* src: GUESS (me
     Struct_140d271d0* stream = (Struct_140d271d0*)((unsigned long long*)loadProcess)[0x7D];
     if (!stream)
         stream = (Struct_140d271d0*)((unsigned long long*)loadProcess + 9);
-    unsigned int unk4C = stream->unk4C;
-    int avail = stream->unk50 - (int)unk4C;
-    stream->unk29 = 0;
+    unsigned int unk4C = stream->bufferPosition;
+    int avail = stream->bufferedSize - (int)unk4C;
+    stream->unusedBitCount = 0;
     if (avail < 2) {
         GFxStream_PopulateBuffer(stream, 2);
-        unk4C = stream->unk4C;
+        unk4C = stream->bufferPosition;
     }
-    char* unk60 = (char*)stream->unk60;
+    char* unk60 = (char*)stream->buffer;
     int highByte = (unsigned char)unk60[unk4C + 1];
     int lowByte = (unsigned char)unk60[unk4C];
-    stream->unk4C = unk4C + 2;
+    stream->bufferPosition = unk4C + 2;
     GFxLogBase_LogParse_2b8b0(&loadProcess->logBase, "  tag %d: DoInitActionLoader\n", *tagInfo);
     GFxLogBase_LogParseAction(&loadProcess->logBase, "  -- init actions for sprite %d\n", lowByte | (highByte << 8));
     GFxDataAllocator* dataAllocator = (GFxDataAllocator*)((char*)((unsigned long long*)loadProcess)[7] + 0x10);

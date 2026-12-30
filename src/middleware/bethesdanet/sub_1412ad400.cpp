@@ -5,14 +5,14 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1412ad400(Struct_1412817b0* self, char flags /* src: GUESS (medium) */) {
     typedef void (*Fn)(void*);
-    Fn f = *(Fn*)&self->unk88;
+    Fn f = *(Fn*)&self->answerDeleter;
     if (f)
-        f(self->unk80);
-    self->unk80 = 0;
-    Fn g = *(Fn*)&self->unk10;
+        f(self->answer);
+    self->answer = 0;
+    Fn g = *(Fn*)&self->functionDeleter;
     if (g)
-        g(self->unk08);
-    self->unk08 = 0;
+        g(self->function);
+    self->function = 0;
     if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x4d0);
     return self;

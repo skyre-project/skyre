@@ -23,6 +23,6 @@ extern "C" void sub_140d6b0d0(GVClass_141a2c670* self) {
         g->vtbl->Free(g, (char*)rc - 8);
     }
     GMemoryHeap* g2 = GMemory_pGlobalHeap;
-    g2->vtbl->Free(g2, self->unk70);
+    g2->vtbl->Free(g2, self->elements);
     GASObject_dtor((char*)self);
 }

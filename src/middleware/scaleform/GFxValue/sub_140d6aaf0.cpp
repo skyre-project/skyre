@@ -17,9 +17,9 @@ extern "C" GVClass_141a2c670* sub_140d6aaf0(GVClass_141a2c670* self, GASEnvironm
     GASObject_ctor_10f50((void**)self, (char*)environment);
     *(void**)self = GASArrayObject_vftable;
     self->unk20 = GASArrayObject_vftable_GASObjectInterface;
-    self->unk68 = ((void* (*)(char*))GASEnvironment_GetLog)((char*)environment);
-    self->unk70 = 0;
-    self->unk78 = 0;
+    self->log = ((void* (*)(char*))GASEnvironment_GetLog)((char*)environment);
+    self->elements = 0;
+    self->elementCount = 0;
     self->unk80 = 0;
     GStringLH_ctor_fd1b0((char*)&self->unk88);
     self->unk90 = 0;

@@ -86,7 +86,7 @@ extern "C" unsigned long long* sub_140db18c0(GASFnCall* fnCall) {
     if (rbx->T >= 5)
         GASValue_DropRefs(rbx);
     rbx->T = 5;
-    rbx->unk08 = result;
+    rbx->payload = result;
     ++result->refCount;
     if (--result->refCount == 0)
         return (unsigned long long*)((void* (*)(void*))GASStringNode_ReleaseNode)(result);

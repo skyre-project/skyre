@@ -94,19 +94,19 @@ extern "C" long long sub_140dd41b0(GFxIMEManager* self, void* string) {
         Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd41b0_unk00*)impl->unk00)->ActionQueue, 4);
         Struct_140d4aca0* actionData = actionEntry;
         Struct_140dd41b0_v9* unk58 = (Struct_140dd41b0_v9*)((Struct_140dd41b0_unk00*)impl->unk00)->mainMovie;
-        actionEntry->unk08 = 4;
+        actionEntry->actionType = 4;
         if (unk58)
             ++unk58->refCount;
-        void* unk10 = actionEntry->unk10;
+        void* unk10 = actionEntry->character;
         if (unk10)
             GRefCountNTSImpl_Release(unk10);
-        actionData->unk10 = unk58;
+        actionData->character = unk58;
         void* unk18 = actionData->unk18;
         if (unk18)
             GRefCountNTSImpl_Release(unk18);
         actionData->unk18 = 0;
-        actionData->unk48 = (void*)sub_140dd5880;
-        GArray_GASValue_assign(&actionData->unk50, &vec);
+        actionData->callback = (void*)sub_140dd5880;
+        GArray_GASValue_assign(&actionData->callArguments, &vec);
         if ((object->refCount)-- == 1)
             GASStringNode_ReleaseNode((Obj*)object);
     }

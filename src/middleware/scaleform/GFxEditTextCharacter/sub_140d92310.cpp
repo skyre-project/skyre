@@ -130,9 +130,9 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
     v30_ff_t& resource = *reinterpret_cast<v30_ff_t*>(v30_ff + 0x0);
     GFxTextFormat_InitByDefaultValues(effectRec);
     GFxTextParagraphFormat_InitByDefaultValues(paramRec);
-    Struct_140d92310_fontDef* fontDef = (Struct_140d92310_fontDef*)textField->unk110;  // src: GUESS (medium)
+    Struct_140d92310_fontDef* fontDef = (Struct_140d92310_fontDef*)textField->textDefinition;  // src: GUESS (medium)
     if (fontDef->fontId) {
-        GFxResourceBinding_GetResourceData((long long)textField->unk120, &resource, (long long)&fontDef->fontBinding);
+        GFxResourceBinding_GetResourceData((long long)textField->resourceBinding, &resource, (long long)&fontDef->fontBinding);
         if (resource) {
             if (((*(VFn0*)((char*)*resource + 0x10))(resource) & 0xFF00) == 0x200) {
                 Struct_140d4fb80* fontRes = (Struct_140d4fb80*)resource;  // src: GUESS (medium)
@@ -141,17 +141,17 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
                 void* fontObj = resource[3];
                 long long fontHandle = (*(VFn0*)(*(char**)fontObj + 0x78))(fontObj);  // src: GUESS (low)
                 GFxTextFormat_SetFontName(effectRec, fontHandle, -1ll);
-                if (*(char*)&((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk70 >= 0) {
+                if (*(char*)&((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk70 >= 0) {
                     Struct_140d92310_fontFlagsObj* fontFlagsObj = (Struct_140d92310_fontFlagsObj*)fontRes->unk18;  // src: GUESS (low)
                     GFxTextFormat_SetEnabled(effectRec, (fontFlagsObj->fontFlags & 2) != 0);
                     GFxTextFormat_SetItalic(effectRec, *(unsigned char*)&((Struct_140d4fb80_unk18*)fontRes->unk18)->unk1C & 1);
-                    if ((((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk71 & 1) == 0 &&
+                    if ((((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk71 & 1) == 0 &&
                         (*(unsigned*)&((Struct_140d4fb80_unk18*)fontRes->unk18)->unk1C & 0x40) == 0) {
                         int tag = 0x146;
                         void* heap = GMemory_pGlobalHeap;
                         Struct_140d4fb80* record = (Struct_140d4fb80*)(*(AllocFn*)(*(char**)heap + 0x70))(heap, (char*)textField, 0x40, &tag);  // src: GUESS (medium)
                         if (record) {
-                            long long parentObj = *(long long*)&textField->unk120->pOwnerDefRes;  // src: GUESS (low)
+                            long long parentObj = *(long long*)&textField->resourceBinding->pOwnerDefRes;  // src: GUESS (low)
                             record->unk00 = 1;
                             record->unk08 = 0;
                             record->unk10 = 0;
@@ -177,9 +177,9 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
                     RefCountImpl_AddRef(logMsg);
                     GFxLogBase_LogError_FromSubobject(logMsg + 0x18,
                                                       "Error: Font id = %d is referring to non-font resource in text field id = %d, def text = '%s'\n",
-                                                      (int)((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk30,
+                                                      (int)((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk30,
                                                       (int)(*(uint16_t*)textField->Id),
-                                                      (const char*)((((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk60 & 0xFFFFFFFFFFFFFFFCull) + 0xC));
+                                                      (const char*)((((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk60 & 0xFFFFFFFFFFFFFFFCull) + 0xC));
                     RefCountImpl_Release(logMsg);
                 }
             }
@@ -189,9 +189,9 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
                 RefCountImpl_AddRef(logMsgMissing);
                 GFxLogBase_LogError_FromSubobject(logMsgMissing + 0x18,
                                                   "Error: Resource for font id = %d is not found in text field id = %d, def text = '%s'\n",
-                                                  (int)((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk30,
+                                                  (int)((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk30,
                                                   (int)(*(uint16_t*)textField->Id),
-                                                  (const char*)((((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk60 & 0xFFFFFFFFFFFFFFFCull) + 0xC));
+                                                  (const char*)((((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk60 & 0xFFFFFFFFFFFFFFFCull) + 0xC));
                 RefCountImpl_Release(logMsgMissing);
             }
         }
@@ -201,16 +201,16 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
 LABEL_21:
     unsigned short fontSize = 0xFFFF;  // src: GUESS (medium)
     {
-        unsigned fontSizeRaw = (unsigned)(long long)((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk44;  // src: GUESS (medium)
+        unsigned fontSizeRaw = (unsigned)(long long)((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk44;  // src: GUESS (medium)
         if (fontSizeRaw <= 0x10000)
             fontSize = fontSizeRaw;
     }
     effectRec->PresentMask |= 8;
     effectRec->FontSize = fontSize;
-    int fontColor = ((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk48;  // src: GUESS (medium)
+    int fontColor = ((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk48;  // src: GUESS (medium)
     effectRec->PresentMask |= 1;
     effectRec->Color = fontColor;
-    Struct_140d8d660* fontDefAgain = (Struct_140d8d660*)textField->unk110;  // src: GUESS (medium)
+    Struct_140d8d660* fontDefAgain = (Struct_140d8d660*)textField->textDefinition;  // src: GUESS (medium)
     U defaultParams;  // src: GUESS (medium)
     defaultParams.b = 0;
     defaultParams.c = 0;
@@ -237,20 +237,20 @@ LABEL_21:
         paramRec[0xD] &= 0xF9FF;
         paramRec[0xD] |= 1;
     }
-    Struct_140d92310_fontDef2* fontDef2 = (Struct_140d92310_fontDef2*)textField->unk110;  // src: GUESS (medium)
+    Struct_140d92310_fontDef2* fontDef2 = (Struct_140d92310_fontDef2*)textField->textDefinition;  // src: GUESS (medium)
     if ((fontDef2->definitionFlags & 0x200) != 0) {
         float rectValA = fontDef2->rectValA;  // src: GUESS (low)
         paramRec[0xD] |= 0x10;
         unsigned short flagsWord = paramRec[0xD] | 0x20;  // src: GUESS (low)
         paramRec[0xB] = (unsigned short)(long long)(rectValA / 20.0f);
-        float rectValB = ((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk54;  // src: GUESS (low)
+        float rectValB = ((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk54;  // src: GUESS (low)
         paramRec[0xD] = flagsWord;
         flagsWord |= 4;
         paramRec[0xC] = (unsigned short)(long long)(rectValB / 20.0f);
-        float rectValC = ((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk58 / 20.0f;  // src: GUESS (low)
+        float rectValC = ((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk58 / 20.0f;  // src: GUESS (low)
         paramRec[0xD] = flagsWord;
         paramRec[9] = (unsigned short)(int)rectValC;
-        float rectValD = ((Struct_GFxEditTextCharacter_unk110*)textField->unk110)->unk5C / 20.0f;  // src: GUESS (low)
+        float rectValD = ((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk5C / 20.0f;  // src: GUESS (low)
         paramRec[0xD] = flagsWord | 8;
         paramRec[0xA] = (unsigned short)(int)rectValD;
     }

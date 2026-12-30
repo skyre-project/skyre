@@ -8,14 +8,14 @@ typedef void (*ReleaseFn)(void*);
 extern "C" void* sub_1412ad380(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     try {
         Struct_1412817b0* p = (Struct_1412817b0*)self;
-        ReleaseFn f = *(ReleaseFn*)&p->unk88;
+        ReleaseFn f = *(ReleaseFn*)&p->answerDeleter;
         if (f)
-            f(p->unk80);
-        p->unk80 = 0;
-        ReleaseFn g = *(ReleaseFn*)&p->unk10;
+            f(p->answer);
+        p->answer = 0;
+        ReleaseFn g = *(ReleaseFn*)&p->functionDeleter;
         if (g)
-            g(p->unk08);
-        p->unk08 = 0;
+            g(p->function);
+        p->function = 0;
         if (flags & 1)
             operator_delete_sized(self, 0x1e20);
         return self;

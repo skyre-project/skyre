@@ -117,11 +117,11 @@ MovementTweenerAgentFixedDelta* MovementTweenerAgentFixedDelta::Construct_141221
     this->unk84 = *(float*)NiPoint3_ZERO;
     this->unk88 = *(float*)g_HighProcessData_ctor_float;
     this->unk8C = *(float*)g_HighProcessData_ctor_float_2;
-    this->unk90 = *(float*)NiPoint3_ZERO;
-    this->unk94 = *(float*)g_HighProcessData_ctor_float;
-    this->unk98 = *(float*)g_HighProcessData_ctor_float_2;
-    *(unsigned long long*)&this->unk9C = 0;
-    this->unkA4 = 0;
+    this->endAngularVelocityX = *(float*)NiPoint3_ZERO;
+    this->endAngularVelocityY = *(float*)g_HighProcessData_ctor_float;
+    this->endAngularVelocityZ = *(float*)g_HighProcessData_ctor_float_2;
+    *(unsigned long long*)&this->startTime = 0;
+    this->endTime = 0;
     this->registerInterface = nullptr;
     return this;
 }
@@ -168,13 +168,13 @@ long long MovementTweenerAgentFixedDelta::SaveGame(PathingStreamSaveGame* stream
     ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk84);
     ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk88);
     ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk8C);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk90);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk94);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk98);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk9C);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->endAngularVelocityX);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->endAngularVelocityY);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->endAngularVelocityZ);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->startTime);
     ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unkA0);
     ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk28);
-    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unkA4);
+    ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->endTime);
     ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk2C);
     ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk38);
     ((VFv)(*(const PathingStreamSaveGame_vtbl**)(stream))->DoWrite_1)(stream, this->unk44);
@@ -208,14 +208,14 @@ void MovementTweenerAgentFixedDelta::LoadGame(Opaque_141222c40_stream__p* stream
     stream->readFloat(&this->unk84);
     stream->readFloat(&this->unk88);
     stream->readFloat(&this->unk8C);
-    stream->readFloat(&this->unk90);
-    stream->readFloat(&this->unk94);
-    stream->readFloat(&this->unk98);
-    stream->readFloat(&this->unk9C);
+    stream->readFloat(&this->endAngularVelocityX);
+    stream->readFloat(&this->endAngularVelocityY);
+    stream->readFloat(&this->endAngularVelocityZ);
+    stream->readFloat(&this->startTime);
     stream->readFloat(&this->unkA0);
     // unk28 is typed uint32 in the header but is loaded as a float bit pattern
     stream->readFloat(&this->unk28);
-    stream->readFloat(&this->unkA4);
+    stream->readFloat(&this->endTime);
 
     Vec3 col;  // src: GUESS (medium) per-row scratch vector
     stream->readFloat(&col.x);
@@ -318,13 +318,13 @@ void MovementTweenerAgentFixedDelta::Init() {
     this->unk8C = (*(float*)&g_HighProcessData_ctor_float_2);
     _ReadWriteBarrier();
 
-    this->unk90 = (*(float*)&NiPoint3_ZERO);
-    this->unk94 = (*(float*)&g_HighProcessData_ctor_float);
-    this->unk98 = (*(float*)&g_HighProcessData_ctor_float_2);
+    this->endAngularVelocityX = (*(float*)&NiPoint3_ZERO);
+    this->endAngularVelocityY = (*(float*)&g_HighProcessData_ctor_float);
+    this->endAngularVelocityZ = (*(float*)&g_HighProcessData_ctor_float_2);
     _ReadWriteBarrier();
 
-    *(uint64_t*)&this->unk9C = 0;
-    *(uint32_t*)&this->unkA4 = 0;
+    *(uint64_t*)&this->startTime = 0;
+    *(uint32_t*)&this->endTime = 0;
 }
 
 // sub_1412222d0  name: MovementTweenerAgentFixedDelta::RegisterWithController  // src: FO4_PDB (MovementTweenerAgentFixedDelta::RegisterWithController, grow rv6 G2)

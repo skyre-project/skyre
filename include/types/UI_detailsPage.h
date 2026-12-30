@@ -68,9 +68,9 @@ struct UI_detailsPage : public UI_page {
     // flat union member was: const UI_detailsPage_vtbl* vtbl;              // classhdr: vtable access
 
     void* unk60;                              // 60
-    void* unk68;                              // 68
-    clib::BSTArray<void> unk70;               // 70  BSTArray<void>
-    int32_t unk88;                            // 88  std::int32_t
+    void* shownItem;                          // 68  // src: GUESS (confidence: medium) (the creation the page shows; its price and flags are read)
+    clib::BSTArray<void> buttons;             // 70  BSTArray<void>  // src: GUESS (confidence: medium) (array of the four buttons, highlighted by the selected index)
+    int32_t focusedSection;                   // 88  std::int32_t  // src: GUESS (confidence: medium) (says whether buttons, description, gallery or author button have the focus)
     int32_t unk8C;                            // 8C  std::int32_t
     uint16_t unk90;                           // 90  std::uint16_t
     uint8_t unk92;                            // 92  std::uint8_t
@@ -82,55 +82,55 @@ struct UI_detailsPage : public UI_page {
     uint64_t unkB8;                           // B8  std::uint64_t
     uint64_t unkC0;                           // C0  std::uint64_t
     uint64_t unkC8;                           // C8  std::uint64_t
-    uint32_t unkD0;                           // D0  std::uint32_t
-    int32_t unkD4;                            // D4  std::int32_t
-    UI_Text3* unkD8;                          // D8  (retail code: UI_Text3)
-    UI_Button3* unkE0;                        // E0  (retail code: UI_Button3)
-    UI_Text3* unkE8;                          // E8  (retail code: UI_Text3)
-    UI_Text3* unkF0;                          // F0  (retail code: UI_Text3)
-    UI_Text3* unkF8;                          // F8  (retail code: UI_Text3)
-    DescriptionBox* unk100;                   // 100  (retail code: DescriptionBox)
+    uint32_t selectedIndex;                   // D0  std::uint32_t  // src: GUESS (confidence: medium) (index of the highlighted button in the button array)
+    int32_t buttonCount;                      // D4  std::int32_t  // src: GUESS (confidence: medium) (buttons below this index are visible, limits the selection)
+    UI_Text3* titleText;                      // D8  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (shows the item's title in capitals, scrolls when too wide)
+    UI_Button3* authorButton;                 // E0  (retail code: UI_Button3)  // src: GUESS (confidence: medium) (button whose text names the author of the item)
+    UI_Text3* priceText;                      // E8  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (shows the normal price, greyed when on sale)
+    UI_Text3* salePriceText;                  // F0  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (shows the present price, green when on sale, hidden otherwise)
+    UI_Text3* ownedText;                      // F8  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (gets the text Owned, shown when the paid item is owned)
+    DescriptionBox* descriptionBox;           // 100  (retail code: DescriptionBox)  // src: GUESS (confidence: medium) (stores the constructed description box, tested and drawn as one)
     UI_Text3* unk108;                         // 108  (retail code: UI_Text3)
-    UI_Text3* unk110;                         // 110  (retail code: UI_Text3)
+    UI_Text3* bookmarkText;                   // 110  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (shows the number of bookmarks)
     uint8_t unk118;                           // 118  std::uint8_t
     unsigned char _pad_119[0x3];
-    float unk11C;                             // 11C
+    float titleScrollOffset;                  // 11C  // src: GUESS (confidence: medium) (animated shift of a too wide title to the left)
     float unk120;                             // 120
-    float unk124;                             // 124
+    float titleScrollTarget;                  // 124  // src: GUESS (confidence: medium) (end of the title scroll animation, zero or the overhang)
     uint32_t unk128;                          // 128  std::uint32_t
     float unk12C;                             // 12C
-    float unk130;                             // 130
+    float titleScrollElapsed;                 // 130  // src: GUESS (confidence: medium) (time passed in the scroll animation, compared with its duration)
     uint32_t unk134;                          // 134  std::uint32_t
-    void* unk138;                             // 138
-    void* unk140;                             // 140
-    void* unk148;                             // 148  // src: SHAPE (gap member: 14 accesses in 1 functions, width from our code; no class evidence)
+    void* buttonListSizer;                    // 138  // src: GUESS (confidence: medium) (vertical sizer that holds the four button rows)
+    void* bookmarkRowSizer;                   // 140  // src: GUESS (confidence: low) (row of first button, whose icon matches the bookmark icon)
+    void* priceRowSizer;                      // 148  // src: SHAPE (gap member: 14 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (row with second button, price, sale price and owned texts)
     void* unk150;                             // 150  // src: SHAPE (gap member: 6 accesses in 1 functions, width from our code; no class evidence)
     void* unk158;                             // 158  // src: SHAPE (gap member: 6 accesses in 1 functions, width from our code; no class evidence)
-    void* unk160;                             // 160
-    void* unk168;                             // 168  // src: SHAPE (gap member: 6 accesses in 1 functions, width from our code; no class evidence)
-    void* unk170;                             // 170
-    Struct_1415c8860* unk178;                 // 178  (retail code: Struct_1415c8860)
-    void* unk180;                             // 180
-    DownloadProgressBar* unk188;              // 188  (retail code: DownloadProgressBar)
-    DetailsPageEntry* unk190;                 // 190  (retail code: DetailsPageEntry)
-    UI_Text3* unk198;                         // 198  (retail code: UI_Text3)
+    void* headerSizer;                        // 160  // src: GUESS (confidence: medium) (sizer below the title with author, likes and bookmark count)
+    void* authorLikesSizer;                   // 168  // src: SHAPE (gap member: 6 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (sizer that holds the author row and the likes display)
+    void* authorSizer;                        // 170  // src: GUESS (confidence: medium) (sizer that holds the author button and its icon)
+    Struct_1415c8860* saleDisplay;            // 178  (retail code: Struct_1415c8860)  // src: GUESS (confidence: medium) (widget updated with both prices, switched off when not on sale)
+    void* storageSpaceBar;                    // 180  // src: GUESS (confidence: medium) (stores the constructed storage space bar)
+    DownloadProgressBar* downloadProgressBar; // 188  (retail code: DownloadProgressBar)  // src: GUESS (confidence: medium) (stores the constructed download progress bar)
+    DetailsPageEntry* imageScroller;          // 190  (retail code: DetailsPageEntry)  // src: GUESS (confidence: medium) (stores the constructed image scroller, the gallery of the page)
+    UI_Text3* galleryLabel;                   // 198  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (text element that is given the label GALLERY)
     void* unk1A0;                             // 1A0  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    void* unk1A8;                             // 1A8
+    void* itemImage;                          // 1A8  // src: GUESS (confidence: medium) (image that gets the texture found by the item's key)
     void* unk1B0;                             // 1B0
-    void* unk1B8;                             // 1B8
-    void* unk1C0;                             // 1C0
+    void* bookmarkRowIcon;                    // 1B8  // src: GUESS (confidence: low) (icon in the first button row, bright or faded by state)
+    void* priceRowIcon;                       // 1C0  // src: GUESS (confidence: medium) (icon in the price row, hidden when price does not matter)
     void* unk1C8;                             // 1C8
     void* unk1D0;                             // 1D0
-    void* unk1D8;                             // 1D8  // src: SHAPE (gap member: 3 accesses in 1 functions, width from our code; no class evidence)
-    void* unk1E0;                             // 1E0
-    void* unk1E8;                             // 1E8
+    void* bookmarkIcon;                       // 1D8  // src: SHAPE (gap member: 3 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (small icon placed next to the bookmark count text)
+    void* authorIcon;                         // 1E0  // src: GUESS (confidence: medium) (icon beside the author button, shown for special authors only)
+    void* selectionMarker;                    // 1E8  // src: GUESS (confidence: medium) (image moved beside the selected button or the author button)
     unsigned char _pad_1F0[0x8];
     void* unk1F8;                             // 1F8  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
     uint64_t unk200;                          // 200  std::uint64_t
     uint8_t unk208;                           // 208  std::uint8_t
     uint8_t unk209;                           // 209  std::uint8_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_20A[0x6];
-    clib::BSTArray<void> unk210;              // 210  BSTArray<void>
+    clib::BSTArray<void> eventHandlers;       // 210  BSTArray<void>  // src: GUESS (confidence: medium) (constructor adds the three created event handlers to it)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void ProcessMessage(char* msg__p /* src: GUESS (medium) */); // sub_1415c73e0
@@ -154,18 +154,18 @@ static_assert(offsetof(UI_detailsPage, left) == 0x0C, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, top) == 0x10, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, right) == 0x14, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, bottom) == 0x18, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk20) == 0x20, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, viewport) == 0x20, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk28) == 0x28, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, button3) == 0x30, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, childrenBegin) == 0x38, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, childrenEnd) == 0x40, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, childrenCapacityEnd) == 0x48, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk50) == 0x50, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk58) == 0x58, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, bottomBar) == 0x58, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk60) == 0x60, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk68) == 0x68, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk70) == 0x70, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk88) == 0x88, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, shownItem) == 0x68, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, buttons) == 0x70, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, focusedSection) == 0x88, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk8C) == 0x8C, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk90) == 0x90, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk92) == 0x92, "UI_detailsPage layout");
@@ -176,49 +176,49 @@ static_assert(offsetof(UI_detailsPage, unkB0) == 0xB0, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unkB8) == 0xB8, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unkC0) == 0xC0, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unkC8) == 0xC8, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unkD0) == 0xD0, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unkD4) == 0xD4, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unkD8) == 0xD8, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unkE0) == 0xE0, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unkE8) == 0xE8, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unkF0) == 0xF0, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unkF8) == 0xF8, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk100) == 0x100, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, selectedIndex) == 0xD0, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, buttonCount) == 0xD4, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, titleText) == 0xD8, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, authorButton) == 0xE0, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, priceText) == 0xE8, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, salePriceText) == 0xF0, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, ownedText) == 0xF8, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, descriptionBox) == 0x100, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk108) == 0x108, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk110) == 0x110, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, bookmarkText) == 0x110, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk118) == 0x118, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk11C) == 0x11C, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, titleScrollOffset) == 0x11C, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk120) == 0x120, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk124) == 0x124, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, titleScrollTarget) == 0x124, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk128) == 0x128, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk12C) == 0x12C, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk130) == 0x130, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, titleScrollElapsed) == 0x130, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk134) == 0x134, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk138) == 0x138, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk140) == 0x140, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk148) == 0x148, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, buttonListSizer) == 0x138, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, bookmarkRowSizer) == 0x140, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, priceRowSizer) == 0x148, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk150) == 0x150, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk158) == 0x158, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk160) == 0x160, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk168) == 0x168, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk170) == 0x170, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk178) == 0x178, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk180) == 0x180, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk188) == 0x188, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk190) == 0x190, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk198) == 0x198, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, headerSizer) == 0x160, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, authorLikesSizer) == 0x168, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, authorSizer) == 0x170, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, saleDisplay) == 0x178, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, storageSpaceBar) == 0x180, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, downloadProgressBar) == 0x188, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, imageScroller) == 0x190, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, galleryLabel) == 0x198, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk1A0) == 0x1A0, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk1A8) == 0x1A8, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, itemImage) == 0x1A8, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk1B0) == 0x1B0, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk1B8) == 0x1B8, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk1C0) == 0x1C0, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, bookmarkRowIcon) == 0x1B8, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, priceRowIcon) == 0x1C0, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk1C8) == 0x1C8, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk1D0) == 0x1D0, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk1D8) == 0x1D8, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk1E0) == 0x1E0, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk1E8) == 0x1E8, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, bookmarkIcon) == 0x1D8, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, authorIcon) == 0x1E0, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, selectionMarker) == 0x1E8, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk1F8) == 0x1F8, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk200) == 0x200, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk208) == 0x208, "UI_detailsPage layout");
 static_assert(offsetof(UI_detailsPage, unk209) == 0x209, "UI_detailsPage layout");
-static_assert(offsetof(UI_detailsPage, unk210) == 0x210, "UI_detailsPage layout");
+static_assert(offsetof(UI_detailsPage, eventHandlers) == 0x210, "UI_detailsPage layout");

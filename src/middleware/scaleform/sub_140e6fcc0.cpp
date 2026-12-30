@@ -6,5 +6,5 @@
 extern "C" long long GFxGlyphRasterCache_Init(void* self, int texWidth, int texHeight, int maxNumTextures, int maxSlotHeight, int slotPadding, int texUpdWidth, int texUpdHeight);  // 140e9f1e0
 
 extern "C" long long sub_140e6fcc0(GFxFontCacheManagerImpl* self, int* a) {
-    return GFxGlyphRasterCache_Init(&self->unk90, a[0], a[1], a[2], a[3], a[4], a[5], a[6]);
+    return GFxGlyphRasterCache_Init(&self->glyphRasterCache, a[0], a[1], a[2], a[3], a[4], a[5], a[6]);
 }

@@ -559,9 +559,9 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         }
         GASValue_SetAsObject((char*)outValue, (char*)arrObj);
         if (arrObj) {
-            int rc = arrObj->unk10;
+            int rc = arrObj->refCount;
             if (rc & 0x3FFFFFF) {
-                arrObj->unk10 = rc - 1;
+                arrObj->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)arrObj);
             }
         }

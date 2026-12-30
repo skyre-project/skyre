@@ -3680,7 +3680,7 @@ timersDone:
                 TagScope_140679d50 tag(0x50);
                 if (fabsf(dt) > 0.0001f && (this->parentCell || this->GetWorldSpace()))
                     ((void (*)(void*, float, void*))(*(const MovementControllerNPC_vtbl**)e)->UpdateLargeDelta)(e, dt, &list);  // class: RECORDED (receiver seen in the original game)
-                if (*(int*)&((MovementControllerNPC*)e)->messagesA.size || *(int*)&((MovementControllerNPC*)e)->unk180) ProcessLists_QueueLowMovementMessage(ProcessLists_pInstance, this);
+                if (*(int*)&((MovementControllerNPC*)e)->messagesA.size || *(int*)&((MovementControllerNPC*)e)->warpMessageCount) ProcessLists_QueueLowMovementMessage(ProcessLists_pInstance, this);
             }
         }
         if (!BIT(this->formFlags, 5)) Actor_UpdateMagic(this, 0.0f);
@@ -8982,13 +8982,13 @@ float Actor::CalculateEquippedEnchantedItemCharge(InventoryEntryData* formPair /
         return kFloat_Max;
     Struct_140228200* fallbackSlot = (Struct_140228200*)formPair->extraLists;  // src: GUESS (low)
     BaseExtraList* fallback = 0;  // src: GUESS (low)
-    BaseExtraList* fallbackForm = (BaseExtraList*)(fallbackSlot ? fallbackSlot->unk00 : 0);  // src: GUESS (low)
+    BaseExtraList* fallbackForm = (BaseExtraList*)(fallbackSlot ? fallbackSlot->extraList : 0);  // src: GUESS (low)
     MagicItem* resource = (MagicItem*)TESEnchantableForm_GetFormEnchanting(formPair->object, fallbackForm);  // src: GUESS (medium)
     if (!resource)
         return kFloat_Max;
     Struct_140228200* slot = (Struct_140228200*)formPair->extraLists;  // src: GUESS (low)
     if (slot)
-        fallback = (BaseExtraList*)slot->unk00;
+        fallback = (BaseExtraList*)slot->extraList;
     unsigned short charge = TESEnchantableForm_GetFormBaseCharge(formPair->object, fallback);  // src: GUESS (medium)
     if (!charge)
         return kFloat_Max;

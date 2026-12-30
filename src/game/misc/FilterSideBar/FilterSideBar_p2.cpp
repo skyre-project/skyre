@@ -486,16 +486,16 @@ extern "C" void SearchResultsPage_UpdateSortLabel(SearchResultsPage* a, int b, i
 // sub_14161d650: ArrowScroller focus-index update (flags, UIMenuFocus call, smoothed-value block)
 void** FilterSideBar::UpdateFocusIndex() {
     SKD_FN(14161d650);
-    int focusIndex = this->unk9C - 1;  // src: GUESS (medium)
+    int focusIndex = this->selectedIndex - 1;  // src: GUESS (medium)
     void** ret;  // src: GUESS (low)
     if (focusIndex >= 0) {
-        char* focusFlagA = (char*)this->unkD8;  // src: GUESS (low)
+        char* focusFlagA = (char*)this->downArrow;  // src: GUESS (low)
         if (*(void***)focusFlagA == (void**)ArrowScroller_vftable) {
             focusFlagA[8] = 1;
         } else {
             (*(void* (**)(char*, unsigned int)) & ((*(void***)focusFlagA)[5]))(focusFlagA, true);
         }
-        char* focusFlagB = (char*)this->unkD0;  // src: GUESS (low)
+        char* focusFlagB = (char*)this->upArrow;  // src: GUESS (low)
         bool flagOn = focusIndex != 0;  // src: GUESS (medium)
         if (*(void***)focusFlagB == (void**)ArrowScroller_vftable) {
             focusFlagB[8] = flagOn;
@@ -505,7 +505,7 @@ void** FilterSideBar::UpdateFocusIndex() {
         SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);  // retail sets only ecx / rdx (+71 .. +7d); the callee reads two arguments
         ret = 0;
     } else {
-        char* flagC = (char*)this->unkD0;  // src: GUESS (low)
+        char* flagC = (char*)this->upArrow;  // src: GUESS (low)
         focusIndex = 0;
         ret = *(void***)flagC;
         if (*(void***)flagC == (void**)ArrowScroller_vftable) {
@@ -514,11 +514,11 @@ void** FilterSideBar::UpdateFocusIndex() {
             ret = (void**)(*(void* (**)(char*, unsigned int)) & ((*(void***)flagC)[5]))(flagC, false);
         }
     }
-    if (focusIndex != this->unk9C) {
+    if (focusIndex != this->selectedIndex) {
         float smoothRate = *(float*)kFloat_0p25;  // src: GUESS (low)
-        this->unk9C = focusIndex;
-        float prevValue = this->unk80;  // src: GUESS (medium)
-        float targetValue = -((float)focusIndex * this->unkA0);  // src: GUESS (medium)
+        this->selectedIndex = focusIndex;
+        float prevValue = this->scrollOffset;  // src: GUESS (medium)
+        float targetValue = -((float)focusIndex * this->itemSpacing);  // src: GUESS (medium)
         float newValue;  // src: GUESS (medium)
         if (prevValue == targetValue) {
             smoothRate = 0.0f;
@@ -526,12 +526,12 @@ void** FilterSideBar::UpdateFocusIndex() {
         } else {
             newValue = prevValue;
         }
-        this->unk80 = newValue;
-        this->unk84 = prevValue;
-        this->unk88 = targetValue;
-        this->unk90 = smoothRate;
-        this->unk8C = 1;
-        *(long long*)&this->unk94 = 0;
+        this->scrollOffset = newValue;
+        this->scrollFrom = prevValue;
+        this->scrollTo = targetValue;
+        this->scrollDuration = smoothRate;
+        this->scrollCurve = 1;
+        *(long long*)&this->scrollElapsed = 0;
     }
     return ret;  // src: GUESS (low)
 }
@@ -547,7 +547,7 @@ void* FilterSideBar::InitSortOptions() {
     } tmpA;
     float tmpB[2];
 
-    Widget* hdr = (Widget*)this->unkC8;
+    Widget* hdr = (Widget*)this->sortHeading;
     if (hdr->unkA8 != 115.0f) {
         if (hdr->mesh)
             GRefCountNTSImpl_Release(hdr->mesh);
@@ -555,7 +555,7 @@ void* FilterSideBar::InitSortOptions() {
         hdr->unkA8 = 115.0f;
     }
 
-    Widget* headerA = (Widget*)this->unkC8;
+    Widget* headerA = (Widget*)this->sortHeading;
     float labelHeight = headerA->bottom - headerA->top;
     float width0;
     if (headerA->useB) {
@@ -572,7 +572,7 @@ void* FilterSideBar::InitSortOptions() {
         width0 = tmpB[0];
     }
 
-    Widget* headerB = (Widget*)this->unkC8;
+    Widget* headerB = (Widget*)this->sortHeading;
     float secondHeight = headerB->bottom - headerB->top;
     float height0;
     if (headerB->useB) {
@@ -593,10 +593,10 @@ void* FilterSideBar::InitSortOptions() {
     *(unsigned long long*)&measureRect.x0 = 0;
     measureRect.x1 = width0;
     measureRect.y1 = height0;
-    Widget* wCall = (Widget*)this->unkC8;
+    Widget* wCall = (Widget*)this->sortHeading;
     (*(void(__fastcall**)(Widget*, Rect*))(wCall->vftable)->unk40)(wCall, &measureRect);
 
-    Widget* headerC = (Widget*)this->unkC8;
+    Widget* headerC = (Widget*)this->sortHeading;
     if (headerC->tc.color != 0xFF888888u) {
         if (headerC->mesh)
             GRefCountNTSImpl_Release(headerC->mesh);
@@ -604,7 +604,7 @@ void* FilterSideBar::InitSortOptions() {
         headerC->tc.color = 0xFF888888u;
     }
 
-    Widget* headerD = (Widget*)this->unkC8;
+    Widget* headerD = (Widget*)this->sortHeading;
     if (headerD->tc.align != 1) {
         if (headerD->mesh)
             GRefCountNTSImpl_Release(headerD->mesh);
@@ -612,7 +612,7 @@ void* FilterSideBar::InitSortOptions() {
         headerD->tc.align = 1;
     }
 
-    Vec3* vec = (Vec3*)&this->unk68;
+    Vec3* vec = (Vec3*)&this->itemsBegin;
 
     Widget* item0 = new Widget(this, "Alphabetical (Ascending)");
     update_widget_size(item0, tmpA.f, tmpB);
@@ -689,11 +689,11 @@ void FilterSideBar::Destruct() {
     SKD_FN(14161e7a0);
     *(void**)this = FilterSideBar_vftable;
     {
-        Rel r((char*)this->unk58);
+        Rel r((char*)this->bottomBar);
     }
-    long long arrayBegin = (long long)this->unk68;  // src: GUESS (confidence: medium)
+    long long arrayBegin = (long long)this->itemsBegin;  // src: GUESS (confidence: medium)
     if (arrayBegin) {
-        if (((unsigned long long)((long long)this->unk78 - arrayBegin) & ~7ULL) >= 0x1000ULL) {
+        if (((unsigned long long)((long long)this->itemsCapacityEnd - arrayBegin) & ~7ULL) >= 0x1000ULL) {
             if ((unsigned long long)(arrayBegin - *(long long*)(arrayBegin - 8) - 8) > 0x1FULL)
                 _invalid_parameter_noinfo_noreturn();
             arrayBegin = *(long long*)(arrayBegin - 8);
@@ -701,9 +701,9 @@ void FilterSideBar::Destruct() {
         {
             Free f(arrayBegin);
         }
-        this->unk68 = 0;
-        this->unk70 = 0;
-        this->unk78 = 0;
+        this->itemsBegin = 0;
+        this->itemsEnd = 0;
+        this->itemsCapacityEnd = 0;
     }
     return this->UI_element::Destruct();
 }
@@ -712,8 +712,8 @@ void FilterSideBar::Destruct() {
 // sub_14161e830: updates UI element layout, bounds, and transition state
 void FilterSideBar::UpdateLayout_14161e830() {
     SKD_FN(14161e830);
-    if (*(uint8_t*)&this->unkA8) {
-        *(uint8_t*)&this->unkA8 = 0;
+    if (*(uint8_t*)&this->needsLayout) {
+        *(uint8_t*)&this->needsLayout = 0;
         float s = g_MenuManager_UpdateViewportLayout_float + 1.0f;  // src: GUESS (low) scale plus one
         *(uint64_t*)&this->left = 0;  // src: GUESS (confidence: low) (read off the code: member FilterSideBar)
         this->right = 1140.0f;
@@ -721,7 +721,7 @@ void FilterSideBar::UpdateLayout_14161e830() {
         rect.xy = 0;
         this->bottom = s * 2160.0f;
 
-        Struct_14161e830_frame* frame = (Struct_14161e830_frame*)this->unkD8;  // src: GUESS (medium) frame element
+        Struct_14161e830_frame* frame = (Struct_14161e830_frame*)this->downArrow;  // src: GUESS (medium) frame element
         float scale = g_MenuManager_UpdateViewportLayout_float;  // src: GUESS (low) global scale factor
         float screenH = (float)g_MenuManager_UpdateViewportLayout_int_3 / scale;  // src: GUESS (medium) screen height
         float frameMax = frame->frameMax;  // src: GUESS (medium) frame top bound
@@ -732,7 +732,7 @@ void FilterSideBar::UpdateLayout_14161e830() {
         frame->frameMin = frameMin + offset;
         frame->frameMax = frameMax + offset;
 
-        Struct_14161e830_elemA* elemA = (Struct_14161e830_elemA*)this->unkB0;  // src: GUESS (medium) first child element
+        Struct_14161e830_elemA* elemA = (Struct_14161e830_elemA*)this->backgroundImage;  // src: GUESS (medium) first child element
         if ((char*)elemA->unk00 == vtbl_141b59880) {
             elemA->screenH = screenH;
             (*(uint64_t*)&elemA->topLeft) = 0;
@@ -741,7 +741,7 @@ void FilterSideBar::UpdateLayout_14161e830() {
             (*(void (**)(void*, Rect_14161e830*))(elemA->unk00)->unk40)(elemA, &rect);
         }
 
-        Struct_14161e830_elemB* elemB = (Struct_14161e830_elemB*)this->unkB8;  // src: GUESS (medium) second child element
+        Struct_14161e830_elemB* elemB = (Struct_14161e830_elemB*)this->panelImage;  // src: GUESS (medium) second child element
         rect.w = 1050.0f;
         rect.h = screenH;
         rect.xy = 0;
@@ -753,24 +753,24 @@ void FilterSideBar::UpdateLayout_14161e830() {
             (*(void (**)(void*, Rect_14161e830*))(elemB->unk00)->unk40)(elemB, &rect);
         }
 
-        ((Struct_14161e830_unkB8*)this->unkB8)->isSliced = 1;
-        ((Struct_14161e830_unkB8*)this->unkB8)->unk58 = 0;
-        uint32_t* elemBWords = (uint32_t*)this->unkB8;  // src: GUESS (low) word view of elemB
+        ((Struct_14161e830_unkB8*)this->panelImage)->isSliced = 1;
+        ((Struct_14161e830_unkB8*)this->panelImage)->unk58 = 0;
+        uint32_t* elemBWords = (uint32_t*)this->panelImage;  // src: GUESS (low) word view of elemB
         elemBWords[0x1C] = 0x3DCCCCCD;
         elemBWords[0x1E] = 0x3DCCCCCD;
         elemBWords[0x20] = 0x3DCCCCCD;
         elemBWords[0x22] = 0x3DCCCCCD;
-        Struct_14161e830_elemB* elemB2 = (Struct_14161e830_elemB*)this->unkB8;  // src: GUESS (low) same element as elemB
+        Struct_14161e830_elemB* elemB2 = (Struct_14161e830_elemB*)this->panelImage;  // src: GUESS (low) same element as elemB
         elemB2->bottomBorder = screenH - 1950.0f;
         elemB2->leftBorder = 0x42D20000;
         elemB2->topBorder = 0x43520000;
         elemB2->rightBorder = 0x42D20000;
     }
 
-    Struct_14161e830_dial* dial = (Struct_14161e830_dial*)this->unkD0;  // src: GUESS (medium) dial element
+    Struct_14161e830_dial* dial = (Struct_14161e830_dial*)this->upArrow;  // src: GUESS (medium) dial element
     int slot = 0;  // src: GUESS (low) index multiplier
     float pickVal = 0.25f;  // src: GUESS (low) selected value
-    this->unk9C = 0;
+    this->selectedIndex = 0;
     if (dial->targetAlpha != 0.25f) {
         float prev = dial->fadeAlpha;  // src: GUESS (low) previous value
         float alt = 0.25f;  // src: GUESS (low) alternate value
@@ -785,28 +785,28 @@ void FilterSideBar::UpdateLayout_14161e830() {
         *(uint32_t*)&dial->targetAlpha = 0x3E800000;
         dial->fadeEasing = 1;
         *(uint64_t*)((Struct_14161e830_dial_2*)dial)->fadeElapsed = 0;
-        slot = this->unk9C;
+        slot = this->selectedIndex;
     }
 
-    float prevY = this->unk80;  // src: GUESS (low) previous Y position
-    float delta = (float)slot * this->unkA0;  // src: GUESS (low) scaled slot offset
-    *(uint64_t*)&this->unk8C = 1;
-    this->unk84 = prevY;
-    *(uint64_t*)&this->unk94 = 0;
+    float prevY = this->scrollOffset;  // src: GUESS (low) previous Y position
+    float delta = (float)slot * this->itemSpacing;  // src: GUESS (low) scaled slot offset
+    *(uint64_t*)&this->scrollCurve = 1;
+    this->scrollFrom = prevY;
+    *(uint64_t*)&this->scrollElapsed = 0;
     float negDelta = -delta;  // src: GUESS (low) negated offset
-    this->unk80 = negDelta;
-    this->unk88 = negDelta;
+    this->scrollOffset = negDelta;
+    this->scrollTo = negDelta;
 }
 
 // sub_14161eac0  name: FilterSideBar::FilterSideBar  // src: GUESS (confidence: medium) (Builds header, sort button, three icons and two scrollers into self offsets; sets vtable-like field )
 // sub_14161eac0: initializes UI container widgets (header, sort button, 3 UI_image3 icons, 2 ArrowScrollers)
 void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (high) */) {
     SKD_FN(14161eac0);
-    *(void**)&this->unk20 = g_MenuManager_UpdateViewportLayout_vector_4;
-    this->unk60 = parent;
+    *(void**)&this->viewport = g_MenuManager_UpdateViewportLayout_vector_4;
+    this->pageHost = parent;
 
     Obj90A* headerWidget = new Obj90A(((char*)this));  // src: GUESS (medium)
-    this->unk58 = headerWidget;
+    this->bottomBar = headerWidget;
     UI_bottomBar_Initialize(headerWidget, parent);
 
     this->vf11();
@@ -816,15 +816,15 @@ void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (hig
     this->right = 1140.0f;
     this->bottom = layoutHeight;
     this->unk50 = 10;
-    this->unkA4 = 820.0f;
-    this->unkA0 = 100.0f;
-    (*(unsigned long long*)&this->unk98) = 0;
-    float oldF80 = this->unk80;  // src: GUESS (low)
-    *(u32*)&this->unk80 = 0;
-    this->unk84 = oldF80;
-    *(unsigned int*)&this->unk88 = 0;
-    *(u64*)&this->unk8C = 3;
-    this->unk94 = 0;
+    this->listTop = 820.0f;
+    this->itemSpacing = 100.0f;
+    (*(unsigned long long*)&this->scrollDelay) = 0;
+    float oldF80 = this->scrollOffset;  // src: GUESS (low)
+    *(u32*)&this->scrollOffset = 0;
+    this->scrollFrom = oldF80;
+    *(unsigned int*)&this->scrollTo = 0;
+    *(u64*)&this->scrollCurve = 3;
+    this->scrollElapsed = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -847,10 +847,10 @@ void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (hig
     } else {
         sortButtonRes = nullptr;
     }
-    this->unkC8 = sortButtonRes;
+    this->sortHeading = sortButtonRes;
 
     ObjB8* icon1 = new ObjB8(((char*)this));  // src: GUESS (medium)
-    this->unkB0 = icon1;
+    this->backgroundImage = icon1;
     TexNode* node1 = (TexNode*)g_pListNode_2;  // src: GUESS (medium)
     float* tex1;  // src: GUESS (low)
     if (node1) {
@@ -878,7 +878,7 @@ void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (hig
     (*(void (**)(ObjB8*, Vec4*))((Struct_14161da80_vftable*)icon1->vtbl)->unk40)(icon1, &texPos);
 
     ObjB8* icon2 = new ObjB8(((char*)this));  // src: GUESS (medium)
-    this->unkB8 = icon2;
+    this->panelImage = icon2;
     TexNode* node2 = (TexNode*)g_pListNode_2;  // src: GUESS (medium)
     float* tex2;  // src: GUESS (low)
     if (node2) {
@@ -905,7 +905,7 @@ void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (hig
     (*(void (**)(ObjB8*, Vec4*))((Struct_14161da80_vftable*)icon2->vtbl)->unk40)(icon2, &texPos);
 
     ObjB8* icon3 = new ObjB8(((char*)this));  // src: GUESS (medium)
-    this->unkC0 = icon3;
+    this->dividerImage = icon3;
     TexNode* node3 = (TexNode*)g_pListNode_2;  // src: GUESS (medium)
     float* tex3;  // src: GUESS (low)
     if (node3) {
@@ -932,27 +932,27 @@ void* FilterSideBar::Construct_14161eac0(MenuPageHost* parent /* src: GUESS (hig
     (*(void (**)(ObjB8*, Vec4*))((Struct_14161da80_vftable*)icon3->vtbl)->unk40)(icon3, &texPos);
 
     ObjScroller* scrollerA = new ObjScroller(((char*)this));  // src: GUESS (medium)
-    this->unkD0 = scrollerA;
+    this->upArrow = scrollerA;
     UIFrame_InitLayout((char*)scrollerA, 0);
-    Struct_14161eac0_scrollerARaw* scrollerARaw = (Struct_14161eac0_scrollerARaw*)this->unkD0;  // src: GUESS (low)
+    Struct_14161eac0_scrollerARaw* scrollerARaw = (Struct_14161eac0_scrollerARaw*)this->upArrow;  // src: GUESS (low)
     if (scrollerARaw->unk00 == (void*)vtbl_141b59b80)
         scrollerARaw->isVisible = 0;
     else
         (*(void (**)(unsigned char*, unsigned int))(scrollerARaw->unk00)->unk28)((unsigned char*)scrollerARaw, false);
 
     ObjScroller* scrollerB = new ObjScroller(((char*)this));  // src: GUESS (medium)
-    this->unkD8 = scrollerB;
+    this->downArrow = scrollerB;
     UIFrame_InitLayout((char*)scrollerB, 1);
-    Struct_14161eac0_scrollerBRaw* scrollerBRaw = (Struct_14161eac0_scrollerBRaw*)this->unkD8;  // src: GUESS (low)
+    Struct_14161eac0_scrollerBRaw* scrollerBRaw = (Struct_14161eac0_scrollerBRaw*)this->downArrow;  // src: GUESS (low)
     if (scrollerBRaw->unk00 == (void*)vtbl_141b59b80)
         scrollerBRaw->isVisible = 1;
     else
         (*(void (**)(unsigned char*, unsigned int))(scrollerBRaw->unk00)->unk28)((unsigned char*)scrollerBRaw, true);
 
-    Struct_14161eac0_scrollerARaw* scrollerAChar = (Struct_14161eac0_scrollerARaw*)this->unkD0;  // src: GUESS (low)
+    Struct_14161eac0_scrollerARaw* scrollerAChar = (Struct_14161eac0_scrollerARaw*)this->upArrow;  // src: GUESS (low)
     scrollerAChar->left += 10.0f;
     scrollerAChar->right += 10.0f;
-    (this->unkA8) = 0x101;
+    (this->needsLayout) = 0x101;
     return this->InitSortOptions();
 }
 
@@ -966,16 +966,16 @@ void* FilterSideBar::ApplySelectedSort() {
         long long b;
         long long c;
     };
-    Struct_14161d150_entry* entry = (Struct_14161d150_entry*)((char**)this->unk68)[(long long)this->unk9C];  // src: GUESS (low)
+    Struct_14161d150_entry* entry = (Struct_14161d150_entry*)((char**)this->itemsBegin)[(long long)this->selectedIndex];  // src: GUESS (low)
     unsigned idHigh = entry->idHigh;  // src: GUESS (low)
     unsigned idLow = entry->idLow;  // src: GUESS (low)
-    Struct_14161d150_record* record = ((Struct_14161d150_unk60*)this->unk60)->resultsPage;  // src: GUESS (medium)
+    Struct_14161d150_record* record = ((Struct_14161d150_unk60*)this->pageHost)->resultsPage;  // src: GUESS (medium)
     record->idLow = idLow;
     record->idHigh = idHigh;
     if (((char*)record)[0x71]) {
         SortContentList(idLow, idHigh, record->unk78 + 0x20);
         char* nameData = record->titleText + 0x58;  // src: GUESS (low)
-        if (((UI_Text3*)record->titleText)->unk70 >= 0x10)
+        if (((UI_Text3*)record->titleText)->textCapacity >= 0x10)
             nameData = *(char**)nameData;
         SearchResultsPage_SetItems((SearchResultsPage*)record, nameData, record->unk78 + 0x20);
     } else {
@@ -986,7 +986,7 @@ void* FilterSideBar::ApplySelectedSort() {
         GetSortedSearchResults(idLow, idHigh, &tmp);
         ((char*)record)[0x71] = 0;
         char* nameData = record->titleText + 0x58;  // src: GUESS (low)
-        if (((UI_Text3*)record->titleText)->unk70 >= 0x10)
+        if (((UI_Text3*)record->titleText)->textCapacity >= 0x10)
             nameData = *(char**)nameData;
         SearchResultsPage_SetItems((SearchResultsPage*)record, nameData, &tmp);
         long long buf = tmp.a;  // src: GUESS (low)
@@ -1001,8 +1001,8 @@ void* FilterSideBar::ApplySelectedSort() {
         }
     }
     SearchResultsPage_UpdateSortLabel((SearchResultsPage*)record, record->idLow, record->idHigh);
-    ((Struct_14161d150_unk60*)this->unk60)->unk08 -= 4;
-    ((Struct_14161d150_unk60*)this->unk60)->currentPage = (long long)((Struct_14161d150_unk60*)this->unk60)->resultsPage;
+    ((Struct_14161d150_unk60*)this->pageHost)->unk08 -= 4;
+    ((Struct_14161d150_unk60*)this->pageHost)->currentPage = (long long)((Struct_14161d150_unk60*)this->pageHost)->resultsPage;
     typedef void* (*fn_t)(unsigned, const char*);
     return ((fn_t)SendMarketplaceEvent_c1cc0)(3u, "UIMenuOK");
 }

@@ -8,10 +8,10 @@ extern "C" long long LoadOrderBox_SwapLastTwoEntries(LoadOrderBox* p);  // 14160
 extern "C" long long OfflineLoadOrder_FocusLoadOrderBox(OfflineLoadOrder* p);  // 1415df9a0
 
 extern "C" long long sub_1415df890(OfflineLoadOrder* self /* src: GUESS (high) */) {
-    unsigned state = (unsigned)self->unk70;  // src: GUESS (medium) state value at +0x70
+    unsigned state = (unsigned)self->focusedPart;  // src: GUESS (medium) state value at +0x70
     if (state == 1)
-        return DescriptionBox_ScrollUp(self->unk80);
-    if (self->unk74) {
+        return DescriptionBox_ScrollUp(self->descriptionBox);
+    if (self->isMovingEntry) {
         OfflineLoadOrder_FocusLoadOrderBox(self);
         return LoadOrderBox_SwapLastTwoEntries(self->loadOrderBox);
     } else if (!state) {

@@ -138,7 +138,7 @@ extern "C" void sub_140da0a80(GASFnCall* fnCall /* src: GUESS (medium) */) {
     if (retVal->T >= 5)
         GASValue_DropRefs(retVal);
     retVal->T = 5;
-    retVal->unk08 = resStr;
+    retVal->payload = resStr;
 
     int rc = resStr->refCount;
     resStr->refCount = rc;

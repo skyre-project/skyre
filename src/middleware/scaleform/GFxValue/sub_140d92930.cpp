@@ -453,7 +453,7 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
             ++obj->RefCount;
             if (*(unsigned char*)object >= 5u) GASValue_DropRefs((unsigned char*)object);
             *(unsigned char*)object = 5;
-            object->unk08 = (char*)obj;
+            object->payload = (char*)obj;
             int rc = obj->RefCount;
             bool zf = rc == 0;
             obj->RefCount = rc;

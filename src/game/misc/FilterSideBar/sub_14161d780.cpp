@@ -35,8 +35,8 @@ extern "C" char DAT_141b59b80[];
 
 extern "C" unsigned long long sub_14161d780(FilterSideBar* self /* src: GUESS (high) */, Struct_14161d780_argBytes* args /* src: GUESS (medium) */) {
     Struct_14161d780_argBytes* argBytes = args;  // src: GUESS (low)
-    long long begin = (long long)self->unk68;  // src: GUESS (medium)
-    long long end = (long long)self->unk70;  // src: GUESS (medium)
+    long long begin = (long long)self->itemsBegin;  // src: GUESS (medium)
+    long long end = (long long)self->itemsEnd;  // src: GUESS (medium)
     long long index = argBytes->index;  // src: GUESS (medium)
     unsigned long long retval = (unsigned long long)(end - begin) >> 3;  // src: GUESS (medium)
     // index must be inside the entry vector (count = (end - begin) / 8)
@@ -44,22 +44,22 @@ extern "C" unsigned long long sub_14161d780(FilterSideBar* self /* src: GUESS (h
         retval = argBytes->retval;
         // only proceed if the entry at index matches args and it is a real change
         if (**(unsigned long long**)(begin + 8 * index) == argBytes->retval &&
-            self->unk9C != (int)index) {
-            self->unk9C = index;
+            self->selectedIndex != (int)index) {
+            self->selectedIndex = index;
             Opaque_14161d780_arg3* arg3;  // src: GUESS (low)
             Opaque_14161d780_arg4* arg4;  // src: GUESS (low)
             SendMarketplaceEvent_c1cc0(3, str_UIMenuFocus_copy2, arg3, arg4);
-            char* notifyA = (char*)self->unkD8;  // src: GUESS (medium)
+            char* notifyA = (char*)self->downArrow;  // src: GUESS (medium)
             // first child: true when focus is not on the last entry
-            unsigned char flag = (unsigned long long)(long long)self->unk9C <  // src: GUESS (low)
-                                 (unsigned long long)((((long long)self->unk70 - (long long)self->unk68) >> 3) - 1);  // src: GUESS (low)
+            unsigned char flag = (unsigned long long)(long long)self->selectedIndex <  // src: GUESS (low)
+                                 (unsigned long long)((((long long)self->itemsEnd - (long long)self->itemsBegin) >> 3) - 1);  // src: GUESS (low)
             if (*(char**)notifyA == ArrowScroller_vftable)
                 notifyA[8] = flag;
             else
                 (*(void (**)(void*, unsigned char))(*(char**)notifyA + 0x28))(notifyA, flag);
             // second child: true when focus is past the first entry
-            char* notifyB = (char*)self->unkD0;  // src: GUESS (medium)
-            flag = self->unk9C > 0;
+            char* notifyB = (char*)self->upArrow;  // src: GUESS (medium)
+            flag = self->selectedIndex > 0;
             retval = *(unsigned long long*)notifyB;
             if (*(char**)notifyB == ArrowScroller_vftable)
                 notifyB[8] = flag;

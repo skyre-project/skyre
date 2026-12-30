@@ -6,15 +6,15 @@
 
 extern "C" __int64 sub_1412a1600(Struct_1412817b0* self) {
     try {
-        void (*function)(void*) = *(void (**)(void*))(&self->unk88);
+        void (*function)(void*) = *(void (**)(void*))(&self->answerDeleter);
         if (function)
-            function(self->unk80);
-        self->unk80 = 0;
-        __int64 (*r)(void*) = *(__int64 (**)(void*))(&self->unk10);
+            function(self->answer);
+        self->answer = 0;
+        __int64 (*r)(void*) = *(__int64 (**)(void*))(&self->functionDeleter);
         __int64 res = 0;
         if (r)
-            res = r(self->unk08);
-        self->unk08 = 0;
+            res = r(self->function);
+        self->function = 0;
         return res;
     } catch (...) {
         throw;

@@ -109,16 +109,16 @@ struct EhGuard {
 // sub_141611b30: checks menu-cancel state; if active, sends UIMenuOK, resets flags at +0xB0/+0xA1, returns 1 (else sends UIMenuCancel, returns 0).
 char SearchPage::SubmitSearchText() {
     SKD_FN(141611b30);
-    if (!this->unk78 || (int)this->unkB0 == 1) {
+    if (!this->searchTextLength || (int)this->searchState == 1) {
         void* r8Arg;  // src: GUESS (low)
         void* r9Arg;  // src: GUESS (low)
         SendMarketplaceEvent_c1cc0(3u, str_UIMenuCancel, r8Arg, r9Arg);
         return 0;
     }
     SendMarketplaceEvent(0x17u);
-    char* str = (char*)&this->unk68;  // src: GUESS (medium)
+    char* str = (char*)&this->searchText;  // src: GUESS (medium)
     // unk80 is the length; at 16 or more the string is stored out-of-line behind a pointer
-    if (this->unk80 >= 0x10u)
+    if (this->searchTextCapacity >= 0x10u)
         str = *(char**)str;
     sub_1415c2530(str, 0);
     {
@@ -126,7 +126,7 @@ char SearchPage::SubmitSearchText() {
         void* r9Arg;  // src: GUESS (low)
         SendMarketplaceEvent_c1cc0(3u, str_UIMenuOK, r8Arg, r9Arg);
     }
-    this->unkB0 = 1;
+    this->searchState = 1;
     this->unkA1 = 0;
     return 1;
 }
@@ -138,9 +138,9 @@ __int64 SearchPage::SetupBottomBarButtons() {
     SKD_FN(141611f30);
     SearchPage* const self_ = this;
     EhGuard eh;
-    Sizing_mpSizer_DeleteAllChildren((char*)self_->unk58);
+    Sizing_mpSizer_DeleteAllChildren((char*)self_->bottomBar);
 
-    Struct_141611f30_sizers* sizers = (Struct_141611f30_sizers*)*(char***)&((Struct_141611f30_unk58*)self_->unk58)->children;
+    Struct_141611f30_sizers* sizers = (Struct_141611f30_sizers*)*(char***)&((Struct_141611f30_unk58*)self_->bottomBar)->children;
     {
         Struct_141611f30_s0* sizerTop = sizers->sizerTop;
         Struct_141611f30* sizerTopItem = (Struct_141611f30*)sizerTop->sizerTopItem;
@@ -152,7 +152,7 @@ __int64 SearchPage::SetupBottomBarButtons() {
         }
     }
     {
-        char* sizerMiddle = ((char**)((Struct_141611f30_unk58*)self_->unk58)->children)[1];
+        char* sizerMiddle = ((char**)((Struct_141611f30_unk58*)self_->bottomBar)->children)[1];
         Struct_141611f30_vt1* sizerMiddleItem = (Struct_141611f30_vt1*)*(void***)sizerMiddle;
         void (*f98)(void*, int) = (void (*)(void*, int))sizerMiddleItem->unk98;
         if ((char*)sizerMiddleItem == vtbl_141b5a398) {
@@ -162,7 +162,7 @@ __int64 SearchPage::SetupBottomBarButtons() {
         }
     }
     {
-        char* sizerBottom = ((char**)((Struct_141611f30_unk58*)self_->unk58)->children)[2];
+        char* sizerBottom = ((char**)((Struct_141611f30_unk58*)self_->bottomBar)->children)[2];
         Struct_141611f30_vt1* sizerBottomItem = (Struct_141611f30_vt1*)*(void***)sizerBottom;
         void (*f98)(void*, int) = (void (*)(void*, int))sizerBottomItem->unk98;
         if ((char*)sizerBottomItem == vtbl_141b5a398) {
@@ -179,15 +179,15 @@ __int64 SearchPage::SetupBottomBarButtons() {
     searchCallback.obj = this;
     searchCallback.self = &searchCallback;
     const char* txt1 = (const char*)StringInternMap_GetOrInsert("Search");
-    UIMenu_AddButtonRow((char*)self_->unk58, txt1, searchButtonId, &searchCallback, 0, 0, 0);
+    UIMenu_AddButtonRow((char*)self_->bottomBar, txt1, searchButtonId, &searchCallback, 0, 0, 0);
 
     int backButtonId = g_UIPageManager_SetPageState_flag ? 0x25 : 0x14;
     searchCallback.vtbl = vtbl_141b58e68;
     searchCallback.fn = (void*)&ui_GoBack;
-    searchCallback.obj = self_->unk58;
+    searchCallback.obj = self_->bottomBar;
     searchCallback.self = &searchCallback;
     const char* txt2 = (const char*)StringInternMap_GetOrInsert("Back");
-    UIMenu_AddButtonRow((char*)self_->unk58, txt2, backButtonId, &searchCallback, 0, 0, 0);
+    UIMenu_AddButtonRow((char*)self_->bottomBar, txt2, backButtonId, &searchCallback, 0, 0, 0);
 
     if (g_MemoryManager_Shutdown_bb9b0_int == 1) {
         int saveButtonId = g_UIPageManager_SetPageState_flag ? 0x23 : 0x1e;
@@ -219,12 +219,12 @@ __int64 SearchPage::SetupBottomBarButtons() {
         saveCallback.self = &saveCallback;
 
         const char* cstr = (str->res >= 0x10) ? str->ptr : str->buf;
-        UIMenu_AddButtonRow((char*)self_->unk58, cstr, saveButtonId, &saveCallback, 0, 0, 1);
+        UIMenu_AddButtonRow((char*)self_->bottomBar, cstr, saveButtonId, &saveCallback, 0, 0, 1);
 
-        self_->unkE0 = 1;
+        self_->hasMissingContent = 1;
         str->StdStr::~StdStr();
     }
 
-    char* target = ((Struct_141611f30_unk58*)self_->unk58)->mainSizer;
+    char* target = ((Struct_141611f30_unk58*)self_->bottomBar)->mainSizer;
     return (*(__int64 (**)(char*))(*(char**)target + 0xb0))(target);
 }

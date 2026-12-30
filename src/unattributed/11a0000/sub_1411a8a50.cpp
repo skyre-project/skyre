@@ -37,7 +37,7 @@ extern "C" void sub_1411a8a50(Struct_141196a30* self /* src: GUESS (high) */, Pn
             png_crc_finish(self, len);
             return;
         }
-        if ((self->unk256) == 3 && (flags & 2) == 0) {
+        if ((self->colorType) == 3 && (flags & 2) == 0) {
             png_warning_a16f0((PngReadContext*)self, "Missing PLTE before bKGD");
             png_crc_finish(self, len);
             return;
@@ -49,15 +49,15 @@ extern "C" void sub_1411a8a50(Struct_141196a30* self /* src: GUESS (high) */, Pn
         }
     }
     int need;  // src: GUESS (high) expected chunk length from colour type
-    if (self->unk256 == 3)
+    if (self->colorType == 3)
         need = 1;
     else
-        need = ((self->unk256 & 2) | 1) * 2;
+        need = ((self->colorType & 2) | 1) * 2;
     if (len == need) {
         png_read_data_a18c0(self, bkgd, need);
         png_calculate_crc(self, bkgd, need);
         if (png_crc_finish(self, 0) == 0) {
-            if (self->unk256 == 3) {
+            if (self->colorType == 3) {
                 self->unk268 = bkgd[0];
                 if (info->paletteCount != 0) {
                     if (info->paletteCount < (unsigned short)bkgd[0]) {
@@ -65,22 +65,22 @@ extern "C" void sub_1411a8a50(Struct_141196a30* self /* src: GUESS (high) */, Pn
                         return;
                     }
                     // resolve the palette entry for the indexed background colour
-                    Struct_1411a8a50_palEntry* palEntry = (Struct_1411a8a50_palEntry*)((unsigned long long)bkgd[0] * 3 + (self->unk240));  // src: GUESS (medium)
+                    Struct_1411a8a50_palEntry* palEntry = (Struct_1411a8a50_palEntry*)((unsigned long long)bkgd[0] * 3 + (self->palette));  // src: GUESS (medium)
                     self->unk26A = palEntry->unk00;
-                    self->unk26C = palEntry->unk01;
-                    self->unk26E = palEntry->unk02;
+                    self->backgroundGreen = palEntry->unk01;
+                    self->backgroundBlue = palEntry->unk02;
                 }
             } else {
                 short value;  // src: GUESS (medium) 16-bit gray value
-                if ((self->unk256 & 2) == 0) {
+                if ((self->colorType & 2) == 0) {
                     value = (unsigned short)bkgd[0] * 0x100 + (unsigned short)bkgd[1];
                     self->unk270 = value;
-                    (*(short*)&self->unk26E) = value;
-                    (*(short*)&self->unk26C) = value;
+                    (*(short*)&self->backgroundBlue) = value;
+                    (*(short*)&self->backgroundGreen) = value;
                 } else {
                     value = (unsigned short)bkgd[0] * 0x100 + (unsigned short)bkgd[1];
-                    self->unk26C = (unsigned short)bkgd[2] * 0x100 + (unsigned short)bkgd[3];
-                    self->unk26E = (unsigned short)bkgd[4] * 0x100 + (unsigned short)bkgd[5];
+                    self->backgroundGreen = (unsigned short)bkgd[2] * 0x100 + (unsigned short)bkgd[3];
+                    self->backgroundBlue = (unsigned short)bkgd[4] * 0x100 + (unsigned short)bkgd[5];
                 }
                 self->unk26A = value;
             }

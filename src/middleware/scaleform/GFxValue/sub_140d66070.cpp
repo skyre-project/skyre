@@ -23,7 +23,7 @@ extern "C" GFxMovieRoot* sub_140d66070(GFxSprite* self, GFxSprite* ch) {
         if (self->pMaskCharacter && !((unsigned char (*)(void*))self->vtbl->vf2D)(self))
             GRefCountNTSImpl_Release(self->pMaskCharacter);
     }
-    self->unkE8 &= 0xffff7fffu;
+    self->stateFlags &= 0xffff7fffu;
     self->pMaskCharacter = ch;
     if (ch) {
         int rc = ch->RefCount;

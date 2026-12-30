@@ -70,7 +70,7 @@ extern "C" long long sub_140e8f2c0(Struct_140e8db10* self, unsigned start, unsig
     unsigned index = 0;
     if (numEdges) {
         do {
-            char** t = (char**)self->unk70;
+            char** t = (char**)self->vertexPages;
             unsigned old = start;
             Rec24 r;
             r.a = start;
@@ -104,8 +104,8 @@ extern "C" long long sub_140e8f2c0(Struct_140e8db10* self, unsigned start, unsig
         } while (index < numEdges);
         edgeBase = firstEdgeIndex;
     }
-    unsigned long long* unkB8 = &self->unkB8;
-    unsigned long long chainCount = (long long)self->unkB8;
+    unsigned long long* unkB8 = &self->chainCount;
+    unsigned long long chainCount = (long long)self->chainCount;
     unsigned long long chainPage = chainCount >> 6;
     char* firstEdge = ((char**)self->unkB0)[(unsigned long long)edgeBase >> 10] + 0x18 * (unsigned long long)(edgeBase & 0x3ff);
     Elem64 e;

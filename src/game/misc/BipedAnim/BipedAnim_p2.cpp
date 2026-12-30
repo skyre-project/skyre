@@ -2067,8 +2067,8 @@ void BipedAnim::AttachBipedTorch(TESObjectLIGH* apTorch /* name src: FO4_PDB */,
                     }
                     if (equippedEntry) {
                         Struct_140228200* v24_1 = (Struct_140228200*)equippedEntry->extraLists;
-                        if (v24_1 && v24_1->unk00) {
-                            ExtraDataList_SetTimeLeft((char*)v24_1->unk00, apTorch->data_E0.time);
+                        if (v24_1 && v24_1->extraList) {
+                            ExtraDataList_SetTimeLeft((char*)v24_1->extraList, apTorch->data_E0.time);
                         }
                     }
                 } else {

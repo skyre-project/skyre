@@ -13,18 +13,18 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 void InfiniteList::Destruct() {
     SKD_FN(1416137e0);
     *(char**)this = InfiniteList_vftable;
-    long long buffer = (long long)this->unk58;  // src: GUESS (medium) buffer pointer at +0x58
+    long long buffer = (long long)this->entriesBegin;  // src: GUESS (medium) buffer pointer at +0x58
     if (buffer) {
         // Large allocations store their base pointer in the 8 bytes before the block.
-        if (((unsigned long long)((long long)this->unk68 - buffer) & 0xFFFFFFFFFFFFFFF8ULL) >= 0x1000ULL) {
+        if (((unsigned long long)((long long)this->entriesCapacityEnd - buffer) & 0xFFFFFFFFFFFFFFF8ULL) >= 0x1000ULL) {
             if ((unsigned long long)(buffer - *(long long*)(buffer - 8) - 8) > 0x1FULL)
                 _invalid_parameter_noinfo_noreturn();
             buffer = *(long long*)(buffer - 8);
         }
         ((void (*)(long long))operator_delete_sized)(buffer);
-        this->unk58 = 0;
-        this->unk60 = 0;
-        this->unk68 = 0;
+        this->entriesBegin = 0;
+        this->entriesEnd = 0;
+        this->entriesCapacityEnd = 0;
     }
     this->UI_element::Destruct();
 }

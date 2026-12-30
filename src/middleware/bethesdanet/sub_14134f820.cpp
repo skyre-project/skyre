@@ -67,12 +67,12 @@ extern "C" void bnet_Mods_CreateContentRequest_WriteContent(void* self, void* a)
 extern "C" void* sub_14134f820(Struct_14134dc00* self, void** session /* src: GUESS (low) */, void* contentInfo /* src: GUESS (medium) */, void** callback /* src: GUESS (low) */) {
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Content_2, 1, 0, 0);
     self->unk00 = bnet_Mods_ContentRequest_Base_vftable;
-    JsonWriter_ctor_ffec0((char*)&(*(unsigned char*)&self->unk21FB8));
-    self->unk23028 = callback[0];
-    self->unk23030 = callback[1];
+    JsonWriter_ctor_ffec0((char*)&(*(unsigned char*)&self->jsonWriter));
+    self->callback = callback[0];
+    self->callbackDeleter = callback[1];
     callback[0] = 0;
     callback[1] = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_4ffd0((char*)self);
     void* acceptType = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &acceptType);

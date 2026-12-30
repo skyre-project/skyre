@@ -108,7 +108,7 @@ struct MaskState {
 }  // namespace
 
 extern "C" char sub_140d5da90(GFxSprite* self, GFxDisplayContext* context) {
-    unsigned unkE8 = self->unkE8;
+    unsigned unkE8 = self->stateFlags;
     if ((unkE8 & 3) != 1 && !(unkE8 & 0x8000)) return unkE8 & 3;
 
     Saved oldXform;

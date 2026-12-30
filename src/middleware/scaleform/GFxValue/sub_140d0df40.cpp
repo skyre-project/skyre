@@ -19,11 +19,11 @@ extern "C" long long* sub_140d0df40(GASValue* src, GFxValueTaggedSlot* dst, cons
         return (long long*)dst;
     }
     dst->type = 0;
-    Struct_140d0cbf0* o = (Struct_140d0cbf0*)src->unk08;
+    Struct_140d0cbf0* o = (Struct_140d0cbf0*)src->payload;
     dst->objectInterface = (long long)o;
     if (o) o->unk10 = ((unsigned int)o->unk10 + 1u) & 0x8fffffffu;
     dst->value = 0;
-    if ((long long)(int64_t)src->unk10 != 0)
-        GASFunctionRefBase_SetLocalFrame(dst, (void*)(int64_t)src->unk10, (char)src->unk18 & 1);
+    if ((long long)(int64_t)src->localFrame != 0)
+        GASFunctionRefBase_SetLocalFrame(dst, (void*)(int64_t)src->localFrame, (char)src->weakFlags & 1);
     return (long long*)dst;
 }

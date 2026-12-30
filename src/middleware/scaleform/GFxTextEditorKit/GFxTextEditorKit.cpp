@@ -198,7 +198,7 @@ void GFxTextEditorKit::Advance(double now /* src: GUESS (high) */) {
         float pos = self->unk70;
         Struct_140e4b740* docView = (Struct_140e4b740*)self->unk10;
         if (r->unk04 >= pos) {
-            unsigned int idx = docView->unk70;
+            unsigned int idx = docView->firstVisibleLine;
             if (idx != 0) {
                 long long item = GFxTextDocView_GetCursorPosInLine(docView, idx - 1, pos);
                 if (item != (long long)self->unk30) {

@@ -44,12 +44,12 @@ extern "C" void png_handle_zTXt(void* png, void* info, unsigned len);  // 1411aa
 
 extern "C" void sub_141197f10(Struct_141196a30* self /* src: GUESS (medium) */, Struct_141197f10_info* info /* src: GUESS (medium) */) {
     if (self == nullptr) return;
-    unsigned char sigFilled = self->unk25C;  // src: GUESS (medium) bytes of signature already read
+    unsigned char sigFilled = self->signatureByteCount;  // src: GUESS (medium) bytes of signature already read
     if (sigFilled < 8) {
         unsigned long long sigHave = sigFilled;  // src: GUESS (medium)
         int sigNeed = 8 - sigHave;  // src: GUESS (medium)
         png_read_data_a18c0(self, (char*)info->unk24 + sigHave, sigNeed);
-        self->unk25C = 8;
+        self->signatureByteCount = 8;
         int sigOk = png_sig_cmp(&info->unk24, sigHave, sigNeed);  // src: GUESS (low)
         if (sigOk != 0) {
             bool notpng = false;  // src: GUESS (medium) distinguishes wrong magic from truncated input
@@ -132,7 +132,7 @@ extern "C" void sub_141197f10(Struct_141196a30* self /* src: GUESS (medium) */, 
                 png_error(self, "Missing IHDR before IDAT");
                 return;
             }
-            if (self->unk256 == 3 && (self->flags & 2) == 0) {
+            if (self->colorType == 3 && (self->flags & 2) == 0) {
                 png_error(self, "Missing PLTE before IDAT");
                 return;
             }
@@ -141,7 +141,7 @@ extern "C" void sub_141197f10(Struct_141196a30* self /* src: GUESS (medium) */, 
     }
     if ((self->flags & 1) == 0) {
         png_error(self, "Missing IHDR before IDAT");
-    } else if (self->unk256 == 3 && (self->flags & 2) == 0) {
+    } else if (self->colorType == 3 && (self->flags & 2) == 0) {
         png_error(self, "Missing PLTE before IDAT");
     }
     self->flags = self->flags | 4;

@@ -139,19 +139,19 @@ extern "C" long long sub_140649e00(Struct_140648d70* self /* src: GUESS (medium)
         }
         status = 3;
         unsigned int recIdx = 0;  // src: GUESS (medium)
-        unsigned int total = self->unkE8;
+        unsigned int total = self->entryCount;
         if (total) {
-            char* recs = (char*)self->unkD8;  // src: GUESS (medium)
+            char* recs = (char*)self->entries;  // src: GUESS (medium)
             while (*(uint64_t*)(((uint64_t)recIdx << 7) + recs + 0x60) != handle) {
-                if (++recIdx >= self->unkE8)
+                if (++recIdx >= self->entryCount)
                     goto done_search;
             }
             if (recIdx != 0xFFFFFFFF) {
                 uint64_t recOff = (uint64_t)recIdx << 7;  // src: GUESS (medium)
                 *(char*)(recOff + recs + 0x78) = 1;
                 Rec rec;
-                Rec_ctor_e7ac0(&rec, recOff + (char*)self->unkD8 + 0x48);
-                Struct_140649e00_entry* entry = (Struct_140649e00_entry*)(recOff + (char*)self->unkD8);  // src: GUESS (medium)
+                Rec_ctor_e7ac0(&rec, recOff + (char*)self->entries + 0x48);
+                Struct_140649e00_entry* entry = (Struct_140649e00_entry*)(recOff + (char*)self->entries);  // src: GUESS (medium)
                 const char* defStr = str_Empty_19;  // src: GUESS (low)
                 const char* str1 = defStr;  // src: GUESS (low)
                 if (entry->unk00)
@@ -180,9 +180,9 @@ extern "C" long long sub_140649e00(Struct_140648d70* self /* src: GUESS (medium)
                 default:
                     break;
                 }
-                void* listener = self->unkC0;  // src: GUESS (medium)
+                void* listener = self->entryCallback;  // src: GUESS (medium)
                 if (listener) {
-                    char* base2 = (char*)self->unkD8;  // src: GUESS (low)
+                    char* base2 = (char*)self->entries;  // src: GUESS (low)
                     if (*(const char**)(recOff + base2 + 0x10))
                         defStr = *(const char**)(recOff + base2 + 0x10);
                     const char* strArg = defStr;  // src: GUESS (low)

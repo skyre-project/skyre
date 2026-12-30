@@ -277,7 +277,7 @@ long long Options::InitWidgets(OptionsValueList* arg /* src: GUESS (medium) */) 
     UI_bottomBar* panelInit = 0;  // src: GUESS (low)
     if (panel)
         panelInit = panel->Construct(this);  // src: GUESS (low)
-    this->unk58 = panelInit;
+    this->bottomBar = panelInit;
     UI_bottomBar_Initialize(panelInit, arg);  // src: GUESS (low)
     return ((long long (*)(void*))(*(Options_vtbl**)(this))->vf11)(this);
 }

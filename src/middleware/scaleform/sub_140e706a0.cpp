@@ -9,10 +9,10 @@ extern "C" __int64 sub_140e706a0(GFxFontCacheManagerImpl* self, float value /* s
     self->FauxItalicAngle = value;
     float unkE9C = crt_tanf(-value);
     float unkEA4 = crt_tanf(0.0f);
-    self->unkE9C = unkE9C;
+    self->italicSkewX = unkE9C;
     self->unkEA0 = 0;
-    self->unkEA4 = unkEA4;
+    self->italicSkewY = unkEA4;
     self->ItalicMtx_M_ = 0x3f800000;
-    self->unkEA8 = 0x3f800000;
+    self->italicScaleY = 0x3f800000;
     return 0;
 }

@@ -48,44 +48,44 @@ struct TempArray {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140df6220(Struct_140df6220_a1* exportInfo /* src: GUESS (medium) */, Struct_140d271d0* stream /* src: GUESS (medium) */, unsigned int tag /* src: GUESS (low) */) {
-    int availEnd = stream->unk50;
-    stream->unk29 = 0;
-    uint32_t pos = stream->unk4C;
+    int availEnd = stream->bufferedSize;
+    stream->unusedBitCount = 0;
+    uint32_t pos = stream->bufferPosition;
     uint32_t flags = 0;
 
     if ((int)(availEnd - pos) < 2) {
         GFxStream_PopulateBuffer(stream, 2);
-        pos = stream->unk4C;
-        availEnd = stream->unk50;
+        pos = stream->bufferPosition;
+        availEnd = stream->bufferedSize;
     }
-    uint8_t* buf = (uint8_t*)stream->unk60;
+    uint8_t* buf = (uint8_t*)stream->buffer;
     uint16_t hi = buf[pos + 1];
     uint16_t ver = buf[pos] | (hi << 8);
     pos += 2;
-    stream->unk4C = pos;
+    stream->bufferPosition = pos;
 
     if (ver >= 0x10Au) {
-        stream->unk29 = 0;
+        stream->unusedBitCount = 0;
         if ((int)(availEnd - pos) < 4) {
             GFxStream_PopulateBuffer(stream, 4);
-            pos = stream->unk4C;
-            buf = (uint8_t*)stream->unk60;
-            availEnd = stream->unk50;
+            pos = stream->bufferPosition;
+            buf = (uint8_t*)stream->buffer;
+            availEnd = stream->bufferedSize;
         }
         flags = (uint32_t)buf[pos] | (((uint32_t)buf[pos + 1] | (((uint32_t)buf[pos + 2] | ((uint32_t)buf[pos + 3] << 8)) << 8)) << 8);
         pos += 4;
-        stream->unk4C = pos;
+        stream->bufferPosition = pos;
     }
 
-    stream->unk29 = 0;
+    stream->unusedBitCount = 0;
     if ((int)(availEnd - pos) < 2) {
         GFxStream_PopulateBuffer(stream, 2);
-        pos = stream->unk4C;
-        buf = (uint8_t*)stream->unk60;
+        pos = stream->bufferPosition;
+        buf = (uint8_t*)stream->buffer;
     }
     uint8_t b1 = buf[pos + 1];
     uint8_t b0 = buf[pos];
-    stream->unk4C = pos + 2;
+    stream->bufferPosition = pos + 2;
 
     unsigned long long str1;
     unsigned long long str2;
@@ -106,33 +106,33 @@ extern "C" void sub_140df6220(Struct_140df6220_a1* exportInfo /* src: GUESS (med
     uint32_t* finalData = nullptr;
 
     if (ver >= 0x36Fu) {
-        uint32_t p = stream->unk4C;
-        int rem = stream->unk50 - p;
-        stream->unk29 = 0;
+        uint32_t p = stream->bufferPosition;
+        int rem = stream->bufferedSize - p;
+        stream->unusedBitCount = 0;
         if (rem < 2) {
             GFxStream_PopulateBuffer(stream, 2);
-            p = stream->unk4C;
+            p = stream->bufferPosition;
         }
-        uint8_t* b = (uint8_t*)stream->unk60;
+        uint8_t* b = (uint8_t*)stream->buffer;
         finalSize = 0;
         uint16_t count = b[p] | (b[p + 1] << 8);
-        stream->unk4C = p + 2;
+        stream->bufferPosition = p + 2;
         if (count) {
             uint64_t prevSize = 0;
             uint64_t remCount = count;
             uint64_t savedSize = 0;
             for (;;) {
-                uint32_t swfNameRaw = stream->unk4C;
-                int rem2 = stream->unk50 - swfNameRaw;
-                stream->unk29 = 0;
+                uint32_t swfNameRaw = stream->bufferPosition;
+                int rem2 = stream->bufferedSize - swfNameRaw;
+                stream->unusedBitCount = 0;
                 if (rem2 < 4) {
                     GFxStream_PopulateBuffer(stream, 4);
-                    swfNameRaw = stream->unk4C;
+                    swfNameRaw = stream->bufferPosition;
                     prevSize = savedSize;
                 }
-                uint8_t* b2 = (uint8_t*)stream->unk60;
+                uint8_t* b2 = (uint8_t*)stream->buffer;
                 uint32_t val = (uint32_t)b2[swfNameRaw] | (((uint32_t)b2[swfNameRaw + 1] | (((uint32_t)b2[swfNameRaw + 2] | ((uint32_t)b2[swfNameRaw + 3] << 8)) << 8)) << 8);
-                stream->unk4C = swfNameRaw + 4;
+                stream->bufferPosition = swfNameRaw + 4;
                 ++curSize;
                 if (curSize >= prevSize) {
                     if (curSize >= curCap) {

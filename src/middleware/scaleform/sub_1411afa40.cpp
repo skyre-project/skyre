@@ -72,7 +72,7 @@ extern "C" long long sub_1411afa40(Struct_141196a30* readContext /* src: GUESS (
         ((void (*)(char*, const void*, unsigned int))png_calculate_crc)((char*)readContext, str_tIME, 4);
         ((void (*)(char*, const void*, unsigned int))png_calculate_crc)((char*)readContext, timeBytes, 7);
         png_write_data_a1850((char*)readContext, timeBytes, 7);
-        unsigned int e = readContext->unk238;
+        unsigned int e = readContext->crc;
         b[3] = e;
         b[0] = e >> 24;
         b[1] = e >> 16;

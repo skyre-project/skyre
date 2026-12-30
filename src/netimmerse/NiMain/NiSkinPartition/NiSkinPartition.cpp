@@ -434,36 +434,36 @@ bool NiSkinPartition::IsEqual(NiObject* object) {
                 Struct_140f07200_otherRec* otherRec = (Struct_140f07200_otherRec*)(otherData + 0x50 * i);  // src: GUESS (medium) other record
                 if (vertCount != otherRec->vertexCount)
                     break;
-                uint16_t field3A = rec->unk3A;  // src: GUESS (low) u16 field
+                uint16_t field3A = rec->triangleCount;  // src: GUESS (low) u16 field
                 if (field3A != otherRec->triangleCount)
                     break;
-                uint16_t field3C = rec->unk3C;  // src: GUESS (low) u16 field, used as count for +0x8
+                uint16_t field3C = rec->boneCount;  // src: GUESS (low) u16 field, used as count for +0x8
                 if (field3C != otherRec->boneCount)
                     break;
-                uint16_t field3E = rec->unk3E;  // src: GUESS (low) u16 field, nonzero selects +0x30 path
+                uint16_t field3E = rec->stripCount;  // src: GUESS (low) u16 field, nonzero selects +0x30 path
                 if (field3E != otherRec->stripCount)
                     break;
-                uint16_t bonesPerVertex = rec->unk40;  // src: GUESS (low) u16 field, stride for +0x10
+                uint16_t bonesPerVertex = rec->bonesPerVertex;  // src: GUESS (low) u16 field, stride for +0x10
                 if (bonesPerVertex != otherRec->bonesPerVertex)
                     break;
-                if (memcmp((const void*)rec->unk08, otherRec->bones, 2 * (size_t)field3C))
+                if (memcmp((const void*)rec->bones, otherRec->bones, 2 * (size_t)field3C))
                     break;
-                if (memcmp((const void*)rec->unk18, otherRec->vertexMap, 2 * (size_t)vertCount))
+                if (memcmp((const void*)rec->vertexMap, otherRec->vertexMap, 2 * (size_t)vertCount))
                     break;
                 size_t bytes4 = (size_t)vertCount * (size_t)bonesPerVertex;  // src: GUESS (medium) byte count of +0x10 block
-                if (memcmp((const void*)rec->unk10, otherRec->vertexWeights, 4 * bytes4))
+                if (memcmp((const void*)rec->vertexWeights, otherRec->vertexWeights, 4 * bytes4))
                     break;
                 size_t len28;  // src: GUESS (low) element count for +0x28 block
                 if (field3E) {
-                    if (memcmp((const void*)rec->unk30, otherRec->stripLengths, 2 * (size_t)field3E))
+                    if (memcmp((const void*)rec->stripLengths, otherRec->stripLengths, 2 * (size_t)field3E))
                         return 0;
                     len28 = (unsigned int)NiSkinPartition_Partition_GetStripLengthSum(rec);
                 } else {
                     len28 = 3 * (size_t)field3A;
                 }
-                if (memcmp((const void*)rec->unk28, otherRec->triangles, 2 * len28))
+                if (memcmp((const void*)rec->triangles, otherRec->triangles, 2 * len28))
                     break;
-                Opaque_140f07200_ptr20* ptr20 = (Opaque_140f07200_ptr20*)*(void**)&rec->unk20;  // src: GUESS (low) optional pointer
+                Opaque_140f07200_ptr20* ptr20 = (Opaque_140f07200_ptr20*)*(void**)&rec->boneIndices;  // src: GUESS (low) optional pointer
                 Opaque_140f07200_otherPtr20* otherPtr20 = (Opaque_140f07200_otherPtr20*)otherRec->boneIndices;  // src: GUESS (low) optional pointer
                 if ((ptr20 == nullptr) != (otherPtr20 == nullptr) || (ptr20 && memcmp(ptr20, otherPtr20, bytes4)))
                     break;

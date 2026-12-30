@@ -65,7 +65,7 @@ static_assert(offsetof(UI_listEntry__OnSale, left) == 0x0C, "UI_listEntry__OnSal
 static_assert(offsetof(UI_listEntry__OnSale, top) == 0x10, "UI_listEntry__OnSale layout");
 static_assert(offsetof(UI_listEntry__OnSale, right) == 0x14, "UI_listEntry__OnSale layout");
 static_assert(offsetof(UI_listEntry__OnSale, bottom) == 0x18, "UI_listEntry__OnSale layout");
-static_assert(offsetof(UI_listEntry__OnSale, unk20) == 0x20, "UI_listEntry__OnSale layout");
+static_assert(offsetof(UI_listEntry__OnSale, viewport) == 0x20, "UI_listEntry__OnSale layout");
 static_assert(offsetof(UI_listEntry__OnSale, unk28) == 0x28, "UI_listEntry__OnSale layout");
 static_assert(offsetof(UI_listEntry__OnSale, button3) == 0x30, "UI_listEntry__OnSale layout");
 static_assert(offsetof(UI_listEntry__OnSale, childrenBegin) == 0x38, "UI_listEntry__OnSale layout");

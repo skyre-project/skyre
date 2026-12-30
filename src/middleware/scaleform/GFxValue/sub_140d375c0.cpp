@@ -51,7 +51,7 @@ __forceinline void copy_rec58(char* d, const char* s) {
 // Copies a 0x58-byte record into this->+0xD8, allocating the slot via the MM vtable if empty.
 extern "C" __int64 sub_140d375c0(GFxEditTextCharacter* self, GFxASCharacter__GeomDataType* geomDataType) {
     __int64 result;
-    Struct_140d375c0* unkD8 = (Struct_140d375c0*)self->unkD8;
+    Struct_140d375c0* unkD8 = (Struct_140d375c0*)self->geometryData;
     if (unkD8) {
         copy_rec58((char*)unkD8, (char*)geomDataType);
         result = geomDataType->YRotation;
@@ -67,9 +67,9 @@ extern "C" __int64 sub_140d375c0(GFxEditTextCharacter* self, GFxASCharacter__Geo
             copy_rec58((char*)geomData, (char*)geomDataType);
             result = geomDataType->YRotation;
             geomData->unk50 = result;
-            self->unkD8 = geomData;
+            self->geometryData = geomData;
         } else {
-            self->unkD8 = 0;
+            self->geometryData = 0;
         }
     }
     return result;

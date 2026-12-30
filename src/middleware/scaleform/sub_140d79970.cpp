@@ -5,24 +5,24 @@ extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140d79970(Struct_140d271d0* self) {
-    unsigned char bc = self->unk29;
+    unsigned char bc = self->unusedBitCount;
     if (bc) {
-        unsigned int bufferedByte = self->unk28;
+        unsigned int bufferedByte = self->unusedBits;
         unsigned char bitsRemaining = bc - 1;
-        self->unk29 = bitsRemaining;
-        self->unk28 = bufferedByte & ((1u << bitsRemaining) - 1);
+        self->unusedBitCount = bitsRemaining;
+        self->unusedBits = bufferedByte & ((1u << bitsRemaining) - 1);
         return bufferedByte >> bitsRemaining;
     }
-    unsigned int pos = self->unk4C;
-    int avail = self->unk50 - (int)pos;
-    self->unk29 = 0;
+    unsigned int pos = self->bufferPosition;
+    int avail = self->bufferedSize - (int)pos;
+    self->unusedBitCount = 0;
     if (avail < 1) {
         GFxStream_PopulateBuffer(self, 1);
-        pos = self->unk4C;
+        pos = self->bufferPosition;
     }
-    unsigned int bitValue = *(unsigned char*)(pos + (char*)self->unk60);
-    self->unk4C = pos + 1;
-    self->unk29 = 7;
-    self->unk28 = bitValue & 0x7F;
+    unsigned int bitValue = *(unsigned char*)(pos + (char*)self->buffer);
+    self->bufferPosition = pos + 1;
+    self->unusedBitCount = 7;
+    self->unusedBits = bitValue & 0x7F;
     return bitValue >> 7;
 }

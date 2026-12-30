@@ -36,18 +36,18 @@ extern "C" void sub_140dd9ac0(Struct_140dd9ac0_a1* self, Struct_140d271d0* objec
         if (tagType == 7) {
             unk00 = 8;
         } else {
-            unsigned unk4C = object->unk4C;
-            int bytesAvailable = object->unk50 - (int)unk4C;
-            object->unk29 = 0;
+            unsigned unk4C = object->bufferPosition;
+            int bytesAvailable = object->bufferedSize - (int)unk4C;
+            object->unusedBitCount = 0;
             if (bytesAvailable < 2) {
                 GFxStream_PopulateBuffer(object, 2);
-                unk4C = object->unk4C;
+                unk4C = object->bufferPosition;
             }
-            char* unk60 = (char*)object->unk60;
+            char* unk60 = (char*)object->buffer;
             bytesLeft -= 2;
             int highByte = (unsigned)(unsigned char)unk60[unk4C + 1] << 8;
             int lowByte = (unsigned char)unk60[unk4C];
-            object->unk4C = unk4C + 2;
+            object->bufferPosition = unk4C + 2;
             unk00 = lowByte | highByte;
         }
         self->Conditions = unk00;

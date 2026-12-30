@@ -38,7 +38,7 @@ char BSPathBuilder::BuildHighLevelPath(int* start /* src: GUESS (medium) */, cha
             NullPathBuilderTracker* logCtx = (NullPathBuilderTracker*)(this->GetNullPathTracker());  // src: GUESS (medium)
             IPathBuilderTracker_Message(logCtx, str_StartAndGoalAreOnDifferentNavmeshes);
             if (this->BuildNavMeshInfoPath((long long)start, (long long)goal)) {
-                int goalValue = this->solution->unk80;  // src: GUESS (low)
+                int goalValue = this->solution->virtualNodeCount;  // src: GUESS (low)
                 NullPathBuilderTracker* successCtx = (NullPathBuilderTracker*)this->GetNullPathTracker();  // src: GUESS (medium)
                 successCtx->Message((long long)str_NavmeshInfoSearchSucceededAndReturnedD, goalValue);
                 return 1;

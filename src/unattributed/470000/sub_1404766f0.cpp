@@ -26,10 +26,10 @@ extern "C" long long sub_1404766f0(void) {
     unsigned hash;  // src: GUESS (medium) CRC32 of DAT_1431ec870 used as bucket hash
     long long vfuncResult;  // src: GUESS (medium) result of vfunc chain on found value
     BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_kProcedureKeepAnEyeOnParamTypes_ProcedureTypeName);
-    char* bucketTable = (char*)self->unk1820;  // src: GUESS (medium) bucket array at +0x1820
+    char* bucketTable = (char*)self->buckets;  // src: GUESS (medium) bucket array at +0x1820
     if (bucketTable) {
         // bucket count is a power of two at +0xc, so subtracting 1 gives the mask
-        unsigned long long bucketIndex = (unsigned long long)hash & (unsigned long long)(self->unk0C - 1);  // src: GUESS (medium)
+        unsigned long long bucketIndex = (unsigned long long)hash & (unsigned long long)(self->bucketCount - 1);  // src: GUESS (medium)
         bucketIndex = 3 * bucketIndex;
         if (*(void**)(bucketTable + bucketIndex * 8 + 0x10)) {
             Struct_1404766f0_entry* entry = (Struct_1404766f0_entry*)(bucketTable + bucketIndex * 8);  // src: GUESS (medium) chained node, key at +0, value at +8, next at +0x10
@@ -38,7 +38,7 @@ extern "C" long long sub_1404766f0(void) {
                 if (entry->unk00 == (unsigned long long)vfuncResult)
                     goto found;
                 entry = entry->next;
-            } while ((char*)entry != (char*)self->unk18);
+            } while ((char*)entry != (char*)self->endMarker);
             return vfuncResult;  // src: GUESS (low)
         found: {
             long long valueObj = entry->valueObj;  // src: GUESS (medium) object whose vtable is called

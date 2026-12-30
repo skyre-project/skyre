@@ -46,14 +46,14 @@ extern "C" char* sub_140e004d0(GFxTextFormatRecord* self /* src: GUESS (low) */,
 
     if (nameLen == 0xFFFFFFFFFFFFFFFFULL)
         len = crt_wcslen(name);
-    if ((self->unk42 & 0x800) != 0) {
+    if ((self->presentMask & 0x800) != 0) {
         // cached name is stale if length differs or any character differs
-        if (GString_GetLength(&self->unk08) == len) {
+        if (GString_GetLength(&self->fontList) == len) {
             charIdx = 0;
             if (!len)
                 goto L12;
             while (1) {
-                prevChar = G_towlower(((Struct_140e004d0_charIdx*)((char*)charIdx + (self->unk08 & 0xFFFFFFFFFFFFFFFCULL)))->chars);
+                prevChar = G_towlower(((Struct_140e004d0_charIdx*)((char*)charIdx + (self->fontList & 0xFFFFFFFFFFFFFFFCULL)))->chars);
                 if (prevChar != G_towlower(name[charIdx]))
                     break;
                 if (++charIdx >= len)
@@ -61,23 +61,23 @@ extern "C" char* sub_140e004d0(GFxTextFormatRecord* self /* src: GUESS (low) */,
             }
         }
         // drop the old handle and clear the 0x800 flag
-        oldHandle = (Struct_140d4fb80*)self->unk30;
+        oldHandle = (Struct_140d4fb80*)self->fontHandle;
         if (oldHandle)
             GFxFontHandle_Release(oldHandle);
-        self->unk30 = 0;
-        self->unk42 &= 0xF7FF;
+        self->fontHandle = 0;
+        self->presentMask &= 0xF7FF;
     }
 L12:
-    GString_Clear(&self->unk08);
-    GString_AppendString_fde30(&self->unk08, name, len);
-    handle = self->unk08;
-    self->unk42 |= 4;
+    GString_Clear(&self->fontList);
+    GString_AppendString_fde30(&self->fontList, name, len);
+    handle = self->fontList;
+    self->presentMask |= 4;
     commaPos = crt_strchr_a97e0((char*)((handle & 0xFFFFFFFFFFFFFFFCULL) + 0xC), 0x2C);  // src: GUESS (low)
-    flags = self->unk42;
+    flags = self->presentMask;
     flagsSet = flags | 0x1000;
     flagsClr = flags & 0xEFFF;
     if (!commaPos)
         flagsClr = flagsSet;
-    self->unk42 = flagsClr;
+    self->presentMask = flagsClr;
     return commaPos;  // src: GUESS (low)
 }

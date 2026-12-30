@@ -23,13 +23,13 @@ static_assert(sizeof(Struct_1415ea740_self) == 0xF0, "Struct_1415ea740_self layo
 }
 
 extern "C" void sub_1415ea740(DescriptionBox* self) {
-    int cur = self->unkC8;
+    int cur = self->scrollIndex;
     int next = (cur - 1 >= 0) ? (cur - 1) : 0;
     if (next != cur) {
-        self->unkEC = 1;
-        self->unkC8 = next;
-        float start = self->unkA8;
-        float target = (float)next * ((*(float*)&self->unkC4));
+        self->canScrollDown = 1;
+        self->scrollIndex = next;
+        float start = self->scrollOffset;
+        float target = (float)next * ((*(float*)&self->scrollStep));
         float dur = 0.35f;
         float curVal;
         if (start == target) {
@@ -38,11 +38,11 @@ extern "C" void sub_1415ea740(DescriptionBox* self) {
         } else {
             curVal = start;
         }
-        self->unkA8 = curVal;
-        self->unkAC = start;
-        *(float*)&self->unkB0 = target;
-        *(float*)&self->unkB8 = dur;
-        self->unkB4 = 1;
-        *(uint64_t*)&self->unkBC = 0;
+        self->scrollOffset = curVal;
+        self->scrollFrom = start;
+        *(float*)&self->scrollTo = target;
+        *(float*)&self->scrollDuration = dur;
+        self->scrollCurve = 1;
+        *(uint64_t*)&self->scrollElapsed = 0;
     }
 }

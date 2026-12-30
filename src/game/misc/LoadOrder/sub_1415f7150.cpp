@@ -5,9 +5,9 @@
 extern "C" long long LoadOrderBox_SwapLastTwoEntries(LoadOrderBox* p);  // 141602c20
 
 extern "C" long long sub_1415f7150(LoadOrder* self) {
-    self->unk70 = 0;
+    self->focusedPart = 0;
     LoadOrderBox* inner = self->loadOrderBox;  // src: GUESS (low) (pointer at +0x68 passed to both callees)
-    if (self->unk88)
+    if (self->isMovingEntry)
         return LoadOrderBox_SwapLastTwoEntries(inner);
     inner->UpdateFocusIndex();
     // tail-call to LoadOrder::RefreshModStateTags

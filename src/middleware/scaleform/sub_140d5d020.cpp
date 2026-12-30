@@ -22,7 +22,7 @@ struct Ev {
 }
 
 extern "C" void sub_140d5d020(GFxSprite* self, char nextFrame) {
-    if ((*(unsigned char*)&self->unkE8 & 0xc) == 0 && (self->Flags & 0x100) == 0 &&
+    if ((*(unsigned char*)&self->stateFlags & 0xc) == 0 && (self->Flags & 0x100) == 0 &&
         self->Depth >= -1) {
         ++self->RefCount;
         if (self->pRoot->MouseCursorCount)
@@ -46,7 +46,7 @@ extern "C" void sub_140d5d020(GFxSprite* self, char nextFrame) {
                 unsigned frameCount = self->pDef->vtbl->GetFrameCount(self->pDef);
                 if (unk20 >= frameCount || self->CurrentFrame < unk20) {
                     if (self->CurrentFrame >= frameCount) {
-                        self->unk348 |= 2;
+                        self->frameFlags |= 2;
                         self->CurrentFrame = 0;
                         if (frameCount <= 1) {
                             ((void (*)(void*, int))self->vtbl->vf52)(self, 1);

@@ -19,8 +19,8 @@ __forceinline ui::Action<LoadOrder> Run(void (*method)(LoadOrder*), LoadOrder* p
 // shown while the player moves a mod to another place (Done, Cancel).
 void LoadOrder::FillBottomBars() {
     SKD_FN(1415f7330);
-    UI_bottomBar* bar = (UI_bottomBar*)this->unk58;  // src: GUESS (high)
-    UI_bottomBar* movingBar = this->unkA8;  // src: GUESS (medium)
+    UI_bottomBar* bar = (UI_bottomBar*)this->bottomBar;  // src: GUESS (high)
+    UI_bottomBar* movingBar = this->movingBottomBar;  // src: GUESS (medium)
     Sizing_mpSizer_DeleteAllChildren(bar);
     Sizing_mpSizer_DeleteAllChildren(movingBar);
 

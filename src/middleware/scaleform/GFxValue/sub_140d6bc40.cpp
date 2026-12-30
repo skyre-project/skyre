@@ -149,9 +149,9 @@ extern "C" char sub_140d6bc40(GASArrayCtorFunction* object /* src: GUESS (low) *
         }
     }
     constructorFrame = 0;
-    int result = arrayObject->unk10;
+    int result = arrayObject->refCount;
     if ((result & 0x3FFFFFF) != 0) {
-        arrayObject->unk10 = result - 1;
+        arrayObject->refCount = result - 1;
         GRefCountBaseGC_323_ReleaseInternal((char*)arrayObject);
     }
     return result;

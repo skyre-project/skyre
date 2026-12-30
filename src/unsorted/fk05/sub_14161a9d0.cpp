@@ -51,149 +51,149 @@ __forceinline void SetFocusItem(void* item, bool focus) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14161a9d0(UI_ScrollingList* self, int newIndex /* src: GUESS (low) */) {
-    void** begin = ((void**)self->unkA0);
-    void** end = ((void**)self->unkA8);
+    void** begin = ((void**)self->entriesBegin);
+    void** end = ((void**)self->entriesEnd);
     size_t count = end - begin;
     if (!count)
         return;
 
-    int curIdx = self->unk80;
+    int curIdx = self->selectedIndex;
     bool clamped = false;
     if ((size_t)(int64_t)curIdx >= count) {
         curIdx = count - 1;
         clamped = true;
-        self->unk80 = curIdx;
+        self->selectedIndex = curIdx;
     }
 
-    if (!self->unk9A) {
+    if (!self->isStepping) {
         if (newIndex != curIdx || clamped) {
-            SetFocusItem((((void**)self->unkA0))[curIdx], false);
-            uint8_t flag98 = self->unk98;
+            SetFocusItem((((void**)self->entriesBegin))[curIdx], false);
+            uint8_t flag98 = self->isTileList;
             if (!flag98) {
-                I_ScrollingList_SetItemComponentMode(&self->unkD0, (self->unk80), 0);
-                flag98 = self->unk98;
+                I_ScrollingList_SetItemComponentMode(&self->entryButtons, (self->selectedIndex), 0);
+                flag98 = self->isTileList;
             }
-            self->unk80 = newIndex;
-            int rel = newIndex - (self->unk78);
+            self->selectedIndex = newIndex;
+            int rel = newIndex - (self->firstVisibleIndex);
             int span = flag98 ? 5 : 1;
-            self->unk7C = rel;
+            self->selectedColumn = rel;
             if (rel < 0) {
                 do {
                     rel += span;
                 } while (rel < 0);
-                self->unk7C = rel;
+                self->selectedColumn = rel;
             }
             if (rel >= span) {
                 do {
                     rel -= span;
                 } while (rel >= span);
-                self->unk7C = rel;
+                self->selectedColumn = rel;
             }
             if (!flag98) {
-                self->unk78 = newIndex - rel;
-                I_ScrollingList_SetItemComponentMode(&self->unkD0, newIndex, 1);
+                self->firstVisibleIndex = newIndex - rel;
+                I_ScrollingList_SetItemComponentMode(&self->entryButtons, newIndex, 1);
             }
-            if (self->unk99) {
-                SetFocusItem((((void**)self->unkA0))[self->unk80], true);
+            if (self->isFocused) {
+                SetFocusItem((((void**)self->entriesBegin))[self->selectedIndex], true);
             }
-            if (!self->unk98) {
-                float target = self->unk90 - (float)((*(int*)&self->unk78) - 1) * self->unk58;
-                StartInterp((Interp*)(&self->unk5C), target, 0.25f);
+            if (!self->isTileList) {
+                float target = self->scrollBase - (float)((*(int*)&self->firstVisibleIndex) - 1) * self->itemSpacing;
+                StartInterp((Interp*)(&self->scrollOffset), target, 0.25f);
             }
         }
     } else {
         if (newIndex != curIdx || clamped) {
-            void** arr = ((void**)self->unkA0);
-            int n = ((void**)self->unkA8) - arr;
+            void** arr = ((void**)self->entriesBegin);
+            int n = ((void**)self->entriesEnd) - arr;
             SetFocusItem(arr[curIdx], false);
             if (n > 5) {
                 if (newIndex >= n) {
-                    (*(int*)&self->unk78) -= n;
+                    (*(int*)&self->firstVisibleIndex) -= n;
                     newIndex -= n;
-                    size_t sz = ((void**)self->unkA8) - ((void**)self->unkA0);
-                    float delta = (float)sz * self->unk58;
-                    self->unk5C += delta;
-                    self->unk60 += delta;
-                    self->unk64 += delta;
+                    size_t sz = ((void**)self->entriesEnd) - ((void**)self->entriesBegin);
+                    float delta = (float)sz * self->itemSpacing;
+                    self->scrollOffset += delta;
+                    self->scrollFrom += delta;
+                    self->scrollTo += delta;
                 }
                 if (newIndex < 0) {
                 wrap_neg:
-                    (*(int*)&self->unk78) += n;
+                    (*(int*)&self->firstVisibleIndex) += n;
                     newIndex += n;
-                    size_t sz = ((void**)self->unkA8) - ((void**)self->unkA0);
-                    float delta = (float)sz * self->unk58;
-                    self->unk5C -= delta;
-                    float offsetBase = self->unk60 - delta;
-                    self->unk64 -= delta;
-                    self->unk60 = offsetBase;
+                    size_t sz = ((void**)self->entriesEnd) - ((void**)self->entriesBegin);
+                    float delta = (float)sz * self->itemSpacing;
+                    self->scrollOffset -= delta;
+                    float offsetBase = self->scrollFrom - delta;
+                    self->scrollTo -= delta;
+                    self->scrollFrom = offsetBase;
                 }
             } else {
                 if (newIndex >= n) {
-                    if (self->unk98) {
+                    if (self->isTileList) {
                         newIndex = n - 1;
-                        self->unk78 = 0;
-                        self->unk7C = newIndex;
+                        self->firstVisibleIndex = 0;
+                        self->selectedColumn = newIndex;
                     } else {
-                        (*(int*)&self->unk78) -= n;
+                        (*(int*)&self->firstVisibleIndex) -= n;
                         newIndex -= n;
-                        size_t sz = ((void**)self->unkA8) - ((void**)self->unkA0);
-                        float delta = (float)sz * self->unk58;
-                        self->unk5C += delta;
-                        self->unk60 += delta;
-                        self->unk64 += delta;
+                        size_t sz = ((void**)self->entriesEnd) - ((void**)self->entriesBegin);
+                        float delta = (float)sz * self->itemSpacing;
+                        self->scrollOffset += delta;
+                        self->scrollFrom += delta;
+                        self->scrollTo += delta;
                     }
                 }
                 if (newIndex < 0) {
-                    if (!self->unk98)
+                    if (!self->isTileList)
                         goto wrap_neg;
                     newIndex = 0;
-                    *(uint64_t*)&self->unk78 = 0;
+                    *(uint64_t*)&self->firstVisibleIndex = 0;
                 }
             }
-            if (self->unk99) {
+            if (self->isFocused) {
                 SendMarketplaceEvent_c1cc0(3, "UIMenuFocus", nullptr, nullptr);
             }
-            uint8_t flag98 = self->unk98;
+            uint8_t flag98 = self->isTileList;
             if (!flag98) {
-                I_ScrollingList_SetItemComponentMode(&self->unkD0, (self->unk80), 0);
-                flag98 = self->unk98;
+                I_ScrollingList_SetItemComponentMode(&self->entryButtons, (self->selectedIndex), 0);
+                flag98 = self->isTileList;
             }
-            self->unk80 = newIndex;
+            self->selectedIndex = newIndex;
             if (!flag98) {
-                I_ScrollingList_SetItemComponentMode(&self->unkD0, newIndex, 1);
-                newIndex = self->unk80;
+                I_ScrollingList_SetItemComponentMode(&self->entryButtons, newIndex, 1);
+                newIndex = self->selectedIndex;
             }
-            if (self->unk99) {
-                SetFocusItem((((void**)self->unkA0))[newIndex], true);
-                newIndex = self->unk80;
+            if (self->isFocused) {
+                SetFocusItem((((void**)self->entriesBegin))[newIndex], true);
+                newIndex = self->selectedIndex;
             }
-            float step = self->unk58;
-            float basePos = self->unk90;
-            float pos = (float)newIndex * step + self->unk64 + basePos;
+            float step = self->itemSpacing;
+            float basePos = self->scrollBase;
+            float pos = (float)newIndex * step + self->scrollTo + basePos;
             if (pos <= 0.0f) {
-                int idx = self->unk98 ? (newIndex - 1) : ((self->unk78) - 1);
+                int idx = self->isTileList ? (newIndex - 1) : ((self->firstVisibleIndex) - 1);
                 float target = basePos - (float)idx * step;
-                StartInterp((Interp*)(&self->unk5C), target, 0.25f);
+                StartInterp((Interp*)(&self->scrollOffset), target, 0.25f);
             }
             if (pos >= 3840.0f) {
-                float b = self->unk90;
-                float s = self->unk58;
-                int idx = self->unk98 ? (self->unk80 - 5) : ((self->unk78) - 1);
+                float b = self->scrollBase;
+                float s = self->itemSpacing;
+                int idx = self->isTileList ? (self->selectedIndex - 5) : ((self->firstVisibleIndex) - 1);
                 float target = b - (float)idx * s;
-                StartInterp((Interp*)(&self->unk5C), target, 0.25f);
+                StartInterp((Interp*)(&self->scrollOffset), target, 0.25f);
             }
         }
     }
 
     // the alpha interpolator sits at +0x70 inside the fade objects (retail: movss xmm2,[rax+0x70], rax = [rbx+0xf0])
-    Interp* fade0 = (Interp*)((char*)self->unkF0 + 0x70);
-    float alpha0 = self->unk99 ? 1.0f : 0.25f;
+    Interp* fade0 = (Interp*)((char*)self->leftArrow + 0x70);
+    float alpha0 = self->isFocused ? 1.0f : 0.25f;
     if (alpha0 != fade0->target) {
         StartInterp(fade0, alpha0, 0.25f);
     }
 
-    Interp* fade1 = (Interp*)((char*)self->unkF8 + 0x70);
-    float alpha1 = self->unk99 ? 1.0f : 0.25f;
+    Interp* fade1 = (Interp*)((char*)self->rightArrow + 0x70);
+    float alpha1 = self->isFocused ? 1.0f : 0.25f;
     if (alpha1 != fade1->target) {
         StartInterp(fade1, alpha1, 0.25f);
     }

@@ -53,7 +53,7 @@ __int64 UI_element::RemovePointerFromArray(void* item /* src: GUESS (medium) */)
 // Stores a2 at a1+0x20 and calls vfunc +0x50 with a2 on each element in vector at a1+0x38.
 void UI_element::sub_1415e7590(uint64_t value /* src: GUESS (medium) */) {
     SKD_FN(1415e7590);
-    this->unk20 = value;
+    this->viewport = value;
     int index = 0;  // src: GUESS (high)
     s64 count = (s64)(this->childrenEnd - (u64)this->childrenBegin) >> 3;  // src: GUESS (medium)
     if (count) {
@@ -75,7 +75,7 @@ void UI_element::SetParent(char* parent__p /* src: GUESS (high) */) {
     UI_element* self = this;
     if (parent == 0) {
         this->button3 = nullptr;
-        *(void**)&this->unk20 = g_MenuManager_UpdateViewportLayout_vector_4;
+        *(void**)&this->viewport = g_MenuManager_UpdateViewportLayout_vector_4;
         return;
     }
     *(char**)&this->button3 = (char*)parent;
@@ -83,13 +83,13 @@ void UI_element::SetParent(char* parent__p /* src: GUESS (high) */) {
     if ((long long*)parent->childrenCapacityEnd != cur) {
         *cur = (long long)self;
         parent->childrenEnd = (long long)parent->childrenEnd + 8;
-        *(long long*)&this->unk20 = (*(long long*)&this->button3->unk20);
+        *(long long*)&this->viewport = (*(long long*)&this->button3->unk20);
         return;
     }
     // Vector is full: grow path takes the node by address.
     UI_element* local = self;  // src: GUESS (low) temp holding node for the grow call
     std_vector_void_Reallocate_insert_2cb60(&parent->childrenBegin, cur, &local);
-    *(long long*)&this->unk20 = (*(long long*)&this->button3->unk20);
+    *(long long*)&this->viewport = (*(long long*)&this->button3->unk20);
 }
 
 // sub_1415e7780  name: HitTestRectChildren  // src: GUESS (confidence: low) (rect bounds check on point, then reverse child walk calling vtable+0x20 hit test, writes owner/index)

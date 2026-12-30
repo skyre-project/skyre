@@ -8,11 +8,11 @@ extern "C" unsigned int sub_140d66180(GFxSprite* self, GFxSprite* maskSprite /* 
     if (self->pMaskCharacter && !((bool (*)(void*))self->vtbl->vf2D)(self) && self->pMaskCharacter) {
         GFxSprite_SetMask(self, 0);
     }
-    unsigned int v = self->unkE8;
+    unsigned int v = self->stateFlags;
     unsigned int result = v & 0xFFFF7FFFu;
     self->pMaskCharacter = maskSprite;
     unsigned int n = v | 0x8000u;
     if (!maskSprite) n = result;
-    self->unkE8 = n;
+    self->stateFlags = n;
     return result;
 }

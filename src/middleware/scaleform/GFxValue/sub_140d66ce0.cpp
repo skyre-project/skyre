@@ -144,12 +144,12 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
             break;
         case 0x1c: {
             bool r = GASValue_ToBool(newVal, getRoot((char*)self));
-            unsigned char b = self->unk348;
+            unsigned char b = self->frameFlags;
             if (r)
                 b |= 0x20;
             else
                 b &= 0xdf;
-            self->unk348 = b;
+            self->frameFlags = b;
             break;
         }
         case 0x21:
@@ -228,10 +228,10 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
                 break;
             }
             bool r = GASValue_ToBool(newVal, getRoot((char*)self));
-            unsigned v = self->unkE8 & 0xfffff7ffu;
+            unsigned v = self->stateFlags & 0xfffff7ffu;
             if (r)
-                v = self->unkE8 | 0x800u;
-            self->unkE8 = v;
+                v = self->stateFlags | 0x800u;
+            self->stateFlags = v;
             break;
         }
         default:

@@ -16,18 +16,18 @@ struct Struct_14130a390 {
     unsigned char _pad_20[0xC0];
     void* unkE0;                              // E0
     unsigned char _pad_E8[0x8];
-    unsigned char unkF0[48];                  // F0
+    unsigned char jobBuffers[48];             // F0  // src: GUESS (confidence: low) (two vectors inside the job queue, destroyed together)
     void* unk120;                             // 120
     unsigned char _pad_128[0x20];
-    void* unk148;                             // 148
-    unsigned char unk150[8];                  // 150
+    void* releaseArgument;                    // 148  // src: GUESS (confidence: low) (passed to the release function, then cleared)
+    unsigned char releaseFunction[8];         // 150  // src: GUESS (confidence: medium) (function called on the kept pointer at destruction)
 };
 
 static_assert(sizeof(Struct_14130a390) == 0x158, "Struct_14130a390 layout");
 static_assert(offsetof(Struct_14130a390, unk00) == 0x00, "Struct_14130a390 layout");
 static_assert(offsetof(Struct_14130a390, unk18) == 0x18, "Struct_14130a390 layout");
 static_assert(offsetof(Struct_14130a390, unkE0) == 0xE0, "Struct_14130a390 layout");
-static_assert(offsetof(Struct_14130a390, unkF0) == 0xF0, "Struct_14130a390 layout");
+static_assert(offsetof(Struct_14130a390, jobBuffers) == 0xF0, "Struct_14130a390 layout");
 static_assert(offsetof(Struct_14130a390, unk120) == 0x120, "Struct_14130a390 layout");
-static_assert(offsetof(Struct_14130a390, unk148) == 0x148, "Struct_14130a390 layout");
-static_assert(offsetof(Struct_14130a390, unk150) == 0x150, "Struct_14130a390 layout");
+static_assert(offsetof(Struct_14130a390, releaseArgument) == 0x148, "Struct_14130a390 layout");
+static_assert(offsetof(Struct_14130a390, releaseFunction) == 0x150, "Struct_14130a390 layout");

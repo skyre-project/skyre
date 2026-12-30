@@ -72,7 +72,7 @@ extern "C" char DAT_141a3fd60[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e6dd20(GFxFontCacheManagerImpl* self) {
     GFxFontCacheManagerImpl_Clear(self);
-    GLock_dtor((LPCRITICAL_SECTION)&self->unkEB0);  // retail: lea rcx,[rdi+0xeb0]
+    GLock_dtor((LPCRITICAL_SECTION)&self->lock);  // retail: lea rcx,[rdi+0xeb0]
     GArrayPagedBase_ClearAndRelease_25250((unsigned long long*)&self->TmpShape2_Paths_Size);
     GArrayPagedBase_ClearAndRelease_251c0((unsigned long long*)&self->TmpShape2_Vertices_Size);
     GArrayPagedBase_ClearAndRelease_25250((unsigned long long*)&self->TmpShape1_Paths_Size);
@@ -118,7 +118,7 @@ extern "C" void* sub_140e6dd20(GFxFontCacheManagerImpl* self) {
         ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, self->KnownFonts);
         self->KnownFonts = 0;
     }
-    GFxGlyphRasterCache_dtor(&self->unk90);
+    GFxGlyphRasterCache_dtor(&self->glyphRasterCache);
     Struct_140e6dd20_v12* unk58 = (Struct_140e6dd20_v12*)self->BatchPackageStorage;
     if (unk58) {
         void* unkFE0;

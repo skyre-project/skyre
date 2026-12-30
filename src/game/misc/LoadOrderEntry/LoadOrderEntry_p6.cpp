@@ -46,9 +46,9 @@ __forceinline void Release(Struct_141620170_texture* texture) {
 
 // The colour keeps its red, green and blue.
 __forceinline void SetAlpha(UI_Text* text, unsigned char alpha) {
-    if ((unsigned char)(text->unk98 >> 24) != alpha) {
+    if ((unsigned char)(text->textColor >> 24) != alpha) {
         ui::DropLayout(text);
-        text->unk98 = (text->unk98 & 0x00FFFFFFu) | ((unsigned)alpha << 24);
+        text->textColor = (text->textColor & 0x00FFFFFFu) | ((unsigned)alpha << 24);
     }
 }
 

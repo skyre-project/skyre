@@ -36,10 +36,10 @@ static_assert(sizeof(Struct_140df1ac0_v4) == 0x18, "Struct_140df1ac0_v4 layout")
 extern "C" void sub_140df1ac0(GFxMeshCache* self, GFxShapeBase* shape) {
     GFxShapeBase* p = shape;
     EnterCriticalSection((LPCRITICAL_SECTION)&self->unkB8);
-    Struct_140df1ac0_v4* unk28 = (Struct_140df1ac0_v4*)p->unk28;
+    Struct_140df1ac0_v4* unk28 = (Struct_140df1ac0_v4*)p->cachedMeshSets;
     if (unk28) {
-        p->unk28 = 0;
-        p->unk20 = 0;
+        p->cachedMeshSets = 0;
+        p->meshCache = 0;
         unk28->owner = 0;
         unk28->next = self->unkA8;
         unk28->prev = &self->unkA8;

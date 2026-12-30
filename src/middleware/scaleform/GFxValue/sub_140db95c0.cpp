@@ -47,9 +47,9 @@ extern "C" char sub_140db95c0(long long* stringContext /* src: GUESS (medium) */
     (*(void (**)(void*, void*, char*, unsigned char*, unsigned char*))(objectVtable + 0x50))(pobj, stringContext, (char*)&globalContext->unk298, value, &flag);
     GASValue_dtor((char*)out);
     if (arrayObject) {
-        int unk10 = arrayObject->unk10;
+        int unk10 = arrayObject->refCount;
         if ((unk10 & 0x3FFFFFF) != 0) {
-            arrayObject->unk10 = unk10 - 1;
+            arrayObject->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)arrayObject);
         }
     }

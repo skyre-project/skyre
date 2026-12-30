@@ -9,15 +9,15 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* sub_1412ad760(void* a1, char flags /* src: GUESS (medium) */) {
     Struct_1412817b0* self = (Struct_1412817b0*)a1;
     try {
-        void (*f0)(void*) = *(void (**)(void*))(&self->unk88);
+        void (*f0)(void*) = *(void (**)(void*))(&self->answerDeleter);
         if (f0)
-            f0(self->unk80);
-        self->unk80 = 0;
+            f0(self->answer);
+        self->answer = 0;
 
-        void (*f1)(void*) = *(void (**)(void*))(&self->unk10);
+        void (*f1)(void*) = *(void (**)(void*))(&self->functionDeleter);
         if (f1)
-            f1(self->unk08);
-        self->unk08 = 0;
+            f1(self->function);
+        self->function = 0;
 
         if ((flags & 1) != 0)
             ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x1e20);

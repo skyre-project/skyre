@@ -59,28 +59,28 @@ extern "C" void sub_140d0be80(GASValue* dst, GASValue* src) {
         ((unsigned char*)dst)[8] = ((unsigned char*)src)[8];
         return;
     case 3:
-        *(long long*)(char**)&dst->unk08 = (long long)src->unk08;
+        *(long long*)(char**)&dst->payload = (long long)src->payload;
         return;
     case 4:
-        *(int*)(char**)&dst->unk08 = *(int*)&src->unk08;
+        *(int*)(char**)&dst->payload = *(int*)&src->payload;
         return;
     case 5:
     case 0xb: {
-        Struct_140d0be80_o* o = (Struct_140d0be80_o*)src->unk08;
-        dst->unk08 = (char*)o;
+        Struct_140d0be80_o* o = (Struct_140d0be80_o*)src->payload;
+        dst->payload = (char*)o;
         *(int*)&o->refCount += 1;
         return;
     }
     case 6: {
-        Struct_140d0be80_o* o = (Struct_140d0be80_o*)src->unk08;
-        void** slot = (void**)(char**)&dst->unk08;
+        Struct_140d0be80_o* o = (Struct_140d0be80_o*)src->payload;
+        void** slot = (void**)(char**)&dst->payload;
         if (o == 0) {
             *slot = 0;
             return;
         }
         typedef int (*KindFn)(void*);
         if (((KindFn)((void**)o->objectInterface)[2])(&o->objectInterface) != 0x17) {
-            o = (Struct_140d0be80_o*)src->unk08;
+            o = (Struct_140d0be80_o*)src->payload;
             *slot = o;
             MaskedInc((char*)o);
             return;
@@ -92,12 +92,12 @@ extern "C" void sub_140d0be80(GASValue* dst, GASValue* src) {
             unsigned char fl;
         } tmp;
         typedef long long* (*ResFn)(void*, void*);
-        Struct_140d0be80_r* r = (Struct_140d0be80_r*)((ResFn)((void**)((Struct_140d0be80_unk08*)src->unk08)->objectInterface)[12])(&((Struct_140d0be80_unk08*)src->unk08)->objectInterface, &tmp);
+        Struct_140d0be80_r* r = (Struct_140d0be80_r*)((ResFn)((void**)((Struct_140d0be80_unk08*)src->payload)->objectInterface)[12])(&((Struct_140d0be80_unk08*)src->payload)->objectInterface, &tmp);
         ((unsigned char*)dst)[0x18] = 0;
         char* a = (char*)r->function;
         *slot = a;
         if (a) MaskedInc(a);
-        dst->unk10 = 0;
+        dst->localFrame = 0;
         if (r->localFrame != 0) GASFunctionRefBase_SetLocalFrame(slot, (void*)r->localFrame, r->isWeakFrame & 1);
         if ((tmp.fl & 2) == 0 && tmp.a != 0 && (tmp.a->refCount & 0x3ffffffu) != 0) {
             tmp.a->refCount -= 1;
@@ -111,25 +111,25 @@ extern "C" void sub_140d0be80(GASValue* dst, GASValue* src) {
         return;
     }
     case 7: {
-        int* p = (int*)src->unk08;
-        *(int**)(char**)&dst->unk08 = p;
+        int* p = (int*)src->payload;
+        *(int**)(char**)&dst->payload = p;
         if (p) *p += 1;
         return;
     }
     case 8:
     case 0xc: {
         ((unsigned char*)dst)[0x18] = 0;
-        char* o = (char*)src->unk08;
-        dst->unk08 = o;
+        char* o = (char*)src->payload;
+        dst->payload = o;
         if (o) MaskedInc(o);
-        dst->unk10 = 0;
-        if (src->unk10 != nullptr)
-            GASFunctionRefBase_SetLocalFrame((char**)&dst->unk08, src->unk10, src->unk18 & 1);
+        dst->localFrame = 0;
+        if (src->localFrame != nullptr)
+            GASFunctionRefBase_SetLocalFrame((char**)&dst->payload, src->localFrame, src->weakFlags & 1);
         return;
     }
     case 9: {
-        char* o = (char*)src->unk08;
-        dst->unk08 = o;
+        char* o = (char*)src->payload;
+        dst->payload = o;
         MaskedInc(o);
         return;
     }

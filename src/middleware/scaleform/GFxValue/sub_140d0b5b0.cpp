@@ -27,17 +27,17 @@ extern "C" char sub_140d0b5b0(GASValue* self, GRefCountCollector_323* prcc) {
     unsigned char tag = self->T;
     Struct_140d0b5b0_v4* unk08;
     if (tag == 8) {
-        GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk08, (char*)prcc);
+        GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->payload, (char*)prcc);
         return tag;
     }
     if (tag == 6) {
-        unk08 = (Struct_140d0b5b0_v4*)self->unk08;
+        unk08 = (Struct_140d0b5b0_v4*)self->payload;
         if (!unk08)
             return tag;
     } else {
         if (tag != 9)
             return tag;
-        unk08 = (Struct_140d0b5b0_v4*)self->unk08;
+        unk08 = (Struct_140d0b5b0_v4*)self->payload;
     }
     if ((--unk08->refCount & 0x3FFFFFF) != 0) {
         GRefCountBaseGC_323_ReleaseInternal((char*)unk08);

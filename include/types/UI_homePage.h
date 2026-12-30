@@ -56,30 +56,30 @@ struct UI_homePage : public UI_page {
 
     // flat union member was: const UI_homePage_vtbl* vtbl;                 // classhdr: vtable access
 
-    void* unk60;                              // 60
-    uint32_t unk68;                           // 68  std::uint32_t
-    float unk6C;                              // 6C
+    void* pageHost;                           // 60  // src: GUESS (confidence: medium) (owner given at initialisation, used to go to other pages)
+    uint32_t selectedListIndex;               // 68  std::uint32_t  // src: GUESS (confidence: medium) (index of the active one among the scrolling lists)
+    float scrollOffset;                       // 6C  // src: GUESS (confidence: medium) (animated offset added to the position of every list)
     float unk70;                              // 70
-    float unk74;                              // 74
+    float scrollTarget;                       // 74  // src: GUESS (confidence: medium) (compared with the wanted offset before the animation starts)
     uint32_t unk78;                           // 78  std::uint32_t
     float unk7C;                              // 7C
     uint32_t unk80;                           // 80  std::uint32_t
     uint32_t unk84;                           // 84  std::uint32_t
-    float unk88;                              // 88
-    float unk8C;                              // 8C
+    float rowHeight;                          // 88  // src: GUESS (confidence: medium) (distance between two lists, multiplied by the list index)
+    float rowOffset;                          // 8C  // src: GUESS (confidence: low) (constant offset added to the list positions, set to zero)
     uint32_t unk90;                           // 90  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)
     unsigned char _pad_94[0x4];
-    void* unk98;                              // 98
-    uint64_t unkA0;                           // A0  std::uint64_t
-    uint64_t unkA8;                           // A8  std::uint64_t
-    void* unkB0;                              // B0
-    uint8_t unkB8;                            // B8  std::uint8_t
+    void* emptyListsBegin;                    // 98  // src: GUESS (confidence: medium) (start of the vector with the indices of empty lists)
+    uint64_t emptyListsEnd;                   // A0  std::uint64_t  // src: GUESS (confidence: medium) (end of the vector with the indices of empty lists)
+    uint64_t emptyListsCapacityEnd;           // A8  std::uint64_t  // src: GUESS (confidence: medium) (third pointer of the vector of empty list indices)
+    void* scrollDownButton;                   // B0  // src: GUESS (confidence: medium) (button hidden when the last list is selected)
+    uint8_t isDownButtonHovered;              // B8  std::uint8_t  // src: GUESS (confidence: medium) (set when the point hits the button, shifts it a little)
     unsigned char _pad_B9[0x7];
-    void* unkC0;                              // C0
-    uint8_t unkC8;                            // C8  std::uint8_t
+    void* scrollUpButton;                     // C0  // src: GUESS (confidence: medium) (button at the top edge, shown after moving down)
+    uint8_t isUpButtonHovered;                // C8  std::uint8_t  // src: GUESS (confidence: medium) (set when the point hits the upper button, shifts it)
     unsigned char _pad_C9[0x7];
-    void* unkD0;                              // D0
-    void* unkD8;                              // D8
+    void* leftEdgeImage;                      // D0  // src: GUESS (confidence: medium) (image placed at the left edge of the page)
+    void* rightEdgeImage;                     // D8  // src: GUESS (confidence: medium) (mirrored image placed at the right edge of the page)
     clib::BSTArray<void> scrollingLists;      // E0  BSTArray<void>  // src: GUESS (confidence: medium) +0xE0 (old: unkE0)
     unsigned char _pad_F8[0x10];
 
@@ -103,33 +103,33 @@ static_assert(offsetof(UI_homePage, left) == 0x0C, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, top) == 0x10, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, right) == 0x14, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, bottom) == 0x18, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unk20) == 0x20, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, viewport) == 0x20, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, unk28) == 0x28, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, button3) == 0x30, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, childrenBegin) == 0x38, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, childrenEnd) == 0x40, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, childrenCapacityEnd) == 0x48, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, unk50) == 0x50, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unk58) == 0x58, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unk60) == 0x60, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unk68) == 0x68, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unk6C) == 0x6C, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, bottomBar) == 0x58, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, pageHost) == 0x60, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, selectedListIndex) == 0x68, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, scrollOffset) == 0x6C, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, unk70) == 0x70, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unk74) == 0x74, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, scrollTarget) == 0x74, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, unk78) == 0x78, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, unk7C) == 0x7C, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, unk80) == 0x80, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, unk84) == 0x84, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unk88) == 0x88, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unk8C) == 0x8C, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, rowHeight) == 0x88, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, rowOffset) == 0x8C, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, unk90) == 0x90, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unk98) == 0x98, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unkA0) == 0xA0, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unkA8) == 0xA8, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unkB0) == 0xB0, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unkB8) == 0xB8, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unkC0) == 0xC0, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unkC8) == 0xC8, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unkD0) == 0xD0, "UI_homePage layout");
-static_assert(offsetof(UI_homePage, unkD8) == 0xD8, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, emptyListsBegin) == 0x98, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, emptyListsEnd) == 0xA0, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, emptyListsCapacityEnd) == 0xA8, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, scrollDownButton) == 0xB0, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, isDownButtonHovered) == 0xB8, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, scrollUpButton) == 0xC0, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, isUpButtonHovered) == 0xC8, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, leftEdgeImage) == 0xD0, "UI_homePage layout");
+static_assert(offsetof(UI_homePage, rightEdgeImage) == 0xD8, "UI_homePage layout");
 static_assert(offsetof(UI_homePage, scrollingLists) == 0xE0, "UI_homePage layout");

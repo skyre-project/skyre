@@ -101,7 +101,7 @@ LABEL_9:
             return (unsigned int)(unsigned char)(result);
         result = 0;
     }
-    if ((*(unsigned char*)&self->Flags & 0x20) != 0 && (self->unkE8 & 0x1000) == 0) {
+    if ((*(unsigned char*)&self->Flags & 0x20) != 0 && (self->stateFlags & 0x1000) == 0) {
         Struct_140d64010_v8* movieRoot = (Struct_140d64010_v8*)((char* (*)(void*))self->vtbl->vf15)(self);
         Struct_140d64010* newEntry = (Struct_140d64010*)GFxMovieRoot_ActionQueueType_InsertEntry(&movieRoot->actionQueue, 4);
         Struct_140d64010_v10* unloadEntry = (Struct_140d64010_v10*)newEntry;

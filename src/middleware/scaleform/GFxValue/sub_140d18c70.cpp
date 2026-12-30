@@ -14,7 +14,7 @@ extern "C" void sub_140d18c70(GASFnCall* fnCall) {
     if (fnCall->NArgs < 1) {
         GASValue* resultValue = fnCall->Result;
         GASValue_DropRefs((unsigned char*)resultValue);
-        *(unsigned char*)&resultValue->unk08 = 1;
+        *(unsigned char*)&resultValue->payload = 1;
         resultValue->T = 2;
         return;
     }
@@ -25,6 +25,6 @@ extern "C" void sub_140d18c70(GASFnCall* fnCall) {
                  ((bits & 0xFFFFFFFFFFFFFULL) != 0);
     GASValue* resultValueAgain = fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultValueAgain);
-    *(unsigned char*)&resultValueAgain->unk08 = unk08;
+    *(unsigned char*)&resultValueAgain->payload = unk08;
     resultValueAgain->T = 2;
 }

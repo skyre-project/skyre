@@ -217,10 +217,10 @@ inline void pushEdge(ArrData& st, unsigned long long link) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
-    if (hull->unk1C6)
+    if (hull->hasPlanes)
         return;
 
-    int count = hull->unk48;
+    int count = hull->faceCount;
     ArrData sorted = {nullptr, 0, (int)0x80000000};
     Map map = {nullptr, 0, -1};
     ArrData planes = {nullptr, 0, (int)0x80000000};
@@ -229,7 +229,7 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
     if (count) {
         if (count > 0)
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &sorted, count, 0x10);
-        for (Struct_1410f5ad0_t* t = (Struct_1410f5ad0_t*)hull->unk40; t; t = (Struct_1410f5ad0_t*)*(char**)t) {
+        for (Struct_1410f5ad0_t* t = (Struct_1410f5ad0_t*)hull->faceHead; t; t = (Struct_1410f5ad0_t*)*(char**)t) {
             SortEntry* e = (SortEntry*)sorted.data + sorted.size++;
             e->tri = (char*)t;
             __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->scale;
@@ -243,8 +243,8 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
         if (sorted.size > 1)
             hkAlgorithm_quickSortRecursive_f8ce0((char*)sorted.data, 0, (unsigned)(sorted.size - 1), *(unsigned char*)&lastArea);
 
-        hkMapBase_unsigned_long_long_unsigned_long_long_reserve((long long*)&map, (void**)hkContainerHeapAllocator_s_alloc, (unsigned)hull->unk48);
-        int n = hull->unk48;
+        hkMapBase_unsigned_long_long_unsigned_long_long_reserve((long long*)&map, (void**)hkContainerHeapAllocator_s_alloc, (unsigned)hull->faceCount);
+        int n = hull->faceCount;
         int cap = planes.cap & 0x3FFFFFFF;
         if (cap < n) {
             int want = n;
@@ -256,7 +256,7 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
 
         int idx = 0;
         __m128* pl = (__m128*)planes.data;
-        for (Struct_1410f5ad0_t* t = (Struct_1410f5ad0_t*)hull->unk40; t; t = (Struct_1410f5ad0_t*)*(char**)t) {
+        for (Struct_1410f5ad0_t* t = (Struct_1410f5ad0_t*)hull->faceHead; t; t = (Struct_1410f5ad0_t*)*(char**)t) {
             hkMapBase_insert_a6a60(&map, hkContainerHeapAllocator_s_alloc, (unsigned long long)t, (unsigned long long)(long long)idx);
             __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->scale;
             __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->offset;
@@ -273,11 +273,11 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
 
     {
         int j = 0;
-        for (Struct_1410f5ad0_v* v = (Struct_1410f5ad0_v*)hull->unk28; v; v = (Struct_1410f5ad0_v*)*(char**)v)
+        for (Struct_1410f5ad0_v* v = (Struct_1410f5ad0_v*)hull->vertexHead; v; v = (Struct_1410f5ad0_v*)*(char**)v)
             v->vertexIndex = j++;
     }
-    int dim = hull->unk1B8;
-    hull->unk68 = 0;
+    int dim = hull->dimension;
+    hull->planeCount = 0;
 
     if (dim == 3) {
         ArrData st = {nullptr, 0, (int)0x80000000};
@@ -287,7 +287,7 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
                 continue;
             int pi = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, (unsigned long long)tri, ~0ull);
             __m128* ref = (__m128*)planes.data + pi;
-            tri->planeIndex = hull->unk68;
+            tri->planeIndex = hull->planeCount;
             pushPlane((char*)hull, *ref);
             st.size = 0;
             pushEdge(st, tri->neighbourA);
@@ -318,7 +318,7 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
             heapFree(st.data, st.cap, 0x10);
     } else if (dim == 2) {
         __m128 centre = *hkgpConvexHull_getCentroid((char*)hull);
-        char* cur = (char*)hull->unk28;
+        char* cur = (char*)hull->vertexHead;
         char* prev = cur;
         if (cur) {
             for (char* n = *(char**)cur; n; n = *(char**)n)
@@ -328,7 +328,7 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
                 __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->offset;
                 __m128 pp = vtxPos(prev, sc, of);
                 __m128 d = _mm_sub_ps(vtxPos(cur, sc, of), pp);
-                ArrData* out = (ArrData*)&hull->unk60;
+                ArrData* out = (ArrData*)&hull->planes;
                 if (out->size == (out->cap & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, out, 0x10);
                 __m128* slot = (__m128*)out->data + out->size;
@@ -350,7 +350,7 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
             } while (cur);
         }
     } else if (dim == 1) {
-        Struct_1410f5ad0* first = (Struct_1410f5ad0*)hull->unk28;
+        Struct_1410f5ad0* first = (Struct_1410f5ad0*)hull->vertexHead;
         __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->scale;
         __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->offset;
         __m128 edgeOrigin = vtxPos((char*)first, sc, of);
@@ -370,7 +370,7 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
         f = _mm_andnot_ps(zero, f);
         __m128 nrm = _mm_mul_ps(d, _mm_shuffle_ps(f, f, 0));
         __m128 plane = withW(nrm, neg(dot3(nrm, edgeEnd)));
-        ArrData* out = (ArrData*)&hull->unk60;
+        ArrData* out = (ArrData*)&hull->planes;
         if (out->size == capNow)
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, out, 0x10);
         ((__m128*)out->data)[out->size] = plane;
@@ -381,9 +381,9 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
     }
 
     if ((((Struct_1410f5ad0_a1*)hull)->shouldExpandPlanes)) {
-        for (Struct_1410f5ad0_v* v = (Struct_1410f5ad0_v*)hull->unk28; v; v = (Struct_1410f5ad0_v*)*(char**)v) {
-            for (int j = 0; j < hull->unk68; ++j) {
-                __m128* pp = (__m128*)hull->unk60 + j;
+        for (Struct_1410f5ad0_v* v = (Struct_1410f5ad0_v*)hull->vertexHead; v; v = (Struct_1410f5ad0_v*)*(char**)v) {
+            for (int j = 0; j < hull->planeCount; ++j) {
+                __m128* pp = (__m128*)hull->planes + j;
                 __m128 p = *pp;
                 __m128 w = _mm_shuffle_ps(p, p, 0xFF);
                 float s = dot3(*(__m128*)v->position, p) + _mm_cvtss_f32(w);
@@ -394,11 +394,11 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
     }
 
     {
-        ArrData* out = (ArrData*)&hull->unk60;
+        ArrData* out = (ArrData*)&hull->planes;
         if (out->size != 0 && out->size < (out->cap & 0x3FFFFFFF))
             hkArrayUtil_reduce((void**)hkContainerHeapAllocator_s_alloc, (long long*)out, 0x10, nullptr, out->size);
     }
-    hull->unk1C6 = 1;
+    hull->hasPlanes = 1;
     planes.size = 0;
     if (planes.cap >= 0)
         heapFree(planes.data, planes.cap, 0x10);

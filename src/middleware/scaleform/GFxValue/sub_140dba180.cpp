@@ -31,7 +31,7 @@ extern "C" int sub_140dba180(GASFnCall* fnCall) {
         if (resultValue->T >= 5u) {
             GASValue_DropRefs((unsigned char*)resultValue);
         }
-        *(double*)&resultValue->unk08 = minutes;
+        *(double*)&resultValue->payload = minutes;
         resultValue->T = 3;
     } else {
         GASFnCall_ThisPtrError((char*)fnCall, str_Date, 0, 0);

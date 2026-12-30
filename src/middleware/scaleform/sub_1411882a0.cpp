@@ -21,8 +21,8 @@ extern "C" int DAT_141aafc58[];
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 extern "C" void sub_1411882a0(GVClass_141ab7768* self /* src: GUESS (medium) */, unsigned int blendMode /* src: GUESS (medium) */, bool sourceAlpha /* src: GUESS (medium) */) {
-    if (self->unk490 && !self->unk4A0) {
-        void* unk498 = self->unk498;
+    if (self->device && !self->isSubmittingMask) {
+        void* unk498 = self->deviceContext;
         unsigned long long blendFactor[2];
         __m128 c = *(const __m128*)kVec4_1;
         unsigned int checkedMode = blendMode < 0xF ? blendMode : 0;

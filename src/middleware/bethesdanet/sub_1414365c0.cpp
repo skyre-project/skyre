@@ -10,11 +10,11 @@ extern "C" char DAT_141b16708[];
 
 extern "C" void* sub_1414365c0(Struct_14134b620* self, char flags) {
     self->unk00 = bnet_Account_RetrieveExternalAccountRequest_Base_vftable;
-    void (*function)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*function)(void*) = *(void (**)(void*))(&self->releaseFunction);
     if (function)
-        function(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        function(self->ownedResource);
+    self->ownedResource = 0;
+    bnet_TextBuffers_Clear((void**)&self->textBuffers);
     bnet_Request_dtor_283c0((char*)self);
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x23040);

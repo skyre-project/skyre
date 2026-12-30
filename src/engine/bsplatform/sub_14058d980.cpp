@@ -172,12 +172,12 @@ struct VecGuard {
 extern "C" void sub_14058d980(MarketplaceContent* self /* src: GUESS (medium) */, const Struct_14058d980_desc* desc /* src: GUESS (low) */) {
     uint32_t idx = 0;
     const char* def = str_Empty_19;
-    if (self->unkE0.size > 0) {
+    if (self->bundleEntries.size > 0) {
         do {
             bool match;
             {
                 RecGuard tmp(((const char*)desc));
-                Rec* elem = (Rec*)((Struct_14058d980_data_el*)self->unkE0.data)[idx].contentId;
+                Rec* elem = (Rec*)((Struct_14058d980_data_el*)self->bundleEntries.data)[idx].contentId;
                 const char* s_tmp = tmp.s1.s.data ? tmp.s1.s.data : def;
                 const char* s_elem_raw = elem->s1.data;
                 const char* s_elem = s_elem_raw ? s_elem_raw : def;
@@ -188,21 +188,21 @@ extern "C" void sub_14058d980(MarketplaceContent* self /* src: GUESS (medium) */
                 return;
             }
             ++idx;
-        } while (idx < self->unkE0.size);
+        } while (idx < self->bundleEntries.size);
     }
 
     {
         RecGuard tmp2(((const char*)desc));
         uint32_t new_idx;
         {
-            AllocFunctorGuard af((char*)&self->unkE0.data);
-            new_idx = BSTArrayBase_AddUninitialized(&self->unkE0.size, &af.f, self->unkE0.capacity, 0x28);
+            AllocFunctorGuard af((char*)&self->bundleEntries.data);
+            new_idx = BSTArrayBase_AddUninitialized(&self->bundleEntries.size, &af.f, self->bundleEntries.capacity, 0x28);
         }
-        Rec* dst = (Rec*)((Struct_14058d980_data_el*)self->unkE0.data)[new_idx].contentId;
+        Rec* dst = (Rec*)((Struct_14058d980_data_el*)self->bundleEntries.data)[new_idx].contentId;
         BSPlatform_ContentId_ContentId_Copy(dst, &tmp2);
     }
 
-    const char* name_src = (const char*)self->unk20;
+    const char* name_src = (const char*)self->contentIdText;
     if (name_src) {
         def = name_src;
     }

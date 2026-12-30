@@ -137,7 +137,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     self->MovieLevels_Policy_Capacity = 0;
     self->pLevel0Def = 0;
     self->RootMovieDefNodes = (unsigned long long)&self->RootMovieDefNodes;
-    self->unk70 = &self->RootMovieDefNodes;
+    self->firstMovieDefNode = &self->RootMovieDefNodes;
     self->Viewport_BufferWidth = 0;
     *(unsigned long long*)&self->Viewport_Left = 0;
     self->Viewport_Height = 1;
@@ -178,10 +178,10 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     self->unk9A8 = 0;
     self->unk9B0 = 0;
     self->unk9B8 = 0;
-    self->unk9D4 &= 0xE0;
+    self->mouseStateFlags &= 0xE0;
     (*(unsigned long long*)((Struct_140d3e830_a1*)self)->unk9CC) = 0;
-    self->unk9C0 = 0;
-    self->unk9C8 = 0;
+    self->mouseButtons = 0;
+    self->mouseX = 0;
     self->unk9D8 = 0;
     self->unk9E0 = 0;
     self->unk9E8 = 0;
@@ -207,7 +207,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     self->ControllerCount = 1;
     self->UserData = 0;
 
-    char* unkA80 = (char*)&self->unkA80;
+    char* unkA80 = (char*)&self->keyboardStates;
     long long remaining = 4;
     do {
         GFxKeyboardState_ctor(unkA80);
@@ -239,9 +239,9 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     self->unk2560 = 0;
     self->unk2568 = 0;
     self->unk2558 = 0;
-    self->unk2578 = 0;
+    self->lastInsertedAction = 0;
     self->unk2580 = 0;
-    self->unk2570 = 0;
+    self->actionListHead = 0;
     self->unk2590 = 0;
     self->unk2598 = 0;
     self->unk2588 = 0;
@@ -251,7 +251,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     self->ActionQueue_LastSessionId = 1;
     self->ActionQueue_CurrentSessionId = 1;
     self->PreDisplayList = 0;
-    self->unk25D0 = 0;
+    self->preDisplayCount = 0;
     self->unk25D8 = 0;
     self->Flags = 0;
     self->TopmostLevelCharacters = 0;
@@ -389,7 +389,7 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
     *(unsigned int*)&self->ViewOffsetY = 0;
     self->ViewScaleMode = 1;
     self->FocusGroupsCnt = 1;
-    (*(unsigned long long*)&self->unk2B4C) = 0;
+    (*(unsigned long long*)&self->controllerFocusGroups) = 0;
     (*(unsigned long long*)&self->unk2B54) = 0;
     self->LastIntervalTimerId = 0;
     self->pIMECandidateListStyle = 0;

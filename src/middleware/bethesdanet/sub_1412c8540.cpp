@@ -19,17 +19,17 @@ typedef void* (*sub_1412c8540_fn)(void*);
 
 extern "C" void* sub_1412c8540(Struct_1412817b0* p) {
     try {
-        sub_1412c8540_fn f = *(sub_1412c8540_fn*)&(*(unsigned char*)&p->unk88);
+        sub_1412c8540_fn f = *(sub_1412c8540_fn*)&(*(unsigned char*)&p->answerDeleter);
         if (f) {
-            f(p->unk80);
+            f(p->answer);
         }
-        p->unk80 = 0;
-        sub_1412c8540_fn g = *(sub_1412c8540_fn*)&p->unk10;
+        p->answer = 0;
+        sub_1412c8540_fn g = *(sub_1412c8540_fn*)&p->functionDeleter;
         void* r = 0;
         if (g) {
-            r = g(p->unk08);
+            r = g(p->function);
         }
-        p->unk08 = 0;
+        p->function = 0;
         return r;
     } catch (...) {
         throw;

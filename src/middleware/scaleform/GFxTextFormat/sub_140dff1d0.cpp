@@ -147,12 +147,12 @@ inline void freeBlock(unsigned long long o) {
 extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medium) */,
                                GFxTextFormat* outFmt /* src: GUESS (medium) */,
                                GFxTextFormatRecord* secondFmt /* src: GUESS (medium) */) {
-    long long ctx = (long long)secondFmt->unk10;  // src: GUESS (low)
+    long long ctx = (long long)secondFmt->fontListHeap;  // src: GUESS (low)
     TF L;
     L.rc = 1;
     GFxValue_ctor_fcc30(&L.o1a, ctx);
     GFxValue_ctor_fcc30(&L.o2a, ctx);
-    unsigned short firstFlags = firstFmt->unk42;  // src: GUESS (medium)
+    unsigned short firstFlags = firstFmt->presentMask;  // src: GUESS (medium)
     unsigned short outFlags = 0;  // src: GUESS (medium)
     unsigned char boolBits = 0;  // src: GUESS (medium)
     L.p28 = 0;
@@ -163,18 +163,18 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
     L.w3e = 0;
     L.b40 = 0;
     L.w42 = 0;
-    if ((firstFlags & 0x10) != 0 && (*(unsigned char*)&secondFmt->unk42 & 0x10) != 0) {
-        unsigned char secondBoolBit = secondFmt->unk40 & 1;  // src: GUESS (medium)
-        if ((firstFmt->unk40 & 1) == secondBoolBit) {
+    if ((firstFlags & 0x10) != 0 && (*(unsigned char*)&secondFmt->presentMask & 0x10) != 0) {
+        unsigned char secondBoolBit = secondFmt->formatFlags & 1;  // src: GUESS (medium)
+        if ((firstFmt->formatFlags & 1) == secondBoolBit) {
             outFlags = 0x10;
             L.w42 = 0x10;
             boolBits = secondBoolBit != 0;
             L.b40 = boolBits;
         }
     }
-    if ((firstFlags & 0x20) != 0 && (*(unsigned char*)&secondFmt->unk42 & 0x20) != 0 &&
-        ((firstFmt->unk40 & 2) != 0) == ((secondFmt->unk40 & 2) != 0)) {
-        if ((secondFmt->unk40 & 2) != 0)
+    if ((firstFlags & 0x20) != 0 && (*(unsigned char*)&secondFmt->presentMask & 0x20) != 0 &&
+        ((firstFmt->formatFlags & 2) != 0) == ((secondFmt->formatFlags & 2) != 0)) {
+        if ((secondFmt->formatFlags & 2) != 0)
             boolBits |= 2;
         else
             boolBits &= (unsigned char)~2u;
@@ -182,9 +182,9 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
         L.b40 = boolBits;
         L.w42 = outFlags;
     }
-    if ((firstFlags & 0x40) != 0 && (*(unsigned char*)&secondFmt->unk42 & 0x40) != 0 &&
-        ((firstFmt->unk40 & 4) != 0) == ((secondFmt->unk40 & 4) != 0)) {
-        if ((secondFmt->unk40 & 4) != 0)
+    if ((firstFlags & 0x40) != 0 && (*(unsigned char*)&secondFmt->presentMask & 0x40) != 0 &&
+        ((firstFmt->formatFlags & 4) != 0) == ((secondFmt->formatFlags & 4) != 0)) {
+        if ((secondFmt->formatFlags & 4) != 0)
             boolBits |= 4;
         else
             boolBits &= (unsigned char)~4u;
@@ -192,10 +192,10 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
         L.b40 = boolBits;
         L.w42 = outFlags;
     }
-    if ((firstFlags & 0x80) != 0 && ((signed char)*(unsigned char*)&secondFmt->unk42 < 0) &&
-        ((firstFmt->unk40 & 8) != 0) == ((secondFmt->unk40 & 8) != 0)) {
+    if ((firstFlags & 0x80) != 0 && ((signed char)*(unsigned char*)&secondFmt->presentMask < 0) &&
+        ((firstFmt->formatFlags & 8) != 0) == ((secondFmt->formatFlags & 8) != 0)) {
         unsigned char newBoolBits;  // src: GUESS (low)
-        if ((secondFmt->unk40 & 8) != 0)
+        if ((secondFmt->formatFlags & 8) != 0)
             newBoolBits = boolBits | 8;
         else
             newBoolBits = boolBits & 0xf7;
@@ -203,16 +203,16 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
         outFlags |= 0x80;
         L.w42 = outFlags;
     }
-    if ((firstFlags & 1) != 0 && (*(unsigned char*)&secondFmt->unk42 & 1) != 0) {
-        unsigned colorVal = secondFmt->unk38;  // src: GUESS (medium)
-        if (firstFmt->unk38 == colorVal) {
+    if ((firstFlags & 1) != 0 && (*(unsigned char*)&secondFmt->presentMask & 1) != 0) {
+        unsigned colorVal = secondFmt->color;  // src: GUESS (medium)
+        if (firstFmt->color == colorVal) {
             outFlags |= 1;
             L.d38 = colorVal;
             L.w42 = outFlags;
             colorDword = colorVal;
         }
     }
-    if ((firstFlags & 0x400) != 0 && (secondFmt->unk42 & 0x400) != 0) {
+    if ((firstFlags & 0x400) != 0 && (secondFmt->presentMask & 0x400) != 0) {
         unsigned char alphaByte = ((Struct_140dff1d0_secondFmt_2*)secondFmt)->colorAlpha;  // src: GUESS (medium)
         if (((Struct_140dff1d0_secondFmt_2*)firstFmt)->colorAlpha == alphaByte) {
             L.d38 = (colorDword & 0xffffff) | ((unsigned)alphaByte << 0x18);
@@ -220,24 +220,24 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
             L.w42 = outFlags;
         }
     }
-    if ((firstFlags & 2) != 0 && (*(unsigned char*)&secondFmt->unk42 & 2) != 0 &&
-        (float)(int)(short)firstFmt->unk3C / 20.0f == (float)(int)(short)secondFmt->unk3C / 20.0f) {
+    if ((firstFlags & 2) != 0 && (*(unsigned char*)&secondFmt->presentMask & 2) != 0 &&
+        (float)(int)(short)firstFmt->letterSpacing / 20.0f == (float)(int)(short)secondFmt->letterSpacing / 20.0f) {
         outFlags |= 2;
-        L.w3c = (unsigned short)(short)secondFmt->unk3C;
+        L.w3c = (unsigned short)(short)secondFmt->letterSpacing;
         L.w42 = outFlags;
     }
-    if ((firstFlags & 8) != 0 && (*(unsigned char*)&secondFmt->unk42 & 8) != 0 &&
-        firstFmt->unk3E == secondFmt->unk3E) {
-        L.w3e = secondFmt->unk3E;
+    if ((firstFlags & 8) != 0 && (*(unsigned char*)&secondFmt->presentMask & 8) != 0 &&
+        firstFmt->fontSize == secondFmt->fontSize) {
+        L.w3e = secondFmt->fontSize;
         L.w42 = outFlags | 8;
     }
-    if ((firstFlags & 4) != 0 && (*(unsigned char*)&secondFmt->unk42 & 4) != 0 &&
-        !GString_CompareNoCase((const char*)((firstFmt->unk08 & 0xfffffffffffffffcULL) + 0xc),
-                               (const char*)((secondFmt->unk08 & 0xfffffffffffffffcULL) + 0xc))) {
+    if ((firstFlags & 4) != 0 && (*(unsigned char*)&secondFmt->presentMask & 4) != 0 &&
+        !GString_CompareNoCase((const char*)((firstFmt->fontList & 0xfffffffffffffffcULL) + 0xc),
+                               (const char*)((secondFmt->fontList & 0xfffffffffffffffcULL) + 0xc))) {
         char* tmpStr = GFxTextFormat_GetFontList(secondFmt);  // src: GUESS (medium)
         GFxTextFormat_SetFontList_00300((char*)&L, tmpStr);
     }
-    if ((firstFmt->unk42 & 0x800) != 0 && (secondFmt->unk42 & 0x800) != 0) {
+    if ((firstFmt->presentMask & 0x800) != 0 && (secondFmt->presentMask & 0x800) != 0) {
         int* secondObj = GFxTextFormat_GetFontHandle(secondFmt);  // src: GUESS (medium)
         if (GFxTextFormat_GetFontHandle(firstFmt) == secondObj) {
             int* secondObjRef = GFxTextFormat_GetFontHandle(secondFmt);  // src: GUESS (medium)
@@ -249,14 +249,14 @@ extern "C" char* sub_140dff1d0(GFxTextFormatRecord* firstFmt /* src: GUESS (medi
             L.w42 |= 0x800;
         }
     }
-    if ((firstFmt->unk42 & 0x100) != 0 && GString_GetLength(&firstFmt->unk18) &&
-        (secondFmt->unk42 & 0x100) != 0 && GString_GetLength(&secondFmt->unk18) &&
-        !GString_CompareNoCase((const char*)((firstFmt->unk18 & 0xfffffffffffffffcULL) + 0xc),
-                               (const char*)((secondFmt->unk18 & 0xfffffffffffffffcULL) + 0xc))) {
-        GString_assign_fd1f0(&L.o2a, &secondFmt->unk18);
+    if ((firstFmt->presentMask & 0x100) != 0 && GString_GetLength(&firstFmt->url) &&
+        (secondFmt->presentMask & 0x100) != 0 && GString_GetLength(&secondFmt->url) &&
+        !GString_CompareNoCase((const char*)((firstFmt->url & 0xfffffffffffffffcULL) + 0xc),
+                               (const char*)((secondFmt->url & 0xfffffffffffffffcULL) + 0xc))) {
+        GString_assign_fd1f0(&L.o2a, &secondFmt->url);
         L.w42 |= 0x100;
     }
-    if ((firstFmt->unk42 & 0x200) != 0 && (secondFmt->unk42 & 0x200) != 0) {
+    if ((firstFmt->presentMask & 0x200) != 0 && (secondFmt->presentMask & 0x200) != 0) {
         long long secondHandle = GFxTextFormat_GetImageDesc_fef80(secondFmt);  // src: GUESS (medium)
         if (GFxTextFormat_GetImageDesc_fef80(firstFmt) == secondHandle) {
             Struct_140dff1d0_secondHandleRef* secondHandleRef = (Struct_140dff1d0_secondHandleRef*)GFxTextFormat_GetImageDesc_fef80(secondFmt);  // src: GUESS (medium)

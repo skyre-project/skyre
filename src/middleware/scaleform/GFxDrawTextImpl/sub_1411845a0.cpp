@@ -42,10 +42,10 @@ extern "C" void GAutoPtr_GFxDrawTextImpl_UserRendererData_assign(void* slot, voi
 
 // sub_1411845a0: lazily allocates 0x70-byte record at this+0x68, sets float at +8, flags bit 1 at +0x6c, returns record+8.
 extern "C" long long sub_1411845a0(GFxDrawTextImpl* self, float value /* src: GUESS (low) */) {
-    Struct_1411845a0_record* record = (Struct_1411845a0_record*)((self->unk68));  // src: GUESS (medium)
-    void** recordSlot = &self->unk68;  // src: GUESS (medium)
+    Struct_1411845a0_record* record = (Struct_1411845a0_record*)((self->userRendererData));  // src: GUESS (medium)
+    void** recordSlot = &self->userRendererData;  // src: GUESS (medium)
     if (!record) {
-        void* allocator = ((self->unk60));  // src: GUESS (low)
+        void* allocator = ((self->heap));  // src: GUESS (low)
         Struct_1411845a0_newRecord* allocResult = (Struct_1411845a0_newRecord*)(*(void* (**)(void*, int))(*(char**)allocator + 0x50))(allocator, 0x70);  // src: GUESS (low)
         Struct_1411845a0_newRecord* newRecord = allocResult;  // src: GUESS (low)
         if (allocResult) {

@@ -124,7 +124,7 @@ static __forceinline void SetRect(char* o, Rect* rc) {
 }
 
 extern "C" void sub_1415ec240(UI_element* self, u32 mode /* src: GUESS (high) */) {
-    *(void**)&self->unk20 = g_MenuManager_UpdateViewportLayout_vector_4;
+    *(void**)&self->viewport = g_MenuManager_UpdateViewportLayout_vector_4;
     Struct_1415ec240_panel* panel = (Struct_1415ec240_panel*)new Panel(((char*)self));  // src: GUESS (medium)
     (((Struct_1415ec240_self_2*)self)->frameButton) = panel;
     if ((u32)panel->color != 0xffaaaaaa) {
@@ -142,7 +142,7 @@ extern "C" void sub_1415ec240(UI_element* self, u32 mode /* src: GUESS (high) */
     Rect rc;  // src: GUESS (medium)
     float def = 50.0f;  // src: GUESS (medium) default image size
     char* tex = Style(mode > 1 ? 0xe : 0x1c);  // src: GUESS (medium)
-    *(char**)&inner->unkB0 = tex;
+    *(char**)&inner->picture = tex;
     {
         float w = def, h = def;  // src: GUESS (medium)
         if (tex) {
@@ -158,7 +158,7 @@ extern "C" void sub_1415ec240(UI_element* self, u32 mode /* src: GUESS (high) */
     tex = Style(mode > 1 ? 6 : 0x24);
     {
         UI_image* img = (UI_image*)(((Struct_1415ec240_self_2*)self)->image);  // src: GUESS (medium)
-        *(char**)&img->unkB0 = tex;
+        *(char**)&img->picture = tex;
         float w = def, h = def;  // src: GUESS (medium)
         if (tex) {
             h = F_(float, tex, 0xc);

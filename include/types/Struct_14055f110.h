@@ -10,11 +10,11 @@
 
 
 struct Struct_14055f110 {
-    void* unk00;                              // 00
-    uint32_t unk08;                           // 08  std::uint32_t
+    void* buffer;                             // 00  // src: GUESS (confidence: medium) (byte buffer the space was reserved in)
+    uint32_t offset;                          // 08  std::uint32_t  // src: GUESS (confidence: medium) (offset of the reserved space, added to the buffer start)
     unsigned char _pad_C[0x4];
 };
 
 static_assert(sizeof(Struct_14055f110) == 0x10, "Struct_14055f110 layout");
-static_assert(offsetof(Struct_14055f110, unk00) == 0x00, "Struct_14055f110 layout");
-static_assert(offsetof(Struct_14055f110, unk08) == 0x08, "Struct_14055f110 layout");
+static_assert(offsetof(Struct_14055f110, buffer) == 0x00, "Struct_14055f110 layout");
+static_assert(offsetof(Struct_14055f110, offset) == 0x08, "Struct_14055f110 layout");

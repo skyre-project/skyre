@@ -18,34 +18,34 @@ extern "C" void GFxGlyphSlotQueue_releaseGlyphTree(void* self, void* glyph);  //
 extern "C" void GFxGlyphRasterCache_GlyphTable_Remove(void* self, void* glyph);  // 140e9d2b0
 
 extern "C" long long sub_140ea2440(GFxGlyphSlotQueue* self, Struct_140ea0ae0* slot) {
-    GFxGlyphSlotQueue_releaseGlyphTree(self, slot->unk10->unk18);
-    GFxGlyphSlotQueue_releaseGlyphTree(self, (void*)slot->unk10->unk20);
-    Struct_140ea2820* unk10 = slot->unk10;
+    GFxGlyphSlotQueue_releaseGlyphTree(self, slot->glyphRoot->unk18);
+    GFxGlyphSlotQueue_releaseGlyphTree(self, (void*)slot->glyphRoot->unk20);
+    Struct_140ea2820* unk10 = slot->glyphRoot;
     if (unk10->unk00)
         GFxGlyphRasterCache_GlyphTable_Remove(&self->GlyphHTable, unk10);
-    Struct_140e9ff40* unk38 = (Struct_140e9ff40*)slot->unk38;
+    Struct_140e9ff40* unk38 = (Struct_140e9ff40*)slot->band;
     short unk06 = unk38->unk06;
     if (unk06 && (char*)slot == (char*)unk38->unk20) {
-        *(short*)&slot->unk44 += unk06;
+        *(short*)&slot->width += unk06;
         unk38->unk06 = 0;
     }
-    *(unsigned long long*)(slot->unk10) = 0;
-    Struct_140e9ff40* textureEntry = (Struct_140e9ff40*)slot->unk38;
+    *(unsigned long long*)(slot->glyphRoot) = 0;
+    Struct_140e9ff40* textureEntry = (Struct_140e9ff40*)slot->band;
     unsigned short tmp[4];
-    tmp[0] = slot->unk42;
+    tmp[0] = slot->startX;
     tmp[1] = textureEntry->unk02;
-    tmp[2] = (unsigned short)(short)slot->unk44;
+    tmp[2] = (unsigned short)(short)slot->width;
     tmp[3] = textureEntry->unk04;
-    *(unsigned long long*)&slot->unk10->unk28 = *(unsigned long long*)tmp;
-    slot->unk10->unk18 = nullptr;
-    slot->unk10->unk20 = 0;
-    unsigned short flags = slot->unk40;
-    slot->unk46 = 0;
+    *(unsigned long long*)&slot->glyphRoot->unk28 = *(unsigned long long*)tmp;
+    slot->glyphRoot->unk18 = nullptr;
+    slot->glyphRoot->unk20 = 0;
+    unsigned short flags = slot->textureIndexAndState;
+    slot->failedPackCount = 0;
     Struct_140ea2440_result* result = (Struct_140ea2440_result*)((char*)(flags));
     if (flags & 0x4000) {
-        slot->unk40 = flags & 0xBFFF;
-        *(long long*)&slot->unk30 = (long long)self->unk90;
-        *(void**)&slot->unk28 = &self->ActiveSlots;
+        slot->textureIndexAndState = flags & 0xBFFF;
+        *(long long*)&slot->nextActive = (long long)self->unk90;
+        *(void**)&slot->prevActive = &self->ActiveSlots;
         result = (Struct_140ea2440_result*)self->unk90;
         result->unk28 = slot;
         self->unk90 = slot;

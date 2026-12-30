@@ -648,9 +648,9 @@ void BGSDecalManager::RemoveAllDecals(bool keepLive /* src: GUESS (medium) */) {
     Struct_1401fee00* self = (Struct_1401fee00*)this;
     self->unk04 = 0;
     self->unk08 = 0;
-    self->unk0C = 0;
-    self->unk10 = 0;
-    PtrArr& pend /* src: GUESS (medium) */ = *(PtrArr*)&self->unk48;
+    self->simpleDecalCount = 0;
+    self->skinnedDecalCount = 0;
+    PtrArr& pend /* src: GUESS (medium) */ = *(PtrArr*)&self->decals;
     if (keepLive) {
         for (It it /* src: GUESS (medium) */ = pend.begin(); it != pend.end();) {
             BGSDecalNode* n /* src: GUESS (medium) */ = (BGSDecalNode*)*it.p;
@@ -681,10 +681,10 @@ void BGSDecalManager::RemoveAllDecals(bool keepLive /* src: GUESS (medium) */) {
     }
     {
         SpinGuard g /* src: GUESS (high) */ (&PendingDecalQueueProtect);
-        ((PtrArr*)&self->unk18)->clear();
-        ((PtrArr*)&self->unk60[0])->clear();
+        ((PtrArr*)&self->pendingDecals)->clear();
+        ((PtrArr*)&self->occlusionQueryDecals[0])->clear();
     }
-    sub_140201c10(&self->unk30, true);
+    sub_140201c10(&self->decalEmitters, true);
 }
 
 // sub_1401ffc40  name: BGSDecalManager::RemoveAllDecalsFrom3D  // src: FO4_PDB (?RemoveAllDecalsFrom3D@BGSDecalManager@@QEAAXPEBVBSGeometry@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.2, gap 11.1)
@@ -717,14 +717,14 @@ void BGSDecalManager::RemoveAllDecalsFrom3D(BSGeometry* obj /* src: GUESS (mediu
 void BGSDecalManager::RemoveAllDecalsFromCell(TESObjectCELL* key /* src: GUESS (medium) */) {
     SKD_FN(1401ffca0);
     Struct_1401fee00* self = (Struct_1401fee00*)this;
-    unsigned count = self->unk58;  // src: GUESS (medium)
+    unsigned count = self->decalCount;  // src: GUESS (medium)
     char** cur;  // src: GUESS (medium) iterator over the child array, walked back to front
     long long stop = 0;  // src: GUESS (medium) sentinel one slot before the array start
     if (count)
-        cur = (char**)(&((unsigned long long*)self->unk48)[count - 1]);
+        cur = (char**)(&((unsigned long long*)self->decals)[count - 1]);
     else
         cur = 0;
-    if (count) stop = (long long)self->unk48 - 8;
+    if (count) stop = (long long)self->decals - 8;
     if ((long long)cur != stop)
         do {
             Ref obj(*cur);  // src: GUESS (medium) object held for this iteration
@@ -799,9 +799,9 @@ void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer* target /* src: GUESS (med
     Struct_1401fee00* self /* src: GUESS (medium) */ = (Struct_1401fee00*)this;
     unsigned targetId = target->StartVariableSizedValue();  // src: GUESS (low)
     unsigned matchCount = 0;  // src: GUESS (medium)
-    int count = self->unk58;  // src: GUESS (medium)
-    char** it = count ? (char**)((char*)self->unk48 + 8 * (unsigned)(count - 1)) : 0;  // src: GUESS (medium)
-    char** rend = count ? (char**)((char*)self->unk48 - 8) : 0;  // src: GUESS (medium)
+    int count = self->decalCount;  // src: GUESS (medium)
+    char** it = count ? (char**)((char*)self->decals + 8 * (unsigned)(count - 1)) : 0;  // src: GUESS (medium)
+    char** rend = count ? (char**)((char*)self->decals - 8) : 0;  // src: GUESS (medium)
     while (it != rend) {
         Struct_140200010_child* child = (Struct_140200010_child*)*it;  // src: GUESS (medium)
         if (child)
@@ -835,15 +835,15 @@ void BGSDecalManager::UpdateSimpleDecals() {
     // Spin-acquire the global task lock.
     while (_InterlockedCompareExchange(&(*(volatile long*)&PendingDecalQueueProtect), 1, 0)) Sleep(0);
     _mm_mfence();
-    if (self->unk28) {
+    if (self->pendingDecalCount) {
         ((void (*)(void* lock))BSGraphics_Renderer_Lock)(BSGraphics_gRenderer);
-        u64* cursor = self->unk28 ? (u64*)self->unk18 : nullptr;  // src: GUESS (medium) current task slot
+        u64* cursor = self->pendingDecalCount ? (u64*)self->pendingDecals : nullptr;  // src: GUESS (medium) current task slot
         int budget = iMaxDecalsPerFrame_Display;  // src: GUESS (medium) per-pass step limit
         for (;;) {
             BSTempEffectSimpleDecal* task;  // src: GUESS (medium) task object at cursor
             do {
-                u32 count = self->unk28;  // src: GUESS (medium) live task count
-                u64* end = count ? (u64*)(&((unsigned long long*)self->unk18)[count]) : nullptr;
+                u32 count = self->pendingDecalCount;  // src: GUESS (medium) live task count
+                u64* end = count ? (u64*)(&((unsigned long long*)self->pendingDecals)[count]) : nullptr;
                 if (cursor == end || !budget) {
                     ((void (*)(void* lock))BSGraphics_Renderer_Unlock)(BSGraphics_gRenderer);
                     goto done;
@@ -857,7 +857,7 @@ void BGSDecalManager::UpdateSimpleDecals() {
                 if (state == 0) {
                     if (task->usesOcclusionQuery) {
                         task->state = 3;
-                        BSTArray_InsertAddRef(&self->unk60[0], task);
+                        BSTArray_InsertAddRef(&self->occlusionQueryDecals[0], task);
                     } else {
                     L35:
                         task->state = 5;
@@ -890,19 +890,19 @@ void BGSDecalManager::UpdateSimpleDecals() {
                 }
             L22:
                 // Finished task: bump the counter if flagged, then release its owner and remove it from the array.
-                if (task->validDecal) ++*(int*)&self->unk0C;
-                char* taskArr = (char*)self->unk18;  // src: GUESS (medium) task pointer array
+                if (task->validDecal) ++*(int*)&self->simpleDecalCount;
+                char* taskArr = (char*)self->pendingDecals;  // src: GUESS (medium) task pointer array
                 long long index = ((char*)cursor - taskArr) >> 3;  // src: GUESS (medium) index of cursor in array
-                if ((u32)self->unk28 - (u32)index == 1) removeCount = (u32)self->unk28 - (u32)index - 1;
+                if ((u32)self->pendingDecalCount - (u32)index == 1) removeCount = (u32)self->pendingDecalCount - (u32)index - 1;
                 u64 offset = 8ull * (u32)index;  // src: GUESS (medium) byte offset of cursor
                 NiRefObject* refObj = (NiRefObject*)*(volatile long**)(offset + taskArr);  // src: GUESS (medium) refcounted owner of task
                 if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
                     refObj->DeleteThis();
-                BSTArrayBase_MoveItems(&self->unk28, (void*)self->unk18, index, (u32)self->unk28 - removeCount, removeCount, 8);
-                if ((self->unk28)-- == 1)
+                BSTArrayBase_MoveItems(&self->pendingDecalCount, (void*)self->pendingDecals, index, (u32)self->pendingDecalCount - removeCount, removeCount, 8);
+                if ((self->pendingDecalCount)-- == 1)
                     cursor = nullptr;
                 else
-                    cursor = (u64*)(offset + (char*)self->unk18);  // src: GUESS (low)
+                    cursor = (u64*)(offset + (char*)self->pendingDecals);  // src: GUESS (low)
                 removeCount = 1;
             }
         }
@@ -919,31 +919,31 @@ void* BGSDecalManager::UpdateDecalEmitters() {
     SKD_FN(1402005e0);
     Struct_1401fee00* self = (Struct_1401fee00*)this;
     Elem** iter = nullptr;  // src: GUESS (medium) current element cursor
-    if (self->unk40)
-        iter = (Elem**)self->unk30;
+    if (self->decalEmitterCount)
+        iter = (Elem**)self->decalEmitters;
     Elem** endPtr;  // src: GUESS (medium) one past the last element
     for (;;) {
-        unsigned int count = self->unk40;  // src: GUESS (medium) current element count
-        endPtr = count ? (Elem**)self->unk30 + count : nullptr;
+        unsigned int count = self->decalEmitterCount;  // src: GUESS (medium) current element count
+        endPtr = count ? (Elem**)self->decalEmitters + count : nullptr;
         if (iter == endPtr)
             break;
         Elem* elem = *iter;  // src: GUESS (medium) element under the cursor
         if (elem) {
             BGSDecalEmitter_Update(elem);  // src: GUESS (low)
             if (elem->flag) {
-                Elem** arrData = (Elem**)self->unk30;  // src: GUESS (medium) array base
+                Elem** arrData = (Elem**)self->decalEmitters;  // src: GUESS (medium) array base
                 unsigned int index = iter - arrData;  // src: GUESS (medium) index of removed element
-                unsigned int curCount = self->unk40;
+                unsigned int curCount = self->decalEmitterCount;
                 unsigned int remaining = curCount - index - 1;  // src: GUESS (low) tail length after removal
                 unsigned int copyCount = 1;  // src: GUESS (low) elements shifted down
                 if (remaining < 1)
                     copyCount = remaining;
                 // Shift the tail down over the removed slot.
-                ((void (*)(void* self /* src: GUESS (low) */, void* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (low) */, int srcIdx /* src: GUESS (low) */, int count /* src: GUESS (low) */, int elemSize /* src: GUESS (low) */))BSTArrayBase_MoveItems)(&self->unk40, arrData, index, curCount - copyCount, copyCount, 8);
-                if (--self->unk40 == 0)
+                ((void (*)(void* self /* src: GUESS (low) */, void* base /* src: GUESS (medium) */, int dstIdx /* src: GUESS (low) */, int srcIdx /* src: GUESS (low) */, int count /* src: GUESS (low) */, int elemSize /* src: GUESS (low) */))BSTArrayBase_MoveItems)(&self->decalEmitterCount, arrData, index, curCount - copyCount, copyCount, 8);
+                if (--self->decalEmitterCount == 0)
                     iter = nullptr;
                 else
-                    iter = (Elem**)self->unk30 + index;
+                    iter = (Elem**)self->decalEmitters + index;
                 delete elem;  // src: GUESS (low)
             } else {
                 ++iter;
@@ -1008,41 +1008,41 @@ long long BGSDecalManager::ReleaseSharedStateAndSubObjects() {
     Struct_1401fee00* self /* src: GUESS (high) */ = (Struct_1401fee00*)this;
     BGSDecalManager_RemoveAllDecals(self, false);
     DecalCaster_DestroyInstances();
-    sub_140201c10(&self->unk30, true);
+    sub_140201c10(&self->decalEmitters, true);
 
     // Release the refcounted object at +0x80 (control block refcount at +8).
-    BSShaderAccumulator* sharedAt80 = self->unk80;  // src: GUESS (medium)
+    BSShaderAccumulator* sharedAt80 = self->shaderAccumulator;  // src: GUESS (medium)
     if (sharedAt80) {
-        self->unk80 = 0;
+        self->shaderAccumulator = 0;
         if (_InterlockedExchangeAdd((volatile long*)sharedAt80 + 2, -1) == 1)
             sharedAt80->DeleteThis();
     }
     // Release the refcounted object at +0x78 the same way.
-    NiCamera* sharedAt78 = self->unk78;  // src: GUESS (medium)
+    NiCamera* sharedAt78 = self->camera;  // src: GUESS (medium)
     if (sharedAt78) {
-        self->unk78 = 0;
+        self->camera = 0;
         if (_InterlockedExchangeAdd((volatile long*)sharedAt78 + 2, -1) == 1)
             sharedAt78->DeleteThis();
     }
     // Second pass: drop the references again if they are still set.
-    BSShaderAccumulator* sharedAt80Again = self->unk80;  // src: GUESS (low)
+    BSShaderAccumulator* sharedAt80Again = self->shaderAccumulator;  // src: GUESS (low)
     if (sharedAt80Again && _InterlockedExchangeAdd((volatile long*)sharedAt80Again + 2, -1) == 1)
         sharedAt80Again->DeleteThis();
-    NiCamera* sharedAt78Again = self->unk78;  // src: GUESS (low)
+    NiCamera* sharedAt78Again = self->camera;  // src: GUESS (low)
     if (sharedAt78Again && _InterlockedExchangeAdd((volatile long*)sharedAt78Again + 2, -1) == 1)
         sharedAt78Again->DeleteThis();
 
-    sub_1402021e0(&self->unk60[0]);
-    sub_140202140(&self->unk48);
+    sub_1402021e0(&self->occlusionQueryDecals[0]);
+    sub_140202140(&self->decals);
 
-    if (self->unk30) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk30);
-        self->unk40 = 0;
+    if (self->decalEmitters) {
+        BSTArrayHeapAllocator_Deallocate(&self->decalEmitters);
+        self->decalEmitterCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk40);
-    BSTArrayHeapAllocator_dtor(&self->unk30);
+    BSTArrayBase_dtor_e0ca0(&self->decalEmitterCount);
+    BSTArrayHeapAllocator_dtor(&self->decalEmitters);
 
-    s64 released = sub_1402021e0(&self->unk18);  // src: GUESS (low)
+    s64 released = sub_1402021e0(&self->pendingDecals);  // src: GUESS (low)
     BGSDecalManager_pInstance = 0;
     return released;  // src: GUESS (low)
 }
@@ -1084,10 +1084,10 @@ char BGSDecalManager::FindOrCreateHandleRecord(Struct_1401ff3d0* decalEntry /* s
         Ref_1401ff3d0 local(((char*)handle));
         unsigned idx;  // src: GUESS (medium)
         {
-            Functor functor((char*)&self->unk48);  // src: GUESS (medium)
-            idx = BSTArrayBase_AddUninitialized(&self->unk58, &functor, self->unk50, 8);
+            Functor functor((char*)&self->decals);  // src: GUESS (medium)
+            idx = BSTArrayBase_AddUninitialized(&self->decalCount, &functor, self->unk50, 8);
         }
-        Opaque_1401ff3d0_slotArr* slotArr = (Opaque_1401ff3d0_slotArr*)self->unk48;  // src: GUESS (medium)
+        Opaque_1401ff3d0_slotArr* slotArr = (Opaque_1401ff3d0_slotArr*)self->decals;  // src: GUESS (medium)
         ((char**)slotArr)[idx] = (char*)handle;
         if (handle) _InterlockedIncrement((volatile long*)&handle->unk08);
         ((char**)slotArr)[idx] = (char*)handle;
@@ -1112,9 +1112,9 @@ void* BGSDecalManager::ProcessDeferredReleases() {
     *(long long*)&self->unk04 = 0;
     BGSDecalManager_UpdateSimpleDecals(self);
     ret = BGSDecalManager_UpdateDecalEmitters(self);  // src: GUESS (low)
-    count = self->unk58;
+    count = self->decalCount;
     if (count) {
-        limit = self->unk58;
+        limit = self->decalCount;
         if (count > 0x10)
             limit = 0x10;
         cursor = self->unk88;
@@ -1126,21 +1126,21 @@ void* BGSDecalManager::ProcessDeferredReleases() {
             if (cursor <= count - 1)
                 clampedCursor = cursor;
             cursor = clampedCursor;
-            ret = self->unk48;
+            ret = self->decals;
             entry = (NiRefObject*)((void**)ret)[cursor];
             if (((Struct_1401ff5e0_entry*)entry)->unk30) {
                 cursor++;
             } else {
                 moveCount = 1;
-                unsigned int remaining = self->unk58 - cursor - 1;  // src: GUESS (medium)
+                unsigned int remaining = self->decalCount - cursor - 1;  // src: GUESS (medium)
                 if (remaining < moveCount)
                     moveCount = remaining;
                 // drop our reference; release the entry when it was the last one
                 if (entry && _InterlockedExchangeAdd((volatile long*)&entry->_refCount, -1) == 1)
                     entry->DeleteThis();
-                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->unk58, self->unk48, cursor,
-                                                                                                                            self->unk58 - moveCount, moveCount, 8);
-                --self->unk58;
+                ((void (*)(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize))BSTArrayBase_MoveItems)(&self->decalCount, self->decals, cursor,
+                                                                                                                            self->decalCount - moveCount, moveCount, 8);
+                --self->decalCount;
                 count = newCount;
                 if (newCount >= limit)
                     newCount = limit;

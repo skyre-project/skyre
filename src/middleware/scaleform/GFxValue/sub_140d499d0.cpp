@@ -146,7 +146,7 @@ extern "C" int sub_140d499d0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */, 
         goto notEight;
 L5: {
     unsigned char* flagCursor = (unsigned char*)&inputEvent->x;
-    char* padCursor = (char*)&movieRoot->unkA80;
+    char* padCursor = (char*)&movieRoot->keyboardStates;
     for (unsigned padLoop = 0; padLoop < 4; ++padLoop) {
         unsigned char b = *flagCursor;
         if (b)

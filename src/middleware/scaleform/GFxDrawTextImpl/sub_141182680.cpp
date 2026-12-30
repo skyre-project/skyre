@@ -7,7 +7,7 @@ extern "C" void GString_ctor_fc9d0(void* self, void* v);  // 140cfc9d0
 
 // sub_141182680: if (a1->[0x68]) sub_140cfc640(result, v) else sub_140cfc9d0(result, v); return result; (v = a1->[0x68])
 extern "C" unsigned long long* sub_141182680(GFxDrawTextImpl* self, unsigned long long* result /* src: GUESS (high) */) {
-    unsigned long long v = (unsigned long long)self->unk68;
+    unsigned long long v = (unsigned long long)self->userRendererData;
     if (v)
         GString_ctor_fc640(result, (unsigned long long*)v);
     else

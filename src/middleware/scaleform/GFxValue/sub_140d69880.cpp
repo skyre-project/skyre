@@ -9,9 +9,9 @@ extern "C" void GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(
 
 extern "C" void sub_140d69880(GVClass_141a2c670* self, GRefCountCollector* collector) {
     GASObject_ForEachChild_GC(self, collector);
-    const size_t count = (size_t)self->unk78;
+    const size_t count = (size_t)self->elementCount;
     for (size_t i = 0; i < count; ++i) {
-        if (void* element = ((void**)self->unk70)[i])
+        if (void* element = ((void**)self->elements)[i])
             GASValue_ForEachChild_GC_GRefCountBaseGC_323_MarkInCycleFunctor(element, collector);
     }
 }

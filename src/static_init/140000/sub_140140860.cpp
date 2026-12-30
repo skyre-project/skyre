@@ -18,9 +18,9 @@ __forceinline void free_mem(void* p) {
 
 extern "C" void* sub_140140860(InfiniteList* self /* src: GUESS (medium) */, char freeFlag /* src: GUESS (medium) */) {
     *(void**)self = (void*)InfiniteList_vftable;
-    void* v = self->unk58;
+    void* v = self->entriesBegin;
     if (v) {
-        unsigned long long d = (*(unsigned long long*)&self->unk68 - (unsigned long long)v) & 0xFFFFFFFFFFFFFFF8ULL;
+        unsigned long long d = (*(unsigned long long*)&self->entriesCapacityEnd - (unsigned long long)v) & 0xFFFFFFFFFFFFFFF8ULL;
         if (d >= 0x1000) {
             unsigned long long t = (unsigned long long)v - *(unsigned long long*)((char*)v - 8) - 8;
             if (t > 0x1F)
@@ -28,9 +28,9 @@ extern "C" void* sub_140140860(InfiniteList* self /* src: GUESS (medium) */, cha
             v = *(void**)((char*)v - 8);
         }
         free_mem(v);
-        self->unk58 = 0;
-        self->unk60 = 0;
-        self->unk68 = 0;
+        self->entriesBegin = 0;
+        self->entriesEnd = 0;
+        self->entriesCapacityEnd = 0;
     }
     self->UI_element::Destruct();
     if (freeFlag & 1)

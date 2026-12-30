@@ -87,12 +87,12 @@ extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* obje
         unk00 = &url->inlineBuffer;
     bnet_Request_ctor_d39a0(self, 0xA, unk00, 0, 0, 0);
     self->unk00 = bnet_Mods_ListCategoriesRequest_Base_vftable;
-    JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
-    self->unk23028 = callbackRef->callback;
-    self->unk23030 = callbackRef->destroyFn;
+    JsonWriter_ctor_ffec0((char*)&self->jsonWriter);
+    self->callback = callbackRef->callback;
+    self->callbackDeleter = callbackRef->destroyFn;
     callbackRef->callback = 0;
     callbackRef->destroyFn = 0;
-    self->unk23038 = 0;
+    self->error = 0;
     bnet_Request_AddAgentHeader_5ff40((char*)self);
     acceptType[0] = wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)self, wstr_Accept, acceptType);
@@ -104,8 +104,8 @@ extern "C" char* sub_14135fbb0(Struct_14134dc00* self, Struct_14135fbb0_a2* obje
     self->unk00 = DAT_141af6590;
     bnet_Request_AddStandardHeaders(self);
     if (bnet_IsNullOrEmpty((char*)object->product)) {
-        *(unsigned long long*)&self->unk23038 = 0x1000000000001ULL;
-        Struct_14135fbb0_rbx* rbx = (Struct_14135fbb0_rbx*)self->unk23028;
+        *(unsigned long long*)&self->error = 0x1000000000001ULL;
+        Struct_14135fbb0_rbx* rbx = (Struct_14135fbb0_rbx*)self->callback;
         if (rbx->errorDetailLength == 0) {
             rbx->errorDetailLength = 0;
             rbx->errorDetailChars = 0;

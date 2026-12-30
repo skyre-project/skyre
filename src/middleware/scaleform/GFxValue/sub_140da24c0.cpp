@@ -68,13 +68,13 @@ extern "C" void sub_140da24c0(void* objectBase /* src: GUESS (medium) */, long l
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)objectBase, scanContext);
     GASFunctionRefBase_ForEachChild_GC_15c20(&self->unk70, scanContext);
     GASFunctionRefBase_ForEachChild_GC_15c20(&self->unk88, scanContext);
-    Struct_140da24c0_v4* nodeArray = (Struct_140da24c0_v4*)self->unkA0;
+    Struct_140da24c0_v4* nodeArray = (Struct_140da24c0_v4*)self->childObjects;
     if (nodeArray) {
         unsigned long long r9 = nodeArray->elementCount;
         if (r9 != 0) {
             unsigned long long i = 0;
             do {
-                Struct_140da24c0_v7* childNode = (Struct_140da24c0_v7*)((char**)(*(char**)(self->unkA0)))[i];
+                Struct_140da24c0_v7* childNode = (Struct_140da24c0_v7*)((char**)(*(char**)(self->childObjects)))[i];
                 if (childNode) {
                     unsigned ecx = ++childNode->refCount;
                     if (ecx & 0x70000000) {

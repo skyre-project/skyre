@@ -21,16 +21,16 @@ extern "C" long long sub_140494790(void) {
     unsigned int keyHash;  // src: GUESS (medium) hash of DAT_1431eca18 from sub_140ce25f0
     BSCRC32_CRC_8Bytes(&keyHash, BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName);
     long long result;
-    unsigned long long bucketArray = (unsigned long long)self->unk1820;  // src: GUESS (medium) bucket array base
+    unsigned long long bucketArray = (unsigned long long)self->buckets;  // src: GUESS (medium) bucket array base
     if (bucketArray) {
-        unsigned long long bucketIndex = keyHash & (unsigned int)(self->unk0C - 1);  // src: GUESS (medium) mask by bucket count
+        unsigned long long bucketIndex = keyHash & (unsigned int)(self->bucketCount - 1);  // src: GUESS (medium) mask by bucket count
         result = 3 * bucketIndex;
         Struct_140494790_node* node = (Struct_140494790_node*)(bucketArray + 0x18 * bucketIndex);  // src: GUESS (medium) 0x18-byte bucket entry
         if (node->next) {
             result = BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName;
             while (node->unk00 != BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName) {
                 node = (Struct_140494790_node*)node->next;
-                if ((unsigned long long*)node == (unsigned long long*)self->unk18)
+                if ((unsigned long long*)node == (unsigned long long*)self->endMarker)
                     return result;
             }
             unsigned long long value = node->unk08;  // src: GUESS (medium) value stored in the matched node

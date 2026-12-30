@@ -22,7 +22,7 @@ extern "C" void sub_140d0cbf0(GASValue* self /* src: GUESS (medium) */, GASEnvir
     GASValue_DropRefs(self);
     Struct_140d0cbf0_o* o = (Struct_140d0cbf0_o*)slot;
     self->T = 5;
-    self->unk08 = o;
+    self->payload = o;
     unsigned int r = o->unk10;
     o->unk10 = r;
     if (r == 0) {

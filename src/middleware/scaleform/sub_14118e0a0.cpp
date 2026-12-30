@@ -108,24 +108,24 @@ struct SavedState {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */, float* viewRect /* src: GUESS (low) */, void* renderTarget /* src: GUESS (low) */) {
     SavedState saved;
-    float* matrixBase = &renderer->unk4D0;
+    float* matrixBase = &renderer->viewportScaleX;
     __m128 matrixRow = _mm_loadu_ps(matrixBase);
     Struct_14118e0a0_v5* stackView = (Struct_14118e0a0_v5*)&renderer->unk748;
-    saved.f00 = (uint64_t)renderer->unk740;
-    float oldOffsetY = renderer->unk4E4;
-    saved.fA0 = (uint64_t)renderer->unk618;
-    saved.fA8 = renderer->unk4E8;
+    saved.f00 = (uint64_t)renderer->renderTarget;
+    float oldOffsetY = renderer->viewportOffsetY;
+    saved.fA0 = (uint64_t)renderer->worldMatrix;
+    saved.fA8 = renderer->bufferWidth;
     saved.fAC = renderer->unk4EC;
-    saved.fB0 = renderer->unk4F0;
-    saved.fB4 = renderer->unk4F4;
-    saved.fB8 = renderer->unk4F8;
-    saved.fBC = renderer->unk4FC;
-    saved.fD8 = renderer->unk518;
+    saved.fB0 = renderer->viewportLeft;
+    saved.fB4 = renderer->viewportTop;
+    saved.fB8 = renderer->viewportWidth;
+    saved.fBC = renderer->viewportHeight;
+    saved.fD8 = renderer->viewportFlags;
     saved.fC0 = renderer->unk500;
     uint32_t flagsA = renderer->unk504;
     _mm_storeu_ps(&saved.f08[0], matrixRow);
     saved.fC4 = flagsA;
-    uint32_t flagsB = renderer->unk508;
+    uint32_t flagsB = renderer->scissorWidth;
     saved.f08[4] = matrixBase[4];
     __m128 matrixA = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk558);
     saved.fC8 = flagsB;
@@ -137,11 +137,11 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
     _mm_storeu_ps(&saved.f20[0], matrixA);
     __m128 matrixC = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk578);
     saved.fDC = flagsD;
-    uint64_t savedDepth = (uint64_t)renderer->unk4A8;
+    uint64_t savedDepth = (uint64_t)renderer->currentStencilState;
     _mm_storeu_ps(&saved.f20[4], matrixB);
     __m128 matrixD = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk588);
     saved.fE0 = savedDepth;
-    uint32_t v17_lo = renderer->unk4A4;
+    uint32_t v17_lo = renderer->stencilReference;
     _mm_storeu_ps(&saved.f20[8], matrixC);
     __m128 matrixE = _mm_loadu_ps((const float*)((Struct_14118e0a0_a1*)renderer)->unk598);
     saved.fE8 = v17_lo;
@@ -175,7 +175,7 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
     stackView->stateCount = (void*)nextCount;
     sub_141187220((char*)&((Struct_14118e0a0_a0_el*)base)[nextCount], (char*)&saved);
 
-    renderer->unk740 = renderTarget;
+    renderer->renderTarget = renderTarget;
     float dx = viewRect[2] - viewRect[0];
     float scaleX = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(1.0f), _mm_set_ss(dx)));
     float dy = viewRect[3] - viewRect[1];
@@ -186,9 +186,9 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
     float sx = 2.0f / scaleX;
     float sy = -2.0f / scaleY;
     matrixBase[0] = sx;
-    renderer->unk4E0 = sy;
+    renderer->viewportScaleY = sy;
     renderer->unk4D8 = -1.0f - (sx * viewRect[0]);
-    renderer->unk4E4 = 1.0f - (sy * viewRect[1]);
+    renderer->viewportOffsetY = 1.0f - (sy * viewRect[1]);
 
     char transformMat[64];
     char matrix[64];
@@ -201,7 +201,7 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
     ((void (*)(char*, char*))renderer->vtbl->vf15)((char*)renderer, matrix);
     ((void (*)(char*, uint64_t))renderer->vtbl->vf17)((char*)renderer, 0);
 
-    Struct_14118daa0* targetState = (Struct_14118daa0*)renderer->unk740;
+    Struct_14118daa0* targetState = (Struct_14118daa0*)renderer->renderTarget;
     int blendIndex = 0;
     struct {
         uint64_t lo;
@@ -225,9 +225,9 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
         t0.z = 0;
         t1.b = targetState->unk64;
         t1.z = 0;
-        _mm_storeu_si128((__m128i*)&renderer->unk4E8, _mm_loadu_si128((const __m128i*)&t0));
-        _mm_storeu_si128((__m128i*)&renderer->unk4F8, _mm_loadu_si128((const __m128i*)&t1));
-        _mm_storeu_si128((__m128i*)&renderer->unk508, _mm_loadu_si128((const __m128i*)&scaleVector));
+        _mm_storeu_si128((__m128i*)&renderer->bufferWidth, _mm_loadu_si128((const __m128i*)&t0));
+        _mm_storeu_si128((__m128i*)&renderer->viewportWidth, _mm_loadu_si128((const __m128i*)&t1));
+        _mm_storeu_si128((__m128i*)&renderer->scissorWidth, _mm_loadu_si128((const __m128i*)&scaleVector));
     } else {
 #pragma pack(push, 1)
         struct {
@@ -239,52 +239,52 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* renderer /* src: GUESS (low) */
         __m128i x0 = _mm_load_si128(&DAT_141ab7940);
         __m128i x1 = _mm_loadu_si128((const __m128i*)&scaleVector);
         packedRect.a = 0x40;
-        _mm_storeu_si128((__m128i*)&renderer->unk4E8, x0);
+        _mm_storeu_si128((__m128i*)&renderer->bufferWidth, x0);
         packedRect.b = 0x40;
         packedRect.c = 0;
-        _mm_storeu_si128((__m128i*)&renderer->unk4F8, _mm_loadu_si128((const __m128i*)&packedRect));
-        _mm_storeu_si128((__m128i*)&renderer->unk508, x1);
+        _mm_storeu_si128((__m128i*)&renderer->viewportWidth, _mm_loadu_si128((const __m128i*)&packedRect));
+        _mm_storeu_si128((__m128i*)&renderer->scissorWidth, x1);
     }
 
-    char* deviceCtx = (char*)renderer->unk498;
-    renderer->unk518 = 3;
+    char* deviceCtx = (char*)renderer->deviceContext;
+    renderer->viewportFlags = 3;
     renderer->unkC4 = 2;
     __m128 nullViews[2];
     nullViews[0] = _mm_setzero_ps();
     nullViews[1] = _mm_setzero_ps();
     ((void (*)(char*, uint32_t, uint32_t, __m128*))(*(ID3D11DeviceContext_vtbl**)deviceCtx)->PSSetShaderResources)(deviceCtx, 0, 4, nullViews);
 
-    Struct_14118daa0* rt = (Struct_14118daa0*)renderer->unk740;
-    char* ctx1 = (char*)renderer->unk498;
+    Struct_14118daa0* rt = (Struct_14118daa0*)renderer->renderTarget;
+    char* ctx1 = (char*)renderer->deviceContext;
     ((void (*)(char*, uint32_t, char*, void*))(*(ID3D11DeviceContext_vtbl**)ctx1)->OMSetRenderTargets)(ctx1, 1, (char*)&rt->unk50, rt->unk58);
 
-    char* ctx2 = (char*)renderer->unk498;
-    ((void (*)(char*, void*, void*))(*(ID3D11DeviceContext_vtbl**)ctx2)->OMSetDepthStencilState)(ctx2, renderer->unk468, nullptr);
+    char* ctx2 = (char*)renderer->deviceContext;
+    ((void (*)(char*, void*, void*))(*(ID3D11DeviceContext_vtbl**)ctx2)->OMSetDepthStencilState)(ctx2, renderer->noMaskStencilState, nullptr);
 
     float viewportVals[6];
-    char* ctx3 = (char*)renderer->unk498;
-    viewportVals[0] = renderer->unk4F0;
-    viewportVals[1] = renderer->unk4F4;
+    char* ctx3 = (char*)renderer->deviceContext;
+    viewportVals[0] = renderer->viewportLeft;
+    viewportVals[1] = renderer->viewportTop;
     viewportVals[5] = 1.0f;
-    viewportVals[2] = renderer->unk4F8;
-    viewportVals[3] = renderer->unk4FC;
+    viewportVals[2] = renderer->viewportWidth;
+    viewportVals[3] = renderer->viewportHeight;
     viewportVals[4] = 0.0f;
     ((void (*)(char*, uint32_t, float*))(*(ID3D11DeviceContext_vtbl**)ctx3)->RSSetViewports)(ctx3, 1, viewportVals);
 
-    char* ctx4 = (char*)renderer->unk498;
-    Struct_14118daa0* rt2 = (Struct_14118daa0*)renderer->unk740;
+    char* ctx4 = (char*)renderer->deviceContext;
+    Struct_14118daa0* rt2 = (Struct_14118daa0*)renderer->renderTarget;
     __m128 clearZero = _mm_setzero_ps();
     ((void (*)(char*, void*, __m128*))(*(ID3D11DeviceContext_vtbl**)ctx4)->ClearRenderTargetView)(ctx4, rt2->unk50, &clearZero);
 
-    void* depthView = ((Struct_14118e0a0_unk740*)renderer->unk740)->depthStencilView;
+    void* depthView = ((Struct_14118e0a0_unk740*)renderer->renderTarget)->depthStencilView;
     if (depthView) {
-        char* ctx5 = (char*)renderer->unk498;
+        char* ctx5 = (char*)renderer->deviceContext;
         ((void (*)(char*, void*, uint32_t, float, uint8_t))(*(ID3D11DeviceContext_vtbl**)ctx5)->ClearDepthStencilView)(ctx5, depthView, 3, 1.0f, 0);
     }
 
-    uint32_t mode = renderer->unk720;
-    if (renderer->unk490 != nullptr && renderer->unk4A0 == 0) {
-        char* ctx6 = (char*)renderer->unk498;
+    uint32_t mode = renderer->blendMode;
+    if (renderer->device != nullptr && renderer->isSubmittingMask == 0) {
+        char* ctx6 = (char*)renderer->deviceContext;
         __m128 blendFactor = kVec4_1;
         if (mode < 0xF) {
             blendIndex = mode;

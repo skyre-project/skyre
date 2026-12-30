@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140d636e0_self) == 0x310, "Struct_140d636e0_self lay
 }
 extern "C" char sub_140d636e0(GFxSprite* sprite, GFxEventId* id) {
     GFxSprite* self = sprite;
-    if (((unsigned char)(self->unkE8 >> 4) & 1) != 0 && self->Level < 0 && !(*(unsigned char (**)(void*))((Struct_140d636e0_unk00*)(*(void**)self))->unk100)(self)) {
+    if (((unsigned char)(self->stateFlags >> 4) & 1) != 0 && self->Level < 0 && !(*(unsigned char (**)(void*))((Struct_140d636e0_unk00*)(*(void**)self))->unk100)(self)) {
         GFxSprite* v = (GFxSprite*)self->pParent;
         if (v != 0)
             return ((char (*)(GFxSprite*, void*))v->vtbl->vf42)(v, id);

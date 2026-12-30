@@ -182,15 +182,15 @@ L17:
                 unk25A8->priorHandle = 0;
                 unk25A8->sessionId = 0;
             }
-            Struct_140d53280_v18* unk2578 = (Struct_140d53280_v18*)self->unk2578;
+            Struct_140d53280_v18* unk2578 = (Struct_140d53280_v18*)self->lastInsertedAction;
             if (unk2578) {
                 unk25A8->nextEntry = unk2578->nextEntry;
-                *(long long*)self->unk2578 = (long long)unk25A8;
+                *(long long*)self->lastInsertedAction = (long long)unk25A8;
             } else {
-                unk25A8->nextEntry = self->unk2570;
-                self->unk2570 = (long long)unk25A8;
+                unk25A8->nextEntry = self->actionListHead;
+                self->actionListHead = (long long)unk25A8;
             }
-            self->unk2578 = unk25A8;
+            self->lastInsertedAction = unk25A8;
             if (!unk25A8->nextEntry)
                 self->unk2580 = (long long)unk25A8;
             unsigned innerIndex = 0;

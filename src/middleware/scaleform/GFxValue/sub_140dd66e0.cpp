@@ -30,26 +30,26 @@ extern "C" char DAT_141a393f0[];
 extern "C" GFxButtonCharacter* sub_140dd66e0(GFxButtonCharacter* self /* src: GUESS (medium) */, Struct_140dda760* charDef /* src: GUESS (low) */, char* pbindingDefImpl /* src: GUESS (medium) */, char* pparent /* src: GUESS (medium) */, int* idSource /* src: GUESS (low) */) {
     int id = *idSource;
     GFxASCharacter_ctor(self, pbindingDefImpl, pparent, &id);
-    self->unk110 = charDef;
-    Struct_140ddafb0* arr = (Struct_140ddafb0*)&self->unk120;
+    self->buttonDef = charDef;
+    Struct_140ddafb0* arr = (Struct_140ddafb0*)&self->recordCharacters;
     *(void**)self = DAT_141a39110;
     self->__vftable_GFxLogBase = DAT_141a393e0;
     self->unk98 = DAT_141a393f0;
-    self->unk118 = 0;
+    self->scaleGrid = 0;
     arr->unk00 = 0;
     arr->unk08 = 0;
     arr->unk10 = 0;
     self->unk138 = 0;
-    self->unk140 = 0;
-    self->unk148 = 0;
+    self->mouseState = 0;
+    self->scriptObject = 0;
 
     GFxButtonCharacter_SetScale9Grid(self, (__m128i*)charDef->unk58);
 
-    Struct_140dd66e0* def = (Struct_140dd66e0*)self->unk110;
-    uint32_t flags = *(uint32_t*)&self->unkE8;
+    Struct_140dd66e0* def = (Struct_140dd66e0*)self->buttonDef;
+    uint32_t flags = *(uint32_t*)&self->stateFlags;
     uint32_t cleared = flags & ~0x2000u;
     uint32_t set = flags | 0x2000u;
-    *(uint32_t*)&self->unkE8 = (def->unk20 == 0) ? cleared : set;
+    *(uint32_t*)&self->stateFlags = (def->unk20 == 0) ? cleared : set;
 
     uint64_t newSize = def->unk30;
     uint64_t oldSize = arr->unk08;
@@ -86,7 +86,7 @@ extern "C" GFxButtonCharacter* sub_140dd66e0(GFxButtonCharacter* self /* src: GU
     if (actualPrototype) {
         actualPrototype->valueType = (actualPrototype->valueType + 1) & 0x8FFFFFFFu;
     }
-    GFxValueStorage* oldObj = (GFxValueStorage*)self->unkA8;
+    GFxValueStorage* oldObj = (GFxValueStorage*)self->prototype;
     if (oldObj) {
         uint32_t rc = oldObj->valueType;
         if ((rc & 0x3FFFFFFu) != 0) {
@@ -94,7 +94,7 @@ extern "C" GFxButtonCharacter* sub_140dd66e0(GFxButtonCharacter* self /* src: GU
             GRefCountBaseGC_323_ReleaseInternal((char*)oldObj);
         }
     }
-    self->unkA8 = actualPrototype;
+    self->prototype = actualPrototype;
     GFxButtonCharacter_RecreateCharacters(self);
     return self;
 }

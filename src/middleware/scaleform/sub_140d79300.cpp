@@ -7,50 +7,50 @@
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" __int64 sub_140d79300(Struct_140d271d0* self, Struct_140d79230* out /* src: GUESS (medium) */) {
-    unsigned int unk4C = self->unk4C;
-    int firstBytesLeft = self->unk50 - (int)unk4C;
-    self->unk29 = 0;
+    unsigned int unk4C = self->bufferPosition;
+    int firstBytesLeft = self->bufferedSize - (int)unk4C;
+    self->unusedBitCount = 0;
     if (firstBytesLeft < 1) {
         GFxStream_PopulateBuffer(self, 1);
-        unk4C = self->unk4C;
+        unk4C = self->bufferPosition;
     }
-    char ch = *(char*)(unk4C + (char*)self->unk60);
-    self->unk4C = unk4C + 1;
+    char ch = *(char*)(unk4C + (char*)self->buffer);
+    self->bufferPosition = unk4C + 1;
     out->unk02 = ch;
 
-    unsigned int greenPosition = self->unk4C;
-    int secondBytesLeft = self->unk50 - (int)greenPosition;
-    self->unk29 = 0;
+    unsigned int greenPosition = self->bufferPosition;
+    int secondBytesLeft = self->bufferedSize - (int)greenPosition;
+    self->unusedBitCount = 0;
     if (secondBytesLeft < 1) {
         GFxStream_PopulateBuffer(self, 1);
-        greenPosition = self->unk4C;
+        greenPosition = self->bufferPosition;
     }
-    char unk60 = *(char*)(greenPosition + (char*)self->unk60);
-    self->unk4C = greenPosition + 1;
+    char unk60 = *(char*)(greenPosition + (char*)self->buffer);
+    self->bufferPosition = greenPosition + 1;
     out->unk01 = unk60;
 
-    unsigned int redPosition = self->unk4C;
-    int thirdBytesLeft = self->unk50 - (int)redPosition;
-    self->unk29 = 0;
+    unsigned int redPosition = self->bufferPosition;
+    int thirdBytesLeft = self->bufferedSize - (int)redPosition;
+    self->unusedBitCount = 0;
     if (thirdBytesLeft < 1) {
         GFxStream_PopulateBuffer(self, 1);
-        redPosition = self->unk4C;
+        redPosition = self->bufferPosition;
     }
-    char redChannel = *(char*)(redPosition + (char*)self->unk60);
-    self->unk4C = redPosition + 1;
+    char redChannel = *(char*)(redPosition + (char*)self->buffer);
+    self->bufferPosition = redPosition + 1;
     out->unk00 = redChannel;
     out->unk03 = 0xFF;
 
-    unsigned int alphaPosition = self->unk4C;
-    int fourthBytesLeft = self->unk50 - (int)alphaPosition;
-    self->unk29 = 0;
+    unsigned int alphaPosition = self->bufferPosition;
+    int fourthBytesLeft = self->bufferedSize - (int)alphaPosition;
+    self->unusedBitCount = 0;
     if (fourthBytesLeft < 1) {
         GFxStream_PopulateBuffer(self, 1);
-        alphaPosition = self->unk4C;
+        alphaPosition = self->bufferPosition;
     }
-    char alphaChannel = *(char*)(alphaPosition + (char*)self->unk60);
+    char alphaChannel = *(char*)(alphaPosition + (char*)self->buffer);
     s64 result = alphaPosition + 1;
-    self->unk4C = result;
+    self->bufferPosition = result;
     out->unk03 = alphaChannel;
     return result;
 }

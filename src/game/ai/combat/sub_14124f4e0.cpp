@@ -46,10 +46,10 @@ extern "C" bool sub_14124f4e0(Struct_14124b080* self, Struct_14124f4e0_edgeA* ed
     }
 
     // walk the edge list backwards from its last entry
-    int i = self->unk38 - 1;  // src: GUESS (medium)
+    int i = self->edgeCount - 1;  // src: GUESS (medium)
     if (i == -1) return true;
     do {
-        void** edges = (void**)self->unk28;  // src: GUESS (medium)
+        void** edges = (void**)self->edges;  // src: GUESS (medium)
         unsigned short** edge = (unsigned short**)edges[(unsigned)i];  // src: GUESS (medium)
         unsigned short* edgeFirst = edge[0];  // src: GUESS (medium)
         unsigned short* edgeSecond = edge[1];  // src: GUESS (medium)

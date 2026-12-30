@@ -22,9 +22,9 @@ extern "C" __int64 sub_1404850e0() {
     unsigned hash;  // src: GUESS (medium) CRC32 of key, from sub_140ce25f0
     __int64 handlerResult;  // src: GUESS (low) value returned by the handler path
     BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_BGSProcedureBase_kProcedureShoutParamTypes_ProcedureTypeName);
-    char* bucketTable = (char*)self->unk1820;  // src: GUESS (medium) hash bucket array
+    char* bucketTable = (char*)self->buckets;  // src: GUESS (medium) hash bucket array
     if (bucketTable) {
-        unsigned long long bucketIndex = hash & (unsigned long long)(self->unk0C - 1);  // src: GUESS (medium) power-of-two mask
+        unsigned long long bucketIndex = hash & (unsigned long long)(self->bucketCount - 1);  // src: GUESS (medium) power-of-two mask
         Struct_1404850e0_entry* entry = (Struct_1404850e0_entry*)(bucketTable + bucketIndex * 0x18);  // src: GUESS (medium) 0x18-byte bucket node
         if (entry->next) {
             u64 key = BGSProcedureTyped_BGSProcedureBase_kProcedureShoutParamTypes_ProcedureTypeName;
@@ -32,7 +32,7 @@ extern "C" __int64 sub_1404850e0() {
             for (;;) {
                 if (entry->unk00 == key) break;
                 entry = (Struct_1404850e0_entry*)entry->next;  // follow chain link
-                if ((char*)entry == (char*)self->unk18)  // chain sentinel reached, no match
+                if ((char*)entry == (char*)self->endMarker)  // chain sentinel reached, no match
                     return handlerResult;  // src: GUESS (low)
             }
             char* handlerObj = (char*)entry->handlerObj;  // src: GUESS (medium) object stored in matching node

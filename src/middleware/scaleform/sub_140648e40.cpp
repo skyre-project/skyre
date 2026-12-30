@@ -31,20 +31,20 @@ extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_577a0(void* mgr,
 
 extern "C" unsigned int sub_140648e40(Struct_140648d70* object /* src: GUESS (low) */, Struct_140648e40_a2* src /* src: GUESS (medium) */) {
     unsigned int result = 1;
-    if ((long long)object->unkC8 == -1) {
+    if ((long long)object->queryHandle == -1) {
         CancelContentUpdates(object);
-        CallableFunction_assign_const_CallableFunction(&object->unk08, src);
+        CallableFunction_assign_const_CallableFunction(&object->queryCallbackStorage, src);
         FnImpl f;
         f.vt = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable;
         f.fn = (void*)BSPlatform_OnUserContentListResult;
         f.self = &f;
         long long r = BSPlatform_BSBethesdaPlatform_CallProvider_577a0(g_pBSPlatform_BSBethesdaPlatform, &f);
-        object->unkC8 = r;
+        object->queryHandle = r;
         if (r == -1) {
-            void* unk40 = object->unk40;
+            void* unk40 = object->queryCallback;
             if (unk40) {
-                (*(void (**)(void*, bool))(*(char**)unk40 + 0x20))(unk40, unk40 != (char*)&object->unk08);
-                object->unk40 = 0;
+                (*(void (**)(void*, bool))(*(char**)unk40 + 0x20))(unk40, unk40 != (char*)&object->queryCallbackStorage);
+                object->queryCallback = 0;
             }
             result = 4;
         } else {

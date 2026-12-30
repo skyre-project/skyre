@@ -1449,13 +1449,13 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
                 }
 
                 Struct_140228200* extraLists = (Struct_140228200*)innerPointer->extraLists;
-                BaseExtraList* baseExtraList = (BaseExtraList*)(extraLists ? extraLists->unk00 : nullptr);
+                BaseExtraList* baseExtraList = (BaseExtraList*)(extraLists ? extraLists->extraList : nullptr);
                 Opaque_140944590_v17* playerChanges = (Opaque_140944590_v17*)TESObjectREFR_GetInventoryChanges((char*)(*(PlayerCharacter**)&g_pPlayer));
                 ItemChange_SetItemCurrentCharge(innerPointer, enchantmentChargeF, playerChanges, baseExtraList);
 
                 Struct_140228200* reloadedExtraLists = (Struct_140228200*)innerPointer->extraLists;
                 if (reloadedExtraLists) {
-                    BaseExtraList_tu* unk00 = (BaseExtraList_tu*)reloadedExtraLists->unk00;
+                    BaseExtraList_tu* unk00 = (BaseExtraList_tu*)reloadedExtraLists->extraList;
                     if (unk00) {
                         if (ExtraDataList_IsWorn(unk00, 1, 0)) {
                             TESObjectWEAP* object = (TESObjectWEAP*)(innerPointer->object);

@@ -9,11 +9,11 @@ extern "C" char DAT_141af5fe0[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14135e5e0(Struct_14134b620* self) {
     self->unk00 = bnet_Mods_ListContentRequest_Base_vftable;
-    void (*releaseFn)(void*) = *(void (**)(void*))(&self->unk23030);
+    void (*releaseFn)(void*) = *(void (**)(void*))(&self->releaseFunction);
     if (releaseFn) {
-        releaseFn(self->unk23028);
+        releaseFn(self->ownedResource);
     }
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+    self->ownedResource = 0;
+    bnet_TextBuffers_Clear((void**)&self->textBuffers);
     bnet_Request_dtor_283c0((char*)self);
 }

@@ -3197,7 +3197,7 @@ bool Actor::Disarm(TESObjectCELL* cell /* src: GUESS (medium) */) {
                 rot.z = g_HighProcessData_ctor_float_2;
             }
 
-            Struct_14022af40* entryExtra = (Struct_14022af40*)(extraRecord ? extraRecord->unk00 : nullptr);
+            Struct_14022af40* entryExtra = (Struct_14022af40*)(extraRecord ? extraRecord->extraList : nullptr);
             char handleBuf[8];
             unsigned* handle = ((unsigned* (*)(char*, char*, void*, void*, int, Vec3*, Vec3*))(*(const Actor_vtbl**)(self_))->DropObject)(
                 actor,

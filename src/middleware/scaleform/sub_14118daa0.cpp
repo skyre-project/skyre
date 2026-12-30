@@ -128,7 +128,7 @@ static_assert(offsetof(RenderStateEntry, f60) == 0x60, "RenderStateEntry layout"
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_14118daa0(GVClass_141ab7768* self /* src: GUESS (medium) */) {
-    Struct_14118daa0* unk740 = (Struct_14118daa0*)self->unk740;
+    Struct_14118daa0* unk740 = (Struct_14118daa0*)self->renderTarget;
     int stencilValue = 0;
     uint64_t remaining = 0xFFFFFFFFFFFFFFFFULL;
     if (unk740->unk68) {
@@ -186,53 +186,53 @@ LABEL_12:
     }
 
     __m128i entryPos = entry.f08;
-    *(uint64_t*)&self->unk740 = entry.f00;
+    *(uint64_t*)&self->renderTarget = entry.f00;
     float unk4E4 = entry.f1c;
     int32_t unk518 = entry.fd8;
-    _mm_storeu_si128((__m128i*)&self->unk4D0, entryPos);
-    *(int32_t*)&self->unk4E0 = entry.f18;
+    _mm_storeu_si128((__m128i*)&self->viewportScaleX, entryPos);
+    *(int32_t*)&self->viewportScaleY = entry.f18;
     __m128i viewportStart = entry.fa8;
-    self->unk4E4 = unk4E4;
+    self->viewportOffsetY = unk4E4;
     __m128i viewportMiddle = entry.fb8;
-    _mm_storeu_si128((__m128i*)&self->unk4E8, viewportStart);
+    _mm_storeu_si128((__m128i*)&self->bufferWidth, viewportStart);
     __m128i viewportEnd = entry.fc8;
-    _mm_storeu_si128((__m128i*)&self->unk4F8, viewportMiddle);
-    _mm_storeu_si128((__m128i*)&self->unk508, viewportEnd);
-    self->unk518 = unk518;
+    _mm_storeu_si128((__m128i*)&self->viewportWidth, viewportMiddle);
+    _mm_storeu_si128((__m128i*)&self->scissorWidth, viewportEnd);
+    self->viewportFlags = unk518;
     self->unkC4 = entry.fdc;
-    *(uint64_t*)&self->unk4A8 = entry.fe0;
-    self->unk4A4 = entry.fe8;
+    *(uint64_t*)&self->currentStencilState = entry.fe0;
+    self->stencilReference = entry.fe8;
 
     ((void (*)(char*, char*))self->vtbl->vf16)((char*)self, entry.f20);
     ((void (*)(char*, char*))self->vtbl->vf15)((char*)self, entry.f60);
     ((void (*)(char*, uint64_t))self->vtbl->vf17)((char*)self, entry.fa0);
 
-    char* unk498 = (char*)self->unk498;
+    char* unk498 = (char*)self->deviceContext;
     __m128i emptyViews[2];
     _mm_storeu_si128(&emptyViews[0], _mm_setzero_si128());
     _mm_storeu_si128(&emptyViews[1], _mm_setzero_si128());
     ((void (*)(char*, uint32_t, uint32_t, __m128i*))(*(ID3D11DeviceContext_vtbl**)unk498)->PSSetShaderResources)(unk498, 0, 4, emptyViews);
 
-    Struct_14118daa0* r9_ptr = (Struct_14118daa0*)self->unk740;
-    char* ctx1 = (char*)self->unk498;
+    Struct_14118daa0* r9_ptr = (Struct_14118daa0*)self->renderTarget;
+    char* ctx1 = (char*)self->deviceContext;
     ((void (*)(char*, uint32_t, char*, uint64_t))(*(ID3D11DeviceContext_vtbl**)ctx1)->OMSetRenderTargets)(ctx1, 1, (char*)&r9_ptr->unk50, (uint64_t)r9_ptr->unk58);
 
-    char* ctx2 = (char*)self->unk498;
-    ((void (*)(char*, uint64_t, uint32_t))(*(ID3D11DeviceContext_vtbl**)ctx2)->OMSetDepthStencilState)(ctx2, (uint64_t)self->unk4A8, self->unk4A4);
+    char* ctx2 = (char*)self->deviceContext;
+    ((void (*)(char*, uint64_t, uint32_t))(*(ID3D11DeviceContext_vtbl**)ctx2)->OMSetDepthStencilState)(ctx2, (uint64_t)self->currentStencilState, self->stencilReference);
 
-    char* deviceContext = (char*)self->unk498;
+    char* deviceContext = (char*)self->deviceContext;
     float viewport[6];
-    viewport[0] = self->unk4F0;
-    viewport[1] = self->unk4F4;
-    viewport[2] = self->unk4F8;
-    viewport[3] = self->unk4FC;
+    viewport[0] = self->viewportLeft;
+    viewport[1] = self->viewportTop;
+    viewport[2] = self->viewportWidth;
+    viewport[3] = self->viewportHeight;
     viewport[4] = 0.0f;
     viewport[5] = 1.0f;
     ((void (*)(char*, uint32_t, float*))(*(ID3D11DeviceContext_vtbl**)deviceContext)->RSSetViewports)(deviceContext, 1, viewport);
 
-    uint32_t idx = self->unk720;
-    if (self->unk490 != nullptr && self->unk4A0 == 0) {
-        char* reloadedContext = (char*)self->unk498;
+    uint32_t idx = self->blendMode;
+    if (self->device != nullptr && self->isSubmittingMask == 0) {
+        char* reloadedContext = (char*)self->deviceContext;
         __m128 stereoConstants = kVec4_1;
         if (idx < 0xF)
             stencilValue = idx;

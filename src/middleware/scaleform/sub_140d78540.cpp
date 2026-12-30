@@ -15,61 +15,61 @@ struct Struct_140d78540_self {
 static_assert(sizeof(Struct_140d78540_self) == 0x70, "Struct_140d78540_self layout");
 }
 extern "C" bool sub_140d78540(Struct_140d271d0* self, int need) {
-    unsigned have = self->unk50;
+    unsigned have = self->bufferedSize;
     if (have == 0) {
         have = 0;
         void** src = (void**)self->unk20;
         if (src) {
             typedef int (*Fn)(void*);
-            self->unk54 = ((Fn)((*(void***)src)[4]))(src);
-            have = self->unk50;
+            self->filePosition = ((Fn)((*(void***)src)[4]))(src);
+            have = self->bufferedSize;
             self->unk58 = 0;
         }
     }
-    unsigned pos = self->unk4C;
+    unsigned pos = self->bufferPosition;
     unsigned cur;
     if (pos < have) {
-        memmove(self->unk60, (char*)(unsigned long long)pos + (unsigned long long)self->unk60, have - pos);
-        self->unk50 -= (int)self->unk4C;
-        cur = self->unk50;
+        memmove(self->buffer, (char*)(unsigned long long)pos + (unsigned long long)self->buffer, have - pos);
+        self->bufferedSize -= (int)self->bufferPosition;
+        cur = self->bufferedSize;
     } else {
-        self->unk50 = 0;
+        self->bufferedSize = 0;
         cur = 0;
     }
-    self->unk4C = 0;
+    self->bufferPosition = 0;
     void** src = (void**)self->unk20;
     bool ok;
     if (src != 0) {
-        int want = self->unk68 - (int)cur;
+        int want = self->bufferSize - (int)cur;
         typedef int (*Rd)(void*, void*, int);
-        int n = ((Rd)((*(void***)src)[10]))(src, (void*)((unsigned long long)cur + (unsigned long long)self->unk60), want);
-        unsigned have2 = self->unk50;
+        int n = ((Rd)((*(void***)src)[10]))(src, (void*)((unsigned long long)cur + (unsigned long long)self->buffer), want);
+        unsigned have2 = self->bufferedSize;
         if (n < want) {
             if (n > 0) {
                 have2 += n;
-                self->unk54 += n;
-                self->unk50 = have2;
+                self->filePosition += n;
+                self->bufferedSize = have2;
             }
-            memset((void*)((unsigned long long)have2 + (unsigned long long)self->unk60), 0, self->unk68 - have2);
-            int avail = self->unk50 - (int)self->unk4C;
+            memset((void*)((unsigned long long)have2 + (unsigned long long)self->buffer), 0, self->bufferSize - have2);
+            int avail = self->bufferedSize - (int)self->bufferPosition;
             ok = need <= avail;
             if (avail < need) {
-                self->unk50 = (int)self->unk4C + need;
+                self->bufferedSize = (int)self->bufferPosition + need;
                 return ok;
             }
         } else {
-            self->unk54 += n;
-            self->unk50 = n + have2;
+            self->filePosition += n;
+            self->bufferedSize = n + have2;
             return true;
         }
     } else {
-        self->unk68 = 0x200;
-        self->unk60 = ((Struct_140d78540_self*)self)->unk6C;
+        self->bufferSize = 0x200;
+        self->buffer = ((Struct_140d78540_self*)self)->unk6C;
         memset(((Struct_140d78540_self*)self)->unk6C, 0, 0x200);
-        self->unk54 += self->unk68;
-        self->unk50 = self->unk68;
+        self->filePosition += self->bufferSize;
+        self->bufferedSize = self->bufferSize;
         ok = false;
-        self->unk4C = 0;
+        self->bufferPosition = 0;
     }
     return ok;
 }

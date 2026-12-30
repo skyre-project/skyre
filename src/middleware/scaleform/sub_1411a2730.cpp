@@ -33,11 +33,11 @@ extern "C" void sub_1411a2730(Struct_141196a30* png, Struct_1411a2730_info* info
         }
         png_free_data(png, info, 0x1000, 0);
         void* dst = png_malloc(png, 0x300);
-        *(void**)&png->unk240 = dst;
+        *(void**)&png->palette = dst;
         memset(dst, 0, 0x300);
-        memcpy((void*)png->unk240, pal, (long long)(int)n * 3);
-        info->palette = (void*)png->unk240;
-        png->unk248 = (short)n;
+        memcpy((void*)png->palette, pal, (long long)(int)n * 3);
+        info->palette = (void*)png->palette;
+        png->paletteCount = (short)n;
         info->freeFlags = info->freeFlags | 0x1000;
         info->validChunks = info->validChunks | 8;
         info->paletteCount = n;

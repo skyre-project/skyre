@@ -29,29 +29,29 @@ extern "C" unsigned long long sub_1405ab580(char* contentRef /* src: GUESS (medi
         return -1;
 
     unsigned key[2];
-    key[0] = *(unsigned*)&obj->unk08;
-    key[1] = *(unsigned*)&obj->unk08[4];
+    key[0] = *(unsigned*)&obj->contentId;
+    key[1] = *(unsigned*)&obj->contentId[4];
     KeyCleanup guard;
     guard.p = (char*)key;
 
     BSStr s1;
     s1.p = 0;
     s1.n = 0;
-    const char* src1 = (*(const char**)&obj->unk08[8]) ? *(const char**)&obj->unk08[8] : (const char*)str_Empty_19;
+    const char* src1 = (*(const char**)&obj->contentId[8]) ? *(const char**)&obj->contentId[8] : (const char*)str_Empty_19;
     BSString_Set_0d710(&s1, src1, 0);
 
     BSStr s2;
     s2.p = 0;
     s2.n = 0;
-    const char* src2 = obj->unk20 ? (const char*)obj->unk20 : (const char*)str_Empty_19;
+    const char* src2 = obj->contentIdText ? (const char*)obj->contentIdText : (const char*)str_Empty_19;
     BSString_Set_0d710(&s2, src2, 0);
 
     const char* titleText = str_Empty_19;
-    if (obj->unk40)
-        titleText = (const char*)obj->unk40;
+    if (obj->title)
+        titleText = (const char*)obj->title;
     const char* descriptionText = str_Empty_19;
-    if (obj->unk30)
-        descriptionText = (const char*)obj->unk30;
+    if (obj->description)
+        descriptionText = (const char*)obj->description;
 
     void* r = BNETRequester_StartRequest_f55d0(g_pRequester, 0xde, key, descriptionText, titleText, 0);
     return (unsigned long long)r;

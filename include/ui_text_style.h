@@ -15,24 +15,24 @@ namespace ui {
 enum { kAlign_0 = 0, kAlign_2 = 2 };
 
 __forceinline void SetAlignment(UI_Text* text, unsigned int alignment) {
-    if (text->unk9C != alignment) {
+    if (text->alignment != alignment) {
         DropLayout(text);
-        text->unk9C = alignment;
+        text->alignment = alignment;
     }
 }
 
 __forceinline void SetColor(UI_Text* text, unsigned int color) {
-    if (text->unk98 != color) {
+    if (text->textColor != color) {
         DropLayout(text);
-        text->unk98 = color;
+        text->textColor = color;
     }
 }
 
 // Shows the text as it is, not converted (see ShownText).
 __forceinline void ShowPlain(UI_Text* text) {
-    if (text->unkE0) {
+    if (text->isUpperCase) {
         DropLayout(text);
-        text->unkE0 = 0;
+        text->isUpperCase = 0;
     }
 }
 

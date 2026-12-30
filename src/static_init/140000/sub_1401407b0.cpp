@@ -14,13 +14,13 @@ extern "C" void Sizing_mpSizer_DeleteAllChildren(char* self);  // 1415e6ae0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1401407b0(SearchResultsPage* self, char flags) {
     *(void**)self = (void*)SearchResultsPage_vftable;
-    Sizing_mpSizer_DeleteAllChildren((char*)self->unk58);
-    Opaque_1401407b0_v4* extraBuffer = (Opaque_1401407b0_v4*)(*(void**)&self->unkB8);
+    Sizing_mpSizer_DeleteAllChildren((char*)self->bottomBar);
+    Opaque_1401407b0_v4* extraBuffer = (Opaque_1401407b0_v4*)(*(void**)&self->searchTitle);
     if (extraBuffer) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(extraBuffer, false);
-        *(void**)&self->unkB8 = 0;
+        *(void**)&self->searchTitle = 0;
     }
     self->UI_element::Destruct();
     if (flags & 1)

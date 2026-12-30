@@ -1086,8 +1086,8 @@ void StatsMenu::RotateSkills(float input) {
             if (!(av >= kFloat_0p01_copy3)) {
                 s64 idx = *(int*)&this->selectedTree;
                 this->horizontalVelocity = 0.0f;
-                *(unsigned*)((char*)&this->unk098[0].unk0C + idx * 0x10) = appTimer;
-                *(unsigned*)((char*)&this->unk098[0].state + idx * 0x10) = 1;
+                *(unsigned*)((char*)&this->treeLines[0].unk0C + idx * 0x10) = appTimer;
+                *(unsigned*)((char*)&this->treeLines[0].state + idx * 0x10) = 1;
                 UIUtils_PlayMenuSound_920a0("UISkillsGlow");
                 this->hasReachedTree = 0;
                 this->scrolling = false;

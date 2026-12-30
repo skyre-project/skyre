@@ -12,17 +12,17 @@ extern "C" long long sub_140d78140(GFxStream* self /* src: GUESS (medium) */, ch
     if (length) {
         do {
             Struct_140d271d0* log = (Struct_140d271d0*)self->pLog;
-            unsigned int unk4C = log->unk4C;
-            int bytesLeft = log->unk50 - (int)unk4C;
-            log->unk29 = 0;
+            unsigned int unk4C = log->bufferPosition;
+            int bytesLeft = log->bufferedSize - (int)unk4C;
+            log->unusedBitCount = 0;
             if (bytesLeft < 1) {
                 GFxStream_PopulateBuffer(log, 1);
-                unk4C = log->unk4C;
+                unk4C = log->bufferPosition;
             }
-            char ch = *(char*)(unk4C + (unsigned long long)log->unk60);
+            char ch = *(char*)(unk4C + (unsigned long long)log->buffer);
             next = unk4C + 1;
             result = next;
-            log->unk4C = next;
+            log->bufferPosition = next;
             out[i] = ch;
             ++i;
         } while (i < length);

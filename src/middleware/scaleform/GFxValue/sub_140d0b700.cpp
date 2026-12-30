@@ -72,26 +72,26 @@ extern "C" void* sub_140d0b700(GASValue* dst /* src: GUESS (medium) */, Struct_1
     *(char*)dst = src->unk00;
     switch (src->unk00) {
     case 2:
-        *(char*)(long long*)&dst->unk08 = *(char*)&src->inv;
+        *(char*)(long long*)&dst->payload = *(char*)&src->inv;
         return dst;
     case 5:
     case 0xb: {
         Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->inv;
-        *(long long*)&dst->unk08 = (long long)v;
+        *(long long*)&dst->payload = (long long)v;
         int* rc = (int*)&v->unk10;
         *rc = *rc + 1;
         return dst;
     }
     case 3:
-        *(long long*)&dst->unk08 = src->inv;
+        *(long long*)&dst->payload = src->inv;
         return dst;
     case 4:
-        *(int*)(long long*)&dst->unk08 = *(int*)&src->inv;
+        *(int*)(long long*)&dst->payload = *(int*)&src->inv;
         return dst;
     case 6: {
         Struct_140d0b700_o* o = (Struct_140d0b700_o*)src->inv;
         if (o == 0) {
-            *(long long*)&dst->unk08 = 0;
+            *(long long*)&dst->payload = 0;
             return dst;
         }
         int tc = ((VfType)((void**)o->objectInterface)[0x10 / 8])(&o->objectInterface);
@@ -103,13 +103,13 @@ extern "C" void* sub_140d0b700(GASValue* dst /* src: GUESS (medium) */, Struct_1
                 (Struct_140d0b700_inner*)((VfFetch)((void**)inv->objectInterface)[0x60 / 8])(&inv->objectInterface, &out);
             ((char*)dst)[0x18] = 0;
             Struct_140d0b700_v* v = inner->unk00;
-            *(long long*)&dst->unk08 = (long long)v;
+            *(long long*)&dst->payload = (long long)v;
             if (v != 0)
                 v->unk10 = (v->unk10 + 1) & 0x8fffffff;
-            *(long long*)&dst->unk10 = 0;
+            *(long long*)&dst->localFrame = 0;
             long long sp = inner->unk08;
             if (sp != 0)
-                GASFunctionRefBase_SetLocalFrame((long long*)&dst->unk08, (void*)sp, inner->unk10 & 1);
+                GASFunctionRefBase_SetLocalFrame((long long*)&dst->payload, (void*)sp, inner->unk10 & 1);
             if (!(out.f & 2) && out.a != 0 && (out.a->unk10 & 0x3ffffff) != 0) {
                 out.a->unk10 = out.a->unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal(out.a);
@@ -127,13 +127,13 @@ extern "C" void* sub_140d0b700(GASValue* dst /* src: GUESS (medium) */, Struct_1
             return dst;
         }
         Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->inv;
-        *(long long*)&dst->unk08 = (long long)v;
+        *(long long*)&dst->payload = (long long)v;
         v->unk10 = (v->unk10 + 1) & 0x8fffffff;
         return dst;
     }
     case 7: {
         int* pi = (int*)src->inv;
-        *(int**)(long long*)&dst->unk08 = pi;
+        *(int**)(long long*)&dst->payload = pi;
         if (pi != 0) {
             *pi = *pi + 1;
             return dst;
@@ -144,19 +144,19 @@ extern "C" void* sub_140d0b700(GASValue* dst /* src: GUESS (medium) */, Struct_1
     case 0xc: {
         ((char*)dst)[0x18] = 0;
         Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->inv;
-        *(long long*)&dst->unk08 = (long long)v;
+        *(long long*)&dst->payload = (long long)v;
         if (v != 0)
             v->unk10 = (v->unk10 + 1) & 0x8fffffff;
-        *(long long*)&dst->unk10 = 0;
+        *(long long*)&dst->localFrame = 0;
         if (src->unk10 != 0) {
-            GASFunctionRefBase_SetLocalFrame((long long*)&dst->unk08, (void*)src->unk10, ((char*)src)[0x18] & 1);
+            GASFunctionRefBase_SetLocalFrame((long long*)&dst->payload, (void*)src->unk10, ((char*)src)[0x18] & 1);
             return dst;
         }
         break;
     }
     case 9: {
         Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->inv;
-        *(long long*)&dst->unk08 = (long long)v;
+        *(long long*)&dst->payload = (long long)v;
         v->unk10 = (v->unk10 + 1) & 0x8fffffff;
         break;
     }

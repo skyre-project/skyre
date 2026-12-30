@@ -24,7 +24,7 @@ extern "C" void operator_delete_sized(void* self, unsigned size);  // 1415a743c
 
 extern "C" void* sub_140122050(OfflineLoadOrder* self, char freeFlag /* src: GUESS (medium) */) {
     *(void**)self = OfflineLoadOrder_vftable;
-    Sizing_mpSizer_DeleteAllChildren((char*)self->unk58);
+    Sizing_mpSizer_DeleteAllChildren((char*)self->bottomBar);
     Struct_140122050_base* base = (Struct_140122050_base*)self->unk98.data;
     if (base) {
         unsigned long long n = self->unk98.size;

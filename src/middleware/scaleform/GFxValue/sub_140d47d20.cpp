@@ -23,7 +23,7 @@ extern "C" char GFxMovieDefImpl_DoesDirectlyImport(void* a, void* b);  // 140d7f
 extern "C" char sub_140d47d20(GFxMovieRoot* self, GFxMovieDefImpl* localDef, GFxResourceBindData* pdata, GString* symbol) {
     if (GFxMovieDefImpl_GetExportedResource(localDef, pdata, symbol, 0))
         return 1;
-    Struct_140d47d20_node* node = (Struct_140d47d20_node*)self->unk70;
+    Struct_140d47d20_node* node = (Struct_140d47d20_node*)self->firstMovieDefNode;
     void* import = localDef;
     char* sentinel = (char*)&self->RootMovieDefNodes;
     while ((char*)node != sentinel) {

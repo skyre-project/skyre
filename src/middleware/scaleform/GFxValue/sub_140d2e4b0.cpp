@@ -28,7 +28,7 @@ extern "C" long long sub_140d2e4b0(GASValue* self, long long* text) {
         GASValue_DropRefs(self);
     self->T = 5;
     Struct_140d2e4b0_result* result = (Struct_140d2e4b0_result*)(*text);
-    *(long long*)&self->unk08 = *text;
+    *(long long*)&self->payload = *text;
     ++result->unk10;
     return (long long)result;
 }

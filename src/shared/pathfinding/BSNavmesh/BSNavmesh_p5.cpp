@@ -920,7 +920,7 @@ bool BSNavmesh::GetMatchingTri(unsigned short tableIndex /* src: GUESS (medium) 
     CombatNavmeshSearchT* self /* src: GUESS (high) */ = (CombatNavmeshSearchT*)this;
     bool success = false;  // src: GUESS (medium)
     unsigned short resultValue;  // src: GUESS (medium)
-    char* entryBase = (char*)self->unk28;  // src: GUESS (medium)
+    char* entryBase = (char*)self->triangles;  // src: GUESS (medium)
     Struct_1411dfa20_entry* entry = ARRAY_ELEMENT(Struct_1411dfa20_entry, entryBase, (unsigned)tableIndex);  // src: GUESS (medium)
     if (((Struct_1411dfa20_entry_a*)entry)->edgeNeighbors[(long long)slot] != 0xFFFF) {
         unsigned flags = entry->flags;  // src: GUESS (medium)

@@ -102,21 +102,21 @@ extern "C" void sub_14106cbc0(Struct_141075be0* self /* src: GUESS (high) */, fl
     }
     if (bRagdollAnim_RagdollAnim && self->unk370) {
         LocalMat mat;  // src: GUESS (medium)
-        Struct_14106cbc0* root = self->unk68;  // src: GUESS (low)
+        Struct_14106cbc0* root = self->rootNode;  // src: GUESS (low)
         NiTransform_times((char*)root->unk30 + 0x7C, mat.m, &root->unk48);
         mat.extra = kFloat_1_copy10;
         // ComputeHavokCapsuleParams (sub_14107b950) fills the capsule params from the matrix
-        NI2HK(&self->unk20[0], (const char*)&mat);
+        NI2HK(&self->worldTransform[0], (const char*)&mat);
         if (!self->unk394) {
             bhkRagdollController_ReadPoseFromNodes(self);
             if (bFootIK_RagdollAnim && (self->unk383 || self->unk384)) {
-                bhkRagdollController_UpdateFootIk(self, &self->unk20[0]);
+                bhkRagdollController_UpdateFootIk(self, &self->worldTransform[0]);
             }
             if (bGrabIK_RagdollAnim && self->unk388) {
-                bhkRagdollController_DoGrabIK(self, &self->unk20[0]);
+                bhkRagdollController_DoGrabIK(self, &self->worldTransform[0]);
             }
             if (bLookIK_RagdollAnim && self->unk391) {
-                bhkRagdollController_UpdateLook(self, &self->unk20[0], dt);
+                bhkRagdollController_UpdateLook(self, &self->worldTransform[0], dt);
                 Struct_14106fbe0* sim = (Struct_14106fbe0*)self->unk60;  // src: GUESS (low)
                 if (sim) {
                     // hkaAnimationControl::InitializeBuffers
@@ -125,12 +125,12 @@ extern "C" void sub_14106cbc0(Struct_141075be0* self /* src: GUESS (high) */, fl
             }
         }
         unsigned char hasResult = 0;  // src: GUESS (medium)
-        int count = *(int*)(((Struct_14106cbc0_unk50*)self->unk50)->unk40 + 0x30);  // src: GUESS (low)
+        int count = *(int*)(((Struct_14106cbc0_unk50*)self->ragdollInstance)->unk40 + 0x30);  // src: GUESS (low)
         LifoBuf buf(count);  // src: GUESS (medium)
         Opaque_14106cbc0_arg2* trackedPose = nullptr;  // src: GUESS (medium)
         if (bPoseMatching_RagdollAnim && self->unk37B) {
             // bhkRagdollController::UpdateTargetTracking
-            bhkRagdollController_UpdateTargetTracking(self, &self->unk20[0], buf.ptr, &hasResult);
+            bhkRagdollController_UpdateTargetTracking(self, &self->worldTransform[0], buf.ptr, &hasResult);
             if (hasResult) {
                 trackedPose = (Opaque_14106cbc0_arg2*)buf.ptr;
             }

@@ -67,25 +67,25 @@ extern "C" int* DAT_1420d35e8;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14118ae70(GVClass_141ab7768* renderer /* src: GUESS (medium) */, Struct_14118ae70_a2* textureInfo /* src: GUESS (medium) */, const float* uvRect /* src: GUESS (medium) */, const float* destRect /* src: GUESS (medium) */, const __m128* cbSource /* src: GUESS (medium) */) {
-    int prevMode = renderer->unkC8;
-    *(uint64_t*)&renderer->unkCC = 0;
+    int prevMode = renderer->inputLayoutIndex;
+    *(uint64_t*)&renderer->vertexShaderIndex = 0;
     if (prevMode != 5) {
-        renderer->unkC8 = 5;
-        void* ctx = renderer->unk498;
+        renderer->inputLayoutIndex = 5;
+        void* ctx = renderer->deviceContext;
         ((void (*)(void*, void*))(*(ID3D11DeviceContext_vtbl**)ctx)->IASetInputLayout)(ctx, renderer->unk110);
     }
 
     {
-        void* ctx = renderer->unk498;
+        void* ctx = renderer->deviceContext;
         ((void (*)(void*, void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->VSSetShader)(ctx, renderer->unk1B0, nullptr, 0);
     }
 
-    int stateIdx = renderer->unk720;
+    int stateIdx = renderer->blendMode;
     void* ps = (stateIdx == 6 || stateIdx == 3)
                    ? renderer->unk3A8
                    : renderer->unk3A0;
     {
-        void* ctx = renderer->unk498;
+        void* ctx = renderer->deviceContext;
         ((void (*)(void*, void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->PSSetShader)(ctx, ps, nullptr, 0);
     }
 
@@ -96,17 +96,17 @@ extern "C" void sub_14118ae70(GVClass_141ab7768* renderer /* src: GUESS (medium)
     float u1 = uvRect[2] / w;
     float bottomV = uvRect[3] / h;
 
-    GRendererD3D1xImpl_ApplyMatrix((char*)renderer, (const float*)&renderer->unk51C);
+    GRendererD3D1xImpl_ApplyMatrix((char*)renderer, (const float*)&renderer->currentMatrix);
 
     {
-        void* ctx = renderer->unk498;
-        ((void (*)(void*, void*, unsigned int, void*, void*, unsigned int, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->UpdateSubresource)(ctx, renderer->unk1B8, 0, nullptr, &renderer->unk1C0, 0, 0);
+        void* ctx = renderer->deviceContext;
+        ((void (*)(void*, void*, unsigned int, void*, void*, unsigned int, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->UpdateSubresource)(ctx, renderer->vertexConstantBuffer, 0, nullptr, &renderer->vertexConstants, 0, 0);
     }
 
-    unsigned int blendIdx = renderer->unk720;
+    unsigned int blendIdx = renderer->blendMode;
     __m128 mapDataOrFactor;
-    if (renderer->unk490 != nullptr && renderer->unk4A0 == 0) {
-        void* ctx = renderer->unk498;
+    if (renderer->device != nullptr && renderer->isSubmittingMask == 0) {
+        void* ctx = renderer->deviceContext;
         mapDataOrFactor = kVec4_1;
         unsigned int idx = (blendIdx < 0xF) ? blendIdx : 0;
         void* blendState = ((void**)(((Struct_14118ae70_a1*)renderer)->altBlendStates))[kBlendModeToBlendStateIndex[idx]];
@@ -124,8 +124,8 @@ extern "C" void sub_14118ae70(GVClass_141ab7768* renderer /* src: GUESS (medium)
     _mm_storeu_ps((float*)(&((unsigned int*)cbData)[off0]), _mm_loadu_ps((const float*)&cbSource[4]));
 
     {
-        void* ctx = renderer->unk498;
-        ((void (*)(void*, void*, unsigned int, void*, void*, unsigned int, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->UpdateSubresource)(ctx, renderer->unk3B0, 0, nullptr, cbData, 0, 0);
+        void* ctx = renderer->deviceContext;
+        ((void (*)(void*, void*, unsigned int, void*, void*, unsigned int, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->UpdateSubresource)(ctx, renderer->pixelConstantBuffer, 0, nullptr, cbData, 0, 0);
     }
 
     (*(void(__fastcall**)(void*, unsigned int, int, int, bool))(*(char**)textureInfo + 0x80))(
@@ -161,7 +161,7 @@ extern "C" void sub_14118ae70(GVClass_141ab7768* renderer /* src: GUESS (medium)
     if (renderer->unk698 == 0) {
         unsigned int vbSize = renderer->unk6D8;
         if (vbSize >= 0x40) {
-            void* vb = renderer->unk6C8;
+            void* vb = renderer->vertexBuffer;
             if (vb != nullptr) {
                 unsigned int curOff = renderer->unk6E4;
                 renderer->unk6E8 = 0;
@@ -172,7 +172,7 @@ extern "C" void sub_14118ae70(GVClass_141ab7768* renderer /* src: GUESS (medium)
                 if (checkEnd >= vbSize)
                     curOff = 0;
 
-                void* devCtx = renderer->unk690;
+                void* devCtx = renderer->primitiveContext;
                 int hr = (*(int(__fastcall**)(void*, void*, unsigned int, unsigned int, unsigned int, __m128*))(*(char**)devCtx + 0x70))(
                     devCtx,
                     vb,
@@ -181,8 +181,8 @@ extern "C" void sub_14118ae70(GVClass_141ab7768* renderer /* src: GUESS (medium)
                     0,
                     &mapDataOrFactor);
                 if (hr >= 0) {
-                    renderer->unk6F8 = 0x10;
-                    renderer->unk6EC = curOff;
+                    renderer->vertexBufferStride = 0x10;
+                    renderer->vertexBufferOffset = curOff;
                     Struct_14118ae70_dst* dst = (Struct_14118ae70_dst*)(*(char**)&mapDataOrFactor + curOff);
                     if (dst != nullptr) {
                         _mm_storeu_ps(&((Struct_14118ae70_dst_2*)dst)->topLeft, _mm_load_ps(&verts[0]));
@@ -190,35 +190,35 @@ extern "C" void sub_14118ae70(GVClass_141ab7768* renderer /* src: GUESS (medium)
                         _mm_storeu_ps(&dst->bottomLeft, _mm_load_ps(&verts[8]));
                         _mm_storeu_ps(&dst->bottomRight, _mm_load_ps(&verts[12]));
 
-                        void* dc1 = renderer->unk690;
+                        void* dc1 = renderer->primitiveContext;
                         (*(void(__fastcall**)(void*, void*, unsigned int))(*(char**)dc1 + 0x78))(
                             dc1,
-                            renderer->unk6C8,
+                            renderer->vertexBuffer,
                             0);
 
-                        void* dc2 = renderer->unk690;
+                        void* dc2 = renderer->primitiveContext;
                         (*(void(__fastcall**)(void*, unsigned int, unsigned int, void*, void*, void*))(*(char**)dc2 + 0x90))(
                             dc2,
                             0,
                             1,
-                            &renderer->unk6C8,
-                            &renderer->unk6F8,
-                            &renderer->unk6EC);
+                            &renderer->vertexBuffer,
+                            &renderer->vertexBufferStride,
+                            &renderer->vertexBufferOffset);
 
-                        void* ctx1 = renderer->unk498;
+                        void* ctx1 = renderer->deviceContext;
                         ((void (*)(void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx1)->IASetPrimitiveTopology)(ctx1, 5);
 
-                        void* ctx2 = renderer->unk498;
-                        ((void (*)(void*, unsigned int, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx2)->Draw)(ctx2, 4, renderer->unk6F0);
+                        void* ctx2 = renderer->deviceContext;
+                        ((void (*)(void*, unsigned int, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx2)->Draw)(ctx2, 4, renderer->startVertex);
                     }
                 }
             }
         }
     }
 
-    unsigned int endBlendIdx = renderer->unk720;
-    if (renderer->unk490 != nullptr && renderer->unk4A0 == 0) {
-        void* ctx = renderer->unk498;
+    unsigned int endBlendIdx = renderer->blendMode;
+    if (renderer->device != nullptr && renderer->isSubmittingMask == 0) {
+        void* ctx = renderer->deviceContext;
         mapDataOrFactor = kVec4_1;
         unsigned int idx = (endBlendIdx < 0xF) ? endBlendIdx : 0;
         void* blendState = ((void**)(((Struct_14118ae70_a1*)renderer)->blendStates))[kBlendModeToBlendStateIndex[idx]];

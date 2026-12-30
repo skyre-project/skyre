@@ -9,11 +9,11 @@ extern "C" void sub_1413bed20(Struct_141328320* self) {
     try {
         self->unk00 = bnet_Account_UpdateAccountRequest_Base_vftable;
         typedef void (*fn_t)(void*);
-        fn_t f = *(fn_t*)&self->unk23030;
+        fn_t f = *(fn_t*)&self->callbackDeleter;
         if (f)
-            f(self->unk23028);
-        self->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+            f(self->callback);
+        self->callback = 0;
+        bnet_TextBuffers_Clear((void**)&self->jsonWriter);
     } catch (...) {
         throw;
     }

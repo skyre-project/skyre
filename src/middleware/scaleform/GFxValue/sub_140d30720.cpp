@@ -71,11 +71,11 @@ extern "C" long long sub_140d30720(GVClass_141a29f00* self) {
     ((void**)self)[0] = GFxASCharacter_vftable;
     self->__vftable_GFxLogBase = GFxASCharacter_vftable_GFxLogBase;
     self->unk98 = GFxASCharacter_vftable_GASObjectInterface;
-    Struct_140d30720* unkD0 = (Struct_140d30720*)self->unkD0;
+    Struct_140d30720* unkD0 = (Struct_140d30720*)self->characterHandle;
     if (unkD0)
         unkD0->unk08 = 0;
-    if (self->unkD8)
-        vcall60(GMemory_pGlobalHeap, self->unkD8);
+    if (self->geometryData)
+        vcall60(GMemory_pGlobalHeap, self->geometryData);
     Struct_140d30e50* unkF8 = (Struct_140d30e50*)self->unkF8;
     if (unkF8) {
         vcall60(GMemory_pGlobalHeap, unkF8->unk40);
@@ -86,7 +86,7 @@ extern "C" long long sub_140d30720(GVClass_141a29f00* self) {
         vcall60(GMemory_pGlobalHeap, unkF8);
     }
     GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_dtor(&self->unkE0);
-    Struct_140d30720* activeMasks = (Struct_140d30720*)self->unkD0;
+    Struct_140d30720* activeMasks = (Struct_140d30720*)self->characterHandle;
     if (activeMasks) {
         if (--activeMasks->unk00 <= 0) {
             Struct_140d30720_v6* unk20 = (Struct_140d30720_v6*)activeMasks->unk20;
@@ -101,7 +101,7 @@ extern "C" long long sub_140d30720(GVClass_141a29f00* self) {
             vcall60(GMemory_pGlobalHeap, activeMasks);
         }
     }
-    void** unkC8 = (void**)self->unkC8;
+    void** unkC8 = (void**)self->bindingDef;
     if (unkC8)
         GFxResource_Release_07fb0(unkC8);
     GASObjectInterface_dtor(&self->unk98);

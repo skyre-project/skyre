@@ -17,13 +17,13 @@ extern "C" void* sub_141356040(void* self, int requestId /* src: GUESS (medium) 
     Struct_14134dc00* p = (Struct_14134dc00*)self;
     bnet_Request_ctor_d39a0(self, requestId, a3, a4, a6, a7);
     p->unk00 = bnet_Mods_CollectionRequest_Base_vftable;
-    JsonWriter_ctor_ffec0(&p->unk21FB8);
+    JsonWriter_ctor_ffec0(&p->jsonWriter);
     void** v = (void**)callbackRef;
-    p->unk23028 = v[0];
-    p->unk23030 = v[1];
+    p->callback = v[0];
+    p->callbackDeleter = v[1];
     v[0] = 0;
     v[1] = 0;
-    p->unk23038 = 0;
+    p->error = 0;
     bnet_Request_AddAgentHeader_4e500(p);
     callbackRef = (const wchar_t*)wstr_ApplicationJson;
     bnet_Request_AddHeader_49740((char*)p, wstr_Accept, (void**)&callbackRef);

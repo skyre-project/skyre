@@ -26,17 +26,17 @@ const float kFadeSeconds = 0.15f;  // src: GUESS (confidence: high)
 extern "C" void sub_1415dee80(OfflineLoadOrder* page /* src: GUESS (high) */, const ui::Hit* hit /* src: GUESS (medium) */) {
     const bool overRow = hit->kind == kKind_ListRow;  // src: GUESS (medium)
     if (!overRow && (hit->kind == kKind_Description || hit->part == kPart_Description)) {
-        if (page->unk70 != kFocus_Description) {
-            page->unk70 = kFocus_Description;
-            ui::TweenAt(&page->unk80->unkD0).MoveTo(1.0f, 5, kFadeSeconds);
+        if (page->focusedPart != kFocus_Description) {
+            page->focusedPart = kFocus_Description;
+            ui::TweenAt(&page->descriptionBox->brightness).MoveTo(1.0f, 5, kFadeSeconds);
         }
         return;
     }
 
-    page->unk70 = kFocus_List;
+    page->focusedPart = kFocus_List;
     if (overRow) {
         page->loadOrderBox->SetFocusIndex(hit->index);
         page->ToggleSelectedMod();
     }
-    ui::TweenAt(&page->unk80->unkD0).Set(kDimmed, 3);
+    ui::TweenAt(&page->descriptionBox->brightness).Set(kDimmed, 3);
 }

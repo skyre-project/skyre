@@ -31,7 +31,7 @@ extern "C" void** sub_1412cfdc0(void** dest /* src: GUESS (medium) */, Struct_14
         char* unk08 = object->unk08;
         if (unk08) {
             void* r = (*(void* (**)(void*, void*, void*, unsigned int, int))(*(char**)unk08 + 0x10))(
-                unk08, &h2, &newCallback->unk18, 0x60, 0);
+                unk08, &h2, &newCallback->functionBuffer, 0x60, 0);
             p = (Slot*)r;
             flag = 2;
             callable = (void*)p->arg;
@@ -42,8 +42,8 @@ extern "C" void** sub_1412cfdc0(void** dest /* src: GUESS (medium) */, Struct_14
             flag = 4;
             callable = 0;
         }
-        newCallback->unk08 = callable;
-        newCallback->unk10 = (void*)p->fn;
+        newCallback->function = callable;
+        newCallback->functionDeleter = (void*)p->fn;
         p->arg = 0;
         p->fn = 0;
         if (flag & 4) {
@@ -53,19 +53,19 @@ extern "C" void** sub_1412cfdc0(void** dest /* src: GUESS (medium) */, Struct_14
         }
         if ((flag & 2) && h2.fn)
             h2.fn(h2.arg);
-        newCallback->unk78 = -1;
-        newCallback->unk80 = 0;
-        newCallback->unk88 = 0;
-        newCallback->unk90 = 0;
-        newCallback->unk98 = -1;
-        newCallback->unkA8 = 0;
-        newCallback->unkB0 = 0;
-        newCallback->unk2B8 = 0;
-        newCallback->unk2C0 = 0;
-        newCallback->unk4C0 = 0;
-        newCallback->unk4C8 = 0;
-        newCallback->unk78 = object->unk78;
-        newCallback->unk4C0 = object->unk4C0;
+        newCallback->operationId = -1;
+        newCallback->answer = 0;
+        newCallback->answerDeleter = 0;
+        newCallback->error = 0;
+        newCallback->responseStatus = -1;
+        newCallback->serverMessageLength = 0;
+        newCallback->serverMessage = 0;
+        newCallback->additionalInfoLength = 0;
+        newCallback->additionalInfo = 0;
+        newCallback->userData = 0;
+        newCallback->hasAnswer = 0;
+        newCallback->operationId = object->unk78;
+        newCallback->userData = object->unk4C0;
         newCallback->unk00 = bnet_Callback_std_shared_ptr_bnet_ChunkUploadedResult_bnet_HttpResponseInfo_vftable;
         dest[0] = newCallback;
         dest[1] = (void*)bnet_DeleteObject_d0600;

@@ -9,10 +9,10 @@ extern "C" void GFxDisplayList_UnloadMarkedObjects(void* p);  // 140d3bd30
 
 extern "C" GFxMovieRoot* sub_140d658f0(GFxSprite* self) {
     GFxDisplayList_MarkAllEntriesForRemoval(&self->DisplayList_DisplayObjectArray, 0);
-    unsigned char clearedFlags = self->unk348 & 0xFD;
+    unsigned char clearedFlags = self->frameFlags & 0xFD;
     *(unsigned long long*)&self->PlayStatePriv = 0;
     self->RollOverCnt = 0;
-    self->unk348 = clearedFlags | 1;
+    self->frameFlags = clearedFlags | 1;
     GFxSprite_ExecuteFrameTags(self, 0);
     GFxDisplayList_UnloadMarkedObjects(&self->DisplayList_DisplayObjectArray);
     GFxMovieRoot* result = self->pRoot;

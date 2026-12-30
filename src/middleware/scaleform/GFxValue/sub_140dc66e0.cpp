@@ -53,11 +53,11 @@ extern "C" void sub_140dc66e0(Struct_140d0fdd0* self, GRefCountCollector_323* pr
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)self, prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk70), (long long)prcc);
     GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk88), (long long)prcc);
-    Struct_140dc66e0_v4* unkA0 = (Struct_140dc66e0_v4*)self->unkA0;
+    Struct_140dc66e0_v4* unkA0 = (Struct_140dc66e0_v4*)self->childObjects;
     if (unkA0) {
         unsigned long long unk08 = unkA0->listenerCount;
         for (unsigned long long i = 0; i < unk08; ++i) {
-            Struct_140dc66e0_v7* listener = (Struct_140dc66e0_v7*)((char**)(*(char**)(self->unkA0)))[i];
+            Struct_140dc66e0_v7* listener = (Struct_140dc66e0_v7*)((char**)(*(char**)(self->childObjects)))[i];
             if (listener) {
                 int newRefCount = ++listener->refCount;
                 if ((newRefCount & 0x70000000) != 0) {

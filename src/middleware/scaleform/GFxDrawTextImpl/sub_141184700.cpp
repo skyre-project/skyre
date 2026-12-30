@@ -35,10 +35,10 @@ extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long lon
 
 // sub_141184700: lazily allocates/initialises a 0x70-byte record at this+0x68, then links and returns (*rec & ~3) + 0xC stored at rec+0x50.
 extern "C" unsigned long long sub_141184700(GFxDrawTextImpl* self, GString* src /* src: GUESS (medium) */) {
-    void** recSlot = &self->unk68;  // src: GUESS (medium) record pointer slot at this+0x68
+    void** recSlot = &self->userRendererData;  // src: GUESS (medium) record pointer slot at this+0x68
     unsigned long long* rec = (unsigned long long*)*recSlot;  // src: GUESS (medium) lazily created record
     if (!rec) {
-        void* allocator = ((self->unk60));  // src: GUESS (low) object whose vtable slot 0x50 allocates
+        void* allocator = ((self->heap));  // src: GUESS (low) object whose vtable slot 0x50 allocates
         void* allocated = (*(void* (**)(void*, unsigned int, int))(*(char**)allocator + 0x50))(allocator, 0x70, 0);  // src: GUESS (low)
         Struct_141184700_newRec* newRec = (Struct_141184700_newRec*)allocated;  // src: GUESS (medium) new 0x70-byte record
         if (allocated) {

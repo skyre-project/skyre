@@ -93,24 +93,24 @@ Struct_14063e910* BGSCreatedObjectManager::Construct_14063e520() {
     SKD_FN(14063e520);
     Struct_14063e910* self /* src: GUESS (high) */ = (Struct_14063e910*)this;
     BGSCreatedObjectManager_pInstance = self;
-    Struct_14063e520_subobj* subobj = (Struct_14063e520_subobj*)&self->unk08;  // src: GUESS (medium)
+    Struct_14063e520_subobj* subobj = (Struct_14063e520_subobj*)&self->weaponEnchantments;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor(subobj);
     BSTArrayBase_ctor(&subobj->unk10);
-    BSTArrayHeapAllocator_ctor(&self->unk20);  // src: GUESS (low)
-    BSTArrayBase_ctor(&self->unk30);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor(&self->armorEnchantments);  // src: GUESS (low)
+    BSTArrayBase_ctor(&self->armorEnchantmentCount);  // src: GUESS (low)
     // Reset the field block; the three pointer slots get default table addresses.
-    *(u64*)&self->unk44 = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14063e910)
+    *(u64*)&self->potionCapacity = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_14063e910)
     self->unk4C = 0;
     self->unk50 = g_BGSCreatedObjectManager_ctor_data_2;
-    self->unk60 = 0;
-    *(u64*)&self->unk74 = 0;
+    self->potionEntries = 0;
+    *(u64*)&self->poisonCapacity = 0;
     self->unk7C = 0;
     self->unk80 = g_BGSCreatedObjectManager_ctor_data_2;
-    self->unk90 = 0;
-    *(unsigned long long*)&self->unkA4 = 0;
+    self->poisonEntries = 0;
+    *(unsigned long long*)&self->queuedDeleteCapacity = 0;
     self->unkAC = 0;
     self->unkB0 = g_BGSCreatedObjectManager_ctor_data;
-    self->unkC0 = 0;
-    self->unkC8 = 0;
+    self->queuedDeleteEntries = 0;
+    self->lock = 0;
     return self;  // src: GUESS (low)
 }

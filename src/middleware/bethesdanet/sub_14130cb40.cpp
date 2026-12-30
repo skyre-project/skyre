@@ -20,13 +20,13 @@ extern "C" void sub_14130cb40(Struct_14130a390* self) {
     self->unk18 = bnet_Telemetry_EventOperation_vftable_for_IJobCollection;
     self->unk120 = bnet_Telemetry_EventOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk120);
-    void (*fn)(void*) = *(void (**)(void*))(&self->unk150);
+    void (*fn)(void*) = *(void (**)(void*))(&self->releaseFunction);
     if (fn)
-        fn(self->unk148);
-    self->unk148 = 0;
+        fn(self->releaseArgument);
+    self->releaseArgument = 0;
     self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
-    CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
+    CRT_EHVectorDestructorIterator(&self->jobBuffers, 0x18, 2, std_vector_dtor_0a340);
     self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
 }

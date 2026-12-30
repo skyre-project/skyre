@@ -18,10 +18,10 @@ void UI_detailsPage::Destruct() {
     // reset vtable first so nothing virtual runs during teardown
     *(void**)this = UI_detailsPage_vftable;
     // Sizing::mpSizer::DeleteAllChildren on the child sizer at +0x58
-    Sizing_mpSizer_DeleteAllChildren((UI_bottomBar*)this->unk58);
-    void** entries = (void**)this->unk210.data;  // src: GUESS (medium)
+    Sizing_mpSizer_DeleteAllChildren((UI_bottomBar*)this->bottomBar);
+    void** entries = (void**)this->eventHandlers.data;  // src: GUESS (medium)
     if (entries) {
-        unsigned count = this->unk210.size;  // src: GUESS (medium)
+        unsigned count = this->eventHandlers.size;  // src: GUESS (medium)
         if (count) {
             // entries are stride-2; release the non-null slot at each step
             void** cursor = entries + 1;  // src: GUESS (medium)
@@ -33,16 +33,16 @@ void UI_detailsPage::Destruct() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&this->unk210);
-        this->unk210.size = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->eventHandlers);
+        this->eventHandlers.size = 0;
     }
-    ReleaseEntryArray_0bf00(&this->unk210);
-    if (this->unk70.data) {
-        BSTArrayHeapAllocator_Deallocate(&this->unk70);
-        this->unk70.size = 0;
+    ReleaseEntryArray_0bf00(&this->eventHandlers);
+    if (this->buttons.data) {
+        BSTArrayHeapAllocator_Deallocate(&this->buttons);
+        this->buttons.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk70.size);
-    BSTArrayHeapAllocator_dtor(&this->unk70);
+    BSTArrayBase_dtor_e0ca0(&this->buttons.size);
+    BSTArrayHeapAllocator_dtor(&this->buttons);
     // base-class destructor tail call
     this->UI_element::Destruct();
 }

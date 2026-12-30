@@ -42,19 +42,19 @@ float UI_Text3::GetWrappedTextHeight() {
     float bufA[2];  // src: GUESS (low)
     float bufB[2];  // src: GUESS (low)
     float extent = this->right - this->left;  // src: GUESS (medium)
-    if (this->unkE0) {
-        char* chars = (char*)&this->unk78;  // src: GUESS (medium)
+    if (this->isUpperCase) {
+        char* chars = (char*)&this->upperText;  // src: GUESS (medium)
         // small-string optimisation: heap pointer once capacity >= 0x10
-        if (this->unk90 >= 0x10)
+        if (this->upperCaseTextCapacity >= 0x10)
             chars = *(char**)chars;
-        MeasureTextExtent(g_pGFxDrawTextManager, bufA, chars, extent, (const TC*)&this->unk98);  // src: GUESS (low)
+        MeasureTextExtent(g_pGFxDrawTextManager, bufA, chars, extent, (const TC*)&this->textColor);  // src: GUESS (low)
         return bufA[1];  // src: GUESS (low)
     } else {
-        char* chars = (char*)&this->unk58;  // src: GUESS (medium)
+        char* chars = (char*)&this->plainText;  // src: GUESS (medium)
         // small-string optimisation: heap pointer once capacity >= 0x10
-        if (this->unk70 >= 0x10)
+        if (this->textCapacity >= 0x10)
             chars = *(char**)chars;
-        MeasureTextExtent(g_pGFxDrawTextManager, bufB, chars, extent, (const TC*)&this->unk98);  // src: GUESS (low)
+        MeasureTextExtent(g_pGFxDrawTextManager, bufB, chars, extent, (const TC*)&this->textColor);  // src: GUESS (low)
         return bufB[1];  // src: GUESS (low)
     }
 }
@@ -76,8 +76,8 @@ unsigned long long UI_Text3::UpdateChildrenScale(float scale /* src: GUESS (low)
         parent = parent->parent;
     }
     // Cached totals at +0xE8..+0xF4 are stale; rebuild them below.
-    if (sumA != this->unkE8 || sumC != this->unkF0 ||
-        sumB != this->unkEC || sumD != this->unkF4) {
+    if (sumA != this->screenLeft || sumC != this->screenRight ||
+        sumB != this->screenTop || sumD != this->screenBottom) {
         DebugText* cachedHandle = this->debugText;  // src: GUESS (low)
         if (cachedHandle)
             GRefCountNTSImpl_Release(cachedHandle);
@@ -94,10 +94,10 @@ unsigned long long UI_Text3::UpdateChildrenScale(float scale /* src: GUESS (low)
             newD = newD + parent->offsetY;
             parent = parent->parent;
         }
-        this->unkE8 = newA;
-        this->unkEC = newB;
-        this->unkF0 = newC;
-        this->unkF4 = newD;
+        this->screenLeft = newA;
+        this->screenTop = newB;
+        this->screenRight = newC;
+        this->screenBottom = newD;
     }
     u64 childIndex = 0;  // src: GUESS (medium)
     long long childCount = ((long long)this->childrenEnd - (long long)this->childrenBegin) >> 3;
@@ -126,7 +126,7 @@ long long UI_Text3::sub_1415e8990() {
     // Deferred request at +0xd8 is pending and the flag at +0x8 is set: flush and release it.
     if (this->debugText) {
         if (this->visible) {
-            PushMenuViewport((void*)this->unk20);
+            PushMenuViewport((void*)this->viewport);
             GFxDrawTextManager_SetDisplayState();
             (*(void (**)(void*))(*(char**)this->debugText + 0x110))(this->debugText);
             return PopMenuViewport();
@@ -149,8 +149,8 @@ long long UI_Text3::sub_1415e8a00(float* src /* src: GUESS (low) */) {
         accY = accY + node->offsetY;
         accW = accW + node->offsetY;
     }
-    if (accX != this->unkE8 || accZ != this->unkF0 ||
-        accY != this->unkEC || accW != this->unkF4) {
+    if (accX != this->screenLeft || accZ != this->screenRight ||
+        accY != this->screenTop || accW != this->screenBottom) {
         // Cached child handle is stale: release it before rebuilding.
         long long oldHandle = (long long)this->debugText;  // src: GUESS (medium)
         if (oldHandle)
@@ -174,10 +174,10 @@ long long UI_Text3::sub_1415e8a00(float* src /* src: GUESS (low) */) {
             newY = newY + node->offsetY;
             newW = newW + node->offsetY;
         }
-        this->unkE8 = newX;
-        this->unkEC = newY;
-        this->unkF0 = newZ;
-        this->unkF4 = newW;
+        this->screenLeft = newX;
+        this->screenTop = newY;
+        this->screenRight = newZ;
+        this->screenBottom = newW;
     }
     return (long long)node;  // src: GUESS (low)
 }
@@ -187,18 +187,18 @@ long long UI_Text3::sub_1415e8a00(float* src /* src: GUESS (low) */) {
 void UI_Text3::sub_1415e8b20() {
     SKD_FN(1415e8b20);
     if (this->unk68) {
-        Struct_1415e8b20_nameSrc* nameSrc = (Struct_1415e8b20_nameSrc*)&this->unk78;  // src: GUESS (low)
-        if (!this->unkE0)
-            nameSrc = (Struct_1415e8b20_nameSrc*)&this->unk58;
+        Struct_1415e8b20_nameSrc* nameSrc = (Struct_1415e8b20_nameSrc*)&this->upperText;  // src: GUESS (low)
+        if (!this->isUpperCase)
+            nameSrc = (Struct_1415e8b20_nameSrc*)&this->plainText;
         if (nameSrc->unk18 >= 0x10)  // heap-allocated string when capacity >= 16
             nameSrc = (Struct_1415e8b20_nameSrc*)nameSrc->next;
-        DebugText* resolved = (DebugText*)CreateTextField_815b0(g_pGFxDrawTextManager, nameSrc, &this->unkE8, &this->unk98);  // src: GUESS (low)
+        DebugText* resolved = (DebugText*)CreateTextField_815b0(g_pGFxDrawTextManager, nameSrc, &this->screenLeft, &this->textColor);  // src: GUESS (low)
         DebugText* prev = this->debugText;  // src: GUESS (medium)
         if (prev)
             GRefCountNTSImpl_Release(prev);
         this->debugText = resolved;
         if (resolved)
-            (*(void (**)(void*, void*))(*(char**)resolved + 0xd0))(resolved, &this->unkD0);
+            (*(void (**)(void*, void*))(*(char**)resolved + 0xd0))(resolved, &this->drawColor);
     }
 }
 

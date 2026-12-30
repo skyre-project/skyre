@@ -6,7 +6,7 @@ extern "C" char GFxASCharacter_AddToOptimizedPlayList(GFxSprite* sprite, void* m
 extern "C" char GFxASCharacter_RemoveFromOptimizedPlayList(void* self, void* movieRoot);  // 140d36b00
 
 extern "C" char sub_140d635f0(GFxSprite* self /* src: GUESS (medium) */, GFxMovieRoot* movieRoot /* src: GUESS (medium) */) {
-    unsigned v = self->unkE8;
+    unsigned v = self->stateFlags;
     unsigned char f = (v >> 0x13) & 1;
     int r = ((int (*)(void*, unsigned char))self->vtbl->vf49)(self, f);
     if (r == -1) {

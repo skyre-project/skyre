@@ -5,13 +5,13 @@
 
 extern "C" void sub_1411a76a0(Struct_141196a30* png /* src: GUESS (medium) */, uint8_t filler /* src: GUESS (medium) */, int placement /* src: GUESS (medium) */) {
     if (png) {
-        png->unk154 |= 0x8000u;
+        png->transformations |= 0x8000u;
         png->unk25E = filler;
         if (placement == 1)
-            png->unk150 |= 0x80u;
+            png->stateFlags |= 0x80u;
         else
-            png->unk150 &= ~0x80u;
-        uint8_t unk256 = png->unk256;
+            png->stateFlags &= ~0x80u;
+        uint8_t unk256 = png->colorType;
         if (unk256 == 2)
             png->unk25B = 4;
         if (!unk256 && png->unk257 >= 8u)

@@ -106,7 +106,7 @@ static_assert(offsetof(Sizing__mpSizer, left) == 0x0C, "Sizing__mpSizer layout")
 static_assert(offsetof(Sizing__mpSizer, top) == 0x10, "Sizing__mpSizer layout");
 static_assert(offsetof(Sizing__mpSizer, right) == 0x14, "Sizing__mpSizer layout");
 static_assert(offsetof(Sizing__mpSizer, bottom) == 0x18, "Sizing__mpSizer layout");
-static_assert(offsetof(Sizing__mpSizer, unk20) == 0x20, "Sizing__mpSizer layout");
+static_assert(offsetof(Sizing__mpSizer, viewport) == 0x20, "Sizing__mpSizer layout");
 static_assert(offsetof(Sizing__mpSizer, unk28) == 0x28, "Sizing__mpSizer layout");
 static_assert(offsetof(Sizing__mpSizer, button3) == 0x30, "Sizing__mpSizer layout");
 static_assert(offsetof(Sizing__mpSizer, childrenBegin) == 0x38, "Sizing__mpSizer layout");

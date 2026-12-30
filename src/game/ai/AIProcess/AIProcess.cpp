@@ -1166,7 +1166,7 @@ void AIProcess::Destruct() {
   // Singly-linked list at +0xf: free each node.
   long long listNode = *(long long*)&this->genericLocations.next;  // src: GUESS (low)
   while (listNode != 0) {
-    long long* link = (long long*)&((Struct_14021eab0*)listNode)->unk08;  // src: GUESS (low)
+    long long* link = (long long*)&((Struct_14021eab0*)listNode)->tailLink;  // src: GUESS (low)
     listNode = *link;
     *link = 0;
     long long nextNode = *(long long*)&this->genericLocations.next;  // src: GUESS (low)

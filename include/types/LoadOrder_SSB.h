@@ -59,7 +59,7 @@ static_assert(offsetof(LoadOrder_SSB, left) == 0x0C, "LoadOrder_SSB layout");
 static_assert(offsetof(LoadOrder_SSB, top) == 0x10, "LoadOrder_SSB layout");
 static_assert(offsetof(LoadOrder_SSB, right) == 0x14, "LoadOrder_SSB layout");
 static_assert(offsetof(LoadOrder_SSB, bottom) == 0x18, "LoadOrder_SSB layout");
-static_assert(offsetof(LoadOrder_SSB, unk20) == 0x20, "LoadOrder_SSB layout");
+static_assert(offsetof(LoadOrder_SSB, viewport) == 0x20, "LoadOrder_SSB layout");
 static_assert(offsetof(LoadOrder_SSB, unk28) == 0x28, "LoadOrder_SSB layout");
 static_assert(offsetof(LoadOrder_SSB, button3) == 0x30, "LoadOrder_SSB layout");
 static_assert(offsetof(LoadOrder_SSB, childrenBegin) == 0x38, "LoadOrder_SSB layout");

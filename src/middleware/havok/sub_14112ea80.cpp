@@ -9,15 +9,15 @@ extern "C" long long hkpMoppCodeGenerator_resize(void* self);  // 14112b220
 extern "C" long long sub_14112ea80(hkpMoppCodeGenerator* object /* src: GUESS (low) */, char opByte /* src: GUESS (medium) */, short operandWord /* src: GUESS (medium) */) {
     hkpMoppCodeGenerator* p = object;
     unsigned char highByte = (unsigned int)(unsigned short)operandWord >> 8;
-    *(char*)(p->unk10 - (long long)(p->unk14)++ + (long long)(p->unk18) - 1) = operandWord;
-    if (p->unk14 >= p->unk10)
+    *(char*)(p->bufferSize - (long long)(p->codeSize)++ + (long long)(p->codeBuffer) - 1) = operandWord;
+    if (p->codeSize >= p->bufferSize)
         hkpMoppCodeGenerator_resize(object);
-    *(char*)(p->unk10 - (long long)(p->unk14)++ + (long long)(p->unk18) - 1) = highByte;
-    if (p->unk14 >= p->unk10)
+    *(char*)(p->bufferSize - (long long)(p->codeSize)++ + (long long)(p->codeBuffer) - 1) = highByte;
+    if (p->codeSize >= p->bufferSize)
         hkpMoppCodeGenerator_resize(object);
-    *(char*)(p->unk10 - (long long)(p->unk14)++ + (long long)(p->unk18) - 1) = opByte;
-    int idx = p->unk14;
-    if (idx >= p->unk10)
+    *(char*)(p->bufferSize - (long long)(p->codeSize)++ + (long long)(p->codeBuffer) - 1) = opByte;
+    int idx = p->codeSize;
+    if (idx >= p->bufferSize)
         return hkpMoppCodeGenerator_resize(object);
     return (long long)(unsigned int)idx;
 }

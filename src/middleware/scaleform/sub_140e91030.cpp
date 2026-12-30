@@ -4,8 +4,8 @@
 #include <stdint.h>
 
 extern "C" uint32_t sub_140e91030(const Struct_140e8db10* tessellator /* src: GUESS (medium) */) {
-    uint32_t idx = (const uint32_t)tessellator->unk1AC;
-    uint32_t minIdx = (const uint32_t)tessellator->unk1A8;
+    uint32_t idx = (const uint32_t)tessellator->highestStyle;
+    uint32_t minIdx = (const uint32_t)tessellator->lowestStyle;
     if (idx >= minIdx) {
         const uint32_t* arr = (const uint32_t* const)tessellator->unk190;
         do {

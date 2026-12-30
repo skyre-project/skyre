@@ -38,6 +38,6 @@ extern "C" void sub_140d86bf0(GASFnCall* fnCall /* src: GUESS (high) */) {
     if (retVal->T >= 5) {
         GASValue_DropRefs((unsigned char*)retVal);
     }
-    *(double*)&retVal->unk08 = val;
+    *(double*)&retVal->payload = val;
     retVal->T = 3;
 }

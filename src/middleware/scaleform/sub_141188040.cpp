@@ -52,13 +52,13 @@ extern "C" __int64 sub_141188040(Struct_141188040_a1* self /* src: GUESS (medium
     unsigned int unk720;
     __int64 result = 0;
 
-    if (*((unsigned char*)self->colorAlpha) != 0xff || (int)renderer->unk720 > 1 || *(unsigned int*)self == 3)
-        unk720 = renderer->unk720;
+    if (*((unsigned char*)self->colorAlpha) != 0xff || (int)renderer->blendMode > 1 || *(unsigned int*)self == 3)
+        unk720 = renderer->blendMode;
     else
         unk720 = 0;
 
-    if (renderer->unk490 && !renderer->unk4A0) {
-        void* obj = renderer->unk498;
+    if (renderer->device && !renderer->isSubmittingMask) {
+        void* obj = renderer->deviceContext;
         blendFactor = *(const __m128i*)kVec4_1;
         unsigned int blendState = 0;
         if (unk720 < 0xF)
@@ -67,10 +67,10 @@ extern "C" __int64 sub_141188040(Struct_141188040_a1* self /* src: GUESS (medium
     }
 
     if (*(unsigned int*)self == 1) {
-        if (renderer->unkD0 != 1) {
-            void* obj = renderer->unk498;
+        if (renderer->pixelShaderIndex != 1) {
+            void* obj = renderer->deviceContext;
             ((void (*)(void*, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShader)(obj, (void*)renderer->unk248, 0, 0);
-            renderer->unkD0 = 1;
+            renderer->pixelShaderIndex = 1;
         }
         vertexFormat = ((unsigned int*)self)[2];
         return GRendererD3D1xImpl_ApplyColor(renderer, &vertexFormat);
@@ -80,25 +80,25 @@ extern "C" __int64 sub_141188040(Struct_141188040_a1* self /* src: GUESS (medium
         vertexFormat = ((unsigned int*)self)[2];
         result = GRendererD3D1xImpl_ApplyColor(renderer, &vertexFormat);
         if (self->texture != 0) {
-            int e = renderer->unk720;
+            int e = renderer->blendMode;
             if (e == 3 || e == 6) {
-                if (renderer->unkD0 != 3) {
-                    void* obj = renderer->unk498;
+                if (renderer->pixelShaderIndex != 3) {
+                    void* obj = renderer->deviceContext;
                     ((void (*)(void*, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShader)(obj, ((Struct_141188040_a0*)renderer)->multiplyShader, 0, 0);
-                    renderer->unkD0 = 3;
+                    renderer->pixelShaderIndex = 3;
                 }
-            } else if (renderer->unkD0 != 2) {
-                void* obj = renderer->unk498;
+            } else if (renderer->pixelShaderIndex != 2) {
+                void* obj = renderer->deviceContext;
                 ((void (*)(void*, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShader)(obj, ((Struct_141188040_a0*)renderer)->textureShader, 0, 0);
-                renderer->unkD0 = 2;
+                renderer->pixelShaderIndex = 2;
             }
             GRendererD3D1xImpl_ApplyPShaderCxform(renderer, (unsigned int*)self + 3);
             GRendererD3D1xImpl_ApplyFillTexture(renderer, &self->texture, 0);
             return result;
-        } else if (renderer->unkD0 != 0) {
-            void* obj = renderer->unk498;
+        } else if (renderer->pixelShaderIndex != 0) {
+            void* obj = renderer->deviceContext;
             ((void (*)(void*, void*, int, int))(*(ID3D11DeviceContext_vtbl**)obj)->PSSetShader)(obj, ((Struct_141188040_a0*)renderer)->plainShader, 0, 0);
-            renderer->unkD0 = 0;
+            renderer->pixelShaderIndex = 0;
         }
         return result;
     }
@@ -117,7 +117,7 @@ extern "C" __int64 sub_141188040(Struct_141188040_a1* self /* src: GUESS (medium
             samplerIndex = ((int)renderer->unk6B0 == 3);
             offset = samplerIndex + 0xB;
         }
-        int e = renderer->unk720;
+        int e = renderer->blendMode;
         if (e == 3 || e == 6)
             offset += 4;
         GRendererD3D1xImpl_SetPixelShader(renderer, offset);

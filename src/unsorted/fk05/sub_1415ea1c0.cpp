@@ -116,19 +116,19 @@ extern "C" void sub_1415ea1c0(DescriptionBox* self) {
     s->f1c = (int)((scale * 2.0f) * 94.0f);
     s->f20 = (int)((scale + 1.0f) * 1950.0f);
 
-    TagField* tagField = (TagField*)self->unkA0;
+    TagField* tagField = (TagField*)self->tagField;
     uint64_t stylePtr = (uint64_t)self->unkF0;
     typedef void (*VFunc50)(void*, uint64_t);
     VFunc50 tfFn = *(VFunc50*)(*(uint64_t*)tagField + 0x50);
     if ((void**)*(uint64_t*)tagField == vtbl_141b59a38) {
-        tagField->unk20 = stylePtr;
+        tagField->viewport = stylePtr;
         size_t i = 0;
         uint64_t** tagsBegin = (uint64_t**)tagField->unk58;
         uint64_t** tagsEnd = (uint64_t**)tagField->unk60;
         if (tagsEnd - tagsBegin != 0) {
             do {
                 Struct_1415ea1c0_tag* tag = (Struct_1415ea1c0_tag*)tagsBegin[i];
-                uint64_t curStyle = tagField->unk20;
+                uint64_t curStyle = tagField->viewport;
                 VFunc50 tagFn = *(VFunc50*)(tag->unk00)->unk50;
                 if ((void**)tag->unk00 == vtbl_141b5b998) {
                     tag->style = curStyle;
@@ -153,7 +153,7 @@ extern "C" void sub_1415ea1c0(DescriptionBox* self) {
     }
 
     uint64_t stylePtr2 = (uint64_t)self->unkF0;
-    uint64_t* mdText = (uint64_t*)self->unk58;
+    uint64_t* mdText = (uint64_t*)self->markdownText;
     VFunc50 mdFn = *(VFunc50*)(*mdText + 0x50);
     if ((void**)*mdText == vtbl_141b5adc8) {
         mdText[4] = stylePtr2;

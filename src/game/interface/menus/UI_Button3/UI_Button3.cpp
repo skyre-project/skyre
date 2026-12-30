@@ -33,19 +33,19 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
 void UI_Button3::SetTextElement(UI_Text3* newObj /* src: GUESS (medium) */) {
     SKD_FN(1415f1c60);
     UI_Button3* selfBytes = this;  // src: GUESS (medium) raw byte view for the +0x68 and +0x64 slots
-    if (this->unk68 != newObj) {
-        if (this->unk68) {
+    if (this->label != newObj) {
+        if (this->label) {
             // Detach hook on this (vtable slot 0x68), then drop the old object's reference.
             this->vfD();
-            UI_Text3* oldObj = this->unk68;  // src: GUESS (medium) previously held object
+            UI_Text3* oldObj = this->label;  // src: GUESS (medium) previously held object
             if (oldObj)
                 ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         }
-        this->unk68 = newObj;
+        this->label = newObj;
         if (newObj) {
             // Attach hook on the new object (vtable slot 0x48), passing this as the owner.
             newObj->vf9(this);
-            this->SetState(this->unk64);
+            this->SetState(this->state);
         }
     }
 }
@@ -55,23 +55,23 @@ void UI_Button3::SetTextElement(UI_Text3* newObj /* src: GUESS (medium) */) {
 // linked objects at +0x68 / +0x70.
 void UI_Button3::SetState(int mode /* src: GUESS (high) */) {
     SKD_FN(1415f1f60);
-  this->unk64 = mode;
+  this->state = mode;
   if (mode == 0) {
-    UI_Text3* target = this->unk68;  // src: GUESS (medium) linked object at +0x68
+    UI_Text3* target = this->label;  // src: GUESS (medium) linked object at +0x68
     if (target) {
-      int value = this->unk98;  // src: GUESS (medium) value copied from this +0x98
-      if ((target->unk98) != value) {
+      int value = this->normalTextColor;  // src: GUESS (medium) value copied from this +0x98
+      if ((target->textColor) != value) {
         if (target->debugText) GRefCountNTSImpl_Release(target->debugText);
         target->debugText = nullptr;
-        target->unk98 = value;
+        target->textColor = value;
       }
     }
-    if (this->image3) UI_Button3_SetFromRgba(this, (this->unkA0));
+    if (this->image3) UI_Button3_SetFromRgba(this, (this->normalImageColor));
   } else if (mode == 1) {
-    if (this->unk68) UI_Text_SetColor(this->unk68, (this->unk94));
-    if (this->image3) UI_Button3_SetFromRgba(this, (this->unk9C));
+    if (this->label) UI_Text_SetColor(this->label, (this->highlightTextColor));
+    if (this->image3) UI_Button3_SetFromRgba(this, (this->highlightImageColor));
   } else if (mode == 2) {
-    if (this->unk68) UI_Text_SetColor(this->unk68, 0x61a0a0a0);
+    if (this->label) UI_Text_SetColor(this->label, 0x61a0a0a0);
     if (this->image3) {
       F_(unsigned, this->image3, 0xa0) = 0x3dcccccd;
       F_(unsigned, this->image3, 0xa4) = 0x3dcccccd;
@@ -118,7 +118,7 @@ void UI_Button3::Destruct_1415f1a00() {
     UI_element* self = (UI_element*)this;
   UI_Button3* obj = (UI_Button3*)self;  // src: GUESS (medium)
   *(char**)obj = UI_Button3_vftable;
-  Struct_1415f1a00_elem* elem = (Struct_1415f1a00_elem*)obj->unk78;  // src: GUESS (medium) first element of 0x40-byte list
+  Struct_1415f1a00_elem* elem = (Struct_1415f1a00_elem*)obj->handlers;  // src: GUESS (medium) first element of 0x40-byte list
   if (elem) {
     char* elemEnd = (char*)obj->unk80;  // src: GUESS (medium) one past last element
     if ((char*)elem != elemEnd) {
@@ -130,7 +130,7 @@ void UI_Button3::Destruct_1415f1a00() {
         }
         ++elem;
       } while ((char*)elem != elemEnd);
-      elem = (Struct_1415f1a00_elem*)obj->unk78;
+      elem = (Struct_1415f1a00_elem*)obj->handlers;
     }
     // capacity minus begin, rounded down to 64-byte blocks
     unsigned long long alignedBytes = ((unsigned long long)obj->unk88 - (unsigned long long)elem) & ~63ULL;  // src: GUESS (low)
@@ -140,7 +140,7 @@ void UI_Button3::Destruct_1415f1a00() {
       elem = (Struct_1415f1a00_elem*)*(char**)((char*)elem - 8);
     }
     ((void (*)(void*))operator_delete_sized)(elem);
-    obj->unk78 = 0;
+    obj->handlers = 0;
     obj->unk80 = 0;
     obj->unk88 = 0;
   }

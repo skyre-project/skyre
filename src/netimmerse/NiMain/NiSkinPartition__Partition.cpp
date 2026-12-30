@@ -211,48 +211,48 @@ void NiSkinPartition__Partition::LoadBinary(NiStream* stream /* src: GUESS (medi
     SKD_FN(140f075f0);
     Struct_140f075f0* self /* src: GUESS (medium) */ = (Struct_140f075f0*)this;
     unsigned char flag1, flag2, flag3, flag4;  // src: GUESS (low) -- per-buffer presence flags
-    Xfer((char*)stream, &self->unk38, 2, 2);
-    Xfer((char*)stream, &self->unk3A, 2, 2);
-    Xfer((char*)stream, &self->unk3C, 2, 2);
-    Xfer((char*)stream, &self->unk3E, 2, 2);
-    Xfer((char*)stream, &self->unk40, 2, 2);
+    Xfer((char*)stream, &self->vertexCount, 2, 2);
+    Xfer((char*)stream, &self->triangleCount, 2, 2);
+    Xfer((char*)stream, &self->boneCount, 2, 2);
+    Xfer((char*)stream, &self->stripCount, 2, 2);
+    Xfer((char*)stream, &self->bonesPerVertex, 2, 2);
     {
-        char* buf = Alloc(2LL * (u16)self->unk3C);  // src: GUESS (low)
-        *(void**)&self->unk08 = buf;
-        Xfer((char*)stream, buf, 2ULL * (u16)self->unk3C, 2);
+        char* buf = Alloc(2LL * (u16)self->boneCount);  // src: GUESS (low)
+        *(void**)&self->bones = buf;
+        Xfer((char*)stream, buf, 2ULL * (u16)self->boneCount, 2);
     }
     Xfer((char*)stream, &flag1, 1, 1);
     if (flag1) {
-        char* buf = Alloc(2LL * (u16)self->unk38);  // src: GUESS (low)
-        *(void**)&self->unk18 = buf;
-        Xfer((char*)stream, buf, 2ULL * (u16)self->unk38, 2);
+        char* buf = Alloc(2LL * (u16)self->vertexCount);  // src: GUESS (low)
+        *(void**)&self->vertexMap = buf;
+        Xfer((char*)stream, buf, 2ULL * (u16)self->vertexCount, 2);
     }
-    u32 count = (u32)(u16)self->unk38 * (u32)(u16)self->unk40;  // src: GUESS (low)
+    u32 count = (u32)(u16)self->vertexCount * (u32)(u16)self->bonesPerVertex;  // src: GUESS (low)
     Xfer((char*)stream, &flag2, 1, 1);
     if (flag2) {
         char* buf = Alloc(4LL * count);  // src: GUESS (low)
-        *(void**)&self->unk10 = buf;
+        *(void**)&self->vertexWeights = buf;
         Xfer((char*)stream, buf, 4ULL * count, 4);
     }
     u32 indexCount;  // src: GUESS (low) -- element count for the index buffer
-    if (self->unk3E) {
-        char* buf = Alloc(2LL * (u16)self->unk3E);  // src: GUESS (low)
-        *(void**)&self->unk30 = buf;
-        Xfer((char*)stream, buf, 2ULL * (u16)self->unk3E, 2);
+    if (self->stripCount) {
+        char* buf = Alloc(2LL * (u16)self->stripCount);  // src: GUESS (low)
+        *(void**)&self->stripLengths = buf;
+        Xfer((char*)stream, buf, 2ULL * (u16)self->stripCount, 2);
         indexCount = NiSkinPartition_Partition_GetStripLengthSum(self);
     } else {
-        indexCount = 3 * (u16)self->unk3A;
+        indexCount = 3 * (u16)self->triangleCount;
     }
     Xfer((char*)stream, &flag3, 1, 1);
     if (flag3) {
         char* buf = Alloc(2LL * indexCount);  // src: GUESS (low)
-        *(void**)&self->unk28 = buf;
+        *(void**)&self->triangles = buf;
         Xfer((char*)stream, buf, 2ULL * indexCount, 2);
     }
     Xfer((char*)stream, &flag4, 1, 1);
     if (flag4) {
         char* buf = Alloc(count);  // src: GUESS (low)
-        *(void**)&self->unk20 = buf;
+        *(void**)&self->boneIndices = buf;
         Xfer((char*)stream, buf, count, 1);
     }
     Xfer((char*)stream, &self->unk42[0], 1, 1);
@@ -265,17 +265,17 @@ void NiSkinPartition__Partition::LoadBinary(NiStream* stream /* src: GUESS (medi
         Xfer((char*)stream, self, 8, 8);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        u64 heapSize = 6ULL * (u16)self->unk3A;  // src: GUESS (low)
+        u64 heapSize = 6ULL * (u16)self->triangleCount;  // src: GUESS (low)
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium) -- ScrapHeap for the allocation
         u64* idxBuf = heap->Allocate(heapSize, 8);  // src: GUESS (low)
-        Xfer((char*)stream, idxBuf, 6ULL * (u16)self->unk3A, 2);
+        Xfer((char*)stream, idxBuf, 6ULL * (u16)self->triangleCount, 2);
         char* obj = (char*)IRendererResourceManager_pInstance;  // src: GUESS (low) -- factory/manager object used for the virtual calls below
-        u64 newData = ((unsigned long long (*)(char*, unsigned long long, unsigned long long, unsigned long long*, unsigned int))(*(const IRendererResourceManager_vtbl**)obj)->CreateTriShapeRendererData)(obj, arg3, self->unk00, idxBuf, 3u * (u16)self->unk3A);  // src: GUESS (low)
-        u64 oldData = (u64)self->unk48;  // src: GUESS (low)
+        u64 newData = ((unsigned long long (*)(char*, unsigned long long, unsigned long long, unsigned long long*, unsigned int))(*(const IRendererResourceManager_vtbl**)obj)->CreateTriShapeRendererData)(obj, arg3, self->unk00, idxBuf, 3u * (u16)self->triangleCount);  // src: GUESS (low)
+        u64 oldData = (u64)self->rendererTriShape;  // src: GUESS (low)
         obj = (char*)IRendererResourceManager_pInstance;
         if (oldData)
             ((void (*)(char*, unsigned long long))(*(const IRendererResourceManager_vtbl**)obj)->DecRefTriShape)(obj, oldData);
-        *(unsigned long long*)&self->unk48 = newData;
+        *(unsigned long long*)&self->rendererTriShape = newData;
         obj = (char*)IRendererResourceManager_pInstance;
         if (newData)
             ((void (*)(char*, unsigned long long))(*(const IRendererResourceManager_vtbl**)obj)->IncRefTriShape)(obj, newData);
@@ -297,29 +297,29 @@ void NiSkinPartition__Partition::SaveBinary(NiStream* stream /* src: GUESS (high
 
     StreamBase* out = (StreamBase*)stream->oStr;  // src: GUESS (high) output stream
     sizes[0] = 2;
-    out->Write(&self->unk38, 2, sizes, 1);
+    out->Write(&self->vertexCount, 2, sizes, 1);
 
     out = (StreamBase*)stream->oStr;
     sizes[0] = 2;
-    out->Write(&self->unk3A, 2, sizes, 1);
+    out->Write(&self->triangleCount, 2, sizes, 1);
 
     out = (StreamBase*)stream->oStr;
     sizes[0] = 2;
-    out->Write(&self->unk3C, 2, sizes, 1);
+    out->Write(&self->boneCount, 2, sizes, 1);
 
     out = (StreamBase*)stream->oStr;
     sizes[0] = 2;
-    out->Write(&self->unk3E, 2, sizes, 1);
+    out->Write(&self->stripCount, 2, sizes, 1);
 
     out = (StreamBase*)stream->oStr;
     sizes[0] = 2;
-    out->Write(&self->unk40, 2, sizes, 1);
+    out->Write(&self->bonesPerVertex, 2, sizes, 1);
 
     out = (StreamBase*)stream->oStr;
     sizes[0] = 2;
-    out->Write((const void*)self->unk08, 2u * self->unk3C, sizes, 1);
+    out->Write((const void*)self->bones, 2u * self->boneCount, sizes, 1);
 
-    bool hasVertexMap = (void*)self->unk18 != nullptr;  // src: GUESS (high) presence flag
+    bool hasVertexMap = (void*)self->vertexMap != nullptr;  // src: GUESS (high) presence flag
     out = (StreamBase*)stream->oStr;
     sizes[0] = 1;
     out->Write(&hasVertexMap, 1, sizes, 1);
@@ -327,11 +327,11 @@ void NiSkinPartition__Partition::SaveBinary(NiStream* stream /* src: GUESS (high
     if (hasVertexMap) {
         out = (StreamBase*)stream->oStr;
         sizes[0] = 2;
-        out->Write((const void*)self->unk18, 2u * self->unk38, sizes, 1);
+        out->Write((const void*)self->vertexMap, 2u * self->vertexCount, sizes, 1);
     }
 
-    unsigned int totalWeights = (unsigned int)self->unk40 * (unsigned int)self->unk38;  // src: GUESS (medium) weight count
-    bool hasWeights = (void*)self->unk10 != nullptr;  // src: GUESS (high) presence flag
+    unsigned int totalWeights = (unsigned int)self->bonesPerVertex * (unsigned int)self->vertexCount;  // src: GUESS (medium) weight count
+    bool hasWeights = (void*)self->vertexWeights != nullptr;  // src: GUESS (high) presence flag
     out = (StreamBase*)stream->oStr;
     sizes[0] = 1;
     out->Write(&hasWeights, 1, sizes, 1);
@@ -339,21 +339,21 @@ void NiSkinPartition__Partition::SaveBinary(NiStream* stream /* src: GUESS (high
     if (hasWeights) {
         out = (StreamBase*)stream->oStr;
         sizes[0] = 4;
-        out->Write((const void*)self->unk10, 4u * totalWeights, sizes, 1);
+        out->Write((const void*)self->vertexWeights, 4u * totalWeights, sizes, 1);
     }
 
-    unsigned short numStrips = self->unk3E;  // src: GUESS (medium) strip count
+    unsigned short numStrips = self->stripCount;  // src: GUESS (medium) strip count
     unsigned int numIndices;  // src: GUESS (medium) index count
     if (numStrips == 0) {
-        numIndices = 3u * self->unk3A;
+        numIndices = 3u * self->triangleCount;
     } else {
         out = (StreamBase*)stream->oStr;
         sizes[0] = 2;
-        out->Write((const void*)self->unk30, 2u * numStrips, sizes, 1);
+        out->Write((const void*)self->stripLengths, 2u * numStrips, sizes, 1);
         numIndices = NiSkinPartition_Partition_GetStripLengthSum(self);
     }
 
-    bool hasStripsOrTris = (void*)self->unk28 != nullptr;  // src: GUESS (medium) presence flag
+    bool hasStripsOrTris = (void*)self->triangles != nullptr;  // src: GUESS (medium) presence flag
     out = (StreamBase*)stream->oStr;
     sizes[0] = 1;
     out->Write(&hasStripsOrTris, 1, sizes, 1);
@@ -361,10 +361,10 @@ void NiSkinPartition__Partition::SaveBinary(NiStream* stream /* src: GUESS (high
     if (hasStripsOrTris) {
         out = (StreamBase*)stream->oStr;
         sizes[0] = 2;
-        out->Write((const void*)self->unk28, 2u * numIndices, sizes, 1);
+        out->Write((const void*)self->triangles, 2u * numIndices, sizes, 1);
     }
 
-    bool hasBoneIndices = (void*)self->unk20 != nullptr;  // src: GUESS (medium) presence flag
+    bool hasBoneIndices = (void*)self->boneIndices != nullptr;  // src: GUESS (medium) presence flag
     out = (StreamBase*)stream->oStr;
     sizes[0] = 1;
     out->Write(&hasBoneIndices, 1, sizes, 1);
@@ -372,7 +372,7 @@ void NiSkinPartition__Partition::SaveBinary(NiStream* stream /* src: GUESS (high
     if (hasBoneIndices) {
         out = (StreamBase*)stream->oStr;
         sizes[0] = 1;
-        out->Write((const void*)self->unk20, totalWeights, sizes, 1);
+        out->Write((const void*)self->boneIndices, totalWeights, sizes, 1);
     }
 
     out = (StreamBase*)stream->oStr;
@@ -387,7 +387,7 @@ void NiSkinPartition__Partition::SaveBinary(NiStream* stream /* src: GUESS (high
     sizes[0] = 8;
     out->Write(self, 8, sizes, 1);
 
-    Struct_140f07b20_triSource* triSource = (Struct_140f07b20_triSource*)*(char**)&self->unk48;  // src: GUESS (low) sub-object holding triangle data
+    Struct_140f07b20_triSource* triSource = (Struct_140f07b20_triSource*)*(char**)&self->rendererTriShape;  // src: GUESS (low) sub-object holding triangle data
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     }
@@ -398,7 +398,7 @@ void NiSkinPartition__Partition::SaveBinary(NiStream* stream /* src: GUESS (high
 
     out = (StreamBase*)stream->oStr;
     sizes[0] = 2;
-    out->Write((const void*)triPtr, 6u * self->unk3A, sizes, 1);
+    out->Write((const void*)triPtr, 6u * self->triangleCount, sizes, 1);
 
     operator_delete_sized(tempBuf, 0x10);
 }
@@ -410,29 +410,29 @@ bool NiSkinPartition__Partition::IsEqual(void* rhs__p) {
     Struct_140f075f0* self /* src: GUESS (medium) */ = (Struct_140f075f0*)this;
     Struct_140f07f70_rhs* rhs /* src: GUESS (medium) */ = (Struct_140f07f70_rhs*)rhs__p;
     // Offsets are used as raw bytes: the NiSkinPartition header layout does not match these accesses.
-    unsigned short bp = self->unk38;  // src: GUESS (low)
+    unsigned short bp = self->vertexCount;  // src: GUESS (low)
     if (bp != rhs->vertexCount) return false;
-    unsigned short triangleCount = self->unk3A;  // src: GUESS (low)
+    unsigned short triangleCount = self->triangleCount;  // src: GUESS (low)
     if (triangleCount != rhs->triangleCount) return false;
-    unsigned short ax = self->unk3C;  // src: GUESS (low)
+    unsigned short ax = self->boneCount;  // src: GUESS (low)
     if (ax != rhs->boneCount) return false;
-    unsigned short si = self->unk3E;  // src: GUESS (low)
+    unsigned short si = self->stripCount;  // src: GUESS (low)
     if (si != rhs->stripCount) return false;
-    unsigned short bonesPerVertex = self->unk40;  // src: GUESS (low)
+    unsigned short bonesPerVertex = self->bonesPerVertex;  // src: GUESS (low)
     if (bonesPerVertex != rhs->bonesPerVertex) return false;
-    if (crt_memcmp((const void*)self->unk08, rhs->bones, (size_t)ax * 2) != 0) return false;
-    if (crt_memcmp((const void*)self->unk18, rhs->vertexMap, (size_t)bp * 2) != 0) return false;
-    if (crt_memcmp((const void*)self->unk10, rhs->vertexWeights, (size_t)(unsigned short)bonesPerVertex * bp * 4) != 0) return false;
+    if (crt_memcmp((const void*)self->bones, rhs->bones, (size_t)ax * 2) != 0) return false;
+    if (crt_memcmp((const void*)self->vertexMap, rhs->vertexMap, (size_t)bp * 2) != 0) return false;
+    if (crt_memcmp((const void*)self->vertexWeights, rhs->vertexWeights, (size_t)(unsigned short)bonesPerVertex * bp * 4) != 0) return false;
     if (si) {
-        if (crt_memcmp((const void*)self->unk30, rhs->stripLengths, (size_t)si * 2) != 0) return false;
+        if (crt_memcmp((const void*)self->stripLengths, rhs->stripLengths, (size_t)si * 2) != 0) return false;
         unsigned int n = NiSkinPartition_Partition_GetStripLengthSum(self);  // src: GUESS (low)
-        if (crt_memcmp((const void*)self->unk28, rhs->triangles, (size_t)n * 2) != 0) return false;
+        if (crt_memcmp((const void*)self->triangles, rhs->triangles, (size_t)n * 2) != 0) return false;
     } else {
         // Without the extra index list, compare the fixed 6-byte records instead.
-        if (crt_memcmp((const void*)self->unk28, rhs->triangles, (size_t)triangleCount * 6) != 0) return false;
+        if (crt_memcmp((const void*)self->triangles, rhs->triangles, (size_t)triangleCount * 6) != 0) return false;
     }
     // Optional trailing block: both must be null or both non-null, and equal when present.
-    const Opaque_140f07200_ptr20* lhsTail = (Opaque_140f07200_ptr20*)*(const void**)&self->unk20;  // src: GUESS (low)
+    const Opaque_140f07200_ptr20* lhsTail = (Opaque_140f07200_ptr20*)*(const void**)&self->boneIndices;  // src: GUESS (low)
     const void* rhsTail = rhs->rhsTail;  // src: GUESS (low)
     return (lhsTail == nullptr) == (rhsTail == nullptr) &&
            (!lhsTail || crt_memcmp(lhsTail, rhsTail, (size_t)bp * bonesPerVertex) == 0);
@@ -445,8 +445,8 @@ unsigned NiSkinPartition__Partition::GetStripLengthSum() {
     SKD_FN(140f08160);
     Struct_140f075f0* self /* src: GUESS (high) */ = (Struct_140f075f0*)this;
     // Partition has no shown header; offsets are taken directly from the accesses.
-    unsigned short count = self->unk3E;  // src: GUESS (high)
-    const unsigned short* entries = (const unsigned short*)self->unk30;  // src: GUESS (high)
+    unsigned short count = self->stripCount;  // src: GUESS (high)
+    const unsigned short* entries = (const unsigned short*)self->stripLengths;  // src: GUESS (high)
     unsigned sum = 0;  // src: GUESS (high)
     for (unsigned i = 0; i < count; ++i)  // src: GUESS (high)
         sum += entries[i];

@@ -71,7 +71,7 @@ struct RcHold {
 extern "C" long long sub_140878440(Struct_14055ebd0* base /* src: GUESS (low) */, Struct_14055f110* out /* src: GUESS (low) */, GetFn* getFn /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: out -> Struct_14055f110)
     long long handle = 0;  // src: GUESS (medium)
     ByteBuffer_ReserveAdvance(base, out, 8);
-    long long target = (long long)base->unk00 + out->unk08;  // src: GUESS (medium)
+    long long target = (long long)base->unk00 + out->offset;  // src: GUESS (medium)
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     unsigned idx = g_tls_index;  // src: GUESS (medium)
     Struct_140878440_tb* tb = (Struct_140878440_tb*)*(char**)(tls + (size_t)idx * 8);  // src: GUESS (medium)

@@ -69,17 +69,17 @@ namespace {
 inline float vertY(char* a1, unsigned idx) {
     long long* pt = *(long long**)&((Struct_140e8db10*)a1)->unk108;
     unsigned vi = ((unsigned*)pt[idx >> 10])[idx & 0x3FF];
-    long long* vp = *(long long**)&((Struct_140e8db10*)a1)->unk70;
+    long long* vp = *(long long**)&((Struct_140e8db10*)a1)->vertexPages;
     return ((Struct_vertY_vi_el*)(vp[vi >> 10]))[(vi & 0x3FF)].unk04;
 }
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e8db10(Struct_140e8db10* self) {
-    if (!self->unkF0) return;
+    if (!self->scanbeamCount) return;
 
     Struct_140e8db10_v5* unk190 = (Struct_140e8db10_v5*)&self->unk190;
-    unsigned long long unk1AC = (unsigned)(self->unk1AC + 1);
+    unsigned long long unk1AC = (unsigned)(self->highestStyle + 1);
     if (unk1AC > unk190->capacity) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)unk190->storage);
         int tag = 0x85;
@@ -87,36 +87,36 @@ extern "C" void sub_140e8db10(Struct_140e8db10* self) {
         unk190->storage = (unsigned long long)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, unk190, 4 * (unk1AC + 0x20), &tag);
     }
     unk190->itemCount = unk1AC;
-    sub_140e8e180(self, self->unk1AC + 1, 1);
+    sub_140e8e180(self, self->highestStyle + 1, 1);
     self->unk200 = 0xF149F2CA;
     self->unk204 = 0xF149F2CA;
     if (self->unk04) GTessellator_optimizeDirection(self);
     GTessellator_prepareChainsAndScanbeams(self);
 
     unsigned index = 0, innerIndex = 0, edgeIndex = 0;
-    GArrayUnsafeBase_Reserve_8e020(&self->unk110, self->unkB8, 0x20);
-    GArrayUnsafeBase_Reserve_8e020(&self->unk128, self->unkB8, 0x20);
-    GArrayUnsafeBase_Reserve_8df70((unsigned long long*)((Struct_140e8db10_a1*)self)->unk140, self->unkB8, 0x20);
-    unsigned long long unkB8 = self->unkB8;
-    GArrayUnsafeBase_Reserve_8df70((unsigned long long*)&self->unk158, unkB8, 0x20);
+    GArrayUnsafeBase_Reserve_8e020(&self->activeChains, self->chainCount, 0x20);
+    GArrayUnsafeBase_Reserve_8e020(&self->interiorChains, self->chainCount, 0x20);
+    GArrayUnsafeBase_Reserve_8df70((unsigned long long*)((Struct_140e8db10_a1*)self)->unk140, self->chainCount, 0x20);
+    unsigned long long unkB8 = self->chainCount;
+    GArrayUnsafeBase_Reserve_8df70((unsigned long long*)&self->chainPositions, unkB8, 0x20);
     self->unk160 = unkB8;
-    GPodBVector_ReserveAndClear((long long*)((Struct_140e8db10_a1*)self)->unk208, self->unkB8, 0x20);
-    GPodBVector_ReserveAndClear((long long*)((Struct_140e8db10_a1*)self)->unk220, self->unkB8, 0x20);
+    GPodBVector_ReserveAndClear((long long*)((Struct_140e8db10_a1*)self)->unk208, self->chainCount, 0x20);
+    GPodBVector_ReserveAndClear((long long*)((Struct_140e8db10_a1*)self)->unk220, self->chainCount, 0x20);
     self->unk238 = 0;
     self->unk258 = 0;
 
     float yTop = vertY((char*)self, 0);
-    unsigned long long count = self->unkF0;
+    unsigned long long count = self->scanbeamCount;
     float curYTop = yTop;
     if (count) {
         unsigned long long curEdgeIndex = 0;
         do {
             ++innerIndex;
             if ((unsigned long long)innerIndex < count) yTop = vertY((char*)self, innerIndex);
-            unsigned long long unkE0 = self->unkE0;
+            unsigned long long unkE0 = self->sortedChainCount;
             unsigned firstEdge = edgeIndex;
             if (curEdgeIndex < unkE0) {
-                char* ev = (char*)self->unkD8;
+                char* ev = (char*)self->sortedChains;
                 do {
                     if (curYTop < ((Struct_140e8db10_ev*)(((char**)ev)[curEdgeIndex]))->y) break;
                     ++edgeIndex;
@@ -124,37 +124,37 @@ extern "C" void sub_140e8db10(Struct_140e8db10* self) {
                 } while ((unsigned long long)edgeIndex < unkE0);
             }
             unsigned perceiveFlag = sub_140e91620((char*)self, curYTop, yTop, firstEdge, edgeIndex - firstEdge);
-            if (self->unk170) {
+            if (self->intersectionCount) {
                 GTessellator_processInterior(self, curYTop, yTop, perceiveFlag);
             } else {
-                if (perceiveFlag) GTessellator_perceiveStyles(self, (unsigned long long*)&self->unk110);
-                GTessellator_sweepScanbeam((char*)self, &self->unk110, curYTop);
+                if (perceiveFlag) GTessellator_perceiveStyles(self, (unsigned long long*)&self->activeChains);
+                GTessellator_sweepScanbeam((char*)self, &self->activeChains, curYTop);
             }
             if (perceiveFlag & 2) {
-                unsigned long long chainCount = self->unk118;
+                unsigned long long chainCount = self->activeChainCount;
                 unsigned unk118 = 0;
                 unsigned i = 0;
                 if (chainCount) {
                     unsigned long long chainIndex = 0;
                     do {
-                        char** arr = (char**)self->unk110;
+                        char** arr = (char**)self->activeChains;
                         char* e = arr[chainIndex];
                         if (!(e[0x30] & 2)) {
                             unsigned k = unk118++;
                             arr[k] = e;
                         }
-                        chainCount = self->unk118;
+                        chainCount = self->activeChainCount;
                         ++i;
                         chainIndex = i;
                     } while ((unsigned long long)i < chainCount);
                 }
-                if ((unsigned long long)unk118 < chainCount) self->unk118 = unk118;
+                if ((unsigned long long)unk118 < chainCount) self->activeChainCount = unk118;
             }
-            count = self->unkF0;
+            count = self->scanbeamCount;
             curYTop = yTop;
         } while ((unsigned long long)innerIndex < count);
     }
-    if (self->unk08 && self->unk1E0) {
+    if (self->isRotated && self->unk1E0) {
         unsigned long long curIndex = 0;
         do {
             unsigned long long* pg = (unsigned long long*)self->unk1F8;

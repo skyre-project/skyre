@@ -10,11 +10,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_14134bad0(Struct_141328320* p, char flags /* src: GUESS (medium) */) {
     p->unk00 = bnet_Mods_CollectionMediaRequest_Base_vftable;
-    void (*f)(void*) = *(void (**)(void*))(&p->unk23030);
+    void (*f)(void*) = *(void (**)(void*))(&p->callbackDeleter);
     if (f)
-        f(p->unk23028);
-    p->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&p->unk21FB8);
+        f(p->callback);
+    p->callback = 0;
+    bnet_TextBuffers_Clear((void**)&p->jsonWriter);
     bnet_Request_dtor_283c0((char*)p);
     if (flags & 1)
         ((void (*)(void*, unsigned))&operator_delete_sized)(p, 0x23040);

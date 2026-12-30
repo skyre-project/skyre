@@ -48,6 +48,6 @@ extern "C" void sub_140db2930(GASFnCall* fnCall) {
     if (!thisObject)
         result = (char*)0x68;
     Struct_140db2930_v5* unk08 = (Struct_140db2930_v5*)*(void**)result;
-    resultValue->unk08 = unk08;
+    resultValue->payload = unk08;
     ++unk08->unk10;
 }

@@ -21,13 +21,13 @@ extern "C" char* sub_14130a6e0(Struct_14130a390* self, char flags /* src: GUESS 
     self->unk18 = DAT_141ae8998;
     self->unk120 = DAT_141ae89a8;
     bnet_Subscription_Detach((char*)&self->unk120);
-    void (*f)(void*) = *(void (**)(void*))(&self->unk150);
+    void (*f)(void*) = *(void (**)(void*))(&self->releaseFunction);
     if (f)
-        f(self->unk148);
-    self->unk148 = 0;
+        f(self->releaseArgument);
+    self->releaseArgument = 0;
     self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
-    CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
+    CRT_EHVectorDestructorIterator(&self->jobBuffers, 0x18, 2, std_vector_dtor_0a340);
     self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
     if (flags & 1)

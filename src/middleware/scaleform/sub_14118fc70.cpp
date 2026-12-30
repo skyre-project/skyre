@@ -31,47 +31,47 @@ extern "C" char sub_14118fc70(GVClass_141ab7768* self /* src: GUESS (medium) */,
 
     if (!device || !deviceContext)
         return 0;
-    void* oldDevice = self->unk490;
-    self->unkD4 = renderFlags;
+    void* oldDevice = self->device;
+    self->renderFlags = renderFlags;
     if (oldDevice) {
         if (device != oldDevice)
             return 0;
         goto LABEL_5;
     }
-    self->unk490 = device;
+    self->device = device;
     (*(void (**)(void*))((char*)*device + 8))(device);
     if (!GRendererD3D1xImpl_CreateFixedResources(self)) {
     LABEL_13:
         BSScaleformRenderer_ReleaseResources(self);
         {
-            void* o = self->unk490;
+            void* o = self->device;
             ((void (*)(void*))(*(ID3D11Device_vtbl**)o)->Release)(o);
         }
-        self->unk490 = 0;
-        self->unk498 = 0;
+        self->device = 0;
+        self->deviceContext = 0;
         return 0;
     }
-    self->unk688 = device;
-    self->unk690 = deviceContext;
-    if (!GPrimitiveBufferD3D1x_Initialize(&self->unk688)) {
-        self->unk688 = 0;
-        self->unk690 = 0;
+    self->primitiveDevice = device;
+    self->primitiveContext = deviceContext;
+    if (!GPrimitiveBufferD3D1x_Initialize(&self->primitiveDevice)) {
+        self->primitiveDevice = 0;
+        self->primitiveContext = 0;
         goto LABEL_13;
     }
 LABEL_5:
-    unk498 = self->unk498;
+    unk498 = self->deviceContext;
     if (unk498)
         ((void (*)(void*))(*(ID3D11DeviceContext_vtbl**)unk498)->Release)(unk498);
-    self->unk498 = deviceContext;
+    self->deviceContext = deviceContext;
     (*(void (**)(void*))(*(char**)deviceContext + 8))(deviceContext);
-    idx = (self->unkD4 >> 2) & 1;
+    idx = (self->renderFlags >> 2) & 1;
     viewSlot = ARRAY_ELEMENT(unsigned long long, (&self->unk458), idx);
     if (*viewSlot) {
-        self->unkC0 = 1;
+        self->isInitialized = 1;
         return 1;
     }
     r.d = idx;
-    unk490 = self->unk490;
+    unk490 = self->device;
     r.pad[0] = 0;
     r.pad[1] = 0;
     r.a = 3;
@@ -79,7 +79,7 @@ LABEL_5:
     r.b = 1;
     r.e = 1;
     if (((int (*)(void*, Req*, void*))(*(ID3D11Device_vtbl**)unk490)->CreateRasterizerState)(unk490, &r, viewSlot) >= 0) {
-        self->unkC0 = 1;
+        self->isInitialized = 1;
         return 1;
     }
     return 0;

@@ -83,7 +83,7 @@ static_assert(offsetof(Sizing__mpBoxSizer, left) == 0x0C, "Sizing__mpBoxSizer la
 static_assert(offsetof(Sizing__mpBoxSizer, top) == 0x10, "Sizing__mpBoxSizer layout");
 static_assert(offsetof(Sizing__mpBoxSizer, right) == 0x14, "Sizing__mpBoxSizer layout");
 static_assert(offsetof(Sizing__mpBoxSizer, bottom) == 0x18, "Sizing__mpBoxSizer layout");
-static_assert(offsetof(Sizing__mpBoxSizer, unk20) == 0x20, "Sizing__mpBoxSizer layout");
+static_assert(offsetof(Sizing__mpBoxSizer, viewport) == 0x20, "Sizing__mpBoxSizer layout");
 static_assert(offsetof(Sizing__mpBoxSizer, unk28) == 0x28, "Sizing__mpBoxSizer layout");
 static_assert(offsetof(Sizing__mpBoxSizer, button3) == 0x30, "Sizing__mpBoxSizer layout");
 static_assert(offsetof(Sizing__mpBoxSizer, childrenBegin) == 0x38, "Sizing__mpBoxSizer layout");

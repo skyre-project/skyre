@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140142cb0_str) == 0x20, "Struct_140142cb0_str layout
 }
 
 extern "C" const char* sub_140142cb0(UI_ScrollingList* self) {
-    Struct_140142cb0_str* str = (Struct_140142cb0_str*)&self->unkB8->unk58;
+    Struct_140142cb0_str* str = (Struct_140142cb0_str*)&self->titleText->plainText;
     if (str->unk18 >= 0x10)
         return (const char*)str->unk00;
     return (char*)str;

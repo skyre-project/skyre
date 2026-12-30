@@ -39,7 +39,7 @@ struct MovieRoot {  // GFxMovieRoot
 struct TextDocumentListener;  // the part of GFxEditTextCharacter at 180
 
 __forceinline Translator* GetTranslator(TextDocumentListener* listener) {
-    auto* character = (GFxEditTextCharacter*)((char*)listener - offsetof(GFxEditTextCharacter, unk180));
+    auto* character = (GFxEditTextCharacter*)((char*)listener - offsetof(GFxEditTextCharacter, documentListener));
     using GetMovieRootFunction = MovieRoot* (*)(GFxEditTextCharacter*);
     auto* root = ((GetMovieRootFunction)(*(void***)character)[0x15])(character);
     return (Translator*)root->states.GetStateAddRef(gfx::kStateTranslator);

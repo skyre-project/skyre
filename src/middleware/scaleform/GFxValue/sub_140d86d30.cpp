@@ -39,7 +39,7 @@ extern "C" void sub_140d86d30(GASFnCall* fnCall) {
         GASValue* resultValue = fnCall->Result;
         GASValue_DropRefs((unsigned char*)resultValue);
         resultValue->T = 2;
-        *(uint8_t*)&resultValue->unk08 = 0;
+        *(uint8_t*)&resultValue->payload = 0;
         return;
     }
     if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x1b)) {
@@ -61,7 +61,7 @@ extern "C" void sub_140d86d30(GASFnCall* fnCall) {
     GASValue* resultSlot = fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultSlot);
     resultSlot->T = 2;
-    *(uint8_t*)&resultSlot->unk08 = 1;
+    *(uint8_t*)&resultSlot->payload = 1;
     Struct_140d86d30_v11* urlNode = (Struct_140d86d30_v11*)urlText;
     if (--urlNode->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)urlNode);

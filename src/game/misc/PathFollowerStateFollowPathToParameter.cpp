@@ -255,7 +255,7 @@ bool PathFollowerStateFollowPathToParameter::ComputeCurrentPathDirection(Movemen
         goto L11;
     }
     if (self->unkA0) {
-        float* wp = (float*)&((Struct_141246250_unk90_el*)self->unk90)[(*(unsigned*)&self->unkA0 - 1)];  // src: GUESS (medium) last stored waypoint
+        float* wp = (float*)&((Struct_141246250_unk90_el*)self->pathNodes)[(*(unsigned*)&self->unkA0 - 1)];  // src: GUESS (medium) last stored waypoint
         if (wp) {
             float wpX = wp[0];  // src: GUESS (medium) waypoint x
             *dir = wpX;

@@ -29,7 +29,7 @@ extern "C" void sub_140dd1150(GASFnCall* fnCall) {
             GASValue* resultValue = fnCall->Result;
             GASValue_DropRefs((unsigned char*)resultValue);
             resultValue->T = 2;
-            *(uint8_t*)&resultValue->unk08 = unk08;
+            *(uint8_t*)&resultValue->payload = unk08;
             RefCountImpl_Release(manager);
         }
     }

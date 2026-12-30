@@ -180,13 +180,13 @@ void LoadOrderArchive::SetSelectedSlot(int* request /* src: GUESS (medium) */) {
     SKD_FN(141616d00);
     // Only act when the request is flagged (request[5]==1) and not marked (request[4]==0).
     if (request[5] == 1 && !request[4]) {
-        void** slots = (void**)this->unkC0;  // src: GUESS (medium) slot table
-        int cur = this->unkD8;  // src: GUESS (medium) current slot index
+        void** slots = (void**)this->buttons;  // src: GUESS (medium) slot table
+        int cur = this->selectedIndex;  // src: GUESS (medium) current slot index
         // Deselect the current slot before switching.
         UI_Button3_SetHighlighted((UI_Button3*)slots[cur], 0);
         int newSlot = request[3];  // src: GUESS (medium) requested slot index
-        this->unkD8 = newSlot;
-        slots = (void**)this->unkC0;
+        this->selectedIndex = newSlot;
+        slots = (void**)this->buttons;
         // Select the newly requested slot.
         UI_Button3_SetHighlighted((UI_Button3*)slots[newSlot], 1);
     }
@@ -199,8 +199,8 @@ char LoadOrderArchive::HitTestButtons(float* point /* src: GUESS (medium) */, Op
     SKD_FN(141616d70);
     char hit = 0;  // src: GUESS (high) (set to 1 when a button or bar reports a hit)
     size_t i = 0;  // src: GUESS (high) (loop index into the button array)
-    char* buttons = (char*)this->unkC0;  // src: GUESS (medium) (UI_Button3 array base)
-    if ((((char*)this->unkC8) - buttons) >> 3) {
+    char* buttons = (char*)this->buttons;  // src: GUESS (medium) (UI_Button3 array base)
+    if ((((char*)this->buttonsEnd) - buttons) >> 3) {
         do {
             Struct_141616d70_button* button = (Struct_141616d70_button*)*(char**)(buttons + 8 * i);  // src: GUESS (medium) (button record)
             if (button->unk00 == (void*)UI_Button3_vftable) {
@@ -214,7 +214,7 @@ char LoadOrderArchive::HitTestButtons(float* point /* src: GUESS (medium) */, Op
                     result->pad0C = (int)i;
                     hit = 1;
                     result->size = 0;
-                    this->unkD8 = i;
+                    this->selectedIndex = i;
                     goto next;
                 }
                 UI_Button3_SetHighlighted((UI_Button3*)*(char**)(buttons + 8 * i), 0);
@@ -222,17 +222,17 @@ char LoadOrderArchive::HitTestButtons(float* point /* src: GUESS (medium) */, Op
                 result->pad0C = (int)i;
                 hit = 1;
                 result->size = 0;
-                this->unkD8 = i;
+                this->selectedIndex = i;
             }
         next:
-            buttons = (char*)this->unkC0;
+            buttons = (char*)this->buttons;
             ++i;
-        } while (i < (size_t)(((char*)this->unkC8 - buttons) >> 3));
+        } while (i < (size_t)(((char*)this->buttonsEnd - buttons) >> 3));
         if (hit)
             return 1;
     }
     {
-        UI_bottomBar* bar = (UI_bottomBar*)this->unk58;  // src: GUESS (medium) (UI_bottomBar)
+        UI_bottomBar* bar = (UI_bottomBar*)this->bottomBar;  // src: GUESS (medium) (UI_bottomBar)
         if (*(void**)bar == (void*)UI_bottomBar_vftable) {
             I_bottomBar_ResetButtonComponentModes(bar);
             float px = point[0];  // src: GUESS (medium) (point x)
@@ -276,7 +276,7 @@ void LoadOrderArchive::HandleMenuFocusInput(char* menu /* src: GUESS (low) */) {
     char focusFlag = menu[0x18c];  // src: GUESS (low)
     menu[0x18c] = 0;
     if (focusFlag)
-        UI_Button3_Activate(((void**)this->unkC0)[this->unkD8]);
+        UI_Button3_Activate(((void**)this->buttons)[this->selectedIndex]);
 
     char flag178 = menu[0x178];  // src: GUESS (low)
     menu[0x178] = 0;
@@ -299,21 +299,21 @@ void LoadOrderArchive::HandleMenuFocusInput(char* menu /* src: GUESS (low) */) {
     char* entry;  // src: GUESS (low)
     int newIndex;  // src: GUESS (low)
     if (flag60) {
-        long long focusIdx = this->unkD8;  // src: GUESS (medium)
+        long long focusIdx = this->selectedIndex;  // src: GUESS (medium)
         newIndex = 0;
         if ((int)focusIdx - 1 >= 0)
             newIndex = (int)focusIdx - 1;
         if (newIndex == (int)focusIdx)
             goto LABEL_19;
-        entry = ((char**)this->unkC0)[focusIdx];
+        entry = ((char**)this->buttons)[focusIdx];
     } else {
         unsigned char flag74 = menu[0x74];  // src: GUESS (low)
         menu[0x74] = 0;
         if (!flag74)
             return;
-        long long curIdx = this->unkD8;  // src: GUESS (medium)
-        char* entries = (char*)this->unkC0;  // src: GUESS (medium)
-        newIndex = (int)(((long long)this->unkC8 - (long long)entries) >> 3) - 1;
+        long long curIdx = this->selectedIndex;  // src: GUESS (medium)
+        char* entries = (char*)this->buttons;  // src: GUESS (medium)
+        newIndex = (int)(((long long)this->buttonsEnd - (long long)entries) >> 3) - 1;
         if ((int)curIdx + 1 <= newIndex)
             newIndex = (int)curIdx + 1;
         if (newIndex == (int)curIdx)
@@ -322,8 +322,8 @@ void LoadOrderArchive::HandleMenuFocusInput(char* menu /* src: GUESS (low) */) {
     }
     // deselect the old entry, select the new one
     UI_Button3_SetHighlighted((UI_Button3*)entry, 0);  // src: GUESS (low)
-    this->unkD8 = newIndex;
-    UI_Button3_SetHighlighted((UI_Button3*)((char**)this->unkC0)[newIndex], 1);  // src: GUESS (low)
+    this->selectedIndex = newIndex;
+    UI_Button3_SetHighlighted((UI_Button3*)((char**)this->buttons)[newIndex], 1);  // src: GUESS (low)
 
 LABEL_19: {
     void* r9Arg;  // src: GUESS (low)
@@ -337,14 +337,14 @@ LABEL_19: {
 unsigned __int64 LoadOrderArchive::Update() {
     SKD_FN(1416170b0);
     void* obj;  // src: GUESS (medium)
-    obj = this->unk98;
+    obj = this->backgroundImage;
     (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
-    obj = this->unkA8;
+    obj = this->messageText;
     (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
-    char* childBegin = (char*)this->unkC0;  // src: GUESS (medium)
+    char* childBegin = (char*)this->buttons;  // src: GUESS (medium)
     unsigned __int64 dispatched = 0;  // src: GUESS (medium)
     unsigned __int64 i = 0;  // src: GUESS (medium)
-    for (; i < (unsigned __int64)(((char*)this->unkC8 - childBegin) >> 3); ++i) {
+    for (; i < (unsigned __int64)(((char*)this->buttonsEnd - childBegin) >> 3); ++i) {
         Struct_1416170b0_child* child = (Struct_1416170b0_child*)*(char**)(childBegin + 8 * i);  // src: GUESS (medium)
         void (*updateFn)(void*) = *(void (**)(void*))(child->unk00 + 0x10);  // src: GUESS (medium)
         if (child->unk00 == UI_Button3_vftable) {
@@ -357,11 +357,11 @@ unsigned __int64 LoadOrderArchive::Update() {
         } else {
             updateFn(child);
         }
-        childBegin = (char*)this->unkC0;
+        childBegin = (char*)this->buttons;
     }
-    obj = this->unkA0;
+    obj = this->selectionImage;
     (*(void (**)(void*))(*(char**)obj + 0x10))(obj);
-    Struct_1416170b0_bar* bar = (Struct_1416170b0_bar*)this->unk58;  // src: GUESS (low)
+    Struct_1416170b0_bar* bar = (Struct_1416170b0_bar*)this->bottomBar;  // src: GUESS (low)
     unsigned __int64 ret = bar->unk00;  // src: GUESS (low)
     unsigned __int64 (*tailFn)(void*) = *(unsigned __int64 (**)(void*))((Struct_1416170b0_unk00*)bar->unk00)->unk10;  // src: GUESS (low)
     if ((char*)bar->unk00 != UI_bottomBar_vftable)
@@ -388,8 +388,8 @@ unsigned __int64 LoadOrderArchive::Update() {
 void** LoadOrderArchive::UpdateNodes(float f /* src: GUESS (medium) */) {
     SKD_FN(141617230);
     unsigned long long childIndex = 0;  // src: GUESS (medium)
-    while (childIndex < (unsigned long long)(((long long)this->unkC8 - (long long)this->unkC0) >> 3)) {
-        Struct_141617230_child* child = (Struct_141617230_child*)((char**)this->unkC0)[childIndex];  // src: GUESS (medium)
+    while (childIndex < (unsigned long long)(((long long)this->buttonsEnd - (long long)this->buttons) >> 3)) {
+        Struct_141617230_child* child = (Struct_141617230_child*)((char**)this->buttons)[childIndex];  // src: GUESS (medium)
         void (*childUpdate)(void*, float) = *(void (**)(void*, float))(child->unk00 + 0x18);  // src: GUESS (medium)
         if (child->unk00 == UI_Button3_vftable) {
             // container child: update each of its own children
@@ -405,7 +405,7 @@ void** LoadOrderArchive::UpdateNodes(float f /* src: GUESS (medium) */) {
         childIndex++;
     }
     unsigned long long idx = 0;  // src: GUESS (medium)
-    Struct_141617230_root* root = (Struct_141617230_root*)this->unk58;  // src: GUESS (medium)
+    Struct_141617230_root* root = (Struct_141617230_root*)this->bottomBar;  // src: GUESS (medium)
     void (*rootUpdate)(void*, float) = *(void (**)(void*, float))(root->unk00 + 0x18);  // src: GUESS (medium)
     if (root->unk00 == UI_bottomBar_vftable) {
         while (idx < (unsigned long long)((root->childEnd - root->childBegin) >> 3)) {
@@ -417,8 +417,8 @@ void** LoadOrderArchive::UpdateNodes(float f /* src: GUESS (medium) */) {
         rootUpdate(root, f);
     }
     // node selected by unkD8 supplies the bounds copied into the target
-    Struct_141617230_node* node = (Struct_141617230_node*)((char**)this->unkC0)[(__int64)this->unkD8];  // src: GUESS (medium)
-    Struct_141617230_target* target = (Struct_141617230_target*)this->unkA0;  // src: GUESS (medium)
+    Struct_141617230_node* node = (Struct_141617230_node*)((char**)this->buttons)[(__int64)this->selectedIndex];  // src: GUESS (medium)
+    Struct_141617230_target* target = (Struct_141617230_target*)this->selectionImage;  // src: GUESS (medium)
     float bounds[4];  // src: GUESS (low)
     bounds[0] = node->x;
     bounds[1] = node->y;
@@ -442,7 +442,7 @@ void LoadOrderArchive::Destruct() {
     SKD_FN(141618840);
     try {
         (*(void**)this) = LoadOrderArchive_vftable;
-        Sizing_mpSizer_DeleteAllChildren((char*)this->unk58);
+        Sizing_mpSizer_DeleteAllChildren((char*)this->bottomBar);
         long long arrayBlock = (long long)(*(void**)&this->unkE8);  // src: GUESS (medium) array block pointer at +0xe8
         if (arrayBlock) {
             unsigned entryCount = this->unkE8.size;  // src: GUESS (medium) entry count
@@ -460,20 +460,20 @@ void LoadOrderArchive::Destruct() {
             this->unkE8.size = 0;
         }
         ReleaseEntryArray_0bf00(&this->unkE8);
-        char* bufferStart = (char*)this->unkC0;  // src: GUESS (medium) buffer start
+        char* bufferStart = (char*)this->buttons;  // src: GUESS (medium) buffer start
         if (bufferStart) {
-            if ((((size_t)this->unkD0 - (size_t)bufferStart) & ~(size_t)7) >= 0x1000) {
+            if ((((size_t)this->buttonsCapacityEnd - (size_t)bufferStart) & ~(size_t)7) >= 0x1000) {
                 if ((size_t)(bufferStart - *(char**)(bufferStart - 8) - 8) > 0x1f)
                     _invalid_parameter_noinfo_noreturn();
                 bufferStart = *(char**)(bufferStart - 8);
             }
             ((void (*)(char*))operator_delete_sized)(bufferStart);
-            this->unkC0 = NULL;
-            this->unkC8 = NULL;
-            this->unkD0 = NULL;
+            this->buttons = NULL;
+            this->buttonsEnd = NULL;
+            this->buttonsCapacityEnd = NULL;
         }
         DestroyElementVector(&this->unk80);
-        DestroyElementVector(&this->unk68);
+        DestroyElementVector(&this->entries);
     } catch (...) {
         throw;
     }
@@ -489,15 +489,15 @@ LoadOrderArchive* LoadOrderArchive::Construct() {
     __m128 rect = *(const __m128*)kVec4_0_0_1_1;  // src: GUESS (low)
     this->UI_element::Construct(0, 0, (const float*)&rect);
     (*(void**)this) = LoadOrderArchive_vftable;
-    this->unk68 = 0;
-    this->unk70 = 0;
+    this->entries = 0;
+    this->entriesEnd = 0;
     this->unk78 = 0;
     this->unk80 = 0;
     this->unk88 = 0;
     this->unk90 = 0;
-    this->unkC0 = nullptr;
-    this->unkC8 = nullptr;
-    this->unkD0 = nullptr;
+    this->buttons = nullptr;
+    this->buttonsEnd = nullptr;
+    this->buttonsCapacityEnd = nullptr;
     // Embedded members at +0xE8 and +0xF8 (second init call is at member + 0x10).
     Struct_141618aa0_member* member = (Struct_141618aa0_member*)&this->unkE8;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor((char*)member);

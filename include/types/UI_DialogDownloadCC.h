@@ -60,7 +60,7 @@ static_assert(offsetof(UI_DialogDownloadCC, left) == 0x0C, "UI_DialogDownloadCC 
 static_assert(offsetof(UI_DialogDownloadCC, top) == 0x10, "UI_DialogDownloadCC layout");
 static_assert(offsetof(UI_DialogDownloadCC, right) == 0x14, "UI_DialogDownloadCC layout");
 static_assert(offsetof(UI_DialogDownloadCC, bottom) == 0x18, "UI_DialogDownloadCC layout");
-static_assert(offsetof(UI_DialogDownloadCC, unk20) == 0x20, "UI_DialogDownloadCC layout");
+static_assert(offsetof(UI_DialogDownloadCC, viewport) == 0x20, "UI_DialogDownloadCC layout");
 static_assert(offsetof(UI_DialogDownloadCC, unk28) == 0x28, "UI_DialogDownloadCC layout");
 static_assert(offsetof(UI_DialogDownloadCC, button3) == 0x30, "UI_DialogDownloadCC layout");
 static_assert(offsetof(UI_DialogDownloadCC, childrenBegin) == 0x38, "UI_DialogDownloadCC layout");

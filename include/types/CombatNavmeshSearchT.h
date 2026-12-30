@@ -63,7 +63,7 @@ struct CombatNavmeshSearchT {
     uint64_t unk10;                           // 10  std::uint64_t
     uint64_t unk18;                           // 18  std::uint64_t
     uint64_t unk20;                           // 20  std::uint64_t
-    uint64_t unk28;                           // 28  std::uint64_t
+    uint64_t triangles;                       // 28  std::uint64_t  // src: GUESS (confidence: low) (all uses index triangle records with vertex indices)
     uint64_t unk30;                           // 30  std::uint64_t
     uint32_t unk38;                           // 38  std::uint32_t
     unsigned char _pad_3C[0x4];
@@ -110,8 +110,8 @@ struct CombatNavmeshSearchT {
     uint64_t blockedEdges;                    // 1D8  std::uint64_t  // src: GUESS (confidence: medium) (list of navmesh+triangle+edge; GetNodeConnections skips edges found in it)
     uint32_t state;                           // 1E0  std::uint32_t  // src: FO4_PDB +0x1E0 (old: unk1E0)
     unsigned char _pad_1E4[0x4];
-    uint32_t unk1E8;                          // 1E8  std::uint32_t  // src: SHAPE (gap member: 9 accesses in 1 functions, width from our code; no class evidence)
-    float unk1EC;                             // 1EC
+    uint32_t goalPolicy;                      // 1E8  std::uint32_t  // src: SHAPE (gap member: 9 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (address returned as goal policy and passed to its heuristic)
+    float targetY;                            // 1EC  // src: GUESS (confidence: medium) (taken from the target y of the path request)
     uint32_t unk1F0;                          // 1F0  std::uint32_t  // src: SHAPE (gap member: 8 accesses in 1 functions, width from our code; no class evidence)
     float unk1F4;                             // 1F4
     uint16_t unk1F8;                          // 1F8  std::uint16_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
@@ -251,7 +251,7 @@ static_assert(offsetof(CombatNavmeshSearchT, nodeHeap) == 0x08, "CombatNavmeshSe
 static_assert(offsetof(CombatNavmeshSearchT, unk10) == 0x10, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk18) == 0x18, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk20) == 0x20, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk28) == 0x28, "CombatNavmeshSearchT layout");
+static_assert(offsetof(CombatNavmeshSearchT, triangles) == 0x28, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk30) == 0x30, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk38) == 0x38, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk40) == 0x40, "CombatNavmeshSearchT layout");
@@ -285,8 +285,8 @@ static_assert(offsetof(CombatNavmeshSearchT, unk1C8) == 0x1C8, "CombatNavmeshSea
 static_assert(offsetof(CombatNavmeshSearchT, alternateGoalNode) == 0x1D0, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, blockedEdges) == 0x1D8, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, state) == 0x1E0, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk1E8) == 0x1E8, "CombatNavmeshSearchT layout");
-static_assert(offsetof(CombatNavmeshSearchT, unk1EC) == 0x1EC, "CombatNavmeshSearchT layout");
+static_assert(offsetof(CombatNavmeshSearchT, goalPolicy) == 0x1E8, "CombatNavmeshSearchT layout");
+static_assert(offsetof(CombatNavmeshSearchT, targetY) == 0x1EC, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk1F0) == 0x1F0, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk1F4) == 0x1F4, "CombatNavmeshSearchT layout");
 static_assert(offsetof(CombatNavmeshSearchT, unk1F8) == 0x1F8, "CombatNavmeshSearchT layout");

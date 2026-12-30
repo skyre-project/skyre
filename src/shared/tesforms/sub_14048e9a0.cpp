@@ -24,18 +24,18 @@ extern "C" long long sub_14048e9a0(void) {
     Struct_14045c7c0* self = (Struct_14045c7c0*)ProcedureFactory_GetSingleton();  // src: GUESS (medium) (singleton from ProcedureFactory::GetSingleton)
     unsigned int hash;  // src: GUESS (medium) (output of CRC32 over key)
     BSCRC32_CRC_8Bytes(&hash, BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName);
-    char* buckets = (char*)self->unk1820;  // src: GUESS (medium) (bucket table at +0x1820)
+    char* buckets = (char*)self->buckets;  // src: GUESS (medium) (bucket table at +0x1820)
     long long ret = BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName;  // src: GUESS (medium) (default return)
     if (buckets) {
         unsigned long long bucketIdx = (unsigned long long)hash &
-                                       (unsigned long long)(self->unk0C - 1);  // src: GUESS (medium) (power-of-two mask)
+                                       (unsigned long long)(self->bucketCount - 1);  // src: GUESS (medium) (power-of-two mask)
         Struct_14048e9a0_node* node = (Struct_14048e9a0_node*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium) (chain node in bucket)
         if (node->next) {
             unsigned long long key = BGSProcedureTyped_kProcedureUseIdleMarkerParamTypes_ProcedureTypeName;  // src: GUESS (medium) (lookup key)
             // walk the chain until the key matches or the chain end sentinel is reached
             while (node->unk00 != key) {
                 node = node->next;
-                if ((char*)node == (char*)self->unk18)
+                if ((char*)node == (char*)self->endMarker)
                     return key;
             }
             char* entryObj = (char*)node->entryObj;  // src: GUESS (medium) (entry object on hit)

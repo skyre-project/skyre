@@ -140,17 +140,17 @@ extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, Struct_140
     char buf[0x40];
     switch (v->T) {
     case 5:
-        obj = (Struct_140d0ead0_obj*)(long long)v->unk08;
+        obj = (Struct_140d0ead0_obj*)(long long)v->payload;
         break;
     case 3:
         if (base < 0)
             base = 10;
         else
             base = -base;
-        s = (Struct_140d0ead0_s*)GASNumberUtil_ToString(*(double*)&v->unk08, buf, 0x40, base);
+        s = (Struct_140d0ead0_s*)GASNumberUtil_ToString(*(double*)&v->payload, buf, 0x40, base);
         goto intern;
     case 4:
-        s = (Struct_140d0ead0_s*)GASNumberUtil_IntToString_0af60(*(unsigned int*)(long long*)&v->unk08, buf, 0x40);
+        s = (Struct_140d0ead0_s*)GASNumberUtil_IntToString_0af60(*(unsigned int*)(long long*)&v->payload, buf, 0x40);
     intern:
         s = (Struct_140d0ead0_s*)GASStringManager_CreateStringNode_09c80(((Struct_140d0ead0_pool*)(*pool))->stringManager, s);
     gotstr:
@@ -175,7 +175,7 @@ extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, Struct_140
         break;
     case 2: {
         long long off = 0x1c0;
-        if (*(char*)(long long*)&v->unk08 != 0) off = 0x1b8;
+        if (*(char*)(long long*)&v->payload != 0) off = 0x1b8;
         obj = (Struct_140d0ead0_obj*)*(long long*)(off + *pool);
         break;
     }
@@ -187,8 +187,8 @@ extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, Struct_140
         typedef char (*Meta)(void*, void*, void*, void*);
         if (noMeta != 0 || h == 0 || ((Meta)(*(void***)h)[11])(h, pool, (void*)(*pool + 0x2c0), meta) == 0) {
             long long x;
-            if ((char)v->T == 6 && (long long)v->unk08 != 0 &&
-                (x = ((long long (*)(void*, long long))((void**)((Struct_140d0ead0_unk08*)(long long)v->unk08)->objectInterface)[1])((void*)((long long)v->unk08 + 0x20), (long long)ctx)) != 0) {
+            if ((char)v->T == 6 && (long long)v->payload != 0 &&
+                (x = ((long long (*)(void*, long long))((void**)((Struct_140d0ead0_unk08*)(long long)v->payload)->objectInterface)[1])((void*)((long long)v->payload + 0x20), (long long)ctx)) != 0) {
                 s = (Struct_140d0ead0_s*)GASStringManager_CreateStringNode_09c80(((Struct_140d0ead0_pool*)(*pool))->stringManager, (void*)x);
                 s->refCount += 2;
                 unsigned* rc = (unsigned*)((long long)out->__vftable + 0x10);
@@ -200,7 +200,7 @@ extern "C" long long* sub_140d0ead0(GASValue* v, GASEnvironment* out, Struct_140
                 if (*rc == 0) GASStringNode_ReleaseNode(s);
             } else {
                 Struct_140d0ead0_o* o;
-                if ((char)v->T == 7 && (long long)v->unk08 != 0) {
+                if ((char)v->T == 7 && (long long)v->payload != 0) {
                     long long* pp = GASValue_GetCharacterNamePath((char*)v, (long long)ctx);
                     o = (Struct_140d0ead0_o*)*pp;
                 } else {

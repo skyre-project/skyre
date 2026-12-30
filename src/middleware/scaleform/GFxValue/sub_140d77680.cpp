@@ -275,7 +275,7 @@ extern "C" void sub_140d77680(GASFnCall* fnCall /* src: GUESS (low) */, unsigned
         GASValue* rv2 = fnCall->Result;
         if (rv2->T >= 5) GASValue_DropRefs((unsigned char*)rv2);
         rv2->T = 3;
-        *(double*)&rv2->unk08 = id;
+        *(double*)&rv2->payload = id;
         intervalTimer->unk50 = (unsigned long long)(unsigned int)intervalTimer->unk48 + root->TimeElapsed;
     } else if (intervalTimer) {
         GASIntervalTimer_delete(intervalTimer, 1);

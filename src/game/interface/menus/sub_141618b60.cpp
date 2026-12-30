@@ -213,7 +213,7 @@ extern "C" void sub_141618b60(LoadOrderArchive* menu /* src: GUESS (medium) */) 
         texA = node->data;
     }
 label_4:
-    Struct_141618b60_imageA* imageA = (Struct_141618b60_imageA*)menu->unk98;  // src: GUESS (medium)
+    Struct_141618b60_imageA* imageA = (Struct_141618b60_imageA*)menu->backgroundImage;  // src: GUESS (medium)
     imageA->texA = texA;
     float defSz = 50.0f;
     float imageAWidth = defSz;
@@ -237,7 +237,7 @@ label_4:
     (*(void (**)(char*, void*))((uint64_t)imageA->unk00 + 0x40))((char*)imageA, &tmp);
 
     tmp.r16.v = kVec4_720_830_3120_1330;
-    imageA = (Struct_141618b60_imageA*)menu->unk98;
+    imageA = (Struct_141618b60_imageA*)menu->backgroundImage;
     if ((char*)imageA->unk00 == vtbl_141b59880) {
         imageA->left = 0x44340000;
         imageA->top = 0x444F8000;
@@ -258,7 +258,7 @@ label_4:
         texB = node2->data;
     }
 label_12:
-    Struct_141618b60_imageB* imageB = (Struct_141618b60_imageB*)menu->unkA0;  // src: GUESS (medium)
+    Struct_141618b60_imageB* imageB = (Struct_141618b60_imageB*)menu->selectionImage;  // src: GUESS (medium)
     imageB->texB = (char*)texB;
     float imageBHeight = defSz;
     if (texB) {
@@ -270,8 +270,8 @@ label_12:
     tmp.parts.f3 = imageBHeight;
     (*(void (**)(char*, void*))(*(uint64_t*)imageB + 0x40))((char*)imageB, &tmp);
 
-    ((Struct_141618b60_unkA0*)menu->unkA0)->unk59 = 1;
-    Struct_141618b60_img2_p* img2_p = (Struct_141618b60_img2_p*)menu->unkA0;
+    ((Struct_141618b60_unkA0*)menu->selectionImage)->unk59 = 1;
+    Struct_141618b60_img2_p* img2_p = (Struct_141618b60_img2_p*)menu->selectionImage;
     img2_p->unk70 = 0x3E4CCCCD;
     img2_p->unk78 = 0x3E4CCCCD;
     img2_p->unk80 = 0x3E4CCCCD;
@@ -282,9 +282,9 @@ label_12:
     img2_p->unk84 = 0x41200000;
 
     u64* archiveLabel = StringInternMap_GetOrInsert("CreationsLoadOrderArchive");
-    UIComponent_SetLabelText((UI_Text*)(menu->unkA8), (const char*)archiveLabel);
+    UIComponent_SetLabelText((UI_Text*)(menu->messageText), (const char*)archiveLabel);
 
-    Struct_141618b60_textA* textA = (Struct_141618b60_textA*)menu->unkA8;  // src: GUESS (medium)
+    Struct_141618b60_textA* textA = (Struct_141618b60_textA*)menu->messageText;  // src: GUESS (medium)
     if (textA->fontSize != 85.0f) {
         void* p = textA->textLayout;
         if (p)
@@ -292,7 +292,7 @@ label_12:
         textA->textLayout = nullptr;
         textA->fontSize = 85.0f;
     }
-    textA = (Struct_141618b60_textA*)menu->unkA8;
+    textA = (Struct_141618b60_textA*)menu->messageText;
     if (textA->isUpperCase != 0) {
         void* p = textA->textLayout;
         if (p)
@@ -300,13 +300,13 @@ label_12:
         textA->textLayout = nullptr;
         textA->isUpperCase = 0;
     }
-    textA = (Struct_141618b60_textA*)menu->unkA8;
+    textA = (Struct_141618b60_textA*)menu->messageText;
     if ((char*)textA->unk00 == vtbl_141b599b8) {
         textA->isVisible = 1;
     } else {
         (*(void (**)(char*, bool))((uint64_t)textA->unk00 + 0x28))((char*)textA, true);
     }
-    textA = (Struct_141618b60_textA*)menu->unkA8;
+    textA = (Struct_141618b60_textA*)menu->messageText;
     tmp.r16.v = kVec4_750_860_3100_1010;
     (*(void (**)(char*, void*))((uint64_t)textA->unk00 + 0x40))((char*)textA, &tmp);
 
@@ -327,12 +327,12 @@ label_12:
         labelA->debugText = nullptr;
         labelA->fontSize = 75.0f;
     }
-    if (labelA->unkE0 != 0) {
+    if (labelA->isUpperCase != 0) {
         DebugText* p = labelA->debugText;
         if (p)
             GRefCountNTSImpl_Release(p);
         labelA->debugText = nullptr;
-        labelA->unkE0 = 0;
+        labelA->isUpperCase = 0;
     }
     if (*(char**)labelA == vtbl_141b599b8) {
         labelA->visible = 1;
@@ -341,17 +341,17 @@ label_12:
     }
 
     UI_Button3* saveButton = (UI_Button3*)*btnSlot1;
-    UI_Text3* old1 = saveButton->unk68;
+    UI_Text3* old1 = saveButton->label;
     if ((char*)old1 != (char*)labelA) {
         if (old1) {
             (*(void (**)(char*, char*))((*(unsigned long long*)saveButton) + 0x68))((char*)saveButton, (char*)old1);  // retail: rdx = old child [obj+0x68] (cmp/test before the call)
-            char* cur = (char*)saveButton->unk68;
+            char* cur = (char*)saveButton->label;
             if (cur)
                 ((PolymorphicObject*)cur)->DeletingDtor(1);
         }
-        saveButton->unk68 = (UI_Text3*)labelA;
+        saveButton->label = (UI_Text3*)labelA;
         labelA->vf9(saveButton);
-        saveButton->SetState(saveButton->unk64);
+        saveButton->SetState(saveButton->state);
         saveButton = (UI_Button3*)*btnSlot1;
     }
     (((Struct_141618b60_b1_2*)saveButton)->unk5C) = 0x41A00000;
@@ -366,7 +366,7 @@ label_12:
     fn.self = &fn;
     UI_Button3_AddCallback((char*)*btnSlot1, &fn);
 
-    Struct_141618b60_children* children = (Struct_141618b60_children*)&menu->unkC0;  // src: GUESS (medium)
+    Struct_141618b60_children* children = (Struct_141618b60_children*)&menu->buttons;  // src: GUESS (medium)
     char* end = (char*)children->end;
     if ((char*)children->capacityEnd == end) {
         std_vector_T_Emplace_reallocate_37f30((long long*)children, end, (long long*)btnSlot1);
@@ -392,12 +392,12 @@ label_12:
         labelB->debugText = nullptr;
         labelB->fontSize = 75.0f;
     }
-    if (labelB->unkE0 != 0) {
+    if (labelB->isUpperCase != 0) {
         DebugText* p = labelB->debugText;
         if (p)
             GRefCountNTSImpl_Release(p);
         labelB->debugText = nullptr;
-        labelB->unkE0 = 0;
+        labelB->isUpperCase = 0;
     }
     if (*(char**)labelB == vtbl_141b599b8) {
         labelB->visible = 1;
@@ -406,17 +406,17 @@ label_12:
     }
 
     UI_Button3* restoreButton = (UI_Button3*)*btnSlot2;
-    UI_Text3* old2 = restoreButton->unk68;
+    UI_Text3* old2 = restoreButton->label;
     if ((char*)old2 != (char*)labelB) {
         if (old2) {
             (*(void (**)(char*, char*))((*(unsigned long long*)restoreButton) + 0x68))((char*)restoreButton, (char*)old2);  // retail: rdx = old child [obj+0x68] (cmp/test before the call)
-            char* cur = (char*)restoreButton->unk68;
+            char* cur = (char*)restoreButton->label;
             if (cur)
                 ((PolymorphicObject*)cur)->DeletingDtor(1);
         }
-        restoreButton->unk68 = (UI_Text3*)labelB;
+        restoreButton->label = (UI_Text3*)labelB;
         labelB->vf9(restoreButton);
-        restoreButton->SetState(restoreButton->unk64);
+        restoreButton->SetState(restoreButton->state);
         restoreButton = (UI_Button3*)*btnSlot2;
     }
     (((Struct_141618b60_b1_2*)restoreButton)->unk5C) = 0x41A00000;
@@ -438,15 +438,15 @@ label_12:
         *(char**)&children->end += 8;
     }
 
-    char* itEnd = (char*)menu->unk70;
-    char* it = (char*)menu->unk68;
+    char* itEnd = (char*)menu->entriesEnd;
+    char* it = (char*)menu->entries;
     if (it != itEnd) {
         do {
             MarketplaceContent_dtor_bdb80(it);
             it += 0x170;
         } while (it != itEnd);
-        it = (char*)menu->unk68;
+        it = (char*)menu->entries;
     }
-    *(char**)&menu->unk70 = it;
-    ListMenu_RebuildEntryList((char**)&menu->unk68);
+    *(char**)&menu->entriesEnd = it;
+    ListMenu_RebuildEntryList((char**)&menu->entries);
 }

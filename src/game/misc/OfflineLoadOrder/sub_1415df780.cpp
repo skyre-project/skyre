@@ -5,8 +5,8 @@
 extern "C" void OfflineLoadOrder_FocusLoadOrderBox(OfflineLoadOrder* self);  // 1415df9a0
 
 extern "C" long long sub_1415df780(OfflineLoadOrder* self /* src: GUESS (high) */) {
-    bool zf = (self->unk74 == 0);  // src: GUESS (low)
-    self->unk70 = 0;
+    bool zf = (self->isMovingEntry == 0);  // src: GUESS (low)
+    self->focusedPart = 0;
     if (zf) {
         self->loadOrderBox->MoveFocusNext();
         return self->ToggleSelectedMod();

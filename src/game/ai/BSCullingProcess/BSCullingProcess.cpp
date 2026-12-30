@@ -859,25 +859,25 @@ long long BSCullingProcess::ProcessPendingGeometry() {
             BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->unk20150, (s64)entryNode);
         } else {
             group = (Struct_14021fd70*)((char**)self->alphaGroups.data)[index];
-            Struct_140fee400_chunk* groupChunk = (Struct_140fee400_chunk*)group->unk10;  // src: GUESS (low)
-            void** chunkSlot = &group->unk20;  // src: GUESS (low)
+            Struct_140fee400_chunk* groupChunk = (Struct_140fee400_chunk*)group->lastPage;  // src: GUESS (low)
+            void** chunkSlot = &group->nextFreeSlot;  // src: GUESS (low)
             chunkTail = chunkSlot;
             if (!groupChunk || (chunk = (Struct_140fee400_chunk*)*chunkSlot, (char*)*chunkSlot == (char*)&groupChunk->next)) {
-                chunk = (Struct_140fee400_chunk*)group->unk18;
+                chunk = (Struct_140fee400_chunk*)group->freePages;
                 if (chunk)
-                    group->unk18 = chunk->next;
+                    group->freePages = chunk->next;
                 else
                     chunk = (Struct_140fee400_chunk*)DefaultAllocator_Allocate(group, 0x108);
                 chunk->next = 0;
-                *(void**)group->unk08 = chunk;
-                *(void**)&group->unk08 = &chunk->next;
-                group->unk10 = chunk;
+                *(void**)group->pageTailLink = chunk;
+                *(void**)&group->pageTailLink = &chunk->next;
+                group->lastPage = chunk;
                 *chunkSlot = chunk;
-                if (!group->unk28)
-                    group->unk28 = chunk;
+                if (!group->firstElement)
+                    group->firstElement = chunk;
             }
             *chunkSlot = (void**)chunk + 1;
-            ++group->unk30;
+            ++group->elementCount;
             chunk->entries = entryNode->geometry;
             BSLockFreeQueue_Push_eee50(&((Struct_140fee400_this*)this)->unk20150, (s64)entryNode);
         }

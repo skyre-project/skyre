@@ -79,8 +79,8 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 namespace {
 __forceinline unsigned long long* tabBase(char* ownerArg) {
     Struct_14149c7d0* owner = (Struct_14149c7d0*)ownerArg;
-    unsigned long long* t = (unsigned long long*)(&owner->unk20);  // src: GUESS (low) block table pointer
-    if ((int)owner->unk18 >= 0)
+    unsigned long long* t = (unsigned long long*)(&owner->pages);  // src: GUESS (low) block table pointer
+    if ((int)owner->pageCapacity >= 0)
         t = (unsigned long long*)*t;
     return t;
 }
@@ -89,7 +89,7 @@ __forceinline bool inBlock(unsigned long long a /* src: GUESS (medium) */, unsig
 }
 __forceinline unsigned findBlock(char* ownerArg /* src: GUESS (medium) */, unsigned long long a /* src: GUESS (medium) */) {
     Struct_14149c7d0* owner = (Struct_14149c7d0*)ownerArg;
-    unsigned count = owner->unk50;  // src: GUESS (medium) block count
+    unsigned count = owner->pageCount;  // src: GUESS (medium) block count
     unsigned i = 0;  // src: GUESS (medium) loop index
     bool hit = false;  // src: GUESS (high) found flag
     if (count) {
@@ -467,7 +467,7 @@ BSScript__StackFrame* BSScript__StackFrame::StackFrame(Struct_14149c7d0* owner /
             }
             Struct_14149c7d0* blockOwner = (Struct_14149c7d0*)cursor->vtable;  // src: GUESS (medium) re-read of the owner stored above
             unsigned idx = cached;  // src: GUESS (low) block index
-            if (idx >= blockOwner->unk50 || !inBlock((unsigned long long)cursor, (unsigned*)tabBase((char*)blockOwner)[2 * idx]))
+            if (idx >= blockOwner->pageCount || !inBlock((unsigned long long)cursor, (unsigned*)tabBase((char*)blockOwner)[2 * idx]))
                 idx = findBlock((char*)blockOwner, (unsigned long long)cursor);
             unsigned off = 0x10 * i - (unsigned)tabBase((char*)blockOwner)[2 * idx] + (unsigned)(unsigned long long)cursor + 0x3c;  // src: GUESS (low) offset within block
             for (;;) {

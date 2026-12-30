@@ -37,7 +37,7 @@ extern "C" char GASMovieClipObject_ActsAsButton(void* p);  // 140d5b6a0
 extern "C" char sub_140d5b700(GFxSprite* self) {
     if (self->Level >= 0)
         return 0;
-    if ((self->unkE8 & 0x10) == 0)
+    if ((self->stateFlags & 0x10) == 0)
         return 0;
     Struct_140d5b700_v1* asMovieClipObj = (Struct_140d5b700_v1*)self->ASMovieClipObj;
     if (!asMovieClipObj) {

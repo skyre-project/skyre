@@ -31,10 +31,10 @@ const unsigned int kFirstEntries = 10;  // src: GUESS (confidence: high)
 
 __forceinline UI_ScrollingList* List(const UI_homePage* page, unsigned int index) { return ((UI_ScrollingList**)page->scrollingLists.data)[index]; }
 
-__forceinline size_t EntryCount(const UI_ScrollingList* list) { return (void**)list->unkA8 - (void**)list->unkA0; }
+__forceinline size_t EntryCount(const UI_ScrollingList* list) { return (void**)list->entriesEnd - (void**)list->entriesBegin; }
 
 // The places of the lists that have no entries and take no room: a std::vector<int> at +98
-__forceinline const msvc::Vector<int>& EmptyLists(const UI_homePage* page) { return *(const msvc::Vector<int>*)&page->unk98; }
+__forceinline const msvc::Vector<int>& EmptyLists(const UI_homePage* page) { return *(const msvc::Vector<int>*)&page->emptyListsBegin; }
 
 __forceinline int CountEmptyAbove(const UI_homePage* page, int place) {
     int count = 0;
@@ -52,21 +52,21 @@ __forceinline int CountEmptyBelow(const UI_homePage* page, int place) {
 
 // Chooses the entry in the column that was chosen in the list above.
 __forceinline void KeepColumn(const UI_ScrollingList* from, UI_ScrollingList* to) {
-    size_t column = from->unk7C;
+    size_t column = from->selectedColumn;
     const size_t count = EntryCount(to);
     if (count < kFullColumns && column > count - 1)
         column = count - 1;
-    to->unk7C = column;
-    ui::Slots(to)->Select(to->unk78 + (int)column);
+    to->selectedColumn = column;
+    ui::Slots(to)->Select(to->firstVisibleIndex + (int)column);
 }
 
 __forceinline void ScrollTo(UI_homePage* page, int listsAbove) {
     const float shown = (float)page->scrollingLists.size - (float)(size_t)(EmptyLists(page).last - EmptyLists(page).first);
-    const float lowest = (2.3f - shown) * page->unk88;
-    const float wanted = -((float)(listsAbove - 1) * page->unk88) - page->unk8C;
+    const float lowest = (2.3f - shown) * page->rowHeight;
+    const float wanted = -((float)(listsAbove - 1) * page->rowHeight) - page->rowOffset;
     const float target = lowest > wanted ? lowest : wanted;
-    if (target != page->unk74)
-        ui::TweenAt(&page->unk6C).MoveTo(target, 1, 0.25f);
+    if (target != page->scrollTarget)
+        ui::TweenAt(&page->scrollOffset).MoveTo(target, 1, 0.25f);
 }
 
 }
@@ -136,13 +136,13 @@ UI_homePage* UI_homePage::Construct() {
         __m128 initRect = *(const __m128*)kVec4_0_0_1_1;  // src: GUESS (low) constant loaded from global
         self->UI_element::Construct(0, 0, (const float*)&initRect);
         *(void**)self = UI_homePage_vftable;
-        *(unsigned long long*)&self->unk6C = 0;
-        *(unsigned long long*)&self->unk74 = 0;
+        *(unsigned long long*)&self->scrollOffset = 0;
+        *(unsigned long long*)&self->scrollTarget = 0;
         *(unsigned long long*)&self->unk7C = 0;
         this->unk84 = 0;
-        this->unk98 = nullptr;
-        this->unkA0 = 0;
-        this->unkA8 = 0;
+        this->emptyListsBegin = nullptr;
+        this->emptyListsEnd = 0;
+        this->emptyListsCapacityEnd = 0;
         Struct_1415ffe00_subObject* subObject = (Struct_1415ffe00_subObject*)&self->scrollingLists;  // src: GUESS (medium) embedded sub-object at +0xE0
         BSTArrayHeapAllocator_ctor(subObject);
         BSTArrayBase_ctor(&subObject->unk10);
@@ -157,33 +157,33 @@ UI_homePage* UI_homePage::Construct() {
 // skipped, the page scrolls so that the chosen list stands at the top, and the list that comes into view asks the server for its entries.
 void UI_homePage::SelectNextList() {
     SKD_FN(1415fe890);
-    if ((int)this->unk68 >= (int)(this->scrollingLists.size - 1)) {
-        ui::Slots((UI_element*)this->unkB0)->Show(false);
+    if ((int)this->selectedListIndex >= (int)(this->scrollingLists.size - 1)) {
+        ui::Slots((UI_element*)this->scrollDownButton)->Show(false);
         return;
     }
 
-    ui::Slots(List(this, this->unk68))->SetFocus(false);
-    ++this->unk68;
-    if (this->unk68 != 1)
-        KeepColumn(List(this, this->unk68 - 1), List(this, this->unk68));
-    if ((int)EntryCount(List(this, this->unk68)) == 0)
+    ui::Slots(List(this, this->selectedListIndex))->SetFocus(false);
+    ++this->selectedListIndex;
+    if (this->selectedListIndex != 1)
+        KeepColumn(List(this, this->selectedListIndex - 1), List(this, this->selectedListIndex));
+    if ((int)EntryCount(List(this, this->selectedListIndex)) == 0)
         UI_homePage_SelectNextList(this);
 
-    const int emptyAbove = CountEmptyAbove(this, this->unk68);  // src: GUESS (high)
-    ui::Slots(List(this, this->unk68))->SetFocus(true);
+    const int emptyAbove = CountEmptyAbove(this, this->selectedListIndex);  // src: GUESS (high)
+    ui::Slots(List(this, this->selectedListIndex))->SetFocus(true);
     SendMarketplaceEvent_c1cc0(3, "UIMenuFocus");
-    ScrollTo(this, this->unk68 - emptyAbove);
+    ScrollTo(this, this->selectedListIndex - emptyAbove);
 
-    const unsigned int comingIntoView = this->unk68 + 3;  // src: GUESS (medium)
+    const unsigned int comingIntoView = this->selectedListIndex + 3;  // src: GUESS (medium)
     if ((int)comingIntoView < (int)this->scrollingLists.size) {
         const UI_ScrollingList* list = List(this, comingIntoView);  // src: GUESS (high)
-        if (list && (int)EntryCount(list) == 0 && list->unkC0)
-            sub_1415d0ee0(list->unkC0, kFirstEntries);
+        if (list && (int)EntryCount(list) == 0 && list->category)
+            sub_1415d0ee0(list->category, kFirstEntries);
     }
 
-    const int emptyBelow = CountEmptyBelow(this, this->unk68);  // src: GUESS (high)
-    ui::Slots((UI_element*)this->unkB0)->Show((int)this->unk68 < (int)(this->scrollingLists.size - emptyBelow - 1));
-    ui::Slots((UI_element*)this->unkC0)->Show(true);
+    const int emptyBelow = CountEmptyBelow(this, this->selectedListIndex);  // src: GUESS (high)
+    ui::Slots((UI_element*)this->scrollDownButton)->Show((int)this->selectedListIndex < (int)(this->scrollingLists.size - emptyBelow - 1));
+    ui::Slots((UI_element*)this->scrollUpButton)->Show(true);
 }
 
 // sub_1415fee40  name: UI_homePage::SetSelectedItem  // src: GUESS (confidence: medium) (clears focus on the current item, sets the new index and selection, plays "UIMenuFocus", recomputes )

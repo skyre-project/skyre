@@ -22,16 +22,16 @@ extern "C" void CancelContentUpdates(Struct_140648d70* a);  // 14064a4f0
 
 extern "C" unsigned int sub_1406495c0(Struct_140648d70* object /* src: GUESS (low) */) {
     unsigned int result = 3;
-    long long unkC8 = object->unkC8;
+    long long unkC8 = object->queryHandle;
     if (unkC8 != -1) {
         BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, (char*)unkC8);
         result = 0;
-        object->unkC8 = -1;
+        object->queryHandle = -1;
     }
-    if (object->unkE8) {
+    if (object->entryCount) {
         unsigned int index = 0;
         do {
-            Struct_1406495c0_v5* slot = &((Struct_1406495c0_v5*)object->unkD8)[(unsigned long long)index];
+            Struct_1406495c0_v5* slot = &((Struct_1406495c0_v5*)object->entries)[(unsigned long long)index];
             if (!slot->unk78) {
                 long long unk60 = slot->unk60;
                 if (unk60 != -1) {
@@ -40,18 +40,18 @@ extern "C" unsigned int sub_1406495c0(Struct_140648d70* object /* src: GUESS (lo
                 }
             }
             ++index;
-        } while (index < object->unkE8);
+        } while (index < object->entryCount);
         result = 0;
     }
-    char* unk80 = (char*)object->unk80;
+    char* unk80 = (char*)object->completionCallback;
     if (unk80) {
-        (*(void (**)(void*, bool))(*(char**)unk80 + 0x20))(unk80, unk80 != (char*)&object->unk48);
-        object->unk80 = 0;
+        (*(void (**)(void*, bool))(*(char**)unk80 + 0x20))(unk80, unk80 != (char*)&object->completionCallbackStorage);
+        object->completionCallback = 0;
     }
-    char* unkC0 = (char*)object->unkC0;
+    char* unkC0 = (char*)object->entryCallback;
     if (unkC0) {
-        (*(void (**)(void*, bool))(*(char**)unkC0 + 0x20))(unkC0, unkC0 != (char*)&object->unk88);
-        object->unkC0 = 0;
+        (*(void (**)(void*, bool))(*(char**)unkC0 + 0x20))(unkC0, unkC0 != (char*)&object->entryCallbackStorage);
+        object->entryCallback = 0;
     }
     CancelContentUpdates(object);
     return result;

@@ -19,9 +19,9 @@ extern "C" long long GASValue_ToObject(char*, long long);  // 140d0e3b0
 extern "C" long long sub_140d0e5f0(GASValue* v, long long ctx) {
     if ((char)v->T == 7) {
         long long r = 0;
-        if (ctx != 0 && v->unk08 != nullptr) {
+        if (ctx != 0 && v->payload != nullptr) {
             void* k = GASEnvironment_GetMovieRoot((void*)ctx);
-            r = GFxCharacterHandle_ResolveCharacter(v->unk08, k);
+            r = GFxCharacterHandle_ResolveCharacter(v->payload, k);
         }
         return r ? r + 0x98 : 0;
     }

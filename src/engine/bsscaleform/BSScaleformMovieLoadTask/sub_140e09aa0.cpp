@@ -117,25 +117,25 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
     GFxStream_ReadMatrix(reader, ((Struct_140e09aa0_self_2*)self)->matrix);
     GFxLogBase_LogParse_634c0(reader, str_Mat);
 
-    int avail = reader->unk50 - (int)reader->unk4C;
-    reader->unk29 = 0;
+    int avail = reader->bufferedSize - (int)reader->bufferPosition;
+    reader->unusedBitCount = 0;
     if (avail < 1)
         GFxStream_PopulateBuffer1((char*)reader);
-    unsigned int pos = reader->unk4C;
-    int end = reader->unk50;
-    unsigned char* buf = (unsigned char*)reader->unk60;
+    unsigned int pos = reader->bufferPosition;
+    int end = reader->bufferedSize;
+    unsigned char* buf = (unsigned char*)reader->buffer;
     int glyphBits = buf[pos];
     unsigned int nextPos = pos + 1;
-    reader->unk4C = nextPos;
+    reader->bufferPosition = nextPos;
 
-    reader->unk29 = 0;
+    reader->unusedBitCount = 0;
     if ((int)(end - nextPos) < 1) {
         GFxStream_PopulateBuffer1((char*)reader);
-        buf = (unsigned char*)reader->unk60;
-        nextPos = reader->unk4C;
+        buf = (unsigned char*)reader->buffer;
+        nextPos = reader->bufferPosition;
     }
     int advanceBits = buf[nextPos];
-    reader->unk4C = nextPos + 1;
+    reader->bufferPosition = nextPos + 1;
 
     GFxLogBase_LogParse_634c0(reader, str_BeginTextRecords);
 
@@ -152,15 +152,15 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
     unsigned int color = 0;
 
     for (;;) {
-        unsigned int p = reader->unk4C;
-        int rem = reader->unk50 - (int)p;
-        reader->unk29 = 0;
+        unsigned int p = reader->bufferPosition;
+        int rem = reader->bufferedSize - (int)p;
+        reader->unusedBitCount = 0;
         if (rem < 1) {
             GFxStream_PopulateBuffer1((char*)reader);
-            p = reader->unk4C;
+            p = reader->bufferPosition;
         }
-        unsigned int recFlag = ((unsigned char*)reader->unk60)[p];
-        reader->unk4C = p + 1;
+        unsigned int recFlag = ((unsigned char*)reader->buffer)[p];
+        reader->bufferPosition = p + 1;
         uint64_t count = recFlag;
         if (!(unsigned char)recFlag)
             break;
@@ -174,16 +174,16 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
             GFxLogBase_LogParse_634c0(reader, str_TextStyleChange);
 
             if (hasFont) {
-                unsigned int fp = reader->unk4C;
-                int frem = reader->unk50 - (int)fp;
-                reader->unk29 = 0;
+                unsigned int fp = reader->bufferPosition;
+                int frem = reader->bufferedSize - (int)fp;
+                reader->unusedBitCount = 0;
                 if (frem < 2) {
                     GFxStream_PopulateBuffer(reader, 2);
-                    fp = reader->unk4C;
+                    fp = reader->bufferPosition;
                 }
-                unsigned char* fbuf = (unsigned char*)reader->unk60;
+                unsigned char* fbuf = (unsigned char*)reader->buffer;
                 uint16_t fid = (fbuf[fp + 1] << 8) | fbuf[fp];
-                reader->unk4C = fp + 2;
+                reader->bufferPosition = fp + 2;
                 savedFontId = fid;
                 GFxLogBase_LogParse_634c0(reader, str_HasFontFontIdD, (unsigned int)fid);
 
@@ -219,31 +219,31 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
             }
 
             if (hasXOffset) {
-                unsigned int xp = reader->unk4C;
-                int xrem = reader->unk50 - (int)xp;
-                reader->unk29 = 0;
+                unsigned int xp = reader->bufferPosition;
+                int xrem = reader->bufferedSize - (int)xp;
+                reader->unusedBitCount = 0;
                 if (xrem < 2) {
                     GFxStream_PopulateBuffer(reader, 2);
-                    xp = reader->unk4C;
+                    xp = reader->bufferPosition;
                 }
-                unsigned char* xbuf = (unsigned char*)reader->unk60;
+                unsigned char* xbuf = (unsigned char*)reader->buffer;
                 int16_t xval = (xbuf[xp + 1] << 8) | xbuf[xp];
-                reader->unk4C = xp + 2;
+                reader->bufferPosition = xp + 2;
                 xOffset = xval;
                 GFxLogBase_LogParse_634c0(reader, str_XOffsetG, (double)xOffset);
             }
 
             if (hasYOffset) {
-                unsigned int yp = reader->unk4C;
-                int yrem = reader->unk50 - (int)yp;
-                reader->unk29 = 0;
+                unsigned int yp = reader->bufferPosition;
+                int yrem = reader->bufferedSize - (int)yp;
+                reader->unusedBitCount = 0;
                 if (yrem < 2) {
                     GFxStream_PopulateBuffer(reader, 2);
-                    yp = reader->unk4C;
+                    yp = reader->bufferPosition;
                 }
-                unsigned char* ybuf = (unsigned char*)reader->unk60;
+                unsigned char* ybuf = (unsigned char*)reader->buffer;
                 int16_t yval = (ybuf[yp + 1] << 8) | ybuf[yp];
-                reader->unk4C = yp + 2;
+                reader->bufferPosition = yp + 2;
                 yOffset = yval;
                 GFxLogBase_LogParse_634c0(reader, str_YOffsetG, (double)yOffset);
             }
@@ -251,16 +251,16 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
             self = (Struct_140e09aa0_self*)textRec;
             fontId = savedFontId;
             if (hasFont) {
-                unsigned int hp = reader->unk4C;
-                int hrem = reader->unk50 - (int)hp;
-                reader->unk29 = 0;
+                unsigned int hp = reader->bufferPosition;
+                int hrem = reader->bufferedSize - (int)hp;
+                reader->unusedBitCount = 0;
                 if (hrem < 2) {
                     GFxStream_PopulateBuffer(reader, 2);
-                    hp = reader->unk4C;
+                    hp = reader->bufferPosition;
                 }
-                unsigned char* hbuf = (unsigned char*)reader->unk60;
+                unsigned char* hbuf = (unsigned char*)reader->buffer;
                 int hval = (hbuf[hp + 1] << 8) | hbuf[hp];
-                reader->unk4C = hp + 2;
+                reader->bufferPosition = hp + 2;
                 textHeight = hval;
                 GFxLogBase_LogParse_634c0(reader, str_TextHeightG, (double)textHeight);
                 self = (Struct_140e09aa0_self*)textRec;

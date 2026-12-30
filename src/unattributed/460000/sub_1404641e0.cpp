@@ -25,11 +25,11 @@ extern "C" long long sub_1404641e0(void) {
     Struct_14045c7c0* owner = (Struct_14045c7c0*)ProcedureFactory_GetSingleton();  // src: GUESS (low) returned manager holding the table
     unsigned keyHash;  // src: GUESS (medium) hash of the key
     BSCRC32_CRC_8Bytes(&keyHash, BGSProcedureTyped_kProcedureDialogueActivateParamTypes_ProcedureTypeName);
-    char* buckets = (char*)owner->unk1820;  // src: GUESS (medium) bucket array
+    char* buckets = (char*)owner->buckets;  // src: GUESS (medium) bucket array
     long long result = 0;  // src: GUESS (medium) found entry or 0
     if (buckets) {
         // Bucket count is a power of two, so count-1 works as a mask.
-        unsigned long long bucketIndex = (unsigned long long)keyHash & (unsigned)(owner->unk0C - 1);  // src: GUESS (medium) mask by bucket count
+        unsigned long long bucketIndex = (unsigned long long)keyHash & (unsigned)(owner->bucketCount - 1);  // src: GUESS (medium) mask by bucket count
         if (*(unsigned long long*)(buckets + 0x18 * bucketIndex + 0x10)) {
             Struct_1404641e0_node* node = (Struct_1404641e0_node*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium) chain node
             result = BGSProcedureTyped_kProcedureDialogueActivateParamTypes_ProcedureTypeName;
@@ -45,7 +45,7 @@ extern "C" long long sub_1404641e0(void) {
                     return result;
                 }
                 node = node->next;
-            } while ((char*)node != (char*)owner->unk18);
+            } while ((char*)node != (char*)owner->endMarker);
         }
     }
     return result;

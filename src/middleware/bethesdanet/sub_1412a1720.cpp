@@ -4,15 +4,15 @@
 typedef void* (*slot_fn_t)(void*);
 extern "C" void* sub_1412a1720(Struct_1412817b0* self) {
     try {
-        void (*f)(void*) = *(void (**)(void*))(&self->unk88);
+        void (*f)(void*) = *(void (**)(void*))(&self->answerDeleter);
         if (f)
-            f(self->unk80);
-        self->unk80 = 0;
-        slot_fn_t g = *(slot_fn_t*)&self->unk10;
+            f(self->answer);
+        self->answer = 0;
+        slot_fn_t g = *(slot_fn_t*)&self->functionDeleter;
         void* r = 0;
         if (g)
-            r = g(self->unk08);
-        self->unk08 = 0;
+            r = g(self->function);
+        self->function = 0;
         return r;
     } catch (...) {
         throw;

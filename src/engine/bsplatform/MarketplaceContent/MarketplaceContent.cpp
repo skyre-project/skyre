@@ -750,33 +750,33 @@ void MarketplaceContent::Destruct() {
     SKD_FN(140586790);
     // reset vtable to the base class before tearing down members
     *(char**)this = MarketplaceContent_vftable;
-    BSTArray_ReleaseRefEntries(&this->unkC8, true);  // BSTArray_ReleaseRefEntries
-    this->unkA8 = 0;
-    RcObj* rc = (RcObj*)this->unkB0;  // src: GUESS (medium) refcounted member
-    this->unkB0 = 0;
+    BSTArray_ReleaseRefEntries(&this->screenshots, true);  // BSTArray_ReleaseRefEntries
+    this->previewImage = 0;
+    RcObj* rc = (RcObj*)this->previewImageControl;  // src: GUESS (medium) refcounted member
+    this->previewImageControl = 0;
     if (rc)
         RcRelease(rc);
-    this->unkB8 = 0;
-    rc = (RcObj*)this->unkC0;
-    this->unkC0 = 0;
+    this->bannerImage = 0;
+    rc = (RcObj*)this->bannerImageControl;
+    this->bannerImageControl = 0;
     if (rc)
         RcRelease(rc);
-    BSTArray_Destroy_85610(&this->unkE0);  // BSTArray_Destroy
-    BSTArray_ReleaseRefEntries(&this->unkC8, true);  // BSTArray_ReleaseRefEntries
-    BSTArrayBase_dtor_e0ca0(&this->unkD8);
-    BSTArrayHeapAllocator_dtor(&this->unkC8);
-    rc = (RcObj*)this->unkC0;
+    BSTArray_Destroy_85610(&this->bundleEntries);  // BSTArray_Destroy
+    BSTArray_ReleaseRefEntries(&this->screenshots, true);  // BSTArray_ReleaseRefEntries
+    BSTArrayBase_dtor_e0ca0(&this->screenshotCount);
+    BSTArrayHeapAllocator_dtor(&this->screenshots);
+    rc = (RcObj*)this->bannerImageControl;
     if (rc)
         RcRelease(rc);
-    rc = (RcObj*)this->unkB0;
+    rc = (RcObj*)this->previewImageControl;
     if (rc)
         RcRelease(rc);
     FreeBlockAndNull((void**)&this->unk98);  // FreeBlockAndNull
     FreeBlockAndNull((void**)&this->unk78);  // FreeBlockAndNull
     FreeBlockAndNull_Member08((char*)&this->unk50);
-    FreeBlockAndNull((void**)&this->unk40);  // FreeBlockAndNull
-    FreeBlockAndNull((void**)&this->unk30);  // FreeBlockAndNull
-    BSPlatform_ContentId_dtor((char*)&this->unk08[0]);  // base dtor tail
+    FreeBlockAndNull((void**)&this->title);  // FreeBlockAndNull
+    FreeBlockAndNull((void**)&this->description);  // FreeBlockAndNull
+    BSPlatform_ContentId_dtor((char*)&this->contentId[0]);  // base dtor tail
 }
 
 // sub_140589260  name: MarketplaceContent::AssignStringField  // src: GUESS (confidence: low) (reads self+0x20 string with "" default, assigns into dest BSString, reallocates its buffer)
@@ -805,7 +805,7 @@ void MarketplaceContent::AssignStringField(clib::BSString* dest /* src: GUESS (m
 
     bstr = 0;
     bstrLen = 0;
-    name = (char*)this->unk20;
+    name = (char*)this->contentIdText;
     if (!name)
         name = str_Empty_19;
     BSString_Set_0d710(&bstr, name, 0);
@@ -878,8 +878,8 @@ long long MarketplaceContent::ResolveItemFlag() {
     SKD_FN(140589440);
     // Use the field at +0x20 when set, otherwise the default string.
     const char* text = str_Empty_19;  // src: GUESS (medium)
-    if (this->unk20)
-        text = (const char*)this->unk20;
+    if (this->contentIdText)
+        text = (const char*)this->contentIdText;
     unsigned char success = 0;  // src: GUESS (medium)
     BSStr_140589440 key;  // src: GUESS (medium)
     key.data = 0;
@@ -899,8 +899,8 @@ long long MarketplaceContent::ResolveItemFlag() {
 unsigned char MarketplaceContent::QueryFlagByName() {
     SKD_FN(1405894d0);
     const char* name = str_Empty_19;  // src: GUESS (medium) default name when +0x20 is null
-    if (this->unk20)
-        name = (char*)this->unk20;
+    if (this->contentIdText)
+        name = (char*)this->contentIdText;
     unsigned char result = 0;  // src: GUESS (medium) return value, 0 unless predicate holds
     struct {
         long long a;
@@ -922,7 +922,7 @@ unsigned char MarketplaceContent::QueryFlagByName() {
 // sub_140589560: picks a default-or-field C string, builds a BSStr, runs a predicate on a scratch object and returns a flag byte.
 unsigned long long MarketplaceContent::QueryContentFlag() {
     SKD_FN(140589560);
-    const char* name = (char*)this->unk20;  // src: GUESS (medium) field string pointer, may be null
+    const char* name = (char*)this->contentIdText;  // src: GUESS (medium) field string pointer, may be null
     const char* str = name ? name : str_Empty_19;  // src: GUESS (medium) default string when field is null
     unsigned char flag = 0;  // src: GUESS (medium) returned flag byte
     struct {
@@ -948,8 +948,8 @@ unsigned long long MarketplaceContent::QueryContentFlag() {
 unsigned int MarketplaceContent::TestContentFlag() {
     SKD_FN(140589710);
     const char* str = str_Empty_19;  // src: GUESS (medium) default string when unk20 is null
-    if (this->unk20)
-        str = (char*)this->unk20;
+    if (this->contentIdText)
+        str = (char*)this->contentIdText;
     unsigned char result = 0;  // src: GUESS (medium) returned byte, 0 unless check passes
     SV tmp;  // src: GUESS (medium) temp string built from str
     tmp.p = 0;
@@ -974,7 +974,7 @@ void MarketplaceContent::SetContentState(unsigned char value /* src: GUESS (low)
     } bstr = {};  // BSString {data, len|cap}: one object (callee reads +8..+0xb)
     long long& strData = bstr.a;  // src: GUESS (medium)
     int& strLen = bstr.b;  // src: GUESS (medium)
-    const char* text = (const char*)this->unk20;  // src: GUESS (low)
+    const char* text = (const char*)this->contentIdText;  // src: GUESS (low)
     const char* src = text ? text : str_Empty_19;  // src: GUESS (medium)
     strData = 0;
     strLen = 0;
@@ -995,8 +995,8 @@ void MarketplaceContent::SetStatus(unsigned char flag /* src: GUESS (medium) */)
     SKD_FN(14058ac30);
     Scope_14058ac30 scope;  // src: GUESS (medium) temp object whose cleanup runs at return
     const char* text = str_Empty_19;  // src: GUESS (medium) default name when unk20 is unset
-    if (this->unk20)
-        text = (const char*)this->unk20;
+    if (this->contentIdText)
+        text = (const char*)this->contentIdText;
     struct {
         long long a;
         int b;
@@ -1026,7 +1026,7 @@ void MarketplaceContent::SetContentFlag(unsigned char flag /* src: GUESS (medium
         ~Holder() { MarketplaceContent_dtor_bdb80(p); }  // releases buf on scope exit
     } holder = {buf};  // src: GUESS (low)
     this->unk8A = flag;
-    const char* p = (const char*)this->unk20;  // src: GUESS (medium)
+    const char* p = (const char*)this->contentIdText;  // src: GUESS (medium)
     const char* src = p ? p : str_Empty_19;  // src: GUESS (medium)
     struct {
         long long a;
@@ -1048,8 +1048,8 @@ void MarketplaceContent::SetContentFlag(unsigned char flag /* src: GUESS (medium
 void MarketplaceContent::ProcessContentRequest(unsigned char mode /* src: GUESS (low) */) {
     SKD_FN(14058ad90);
     const char* name = str_Empty_19;  // src: GUESS (medium) default name string
-    if (this->unk20)
-        name = (const char*)this->unk20;
+    if (this->contentIdText)
+        name = (const char*)this->contentIdText;
     Str tempStr = {0, 0};  // src: GUESS (medium) temp string passed as BSString
     BSString_Set_0d710(&tempStr, name, 0);
     char ctx[376];  // src: GUESS (low) per-call context buffer
@@ -1067,8 +1067,8 @@ void MarketplaceContent::RefreshContentEntry(unsigned char flag /* src: GUESS (m
     SKD_FN(14058ae30);
     Obj rec;  // src: GUESS (medium) 376-byte record
     const char* text = str_Empty_19;  // src: GUESS (medium) default string when unk20 is null
-    if (this->unk20)
-        text = (char*)this->unk20;
+    if (this->contentIdText)
+        text = (char*)this->contentIdText;
     BSStr_14058ae30 name;  // src: GUESS (medium) string built from text
     name.data = 0;
     name.len = 0;
@@ -1093,7 +1093,7 @@ void MarketplaceContent::UpdateContentState(unsigned char flag /* src: GUESS (me
     Buf rec;  // src: GUESS (medium) scoped record buffer
     Str_14058af00 key;  // src: GUESS (medium) string-keyed state
     // unk20 holds the name string; fall back to the default string when it is null
-    const char* name = (const char*)this->unk20;  // src: GUESS (medium) name string from unk20
+    const char* name = (const char*)this->contentIdText;  // src: GUESS (medium) name string from unk20
     if (!name)
         name = str_Empty_19;
     key.p = 0;
@@ -1125,9 +1125,9 @@ void MarketplaceContent::SetFlag(unsigned char flag /* src: GUESS (medium) */) {
     int& nameLen = nameStr_s.b;  // src: GUESS (medium)
     Opaque_14058afd0_ctx3* ctx3;  // src: GUESS (low) passed through uninitialised
     Opaque_14058afd0_ctx4* ctx4;  // src: GUESS (low) passed through uninitialised
-    this->unk8B = flag;
-    if (this->unk20)
-        name = (const char*)this->unk20;
+    this->isOwned = flag;
+    if (this->contentIdText)
+        name = (const char*)this->contentIdText;
     nameData = 0;
     nameLen = 0;
     BSString_Set_0d710(&nameData, name, 0);

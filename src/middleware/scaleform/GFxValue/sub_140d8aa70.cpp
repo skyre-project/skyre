@@ -90,7 +90,7 @@ extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
             GASValue_DropRefs(stringResult);
         }
         stringResult->T = 5;
-        stringResult->unk08 = stringNode;
+        stringResult->payload = stringNode;
 
         int rc = *(volatile int*)&stringNode->RefCount;
         stringNode->RefCount = rc;
@@ -112,7 +112,7 @@ extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
             GASValue_DropRefs(emptyResult);
         }
         emptyResult->T = 5;
-        emptyResult->unk08 = constStringNode;
+        emptyResult->payload = constStringNode;
 
         int rc = *(volatile int*)&constStringNode->unk10;
         constStringNode->unk10 = rc;

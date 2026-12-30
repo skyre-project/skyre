@@ -66,7 +66,7 @@ extern "C" char* sub_140d95550(GFxEditTextCharacter* self) {
     char buffer[56];
     Struct_140d95550_v6* unk10;
     if (environment->globalContext->unk558 == 1) {
-        int unk1B0 = self->unk1B0;
+        int unk1B0 = self->focusedController;
         if (unk1B0 != -1) {
             *(unsigned long long*)&environment->stackPosition += 0x20;
             unk10 = (Struct_140d95550_v6*)environment->stackPosition;

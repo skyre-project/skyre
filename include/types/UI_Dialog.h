@@ -72,7 +72,7 @@ static_assert(offsetof(UI_Dialog, left) == 0x0C, "UI_Dialog layout");
 static_assert(offsetof(UI_Dialog, top) == 0x10, "UI_Dialog layout");
 static_assert(offsetof(UI_Dialog, right) == 0x14, "UI_Dialog layout");
 static_assert(offsetof(UI_Dialog, bottom) == 0x18, "UI_Dialog layout");
-static_assert(offsetof(UI_Dialog, unk20) == 0x20, "UI_Dialog layout");
+static_assert(offsetof(UI_Dialog, viewport) == 0x20, "UI_Dialog layout");
 static_assert(offsetof(UI_Dialog, unk28) == 0x28, "UI_Dialog layout");
 static_assert(offsetof(UI_Dialog, button3) == 0x30, "UI_Dialog layout");
 static_assert(offsetof(UI_Dialog, childrenBegin) == 0x38, "UI_Dialog layout");

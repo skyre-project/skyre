@@ -11,8 +11,8 @@
 
 struct Struct_1412a0270 {
     void* unk00;                              // 00
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* callable;                           // 08  // src: GUESS (confidence: medium) (moved from the source callable, first of the pair)
+    void* callableDeleter;                    // 10  // src: GUESS (confidence: medium) (second of the callable pair, function that frees it)
     unsigned char _pad_18[0x60];
     long long unk78;                          // 78
     long long unk80;                          // 80
@@ -33,8 +33,8 @@ struct Struct_1412a0270 {
 
 static_assert(sizeof(Struct_1412a0270) == 0x4D0, "Struct_1412a0270 layout");
 static_assert(offsetof(Struct_1412a0270, unk00) == 0x00, "Struct_1412a0270 layout");
-static_assert(offsetof(Struct_1412a0270, unk08) == 0x08, "Struct_1412a0270 layout");
-static_assert(offsetof(Struct_1412a0270, unk10) == 0x10, "Struct_1412a0270 layout");
+static_assert(offsetof(Struct_1412a0270, callable) == 0x08, "Struct_1412a0270 layout");
+static_assert(offsetof(Struct_1412a0270, callableDeleter) == 0x10, "Struct_1412a0270 layout");
 static_assert(offsetof(Struct_1412a0270, unk78) == 0x78, "Struct_1412a0270 layout");
 static_assert(offsetof(Struct_1412a0270, unk80) == 0x80, "Struct_1412a0270 layout");
 static_assert(offsetof(Struct_1412a0270, unk88) == 0x88, "Struct_1412a0270 layout");

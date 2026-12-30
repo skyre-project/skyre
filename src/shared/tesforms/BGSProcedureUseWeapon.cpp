@@ -165,20 +165,20 @@ void BGSProcedureUseWeapon::Process(long long* actionData /* src: GUESS (low) */
         return;
 
     Struct_140491990* slot = (Struct_140491990*)((Struct_140491770_actionData*)actionData)->execState;  // src: GUESS (low) (queue slot holding object at +0x08)
-    IAIWorldLocation* obj = (IAIWorldLocation*)slot->unk08;  // src: GUESS (medium) (object stored in queue slot)
+    IAIWorldLocation* obj = (IAIWorldLocation*)slot->location;  // src: GUESS (medium) (object stored in queue slot)
     if (!obj || !((bool (*)(void*))(*(IAIWorldLocation_vtbl**)obj)->IsValid)(obj)) {
         ((void (*)(void*, long long*))(*(const BGSProcedureUseWeapon_vtbl**)this)->InitExecState)(this, actionData);
     }
 
-    obj = (IAIWorldLocation*)slot->unk08;
+    obj = (IAIWorldLocation*)slot->location;
     if (!obj || !((bool (*)(void*))(*(IAIWorldLocation_vtbl**)obj)->IsValid)(obj)) {
         BGSProcessContext_SetNodeFailed((char*)actionData);
         return;
     }
 
-    obj = (IAIWorldLocation*)slot->unk08;
+    obj = (IAIWorldLocation*)slot->location;
     if (!obj->IsInSameSpaceAs(actorRef)) {
-        long long rcx = (long long)slot->unk18;  // src: GUESS (low) (cached object at slot +0x18)
+        long long rcx = (long long)slot->travelState;  // src: GUESS (low) (cached object at slot +0x18)
         if (!rcx) {
             long long newObj = 0;  // src: GUESS (medium) (new object created from factory)
             Opaque_140491770_mgr* mgr = (Opaque_140491770_mgr*)BGSProcedureTreeExecStateFactory_QInstance();  // src: GUESS (medium) (manager singleton)
@@ -186,10 +186,10 @@ void BGSProcedureUseWeapon::Process(long long* actionData /* src: GUESS (low) */
             if (fac) {
                 newObj = ((long long (*)(unsigned long long))(*(const AutoRegisterCreator_vtbl**)fac)->Create)(fac);
             }
-            BGSAIWorldLocationRefRadius* refRadiusLoc = (BGSAIWorldLocationRefRadius*)slot->unk08;  // src: GUESS (low) (object passed to init)
-            *(long long*)&slot->unk18 = newObj;
+            BGSAIWorldLocationRefRadius* refRadiusLoc = (BGSAIWorldLocationRefRadius*)slot->location;  // src: GUESS (low) (object passed to init)
+            *(long long*)&slot->travelState = newObj;
             BGSProcedureTravelExecState_Init((void*)newObj, refRadiusLoc);
-            rcx = (long long)slot->unk18;
+            rcx = (long long)slot->travelState;
             if (!rcx)
                 return;
         }

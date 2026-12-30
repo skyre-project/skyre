@@ -9,11 +9,11 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void sub_1413cc910(Struct_14134b620* self) {
     try {
         self->unk00 = bnet_Entitlements_ListRequest_Base_vftable;
-        void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
+        void (*fn)(void*) = *(void (**)(void*))(&self->releaseFunction);
         if (fn)
-            fn(self->unk23028);
-        self->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+            fn(self->ownedResource);
+        self->ownedResource = 0;
+        bnet_TextBuffers_Clear((void**)&self->textBuffers);
         return bnet_Request_dtor_283c0((char*)self);
     } catch (...) {
         throw;

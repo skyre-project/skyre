@@ -98,9 +98,9 @@ extern "C" bool sub_140de5630(GVClass_141a3af48* self, GASEnvironment* env, cons
 
         GASValue_SetAsObject((char*)val, (char*)arr);
         if (arr) {
-            int rc = arr->unk10;
+            int rc = arr->refCount;
             if ((rc & 0x3FFFFFF) != 0) {
-                arr->unk10 = rc - 1;
+                arr->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)arr);
             }
         }

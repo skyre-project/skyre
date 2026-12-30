@@ -152,27 +152,27 @@ inline void dropXadd(unsigned long long o) {
 inline void assignTF(TF& L, const char* sArg) {
     GFxTextFormatRecord* s = (GFxTextFormatRecord*)sArg;
     L.rc = *(const unsigned*)s;
-    GString_assign_fd1f0(&L.o1a, (unsigned long long*)(&s->unk08));
-    L.o1b = (const unsigned long long)s->unk10;
-    GString_assign_fd1f0(&L.o2a, (unsigned long long*)(&s->unk18));
-    L.o2b = s->unk20;
-    Struct_140d8e400* p28 = (Struct_140d8e400*)(const long long)s->unk28;
+    GString_assign_fd1f0(&L.o1a, (unsigned long long*)(&s->fontList));
+    L.o1b = (const unsigned long long)s->fontListHeap;
+    GString_assign_fd1f0(&L.o2a, (unsigned long long*)(&s->url));
+    L.o2b = s->urlHeap;
+    Struct_140d8e400* p28 = (Struct_140d8e400*)(const long long)s->imageDesc;
     if (p28)
         ++p28->unk08;
     if (L.p28)
         GRefCountNTSImpl_Release((void*)L.p28);
-    L.p28 = (const long long)s->unk28;
-    int* p30 = (int* const)s->unk30;
+    L.p28 = (const long long)s->imageDesc;
+    int* p30 = (int* const)s->fontHandle;
     if (p30)
         ++*p30;
     if (L.p30)
         GFxFontHandle_Release(L.p30);
-    L.p30 = (int* const)s->unk30;
-    L.d38 = s->unk38;
-    L.w3c = s->unk3C;
-    L.w3e = s->unk3E;
-    L.b40 = s->unk40;
-    L.w42 = s->unk42;
+    L.p30 = (int* const)s->fontHandle;
+    L.d38 = s->color;
+    L.w3c = s->letterSpacing;
+    L.w3e = s->fontSize;
+    L.b40 = s->formatFlags;
+    L.w42 = s->presentMask;
 }
 
 inline void destroyTFRefs(TF& T) {

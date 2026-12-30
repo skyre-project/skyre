@@ -28,7 +28,7 @@ bool InventoryEntryData::HasExtra(unsigned char key /* src: GUESS (low) */) {
     SKD_FN(1402286c0);
     Struct_140228200* node = (Struct_140228200*)this->extraLists;  // list head at +8  // src: GUESS (medium)
     while (node != 0) {
-        BaseExtraList* entry = (BaseExtraList*)node->unk00;  // node->entry (src: GUESS (low))
+        BaseExtraList* entry = (BaseExtraList*)node->extraList;  // node->entry (src: GUESS (low))
         if (entry == 0) break;
         char hit;  // src: GUESS (medium)
         {
@@ -36,7 +36,7 @@ bool InventoryEntryData::HasExtra(unsigned char key /* src: GUESS (low) */) {
             hit = BaseExtraList_HasExtra(entry, key);  // src: GUESS (low)
         }
         if (hit) return true;
-        node = node->unk08;  // node->next
+        node = node->next;  // node->next
     }
     return false;
 }

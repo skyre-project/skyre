@@ -22,28 +22,28 @@ extern "C" char sub_140dc65d0(Struct_140d0fdd0* gcObject /* src: GUESS (medium) 
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)gcObject, collector);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&gcObject->unk70, (char*)collector);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&gcObject->unk88, (char*)collector);
-    Struct_140dc65d0_obj* obj = (Struct_140dc65d0_obj*)gcObject->unkA0;
+    Struct_140dc65d0_obj* obj = (Struct_140dc65d0_obj*)gcObject->childObjects;
     if (obj) {
         unsigned long long n = obj->unk08;
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
-                Struct_140d87100* e = (Struct_140d87100*)((char**)(*(char**)(gcObject->unkA0)))[i];
+                Struct_140d87100* e = (Struct_140d87100*)((char**)(*(char**)(gcObject->childObjects)))[i];
                 if (e) {
-                    --e->unk10;
-                    if ((e->unk10 & 0x3ffffff) != 0) {
+                    --e->refCount;
+                    if ((e->refCount & 0x3ffffff) != 0) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)e);
                     } else {
                         GRefCountCollector_323_RemoveFromRoots(collector, (char*)e);
-                        unsigned v = e->unk10 | 0x4000000u;
-                        e->unk10 = v;
+                        unsigned v = e->refCount | 0x4000000u;
+                        e->refCount = v;
                         if (((v >> 0x1b) & 1) == 0) {
                             GRefCountBaseGC_323* h = collector->pLastPtr;
-                            e->unk18 = (Struct_140d87100*)h->pNext->pPrev;
-                            e->unk08 = (Struct_140d87100*)h->pNext;
+                            e->prev = (Struct_140d87100*)h->pNext->pPrev;
+                            e->next = (Struct_140d87100*)h->pNext;
                             *(Struct_140d87100**)&h->pNext->pPrev = e;
                             *(char**)&collector->pLastPtr->pNext = (char*)e;
                             collector->pLastPtr = (GRefCountBaseGC_323*)e;
-                            e->unk10 |= 0x8000000u;
+                            e->refCount |= 0x8000000u;
                         }
                     }
                 }

@@ -146,7 +146,7 @@ __forceinline void TakeDefaultParameters(Follower* agent) {
 
 __forceinline void FindPlaceOnPath(Follower* agent) {
     clib::NiPoint3 here = {0.0f, 0.0f, 0.0f};
-    clib::NiPoint3& onPath = *(clib::NiPoint3*)&agent->unkF4;
+    clib::NiPoint3& onPath = *(clib::NiPoint3*)&agent->lastPointOnPathX;
     IMovementState* const state = ((ProcessListMovementInterface*)g_pProcessListMovementInterface)->GetMovementState(agent->myID);
     if (state) {
         state->DoGetLocation(&here);

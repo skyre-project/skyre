@@ -35,8 +35,8 @@ extern "C" long long sub_140df22c0(GFxMeshCache* self, GFxCachedMeshSet* cachedM
         EnterCriticalSection((LPCRITICAL_SECTION)&self->unkB8);
         GFxShapeBase* ownerShape = ownerBag->pOwnerShape;
         if (ownerShape) {
-            ownerShape->unk28 = 0;
-            ownerShape->unk20 = 0;
+            ownerShape->cachedMeshSets = 0;
+            ownerShape->meshCache = 0;
         } else {
             (*(Struct_140df22c0**)ownerBag)->unk08 = (((Struct_140df22c0_v4*)ownerBag)->unk08);
             *(void**)((((Struct_140df22c0_v4*)ownerBag)->unk08)) = *(Struct_140df22c0**)ownerBag;

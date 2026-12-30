@@ -45,7 +45,7 @@ extern "C" __int64 sub_1411af250(Struct_141196a30* self /* src: GUESS (medium) *
             png_write_data_a1850((char*)self, &fillByte, total);
         }
         {
-            unsigned int e = self->unk238;  // src: GUESS (low) (trailing 32-bit field of the serializer)
+            unsigned int e = self->crc;  // src: GUESS (low) (trailing 32-bit field of the serializer)
             bytes[0] = e >> 24;
             bytes[1] = e >> 16;
             bytes[2] = e >> 8;

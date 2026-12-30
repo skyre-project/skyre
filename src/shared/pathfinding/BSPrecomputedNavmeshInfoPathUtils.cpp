@@ -116,7 +116,7 @@ inline unsigned reserve(char* arrArg /* src: GUESS (medium) */) {
     void* f[2];
     f[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     f[1] = arr;
-    unsigned slot = BSTArrayBase_AddUninitialized(&arr->unk18, f, arr->unk10, 8);  // src: GUESS (low)
+    unsigned slot = BSTArrayBase_AddUninitialized(&arr->navmeshInfoCount, f, arr->navmeshInfoCapacity, 8);  // src: GUESS (low)
     f[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     return slot;  // src: GUESS (low)
 }
@@ -156,7 +156,7 @@ inline unsigned slot(char* blk) {
     Functor_1411f1580 f;
     f.vt = vtbl_1417efb40;
     f.owner = blk;
-    return BSTArrayBase_AddUninitialized(&((Struct_14036d610*)blk)->unk18, &f, ((Struct_14036d610*)blk)->unk10, 8);
+    return BSTArrayBase_AddUninitialized(&((Struct_14036d610*)blk)->navmeshInfoCount, &f, ((Struct_14036d610*)blk)->navmeshInfoCapacity, 8);
 }
 inline void addRef(u64 p) {
     if (p)
@@ -175,11 +175,11 @@ inline void addRef(u64 p) {
 bool BSPrecomputedNavmeshInfoPathUtils::ReversePath(Struct_14036d610* self /* src: GUESS (medium) */, Struct_14036d610* dstObj /* src: GUESS (medium) */) {
     SKD_FN(1411f1030);
     bool ok = true;  // src: GUESS (medium) -- result flag, false after a failed clone
-    if (dstObj->unk08) dstObj->unk18 = 0;
-    Struct_1411f1030_dstSecond* dstSecond = (Struct_1411f1030_dstSecond*)&dstObj->unk20;  // src: GUESS (medium) -- second array base in dst
-    char** elems = (char**)dstObj->unk28;  // src: GUESS (medium) -- second array elements
+    if (dstObj->navmeshInfos) dstObj->navmeshInfoCount = 0;
+    Struct_1411f1030_dstSecond* dstSecond = (Struct_1411f1030_dstSecond*)&dstObj->portalArray;  // src: GUESS (medium) -- second array base in dst
+    char** elems = (char**)dstObj->portals;  // src: GUESS (medium) -- second array elements
     if (elems) {
-        unsigned n = dstObj->unk38;  // src: GUESS (medium) -- dst second array count
+        unsigned n = dstObj->portalCount;  // src: GUESS (medium) -- dst second array count
         if (n) {
             u64 left = n;  // src: GUESS (medium) -- elements left to release
             do {
@@ -189,37 +189,37 @@ bool BSPrecomputedNavmeshInfoPathUtils::ReversePath(Struct_14036d610* self /* sr
                 --left;
             } while (left);
         }
-        dstObj->unk38 = 0;
+        dstObj->portalCount = 0;
     }
     Functor firstFunctor;  // src: GUESS (medium) -- functor for first array reserve
     firstFunctor.vt = vtbl_1417efb40;
     firstFunctor.arr = dstObj;
-    BSTArrayBase_SetAllocSize(&dstObj->unk18, &firstFunctor, dstObj->unk10, self->unk18, 8);
-    unsigned idx = self->unk18 - 1;  // src: GUESS (medium) -- back-to-front index
+    BSTArrayBase_SetAllocSize(&dstObj->navmeshInfoCount, &firstFunctor, dstObj->navmeshInfoCapacity, self->navmeshInfoCount, 8);
+    unsigned idx = self->navmeshInfoCount - 1;  // src: GUESS (medium) -- back-to-front index
     if (idx != 0xFFFFFFFFu) {
         do {
-            char* srcPtrs = (char*)self->unk08;  // src: GUESS (medium) -- raw pointer array of source
+            char* srcPtrs = (char*)self->navmeshInfos;  // src: GUESS (medium) -- raw pointer array of source
             Functor f;  // src: GUESS (medium) -- functor for slot grow
             f.vt = vtbl_1417efb40;
             f.arr = dstObj;
-            unsigned slot = BSTArrayBase_AddUninitialized(&dstObj->unk18, &f, dstObj->unk10, 8);  // src: GUESS (medium) -- destination slot
+            unsigned slot = BSTArrayBase_AddUninitialized(&dstObj->navmeshInfoCount, &f, dstObj->navmeshInfoCapacity, 8);  // src: GUESS (medium) -- destination slot
             f.vt = vtbl_1417e1408;
-            if (slot != 0xFFFFFFFFu) ((unsigned long long*)dstObj->unk08)[slot] = ((unsigned long long*)srcPtrs)[idx];
+            if (slot != 0xFFFFFFFFu) ((unsigned long long*)dstObj->navmeshInfos)[slot] = ((unsigned long long*)srcPtrs)[idx];
             --idx;
         } while (idx != 0xFFFFFFFFu);
         ok = true;
-        dstSecond = (Struct_1411f1030_dstSecond*)&dstObj->unk20;
+        dstSecond = (Struct_1411f1030_dstSecond*)&dstObj->portalArray;
     }
     Functor secondFunctor;  // src: GUESS (medium) -- functor for second array reserve
     secondFunctor.vt = vtbl_1417efb40;
     secondFunctor.arr = dstSecond;
-    BSTArrayBase_SetAllocSize(&dstSecond->count, &secondFunctor, dstSecond->capacity, self->unk38, 8);
-    unsigned srcCount = self->unk38;  // src: GUESS (medium) -- object count of source second array
+    BSTArrayBase_SetAllocSize(&dstSecond->count, &secondFunctor, dstSecond->capacity, self->portalCount, 8);
+    unsigned srcCount = self->portalCount;  // src: GUESS (medium) -- object count of source second array
     unsigned i = srcCount - 1;  // src: GUESS (medium) -- back-to-front index
     if (srcCount) {
         for (;;) {
             if (!ok) return ok;
-            ObjHold obj(((char**)self->unk28)[i]);  // src: GUESS (medium) -- source object, ref-held
+            ObjHold obj(((char**)self->portals)[i]);  // src: GUESS (medium) -- source object, ref-held
             ResHold res;  // src: GUESS (medium) -- clone result, ref-held
             if (obj.p) {
                 ((void(__fastcall*)(void*, char**))(*(const NavmeshInfoHolder_vtbl**)obj.p)->GetInfo)(obj.p, &res.p);  // class: GUESS (confidence: low) (placeholder: class not known)
@@ -258,16 +258,16 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths(Struct_14036d610* src /* src:
     BSScrapNavmeshInfoPath_ctor(&path);
     bool built = BSPrecomputedNavmeshInfoPathUtils_ReversePath(pathSrc, &path);  // src: GUESS (medium) return value is the success flag
     if (built) {
-        unsigned srcCount = src->unk18;  // src: GUESS (medium) remaining count in src
+        unsigned srcCount = src->navmeshInfoCount;  // src: GUESS (medium) remaining count in src
         unsigned long long byteOff = 0;  // src: GUESS (medium) byte offset into the src arrays
         unsigned matchCount = 0;  // src: GUESS (medium) length of the shared prefix
-        unsigned pathCount = path.unk18;  // src: GUESS (medium) node count of path
+        unsigned pathCount = path.navmeshInfoCount;  // src: GUESS (medium) node count of path
         unsigned pathCountSaved = pathCount;  // src: GUESS (low) kept for later reads
-        char* pathNodes = (char*)path.unk08;  // src: GUESS (medium) node array of path
+        char* pathNodes = (char*)path.navmeshInfos;  // src: GUESS (medium) node array of path
         for (; matchCount < pathCount; --srcCount) {
             if (!srcCount)
                 break;
-            if (((long long*)pathNodes)[matchCount] != (((long long*)src->unk08))[srcCount - 1])
+            if (((long long*)pathNodes)[matchCount] != (((long long*)src->navmeshInfos))[srcCount - 1])
                 break;
             ++matchCount;
         }
@@ -275,14 +275,14 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths(Struct_14036d610* src /* src:
         if (srcCount) {
             u64 remaining = srcCount;  // src: GUESS (medium) src nodes left to append
             do {
-                char* srcNodes = (char*)src->unk08;  // src: GUESS (medium) src node array
+                char* srcNodes = (char*)src->navmeshInfos;  // src: GUESS (medium) src node array
                 unsigned slot = reserve((char*)out);  // src: GUESS (medium) slot index in out's node array
                 if (slot != 0xFFFFFFFFu)
-                    ((unsigned long long*)out->unk08)[slot] = *(unsigned long long*)(byteOff + srcNodes);
-                char* srcPayloads = (char*)src->unk28;  // src: GUESS (medium) src payload array
-                slot = reserve((char*)&out->unk20);
+                    ((unsigned long long*)out->navmeshInfos)[slot] = *(unsigned long long*)(byteOff + srcNodes);
+                char* srcPayloads = (char*)src->portals;  // src: GUESS (medium) src payload array
+                slot = reserve((char*)&out->portalArray);
                 if (slot != 0xFFFFFFFFu) {
-                    ((unsigned long long*)out->unk28)[slot] = *(unsigned long long*)(srcPayloads + byteOff);
+                    ((unsigned long long*)out->portals)[slot] = *(unsigned long long*)(srcPayloads + byteOff);
                     char* payload = *(char**)(srcPayloads + byteOff);  // src: GUESS (medium) ref-counted payload
                     if (payload)
                         _InterlockedIncrement((volatile long*)&((Struct_1411f12b0_payload*)payload)->refCount[0]);
@@ -290,7 +290,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths(Struct_14036d610* src /* src:
                 byteOff += 8;
                 --remaining;
             } while (remaining);
-            pathNodes = (char*)path.unk08;
+            pathNodes = (char*)path.navmeshInfos;
             pathCount = pathCountSaved;
         }
         unsigned lastIdx = pathCount - 1;  // src: GUESS (medium) index of the last path node
@@ -300,24 +300,24 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths(Struct_14036d610* src /* src:
             do {
                 unsigned slot = reserve((char*)out);  // src: GUESS (low)
                 if (slot != 0xFFFFFFFFu)
-                    ((unsigned long long*)out->unk08)[slot] = *(unsigned long long*)(pathNodes + tailOff);
-                char* pathPayloads = (char*)path.unk28;  // src: GUESS (medium) path payload array
-                slot = reserve((char*)&out->unk20);
+                    ((unsigned long long*)out->navmeshInfos)[slot] = *(unsigned long long*)(pathNodes + tailOff);
+                char* pathPayloads = (char*)path.portals;  // src: GUESS (medium) path payload array
+                slot = reserve((char*)&out->portalArray);
                 if (slot != 0xFFFFFFFFu) {
-                    ((unsigned long long*)out->unk28)[slot] = *(unsigned long long*)(pathPayloads + tailOff);
+                    ((unsigned long long*)out->portals)[slot] = *(unsigned long long*)(pathPayloads + tailOff);
                     char* payload = *(char**)(pathPayloads + tailOff);  // src: GUESS (medium) ref-counted payload
                     if (payload)
                         _InterlockedIncrement((volatile long*)&((Struct_1411f12b0_payload*)payload)->refCount[0]);
                 }
                 tailOff += 8;
                 --tailRemain;
-                pathNodes = (char*)path.unk08;
+                pathNodes = (char*)path.navmeshInfos;
             } while (tailRemain);
             lastIdx = pathCountSaved - 1;
         }
         unsigned slot = reserve((char*)out);  // src: GUESS (low)
         if (slot != 0xFFFFFFFFu)
-            ((unsigned long long*)out->unk08)[slot] = ((Struct_1411f12b0_pathNodes_a*)pathNodes)->navmeshInfos[lastIdx];
+            ((unsigned long long*)out->navmeshInfos)[slot] = ((Struct_1411f12b0_pathNodes_a*)pathNodes)->navmeshInfos[lastIdx];
     }
     BSScrapNavmeshInfoPath_dtor(&path);
     return built;  // src: GUESS (low)
@@ -338,7 +338,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* l
         u64 bPrefix = 0;  // src: GUESS (medium)
         unsigned bCount = ((Struct_1411f1580_listB*)listB)->count;  // src: GUESS (medium)
         unsigned bKeepEnd = bCount;  // src: GUESS (low)
-        unsigned aTail = listA->unk18;  // src: GUESS (medium)
+        unsigned aTail = listA->navmeshInfoCount;  // src: GUESS (medium)
         u64 scrapIdx = 0;  // src: GUESS (medium)
         unsigned scrapCount = ((Struct_1411f1580_scrap*)scrap)->navmeshInfoCount;  // src: GUESS (medium)
         unsigned bEnd = bCount;  // src: GUESS (medium)
@@ -346,7 +346,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* l
             do {
                 if (!aTail)
                     break;
-                if (((u64*)*listB)[bPrefix] != ((u64*)listA->unk08)[aTail - 1])
+                if (((u64*)*listB)[bPrefix] != ((u64*)listA->navmeshInfos)[aTail - 1])
                     break;
                 bPrefix = (unsigned)(bPrefix + 1);
                 --aTail;
@@ -371,14 +371,14 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* l
         if (aTail) {
             u64 off = 0;  // src: GUESS (low)
             for (u64 left = aTail; left; --left, off += 8) {  // src: GUESS (low)
-                u64* src1 = (u64*)listA->unk08;  // src: GUESS (low)
+                u64* src1 = (u64*)listA->navmeshInfos;  // src: GUESS (low)
                 unsigned s = slot((char*)out);  // src: GUESS (low)
                 if (s != 0xFFFFFFFFu)
-                    ((u64*)*(char**)&out->unk08)[s] = *(u64*)((char*)src1 + off);
-                char* src2 = (char*)listA->unk28;  // src: GUESS (low)
-                s = slot((char*)out + offsetof(Struct_14036d610, unk20));
+                    ((u64*)*(char**)&out->navmeshInfos)[s] = *(u64*)((char*)src1 + off);
+                char* src2 = (char*)listA->portals;  // src: GUESS (low)
+                s = slot((char*)out + offsetof(Struct_14036d610, portalArray));
                 if (s != 0xFFFFFFFFu) {
-                    ((u64*)*(char**)&out->unk28)[s] = *(u64*)(src2 + off);
+                    ((u64*)*(char**)&out->portals)[s] = *(u64*)(src2 + off);
                     addRef(*(u64*)(src2 + off));
                 }
             }
@@ -391,9 +391,9 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* l
                 char* src = (char*)*listB;  // src: GUESS (low)
                 unsigned s = slot((char*)out);  // src: GUESS (low)
                 if (s != 0xFFFFFFFFu)
-                    ((u64*)*(char**)&out->unk08)[s] = *(u64*)(src + off);
-                s = slot((char*)&out->unk20);
-                ((u64*)*(char**)&out->unk28)[s] = 0;
+                    ((u64*)*(char**)&out->navmeshInfos)[s] = *(u64*)(src + off);
+                s = slot((char*)&out->portalArray);
+                ((u64*)*(char**)&out->portals)[s] = 0;
             }
             scrapEnd = scrapEndSaved;
         }
@@ -404,11 +404,11 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* l
                 char* src1 = ((Struct_1411f1580_scrap*)scrap)->navmeshInfos;  // src: GUESS (low)
                 unsigned s = slot((char*)out);  // src: GUESS (low)
                 if (s != 0xFFFFFFFFu)
-                    ((u64*)*(char**)&out->unk08)[s] = *(u64*)(src1 + off);
+                    ((u64*)*(char**)&out->navmeshInfos)[s] = *(u64*)(src1 + off);
                 char* src2 = ((Struct_1411f1580_scrap*)scrap)->infoHolders;  // src: GUESS (low)
-                s = slot((char*)out + offsetof(Struct_14036d610, unk20));
+                s = slot((char*)out + offsetof(Struct_14036d610, portalArray));
                 if (s != 0xFFFFFFFFu) {
-                    ((u64*)*(char**)&out->unk28)[s] = *(u64*)(src2 + off);
+                    ((u64*)*(char**)&out->portals)[s] = *(u64*)(src2 + off);
                     addRef(*(u64*)(src2 + off));
                 }
             }
@@ -417,7 +417,7 @@ bool BSPrecomputedNavmeshInfoPathUtils::MergePaths_1411f1580(Struct_14036d610* l
         Opaque_1411f1580_last* last = (Opaque_1411f1580_last*)((Struct_1411f1580_scrap*)scrap)->navmeshInfos;  // src: GUESS (medium)
         unsigned s = slot((char*)out);  // src: GUESS (low)
         if (s != 0xFFFFFFFFu)
-            ((u64*)*(char**)&out->unk08)[s] = ((u64*)last)[scrapLast];
+            ((u64*)*(char**)&out->navmeshInfos)[s] = ((u64*)last)[scrapLast];
     }
     BSScrapNavmeshInfoPath_dtor(scrap);
     return ok;

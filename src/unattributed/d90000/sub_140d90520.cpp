@@ -58,12 +58,12 @@ extern "C" void sub_140e538a0(char* a, char* b);
 extern "C" char DAT_141a273a8[];
 
 extern "C" char* sub_140d90520(GFxEditTextCharacter* self /* src: GUESS (medium) */) {
-    Struct_140d90520_owner* owner = (Struct_140d90520_owner*)self->unk118;  // src: GUESS (low) (object at +0x118 of self)
+    Struct_140d90520_owner* owner = (Struct_140d90520_owner*)self->textDocView;  // src: GUESS (low) (object at +0x118 of self)
     if (owner->editorKit) {
         Struct_140d90520_handle* handle = (Struct_140d90520_handle*)GFxTextEditorKit_CreateCompositionString((char*)owner->editorKit);  // src: GUESS (medium) (refcounted handle built from owner+0x180)
         if (handle)
             ++handle->refCount;
-        GASTextFieldObject* linked = self->unk1A8;  // src: GUESS (low) (optional linked object at +0x1a8)
+        GASTextFieldObject* linked = self->textFieldObject;  // src: GUESS (low) (optional linked object at +0x1a8)
         if (linked) {
             char* name = (char*)linked->pIMECompositionStringStyles;  // src: GUESS (low) (cached name at +0x70)
             if (!name) {
@@ -75,7 +75,7 @@ extern "C" char* sub_140d90520(GFxEditTextCharacter* self /* src: GUESS (medium)
                 CopyMaskedEntries((char*)handle, name);
         }
         Initialize_53920((char*)handle, str_Empty_15, 0xFFFFFFFFFFFFFFFFull);
-        Opaque_140d90520_id* id = (Opaque_140d90520_id*)GFxTextEditorKit_GetCursorPos(((Struct_140d90520_unk118*)self->unk118)->editorKit);  // src: GUESS (low) (key derived from owner+0x180)
+        Opaque_140d90520_id* id = (Opaque_140d90520_id*)GFxTextEditorKit_GetCursorPos(((Struct_140d90520_unk118*)self->textDocView)->editorKit);  // src: GUESS (low) (key derived from owner+0x180)
         sub_140e538a0((char*)handle, (char*)id);
         owner = (Struct_140d90520_owner*)((char* (*)(char*))(*(const GFxEditTextCharacter_vtbl**)((char*)self))->GetMovieRoot)((char*)self);  // vtable slot +0xa8 on self; class: GUESS (confidence: medium) (read, not recorded)
         if (owner)

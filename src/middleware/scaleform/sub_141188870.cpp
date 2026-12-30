@@ -51,9 +51,9 @@ __forceinline F vslot(void* obj, int off) {
 }
 
 extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */, unsigned char* source /* src: GUESS (low) */, int* viewInfo /* src: GUESS (low) */, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float value2 /* src: GUESS (low) */, float value3 /* src: GUESS (low) */) {
-    if (!self->unkC0)
+    if (!self->isInitialized)
         return;
-    void* ctx = self->unk498;
+    void* ctx = self->deviceContext;
     self->unkC4 = viewInfo[0xC] & 2;
     float dx = value1 - value0;
     float dy = value3 - value2;
@@ -166,20 +166,20 @@ extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */,
         vp[3] = viewHeight;
     }
     vslot<void (*)(void*, int, float*)>(ctx, 0x160)(ctx, 1, vp);
-    memcpy(&self->unk4E8, &S[0], 0x30);
-    self->unk518 = R12;
-    GFxMatrix2D_SetIdentity((unsigned long long*)&self->unk4D0);
+    memcpy(&self->bufferWidth, &S[0], 0x30);
+    self->viewportFlags = R12;
+    GFxMatrix2D_SetIdentity((unsigned long long*)&self->viewportScaleX);
     float m0 = 2.0f / visibleWidth;
     float m1 = -2.0f / visibleHeight;
-    self->unk4D0 = m0;
-    self->unk4E0 = m1;
+    self->viewportScaleX = m0;
+    self->viewportScaleY = m1;
     self->unk4D8 = -1.0f - (m0 * visibleLeft);
-    self->unk4E4 = 1.0f - (m1 * visibleTop);
-    GMatrix2D_Append(&self->unk4D0, (float*)((Struct_141188870_a1*)self)->userMatrix);
+    self->viewportOffsetY = 1.0f - (m1 * visibleTop);
+    GMatrix2D_Append(&self->viewportScaleX, (float*)((Struct_141188870_a1*)self)->userMatrix);
 
-    long long* unk728 = (long long*)&self->unk728;
+    long long* unk728 = (long long*)&self->blendModeStack;
     GArrayDataBase_GRenderer_BlendType_Resize(unk728, 0);
-    if (self->unk738 < 0x10) {
+    if (self->blendModeCapacity < 0x10) {
         long long newMatrixData;
         GMemoryHeap* heap = GMemory_pGlobalHeap;
         if (*unk728) {
@@ -189,10 +189,10 @@ extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */,
             newMatrixData = vslot<long long (*)(void*, void*, int, int*)>(heap, 0x70)(heap, unk728, 0x40, &mode);
         }
         *unk728 = newMatrixData;
-        self->unk738 = 0x10;
+        self->blendModeCapacity = 0x10;
     }
-    unsigned unk720 = self->unk720;
-    if (self->unk490 && !self->unk4A0) {
+    unsigned unk720 = self->blendMode;
+    if (self->device && !self->isSubmittingMask) {
         char destination[16];
         memcpy(destination, kVec4_1, 16);
         int idx = 0;
@@ -203,38 +203,38 @@ extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */,
     }
     self->unk718 = 1;
     self->unk71C = 1;
-    vslot<void (*)(void*, long long)>(ctx, 0x158)(ctx, ((long long*)&self->unk458)[((self->unkD4 >> 2) & 1)]);
-    vslot<void (*)(void*, long long, long long)>(ctx, 0x120)(ctx, (long long)self->unk468, 0);
-    vslot<void (*)(void*, int, int, char*)>(ctx, 0x38)(ctx, 0, 1, (char*)&self->unk1B8);
-    vslot<void (*)(void*, int, int, char*)>(ctx, 0x80)(ctx, 0, 1, (char*)&self->unk3B0);
-    *(unsigned long long*)&self->unkCC = 0;
-    self->unkC8 = 1;
-    vslot<void (*)(void*, long long)>(ctx, 0x88)(ctx, (long long)self->unkF0);
+    vslot<void (*)(void*, long long)>(ctx, 0x158)(ctx, ((long long*)&self->unk458)[((self->renderFlags >> 2) & 1)]);
+    vslot<void (*)(void*, long long, long long)>(ctx, 0x120)(ctx, (long long)self->noMaskStencilState, 0);
+    vslot<void (*)(void*, int, int, char*)>(ctx, 0x38)(ctx, 0, 1, (char*)&self->vertexConstantBuffer);
+    vslot<void (*)(void*, int, int, char*)>(ctx, 0x80)(ctx, 0, 1, (char*)&self->pixelConstantBuffer);
+    *(unsigned long long*)&self->vertexShaderIndex = 0;
+    self->inputLayoutIndex = 1;
+    vslot<void (*)(void*, long long)>(ctx, 0x88)(ctx, (long long)self->basicInputLayout);
     int unkCC = 7;
-    if (!self->unk618)
+    if (!self->worldMatrix)
         unkCC = 1;
-    if (self->unkCC != unkCC) {
-        self->unkCC = unkCC;
+    if (self->vertexShaderIndex != unkCC) {
+        self->vertexShaderIndex = unkCC;
         vslot<void (*)(void*, long long, int, int)>(ctx, 0x58)(ctx, ((long long*)((Struct_141188870_self_h*)self)->vertexShaders)[unkCC], 0, 0);
     }
-    if (self->unkD0 != 1) {
+    if (self->pixelShaderIndex != 1) {
         vslot<void (*)(void*, long long, int, int)>(ctx, 0x48)(ctx, self->unk248, 0, 0);
-        self->unkD0 = 1;
+        self->pixelShaderIndex = 1;
     }
     if (self->unk698)
-        GPrimitiveBufferD3D1x_Initialize((long long*)&self->unk688);
-    self->unk4A8 = self->unk468;
-    self->unk4A4 = 0;
-    self->unk4A0 = 0;
-    self->unk618 = 0;
+        GPrimitiveBufferD3D1x_Initialize((long long*)&self->primitiveDevice);
+    self->currentStencilState = self->noMaskStencilState;
+    self->stencilReference = 0;
+    self->isSubmittingMask = 0;
+    self->worldMatrix = 0;
     if (source[3]) {
         unsigned char key[4];
         memcpy(key, source, 4);
         GRendererD3D1xImpl_ApplyColor(self, key);
         vslot<void (*)(void*, char*)>(self, 0x70)(self, g_MapMenu_GetVisibleRect_vector);
-        GRendererD3D1xImpl_ApplyMatrix((char*)self, (const float*)&self->unk51C);
+        GRendererD3D1xImpl_ApplyMatrix((char*)self, (const float*)&self->currentMatrix);
         vslot<void (*)(void*, long long, int, int, char*, int, int)>(ctx, 0x180)(
-            ctx, (long long)self->unk1B8, 0, 0, (char*)&self->unk1C0, 0, 0);
+            ctx, (long long)self->vertexConstantBuffer, 0, 0, (char*)&self->vertexConstants, 0, 0);
         short ia4 = (short)(int)value0;
         short ia5 = (short)(int)value1;
         short ia6 = (short)(int)value2;
@@ -248,14 +248,14 @@ extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */,
         w[5] = ia7;
         w[6] = ia5;
         w[7] = ia7;
-        void* destination = D3D1xRenderer_LockVertices((char*)&self->unk688, 4, 4);
+        void* destination = D3D1xRenderer_LockVertices((char*)&self->primitiveDevice, 4, 4);
         if (destination) {
             memcpy(destination, w, 16);
-            void* c2 = self->unk690;
-            vslot<void (*)(void*, long long, int)>(c2, 0x78)(c2, (long long)self->unk6C8, 0);
-            vslot<void (*)(void*, int, int, char*, char*, char*)>(c2, 0x90)(c2, 0, 1, (char*)&self->unk6C8, (char*)&self->unk6F8, (char*)&self->unk6EC);
+            void* c2 = self->primitiveContext;
+            vslot<void (*)(void*, long long, int)>(c2, 0x78)(c2, (long long)self->vertexBuffer, 0);
+            vslot<void (*)(void*, int, int, char*, char*, char*)>(c2, 0x90)(c2, 0, 1, (char*)&self->vertexBuffer, (char*)&self->vertexBufferStride, (char*)&self->vertexBufferOffset);
             vslot<void (*)(void*, int)>(ctx, 0xC0)(ctx, 5);
-            vslot<void (*)(void*, int, unsigned)>(ctx, 0x68)(ctx, 4, self->unk6F0);
+            vslot<void (*)(void*, int, unsigned)>(ctx, 0x68)(ctx, 4, self->startVertex);
         }
     }
 }

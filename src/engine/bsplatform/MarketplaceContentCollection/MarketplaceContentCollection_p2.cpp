@@ -46,8 +46,8 @@ void MarketplaceContentCollection::AddContentRecord(char flag /* src: GUESS (med
     unsigned long long range[3];  // src: GUESS (medium) string header, then begin/end/cap of a vector
     Opaque_140590a60_dataPtr* dataPtr;  // src: GUESS (medium) pointer to record.d passed to the insert
     const char* name = str_Empty_19;  // src: GUESS (medium) fallback name when unk20 is null
-    if (this->unk20)
-        name = (char*)this->unk20;
+    if (this->contentIdText)
+        name = (char*)this->contentIdText;
     range[0] = 0;
     ((Struct_140590a60_range*)range)->unk08 = 0;
     BSString_Set_0d710(range, name, 0);

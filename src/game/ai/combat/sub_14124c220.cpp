@@ -262,11 +262,11 @@ __forceinline void relObj(char* o) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */, char* mesh /* src: GUESS (medium) */, BSNavmeshObstacleUndoData* block /* src: GUESS (medium) */, clib::BSTArray<void>* borders /* src: GUESS (medium) */) {
     *(char**)&self_->navmesh = mesh;
-    *(char**)&self_->unk50 = (char*)block;
+    *(char**)&self_->undoData = (char*)block;
 
     // 1: clear bit 0x20 on the block's triangles
-    for (unsigned i = 0; i < *(unsigned*)&((BSNavmeshObstacleUndoData*)self_->unk50)->touchedTriangles.size; ++i) {
-        unsigned short t = (*(unsigned short**)&((BSNavmeshObstacleUndoData*)self_->unk50)->touchedTriangles.data)[i];
+    for (unsigned i = 0; i < *(unsigned*)&((BSNavmeshObstacleUndoData*)self_->undoData)->touchedTriangles.size; ++i) {
+        unsigned short t = (*(unsigned short**)&((BSNavmeshObstacleUndoData*)self_->undoData)->touchedTriangles.data)[i];
         *(unsigned*)&((Struct_BSNavmesh_triangles_data_el_2*)(*(char**)&((BSNavmesh*)self_->navmesh)->triangles.data))[t].unk0C &= 0xffffffdfu;
     }
 
@@ -277,26 +277,26 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
     BSTArrayBase_ctor((char*)&scrap.size);
 
     // 2: restore triangle links/flags from the block's 0xc-byte records
-    for (unsigned i = 0; i < *(unsigned*)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.size; ++i) {
-        Struct_14124c220_rec* rec = (Struct_14124c220_rec*)&((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.data))[i];
+    for (unsigned i = 0; i < *(unsigned*)&((BSNavmeshObstacleUndoData*)self_->undoData)->savedTriangleLinks.size; ++i) {
+        Struct_14124c220_rec* rec = (Struct_14124c220_rec*)&((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->undoData)->savedTriangleLinks.data))[i];
         Struct_14124c220_t* t = (Struct_14124c220_t*)&((Struct_BSNavmesh_triangles_data_el_2*)(*(char**)&((BSNavmesh*)self_->navmesh)->triangles.data))[rec->triangleIndex];
         t->flags &= 0xfffffeffu;
         unsigned f = t->flags;
-        unsigned short linkFirst = ((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.data))[i].linkFirst;
+        unsigned short linkFirst = ((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->undoData)->savedTriangleLinks.data))[i].linkFirst;
         if (rec->hasLinkFirst)
             f |= 1;
         else
             f &= 0xfffffffeu;
         t->flags = f;
         t->linkFirst = linkFirst;
-        rec = (Struct_14124c220_rec*)&((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.data))[i];
+        rec = (Struct_14124c220_rec*)&((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->undoData)->savedTriangleLinks.data))[i];
         unsigned short linkSecond = rec->linkSecond;
         if (rec->hasLinkSecond)
             t->flags |= 2;
         else
             t->flags &= 0xfffffffdu;
         t->linkSecond = linkSecond;
-        rec = (Struct_14124c220_rec*)&((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.data))[i];
+        rec = (Struct_14124c220_rec*)&((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->undoData)->savedTriangleLinks.data))[i];
         unsigned short linkThird = rec->linkThird;
         if (rec->hasLinkThird)
             t->flags |= 4;
@@ -307,20 +307,20 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
 
     // 3: set bit 0x20 on the block's triangle id range [d28, d28 + d2c)
     {
-        Struct_14124c220_L* L = (Struct_14124c220_L*)*(char**)&self_->unk50;
+        Struct_14124c220_L* L = (Struct_14124c220_L*)*(char**)&self_->undoData;
         unsigned triId = L->originalTriangleCount;  // src: GUESS (medium)
         if (triId < L->addedTriangleCount + triId) {
             do {
                 *(unsigned*)&((Struct_BSNavmesh_triangles_data_el_2*)(*(char**)&((BSNavmesh*)self_->navmesh)->triangles.data))[(unsigned short)triId].unk0C |= 0x20;
                 ++triId;
-                L = (Struct_14124c220_L*)*(char**)&self_->unk50;
+                L = (Struct_14124c220_L*)*(char**)&self_->undoData;
             } while (triId < L->addedTriangleCount + L->originalTriangleCount);
         }
     }
 
     // 4: merge the block's 0x38-byte entries (back to front) into the border-record arrays of borders
-    for (long long idx = (int)(*(unsigned*)&((BSNavmeshObstacleUndoData*)self_->unk50)->replacedBorderEdges.size - 1); idx >= 0; --idx) {
-        Struct_14124c220_ent* ent = (Struct_14124c220_ent*)&((Struct_14124c220_unk90_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->unk50)->replacedBorderEdges.data))[idx];
+    for (long long idx = (int)(*(unsigned*)&((BSNavmeshObstacleUndoData*)self_->undoData)->replacedBorderEdges.size - 1); idx >= 0; --idx) {
+        Struct_14124c220_ent* ent = (Struct_14124c220_ent*)&((Struct_14124c220_unk90_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->undoData)->replacedBorderEdges.data))[idx];
         EdgeObj edge;  // src: GUESS (medium)
         edge.r1.q = ent->originalOwner;
         edge.r1.id = ent->originalTriangle;
@@ -373,8 +373,8 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
     }
 
     // 6/7: record the flagged edges of the 0xc-byte records' triangles, then of the block's own triangles
-    for (unsigned i = 0; i < *(unsigned*)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.size; ++i) {
-        unsigned short tri = ((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.data))[i].triangleIndex;
+    for (unsigned i = 0; i < *(unsigned*)&((BSNavmeshObstacleUndoData*)self_->undoData)->savedTriangleLinks.size; ++i) {
+        unsigned short tri = ((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->undoData)->savedTriangleLinks.data))[i].triangleIndex;
         Struct_14124c220_t* t = (Struct_14124c220_t*)&((Struct_BSNavmesh_triangles_data_el_2*)(*(char**)&((BSNavmesh*)self_->navmesh)->triangles.data))[tri];
         for (int k = 0; k < 3; ++k) {
             if (!((1u << k) & t->flags))
@@ -384,8 +384,8 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
             pushRec((char*)borders, 0, tri, k);
         }
     }
-    for (unsigned i = 0; i < *(unsigned*)&((BSNavmeshObstacleUndoData*)self_->unk50)->touchedTriangles.size; ++i) {
-        unsigned short tri = (*(unsigned short**)&((BSNavmeshObstacleUndoData*)self_->unk50)->touchedTriangles.data)[i];
+    for (unsigned i = 0; i < *(unsigned*)&((BSNavmeshObstacleUndoData*)self_->undoData)->touchedTriangles.size; ++i) {
+        unsigned short tri = (*(unsigned short**)&((BSNavmeshObstacleUndoData*)self_->undoData)->touchedTriangles.data)[i];
         Struct_14124c220_t* t = (Struct_14124c220_t*)&((Struct_BSNavmesh_triangles_data_el_2*)(*(char**)&((BSNavmesh*)self_->navmesh)->triangles.data))[tri];
         for (int k = 0; k < 3; ++k) {
             if (!((1u << k) & t->flags))
@@ -397,8 +397,8 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
     }
 
     // 8: rotate the 3-bit counter at flags bits 13..15 of the 0xc-byte records' triangles
-    for (unsigned m = 0; m < *(unsigned*)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.size; ++m) {
-        char* L = (char*)self_->unk50;
+    for (unsigned m = 0; m < *(unsigned*)&((BSNavmeshObstacleUndoData*)self_->undoData)->savedTriangleLinks.size; ++m) {
+        char* L = (char*)self_->undoData;
         unsigned short tri = ((Struct_14124c220_data_el_b*)(((BSNavmeshObstacleUndoData*)L)->savedTriangleLinks.data))[m].triangleIndex;
         unsigned* fl = (unsigned*)&((Struct_BSNavmesh_triangles_data_el_2*)(*(char**)&((BSNavmesh*)self_->navmesh)->triangles.data))[tri].unk0C;
         unsigned short rotateCount = ((*fl >> 13) & 7) - 1;
@@ -409,7 +409,7 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
 
     // 9: erase the block's triangle-id range from the mesh's scatter table (mesh+0xe8)
     {
-        Struct_14124c220_L* L = (Struct_14124c220_L*)*(char**)&self_->unk50;
+        Struct_14124c220_L* L = (Struct_14124c220_L*)*(char**)&self_->undoData;
         unsigned eraseId = L->originalTriangleCount;  // src: GUESS (medium)
         if (eraseId < L->addedTriangleCount + eraseId) {
             do {
@@ -459,14 +459,14 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
                     }
                 }
                 ++eraseId;
-                L = (Struct_14124c220_L*)*(char**)&self_->unk50;
+                L = (Struct_14124c220_L*)*(char**)&self_->undoData;
             } while (eraseId < L->originalTriangleCount + L->addedTriangleCount);
         }
     }
 
     // 10: re-insert the block's own table (block+0x88, 0x18-byte slots, count block+0x6c) into the mesh table
     {
-        Struct_14124c220_L* L = (Struct_14124c220_L*)*(char**)&self_->unk50;
+        Struct_14124c220_L* L = (Struct_14124c220_L*)*(char**)&self_->undoData;
         char* ownTable = L->ownTable;  // src: GUESS (medium)
         char* ownEnd = ownTable ? (char*)&((Struct_14124c220_ownTable_el_b*)ownTable)[L->obstacleMapCapacity] : 0;  // src: GUESS (medium)
         Struct_14124c220_cur* cur = 0;  // src: GUESS (medium)
@@ -509,7 +509,7 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
 
     // 11: remove the block's id list (block+0xa8, count block+0xb8) from the mesh id array (mesh+0xf0, count mesh+0x100)
     {
-        Struct_14124c220_L* L = (Struct_14124c220_L*)*(char**)&self_->unk50;
+        Struct_14124c220_L* L = (Struct_14124c220_L*)*(char**)&self_->undoData;
         if (((BSNavmeshObstacleUndoData*)L)->addedDisabledLinks.size) {
             unsigned listIdx = 0;  // src: GUESS (medium)
             do {
@@ -538,12 +538,12 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
                     }
                 }
                 ++listIdx;
-                L = (Struct_14124c220_L*)*(char**)&self_->unk50;
+                L = (Struct_14124c220_L*)*(char**)&self_->undoData;
             } while (listIdx < ((BSNavmeshObstacleUndoData*)L)->addedDisabledLinks.size);
         }
     }
 
-    *(unsigned*)&((BSNavmeshObstacleUndoData*)self_->unk50)->applyState = 3;
+    *(unsigned*)&((BSNavmeshObstacleUndoData*)self_->undoData)->applyState = 3;
     if (scrap.data) {
         BSScrapArrayAllocator_Deallocate(&scrap);
         scrap.size = 0;

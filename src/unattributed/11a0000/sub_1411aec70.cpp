@@ -108,7 +108,7 @@ extern "C" void sub_1411aec70(
     if (png_ptr != nullptr) {
         // CRC state lives at png_ptr+0x238; written big-endian after the chunk data
         unsigned char* crc_buf = (unsigned char*)&new_purpose;  // src: GUESS (medium) (scratch for CRC bytes)
-        png_save_uint_32_be(crc_buf, png_ptr->unk238);
+        png_save_uint_32_be(crc_buf, png_ptr->crc);
         png_write_data_a1850(png_ptr, crc_buf, 4);
     }
 }

@@ -8378,7 +8378,7 @@ void Actor::UpdateLowMovement(float deltaTime /* src: GUESS (medium) */) {
                 ((void (*)(RefObj_14067be00 *, float, char **))(*(const MovementControllerNPC_vtbl**)manager)->UpdateLargeDelta)((RefObj_14067be00*)manager, deltaTime, scratch.data);
             }
             // notify only when the manager has pending state in either slot
-            if (manager->messagesA.size || manager->unk180) {
+            if (manager->messagesA.size || manager->warpMessageCount) {
                 ProcessLists_pInstance->QueueLowMovementMessage(this);
             }
         }

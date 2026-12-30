@@ -10814,11 +10814,11 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementTweenerAgentFixedDelta() {
         agent->unk84 = NiPoint3_ZERO;
         agent->unk88 = g_HighProcessData_ctor_float;
         agent->unk8C = g_HighProcessData_ctor_float_2;
-        agent->unk90 = NiPoint3_ZERO;
-        agent->unk94 = g_HighProcessData_ctor_float;
-        agent->unk98 = g_HighProcessData_ctor_float_2;
-        *(unsigned long long*)&agent->unk9C = 0;
-        *(unsigned int*)&agent->unkA4 = 0;
+        agent->endAngularVelocityX = NiPoint3_ZERO;
+        agent->endAngularVelocityY = g_HighProcessData_ctor_float;
+        agent->endAngularVelocityZ = g_HighProcessData_ctor_float_2;
+        *(unsigned long long*)&agent->startTime = 0;
+        *(unsigned int*)&agent->endTime = 0;
         agent->registerInterface = 0;
     }
     return (MovementAgent*)(agent);  // src: GUESS (low)

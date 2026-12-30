@@ -144,23 +144,23 @@ extern "C" void* sub_1406f52d0(Struct_1406f52d0_list* list /* src: GUESS (low) *
             Struct_140228200* slot = (Struct_140228200*)result->extraLists;  // src: GUESS (low)
             Struct_14022af40* head = (Struct_14022af40*)entry->extraData;  // src: GUESS (low)
             if (head) {
-                if (slot->unk00) {
+                if (slot->extraList) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     Opaque_1406f52d0_node* node = (Opaque_1406f52d0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
                     Struct_140228200* nodePtr = (Struct_140228200*)node;  // src: GUESS (low)
                     tmpPtr = node;
                     if (node) {
-                        nodePtr->unk00 = slot->unk00;
-                        nodePtr->unk08 = 0;
+                        nodePtr->extraList = slot->extraList;
+                        nodePtr->next = 0;
                     } else {
                         nodePtr = 0;
                     }
-                    nodePtr->unk08 = slot->unk08;
-                    slot->unk08 = nodePtr;
+                    nodePtr->next = slot->next;
+                    slot->next = nodePtr;
                     head = (Struct_14022af40*)entry->extraData;
                 }
-                slot->unk00 = head;
+                slot->extraList = head;
             }
         }
         if (scrapData) {

@@ -43,11 +43,11 @@ extern "C" void GAutoPtr_GFxDrawTextImpl_UserRendererData_assign(void* slot, voi
 
 // sub_141184640: lazily create record at this+0x68, memcpy count dwords to rec+0xC, set flags/len.
 extern "C" __int64 sub_141184640(GFxDrawTextImpl* self, const void* data /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
-    void** recSlot = &self->unk68;  // address of the record pointer (unk68) (src: GUESS (low))
+    void** recSlot = &self->userRendererData;  // address of the record pointer (unk68) (src: GUESS (low))
     unsigned __int64 dwordCount = count;  // count is scaled by 4 for the byte copy (src: GUESS (low))
     Struct_141184640_rec* rec = (Struct_141184640_rec*)*recSlot;  // src: GUESS (medium)
     if (!rec) {
-        void* owner = ((self->unk60));  // src: GUESS (low)
+        void* owner = ((self->heap));  // src: GUESS (low)
         Struct_141184640_newRec* newRec = (Struct_141184640_newRec*)(*(void* (**)(void*, unsigned int, int))(*(char**)owner + 0x50))(owner, 0x70, 0);  // src: GUESS (low)
         if (newRec) {
             ((void (*)(void*))GString_ctor_fc9d0)(newRec);

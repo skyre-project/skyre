@@ -14,11 +14,11 @@ extern "C" char* sub_14139f910(Struct_141328320* self, char flags) {
     typedef void (*Fn1)(void*);
     typedef void (*FnDel)(void*, unsigned int);
     self->unk00 = bnet_Wallet_ListWalletsRequest_Base_vftable;
-    Fn1 releaseFn = *(Fn1*)&self->unk23030;
+    Fn1 releaseFn = *(Fn1*)&self->callbackDeleter;
     if (releaseFn)
-        releaseFn(self->unk23028);
-    self->unk23028 = 0;
-    bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        releaseFn(self->callback);
+    self->callback = 0;
+    bnet_TextBuffers_Clear((void**)&self->jsonWriter);
     bnet_Request_dtor_283c0((char*)self);
     if (flags & 1)
         ((FnDel)operator_delete_sized)(self, 0x23040);

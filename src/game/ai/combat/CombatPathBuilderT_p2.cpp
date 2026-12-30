@@ -585,7 +585,7 @@ void* CombatPathBuilderT::CreateSearch_CombatPathBuilderOpen_CombatPathingGoalPo
         if (!((CombatPathingRequest*)search->request)->SetupSearch((CombatNavmeshSearch*)search))
             search->state = 2;
         *(int*)&((Struct_140894790_search*)search)->targetX = ((Struct_140894790_unk168*)search->request)->targetX;
-        *(int*)&search->unk1EC = ((Struct_140894790_unk168*)search->request)->targetY;
+        *(int*)&search->targetY = ((Struct_140894790_unk168*)search->request)->targetY;
         *(int*)&((Struct_140894790_search*)search)->targetZ = ((Struct_140894790_unk168*)search->request)->targetZ;
         *(int*)&search->unk1F4 = ((Struct_140894790_unk168*)search->request)->unk58;
         *(int*)&((Struct_140894790_search*)search)->unk1F8 = ((Struct_140894790_unk168*)search->request)->unk5C;

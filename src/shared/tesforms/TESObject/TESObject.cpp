@@ -206,56 +206,56 @@ void TESObject::UnClone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
         return;
     Struct_14021eab0* listHdr = (Struct_14021eab0*)&base->unk30;  // list header: {+0 head, +8 self, +0x10 mark, +0x18 free, ...}  // src: GUESS (medium)
     Struct_140218000* cur;  // src: GUESS (low) [retyped cur -> Struct_140218000: GUESS (confidence: low), read off the code]
-    if (listHdr->unk30 != 0) {
+    if (listHdr->count != 0) {
         do {
-            NiPointer_Release_9adc0((char**)listHdr->unk28);
-            *(long long*)&listHdr->unk28 += 8;
-            Struct_140218000* head = listHdr->unk00;  // src: GUESS (medium)
+            NiPointer_Release_9adc0((char**)listHdr->readCursor);
+            *(long long*)&listHdr->readCursor += 8;
+            Struct_140218000* head = listHdr->headBlock;  // src: GUESS (medium)
             char* lim = (char*)&head->unk80;  // src: GUESS (medium)
-            if ((unsigned long long)listHdr->unk28 >= (unsigned long long)lim) {
+            if ((unsigned long long)listHdr->readCursor >= (unsigned long long)lim) {
                 cur = *(Struct_140218000**)lim;
-                if ((char*)head == (char*)listHdr->unk10) {
+                if ((char*)head == (char*)listHdr->tailBlock) {
                     listHdr->unk20 = 0;
-                    listHdr->unk28 = 0;
-                    listHdr->unk08 = listHdr;
-                    listHdr->unk10 = 0;
+                    listHdr->readCursor = 0;
+                    listHdr->tailLink = listHdr;
+                    listHdr->tailBlock = 0;
                 } else {
-                    listHdr->unk28 = cur;
+                    listHdr->readCursor = cur;
                 }
                 Free_e3eb0(listHdr, head);
-                listHdr->unk00 = cur;
+                listHdr->headBlock = cur;
             } else {
                 cur = head;
             }
-        } while ((listHdr->unk30)-- != 1);
+        } while ((listHdr->count)-- != 1);
     } else {
-        cur = listHdr->unk00;
+        cur = listHdr->headBlock;
     }
     while (cur) {
         Struct_140218000* nxt = cur->unk80;  // src: GUESS (medium)
-        if ((char*)cur == (char*)listHdr->unk10) {
+        if ((char*)cur == (char*)listHdr->tailBlock) {
             listHdr->unk20 = 0;
-            listHdr->unk28 = 0;
-            listHdr->unk08 = listHdr;
-            listHdr->unk10 = 0;
+            listHdr->readCursor = 0;
+            listHdr->tailLink = listHdr;
+            listHdr->tailBlock = 0;
         } else {
-            listHdr->unk28 = nxt;
+            listHdr->readCursor = nxt;
         }
         Free_e3eb0(listHdr, cur);
-        listHdr->unk00 = nxt;
+        listHdr->headBlock = nxt;
         cur = nxt;
     }
-    listHdr->unk08 = listHdr;
-    listHdr->unk10 = 0;
+    listHdr->tailLink = listHdr;
+    listHdr->tailBlock = 0;
     listHdr->unk20 = 0;
-    listHdr->unk28 = 0;
-    if (listHdr->unk18) {
+    listHdr->readCursor = 0;
+    if (listHdr->freeBlocks) {
         Struct_140218000* node;  // src: GUESS (low)
         do {
-            node = listHdr->unk18;
+            node = listHdr->freeBlocks;
             Struct_140218000* nxt = node->unk80;  // src: GUESS (medium)
             Free_e3eb0(listHdr, node);
-            listHdr->unk18 = nxt;
+            listHdr->freeBlocks = nxt;
             node = nxt;
         } while (node);
     }

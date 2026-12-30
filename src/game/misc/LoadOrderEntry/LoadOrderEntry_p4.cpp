@@ -167,7 +167,7 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
     BaseGuard bg((char*)this, parent, (const float*)&tmp);  // src: GUESS (low)
 
     *(void***)this = vtbl_141b5a690;
-    this->unkB0 = 0;
+    this->highlightTexture = 0;
     this->unkB8 = 0;
     this->unkC0 = 0;
     this->unkC8 = 0;
@@ -181,9 +181,9 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
     Opaque_141600de0_rawMem* rawMem = (Opaque_141600de0_rawMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x170, 0, false);  // src: GUESS (medium) 0x170 allocation
     Struct_141600de0_entry* entry = (Struct_141600de0_entry*)(rawMem ? MarketplaceContent_ctor((char*)rawMem, name) : nullptr);  // src: GUESS (low)
 
-    *(char**)&this->unkA0 = (char*)entry;
-    this->unkA8 = 1;
-    this->unk98 = 0;
+    *(char**)&this->content = (char*)entry;
+    this->ownsContent = 1;
+    this->isHighlighted = 0;
 
     Str sizeStr;  // src: GUESS (low) formatted size text
     *(__m128i*)&sizeStr.size = _mm_load_si128(&kInt4_0_0_f_0);
@@ -199,12 +199,12 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
     this->right = 1855.0f;
     this->bottom = 260.0f;
 
-    const Struct_1415fff20* namePtr = this->unkA0;  // src: GUESS (medium)
+    const Struct_1415fff20* namePtr = this->content;  // src: GUESS (medium)
     if ((u64)namePtr->unk18 >= 0x10) {
         namePtr = namePtr->unk00;
     }
-    UIComponent_SetLabelText((char*)this->unk58, (const char*)namePtr);
-    UI_Text_SetText((char*)this->unk60, &sizeStr);
+    UIComponent_SetLabelText((char*)this->titleText, (const char*)namePtr);
+    UI_Text_SetText((char*)this->sizeText, &sizeStr);
 
     Str Src;  // src: GUESS (low) joined id string
     *(__m128i*)&Src.size = _mm_load_si128(&kInt4_0_0_f_0);
@@ -220,7 +220,7 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
     std_string_append_14530((u64*)&Src, idStr, idLen);
     std_string_append_14530((u64*)&Src, str_Space_4, 1);
 
-    Rec_ctor_e7ac0(&tmp.r, (const Rec*)&this->unkA0->unk90);
+    Rec_ctor_e7ac0(&tmp.r, (const Rec*)&this->content->unk90);
     const char* altStr = str_Empty_19;  // src: GUESS (low)
     if (tmp.r.p1) {
         altStr = tmp.r.p1;
@@ -232,10 +232,10 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
     FreeBlockAndNull_Member08((char*)&tmp);
 
     std_string_append_14530((u64*)&Src, str_Char29, 1);
-    UI_Text_SetText((char*)this->unk68, &Src);
+    UI_Text_SetText((char*)this->versionText, &Src);
 
     const char* tagStr = (const char*)StringInternMap_GetOrInsert(str_CreationsNoDescriptionLO);  // src: GUESS (low)
-    UIComponent_SetLabelText((char*)this->unk70, tagStr);
+    UIComponent_SetLabelText((char*)this->descriptionText, tagStr);
 
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -248,7 +248,7 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
     } else {
         child1 = nullptr;
     }
-    this->unk90 = child1;
+    this->highlightImage = child1;
 
     UIMenuListNode* node1 = (UIMenuListNode*)g_pListNode_2;  // src: GUESS (low) list walk
     UIImageTextureSlot* found1 = nullptr;  // src: GUESS (low)
@@ -260,7 +260,7 @@ LoadOrderEntry* LoadOrderEntry::Construct_141600de0(void* parent /* src: GUESS (
         found1 = node1->data;
     }
 label_21:
-    child1->unkB0 = found1;
+    child1->picture = found1;
     float defA = kFloat_50;  // src: GUESS (low)
     float xVal = defA;  // src: GUESS (low)
     float yVal = defA;  // src: GUESS (low)
@@ -273,20 +273,20 @@ label_21:
     tmp.s.f2 = yVal;
     child1->vf8(&tmp);
 
-    ((Struct_141600de0_unk90*)this->unk90)->unk59 = 1;
-    uint32_t* words1 = (uint32_t*)this->unk90;  // src: GUESS (low)
+    ((Struct_141600de0_unk90*)this->highlightImage)->unk59 = 1;
+    uint32_t* words1 = (uint32_t*)this->highlightImage;  // src: GUESS (low)
     words1[0x1c] = 0x3e99999a;
     words1[0x1e] = 0x3e99999a;
     words1[0x20] = 0x3e99999a;
     words1[0x22] = 0x3e99999a;
-    uint32_t* words2 = (uint32_t*)this->unk90;  // src: GUESS (low)
+    uint32_t* words2 = (uint32_t*)this->highlightImage;  // src: GUESS (low)
     words2[0x1b] = 0x41a00000;
     words2[0x1d] = 0x41a00000;
     words2[0x1f] = 0x41a00000;
     words2[0x21] = 0x41a00000;
 
     tmp.f = kVec4_0_0_1855_260;
-    UI_image3* child1Alias = (UI_image3*)this->unk90;  // src: GUESS (low)
+    UI_image3* child1Alias = (UI_image3*)this->highlightImage;  // src: GUESS (low)
     if (*(void***)child1Alias == vtbl_141b59880) {
         *(u64*)&child1Alias->left = 0;
         child1Alias->right = 1855.0f;
@@ -306,7 +306,7 @@ label_21:
     } else {
         child2 = nullptr;
     }
-    this->unk78 = child2;
+    this->previewImage = child2;
 
     UIMenuListNode* node2 = (UIMenuListNode*)g_pListNode_2;  // src: GUESS (low) list walk
     UIImageTextureSlot* found2 = nullptr;  // src: GUESS (low)
@@ -318,7 +318,7 @@ label_21:
         found2 = node2->data;
     }
 label_35:
-    child2->unkB0 = found2;
+    child2->picture = found2;
     float defB = defA;  // src: GUESS (low)
     if (found2) {
         defB = found2->height;
@@ -330,7 +330,7 @@ label_35:
     child2->vf8(&tmp);
 
     tmp.f = kVec4_5_0_467_260;
-    UI_image* child2Alias = this->unk78;  // src: GUESS (low)
+    UI_image* child2Alias = this->previewImage;  // src: GUESS (low)
     if (*(void***)child2Alias == vtbl_141b59880) {
         *(u64*)&child2Alias->left = 0x40a00000ULL;
         child2Alias->right = 467.0f;

@@ -105,7 +105,7 @@ extern "C" GFxASCharacter* sub_140d62470(GFxSprite* self, float* point /* src: G
     unsigned char buffer[64];
     Arr maskArray;
 
-    if ((self->unkE8 >> 11 & 1) != 0)
+    if ((self->stateFlags >> 11 & 1) != 0)
         return nullptr;
     if (!(*(VfB*)(*(char**)self + 0x20))(self) && !self->pHitAreaHolder)
         return nullptr;

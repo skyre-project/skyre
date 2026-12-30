@@ -129,7 +129,7 @@ void UI_MarkdownText::sub_14160e910() {
 void UI_MarkdownText::sub_14160e9b0(Opaque_14160e9b0_context* context /* src: GUESS (medium) */) {
     SKD_FN(14160e9b0);
     UI_MarkdownText* self /* src: GUESS (high) */ = this;
-    *(void**)&self->unk20 = context;
+    *(void**)&self->viewport = context;
     size_t count = (Elem58_14160e9b0*)self->unk60 - (Elem58_14160e9b0*)self->unk58;  // src: GUESS (medium)
     for (size_t i = 0; i < count; ++i) {  // src: GUESS (medium)
         Elem58_14160e9b0* elem = &((Elem58_14160e9b0*)self->unk58)[i];  // src: GUESS (medium)
