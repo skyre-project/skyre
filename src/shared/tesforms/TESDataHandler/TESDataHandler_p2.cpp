@@ -2377,7 +2377,7 @@ char TESDataHandler::UpdateReferenceTile(TESObjectCELL* form /* src: GUESS (medi
         if (!tile) {
             // Factory creation is skipped while the thread-local guard is set.
             ModuleTlsBlock* tlsData = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-            if ((char)tlsData->constructingObject == 0)
+            if ((char)tlsData->saveLoad == 0)
                 tile = (TESObjectCELL*)this->NewCell((Opaque_1401bab60_form*)str_Empty_19, tileX, tileY, owner);  // src: GUESS (low)
         }
         result = (char*)tile;

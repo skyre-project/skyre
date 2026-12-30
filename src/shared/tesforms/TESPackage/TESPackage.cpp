@@ -774,7 +774,7 @@ void TESPackage::InitializeData() {
     this->packData.packType = 0xFF;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     // Gate: only set pack type 0x12 when the thread-local flag at +0x5D8 is clear
-    if (!tls->constructingObject)
+    if (!tls->saveLoad)
         this->SetPackType(0x12);
     bool result = ((bool (*)(char* a, char* b))TESDataHandler_IsFormIDCreated)((char*)g_pTESDataHandler, (char*)(unsigned long long)this->formID);  // src: GUESS (medium)
     if (result)

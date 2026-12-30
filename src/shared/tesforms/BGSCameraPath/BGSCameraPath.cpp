@@ -270,7 +270,7 @@ void* BGSCameraPath::Destruct() {
     SKD_FN(140315f30);
     *(char**)this = BGSCameraPath_vftable;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium) thread-local base
-    if (tls->constructingObject) {
+    if (tls->saveLoad) {
         if ((unsigned char)(this->formFlags >> 3) & 1) {
             BGSCameraPath* parentPath = this->parentPath;  // src: GUESS (medium) parent path being detached
             if (parentPath)
@@ -338,7 +338,7 @@ void BGSCameraPath::ClearData() {
     SKD_FN(140316130);
     EhGuard g{((char*)this)};  // src: GUESS (low) exception-guard object
     ModuleTlsBlock** tlsArr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS slot array
-    if (tlsArr[g_tls_index]->constructingObject) {
+    if (tlsArr[g_tls_index]->saveLoad) {
         if ((this->formFlags >> 3) & 1) {
             BGSCameraPath* parent = this->parentPath;  // src: GUESS (medium) parent path, passed to hook
             if (parent)

@@ -419,7 +419,7 @@ namespace {
 // Struct_140674b90_tls: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140674b90_tls {
     unsigned char _pad_0[0x5D8];
-    signed char constructingObject;                 // 5D8  // src: LE_MAP (TESDataHandler::bConstructingObject)
+    signed char saveLoad;                 // 5D8  // src: FO4_PDB (TESDataHandler::bSaveLoad)
 };
 static_assert(sizeof(Struct_140674b90_tls) == 0x5D9, "Struct_140674b90_tls layout");
 }

@@ -180,7 +180,7 @@ namespace {
 // Struct_1401fbec0_tlsBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401fbec0_tlsBase_2 {
     unsigned char _pad_0[0x5D8];
-    unsigned char constructingObject[0x8];  // 5D8  // src: LE_MAP (TESDataHandler::bConstructingObject)
+    unsigned char saveLoad[0x8];  // 5D8  // src: FO4_PDB (TESDataHandler::bSaveLoad)
 };
 static_assert(sizeof(Struct_1401fbec0_tlsBase_2) == 0x5E0, "Struct_1401fbec0_tlsBase_2 layout");
 }
@@ -451,7 +451,7 @@ unsigned* BGSConstructFormsInAllFilesMap::ConstructForms(bool enable /* src: GUE
         callArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         arr += 0x18;
     } while (--loopCount);
-    Struct_1401fbec0_tlsSaved* tlsSaved = (Struct_1401fbec0_tlsSaved*)((Struct_1401fbec0_tlsBase_2*)tlsBase)->constructingObject;  // src: GUESS (low) (TLS byte, set to 1 while iterating)
+    Struct_1401fbec0_tlsSaved* tlsSaved = (Struct_1401fbec0_tlsSaved*)((Struct_1401fbec0_tlsBase_2*)tlsBase)->saveLoad;  // src: GUESS (low) (TLS byte, set to 1 while iterating)
     Struct_1401fbec0_tlsSaved* savedSlot = tlsSaved;  // src: GUESS (low)
     unsigned char savedByte = tlsSaved->unk00;  // src: GUESS (low)
     tlsSaved->unk00 = 1;

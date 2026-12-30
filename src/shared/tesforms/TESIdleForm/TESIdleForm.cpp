@@ -258,7 +258,7 @@ void** TESIdleForm::ReleaseMembers() {
     SKD_FN(1403b6a20);
     (*(void**)this) = TESIdleForm_vftable;
     ModuleTlsBlock* threadLocals = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low) thread-local block
-    if (threadLocals->constructingObject) {
+    if (threadLocals->saveLoad) {
         if ((unsigned char)(this->formFlags >> 3) & 1) {
             TESIdleForm* parent = this->parentIdle;  // src: GUESS (low)
             if (parent)
@@ -340,7 +340,7 @@ void TESIdleForm::InitializeData() {
 void TESIdleForm::ClearData() {
     SKD_FN(1403b6c80);
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    if (tls->constructingObject) {
+    if (tls->saveLoad) {
         if ((this->formFlags >> 3) & 1) {
             TESIdleForm* parent = this->parentIdle;  // src: GUESS (medium)
             if (parent)

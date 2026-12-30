@@ -754,7 +754,7 @@ char TESSpellList::AddSpellOrShoutForm(void* form /* src: GUESS (medium) */) {
     SKD_FN(1401f1ab0);
     // per-thread flag at +0x5d8 short-circuits the casts below
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium)
-    if (tls->constructingObject) {
+    if (tls->saveLoad) {
         ::TESSpellList_AddSpell(this, form);
         return 1;
     }

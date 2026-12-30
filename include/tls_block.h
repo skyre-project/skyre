@@ -13,7 +13,7 @@
 struct ModuleTlsBlock {
     unsigned char _pad_0[0x5D4];
     unsigned int textureReadLevel;                // 5D4  // src: LE_MAP (ModelLoader::eTextureReadLevel)
-    unsigned char constructingObject;               // 5D8  // src: LE_MAP (TESDataHandler::bConstructingObject)
+    unsigned char saveLoad;               // 5D8  // src: FO4_PDB (TESDataHandler::bSaveLoad)
     unsigned char _pad_5D9[0x17];
     void* backgroundLoading3D;                       // 5F0  // src: LE_MAP (TESObjectREFR::pBackgroundLoading3D)
     void* backgroundLoadingRef;                       // 5F8  // src: LE_MAP (TESObjectREFR::pBackgroundLoadingRef)
@@ -21,16 +21,16 @@ struct ModuleTlsBlock {
     unsigned char _pad_601[0x7];
     void* lastRefSearchScript;                       // 608  // src: LE_MAP (Script::pLastRefSearchScript)
     unsigned char _pad_610[0x4];
-    int unk614;                         // 614
+    int lastVarSearchID;                         // 614  // src: FO4_PDB (ScriptLocals::iLastVarSearchID)
     unsigned char _pad_618[0x8];
     void* scopeQuest;                       // 620  // src: LE_MAP (Script::pScopeQuest)
     unsigned char _pad_628[0x8];
-    void* unk630;                       // 630
-    void* unk638;                       // 638
+    void* lastVar;                       // 630  // src: FO4_PDB (ScriptLocals::pLastVar)
+    void* lastVarSearchScriptLocals;                       // 638  // src: FO4_PDB (ScriptLocals::pLastVarSearchScriptLocals)
     void* scopePackageDataList;                       // 640  // src: LE_MAP (Script::pScopePackageDataList)
     void* scopeActor;                       // 648  // src: LE_MAP (Script::pScopeActor)
     unsigned char _pad_650[0x8];
-    long long unk658;                   // 658
+    long long crimeVictim;                   // 658  // src: FO4_PDB (Script::pCrimeVictim)
     unsigned char _pad_660[0x10];
     unsigned int threadSpecificFlags;                // 670  // src: LE_MAP (BGSSaveLoadGame::iThreadSpecificFlags)
     unsigned char _pad_674[0x4];
@@ -67,7 +67,7 @@ struct ModuleTlsBlock {
 };
 static_assert(offsetof(ModuleTlsBlock, textureReadLevel) == 0x5D4, "ModuleTlsBlock layout");
 static_assert(offsetof(ModuleTlsBlock, systemOutput) == 0x600, "ModuleTlsBlock layout");
-static_assert(offsetof(ModuleTlsBlock, unk658) == 0x658, "ModuleTlsBlock layout");
+static_assert(offsetof(ModuleTlsBlock, crimeVictim) == 0x658, "ModuleTlsBlock layout");
 static_assert(offsetof(ModuleTlsBlock, currentThread) == 0x6A0, "ModuleTlsBlock layout");
 static_assert(offsetof(ModuleTlsBlock, threadScrapHeap) == 0x6C0, "ModuleTlsBlock layout");
 static_assert(offsetof(ModuleTlsBlock, memContext) == 0x768, "ModuleTlsBlock layout");

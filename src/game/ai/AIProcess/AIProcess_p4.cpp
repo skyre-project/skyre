@@ -405,7 +405,7 @@ void AIProcess::ProcessPendingPackage(Actor* actor /* src: GUESS (medium) */) {
                     if ((((Struct_140718750_pkgState_2*)pkgState)->warningTimer) > 0.0f)
                         goto done;
                     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-                    tlsBlock->unk658 = 0;
+                    tlsBlock->crimeVictim = 0;
                     actor->StopCurrentDialogue();
                     // sub_1406f0a20 = AIProcess::SetupSpecialIdle
                     this->SetupSpecialIdle(actor, 0x60u, 0LL, 1, 0, 0LL);
