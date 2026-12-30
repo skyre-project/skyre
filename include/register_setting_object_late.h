@@ -17,12 +17,12 @@ extern "C" Registry* GameSettingCollection_GetSingleton();  // 1401499e0: single
 extern "C" int atexit(void (*)(void));
 
 // Per-thread tag word living at module-TLS +0x768; defined once (selectany) in this header.
-extern "C" __declspec(thread) unsigned g_m7dTlsTag768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope {
     unsigned saved;
-    explicit TagScope(unsigned t) : saved(g_m7dTlsTag768) { g_m7dTlsTag768 = t; }
-    ~TagScope() { g_m7dTlsTag768 = saved; }
+    explicit TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    ~TagScope() { tls_memContext = saved; }
 };
 
 // One thunk: FN registers descriptor DESC (vtable-ish object) and schedules DTOR at exit.

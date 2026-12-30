@@ -17,7 +17,7 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" volatile unsigned int DAT_14333b050;
 extern "C" volatile long DAT_14333b054;
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 
 struct Node {
@@ -29,11 +29,11 @@ struct Node {
 
 struct TagScope {
     unsigned int prev;
-    __forceinline TagScope(unsigned int tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 

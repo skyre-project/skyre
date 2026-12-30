@@ -536,8 +536,8 @@ extern "C" void* RTDynamicCast_a97da(void* obj, long zero, void* from_td, void* 
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e4ce8[];
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned char boot_tls5d9;
-extern "C" __declspec(thread) unsigned char boot_tls5da;
+extern "C" __declspec(thread) unsigned char tls_hotLoading;
+extern "C" __declspec(thread) unsigned char tls_landscapeHotLoaded;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420e2358[];
 extern "C" void* DAT_1431def00;
@@ -600,11 +600,11 @@ extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 namespace {
 struct TagScope_1402ad4b0 {
     unsigned old;
-    __forceinline TagScope_1402ad4b0(unsigned tag) noexcept : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1402ad4b0(unsigned tag) noexcept : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1402ad4b0() noexcept {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -873,21 +873,21 @@ TESForm* TESObjectLAND::CreateDuplicateForm(bool unusedArg /* src: GUESS (high) 
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1402a9170 -- TESObjectLAND::Load: parse the LAND record sub-records (DATA flags, VHGT heights, VNML normals, VCLR colours,
 // BTXT/ATXT/VTXT texture layers, MPCD cached data) into the loaded-data block at land+0x40. Based on the earlier one-shot
-// draft, re-verified against the asm: alloc tag 0x6c held, TLS bytes +0x5d9 (read) / +0x5da (set) are boot_tls5d9 / boot_tls5da.
+// draft, re-verified against the asm: alloc tag 0x6c held, TLS bytes +0x5d9 (read) / +0x5da (set) are tls_hotLoading / tls_landscapeHotLoaded.
 bool TESObjectLAND::Load(TESFile* mod) {
     SKD_FN(1402a9170);
-    unsigned oldTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x6C;
+    unsigned oldTag = tls_memContext;
+    tls_memContext = 0x6C;
 
     if ((unsigned char)mod->GetTESForm() != 0x48) {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
         return false;
     }
 
     TESForm_LoadForm((char*)this, (char*)mod);
     int textureLayer = -1;
     int quadrant = -1;
-    unsigned char v9 = boot_tls5d9;
+    unsigned char v9 = tls_hotLoading;
     bool hasLandscape = false;
     if ((TESFile_GetActive((char*)mod) || TESObjectCELL_GetLoadingTempData() || v9 != 0) && (*(unsigned int*)((char*)this + offsetof(TESObjectLAND, data.flags)) & 0x400) == 0) {
         hasLandscape = true;
@@ -1060,8 +1060,8 @@ bool TESObjectLAND::Load(TESFile* mod) {
             }
             this->data.flags = flags;
         } else if (chunkType == 0x4443504D) {  // MPCD
-            unsigned oldTag2 = core1_tlsAllocTag;
-            core1_tlsAllocTag = 0x39;
+            unsigned oldTag2 = tls_memContext;
+            tls_memContext = 0x39;
             if (hasLandscape) {
                 unsigned moppSize = mod->actualChunkSize;
                 if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
@@ -1080,9 +1080,9 @@ bool TESObjectLAND::Load(TESFile* mod) {
                 }
                 ScrapHeap* heap2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
                 heap2->Deallocate((u64)moppBuffer);
-                core1_tlsAllocTag = oldTag2;
+                tls_memContext = oldTag2;
             } else {
-                core1_tlsAllocTag = oldTag2;
+                tls_memContext = oldTag2;
             }
         } else if (chunkType == 0x4C4D4E56) {  // VNML
             if (hasLandscape && ((*(unsigned char*)&this->data.flags) & 1) != 0) {
@@ -1120,7 +1120,7 @@ bool TESObjectLAND::Load(TESFile* mod) {
     if (needsAdjust || v9 != 0) {
         this->AdjustTextureArrays();
         if (v9 != 0) {
-            boot_tls5da = 1;
+            tls_landscapeHotLoaded = 1;
         }
     }
 
@@ -1131,7 +1131,7 @@ bool TESObjectLAND::Load(TESFile* mod) {
     }
 
     TESForm_SetInitialized((char*)this, 1);
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return true;
 }
 
@@ -1300,8 +1300,8 @@ namespace {
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 const unsigned kLandTag = 0x6C;
 const unsigned kHidden = 1 << 0;
@@ -2196,7 +2196,7 @@ void TESObjectLAND::InitDistantTextureBlending() {
 unsigned char TESObjectLAND::InitLandscape() {
     SKD_FN(1402b3380);
     // Allocation tag 0x6c is held for the whole routine and restored at the end.
-    unsigned* tag = &core1_tlsAllocTag;
+    unsigned* tag = &tls_memContext;
     unsigned saved = *tag;
     *tag = 0x6c;
 

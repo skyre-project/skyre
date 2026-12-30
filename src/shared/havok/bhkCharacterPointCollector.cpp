@@ -161,7 +161,7 @@ static_assert(sizeof(Struct_1410dd460_arr) == 0x18, "Struct_1410dd460_arr layout
 extern "C" char DAT_141a96730[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTAlignedHeapArrayAllocatorBase_ctor(char* a);  // 140ce1230
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 extern "C" void BSTArrayBase_dtor_e0ca0(void* count);  // 140ce0ca0
 extern "C" void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* arr);  // 140ce1470
@@ -228,7 +228,7 @@ struct HitArray {  // BSTArray: +0 data, +8 capacity, +0x10 size
 struct TagScope_1410ddf30 {
     unsigned* slot;  // src: GUESS (medium)
     unsigned saved;  // src: GUESS (medium)
-    __forceinline TagScope_1410ddf30(unsigned tag /* src: GUESS (high) */) : slot(&core1_tlsAllocTag), saved(core1_tlsAllocTag) { *slot = tag; }
+    __forceinline TagScope_1410ddf30(unsigned tag /* src: GUESS (high) */) : slot(&tls_memContext), saved(tls_memContext) { *slot = tag; }
     __forceinline ~TagScope_1410ddf30() { *slot = saved; }
 };
 struct BaseDtor {
@@ -267,7 +267,7 @@ bhkCharacterPointCollector* bhkCharacterPointCollector::Construct(bhkCharacterPo
 void* bhkCharacterPointCollector::Destruct() {
     SKD_FN(1410dd460);
     (*(void**)this) = bhkCharacterPointCollector_vftable;
-    unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (medium) (TLS alloc tag pointer)
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium) (TLS alloc tag pointer)
     unsigned saved = *tag;  // src: GUESS (medium) (previous tag, restored below)
     *tag = 0x37;  // tag used while the array storage is released
     Struct_1410dd460_arr* arr = (Struct_1410dd460_arr*)&this->collisions;  // src: GUESS (medium) (point-collector entry array: data +0, count +0x10)
@@ -388,8 +388,8 @@ long long bhkCharacterPointCollector::ProcessContactEvents() {
 unsigned bhkCharacterPointCollector::filterOutEdgeHits() {
     SKD_FN(1410ddad0);
 
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high) returned as old tag
-    core1_tlsAllocTag = 0x37;
+    unsigned oldTag = tls_memContext;  // src: GUESS (high) returned as old tag
+    tls_memContext = 0x37;
     int lastIdx = this->hits.size - 1;  // src: GUESS (medium) count - 1
     s64 loopCount = lastIdx;  // src: GUESS (medium) outer iterations
     if (lastIdx > 0) {
@@ -480,7 +480,7 @@ unsigned bhkCharacterPointCollector::filterOutEdgeHits() {
             } while (cnt2);
         }
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return oldTag;  // src: GUESS (low)
 }
 

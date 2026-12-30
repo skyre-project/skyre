@@ -26,7 +26,7 @@ void* BSFaceGenKeyframeMultiple::Destruct() {
     SKD_FN(140431310);
     (*(void**)this) = BSFaceGenKeyframeMultiple_vftable;
     {
-        TagScope_140431310 tag(&core1_tlsAllocTag, 0x54);  // src: GUESS (medium) (scoped alloc tag for the free below)
+        TagScope_140431310 tag(&tls_memContext, 0x54);  // src: GUESS (medium) (scoped alloc tag for the free below)
         // count is uint32_t in the header; the original test is a 32-bit nonzero check, kept as-is
         if (this->count) {
             void* values = this->values;

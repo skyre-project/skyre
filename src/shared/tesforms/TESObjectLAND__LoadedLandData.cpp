@@ -80,12 +80,12 @@ extern "C" const char* DAT_14207b810;
 extern "C" const char* DAT_14207b828;
 extern "C" float DAT_14207b868;
 extern "C" char DAT_14181fe60[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 __forceinline void* mmAlloc(unsigned long long size) {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -298,8 +298,8 @@ void TESObjectLAND__LoadedLandData::InitSDM() {
 // static
 void TESObjectLAND__LoadedLandData::Release(Struct_1402b4ad0* record) {
     SKD_FN(1402b4ad0);
-    unsigned previousTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = kCellDataTag;
+    unsigned previousTag = tls_memContext;
+    tls_memContext = kCellDataTag;
     if (record) {
         spinlock::Lock(&g_TESObjectLAND_GetPooledLoadedData_data);
         if (g_TESObjectLAND_LoadedLandData_count + g_TESObjectLAND_LoadedLandData_count_2 < kMaxRecords)
@@ -309,5 +309,5 @@ void TESObjectLAND__LoadedLandData::Release(Struct_1402b4ad0* record) {
         --g_TESObjectLAND_LoadedLandData_count_2;
         spinlock::Unlock(&g_TESObjectLAND_GetPooledLoadedData_data);
     }
-    core1_tlsAllocTag = previousTag;
+    tls_memContext = previousTag;
 }

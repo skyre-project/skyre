@@ -20,16 +20,16 @@ void MemoryManager_AutoScrapBuffer_dtor(void* p);
 void BSNavmesh_Read(void* navmesh, void* stream);
 void BSNavmeshInfo_SetNavMesh(void* info, void* navmesh);
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // retail module TLS +0x768
 namespace {
 struct TagScope {
     unsigned saved;
     explicit TagScope(unsigned v) {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        saved = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    ~TagScope() { tls_memContext = saved; }
 };
 struct Scrap {
     char* p;

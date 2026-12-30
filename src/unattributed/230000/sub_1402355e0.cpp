@@ -87,7 +87,7 @@ extern "C" char desc_1420de2c8[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_14369ac98[];
 extern "C" char DAT_1417f4248[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 inline void* AllocN(unsigned long long size) {
@@ -102,8 +102,8 @@ inline char* AsAmmo(void* obj) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GUESS (medium) */, TESNPC* actor /* src: GUESS (low) */, TESObjectWEAP* weapon /* src: GUESS (medium) */) {
-    unsigned savedTag /* src: GUESS (high) */ = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x62;
+    unsigned savedTag /* src: GUESS (high) */ = tls_memContext;
+    tls_memContext = 0x62;
     ActorAmmoRecord* outEntry /* src: GUESS (high) */ = nullptr;
     if (weapon) {
         float bestScore /* src: GUESS (medium) */ = *(float*)kFloat_NegMax;
@@ -270,6 +270,6 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
             outEntry->countDelta = cnt;
         }
     }
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return outEntry;  // src: GUESS (low)
 }

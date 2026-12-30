@@ -9,12 +9,12 @@ struct CombatBehaviorThread;
 struct CombatBehaviorTreeNode;
 
 namespace {
-// Struct_1408b2560_tls_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b2560_tls_6a0 {
+// Struct_1408b2560_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408b2560_currentThread {
     unsigned char _pad_0[0x150];
     unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
 };
-static_assert(sizeof(Struct_1408b2560_tls_6a0) == 0x154, "Struct_1408b2560_tls_6a0 layout");
+static_assert(sizeof(Struct_1408b2560_currentThread) == 0x154, "Struct_1408b2560_currentThread layout");
 }
 
 namespace {
@@ -31,7 +31,7 @@ struct Struct_1408b2560_node {
 static_assert(sizeof(Struct_1408b2560_node) == 0x20, "Struct_1408b2560_node layout");
 }
 
-extern "C" __declspec(thread) char* tls_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" float DAT_14324430c;
 
 extern "C" long long CombatBehavior_StartChildThread(void* self, void* context, unsigned int index, char flag);  // 14086d870
@@ -42,7 +42,7 @@ extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 
 extern "C" void sub_1408b2560(Struct_1408b2560_node* node /* src: GUESS (medium) */) {
-    Struct_140882010* threadCtx = (Struct_140882010*)tls_6a0;  // src: GUESS (medium) (TLS thread context)
+    Struct_140882010* threadCtx = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium) (TLS thread context)
     Struct_14086d870* owner = (Struct_14086d870*)node->childThread;  // src: GUESS (medium) (owner object of the node)
     CombatBehaviorTreeNode* tlsChild = (CombatBehaviorTreeNode*)threadCtx->unk138;  // src: GUESS (low) (child pointer from TLS context)
     if ((owner->unk138) == 0) {
@@ -62,7 +62,7 @@ extern "C" void sub_1408b2560(Struct_1408b2560_node* node /* src: GUESS (medium)
         }
         if (childState == 1) {
             CombatBehaviorThread_SetStatus(threadCtx, (char*)(uintptr_t)childState);
-            threadCtx = (Struct_140882010*)tls_6a0;
+            threadCtx = (Struct_140882010*)tls_currentThread;
         }
         CombatBehaviorThread_Ascend(threadCtx);
         return;
@@ -80,6 +80,6 @@ extern "C" void sub_1408b2560(Struct_1408b2560_node* node /* src: GUESS (medium)
         Struct_14086d870* ownerRef = (Struct_14086d870*)node->childThread;  // src: GUESS (medium) (owner re-read before deactivate)
         node->currentChild = found;
         CombatBehaviorThread_Abort(ownerRef);
-        ((Struct_1408b2560_tls_6a0*)tls_6a0)->flags |= 1u;
+        ((Struct_1408b2560_currentThread*)tls_currentThread)->flags |= 1u;
     }
 }

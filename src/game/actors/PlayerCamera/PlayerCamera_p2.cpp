@@ -655,12 +655,12 @@ struct TargetPointer {
 
 __forceinline void MoveBodyTo(bhkRigidBody* const& body, const clib::NiPoint3& place) {
     const float kToHavok = 0.0142875f;
-    const unsigned int oldTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = kHavokTag;
+    const unsigned int oldTag = tls_memContext;
+    tls_memContext = kHavokTag;
     alignas(16) float position[4] = {place.x * kToHavok, place.y * kToHavok, place.z * kToHavok, 0.0f};
     body->SetPosition(position);
     body->SetLinearVelocity(kVec4_Zero_copy2);
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
 }
 
 }  // namespace camera_body
@@ -671,8 +671,8 @@ __forceinline void MoveBodyTo(bhkRigidBody* const& body, const clib::NiPoint3& p
 unsigned PlayerCamera::EnsureRigidBody() {
     SKD_FN(1408fad00);
     using namespace camera_body;
-    const unsigned int oldTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = kHavokTag;
+    const unsigned int oldTag = tls_memContext;
+    tls_memContext = kHavokTag;
     if (!this->rigidBody) {
         bhkSphereShape* const sphere = NewSphereShape();
         struct {
@@ -700,7 +700,7 @@ unsigned PlayerCamera::EnsureRigidBody() {
         TESObjectCELL* const cell = target.isFound ? target.reference->parentCell : nullptr;
         if (cell) this->rigidBody->MoveToWorld(cell->GetbhkWorld());
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return oldTag;
 }
 

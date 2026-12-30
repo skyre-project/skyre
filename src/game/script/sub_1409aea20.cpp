@@ -36,7 +36,7 @@ extern "C" long long SkyrimScript_Internal_CallbackList_RemoveEvent(SkyrimScript
 extern "C" long long BSTHashMap_erase(void* self, BSAnimationGraphEvent* keyPtr);  // 1409b2150
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 struct TagScope {

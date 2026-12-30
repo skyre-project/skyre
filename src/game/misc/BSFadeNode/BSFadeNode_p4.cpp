@@ -27,7 +27,7 @@ extern "C" char DAT_1433d49d8[];
 extern "C" char DAT_143698b88[];
 extern "C" char DAT_143698bd8[];
 extern "C" char DAT_1436991c8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct RefObj {
@@ -140,7 +140,7 @@ LABEL_8:
     }
 
     volatile signed __int32* allocMem = nullptr;
-    unsigned int* tlsSlot = &core1_tlsAllocTag;
+    unsigned int* tlsSlot = &tls_memContext;
     unsigned int oldTag = *tlsSlot;
     *tlsSlot = 0x26;
 

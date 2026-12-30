@@ -146,7 +146,7 @@ extern "C" char DAT_14219d180[];
 extern "C" int DAT_14219deb8;
 extern "C" char vtbl_1418058c0[];
 extern "C" char vtbl_1418058f8[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 typedef bool (*VBool)(char*);
 typedef bool (*VBoolP)(char*, char*);
@@ -612,7 +612,7 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                             caster->InterruptCast(false);
                             data->castState = 5;
                         } else if (cs == 3) {
-                            if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+                            if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
                                 crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
                                 if (Papyrus_ObjectReference_Say_guard == -1) {
                                     BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);

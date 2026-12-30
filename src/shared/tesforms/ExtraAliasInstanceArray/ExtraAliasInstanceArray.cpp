@@ -487,8 +487,8 @@ void** ExtraAliasInstanceArray::Destruct() {
 __int64 ExtraAliasInstanceArray::RemoveAlias(BGSRefAlias* key /* src: GUESS (medium) */) {
     SKD_FN(140187820);
     ExtraAliasInstanceArray* const arr = this;  // src: GUESS (medium)
-    unsigned prevTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x61;
+    unsigned prevTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x61;
     char* lock = (char*)&this->lock;  // src: GUESS (high)
     ((void (*)(volatile unsigned long* lock))BSReadWriteLock_LockForWrite)((volatile unsigned long*)lock);
     unsigned idx = 0;  // src: GUESS (medium)
@@ -517,7 +517,7 @@ __int64 ExtraAliasInstanceArray::RemoveAlias(BGSRefAlias* key /* src: GUESS (med
 done:
     if (lock)
         BSReadWriteLock_UnlockForWrite(lock);
-    core1_tlsAllocTag = prevTag;
+    tls_memContext = prevTag;
     return 0;
 }
 

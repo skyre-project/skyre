@@ -117,7 +117,7 @@ extern "C" float DAT_1420d6b88;
 extern "C" float DAT_1420bbe30;
 extern "C" float DAT_1420bbe18;
 extern "C" unsigned DAT_1433363c4[2];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Frustum {
     float v[6];
@@ -127,10 +127,10 @@ struct Frustum {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 struct RefObj {

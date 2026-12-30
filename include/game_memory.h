@@ -7,15 +7,15 @@
 extern "C" MemoryManager DAT_14369a810;     // the memory manager
 extern "C" int DAT_14369ac98;      // 2 once it is set up
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* manager, size_t bytes, unsigned int alignment, bool aligned);  // 140cde250: MemoryManager::Allocate
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;  // the allocation tag of this thread
+extern "C" __declspec(thread) unsigned int tls_memContext;  // the allocation tag of this thread
 
 namespace game {
 
 // What the thread allocates during the scope is counted under this tag.
 struct AllocationTag {
     unsigned int previous;
-    __forceinline explicit AllocationTag(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~AllocationTag() { core1_tlsAllocTag = previous; }
+    __forceinline explicit AllocationTag(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~AllocationTag() { tls_memContext = previous; }
 };
 
 __forceinline MemoryManager* Memory() {

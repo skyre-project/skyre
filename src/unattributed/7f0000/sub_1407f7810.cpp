@@ -17,7 +17,7 @@ struct Struct_1407f7810_globalRef {
 static_assert(sizeof(Struct_1407f7810_globalRef) == 0x8, "Struct_1407f7810_globalRef layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_1432529a0[];
 extern "C" char DAT_143252998[];
@@ -59,8 +59,8 @@ inline void FreeMember(
 }  // namespace
 
 extern "C" void sub_1407f7810(Struct_1407f7810* self /* src: GUESS (medium) */) {
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high) saved alloc tag
-    core1_tlsAllocTag = 0x35;
+    unsigned oldTag = tls_memContext;  // src: GUESS (high) saved alloc tag
+    tls_memContext = 0x35;
 
     // Tag 0x35 is active only while the global chain is cleared.
     Struct_1407f7810_globalRef* globalRef = (Struct_1407f7810_globalRef*)g_Projectile_ShutdownSharedReferences_ptr_3;  // src: GUESS (medium)
@@ -76,7 +76,7 @@ extern "C" void sub_1407f7810(Struct_1407f7810* self /* src: GUESS (medium) */) 
     cur = *(void**)g_Projectile_ShutdownSharedReferences_ptr_2;
     AssignRef((void**)g_Projectile_ShutdownSharedReferences_ptr, (NiRefObject*)cur);
 
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
 
     unsigned count = self->unk18;  // src: GUESS (medium)
     if (count) {

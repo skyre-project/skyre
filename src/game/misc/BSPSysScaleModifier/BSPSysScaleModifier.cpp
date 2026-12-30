@@ -112,7 +112,7 @@ static_assert(sizeof(Struct_141003860_dst) == 0x38, "Struct_141003860_dst layout
 }
 struct MemoryManager;
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope_141003a20 {
     unsigned* slot;
@@ -309,7 +309,7 @@ long long BSPSysScaleModifier::CopyMembers_141003860(void* pkDest__p, NiCloningP
 // static
 BSPSysScaleModifier* BSPSysScaleModifier::CreateObject() {
     SKD_FN(141003a20);
-    TagScope_141003a20 tag(&cellaudit_tls768, 0x3d);
+    TagScope_141003a20 tag(&tls_memContext, 0x3d);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSPSysScaleModifier* p = (BSPSysScaleModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);

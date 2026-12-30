@@ -25,7 +25,7 @@ extern "C" unsigned long long TESObjectREFR_GetActionRef(void* a);  // 1402e7b50
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0: Script::ParseParameters
 
 extern "C" char* DAT_143230778;
-extern "C" __declspec(thread) uint32_t tls_depth_660;
+extern "C" __declspec(thread) uint32_t tls_activateRecurseCount;
 
 namespace {
 __forceinline char* Call_2e7b50(char* a) {
@@ -44,7 +44,7 @@ extern "C" bool sub_14034ddd0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     if (!Script_ParseParameters((char*)self, (char*)data, off, ref, (long long)secondRef, script, (char*)ctx, &target, &parsedFlag))
         return false;
     if (ref) {
-        uint32_t* depth = &tls_depth_660;  // src: GUESS (high) (thread-local recursion counter)
+        uint32_t* depth = &tls_activateRecurseCount;  // src: GUESS (high) (thread-local recursion counter)
         if (*depth <= 5u) {
             ++*depth;
             Struct_14034ddd0_obj* obj = (Struct_14034ddd0_obj*)target;  // src: GUESS (medium) (activation target)

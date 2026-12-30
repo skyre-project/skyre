@@ -62,7 +62,7 @@ struct Struct_1410c2af0_poseEntry {
 };
 static_assert(sizeof(Struct_1410c2af0_poseEntry) == 0x18, "Struct_1410c2af0_poseEntry layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* BSFixedString_ctor_9a7d0(void** p);  // 14019a7d0
@@ -89,7 +89,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -169,10 +169,10 @@ namespace {
 struct TagScope_1410c3310 {
     unsigned old;
     TagScope_1410c3310(unsigned t) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }
-    ~TagScope_1410c3310() { core1_tlsAllocTag = old; }
+    ~TagScope_1410c3310() { tls_memContext = old; }
 };
 }
 namespace {
@@ -217,7 +217,7 @@ struct bhkPoseArray_1410c33d0 : NiRefObjectBase {
 
     __forceinline ~bhkPoseArray_1410c33d0() {
         vftable = vtbl_141a91df8;
-        unsigned* tagPtr = &core1_tlsAllocTag;
+        unsigned* tagPtr = &tls_memContext;
         unsigned oldTag = *tagPtr;
         *tagPtr = 0x36;
 

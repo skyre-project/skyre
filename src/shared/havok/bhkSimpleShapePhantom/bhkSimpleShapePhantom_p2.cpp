@@ -75,14 +75,14 @@ struct Struct_141087a50_obj {
 };
 static_assert(sizeof(Struct_141087a50_obj) == 0x8, "Struct_141087a50_obj layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void bhkWorld_LockForRead(bhkWorld* lockObj /* src: GUESS (low) */);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(bhkWorld* lockObj /* src: GUESS (low) */);  // 14104fcc0
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (high)
-    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct ReadLockGuard {

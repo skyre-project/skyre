@@ -114,7 +114,7 @@ struct Struct_140f5e350_node {
 static_assert(sizeof(Struct_140f5e350_node) == 0x18, "Struct_140f5e350_node layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a52718[];
@@ -125,8 +125,8 @@ extern "C" void* NiBlendInterpolator_CopyMembers_Thunk(char* src, char* dst, cha
 namespace {
 struct TagScope {
     unsigned old;
-    explicit TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void NiInterpController_LoadBinary(__int64 selfAddr /* src: GUESS (medium) */, __int64 streamAddr /* src: GUESS (medium) */);  // 140f5f7f0

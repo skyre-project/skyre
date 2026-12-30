@@ -64,12 +64,12 @@ struct Struct_140f15c20_p {
 static_assert(sizeof(Struct_140f15c20_p) == 0x170, "Struct_140f15c20_p layout");
 }
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope_140f15c20 {
     unsigned* slot;
     unsigned old;
-    explicit TagScope_140f15c20(unsigned v) : slot(&cellaudit_tls768), old(*slot) { *slot = v; }
+    explicit TagScope_140f15c20(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_140f15c20() { *slot = old; }
 };
 }
@@ -87,12 +87,11 @@ struct Struct_140f15ef0_obj {
 static_assert(sizeof(Struct_140f15ef0_obj) == 0x170, "Struct_140f15ef0_obj layout");
 }
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope_140f15ef0 {
     unsigned* slot;
     unsigned old;
-    explicit TagScope_140f15ef0(unsigned v) : slot(&cellaudit_tls768), old(*slot) { *slot = v; }
+    explicit TagScope_140f15ef0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_140f15ef0() { *slot = old; }
 };
 }

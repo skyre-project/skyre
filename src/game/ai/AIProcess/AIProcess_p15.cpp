@@ -617,7 +617,7 @@ extern "C" const float DAT_141b5be6c;
 extern "C" const float DAT_1418121c8;
 extern "C" char DAT_143244300[];
 extern "C" int DAT_143244308;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -701,7 +701,7 @@ struct TagScope_14072c6b0 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_14072c6b0(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -1591,7 +1591,7 @@ void AIProcess::UpdateAnimationTimers(Actor* actor /* src: GUESS (medium) */, fl
       MiddleHighProcessData* gate = this->middleHigh;  // src: GUESS (medium) motion-gate owner
       gate->isIdleClearTimerRunning = gate->isIdleClearTimerRunning || inRange || absValue >= kFloat_0p01745329;
     } else if (!this->middleHigh->isIdleClearTimerRunning) {
-      if (AIProcess_UpdateAnimationTimers_guard > boot_tls2a08) {
+      if (AIProcess_UpdateAnimationTimers_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&AIProcess_UpdateAnimationTimers_guard);
         if (AIProcess_UpdateAnimationTimers_guard == -1) {
           BSFixedString_ctor_b0f90(g_strStartIdleAnimationDriven, "StartIdleAnimationDriven");
@@ -2791,7 +2791,7 @@ void AIProcess::ProcessEat_MiddleHigh(char* actor, char* refArg /* src: GUESS (m
                 } else {
                     // random entry of the list
                     const unsigned n = BSSimpleList_CountNonNullItems(&this->middleHigh->refListChairBed);  // src: GUESS (medium) (candidate count)
-                    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+                    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
                         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
                         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                             MersenneTwister_ctor(g_MersenneTwister);

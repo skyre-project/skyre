@@ -285,7 +285,7 @@ extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long l
 extern "C" unsigned char TESForm_GetFormTypeFromFormString(unsigned sig);  // 1401e5c10
 extern "C" unsigned DAT_142078250;
 #pragma optimize("t", on)
-extern "C" __declspec(thread) unsigned char game7_tls5e9;
+extern "C" __declspec(thread) unsigned char tls_loadingTempData;
 struct NiAVObject;
 struct NiUpdateData;
 namespace {
@@ -347,7 +347,7 @@ struct MemoryManager;
 struct M3 {
     float m[3][3];
 };
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
 extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
@@ -366,7 +366,7 @@ struct TagScope {
     unsigned* slot;
     unsigned prev;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         prev = *p;
         *p = tag;
@@ -514,7 +514,7 @@ struct TagScope_1402c9b90 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1402c9b90(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -664,11 +664,11 @@ namespace {
 
 struct TagScope_1402cc880 {
     unsigned old;
-    __forceinline TagScope_1402cc880(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1402cc880(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1402cc880() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1079,7 +1079,7 @@ static __forceinline void ResetByType(TESObjectREFR* reference) {
 }
 // Opaque_1402d8c20_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402d8c20_mem;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char vtbl_1418250f8[];
 extern "C" char vtbl_141825138[];
 extern "C" char DAT_14207bb60[];
@@ -1104,11 +1104,11 @@ namespace {
 
 struct TagScope_1402d8c20 {
     unsigned old;
-    __forceinline TagScope_1402d8c20(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1402d8c20(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1402d8c20() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1172,7 +1172,7 @@ struct Map {
 // Lazily creates the global map under the one-time init guard.
 __forceinline Map* GetMap() {
     TagScope_1402d8c20 ts(0x6A);
-    if (GetQueuedAttachMap_guard > boot_tls2a08) {
+    if (GetQueuedAttachMap_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&GetQueuedAttachMap_guard);
         if (GetQueuedAttachMap_guard == -1) {
             *(void**)g_NiTMapBase_Ptr_QUEUED_ATTACH = vtbl_1418250f8;
@@ -1759,7 +1759,7 @@ BSFadeNode* TESObjectCELL::LoadedVisibleDistantRef(TESObjectREFR* self /* src: G
 // static
 unsigned char TESObjectCELL::GetLoadingTempData() {
     SKD_FN(1402c5ec0);
-    return game7_tls5e9;
+    return tls_loadingTempData;
 }
 
 // sub_1402c67c0  name: TESObjectCELL::RenderTestPosRot  // src: LE_MAP (?RenderTestPosRot@TESObjectCELL@@SA_NPAV1@ABVNiPoint3@@ABVNiMatrix3@@PAURENDER_TEST_DATA@1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -2931,7 +2931,7 @@ void TESObjectCELL::PerformQueuedChildAttaches() {
             {
                 // Same guarded init as GetMap(), inlined under a nested tag scope.
                 TagScope_1402d8c20 innerTag(0x6A);
-                if (GetQueuedAttachMap_guard > boot_tls2a08) {
+                if (GetQueuedAttachMap_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&GetQueuedAttachMap_guard);
                     if (GetQueuedAttachMap_guard == -1) {
                         *(void**)g_NiTMapBase_Ptr_QUEUED_ATTACH = vtbl_1418250f8;

@@ -105,7 +105,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 // Opaque_140fbd180_subBuf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fbd180_subBuf;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a675c0[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -116,11 +116,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -173,8 +173,8 @@ struct BSStripPSysData_140fbd180 {
 namespace {
 struct TagScope_140fbd880 {
     unsigned old;
-    TagScope_140fbd880(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140fbd880() { core1_tlsAllocTag = old; }
+    TagScope_140fbd880(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140fbd880() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_1420ceed0[];

@@ -12,7 +12,7 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char boot_tls600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 extern "C" bool sub_140369b80(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* output /* src: GUESS (medium) */, unsigned* offset /* src: GUESS (medium) */) {
     char buf[264];
@@ -21,7 +21,7 @@ extern "C" bool sub_140369b80(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION
         return false;
     if (reference)
         res = Script_GetGraphVariableFloatConditionFunction(reference, buf, 0, output);
-    if (boot_tls600)
+    if (tls_systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetGraphVariableFloat >> %0.2f", *output);
     return res;
 }

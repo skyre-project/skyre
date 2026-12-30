@@ -6,7 +6,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" bool ScriptCompiler_CompilePartialScript(ScriptCompiler* a, void* b, void* c, unsigned int d, char e);  // 140347930
@@ -22,7 +22,7 @@ struct TagScope {
 
 // Checks a field at +0x28 of the first object; the rest is passed through to the callee.
 extern "C" bool sub_140343dd0(Script* obj /* src: GUESS (low) */, ScriptCompiler* ctx /* src: GUESS (low) */, unsigned int flags /* src: GUESS (low) */, TESForm* extra /* src: GUESS (low) */) {
-    int* slot = (int*)&core1_tlsAllocTag;
+    int* slot = (int*)&tls_memContext;
     TagScope g(slot, 0x14);
     bool result = ScriptCompiler_CompilePartialScript(ctx, obj, extra, flags, 0) && (int)obj->header.dataSize != 0;
     return result;

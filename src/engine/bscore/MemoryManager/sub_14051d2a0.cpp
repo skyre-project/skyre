@@ -26,7 +26,7 @@ struct Struct_14051d2a0_outHolder {
 static_assert(sizeof(Struct_14051d2a0_outHolder) == 0x8, "Struct_14051d2a0_outHolder layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
@@ -51,7 +51,7 @@ static __forceinline void MMFree(void* p /* src: GUESS (low) */) noexcept {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : slot(&core1_tlsAllocTag) {
+    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : slot(&tls_memContext) {
         old = *slot;
         *slot = tag;
     }

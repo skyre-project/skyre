@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1411c43f0_obj) == 0x10, "Struct_1411c43f0_obj layout
 // Opaque_1411c43f0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411c43f0_target;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* BSTArrayBase_ctor(void* scrap);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* scrap);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
@@ -32,8 +32,8 @@ extern "C" void* DAT_1431eccb8;
 namespace {
 struct TagScope {
     unsigned old;
-    explicit TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 // BSScrapArray as retail lays it out (v17/v18/v19 at rsp+0x40/+0x50/+0x58): ONE object -- the navmesh query writes
 // the size at +0x18 through the pointer it is given

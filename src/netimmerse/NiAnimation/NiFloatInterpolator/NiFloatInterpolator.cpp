@@ -72,15 +72,15 @@ struct MemoryManager;
 struct NiKeyBasedInterpolator_140f61a70;
 extern "C" NiKeyBasedInterpolator_140f61a70* NiKeyBasedInterpolator_ctor(NiKeyBasedInterpolator_140f61a70* self);
 extern "C" char vtbl_141a53598[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_140f61a70 {
     unsigned old;
     TagScope_140f61a70(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140f61a70() { core1_tlsAllocTag = old; }
+    ~TagScope_140f61a70() { tls_memContext = old; }
 };
 // Mirrors NiFloatInterpolator (0x30 bytes); fields named per types/NiFloatInterpolator.h.
 struct Obj {

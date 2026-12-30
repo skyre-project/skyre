@@ -130,7 +130,7 @@ struct Struct_14028c040_scopeArt {
 };
 static_assert(sizeof(Struct_14028c040_scopeArt) == 0x30, "Struct_14028c040_scopeArt layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417df548[];
 extern "C" char vtbl_1417e1430[];
 extern "C" char vtbl_14181a620[];
@@ -170,7 +170,7 @@ struct TagScope {
     unsigned* p;
     unsigned old;
     __forceinline TagScope(unsigned tag) noexcept {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = tag;
     }

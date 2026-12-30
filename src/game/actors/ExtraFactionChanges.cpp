@@ -5,7 +5,7 @@
 
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char vtbl_1417e16e8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Entry {
     long long ptr;  // src: GUESS (medium) (pointer stored in the array entry)
@@ -23,7 +23,7 @@ struct Functor {
 // (vtbl_1417e16e8). The TLS alloc tag is 0x61 for the duration.
 void ExtraFactionChanges::sub_1401857d0(long long entryPtr /* src: GUESS (medium) */) {
     SKD_FN(1401857d0);
-    unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (medium) (TLS alloc tag slot)
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium) (TLS alloc tag slot)
     unsigned saved = *tag;  // src: GUESS (medium) (tag value to restore)
     if (entryPtr) {
         *tag = 0x61;

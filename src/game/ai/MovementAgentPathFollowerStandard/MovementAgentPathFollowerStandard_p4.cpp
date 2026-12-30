@@ -95,7 +95,7 @@ struct Struct_1411d1ff0_target {
 };
 static_assert(sizeof(Struct_1411d1ff0_target) == 0x18, "Struct_1411d1ff0_target layout");
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSPathingSolution_ComputeLocationFromParameter(void* self, float afCurrentSplineParameter, float* out);  // 1411d8b00
 extern "C" bool PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_46250(char* a1, float* a2, float a3, float* a4, float* a5);  // 141246250
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
@@ -206,7 +206,7 @@ struct FaceTarget {  // where one looks at the goal
 };
 
 __forceinline void* FirstIdleFilter() {  // SelectFirstIdleFilter
-    if (boot_tls2a08 < GetThreadLocalAIInstance_guard) {
+    if (_Init_thread_epoch < GetThreadLocalAIInstance_guard) {
         crt_Init_thread_header(&GetThreadLocalAIInstance_guard);
         if (GetThreadLocalAIInstance_guard == -1) {
             *(void**)g_MovementSelectIdleUtils_SelectFirstIdleFilter = (void*)MovementSelectIdleUtils_SelectFirstIdleFilter_vftable;

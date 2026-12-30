@@ -177,13 +177,13 @@ __forceinline void* MMAlloc(unsigned long long size) {
 
 }
 namespace {
-// Struct_1408980d0_tls_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408980d0_tls_6a0 {
+// Struct_1408980d0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408980d0_currentThread {
     unsigned char _pad_0[0x128];
     unsigned char currentContext[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* behaviorController;                       // 158  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_1408980d0_tls_6a0) == 0x160, "Struct_1408980d0_tls_6a0 layout");
+static_assert(sizeof(Struct_1408980d0_currentThread) == 0x160, "Struct_1408980d0_currentThread layout");
 }
 namespace {
 // Struct_1408980d0_vftable: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -247,7 +247,7 @@ extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" void CombatPath_Stop(long long* self);  // 1408d91d0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char DAT_1420b9ff0[];
-extern "C" __declspec(thread) char* tls_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
 struct RefObj {
@@ -447,7 +447,7 @@ void CombatBehaviorChase::Update() {
         ((ctx->state - 1) & 0xFFFFFFFD) != 0 &&
         CombatTargetLocationSearchResult_GetResult((char*)args->targetLocationSearchResult, (char**)&guard.p)) {
         RefObj* newObj = guard.p;  // src: GUESS (medium) object returned by sub_14085a890
-        Pair16 tmp = *(Pair16*)((Struct_1408980d0_tls_6a0*)tls_6a0)->currentContext;  // src: GUESS (low) TLS slot descriptor
+        Pair16 tmp = *(Pair16*)((Struct_1408980d0_currentThread*)tls_currentThread)->currentContext;  // src: GUESS (low) TLS slot descriptor
         RefObj** slot = tmp.base ? (RefObj**)(*tmp.base + tmp.offset) : nullptr;  // src: GUESS (medium) TLS slot holding a ref
         RefObj* oldObj = *slot;  // src: GUESS (medium) previous occupant of the slot
         if (oldObj != newObj) {
@@ -465,7 +465,7 @@ void CombatBehaviorChase::Update() {
     if (ctx->state - 1 <= 2 &&
         (*(unsigned char*)&ctx->pathController->unk2C & 1) != 0) {
         Struct_1408980d0_params* params = (Struct_1408980d0_params*)args->targetLocationSearch;  // src: GUESS (medium) float at +0x60 read here
-        Pair16 tmp = *(Pair16*)((Struct_1408980d0_tls_6a0*)tls_6a0)->currentContext;  // src: GUESS (low) TLS slot descriptor
+        Pair16 tmp = *(Pair16*)((Struct_1408980d0_currentThread*)tls_currentThread)->currentContext;  // src: GUESS (low) TLS slot descriptor
         Opaque_1408980d0_target* target = (Opaque_1408980d0_target*)(tmp.base ? (void*)(*tmp.base + tmp.offset) : nullptr);  // src: GUESS (medium) object passed to ValidateFlankPath
         if (CombatBehaviorContextFlankingMovement_CheckShouldStop(target, params->unreachableDistance)) {
             CombatPath_Stop((long long*)args->path);
@@ -478,7 +478,7 @@ void CombatBehaviorChase::Update() {
         Struct_1408980d0_params* params = (Struct_1408980d0_params*)args->targetLocationSearch;  // src: GUESS (medium) same param block as above
         if (params->unk68 != 2) {
             float val = params->unreachableDistance;  // src: GUESS (medium) float param at +0x60
-            Struct_1408d3930* tbl = (Struct_1408d3930*)((Struct_1408980d0_x20*)(((Struct_1408980d0_unk158*)(((Struct_1408980d0_tls_6a0*)tls_6a0)->behaviorController))->combatController))->variableMap;  // src: GUESS (low) hash table in TLS chain
+            Struct_1408d3930* tbl = (Struct_1408d3930*)((Struct_1408980d0_x20*)(((Struct_1408980d0_unk158*)(((Struct_1408980d0_currentThread*)tls_currentThread)->behaviorController))->combatController))->variableMap;  // src: GUESS (low) hash table in TLS chain
 
             unsigned int hash = 0;  // src: GUESS (medium) hash of DAT_1420b9ff0
             unsigned long long key = (unsigned long long)TargetUnreachableDistanceKey;  // src: GUESS (medium) lookup key
@@ -512,11 +512,11 @@ void CombatBehaviorChase::Update() {
         found:
             *(float*)((char*)tbl->valueBuffer + offset) = val;
         }
-        Struct_140882010* t = (Struct_140882010*)tls_6a0;  // src: GUESS (medium) TLS record passed to commit
+        Struct_140882010* t = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium) TLS record passed to commit
         CombatBehaviorThread_SetStatus((char*)t, (char*)1);
         CombatBehaviorThread_Ascend((char*)t);
     } else if (state - 1 > 2 || CombatBehavior_CheckTargetChanged()) {
-        CombatBehaviorThread_Ascend(tls_6a0);
+        CombatBehaviorThread_Ascend(tls_currentThread);
     }
 }
 

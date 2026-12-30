@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" CRITICAL_SECTION DAT_14331db00;
 extern "C" char DAT_1420cf180[];
@@ -40,7 +40,7 @@ struct SmartPtr {
 };
 
 __forceinline void SetAtGrowGlobal(unsigned int idx /* src: GUESS (medium) */, const SmartPtr& val /* src: GUESS (medium) */) {
-    if (NiTArray_NiPointer_SetAt_guard > boot_tls2a08) {
+    if (NiTArray_NiPointer_SetAt_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&NiTArray_NiPointer_SetAt_guard);
         if (NiTArray_NiPointer_SetAt_guard == -1) {
             NiTArray_NiPointer_SetAt_static_pNiRefObject = nullptr;

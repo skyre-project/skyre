@@ -21,12 +21,12 @@ extern "C" BSOcclusionBox* BSOcclusionBox_ctor_e5e90(void* self, void* a2, void*
 extern "C" int DAT_14331c458[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct Obj1E8 {

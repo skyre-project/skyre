@@ -34,7 +34,7 @@ struct Struct_1401e6d60_sysB {
 static_assert(sizeof(Struct_1401e6d60_sysB) == 0x10, "Struct_1401e6d60_sysB layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void BSTHashMap_unsigned_int_TESForm_dtor(void* p);  // 1401e7540
 extern "C" void BSTHashMap_BSFixedString_TESForm_dtor(void* p);  // 1401e7600
@@ -58,7 +58,7 @@ struct TagScope {
 }
 
 extern "C" void sub_1401e6d60() {
-    int* tagSlot = (int*)&core1_tlsAllocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tagSlot, 0x65);  // restores the previous tag on exit (src: GUESS (low))
 
     char* sysA = (char*)TESForm_pAllForms;  // src: GUESS (low)

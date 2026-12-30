@@ -14,7 +14,7 @@ struct Opaque_14020da20_empty;
 // Opaque_14020da20_ptr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14020da20_ptr;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_142079578[];
 extern "C" const char* DAT_142079530;
@@ -47,7 +47,7 @@ struct ScrapBuf {
 }
 
 extern "C" void sub_14020da20(char** out /* src: GUESS (low) */, TESFile* file /* src: GUESS (medium) */) {
-    unsigned* tlsTagPtr = &core1_tlsAllocTag;  // src: GUESS (medium) TLS slot holding the current tag
+    unsigned* tlsTagPtr = &tls_memContext;  // src: GUESS (medium) TLS slot holding the current tag
     unsigned savedTag = *tlsTagPtr;  // src: GUESS (medium) restored on exit; tag is overridden while reading
     *tlsTagPtr = 0x64;
 

@@ -12,7 +12,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" bhkConvexVerticesShape* bhkConvexVerticesShape_ctor_af440(bhkConvexVerticesShape* self, void* shapeInfo);  // 1410af440
 extern "C" long long hkpConvexVerticesShape_BuildGeometry_Scaled(long long verts, unsigned int numVerts, void* planes, void* outArr, char scaleVerts);  // 1410ec380
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1420bce08;
 extern "C" float DAT_1433378e4;
 extern "C" MemoryManager DAT_14369a810;
@@ -21,8 +21,8 @@ extern "C" int DAT_14369ac98;
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct HkArray16 {

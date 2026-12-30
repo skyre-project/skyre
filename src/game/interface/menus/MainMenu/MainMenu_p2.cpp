@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_140958340_img) == 0x10, "Struct_140958340_img layout
 }
 
 extern "C" {
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern const char* DAT_1420bb318;
 extern char* DAT_1421a05c0;
@@ -374,7 +374,7 @@ BSEventNotifyControl MainMenu::ProcessEvent(const BSSystemEvent* event_ /* src: 
 
     {
         FixedStr name("BSUIMessageData");  // src: GUESS (medium)
-        if (MenuManager_FindOrCreateMenuRecord_guard > boot_tls2a08) {
+        if (MenuManager_FindOrCreateMenuRecord_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
             if (MenuManager_FindOrCreateMenuRecord_guard == -1) {
                 memset(MenuManager_FindOrCreateMenuRecord_static_data_2, 0, 0x1A0);

@@ -25,15 +25,15 @@ extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock) throw(...);  // 140ce3520
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 struct TagScope {
     unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -82,10 +82,10 @@ namespace {
 struct TagScope_140161dd0 {
     unsigned old;
     TagScope_140161dd0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140161dd0() { core1_tlsAllocTag = old; }
+    ~TagScope_140161dd0() { tls_memContext = old; }
 };
 struct AutoLock {
     void* p;
@@ -151,11 +151,11 @@ extern "C" void* vtbl_1417ea178;
 namespace {
 struct TagScope_140164010 {
     unsigned int old;
-    __forceinline TagScope_140164010(unsigned int tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140164010(unsigned int tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140164010() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -296,7 +296,7 @@ void ExtraDataList::SetPackageExtraActionComplete(unsigned char bits /* src: GUE
 void* ExtraDataList::UpdateDistantData(TESObjectLAND* arg /* src: GUESS (medium) */, void* arg2__p) {
     SKD_FN(140162550);
     Opaque_140162550_arg2* updateContext /* src: GUESS (low) */ = (Opaque_140162550_arg2*)arg2__p;
-    TagScope_140162550 scope(&core1_tlsAllocTag, 0x61);  // src: GUESS (medium)
+    TagScope_140162550 scope(&tls_memContext, 0x61);  // src: GUESS (medium)
     clib::BSReadWriteLock* lock = &this->_lock;  // src: GUESS (high)
     BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     BSExtraData* entry = (BSExtraData*)BaseExtraList_GetExtraByType((long long)this, 0x13);  // src: GUESS (medium) [retyped entry -> BSExtraData: GUESS (confidence: medium), read off the code]

@@ -5,7 +5,7 @@
 #include <windows.h>
 extern "C" void BSShaderProperty_PostLinkObject(__int64);  // 1414e7580
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope {
     unsigned* slot;
@@ -19,6 +19,6 @@ struct TagScope {
 // Sets TLS tag word (+0x768) to 0x1E around sub_1414e7580, restoring the prior value on exit.
 void BSEffectShaderProperty::PostLinkObject(NiStream* stream) {
     SKD_FN(1415299a0);
-    TagScope scope(&core1_tlsAllocTag, 0x1E);
+    TagScope scope(&tls_memContext, 0x1E);
     BSShaderProperty_PostLinkObject((__int64)this);
 }

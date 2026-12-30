@@ -549,7 +549,7 @@ struct SoundTemp {
 };
 
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_14185ec08[];
 extern "C" char vtbl_141985f58[];
 extern "C" float DAT_1420d6b88;
@@ -686,7 +686,7 @@ struct MapMenuLayout : BaseIMenu, BaseEventSink, BaseCameraCallbacks {
         (*(char**)(self + 0x48))[0x18] = 0;
 
         // save TLS alloc tag, restore after the call below
-        unsigned* tagPtr = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium)
         unsigned oldTag = *tagPtr;  // src: GUESS (medium)
         *tagPtr = 0x46;
 

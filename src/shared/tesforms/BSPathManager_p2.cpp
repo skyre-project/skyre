@@ -32,15 +32,15 @@ extern "C" void ClearRefEntryArray(void* p);  // 1411f7740
 extern "C" void BSTArray_dtor_f7630(void* p);  // 1411f7630
 extern "C" char DAT_141ac1130[];
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope11f3000 {
     unsigned saved;
     TagScope11f3000(unsigned v) {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        saved = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope11f3000() { core1_tlsAllocTag = saved; }
+    ~TagScope11f3000() { tls_memContext = saved; }
 };
 }
 

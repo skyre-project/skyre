@@ -24,18 +24,18 @@ extern "C" void* BSCullingProcess_ProcessObjectArray(void* objects /* src: GUESS
                                                      void* owner /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */,
                                                      bool useCulling /* src: GUESS (low) */);
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 struct TagScope {
     unsigned old;
     // Saves the previous TLS alloc tag and installs the new one for this scope.
     TagScope(unsigned tag /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

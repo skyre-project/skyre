@@ -2,7 +2,7 @@
 // Layout: types/AnimationEventHandlers.h
 #include "types/AnimationEventHandlers.h"
 #include <stdint.h>
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* sub_1407d77b0();
 extern "C" void BSTScatterTable_Insert_cfae0(void* mgr, void* key, void* creatorPtr, void* outResult);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
@@ -232,7 +232,7 @@ struct FixedStrCI {
 // static
 void AnimationEventHandlers::InitSDM() {
     SKD_FN(1407c89f0);
-    int* epoch = &boot_tls2a08;  // src: GUESS (medium) once-guard epoch from TLS
+    int* epoch = &_Init_thread_epoch;  // src: GUESS (medium) once-guard epoch from TLS
 
     REG_HANDLER(143252088, 143252090, 141938740, 141938760, "WeaponRightSwingHandler", sub_1417a0370)
     REG_HANDLER(143252098, 1432520a0, 1419387a0, 1419387c0, "WeaponLeftSwingHandler", sub_1417a0360)

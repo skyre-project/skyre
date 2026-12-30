@@ -11,7 +11,7 @@ struct Variant {
     unsigned long long w1;
 };
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" bool BSTArray_T_SetSize(Arr* a, unsigned n);  // 1409d5630
 extern "C" unsigned long long* BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(unsigned long long* out, char* a2, char* ctx);  // 1409e88d0
@@ -34,8 +34,8 @@ struct LOSArgs {
 }
 
 extern "C" bool sub_1409ee780(LOSArgs* self, Arr* args) {
-    unsigned saved = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x14;
+    unsigned saved = tls_memContext;
+    tls_memContext = 0x14;
     BSTArray_T_SetSize(args, 2u);
     {
         Variant v;
@@ -49,6 +49,6 @@ extern "C" bool sub_1409ee780(LOSArgs* self, Arr* args) {
         BSScript_Variable_Assign(args->data + 2, &v.w0);
         BSScript_Variable_Cleanup(&v);
     }
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
     return true;
 }

@@ -48,8 +48,8 @@ extern "C" void sub_140734b90(IAnimationGraphManagerHolder* self /* src: GUESS (
     char found = VF_(char (*)(void*, void*), self, 0x10)(self, &collectionRef.p);  // src: GUESS (medium)
     Struct_140734b90_collection* collection = (Struct_140734b90_collection*)collectionRef.p;  // src: GUESS (medium)
     if (found != 0) {
-        unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (medium)
-        core1_tlsAllocTag = 0x3a;  // TLS tag held while walking the items
+        unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = 0x3a;  // TLS tag held while walking the items
         unsigned* collectionLock = (unsigned*)((long long*)collection + 0x14);  // src: GUESS (medium)
         BSRecursiveLock_Lock(collectionLock, 0);
         int rc = 1;
@@ -73,6 +73,6 @@ extern "C" void sub_140734b90(IAnimationGraphManagerHolder* self /* src: GUESS (
                 _InterlockedDecrement((long*)&collection->lockCount);
             }
         }
-        core1_tlsAllocTag = savedTlsTag;
+        tls_memContext = savedTlsTag;
     }
 }

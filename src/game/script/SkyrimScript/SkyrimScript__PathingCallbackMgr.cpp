@@ -96,7 +96,7 @@ struct Variant {
     uint64_t value;
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 // 141491a00
@@ -414,7 +414,7 @@ BSEventNotifyControl SkyrimScript__PathingCallbackMgr::ProcessEvent_1409c2260(vo
                 (*(void(__fastcall**)(RefObj*, uint32_t, Variant*))(heldObj.p->vtbl)->unk158)(heldObj.p, v, &var);
             }
 
-            unsigned* tlsSlot = &core1_tlsAllocTag;
+            unsigned* tlsSlot = &tls_memContext;
             unsigned oldTag = *tlsSlot;
             *tlsSlot = 0x14;
 

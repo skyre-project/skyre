@@ -147,13 +147,13 @@ extern "C" void BSVirtualPathingNode_dtor(void*);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void*);
 extern "C" void BSTArray_dtor_dc6f0(void*);
 extern "C" void sub_1411dc770(void*);
-extern "C" __declspec(thread) unsigned core5_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // retail module TLS +0x768
 namespace {
 struct TagScope_1411d7300 {
   unsigned saved;
-  explicit TagScope_1411d7300(unsigned v) { saved = core5_tlsAllocTag; core5_tlsAllocTag = v; }
-  ~TagScope_1411d7300() { core5_tlsAllocTag = saved; }
+  explicit TagScope_1411d7300(unsigned v) { saved = tls_memContext; tls_memContext = v; }
+  ~TagScope_1411d7300() { tls_memContext = saved; }
 };
 }
 struct BSPathingStreamWrite;
@@ -172,11 +172,11 @@ namespace {
 
 struct TagScope_1411d7930 {
     unsigned old;
-    __forceinline TagScope_1411d7930(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1411d7930(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1411d7930() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

@@ -19,7 +19,7 @@
 
 // Opaque_140f622e0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f622e0_cloning;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiKeyBasedInterpolator_CopyMembers();  // 140f6e5a0
 extern "C" MemoryManager DAT_14369a810;
@@ -30,10 +30,10 @@ namespace {
 struct TagScope {
     unsigned old;
     TagScope() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x3f;
+        old = tls_memContext;
+        tls_memContext = 0x3f;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void NiKeyBasedInterpolator_LoadBinary();  // 140f6e5b0
@@ -51,7 +51,6 @@ extern "C" void NiKeyBasedInterpolator_dtor_6e600(void** a);  // 140f6e600
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
 
 struct TagScope_140f62610 {
     unsigned* slot;  // src: GUESS (medium)
@@ -268,7 +267,7 @@ NiColorInterpolator* NiColorInterpolator::DeletingDtor(unsigned int flags) {
 // static
 NiColorInterpolator* NiColorInterpolator::CreateObject() {
     SKD_FN(140f62610);
-    TagScope_140f62610 tag(&g_tlsTag, 0x3f);  // src: GUESS (medium)
+    TagScope_140f62610 tag(&tls_memContext, 0x3f);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiColorInterpolator* obj = (NiColorInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium)

@@ -360,11 +360,11 @@ namespace {
 struct TagScope_14077b470 {
     unsigned old;
     __forceinline TagScope_14077b470(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14077b470() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

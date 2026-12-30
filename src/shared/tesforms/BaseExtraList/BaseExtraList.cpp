@@ -161,11 +161,11 @@ extern "C" unsigned int _tls_index;
 namespace {
 struct TagScope_140156960 {
     unsigned int old;
-    __forceinline TagScope_140156960(unsigned int tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140156960(unsigned int tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140156960() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -213,7 +213,7 @@ extern "C" void ExtraDataList_Add(void* self, void* node);  // 14017e0e0
 extern "C" void BaseExtraList_RemoveExtraByType(BaseExtraList* self, int type);  // 14017f8b0
 extern "C" char DAT_1417ea578[];
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 }
 extern "C" char vtbl_1417ea598[];

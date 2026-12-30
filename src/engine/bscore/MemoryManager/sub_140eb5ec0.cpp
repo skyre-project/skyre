@@ -27,7 +27,7 @@ struct Struct_140eb5ec0_hashPrefix {
 static_assert(sizeof(Struct_140eb5ec0_hashPrefix) == 0x8, "Struct_140eb5ec0_hashPrefix layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
@@ -50,7 +50,7 @@ struct TagScope {
     unsigned* slot;
     unsigned oldVal;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         oldVal = *slot;
         *slot = tag;
     }

@@ -89,8 +89,8 @@ struct WriteGuard {
 };
 struct TagScope_1406e3120 {
   unsigned old;
-  __forceinline TagScope_1406e3120(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  __forceinline ~TagScope_1406e3120() { core1_tlsAllocTag = old; }
+  __forceinline TagScope_1406e3120(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  __forceinline ~TagScope_1406e3120() { tls_memContext = old; }
 };
 struct SlotSet {
   unsigned char* keys;
@@ -320,8 +320,8 @@ char* ActorValueStorage::FindOrInsertValueRecord(char byteArg /* src: GUESS (med
   }
   unsigned long long insertPos = scan - keyBase;  // src: GUESS (medium)
   if (cur != sortKey) {
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x68;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x68;
     unsigned count = BSFixedString_length(keyStrField);  // src: GUESS (medium) current key length
     Rec* recArr;  // src: GUESS (medium)
     if (count & 1) {
@@ -375,7 +375,7 @@ char* ActorValueStorage::FindOrInsertValueRecord(char byteArg /* src: GUESS (med
     for (u64 q = insertPos + 1; q < newKeyLen; ++q) keyBuf[q] = (*keyStrField)[q - 1];  // src: GUESS (low) suffix copy index
     keyBuf[newKeyLen] = 0;
     BSFixedStringCS_Set(keyStrField, keyBuf, 0);
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
   }
   char* result = (char*)&(*recsField)[insertPos];  // src: GUESS (medium) record for the inserted key
   BSReadWriteLock_UnlockForWrite(AVLock);
@@ -402,8 +402,8 @@ void ActorValueStorage::RemoveSortedByteKeyEntry(char keyByte /* src: GUESS (med
     } while (c < key && c != 0);
   }
   if (c == key) {
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) (saved TLS tag, restored at end)
-    core1_tlsAllocTag = 0x68;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium) (saved TLS tag, restored at end)
+    tls_memContext = 0x68;
     unsigned long long pos = p - (unsigned char*)*keyField;  // src: GUESS (medium) (index of erased key)
     unsigned n = BSFixedString_length(keyField);  // src: GUESS (medium) (record/key count)
     unsigned last = n - 1;  // src: GUESS (medium) (new length minus one, NUL index)
@@ -452,7 +452,7 @@ void ActorValueStorage::RemoveSortedByteKeyEntry(char keyByte /* src: GUESS (med
     for (u64 q = pos + 1; q < n; ++q) tmp[q - 1] = (((char*)*keyField))[q];  // src: GUESS (low) (copy index)
     tmp[last] = 0;
     BSFixedStringCS_Set(keyField, tmp, 0);
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
   }
   BSReadWriteLock_UnlockForWrite(AVLock);
 }

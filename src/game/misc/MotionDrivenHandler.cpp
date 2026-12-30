@@ -10,12 +10,12 @@ struct Actor;
 struct IMovementMotionDrivenControl;
 extern "C" IMovementMotionDrivenControl* GetControlFromActor(Actor* a);  // 1407d7720
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope {
     unsigned* slot;  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
-    explicit TagScope(unsigned tag /* src: GUESS (high) */) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    explicit TagScope(unsigned tag /* src: GUESS (high) */) : slot(&tls_memContext), old(tls_memContext) { tls_memContext = tag; }
     ~TagScope() { *slot = old; }
 };
 }

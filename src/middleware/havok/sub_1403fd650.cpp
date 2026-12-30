@@ -26,7 +26,7 @@ struct Struct_1403fd650_q {
 static_assert(sizeof(Struct_1403fd650_q) == 0x10, "Struct_1403fd650_q layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void HavokSystem_Init(unsigned int);  // 1410952f0
 extern "C" void bhkWorld_GarbageCollectHavokMemory();  // 14104be40
@@ -53,7 +53,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     TagScope(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }

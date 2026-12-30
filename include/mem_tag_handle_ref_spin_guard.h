@@ -22,20 +22,20 @@ extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810: MM sing
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, u64, int, int);  // 140cde250: MM::Allocate(size, align, aligned)
 extern "C" void  MemoryManager_Deallocate_de6a0(void*, void*, int);  // 140cde6a0: MM::Free(p, aligned)
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // TLS +0x768 (canonical shared name)
+extern "C" __declspec(thread) unsigned tls_memContext;  // TLS +0x768
 
 namespace {
 struct TagScope {
   unsigned old;
-  __forceinline TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 // variant holding the TLS slot address (retail form `mov r, [tls]; add r, 0x768` kept in a register)
 struct TagScopeP {
   unsigned* slot;
   unsigned old;
-  __forceinline TagScopeP(unsigned v) : slot(&core1_tlsAllocTag) { old = *slot; *slot = v; }
+  __forceinline TagScopeP(unsigned v) : slot(&tls_memContext) { old = *slot; *slot = v; }
   __forceinline ~TagScopeP() { *slot = old; }
 };
 

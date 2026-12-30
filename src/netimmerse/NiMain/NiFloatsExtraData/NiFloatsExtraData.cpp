@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140f115e0_cur) == 0x8, "Struct_140f115e0_cur layout"
 
 // Opaque_140f11340_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f11340_buffer;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a4d648[];
@@ -36,11 +36,11 @@ extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -299,10 +299,10 @@ namespace {
 struct AllocTag140f11520 {
     unsigned old;
     AllocTag140f11520(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~AllocTag140f11520() { core1_tlsAllocTag = old; }
+    ~AllocTag140f11520() { tls_memContext = old; }
 };
 }
 namespace {

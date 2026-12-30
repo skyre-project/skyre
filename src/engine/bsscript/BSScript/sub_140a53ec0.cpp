@@ -16,7 +16,7 @@ struct Struct_140a53ec0_payload {
 };
 static_assert(sizeof(Struct_140a53ec0_payload) == 0x10, "Struct_140a53ec0_payload layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419ad300[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(void* self);  // 1414aa340: function-object base dtor
@@ -27,7 +27,7 @@ extern "C" void* sub_140a53ec0(Struct_140a53ec0* self /* src: GUESS (high) */, c
     try {
         self->unk00 = vtbl_1419ad300;  // vtable pointer at offset 0
         self->unk50 = target;
-        unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tagSlot;  // src: GUESS (medium)
         *tagSlot = 0x14;
         try {
@@ -37,7 +37,7 @@ extern "C" void* sub_140a53ec0(Struct_140a53ec0* self /* src: GUESS (high) */, c
             Struct_140a53ec0_payload* payload = (Struct_140a53ec0_payload*)self->unk30;  // src: GUESS (low)
             payload->paramType = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&arg, (BSScript__IVirtualMachine*)*arg);
         } catch (...) {
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
             throw;
         }
         *tagSlot = savedTag;

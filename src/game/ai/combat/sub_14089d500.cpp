@@ -1,7 +1,7 @@
 // name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyFlankDistant,CombatPathingSearchPolicyStandard>,CombatPathDestinationLocation>::GetObjectType  // src: LE_MAP (?GetObjectType@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@@@UBEIXZ, matched by vtable slot 0x2 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyFlankDistant@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationLocation@@)
 // Magic-static accessor: CombatPathT type key = hash("CombatPathRequestHover") ^ A ^ B(sub_140861130) ^ hash("CombatPathDestinationLocation") ^ hash("CombatPathT"), nested init guards.
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
 extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy(void);  // 140861130
@@ -18,7 +18,7 @@ extern "C" unsigned DAT_14325509c;
 
 extern "C" unsigned sub_14089d500(void) {
     try {
-        int* tlsSlot = &boot_tls2a08;  // src: GUESS (low)
+        int* tlsSlot = &_Init_thread_epoch;  // src: GUESS (low)
         if (CombatPathT_GetObjectType_9d500_guard > *tlsSlot) {
             crt_Init_thread_header(&CombatPathT_GetObjectType_9d500_guard);
             if (CombatPathT_GetObjectType_9d500_guard == -1) {

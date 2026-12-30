@@ -61,7 +61,7 @@ extern "C" void NiPSysModifierFloatCtlr_CopyMembers();  // 140fc0920
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a63f50[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagRestore {
@@ -76,12 +76,11 @@ struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self);  // 140fc0d30
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope {
     unsigned* slot;  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
-    TagScope() : slot(&cellaudit_tls768) {
+    TagScope() : slot(&tls_memContext) {
         old = *slot;
         *slot = 0x42;
     }
@@ -94,9 +93,9 @@ struct TagScope {
 void** NiPSysEmitterSpeedCtlr::CreateClone(NiCloningProcess* cloning /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140faf3e0);
     TagRestore g;  // src: GUESS (low) (RAII restore of the TLS tag)
-    g.slot = &core1_tlsAllocTag;
-    g.old = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x42;
+    g.slot = &tls_memContext;
+    g.old = tls_memContext;
+    tls_memContext = 0x42;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

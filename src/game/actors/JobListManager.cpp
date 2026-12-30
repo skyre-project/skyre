@@ -93,12 +93,12 @@ extern "C" long long TaskQueueInterface_SetThreadBit(unsigned char);  // 1406e4a
 extern "C" long long DAT_1421a05a8;
 extern "C" void NavMeshObstacleManager_Update(__int64) throw(...);  // 1404c9e50
 // 1404c9e50
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;  // the allocation tag of this thread
+extern "C" __declspec(thread) unsigned int tls_memContext;  // the allocation tag of this thread
 namespace {
 struct TagScope {
     unsigned int previous;
-    __forceinline explicit TagScope(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = previous; }
+    __forceinline explicit TagScope(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = previous; }
 };
 }
 extern "C" void* DAT_143230a08;
@@ -113,7 +113,7 @@ struct TagScope_1406e5b70 {
 };
 }
 struct Main;
-extern "C" __declspec(thread) unsigned int boot_tls688;
+extern "C" __declspec(thread) unsigned int tls_taskQueueThreadBit;
 extern "C" Main* DAT_143230530;
 extern "C" void Main_OnIdle_UpdateMessageBox(void* p);  // 140659d00
 extern "C" void sub_1406594f0(void* p);
@@ -121,10 +121,10 @@ namespace {
 struct ThreadBitScope {
     bool wasSet;
     ThreadBitScope() {
-        unsigned int bit = boot_tls688;
+        unsigned int bit = tls_taskQueueThreadBit;
         if (!bit) {
             bit = 1u << _InterlockedIncrement(&g_JobListManager_data);
-            boot_tls688 = bit;
+            tls_taskQueueThreadBit = bit;
         }
         long old = g_JobListManager_index;
         wasSet = (old & bit) != 0;
@@ -248,10 +248,10 @@ namespace {
 struct ThreadBitScope_1406e6050 {
     bool wasSet;  // src: GUESS (medium) previous state of this thread's bit
     ThreadBitScope_1406e6050() {
-        unsigned int bit = boot_tls688;  // src: GUESS (medium) this thread's bit, allocated once
+        unsigned int bit = tls_taskQueueThreadBit;  // src: GUESS (medium) this thread's bit, allocated once
         if (!bit) {
             bit = 1u << _InterlockedIncrement(&g_JobListManager_data);
-            boot_tls688 = bit;
+            tls_taskQueueThreadBit = bit;
         }
         long old = g_JobListManager_index;  // src: GUESS (medium) snapshot of the shared bitmask for the CAS loop
         wasSet = (old & bit) != 0;
@@ -524,7 +524,7 @@ __int64 JobListManager::ActorAnimation() {
     SKD_FN(1406e5170);
     // per-thread block; slot at +0x688 caches this thread's bit
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    int* slot = (int*)&tls->unk688;  // src: GUESS (medium)
+    int* slot = (int*)&tls->taskQueueThreadBit;  // src: GUESS (medium)
     int threadBit = *slot;  // src: GUESS (medium)
     if (!threadBit) {
         // first use on this thread: claim the next free bit
@@ -595,7 +595,7 @@ int JobListManager::RagdollPostPhysics() {
     SKD_FN(1406e55a0);
     BSThreadStagesManager_WaitOnThreadStage(nullptr, (char*)0xD);
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (low) per-thread TLS block
-    int* threadSlot = (int*)&tlsBlock->unk688;  // src: GUESS (medium) per-thread lock bit slot
+    int* threadSlot = (int*)&tlsBlock->taskQueueThreadBit;  // src: GUESS (medium) per-thread lock bit slot
     int threadBit = *threadSlot;  // src: GUESS (medium) one-hot thread bit
     if (!threadBit) {
         threadBit = 1 << _InterlockedIncrement(&g_JobListManager_data);

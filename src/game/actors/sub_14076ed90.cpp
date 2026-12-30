@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" int DAT_14369a278;
 extern "C" int DAT_143244f48;
@@ -26,7 +26,7 @@ extern "C" void sub_14179b4e0(void);
 extern "C" char* sub_14076ed90(void) {
     try {
         // fast path: this thread's TLS epoch already covers the init guard
-        if (GetPrisonStaticData_guard <= boot_tls2a08)
+        if (GetPrisonStaticData_guard <= _Init_thread_epoch)
             return GetPrisonStaticData_static_data;
         // slow path: acquire the init guard, then run one-time setup
         crt_Init_thread_header(&GetPrisonStaticData_guard);

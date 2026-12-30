@@ -27,7 +27,7 @@ struct TagGuard {
     ~TagGuard() { *tagSlot = savedTag; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431a5380;
 extern "C" void ByteSwapUInt32_4fe60(void* data);  // 14024fe60
 // MemoryManager::OneTimeInit
@@ -35,11 +35,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

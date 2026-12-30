@@ -16,16 +16,16 @@ extern "C" void* DAT_1432045f0;
 extern "C" void* DAT_1431a4300;
 extern "C" void* DAT_1432035e8;
 
-extern "C" __declspec(thread) unsigned g_tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = g_tls_tag_768;
-        g_tls_tag_768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { g_tls_tag_768 = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

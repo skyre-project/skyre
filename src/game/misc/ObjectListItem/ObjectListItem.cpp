@@ -85,15 +85,15 @@ extern "C" __int64 BGSAIWorldLocationRefRadius_Allocate(__int64* slot, float f);
 extern "C" char DAT_1420a0280[];
 namespace {
 
-extern "C" __declspec(thread) unsigned tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope {
     unsigned old;
     TagScope() {
-        old = tls_tag_768;
-        tls_tag_768 = 0x73;
+        old = tls_memContext;
+        tls_memContext = 0x73;
     }
-    ~TagScope() { tls_tag_768 = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 struct Holder {
@@ -111,17 +111,16 @@ struct Holder {
 };
 
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" bool sub_140449940(float* self, long long* a2, float baseRadius);
 namespace {
 struct TagScope_140450f40 {
     unsigned old;
     __forceinline TagScope_140450f40(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140450f40() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

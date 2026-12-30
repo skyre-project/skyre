@@ -71,12 +71,12 @@ struct Struct_1408bb510_resolvedRef {
 static_assert(sizeof(Struct_1408bb510_resolvedRef) == 0x28, "Struct_1408bb510_resolvedRef layout");
 }
 namespace {
-// Struct_1408bb510_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408bb510_ptr_tls6a0 {
+// Struct_1408bb510_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408bb510_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_1408bb510_ptr_tls6a0) == 0x160, "Struct_1408bb510_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_1408bb510_currentThread) == 0x160, "Struct_1408bb510_currentThread layout");
 }
 namespace {
 // Struct_1408bb510_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -90,7 +90,7 @@ static_assert(sizeof(Struct_1408bb510_target) == 0x60, "Struct_1408bb510_target 
 }
 namespace {
 }
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" __m128 sincosf_a8050(float angle);  // 1415a8050
 extern "C" void CombatAimController_SetAim(void* self, const void* a2);  // 14080a250
 namespace {
@@ -162,7 +162,7 @@ void CombatBehaviorFaceAngle::Update() {
     __m128 sincos = sincosf_a8050(aim->angle);  // src: GUESS (high) -- sin/cos of heading
     float offsetY = _mm_cvtss_f32(_mm_shuffle_ps(sincos, sincos, 1));  // src: GUESS (high) -- cos part, goes to y
     float offsetX = _mm_cvtss_f32(sincos);  // src: GUESS (high) -- sin part, goes to x
-    CombatThreadContext* combatCtl = (CombatThreadContext*)((Struct_1408bb510_unk158*)(((Struct_1408bb510_ptr_tls6a0*)ptr_tls6a0)->controller))->context;  // src: GUESS (medium) -- combat controller
+    CombatThreadContext* combatCtl = (CombatThreadContext*)((Struct_1408bb510_unk158*)(((Struct_1408bb510_currentThread*)tls_currentThread)->controller))->context;  // src: GUESS (medium) -- combat controller
     Struct_1408bb510_resolvedRef* resolvedRef = 0;  // src: GUESS (medium) -- refcounted handle target, released at end
     Struct_1408bb510_target* target;  // src: GUESS (medium) -- attacker actor
     unsigned handle;  // src: GUESS (high) -- BSPointerHandle value

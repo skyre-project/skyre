@@ -8,7 +8,7 @@
 #include <stdint.h>
 struct BSTaskletManager;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" unsigned char BSTaskletManager_OpenTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a30
@@ -18,8 +18,8 @@ extern "C" void PathManagerImpl_ProcessTaskletMessages_f6910(void* self);  // 14
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x4E; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope() : old(tls_memContext) { tls_memContext = 0x4E; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct SpinLock {

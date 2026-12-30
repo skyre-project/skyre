@@ -77,7 +77,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char str_14190ad78[];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long BGSSaveLoadFileEntry_LoadGame(void* self);  // 140614660
 extern "C" void BGSSaveLoadManager_VerifySaveHeaderAndLoad(void* saveStream, void* loadBuffer);  // 14061f310
 extern "C" __int64 BGSSaveLoadManager_WriteSaveFile(char* self, int* a2);  // 1406236e0
@@ -94,11 +94,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

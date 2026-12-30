@@ -65,18 +65,18 @@ struct Params {  // sub_14150c810 parameter block (retail stack object, 0x30 byt
     void* h;
     void* i;
 };
-struct TagScope {  // alloc-tag scope (core1_tlsAllocTag +0x768): save, set 0x46, restore
+struct TagScope {  // alloc-tag scope (tls_memContext +0x768): save, set 0x46, restore
     unsigned old;
     __forceinline TagScope();
     __forceinline ~TagScope();
 };
 }  // namespace
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
-__forceinline TagScope::TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x46; }
-__forceinline TagScope::~TagScope() { core1_tlsAllocTag = old; }
+__forceinline TagScope::TagScope() : old(tls_memContext) { tls_memContext = 0x46; }
+__forceinline TagScope::~TagScope() { tls_memContext = old; }
 }  // namespace
 
 #include <stdint.h>

@@ -119,8 +119,8 @@ struct alignas(16) bhkRigidBodyCinfo {
 };
 }  // namespace
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -203,11 +203,11 @@ extern "C" void BSFixedString_Release_On_4daa0();  // 14174daa0
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }  // namespace
@@ -288,7 +288,7 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
     if (sphere)
         _InterlockedIncrement((volatile long*)&sphere->_refCount);
 
-    if (bhkCartTether_Init_guard_2 > boot_tls2a08) {
+    if (bhkCartTether_Init_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&bhkCartTether_Init_guard_2);
         if (bhkCartTether_Init_guard_2 == -1) {
             BSFixedString_ctor_b0f90(&g_strFrontBar, "FrontBar");
@@ -343,7 +343,7 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
             DebugPrint_Stripped_1fe70("Cart pole %s is either not a node or not found.", sHarnessBoneCart_Cart);
         }
 
-        if (bhkCartTether_Init_guard_3 > boot_tls2a08) {
+        if (bhkCartTether_Init_guard_3 > _Init_thread_epoch) {
             crt_Init_thread_header(&bhkCartTether_Init_guard_3);
             if (bhkCartTether_Init_guard_3 == -1) {
                 BSFixedString_ctor_b0f90(&bhkCartTether_Init_static_BSFixedString, sHorseConnect_Cart);
@@ -432,7 +432,7 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
             ConstrainCartToHorse_f9650((char*)frontBarCo, (char*)cartLink);
             cartLink->SetSceneGraphObject(targetBone);
 
-            if (bhkCartTether_Init_guard > boot_tls2a08) {
+            if (bhkCartTether_Init_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&bhkCartTether_Init_guard);
                 if (bhkCartTether_Init_guard == -1) {
                     BSFixedString_ctor_b0f90(&g_strFrontHorseCarriage01, "FrontHorseCarriage01");

@@ -2,7 +2,7 @@
 // sub_1406d1570: lazy thread-safe local-static accessor (Init-once guard DAT_143243cf8) for the table at DAT_143243ca0:
 // three (A,B) member-ctor pairs, a qword + byte cleared, atexit(sub_141799900); returns &DAT_143243ca0.
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143243cf8;
 extern "C" char DAT_143243ca0[];
 extern "C" char DAT_143243cb0[];
@@ -24,7 +24,7 @@ extern "C" void sub_141799900(void);
 
 extern "C" char* sub_1406d1570(void) {
   // Init-once guard: the -1 state means the table has been constructed
-  if (GetStaticTableInstance_guard > boot_tls2a08) {
+  if (GetStaticTableInstance_guard > _Init_thread_epoch) {
     crt_Init_thread_header(&GetStaticTableInstance_guard);
     if (GetStaticTableInstance_guard == -1) {
       EHCALL(BSTArrayHeapAllocator_ctor(GetStaticTableInstance_static_data_2));

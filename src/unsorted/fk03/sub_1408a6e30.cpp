@@ -2,8 +2,8 @@
 // sub_1408a6e30: forwards the thread-local pointer at TLS +0x6a0 to sub_140872fa0.
 
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 
 extern "C" void sub_1408a6e30() {
-    CombatBehaviorThread_Ascend(ptr_tls6a0);
+    CombatBehaviorThread_Ascend(tls_currentThread);
 }

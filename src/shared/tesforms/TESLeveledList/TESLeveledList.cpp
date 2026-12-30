@@ -43,12 +43,12 @@ extern "C" void operator_delete_array_sized(void* p, unsigned long long size);  
 extern "C" void LEVELED_OBJECT_dtor(void* p);  // 1401e8790
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x65; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope() : old(tls_memContext) { tls_memContext = 0x65; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void ExtraDataList_GetLevCreaMultiplier(void*, float*, unsigned*);  // 140169350
@@ -66,11 +66,11 @@ namespace {
 
 struct TagScope_1401e9ae0 {
     unsigned old;
-    __forceinline TagScope_1401e9ae0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1401e9ae0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401e9ae0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -119,11 +119,11 @@ extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, s
 namespace {
 struct TagScope_1401ea230 {
     unsigned old;
-    __forceinline TagScope_1401ea230(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1401ea230(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401ea230() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -149,8 +149,8 @@ extern "C" TESForm* BGSLoadFormData_GetForm(char* self);  // 140637490
 namespace {
 struct TagScope_1401ea490 {
     unsigned old;
-    __forceinline TagScope_1401ea490(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1401ea490() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1401ea490(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1401ea490() { tls_memContext = old; }
 };
 
 struct Elem {

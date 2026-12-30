@@ -252,7 +252,7 @@ struct TargetObj;
 struct BGSLoadGameBuffer;
 struct AIProcess;
 struct Actor;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1418058c0[];
 extern "C" char vtbl_1418058f8[];
 extern "C" char vtbl_1419215a0[];
@@ -371,8 +371,8 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
     SKD_FN(1406f9370);
     Struct_1406f9370_buf* buf = (Struct_1406f9370_buf*)loadBuffer;
 
-    unsigned oldTag0 = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x72;
+    unsigned oldTag0 = tls_memContext;
+    tls_memContext = 0x72;
 
     loadBuffer->LoadDataEndian(&this->hourLastProcessed, 4u);
     loadBuffer->LoadDataEndian(&this->dateLastProcessed, 4u);
@@ -465,7 +465,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
     loadBuffer->ReadTag3(&topicFormId);
     *(void**)&this->topicToSay = RTDynamicCast_a97da(TESForm_GetFormByNumericID(topicFormId), 0, desc_1420db9f8, desc_1420de338, 0);
 
-    core1_tlsAllocTag = oldTag0;
+    tls_memContext = oldTag0;
 
     if (!this->middleLow)
         return;
@@ -474,8 +474,8 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
     if (!this->middleHigh)
         return;
 
-    unsigned oldTag1 = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x71;
+    unsigned oldTag1 = tls_memContext;
+    tls_memContext = 0x71;
 
     Actor* unkCtx1 = BGSLoadFormData_GetActor((char*)((Struct_1406f9370_buf_2*)buf)->formData);
 
@@ -701,8 +701,8 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
         loadBuffer->LoadDataEndian(&this->middleHigh->hasWaitedBeforeSitting, 1u);
 
     if (this->high) {
-        unsigned oldTag2 = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x70;
+        unsigned oldTag2 = tls_memContext;
+        tls_memContext = 0x70;
 
         Actor* unkCtx2 = BGSLoadFormData_GetActor((char*)((Struct_1406f9370_buf_2*)buf)->formData);
 
@@ -1428,11 +1428,11 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             loadBuffer->LoadDataEndian(&this->high->procedureDoesEquip, 1u);
 
         BSFixedString_Release(&strMain);
-        core1_tlsAllocTag = oldTag2;
+        tls_memContext = oldTag2;
     }
 
     if (GetBufVersion(loadBuffer) >= 0x3Eu)
         loadBuffer->LoadDataEndian(&this->middleHigh->inDeferredKill, 1u);
 
-    core1_tlsAllocTag = oldTag1;
+    tls_memContext = oldTag1;
 }

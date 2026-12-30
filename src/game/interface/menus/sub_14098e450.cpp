@@ -16,15 +16,15 @@ static_assert(sizeof(Struct_14098e450_message) == 0x21, "Struct_14098e450_messag
 extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void*) throw(...);  // 14062e6a0
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" UIMessageQueue* DAT_1421a05c0;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 }
 // Allocates a message object under tag 0x46 and passes it to UIMessageQueue::AddMessage.

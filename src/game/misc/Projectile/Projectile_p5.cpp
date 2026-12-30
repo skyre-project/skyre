@@ -303,10 +303,10 @@ namespace {
 struct TagScope_1407ffec0 {
     unsigned old;
     TagScope_1407ffec0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1407ffec0() { core1_tlsAllocTag = old; }
+    ~TagScope_1407ffec0() { tls_memContext = old; }
 };
 struct Box4 {
     int v;
@@ -581,11 +581,11 @@ namespace {
 
 struct TagScope_1407f9ae0 {
     unsigned old;
-    __forceinline TagScope_1407f9ae0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1407f9ae0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1407f9ae0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

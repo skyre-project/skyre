@@ -162,7 +162,7 @@ struct TagScope {
     __forceinline ~TagScope() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1417e16e8[];
 extern "C" double DAT_141839ea8;
 extern "C" void* vtbl_14196f398[];
@@ -276,10 +276,10 @@ namespace {
 struct TagScope_140931020 {
     unsigned old;
     TagScope_140931020() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x46;
+        old = tls_memContext;
+        tls_memContext = 0x46;
     }
-    ~TagScope_140931020() { core1_tlsAllocTag = old; }
+    ~TagScope_140931020() { tls_memContext = old; }
 };
 }
 struct Inventory3DManager;
@@ -359,7 +359,7 @@ void GiftMenu::Destruct() {
 __int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) message payload */) {
     SKD_FN(14092ed20);
     GiftMenu* const self_ = this;
-    TagScope tag(&core1_tlsAllocTag, 0x46);
+    TagScope tag(&tls_memContext, 0x46);
     unsigned int res = 0;
 
     switch (message->type) {

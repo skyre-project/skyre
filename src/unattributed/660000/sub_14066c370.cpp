@@ -15,7 +15,7 @@ struct Struct_14066c370_vtable {
 static_assert(sizeof(Struct_14066c370_vtable) == 0x10, "Struct_14066c370_vtable layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_1420b64f8[];
 extern "C" unsigned int DAT_1420b64fc;
@@ -39,11 +39,11 @@ namespace {
 
 struct TagScope {
     unsigned int oldTag;
-    __forceinline TagScope(unsigned int tag) : oldTag(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag) : oldTag(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 

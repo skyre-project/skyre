@@ -96,15 +96,15 @@ extern "C" void BSTArray_ClearReleasingRefs(char* arr, char a2);  // 1405228d0
 extern "C" int DAT_142079eb0;
 extern "C" TES* DAT_1432303b8;
 extern "C" TESWaterSystem* DAT_1421a05e8;  // class: TESWaterSystem (te: singleton (methods retail calls on it))
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -359,7 +359,7 @@ struct TagScope_140520cb0 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_140520cb0(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

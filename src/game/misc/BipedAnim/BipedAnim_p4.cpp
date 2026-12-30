@@ -384,7 +384,7 @@ extern char DAT_14331c600[];  // dword
 extern char DAT_1420cedf4[];  // byte
 extern char DAT_14331c458[];  // NiPoint3 (translate)
 extern char DAT_1420ced98[];  // NiMatrix3 identity (0x24 bytes)
-extern "C" __declspec(thread) char* game8_tls5f8;
+extern "C" __declspec(thread) char* tls_backgroundLoadingRef;
 }
 namespace {
 
@@ -677,7 +677,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                         *(char**)(*(char**)g_pPlayer + o + (idx == mainIdx ? 8 : 0)) = (char*)item;
                         continue;
                     }
-                    if (!TaskQueueInterface_ShouldUseTaskQueue() || ((char*)actor) == game8_tls5f8)
+                    if (!TaskQueueInterface_ShouldUseTaskQueue() || ((char*)actor) == tls_backgroundLoadingRef)
                         TESObjectREFR_AttachWeapon(ref, (char*)item, idx == mainIdx);
                     else
                         TaskQueueInterface_QueueAttachWeapon(*(void**)TaskQueueInterface_pInstance, (char*)actor, (char*)item, idx == mainIdx, 1);

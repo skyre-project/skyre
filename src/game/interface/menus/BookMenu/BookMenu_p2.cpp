@@ -233,7 +233,7 @@ struct BookMenu_140906110 : Base0, Base30, Base48 {
 }
 struct MemoryManager;
 struct Provider;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_14196f548[];
 extern "C" char* sub_140189930(char* a, char* b);
@@ -248,7 +248,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope() {
@@ -353,7 +353,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_1417a4c40(void);
 extern "C" char DAT_143255d30[];
 extern "C" int DAT_143255e30;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct EhScope {
     ~EhScope() {}
@@ -541,7 +541,7 @@ void BookMenu::GetIMGTagFilename(char* attrText /* src: GUESS (medium) */, unsig
                 // decode the tail of the attribute through the lookup table
                 unsigned int decodeIdx = attrOffset + 16;  // src: GUESS (medium)
                 if (decodeIdx <= closeQuoteIdx) {
-                    int* tlsEpoch = &boot_tls2a08;  // src: GUESS (medium)
+                    int* tlsEpoch = &_Init_thread_epoch;  // src: GUESS (medium)
                     char* charMap = BSResource_EntryDB_GetSingleton_static_data;  // src: GUESS (medium)
                     do {
                         if (BSResource_EntryDB_GetSingleton_guard > *tlsEpoch) {

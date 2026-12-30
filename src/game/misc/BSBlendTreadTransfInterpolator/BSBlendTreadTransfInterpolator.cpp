@@ -59,7 +59,7 @@ struct StackTransform {
     float f1C;
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 struct MemoryManager;
@@ -81,11 +81,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -117,16 +117,16 @@ struct Opaque_140f6cfe0_cloning;
 namespace {
 struct TagScope_140f6ce40 {
     unsigned old;
-    TagScope_140f6ce40(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f6ce40() { core1_tlsAllocTag = old; }
+    TagScope_140f6ce40(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f6ce40() { tls_memContext = old; }
 };
 }
 // 140cde250
 namespace {
 struct TagScope_140f6d650 {
     unsigned old;
-    TagScope_140f6d650(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f6d650() { core1_tlsAllocTag = old; }
+    TagScope_140f6d650(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f6d650() { tls_memContext = old; }
 };
 }
 

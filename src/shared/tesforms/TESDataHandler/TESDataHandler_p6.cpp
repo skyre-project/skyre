@@ -33,10 +33,10 @@
 #include "tls_block.h"
 #include "types/Main.h"
 #include "types/TESForm.h"
-extern "C" __declspec(thread) unsigned char boot_tls5d9;
-extern "C" __declspec(thread) unsigned char core4_tlsFlag5db;
-extern "C" __declspec(thread) unsigned char boot_tls5dc;
-extern "C" __declspec(thread) unsigned char boot_tls670;
+extern "C" __declspec(thread) unsigned char tls_hotLoading;
+extern "C" __declspec(thread) unsigned char tls_constructingObject;
+extern "C" __declspec(thread) unsigned char tls_promoteReferences;
+extern "C" __declspec(thread) unsigned char tls_threadSpecificFlags;
 extern "C" const unsigned DAT_14219e55c;
 extern "C" void* DAT_14219e570;
 extern "C" TESObjectCELL* DAT_1421a3670;
@@ -141,8 +141,8 @@ struct NavMeshPtr {
 };
 
 struct LoadingFlag {
-    __forceinline LoadingFlag() { core4_tlsFlag5db = 1; }
-    __forceinline ~LoadingFlag() { core4_tlsFlag5db = 0; }
+    __forceinline LoadingFlag() { tls_constructingObject = 1; }
+    __forceinline ~LoadingFlag() { tls_constructingObject = 0; }
 };
 
 struct FormList {  // NiTList<TESForm*>
@@ -195,7 +195,7 @@ __forceinline bool IsArmorType(unsigned type) {
 __forceinline bool WantsPartialLoad(const TESFile* file, TESForm* form) {
     if (!form->IsParentForm())
         return false;
-    if (boot_tls5d9 && form->formType != FormType::kCell && form->formType != FormType::kWorldSpace)
+    if (tls_hotLoading && form->formType != FormType::kCell && form->formType != FormType::kWorldSpace)
         return true;
     return (file->currentform.flags & kPartialRecord) != 0;
 }
@@ -214,7 +214,7 @@ __forceinline void LoadPartially(TESFile* file, TESForm* form) {
     }
     form->LoadPartial(file);
     form->SetFile(file);
-    if (!boot_tls5d9)
+    if (!tls_hotLoading)
         TESForm_SetInitialized(form, 0);
     if (TESFile_GetActive(file))
         form->SetAltered(true);
@@ -382,8 +382,8 @@ __forceinline void AttachToCurrentCell(TESFile* file, TESObjectREFR* reference) 
 __forceinline void PlaceReference(TESFile* file, TESObjectREFR* reference, bool isNewInCell) {
     constexpr unsigned kDeleted = 0x20;  // TESForm::formFlags
     constexpr unsigned char kKeepsOutOfCells = 2;
-    const bool attaches = (boot_tls670 & kKeepsOutOfCells) == 0 && isNewInCell;
-    if (boot_tls5dc) {
+    const bool attaches = (tls_threadSpecificFlags & kKeepsOutOfCells) == 0 && isNewInCell;
+    if (tls_promoteReferences) {
         TESObjectREFR_SetRefPersists(reference, 1);
         if ((!pLastLoadedCell || !IsInterior(pLastLoadedCell)) && pLastLoadedWorld)
             pLastLoadedCell = TESWorldSpace_GetPersistentCell(pLastLoadedWorld);

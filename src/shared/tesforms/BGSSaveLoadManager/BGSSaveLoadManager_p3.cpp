@@ -356,12 +356,12 @@ extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, c
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned int want);  // 14019ebc0
 namespace {
-extern "C" __declspec(thread) unsigned int g_tlsTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 
 struct TagScope_140624d70 {
     unsigned int* slot;
     unsigned int old;
-    TagScope_140624d70(unsigned int v) : slot(&g_tlsTag), old(*slot) { *slot = v; }
+    TagScope_140624d70(unsigned int v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_140624d70() { *slot = old; }
 };
 }
@@ -532,7 +532,6 @@ struct RefHold {
     }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
 extern "C" bool sub_140665fc0();
 extern "C" void sub_140665f80();
@@ -1661,16 +1660,16 @@ void BGSSaveLoadManager::PostLoadEntryRequest(BGSSaveLoadFileEntry* entry /* src
 long long BGSSaveLoadManager::ProcessPendingRequests() {
     SKD_FN(140625b90);
     s64 result;
-    unsigned oldTlsTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x5b;
+    unsigned oldTlsTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x5b;
     if (TES_bLoadingMenuOpen) {
         g_BGSSaveLoadManager_ProcessPendingRequests_int = 10;
-        core1_tlsAllocTag = oldTlsTag;
+        tls_memContext = oldTlsTag;
         return oldTlsTag;  // src: GUESS (low)
     }
     if (g_BGSSaveLoadManager_ProcessPendingRequests_int > 0) {
         --g_BGSSaveLoadManager_ProcessPendingRequests_int;
-        core1_tlsAllocTag = oldTlsTag;
+        tls_memContext = oldTlsTag;
         return oldTlsTag;  // src: GUESS (low)
     }
 
@@ -1853,7 +1852,7 @@ long long BGSSaveLoadManager::ProcessPendingRequests() {
 
     releaseReq(request);
     result = oldTlsTag;
-    core1_tlsAllocTag = oldTlsTag;
+    tls_memContext = oldTlsTag;
     return result;
 }
 

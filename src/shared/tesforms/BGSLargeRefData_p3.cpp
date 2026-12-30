@@ -68,11 +68,11 @@ namespace {
 
 struct TagScope {
     unsigned oldTag;
-    __forceinline TagScope(unsigned tag) : oldTag(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : oldTag(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 

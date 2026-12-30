@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143254528;
 extern "C" unsigned int DAT_143254524;
 extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
@@ -15,7 +15,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" char DAT_14194fc50[];
 
 extern "C" unsigned int sub_14084ed40() {
-    if (CombatInventoryItemMagicT_GetObjectType_4ed40_guard > boot_tls2a08) {
+    if (CombatInventoryItemMagicT_GetObjectType_4ed40_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&CombatInventoryItemMagicT_GetObjectType_4ed40_guard);
         if (CombatInventoryItemMagicT_GetObjectType_4ed40_guard == -1) {
             try {

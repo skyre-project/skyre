@@ -49,7 +49,7 @@ struct Lifo {
     void* m_allocator;
 };
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_1420bce08[];
 
@@ -70,7 +70,7 @@ struct TagScope {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

@@ -510,10 +510,10 @@ namespace {
 struct TagScope_1405c34b0 {
     unsigned old;
     TagScope_1405c34b0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1405c34b0() { core1_tlsAllocTag = old; }
+    ~TagScope_1405c34b0() { tls_memContext = old; }
 };
 }
 extern "C" void* ExtraDataList_GetInventoryChanges(void*);  // 140164c20
@@ -623,7 +623,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" char* IAllowEGMCacheClear_dtor();  // 14179b100
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143244d04;
 extern "C" char DAT_1420b7720[];
 extern "C" void* DAT_1420b7728;
@@ -1939,7 +1939,7 @@ void TESObjectREFR::ReleaseDistantDeferredObjects() {
 // sub_14076f700: thread-safe static init for DAT_1420b7720
 void* TESObjectREFR::GetOrCreateActorSingleton() {
     SKD_FN(14076f700);
-    if (TESObjectREFR_GetOrCreateActorSingleton_guard > boot_tls2a08) {
+    if (TESObjectREFR_GetOrCreateActorSingleton_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&TESObjectREFR_GetOrCreateActorSingleton_guard);
         if (TESObjectREFR_GetOrCreateActorSingleton_guard == -1) {
             g_pPlayerCharacter = this;

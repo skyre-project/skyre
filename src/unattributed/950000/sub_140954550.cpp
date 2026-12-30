@@ -28,7 +28,7 @@ extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool 
 extern "C" long long ActorEquipManager_ToggleEquipSpell(char* self, char* actor, TESBoundObject* a3, char* a4);  // 1406dd410
 extern "C" unsigned long long ActorEquipManager_ToggleEquipShout(char* self, char* a2, TESBoundObject* a3);  // 1406dd510
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_143230778;
 extern "C" char* DAT_1431a42f8;
 extern "C" long long DAT_1420abc78;
@@ -40,7 +40,7 @@ struct TagScope {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         ptr = p;
         old = *p;
         *p = tag;

@@ -299,8 +299,8 @@ struct Stream {
 extern "C" extern void* vtbl_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>::vftable
 extern "C" extern void* vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor::vftable
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* base /* src: GUESS (medium) */, void* functor /* src: GUESS (medium) */, unsigned size /* src: GUESS (medium) */, unsigned elemSize /* src: GUESS (medium) */);  // 140ce0a20
-extern "C" extern "C" __declspec(thread) char* bsr34_tls9b8;  // module TLS +0x9b8
-extern "C" extern "C" __declspec(thread) char* bsr34_tls9c0;  // module TLS +0x9c0
+extern "C" extern "C" __declspec(thread) char* tls_linkIDBlocks;  // module TLS +0x9b8
+extern "C" extern "C" __declspec(thread) char* tls_linkIDs;  // module TLS +0x9c0
 namespace {
 struct Functor {
     void** vt;
@@ -784,7 +784,7 @@ unsigned NiStream::ReadMultipleLinkIDs() {
     inStream->pos += inStream->read(inStream, &count, 4, &readSize, 1);
     {
         // count goes to the TLS scrap array at +0x9b8
-        Struct_140ee51a0_countArr* countArr = (Struct_140ee51a0_countArr*)bsr34_tls9b8;  // src: GUESS (medium)
+        Struct_140ee51a0_countArr* countArr = (Struct_140ee51a0_countArr*)tls_linkIDBlocks;  // src: GUESS (medium)
         Functor countFunctor(((char*)countArr));  // src: GUESS (low)
         unsigned countIdx = BSTArrayBase_AddUninitialized(&countArr->count, &countFunctor, countArr->capacity, 4);  // src: GUESS (medium)
         if (countIdx != 0xFFFFFFFFu)
@@ -796,7 +796,7 @@ unsigned NiStream::ReadMultipleLinkIDs() {
         unsigned valReadSize = 4;  // src: GUESS (medium)
         valStream->pos += valStream->read(valStream, &value, 4, &valReadSize, 1);
         // each value goes to the TLS scrap array at +0x9c0
-        Struct_140ee51a0_valArr* valArr = (Struct_140ee51a0_valArr*)bsr34_tls9c0;  // src: GUESS (medium)
+        Struct_140ee51a0_valArr* valArr = (Struct_140ee51a0_valArr*)tls_linkIDs;  // src: GUESS (medium)
         Functor valFunctor(((char*)valArr));  // src: GUESS (low)
         unsigned valIdx = BSTArrayBase_AddUninitialized(&valArr->count, &valFunctor, valArr->capacity, 4);  // src: GUESS (medium)
         if (valIdx != 0xFFFFFFFFu)

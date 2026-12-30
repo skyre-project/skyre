@@ -420,7 +420,7 @@ struct MovementControllerAI;
 extern "C" void CombatPath_Stop(long long* self);  // 1408d91d0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char DAT_1420b9ff0[];
-extern "C" __declspec(thread) char* core5_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
 struct RefObj {

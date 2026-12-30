@@ -27,7 +27,7 @@ extern char str_1418bea00[];
 extern char vtbl_1418bdef8[];
 }
 __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct Str {
@@ -123,7 +123,7 @@ static_assert(sizeof(Struct_140427c80_stateObj) == 0x10, "Struct_140427c80_state
 void BSFaceGenDB__TRI__DBTraits::Create(void* arspStream__p, const char* apNameText /* name src: FO4_PDB */, Struct_140428120* arArgs /* name src: FO4_PDB */, volatile long** arspTriData /* name src: FO4_PDB */) {
     SKD_FN(140427a20);
     Opaque_140427a20_ctx* arspStream /* name src: FO4_PDB */ = (Opaque_140427a20_ctx*)arspStream__p;
-    unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (high)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (high)
     unsigned oldTag = *tlsTag;  // src: GUESS (high)
     *tlsTag = 0x53;
     {

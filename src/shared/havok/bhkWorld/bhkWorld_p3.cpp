@@ -150,7 +150,7 @@ struct Struct_14104ac30_v18 {
 static_assert(sizeof(Struct_14104ac30_v18) == 0x3E8, "Struct_14104ac30_v18 layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" bool ReturnFalse_824e0();  // 1410824e0
@@ -249,10 +249,10 @@ namespace {
 struct TagScope_14104f0a0 {
     unsigned old;
     TagScope_14104f0a0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14104f0a0() { core1_tlsAllocTag = old; }
+    ~TagScope_14104f0a0() { tls_memContext = old; }
 };
 struct Ctx {
     char pad[0x430];
@@ -299,8 +299,8 @@ struct Owner {
 // a2 bit0 suppresses the final per-frame listener pass.
 unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
     SKD_FN(14104ac30);
-    unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (medium) (restored on exit)
-    core1_tlsAllocTag = 0x30;
+    unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium) (restored on exit)
+    tls_memContext = 0x30;
     gbInUpdate = 1;
     unsigned char stepped = 0;  // src: GUESS (medium) (set once a step ran)
     g_bhkWorld_float_2 = 0;
@@ -509,7 +509,7 @@ unsigned int bhkWorld::Update(char flags /* src: GUESS (medium) */) {
     if (this->pendingRemoveEntityCount)
         this->RemoveBatchedEntitiesPartial();
     gbInUpdate = 0;
-    core1_tlsAllocTag = savedTlsTag;
+    tls_memContext = savedTlsTag;
     return (unsigned int)(unsigned char)(stepped);
 }
 
@@ -517,8 +517,8 @@ namespace {
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 
 __forceinline bhkRigidBodyT* AsBodyWithPlace(NiObject* body) {

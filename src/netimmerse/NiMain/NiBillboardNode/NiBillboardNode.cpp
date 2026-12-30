@@ -24,7 +24,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_14186a6b0[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void NiBillboardNode_RotateToCamera(NiBillboardNode* self /* src: GUESS (high) */, NiCamera* camera /* src: GUESS (medium) */);  // 140f030a0
 namespace {
 // Struct_140f030a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -84,8 +84,8 @@ NiBillboardNode* NiBillboardNode::DeletingDtor(int flags) {
 // sub_140f02bb0: NiBillboardNode clone factory: under alloc tag 0x3d allocate 0x130 bytes, construct, copy base state from src via its clone helper, copy the member.
 NiBillboardNode* NiBillboardNode::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f02bb0);
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high) saved alloc tag, restored on exit
-    core1_tlsAllocTag = 0x3d;
+    unsigned oldTag = tls_memContext;  // src: GUESS (high) saved alloc tag, restored on exit
+    tls_memContext = 0x3d;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiBillboardNode* clone = (NiBillboardNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x130, 0, false);  // src: GUESS (medium) newly allocated copy
@@ -98,7 +98,7 @@ NiBillboardNode* NiBillboardNode::CreateClone(void* cloning /* src: GUESS (mediu
     }
     this->CopyMembers(clone, (NiCloningProcess*)cloning);  // src: GUESS (low)
     clone->userFlags = this->userFlags;
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return clone;  // src: GUESS (low)
 }
 

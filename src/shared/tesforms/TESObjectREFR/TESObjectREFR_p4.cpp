@@ -109,8 +109,8 @@ extern "C" void BipedAnim_AttachBipedAmmo(void* h, TESForm* form);  // 14021ad80
 extern "C" void Actor_AdjustArrowsInQuiver(void* o, void* hp, char*);  // 1406c8690
 extern "C" void Actor_InitLightingPropertyPtr(void* o, void* ctx);  // 140672750
 extern "C" char DAT_1431df300[];
-extern "C" __declspec(thread) char* game8_tls5f0;
-extern "C" __declspec(thread) char* game8_tls5f8;
+extern "C" __declspec(thread) char* tls_backgroundLoading3D;
+extern "C" __declspec(thread) char* tls_backgroundLoadingRef;
 // module TLS +0x5f8 (current)
 namespace {
 struct ScopeG {
@@ -307,8 +307,8 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (medium) */) {
 void TESObjectREFR::AttachAmmo(TESAmmo* ammo /* src: GUESS (low) */) {
     SKD_FN(1402efe20);
     NiAVObject* ctx;  // src: GUESS (medium) (scope context pointer)
-    if (((char*)this) == game8_tls5f8) {
-        ctx = (NiAVObject*)game8_tls5f0;
+    if (((char*)this) == tls_backgroundLoadingRef) {
+        ctx = (NiAVObject*)tls_backgroundLoading3D;
     } else {
         LOADED_REF_DATA* loaded = this->loadedData;  // src: GUESS (low)
         if (!loaded) return;
@@ -335,8 +335,8 @@ void TESObjectREFR::AttachAmmo(TESAmmo* ammo /* src: GUESS (low) */) {
         if (kindObj) {
             Actor_AdjustArrowsInQuiver(kindObj, &handle, 0);
             BSFadeNode* ctx2 = 0;  // src: GUESS (medium) (context re-fetched for the hooks)
-            if (((char*)this) == game8_tls5f8) {
-                ctx2 = (BSFadeNode*)game8_tls5f0;
+            if (((char*)this) == tls_backgroundLoadingRef) {
+                ctx2 = (BSFadeNode*)tls_backgroundLoading3D;
             } else {
                 LOADED_REF_DATA* loaded2 = this->loadedData;  // src: GUESS (medium)
                 if (loaded2) ctx2 = (BSFadeNode*)(*(char**)&loaded2->data3D);

@@ -6,13 +6,13 @@
 #include "global_names.h"  // global names
 
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope {
     unsigned* slot;
     unsigned old;
     TagScope(unsigned v) {
-        slot = &cellaudit_tls768;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }

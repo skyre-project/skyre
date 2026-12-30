@@ -125,8 +125,8 @@ extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void*);  // 14
 namespace {
 struct TagScope_14021c5f0 {
   unsigned old;
-  __forceinline TagScope_14021c5f0(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  __forceinline ~TagScope_14021c5f0() { core1_tlsAllocTag = old; }
+  __forceinline TagScope_14021c5f0(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  __forceinline ~TagScope_14021c5f0() { tls_memContext = old; }
 };
 }
 namespace {

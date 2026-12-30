@@ -39,14 +39,14 @@ extern "C" char DAT_1417ffd30[];  // "%s%08X%c%s"
 extern "C" char DAT_1417ff830[];  // "<ID="
 extern "C" char DAT_141b58020[];  // ""
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
     TagScope(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }

@@ -181,10 +181,10 @@ void ExtraAttachedArrows3D::Destruct() {
     unsigned i = 0;  // src: GUESS (medium)
     try {
         if (FLD<unsigned>(this, 0x20) != 0) {
-            unsigned saved = h8_tlsAllocTag;  // src: GUESS (medium)
+            unsigned saved = tls_memContext;  // src: GUESS (medium)
             do {
                 Opaque_140189ea0_e* e = (Opaque_140189ea0_e*)(FLD<char*>(this, 0x10) + (unsigned long long)i * 0x18);  // src: GUESS (medium)
-                h8_tlsAllocTag = 0x61;
+                tls_memContext = 0x61;
                 NiRef* node = FLD<NiRef*>(e, 0);  // src: GUESS (medium)
                 if (node != 0 && FLD<void*>(node, 0x30) != 0) {
                     char deferred = TaskQueueInterface_ShouldUseTaskQueue();  // src: GUESS (medium)
@@ -202,7 +202,7 @@ void ExtraAttachedArrows3D::Destruct() {
                 }
                 FLD<unsigned long long>(e, 8) = 0;
                 FLD<unsigned long long>(e, 0x10) = 0;
-                h8_tlsAllocTag = saved;
+                tls_memContext = saved;
                 i++;
             } while (i < FLD<unsigned>(this, 0x20));
         }

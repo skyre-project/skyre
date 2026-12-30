@@ -83,7 +83,7 @@ struct MemoryManager;
 struct NiCollisionData;
 // Opaque_140f23290_res: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f23290_res;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiCollisionData* NiCollisionData_ctor_242c0(void* self);  // 140f242c0
 extern "C" long long NiCollisionObject_CopyMembers(void* aw1, void* aw2, void* aw3);  // 14156ad60
@@ -92,11 +92,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -126,10 +126,10 @@ namespace {
 struct TagScope_140f236a0 {
     unsigned old;
     TagScope_140f236a0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140f236a0() { core1_tlsAllocTag = old; }
+    ~TagScope_140f236a0() { tls_memContext = old; }
 };
 struct Obj {
     char d[0x78];

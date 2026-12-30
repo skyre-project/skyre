@@ -357,7 +357,7 @@ static_assert(sizeof(Struct_141051d10_obj) == 0x60, "Struct_141051d10_obj layout
 // static
 unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* src: GUESS (low) */) {
     SKD_FN(1410527f0);
-    unsigned int* tlsPtr = &core1_tlsAllocTag;
+    unsigned int* tlsPtr = &tls_memContext;
     unsigned int oldTag = *tlsPtr;
     *tlsPtr = 0x32;
 

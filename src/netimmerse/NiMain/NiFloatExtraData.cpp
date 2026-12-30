@@ -8,7 +8,7 @@
 #include "types/NiStream.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiObject.h"
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 #include <stdint.h>
@@ -23,8 +23,8 @@ extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self) throw(...);  /
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct NiFloatExtraDataObj {
@@ -66,10 +66,10 @@ namespace {
 struct TagScope_140f10fb0 {
     unsigned old;
     TagScope_140f10fb0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140f10fb0() { core1_tlsAllocTag = old; }
+    ~TagScope_140f10fb0() { tls_memContext = old; }
 };
 // NiFloatExtraData_140f10fb0 layout: vtable, NiExtraData base, float value at +0x18
 struct NiFloatExtraData_140f10fb0 {  // src: GUESS (medium) (NiFloatExtraData_140f10fb0 from create function name)
@@ -94,10 +94,10 @@ namespace {
 struct TagScope_140f11070 {
     unsigned old;
     TagScope_140f11070(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140f11070() { core1_tlsAllocTag = old; }
+    ~TagScope_140f11070() { tls_memContext = old; }
 };
 struct Obj {
     void* vt;

@@ -89,13 +89,13 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a62418[];
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope {
     unsigned* slot;
     unsigned old;
     TagScope(unsigned v) {
-        slot = &cellaudit_tls768;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }
@@ -354,13 +354,12 @@ NiPSysColliderManager* NiPSysColliderManager::CreateObject() {
     return nullptr;
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope140faa060 {
     unsigned int previous;
-    explicit AllocTagScope140faa060(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope140faa060() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope140faa060(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope140faa060() { tls_memContext = previous; }
 };
 struct NewColliderManager140faa060 {
     char bytes[0x38];

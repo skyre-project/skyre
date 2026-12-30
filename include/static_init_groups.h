@@ -7,12 +7,12 @@
 struct Registry { virtual void v0(); virtual void Register(const void* vtbl); };
 
 // Thread-local tag (secrel offset 0x768 in the retail TLS block).  selectany: any TU may define it.
-extern "C" __declspec(thread) int g_tlsTag768;
+extern "C" __declspec(thread) int tls_memContext;
 
 struct TagScope {
     int saved;
-    TagScope() : saved(g_tlsTag768) { g_tlsTag768 = 0x66; }
-    ~TagScope() { g_tlsTag768 = saved; }
+    TagScope() : saved(tls_memContext) { tls_memContext = 0x66; }
+    ~TagScope() { tls_memContext = saved; }
 };
 
 #define STATIC_INIT(VA, GETTER, VTBL, DTOR, VARIANT)                  \

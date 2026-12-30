@@ -744,11 +744,11 @@ namespace {
 
 struct TagScope_1402b9750 {
     unsigned old;
-    __forceinline TagScope_1402b9750(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1402b9750(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1402b9750() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -851,10 +851,10 @@ namespace {
 struct TagScope_1402bb0c0 {
     unsigned old;
     TagScope_1402bb0c0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402bb0c0() { core1_tlsAllocTag = old; }
+    ~TagScope_1402bb0c0() { tls_memContext = old; }
 };
 }
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
@@ -922,11 +922,11 @@ namespace {
 
 struct TagScope_1402bcef0 {
     unsigned old;
-    __forceinline TagScope_1402bcef0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1402bcef0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1402bcef0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -979,8 +979,8 @@ struct RefPtr {
 
 }
 extern "C" void BSPortalGraph_AddUnboundNode(char* owner, char* sub);  // 140fdac50
-extern "C" __declspec(thread) int boot_tls2a08;
-extern "C" __declspec(thread) unsigned tls_flag_tls670;
+extern "C" __declspec(thread) int _Init_thread_epoch;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -1021,11 +1021,11 @@ struct RefObj {
 struct TagScope_1402bd4b0 {
     unsigned old;
     __forceinline TagScope_1402bd4b0(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1402bd4b0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1055,10 +1055,10 @@ namespace {
 struct TagScope_1402be420 {
     unsigned old;
     TagScope_1402be420(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402be420() { core1_tlsAllocTag = old; }
+    ~TagScope_1402be420() { tls_memContext = old; }
 };
 }
 extern "C" void ExtraDataList_SetDetachTime(BaseExtraList* self, int val);  // 140169820
@@ -1280,7 +1280,7 @@ extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 extern "C" char* DAT_1431a5730;
 extern "C" long long DAT_1431df248;
 extern "C" char* DAT_14219ded8;
-extern "C" __declspec(thread) char unk_tls5d8;
+extern "C" __declspec(thread) char tls_saveLoad;
 namespace {
 struct RefPtr_1402bfe20 {
     char* p;
@@ -1299,12 +1299,12 @@ struct RefPtr_1402bfe20 {
 };
 }
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope_1402c01d0 {
     unsigned old;
-    explicit TagScope_1402c01d0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_1402c01d0() { core1_tlsAllocTag = old; }
+    explicit TagScope_1402c01d0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1402c01d0() { tls_memContext = old; }
 };
 }
 extern "C" void DebugPrint_Stripped_1fe70(const char* fmt, ...);  // 14021fe70
@@ -1583,11 +1583,11 @@ __forceinline void dropRef(char* o /* src: GUESS (medium) */) {
 namespace {
 struct TagScope_1402c3060 {
     unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_1402c3060(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1402c3060(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1402c3060() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -1683,8 +1683,8 @@ extern "C" float DAT_14207b9e0;
 namespace {
 struct TagScope_1402c89c0 {
     unsigned old;
-    __forceinline TagScope_1402c89c0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1402c89c0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1402c89c0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1402c89c0() { tls_memContext = old; }
 };
 }
 extern "C" char* TESWorldSpace_GetCellFromWorldCoord(TESWorldSpace*, void*);  // 14030e8d0
@@ -1772,7 +1772,7 @@ struct TagScope_1402cbf50 {
     unsigned* p;
     unsigned old;
     __forceinline TagScope_1402cbf50(unsigned tag) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = tag;
     }
@@ -1877,14 +1877,13 @@ __forceinline void releaseRef(char* ref /* src: GUESS (medium) */) {
 extern "C" char ExtraDataList_HasExtra(char* self, unsigned a);  // 1402410c0
 extern "C" void BSTArray_int_PushBackUnique(int** arr, int* val);  // 1402db830
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 struct TagScope_1402d9010 {
     unsigned old;
     TagScope_1402d9010(unsigned t) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }
-    ~TagScope_1402d9010() { core1_tlsAllocTag = old; }
+    ~TagScope_1402d9010() { tls_memContext = old; }
 };
 }
 namespace {
@@ -1920,7 +1919,7 @@ struct TagScope_1402dac90 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1402dac90(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -3128,7 +3127,7 @@ __forceinline void AddLand(NiNode* root) {
 
 // Cannot be hidden, and has a name
 __forceinline void AddDynamicNode(NiNode* root) {
-    if (TESObjectCELL_Load3D_guard > boot_tls2a08) {
+    if (TESObjectCELL_Load3D_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&TESObjectCELL_Load3D_guard);
         if (TESObjectCELL_Load3D_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strDynamicNode, "DynamicNode");
@@ -3149,13 +3148,13 @@ __forceinline void InitSavedForms() {
     const unsigned int kLoading = 0x12;  // two of the flags of BGSSaveLoadGame; src: GUESS (medium)
     if (pSaveLoadGame->globalFlags & kLoading)
         return;
-    const bool wasSet = (tls_flag_tls670 & 1) != 0;
-    tls_flag_tls670 |= 1;
+    const bool wasSet = (tls_threadSpecificFlags & 1) != 0;
+    tls_threadSpecificFlags |= 1;
     BGSSaveLoadGame_InitForms((char*)pSaveLoadGame, false);
     if (wasSet)
-        tls_flag_tls670 |= 1;
+        tls_threadSpecificFlags |= 1;
     else
-        tls_flag_tls670 &= ~1u;
+        tls_threadSpecificFlags &= ~1u;
 }
 
 // Inside, each cell has its own; outside the world has one.
@@ -3692,7 +3691,7 @@ void TESObjectCELL::RemoveReference(TESObjectREFR* ref /* src: GUESS (medium) */
 
     if ((this->formFlags & 0x400) == 0 &&
         !ref->GetEncounterZone() &&
-        !unk_tls5d8) {
+        !tls_saveLoad) {
         BGSEncounterZone* tgt = (BGSEncounterZone*)(this->GetOwner_1402be700() ? this->GetOwner_1402be700() : ((void*)BGSEncounterZone_pNoZone));
         ref->SetEncounterZone(tgt);
     }
@@ -3783,7 +3782,7 @@ void TESObjectCELL::RemoveReference(TESObjectREFR* ref /* src: GUESS (medium) */
         if (((ref->formFlags >> 14) & 1) == 0 &&
             !TESObjectREFR_GetRefPersists((char*)ref) &&
             !(unsigned char)TESDataHandler_GetClearingData(g_pTESDataHandler) &&
-            !unk_tls5d8) {
+            !tls_saveLoad) {
             this->SetAltered(true);
         }
     }

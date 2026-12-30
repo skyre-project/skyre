@@ -18,7 +18,7 @@
 
 // Opaque_141570750_updateData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141570750_updateData;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -27,8 +27,8 @@ extern "C" BSOrderedNode* BSOrderedNode_ctor_70530(void* self);  // 141570530
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct BSSubIndexTriShape {
@@ -61,10 +61,10 @@ namespace {
 struct TagScope_141570910 {
     unsigned old;
     TagScope_141570910(unsigned t /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }
-    ~TagScope_141570910() { core1_tlsAllocTag = old; }
+    ~TagScope_141570910() { tls_memContext = old; }
 };
 struct OrderedNode {
     char d[0x140];

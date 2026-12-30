@@ -14,7 +14,7 @@ struct Opaque_141172d90_image;
 
 // Opaque_141172d90_wrapper: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141172d90_wrapper;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" __declspec(dllimport) int tolower(int c);
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
@@ -26,7 +26,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

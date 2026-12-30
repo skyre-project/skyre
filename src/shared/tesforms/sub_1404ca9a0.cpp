@@ -26,7 +26,7 @@ struct Struct_1404ca9a0_arr {
 static_assert(sizeof(Struct_1404ca9a0_arr) == 0x18, "Struct_1404ca9a0_arr layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_1431ecc90;
 extern "C" volatile long DAT_1431ecc94;
 extern "C" void* vtbl_1417e16e8[];
@@ -46,11 +46,11 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

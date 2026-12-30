@@ -3,7 +3,7 @@
 #include "types/Inventory.h"
 #include <new>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
 extern "C" int crt_atexit(void (*func)(void));
@@ -69,7 +69,7 @@ struct Evn {
 void* Inventory::GetEventSource() {
     SKD_FN(140241aa0);
     Guard g;
-    if (Inventory_GetEventSource_guard <= boot_tls2a08) {
+    if (Inventory_GetEventSource_guard <= _Init_thread_epoch) {
         return Inventory_GetEventSource_static_data;
     }
     crt_Init_thread_header(&Inventory_GetEventSource_guard);

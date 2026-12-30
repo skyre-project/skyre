@@ -433,8 +433,8 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
                         BSAnimationGraphManager* graphManager = 0;
                         if (Vc10((char*)&static_cast<IAnimationGraphManagerHolder&>(*actor), &graphManager)) {
                             Struct_1407246a0_v54* graphState = (Struct_1407246a0_v54*)graphManager;
-                            unsigned oldTag = core1_tlsAllocTag;
-                            core1_tlsAllocTag = 0x3A;
+                            unsigned oldTag = tls_memContext;
+                            tls_memContext = 0x3A;
                             unsigned* graphLock = &graphState->lockOwnerThread;
                             BSRecursiveLock_Lock(graphLock, 0);
                             int found = 1;
@@ -457,7 +457,7 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
                                     }
                                 }
                             }
-                            core1_tlsAllocTag = oldTag;
+                            tls_memContext = oldTag;
                         }
                         ReleaseN((char*)graphManager);
                     }

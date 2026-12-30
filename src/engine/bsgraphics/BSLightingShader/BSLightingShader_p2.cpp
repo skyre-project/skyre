@@ -26,7 +26,7 @@ extern "C" uint32_t* DAT_143436438;
 extern "C" uint32_t DAT_143436440;
 extern "C" uint32_t DAT_143436448;
 extern "C" volatile long DAT_143436450;
-extern "C" __declspec(thread) bool flag_tls9ec;
+extern "C" __declspec(thread) bool tls_queueShaderLoads;
 namespace {
 
 struct FastSpinLock {
@@ -221,7 +221,7 @@ void BSLightingShader::IncrementKeyRefCount(int key /* src: GUESS (medium) */) {
     }
     keyCopy = key;
     if (!found) {
-        if (flag_tls9ec) {
+        if (tls_queueShaderLoads) {
             HeapAllocFunctor func(&g_BSLightingShader_FlushShaderLoads_data);
             unsigned idx = BSTArrayBase_AddUninitialized(&g_BSLightingShader_FlushShaderLoads_BSTArrayBase, &func, g_BSLightingShader_int_3, 4u);
             if (idx != 0xFFFFFFFFu) {

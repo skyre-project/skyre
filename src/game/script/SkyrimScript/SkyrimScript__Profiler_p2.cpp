@@ -168,7 +168,7 @@ extern "C" void* DAT_143259080;
 extern "C" int DAT_143259088;
 extern "C" float DAT_1432755e0;
 extern "C" void* DAT_1433d3750;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct RefGuard {
@@ -619,7 +619,7 @@ void SkyrimScript__Profiler::FormatDiagnosticString(const char* sourceName /* sr
     void* rawRef = GameVM_pInstance->impl;
     RefGuard refGuard(rawRef);
 
-    if (SkyrimScript_Profiler_CreateLogEntry_guard > boot_tls2a08) {
+    if (SkyrimScript_Profiler_CreateLogEntry_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimScript_Profiler_CreateLogEntry_guard);
         if (SkyrimScript_Profiler_CreateLogEntry_guard == -1) {
             BSFixedString_ctor_b0f90((char**)&g_strNone, "None");

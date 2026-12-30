@@ -95,7 +95,7 @@ void BGSTextureSet::InitializeData() {
 // +0x40, destroy and sized-delete (0x24) the object at +0xC0, clear the word at +0xC8.
 void BGSTextureSet::ClearData() {
     SKD_FN(14032d100);
-    unsigned* allocTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* allocTag = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *allocTag;  // src: GUESS (high)
     *allocTag = 0x65;
     unsigned char* texture = ((unsigned char*)this->textures);  // src: GUESS (medium)
@@ -148,8 +148,8 @@ BGSTextureSet* BGSTextureSet::DeletingDtor(unsigned int freeSelf /* src: GUESS (
     SKD_FN(14032ddf0);
     *(void**)this = vtbl_1418363a0;
     *(void**)&static_cast<BSTextureSet&>(*this) = vtbl_141836640;
-    unsigned savedAllocTag = core1_tlsAllocTag;  // src: GUESS (medium) -- restored below
-    core1_tlsAllocTag = 0x65;
+    unsigned savedAllocTag = tls_memContext;  // src: GUESS (medium) -- restored below
+    tls_memContext = 0x65;
     char* texSlot = (char*)this->textures;  // src: GUESS (low) -- walks the 8 texture entries
     char* texture = (char*)this->textures;  // src: GUESS (medium) -- object passed to the vfunc
     s64 remaining = 8;  // src: GUESS (medium) -- loop counter
@@ -165,7 +165,7 @@ BGSTextureSet* BGSTextureSet::DeletingDtor(unsigned int freeSelf /* src: GUESS (
         operator_delete_sized(decalData, 0x24);
     }
     this->flags = 0;
-    core1_tlsAllocTag = savedAllocTag;
+    tls_memContext = savedAllocTag;
     this->_refCount = 0;
     CRT_EHVectorDestructorIterator(this->textures, 0x10, 8, (void (*)(void*))TESTexture_dtor_f2a20);
     *(void**)&static_cast<BSTextureSet&>(*this) = vtbl_1417fffb8;

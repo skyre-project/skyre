@@ -166,7 +166,7 @@ struct LockGuard {
 };
 }
 extern "C" unsigned char DAT_143257cd8;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* sub_14093e6b0(char* self, TESForm* obj);
 extern "C" void ExtraDataList_SetCount(char* p, int a);  // 140160760
 extern "C" void ProcessLists_KillInterfaceTempEffects(ProcessLists* self);  // 140785240
@@ -190,8 +190,8 @@ extern "C" char DAT_1419779c0[];
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" IOManager* DAT_14331f570;

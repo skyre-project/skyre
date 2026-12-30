@@ -74,13 +74,13 @@ extern "C" void* vtbl_1419a4770[];
 extern "C" void* vtbl_1419a4830[];
 extern "C" void* vtbl_1419a49b0[];
 extern "C" void* vtbl_1419a4a70[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    TagScope(unsigned v) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = v; }
+    TagScope(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
     ~TagScope() { *slot = old; }
 };
 // calls the owner's vtable slot +0xC0 with the native object (v)
@@ -99,9 +99,9 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "CanPayCrimeGold", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4170;
             nativeFn->stub = (void*)Papyrus_Faction_CanPayCrimeGold;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 5;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -115,9 +115,9 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetCrimeGold", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
             nativeFn->stub = (void*)sub_140a349d0;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 3;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -131,9 +131,9 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetCrimeGoldNonViolent", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
             nativeFn->stub = (void*)sub_140a349f0;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 3;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -147,9 +147,9 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetCrimeGoldViolent", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
             nativeFn->stub = (void*)sub_140a34a10;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 3;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -163,9 +163,9 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetInfamy", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
             nativeFn->stub = (void*)PlayerCharacter_GetTotalAccumulatedCrimeGold_On;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 3;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -179,9 +179,9 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetInfamyNonViolent", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
             nativeFn->stub = (void*)PlayerCharacter_GetNonViolentAccumulatedCrimeGoldValue_On;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 3;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -195,9 +195,9 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetInfamyViolent", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
             nativeFn->stub = (void*)PlayerCharacter_GetViolentAccumulatedCrimeGoldValue_On;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 3;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -211,13 +211,13 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetReaction", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a42f0;
             nativeFn->stub = (void*)sub_140a366c0;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-            core1_tlsAllocTag = 0x14;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x14;
             argSlot = (void*)3;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 3;
             char* slots = (char*)*(long long*)((NativeFunction3*)nativeFn)->_descTable;  // src: GUESS (low)
             ((Struct_140a34ef0_slots*)slots)->paramType = *BSScript_TypeTraits_TESFaction_QTypeInfo(&argSlot, *owner);
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -231,9 +231,9 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetStolenItemValueCrime", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
             nativeFn->stub = (void*)PlayerCharacter_GetStolenItemValueCrime_On;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 3;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -247,9 +247,9 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "GetStolenItemValueNoCrime", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4230;
             nativeFn->stub = (void*)PlayerCharacter_GetStolenItemValueNoCrime_On;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 3;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -263,13 +263,13 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "IsFactionInCrimeGroup", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a43b0;
             nativeFn->stub = (void*)sub_140a366d0;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-            core1_tlsAllocTag = 0x14;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x14;
             argSlot = (void*)5;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 5;
             char* slots = (char*)*(long long*)((NativeFunction3*)nativeFn)->_descTable;  // src: GUESS (low)
             ((Struct_140a34ef0_slots*)slots)->paramType = *BSScript_TypeTraits_TESFaction_QTypeInfo(&argSlot, *owner);
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -283,9 +283,9 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "IsPlayerExpelled", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a4170;
             nativeFn->stub = (void*)sub_140a366e0;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 5;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -299,12 +299,12 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "ModCrimeGold", "Faction", false, 2);
             *(void**)nativeFn = vtbl_1419a4470;
             nativeFn->stub = (void*)sub_140a34ad0;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-            core1_tlsAllocTag = 0x14;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
             ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 3;
             ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->nextParamType = 5;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -331,12 +331,12 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "PlayerPayCrimeGold", "Faction", false, 2);
             *(void**)nativeFn = vtbl_1419a45f0;
             nativeFn->stub = (void*)sub_140a34b30;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-            core1_tlsAllocTag = 0x14;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
             ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 5;
             ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->nextParamType = 5;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -350,9 +350,9 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SendAssaultAlarm", "Faction", false, 0);
             *(void**)nativeFn = vtbl_1419a46b0;
             nativeFn->stub = (void*)Papyrus_Faction_SendAssaultAlarm;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -366,12 +366,12 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SendPlayerToJail", "Faction", false, 2);
             *(void**)nativeFn = vtbl_1419a4770;
             nativeFn->stub = (void*)Papyrus_Faction_SendPlayerToJail;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-            core1_tlsAllocTag = 0x14;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 5;
             ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 5;
             ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->nextParamType = 5;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
             *(void**)nativeFn = vtbl_1419a4830;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
             nativeFn->_isLatent = 1;
@@ -397,11 +397,11 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SetCrimeGold", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a49b0;
             nativeFn->stub = (void*)sub_140a34dd0;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-            core1_tlsAllocTag = 0x14;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
             ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 3;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -415,11 +415,11 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SetCrimeGoldViolent", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a49b0;
             nativeFn->stub = (void*)Papyrus_Faction_SetCrimeGoldViolent;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-            core1_tlsAllocTag = 0x14;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
             ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 3;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -441,11 +441,11 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SetPlayerEnemy", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a4a70;
             nativeFn->stub = (void*)sub_140a366f0;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-            core1_tlsAllocTag = 0x14;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
             ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 5;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }
@@ -459,11 +459,11 @@ extern "C" long long sub_140a34ef0(void** owner /* src: GUESS (medium) */) {
             BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, "SetPlayerExpelled", "Faction", false, 1);
             *(void**)nativeFn = vtbl_1419a4a70;
             nativeFn->stub = (void*)sub_140a36700;
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-            core1_tlsAllocTag = 0x14;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x14;
             *(long long*)((NativeFunction3*)nativeFn)->_retType = 0;
             ((Struct_140a34ef0__descTable*)(*(long long*)((NativeFunction3*)nativeFn)->_descTable))->paramType = 5;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         } else {
             nativeFn = 0;
         }

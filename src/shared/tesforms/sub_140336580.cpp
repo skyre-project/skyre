@@ -17,7 +17,7 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" void* DAT_1431dfb70;
 extern "C" char DAT_141836fb0[];
 
-extern "C" __declspec(thread) char api1_tls600;  // "executing console script" flag (TLS +0x600)
+extern "C" __declspec(thread) char tls_systemOutput;  // "executing console script" flag (TLS +0x600)
 
 extern "C" bool sub_140336580(TESObjectREFR* self /* src: GUESS (high) */, Opaque_140336580_scriptArg1* scriptArg1 /* src: GUESS (low) */, Opaque_140336580_scriptArg2* scriptArg2 /* src: GUESS (low) */, double* result /* src: GUESS (high) */) {
     *(unsigned long long*)result = 0;
@@ -26,7 +26,7 @@ extern "C" bool sub_140336580(TESObjectREFR* self /* src: GUESS (high) */, Opaqu
         if (lock)
             *result = (double)(unsigned char)REFR_LOCK_IsBroken(lock);
     }
-    if (api1_tls600)
+    if (tls_systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetIsLockBrokenF, *result);
     return true;
 }

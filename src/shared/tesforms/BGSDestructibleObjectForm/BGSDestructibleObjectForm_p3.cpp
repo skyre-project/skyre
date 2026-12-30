@@ -164,7 +164,7 @@ struct Struct_1401d36e0_dd2 {
     void* stages;  // 08  src: GUESS (medium)
 };
 }
-extern "C" __declspec(thread) unsigned bsa43_tlsFlags670;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 extern "C" unsigned long long BGSDestructibleObjectForm_GetMaxHealth(TESForm* self, char* obj);  // 1401d3690
 extern "C" float ExtraDataList_GetObjectHealth(void* list);  // 140170dc0
 extern "C" void ExtraDataList_SetObjectHealth(void* list, float v);  // 140170df0
@@ -542,15 +542,15 @@ void BGSDestructibleObjectForm::DamageObject(TESObjectREFR* ref, float dmg, bool
                             held = true;
                         }
                         char had = sub_1402f5930(ref);
-                        bool wasClear = (bsa43_tlsFlags670 & 1) == 0;
-                        bsa43_tlsFlags670 |= 1;
+                        bool wasClear = (tls_threadSpecificFlags & 1) == 0;
+                        tls_threadSpecificFlags |= 1;
                         TESObjectREFR_TrySet3D(ref, 0, true);
                         if (had)
                             TESObjectREFR_SetUnderwater(ref, true);
                         if (wasClear)
-                            bsa43_tlsFlags670 &= 0xfffffffeu;
+                            tls_threadSpecificFlags &= 0xfffffffeu;
                         else
-                            bsa43_tlsFlags670 |= 1;
+                            tls_threadSpecificFlags |= 1;
                         ExtraDataList_SetModelSwap(&ref->extraList, model, ref->data.objectReference);
                         ((SetFn)(*(const TESObjectREFR_vtbl**)ref)->AddChange)(ref, 0x80000000u);  // class: GUESS (confidence: medium) (read, not recorded)
                         ExtraDataList_RemoveSavedHavokData(&ref->extraList);

@@ -194,7 +194,7 @@ extern char vtbl_141868420[];
 extern char vtbl_141868408[];
 extern char vtbl_1418f8888[];
 extern char vtbl_1418f8768[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 }
 namespace {
 
@@ -270,8 +270,8 @@ extern "C" bool BSSoundHandle_Play(void*);  // 140cc95d0
 bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a5, char a6) {
     SKD_FN(1405caca0);
     MagicCaster* self = this;
-    unsigned savedTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x5f;
+    unsigned savedTag = tls_memContext;
+    tls_memContext = 0x5f;
 
     char spec[0xd0];  // rbp+0x260
     memset(spec, 0, sizeof(spec));
@@ -809,7 +809,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
         BSTArrayHeapAllocator_dtor((char*)&ctx.data);
     }
 out:
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return ok;
 }
 

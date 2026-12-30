@@ -14,7 +14,7 @@ extern "C" char DAT_141b58020;
 extern "C" long long DAT_14219e550;
 extern "C" int DAT_14219e558;
 extern "C" unsigned int _tls_index;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct InitGuard {
@@ -27,7 +27,7 @@ struct InitGuard {
 }  // namespace
 
 extern "C" void* sub_140314a60() {
-    if (TESNPC_InitializeData_guard > boot_tls2a08) {
+    if (TESNPC_InitializeData_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&TESNPC_InitializeData_guard);
         if (TESNPC_InitializeData_guard == -1) {
             InitGuard guard{&TESNPC_InitializeData_guard};

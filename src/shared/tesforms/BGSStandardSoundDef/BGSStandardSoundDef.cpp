@@ -145,7 +145,7 @@ extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
 extern "C" void* vtbl_141835d38[];
 extern "C" int DAT_14219f1dc;
 extern "C" char DAT_14219e810[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct FunctorGuard {
@@ -414,7 +414,7 @@ bool BGSStandardSoundDef::DoResolve(void* resolution__p /* src: GUESS (high) */)
     }
 
     unsigned count = this->soundFiles.size;
-    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
             MersenneTwister_ctor(g_MersenneTwister);

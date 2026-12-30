@@ -92,7 +92,7 @@ extern float DAT_1420d6960, DAT_1420d6964, DAT_1420d6958, DAT_1420d695c, DAT_142
 }
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern "C" __declspec(thread) char h10_tlsFlag5d8;  // module TLS byte at +0x5d8
+extern "C" __declspec(thread) char tls_saveLoad;  // module TLS byte at +0x5d8
 
 #define F(T, off) FLD<T>(self, off)
 
@@ -402,7 +402,7 @@ extern "C" int sub_1401a0630(TES* self, float* pos /* src: GUESS (medium) */, u8
     IOManager* tm = pIOManager;  // src: GUESS (medium)
     bool otherThread = GetCurrentThreadId() != FLD<unsigned long>(tm, 0xd8);  // src: GUESS (medium)
     if (otherThread) IOManager_Pause(tm);
-    if (g_pTESDataHandler != 0 && F(u64, 0xc0) == 0 && h10_tlsFlag5d8 == 0) {
+    if (g_pTESDataHandler != 0 && F(u64, 0xc0) == 0 && tls_saveLoad == 0) {
         char* worldPtr = F(char*, 0x148);  // src: GUESS (medium)
         int gx = F(int, 0xb0);  // src: GUESS (medium)
         int gy = F(int, 0xb4);  // src: GUESS (medium)

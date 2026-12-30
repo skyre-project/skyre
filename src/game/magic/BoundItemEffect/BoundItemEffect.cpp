@@ -142,14 +142,14 @@ extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
 extern "C" unsigned long long ActorEquipManager_UnequipObject(void* self, Actor* actor, long long item, long long list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
 extern "C" void ActorEquipManager_UnequipSummonedWeapon(long long self, Actor* a2, char* a3);  // 1406dcfc0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431a42f8;
 namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

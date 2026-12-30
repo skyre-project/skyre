@@ -74,16 +74,16 @@ extern "C" char* DAT_143267370;
 extern "C" char* DAT_1431e0b30;
 extern "C" AnimationFileManagerSingleton DAT_143252840;
 extern "C" char* DAT_14325bb90;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 // Opaque_1407d7ac0_self: an object the code only passes on; src: SHAPE (class not known)

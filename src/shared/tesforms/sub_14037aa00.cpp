@@ -37,7 +37,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void AtExit_BGSStoryEventManager();  // 14174a530
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1431dfd68;
 extern "C" char DAT_1431dfd00[];
 extern "C" unsigned char DAT_1420b3b10;
@@ -54,7 +54,7 @@ struct InitGuard {
 };
 
 __forceinline char* get_singleton_1431dfd00() {
-    if (Papyrus_Actor_SetRelationshipRank_guard > boot_tls2a08) {
+    if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
         InitGuard guard(&Papyrus_Actor_SetRelationshipRank_guard);
         if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
             BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);

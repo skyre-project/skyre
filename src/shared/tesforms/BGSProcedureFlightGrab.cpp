@@ -185,7 +185,7 @@ extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
 extern "C" char* DAT_1431e7768;
 extern "C" char DAT_143350988[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct RefObj {
@@ -305,7 +305,7 @@ struct TagScope {
     unsigned old;
 
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -623,7 +623,7 @@ void BGSProcedureFlightGrab::ProcessHigh(Struct_14045c070* args /* src: GUESS (l
                 }
 
                 if (shouldInstantiate) {
-                    unsigned* tagSlot = &core1_tlsAllocTag;
+                    unsigned* tagSlot = &tls_memContext;
                     unsigned oldTag = *tagSlot;
                     *tagSlot = 0x4E;
 

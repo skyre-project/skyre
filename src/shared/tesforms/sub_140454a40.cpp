@@ -44,7 +44,7 @@ extern "C" void BSFixedString_Release(void* self);  // 140eb1100: BSFixedString 
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c: _Init_thread_header
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac: _Init_thread_footer
 extern "C" int crt_atexit(void (*f)());  // 1415a7930: atexit
-extern "C" __declspec(thread) int bootB_tls2a08;  // _Init_thread_epoch
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1431e91ec;
 extern "C" void dtor_14178b140();
 extern "C" void dtor_14178b150();
@@ -285,7 +285,7 @@ __forceinline void Register(const Factory& factory, GetMgr getGroup, RegFn addTo
         FixedStr name;
         BSFixedString_assign_b11e0(factory.key, BSFixedString_ctor_b0f90(&name, factory.name));
     }
-    if (*factory.isMade <= bootB_tls2a08)
+    if (*factory.isMade <= _Init_thread_epoch)
         return;
     crt_Init_thread_header(factory.isMade);
     if (*factory.isMade != -1)

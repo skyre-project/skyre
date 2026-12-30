@@ -22,7 +22,7 @@ struct Struct_1410cf6d0_stream {
 static_assert(sizeof(Struct_1410cf6d0_stream) == 0x20, "Struct_1410cf6d0_stream layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* bhkConstraintManager_GetInfo(int cinfoType);  // 1410cf960
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 
@@ -31,7 +31,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

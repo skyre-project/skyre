@@ -23,7 +23,7 @@
 #include "global_names.h"  // global names
 struct IOManager;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14207b628;
 extern "C" unsigned int DAT_142079eb0;
 extern "C" IOManager* DAT_14331f570;
@@ -43,7 +43,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned saved;
-    TagScope(unsigned tag) : slot(&core1_tlsAllocTag) {
+    TagScope(unsigned tag) : slot(&tls_memContext) {
         saved = *slot;
         *slot = tag;
     }

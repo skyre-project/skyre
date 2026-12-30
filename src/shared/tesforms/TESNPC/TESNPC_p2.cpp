@@ -166,7 +166,7 @@ struct Struct_1403bc130_sp {
 };
 static_assert(sizeof(Struct_1403bc130_sp) == 0x28, "Struct_1403bc130_sp layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
@@ -223,8 +223,8 @@ extern "C" Holder* TESFileChunkBuffer_ctor(Holder* self, char* rec);  // 1401cea
 namespace {
 struct TagScope {
     unsigned saved;
-    __forceinline TagScope() : saved(core1_tlsAllocTag) { core1_tlsAllocTag = 0x65; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = saved; }
+    __forceinline TagScope() : saved(tls_memContext) { tls_memContext = 0x65; }
+    __forceinline ~TagScope() { tls_memContext = saved; }
 };
 
 struct TempBuf {

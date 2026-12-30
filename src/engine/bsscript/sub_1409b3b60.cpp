@@ -28,7 +28,7 @@ struct Struct_1409b3b60_tbl {
 static_assert(sizeof(Struct_1409b3b60_tbl) == 0x78, "Struct_1409b3b60_tbl layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -142,7 +142,7 @@ struct ScatterEntry {
 }  // namespace
 
 extern "C" void sub_1409b3b60(clib::SkyrimScript__FragmentSystem* self /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, unsigned int key /* src: GUESS (medium) */, void* const* str1Src /* src: GUESS (medium) */, void* const* str2Src /* src: GUESS (medium) */) {
-    unsigned* tlsPtr = &core1_tlsAllocTag;
+    unsigned* tlsPtr = &tls_memContext;
     unsigned oldTag = *tlsPtr;
     *tlsPtr = 0x18;
 

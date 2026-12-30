@@ -16,13 +16,13 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_a0690();  // 1417a0690
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143252920;
 extern "C" char* DAT_143252918;
 
 extern "C" float sub_1407e07f0(BeamProjectile* self /* src: GUESS (medium) (BeamProjectile::GetBeamEndValue name, vtable access) */) {
     // one-time init of the "BeamEnd" fixed string, guarded by the static init lock
-    if (BeamProjectile_GetBeamEndValue_guard > boot_tls2a08) {
+    if (BeamProjectile_GetBeamEndValue_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BeamProjectile_GetBeamEndValue_guard);
         if (BeamProjectile_GetBeamEndValue_guard == -1) {
             try {

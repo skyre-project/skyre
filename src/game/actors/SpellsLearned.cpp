@@ -16,7 +16,7 @@ extern "C" char DAT_143243e80[];
 extern "C" long long DAT_143243e88;
 extern "C" char DAT_143243e90;
 extern "C" volatile int DAT_143243e98;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -51,7 +51,7 @@ __int64 SpellsLearned::UnregisterSink(Actor* self /* src: GUESS (low) */) {
 void* SpellsLearned::GetEventSource() {
     SKD_FN(1406db6d0);
     try {
-        if (SpellsLearned_GetEventSource_guard > boot_tls2a08) {
+        if (SpellsLearned_GetEventSource_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&SpellsLearned_GetEventSource_guard);
             if (SpellsLearned_GetEventSource_guard == -1) {
                 BSTArrayHeapAllocator_ctor(SpellsLearned_GetEventSource_static_data);

@@ -28,12 +28,12 @@ struct Struct_14055d960_unk158 {
 struct TESActionData;
 
 namespace {
-// Struct_14055d960_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14055d960_ptr_tls6a0 {
+// Struct_14055d960_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14055d960_currentThread {
     unsigned char _pad_0[0x158];
     char* combatState;  // 158  src: GUESS (low)
 };
-static_assert(sizeof(Struct_14055d960_ptr_tls6a0) == 0x160, "Struct_14055d960_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_14055d960_currentThread) == 0x160, "Struct_14055d960_currentThread layout");
 }
 
 namespace {
@@ -61,8 +61,8 @@ extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219e378[];
 extern "C" int DAT_14219e520;
 
-extern "C" __declspec(thread) char* ptr_tls6a0;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) char* tls_currentThread;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -161,7 +161,7 @@ extern "C" void sub_14055d960(Struct_14055d960* objPtr /* src: GUESS (medium) */
     if (fabsf(((Struct_14055d960_unk00*)objPtr->aimController)->actionValue) > 0.000099999997f)
         return;
 
-    CombatThreadContext* mgr = (CombatThreadContext*)((Struct_14055d960_unk158*)(((Struct_14055d960_ptr_tls6a0*)ptr_tls6a0)->combatState))->combatContext;  // src: GUESS (low)
+    CombatThreadContext* mgr = (CombatThreadContext*)((Struct_14055d960_unk158*)(((Struct_14055d960_currentThread*)tls_currentThread)->combatState))->combatContext;  // src: GUESS (low)
     char* refPtr;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)
     if (mgr->useActorPointers != 0) {
@@ -189,7 +189,7 @@ extern "C" void sub_14055d960(Struct_14055d960* objPtr /* src: GUESS (medium) */
     BGSActionData actionData(refPtr, 6);  // src: GUESS (medium)
     float val = 0.0f;  // src: GUESS (medium)
     if (CombatAnimation_Check((char*)&actionData)) {
-        if (StatsMenu_InitSkills_guard > boot_tls2a08) {
+        if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&StatsMenu_InitSkills_guard);
             if (StatsMenu_InitSkills_guard == -1) {
                 FixedStrings_ctor(g_FixedStrings);

@@ -247,7 +247,7 @@ struct BGSLoadGameBuffer;
 extern "C" unsigned int BGSPackageDataList_Add(void* self, void* entry, unsigned char initialTag);
 extern "C" void* crt_memset(void* dest, int Val, unsigned long long Size);
 extern "C" void dtor_14178afc0();
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct FixedStr {
@@ -642,7 +642,7 @@ void BGSPackageDataList::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUESS (h
     if (!total)
         return;
 
-    int* tlsEpoch = &boot_tls2a08;
+    int* tlsEpoch = &_Init_thread_epoch;
     KeyedArray* arr = (KeyedArray*)((Opaque_14044c6e0_a1*)this);
 
     for (u64 rem = total; rem; --rem) {

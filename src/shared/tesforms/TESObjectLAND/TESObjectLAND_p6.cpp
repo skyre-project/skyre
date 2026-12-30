@@ -14,7 +14,7 @@
 #include "types/Struct_1402aeef0.h"
 #include <xmmintrin.h>
 #include "skd_ints.h"
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long DAT_14332dedc;
 extern "C" void* DAT_1431def00;
 extern "C" int DAT_14369ac98;
@@ -218,13 +218,13 @@ static_assert(sizeof(Struct_1402b27e0_child) == 0xF8, "Struct_1402b27e0_child la
 // cannot be opened, else 1.
 bool TESObjectLAND::LoadVerticesIntoArrays() {
     SKD_FN(1402ad5c0);
-    const unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high) restored on exit
-    core1_tlsAllocTag = 0x6c;
+    const unsigned savedTag = tls_memContext;  // src: GUESS (high) restored on exit
+    tls_memContext = 0x6c;
 
     bool result = true;  // src: GUESS (high)
     const unsigned flags = this->data.flags;  // src: GUESS (high) form flags
     if (flags & 8) {
-        core1_tlsAllocTag = savedTag;
+        tls_memContext = savedTag;
         return true;
     }
 
@@ -236,12 +236,12 @@ bool TESObjectLAND::LoadVerticesIntoArrays() {
     if ((flags >> 10) & 1) {
         TESObjectCELL* cell = this->parentCell;  // src: GUESS (high) parent cell
         if (!cell || (*(unsigned char*)&cell->cellFlags & 1)) {
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
             return true;
         }
         TESWorldSpace* world = (TESWorldSpace*)(*(char**)&cell->worldSpace);  // src: GUESS (medium) worldspace
         if (!world) {
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
             return true;
         }
         Struct_1402ad5c0_loaded* loaded = (Struct_1402ad5c0_loaded*)this->loadedData;  // src: GUESS (high) loadedData
@@ -260,26 +260,26 @@ bool TESObjectLAND::LoadVerticesIntoArrays() {
             x = c ? TESObjectCELL_GetDataX((char*)c) : 0;
         }
         if (!TESWorldSpace_FindLandDataInFile(world, x, y, (char**)&file, &offset)) {
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
             return true;
         }
     } else {
         if ((flags & 7) == 0) {
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
             return true;
         }
         file = TESForm_GetFile(this, -1)->GetThreadSafeFile(0x4000);
         if (!file->FindForm(this) || (char)file->TESFile::GetTESForm() != 0x48) {
             ClampCounter(&g_TESDataHandler_CompileFiles_int, _InterlockedDecrement(&g_TESDataHandler_CompileFiles_int));
             ClampCounter(&g_TESDataHandler_CompileFiles_int, _InterlockedIncrement(&g_TESDataHandler_CompileFiles_int));
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
             return false;
         }
         offset = file->fileOffset;
     }
 
     if (!file->Seek(offset)) {
-        core1_tlsAllocTag = savedTag;
+        tls_memContext = savedTag;
         return false;
     }
 
@@ -320,8 +320,8 @@ bool TESObjectLAND::LoadVerticesIntoArrays() {
                 }
             }
         } else if (sig == 0x4443504d) {  // MPCD
-            const unsigned saved2 = core1_tlsAllocTag;  // src: GUESS (high) restored after MPCD
-            core1_tlsAllocTag = 0x39;
+            const unsigned saved2 = tls_memContext;  // src: GUESS (high) restored after MPCD
+            tls_memContext = 0x39;
             const unsigned size = file->actualChunkSize;  // src: GUESS (high) payload size
             void* buf = MemoryManager_GetThreadScrapHeap_dd7e0((MemoryManager*)MemoryManager_func_0b9b0(), 0)->Allocate(size, 8);  // src: GUESS (medium) scrap buffer
             file->ReadData(buf, size);
@@ -330,7 +330,7 @@ bool TESObjectLAND::LoadVerticesIntoArrays() {
             if (TESObjectLAND_ReadMoppCodeFromBuffer(this, buf, size, dst))
                 this->data.flags |= 0x800;
             MemoryManager_GetThreadScrapHeap_dd7e0((MemoryManager*)MemoryManager_func_0b9b0(), 0)->Deallocate((unsigned long long)buf);
-            core1_tlsAllocTag = saved2;
+            tls_memContext = saved2;
         } else if (sig == 0x41544144) {  // DATA
             if ((this->data.flags >> 10) & 1) {
                 unsigned v;  // src: GUESS (medium) DATA flags word
@@ -466,7 +466,7 @@ bool TESObjectLAND::LoadVerticesIntoArrays() {
     if (error)
         this->AdjustTextureArrays();
     result = true;
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return result;
 }
 

@@ -13,7 +13,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_c0b60(void);  // 1417c0b60
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1433d3c08;
 extern "C" void* DAT_1433d3c00;
 
@@ -29,7 +29,7 @@ extern "C" Struct_1414e4f80* sub_1414e4f80(Struct_1414e4f80* self /* src: GUESS 
         self->unk40 = 0;
         sub_1414a3130(&self->unk48[0]);  // src: GUESS (low)
         // One-time init of the shared "<unknown>" name, guarded by a TLS-indexed check.
-        if (BSScript_Stack_ctor_guard > boot_tls2a08) {
+        if (BSScript_Stack_ctor_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&BSScript_Stack_ctor_guard);
             if (BSScript_Stack_ctor_guard == -1) {
                 BSFixedString_ctor_b0f90(&g_strUnknown, "<unknown>");

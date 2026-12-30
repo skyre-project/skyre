@@ -25,7 +25,7 @@ extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5c04c;
 extern "C" float DAT_141b5be80;
 extern "C" float DAT_1419216c8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
 extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -107,7 +107,7 @@ float BSXAudio2GameSound::ComputeFrequency() {
 
     if (spread > 0.0f) {
         // one-time guarded init of the shared RNG state
-        if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                 try {

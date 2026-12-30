@@ -122,7 +122,7 @@ struct Actor;
 extern "C" float DAT_14331c460;
 extern "C" void PlayerCharacter_Show1stPerson(PlayerCharacter* self, unsigned char open);  // 140748d10
 extern "C" void PlayerControls_RegisterHandler(void* a, char* b, int c);  // 1407af240
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" char* DAT_1431a5720;
 extern "C" float DAT_1420ba068;
@@ -321,7 +321,7 @@ void FirstPersonState::Update() {
             }
         }
         float sittingLimit = fFirstPersonSittingAngleLimit_Camera;
-        if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+        if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
             if (Papyrus_ObjectReference_Say_guard == -1) {
                 BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);

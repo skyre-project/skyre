@@ -22,7 +22,7 @@ struct Opaque_140a1e5a0_arg2;
 // Opaque_140a1e4a0_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a1e4a0_unusedArg;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_14199cf90[];  // NativeFunction0<BGSSoundCategory,void>
 extern "C" char vtbl_14199d050[];  // NativeFunction1<BGSSoundCategory,void,float>
 #include <stdint.h>
@@ -43,7 +43,7 @@ extern "C" long long Papyrus_SoundCategory_SetFrequency(BSScript__Internal__Virt
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (high)
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 __forceinline unsigned long long Var(unsigned ty /* src: GUESS (medium) */) {
@@ -64,20 +64,20 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "SoundCategory", 0, 0);
         *(const void**)d = vtbl_14199cf90;
         ((NativeFunction0*)d)->stub = fn;
-        unsigned old = core1_tlsAllocTag;  // src: GUESS (high)
+        unsigned old = tls_memContext;  // src: GUESS (high)
         *(unsigned long long*)((NativeFunction0*)d)->_retType = 0;
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
     // one float parameter
     __forceinline NF(const char* name /* src: GUESS (high) */, void* fn /* src: GUESS (high) */, int) {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "SoundCategory", 0, 1);
         *(const void**)d = vtbl_14199d050;
         ((NativeFunction1*)d)->stub = fn;
-        unsigned old = core1_tlsAllocTag;  // src: GUESS (high)
-        core1_tlsAllocTag = 0x14;
+        unsigned old = tls_memContext;  // src: GUESS (high)
+        tls_memContext = 0x14;
         *(unsigned long long*)((NativeFunction1*)d)->_retType = 0;
         ((Struct_NF__descTable*)(*(char**)((NativeFunction1*)d)->_descTable))->unk08 = Var(4);
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -87,8 +87,8 @@ typedef void (*RegFn)(void*, void*);
 
 extern "C" void sub_140a1e640(unsigned long long* vm /* src: GUESS (medium) */) {
     TagScope outer;  // src: GUESS (high)
-    outer.old = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x19;
+    outer.old = tls_memContext;
+    tls_memContext = 0x19;
     NF* f;  // src: GUESS (high)
     f = new NF("Pause", (void*)Papyrus_SoundCategory_Pause);
     REG(f);

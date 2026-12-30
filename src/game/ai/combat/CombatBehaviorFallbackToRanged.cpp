@@ -26,15 +26,15 @@ struct Struct_140884330_unk158 {
 static_assert(sizeof(Struct_140884330_unk158) == 0x28, "Struct_140884330_unk158 layout");
 }
 namespace {
-// Struct_140884330_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140884330_ptr_tls6a0 {
+// Struct_140884330_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140884330_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_140884330_ptr_tls6a0) == 0x160, "Struct_140884330_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_140884330_currentThread) == 0x160, "Struct_140884330_currentThread layout");
 }
 extern "C" unsigned _tls_index;
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_1418e0cd4;
 extern "C" float DAT_1419675c0;
@@ -124,7 +124,6 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" float DAT_1420a1d68;
 extern "C" float DAT_141b5be2c;
 extern "C" float DAT_1418121c8;
-extern "C" __declspec(thread) char* tls_6a0;
 namespace {
 
 struct Temp27 {
@@ -186,7 +185,7 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 void CombatBehaviorFallbackToRanged::Enter() {
     SKD_FN(140884330);
     clib::BSTArray<void>* result /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
-    Struct_140882580* tlsBase = (Struct_140882580*)ptr_tls6a0;  // src: GUESS (medium) thread-local base
+    Struct_140882580* tlsBase = (Struct_140882580*)tls_currentThread;  // src: GUESS (medium) thread-local base
     CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140884330_unk158*)tlsBase->combatThread)->context;  // src: GUESS (medium) combat context
 
     HandlePair pair1;  // src: GUESS (low)
@@ -206,7 +205,7 @@ void CombatBehaviorFallbackToRanged::Enter() {
     if (handle1) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair1.handle, &guard1.ref);  // src: GUESS (low)
         subject = (Actor*)guard1.ref;
-        tlsBase = (Struct_140882580*)ptr_tls6a0;
+        tlsBase = (Struct_140882580*)tls_currentThread;
     }
     guard1.ptr = (char*)subject;
 
@@ -266,7 +265,7 @@ void CombatBehaviorFallbackToRanged::Enter() {
                 pos[2] = subjectZ + nz * rem;
 
                 float rad = CombatPath_CalculateSpeed_d9bb0((char*)subject, 1, 1);  // src: GUESS (low) search radius
-                CombatController* pathCtx = (CombatController*)(*(char**)(((Struct_140884330_ptr_tls6a0*)ptr_tls6a0)->controller + 0x20));  // src: GUESS (medium)
+                CombatController* pathCtx = (CombatController*)(*(char**)(((Struct_140884330_currentThread*)tls_currentThread)->controller + 0x20));  // src: GUESS (medium)
                 if (CombatController_CheckStraightPath(pathCtx, pos, rad, kFloat_Neg1)) {
                     CombatPathT* req = (CombatPathT*)CombatPathUtilities_CreateStraightPath(subject, (int*)pos, kFloat_Neg1_copy2, 1);  // src: GUESS (medium) path request
                     BSTSmartPointer_CombatPath_Set((volatile long**)result, (volatile long*)req);
@@ -280,7 +279,7 @@ void CombatBehaviorFallbackToRanged::Enter() {
 
     // No path was started: fall back to ascending the behavior thread
     if (result->data == nullptr) {
-        Struct_140882580* t = (Struct_140882580*)ptr_tls6a0;
+        Struct_140882580* t = (Struct_140882580*)tls_currentThread;
         CombatBehaviorThread_SetStatus((char*)t, (char*)1);
         CombatBehaviorThread_Ascend((char*)t);
     }
@@ -295,20 +294,20 @@ void CombatBehaviorFallbackToRanged::Update() {
     CombatPath_Update(*(char**)timer);
     int state = *(int*)(*(char**)timer + 0x14);  // src: GUESS (medium)
     if (state == 5) {
-        char* ctx = tls_6a0;  // src: GUESS (medium)
+        char* ctx = tls_currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus(ctx, (char*)1);
         CombatBehaviorThread_Ascend(ctx);
         return;
     }
     if ((unsigned)(state - 1) > 2 || CombatBehavior_CheckTargetChanged()) {
-        CombatBehaviorThread_Ascend(tls_6a0);
+        CombatBehaviorThread_Ascend(tls_currentThread);
         return;
     }
     // throttle: re-evaluate only once the timer interval has elapsed
     if (AITimer_fTimer - timer->checkPathTimer.startTime > timer->checkPathTimer.targetTime) {
         Temp27 anchor;  // src: GUESS (low)
         if ((unsigned char)CombatPath_GetPathDestination(*(void**)timer, &anchor)) {
-            Struct_140884660_ctx* ctx = (Struct_140884660_ctx*)tls_6a0;  // src: GUESS (medium)
+            Struct_140884660_ctx* ctx = (Struct_140884660_ctx*)tls_currentThread;  // src: GUESS (medium)
             Struct_140884660_mgr* mgr = (Struct_140884660_mgr*)((Struct_140884660_unk158*)ctx->controller)->context;  // src: GUESS (medium)
 
             HandlePair_140884660 firstPair;  // src: GUESS (low)
@@ -342,7 +341,7 @@ void CombatBehaviorFallbackToRanged::Update() {
             // distance check: only proceed when the target has moved beyond the scaled bound radius
             float r = Actor_GetBoundRadius(firstCoords) * kFloat_1p5;  // src: GUESS (medium) bound radius scaled
             if ((dx * dx + dy * dy + dz * dz) > (r * r)) {
-                Struct_140877130* mgr2 = (Struct_140877130*)*(char**)(((Struct_140884660_ctx*)tls_6a0)->controller + 0x20);  // src: GUESS (medium)
+                Struct_140877130* mgr2 = (Struct_140877130*)*(char**)(((Struct_140884660_ctx*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
                 HandlePair_140884660 secondPair;  // src: GUESS (low)
                 Struct_140884660_p2* secondActor;  // src: GUESS (medium)
                 unsigned secondId;  // src: GUESS (medium)
@@ -371,7 +370,7 @@ void CombatBehaviorFallbackToRanged::Update() {
                 // line-of-sight and vertex-angle checks; failing either resets the path via Ascend
                 if (CombatUtilities_IsActorMovingToward(firstCoords, pos2) ||
                     !CombatUtilities_CheckMovementAngle(firstCoords + 0x15, anchor.data, pos2, fCombatFallbackMaxAngle * kFloat_0p01745329)) {
-                    CombatBehaviorThread_Ascend(tls_6a0);
+                    CombatBehaviorThread_Ascend(tls_currentThread);
                 }
             }
         }

@@ -218,7 +218,7 @@ struct Struct_140cda2e0_soundGlobals {
 };
 static_assert(sizeof(Struct_140cda2e0_soundGlobals) == 0x28, "Struct_140cda2e0_soundGlobals layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a21110[];
 extern "C" char vtbl_141a211e0[];
 extern "C" int DAT_143273b08;
@@ -269,7 +269,7 @@ namespace {
 struct TagScope_140cd9510 {
     unsigned* slot;
     unsigned old;
-    TagScope_140cd9510(unsigned v) : slot(&core1_tlsAllocTag), old(*slot) { *slot = v; }
+    TagScope_140cd9510(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_140cd9510() { *slot = old; }
 };
 }
@@ -284,8 +284,8 @@ extern "C" unsigned long long* BSXAudio2_AllocateBlock();  // 140cdc630
 namespace {
 struct TagScope_140cd9790 {
     unsigned old;
-    __forceinline TagScope_140cd9790(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_140cd9790() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_140cd9790(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_140cd9790() { tls_memContext = old; }
 };
 
 struct FloatElem {
@@ -303,8 +303,8 @@ extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, s
 namespace {
 struct TagScope_140cd9940 {
     unsigned old;
-    __forceinline TagScope_140cd9940(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_140cd9940() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_140cd9940(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_140cd9940() { tls_memContext = old; }
 };
 }
 extern "C" long long BSGameSound_SetVolume(float* self, float v);  // 140cd5ab0
@@ -389,7 +389,7 @@ struct GameSound : BaseSound {
         *reinterpret_cast<void**>(this) = vtbl_141a21110;
         vtbl_c8 = vtbl_141a211e0;
 
-        unsigned* tagPtr = &core1_tlsAllocTag;
+        unsigned* tagPtr = &tls_memContext;
         unsigned oldTag = *tagPtr;
         *tagPtr = 0x2c;
 
@@ -441,8 +441,8 @@ BSXAudio2GameSound* BSXAudio2GameSound::Construct_140cd8e00(unsigned* ctorParam 
     this->sourceVoice = nullptr;
     this->dataOffset = 0;
     ++g_BSXAudio2GameSound_count;
-    unsigned oldTag /* src: GUESS (medium) */ = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x2C;
+    unsigned oldTag /* src: GUESS (medium) */ = tls_memContext;
+    tls_memContext = 0x2C;
     ((Struct_140cd8e00_this*)this)->curvePointCount = 6;
     *(char**)&this->volumeCurve = (char*)this->curvePoints;
     // inline 6-entry level/curve table at +0xEC
@@ -503,7 +503,7 @@ BSXAudio2GameSound* BSXAudio2GameSound::Construct_140cd8e00(unsigned* ctorParam 
     this->lastUpdateTime = 0;
     this->streamPackets[0] = nullptr;
     this->streamPackets[1] = nullptr;
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return this;  // src: GUESS (low)
 }
 

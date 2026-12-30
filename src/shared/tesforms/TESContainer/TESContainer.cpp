@@ -311,7 +311,7 @@ TESBoundObject* TESContainer::InitItem(TESBoundObject* ctx /* src: GUESS (low) *
 // sub_1401e0360: free every entry of a pointer array (count at +0x10) under TLS alloc tag 0x65, then free the array.
 void TESContainer::ClearContainerObjects() {
     SKD_FN(1401e0360);
-    TagScope_1401e0360 tag(&core1_tlsAllocTag, 0x65);  // src: GUESS (medium)
+    TagScope_1401e0360 tag(&tls_memContext, 0x65);  // src: GUESS (medium)
     for (unsigned i = 0; i < this->numContainerObjects; ++i) {  // src: GUESS (high)
         ContainerObject* entry = this->containerObjects[i];  // src: GUESS (medium)
         if (entry) {
@@ -331,8 +331,8 @@ void TESContainer::ClearContainerObjects() {
 // sub_1401e0610: TLS-tagged insert of a 2-dword record into a pointer array (grows via MM alloc)
 void* TESContainer::AddObject(unsigned int* record /* src: GUESS (medium) */) {
     SKD_FN(1401e0610);
-    unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x65;
+    unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x65;
     ContainerObject* result;  // src: GUESS (medium)
     if (record) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -391,7 +391,7 @@ void* TESContainer::AddObject(unsigned int* record /* src: GUESS (medium) */) {
     } else {
         result = 0;
     }
-    core1_tlsAllocTag = savedTlsTag;
+    tls_memContext = savedTlsTag;
     return result;
 }
 

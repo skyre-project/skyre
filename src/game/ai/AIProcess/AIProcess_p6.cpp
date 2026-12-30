@@ -1161,7 +1161,7 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* loadBuffer /* src: GUESS (medi
     AIProcess* const self_ = this;
     ActorPackage_FinishLoadGame((char*)&this->currentPackage, (char*)loadBuffer);
     if (self_->middleHigh) {
-        unsigned* tlsSlot = &core1_tlsAllocTag;
+        unsigned* tlsSlot = &tls_memContext;
         unsigned oldTag = *tlsSlot;
         *tlsSlot = 0x71;
 

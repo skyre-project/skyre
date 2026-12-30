@@ -1090,8 +1090,8 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline explicit TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline explicit TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 // Files that are wanted together; they are put into the queue at the end.
@@ -1299,7 +1299,7 @@ struct Struct_140721780_target {
 static_assert(sizeof(Struct_140721780_target) == 0x100, "Struct_140721780_target layout");
 }
 struct IAnimationGraphManagerHolder;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1432442d8;
 extern "C" int DAT_1432442e8;
 extern "C" int DAT_1432442f8;
@@ -1772,8 +1772,8 @@ namespace {
 
 struct TagScope_14072bb00 {
     unsigned old;
-    __forceinline TagScope_14072bb00(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_14072bb00() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_14072bb00(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_14072bb00() { tls_memContext = old; }
 };
 
 struct RefPtr_14072bb00 {
@@ -4003,7 +4003,7 @@ char AIProcess::SetAnimationEventResponse(void* newRef__p) {
 unsigned char AIProcess::RemoveQueuedAnimationGetupEvents(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(140722bf0);
     try {
-        if (PlayFurnitureAnimation_guard > boot_tls2a08) {
+        if (PlayFurnitureAnimation_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&PlayFurnitureAnimation_guard);
             if (PlayFurnitureAnimation_guard == -1) {
                 BSFixedString_ctor_b0f90(g_stridleChairGetUp, "idleChairGetUp");
@@ -4011,7 +4011,7 @@ unsigned char AIProcess::RemoveQueuedAnimationGetupEvents(Actor* actor /* src: G
                 crt_Init_thread_footer(&PlayFurnitureAnimation_guard);
             }
         }
-        if (PlayFurnitureAnimation_guard_2 > boot_tls2a08) {
+        if (PlayFurnitureAnimation_guard_2 > _Init_thread_epoch) {
             crt_Init_thread_header(&PlayFurnitureAnimation_guard_2);
             if (PlayFurnitureAnimation_guard_2 == -1) {
                 BSFixedString_ctor_b0f90(g_stridleBedGetUp, "idleBedGetUp");
@@ -4019,7 +4019,7 @@ unsigned char AIProcess::RemoveQueuedAnimationGetupEvents(Actor* actor /* src: G
                 crt_Init_thread_footer(&PlayFurnitureAnimation_guard_2);
             }
         }
-        if (PlayFurnitureAnimation_guard_3 > boot_tls2a08) {
+        if (PlayFurnitureAnimation_guard_3 > _Init_thread_epoch) {
             crt_Init_thread_header(&PlayFurnitureAnimation_guard_3);
             if (PlayFurnitureAnimation_guard_3 == -1) {
                 BSFixedString_ctor_b0f90(g_stridleSleepGetUp, "idleSleepGetUp");
@@ -4069,7 +4069,7 @@ void AIProcess::ClearKnockState(Actor* knockedActor /* src: GUESS (medium) */) {
         char* prop = (char*)&static_cast<IAnimationGraphManagerHolder&>(*knockedActor);
         if (((IAnimationGraphManagerHolder*)prop)->GetAnimationGraphManagerImpl((void*)&animGraphRef.p)) {  // class: GUESS (confidence: medium) (read, not recorded)
             Struct_140723ff0_v6* animGraphMgr = (Struct_140723ff0_v6*)animGraphRef.p;  // src: GUESS (confidence: medium)
-            unsigned* tlsSlot = &core1_tlsAllocTag;
+            unsigned* tlsSlot = &tls_memContext;
             unsigned oldTag = *tlsSlot;
             *tlsSlot = 0x3a;
 

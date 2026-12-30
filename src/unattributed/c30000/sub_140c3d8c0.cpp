@@ -280,7 +280,7 @@ extern "C" int DAT_1421a3cb8;  // its magic-static guard
 extern "C" char vtbl_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>
 extern "C" char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 extern "C" char DAT_1419de9f0[];  // hkbPoseMatchingGeneratorInternalState vftable
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 // _errno / _invalid_parameter_noinfo: CRT imports (IAT 0x1417c8fa0 / 0x1417c8fb0), declared by <stdlib.h>
 #include <stdlib.h>
@@ -377,7 +377,7 @@ __forceinline void FsInit(char** s, const char* str) {
 
 // function-local static BSFixedString (empty) at DAT_1421a3cb0
 __forceinline char** EmptyStatic() {
-    if (BSFixedString_QEmptyString_guard > boot_tls2a08) {
+    if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
         if (BSFixedString_QEmptyString_guard == -1) {
             BSFixedString_ctor_b1040((void**)BSFixedString_QEmptyString_empty, (void* const*)InputEvent_QUserEvent_7eed0());

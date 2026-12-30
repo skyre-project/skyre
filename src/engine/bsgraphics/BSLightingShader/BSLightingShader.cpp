@@ -637,7 +637,7 @@ __forceinline void WithPrevEye(unsigned long long* vcb /* src: GUESS (medium) */
 }
 }
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
-extern "C" __declspec(thread) char flag_tls9ec;
+extern "C" __declspec(thread) char tls_queueShaderLoads;
 extern "C" uint64_t BSLightingShader_FlushShaderLoads(BSLightingShader* self);  // 14154afb0
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 struct BSFogProperty;
@@ -2166,7 +2166,7 @@ BSLightingShader* BSLightingShader::DeletingDtor(unsigned int freeOnDelete /* sr
 // sub_141547690: registers a set of shader descriptor keys on the target object and finalizes via sub_14154afb0
 uint64_t BSLightingShader::LoadBasePixelShaders() {
     SKD_FN(141547690);
-    flag_tls9ec = 1;
+    tls_queueShaderLoads = 1;
     this->IncrementKeyRefCount(0x1);
     this->IncrementKeyRefCount(0x201);
     this->IncrementKeyRefCount(0x5);

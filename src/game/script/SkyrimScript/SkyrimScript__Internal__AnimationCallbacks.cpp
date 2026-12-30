@@ -142,7 +142,7 @@ struct Struct_1409aeb20_cur {
 };
 static_assert(sizeof(Struct_1409aeb20_cur) == 0x18, "Struct_1409aeb20_cur layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" unsigned int SkyrimScript_Internal_CallbackList_ReceivedEvent(void* self);  // 1409adbb0
 extern "C" void SkyrimScript_Internal_CallbackList_ReceivedGraphDead(void* self);  // 1409add90
@@ -179,7 +179,7 @@ struct TagScope_1409aeb20 {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope_1409aeb20(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

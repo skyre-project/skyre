@@ -130,7 +130,7 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_14152d3c0 {
     unsigned* slot;
@@ -598,7 +598,7 @@ BSWaterShaderProperty* BSWaterShaderProperty::CreateObject() {
 // static
 BSWaterShaderProperty* BSWaterShaderProperty::Create() {
     SKD_FN(14152d3c0);
-    TagScope_14152d3c0 g(&core1_tlsAllocTag, 0x3d);
+    TagScope_14152d3c0 g(&tls_memContext, 0x3d);
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     BSWaterShaderProperty* r = (BSWaterShaderProperty*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x100, 0, 0);  // src: GUESS (medium)

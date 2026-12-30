@@ -62,7 +62,7 @@ struct Struct_14149e920_frame {
 static_assert(sizeof(Struct_14149e920_frame) == 0x28, "Struct_14149e920_frame layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
 extern "C" __declspec(dllimport) int strcat_s(char*, unsigned long long, const char*);
@@ -91,8 +91,8 @@ extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x14; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope() : old(tls_memContext) { tls_memContext = 0x14; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

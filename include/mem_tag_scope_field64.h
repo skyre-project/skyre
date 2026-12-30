@@ -10,9 +10,9 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long 
 extern "C" void  MemoryManager_Deallocate_de6a0(void*, void*, int);  // 140cde6a0: MM::Free(p, aligned)
 
 // Module-TLS alloc-tag word (retail secrel +0x768); canonical shared name.
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // Module-TLS byte at +0x5d8.
-extern "C" __declspec(thread) unsigned char bsa2_tlsFlag5d8;
+extern "C" __declspec(thread) unsigned char tls_saveLoad;
 
 namespace {
 static __forceinline void* MMAlloc(unsigned long long size) {
@@ -25,8 +25,8 @@ static __forceinline void MMFree(void* p) {
 }
 struct TagScope {
   unsigned saved;
-  __forceinline explicit TagScope(unsigned v) { saved = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  __forceinline ~TagScope() { core1_tlsAllocTag = saved; }
+  __forceinline explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
+  __forceinline ~TagScope() { tls_memContext = saved; }
 };
 }
 #define F64(p, off) (*(void**)((char*)(p) + (off)))

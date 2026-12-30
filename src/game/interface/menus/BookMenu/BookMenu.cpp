@@ -151,7 +151,7 @@ extern "C" int DAT_14333617c;
 extern "C" int DAT_143336180;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct FixedStr {
@@ -266,16 +266,16 @@ struct SimpleAnimationGraphManagerHolder;
 extern "C" char str_14196fe98[];
 extern "C" char str_141816ad8[];
 extern "C" char str_14196fea8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium) saved previous TLS tag
     // Sets the TLS allocation tag for the scope and restores it on exit.
     explicit TagScope(unsigned v /* src: GUESS (medium) tag value */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 
@@ -545,7 +545,7 @@ void* BookMenu::InitBook() {
         }
     }
 
-    if (BookMenu_InitBook_guard > boot_tls2a08) {
+    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BookMenu_InitBook_guard);
         if (BookMenu_InitBook_guard == -1) {
             ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);

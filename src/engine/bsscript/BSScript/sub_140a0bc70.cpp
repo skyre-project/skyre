@@ -16,7 +16,7 @@ struct Struct_140a0bc70_slotObj {
 };
 static_assert(sizeof(Struct_140a0bc70_slotObj) == 0x10, "Struct_140a0bc70_slotObj layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419965a8[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(void* self);  // 1414aa340: function-object base dtor
@@ -27,7 +27,7 @@ extern "C" Struct_140a0bc70* sub_140a0bc70(Struct_140a0bc70* self /* src: GUESS 
     try {
         self->unk00 = vtbl_1419965a8;  // vtable pointer lives at offset 0
         self->unk50 = boundPtr;
-        unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tagSlot;  // src: GUESS (medium)
         *tagSlot = 0x14;
         try {
@@ -37,7 +37,7 @@ extern "C" Struct_140a0bc70* sub_140a0bc70(Struct_140a0bc70* self /* src: GUESS 
             Struct_140a0bc70_slotObj* slotObj = (Struct_140a0bc70_slotObj*)self->unk30;  // src: GUESS (medium)
             slotObj->paramType = *BSScript_TypeTraits_SpellItem_QTypeInfo(&argSlot, (void*)*argSlot);
         } catch (...) {
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
             throw;
         }
         *tagSlot = savedTag;

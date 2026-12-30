@@ -344,7 +344,7 @@ extern "C" char DAT_1420a0010[];  // setting float
 extern "C" char DAT_14219e55c[];  // invalid ref handle
 extern "C" Pathing* DAT_1431df208;  // pathing singleton (holds a pointer)
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" float AIProcess_GetEssentialDownTimer(char* a);  // 1406e9690
 extern "C" float AIProcess_ModEssentialDownTimer(char* a);  // 1406e9670
@@ -536,10 +536,10 @@ __forceinline void refRelease(char* r) {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct alignas(16) Tmp30 {

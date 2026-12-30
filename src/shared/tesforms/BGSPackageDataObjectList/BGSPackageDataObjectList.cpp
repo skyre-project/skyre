@@ -131,18 +131,18 @@ struct RefPtr {  // NiPointer<TESObjectREFR>: BSHandleRefObject at +0x20, count 
     }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1420a0280;
 extern "C" float TESObjectREFR_GetRadius(char* self);  // 1402ffd70
 extern "C" void* BGSAIWorldLocationRefRadius_Allocate(char** slot /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */);  // 140448940
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -164,8 +164,8 @@ struct RefGuard {
 namespace {
 struct TagScope_140451cf0 {
     unsigned old;
-    TagScope_140451cf0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140451cf0() { core1_tlsAllocTag = old; }
+    TagScope_140451cf0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140451cf0() { tls_memContext = old; }
 };
 }
 namespace {

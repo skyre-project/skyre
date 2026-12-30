@@ -14,13 +14,13 @@ struct Struct_140650c70_DAT_143230a18 {
 };
 static_assert(sizeof(Struct_140650c70_DAT_143230a18) == 0xB, "Struct_140650c70_DAT_143230a18 layout");
 }
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 // sets the thread's allocation tag for a scope and restores the previous one on exit
 struct AllocTagScope140650c70 {
     unsigned int previous;
-    explicit AllocTagScope140650c70(unsigned int tag) : previous(cellaudit_tls768) { cellaudit_tls768 = tag; }
-    ~AllocTagScope140650c70() { cellaudit_tls768 = previous; }
+    explicit AllocTagScope140650c70(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope140650c70() { tls_memContext = previous; }
 };
 }
 extern "C" char* DAT_143230a18;

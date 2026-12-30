@@ -17,7 +17,7 @@
 #include "types/TESForm.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_14209fe00;
 extern "C" float DAT_14209fe18;
@@ -43,7 +43,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

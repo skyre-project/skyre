@@ -65,14 +65,14 @@ struct TagScope_1410ba570 {
 };
 }
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_1410ba660 {
     unsigned* slot;
     unsigned old;
     explicit TagScope_1410ba660(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }
@@ -83,8 +83,8 @@ namespace {
 // marks the thread-local allocation tag for a scope
 struct MemTagScope {
     unsigned old;
-    MemTagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~MemTagScope() { core1_tlsAllocTag = old; }
+    MemTagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    ~MemTagScope() { tls_memContext = old; }
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -184,8 +184,8 @@ namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1410ba660 {
     unsigned int previous;
-    explicit AllocTagScope1410ba660(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410ba660() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1410ba660(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1410ba660() { tls_memContext = previous; }
 };
 // the polymorphic block that starts 8 bytes before the stored pointer
 struct ScrapElemTail1410ba660 {

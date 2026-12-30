@@ -91,14 +91,13 @@ extern "C" float DAT_143275608;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char* DAT_1431a5720;
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
 struct TagScope_140851910 {
     unsigned int saved;
-    explicit TagScope_140851910(unsigned int tag) : saved(cellaudit_tls768) {
-        cellaudit_tls768 = tag;
+    explicit TagScope_140851910(unsigned int tag) : saved(tls_memContext) {
+        tls_memContext = tag;
     }
     ~TagScope_140851910() {
-        cellaudit_tls768 = saved;
+        tls_memContext = saved;
     }
 };
 }
@@ -250,10 +249,10 @@ namespace {
 struct TagScope_1408521a0 {
   unsigned old;
   TagScope_1408521a0(unsigned v) {
-    old = core1_tlsAllocTag;
-    core1_tlsAllocTag = v;
+    old = tls_memContext;
+    tls_memContext = v;
   }
-  ~TagScope_1408521a0() { core1_tlsAllocTag = old; }
+  ~TagScope_1408521a0() { tls_memContext = old; }
 };
 }
 extern "C" void CombatGroup_RemoveTarget_18bd0(CombatGroup*, TESObjectREFR*);  // 140818bd0
@@ -716,7 +715,7 @@ struct BSMusicManager;
 struct Opaque_140854120_entry;
 extern "C" void CombatGroup_StopCombat(void* p);  // 1408195c0
 extern "C" void CombatManager_ClearData(NiTPrimitiveArray* p);  // 1408514f0
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_143254a78;
 extern "C" int DAT_143204980;
 extern "C" char DAT_143204950[];
@@ -1089,7 +1088,7 @@ void CombatManager::UpdateLowMovement() {
 void* CombatManager::AddCombatant(Actor* actor /* src: GUESS (high) */, Actor* checkParam /* src: GUESS (low) */) {
     SKD_FN(140852060);
     NiTPrimitiveArray* ctx /* src: GUESS (low) */ = (NiTPrimitiveArray*)this;
-  unsigned* allocTagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+  unsigned* allocTagSlot = &tls_memContext;  // src: GUESS (medium)
   unsigned savedAllocTag = *allocTagSlot;  // src: GUESS (medium)
   *allocTagSlot = 0x74;
   CombatController* existingChild = actor->combatController;  // src: GUESS (medium)
@@ -1678,15 +1677,15 @@ long long CombatManager::Revert() {
 // 0x10000, lock +0x18 via sub_140ce3230, -FLT_MAX at +0x48, sub_1408512d0 init) into DAT_143254a78, then runs
 // sub_140866220 / sub_140566ec0 / sub_140816f00, constructs the magic static at DAT_143204950 (guard DAT_143204980,
 // atexit sub_141790dc0) and hands it to sub_140874720. Tag restored at the end.
-// Was a skipped trap stub on the boot path. Promoted from drafts (raw TLS -> core1_tlsAllocTag / boot_tls2a08,
+// Was a skipped trap stub on the boot path. Promoted from drafts (raw TLS -> tls_memContext / _Init_thread_epoch,
 // vtable as vtbl_, 8-byte store at the 4-aligned DAT_14320495c kept as one qword).
 // static
 void CombatManager::Init() {
     SKD_FN(140851710);
     if (pCombatManager)
         return;
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) saved alloc tag, restored at end
-    core1_tlsAllocTag = 0x74;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium) saved alloc tag, restored at end
+    tls_memContext = 0x74;
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     Struct_140851710_obj* obj = (Struct_140851710_obj*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x68, 0, false);  // src: GUESS (medium) combat-group manager object
@@ -1714,7 +1713,7 @@ void CombatManager::Init() {
     sub_140866220();
     InitCollisionPairDispatchTable();
     sub_140816f00();
-    if (CombatBehaviorTree_ctor_guard > boot_tls2a08) {
+    if (CombatBehaviorTree_ctor_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&CombatBehaviorTree_ctor_guard);
         if (CombatBehaviorTree_ctor_guard == -1) {
             *(unsigned long long*)((Struct_140851710_DAT_143204950*)g_CombatBehaviorTreeManager_func_data)->unk0C = 0;   // DAT_14320495c
@@ -1726,7 +1725,7 @@ void CombatManager::Init() {
         }
     }
     CombatBehaviorTreeManager_Init(g_CombatBehaviorTreeManager_func_data);
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
 }
 
 // sub_140852450  name: CombatManager::GetStealthPoints  // src: FO4_PDB (CombatManager::GetStealthPoints, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.861), agrees with candidate rank 1)

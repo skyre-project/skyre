@@ -86,7 +86,7 @@ extern "C" void EffectShaderData_SetDefaults(char* self);  // 14026ab40
 extern "C" char DAT_141810b78[];
 extern "C" void TESTexture_dtor_f2a20(void** self);  // 1401f2a20
 extern "C" void TESForm_dtor_e3350(TESForm* self);  // 1401e3350
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -99,11 +99,11 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -148,7 +148,6 @@ struct Node_14026b820 : RefObj {
 }
 // namespace
 extern "C" {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern char DAT_14369a810[];
 extern int DAT_14369ac98;
@@ -218,7 +217,7 @@ struct TagScope_14026b820 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_14026b820(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -422,11 +421,11 @@ namespace {
 
 struct TagScope_14026d020 {
     unsigned old;
-    __forceinline TagScope_14026d020(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14026d020(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14026d020() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

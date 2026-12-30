@@ -607,7 +607,7 @@ static_assert(sizeof(Struct_140958de0_DAT_143258220) == 0x18, "Struct_140958de0_
 }
 struct UISaveLoadManager_140958de0;
 struct Provider_140958de0;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1420ae3f0;
 extern "C" unsigned char sub_140623410(void* a);
 // 1415a7fc4
@@ -616,7 +616,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope() {

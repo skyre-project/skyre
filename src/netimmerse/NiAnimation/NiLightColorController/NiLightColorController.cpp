@@ -83,7 +83,7 @@ union DF {
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a59ab8[];
@@ -96,11 +96,11 @@ namespace {
 struct TagScope {
     unsigned prev;
     __forceinline TagScope(unsigned tag) {
-        prev = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        prev = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 
@@ -128,12 +128,11 @@ struct NiLightColorController_140f7e4c0 {
 struct MemoryManager;
 // 140cde250
 namespace {
-extern "C" __declspec(thread) unsigned tlsTag768;
 
 struct TagScope_140f7e710 {
     unsigned* slot;
     unsigned old;
-    TagScope_140f7e710(unsigned v) : slot(&tlsTag768) {
+    TagScope_140f7e710(unsigned v) : slot(&tls_memContext) {
         old = *slot;
         *slot = v;
     }

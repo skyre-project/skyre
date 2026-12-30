@@ -158,7 +158,7 @@ static_assert(sizeof(Struct_1408b5770_magicCaster) == 0x38, "Struct_1408b5770_ma
 }
 namespace {
 }
-extern "C" __declspec(thread) char* fav_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" float MagicItem_CalculateTotalGoldValue(MagicItem* self, Actor* p);  // 140151780
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" float MagicFormulas_CalcDualCastCost(void* a, float b);  // 1404221c0
@@ -341,14 +341,14 @@ void MagicFavorites::ValidateFavorites() {
 // static
 void MagicFavorites::ValidateFavoriteEntry() {
     SKD_FN(1408b5770);
-    Struct_1408b5770_tlsObj* tlsObj = (Struct_1408b5770_tlsObj*)fav_tls6a0;
+    Struct_1408b5770_tlsObj* tlsObj = (Struct_1408b5770_tlsObj*)tls_currentThread;
     IterPair it = *(IterPair*)tlsObj->contextStack;
     CombatBehaviorTreeNodeObjectBase* entry = (CombatBehaviorTreeNodeObjectBase*)(it.base ? (char**)(*it.base + it.offset) : nullptr);
 
     if (CombatBehaviorContextMagic_CheckDualCastSpells(entry)) {
         bool costOk;
         {
-            HandlePair costTargetHandle = GetTargetHandle((Struct_1408b5770_GetTargetHandle_tlsObj*)fav_tls6a0);
+            HandlePair costTargetHandle = GetTargetHandle((Struct_1408b5770_GetTargetHandle_tlsObj*)tls_currentThread);
             ActorRefGuard guard1(costTargetHandle);
             Struct_1408b5770_actor* actor = (Struct_1408b5770_actor*)guard1.ptr;
 
@@ -382,7 +382,7 @@ void MagicFavorites::ValidateFavoriteEntry() {
             int type = item1->GetCastingType();
             if (type == 2) {
                 {
-                    HandlePair castTargetHandle = GetTargetHandle((Struct_1408b5770_GetTargetHandle_tlsObj*)fav_tls6a0);
+                    HandlePair castTargetHandle = GetTargetHandle((Struct_1408b5770_GetTargetHandle_tlsObj*)tls_currentThread);
                     ActorRefGuard guard2(castTargetHandle);
                     Actor* actor2 = (Actor*)guard2.ptr;
                     Struct_1408b5770_magicCaster* magicCaster = (Struct_1408b5770_magicCaster*)((char* (*)(char*, unsigned int))(*(const Actor_vtbl**)actor2)->GetMagicCaster)((char*)actor2, 1);
@@ -401,7 +401,7 @@ void MagicFavorites::ValidateFavoriteEntry() {
         }
     }
 
-    char* obj = fav_tls6a0;
+    char* obj = tls_currentThread;
     CombatBehaviorThread_SetStatus(obj, (char*)1);
     CombatBehaviorThread_Ascend(obj);
 }

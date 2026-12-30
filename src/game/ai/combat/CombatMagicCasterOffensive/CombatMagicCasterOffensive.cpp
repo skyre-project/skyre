@@ -79,7 +79,7 @@ __forceinline void ReleaseRef(char* p) {
 }
 
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1432546cc;
 extern "C" unsigned DAT_1432546c8;
 extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
@@ -307,7 +307,7 @@ float CombatMagicCasterOffensive::CalcMagicHoldTime_140833de0(CombatController* 
 // sub_140850af0: thread-safe function-local static: cached result of sub_140854f50("CombatMagicCasterOffensive").
 unsigned CombatMagicCasterOffensive::GetObjectType_140850af0() {
     SKD_FN(140850af0);
-    if (CombatMagicCasterOffensive_GetObjectType_50af0_guard > boot_tls2a08) {
+    if (CombatMagicCasterOffensive_GetObjectType_50af0_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&CombatMagicCasterOffensive_GetObjectType_50af0_guard);
         if (CombatMagicCasterOffensive_GetObjectType_50af0_guard == -1) {
             try {

@@ -27,16 +27,16 @@ struct Opaque_1402166e0_callbackArg;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard /* src: GUESS (medium) */, void* lock /* src: GUESS (medium) */);  // 140199fa0
 extern "C" void BSSimpleList_ClearWithCallback(BSSimpleListNode* node, void* flags, Opaque_1402166e0_callbackArg* extra);
 extern "C" int operator_delete_sized(void* mem /* src: GUESS (low) */, unsigned size /* src: GUESS (medium) */);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

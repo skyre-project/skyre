@@ -89,7 +89,7 @@ static_assert(sizeof(Struct_140f847a0_rtti) == 0x10, "Struct_140f847a0_rtti layo
 
 // Opaque_140f82170_newBuffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f82170_newBuffer;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a5a840[];
@@ -99,11 +99,11 @@ namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -183,8 +183,8 @@ struct MemoryManager;
 namespace {
 struct TagScope_140f828e0 {
     unsigned old;
-    TagScope_140f828e0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f828e0() { core1_tlsAllocTag = old; }
+    TagScope_140f828e0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f828e0() { tls_memContext = old; }
 };
 }
 struct NiPoint3;
@@ -298,8 +298,8 @@ __forceinline float BankAngle(const NiPathController& self, float curvature) {
 namespace {
 struct TagScope_140f84490 {
     unsigned old;  // src: GUESS (medium)
-    TagScope_140f84490(unsigned v /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f84490() { core1_tlsAllocTag = old; }
+    TagScope_140f84490(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f84490() { tls_memContext = old; }
 };
 }
 

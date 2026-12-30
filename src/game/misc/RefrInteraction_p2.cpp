@@ -130,7 +130,7 @@ extern "C" unsigned DAT_1432449a4;
 extern "C" void* DAT_1432449a8;
 extern "C" char* DAT_143244a70;
 extern "C" int DAT_143244a78;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct RefObj {
@@ -293,7 +293,7 @@ bool RefrInteraction::EndInteraction(long long* self /* src: GUESS (medium) (han
 // static
 unsigned RefrInteraction::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(14078d190);
-    unsigned* tagPtr = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium)
     unsigned oldTag = *tagPtr;  // src: GUESS (medium)
     *tagPtr = 0x68;
 
@@ -301,7 +301,7 @@ unsigned RefrInteraction::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medi
     stream->LoadDataEndian(&key, 4);
 
     RefObj* found = nullptr;  // src: GUESS (medium)
-    if (RefrInteraction_LoadGame_guard > boot_tls2a08) {
+    if (RefrInteraction_LoadGame_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&RefrInteraction_LoadGame_guard);
         if (RefrInteraction_LoadGame_guard == -1) {
             memset(RefrInteraction_LoadGame_static_data_2, 0, 0xE0);

@@ -27,13 +27,13 @@ extern "C" char DAT_14331c458[];
 extern "C" char BSAudioManager_IsInCache(BSAudioManager* mgr, unsigned long long key);  // 140ccd550
 extern "C" void BSAudioManager_AddToCache(void* mgr, BSGameSound* obj);  // 140cd03e0
 extern "C" void BSAudioManager_ComposeMessage_cd1a0(void* self, int kind, int a, int b, void* obj, void* payloadRef, const NiPoint3* vec);  // 140ccd1a0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }

@@ -12,7 +12,7 @@ struct TESFile;
 struct TESForm;
 struct TESObject;
 extern "C" char DAT_14182c5f8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(TESForm* form, TESFile* file);  // 1401e6900
 extern "C" unsigned int TESForm_SetInitialized(TESForm* form, void* flag);  // 1401e60b0
 extern "C" bool TESFile_ReadData(TESFile* file, void* dst, unsigned int n);  // 1401cdd10
@@ -22,7 +22,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    TagScope(unsigned tag) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = tag; }
+    TagScope(unsigned tag) : slot(&tls_memContext), old(tls_memContext) { *slot = tag; }
     ~TagScope() { *slot = old; }
 };
 struct ScrapBuf {

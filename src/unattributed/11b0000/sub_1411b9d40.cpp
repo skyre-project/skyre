@@ -32,7 +32,7 @@ struct Struct_1411b9d40_edgeArray {
 static_assert(sizeof(Struct_1411b9d40_edgeArray) == 0x20, "Struct_1411b9d40_edgeArray layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_141abca40[];
 extern "C" char DAT_1417efb40[];
@@ -53,8 +53,8 @@ struct Functor {
 
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 // sort-intersecting-edges functor, laid out as in retail's frame

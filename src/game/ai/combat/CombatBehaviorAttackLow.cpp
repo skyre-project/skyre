@@ -18,15 +18,15 @@ struct Actor;
 struct HitData;
 struct TESObjectREFR;
 namespace {
-// Struct_1408b2d00_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b2d00_ptr_tls6a0 {
+// Struct_1408b2d00_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408b2d00_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (low)
 };
-static_assert(sizeof(Struct_1408b2d00_ptr_tls6a0) == 0x160, "Struct_1408b2d00_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_1408b2d00_currentThread) == 0x160, "Struct_1408b2d00_currentThread layout");
 }
-extern "C" __declspec(thread) char* ptr_tls6a0;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) char* tls_currentThread;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14219f1dc;
 extern "C" char DAT_14219e810[];
 extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
@@ -55,7 +55,7 @@ __forceinline void ReleaseRef(char* ref) {
 
 // sub_1408b2d00  name: CombatBehaviorAttackLow::Update  // src: LE_MAP (?Update@CombatBehaviorAttackLow@@QAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1408b2d00: combat procedure (thunk sub_1408b3ee0 in generated/tiny_lift): with this thread's combat context
-// (ptr_tls6a0 -> +0x158 -> +0x20 = ctx) resolve the attacker (ctx+0xc8 set -> pointer at +0xd0, else handle +0x28)
+// (tls_currentThread -> +0x158 -> +0x20 = ctx) resolve the attacker (ctx+0xc8 set -> pointer at +0xd0, else handle +0x28)
 // and the target (pointer at +0xd8, else handle +0x2c). power = sub_14068c020(attacker); chance =
 // sub_140691aa0(target) ? DAT_1420a5210 : DAT_1420a51f8; roll the function-local static RNG DAT_14219e810 (magic
 // static guard DAT_14219f1dc, ctor sub_140ce4400, atexit sub_14173f640) -> u * 2^-32 (DAT_1417f7cf0); when the roll
@@ -66,7 +66,7 @@ __forceinline void ReleaseRef(char* ref) {
 void CombatBehaviorAttackLow::Update() {
     SKD_FN(1408b2d00);
     (void)((void*)this);
-    CombatThreadContext* combat_ctx = (CombatThreadContext*)((Struct_1408b2d00_unk158*)(((Struct_1408b2d00_ptr_tls6a0*)ptr_tls6a0)->controller))->threadContext;  // src: GUESS (medium)
+    CombatThreadContext* combat_ctx = (CombatThreadContext*)((Struct_1408b2d00_unk158*)(((Struct_1408b2d00_currentThread*)tls_currentThread)->controller))->threadContext;  // src: GUESS (medium)
     unsigned attacker_handle;  // src: GUESS (medium)
     Actor* attacker;  // src: GUESS (medium)
     if (combat_ctx->useActorPointers) {
@@ -81,7 +81,7 @@ void CombatBehaviorAttackLow::Update() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&attacker_handle, &attacker_ref);
         attacker = attacker_ref;
     }
-    combat_ctx = (CombatThreadContext*)((Struct_1408b2d00_unk158*)(((Struct_1408b2d00_ptr_tls6a0*)ptr_tls6a0)->controller))->threadContext;
+    combat_ctx = (CombatThreadContext*)((Struct_1408b2d00_unk158*)(((Struct_1408b2d00_currentThread*)tls_currentThread)->controller))->threadContext;
     unsigned target_handle;  // src: GUESS (medium)
     Actor* target;  // src: GUESS (medium)
     if (combat_ctx->useActorPointers) {
@@ -98,7 +98,7 @@ void CombatBehaviorAttackLow::Update() {
     }
     float power = Actor_GetCachedDPS(attacker);  // src: GUESS (medium)
     float chance = target->IsFleeing() ? fCombatLowFleeingTargetHitPercent : fCombatLowTargetHitPercent;  // src: GUESS (medium)
-    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
             MersenneTwister_ctor(g_MersenneTwister);

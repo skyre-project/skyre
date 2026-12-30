@@ -76,10 +76,10 @@ namespace {
 struct TagScope_140ece650 {
     unsigned old;
     explicit TagScope_140ece650(unsigned v /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140ece650() { core1_tlsAllocTag = old; }
+    ~TagScope_140ece650() { tls_memContext = old; }
 };
 }
 extern "C" long long BSResource_RegisterPathHash(void* pool /* src: GUESS (low) */, long long key /* src: GUESS (low) */) throw(...);  // 140ed0f10
@@ -196,10 +196,10 @@ namespace {
 struct TagScope_140ecf2e0 {
     unsigned old;
     TagScope_140ecf2e0(unsigned v /* src: GUESS (high) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140ecf2e0() { core1_tlsAllocTag = old; }
+    ~TagScope_140ecf2e0() { tls_memContext = old; }
 };
 
 struct Tree {

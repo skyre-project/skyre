@@ -76,7 +76,7 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_14173c080(void);
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14219deb8;
 extern "C" void* DAT_14219d180;
 extern "C" char DAT_14219ddd4;
@@ -112,7 +112,7 @@ extern "C" void sub_140a485f0(BSScript__Internal__VirtualMachine* vmObj /* src: 
     if (topicInfo) {
         Opaque_140a485f0_dialogueData* dialogueData;  // src: GUESS (low)
         if (useOverride) {
-            if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+            if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
                 if (Papyrus_ObjectReference_Say_guard == -1) {
                     BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);

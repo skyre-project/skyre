@@ -25,16 +25,16 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // 140cde250
 namespace {
 struct TagScope_141083a30 {
     unsigned old;
     __forceinline TagScope_141083a30(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_141083a30() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_141083a30() { tls_memContext = old; }
 };
 }
 extern "C" char vtbl_1418272c0[];

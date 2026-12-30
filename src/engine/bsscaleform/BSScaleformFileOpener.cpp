@@ -83,7 +83,7 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_14333bd10;
 extern "C" char** DAT_143275ae0;
 extern "C" char vtbl_141a9aed0[];
@@ -110,10 +110,10 @@ namespace {
 struct TagScope_141174580 {
     unsigned saved;
     TagScope_141174580() {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x47;
+        saved = tls_memContext;
+        tls_memContext = 0x47;
     }
-    ~TagScope_141174580() { core1_tlsAllocTag = saved; }
+    ~TagScope_141174580() { tls_memContext = saved; }
 };
 }
 // Opaque_1411745e0_registrySlot: an object the code only passes on; src: SHAPE (class not known)
@@ -148,7 +148,7 @@ BSScaleformFileOpener* BSScaleformFileOpener::Construct() {
 // sub_1411740d0: set TLS tag 0x47, call vtable slot 0x18 with (a1,a2,0,a3,a4), restore tag.
 __int64 BSScaleformFileOpener::OpenFile(__int64 handle /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, int mode /* src: GUESS (low) */) {
     SKD_FN(1411740d0);
-    TagScope tagScope(&core1_tlsAllocTag, 0x47);  // src: GUESS (medium)
+    TagScope tagScope(&tls_memContext, 0x47);  // src: GUESS (medium)
     return ((__int64 (*)(void*, __int64, unsigned, unsigned, int))(*(const BSScaleformFileOpener_vtbl**)this)->vf3)(this, handle, 0, flags, mode);
 }
 
@@ -157,7 +157,7 @@ __int64 BSScaleformFileOpener::OpenFile(__int64 handle /* src: GUESS (low) */, u
 // sub_140ecd6d0 until found, then wraps the cached buffer in a new 0x38-byte memory-file object (returned), releasing the cache ref.
 char* BSScaleformFileOpener::OpenFileEx(const char* path /* src: GUESS (high) */, char* logSink /* src: GUESS (medium) */) {
     SKD_FN(141174150);
-    unsigned* tlsTagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsTagSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTlsTag = *tlsTagSlot;  // src: GUESS (medium)
     *tlsTagSlot = 0x47;
     char cacheKey[16];  // src: GUESS (medium)

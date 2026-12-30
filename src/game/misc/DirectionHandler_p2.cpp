@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_143210e30;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" void* KeyEventQueue_AddEntry(void* self, unsigned int eventType, unsigned int keyCode, unsigned char pressed, unsigned int wideChar, unsigned char modifiers);  // 141172b70
@@ -15,7 +15,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

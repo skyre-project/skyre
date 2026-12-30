@@ -10,16 +10,16 @@ struct Opaque_140fd7cb0_mem;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" __declspec(thread) unsigned g_tlsTag768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned old;
     TagScope() {
-        old = g_tlsTag768;
-        g_tlsTag768 = 0xC;
+        old = tls_memContext;
+        tls_memContext = 0xC;
     }
-    ~TagScope() { g_tlsTag768 = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

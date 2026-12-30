@@ -78,7 +78,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -177,8 +177,8 @@ static_assert(sizeof(Struct_1401cff50_table) == 0x28, "Struct_1401cff50_table la
 namespace {
 struct TagScope_1401cff50 {
     unsigned old;
-    TagScope_1401cff50(unsigned t) : old(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope_1401cff50() { core1_tlsAllocTag = old; }
+    TagScope_1401cff50(unsigned t) : old(tls_memContext) { tls_memContext = t; }
+    ~TagScope_1401cff50() { tls_memContext = old; }
 };
 }
 extern "C" char* DAT_1421a3750;

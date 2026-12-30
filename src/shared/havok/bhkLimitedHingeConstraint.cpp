@@ -61,7 +61,7 @@ typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, void* p);  // 141092320
 extern "C" char DAT_141a82c08[];
-extern "C" __declspec(thread) int core1_tlsAllocTag;
+extern "C" __declspec(thread) int tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagRestore {
@@ -92,10 +92,10 @@ namespace {
 struct TagScope_14108fc60 {
     unsigned old;
     __forceinline TagScope_14108fc60(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_14108fc60() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_14108fc60() { tls_memContext = old; }
 };
 }
 extern "C" char vtbl_141864f78[];
@@ -186,7 +186,7 @@ LABEL_15:
 __int64 bhkLimitedHingeConstraint::GetOrCreateCinfo(bool* outIsNull /* src: GUESS (medium) */) {
     SKD_FN(14108faa0);
     TagRestore g;  // src: GUESS (medium) scope guard restoring the TLS tag
-    g.slot = &core1_tlsAllocTag;
+    g.slot = &tls_memContext;
     g.old = *g.slot;
     *g.slot = 0x32;
     u64 existing = (u64)this->serializable;  // src: GUESS (medium) serializable pointer bits

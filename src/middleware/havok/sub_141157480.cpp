@@ -60,7 +60,7 @@ extern "C" void hkErrStream_ctor(void* sb, void* buf, int cap);  // 140aa6e90: h
 extern "C" void hkOstream_write_char_const(void* sb, const char* s);  // 140aaf000: append
 extern "C" void hkOstream_dtor_aeed0(void* sb);  // 140aaeed0: ~hkStringBuf
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14333ae58;
 extern "C" char DAT_14333ae48[];
 extern "C" void** DAT_14325a898;
@@ -75,7 +75,7 @@ extern "C" void** DAT_14325a898;
      (a3 - VX(VTX(tri, (k)))) * (VY(VTX(tri, NEXT(k))) - VY(VTX(tri, (k)))))
 
 static Edge* InvalidEdge() {
-    if (hkgpTriangulatorType_Edge_null_guard > boot_tls2a08) {
+    if (hkgpTriangulatorType_Edge_null_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&hkgpTriangulatorType_Edge_null_guard);
         if (hkgpTriangulatorType_Edge_null_guard == -1) {
             ((long long*)hkgpTriangulatorType_Edge_null_e)[0] = 0;

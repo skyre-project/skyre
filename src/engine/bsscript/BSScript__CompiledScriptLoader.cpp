@@ -94,15 +94,15 @@ struct Struct_1414a69c0_nameEntry {
 static_assert(sizeof(Struct_1414a69c0_nameEntry) == 0x8, "Struct_1414a69c0_nameEntry layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (low)
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct RC {
     void** vt;  // src: GUESS (medium)
@@ -126,10 +126,10 @@ namespace {
 struct TagScope_1414a42c0 {
     unsigned old;  // src: GUESS (medium)
     __forceinline TagScope_1414a42c0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_1414a42c0() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1414a42c0() { tls_memContext = old; }
 };
 struct NameTmp {
     void* h;  // src: GUESS (medium)

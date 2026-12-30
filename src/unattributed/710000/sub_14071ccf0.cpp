@@ -56,7 +56,7 @@ extern "C" char DAT_1420b70b0[];
 extern "C" int DAT_1431dfd68;
 extern "C" char DAT_1431dfd00[];
 extern "C" unsigned DAT_1420b3a70;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -197,7 +197,7 @@ extern "C" unsigned sub_14071ccf0(Struct_14071ccf0_actorRef* actorRef /* src: GU
         g_RandomDialogueFunctor_call_flag = 1;
     }
 
-    if (Papyrus_Actor_SetRelationshipRank_guard > boot_tls2a08) {
+    if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
         if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
             BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);

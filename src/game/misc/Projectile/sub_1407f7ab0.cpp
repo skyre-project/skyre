@@ -17,7 +17,7 @@ struct Struct_1407f7ab0_self {
 };
 static_assert(sizeof(Struct_1407f7ab0_self) == 0x40, "Struct_1407f7ab0_self layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" int DAT_14219e55c;
 extern "C" void* vtbl_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
@@ -29,10 +29,10 @@ namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct RecLockGuard {
     unsigned* l;

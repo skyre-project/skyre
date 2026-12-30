@@ -139,10 +139,10 @@ struct Obj {
 struct TagScope_140eeeed0 {
     unsigned old;
     __forceinline TagScope_140eeeed0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_140eeeed0() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_140eeeed0() { tls_memContext = old; }
 };
 }
 extern "C" void NiStream_ReadLinkID(void*);  // 140ee50f0
@@ -235,11 +235,11 @@ struct NiCamera;
 namespace {
 struct TagScope_140ef1980 {
     unsigned old;
-    __forceinline TagScope_140ef1980(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140ef1980(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140ef1980() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -641,7 +641,7 @@ NiCamera* NiCamera::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium)
 // static
 NiCamera* NiCamera::CreateObject() {
     SKD_FN(140eef900);
-    TagScope_140eef900 g(&core1_tlsAllocTag, 0x3d);
+    TagScope_140eef900 g(&tls_memContext, 0x3d);
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     NiCamera* camera = static_cast<NiCamera*>(((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x188, 0, 0));  // src: GUESS (medium) (raw allocation typed as the object it becomes)

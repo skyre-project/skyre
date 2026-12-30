@@ -76,7 +76,7 @@ namespace {
 struct TagScope_1414d7400 {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope_1414d7400() : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = 0x17; }
+    __forceinline TagScope_1414d7400() : slot(&tls_memContext), old(tls_memContext) { *slot = 0x17; }
     __forceinline ~TagScope_1414d7400() { *slot = old; }
 };
 }
@@ -563,7 +563,7 @@ unsigned long long BSScript__UnlinkedTypes__InstructionStream::LookupVariables(v
 unsigned* BSScript__UnlinkedTypes__InstructionStream::BuildLinkedStreamAndClearSelf(BSScript__ByteCode__PackedInstructionStream* out /* src: GUESS (medium) */) {
     SKD_FN(1414d7d00);
     Struct_1414d7570* self /* src: GUESS (medium) */ = (Struct_1414d7570*)this;
-    unsigned* tag = &core1_tlsAllocTag;
+    unsigned* tag = &tls_memContext;
     unsigned savedTls = *tag;  // src: GUESS (high) restored before return
     *tag = 0x17;
     int memberBits = self->memberVarBitCount;

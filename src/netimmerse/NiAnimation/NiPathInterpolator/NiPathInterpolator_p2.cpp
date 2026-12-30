@@ -79,7 +79,7 @@ struct Struct_140f66f50_subObj {
 };
 static_assert(sizeof(Struct_140f66f50_subObj) == 0x18, "Struct_140f66f50_subObj layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a54380[];
@@ -93,8 +93,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium)  // previous alloc tag, restored on exit
-    TagScope(unsigned v /* src: GUESS (high) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

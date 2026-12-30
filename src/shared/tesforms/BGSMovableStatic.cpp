@@ -36,7 +36,7 @@ extern "C" char DAT_1417df548[];
 extern "C" void TESObjectSTAT_dtor_874e0(void*);  // 1402874e0
 extern "C" void BGSDestructibleObjectForm_dtor_d26f0(void** self);  // 1401d26f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned TESFile_GetCurrentSubRecordType(TESFile* self);  // 1401cdc10
 extern "C" bool TESFile_NextChunk(TESFile* self);  // 1401cdc60
 extern "C" bool TESFile_ReadData(char* s, void* dst, unsigned n);  // 1401cdd10
@@ -158,14 +158,14 @@ char BGSMovableStatic::Load_1402640c0(TESFile* mod /* src: GUESS (medium) */) {
             } else {
                 switch (recordTag) {
                 case 0x44494445: {
-                    unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (high)
-                    core1_tlsAllocTag = 0x65;
+                    unsigned savedTlsTag = tls_memContext;  // src: GUESS (high)
+                    tls_memContext = 0x65;
                     MemoryManager_AutoScrapBuffer_ctor(&editorIdBuf, mod->actualChunkSize, 8);
                     char* editorId = (char*)editorIdBuf;  // src: GUESS (medium)
                     TESFile_ReadData((char*)mod, editorId, 0x200);
                     ((TESForm*)(void*)this)->SetFormEditorID(editorId);
                     MemoryManager_AutoScrapBuffer_dtor(&editorIdBuf);
-                    core1_tlsAllocTag = savedTlsTag;
+                    tls_memContext = savedTlsTag;
                     break;
                 }
                 case 0x41544144:

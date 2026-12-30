@@ -143,7 +143,7 @@ struct Struct_14061ee40_src {
 };
 static_assert(sizeof(Struct_14061ee40_src) == 0xBD0, "Struct_14061ee40_src layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned short sub_1406148f0(void* a);
 extern "C" BGSLoadGameBuffer* BGSLoadGameBuffer_ctor(void* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* self);  // 140637850
@@ -276,7 +276,7 @@ unsigned int BGSSaveLoadHeader::SaveHeader(BSSaveDataSystemUtilityFile* saveFile
 void BGSSaveLoadHeader::LoadHeaderData(BSSaveDataSystemUtilityFile* src /* src: GUESS (medium) */, BGSSaveLoadFileEntry* dst /* src: GUESS (medium) */) {
     SKD_FN(14061ee40);
     // TLS tag slot; saved value is restored on exit by TagRestore
-    int* tagSlot = (int*)&core1_tlsAllocTag;  // src: GUESS (medium)
+    int* tagSlot = (int*)&tls_memContext;  // src: GUESS (medium)
     int savedTag = *tagSlot;  // src: GUESS (medium)
     TagRestore guard = {tagSlot, savedTag};
     *tagSlot = 0x5B;

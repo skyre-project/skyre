@@ -186,7 +186,7 @@ extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
 extern "C" bool Actor_CanFly(Actor* self);  // 140673bb0
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
 extern "C" float DAT_14209f9e0;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct HandleRef {
@@ -222,11 +222,11 @@ struct IntrusivePtr {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -277,11 +277,11 @@ struct RefGuard {
 struct TagScope_140487600 {
     unsigned old;
     __forceinline TagScope_140487600(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140487600() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

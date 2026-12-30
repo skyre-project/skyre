@@ -198,7 +198,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_91d10();  // 141791d10
 extern "C" char* DAT_143211410;
 extern "C" int DAT_143211418;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* eventSource /* src: GUESS (low) */, long long sinkArg /* src: GUESS (low) */);  // 1402fe580
 namespace {
 struct Tmp10 {
@@ -274,7 +274,7 @@ struct TESForm;
 struct MagicCaster;
 struct BGSLoadGameBuffer;
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dbd30[];
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
@@ -285,11 +285,11 @@ namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -714,7 +714,7 @@ bool ActorMagicCaster::InitializeAnimationGraphVariables(char** aspNewGraph /* n
             typedef bool (*VFunc)(char*, char*, int*);
             VFunc fn = ((VFunc)(*(const IAnimationGraphManagerHolder_vtbl**)subobject)->GetGraphVariableImpl2);  // class: GUESS (confidence: medium) (read, not recorded)
             if (fn((char*)subobject, varKey, &handTypeValue)) {
-                if (ActorMagicCaster_InitializeAnimationGraphVariables_guard > boot_tls2a08) {
+                if (ActorMagicCaster_InitializeAnimationGraphVariables_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&ActorMagicCaster_InitializeAnimationGraphVariables_guard);
                     if (ActorMagicCaster_InitializeAnimationGraphVariables_guard == -1) {
                         try {

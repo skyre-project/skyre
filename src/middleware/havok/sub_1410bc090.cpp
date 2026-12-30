@@ -5,13 +5,13 @@
 #include "types/hkpBreakableConstraintData.h"
 #include "global_names.h"
 extern "C" char DAT_141a90058[];  // vtable of ahkpBreakableConstraintData
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 
 namespace {
 struct HavokAllocationTag {
-    unsigned int previous = core1_tlsAllocTag;
-    __forceinline HavokAllocationTag() { core1_tlsAllocTag = 0x32; }
-    __forceinline ~HavokAllocationTag() { core1_tlsAllocTag = previous; }
+    unsigned int previous = tls_memContext;
+    __forceinline HavokAllocationTag() { tls_memContext = 0x32; }
+    __forceinline ~HavokAllocationTag() { tls_memContext = previous; }
 };
 }  // namespace
 

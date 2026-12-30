@@ -34,7 +34,7 @@ struct Opaque_1414d6f00_noneVar;
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" char DAT_1433d3b00[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
@@ -45,11 +45,11 @@ struct BSStringPool__Entry;
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

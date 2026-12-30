@@ -10,7 +10,7 @@ extern "C" int  DAT_14369ac98;
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 static __forceinline void* MMAlloc(unsigned long long size) {

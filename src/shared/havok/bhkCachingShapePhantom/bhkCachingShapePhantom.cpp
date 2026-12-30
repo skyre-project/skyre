@@ -132,7 +132,7 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpCachingShapePhantom_ctor(char* self, void* shape, char* transform, int flag);  // 140b66080
 extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 // 140cde250
@@ -279,8 +279,8 @@ void bhkCachingShapePhantom::KillCinfo(char releaseBuffer /* src: GUESS (medium)
 // then forwards to a1 vtbl +0x188 (a1, a2) and returns that result (tag restored afterwards).
 long long bhkCachingShapePhantom::Init(char* shapeInfo /* src: GUESS (low) (a2 holds shape ptr, transform, filter info) */) {
     SKD_FN(141096850);
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high) (saved and restored around the allocation)
-    core1_tlsAllocTag = 0x34;
+    unsigned oldTag = tls_memContext;  // src: GUESS (high) (saved and restored around the allocation)
+    tls_memContext = 0x34;
     void** router = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) (hkMemoryRouter)
     hkReferencedObject* mem = (hkReferencedObject*)(char*)((hkMemoryAllocator*)router)->blockAlloc(0x1c0);  // src: GUESS (medium) (raw 0x1c0 allocation); class: RECORDED (receiver seen in the original game)
     mem->memSizeAndFlags = 0x1c0;
@@ -293,7 +293,7 @@ long long bhkCachingShapePhantom::Init(char* shapeInfo /* src: GUESS (low) (a2 h
     this->SetReferencedObject(shape);
     hkReferencedObject_RemoveReference((RefObj*)shape);
     long long result = ((long long (*)(void*, void*))(*(const bhkCachingShapePhantom_vtbl**)this)->PostInit)(this, shapeInfo);  // src: GUESS (medium) (forwarded result)
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return result;
 }
 
@@ -354,8 +354,8 @@ bhkCachingShapePhantom* bhkCachingShapePhantom::Create_141096440() {
 namespace {
 struct core1_tlsScope {
     unsigned old;
-    __forceinline core1_tlsScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~core1_tlsScope() { core1_tlsAllocTag = old; }
+    __forceinline core1_tlsScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~core1_tlsScope() { tls_memContext = old; }
 };
 }
 // the constructor chain the factory inlines; the game's own vtables are stored by hand

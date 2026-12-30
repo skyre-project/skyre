@@ -51,13 +51,13 @@ extern char DAT_143254340[0x68];
 }
 
 // per-thread allocation-tag word at module-TLS +0x768 (single slot in retail)
-extern "C" __declspec(thread) unsigned tls_alloc_tag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 // scope guard: sets the tag, restores on scope exit (gives the -2 EH frame)
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) { unsigned* p = &tls_alloc_tag; old = *p; *p = v; }
-    ~TagScope() { tls_alloc_tag = old; }
+    TagScope(unsigned v) { unsigned* p = &tls_memContext; old = *p; *p = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 extern "C" void sub_1400b1210()

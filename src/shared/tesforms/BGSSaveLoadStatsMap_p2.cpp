@@ -38,7 +38,7 @@ extern "C" const unsigned int DAT_1420b55c0[];
 extern "C" const char* const DAT_1420b52e0[];
 extern "C" const char* const DAT_1420b5330[];
 extern "C" const char* const DAT_1420b53a8[];
-extern "C" __declspec(thread) unsigned char bsa2_tlsFlag5d8;
+extern "C" __declspec(thread) unsigned char tls_saveLoad;
 extern "C" void* BGSSaveFormBuffer_ctor(void* self);  // 140639590
 extern "C" void BGSSaveGameBuffer_dtor(void* self);  // 140639920
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
@@ -170,7 +170,7 @@ __forceinline void MeasureFromFile(Struct_140633c40_stats* self, TESFile* file, 
 
 // Forms of the master file are measured as the file has them.
 __forceinline void MeasureFormsOfMaster(Struct_140633c40_stats* self, ScrapMap& copy) {
-    bsa2_tlsFlag5d8 = true;
+    tls_saveLoad = true;
     TESFile* file = TESDataHandler_GetCompiledFile(g_pTESDataHandler, 0)->GetThreadSafeFile(kDuplicateBuffer);  // src: GUESS (high)
     file->TESRewind(true);
     pLastLoadedWorld = nullptr;
@@ -183,7 +183,7 @@ __forceinline void MeasureFormsOfMaster(Struct_140633c40_stats* self, ScrapMap& 
             pLastLoadedWorld = TESForm_GetFormByNumericID(file->currentform.formID);
         }
     }
-    bsa2_tlsFlag5d8 = false;
+    tls_saveLoad = false;
 }
 
 // An entry is read as a copy; a missing one reads as nothing.

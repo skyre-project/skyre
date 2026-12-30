@@ -29,7 +29,7 @@ struct ScrapArray {
 };
 typedef int (*CmpFn)(const void*, const void*);
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1418d2e80[];
 extern "C" float DAT_1418f8898;
 extern "C" unsigned int DAT_1420b6ec8;
@@ -131,7 +131,7 @@ struct VisitorGuard {
 // sub_1406e75c0: evaluates actor packages, initializes package location/state, and updates AI process
 void AIProcess::UpdateMissedPackages(TESObjectREFR* actor /* src: GUESS (medium) */, char forceUpdate /* src: GUESS (low) */) {
     SKD_FN(1406e75c0);
-    unsigned int* tlsPtr = &core1_tlsAllocTag;
+    unsigned int* tlsPtr = &tls_memContext;
     unsigned int oldTag = *tlsPtr;
     *tlsPtr = 0x72;
 

@@ -214,7 +214,7 @@ extern "C" void PackageTarget_SetTargType(void* self, unsigned int typeTag);  //
 extern "C" void PackageTarget_InitItem(char* self, TESForm* form);  // 1404a5ec0
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de3a8[];
-extern "C" __declspec(thread) int unk_tls774;
+extern "C" __declspec(thread) int tls_currentWarningContext;
 namespace {
 
 struct ObjA5820 {
@@ -635,15 +635,15 @@ bool TESPackage::Load(TESFile* mod) {
                 goto next;
             }
             case 0x44494445: {  // 'EDID'
-                unsigned oldTag = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x65;
+                unsigned oldTag = tls_memContext;
+                tls_memContext = 0x65;
                 unsigned long long buf;
                 MemoryManager_AutoScrapBuffer_ctor(&buf, mod->actualChunkSize, 8);
                 char* p = (char*)buf;
                 mod->ReadData(p, 0x200);
                 this->SetFormEditorID(p);
                 MemoryManager_AutoScrapBuffer_dtor(&buf);
-                core1_tlsAllocTag = oldTag;
+                tls_memContext = oldTag;
                 goto next;
             }
             case 0x444E424F:  // 'OBND'
@@ -666,7 +666,7 @@ void TESPackage::InitItemImpl() {
     if ((this->formFlags >> 3) & 1)
         return;
 
-    int* tlsPtr = &unk_tls774;
+    int* tlsPtr = &tls_currentWarningContext;
     int oldTls = *tlsPtr;
 
     unsigned int formId = *(unsigned int*)&this->ownerQuest;

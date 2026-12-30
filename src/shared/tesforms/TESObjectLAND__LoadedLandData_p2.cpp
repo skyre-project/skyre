@@ -17,7 +17,7 @@ extern "C" void hkpMoppCode_dtor_b6050(void* s);
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);
 extern "C" void operator_delete_sized(__int64 aw1);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_14207b800;
 extern "C" unsigned int DAT_1431dee80;
 extern "C" unsigned int DAT_1431dee84;
@@ -106,7 +106,7 @@ struct TagGuard {
 // static
 void TESObjectLAND__LoadedLandData::KillSDM() {
     SKD_FN(1402b4490);
-    unsigned* tlsSlot = &core1_tlsAllocTag;
+    unsigned* tlsSlot = &tls_memContext;
     TagGuard outerTag(tlsSlot, 0x6C);
 
     Node* cur = (Node*)g_TESObjectLAND_LoadedLandData_KillSDM_pNode;

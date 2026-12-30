@@ -248,10 +248,10 @@ namespace {
 struct TagScope_14022c310 {
     unsigned old;
     __forceinline TagScope_14022c310(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_14022c310() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_14022c310() { tls_memContext = old; }
 };
 
 struct ChangeRec {
@@ -573,10 +573,10 @@ namespace {
 struct TagScope_140231280 {
     unsigned old;
     __forceinline TagScope_140231280(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_140231280() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_140231280() { tls_memContext = old; }
 };
 
 __forceinline void* mmAlloc_140231280(unsigned long long n) {

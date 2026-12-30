@@ -43,7 +43,7 @@ struct Struct_140a5fec0_NF_d {
 static_assert(sizeof(Struct_140a5fec0_NF_d) == 0x58, "Struct_140a5fec0_NF_d layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419b07b8[];  // NativeFunction0<TESQuest,void>
 extern "C" char vtbl_1419b0878[];  // NativeFunction1<TESQuest,BGSBaseAlias*,unsigned>
 extern "C" char vtbl_1419b0938[];  // NativeFunction0<TESQuest,unsigned>
@@ -97,7 +97,7 @@ extern "C" void sub_140a62620(char* a, char* b, char* c, char* d);
 namespace {
 struct TagScope {
     unsigned old;
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 __forceinline unsigned long long Var(unsigned ty) {
@@ -149,28 +149,28 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "Quest", 0, np);
         *(const void**)d = vt;
         ((Struct_140a5fec0_NF_d*)d)->unk50 = fn;
-        unsigned old = core1_tlsAllocTag;
-        if (np) core1_tlsAllocTag = 0x14;
+        unsigned old = tls_memContext;
+        if (np) tls_memContext = 0x14;
         ((Struct_140a5fec0_NF_d*)d)->unk28 = Var(ret);
         if (np >= 1) *(unsigned long long*)(((Struct_140a5fec0_NF_d*)d)->unk30 + 0x08) = Var(p1);
         if (np >= 2) *(unsigned long long*)(((Struct_140a5fec0_NF_d*)d)->unk30 + 0x18) = Var(p2);
         if (np >= 3) *(unsigned long long*)(((Struct_140a5fec0_NF_d*)d)->unk30 + 0x28) = Var(p3);
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
     // latent native built as a plain native, then re-tagged latent (bool return)
     __forceinline NF(const char* name, const void* vt, void* fn, unsigned np, const void* latentVt) {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "Quest", 0, np);
         *(const void**)d = vt;
         ((Struct_140a5fec0_NF_d*)d)->unk50 = fn;
-        unsigned old = core1_tlsAllocTag;
-        if (np) core1_tlsAllocTag = 0x14;
+        unsigned old = tls_memContext;
+        if (np) tls_memContext = 0x14;
         if (np) {
             ((Struct_140a5fec0_NF_d*)d)->unk28 = Var(5);
             ((Struct_NF_unk30*)(((Struct_140a5fec0_NF_d*)d)->unk30))->unk08 = Var(3);
         } else {
             (void)Var(5);
         }
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
         *(const void**)d = latentVt;
         ((Struct_140a5fec0_NF_d*)d)->unk28 = Var(5);
         ((Struct_140a5fec0_NF_d*)d)->unk42 = 1;
@@ -181,8 +181,8 @@ struct NF {
         *(const void**)d = vtbl_1419b0878;
         ((NativeFunction1*)d)->stub = (void*)sub_140a62540;
         TagScope s;
-        s.old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x14;
+        s.old = tls_memContext;
+        tls_memContext = 0x14;
         unsigned long long t = ResolveType(vm, 0x8B);
         *(unsigned long long*)((NativeFunction1*)d)->_retType = t;
         ((Struct_NF__descTable*)(*(char**)((NativeFunction1*)d)->_descTable))->unk08 = Var(3);
@@ -193,8 +193,8 @@ struct NF {
         *(const void**)d = vtbl_1419b0f38;
         ((NativeFunction1*)d)->stub = (void*)sub_140a62620;
         TagScope s;
-        s.old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x14;
+        s.old = tls_memContext;
+        tls_memContext = 0x14;
         *(unsigned long long*)((NativeFunction1*)d)->_retType = Var(5);
         unsigned long long t = ResolveType(vm, 9);
         ((Struct_NF__descTable*)(*(char**)((NativeFunction1*)d)->_descTable))->unk08 = t;
@@ -208,8 +208,8 @@ typedef void (*RegFn)(void*, void*);
 
 extern "C" unsigned sub_140a5fec0(unsigned long long* vm /* src: GUESS (medium) */) {
     TagScope outer;
-    outer.old = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x19;
+    outer.old = tls_memContext;
+    tls_memContext = 0x19;
     if (!GameScript_QuestCallbackMgr_pInstance) GameScript_QuestCallbackMgr_pInstance = Script_ctor_c6260((SkyrimScript__QuestCallbackMgr*)g_SkyrimScript_QuestCallbackMgr);
     NF* f;
     f = new NF("CompleteAllObjectives", vtbl_1419b07b8, (void*)sub_140a62520, 0, 0, 0, 0, 0);

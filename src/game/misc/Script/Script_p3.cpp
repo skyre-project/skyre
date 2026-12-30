@@ -93,7 +93,7 @@ struct Opaque_140346d20_arg;
 struct Opaque_1403426b0_manager;
 extern "C" void* crt_memset(void* d, int c, unsigned long long n);  // 1415a97f8
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct Node;
 extern "C" unsigned int DAT_14369a278;
 namespace {
@@ -184,10 +184,10 @@ void TESForm_SetInitialized(void* self, bool b);
 extern "C" int DAT_1431dfbf8;
 extern "C" float DAT_1431dfc00[8];
 extern "C" double ScriptLocals_GetVariable(void* a3, int v12, void* a1);  // 1403423d0
-extern "C" __declspec(thread) void* boot_tls608;
-extern "C" __declspec(thread) unsigned boot_tls610;
-extern "C" __declspec(thread) void* boot_tls618;
-extern "C" __declspec(thread) void* boot_tls628;
+extern "C" __declspec(thread) void* tls_lastRefSearchScript;
+extern "C" __declspec(thread) unsigned tls_lastRefSearchIndex;
+extern "C" __declspec(thread) void* tls_lastRefObject;
+extern "C" __declspec(thread) void* tls_lastScriptLocals;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" unsigned char sub_140346b80(char* a);
 extern "C" unsigned char sub_140346ba0(char* list /* src: GUESS (low) (list end check) */);
@@ -260,7 +260,7 @@ void Script::SetText(const char* str /* src: GUESS (high) (new text argument) */
 void* Script::CloneLocals() {
     SKD_FN(1403436e0);
     unsigned int idx /* src: GUESS (low) */ = g_tls_index;  // read kept to preserve codegen
-    int* tlsTag /* src: GUESS (medium) */ = (int*)&core1_tlsAllocTag;
+    int* tlsTag /* src: GUESS (medium) */ = (int*)&tls_memContext;
     TagScope_1403436e0 tag(tlsTag);
     Node* node /* src: GUESS (medium) */;
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -546,8 +546,8 @@ ScriptVariableEntry* Script::GetVariable(unsigned index /* src: GUESS (high) */,
     if (!index || index > this->header.refObjectCount)
         return nullptr;
     // Cache hit: same owner, index and context as the last lookup on this thread.
-    if (boot_tls608 == ((char*)this) && boot_tls610 == index && boot_tls628 == context)
-        return (ScriptVariableEntry*)boot_tls618;
+    if (tls_lastRefSearchScript == ((char*)this) && tls_lastRefSearchIndex == index && tls_lastScriptLocals == context)
+        return (ScriptVariableEntry*)tls_lastRefObject;
     Struct_140343960_p* cursor = (Struct_140343960_p*)&this->refObjects;  // src: GUESS (medium)
     unsigned nodeNum = 1;  // src: GUESS (medium)
     if (cursor == 0)
@@ -574,10 +574,10 @@ ScriptVariableEntry* Script::GetVariable(unsigned index /* src: GUESS (high) */,
         if (r.u[0])
             node->data = TESForm_GetFormByNumericID(r.u[0]);  // src: GUESS (low)
     }
-    boot_tls608 = this;
-    boot_tls628 = context;
-    boot_tls610 = index;
-    boot_tls618 = node;
+    tls_lastRefSearchScript = this;
+    tls_lastScriptLocals = context;
+    tls_lastRefSearchIndex = index;
+    tls_lastRefObject = node;
     return node;  // src: GUESS (low)
 }
 

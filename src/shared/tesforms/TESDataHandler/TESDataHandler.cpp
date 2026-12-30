@@ -120,7 +120,6 @@ struct HeapFunctor {
     void* arr;
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void TESDataHandler_SortFileListByParentage(long long self);  // 1401be500
 extern "C" void TESDataHandler_MoveFileAfterFileInFileList(long long self, long long* file, long long* target);  // 1401be770
 extern "C" unsigned char TESDataHandler_SortAndLoadPluginsFromPluginsFile(long long self, char keepActive);  // 1401bfa80
@@ -144,7 +143,7 @@ struct TagScope_1401bdd00 {
     unsigned* p;
     unsigned old;
     __forceinline explicit TagScope_1401bdd00(unsigned tag) noexcept {
-        unsigned* slot = &core1_tlsAllocTag;
+        unsigned* slot = &tls_memContext;
         p = slot;
         old = *slot;
         *slot = tag;
@@ -227,7 +226,7 @@ struct TESObjectCELL;
 struct BGSGrassManager;
 struct ProcessLists;
 struct hkReferencedObject;
-extern "C" __declspec(thread) unsigned boot_tls670;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 extern "C" bool DAT_14331f56c;
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" ProcessLists* DAT_14219e570;
@@ -830,21 +829,21 @@ void TESDataHandler::UnloadCell_1401bbc80(TESObjectCELL* cell) {
     SKD_FN(1401bbc80);
     if (!cell || (cell->formFlags & kDeleted))
         return;
-    unsigned previousTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = kCellTag;
+    unsigned previousTag = tls_memContext;
+    tls_memContext = kCellTag;
     BSTaskThread_sDoPauseSleep = true;
     bool hadChanges = false;
     if (IsLoadingGame()) {
-        hadChanges = !(boot_tls670 & kNoChanges);
-        boot_tls670 |= kNoChanges;
+        hadChanges = !(tls_threadSpecificFlags & kNoChanges);
+        tls_threadSpecificFlags |= kNoChanges;
     }
     Unload(cell);
     if (IsLoadingGame()) {
         if (hadChanges)
-            boot_tls670 &= ~kNoChanges;
+            tls_threadSpecificFlags &= ~kNoChanges;
         else
-            boot_tls670 |= kNoChanges;
+            tls_threadSpecificFlags |= kNoChanges;
     }
     BSTaskThread_sDoPauseSleep = false;
-    core1_tlsAllocTag = previousTag;
+    tls_memContext = previousTag;
 }

@@ -1,7 +1,7 @@
 // name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFlyingAttack>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFlyingAttack@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFlyingAttack@@ +1 more)
 // sub_1408b11d0: magic-static BSFixedString getter for "CombatBehaviorTreeNodeObject"
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_143255398;
 extern "C" int DAT_1432553a0;
 

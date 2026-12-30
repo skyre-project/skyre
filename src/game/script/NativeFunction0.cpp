@@ -21,14 +21,14 @@ struct TagScope {
     ~TagScope() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1419ad180[];
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 namespace {
 struct TagScope_140a53cb0 {
     unsigned* slot;
     unsigned old;
-    TagScope_140a53cb0(unsigned v) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = v; }
+    TagScope_140a53cb0(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
     ~TagScope_140a53cb0() { *slot = old; }
 };
 struct Slot {
@@ -43,7 +43,7 @@ NativeFunction0* NativeFunction0::NativeFunction(const char* name /* src: GUESS 
     *(void**)this = BSScript_NativeFunction0_Actor_Actor_Ptr_vftable;
     *(void**)&this->stub = initArg;
     {
-        TagScope g(&core1_tlsAllocTag);
+        TagScope g(&tls_memContext);
         *(void**)this->_retType = *BSScript_TypeTraits_Actor_QTypeInfo(&argRef, *argRef);
     }
     return this;

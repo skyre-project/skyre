@@ -23,16 +23,16 @@ extern "C" unsigned char AIProcess_ProcessGreet_High(AIProcess*, Actor*, TESTopi
 extern "C" BGSStoryTeller* DAT_1421a36e8;
 extern "C" unsigned DAT_14219e55c;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 }
 

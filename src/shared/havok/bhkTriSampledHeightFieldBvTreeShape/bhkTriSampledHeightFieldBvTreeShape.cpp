@@ -121,7 +121,7 @@ extern "C" char DAT_141866068[];
 extern "C" int DAT_143337ab0;
 extern "C" long long bhkBvTreeShape_CopyMembers(bhkBvTreeShape* self, bhkMoppBvTreeShape* a2, void* a3);  // 14108a0e0
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" __m128 DAT_14181fe60;
@@ -131,11 +131,11 @@ extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -224,11 +224,11 @@ namespace {
 
 struct TagScope_141093470 {
     unsigned old;
-    __forceinline TagScope_141093470(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_141093470(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_141093470() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

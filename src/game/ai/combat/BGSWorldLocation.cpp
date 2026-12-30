@@ -115,7 +115,7 @@ struct Struct_1402a0cf0_pos {
 static_assert(sizeof(Struct_1402a0cf0_pos) == 0x18, "Struct_1402a0cf0_pos layout");
 }
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key) throw(...);
-extern "C" __declspec(thread) unsigned char bsa2_tlsFlag5d8;  // module TLS +0x5d8
+extern "C" __declspec(thread) unsigned char tls_saveLoad;  // module TLS +0x5d8
 extern "C" void BSReadWriteLock_LockForRead(void* lock) throw(...);
 extern "C" void BSReadWriteLock_UnlockForRead(void* p /* src: GUESS (low) */) throw(...);
 extern "C" char DAT_1431df4d0[];
@@ -293,7 +293,7 @@ TESObjectCELL* BGSWorldLocation::FindCellAtPosition() {
             }
 
             if (match && !HasFormFlag(match->formFlags, 3)) {
-                if (!bsa2_tlsFlag5d8)
+                if (!tls_saveLoad)
                     match = nullptr;
             }
             return match;

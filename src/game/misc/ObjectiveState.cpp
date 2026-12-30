@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "types/BSTEventSource.h"
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14369a278;
 extern "C" int DAT_1431e0288;
 extern "C" char DAT_1431e0230[];
@@ -53,7 +53,7 @@ extern "C" void BSTEventSource_Event_SendEvent_9c100(void* eventSource /* src: G
 char* ObjectiveState::GetEventSource() {
     SKD_FN(14039c340);
     try {
-        if (ObjectiveState_GetEventSource_guard <= boot_tls2a08)
+        if (ObjectiveState_GetEventSource_guard <= _Init_thread_epoch)
             return ObjectiveState_GetEventSource_static_data;
         crt_Init_thread_header(&ObjectiveState_GetEventSource_guard);
         if (ObjectiveState_GetEventSource_guard != -1)

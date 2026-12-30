@@ -25,7 +25,7 @@ extern "C" Setting* Setting_assign(void* self, const char* value);  // 140fc2390
 extern "C" int Setting_DataType(const void* name);  // 140fc25d0
 
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char flag_tls600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 extern "C" bool sub_14034edc0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* data, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     char settingValue[512] /* name src: FO4_PDB */;  // name was: val (GUESS medium) parsed value text
@@ -44,7 +44,7 @@ extern "C" bool sub_14034edc0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         case 0:
             *(bool*)&setting->data = atoi(settingValue) != 0;
             // Verbose logging is gated by a thread-local flag.
-            if (flag_tls600) {
+            if (tls_systemOutput) {
                 ConsoleLog_PrintLine(
                     g_pConsoleLog,
                     "GameSetting %s >> %i",
@@ -56,7 +56,7 @@ extern "C" bool sub_14034edc0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         case 4: {
             int iv = atoi(settingValue);  // src: GUESS (medium) new integer value
             *(int*)&setting->data = iv;
-            if (flag_tls600) {
+            if (tls_systemOutput) {
                 ConsoleLog_PrintLine(
                     g_pConsoleLog,
                     "GameSetting %s >> %i",
@@ -68,7 +68,7 @@ extern "C" bool sub_14034edc0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         case 5: {
             float fv = atof(settingValue);  // src: GUESS (medium) new float value
             *(float*)&setting->data = fv;
-            if (flag_tls600) {
+            if (tls_systemOutput) {
                 ConsoleLog_PrintLine(
                     g_pConsoleLog,
                     "GameSetting %s >> %.2f",
@@ -79,7 +79,7 @@ extern "C" bool sub_14034edc0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         }
         case 6:
             Setting_assign(setting, settingValue);
-            if (flag_tls600) {
+            if (tls_systemOutput) {
                 ConsoleLog_PrintLine(
                     g_pConsoleLog,
                     "GameSetting %s >> '%s'",
@@ -91,7 +91,7 @@ extern "C" bool sub_14034edc0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             // Colour-style value: stored shifted left by 8, logged without the shift.
             unsigned long uv = strtoul(settingValue, nullptr, 16) << 8;  // src: GUESS (medium) new packed value
             *(unsigned long*)&setting->data = uv;
-            if (flag_tls600) {
+            if (tls_systemOutput) {
                 ConsoleLog_PrintLine(
                     g_pConsoleLog,
                     "GameSetting %s >> %06x",
@@ -103,7 +103,7 @@ extern "C" bool sub_14034edc0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         case 8: {
             unsigned long uv = strtoul(settingValue, nullptr, 16);  // src: GUESS (medium) new hex value
             *(unsigned long*)&setting->data = uv;
-            if (flag_tls600) {
+            if (tls_systemOutput) {
                 ConsoleLog_PrintLine(
                     g_pConsoleLog,
                     "GameSetting %s >> %08x",

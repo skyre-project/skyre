@@ -35,7 +35,7 @@ struct MoppCode {
 };
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* vtbl_141820be0[];
 extern "C" void** DAT_1420bce08;
@@ -46,11 +46,11 @@ extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSiz
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

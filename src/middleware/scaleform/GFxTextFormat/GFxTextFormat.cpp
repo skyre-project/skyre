@@ -88,7 +88,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void dtor_1417b16c0(void);
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1432766f8[];
 extern "C" int DAT_143276700;
 namespace {
@@ -201,7 +201,7 @@ struct TextFormat_140dffb60 {  // GFxTextFormat; src: SCALEFORM_SDK (the class's
 static_assert(sizeof(TextFormat_140dffb60) == 0x48, "text format layout");
 
 __forceinline void* EmptyText() {
-    if (boot_tls2a08 < GFxTextFormat_Merge_guard) {
+    if (_Init_thread_epoch < GFxTextFormat_Merge_guard) {
         crt_Init_thread_header(&GFxTextFormat_Merge_guard);
         if (GFxTextFormat_Merge_guard == -1) {
             GString_ctor_fc9d0(&g_GString);

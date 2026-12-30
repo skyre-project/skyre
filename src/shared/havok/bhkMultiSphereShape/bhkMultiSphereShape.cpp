@@ -109,13 +109,13 @@ extern "C" __int64 bhkShape_CopyMembers(bhkShape*, bhkShape*, __int64);  // 1410
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkMultiSphereShape_CopySphereArray(bhkRefObject* self, char* owner);  // 1410b0e40
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 typedef uint64_t u64;
@@ -146,8 +146,8 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 namespace {
 struct TagScope_1410b0aa0 {
     unsigned old;
-    __forceinline TagScope_1410b0aa0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1410b0aa0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1410b0aa0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1410b0aa0() { tls_memContext = old; }
 };
 }
 extern "C" unsigned long long ByteSwapDWordArray(long long buffer, int byteCount, __m128i* saved);  // 141095180
@@ -198,12 +198,11 @@ struct Struct_1410b0660_shape {
 static_assert(sizeof(Struct_1410b0660_shape) == 0x24, "Struct_1410b0660_shape layout");
 }
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
-extern "C" __declspec(thread) unsigned tls_tag_768;
 namespace {
 struct TagScope_1410b0660 {
     unsigned saved;  // src: GUESS (low) previous TLS tag value
-    TagScope_1410b0660() : saved(tls_tag_768) { tls_tag_768 = 0x35; }
-    ~TagScope_1410b0660() { tls_tag_768 = saved; }
+    TagScope_1410b0660() : saved(tls_memContext) { tls_memContext = 0x35; }
+    ~TagScope_1410b0660() { tls_memContext = saved; }
 };
 }
 namespace {
@@ -243,8 +242,8 @@ extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSiz
 namespace {
 struct TagScope_1410b0e40 {
     unsigned old;
-    __forceinline TagScope_1410b0e40(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1410b0e40() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1410b0e40(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1410b0e40() { tls_memContext = old; }
 };
 }
 namespace {

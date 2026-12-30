@@ -49,7 +49,7 @@ extern "C" float DAT_14324430c;
 extern "C" float DAT_1420a15b8;
 extern "C" float DAT_1420a35f8;
 extern "C" float DAT_1420a35e0;
-extern "C" __declspec(thread) char* combat_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
 struct HandleOrPtr {
@@ -83,12 +83,12 @@ void CombatBehaviorHide::Update() {
     SKD_FN(1408a0ec0);
     float* timer /* src: GUESS (medium) */ = (float*)this;
     if (AITimer_fTimer - timer[0] > timer[1]) {
-        CombatBehaviorThread_Ascend(combat_tls6a0);
+        CombatBehaviorThread_Ascend(tls_currentThread);
         return;
     }
 
     if (AITimer_fTimer - timer[2] > timer[3]) {
-        Struct_140898650* combatMgr = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
+        Struct_140898650* combatMgr = (Struct_140898650*)tls_currentThread;  // src: GUESS (medium)
         CombatBehaviorContext* ctx = (CombatBehaviorContext*)((Struct_1408a0ec0_unk158*)combatMgr->activeBehavior)->context;  // src: GUESS (medium)
 
         Character* target1;  // src: GUESS (medium) [retyped target1 -> Character: GUESS (confidence: medium), read off the code]
@@ -111,7 +111,7 @@ void CombatBehaviorHide::Update() {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.handle, &firstGuard.ref);
             target1 = (Character*)firstGuard.ref;
             firstGuard.ptr = firstGuard.ref;
-            combatMgr = (Struct_140898650*)combat_tls6a0;
+            combatMgr = (Struct_140898650*)tls_currentThread;
         } else {
             firstGuard.ptr = (char*)target1;
         }
@@ -136,7 +136,7 @@ void CombatBehaviorHide::Update() {
         if (handle2 != 0) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondPair.handle, &secondGuard.ref);
             target2 = secondGuard.ref;
-            combatMgr = (Struct_140898650*)combat_tls6a0;
+            combatMgr = (Struct_140898650*)tls_currentThread;
         }
         secondGuard.ptr = target2;
 
@@ -162,7 +162,7 @@ void CombatBehaviorHide::Update() {
 
         if (targetInfo->lastSeenTime > timer[0]) {
         do_update:
-            Struct_140898650* mgrForUpdate = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
+            Struct_140898650* mgrForUpdate = (Struct_140898650*)tls_currentThread;  // src: GUESS (medium)
             CombatBehaviorThread_SetStatus(mgrForUpdate, (char*)(uintptr_t)1);
             CombatBehaviorThread_Ascend(mgrForUpdate);
         }

@@ -30,13 +30,13 @@ extern "C" char vtbl_141ac4c50[];
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_14219e540;
 extern "C" int DAT_14219e548;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct FixedStrMember {
     void* data;
     __forceinline FixedStrMember() {
-        if (PathFollowerStatePlayIdle_LoadGame_guard > boot_tls2a08) {
+        if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
             if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
                 BSFixedString_ctor_b0f90((char**)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);

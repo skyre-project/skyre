@@ -39,7 +39,7 @@ extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 struct Var {
@@ -50,7 +50,7 @@ struct Var {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    explicit TagScope(unsigned v) : slot(&core1_tlsAllocTag), old(*slot) { *slot = v; }
+    explicit TagScope(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope() { *slot = old; }
 };
 }

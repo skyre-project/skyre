@@ -12,7 +12,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct SynchronizedPriorityQueue;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" SynchronizedPriorityQueue* SynchronizedPriorityQueue_Init(void* self, unsigned int count);
@@ -136,7 +136,7 @@ void Container::ResetElements() {
     self->unk14 = 0;
     unsigned int idx = 0;
     if (self->count != 0) {
-        unsigned int* tlsPtr = &core1_tlsAllocTag;
+        unsigned int* tlsPtr = &tls_memContext;
         unsigned int initTag = *tlsPtr;
         do {
             Elem* e = self->elems[idx];

@@ -84,7 +84,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char* DAT_14331b4c0;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
 
@@ -92,10 +92,10 @@ namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct Rec {
     char pad[0x28];

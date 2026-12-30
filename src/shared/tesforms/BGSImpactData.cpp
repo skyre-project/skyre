@@ -14,7 +14,7 @@ extern "C" char DAT_141831390[];
 extern "C" char DAT_141831570[];
 extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
 extern "C" void EmptyFunction_2e040();  // 14032e040
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
 extern "C" char DecalData_Load(char* self, TESFile* file);  // 14032e070
@@ -90,7 +90,7 @@ void BGSImpactData::Destruct() {
 // +0x70) and DATA (two layouts, split on the record version at a2+0x298). Alloc tag 0x65 meanwhile.
 bool BGSImpactData::Load(TESFile* mod /* src: GUESS (high) */) {
     SKD_FN(14031d800);
-    unsigned* tagp = &core1_tlsAllocTag;
+    unsigned* tagp = &tls_memContext;
     unsigned savedTag = *tagp;  // src: GUESS (medium) alloc tag restored on exit
     *tagp = 0x65;
     unsigned uitempID /* name src: FO4_PDB */ = 0;  // name was: dataWord (GUESS medium) 4-byte subrecord payload
@@ -124,7 +124,7 @@ bool BGSImpactData::Load(TESFile* mod /* src: GUESS (high) */) {
                 TESModel_LoadModelChunk(this ? (long long*)&static_cast<TESModel&>(*this) : 0, mod);
                 break;
             case 0x44494445: {  // EDID
-                unsigned* p = &core1_tlsAllocTag;  // src: GUESS (medium) alloc tag pointer
+                unsigned* p = &tls_memContext;  // src: GUESS (medium) alloc tag pointer
                 unsigned prevTag = *p;  // src: GUESS (medium) previous alloc tag
                 *p = 0x65;
                 unsigned long long buf;  // src: GUESS (medium) editor ID buffer

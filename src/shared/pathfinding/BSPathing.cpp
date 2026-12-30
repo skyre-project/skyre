@@ -313,16 +313,16 @@ extern "C" int crt_atexit(void*);  // 1415a7930
 extern "C" void BSCRC32_CRC_4Bytes(unsigned*, int);  // 140ce2570
 extern "C" void BSPathingLocation_ClearTriangleData(void*);  // 1411b7d80
 extern "C" bool BSPathingSolution_IsValid(void*);  // 1411d7a50
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 }
 namespace {
@@ -348,11 +348,11 @@ extern "C" bool BSPathing_CheckLineOfSight_bae60(void* self, float* key, void* c
 namespace {
 struct TagScope_1411bb220 {
     unsigned prev;
-    __forceinline TagScope_1411bb220() : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = 0x4B;
+    __forceinline TagScope_1411bb220() : prev(tls_memContext) {
+        tls_memContext = 0x4B;
     }
     __forceinline ~TagScope_1411bb220() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 }
@@ -787,15 +787,14 @@ extern "C" unsigned int BSPathBuilder_UpdatePathMoveToLow(void* obj);  // 141204
 extern "C" void BSPathBuilder_dtor_04600(void* obj);  // 141204600
 // 141204600
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
 
 struct TagScope_1411b9360 {
     unsigned old;
     explicit TagScope_1411b9360(unsigned v) {
-        old = g_tlsTag;
-        g_tlsTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1411b9360() { g_tlsTag = old; }
+    ~TagScope_1411b9360() { tls_memContext = old; }
 };
 
 struct Helper {
@@ -942,11 +941,11 @@ namespace {
 
 struct TagScope_1411b9af0 {
     unsigned old;
-    __forceinline TagScope_1411b9af0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1411b9af0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1411b9af0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1014,11 +1013,11 @@ namespace {
 struct TagScope_1411b9f00 {
     unsigned old;
     __forceinline TagScope_1411b9f00(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1411b9f00() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1042,17 +1041,16 @@ __forceinline float Sqrt32(float v) {
 }
 // Opaque_1411bae00_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411bae00_ctx;
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
 // 1411bae60
 namespace {
 struct TagScope_1411bae00 {
     unsigned old;
     __forceinline TagScope_1411bae00() {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = 0x4B;
+        old = tls_memContext;
+        tls_memContext = 0x4B;
     }
     __forceinline ~TagScope_1411bae00() {
-        cellaudit_tls768 = old;
+        tls_memContext = old;
     }
 };
 }
@@ -1076,8 +1074,8 @@ extern "C" char* BSPathingLocation_ctor_b6900(void* tmp, void* src, void* name, 
 namespace {
 struct TagScope_1411bae60 {
     unsigned saved;
-    TagScope_1411bae60() : saved(core1_tlsAllocTag) { core1_tlsAllocTag = 0x4b; }
-    ~TagScope_1411bae60() { core1_tlsAllocTag = saved; }
+    TagScope_1411bae60() : saved(tls_memContext) { tls_memContext = 0x4b; }
+    ~TagScope_1411bae60() { tls_memContext = saved; }
 };
 
 struct Record {  // read by CombatNavmeshSearchT::RaycastAcrossNavmeshes
@@ -1631,7 +1629,7 @@ bool BSPathing::ComputeLineOfSightMapForLocation(Struct_1411bb8d0* target__p, St
     SKD_FN(1411bb8d0);
     Struct_1411bb8d0* target /* src: GUESS (high) */ = target__p;
     (void)((void*)((Pathing*)this));
-    unsigned* tag = &core1_tlsAllocTag;
+    unsigned* tag = &tls_memContext;
     unsigned savedTag = *tag;
     *tag = 0x4e;
     bool result;

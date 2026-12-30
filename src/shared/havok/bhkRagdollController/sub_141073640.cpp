@@ -62,7 +62,7 @@ struct Struct_141073640_constraints {
 static_assert(sizeof(Struct_141073640_constraints) == 0x30, "Struct_141073640_constraints layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" unsigned long long hkpMalleableConstraintData_getWrappedConstraintData(char* a);  // 140b79bc0
@@ -76,11 +76,11 @@ extern "C" void sub_140b65840(char* a, char* b);
 namespace {
 struct TagScope {
     unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

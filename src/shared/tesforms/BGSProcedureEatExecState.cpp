@@ -63,7 +63,7 @@ extern "C" unsigned char DAT_14219dd52;
 extern "C" char* DAT_14219d230;
 extern "C" int DAT_14219f1dc;
 extern "C" unsigned int DAT_14219e810[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct OwnerGuard {
     Owner* p;
@@ -90,7 +90,7 @@ struct InventoryEntryData;
 struct TESForm;
 // Opaque_140464aa0_expected: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140464aa0_expected;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" char* InventoryEntryData_DeepCopy(InventoryEntryData* self, void* src);  // 140227f70
 extern "C" bool TESPackage_FormMatchesPackageObjectType(TESForm* param_1, int param_2);  // 14049dca0
@@ -99,7 +99,7 @@ namespace {
 struct TagScope {
     unsigned* ptr;
     unsigned old;
-    __forceinline TagScope(unsigned tag) : ptr(&core1_tlsAllocTag), old(*ptr) {
+    __forceinline TagScope(unsigned tag) : ptr(&tls_memContext), old(*ptr) {
         *ptr = tag;
     }
     __forceinline ~TagScope() {
@@ -229,7 +229,7 @@ void BGSProcedureEatExecState::ProcessHigh(char** ctxPtr /* src: GUESS (low) */)
     } else {
         TESForm* pkgItem = (TESForm*)self_->targetFoodObject;  // src: GUESS (medium) [retyped pkgItem -> TESForm: GUESS (confidence: medium), read off the code]
         if (!pkgItem) {
-            if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+            if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
                 if (Papyrus_ObjectReference_Say_guard == -1) {
                     BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);
@@ -249,7 +249,7 @@ void BGSProcedureEatExecState::ProcessHigh(char** ctxPtr /* src: GUESS (low) */)
         }
         if (pkgItem->formType == 0x5B) {
             unsigned int hash = BGSListForm_QSizeOfArray((char*)pkgItem);  // src: GUESS (low)
-            if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+            if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
                 if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                     MersenneTwister_ctor((char*)g_MersenneTwister);

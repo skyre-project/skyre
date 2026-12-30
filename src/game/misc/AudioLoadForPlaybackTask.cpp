@@ -20,15 +20,15 @@ static_assert(sizeof(Struct_140cd0e00_DAT_143273930) == 0x16D, "Struct_140cd0e00
 struct QueuedFile;
 extern "C" void* DAT_143273930;
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope {
     unsigned old;
     explicit TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" unsigned long long BSGameSound_OpenResult(BSGameSound* self, unsigned char on);  // 140cd53d0

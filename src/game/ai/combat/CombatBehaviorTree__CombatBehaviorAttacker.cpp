@@ -11,8 +11,8 @@
 #include <stddef.h>
 #include <new>
 namespace {
-// Struct_1408742a0_boot_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408742a0_boot_tls6a0 {
+// Struct_1408742a0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408742a0_currentThread {
     unsigned char _pad_0[0x158];
     char* unk158;  // 158
 };
@@ -37,7 +37,7 @@ struct Handle {
     char* p;
 };
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" __declspec(thread) char* boot_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 struct RelGuard {
     char* p;

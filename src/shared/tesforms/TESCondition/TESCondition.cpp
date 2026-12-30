@@ -50,10 +50,10 @@ static_assert(sizeof(Struct_1403ba390_condNode) == 0x38, "Struct_1403ba390_condN
 // +0x650, +0x648, +0x640) with q's fields (+0x10, +0x18, +0x20, +0x30) for the duration.
 typedef unsigned long long u64;
 extern "C" char TESConditionItem_EvaluateStateCondition(void* ctx, void* node, void* q);  // 1403baa30
-extern "C" __declspec(thread) u64 bsa37_tls620;
-extern "C" __declspec(thread) u64 bsa37_tls650;
-extern "C" __declspec(thread) u64 bsa37_tls648;
-extern "C" __declspec(thread) u64 bsa37_tls640;
+extern "C" __declspec(thread) u64 tls_scopeQuest;
+extern "C" __declspec(thread) u64 tls_scopeEvent;
+extern "C" __declspec(thread) u64 tls_scopeActor;
+extern "C" __declspec(thread) u64 tls_scopePackageDataList;
 struct Node;
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" void TESCondition_dtor(Node** list);  // 1404a6810
@@ -83,10 +83,6 @@ struct Rec {
 };
 }
 extern "C" char TESConditionItem_IsTrue_a7b10(void*, void*);  // 1404a7b10
-extern "C" __declspec(thread) unsigned long long bsa38_tls620;
-extern "C" __declspec(thread) unsigned long long bsa38_tls640;
-extern "C" __declspec(thread) unsigned long long bsa38_tls648;
-extern "C" __declspec(thread) unsigned long long bsa38_tls650;
 namespace {
 }
 namespace {
@@ -146,16 +142,16 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
     char orGroupOpen = 0;  // src: GUESS (low)
     bool inOrGroup = false;  // src: GUESS (medium)
     // save the four TLS slots and install the record's fields for the duration
-    u64* tls620 = &bsa37_tls620;  // src: GUESS (low)
+    u64* tls620 = &tls_scopeQuest;  // src: GUESS (low)
     u64 saved620 = *tls620;  // src: GUESS (low)
     *tls620 = (u64)record->quest;
-    u64* tls650 = &bsa37_tls650;  // src: GUESS (low)
+    u64* tls650 = &tls_scopeEvent;  // src: GUESS (low)
     u64 saved650 = *tls650;  // src: GUESS (low)
     *tls650 = (u64)record->startEventData;
-    u64* tls648 = &bsa37_tls648;  // src: GUESS (low)
+    u64* tls648 = &tls_scopeActor;  // src: GUESS (low)
     u64 saved648 = *tls648;  // src: GUESS (low)
     *tls648 = (u64)record->packageActor;
-    u64* tls640 = &bsa37_tls640;  // src: GUESS (low)
+    u64* tls640 = &tls_scopePackageDataList;  // src: GUESS (low)
     u64 saved640 = *tls640;  // src: GUESS (low)
     *tls640 = (u64)record->packageData;
     do {
@@ -336,14 +332,14 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
     char savedVerdict = 0;  // src: GUESS (low)
     bool inFlagged = false;  // src: GUESS (low)
     // Swap in this evaluation's per-thread context; restored on exit.
-    u64 savedTls620 = bsa38_tls620;
-    bsa38_tls620 = (unsigned long long)ctx->quest;
-    u64 savedTls650 = bsa38_tls650;
-    bsa38_tls650 = (unsigned long long)ctx->startEventData;
-    u64 savedTls648 = bsa38_tls648;
-    bsa38_tls648 = (unsigned long long)ctx->packageActor;
-    u64 savedTls640 = bsa38_tls640;
-    bsa38_tls640 = (unsigned long long)ctx->packageData;
+    u64 savedTls620 = tls_scopeQuest;
+    tls_scopeQuest = (unsigned long long)ctx->quest;
+    u64 savedTls650 = tls_scopeEvent;
+    tls_scopeEvent = (unsigned long long)ctx->startEventData;
+    u64 savedTls648 = tls_scopeActor;
+    tls_scopeActor = (unsigned long long)ctx->packageActor;
+    u64 savedTls640 = tls_scopePackageDataList;
+    tls_scopePackageDataList = (unsigned long long)ctx->packageData;
     do {
         if (inFlagged) {
             if (nodeResult == 0) {
@@ -403,10 +399,10 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
     ctx->isOrGroupTrue = 0;
 L_191:
     // Restore the per-thread context saved on entry.
-    bsa38_tls620 = savedTls620;
-    bsa38_tls650 = savedTls650;
-    bsa38_tls648 = savedTls648;
-    bsa38_tls640 = savedTls640;
+    tls_scopeQuest = savedTls620;
+    tls_scopeEvent = savedTls650;
+    tls_scopeActor = savedTls648;
+    tls_scopePackageDataList = savedTls640;
     return result;
 }
 

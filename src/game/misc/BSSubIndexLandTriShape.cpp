@@ -18,7 +18,7 @@ extern "C" void* BSSubIndexTriShape_dtor_f6610(BSSubIndexLandTriShape* p);  // 1
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 struct BSSubIndexTriShape;
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141b50a30[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void BSSubIndexLandTriShape_CopyTo(char* self, char* a2, void* a3) throw(...);
@@ -28,11 +28,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

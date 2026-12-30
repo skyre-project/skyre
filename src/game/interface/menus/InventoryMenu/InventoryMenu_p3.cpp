@@ -69,7 +69,7 @@ struct BSStr {
 struct Matrix3x4 {
     float m[3][4];
 };
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431a42f8;
 extern "C" Inventory3DManager* DAT_1432309f8;
 extern "C" MemoryManager DAT_14369a810;
@@ -86,7 +86,7 @@ struct TagScope {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         ptr = p;
         old = *p;
         *p = tag;

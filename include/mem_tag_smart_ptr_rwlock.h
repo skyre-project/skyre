@@ -10,7 +10,7 @@ extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
 extern "C" void* DAT_143275ae0;  // allocator interface pointer (vtbl: +0x50 alloc, +0x58 realloc, +0x60 free)
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // canonical shared TLS tag
+extern "C" __declspec(thread) unsigned tls_memContext;  // canonical shared TLS tag
 
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
 namespace {
@@ -20,8 +20,8 @@ static __forceinline void* MMAlloc(unsigned long long size) {
 }
 struct TagScope {
   unsigned old;
-  __forceinline TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  __forceinline ~TagScope() { tls_memContext = old; }
 };
 // intrusive refcount (count at +8 of the object, vtbl slot 1 = delete) release
 static __forceinline void RelRef8(char* p) {

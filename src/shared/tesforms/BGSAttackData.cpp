@@ -65,7 +65,7 @@ extern "C" char* DAT_1431e09f0;
 extern "C" int DAT_14219e520;
 extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219e278[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct Pair16 {
     long long first;
@@ -138,7 +138,7 @@ bool BGSAttackData::GetAttackClipData(void* name /* src: GUESS (low) */, long lo
         return false;
 
     // one-time guarded init of a static singleton
-    if (StatsMenu_InitSkills_guard > boot_tls2a08) {
+    if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&StatsMenu_InitSkills_guard);
         if (StatsMenu_InitSkills_guard == -1) {
             try {

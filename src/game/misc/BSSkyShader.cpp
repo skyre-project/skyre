@@ -27,7 +27,7 @@ extern "C" char DAT_1420cfcb4[];
 extern "C" long long EmptyFunction_79240(long long a1);  // 141579240
 extern "C" unsigned int ReturnArgument_8d440(unsigned int a);  // 14158d440
 extern "C" unsigned int ReturnArgument_8d450(unsigned int a);  // 14158d450
-extern "C" __declspec(thread) unsigned int tech_tls9f0;
+extern "C" __declspec(thread) unsigned int tls_skyShaderTechnique;
 extern "C" unsigned int DAT_1420cfc04;
 extern "C" unsigned int DAT_1420cfc08;
 extern "C" unsigned int DAT_1420cfcc4;
@@ -127,7 +127,7 @@ unsigned int BSSkyShader::SetupTechnique_141552280(unsigned int techniqueID /* s
     unsigned int psId = ReturnArgument_8d450(techniqueMode);  // src: GUESS (low) (second lookup result)
     bool applied = this->FindShaderPair(vsId, psId, 0);  // src: GUESS (medium) (success flag from setup call)
     if (applied) {
-        tech_tls9f0 = techniqueMode;
+        tls_skyShaderTechnique = techniqueMode;
 
         if ((*(unsigned int*)&g_BSGraphics_RenderLocalMap_index) != 1) {
             (*(unsigned int*)&g_BSGraphics_RenderLocalMap_index) = 1;

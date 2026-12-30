@@ -294,7 +294,7 @@ done:
 
 }
 extern "C" Actor* BGSLoadFormData_GetActor(char* s);  // 140637520
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141839e64;
 extern "C" float DAT_141b5be14;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
@@ -378,7 +378,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

@@ -13,7 +13,7 @@ extern "C" unsigned CombatMagicCasterParalyze_GetObjectType_50b70() throw(...); 
 extern "C" int DAT_143254690;
 extern "C" unsigned DAT_14325468c;
 
-extern "C" __declspec(thread) int tls_2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" unsigned sub_14084f010() throw(...) {
     // src: GUESS (medium) (hash of type name literal)

@@ -303,7 +303,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHold
 struct BGSPackageDataPointerTemplate;
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void AIProcess_SetSandboxLocation(char* a, char* b);  // 1406f2230
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
 extern "C" unsigned char Actor_IsWaitingOnPath(Actor* self);  // 1406a6960
 extern "C" unsigned int PathingRequestClosePoint_GetClassType();  // 1404f2420
@@ -451,11 +451,11 @@ struct StackObj42 {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -624,7 +624,7 @@ extern "C" float DAT_1420a0940;
 extern "C" unsigned DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
 extern "C" char* DAT_1431a5730;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct Vec3 {
@@ -943,8 +943,8 @@ void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** context /* s
 
     if (needsRepath) {
         if (!Actor_IsWaitingOnPath(actor) && BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BGSAIOperationsMeter_pInstance)) {
-            unsigned oldTag = core1_tlsAllocTag;
-            core1_tlsAllocTag = 0x4E;
+            unsigned oldTag = tls_memContext;
+            tls_memContext = 0x4E;
             char* anchor = (char*)this->location;
             float r = ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)anchor)->GetRadius)(anchor);  // class: RECORDED (receiver seen in the original game)
             float rad = r > 35.0f ? r : 35.0f;
@@ -966,7 +966,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** context /* s
             ((Struct_14047e230_nr*)nr)->flags = (((Struct_14047e230_nr*)nr)->flags & 0xFE) | 2;
             Actor_SetPathfindingGoal_a56b0(actor, (char**)reqSlot);
             this->state = 1;
-            core1_tlsAllocTag = oldTag;
+            tls_memContext = oldTag;
         }
         goto L65;
     }
@@ -1062,8 +1062,8 @@ L59:
                 TESObjectREFR* nextSpot = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hh, (char**)&nextSpot);
                 if (nextSpot) {
-                    unsigned oldTag = core1_tlsAllocTag;
-                    core1_tlsAllocTag = 0x4E;
+                    unsigned oldTag = tls_memContext;
+                    tls_memContext = 0x4E;
                     IAIWorldLocation* anchor = this->location;
                     float r = ((float (*)(void*))(*(const IAIWorldLocation_vtbl**)anchor)->GetRadius)(anchor);  // class: RECORDED (receiver seen in the original game)
                     float rad = r > 35.0f ? r : 35.0f;
@@ -1082,7 +1082,7 @@ L59:
                     this->state = 1;
                     *(unsigned int*)&this->nextTimeToScanWorld = 0xFF7FFFFFu;
                     noNewPath = 0;
-                    core1_tlsAllocTag = oldTag;
+                    tls_memContext = oldTag;
                 }
                 if (nextSpot)
                     rel(nextSpot);
@@ -2156,7 +2156,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor* userData /* src: GUESS (low)
         float rangeMax = fMaxSandboxRescanSeconds;  // src: GUESS (low)
         float rangeMin = fMinSandboxRescanSeconds;  // src: GUESS (low)
 
-        if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                 MersenneTwister_ctor((char*)g_MersenneTwister);

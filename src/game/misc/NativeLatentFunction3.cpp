@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140a54760_self) == 0x38, "Struct_140a54760_self layo
 struct Opaque_140a54760_a4;
 extern "C" void* vtbl_1419aeec0[];
 extern "C" void* vtbl_1419aef80[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 namespace {
 struct Slot {
@@ -48,7 +48,7 @@ NativeLatentFunction3* NativeLatentFunction3::LatentNativeFunction3(const char* 
     BSScript_NF_util_NativeFunctionBase_ctor(self, name, cls, false, 3);
     self->vtbl = vtbl_1419aeec0;
     *(void**)&this->stub = stubHandler;
-    unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium) TLS alloc-tag slot
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium) TLS alloc-tag slot
     Slot slot;  // src: GUESS (medium) scratch value used to build 8-byte slot contents
     slot.q = 0;
     *(volatile unsigned*)&slot = 5;

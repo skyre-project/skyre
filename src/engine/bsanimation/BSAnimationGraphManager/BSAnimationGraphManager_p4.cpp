@@ -20,11 +20,11 @@ extern "C" void hkbFootIkDriver_setDisabled(long long, unsigned char);  // 140ad
 extern "C" long long DAT_14326fb50;
 extern "C" unsigned long _tls_index;
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct TagScope {
     unsigned old;  // src: GUESS (medium) -- previous allocation tag, restored on exit
-    TagScope(unsigned v /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct LockGuard {
     volatile int* p;  // src: GUESS (medium) -- lock word pointer taken from the lock object

@@ -37,12 +37,12 @@ static_assert(sizeof(Struct_14087fad0_unk158) == 0x28, "Struct_14087fad0_unk158 
 }
 
 namespace {
-// Struct_14087fad0_unk_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14087fad0_unk_tls6a0 {
+// Struct_14087fad0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14087fad0_currentThread {
     unsigned char _pad_0[0x158];
     char* behaviorController;  // 158  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_14087fad0_unk_tls6a0) == 0x160, "Struct_14087fad0_unk_tls6a0 layout");
+static_assert(sizeof(Struct_14087fad0_currentThread) == 0x160, "Struct_14087fad0_currentThread layout");
 }
 
 namespace {
@@ -83,7 +83,7 @@ extern "C" float DAT_1420a15b8;
 extern "C" float DAT_1420a19d8;
 extern "C" float DAT_1420a19f0;
 extern "C" float DAT_14324430c;
-extern "C" __declspec(thread) char* unk_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 
 namespace {
 
@@ -112,7 +112,7 @@ struct HandlePair {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14087fad0(float* outVec /* src: GUESS (medium) */) {
-    Struct_14086f8c0* tlsBase = (Struct_14086f8c0*)unk_tls6a0;  // src: GUESS (low)
+    Struct_14086f8c0* tlsBase = (Struct_14086f8c0*)tls_currentThread;  // src: GUESS (low)
     Struct_14087fad0* ctxA = (Struct_14087fad0*)((Struct_14087fad0_unk158*)tlsBase->unk158)->combatController;  // src: GUESS (low)
 
     char* refA;  // src: GUESS (medium)
@@ -131,7 +131,7 @@ extern "C" void sub_14087fad0(float* outVec /* src: GUESS (medium) */) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pairA.handle, &holderA.ref);
         refA = holderA.ref;
         holderA.ptr = holderA.ref;
-        tlsBase = (Struct_14086f8c0*)unk_tls6a0;
+        tlsBase = (Struct_14086f8c0*)tls_currentThread;
     } else {
         holderA.ptr = refA;
     }
@@ -157,14 +157,14 @@ extern "C" void sub_14087fad0(float* outVec /* src: GUESS (medium) */) {
 
     bool inRange = false;  // src: GUESS (medium)
     if ((refB->actorState1.lifeState & 0xF0000000u) == 0x10000000u) {
-        Struct_14087fad0_subCtx* subCtx = (Struct_14087fad0_subCtx*)((Struct_14087fad0_x20*)(((Struct_14087fad0_unk158_b*)(((Struct_14087fad0_unk_tls6a0*)unk_tls6a0)->behaviorController))->combatController))->combatState;  // src: GUESS (low)
+        Struct_14087fad0_subCtx* subCtx = (Struct_14087fad0_subCtx*)((Struct_14087fad0_x20*)(((Struct_14087fad0_unk158_b*)(((Struct_14087fad0_currentThread*)tls_currentThread)->behaviorController))->combatController))->combatState;  // src: GUESS (low)
         if (subCtx->hasDetectionHits != 0) {
             long long unkVal = *(long long*)Actor_GetCurrentAttackData((char*)refB);  // src: GUESS (low)
             if (CombatUtilities::IsTargetWithinStrikeAngle(refB, (TESObjectREFR*)refA, (float*)&refB->data.location, (float*)(refA + 0x54), (char*)unkVal, fCombatBlockAttackStrikeAngleMult, nullptr, 0)) {
                 float scale = fCombatBlockAttackReachMult;  // src: GUESS (low)
                 TESObjectWEAP* currentWeapon = refB->GetCurrentWeapon(0);  // src: GUESS (low)
                 float dist = CombatUtilities_GetWeaponReach((char*)refB, currentWeapon) * scale;  // src: GUESS (low)
-                Struct_14087fad0_cfgBlock* cfgBlock = (Struct_14087fad0_cfgBlock*)((Struct_14087fad0_x20*)(((Struct_14087fad0_unk158_b*)(((Struct_14087fad0_unk_tls6a0*)unk_tls6a0)->behaviorController))->combatController))->inventory;  // src: GUESS (low)
+                Struct_14087fad0_cfgBlock* cfgBlock = (Struct_14087fad0_cfgBlock*)((Struct_14087fad0_x20*)(((Struct_14087fad0_unk158_b*)(((Struct_14087fad0_currentThread*)tls_currentThread)->behaviorController))->combatController))->inventory;  // src: GUESS (low)
                 float thresh = cfgBlock->reachBonus + dist;  // src: GUESS (low)
                 float threshSq = thresh * thresh;  // src: GUESS (low)
                 if (CombatUtilities_CalculateDistanceSquared_6a730(refA, refB) < threshSq || threshSq > CombatUtilities_CalculateAnticipatedDistanceSquared(refA, (char*)refB, fCombatAnticipateTime)) {
@@ -183,7 +183,7 @@ extern "C" void sub_14087fad0(float* outVec /* src: GUESS (medium) */) {
         outVec[2] = AITimer_fTimer;
         *(uint32_t*)&outVec[3] = 0x3E800000u;
     } else {
-        Struct_14086f8c0* curTls = (Struct_14086f8c0*)unk_tls6a0;  // src: GUESS (low)
+        Struct_14086f8c0* curTls = (Struct_14086f8c0*)tls_currentThread;  // src: GUESS (low)
         ((void (*)(char*, bool))CombatBehaviorThread_SetStatus)((char*)curTls, true);
         CombatBehaviorThread_Ascend((char*)curTls);
     }

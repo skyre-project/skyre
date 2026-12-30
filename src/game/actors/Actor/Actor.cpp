@@ -2995,7 +2995,7 @@ struct TagScope_140671010 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_140671010(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -3142,7 +3142,7 @@ struct TagScope_140672b90 {
     unsigned int* p;
     unsigned int old;
     __forceinline TagScope_140672b90(unsigned int tag) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = tag;
     }
@@ -3292,7 +3292,7 @@ struct TagScope_140676e90 {
     unsigned* slot;
     unsigned old;
     explicit TagScope_140676e90(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }
@@ -3303,11 +3303,11 @@ extern "C" char bhkWorld_RemoveObjects(NiAVObject* self, unsigned char b, unsign
 namespace {
 struct TagScope_140677000 {
     unsigned old;
-    __forceinline TagScope_140677000(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140677000(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140677000() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -3455,11 +3455,11 @@ namespace {
 
 struct TagScope_14067bac0 {
     unsigned old;
-    __forceinline TagScope_14067bac0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14067bac0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14067bac0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -3524,11 +3524,11 @@ struct SmartPtr_14067be00 {
 
 struct TagScope_14067be00 {
     unsigned old;
-    __forceinline TagScope_14067be00(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14067be00(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14067be00() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -3914,7 +3914,7 @@ struct TagScope_14068f730 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_14068f730(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -3958,11 +3958,11 @@ namespace {
 struct TagScope_140690420 {
     unsigned oldTag;
     __forceinline TagScope_140690420(unsigned tag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        oldTag = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140690420() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 
@@ -4009,12 +4009,12 @@ extern "C" void PackageTarget_SetTargReferenceHandle(char* a, char* b);  // 1404
 extern "C" bool Actor_IsBeingRidden(Actor* self);  // 1406be200
 extern "C" unsigned char sub_1406f2b00(char* a);
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;   // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;   // module TLS +0x768
 
 struct TagScope_140691370 {
     unsigned* p;
     unsigned old;
-    TagScope_140691370() : p(&core1_tlsAllocTag), old(*p) { *p = 0x70; }
+    TagScope_140691370() : p(&tls_memContext), old(*p) { *p = 0x70; }
     ~TagScope_140691370() { *p = old; }
 };
 }
@@ -4136,11 +4136,11 @@ struct SmartPtr1 {
 struct TagScope_1406936b0 {
     unsigned oldTag;
     __forceinline TagScope_1406936b0(unsigned tag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        oldTag = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1406936b0() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 
@@ -4225,11 +4225,11 @@ namespace {
 struct TagScope_140694850 {
     unsigned oldTag;
     __forceinline TagScope_140694850(unsigned tag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        oldTag = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140694850() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 
@@ -4386,8 +4386,8 @@ __forceinline char* get_biped_mgr(char* a1) {
     return ((char*)BGSBodyPartData_pDefaultBodyPartData);
 }
 }
-extern "C" __declspec(thread) void* boot_tls690;
-extern "C" __declspec(thread) void* boot_tls698;
+extern "C" __declspec(thread) void* tls_pathingStreamScrapMaps;
+extern "C" __declspec(thread) void* tls_combatObjectSaveLoadManager;
 extern "C" char DAT_1420b6e20[];
 extern "C" char vtbl_14191c4e0[];
 extern "C" char vtbl_14191c4c8[];
@@ -4694,8 +4694,8 @@ extern "C" void ActorMover_StopMoving(void*, float);  // 140790400
 namespace {
 struct TagScope_1406a6050 {
     unsigned old;
-    __forceinline TagScope_1406a6050(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-    __forceinline ~TagScope_1406a6050() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1406a6050(unsigned v) { old = tls_memContext; tls_memContext = v; }
+    __forceinline ~TagScope_1406a6050() { tls_memContext = old; }
 };
 typedef void (*Vf)(void*);
 __forceinline void release(long long h) {
@@ -5033,7 +5033,6 @@ extern "C" void sub_1406b2320();
 extern "C" BSShaderProperty* AIProcess_GetLightingShaderProperty(void* p);  // 140726150
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" float DAT_1420b6bf8;
 extern "C" unsigned char DAT_1420b6c10;
 extern "C" uint16_t DAT_1420b6c28;
@@ -5151,11 +5150,11 @@ namespace {
 
 struct TagScope_1406c9b20 {
     unsigned old;
-    __forceinline TagScope_1406c9b20(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1406c9b20(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1406c9b20() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -7288,9 +7287,9 @@ const unsigned short kTopicInfoBit6 = 0x40;         // TOPIC_INFO_DATA::flags
 const int kDialogueVoiceCategory = 136;             // index of the default object
 
 struct DialogueAllocationTag {
-    unsigned int previous = core1_tlsAllocTag;
-    __forceinline DialogueAllocationTag() { core1_tlsAllocTag = 0x75; }
-    __forceinline ~DialogueAllocationTag() { core1_tlsAllocTag = previous; }
+    unsigned int previous = tls_memContext;
+    __forceinline DialogueAllocationTag() { tls_memContext = 0x75; }
+    __forceinline ~DialogueAllocationTag() { tls_memContext = previous; }
 };
 
 struct MovementControllerPointer {
@@ -7613,7 +7612,7 @@ unsigned char Actor::IsInMidair() {
   return isMidair;  // src: GUESS (low)
 }
 
-extern "C" __declspec(thread) unsigned char bsa2_tlsFlag5d8;  // module TLS +0x5d8
+extern "C" __declspec(thread) unsigned char tls_saveLoad;  // module TLS +0x5d8
 // the retail call passes the process and the actor only
 static __forceinline void ForgetPackageData_140674b90(AIProcess* process, Actor* actor) {
     ((void (*)(AIProcess*, Actor*))AIProcess_ClearCurrentDataforProcess)(process, actor);
@@ -7628,7 +7627,7 @@ static __forceinline bool TestBit_140674b90(unsigned int flags, unsigned int bit
 void Actor::SetCurrentScene_140674b90(BGSScene* scene /* src: GUESS (high) */) {
     SKD_FN(140674b90);
     TagScope_140677000 scope(0x73);
-    if (!TestBit_140674b90(pSaveLoadGame->globalFlags, 1) && !bsa2_tlsFlag5d8) {
+    if (!TestBit_140674b90(pSaveLoadGame->globalFlags, 1) && !tls_saveLoad) {
         this->boolFlags &= ~1u;
     }
     if (!scene) {
@@ -11372,9 +11371,9 @@ struct CollectedLists {
         __forceinline List() : allocator(nullptr), data(nullptr), capacity(0) { BSTArrayBase_ctor((char*)&size); }
     };
     alignas(16) List lists[3];
-    __forceinline CollectedLists() { boot_tls690 = this; }
+    __forceinline CollectedLists() { tls_pathingStreamScrapMaps = this; }
     __forceinline ~CollectedLists() {
-        boot_tls690 = nullptr;
+        tls_pathingStreamScrapMaps = nullptr;
         BSScrapArray_dtor_ba500((char*)&lists[2]);
         BSScrapArray_dtor_ba450((char*)&lists[1]);
         BSScrapArray_dtor_ba3b0((char*)&lists[0]);
@@ -11389,10 +11388,10 @@ struct CollectedMap {
         table.good = 0;
         table.sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_13;
         table.entries = nullptr;
-        boot_tls698 = this;
+        tls_combatObjectSaveLoadManager = this;
     }
     __forceinline ~CollectedMap() {
-        boot_tls698 = nullptr;
+        tls_combatObjectSaveLoadManager = nullptr;
         BSTScatterTableBase_dtor((char*)&table.pad08);
     }
 };
@@ -11536,12 +11535,12 @@ void Actor::LoadGame(BGSLoadFormBuffer* a2__p) {
   BSTArrayBase_ctor(secondList + 0x18);
   memset(thirdList, 0, 0x14);
   BSTArrayBase_ctor(thirdList + 0x18);
-  boot_tls690 = firstList;
+  tls_pathingStreamScrapMaps = firstList;
   *(unsigned long long*)((Struct_140699230_q*)q)->unk0C = 0;
   ((Struct_140699230_q*)q)->unk14 = 0;
   ((Struct_140699230_q*)q)->unk18 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_13;
   ((Struct_140699230_q*)q)->unk28 = 0;
-  boot_tls698 = q;
+  tls_combatObjectSaveLoadManager = q;
 
   if (this->data.objectReference) *(unsigned long long*)&this->race = ((Struct_140699900_objectReference*)this->data.objectReference)->race;
   unsigned lifeStateBefore = this->actorState1.lifeState;
@@ -11728,9 +11727,9 @@ void Actor::LoadGame(BGSLoadFormBuffer* a2__p) {
     this->raceSwitchFlags |= (unsigned char)(storedBit & 1);
   }
   vis.vtbl = vtbl_14191c4c8;
-  boot_tls698 = 0;
+  tls_combatObjectSaveLoadManager = 0;
   BSTScatterTableBase_dtor(q + 8);
-  boot_tls690 = 0;
+  tls_pathingStreamScrapMaps = 0;
   BSScrapArray_dtor_ba500(thirdList);
   BSScrapArray_dtor_ba450(secondList);
   return (void)(BSScrapArray_dtor_ba3b0(firstList));
@@ -14400,7 +14399,7 @@ bool Actor::GetGraphVariableImpl1(void* variableName /* src: GUESS (high) */, vo
 void Actor::ModifyAnimationUpdateData(BSAnimationUpdateData* desc__p /* src: GUESS (low) */) {
     SKD_FN(1406b6300);
     BSAnimationUpdateData* desc = (BSAnimationUpdateData*)desc__p;
-    if (Actor_ModifyAnimationUpdateData_guard > boot_tls2a08) {
+    if (Actor_ModifyAnimationUpdateData_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Actor_ModifyAnimationUpdateData_guard);
         if (Actor_ModifyAnimationUpdateData_guard == -1) {
             Actor_ModifyAnimationUpdateData_static_float = fMaxFrameCounterDifferenceToConsiderVisible_Animation;
@@ -16750,7 +16749,7 @@ unsigned long long Actor::SetWeaponMagicDrawn(bool flag /* src: GUESS (medium) *
     }
 
     // one-time lazy init of the "iMagicEquipped" setting string (static guard)
-    if (Actor_SetWeaponMagicDrawn_guard > boot_tls2a08) {
+    if (Actor_SetWeaponMagicDrawn_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Actor_SetWeaponMagicDrawn_guard);
         if (Actor_SetWeaponMagicDrawn_guard == -1) {
             try {
@@ -17575,7 +17574,7 @@ bool Actor::SendAnimationEvent(char* dispatchArg /* src: GUESS (low) */, int* ev
     SKD_FN(1407da610);
     bool res = false;
 
-    if (PathFollowerStatePlayIdle_LoadGame_guard > boot_tls2a08) {
+    if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
         if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
             BSFixedString_ctor_b0f90((char**)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, "");

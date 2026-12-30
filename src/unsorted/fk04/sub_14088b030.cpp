@@ -9,7 +9,7 @@ extern "C" void BSFixedString_Release_On_a20e0();  // 1417a20e0
 
 extern "C" char* DAT_143254f68;
 extern "C" int DAT_143254f70;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 namespace {

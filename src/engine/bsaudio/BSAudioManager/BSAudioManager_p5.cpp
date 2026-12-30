@@ -392,8 +392,8 @@ extern "C" unsigned long QueueNiRefObjectForDeferredRelease(long long* slotRef);
 namespace {
 struct TagScope_140cccb80 {
     unsigned old;
-    TagScope_140cccb80(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140cccb80() { core1_tlsAllocTag = old; }
+    TagScope_140cccb80(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140cccb80() { tls_memContext = old; }
 };
 
 __forceinline void AddRef(char* p) { _InterlockedIncrement((volatile long*)&((NiRefObject*)p)->_refCount); }
@@ -444,23 +444,23 @@ struct TagScope_140cccfc0 {
 };
 }
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope_140ccd2c0 {
     unsigned old;
-    TagScope_140ccd2c0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140ccd2c0() { core1_tlsAllocTag = old; }
+    TagScope_140ccd2c0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140ccd2c0() { tls_memContext = old; }
 };
 }
 namespace {
 struct TagScope_140ccd360 {
     unsigned old;
     __forceinline TagScope_140ccd360(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140ccd360() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -609,8 +609,8 @@ extern "C" float DAT_1432739b8;
 namespace {
 struct TagScope_140ccff00 {
     unsigned old;
-    TagScope_140ccff00() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x2b; }
-    ~TagScope_140ccff00() { core1_tlsAllocTag = old; }
+    TagScope_140ccff00() : old(tls_memContext) { tls_memContext = 0x2b; }
+    ~TagScope_140ccff00() { tls_memContext = old; }
 };
 struct LockGuard_140ccff00 {
     unsigned* lock;
@@ -678,11 +678,11 @@ struct RefPtr {
 struct TagScope_140cca2f0 {
     unsigned old;
     __forceinline TagScope_140cca2f0(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140cca2f0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

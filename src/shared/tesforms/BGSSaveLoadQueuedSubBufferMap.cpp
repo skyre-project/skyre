@@ -52,7 +52,7 @@ struct Val {
     void* p;
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int GetVariableSizedValueSize(unsigned int size);
 extern "C" void BGSSaveLoadBuffer_AllocateBuffer(void* out, unsigned int size);
 extern "C" void SaveVariableSizedValueToBuffer(void* buf, unsigned size, void* r8, void* r9);
@@ -62,11 +62,11 @@ extern "C" bool BSTScatterTable_Insert_38d50(void* m, const void* key, const voi
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

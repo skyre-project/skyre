@@ -537,7 +537,7 @@ struct Struct_1412b6070_entry {
 static_assert(sizeof(Struct_1412b6070_entry) == 0x18, "Struct_1412b6070_entry layout");
 }
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" char ErrorTextTable_SetText_b73f0(char* self, int* code, unsigned long long* text);  // 1412b73f0
@@ -557,7 +557,7 @@ extern "C" char DAT_1420d5dc0[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" const char* sub_1412b6070(int errorCode /* src: GUESS (medium) */) {
     long long code = errorCode;
-    int epoch = boot_tls2a08;
+    int epoch = _Init_thread_epoch;
 
     if (BSPlatform_GetErrorDescription_table_guard > epoch) {
         crt_Init_thread_header(&BSPlatform_GetErrorDescription_table_guard);

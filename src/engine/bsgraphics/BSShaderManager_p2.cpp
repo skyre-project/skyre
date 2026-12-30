@@ -28,7 +28,7 @@ struct Opaque_14151ed40_arg2;
 struct Opaque_14151e890_node;
 // Opaque_1414ea2d0_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414ea2d0_slot;
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" long long NiPointer_BSShaderAccumulator_dtor(volatile long** refHolder);  // 140202350
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -230,11 +230,11 @@ __forceinline void AssignRef(void** dst, void* src) {
 struct TagScope {
     unsigned int oldTag;
     __forceinline TagScope(unsigned int tag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        oldTag = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 

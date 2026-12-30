@@ -21,7 +21,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a563d0[];
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope {
     unsigned* slot;
@@ -114,7 +114,7 @@ char NiBlendBoolInterpolator::BlendValues(float time /* src: GUESS (high) */, Ni
 // static
 NiBlendBoolInterpolator* NiBlendBoolInterpolator::CreateObject() {
     SKD_FN(140f72b00);
-    TagScope scope(&core1_tlsAllocTag);
+    TagScope scope(&tls_memContext);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiBlendBoolInterpolator* interp = (NiBlendBoolInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);  // src: GUESS (high)

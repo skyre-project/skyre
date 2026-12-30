@@ -78,7 +78,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile int DAT_1431ecca8;
 extern "C" char DAT_1431ecc98[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct Req {
     long long a2;
@@ -322,7 +322,7 @@ unsigned char CombatPathManager::QueueRequest(CombatPathT* payload /* src: GUESS
     volatile int* nodeRef = (volatile int*)node;  // src: GUESS (medium) (holds the node's ref for this call)
     if (node)
         _InterlockedIncrement((volatile long*)node);
-    if (CombatPathManager_QueueRequest_guard > boot_tls2a08) {
+    if (CombatPathManager_QueueRequest_guard > _Init_thread_epoch) {
         crt_Init_thread_header((void*)&CombatPathManager_QueueRequest_guard);
         if (CombatPathManager_QueueRequest_guard == -1) {
             sub_1411f2d90(CombatPathManager_QueueRequest_static_data);

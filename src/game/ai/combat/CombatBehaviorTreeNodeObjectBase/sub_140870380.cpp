@@ -9,14 +9,14 @@
 #include "types/CombatBehaviorThread.h"
 
 namespace {
-// Struct_140870380_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140870380_ptr_tls6a0 {
+// Struct_140870380_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140870380_currentThread {
     unsigned char _pad_0[0x148];
     int status;  // 148  src: GUESS (low) (field of CombatBehaviorThread)
     unsigned char _pad_14C[0x4];
     unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
 };
-static_assert(sizeof(Struct_140870380_ptr_tls6a0) == 0x154, "Struct_140870380_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_140870380_currentThread) == 0x154, "Struct_140870380_currentThread layout");
 }
 
 namespace {
@@ -43,7 +43,7 @@ struct Struct_140870380_self {
 };
 static_assert(sizeof(Struct_140870380_self) == 0x20, "Struct_140870380_self layout");
 }
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" void CombatBehaviorThread_SetStatus(char* ctx, bool b);  // 1408732d0
 extern "C" void CombatBehaviorThread_dtor(void* child);  // 140872c20
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
@@ -68,7 +68,7 @@ extern "C" void sub_140870380(Struct_140870380_self* self /* src: GUESS (high) *
             ++cursor;
             continue;
         }
-        if ((int)(*(uint32_t*)&child->status) == 1) CombatBehaviorThread_SetStatus(ptr_tls6a0, true);
+        if ((int)(*(uint32_t*)&child->status) == 1) CombatBehaviorThread_SetStatus(tls_currentThread, true);
         CombatBehaviorThread_dtor(child);
         operator_delete_sized(child, 0x198);
         char* data = (char*)self->childThreads;  // src: GUESS (medium) (child array data)
@@ -91,14 +91,14 @@ extern "C" void sub_140870380(Struct_140870380_self* self /* src: GUESS (high) *
         }
     }
     if (!childCount) {
-        CombatBehaviorThread_Ascend(ptr_tls6a0);
+        CombatBehaviorThread_Ascend(tls_currentThread);
         return;
     }
     unsigned flags = self->flags;  // src: GUESS (medium) (node flags; bit 31 = started)
-    if (!(flags >> 31) && (((Struct_140870380_ptr_tls6a0*)ptr_tls6a0)->status == 1 || !(flags & 1))) {
+    if (!(flags >> 31) && (((Struct_140870380_currentThread*)tls_currentThread)->status == 1 || !(flags & 1))) {
         int last = (int)self->childCount - 1;  // src: GUESS (medium) (last child index)
         self->flags = flags | 0x80000000u;
         for (long long i = last; i >= 0; --i) CombatBehaviorThread_Abort(((char**)self->childThreads)[i]);  // src: GUESS (medium) (loop index, last to first)
     }
-    ((Struct_140870380_ptr_tls6a0*)ptr_tls6a0)->flags |= 1;
+    ((Struct_140870380_currentThread*)tls_currentThread)->flags |= 1;
 }

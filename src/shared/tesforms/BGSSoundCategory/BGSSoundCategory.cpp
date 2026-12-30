@@ -201,7 +201,7 @@ extern "C" char DAT_141834e30[];
 extern "C" char DAT_141834dc8[];
 extern "C" char DAT_1417e1430[];
 extern "C" char DAT_1417df548[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
@@ -316,7 +316,7 @@ bool BGSSoundCategory::Load(TESFile* mod /* src: GUESS (high) */) {
             this->LoadVMData(mod);
             break;
         case 0x44494445: {  // EDID
-            unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
             unsigned savedTlsTag = *tlsTag;  // src: GUESS (medium)
             *tlsTag = 0x65;
             unsigned long long editorIdBuf;  // src: GUESS (medium)

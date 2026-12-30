@@ -36,7 +36,7 @@ extern "C" void sub_141540ef0(char* a, char* b, char* c, char* d);
 extern "C" void sub_141540f70(void* self, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7);
 extern "C" int BSImagespaceShader_RenderSnowSSS(long long* self, int a2, unsigned a3);  // 141544ab0
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" float DAT_141b5bdd0;
 extern "C" float DAT_1420ced78;
@@ -188,8 +188,8 @@ extern "C" void sub_141539f10(unsigned char isFirstPersonDrawn /* src: GUESS (lo
     const bool wasHidden = nodeFlags & kHidden;
     nodeFlags |= kHidden;
     accumulator->worldGeometry = true;
-    const unsigned int oldTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x41;
+    const unsigned int oldTag = tls_memContext;
+    tls_memContext = 0x41;
     renderstate::SetDepthMode(renderstate::kDepthTest);
     BSGraphics_Renderer_StartAccumulating((long long)sceneGraph->camera, accumulator, (unsigned int)isFirstPersonDrawn << 4 | 0x41);
     LeaveGeometryTargets();
@@ -204,7 +204,7 @@ extern "C" void sub_141539f10(unsigned char isFirstPersonDrawn /* src: GUESS (lo
 
     BSGraphics_Renderer_FinishAccumulatingPostResolveDepth((char*)sceneGraph->camera, (char*)accumulator, (char*)(uintptr_t)(0x40 + (g_ToggleAlphaEffectJittering_Execute_flag != 0)));
     sub_14150c780(g_pMainShadowSceneNode, *g_pBSCullingProcess);
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     accumulator->worldGeometry = false;
     NiBackToFrontAccumulator_ClearItemsList((NiBackToFrontAccumulator*)accumulator);
     accumulator->RenderFirstPersonView_End(false);
@@ -221,5 +221,5 @@ extern "C" void sub_141539f10(unsigned char isFirstPersonDrawn /* src: GUESS (lo
         nodeFlags |= kHidden;
     else
         nodeFlags &= ~kHidden;
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
 }

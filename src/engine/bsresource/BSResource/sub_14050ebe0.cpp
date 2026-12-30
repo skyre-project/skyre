@@ -50,7 +50,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* self, void* stream, char writeMode, char buffered);  // 140f012f0
 extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420b3358[];
@@ -222,7 +222,7 @@ extern "C" unsigned int sub_14050ebe0(Struct_14050ebe0* loader /* src: GUESS (lo
             ((void(__fastcall*)(long long, long long*))(*(const BSResource__Stream_vtbl**)ptrGuard.p)->DoGetName)(ptrGuard.p, &strGuard.s);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         {
-            unsigned int* tlsPtr = &core1_tlsAllocTag;
+            unsigned int* tlsPtr = &tls_memContext;
             TagScope tag1(tlsPtr, 0x57);
             StreamGuard streamBuf /* src: GUESS (medium) */ (&ptrGuard.p, 1, 0);
             int extraFlags /* src: GUESS (low) */ = info->refCount;

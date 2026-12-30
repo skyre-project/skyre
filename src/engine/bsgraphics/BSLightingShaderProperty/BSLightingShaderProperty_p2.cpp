@@ -91,8 +91,8 @@ extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(void* self, BSShad
 namespace {
 struct TagScope_14151bf00 {
     unsigned old;
-    __forceinline TagScope_14151bf00(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_14151bf00() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_14151bf00(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_14151bf00() { tls_memContext = old; }
 };
 }
 struct BSTriShape;
@@ -103,11 +103,11 @@ extern "C" void* BSShader_MakeRenderPass(BSShader* self, BSShaderProperty* a2, B
 namespace {
 struct TagScope_14151c0e0 {
     unsigned old;
-    __forceinline TagScope_14151c0e0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14151c0e0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14151c0e0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

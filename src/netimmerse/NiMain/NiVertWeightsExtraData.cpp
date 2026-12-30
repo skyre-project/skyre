@@ -27,7 +27,7 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
 extern "C" char DAT_14331d7a0[];
@@ -55,7 +55,7 @@ struct TagScope_140f09390 {
 // sub_140f091a0: TLS-tagged alloc of NiVertWeightsExtraData (0x18 bytes), vtable init, then sub_140ef9840(a1, obj, a2). (src: GUESS (low))
 NiObject* NiVertWeightsExtraData::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f091a0);
-    TagScope tag(&core1_tlsAllocTag, 0x3E);  // this: GUESS (low) (RAII restore of TLS alloc tag)
+    TagScope tag(&tls_memContext, 0x3E);  // this: GUESS (low) (RAII restore of TLS alloc tag)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiVertWeightsExtraData* mem = (NiVertWeightsExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // this: GUESS (medium)

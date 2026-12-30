@@ -360,7 +360,7 @@ static_assert(sizeof(Struct_1406b6a90_entry) == 0x18, "Struct_1406b6a90_entry la
 struct Self;
 struct T;
 struct Rec;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool ActorMover_GetCurrentRequest(ActorMover* self, void** out);  // 140792040
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, Actor* key);  // 1404d71a0
@@ -803,11 +803,11 @@ extern "C" void AIProcess_SetLastHitData(AIProcess* self, Opaque_1406cb840_arg* 
 namespace {
 struct TagScope_1406cb840 {
     unsigned old;
-    __forceinline TagScope_1406cb840(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1406cb840(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1406cb840() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -816,10 +816,10 @@ namespace {
 struct TagScope_1406cb8b0 {
     unsigned saved;
     TagScope_1406cb8b0() {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x74;
+        saved = tls_memContext;
+        tls_memContext = 0x74;
     }
-    ~TagScope_1406cb8b0() { core1_tlsAllocTag = saved; }
+    ~TagScope_1406cb8b0() { tls_memContext = saved; }
 };
 }
 extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
@@ -887,7 +887,7 @@ bool Actor::CanPlayAnimationGraphAction() {
         if (holder->GetAnimationGraphManagerImpl(&refObj)) {
             bool variableFound = false;  // src: GUESS (medium)
             BSAnimationGraphManager* obj = (BSAnimationGraphManager*)refObj;  // src: GUESS (medium)
-            unsigned* tlsSlot = &core1_tlsAllocTag;
+            unsigned* tlsSlot = &tls_memContext;
             unsigned oldTag = *tlsSlot;
             // mark this thread's TLS slot while the object lock is held
             *tlsSlot = 0x3A;
@@ -1536,7 +1536,7 @@ long long Actor::Repath() {
     ref = (Struct_1406b6a90_ref*)outRef;
     if (outRef) {
         formId = (*(unsigned (**)(void*))((char*)*outRef + 8))(outRef);
-        if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard > boot_tls2a08) {
+        if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
             if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard == -1) {
                 memset(AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2, 0, 0x620);

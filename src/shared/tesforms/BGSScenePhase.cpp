@@ -18,7 +18,7 @@
 #include "global_names.h"  // global names
 #include "types/BGSSaveGameBuffer.h"
 extern "C" char* TESCondition_ctor(void* a);  // 1404a67f0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Member {
     char pad[8];
@@ -32,11 +32,11 @@ struct Obj {
     uint8_t b11;  // retail clears +0x11/+0x12 with one word store; a uint16_t here was aligned to +0x12
     uint8_t b12;
     __forceinline Obj() {
-        unsigned old = core1_tlsAllocTag;
+        unsigned old = tls_memContext;
         b11 = 0;
         b12 = 0;
         b10 = 0;
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

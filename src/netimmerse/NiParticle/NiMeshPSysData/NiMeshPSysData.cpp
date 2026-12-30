@@ -80,15 +80,15 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope {
     unsigned old;
     TagScope() {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = 0x42;
+        old = tls_memContext;
+        tls_memContext = 0x42;
     }
-    ~TagScope() { cellaudit_tls768 = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 namespace {
@@ -397,13 +397,12 @@ struct ObjArray {
 };
 
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // 140cde250: MemoryManager::GetThreadScrapHeap
 namespace {
 struct TagScope_140fa3bc0 {
     unsigned old;  // src: GUESS (medium)
-    TagScope_140fa3bc0(unsigned v /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140fa3bc0() { core1_tlsAllocTag = old; }
+    TagScope_140fa3bc0(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140fa3bc0() { tls_memContext = old; }
 };
 }
 // 140cde250

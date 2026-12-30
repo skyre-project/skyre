@@ -256,7 +256,7 @@ extern "C" void IMovementQueryPathFollowing_dtor(void** a);  // 1411cc5a0
 extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
 extern "C" void IPipelineStageInterface_dtor(void** a);  // 141215fc0
 extern "C" void MovementAgent_dtor_200c0(void** a);  // 1412200c0
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143351080;
 extern "C" char DAT_143351078[];
 extern "C" void BSFixedString_ctor_b0f90(void* self, const char* str);
@@ -804,7 +804,7 @@ void* MovementAgentPathFollowerVirtual::GetPathFollowerName() {
     SKD_FN(141229ed0);
     try {
         // Fast path: guard already initialised for this thread.
-        if (MovementAgentPathFollowerVirtual_GetPathFollowerName_guard <= boot_tls2a08)
+        if (MovementAgentPathFollowerVirtual_GetPathFollowerName_guard <= _Init_thread_epoch)
             return MovementAgentPathFollowerVirtual_GetPathFollowerName_static_data;
         crt_Init_thread_header(&MovementAgentPathFollowerVirtual_GetPathFollowerName_guard);
         if (MovementAgentPathFollowerVirtual_GetPathFollowerName_guard != -1)

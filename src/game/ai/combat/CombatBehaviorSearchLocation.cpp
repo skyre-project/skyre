@@ -170,7 +170,7 @@ struct Rec {
     char data[0x30];
 };
 }
-extern "C" __declspec(thread) char* tls6a0_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_1419675c0;
 extern "C" float DAT_141b5beac;
@@ -342,7 +342,7 @@ bool CombatBehaviorSearchLocation::CheckSearchLocationSeen(TESObjectREFR* source
 void CombatBehaviorSearchLocation::Enter() {
     SKD_FN(1408c78c0);
     CombatPathState* pathState /* src: GUESS (medium) */ = (CombatPathState*)this;
-    Struct_1408c78c0_c* tlsCtx = (Struct_1408c78c0_c*)tls6a0_tls6a0;  // src: GUESS (medium)
+    Struct_1408c78c0_c* tlsCtx = (Struct_1408c78c0_c*)tls_currentThread;  // src: GUESS (medium)
     Struct_1408c78c0_mgr* mgr = (tlsCtx->behaviorController)->unk20;  // src: GUESS (medium)
     Actor* target = 0;  // src: GUESS (medium) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
     unsigned handle = 0;  // src: GUESS (medium)
@@ -360,7 +360,7 @@ void CombatBehaviorSearchLocation::Enter() {
     if (handle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp.h, &guard.p);
         target = (Actor*)guard.p;
-        tlsCtx = (Struct_1408c78c0_c*)tls6a0_tls6a0;
+        tlsCtx = (Struct_1408c78c0_c*)tls_currentThread;
     }
     guard.p2 = (char*)target;
 
@@ -412,14 +412,14 @@ void CombatBehaviorSearchLocation::Enter() {
 
             // remaining time, truncated to int and stored back into the slot
             int rem = (int)(long long)(res->baseScore - (AITimer_fTimer - res->timeStamp));  // src: GUESS (low)
-            ArrSlice slice2 = *(ArrSlice*)((Struct_1408c78c0_tlsCtx*)tls6a0_tls6a0)->currentContext;
+            ArrSlice slice2 = *(ArrSlice*)((Struct_1408c78c0_tlsCtx*)tls_currentThread)->currentContext;
             Struct_1408c78c0_elem* elem2 = (Struct_1408c78c0_elem*)(slice2.base ? (*slice2.base + slice2.off) : 0);  // src: GUESS (low)
             elem2->remainingSearchTime = rem;
         }
     }
 
     if (pathState->path == nullptr) {
-        Struct_1408c78c0_c* c = (Struct_1408c78c0_c*)tls6a0_tls6a0;  // src: GUESS (low)
+        Struct_1408c78c0_c* c = (Struct_1408c78c0_c*)tls_currentThread;  // src: GUESS (low)
         CombatBehaviorThread_SetStatus((char*)c, (char*)1);
         CombatBehaviorThread_Ascend((char*)c);
     }

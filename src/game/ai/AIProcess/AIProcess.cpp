@@ -330,8 +330,8 @@ void* AIProcess_GetActorPackage(void*);
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct SpinLock { unsigned owner; long count; };
 struct Guard {
@@ -2294,7 +2294,7 @@ void AIProcess::GetItemsInSlot(BGSEquipSlot* key /* src: GUESS (medium) */, clib
     } while (i < n);
   }
   if (idx != 0xFFFFFFFF) {
-    unsigned* slot = &core1_tlsAllocTag;  // src: GUESS (medium) thread-local alloc tag
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) thread-local alloc tag
     unsigned old = *slot;  // src: GUESS (medium) saved alloc tag
     unsigned nxt;  // src: GUESS (medium) next matching index
     do {
@@ -2386,8 +2386,8 @@ long long AIProcess::ProcessSandBox_Low(Actor* actor /* src: GUESS (medium) */) 
 //   Only builds when the process has its high data, the extents record exists and no phantom is set yet.
 void AIProcess::SetupPhantom(Actor* actor) {
     SKD_FN(140701e60);
-  unsigned savedTag = core1_tlsAllocTag;
-  core1_tlsAllocTag = 0x34;
+  unsigned savedTag = tls_memContext;
+  tls_memContext = 0x34;
   if (this->high && AIProcess_SetRefreshFlareFlags((char*)actor->currentProcess) &&
       !this->high->phantom) {
     float* extents = (float*)AIProcess_SetRefreshFlareFlags((char*)actor->currentProcess);  // src: GUESS (medium)
@@ -2478,5 +2478,5 @@ void AIProcess::SetupPhantom(Actor* actor) {
     if ((int)phantomInfo.arrCap >= 0)
       ((void (*)(char*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, phantomInfo.arrData, (phantomInfo.arrCap & 0x3fffffffu) * 8);
   }
-  core1_tlsAllocTag = savedTag;
+  tls_memContext = savedTag;
 }

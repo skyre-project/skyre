@@ -59,7 +59,7 @@ struct Struct_14157b890_slotPtr {
 };
 static_assert(sizeof(Struct_14157b890_slotPtr) == 0x10, "Struct_14157b890_slotPtr layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 #include <stdint.h>
@@ -70,8 +70,8 @@ extern "C" void NiPoint3InterpController_CopyMembers(char* src /* src: GUESS (hi
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium) saved previous alloc tag
-    explicit TagScope(unsigned v /* src: GUESS (high) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    explicit TagScope(unsigned v /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void NiPoint3InterpController_LoadBinary(char*, char*);  // 140f97bd0

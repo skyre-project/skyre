@@ -96,13 +96,13 @@ extern "C" const char* TESModel_GetModel_eb3f0(void* form);  // 1401eb3f0
 extern "C" int TESModel_GetModelLength(TESForm* form);  // 1401eb370
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char* a, const char* b);
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_140275f10 {
     unsigned saved;
-    explicit TagScope_140275f10(unsigned t) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope_140275f10() { core1_tlsAllocTag = saved; }
+    explicit TagScope_140275f10(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    ~TagScope_140275f10() { tls_memContext = saved; }
 };
 
 struct Pair275 {

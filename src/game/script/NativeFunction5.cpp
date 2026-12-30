@@ -59,7 +59,7 @@ struct Struct_140a29f30_paramInfo {
 static_assert(sizeof(Struct_140a29f30_paramInfo) == 0x10, "Struct_140a29f30_paramInfo layout");
 }
 extern "C" void* vtbl_1419a0158[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long* BSScript_TypeTraits_TESObjectREFR_QTypeInfo(void* out, BSScript__IVirtualMachine* obj);  // 1409fece0
 struct BSScript__NF_util__NativeFunctionBase;
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
@@ -67,7 +67,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    TagScope(unsigned v) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = v; }
+    TagScope(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
     ~TagScope() { *slot = old; }
 };
 // 8-byte variant slot: low dword = type, written over a zeroed qword
@@ -137,7 +137,7 @@ NativeFunction5* NativeFunction5::Construct_140a29f30(long long name /* src: GUE
     } catch (...) { throw; }
     self->vtbl = vtbl_1419a0098;
     this->stub = callback;
-    unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTlsTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x14;
     s64* argList = paramArgs;  // src: GUESS (low)

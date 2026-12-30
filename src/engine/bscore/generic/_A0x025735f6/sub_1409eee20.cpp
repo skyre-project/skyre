@@ -9,8 +9,8 @@
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" long long DAT_1432593c8;
 extern "C" unsigned int DAT_1432593cc;
@@ -40,8 +40,8 @@ struct InitGuard {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct SpinLockGuard {
@@ -78,7 +78,7 @@ struct TempFixedStr {
 
 extern "C" void sub_1409eee20(_A0x025735f6__ScriptFoundCallback* self /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (high) */, const char* path /* src: GUESS (medium) */, unsigned int* ver /* src: GUESS (low) */) {
     (void)unusedArg;
-    if (BSScript_ScriptCache_InsertScriptName_guard > boot_tls2a08) {
+    if (BSScript_ScriptCache_InsertScriptName_guard > _Init_thread_epoch) {
         InitGuard initGuard(&BSScript_ScriptCache_InsertScriptName_guard);  // src: GUESS (medium) one-time init guard
         if (BSScript_ScriptCache_InsertScriptName_guard == -1) {
             BSResource_ID_ctor(&g_BSResource_ID, str_Pex);

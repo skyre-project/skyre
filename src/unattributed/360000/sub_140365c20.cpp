@@ -17,7 +17,7 @@ struct ConsoleLog;
 struct TESObjectREFR;
 
 extern "C" ConsoleLog* DAT_1431dfb70;
-extern "C" __declspec(thread) char console_tls600;  // whether the thread runs a console command and should print its answer
+extern "C" __declspec(thread) char tls_systemOutput;  // whether the thread runs a console command and should print its answer
 
 extern "C" bool Script_ParseParameters(void* parameters, const char* data, void* offset, TESObjectREFR* reference, TESObjectREFR* container, void* script, void* locals, void*);  // 140344ca0: Script::ParseParameters
 extern "C" void ConsoleLog_PrintLine(ConsoleLog* log, const char* format, ...);  // 14090f1b0: ConsoleLog::Print
@@ -142,7 +142,7 @@ extern "C" bool sub_140365c20(SCRIPT_PARAMETER* parameters, SCRIPT_FUNCTION__Scr
     line.data = nullptr;
     line.length = 0;
     line.capacity = 0;
-    if (console_tls600) {
+    if (tls_systemOutput) {
         const clib::BSSimpleList<Stage*>* node = &((Struct_140365c20_quest*)quest)->stages;  // src: GUESS (high)
         for (; node && node->item; node = node->next)
             PrintStage(line, node->item);

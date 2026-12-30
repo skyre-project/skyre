@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_14086f9e0_tlsBlock) == 0x6A8, "Struct_14086f9e0_tlsB
 extern "C" int CombatBehaviorTreeNode_FindChildIndex(void* obj, void* out);
 extern "C" void BSFixedString_Release(void* str);
 extern "C" unsigned int DAT_14369a278;
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" void CombatBehaviorThread_Descend(void* a, void* b);
 
 // sub_140878770  name: CombatBehaviorSequence::Create  // src: GUESS (confidence: medium) (allocates 0x28 node via MemoryManager, runs node base ctor, sets vtable, returns it; callers build c)
@@ -100,5 +100,5 @@ void CombatBehaviorSequence::Push() {
     SKD_FN(14086f890);
     unsigned int* pushedId = (unsigned int*)this;
     unsigned int val = *pushedId;
-    CombatBehaviorThread_Descend(ptr_tls6a0, (char*)(uintptr_t)val);
+    CombatBehaviorThread_Descend(tls_currentThread, (char*)(uintptr_t)val);
 }

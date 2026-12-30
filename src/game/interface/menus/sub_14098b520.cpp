@@ -79,7 +79,7 @@ extern "C" int DAT_14369ac98;
 extern "C" int DAT_1420bbdd0;
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned char BSTArrayHeapAllocator_Reallocate(void* arr, unsigned n, unsigned cap, int a, int b, int elem);  // 140ce0d50
 extern "C" unsigned char BSTArrayHeapAllocator_Allocate(void* arr, unsigned n, int elem);  // 140ce0cd0
@@ -194,8 +194,8 @@ static __forceinline void SetChild(char* parentArg, char* child) {
 }
 
 extern "C" long long sub_14098b520(Struct_140989140* self /* src: GUESS (medium) */) {
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x46;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x46;
     Struct_14098b520_nodeTable* nodeTable = (Struct_14098b520_nodeTable*)&self->unk78;  // src: GUESS (medium) -- 8-entry table at +0x78
     unsigned cap = self->unk88;  // src: GUESS (medium) -- passed as current capacity
     bool storeCap = true;  // src: GUESS (low)
@@ -234,6 +234,6 @@ extern "C" long long sub_14098b520(Struct_140989140* self /* src: GUESS (medium)
     nodeTable->lights->unk28 = node7;
     char* node9 = NewNode(fLockpickLightDiffuseColorR_Interface, fLockpickLightDiffuseColorG_Interface, fLockpickLightDiffuseColorB_Interface, fLockpickLightX_Interface, fLockpickLightY_Interface, fLockpickLightZ_Interface, fLockpickLightRadius_Interface, fLockpickLightDimmerValue_Interface, 0, &ok);  // src: GUESS (low)
     (nodeTable->lights)->unk38 = node9;
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return 0x768;
 }

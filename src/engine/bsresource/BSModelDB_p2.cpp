@@ -4,7 +4,7 @@
 #include "types/BSModelDB.h"
 #include "types/Struct_140ec9c20.h"
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 constexpr unsigned kModelTag = 0xD;  // allocation tag
@@ -105,12 +105,12 @@ int BSModelDB::Demand_140fc8fe0(const char* name, void* model__p, void* argument
     SKD_FN(140fc8fe0);
     Model** model = (Model**)model__p;
     const Arguments* arguments = (const Arguments*)arguments__p;
-    unsigned previousTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = kModelTag;
+    unsigned previousTag = tls_memContext;
+    tls_memContext = kModelTag;
     bool usesQueue = ReturnFalse_cdbb0();
     int result = kNotFound;
     if (name && *name)
         result = usesQueue ? LoadThroughQueue(name, model, arguments) : LoadNow(name, model, arguments);
-    core1_tlsAllocTag = previousTag;
+    tls_memContext = previousTag;
     return result;
 }

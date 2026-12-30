@@ -17,7 +17,7 @@ extern "C" void* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
 extern "C" bool Actor_CalculateOffersServices(void* a);  // 140691930
 
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char console_tls600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 extern "C" bool sub_140337700(TESObjectREFR* self, Opaque_140337700_param1* param1, Opaque_140337700_param2* param2, double* result) {
     char* actor = 0;
@@ -30,7 +30,7 @@ extern "C" bool sub_140337700(TESObjectREFR* self, Opaque_140337700_param1* para
             *result = 1.0;
         }
     }
-    if (console_tls600) {
+    if (tls_systemOutput) {
         ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;
         if (fabs(*result) > 0.0001) {
             void* name = TESObjectREFR_GetBaseFullName(actor);

@@ -51,7 +51,7 @@ struct Struct_1411f30e0_sa {
 static_assert(sizeof(Struct_1411f30e0_sa) == 0x20, "Struct_1411f30e0_sa layout");
 }
 struct IAllocatorFunctor;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420d4038;
 extern "C" char DAT_1420d4020;
 extern "C" char* DAT_143350a00;
@@ -74,7 +74,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) { *slot = tag; }
+    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) { *slot = tag; }
     __forceinline ~TagScope() { *slot = old; }
 };
 
@@ -168,19 +168,18 @@ extern "C" void PathManagerImpl_Update(void* self, void* pool) throw(...);
 namespace {
 struct TagScope_1411f3950 {
     unsigned old;  // src: GUESS (medium) (saved previous tag value)
-    TagScope_1411f3950(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~TagScope_1411f3950() { core1_tlsAllocTag = old; }
+    TagScope_1411f3950(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
+    ~TagScope_1411f3950() { tls_memContext = old; }
 };
 }
 extern "C" void PathManagerImpl_RequestPause(void* p);
 extern "C" __int64 PathManagerImpl_CancelCurrentPathsAndPause(__int64 a) throw(...);
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
 // module TLS +0x768: the allocation-tag word
 namespace {
 struct TagScope_1411f3c60 {
     unsigned* slot;  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
-    explicit TagScope_1411f3c60(unsigned tag /* src: GUESS (medium) */) : slot(&cellaudit_tls768), old(*slot) { *slot = tag; }
+    explicit TagScope_1411f3c60(unsigned tag /* src: GUESS (medium) */) : slot(&tls_memContext), old(*slot) { *slot = tag; }
     ~TagScope_1411f3c60() { *slot = old; }
 };
 }
@@ -242,20 +241,19 @@ void BSPathManager::Update(void* pool__p) {
 void BSPathManager::RequestPause() {
     SKD_FN(1411f39b0);
     Struct_1411f2e50* holder /* src: GUESS (low) */ = (Struct_1411f2e50*)this;
-    unsigned* allocTagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* allocTagSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *allocTagSlot;  // src: GUESS (high)
     *allocTagSlot = 0x4E;
     PathManagerImpl_RequestPause(holder->impl);
     *allocTagSlot = savedTag;
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1411f3c60 {
     unsigned int previous;
-    explicit AllocTagScope1411f3c60(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1411f3c60() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1411f3c60(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1411f3c60() { tls_memContext = previous; }
 };
 }
 

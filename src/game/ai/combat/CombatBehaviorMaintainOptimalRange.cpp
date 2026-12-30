@@ -70,7 +70,7 @@ struct Struct_1408c45b0_ctx1 {
 static_assert(sizeof(Struct_1408c45b0_ctx1) == 0xE0, "Struct_1408c45b0_ctx1 layout");
 }
 extern "C" unsigned int _tls_index;
-extern "C" __declspec(thread) void* combat_tls6a0;
+extern "C" __declspec(thread) void* tls_currentThread;
 extern "C" float DAT_1419675c0;
 extern "C" float DAT_141b5bdb0;
 extern "C" float DAT_141b5be28;

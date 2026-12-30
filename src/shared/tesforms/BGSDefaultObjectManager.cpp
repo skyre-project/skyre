@@ -48,7 +48,7 @@ struct Opaque_14031bad0_arg3;
 struct Opaque_14031bad0_arg4;
 extern "C" char DAT_14219d180[];
 extern "C" int DAT_14219deb8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)());  // 1415a7930
@@ -95,7 +95,7 @@ extern "C" void DestroyStaticEventSource_49bb0(void);  // 141749bb0
 // static
 BGSDefaultObjectManager* BGSDefaultObjectManager::func() {
     SKD_FN(1401c8530);
-    if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
             BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
@@ -278,7 +278,7 @@ BGSDefaultObjectManager* BGSDefaultObjectManager::DeletingDtor(unsigned int flag
 char* BGSDefaultObjectManager::GetStaticTable() {
     SKD_FN(14031c080);
     // Guard is initialised once per thread epoch; fast path returns when already constructed.
-    if (BGSDefaultObjectManager_GetStaticTable_guard <= boot_tls2a08)
+    if (BGSDefaultObjectManager_GetStaticTable_guard <= _Init_thread_epoch)
         return BGSDefaultObjectManager_GetStaticTable_static_data;
     crt_Init_thread_header(&BGSDefaultObjectManager_GetStaticTable_guard);
     if (BGSDefaultObjectManager_GetStaticTable_guard != -1)

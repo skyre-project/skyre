@@ -40,16 +40,16 @@ struct Struct_140394c50_v5 {
 static_assert(sizeof(Struct_140394c50_v5) == 0x10, "Struct_140394c50_v5 layout");
 }
 extern "C" void* BSSimpleList_TESQuest_RemoveAll(void* list, void* (*callback)(void*, long long), s64 userData);  // 1403955c0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -71,7 +71,7 @@ struct TagScope_1403945f0 {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope_1403945f0(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -113,14 +113,13 @@ extern "C" char DAT_1420de418[];
 extern "C" char DAT_1420de338[];
 extern "C" char DAT_1420de3d0[];
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 struct TagScope_140394c50 {
     unsigned old;
     TagScope_140394c50(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140394c50() { core1_tlsAllocTag = old; }
+    ~TagScope_140394c50() { tls_memContext = old; }
 };
 }
 extern "C" char* DAT_143230778;

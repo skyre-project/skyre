@@ -49,7 +49,7 @@ extern "C" void crt_NiFree(const char* a);  // 140eaca30
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 static __forceinline void* MMAlloc(unsigned long long size) {
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
@@ -137,8 +137,8 @@ long long ImageSpaceEffectMap::Setup(char* target__p /* src: GUESS (medium) */) 
         if (!targetChain) base = 0;
         int heightCount = base->heightCount;  // src: GUESS (low) -- second buffer count
         int widthCount = base->vertexRegisterCount - 1;  // src: GUESS (low) -- first buffer count
-        unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) -- saved TLS alloc tag
-        core1_tlsAllocTag = 0x21;
+        unsigned oldTag = tls_memContext;  // src: GUESS (medium) -- saved TLS alloc tag
+        tls_memContext = 0x21;
         MMFree(pass->vertexConstantGroup);
         MMFree(pass->pixelConstantGroup);
         if (widthCount > 0) {
@@ -149,7 +149,7 @@ long long ImageSpaceEffectMap::Setup(char* target__p /* src: GUESS (medium) */) 
             pass->pixelConstantGroup = MMAlloc(16ull * (unsigned long long)(long long)heightCount);
             pass->pixelConstantGroupSize = heightCount;
         }
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
         Struct_14153d860* slots = (Struct_14153d860*)this->effectParams.data;  // src: GUESS (medium) -- effect param slot array
         if (this->effectParams.freeIdx) {
             if (!slots->unk00) ++this->effectParams.size;

@@ -258,7 +258,7 @@ extern "C" char* DAT_1431df300;
 extern "C" unsigned* DAT_1431e7768;
 extern "C" u64 DAT_1431ec6c0;
 extern "C" float DAT_143275608;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct Vec3 {
@@ -756,7 +756,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
         if (Actor_IsInSittingSleepingState(actor, 0)) {
             actor->InitiateGetUpPackage();
         } else {
-            unsigned* tlsSlot = &core1_tlsAllocTag;
+            unsigned* tlsSlot = &tls_memContext;
             unsigned oldTag = *tlsSlot;
             *tlsSlot = 0x4E;
             void* mem = MemoryManager_Allocate_0b9f0(0x100);
@@ -819,7 +819,7 @@ void BGSProcedureDialogueActivateExecState::ProcessHigh(char** ctx /* src: GUESS
             if (Actor_IsInSittingSleepingState(actor, 0)) {
                 actor->InitiateGetUpPackage();
             } else if (BGSAIOperationsMeter_CheckAndLogPermissionForPathing(BGSAIOperationsMeter_pInstance)) {
-                unsigned* tlsSlot = &core1_tlsAllocTag;
+                unsigned* tlsSlot = &tls_memContext;
                 unsigned oldTag = *tlsSlot;
                 *tlsSlot = 0x4E;
                 void* mem = MemoryManager_Allocate_0b9f0(0x100);

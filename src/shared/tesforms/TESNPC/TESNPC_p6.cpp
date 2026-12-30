@@ -168,7 +168,7 @@ extern int DAT_1421a0590;
 extern char* DAT_1431e0458;
 extern MemoryManager DAT_14369a810;
 extern int DAT_14369ac98;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 Table* ScriptEventSourceHolder_ctor(Table* self);
 void* TESDataHandler_GetFormOfTypeAtIndex(char* a1, unsigned char a2, unsigned int a3);
@@ -373,7 +373,7 @@ unsigned short TESNPC::CopyFromTemplateForms(TESForm* templateForm /* src: GUESS
         return baseFlags;
 
     int formKey = ((Struct_1403c1e30_this*)this)[-1].formId;  // src: GUESS (low)
-    if (BookMenu_InitBook_guard > boot_tls2a08) {
+    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BookMenu_InitBook_guard);
         if (BookMenu_InitBook_guard == -1) {
             ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);

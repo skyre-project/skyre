@@ -483,10 +483,10 @@ namespace {
 struct TagScope_140496a80 {
     unsigned old;
     __forceinline TagScope_140496a80(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_140496a80() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_140496a80() { tls_memContext = old; }
 };
 }
 struct PackageLocation;
@@ -530,7 +530,7 @@ TESPackage* TESPackage::Construct() {
     }
     this->procedureType = 0xFFFFFFFFu;
     this->packData.packType = 0xFF;
-    if (bsa2_tlsFlag5d8 == 0) this->SetPackType(0x12);
+    if (tls_saveLoad == 0) this->SetPackType(0x12);
     if (TESDataHandler_IsFormIDCreated(g_pTESDataHandler, this->formID)) this->packData.packFlags &= 0xFFFFF7FFu;
     return this;
 }

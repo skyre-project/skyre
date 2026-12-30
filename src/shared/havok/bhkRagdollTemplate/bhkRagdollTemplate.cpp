@@ -73,16 +73,16 @@ struct TagScope {
     __forceinline ~TagScope() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // 140cde250
 namespace {
 struct TagScope_14109ded0 {
     unsigned old;
     __forceinline TagScope_14109ded0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_14109ded0() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_14109ded0() { tls_memContext = old; }
 };
 }
 extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self);

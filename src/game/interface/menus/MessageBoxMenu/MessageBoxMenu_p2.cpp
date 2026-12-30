@@ -78,7 +78,7 @@ struct TagScope_140963530 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_140963530(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

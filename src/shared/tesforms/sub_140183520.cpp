@@ -12,17 +12,17 @@ struct Struct_140183520_self {
 static_assert(sizeof(Struct_140183520_self) == 0x18, "Struct_140183520_self layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int BSTArray_PushBack_8fc50(void* array, void* value);  // 14018fc50
 
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

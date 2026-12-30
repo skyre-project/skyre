@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" long long NiTransformInterpolator_CopyMembers(NiTransformInterpolator* self, NiTransformInterpolator* pkDest, long long kCloning);  // 140f63370
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a5ca78[];
 extern "C" __m128 DAT_1420cf010;
 extern "C" MemoryManager DAT_14369a810;
@@ -25,11 +25,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

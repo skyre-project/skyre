@@ -155,11 +155,11 @@ extern "C" void* DAT_1432529a0;
 namespace {
 struct TagScope_1407ff6a0 {
     unsigned old;
-    __forceinline TagScope_1407ff6a0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1407ff6a0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1407ff6a0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

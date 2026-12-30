@@ -17,7 +17,7 @@ struct Struct_Base_descTable {
 };
 }
 extern "C" void* vtbl_1419a0218[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" void BSScript_NF_util_NativeFunctionBase_dtor(void* self);  // 1414aa340
 extern "C" void** BSScript_TypeTraits_Actor_QTypeInfo(void** slot, void* v);  // 1409fec20
@@ -26,7 +26,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     // Alloc tag is set for the scope and restored on exit.
-    TagScope(unsigned v /* src: GUESS (medium) */) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = v; }
+    TagScope(unsigned v /* src: GUESS (medium) */) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
     ~TagScope() { *slot = old; }
 };
 struct Slot {

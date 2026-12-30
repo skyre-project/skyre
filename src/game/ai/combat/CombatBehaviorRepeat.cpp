@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140870fc0_combatMgr) == 0x150, "Struct_140870fc0_com
 }
 extern "C" float DAT_14324430c;
 extern "C" uint32_t _tls_index;
-extern "C" __declspec(thread) char* tls_slot_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" void CombatBehaviorThread_Ascend(void* combatMgr /* src: GUESS (medium) */);
 extern "C" void CombatBehaviorThread_Descend(void* combatMgr /* src: GUESS (medium) */, void* arg /* src: GUESS (low) */);
 extern "C" void CombatBehaviorThread_SetStatus(void* combatMgr /* src: GUESS (medium) */, void* arg /* src: GUESS (low) */);

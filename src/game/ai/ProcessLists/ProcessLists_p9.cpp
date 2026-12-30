@@ -713,7 +713,7 @@ extern "C" char DAT_1431ecc98[];
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_14219e5f6;
 extern "C" char DAT_1417e16e8[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 // Release one reference (count at +0x28, destructor vfn +8 of the sub-object at +0x20).
 inline void releaseRef(TESObjectREFR* p) {
@@ -2308,7 +2308,7 @@ unsigned long ProcessLists::ProcessInitPackageLocationsQueue_14077d7b0() {
                 releaseRef(handleObj);
             continue;
         }
-        if (CombatPathManager_QueueRequest_guard > boot_tls2a08) {
+        if (CombatPathManager_QueueRequest_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&CombatPathManager_QueueRequest_guard);
             if (CombatPathManager_QueueRequest_guard == -1) {
                 sub_1411f2d90(CombatPathManager_QueueRequest_static_data);

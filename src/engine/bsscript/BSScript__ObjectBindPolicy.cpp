@@ -14,13 +14,13 @@
 #include "array_functor.h"  // BSTArrayAllocatorFunctorImage: stack image of a BSTArrayAllocatorFunctor
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (high) saved previous alloc tag
-    TagScope(unsigned tag /* src: GUESS (high) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = tag; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" MemoryManager DAT_14369a810;
@@ -203,8 +203,8 @@ __forceinline void FillPairs(PairTable* all, OwnTable* own, const Scripts& ownSc
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 
 }  // namespace

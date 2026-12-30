@@ -1,7 +1,7 @@
 // name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyExitWater,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::GetObjectType  // src: LE_MAP (?GetObjectType@?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UBEIXZ, matched by vtable slot 0x2 of ?$CombatPathT@V?$CombatPathRequestGeneric@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@)
 // Magic-static accessor: CombatPathT type key = hash("CombatPathRequestHover") ^ A ^ B(sub_140861130) ^ hash("CombatPathDestinationNone") ^ hash("CombatPathT"), nested init guards.
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" unsigned BSCRC32_Hash(const char* s);  // 140854f50
 extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy(void);  // 140861130
@@ -19,7 +19,7 @@ extern "C" unsigned DAT_14325556c;
 extern "C" unsigned sub_1408c1dd0(void) {
     try {
         // Thread-local init epoch; guards are re-run when a guard is behind it.
-        int* tlsEpoch = &boot_tls2a08;  // src: GUESS (medium)
+        int* tlsEpoch = &_Init_thread_epoch;  // src: GUESS (medium)
         if (CombatPathT_GetObjectType_c1dd0_guard > *tlsEpoch) {
             crt_Init_thread_header(&CombatPathT_GetObjectType_c1dd0_guard);
             if (CombatPathT_GetObjectType_c1dd0_guard == -1) {

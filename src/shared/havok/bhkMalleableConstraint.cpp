@@ -76,7 +76,7 @@ extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
 extern "C" char unk_14369a810[];
-extern "C" __declspec(thread) unsigned g_tls_tag768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_141090600 {
     unsigned* p;
@@ -167,13 +167,12 @@ bhkSerializable* bhkMalleableConstraint::GetOrCreateCInfo(bool* out /* src: GUES
     return this->serializable;
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope141090540 {
     unsigned int previous;
-    AllocTagScope141090540(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
-    ~AllocTagScope141090540() { core1_tlsAllocTag = previous; }
+    AllocTagScope141090540(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
+    ~AllocTagScope141090540() { tls_memContext = previous; }
 };
 // the object that starts 8 bytes before the serializable: only its virtual destructor is used
 struct ScrapObject141090540 {
@@ -242,7 +241,7 @@ bhkMalleableConstraint* bhkMalleableConstraint::DeletingDtor_141090960(unsigned 
 bhkMalleableConstraint* bhkMalleableConstraint::Create_141090600() {
     SKD_FN(141090600);
     TagScope_141090600 ts;  // src: GUESS (medium) restores the TLS tag on scope exit
-    ts.p = &g_tls_tag768;
+    ts.p = &tls_memContext;
     ts.old = *ts.p;
     *ts.p = 0x32;
     void** obj;  // src: GUESS (medium) allocated bhkMalleableConstraint, vptr at [0]
@@ -263,13 +262,12 @@ bhkMalleableConstraint* bhkMalleableConstraint::Create_141090600() {
     return (bhkMalleableConstraint*)obj;  // src: GUESS (low)
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope141090740 {
     unsigned int previous;
-    AllocTagScope141090740(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
-    ~AllocTagScope141090740() { core1_tlsAllocTag = previous; }
+    AllocTagScope141090740(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
+    ~AllocTagScope141090740() { tls_memContext = previous; }
 };
 // the new-expression of the function: memory from the MemoryManager singleton, then the constructor
 struct NewObject141090740 {

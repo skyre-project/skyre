@@ -325,8 +325,8 @@ char TESObjectREFR::InitAnimation() {
         if (target) {
             char hasState = IAnimationGraphManagerHolder_HasAnimationGraphManager(&static_cast<IAnimationGraphManagerHolder&>(*this));  // src: GUESS (medium) (result of sub_140552eb0 on +0x38 link)
             if (!hasState) {
-                unsigned prevAllocTag = core1_tlsAllocTag;  // src: GUESS (high) (saved and restored around the scrap build)
-                core1_tlsAllocTag = 0x3a;
+                unsigned prevAllocTag = tls_memContext;  // src: GUESS (high) (saved and restored around the scrap build)
+                tls_memContext = 0x3a;
                 unsigned long long scrap[3] = {0, 0, 0};  // one 0x18-byte scrap-array object ({?, data, n})
                 char arr[0x20];  // record-array base, counted in its first dword
                 BSTArrayBase_ctor(arr);
@@ -352,7 +352,7 @@ char TESObjectREFR::InitAnimation() {
                     *(unsigned*)arr = 0;
                 }
                 BSTArrayBase_dtor_e0ca0(arr);
-                core1_tlsAllocTag = prevAllocTag;
+                tls_memContext = prevAllocTag;
             }
             if (hasState) {
                 IAnimationGraphManagerHolder_SetAnimationGraphTargets_53bc0(&static_cast<IAnimationGraphManagerHolder&>(*this));

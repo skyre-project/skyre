@@ -15,7 +15,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 namespace {
 // Struct_140f5ed30_interpVtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f5ed30_interpVtbl {
@@ -208,8 +208,8 @@ namespace {
 // the memory tag held while the clone is made
 struct CloneTag_140f5e900 {
     unsigned old;
-    CloneTag_140f5e900(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~CloneTag_140f5e900() { core1_tlsAllocTag = old; }
+    CloneTag_140f5e900(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    ~CloneTag_140f5e900() { tls_memContext = old; }
 };
 // the clone as it is made: its memory block, then the base and the tables
 struct CloneNode_140f5e900 {

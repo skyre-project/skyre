@@ -11,8 +11,8 @@ struct BSLimbIKModifierUtility;
 struct BSSpeedSamplerDBManager;
 struct Opaque_1405498e0_cachedObjA;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" AnimationClipDataSingleton* AnimationClipDataSingleton_ctor(AnimationClipDataSingleton* self);  // 14053ebf0
@@ -74,11 +74,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -159,7 +159,7 @@ extern "C" void sub_1405498e0() {
     EmptyFunction_de4c0();
     hkbRagdollDriver_setPhysicsToAnimationScale(kFloat_69p99125);
 
-    if (InitMotionDrivenStatics_guard > boot_tls2a08) {
+    if (InitMotionDrivenStatics_guard > _Init_thread_epoch) {
         InitGuard ig(&InitMotionDrivenStatics_guard);
         if (InitMotionDrivenStatics_guard == -1) {
             {
@@ -173,7 +173,7 @@ extern "C" void sub_1405498e0() {
         }
     }
 
-    if (InitMotionDrivenStatics_guard_2 > boot_tls2a08) {
+    if (InitMotionDrivenStatics_guard_2 > _Init_thread_epoch) {
         InitGuard ig(&InitMotionDrivenStatics_guard_2);
         if (InitMotionDrivenStatics_guard_2 == -1) {
             {
@@ -187,7 +187,7 @@ extern "C" void sub_1405498e0() {
         }
     }
 
-    if (InitMotionDrivenStatics_guard_3 > boot_tls2a08) {
+    if (InitMotionDrivenStatics_guard_3 > _Init_thread_epoch) {
         InitGuard ig(&InitMotionDrivenStatics_guard_3);
         if (InitMotionDrivenStatics_guard_3 == -1) {
             {

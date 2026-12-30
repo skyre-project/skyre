@@ -230,7 +230,7 @@ static_assert(sizeof(Struct_140be8f30_v7) == 0x18, "Struct_140be8f30_v7 layout")
 struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned sub_140be93f0(AnimationFileManagerSingleton* self, int* key, unsigned flag);
 extern "C" unsigned HeapSiftUp(void* arr, unsigned idx);  // 140beb8e0
@@ -285,8 +285,8 @@ extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned n);  // 140ce
 namespace {
 struct TagScope_140be94d0 {
     unsigned old;
-    __forceinline TagScope_140be94d0() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x3A; }
-    ~TagScope_140be94d0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_140be94d0() : old(tls_memContext) { tls_memContext = 0x3A; }
+    ~TagScope_140be94d0() { tls_memContext = old; }
 };
 struct Key12 {
     long long id;
@@ -652,7 +652,7 @@ bool AnimationFileManagerSingleton::ResolveAndLoadEntry(Struct_140be8cc0** objRe
 // sub_140be8f30: TLS-tagged find-or-insert of a 16-byte record into the array at a1+0x38, returns status from sub_140be93f0.
 unsigned AnimationFileManagerSingleton::FindOrAddEntry(int* keyTriple /* src: GUESS (low) */) {
     SKD_FN(140be8f30);
-    unsigned* tls = &core1_tlsAllocTag;
+    unsigned* tls = &tls_memContext;
     TagScope scope(tls);
     unsigned foundStatus = sub_140be93f0(this, keyTriple, 1);
     if (!foundStatus) {

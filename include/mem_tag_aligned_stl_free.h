@@ -3,13 +3,13 @@
 #include <stddef.h>
 
 // Per-thread "allocation tag" dword (retail: module .tls secrel 0x768).
-extern "C" __declspec(thread) unsigned h8_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 // Scope guard: save the tag, set a new value, restore on exit (gives the -2 EH frame).
 struct TagScope {
     unsigned saved;
-    __forceinline explicit TagScope(unsigned v) { saved = h8_tlsAllocTag; h8_tlsAllocTag = v; }
-    __forceinline ~TagScope() { h8_tlsAllocTag = saved; }
+    __forceinline explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
+    __forceinline ~TagScope() { tls_memContext = saved; }
 };
 
 // MemoryManager singleton (lazy once-init) + Allocate(size, align, aligned).

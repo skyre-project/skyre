@@ -63,15 +63,15 @@ extern "C" char DAT_1417e99b8[];
 extern "C" void ExtraLight_ctor(void*, long long);  // 1401809c0
 extern "C" void operator_delete_sized(void*, int);  // 1415a743c
 extern "C" char DAT_1417ea7f8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_142077090;
 extern "C" void* ExtraAttachedArrows3D_dtor_7b0d0(void* self, unsigned int count);  // 14017b0d0
 extern "C" unsigned int ExtraAttachedArrows3D_Add(char* self, __int64 aw2, BGSProjectile* aw3);  // 14018a010
 namespace {
 struct TagScope_140172460 {
     unsigned old;
-    __forceinline TagScope_140172460(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_140172460() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_140172460(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_140172460() { tls_memContext = old; }
 };
 
 struct LockScope {

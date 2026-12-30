@@ -12,7 +12,7 @@
 // Opaque_140a5e930_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a5e930_arg2;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419b01e0[];  // NativeFunction0<TESPackage,TESQuest*>
 extern "C" char vtbl_1419b02a0[];  // NativeFunction0<TESPackage,TESPackage const*>
 #include <stdint.h>
@@ -33,7 +33,7 @@ extern "C" void* Papyrus_Package_GetTemplate(BSScript__Internal__VirtualMachine*
 namespace {
 struct TagScope {
     unsigned old;
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 struct TypeRef {  // counted type record (count at +0, size 0x38) + spare slot
@@ -63,8 +63,8 @@ struct NF {
         *(const void**)d = vtbl_1419b01e0;
         ((NativeFunction0*)d)->stub = (void*)sub_140a5f3b0;
         TagScope s;  // src: GUESS (medium)
-        s.old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x14;
+        s.old = tls_memContext;
+        tls_memContext = 0x14;
         unsigned long long t;  // src: GUESS (medium)
         {
             TypeRef r;  // src: GUESS (medium)
@@ -93,10 +93,10 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, "GetTemplate", "Package", 0, 0);
         *(const void**)d = vtbl_1419b02a0;
         ((NativeFunction0*)d)->stub = (void*)Papyrus_Package_GetTemplate;
-        unsigned old = core1_tlsAllocTag;  // src: GUESS (medium)
-        core1_tlsAllocTag = 0x14;
+        unsigned old = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = 0x14;
         *(long long*)((NativeFunction0*)d)->_retType = *BSScript_TypeTraits_TESPackage_QTypeInfo(buf, (BSScript__IVirtualMachine*)*vm);
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -106,8 +106,8 @@ typedef void (*RegFn)(void*, void*);
 
 extern "C" unsigned sub_140a5e980(unsigned long long* vm /* src: GUESS (medium) */) {
     TagScope outer;  // src: GUESS (medium)
-    outer.old = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x19;
+    outer.old = tls_memContext;
+    tls_memContext = 0x19;
     NF* f = new NF(vm);  // src: GUESS (medium)
     REG(f);
     f = new NF(vm, 0);

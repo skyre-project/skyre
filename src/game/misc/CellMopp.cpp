@@ -110,7 +110,7 @@ namespace {
 struct NiTObjectArray;
 struct Struct_1403fa6a0_hfData;
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long bhkRigidBodyCinfo_ctor(char* self);  // 141055d90
 extern "C" char BSTaskletManager_CreateTaskGroup(char* self, void** out);  // 140ec39f0
 extern "C" unsigned char BSTaskletManager_OpenTaskGroup(char* a, char* b);  // 140ec3a30
@@ -206,8 +206,8 @@ static_assert(sizeof(BodyInfo) == 0x130 && offsetof(BodyInfo, motionType) == 0xF
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 const unsigned kShapeTag = 0x35, kBodyTag = 0x33;
 const unsigned kInBackground = 4;  // there is room for so many

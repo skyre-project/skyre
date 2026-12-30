@@ -42,7 +42,7 @@ typedef unsigned long long u64;
 extern "C" char DAT_141826cd0[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_func_0b9b0(void);  // 14010b9b0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned char ScrapHeap_IsHeapOf(char* a, char* b);  // 140cdfde0
@@ -112,7 +112,7 @@ void** bhkSerializable::Destruct() {
     (*(void**)this) = bhkSerializable_vftable;
     {
         // Tag word is swapped to 0x2F for the release and restored on both paths.
-        unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tlsSlot;  // src: GUESS (medium)
         *tlsSlot = 0x2F;
         try {

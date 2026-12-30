@@ -10,7 +10,7 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 }
 
 // sub_140638080  name: BGSSaveLoadScrapBuffer::AllocateBuffer  // src: FO4_PDB (BGSSaveLoadScrapBuffer::AllocateBuffer, grow rv6 G1)
@@ -20,7 +20,7 @@ unsigned long long* BGSSaveLoadScrapBuffer::AllocateBuffer(unsigned int allocSiz
     BGSSaveLoadScrapBuffer* owner /* src: GUESS (low) */ = this;
     try {
         owner->size = allocSize;
-        unsigned* tag = &g_tlsTag768;  // src: GUESS (medium)
+        unsigned* tag = &tls_memContext;  // src: GUESS (medium)
         unsigned previousTag = *tag;  // src: GUESS (medium)
         *tag = 0x5B;
         if (MemoryManager_Instance_uiinitFence != 2)

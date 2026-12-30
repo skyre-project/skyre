@@ -111,7 +111,7 @@ extern char vtbl_1419768f0[];
 extern char vtbl_141976920[];
 extern char vtbl_141976950[];
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern char* DAT_14331f570;
 extern char* DAT_14369b060;
@@ -265,8 +265,8 @@ HUDMenu* HUDMenu::Construct() {
     this->root.type = 0;
     this->wasSwimming = 0;
 
-    unsigned oldTag1 = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x46;
+    unsigned oldTag1 = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x46;
 
     IOManager_Pause(pIOManager);
 
@@ -451,8 +451,8 @@ HUDMenu* HUDMenu::Construct() {
         uiLastLocations = nullptr;
         FloatingQuestMarker_Init(item10);
 
-        unsigned oldTag2 = core1_tlsAllocTag;  // src: GUESS (medium)
-        core1_tlsAllocTag = 0x46;
+        unsigned oldTag2 = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = 0x46;
 
         HUDData* msg = ((UIMessageQueue*)g_pUIMessageQueue)->CreateUIMessageData((void**)&((InterfaceStrings*)g_pInterfaceStrings)->hudData.data);  // src: GUESS (medium)
         if (msg) {
@@ -460,7 +460,7 @@ HUDMenu* HUDMenu::Construct() {
             ((UIMessageQueue*)g_pUIMessageQueue)->AddMessage((char*)&((InterfaceStrings*)g_pInterfaceStrings)->hudMenu.data, 0, msg);
         }
 
-        core1_tlsAllocTag = oldTag2;
+        tls_memContext = oldTag2;
     }
 
     this->menuFlags = 0x18902;
@@ -469,7 +469,7 @@ HUDMenu* HUDMenu::Construct() {
     sub_14093c990(g_Main_ctor_ptr + 0x98, &static_cast<BSTEventSinkT<BSRemoteGamepadEvent>&>(*this));
     IOManager_Resume(pIOManager);
 
-    core1_tlsAllocTag = oldTag1;
+    tls_memContext = oldTag1;
     return this;
 }
 

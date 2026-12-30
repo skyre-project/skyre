@@ -74,15 +74,15 @@ static_assert(sizeof(Struct_140870ce0_target) == 0x150, "Struct_140870ce0_target
 extern "C" unsigned int _tls_index;
 extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
 namespace {
-// Struct_140870dd0_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140870dd0_tls6a0 {
+// Struct_140870dd0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140870dd0_currentThread {
     unsigned char _pad_0[0x150];
     unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
 };
-static_assert(sizeof(Struct_140870dd0_tls6a0) == 0x154, "Struct_140870dd0_tls6a0 layout");
+static_assert(sizeof(Struct_140870dd0_currentThread) == 0x154, "Struct_140870dd0_currentThread layout");
 }
 // CombatBehaviorThread in sub_140870dd0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-extern "C" __declspec(thread) char* tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 // Struct_140870e80_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140870e80_threadBlock {
@@ -208,10 +208,10 @@ void CombatBehaviorDynamicConditionalNode::Abort() {
     CombatBehaviorDynamicConditionalNode* node = this;
     CombatBehaviorThread* unk00 = (CombatBehaviorThread*)node->childThread;
     if (unk00->currentNode == nullptr) {
-        CombatBehaviorThread_Ascend(tls6a0);
+        CombatBehaviorThread_Ascend(tls_currentThread);
     } else {
         CombatBehaviorThread_Abort(unk00);
-        ((Struct_140870dd0_tls6a0*)tls6a0)->flags |= 1u;
+        ((Struct_140870dd0_currentThread*)tls_currentThread)->flags |= 1u;
     }
 }
 

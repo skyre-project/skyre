@@ -226,11 +226,11 @@ struct RefGuard_140866260 {
 }
 extern "C" NiNode* BSUtilities_GetObjectByName(NiAVObject* self, void* key, bool fallback);  // 140fddac0
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 }
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void PlayerCharacter_GetAutoAimActor(char* player, char** target);  // 140777b20
 namespace {
@@ -396,7 +396,7 @@ bool CombatUtilities::IsTargetWithinStrikeAngle(Actor* self, TESObjectREFR* refC
         float playerOffset = 0.0f;  // src: GUESS (medium)
         int playerIdx = 0;  // src: GUESS (medium)
         PlayerCharacter* playerRef = g_pPlayer;  // src: GUESS (medium)
-        if (StatsMenu_InitSkills_guard > boot_tls2a08) {
+        if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&StatsMenu_InitSkills_guard);
             if (StatsMenu_InitSkills_guard == -1) {
                 FixedStrings_ctor(g_FixedStrings);

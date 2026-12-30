@@ -12,7 +12,7 @@ extern "C" char DAT_1432563d0[];
 extern "C" char DAT_1432563d8[];
 extern "C" char DAT_1432563e0[];
 extern "C" int DAT_1432563e8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
 extern "C" int crt_atexit(void (*func)(void));
@@ -32,7 +32,7 @@ extern "C" __int64 ListenerSet_Remove_26df0(__int64 self, __int64 listener);
 // static
 long long* ItemCrafted::GetEventSource() {
     SKD_FN(140924920);
-    if (ItemCrafted_GetEventSource_guard > boot_tls2a08) {
+    if (ItemCrafted_GetEventSource_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ItemCrafted_GetEventSource_guard);
         if (ItemCrafted_GetEventSource_guard == -1) {
             try {

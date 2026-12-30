@@ -14,7 +14,7 @@ extern "C" int  DAT_14369ac98;
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // +0x768 (canonical shared name)
+extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 
 namespace {
 // intrusive refcount at +8 of the object, last ref -> vtable slot 1

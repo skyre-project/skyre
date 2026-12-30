@@ -27,7 +27,7 @@ extern "C" BSTriShape* BSTriShape_ctor_f2250(void* self);  // 140ef2250
 extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);  // 140efc040
 extern "C" __declspec(dllimport) int* _errno();
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a4a408[];
 extern "C" void* DAT_14331d7c0;
 extern "C" MemoryManager DAT_14369a810;
@@ -37,7 +37,7 @@ struct TagScope {
     unsigned* p;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = tag;
     }

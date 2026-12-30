@@ -1,6 +1,6 @@
 // Shared helper types for the lstr1 header (localized-string reader closure).
 #pragma once
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long BSFixedString_Release(char** p);  // 140eb1100: BSFixedString release
 extern "C" char** BSFixedString_assign_b11e0(char** dst, char** src);  // 140eb11e0: BSFixedString assign
 extern "C" void sub_14020e710(void* elem);                        // path element ctor

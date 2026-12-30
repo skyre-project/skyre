@@ -285,7 +285,7 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Open() {
         if (status == 0) {
             self->fileSize = (unsigned)fileSize;
             if (self->flags & 2) {
-                unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+                unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
                 TagP outerTag(tagSlot, 0xA);  // src: GUESS (medium)
                 unsigned long long bufSize;  // src: GUESS (medium)
                 Hdr* hdr;  // src: GUESS (medium)

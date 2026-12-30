@@ -15,7 +15,7 @@ void crt_Init_thread_footer(int* guard);  // _Init_thread_footer
 // retail's thread-safe static null sentinel (shared with sub_140ee3840): object DAT_14331c4d8, guard DAT_14331c4e0
 extern char DAT_14331c4d8[];
 extern int DAT_14331c4e0;
-extern "C" __declspec(thread) int boot_tls2a08;  // CRT _Init_thread_epoch
+extern "C" __declspec(thread) int _Init_thread_epoch;
 }
 
 namespace {
@@ -45,7 +45,7 @@ extern "C" unsigned sub_140ee3540(Arr16* arr /* src: GUESS (medium) */, unsigned
                 if (i >= arr->cap) NiTArray_NiPointer_NiTNewInterface_SetSize(arr, i + arr->grow);
                 NiTArray_NiPointer_NiTNewInterface_SetAt(arr, i, &hold.p);
             } else {
-                if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard > boot_tls2a08) {
+                if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
                     if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard == -1) {
                         *(Obj**)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp = 0;

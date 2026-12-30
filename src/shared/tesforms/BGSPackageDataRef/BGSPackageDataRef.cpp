@@ -147,15 +147,15 @@ extern "C" void PackageTarget_SetTargType(char* a, unsigned int b);  // 1404a5bd
 extern "C" void PackageTarget_SetTargReferenceHandle(char* a, char* b);  // 1404a5c90
 extern "C" bool sub_140449940(float* self, long long* a2, float baseRadius);
 extern "C" float dword_1420A0280;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

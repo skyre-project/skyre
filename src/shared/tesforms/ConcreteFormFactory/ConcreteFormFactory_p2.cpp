@@ -254,7 +254,7 @@ struct BGSSceneObj : MidScene {
         : MidScene(), a0(), a1(), a2(), a3(), a4() {
         f98 = 0;
         TESCondition_ctor(fa8);
-        volatile unsigned* slot = &core1_tlsAllocTag;  // src: GUESS (medium)
+        volatile unsigned* slot = &tls_memContext;  // src: GUESS (medium)
         unsigned old = *slot;  // src: GUESS (medium)
         ((Struct_a4_this*)this)->unk1A = 0x7a;
         fa0 = 0;

@@ -99,8 +99,8 @@ extern "C" long long sub_1402ce040(long long owner, long long outArr);
 namespace {
 struct TagScope_1402c1720 {
     unsigned old;
-    __forceinline TagScope_1402c1720(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1402c1720() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1402c1720(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1402c1720() { tls_memContext = old; }
 };
 }
 extern "C" void ForEachReferenceInRadius(void* obj, void* args);  // 1402cee30
@@ -283,7 +283,7 @@ void TESObjectCELL::ProcessCellReferences() {
 // Note: header offset 0x120 is worldSpace, not a lock, so the raw offset is kept.
 unsigned TESObjectCELL::sub_1402c1720(long long arg /* src: GUESS (low) */) {
     SKD_FN(1402c1720);
-    unsigned saved = core1_tlsAllocTag;  // src: GUESS (medium) (alloc tag to restore on exit)
+    unsigned saved = tls_memContext;  // src: GUESS (medium) (alloc tag to restore on exit)
     TagScope_1402c1720 guard(0x63);  // src: GUESS (medium) (sets alloc tag for the locked section)
     volatile long* recLock = (volatile long*)&this->spinLock;  // src: GUESS (medium) (recursive lock word: owner id, count)
     BSRecursiveLock_Lock((unsigned*)recLock, 0);

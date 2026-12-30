@@ -749,8 +749,8 @@ void TESTopicInfo::NotifyTopicInfoChanged(int mode /* src: GUESS (low) */, Opaqu
             long long manager = (long long)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
             sub_1403f5960(manager, formId, &topic, mode != 0, &taskCb);  // src: GUESS (low)
         } else {
-            unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (high)
-            core1_tlsAllocTag = 0x5a;
+            unsigned savedTlsTag = tls_memContext;  // src: GUESS (high)
+            tls_memContext = 0x5a;
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void** taskCb = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
             if (taskCb != 0) {
@@ -778,7 +778,7 @@ void TESTopicInfo::NotifyTopicInfoChanged(int mode /* src: GUESS (low) */, Opaqu
             RelRef((TESObjectREFR*)rec.topic);
             RelNiRef(rec.cb);
             RelNiRef((void**)callbackRef);
-            core1_tlsAllocTag = savedTlsTag;
+            tls_memContext = savedTlsTag;
         }
         if ((*(unsigned char*)&this->data.flags >> 4 & 1) == 0) {
             *(unsigned char*)&this->saidOnce = 1;

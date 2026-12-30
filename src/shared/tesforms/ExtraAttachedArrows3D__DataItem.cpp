@@ -25,12 +25,12 @@ extern "C" void TaskQueueInterface_QueueNodeDetach(void* a, BSFadeNode* obj);  /
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void* DAT_143242650;
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct TagScope {
     unsigned* slot;
     unsigned old;
     TagScope() {
-        slot = &g_tlsTag768;
+        slot = &tls_memContext;
         old = *slot;
         *slot = 0x61;
     }

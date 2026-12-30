@@ -68,7 +68,7 @@ struct TagScope {
 };
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 #include <stdint.h>
 #include "global_names.h"
@@ -98,7 +98,7 @@ extern "C" char DAT_1420b3358[];
 extern "C" char DAT_1420b3354[];
 
 extern "C" void sub_14050a660(void** src /* src: GUESS (low) */, char* unusedArg /* src: GUESS (low) */, Struct_14050a660_srcInfo* srcInfo /* src: GUESS (medium) */, Struct_14050a660_outPtr* outPtr /* src: GUESS (medium) */) {
-    unsigned* t = &core1_tlsAllocTag;  // src: GUESS (medium) pointer to TLS alloc tag
+    unsigned* t = &tls_memContext;  // src: GUESS (medium) pointer to TLS alloc tag
     TagScope scope(t);  // src: GUESS (medium) RAII tag set to 0x57 for this call
     char niStream[56];  // src: GUESS (medium) BSResourceNiBinaryStream temp, dtor'd at end
     Struct_14050a660_obj* result;  // src: GUESS (medium) published object or null

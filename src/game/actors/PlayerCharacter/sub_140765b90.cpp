@@ -41,7 +41,7 @@ struct SFunc {  // retail BSTArrayAllocatorFunctor pair: {vtable, array} (was an
 }
 
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct LockGuard {
@@ -81,7 +81,7 @@ extern "C" char sub_140765b90(s64* owner /* src: GUESS (medium) */, unsigned ind
     }
     Struct_140765b90_table* table = (Struct_140765b90_table*)(*owner);  // src: GUESS (medium)
     if (table) {
-        unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
         unsigned oldTag = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x3A;
         {

@@ -164,7 +164,7 @@ __forceinline float F(char* p) { return *(float*)p; }
 __forceinline float maxss(float d, float s) { return d > s ? d : s; }
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431e7770;
 extern "C" long _InterlockedDecrement(volatile long*);
 namespace {
@@ -337,8 +337,8 @@ BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius::Construct_140447e00(vo
 // under alloc tag 0x73; radius/angle floats depend on the ref's base-form kind. Releases the ref (refcount at ref+0x28).
 char* BGSAIWorldLocationRefRadius::Clone() {
     SKD_FN(140447f40);
-    unsigned saved = core1_tlsAllocTag;  // src: GUESS (high) (saved TLS tag, restored at exit)
-    core1_tlsAllocTag = 0x73;
+    unsigned saved = tls_memContext;  // src: GUESS (high) (saved TLS tag, restored at exit)
+    tls_memContext = 0x73;
     Struct_140447f40_record* record = 0;  // src: GUESS (medium) (returned location-radius record)
     TESObjectREFR* ref = 0;  // src: GUESS (medium) (ref out-param of GetSmartPointer)
     unsigned formIdOut;  // src: GUESS (low) (out-param for TESObjectREFR::GetHandle)
@@ -372,7 +372,7 @@ char* BGSAIWorldLocationRefRadius::Clone() {
     // Release the ref: drop refcount and free through its vslot when it hits the low bits zero.
     if (ref && ((_InterlockedDecrement((volatile long*)&ref->_refCount)) & 0x3ff) == 0)
         static_cast<BSHandleRefObject&>(*ref).DeleteThis();
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
     return (char*)record;  // src: GUESS (low)
 }
 

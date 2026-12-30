@@ -65,14 +65,14 @@ extern "C" int DAT_14369ac98;
 extern "C" void NiKeyBasedInterpolator_RegisterStreamables();  // 140f6e5d0
 extern "C" void NiKeyBasedInterpolator_SaveBinary();  // 140f6e5e0
 extern "C" void NiQuatTransform_SaveBinary(void*, NiStream*);  // 140f60170
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a5cdc0[];
 extern "C" void** NiKeyBasedInterpolator_ctor(void** self);  // 140f6e9c0
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 // Local layout kept as-is: a global header of the same name would clash with it.
@@ -111,16 +111,16 @@ struct MemoryManager;
 namespace {
 struct TagScope_140f8cb50 {
     unsigned old;
-    TagScope_140f8cb50(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f8cb50() { core1_tlsAllocTag = old; }
+    TagScope_140f8cb50(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f8cb50() { tls_memContext = old; }
 };
 }
 // 140cde250
 namespace {
 struct TagScope_140f8d1c0 {
     unsigned old;  // src: GUESS (medium)
-    TagScope_140f8d1c0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }  // src: GUESS (medium)
-    ~TagScope_140f8d1c0() { core1_tlsAllocTag = old; }
+    TagScope_140f8d1c0(unsigned v) : old(tls_memContext) { tls_memContext = v; }  // src: GUESS (medium)
+    ~TagScope_140f8d1c0() { tls_memContext = old; }
 };
 }
 struct Opaque_140f8d090_a1;

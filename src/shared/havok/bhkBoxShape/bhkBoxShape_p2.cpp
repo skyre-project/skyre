@@ -32,15 +32,15 @@ static_assert(sizeof(Struct_1410895f0_desc) == 0x20, "Struct_1410895f0_desc layo
 // Opaque_1410895f0_mem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410895f0_mem;
 struct RefObj;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long DAT_14325a844;
 extern "C" RefObj* hkpBoxShape_ctor(void* mem, __m128* ext, float radius);  // 140b36fe0
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (high) -- saved previous TLS alloc tag
-    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct HkShapeMem {

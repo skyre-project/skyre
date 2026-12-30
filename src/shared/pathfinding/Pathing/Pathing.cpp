@@ -609,8 +609,8 @@ float Pathing::GetWaterHeight(void* location /* src: GUESS (medium) */) {
 unsigned int Pathing::GetPathingCell(float* location /* src: GUESS (high) */, long long* recordHandle /* src: GUESS (medium) */, long long* cellOut /* src: GUESS (medium) */) {
     SKD_FN(1404dad80);
     BSPathingCellManager* self /* src: GUESS (low) */ = (BSPathingCellManager*)this;
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
-    core1_tlsAllocTag = 0x4b;
+    unsigned savedTag = tls_memContext;  // src: GUESS (high)
+    tls_memContext = 0x4b;
     char found = 0;  // src: GUESS (medium)
     Struct_1404dad80_record* record = (Struct_1404dad80_record*)*recordHandle;  // src: GUESS (high)
     if (record) {
@@ -622,7 +622,7 @@ unsigned int Pathing::GetPathingCell(float* location /* src: GUESS (high) */, lo
             pair[1] = record->cellKey;
         found = Pathing_GetPathingCell_db240((long long)self - 0x18, pair, cellOut);
     }
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return (unsigned int)(unsigned char)(found);
 }
 

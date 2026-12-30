@@ -269,7 +269,7 @@ extern "C" int DAT_143337930;
 extern "C" int DAT_143337978;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct SphereParam {
@@ -553,7 +553,7 @@ void Explosion::InitHavok() {
             }
             cinfo.collisionFilterInfo = (systemGroup << 16) | 0x2D;
 
-            unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
             unsigned oldTag1 = *tlsSlot;  // src: GUESS (medium)
             *tlsSlot = 0x35;
 

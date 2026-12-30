@@ -6,15 +6,15 @@
 // singleton must exist because game code dereferences DAT_1431e0138 directly (e.g. sub_140600210 reads +0xA).
 // Retail's return value (whatever sub_1412b42f0 left in rax) is ignored by its only caller.
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431e0138;
 extern "C" char DAT_143351210[];
 extern "C" char* BSPlatform_BSBethesdaPlatform_ctor(char* self, unsigned char fromCK);  // 141251f60
 
 extern "C" void sub_141251ea0(unsigned char fromCK) {
-    unsigned saved = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x12;
+    unsigned saved = tls_memContext;
+    tls_memContext = 0x12;
     if (!g_pBSPlatform_BSBethesdaPlatform)
         g_pBSPlatform_BSBethesdaPlatform = BSPlatform_BSBethesdaPlatform_ctor(DAT_143351210, fromCK);
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
 }

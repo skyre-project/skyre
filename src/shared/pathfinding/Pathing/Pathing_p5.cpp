@@ -343,11 +343,11 @@ static_assert(sizeof(Struct_1404dafd0_unk3) == 0x18, "Struct_1404dafd0_unk3 layo
 namespace {
 struct TagScope_1404dafd0 {
     unsigned old;
-    __forceinline TagScope_1404dafd0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1404dafd0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1404dafd0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -370,7 +370,7 @@ struct TagScope_1404db170 {
     unsigned old;
     // Installs a TLS alloc tag for the call's duration and restores the previous one on exit.
     __forceinline TagScope_1404db170(unsigned tag) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = tag;
     }
@@ -533,7 +533,7 @@ bool Pathing::FindPointOnNavMesh(TESWorldSpace* auxA /* src: GUESS (low) */, TES
 long long Pathing::MakePathingLocation_1404d7630(long long outHandle /* src: GUESS (medium) */, float* pos /* src: GUESS (high) */) {
     SKD_FN(1404d7630);
     long long handle = 0;  // src: GUESS (medium) local handle released by RelGuard
-    unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium) thread-local alloc tag slot
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium) thread-local alloc tag slot
     unsigned savedTag = *tlsTag;  // src: GUESS (medium) restored after the lookup
     *tlsTag = 0x4B;  // tag used while the record is looked up
     int key[2] = {0, 0};  // src: GUESS (medium) lookup key

@@ -47,7 +47,7 @@ struct Struct_14045bf20_records {
 };
 static_assert(sizeof(Struct_14045bf20_records) == 0x18, "Struct_14045bf20_records layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" bool BSTArray_SetSize(char* list, unsigned newCount);  // 14045d540
@@ -115,7 +115,7 @@ struct Struct_14045c070_bucket {
 static_assert(sizeof(Struct_14045c070_bucket) == 0x18, "Struct_14045c070_bucket layout");
 }
 extern "C" int DAT_1431e7948;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" unsigned long long DAT_1431e77ac;
 extern "C" int DAT_1431e77b4;
 extern "C" char* DAT_1431e7940;
@@ -144,7 +144,7 @@ extern "C" char Actor_InitiateMountPackage(Actor* self, Actor* horse);  // 1406a
 void BGSProcedureBase::Load(TESFile* apFile /* name src: FO4_PDB */) {
     SKD_FN(14045ba80);
     // Tag the thread-local slot for the duration of the load, restored at the end.
-    unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned oldTag = *tlsSlot;  // src: GUESS (medium)
     *tlsSlot = 0x73;
 
@@ -403,7 +403,7 @@ long long* BGSProcedureBase::AllocateLocation(Struct_1404696e0* arContext /* nam
     long long cached = *arpLocation;  // src: GUESS (medium)
     if (cached) {
         u64* keyPtr = (u64*)((long long (*)(long long))(*(const IAIWorldLocation_vtbl**)cached)->QType)(cached);  // src: GUESS (low)
-        if (AIProcess_ProcessLand_High_guard > boot_tls2a08) {
+        if (AIProcess_ProcessLand_High_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&AIProcess_ProcessLand_High_guard);
             if (AIProcess_ProcessLand_High_guard == -1) {
                 memset(AIProcess_ProcessLand_High_static_data_2, 0, 0x1a0);

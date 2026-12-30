@@ -126,14 +126,14 @@ struct Pair128 {
 };
 }
 namespace {
-// Struct_1408d0ed0_tls_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d0ed0_tls_6a0 {
+// Struct_1408d0ed0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408d0ed0_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
-static_assert(sizeof(Struct_1408d0ed0_tls_6a0) == 0x160, "Struct_1408d0ed0_tls_6a0 layout");
+static_assert(sizeof(Struct_1408d0ed0_currentThread) == 0x160, "Struct_1408d0ed0_currentThread layout");
 }
-extern "C" __declspec(thread) char* tls_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" unsigned int Actor_GetCurrentVoiceState(char* obj /* src: GUESS (low) */);  // 1406d9250
 namespace {
 struct HandlePair {
@@ -449,7 +449,7 @@ void CombatController::ForceStance(unsigned char b) {
 // static
 bool CombatController::IsCurrentTargetInvalid() {
     SKD_FN(1408d0ed0);
-    Struct_140877130* ctx = (Struct_140877130*)*(char**)(((Struct_1408d0ed0_tls_6a0*)tls_6a0)->controller + 0x20);  // src: GUESS (medium)
+    Struct_140877130* ctx = (Struct_140877130*)*(char**)(((Struct_1408d0ed0_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
     char* target;  // src: GUESS (medium)  // object the context currently points at
     unsigned int handle;  // src: GUESS (medium)  // cached handle to the target
     if (ctx->cacheCount != 0) {

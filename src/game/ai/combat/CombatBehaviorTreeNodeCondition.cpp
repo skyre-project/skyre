@@ -10,7 +10,7 @@
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void* CombatBehaviorController_GetCurrentAttacker(void);  // 14086ec30
 extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (medium) */);  // 140872fa0
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_143255388[];
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -49,7 +49,7 @@ void CombatBehaviorTreeNodeCondition::Enter(Struct_1408b01e0* thread /* src: GUE
 void* CombatBehaviorTreeNodeCondition::GetType() {
     SKD_FN(1408b0f90);
     int* guard = (int*)(g_CombatBehaviorTreeNodeCondition_GetType_data + 8);  // src: GUESS (medium) (magic-static guard word)
-    if (*guard > boot_tls2a08) {
+    if (*guard > _Init_thread_epoch) {
         crt_Init_thread_header(guard);
         if (*guard == -1) {
             BSFixedString_ctor_b0f90(g_CombatBehaviorTreeNodeCondition_GetType_data, "CombatBehaviorTreeNodeCondition");

@@ -42,7 +42,7 @@ void BSTSmallArray_Push_73bc0(void*, void*, unsigned int);
 void CombatBehaviorController_QueueThread(void*, void*);
 }
 extern "C" bool sub_140872dd0(Struct_140872dd0* self /* src: GUESS (high) */) {
-    unsigned* allocTagSlot = &core1_tlsAllocTag;  // src: GUESS (high)
+    unsigned* allocTagSlot = &tls_memContext;  // src: GUESS (high)
     unsigned savedTag = *allocTagSlot;  // src: GUESS (high)
     *allocTagSlot = 0x74;
     CombatBehaviorTreeNodeObjectBase* target = (CombatBehaviorTreeNodeObjectBase*)self->currentNode;  // src: GUESS (medium)

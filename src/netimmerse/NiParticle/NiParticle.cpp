@@ -15,16 +15,16 @@
 // Opaque_140fae2e0_allocation: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fae2e0_allocation;
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope {
     unsigned old;  // src: GUESS (medium)
     explicit TagScope(unsigned v /* src: GUESS (medium) */) {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
     ~TagScope() {
-        cellaudit_tls768 = old;
+        tls_memContext = old;
     }
 };
 }
@@ -35,14 +35,13 @@ struct NiPSysModifierFloatCtlr;
 extern "C" char DAT_141a632d0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierFloatCtlr* self /* src: GUESS (low) */);  // 140fc0d30
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char DAT_141a63cd0[];
 // 140cde250
 namespace {
 struct TagScope_140faf2e0 {
     unsigned old;  // src: GUESS (low) (saved previous alloc tag)
-    TagScope_140faf2e0(unsigned v /* src: GUESS (low) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140faf2e0() { core1_tlsAllocTag = old; }
+    TagScope_140faf2e0(unsigned v /* src: GUESS (low) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140faf2e0() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_141a66460[];
@@ -50,8 +49,8 @@ extern "C" char DAT_141a66460[];
 namespace {
 struct TagScope_140fb75b0 {
     unsigned old;
-    TagScope_140fb75b0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140fb75b0() { core1_tlsAllocTag = old; }
+    TagScope_140fb75b0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140fb75b0() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_141a66800[];
@@ -59,8 +58,8 @@ extern "C" char DAT_141a66800[];
 namespace {
 struct TagScope_140fb8510 {
     unsigned old;
-    TagScope_140fb8510(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140fb8510() { core1_tlsAllocTag = old; }
+    TagScope_140fb8510(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140fb8510() { tls_memContext = old; }
 };
 }
 

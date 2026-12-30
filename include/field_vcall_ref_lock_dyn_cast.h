@@ -8,7 +8,7 @@
 #define VF_(T, obj, off) ((T)(*(void**)(*(char**)(obj) + (off))))
 
 // canonical shared TLS alloc tag (+0x768). selectany so the whole-tree relink keeps one copy.
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 // dynamic_cast CRT routine (retail); never redeclare sub_1415a97da.
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da

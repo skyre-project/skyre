@@ -36,8 +36,8 @@ extern "C" void sub_140183cb0(Struct_140183cb0_dstList* dstList /* src: GUESS (m
         Struct_140183cb0_curNode* head = (Struct_140183cb0_curNode*)((long long*)dstList + 2);  // src: GUESS (medium) sentinel head of entry list
         {
             // Save the global alloc tag and switch to 0x61 while freeing the old entries.
-            unsigned savedTag = h5_tlsAllocTag;  // src: GUESS (medium)
-            h5_tlsAllocTag = 0x61;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x61;
             long long nextNode = dstList->nextNode;  // src: GUESS (medium)
             while (nextNode != 0) {
                 long long* nextLink = (long long*)(nextNode + 8);  // src: GUESS (medium)
@@ -51,15 +51,15 @@ extern "C" void sub_140183cb0(Struct_140183cb0_dstList* dstList /* src: GUESS (m
                 dstList->nextNode = nextNode;
             }
             head->storedItem = 0;
-            h5_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         }
         // Walk the source list and push each non-duplicate entry onto the destination.
         for (Struct_140183cb0_curNode* srcLink = (Struct_140183cb0_curNode*)(srcList + 2);  // src: GUESS (medium)
              srcLink != 0 && (srcLink->next != 0 || srcLink->storedItem != 0);
              srcLink = (Struct_140183cb0_curNode*)srcLink->next) {
             s64 entry = srcLink->storedItem;  // src: GUESS (medium)
-            unsigned savedTag = h5_tlsAllocTag;  // src: GUESS (medium)
-            h5_tlsAllocTag = 0x61;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x61;
             bool isDup = false;  // src: GUESS (medium)
             for (Struct_140183cb0_curNode* scan = head; scan != 0; scan = (Struct_140183cb0_curNode*)scan->next) {  // src: GUESS (medium)
                 if (scan->storedItem == entry) {
@@ -79,7 +79,7 @@ extern "C" void sub_140183cb0(Struct_140183cb0_dstList* dstList /* src: GUESS (m
                 }
                 head->storedItem = entry;
             }
-            h5_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         }
     }
 }

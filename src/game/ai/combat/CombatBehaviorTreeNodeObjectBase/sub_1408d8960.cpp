@@ -8,14 +8,12 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_a2a70(void);  // 1417a2a70
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
-namespace {
-extern "C" __declspec(thread) int boot_tls2a08;
-}
 
 extern "C" void* sub_1408d8960() {
     try {
-        if (CombatBehaviorTreeNodeObjectBase_GetType_d8960_guard <= boot_tls2a08)
+        if (CombatBehaviorTreeNodeObjectBase_GetType_d8960_guard <= _Init_thread_epoch)
             return CombatBehaviorTreeNodeObjectBase_GetType_d8960_static_data;
         crt_Init_thread_header(&CombatBehaviorTreeNodeObjectBase_GetType_d8960_guard);
         if (CombatBehaviorTreeNodeObjectBase_GetType_d8960_guard != -1)

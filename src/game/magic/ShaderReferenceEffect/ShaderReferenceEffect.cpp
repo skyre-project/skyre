@@ -412,7 +412,7 @@ __forceinline void relRef(char* off /* src: GUESS (high) */) {
 }
 }
 struct Obj140ccb320;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSSoundHandle_Play(int* self);  // 140cc95d0
 extern "C" void BSSoundHandle_SetObjectToFollow(int* p, NiNode* q);  // 140cc9bb0
@@ -422,7 +422,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -459,7 +459,7 @@ struct TagScope_1405de900 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1405de900(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -734,7 +734,7 @@ extern "C" void* DAT_14219d6a0;
 extern "C" unsigned char DAT_14219dde0;
 extern "C" int DAT_14219deb8;
 extern "C" volatile long DAT_14331c620;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct RefGuard_1405e1440 {
@@ -2074,7 +2074,7 @@ BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateEmitter(BSShaderProp
                 if (!shaderObj) {
                     goto label_35;
                 }
-                if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+                if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
                     if (Papyrus_ObjectReference_Say_guard == -1) {
                         BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);

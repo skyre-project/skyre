@@ -78,7 +78,7 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" int BSResource_GetStream(void* req, void* outStream);  // 140ece9b0
 extern "C" char* BSResource_FileID_ctor_d3d40(char* a, char* b, char* c);  // 140ed3d40
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int32_t DAT_1420cc938;
 extern "C" char* DAT_1420cc940;
 extern "C" uint32_t DAT_1420cc968;
@@ -179,7 +179,7 @@ namespace {
 struct InnerTagScope {
     unsigned old;
     __forceinline InnerTagScope(unsigned* s, unsigned tag) : old(*s) { *s = tag; }
-    __forceinline ~InnerTagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~InnerTagScope() { tls_memContext = old; }
 };
 }
 namespace {
@@ -217,11 +217,11 @@ namespace {
 struct TagScope {
     unsigned int oldTag;
     __forceinline TagScope(unsigned int tag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        oldTag = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 
@@ -253,14 +253,13 @@ extern "C" unsigned int DAT_14369a278;
 namespace {
 namespace {
 // sets the thread's allocation context for the length of a scope
-// the thread's allocation context, at TLS offset 0x768 (our name for it: cellaudit_tls768)
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
+// the thread's allocation context, at TLS offset 0x768 (our name for it: tls_memContext)
 struct AllocContextScope_140cdc3d0 {
     unsigned int saved;
-    explicit AllocContextScope_140cdc3d0(unsigned int context) : saved(cellaudit_tls768) {
-        cellaudit_tls768 = context;
+    explicit AllocContextScope_140cdc3d0(unsigned int context) : saved(tls_memContext) {
+        tls_memContext = context;
     }
-    ~AllocContextScope_140cdc3d0() { cellaudit_tls768 = saved; }
+    ~AllocContextScope_140cdc3d0() { tls_memContext = saved; }
 };
 
 // the stream object at this+0x10 as this function sees it; only slot 0A is called here, the slots before it are placeholders
@@ -286,7 +285,7 @@ public:
 // sub_140cdb780: locate, read, and parse audio stream data into sound descriptor
 bool BSXAudio2DataSrc::DoQueuedSyncOpen(uint32_t* reqIn) {
     SKD_FN(140cdb780);
-    unsigned* tlsTagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsTagSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsTagSlot;  // src: GUESS (medium)
     *tlsTagSlot = 0x2D;
 
@@ -472,13 +471,12 @@ BSXAudio2DataSrc* BSXAudio2DataSrc::DeletingDtor(unsigned int deleteFlags /* src
 }
 
 // sub_140cdc2e0  name: BSXAudio2DataSrc::StartReadFromStream  // src: LE_MAP (?StartReadFromStream@BSXAudio2DataSrc@@QAE_NAAUStreamPacket@1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-extern "C" __declspec(thread) unsigned int tls_alloc_tag;  // which part of the game allocates memory on this thread
 
 namespace {
 struct ReadTag {
     unsigned int saved;
-    ReadTag(unsigned int tag) : saved(tls_alloc_tag) { tls_alloc_tag = tag; }
-    ~ReadTag() { tls_alloc_tag = saved; }
+    ReadTag(unsigned int tag) : saved(tls_memContext) { tls_memContext = tag; }
+    ~ReadTag() { tls_memContext = saved; }
 };
 // the stream a sound is read from, as far as this function calls it
 struct SoundStreamView {

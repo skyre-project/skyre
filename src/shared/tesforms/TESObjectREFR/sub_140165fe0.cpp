@@ -15,7 +15,7 @@ extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" void BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(void* self, void* a, int b, Opaque_14017f180_callbackArg* c);
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 struct TagScope {
@@ -28,7 +28,7 @@ struct TagScope {
 
 // Runs under TLS tag 0x61; the lock lives at self+0x18 and the guarded lookup is keyed by 0xAD.
 extern "C" void sub_140165fe0(ExtraDataList* self /* src: GUESS (medium) */, int* flagPtr /* src: GUESS (low) */) {
-    TagScope tag(&core1_tlsAllocTag, 0x61);  // src: GUESS (medium)
+    TagScope tag(&tls_memContext, 0x61);  // src: GUESS (medium)
     char* lock = (char*)&self->_lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(lock);
     if (*flagPtr) {

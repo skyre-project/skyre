@@ -193,7 +193,7 @@ extern "C" float DAT_1420a1990;
 extern "C" float DAT_1420a57b0;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 struct HandleRec {       // retail [rsp+0x48]: {handle, pad, pointer}
     unsigned h;
@@ -300,12 +300,12 @@ __forceinline char CallCheck563180(void* a1, void* a2, float a3) {
 struct Actor;
 struct TESObjectREFR;
 namespace {
-// Struct_1408b89a0_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b89a0_ptr_tls6a0 {
+// Struct_1408b89a0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408b89a0_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;                       // 158  src: GUESS (low)
 };
-static_assert(sizeof(Struct_1408b89a0_ptr_tls6a0) == 0x160, "Struct_1408b89a0_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_1408b89a0_currentThread) == 0x160, "Struct_1408b89a0_currentThread layout");
 }
 extern "C" float CombatUtilities_GetAttackerTargetExtents(TESObjectREFR* p1, Actor* p2);  // 1408669a0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(const TESObjectREFR* a, const TESObjectREFR* b);  // 14086a730
@@ -516,12 +516,12 @@ struct Struct_1408b9200_unk18_el {
 static_assert(sizeof(Struct_1408b9200_unk18_el) == 0x30, "Struct_1408b9200_unk18_el layout");
 }
 namespace {
-// Struct_1408b9200_tls_slot_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b9200_tls_slot_6a0 {
+// Struct_1408b9200_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408b9200_currentThread {
     unsigned char _pad_0[0x158];
     unsigned char behaviorController[0x8];          // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
-static_assert(sizeof(Struct_1408b9200_tls_slot_6a0) == 0x160, "Struct_1408b9200_tls_slot_6a0 layout");
+static_assert(sizeof(Struct_1408b9200_currentThread) == 0x160, "Struct_1408b9200_currentThread layout");
 }
 namespace {
 // Struct_1408b9200_entry_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -568,7 +568,6 @@ extern "C" void BGSAttackData_GetAttackClipData(void* a1, void* a2, float* a3, v
 extern "C" void Actor_GetSex(char* a);  // 140675bc0
 extern "C" int sub_1406ca290(char* self);
 extern "C" __int64 sub_1406ca2f0(char* self, int key);
-extern "C" __declspec(thread) void* tls_slot_6a0;
 extern "C" float DAT_1417e2820;
 namespace {
 struct HandlePair_1408b9200 {
@@ -905,7 +904,7 @@ char* CombatBehaviorContextMelee::Construct_1408b7a60(CombatInventoryItem* attac
     self->weaponSpeedScale = 1.0f;
     self->aimController = 0;
 
-    Struct_1408b7a60_tlsSlot* tlsSlot = (Struct_1408b7a60_tlsSlot*)&ptr_tls6a0;  // src: GUESS (medium)
+    Struct_1408b7a60_tlsSlot* tlsSlot = (Struct_1408b7a60_tlsSlot*)&tls_currentThread;  // src: GUESS (medium)
     Struct_1408b7a60_combatCtl* combatCtl = (Struct_1408b7a60_combatCtl*)((Struct_1408b7a60_unk158*)tlsSlot->behaviorThread->unk158)->combatController;  // src: GUESS (high)
     HandleRec rec;
     Struct_1408b7a60_attacker* attacker;  // src: GUESS (medium)
@@ -1146,7 +1145,7 @@ bool CombatBehaviorContextMelee::CheckAttack(void* query__p) {
 bool CombatBehaviorContextMelee::CheckAttackRange() {
     SKD_FN(1408b89a0);
     float* radius /* src: GUESS (medium) */ = (float*)this;
-    CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_1408b89a0_unk158*)(((Struct_1408b89a0_ptr_tls6a0*)ptr_tls6a0)->controller))->threadContext;  // src: GUESS (medium)
+    CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_1408b89a0_unk158*)(((Struct_1408b89a0_currentThread*)tls_currentThread)->controller))->threadContext;  // src: GUESS (medium)
     HandleEntry attackerPair;  // src: GUESS (low)
     Actor* attackerActor;  // src: GUESS (low) [retyped attackerActor -> Actor: GUESS (confidence: medium), read off the code]
     unsigned attackerId;  // src: GUESS (medium)
@@ -1170,7 +1169,7 @@ bool CombatBehaviorContextMelee::CheckAttackRange() {
         attackerGuard.ptr = (char*)attackerActor;
     }
 
-    CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_1408b89a0_unk158*)(((Struct_1408b89a0_ptr_tls6a0*)ptr_tls6a0)->controller))->threadContext;  // src: GUESS (medium)
+    CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_1408b89a0_unk158*)(((Struct_1408b89a0_currentThread*)tls_currentThread)->controller))->threadContext;  // src: GUESS (medium)
     HandleEntry targetPair;  // src: GUESS (low)
     char* targetActor;  // src: GUESS (low)
     unsigned targetId;  // src: GUESS (medium)
@@ -1400,7 +1399,7 @@ void CombatBehaviorContextMelee::GatherAttackData() {
 void CombatBehaviorContextMelee::CalculateAnimationData() {
     SKD_FN(1408b9200);
     CellRefRecordEntry* self /* src: GUESS (medium) */ = (CellRefRecordEntry*)this;
-    Struct_1408bb920* tls_ctx = (Struct_1408bb920*)((Struct_1408b9200_unk158*)(*(uintptr_t*)((Struct_1408b9200_tls_slot_6a0*)tls_slot_6a0)->behaviorController))->combatController;  // src: GUESS (medium)
+    Struct_1408bb920* tls_ctx = (Struct_1408bb920*)((Struct_1408b9200_unk158*)(*(uintptr_t*)((Struct_1408b9200_currentThread*)tls_currentThread)->behaviorController))->combatController;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)
     Actor* ref;  // src: GUESS (medium) [retyped ref -> Actor: GUESS (confidence: medium), read off the code]
     if (tls_ctx->unkC8 != 0) {

@@ -43,7 +43,7 @@ struct Owner;
 struct Changes;
 struct Entry;
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char desc_1420dba80[];
 extern "C" char desc_1420e0118[];
 extern "C" MemoryManager DAT_14369a810;
@@ -84,7 +84,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

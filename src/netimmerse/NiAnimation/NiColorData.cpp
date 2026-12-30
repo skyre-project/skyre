@@ -102,14 +102,14 @@ struct SmartPtr {
     }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct NiObject;
 // 140edcbc0
 namespace {
 struct TagScope_140f621f0 {
     unsigned old;  // src: GUESS (medium)
-    TagScope_140f621f0(unsigned v /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f621f0() { core1_tlsAllocTag = old; }
+    TagScope_140f621f0(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f621f0() { tls_memContext = old; }
 };
 }
 

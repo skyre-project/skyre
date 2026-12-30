@@ -24,8 +24,8 @@ struct Struct_1402ef9e0_actorLink {
 static_assert(sizeof(Struct_1402ef9e0_actorLink) == 0x100, "Struct_1402ef9e0_actorLink layout");
 }
 extern "C" char* DAT_1431df300;
-extern "C" __declspec(thread) char* bsa44_tls5f0;
-extern "C" __declspec(thread) char* bsa44_tls5f8;
+extern "C" __declspec(thread) char* tls_backgroundLoading3D;
+extern "C" __declspec(thread) char* tls_backgroundLoadingRef;
 extern "C" void SetGlobal_e9770(bool);  // 1405e9770
 extern "C" bool ActorState_DoGetMoveModeBits(void*, int);  // 1406e1530
 extern "C" void BipedAnim_AttachBipedTorch(void*, TESObjectLIGH*, unsigned char);  // 14021b110
@@ -75,8 +75,8 @@ extern "C" void ExtraDataList_AddRoomLinkedRoomRef(void*, int*);  // 14016b520
 void TESObjectREFR::AttachTorch(TESObjectLIGH* arg /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1402ef9e0);
     char* root;  // src: GUESS (medium)
-    if (((char*)this) == bsa44_tls5f8) {
-        root = bsa44_tls5f0;
+    if (((char*)this) == tls_backgroundLoadingRef) {
+        root = tls_backgroundLoading3D;
     } else {
         char* t = ((char*)this->loadedData);
         if (!t) return;
@@ -110,8 +110,8 @@ void TESObjectREFR::AttachTorch(TESObjectLIGH* arg /* src: GUESS (low) */, unsig
         if (actorLink) {
             AIProcess_StartTorchSound(actorLink->currentProcess, actorLink);
             BSFadeNode* refRoot = 0;  // src: GUESS (medium)
-            if (((char*)this) == bsa44_tls5f8) {
-                refRoot = (BSFadeNode*)bsa44_tls5f0;
+            if (((char*)this) == tls_backgroundLoadingRef) {
+                refRoot = (BSFadeNode*)tls_backgroundLoading3D;
             } else {
                 char* t = ((char*)this->loadedData);
                 if (t) refRoot = (BSFadeNode*)(*(char**)((char*)t + 0x68));
@@ -132,8 +132,8 @@ void TESObjectREFR::AttachTorch(TESObjectLIGH* arg /* src: GUESS (low) */, unsig
 void TESObjectREFR::RemoveTorch(unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1402efc00);
     NiAVObject* root;  // src: GUESS (medium) -- 3D root resolved from TLS or loaded data
-    if (((char*)this) == bsa44_tls5f8) {
-        root = (NiAVObject*)bsa44_tls5f0;
+    if (((char*)this) == tls_backgroundLoadingRef) {
+        root = (NiAVObject*)tls_backgroundLoading3D;
     } else {
         LOADED_REF_DATA* t = this->loadedData;  // src: GUESS (medium)
         if (!t) return;

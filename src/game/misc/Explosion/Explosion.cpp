@@ -589,7 +589,7 @@ struct Explosion_1407e3d50 : ExplosionBase {
 };
 
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void Explosion_FreeChildNodes(void* self, int v);  // 1407e99a0
 extern "C" void ClearSinglyLinkedList_e9a20(void* self, int v);  // 1407e9a20
 extern "C" void NiPointer_Release_9adc0(void* self);  // 14019adc0
@@ -597,7 +597,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    TagScope() : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = 0x60; }
+    TagScope() : slot(&tls_memContext), old(tls_memContext) { *slot = 0x60; }
     ~TagScope() { *slot = old; }
 };
 }
@@ -614,11 +614,11 @@ namespace {
 
 struct TagScope_1407e45b0 {
     unsigned old;
-    __forceinline TagScope_1407e45b0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1407e45b0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1407e45b0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -702,7 +702,7 @@ struct TagScope_1407e5750 {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope_1407e5750(unsigned int tag /* src: GUESS (high) (alloc tag value set for the duration of Revert) */) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -769,7 +769,7 @@ extern "C" char DAT_14219f250[];
 extern "C" char DAT_14219f828[];
 extern "C" int DAT_1421a0590;
 extern "C" unsigned DAT_143230774;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" char PointInFrustum(float* v, void* obj, float w);  // 1402247e0
@@ -947,11 +947,11 @@ struct RefGuard_1407e86d0 {
 struct TagScope_1407e86d0 {
     unsigned oldTag;
     __forceinline TagScope_1407e86d0(unsigned tag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        oldTag = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1407e86d0() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 
@@ -1549,7 +1549,7 @@ __forceinline float DistanceTo(const Explosion* explosion, const TESObjectREFR* 
 }
 
 __forceinline Source* HitEvents() {
-    if (BookMenu_InitBook_guard > boot_tls2a08) {  // ScriptEventSourceHolder::GetSingleton
+    if (BookMenu_InitBook_guard > _Init_thread_epoch) {  // ScriptEventSourceHolder::GetSingleton
         crt_Init_thread_header(&BookMenu_InitBook_guard);
         if (BookMenu_InitBook_guard == -1) {
             ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);

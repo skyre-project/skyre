@@ -60,7 +60,7 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned g_tlsTag768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long NiAnimationKey_GuaranteeKeyAtStartAndEnd(long long, int, void*, void*, float, float);
 
 // sub_140f74e40  name: NiBoolData::LoadBinary  // src: FO4_PDB (NiBoolData::LoadBinary, vttail_end sim 0.81)
@@ -196,7 +196,7 @@ NiBoolData* NiBoolData::DeletingDtor(unsigned int deleteFlags /* src: GUESS (med
 // static
 NiBoolData* NiBoolData::CreateObject() {
     SKD_FN(140f750c0);
-    TagScope tag(&g_tlsTag768);
+    TagScope tag(&tls_memContext);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiBoolData* obj = (NiBoolData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)

@@ -358,11 +358,11 @@ namespace {
 struct TagScope_140553620 {
     unsigned old;
     __forceinline TagScope_140553620(unsigned tag /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140553620() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -968,8 +968,8 @@ unsigned char IAnimationGraphManagerHolder::SetGraphVariableBoolLocked(void* con
         unsigned char val = *valIn;  // src: GUESS (medium)
         unsigned char acc = 1;  // src: GUESS (medium)
         BSAnimationGraphManager* graph = owner;  // src: GUESS (high)
-        unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
-        core1_tlsAllocTag = 0x3a;  // alloc tag swapped in while the owner lock is held
+        unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = 0x3a;  // alloc tag swapped in while the owner lock is held
         void* guard[2];  // src: GUESS (medium)
         BSAutoLock_BSSpinLock_ctor(guard, (volatile unsigned long*)&graph->updateLock);
         for (unsigned i = 0; i < graph->graphs.size; ++i) {  // src: GUESS (high)
@@ -999,7 +999,7 @@ unsigned char IAnimationGraphManagerHolder::SetGraphVariableBoolLocked(void* con
                 }
             }
         }
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
         result = acc;
         BSFixedString_Release((clib::BSFixedString*)&key);
     }

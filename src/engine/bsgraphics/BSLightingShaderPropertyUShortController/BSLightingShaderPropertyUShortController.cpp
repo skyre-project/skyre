@@ -24,16 +24,16 @@ static_assert(sizeof(Struct_14157b3f0_node) == 0x10, "Struct_14157b3f0_node layo
 }
 extern "C" void NiFloatInterpController_LoadBinary(NiFloatInterpController*, NiStream*);  // 140f97ee0
 extern "C" void NiFloatInterpController_LinkObject(NiFloatInterpController* self, NiStream* stream) throw(...);  // 140f97ef0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" long long NiFloatInterpController_SaveBinary(NiFloatInterpController*, NiStream*);  // 140f97f10
@@ -51,11 +51,11 @@ namespace {
 
 struct TagScope_14157b090 {
     unsigned old;
-    __forceinline TagScope_14157b090(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14157b090(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14157b090() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -81,12 +81,11 @@ struct ControllerClone {
 }
 struct MemoryManager;
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope_14157b2e0 {
     unsigned* slot;
     unsigned old;
-    explicit TagScope_14157b2e0(unsigned v) : slot(&cellaudit_tls768), old(*slot) { *slot = v; }
+    explicit TagScope_14157b2e0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_14157b2e0() { *slot = old; }
 };
 }

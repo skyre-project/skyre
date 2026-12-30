@@ -109,16 +109,16 @@ extern "C" char DAT_141a5a5d0[];
 struct MemoryManager;
 struct NiObject;
 extern "C" char vtbl_141a5a5d0[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 // 0x28-byte object body; layout matches NiMorphData prefix (vtable, refcount, targets)
 struct Obj {
@@ -142,10 +142,10 @@ namespace {
 struct TagScope_140f81e50 {
     unsigned old;
     TagScope_140f81e50(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140f81e50() { core1_tlsAllocTag = old; }
+    ~TagScope_140f81e50() { tls_memContext = old; }
 };
 struct Obj_140f81e50 {
     char d[0x28];

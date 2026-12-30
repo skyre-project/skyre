@@ -50,7 +50,7 @@ extern "C" float DAT_1417e2820;
 extern "C" char* DAT_143230778;
 extern "C" char* DAT_14219e570;
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char tls_flag_600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 extern "C" bool sub_14035de50(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* unusedOut /* src: GUESS (low) */, unsigned* auiOffset /* name src: FO4_PDB */) {
     float distance = kFloat_Neg1;  // src: GUESS (low)
@@ -69,7 +69,7 @@ extern "C" bool sub_14035de50(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
     if (effectB)
         ProcessLists_FinishShaderEffect((ProcessLists*)ProcessLists_pInstance, target, (TESEffectShader*)effectB);
 
-    if (tls_flag_600 != 0) {
+    if (tls_systemOutput != 0) {
         typedef const char* (*GetNameFn)(char*);
         if (((GetNameFn)TESObjectREFR_GetBaseFullName)((char*)target)) {
             ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)

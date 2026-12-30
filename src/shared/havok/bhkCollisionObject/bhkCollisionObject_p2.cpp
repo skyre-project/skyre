@@ -28,7 +28,7 @@ struct Node1402fa190 {
     virtual void v1();
     virtual char* v2();
 };
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141828388[];
@@ -37,11 +37,11 @@ extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6add0(char* self /* s
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

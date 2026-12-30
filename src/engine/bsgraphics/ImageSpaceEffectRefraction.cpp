@@ -15,7 +15,7 @@ extern "C" char DAT_141b4a7b0[];
 extern "C" unsigned long long sub_1415550a0(char* a);
 extern "C" void ImageSpaceTexture_ClearTexture(char* handle);  // 1415550d0
 extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** refSlot);  // 141554ed0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, int n);  // 141553df0
@@ -183,7 +183,7 @@ long long ImageSpaceEffectRefraction::Setup(char* a2__p /* src: GUESS (medium) *
         ownerBase->isActive = 1;
         int altCount = ownerBase->altCount;  // src: GUESS (low)
         int bufCount = ownerBase->vertexRegisterCount - 1;  // src: GUESS (low)
-        unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x21;
         MMFree(target->vertexConstantGroup);

@@ -245,7 +245,7 @@ __forceinline void relB(char* p) {
         ((PolymorphicObject*)p)->DeletingDtor(1);
 }
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char* DAT_1431df208;
@@ -476,8 +476,8 @@ char ObstacleTaskData::AddOperation(Struct_1404cdfb0* key /* src: GUESS (high) *
 // (0x10/0x11, 0x20/0x21, 0x30, 0x40), storing "failed" at entry+0xc.  Finally calls sub_1404cabe0.
 unsigned int ObstacleTaskData::Process_1404d5d20() {
     SKD_FN(1404d5d20);
-    unsigned int savedTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x4f;
+    unsigned int savedTag = tls_memContext;
+    tls_memContext = 0x4f;
     if (BSNavmeshInfo_GetNavMesh((char*)this->info, (char**)&this->srcMesh)) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -555,7 +555,7 @@ unsigned int ObstacleTaskData::Process_1404d5d20() {
             *(uint32_t*)&((Struct_1404d5d20_unk40_el*)(*(void**)&this->operations))[q].hasFailed[0] = 1;
     }
     NavMeshObstacleManager_AddProcessedTask(NavMeshObstacleManager_pInstance, this);
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return savedTag;
 }
 

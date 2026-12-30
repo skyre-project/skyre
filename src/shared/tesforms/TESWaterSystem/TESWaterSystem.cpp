@@ -813,11 +813,11 @@ namespace {
 
 struct TagScope_1405299b0 {
     unsigned old;
-    __forceinline TagScope_1405299b0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1405299b0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1405299b0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1155,8 +1155,8 @@ char TESWaterSystem::AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, 
     if (!bUseWater_Water[0])
         return 0;
 
-    tagSave = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x24;
+    tagSave = tls_memContext;
+    tls_memContext = 0x24;
     lockGuard = 0;
     BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&this->lock);
 
@@ -1436,13 +1436,13 @@ L136:
             nm->unk38 = 0;
             nm->unk40 = 0;
             nm->unk48 = 0;
-            unsigned tg = core1_tlsAllocTag;
+            unsigned tg = tls_memContext;
             ((TESWaterNormals*)nm)->flags = 0;
             *(char**)&nm->unk18 = form;
             *(unsigned*)&((Struct_14052afb0_nm*)nm)->noiseScale = 0;
             *(char**)&nm->unk28 = (char*)mat;
             ((Struct_14052afb0_form_v*)form)->unk23C = 1;
-            core1_tlsAllocTag = tg;
+            tls_memContext = tg;
         }
         addrefN((char*)nm);
         pushRef((char*)&this->waterNormals, (char*)nm);
@@ -1636,7 +1636,7 @@ L246:
             }
         }
     }
-    core1_tlsAllocTag = tagSave;
+    tls_memContext = tagSave;
     return 1;
 }
 

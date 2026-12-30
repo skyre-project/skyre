@@ -281,7 +281,7 @@ namespace {
 struct TagScope_1402003a0 {
     unsigned* p;
     unsigned old;
-    TagScope_1402003a0(unsigned v) : p(&core1_tlsAllocTag), old(*p) { *p = v; }
+    TagScope_1402003a0(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
     ~TagScope_1402003a0() { *p = old; }
 };
 }
@@ -381,11 +381,11 @@ extern "C" BGSDecalNode* BGSDecalNode_ctor_03170(void* self, void* a, char b);  
 extern "C" void BGSDecalManager_InitializeSkinnedDecal(void* self, void* entry, void* parent, BSTriShape* v5);  // 140200700
 // 140200700
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct TagScope_1401ff3d0 {
     unsigned old;
-    TagScope_1401ff3d0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_1401ff3d0() { core1_tlsAllocTag = old; }
+    TagScope_1401ff3d0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1401ff3d0() { tls_memContext = old; }
 };
 struct MMAlloc {
     static void* operator new(size_t n) {

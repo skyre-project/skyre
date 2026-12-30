@@ -25,15 +25,15 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { cellaudit_tls768 = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

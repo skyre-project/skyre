@@ -144,7 +144,7 @@ namespace {
 struct TagScope_1414e7dd0 {
     unsigned* slot;  // src: GUESS (medium)
     unsigned old;    // src: GUESS (medium)
-    __forceinline TagScope_1414e7dd0(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope_1414e7dd0(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope_1414e7dd0() {

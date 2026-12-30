@@ -11,11 +11,11 @@ extern "C" __m128 DAT_1417f3db0;
 extern "C" float DAT_141a162e0;
 extern "C" float DAT_143272f64;
 extern "C" int DAT_143272f68;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c52cb0(const __m128* q, uint8_t* out) {
-    if (hkaSignedQuaternion_Pack24_guard > boot_tls2a08) {
+    if (hkaSignedQuaternion_Pack24_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&hkaSignedQuaternion_Pack24_guard);
         if (hkaSignedQuaternion_Pack24_guard == -1) {
             DAT_143272f64 = DAT_141a162e0;

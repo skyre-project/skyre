@@ -12,7 +12,7 @@ extern "C" void BSFixedString_Release_On_a26a0();  // 1417a26a0
 
 extern "C" char* DAT_1432554d8;
 extern "C" int DAT_1432554e0;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct InitGuard {

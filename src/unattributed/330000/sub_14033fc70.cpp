@@ -25,7 +25,7 @@ extern "C" char* DAT_143230778;
 extern "C" void* DAT_1431dfb70;
 extern "C" char DAT_141839b68[];
 
-extern "C" __declspec(thread) char tls_logflag_600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 extern "C" bool sub_14033fc70(TESObjectREFR* form /* src: GUESS (medium) */, Opaque_14033fc70_arg2* arg2 /* src: GUESS (low) */, Opaque_14033fc70_arg3* arg3 /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */) {
     TESForm* const self_ = form;
@@ -43,7 +43,7 @@ extern "C" bool sub_14033fc70(TESObjectREFR* form /* src: GUESS (medium) */, Opa
         }
     }
     // Debug log of the result when the thread-local log flag is set.
-    if (tls_logflag_600)
+    if (tls_systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_IsInFriendStateF, *(double*)outValue);
     return true;
 }

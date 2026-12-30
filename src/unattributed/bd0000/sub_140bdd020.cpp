@@ -30,7 +30,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void sub_141789060();
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1431e1108;
 extern "C" char DAT_1431e0de8[];
 extern "C" unsigned long long DAT_1431e0dec;
@@ -66,7 +66,7 @@ extern "C" void* sub_140bdd020(Struct_140bdd020_record* record /* src: GUESS (me
     Obj* factoryInst /* src: GUESS (medium) */ = nullptr;
 
     // Lazy one-time init of the factory table, guarded by a TLS-relative counter.
-    if (CreateFactoryInstanceFromRecord_guard > boot_tls2a08) {
+    if (CreateFactoryInstanceFromRecord_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&CreateFactoryInstanceFromRecord_guard);
         if (CreateFactoryInstanceFromRecord_guard == -1) {
             memset(CreateFactoryInstanceFromRecord_static_data_2, 0, 0x320);

@@ -94,7 +94,7 @@ extern "C" unsigned long long TESForm_GetFile(TESForm*, unsigned);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(int*, TESFile*);  // 1401e6d00
 extern "C" void* TESForm_GetFormByNumericID(int);  // 1401e5860
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420dbaf0[];
 extern "C" void* sub_1401edc30(char* p);
@@ -103,11 +103,11 @@ extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srctype, voi
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -136,15 +136,14 @@ struct AlternateTexture {
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 
 struct TagScope_1401ed430 {
     unsigned old;
     TagScope_1401ed430() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x65;
+        old = tls_memContext;
+        tls_memContext = 0x65;
     }
-    ~TagScope_1401ed430() { core1_tlsAllocTag = old; }
+    ~TagScope_1401ed430() { tls_memContext = old; }
 };
 }
 extern "C" {
@@ -206,7 +205,7 @@ namespace {
 struct TagScopePtr {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScopePtr(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScopePtr(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScopePtr() {
@@ -216,11 +215,11 @@ struct TagScopePtr {
 
 struct TagScopeVal {
     unsigned old;
-    __forceinline TagScopeVal(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScopeVal(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScopeVal() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

@@ -11,7 +11,7 @@ struct BSAudioManager;
 struct BSGameSound;
 struct Node;
 extern "C" long long DAT_143273930;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSGameSound_ReleaseNodeList(void* list);
 extern "C" char* sub_140cd4e70(void* a, void* b);
 extern "C" void* BSAudioMessageList_PopHead(void* list);
@@ -23,8 +23,8 @@ extern "C" void BSAudioManager_AddToCache(void* a, BSGameSound* b);
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x2c; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope() : old(tls_memContext) { tls_memContext = 0x2c; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

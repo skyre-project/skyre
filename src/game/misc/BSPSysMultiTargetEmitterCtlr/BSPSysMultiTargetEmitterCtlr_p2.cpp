@@ -24,7 +24,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a70b88[];
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope {
     unsigned* p;
@@ -131,7 +131,7 @@ void BSPSysMultiTargetEmitterCtlr::EmitParticles(float weight /* src: GUESS (low
 // static
 BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::Create() {
     SKD_FN(140ff5970);
-    TagScope ts(&cellaudit_tls768);
+    TagScope ts(&tls_memContext);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSPSysMultiTargetEmitterCtlr* obj = (BSPSysMultiTargetEmitterCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xa0, 0, false);  // src: GUESS (medium)

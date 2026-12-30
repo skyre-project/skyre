@@ -29,8 +29,8 @@ extern "C" unsigned char DAT_1420795b0, DAT_1420795c8;
 namespace {
 struct TagScope_14020dee0 {
     unsigned saved;
-    explicit TagScope_14020dee0(unsigned t) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope_14020dee0() { core1_tlsAllocTag = saved; }
+    explicit TagScope_14020dee0(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    ~TagScope_14020dee0() { tls_memContext = saved; }
 };
 }
 

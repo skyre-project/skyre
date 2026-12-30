@@ -266,7 +266,7 @@ constexpr unsigned kNegOne = 0xBF800000;  // -1.0f
 constexpr unsigned char kActorType = 0x3E;
 
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned DAT_14219e55c;
 extern "C" char* DAT_143230778;
 extern "C" char* DAT_1431df300;
@@ -861,7 +861,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         old = *p;
         *p = tag;
@@ -903,8 +903,8 @@ struct EntryObj {
 unsigned* InventoryChanges::RemoveItem(unsigned* outHandle, char* ref, char* item, int count, int reason, char* extraList, char* moveToRef, Opaque_14022da70_dropLoc* dropLoc, Opaque_14022da70_rotate* rotate) {
     SKD_FN(14022da70);
     InventoryChanges* changes = this;
-    const unsigned savedTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x62;
+    const unsigned savedTag = tls_memContext;
+    tls_memContext = 0x62;
     changes->changed = true;
 
     char* result = nullptr;  // NiPointer<TESObjectREFR>: the created/dropped reference
@@ -1685,7 +1685,7 @@ ReturnInvalid:
         RefRelease(result);
 
 Done:
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return outHandle;
 }
 

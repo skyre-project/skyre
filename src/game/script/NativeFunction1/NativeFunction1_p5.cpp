@@ -474,7 +474,7 @@ struct Variant_140a1a770 {
     __forceinline ~Variant_140a1a770();
 };
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 __forceinline Variant_140a1a770::~Variant_140a1a770() {
     BSScript_Variable_Cleanup((Variant*)this);
@@ -994,7 +994,7 @@ struct VarGuard_140a40800 {
 }
 extern "C" char DAT_1419ac100[];
 extern "C" void* vtbl_1419ac880[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Slot_140a54380 {
     unsigned long long q;
@@ -2710,7 +2710,7 @@ bool NativeFunction1::MarshallAndDispatch_Global_String(void* reserved /* src: G
     // Function pointer stored at this+0x50 receives the resolved value.
     (*(FunctionPointer<void(void*, unsigned int, void*, void*)>*)(&this->stub))(target, slot, 0, value);
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -2855,7 +2855,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSRefAlias_TESObjectREFR(int*
         res = false;
     }
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -2902,7 +2902,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSReferenceEffect(int* key /*
     }
 
     // one-time init guard for the static pair at DAT_143259160
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -3094,7 +3094,7 @@ char NativeFunction1::MarshallAndDispatch_Global_TESQuest(void* unusedArg /* src
     typedef void(__fastcall * CallbackFn)(void*, unsigned, void*, void*);
     (((CallbackFn)this->stub))(cbContext, cbParam, nullptr, cbArg4);
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -3127,7 +3127,7 @@ char NativeFunction1::MarshallAndDispatch_Global_Bool(void* arSelf /* name src: 
     typedef void(__fastcall * CallbackFn)(void*, unsigned, void*, bool);
     (((CallbackFn)this->stub))(arVM, auiStackID, nullptr, boolArg);
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -3465,7 +3465,7 @@ bool NativeFunction1::MarshallAndDispatch_140a2be10(void* arSelf /* name src: FO
     nativeFn(arVM, auiStackID, 0, arg0);
 
     // One-time initialisation guarded by a thread-local comparison
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -3504,7 +3504,7 @@ bool NativeFunction1::Run(void* arSelf /* name src: FO4_PDB */, void* arVM /* na
         }
     }
     (*(FunctionPointer<void(void*, unsigned, void*, int)>*)(&this->stub))(arVM, auiStackID, nullptr, intArg);
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -3598,7 +3598,7 @@ bool NativeFunction1::MarshallAndDispatch_Global_TESImageSpaceModifier(unsigned*
     typedef void (*Callback)(char*, unsigned, void*, void*);
     (((Callback)this->stub))(vm, stackId, nullptr, imageSpaceModifier);
     // inlined sub_1409f1e30: the function-static "None" Variable
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -3701,7 +3701,7 @@ unsigned int NativeFunction1::CallNativeMethod(int* arSelf /* name src: FO4_PDB 
         ok = false;
     }
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -3764,7 +3764,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSListForm_TESForm(void* objH
         nativeFn(vm, stackId, obj, form);
     else
         invoked = 0;
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -4074,7 +4074,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_TESForm(void* resolveCtx /* sr
         nativeCall(vm, stackId, selfObj, arg0Float);
     else
         callOk = 0;
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -4188,7 +4188,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_TESNPC(unsigned* arSelf /* nam
     else
         ok = false;
     // inlined sub_1409f1e30: the function-static "None" Variable
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -4405,7 +4405,7 @@ NativeFunction1* NativeFunction1::Construct_140a54380(const char* name /* src: G
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0(name, cls, false, 1);
     *(void**)this = vtbl_1419ac880;
     this->stub = ownerRef;
-    unsigned* allocTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* allocTag = &tls_memContext;  // src: GUESS (medium)
     Slot_140a54380 s;  // src: GUESS (low) scratch slot holding a type-5 tag
     s.q = 0;
     *(volatile unsigned*)&s = 5;

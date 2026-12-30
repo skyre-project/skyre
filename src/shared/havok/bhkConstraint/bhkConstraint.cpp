@@ -188,11 +188,11 @@ struct RefObj;
 
 struct TagScope_141091970 {
     unsigned old;
-    __forceinline TagScope_141091970(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_141091970(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_141091970() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -210,11 +210,11 @@ struct RefObj_141091a10;
 namespace {
 struct TagScope_141091a10 {
     unsigned old;
-    __forceinline TagScope_141091a10(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_141091a10(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_141091a10() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

@@ -3,7 +3,7 @@
 #pragma once
 #include <intrin.h>
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;   // retail TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;   // retail TLS +0x768
 
 struct MemoryManager; extern "C" MemoryManager DAT_14369a810;     // MemoryManager singleton
 extern "C" int  DAT_14369ac98;       // MemoryManager lazy-init state (2 = ready)
@@ -51,8 +51,8 @@ struct FormBase {
 // TLS alloc-tag scope (value form).
 struct TagScope {
     unsigned saved;
-    explicit TagScope(unsigned v) { saved = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
+    ~TagScope() { tls_memContext = saved; }
 };
 
 // Scrap-heap string buffer (EDID reads).

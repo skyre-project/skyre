@@ -52,13 +52,13 @@ struct TagScope_140650b50 {
     ~TagScope_140650b50() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_140650bb0 {
     unsigned saved;
-    __forceinline TagScope_140650bb0() : saved(core1_tlsAllocTag) { core1_tlsAllocTag = 0x4B; }
-    __forceinline ~TagScope_140650bb0() { core1_tlsAllocTag = saved; }
+    __forceinline TagScope_140650bb0() : saved(tls_memContext) { tls_memContext = 0x4B; }
+    __forceinline ~TagScope_140650bb0() { tls_memContext = saved; }
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

@@ -21,16 +21,16 @@ struct Struct_140309540_this {
 static_assert(sizeof(Struct_140309540_this) == 0x270, "Struct_140309540_this layout");
 }
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

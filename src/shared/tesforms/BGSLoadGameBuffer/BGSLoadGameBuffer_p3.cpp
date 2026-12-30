@@ -63,7 +63,7 @@ extern int DAT_1432542a8;  // its thread-safe-static guard
 extern char DAT_1420b96b0[];  // chain sentinel
 void* memset(void*, int, unsigned long long);
 }
-extern "C" __declspec(thread) void* core4_tlsCtx698;
+extern "C" __declspec(thread) void* tls_combatObjectSaveLoadManager;
 typedef void* (*CreateFn)(void*);
 typedef void (*ReadFn)(void*, void*);
 
@@ -89,7 +89,7 @@ CombatProjectileAimController* BGSLoadGameBuffer::ReadTaggedObject() {
         if ((tag & 1) != 0) {
             int id = 0;  // src: GUESS (high) (factory lookup key)
             BGSLoadGameBuffer_LoadDataEndian(this, &id, 4, 4);
-            Opaque_140855090_ctx* ctx = (Opaque_140855090_ctx*)core4_tlsCtx698;  // src: GUESS (medium) (load context passed to sub_140855790)
+            Opaque_140855090_ctx* ctx = (Opaque_140855090_ctx*)tls_combatObjectSaveLoadManager;  // src: GUESS (medium) (load context passed to sub_140855790)
             if (AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard > _Init_thread_epoch) {
                 _Init_thread_header(&AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard);
                 if (AutoRegisterCombatPathingRequestGeneric_ctor_d6380_guard == -1) {
@@ -123,7 +123,7 @@ CombatProjectileAimController* BGSLoadGameBuffer::ReadTaggedObject() {
             CombatObjectSaveLoadManager_SetObject(ctx, tag & 0xfffffffeu, obj);
             ((ReadFn)(*(const CombatProjectileAimController_vtbl**)obj)->LoadGame)(obj, this);  // class: GUESS (confidence: medium) (read, not recorded)
         } else {
-            return (CombatProjectileAimController*)BSTScatterTable_Lookup_55450(core4_tlsCtx698, tag);  // retail: edx = tag
+            return (CombatProjectileAimController*)BSTScatterTable_Lookup_55450(tls_combatObjectSaveLoadManager, tag);  // retail: edx = tag
         }
     }
     return obj;

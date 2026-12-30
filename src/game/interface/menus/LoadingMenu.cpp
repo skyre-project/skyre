@@ -156,15 +156,15 @@ struct LoadingMenuDtor : BaseMenu_14094cac0 {
 extern "C" char DAT_141978d40[];
 extern "C" char DAT_141978d88[];
 extern "C" char DAT_1418f4e60[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

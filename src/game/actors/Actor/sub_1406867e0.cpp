@@ -119,7 +119,7 @@ extern "C" int DAT_1431e7948;
 extern "C" char* DAT_143230530;
 extern "C" char* DAT_143230778;
 extern "C" float DAT_143275608;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -355,7 +355,7 @@ extern "C" void sub_1406867e0(Actor* pathActor /* src: GUESS (low) */, bool rest
                         Actor_WarpActorAndFollowers_845f0(pathActor, allocatedCoord, z, 0.0f, allocCell, allocWorld, 1, 0, 0);
                     }
                     u64* qTypePtr = ((unsigned long long* (*)(void*))(*(const IAIWorldLocation_vtbl**)allocatedLoc)->QType)(allocatedLoc);
-                    if (AIProcess_ProcessLand_High_guard > boot_tls2a08) {
+                    if (AIProcess_ProcessLand_High_guard > _Init_thread_epoch) {
                         crt_Init_thread_header(&AIProcess_ProcessLand_High_guard);
                         if (AIProcess_ProcessLand_High_guard == -1) {
                             crt_memset(AIProcess_ProcessLand_High_static_data_2, 0, 0x1A0);

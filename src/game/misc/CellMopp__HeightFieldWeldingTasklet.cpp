@@ -15,14 +15,14 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
 extern "C" void hkpMeshWeldingUtility_computeWeldingInfo(void* recordKey /* src: GUESS (low) */, void* obj /* src: GUESS (low) */, int kind /* src: GUESS (low) */, bool keepAlive /* src: GUESS (low) */, char flags /* src: GUESS (low) */) throw(...);  // 140b37940
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct TagScope {
     unsigned old;  // src: GUESS (low) (saved previous TLS tag)
     explicit TagScope(unsigned v /* src: GUESS (low) */) {
-        old = g_tlsTag_768;
-        g_tlsTag_768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { g_tlsTag_768 = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c

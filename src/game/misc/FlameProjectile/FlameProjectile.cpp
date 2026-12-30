@@ -176,7 +176,7 @@ extern "C" int DAT_14219e520;
 extern "C" unsigned DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct ActorRefGuard {
@@ -476,7 +476,7 @@ char FlameProjectile::RunTargetPick() {
     float targets[12];  // src: GUESS (medium) 3 spread targets + end point
     memset(targets, 0, sizeof(targets));
 
-    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
             MersenneTwister_ctor((char*)g_MersenneTwister);
@@ -534,7 +534,7 @@ char FlameProjectile::RunTargetPick() {
     }
 
     if (maxRange > 0.0f) {
-        if (StatsMenu_InitSkills_guard > boot_tls2a08) {
+        if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&StatsMenu_InitSkills_guard);
             if (StatsMenu_InitSkills_guard == -1) {
                 FixedStrings_ctor(g_FixedStrings);

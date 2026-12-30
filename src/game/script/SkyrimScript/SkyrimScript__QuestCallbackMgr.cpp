@@ -220,7 +220,7 @@ extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 extern "C" SkyrimVM* DAT_1421a36e0;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct RefObjGuard {
@@ -271,7 +271,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -366,7 +366,7 @@ struct TagScope_1409c6d30 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1409c6d30(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -575,7 +575,7 @@ struct TagScope_1409c66c0 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1409c66c0(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -748,11 +748,11 @@ namespace {
 
 struct TagScope_1409c7bc0 {
     unsigned old;
-    __forceinline TagScope_1409c7bc0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409c7bc0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409c7bc0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

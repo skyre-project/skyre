@@ -17,15 +17,15 @@ extern "C" void BSLightingShaderMaterial_CreateDefault() throw(...);
 extern "C" void* DAT_1432309d8;
 extern "C" char DAT_143698a00;
 extern "C" char DAT_143698a10[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned t) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void BSFadeNode_KillSDM(void);

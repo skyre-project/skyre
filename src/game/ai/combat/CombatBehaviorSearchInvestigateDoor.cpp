@@ -70,7 +70,7 @@ struct Struct_1408c8280_state {
 static_assert(sizeof(Struct_1408c8280_state) == 0x88, "Struct_1408c8280_state layout");
 }
 extern "C" unsigned _tls_index;
-extern "C" __declspec(thread) char* unk_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" float DAT_1417ed6a0;
 extern "C" float DAT_1418121c8;
 extern "C" float DAT_141814590;
@@ -180,7 +180,6 @@ extern "C" void Actor_FadeOut(char* a);  // 140691a40
 extern "C" Struct_14081f450* CombatGroup_InvestigatedSearchDoor(char* self, TESObjectREFR* ref);
 extern "C" Struct_14081f450* CombatGroup_FailedToInvestigateSearchDoor(char* self, TESObjectREFR* ref);  // 14081f470
 extern "C" float DAT_14324430c;
-extern "C" __declspec(thread) char* tls_6a0_tls6a0;
 namespace {
 
 __forceinline void ReleaseRef(char* obj /* src: GUESS (medium) */) {
@@ -387,11 +386,11 @@ void CombatBehaviorSearchInvestigateDoor::Update() {
             BSPointerHandleManagerInterface_GetSmartPointer(&self->searchDoorHandle, &handleRef.p);
             char* targetRef = handleRef.p;  // src: GUESS (medium)
             if (targetRef) {
-                Struct_1408c85a0_tlsState* tlsState = (Struct_1408c85a0_tlsState*)tls_6a0_tls6a0;  // src: GUESS (medium)
+                Struct_1408c85a0_tlsState* tlsState = (Struct_1408c85a0_tlsState*)tls_currentThread;  // src: GUESS (medium)
                 char* manager = (char*)(*(char***)((Struct_1408c85a0_unk158*)tlsState->controller)->context);  // src: GUESS (low)
                 CombatGroup_FailedToInvestigateSearchDoor(manager, (TESObjectREFR*)targetRef);
             }
-            Opaque_1408c85a0_tlsObj* tlsObj = (Opaque_1408c85a0_tlsObj*)tls_6a0_tls6a0;  // src: GUESS (medium)
+            Opaque_1408c85a0_tlsObj* tlsObj = (Opaque_1408c85a0_tlsObj*)tls_currentThread;  // src: GUESS (medium)
             ((void (*)(char*, bool))CombatBehaviorThread_SetStatus)((char*)tlsObj, true);
             CombatBehaviorThread_Ascend((char*)tlsObj);
         } else if ((unsigned)(taskState - 1) > 2) {
@@ -407,10 +406,10 @@ void CombatBehaviorSearchInvestigateDoor::Update() {
         BSPointerHandleManagerInterface_GetSmartPointer(&self->searchDoorHandle, &handleRef.p);
         char* targetRef = handleRef.p;  // src: GUESS (medium)
         if (targetRef) {
-            Struct_1408c85a0_tlsState* tlsState = (Struct_1408c85a0_tlsState*)tls_6a0_tls6a0;  // src: GUESS (medium)
+            Struct_1408c85a0_tlsState* tlsState = (Struct_1408c85a0_tlsState*)tls_currentThread;  // src: GUESS (medium)
             Struct_1408c85a0_mgrSlot* mgrSlot = (Struct_1408c85a0_mgrSlot*)*(char**)&((Struct_1408c85a0_unk158*)tlsState->controller)->context;  // src: GUESS (low)
             CombatGroup_InvestigatedSearchDoor((char*)mgrSlot->combatGroup, (TESObjectREFR*)targetRef);
-            Struct_1408c85a0* mgrSlot2 = (Struct_1408c85a0*)*(char**)(((Struct_1408c85a0_tlsState*)tls_6a0_tls6a0)->controller + 0x20);  // src: GUESS (low)
+            Struct_1408c85a0* mgrSlot2 = (Struct_1408c85a0*)*(char**)(((Struct_1408c85a0_tlsState*)tls_currentThread)->controller + 0x20);  // src: GUESS (low)
             char* target;  // src: GUESS (medium)
             unsigned handle;  // src: GUESS (medium)
             if ((unsigned int)mgrSlot2->unkC8 != 0) {
@@ -439,7 +438,7 @@ void CombatBehaviorSearchInvestigateDoor::Update() {
             self->searchDoorHandle = 0;
         } else {
             if (AITimer_fTimer - self->fadeTimer.startTime > self->fadeTimer.targetTime) {
-                CombatBehaviorThread_Ascend(tls_6a0_tls6a0);
+                CombatBehaviorThread_Ascend(tls_currentThread);
             }
         }
     }

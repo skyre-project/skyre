@@ -37,8 +37,8 @@ struct ScrapArray {
     uint32_t size;
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* DAT_1431df300;
 extern "C" int DAT_14219deb8;
 extern "C" char DAT_14219d180[];
@@ -77,7 +77,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -134,7 +134,7 @@ const unsigned kHarvested = 1 << 13;  // src: COMMONLIB (TESObjectREFR::RecordFl
 __forceinline char* SoundOfHarvest(TESProduceForm* produce) {
     if (produce->harvestSound) return (char*)produce->harvestSound;
     if (GetPickupSoundFromForm(produce->produceItem)) return (char*)GetPickupSoundFromForm(produce->produceItem);
-    if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {  // the default objects are made at their first use
+    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {  // the default objects are made at their first use
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
             BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);

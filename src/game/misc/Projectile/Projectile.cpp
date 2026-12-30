@@ -994,7 +994,7 @@ struct Projectile_1407f8a50 : RefrBase {
 };
 #pragma pack(pop)
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431a5720;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" TESDataHandler* DAT_14219ded8;
@@ -1013,8 +1013,8 @@ extern "C" bool TESDataHandler_GetClearingData(void* p);  // 1401c2280
 namespace {
 struct TagScope {
     unsigned saved;
-    explicit TagScope(unsigned tag) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    explicit TagScope(unsigned tag) : saved(tls_memContext) { tls_memContext = tag; }
+    ~TagScope() { tls_memContext = saved; }
 };
 
 // Drop one reference (count at +8); destroy through vtable slot 1 when it reaches zero.
@@ -1259,11 +1259,10 @@ extern "C" char DAT_141943120[];
 // sub_1407fbcf0: resets a large object's fields and refs, sets TLS tag 0x6d around the body, returns the previous tag word.
 struct Owner;
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag768;
 struct TagScope_1407fbcf0 {
     unsigned old;
-    explicit TagScope_1407fbcf0(unsigned v /* src: GUESS (medium) */) : old(g_tlsTag768) { g_tlsTag768 = v; }
-    ~TagScope_1407fbcf0() { g_tlsTag768 = old; }
+    explicit TagScope_1407fbcf0(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1407fbcf0() { tls_memContext = old; }
 };
 }
 extern "C" void BGSAudio_PlayOneShot_598c0(BGSSoundDescriptorForm* a, int b, void* c, BSFadeNode*);  // 1405598c0
@@ -1325,8 +1324,8 @@ struct Aabb {
 namespace {
 struct TagScope_1407fcf80 {
     unsigned old;
-    __forceinline TagScope_1407fcf80(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1407fcf80() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1407fcf80(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1407fcf80() { tls_memContext = old; }
 };
 }
 struct Actor;
@@ -1945,7 +1944,7 @@ void* Projectile::InitHavok_1407f9fc0() {
 
                     PhantomCinfo cinfo(filterInfo, (void*)shape->referencedObject);  // src: GUESS (medium)
 
-                    unsigned int* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+                    unsigned int* tlsSlot = &tls_memContext;  // src: GUESS (medium)
                     unsigned int oldTag = *tlsSlot;  // src: GUESS (medium)
                     *tlsSlot = 0x34;
 
@@ -3183,8 +3182,8 @@ namespace {
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 
 __forceinline void* Allocate(unsigned size) {

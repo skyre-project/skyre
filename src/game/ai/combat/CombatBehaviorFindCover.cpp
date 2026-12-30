@@ -157,7 +157,6 @@ extern "C" __int64 sub_1408d7270(void);
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char DAT_1420b9ee8[];
-extern "C" __declspec(thread) char* tls_6a0;
 namespace {
 
 struct RefObj_1408d3930 {
@@ -275,7 +274,7 @@ void CombatBehaviorFindCover::Update() {
                     }
 
                     if (state->path->state == 5) {  // src: GUESS (confidence: low) (read off the code: member Struct_1408d3930_rec*)
-                        Struct_140882010* tls = (Struct_140882010*)tls_6a0;  // src: GUESS (medium)
+                        Struct_140882010* tls = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium)
                         Struct_1408d3930_p1* tlsRoot = (Struct_1408d3930_p1*)tls->unk158;  // src: GUESS (low)
                         Struct_1408d3930_p2* procRoot = tlsRoot->procRoot;  // src: GUESS (low)
                         Struct_1408d3930* owner = (Struct_1408d3930*)procRoot->blackboard;  // src: GUESS (medium)
@@ -326,7 +325,7 @@ void CombatBehaviorFindCover::Update() {
 
     uint32_t kind = state->path->state;  // src: GUESS (medium)
     if (kind == 5) {
-        Struct_140882010* thread = (Struct_140882010*)tls_6a0;  // src: GUESS (medium)
+        Struct_140882010* thread = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium)
         ((void (*)(char* a, char* b))CombatBehaviorThread_SetStatus)((char*)thread, (char*)1);
         ((void (*)(char* a))CombatBehaviorThread_Ascend)((char*)thread);
     } else if (kind - 1 <= 2) {
@@ -339,7 +338,7 @@ void CombatBehaviorFindCover::Update() {
             *(uint32_t*)&state->checkDuration = 0x3E800000u;
         }
     } else {
-        ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_6a0);
+        ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_currentThread);
     }
 }
 

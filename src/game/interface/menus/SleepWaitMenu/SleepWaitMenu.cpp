@@ -108,7 +108,7 @@ extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
 extern "C" long long UIMessageQueue_HasMessage(void* self, void* key, int id);  // 14116e0d0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" double DAT_141839ea8;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420bb900;
@@ -144,11 +144,11 @@ struct GFxValue_140974e00 {
 struct TagScope {
     unsigned int oldTag;
     __forceinline TagScope(unsigned int tag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        oldTag = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 
@@ -156,16 +156,15 @@ struct TagScope {
 extern "C" long long SendUIMessage_6eb60(char* self, int a, unsigned char b);  // 14116eb60
 // 14116eb60
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 
 struct TagScope_1409753a0 {
     unsigned old;
     TagScope_1409753a0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
     ~TagScope_1409753a0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -173,10 +172,10 @@ namespace {
 struct TagScope_1409757b0 {
     unsigned old;
     explicit TagScope_1409757b0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1409757b0() { core1_tlsAllocTag = old; }
+    ~TagScope_1409757b0() { tls_memContext = old; }
 };
 }
 

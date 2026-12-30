@@ -110,7 +110,7 @@ struct Guard {
 namespace {
 struct Variant_140a2d100;
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct Variant_140a2d100 {
@@ -421,7 +421,7 @@ bool NativeFunction3::MarshallAndDispatch(void* unusedArg /* src: GUESS (low) */
     CallbackFn fn = (CallbackFn)this->stub;  // src: GUESS (medium)
     fn(target, callId, nullptr, objectRef, firstFloat, secondFloat);
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -660,7 +660,7 @@ unsigned int NativeFunction3::MarshallAndDispatch(int* scriptObj /* src: GUESS (
         ok = 0;
     }
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;

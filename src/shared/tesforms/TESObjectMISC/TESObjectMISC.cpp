@@ -61,7 +61,7 @@ extern "C" void TESObject_dtor_76980(void** a);  // 140276980
 extern "C" void BSFixedString_Release(clib::BSFixedString* str) throw(...);  // 140eb1100
 extern "C" void BGSKeywordForm_dtor_d8600(void** self) throw(...);  // 1401d8600
 extern "C" void BGSMessageIcon_dtor_d91a0(void** self) throw(...);  // 1401d91a0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BGSMessageIcon_LoadMessageIcon(char* a, char* rec);  // 1401d9240
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
@@ -164,8 +164,8 @@ namespace {
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 
 }  // namespace

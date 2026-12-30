@@ -115,7 +115,7 @@ struct TagScope {
 extern "C" void bhkConvexVerticesShape_ScaleVertices(void* self, float scale);  // 1410ae1d0
 extern "C" float DAT_141b5be28;
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1433378e4;
 extern "C" void** DAT_1420bce08;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
@@ -125,11 +125,11 @@ extern "C" char* hkpConvexVerticesShape_GetPlaneEquationsAddress(char* a);  // 1
 namespace {
 struct TagScope_1410ae460 {
     unsigned old;
-    __forceinline TagScope_1410ae460(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1410ae460(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410ae460() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -174,11 +174,11 @@ extern "C" __int64 hkpConvexVerticesShape_ctor_3a870(void* self, void* vertsIn, 
 namespace {
 struct TagScope_1410ae700 {
     unsigned old;
-    __forceinline TagScope_1410ae700(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1410ae700(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410ae700() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -252,10 +252,10 @@ namespace {
 struct TagScope_1410af300 {
     unsigned old;
     TagScope_1410af300(unsigned t) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }
-    ~TagScope_1410af300() { core1_tlsAllocTag = old; }
+    ~TagScope_1410af300() { tls_memContext = old; }
 };
 }
 
@@ -370,7 +370,7 @@ void* bhkConvexVerticesShape::GetCachedGeometry(bool* created /* src: GUESS (hig
 // sub_1410ae640: sets TLS tag 0x35 for scope; if a2, releases ptr at a1+0x18 via mgr/heap and clears it.
 void bhkConvexVerticesShape::ReleaseSerializedData(char release /* src: GUESS (medium) */) {
     SKD_FN(1410ae640);
-    TagScope_1410ae640 tag(&core1_tlsAllocTag, 0x35);  // src: GUESS (medium) RAII tag override for this scope
+    TagScope_1410ae640 tag(&tls_memContext, 0x35);  // src: GUESS (medium) RAII tag override for this scope
     if (release) {
         bhkSerializable* block = this->serializable;  // src: GUESS (medium) serialized ptr at +0x18, released below
         if (block) {

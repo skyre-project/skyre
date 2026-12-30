@@ -76,7 +76,7 @@ extern "C" long long BGSSceneAction_ResetActionData(long long* self);  // 1403ab
 extern "C" char DAT_141859580[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* vtbl_141859ac0[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_143275608;
 extern "C" void BGSSceneAction_Revert(char* a);
 struct TESForm;
@@ -248,7 +248,7 @@ BGSSceneActionTimer* BGSSceneActionTimer::Construct_1403ace30() {
     *(uint32_t*)&bytes->timerSeconds = 0;
     bytes->actorID = 0xFFFFFFFFu;
     // Save the thread-local tag around the field initialisation below.
-    volatile unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+    volatile unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsTag;  // src: GUESS (medium)
     *(uint16_t*)&bytes->scriptEndRun = 0;
     bytes->timer = 0;

@@ -47,7 +47,7 @@ struct Struct_141062510_obj {
 static_assert(sizeof(Struct_141062510_obj) == 0xA, "Struct_141062510_obj layout");
 }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*ctor)(void*), void (*dtor)(void*));  // 1415a7fc4
 extern "C" char* sub_141068be0(void* a);
 extern "C" long long SmartPointerRelease(char** objSlot);  // 141054e00
@@ -268,8 +268,8 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createS
     this->unkA0 = 0;
     this->keepScaledCharacterStep = 0;
     this->shrinkConvex = flag;
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x32;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x32;
     bhkCollisionFilter* filterCounter = bhkCollisionFilter_pInstance;  // src: GUESS (medium)
     unsigned groupId = (unsigned short)(filterCounter->nextSystemGroup + 1);  // src: GUESS (medium)
     filterCounter->nextSystemGroup = groupId;
@@ -332,7 +332,7 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createS
             hkReferencedObject_RemoveReference(oldRef);
         *(char**)&this->manager = stateMachine;
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return this;  // src: GUESS (low)
 }
 
@@ -349,8 +349,8 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createS
 unsigned bhkCharacterControllerCinfo::Init() {
     SKD_FN(1410629a0);
     Struct_1410629a0_self* self = (Struct_1410629a0_self*)this;
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium) previous alloc tag
-    core1_tlsAllocTag = 0x36;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium) previous alloc tag
+    tls_memContext = 0x36;
 
     if (self->shapeFlags[2])
         self->stepHeight = self->stepHeight;
@@ -666,6 +666,6 @@ unsigned bhkCharacterControllerCinfo::Init() {
             ((NiRefObject*)r)->DeleteThis();  // class: GUESS (confidence: medium) (read, not recorded)
     }
     hkRefCountedArray_ReleaseEntries(&f.sAlloc);
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return savedTag;
 }

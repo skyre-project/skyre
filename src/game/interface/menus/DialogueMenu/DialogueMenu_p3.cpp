@@ -48,15 +48,15 @@ extern "C" void SendHUDMessage_PushHUDMode(const void* modeName /* src: GUESS (m
 extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a /* src: GUESS (low) */);  // 140ce0cb0
 extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* handlerList /* src: GUESS (low) */, void* handler /* src: GUESS (low) */);  // 1403ccde0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium) (saved previous TLS tag)
     TagScope(unsigned v /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

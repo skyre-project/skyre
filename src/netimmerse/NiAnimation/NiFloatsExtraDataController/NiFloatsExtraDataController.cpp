@@ -31,12 +31,12 @@ extern "C" void NiExtraDataController_CopyMembers(void* self /* src: GUESS (high
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a59090[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned saved;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned t /* src: GUESS (medium) */) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = saved; }
+    __forceinline TagScope(unsigned t /* src: GUESS (medium) */) : saved(tls_memContext) { tls_memContext = t; }
+    __forceinline ~TagScope() { tls_memContext = saved; }
 };
 }
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100

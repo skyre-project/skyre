@@ -56,12 +56,12 @@ struct BGSEquipSlotObj : BaseForm {
 
 }
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
-extern "C" __declspec(thread) unsigned g_tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_14038f490 {
     unsigned old;
-    explicit TagScope_14038f490(unsigned v) : old(g_tls_tag_768) { g_tls_tag_768 = v; }
-    ~TagScope_14038f490() { g_tls_tag_768 = old; }
+    explicit TagScope_14038f490(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_14038f490() { tls_memContext = old; }
 };
 }
 struct MemoryManager;
@@ -76,16 +76,15 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
 // module TLS +0x768: the allocation-tag word
 namespace {
 struct TagScope_14038f7d0 {
     unsigned old;  // src: GUESS (medium) saved tag word
     TagScope_14038f7d0() {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = 0x65;
+        old = tls_memContext;
+        tls_memContext = 0x65;
     }
-    ~TagScope_14038f7d0() { cellaudit_tls768 = old; }
+    ~TagScope_14038f7d0() { tls_memContext = old; }
 };
 }
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int k);  // 140154440
@@ -99,7 +98,7 @@ namespace {
 struct TagScope_14038fb00 {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope_14038fb00(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope_14038fb00(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope_14038fb00() {

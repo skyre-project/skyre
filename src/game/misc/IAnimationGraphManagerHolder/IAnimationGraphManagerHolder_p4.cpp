@@ -8,7 +8,7 @@
 #include <stddef.h>
 #include <intrin.h>
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
@@ -55,11 +55,11 @@ struct Visitor {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -132,11 +132,11 @@ struct Visitor_1405557c0 {
 struct TagScope_1405557c0 {
     unsigned old;
     __forceinline TagScope_1405557c0(unsigned tag /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1405557c0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

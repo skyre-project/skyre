@@ -6,8 +6,8 @@
 #include "types/BGSSaveLoadGame.h"
 #include "types/ExtraDataList.h"
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned h4_tls670;
-extern "C" __declspec(thread) char h4_tls5d9;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
+extern "C" __declspec(thread) char tls_hotLoading;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" char* DAT_143230530;
 
@@ -38,7 +38,7 @@ void ExtraDataList::RemoveNonPersistentCellData() {
         case 1:
         case 2:
         case 0xaa:
-            keep = ((h4_tls670 >> 2) & 1) || h4_tls5d9;
+            keep = ((tls_threadSpecificFlags >> 2) & 1) || tls_hotLoading;
             break;
         default:
             keep = false;

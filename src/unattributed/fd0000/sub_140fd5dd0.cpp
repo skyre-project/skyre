@@ -24,10 +24,10 @@ struct Struct_140fd5dd0_target {
 };
 static_assert(sizeof(Struct_140fd5dd0_target) == 0x10, "Struct_140fd5dd0_target layout");
 }
-extern "C" __declspec(thread) bool bootO_tls9e5;
+extern "C" __declspec(thread) bool tls_textureDBForceRelease;
 
 extern "C" bool sub_140fd5dd0(Struct_140508860* self, Struct_140fd5dd0_handle* handle /* src: GUESS (medium) */) {
-    if (bootO_tls9e5) return true;
+    if (tls_textureDBForceRelease) return true;
     Struct_140fd5dd0_target* target = handle->refObject;  // src: GUESS (low) pointee of the smart pointer
     if (!target) return true;
     return target->refCount == 1;  // refcount at +0x8

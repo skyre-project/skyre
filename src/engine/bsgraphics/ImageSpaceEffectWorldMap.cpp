@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_14156a140_descr) == 0x20, "Struct_14156a140_descr la
 }
 extern "C" char DAT_141b4ae20[];
 extern "C" __int64 ImageSpaceEffect_dtor_53a30(ImageSpaceEffect* self);  // 141553a30
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420d91b0;
@@ -186,7 +186,7 @@ long long ImageSpaceEffectWorldMap::Setup(char* srcObj__p /* src: GUESS (low) */
         srcBase->isEnabled = 1;
         int bufM = srcBase->bufM;  // src: GUESS (low)
         int bufNm1 = srcBase->vsConstantCount - 1;  // src: GUESS (low)
-        unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x21;
         MMFree(passTarget->vertexConstantGroup);

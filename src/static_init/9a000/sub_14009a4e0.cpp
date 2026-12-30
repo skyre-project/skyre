@@ -4,7 +4,7 @@
 #include "types/INISettingCollection.h"
 #include <stdlib.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void** SettingT_INIPrefSettingCollection_InitCollection(void);  // 1401b5310
 extern "C" char desc_1420b5450[];
 extern "C" float DAT_1418a6e48;
@@ -14,8 +14,8 @@ extern "C" void dtor_141793a00(void);
 namespace {
 struct TagScope {
   unsigned old;
-  TagScope() { old = core1_tlsAllocTag; core1_tlsAllocTag = 0x66; }
-  ~TagScope() { core1_tlsAllocTag = old; }
+  TagScope() { old = tls_memContext; tls_memContext = 0x66; }
+  ~TagScope() { tls_memContext = old; }
 };
 }
 

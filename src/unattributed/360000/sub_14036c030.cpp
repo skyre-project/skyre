@@ -18,7 +18,7 @@ extern "C" char DAT_14183f130[];
 extern "C" char DAT_14183f140[];
 
 namespace {
-__forceinline bool tls_flag600() {
+__forceinline bool IsSystemOutput() {
     unsigned idx = g_tls_index;  // src: GUESS (medium) TLS slot index
     char* blk = *(char**)((char*)__readgsqword(0x58) + (unsigned long long)idx * 8);  // src: GUESS (medium) per-thread block
     return blk[0x600] != 0;
@@ -37,11 +37,11 @@ extern "C" bool sub_14036c030(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     BGSListForm* o = (BGSListForm*)(outPair[1]);  // src: GUESS (low)
     if (o->formType == 0x5b) {
         o->AddScriptAddedForm((TESForm*)outPair[0]);  // retail 0x14036c092: rdx = the 2nd out value ([rsp+0x50])
-        if (tls_flag600())
+        if (IsSystemOutput())
             ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, str_FormAdded);
         return true;
     }
-    if (tls_flag600()) {
+    if (IsSystemOutput()) {
         ConsoleLog* g = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low) log sink
         void* r = (void*)o->GetFormEditorID();  // src: GUESS (low) virtual result
         g->PrintLine(str_FormSIsNotAFormList, r);

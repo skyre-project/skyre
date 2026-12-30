@@ -175,7 +175,7 @@ struct RefRelease {
 }
 struct VObj;
 struct Provider;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);  // 1402e5ba0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
@@ -248,7 +248,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         old = *p;
         *p = tag;

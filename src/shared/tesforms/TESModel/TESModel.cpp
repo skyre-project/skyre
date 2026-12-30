@@ -178,8 +178,8 @@ extern char vtbl_1417faf50[];
 namespace {
 struct TagScope {
     unsigned saved;
-    TagScope(unsigned t) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    ~TagScope() { tls_memContext = saved; }
 };
 }
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -322,7 +322,7 @@ struct TagScope_1401ec350 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1401ec350(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -419,10 +419,10 @@ namespace {
 struct TagScope_14021c5f0 {
     unsigned old;
     __forceinline TagScope_14021c5f0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_14021c5f0() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_14021c5f0() { tls_memContext = old; }
 };
 struct Ref {
     void** vt;
@@ -605,8 +605,8 @@ TESModel* TESModel::Construct() {
 void TESModel::ClearDataComponent() {
     SKD_FN(1401eabc0);
     // Save the caller's allocation tag and set the tag used for the body.
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x65;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x65;
     char* textureBuf = (char*)this->textures;  // src: GUESS (medium)
     if (textureBuf) {
         // Count header sits 8 bytes before the element buffer.
@@ -623,7 +623,7 @@ void TESModel::ClearDataComponent() {
     this->addons = nullptr;
     // numAddons (uint16 at 0x22) is cleared with a single byte store; kept as-is to match the code.
     *(char*)&this->numAddons = 0;
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
 }
 
 // sub_1401eacb0  name: TESModel::CopyComponent  // src: COMMONLIB (vtable slot 0x3: void CopyComponent(BaseFormComponent* a_rhs) override)

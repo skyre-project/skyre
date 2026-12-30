@@ -13,9 +13,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_a2a00(void);  // 1417a2a00
-namespace {
-extern "C" __declspec(thread) int boot_tls2a08;
-}
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 // sub_1408b4260  name: CombatBehaviorTreeCreateContextNodeBase::ReleaseReferences  // src: GUESS (confidence: medium) (releases two refcounted members at +0x18 and +0x10 via interlocked decrement, disposing on last ref)
 // sub_1408b4260: release refcounted pointers at self+0x18 and self+0x10 (dispose on last ref)
@@ -42,7 +40,7 @@ void CombatBehaviorTreeCreateContextNodeBase::ReleaseReferences() {
 void* CombatBehaviorTreeCreateContextNodeBase::GetType_CombatBehaviorContextCover() {
     SKD_FN(1408d7340);
     try {
-        if (CombatBehaviorTreeCreateContextNodeBase_GetType_d7340_guard <= boot_tls2a08)
+        if (CombatBehaviorTreeCreateContextNodeBase_GetType_d7340_guard <= _Init_thread_epoch)
             return CombatBehaviorTreeCreateContextNodeBase_GetType_d7340_static_data;
         crt_Init_thread_header(&CombatBehaviorTreeCreateContextNodeBase_GetType_d7340_guard);
         if (CombatBehaviorTreeCreateContextNodeBase_GetType_d7340_guard != -1)

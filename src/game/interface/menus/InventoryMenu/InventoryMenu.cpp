@@ -513,7 +513,7 @@ extern "C" int DAT_14219deb8;
 extern "C" void* DAT_14219d180[];
 extern "C" char DAT_14219de19;
 extern "C" void* DAT_14219d868;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct ScrapArray_140944590 {
@@ -683,15 +683,15 @@ struct Val {
     void* b;
 };
 extern "C" IMenu* IMenu_ctor(IMenu* a);  // 14116ed40
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     explicit TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 struct Inventory3DManager;
@@ -1467,7 +1467,7 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
                 }
 
                 Struct_140944590_v25* gemObject = (Struct_140944590_v25*)soulGem->object;
-                if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+                if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
                     if (Papyrus_ObjectReference_Say_guard == -1) {
                         BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);

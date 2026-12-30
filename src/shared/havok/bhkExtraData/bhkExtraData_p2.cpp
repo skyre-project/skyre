@@ -85,7 +85,7 @@ extern "C" void clib_BSTArray_void_Clear(char* self);  // 1410c23b0
 extern "C" void NiExtraData_dtor_f9b00(void** self);  // 140ef9b00
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" char vtbl_141a91ba0[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct RefObj {
     void** vt;
@@ -117,7 +117,7 @@ struct ExtraData : BasePart {
     }
     __forceinline ~ExtraData() {
         vt = vtbl_141a91ba0;
-        unsigned* slot = &core1_tlsAllocTag;
+        unsigned* slot = &tls_memContext;
         unsigned old = *slot;
         *slot = 0x3e;
         RefObj** p = arr.data;

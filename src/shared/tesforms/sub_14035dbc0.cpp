@@ -37,7 +37,7 @@ struct Struct_14035dbc0_effectData {
 static_assert(sizeof(Struct_14035dbc0_effectData) == 0x30, "Struct_14035dbc0_effectData layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" long long DAT_1432303b8;
 extern "C" PlayerCharacter* DAT_143230778;
@@ -48,11 +48,11 @@ extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, 
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

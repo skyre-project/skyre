@@ -30,8 +30,8 @@ struct Struct_HasNoSky_world {
 };
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char sub_1414eca60();
 extern "C" void Main_UpdateFOV(float x);  // 141537a20
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -171,9 +171,9 @@ __forceinline void SortNear(float** maximum) {
 }
 __forceinline void FindNearActors() {
     const unsigned kTag = 0x68;
-    const unsigned old = core1_tlsAllocTag;
+    const unsigned old = tls_memContext;
     float maximum = fMaxFocusShadowMapDistance_Display;
-    core1_tlsAllocTag = kTag;
+    tls_memContext = kTag;
     if (g_Main_DrawWorld_Init_BSTArrayHeapAllocator) {
         BSTArrayHeapAllocator_Deallocate(&g_Main_DrawWorld_Init_BSTArrayHeapAllocator);
         g_Main_DrawWorld_Init_BSTArrayBase = 0;
@@ -182,7 +182,7 @@ __forceinline void FindNearActors() {
     float* maximumPointer = &maximum;
     PreloadCellAtLocation((char*)&ProcessLists_pInstance->highActorHandles, &maximumPointer);
     SortNear(&maximumPointer);
-    core1_tlsAllocTag = old;
+    tls_memContext = old;
 }
 
 }  // namespace
@@ -205,7 +205,7 @@ Sun* Main::DrawWorld_Init() {
     g_Main_DrawWorld_Init_float_3 = player->worldBound.center.z;
     g_Main_DrawWorld_Init_float_4 = player->worldBound.radius;
     if (bPreCullActors_General) {
-        if (boot_tls2a08 < Main_DrawWorld_Init_guard) {
+        if (_Init_thread_epoch < Main_DrawWorld_Init_guard) {
             crt_Init_thread_header(&Main_DrawWorld_Init_guard);
             if (Main_DrawWorld_Init_guard == -1) {
                 g_HighActorCuller.Construct();

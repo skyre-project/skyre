@@ -77,16 +77,16 @@ struct TagScope {
 }
 extern "C" __int64 bhkShape_CopyMembers(bhkShape* self, bhkShape* dest, void* a3);  // 141082e70
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_1410b1f80 {
     int old;
     TagScope_1410b1f80() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x35;
+        old = tls_memContext;
+        tls_memContext = 0x35;
     }
-    ~TagScope_1410b1f80() { core1_tlsAllocTag = old; }
+    ~TagScope_1410b1f80() { tls_memContext = old; }
 };
 }
 struct RefObj {
@@ -102,11 +102,11 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 namespace {
 struct TagScope_1410b2030 {
     unsigned old;
-    __forceinline TagScope_1410b2030(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1410b2030(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410b2030() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -140,18 +140,18 @@ struct MemoryManager;
 namespace {
 struct TagScope_1410b1c80 {
     unsigned old;  // src: GUESS (medium)
-    TagScope_1410b1c80() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x35; }
-    ~TagScope_1410b1c80() { core1_tlsAllocTag = old; }
+    TagScope_1410b1c80() : old(tls_memContext) { tls_memContext = 0x35; }
+    ~TagScope_1410b1c80() { tls_memContext = old; }
 };
 }
 namespace {
 struct TagScope_1410b24a0 {
     unsigned old;
     __forceinline TagScope_1410b24a0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_1410b24a0() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1410b24a0() { tls_memContext = old; }
 };
 }
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
@@ -218,8 +218,8 @@ namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1410b1f80 {
     unsigned int previous;
-    explicit AllocTagScope1410b1f80(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410b1f80() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1410b1f80(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1410b1f80() { tls_memContext = previous; }
 };
 }
 

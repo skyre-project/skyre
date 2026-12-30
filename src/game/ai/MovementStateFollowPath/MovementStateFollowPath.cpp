@@ -214,7 +214,7 @@ extern "C" void MovementAgent_dtor_200c0(void** a);  // 1412200c0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1433511b8[];
 extern "C" int DAT_1433511c0;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void dtor_1417b78e0(void);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" int crt_atexit(void (*func)(void));
@@ -540,7 +540,7 @@ void MovementStateFollowPath::DoGetCharacterState_1412349b0() {
 void* MovementStateFollowPath::GetStateName() {
     SKD_FN(1412340c0);
     try {
-        if (MovementStateFollowPath_GetStateName_guard <= boot_tls2a08)
+        if (MovementStateFollowPath_GetStateName_guard <= _Init_thread_epoch)
             return MovementStateFollowPath_GetStateName_static_data;
         crt_Init_thread_header(&MovementStateFollowPath_GetStateName_guard);
         if (MovementStateFollowPath_GetStateName_guard != -1)

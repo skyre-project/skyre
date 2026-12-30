@@ -125,7 +125,7 @@ struct Struct_140fc4880_cursor {
 };
 static_assert(sizeof(Struct_140fc4880_cursor) == 0x48, "Struct_140fc4880_cursor layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a68a58[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -140,11 +140,11 @@ __forceinline void* mm_alloc(size_t sz) {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -174,8 +174,8 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 struct TagScope_140fc4880 {
     unsigned old;
-    TagScope_140fc4880(unsigned t) : old(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope_140fc4880() { core1_tlsAllocTag = old; }
+    TagScope_140fc4880(unsigned t) : old(tls_memContext) { tls_memContext = t; }
+    ~TagScope_140fc4880() { tls_memContext = old; }
 };
 }
 struct Ctx;

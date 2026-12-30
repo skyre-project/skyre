@@ -202,11 +202,11 @@ struct ListNode {
 
 struct TagScope_1401ccf10 {
     unsigned old;
-    __forceinline TagScope_1401ccf10(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1401ccf10(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401ccf10() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -235,10 +235,10 @@ namespace {
 struct TagScope_1401cf4c0 {
     unsigned old;  // src: GUESS (high) (saved previous alloc tag, restored in dtor)
     TagScope_1401cf4c0(unsigned v /* src: GUESS (high) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1401cf4c0() { core1_tlsAllocTag = old; }
+    ~TagScope_1401cf4c0() { tls_memContext = old; }
 };
 }
 extern "C" char vtbl_1417f7510[];
@@ -255,7 +255,7 @@ namespace {
 struct TagScope_1401cf680 {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope_1401cf680(unsigned tag) : slot(&core1_tlsAllocTag) {
+    __forceinline TagScope_1401cf680(unsigned tag) : slot(&tls_memContext) {
         old = *slot;
         *slot = tag;
     }
@@ -409,11 +409,10 @@ struct Struct_1401cc930_record {
 static_assert(sizeof(Struct_1401cc930_record) == 0x18, "Struct_1401cc930_record layout");
 }
 namespace {
-extern "C" __declspec(thread) unsigned g_tls768;
 struct TagScope_1401cc930 {
     unsigned old;
-    TagScope_1401cc930() : old(g_tls768) { g_tls768 = 0x64; }
-    ~TagScope_1401cc930() { g_tls768 = old; }
+    TagScope_1401cc930() : old(tls_memContext) { tls_memContext = 0x64; }
+    ~TagScope_1401cc930() { tls_memContext = old; }
 };
 }
 // Opaque_1401cdf90_param3: an object the code only passes on; src: SHAPE (class not known)
@@ -500,11 +499,11 @@ namespace {
 
 struct TagScope_14028dba0 {
     unsigned old;
-    __forceinline TagScope_14028dba0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14028dba0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14028dba0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -651,11 +650,11 @@ static_assert(sizeof(Struct_14028dff0_out) == 0x38, "Struct_14028dff0_out layout
 namespace {
 struct TagScope_14028dff0 {
     unsigned old;
-    __forceinline TagScope_14028dff0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14028dff0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14028dff0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -800,7 +799,7 @@ TESFile* TESFile::Construct(const char* dir /* src: GUESS (medium) */, const cha
 //  then runs the member dtors (+0x490/+0x480 BSString, +0x450/+0x440 lists, +0x2d8 tail).
 void TESFile::Destruct_1401c9d00() noexcept {
     SKD_FN(1401c9d00);
-    unsigned* slot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
     unsigned saved = *slot;  // src: GUESS (medium)
     *slot = 100;
     if (void* b = ((void*)this->memoryBuffer)) {  // src: GUESS (medium)
@@ -1263,7 +1262,7 @@ void TESFile::SetFile(BSFile* file /* src: GUESS (high) */) {
 // Tears down the hashtable at this+0x10: frees each node value, runs the container's deleting dtor, clears the slot.
 void TESFile::DestroyThreadSafeFileMap() {
     SKD_FN(1401ce980);
-    TagScope_1401ce980 tag((int*)&core1_tlsAllocTag, 0x64);  // src: GUESS (low) RAII guard that restores the TLS tag on exit
+    TagScope_1401ce980 tag((int*)&tls_memContext, 0x64);  // src: GUESS (low) RAII guard that restores the TLS tag on exit
     Struct_1401ce980_hashTable* hashTable = (Struct_1401ce980_hashTable*)this->threadSafeFileMap;  // src: GUESS (medium) hashtable at +0x10
     if (hashTable) {
         unsigned bucketIdx = 0;  // src: GUESS (medium) bucket scan index
@@ -1711,7 +1710,7 @@ void TESFile::PushRecordAndNotify(void* record__p) {
             }
             _mm_storeu_si128((__m128i*)node, _mm_loadu_si128((const __m128i*)record));
             node->unk10 = record->unk10;
-            g_tls768 = tag.old;
+            tls_memContext = tag.old;
         }
         BSFile* notifier = this->file;  // src: GUESS (medium) object notified after the push
         if (notifier) {

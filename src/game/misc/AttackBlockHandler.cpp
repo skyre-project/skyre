@@ -151,7 +151,7 @@ extern "C" float DAT_1420b8898;
 extern "C" uint64_t DAT_143250750;
 extern "C" char* DAT_143250758;
 extern "C" int DAT_143250760;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct ButtonEvent_1407b20d0 {
     void** vtbl;
@@ -620,7 +620,7 @@ void AttackBlockHandler::CheckForDualAttackInput(void* a2__p, void* a3__p) {
     AttackBlockHandler* attackHandler = this;
     ButtonEvent_1407b20d0* buttonEvent = (ButtonEvent_1407b20d0*)a2__p;
     Struct_1407b20d0_a3* outEvent = (Struct_1407b20d0_a3*)a3__p;
-    if (AttackBlockHandler_CheckForDualAttackInput_guard > boot_tls2a08) {
+    if (AttackBlockHandler_CheckForDualAttackInput_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&AttackBlockHandler_CheckForDualAttackInput_guard);
         if (AttackBlockHandler_CheckForDualAttackInput_guard == -1) {
             try {

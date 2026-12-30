@@ -41,7 +41,7 @@ struct Struct_1414bb2c0_entry {
 };
 static_assert(sizeof(Struct_1414bb2c0_entry) == 0x20, "Struct_1414bb2c0_entry layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" unsigned BSScript_Object_IncRef(void* obj);  // 14148eeb0
@@ -63,8 +63,8 @@ extern "C" MemoryManager DAT_14369a810;
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x14; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope() : old(tls_memContext) { tls_memContext = 0x14; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 __forceinline void releaseObj(void* o) {
@@ -97,7 +97,7 @@ struct TagScope_1414c1870 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1414c1870(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

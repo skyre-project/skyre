@@ -15,7 +15,7 @@ struct Rec {
     int v;
 };
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14369a278;
 extern "C" int DAT_1431e0958;
 extern "C" char DAT_1431e0900[];
@@ -56,7 +56,7 @@ void QuestStatus::NotifyOfQuestStatus(TESQuest* self /* src: GUESS (medium) */, 
 char* QuestStatus::GetEventSource() {
     SKD_FN(1403dfec0);
     try {
-        if (QuestStatus_GetEventSource_guard <= boot_tls2a08)
+        if (QuestStatus_GetEventSource_guard <= _Init_thread_epoch)
             return QuestStatus_GetEventSource_static_data;
         crt_Init_thread_header(&QuestStatus_GetEventSource_guard);
         if (QuestStatus_GetEventSource_guard != -1)

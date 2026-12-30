@@ -4,12 +4,12 @@
 #include "types/CombatBehaviorThread.h"
 
 namespace {
-// Struct_1408afc00_tls_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408afc00_tls_6a0 {
+// Struct_1408afc00_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408afc00_currentThread {
     unsigned char _pad_0[0x150];
     unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
 };
-static_assert(sizeof(Struct_1408afc00_tls_6a0) == 0x154, "Struct_1408afc00_tls_6a0 layout");
+static_assert(sizeof(Struct_1408afc00_currentThread) == 0x154, "Struct_1408afc00_currentThread layout");
 }
 
 
@@ -26,15 +26,15 @@ static_assert(sizeof(Struct_1408afc00_self) == 0x10, "Struct_1408afc00_self layo
 
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
-extern "C" __declspec(thread) char* tls_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 
 extern "C" void sub_1408afc00(Struct_1408afc00_self* self /* src: GUESS (medium) */) {
     CombatBehaviorThread* controller = self->controller;  // src: GUESS (low)
     // Empty slot at +0x138 means no active node: ascend; otherwise deactivate it and flag the thread.
     if (controller->currentNode == nullptr) {
-        CombatBehaviorThread_Ascend(tls_6a0);
+        CombatBehaviorThread_Ascend(tls_currentThread);
     } else {
         CombatBehaviorThread_Abort(controller);
-        ((Struct_1408afc00_tls_6a0*)tls_6a0)->flags |= 1u;
+        ((Struct_1408afc00_currentThread*)tls_currentThread)->flags |= 1u;
     }
 }

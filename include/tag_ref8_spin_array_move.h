@@ -7,13 +7,13 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 extern "C" void BSAutoLock_BSSpinLock_ctor(void*, void*);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void*, void*, unsigned, unsigned, unsigned, int);  // 140ce0980
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 struct TagScope {
   unsigned old;
-  TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  ~TagScope() { core1_tlsAllocTag = old; }
+  TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  ~TagScope() { tls_memContext = old; }
 };
 // recursive thread-id lock guard (word0 = owner tid, word1 = recursion count); acquire via sub_140199fa0
 struct SpinG {

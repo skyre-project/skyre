@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_140cd03e0_itemRef) == 0x80, "Struct_140cd03e0_itemRe
 
 // BSGameSound in sub_140cd03e0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_143273938;
@@ -122,8 +122,8 @@ extern "C" void BSAudioManager_SetCacheEnabled(BSAudioManager* self, unsigned fl
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 struct LockGuard {

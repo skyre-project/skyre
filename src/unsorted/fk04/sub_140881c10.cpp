@@ -10,7 +10,7 @@ extern "C" void _Init_thread_abort(int* guard);
 
 extern "C" char* DAT_143254e98;
 extern "C" int DAT_143254ea0;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct ThreadInitGuard {
@@ -24,7 +24,7 @@ struct ThreadInitGuard {
 }  // namespace
 
 extern "C" void* sub_140881c10() {
-    if (CombatBehaviorTreeNodeObjectBase_GetType_81c10_guard > boot_tls2a08) {
+    if (CombatBehaviorTreeNodeObjectBase_GetType_81c10_guard > _Init_thread_epoch) {
         ThreadInitGuard guard;
         if (CombatBehaviorTreeNodeObjectBase_GetType_81c10_guard == -1) {
             BSFixedString_ctor_b0f90(&CombatBehaviorTreeNodeObjectBase_GetType_81c10_static_data, "CombatBehaviorTreeNodeObject");

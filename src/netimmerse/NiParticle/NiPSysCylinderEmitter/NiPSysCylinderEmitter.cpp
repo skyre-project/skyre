@@ -20,7 +20,7 @@ struct Struct_140f9f2c0_clone {
     unsigned int emitterHeight;  // 7C  src: GUESS (low) (field of NiPSysCylinderEmitter)
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a5ff68[];
@@ -31,11 +31,11 @@ namespace {
 
 struct TagScope {
     unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 
@@ -74,8 +74,8 @@ struct MemoryManager;
 namespace {
 struct TagScope_140f9f570 {
     unsigned old;
-    TagScope_140f9f570(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f9f570() { core1_tlsAllocTag = old; }
+    TagScope_140f9f570(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f9f570() { tls_memContext = old; }
 };
 }
 

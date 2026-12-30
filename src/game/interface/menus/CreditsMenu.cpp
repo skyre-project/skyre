@@ -143,7 +143,7 @@ extern "C" int DAT_14219e548;
 extern "C" char* DAT_1421a05c0;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct MsgItem {
@@ -166,7 +166,7 @@ struct MsgItem {
     }
 
     __forceinline MsgItem() {
-        if (PathFollowerStatePlayIdle_LoadGame_guard > boot_tls2a08) {
+        if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
             if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
                 BSFixedString_ctor_b0f90((char**)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
@@ -241,15 +241,15 @@ struct TargetObj {
     char* slot2;
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     TagScope() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x46;
+        old = tls_memContext;
+        tls_memContext = 0x46;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 struct BSResourceNiBinaryStream_140929a80;

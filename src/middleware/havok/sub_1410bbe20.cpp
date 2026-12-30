@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_1410bbe20_v8) == 0x48, "Struct_1410bbe20_v8 layout")
 
 struct RefObj;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" char vtbl_141a90058[];
 
@@ -53,11 +53,11 @@ extern "C" long long bhkConstraintManager_Clone(char* newChild, char* a2);  // 1
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

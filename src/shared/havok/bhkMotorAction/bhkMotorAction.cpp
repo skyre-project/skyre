@@ -96,15 +96,15 @@ struct TlsRestore {
 };
 }
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1419ba670[4];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* refObj /* src: GUESS (low) */, void* block /* src: GUESS (low) */);  // 141090fa0
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct Block30 {
@@ -132,15 +132,14 @@ struct Block30 {
 };
 }
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned g_allocTag;
 namespace {
 struct TagScope_1410bfb00 {
     unsigned old;
     __forceinline TagScope_1410bfb00() {
-        old = g_allocTag;
-        g_allocTag = 0x31;
+        old = tls_memContext;
+        tls_memContext = 0x31;
     }
-    __forceinline ~TagScope_1410bfb00() { g_allocTag = old; }
+    __forceinline ~TagScope_1410bfb00() { tls_memContext = old; }
 };
 }
 struct RefObj;
@@ -150,8 +149,8 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 namespace {
 struct TagScope_1410bfbb0 {
     unsigned old;
-    __forceinline TagScope_1410bfbb0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1410bfbb0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1410bfbb0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1410bfbb0() { tls_memContext = old; }
 };
 }
 extern "C" char* bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream /* src: GUESS (medium) */);  // 141090a30
@@ -164,7 +163,7 @@ namespace {
 struct TagScope_1410bf7a0 {
     unsigned* slot;
     unsigned old;
-    TagScope_1410bf7a0() : slot(&core1_tlsAllocTag), old(*slot) { *slot = 0x31; }
+    TagScope_1410bf7a0() : slot(&tls_memContext), old(*slot) { *slot = 0x31; }
     ~TagScope_1410bf7a0() { *slot = old; }
 };
 }

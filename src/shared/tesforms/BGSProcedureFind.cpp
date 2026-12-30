@@ -97,7 +97,7 @@ extern "C" int DAT_14219f1dc;
 extern "C" char* DAT_1431e7768;
 extern "C" int DAT_14323042c;
 extern "C" float DAT_143275608;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1418caff8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
@@ -331,7 +331,7 @@ __forceinline void AddSelf(Actor* actor, char* found) {
 
 // 3 to 5 seconds
 __forceinline float NewRepeatDelay() {
-    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {  // the generator is static
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {  // the generator is static
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
             MersenneTwister_ctor((char*)g_MersenneTwister);

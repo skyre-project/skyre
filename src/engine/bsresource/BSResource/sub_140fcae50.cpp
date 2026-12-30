@@ -8,13 +8,13 @@
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" __declspec(thread) unsigned g_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned old;
-    explicit TagScope(unsigned v) : old(g_tlsAllocTag) { g_tlsAllocTag = v; }
-    ~TagScope() { g_tlsAllocTag = old; }
+    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

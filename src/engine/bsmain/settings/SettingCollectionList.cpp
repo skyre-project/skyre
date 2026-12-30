@@ -46,7 +46,7 @@ struct Struct_140192450_node {
 };
 static_assert(sizeof(Struct_140192450_node) == 0x10, "Struct_140192450_node layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 #include <stdint.h>
@@ -63,8 +63,8 @@ struct Node {
 };  // src: GUESS (medium) (BSSimpleList node: item + next)
 struct TagScope {
     unsigned saved;  // src: GUESS (medium) (previous alloc tag, restored on exit)
-    explicit TagScope(unsigned t) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    explicit TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    ~TagScope() { tls_memContext = saved; }
 };
 }
 typedef void* (*Fn_14019e0f0_cb)(void*, void*);
@@ -92,8 +92,8 @@ struct Node_1401924c0 {
 };
 struct TagScope_1401924c0 {
     unsigned saved;
-    explicit TagScope_1401924c0(unsigned t) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope_1401924c0() { core1_tlsAllocTag = saved; }
+    explicit TagScope_1401924c0(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    ~TagScope_1401924c0() { tls_memContext = saved; }
 };
 }
 extern "C" void* SettingCollectionList_Setting_dtor(SettingCollection*);  // 14019afb0

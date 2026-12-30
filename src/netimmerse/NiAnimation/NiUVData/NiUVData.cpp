@@ -37,7 +37,7 @@ struct Desc {
 }
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char DAT_141a5bf10[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
@@ -47,16 +47,16 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 // 140edcbc0
 namespace {
 struct TagScope_140f89f80 {
     unsigned old;
-    TagScope_140f89f80(unsigned v /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f89f80() { core1_tlsAllocTag = old; }
+    TagScope_140f89f80(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f89f80() { tls_memContext = old; }
 };
 }
 

@@ -87,16 +87,16 @@ extern "C" float DAT_141b5be28;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_1410b0390(bhkRefObject* self, void* node);
 extern "C" float DAT_1433378e4;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_1410af9d0 {
     unsigned old;
     explicit TagScope_1410af9d0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1410af9d0() { core1_tlsAllocTag = old; }
+    ~TagScope_1410af9d0() { tls_memContext = old; }
 };
 }
 // module TLS +0x768
@@ -104,7 +104,7 @@ namespace {
 struct TagScope_1410afad0 {
     unsigned* p;
     unsigned old;
-    TagScope_1410afad0(unsigned v) : p(&core1_tlsAllocTag), old(*p) { *p = v; }
+    TagScope_1410afad0(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
     ~TagScope_1410afad0() { *p = old; }
 };
 }
@@ -117,11 +117,11 @@ namespace {
 
 struct TagScope_1410afb80 {
     unsigned old;
-    __forceinline TagScope_1410afb80(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1410afb80(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410afb80() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

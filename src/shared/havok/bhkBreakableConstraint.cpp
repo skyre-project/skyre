@@ -75,14 +75,14 @@ struct TagGuard {
     ~TagGuard() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_1410bc430 {
     unsigned* slot;
     unsigned old;
     explicit TagScope_1410bc430(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }
@@ -94,12 +94,11 @@ extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned g_tlsTag768;
 namespace {
 struct TagScope_1410bc4f0 {
     unsigned* slot;  // src: GUESS (low)
     unsigned old;  // src: GUESS (low)
-    TagScope_1410bc4f0(unsigned v) : slot(&g_tlsTag768), old(*slot) { *slot = v; }
+    TagScope_1410bc4f0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_1410bc4f0() { *slot = old; }
 };
 }

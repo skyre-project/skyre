@@ -47,7 +47,7 @@ extern "C" char vtbl_1417e1408[];
 extern "C" unsigned DAT_1431df4d0[];
 extern "C" TES* DAT_1432303b8;
 extern "C" Pathing* DAT_1431df208;
-extern "C" __declspec(thread) char boot_tls5d8;
+extern "C" __declspec(thread) char tls_saveLoad;
 
 namespace {
 struct AllocFunctor {
@@ -109,7 +109,7 @@ extern "C" long long sub_1404d3fc0(Struct_1404cdfb0* posRef /* src: GUESS (high)
                     }
                 }
             }
-            if (found && (((found->formFlags >> 3) & 1) != 0 || boot_tls5d8 != 0) &&
+            if (found && (((found->formFlags >> 3) & 1) != 0 || tls_saveLoad != 0) &&
                 found->cellState == 7) {
                 float mn[3];  // src: GUESS (medium) (cell box min)
                 float mx[3];  // src: GUESS (medium) (cell box max)

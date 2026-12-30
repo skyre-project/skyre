@@ -68,7 +68,7 @@ extern "C" char vtbl_1417ef560[];
 // (tag 0x53), then re-resolve for the character post-step (sub_1406d63e0) and chain sub_1401939e0.
 void QueuedCharacter::FinishLoad() {
     SKD_FN(140198db0);
-    unsigned* tlsTag = &h9_tlsAllocTag;  // src: GUESS (high) (TLS alloc-tag pointer)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (high) (TLS alloc-tag pointer)
     unsigned savedTlsTag = *tlsTag;  // src: GUESS (medium) (value restored at exit)
     *tlsTag = this->context;
 

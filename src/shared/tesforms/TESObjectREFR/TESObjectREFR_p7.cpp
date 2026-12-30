@@ -364,8 +364,8 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     hmem->memSize = 0x40;
                     hkpShape* boxShape = (hkpShape*)hkpBoxShape_ctor(hmem, &halfExt, margin);
 
-                    unsigned oldTag35 = core1_tlsAllocTag;
-                    core1_tlsAllocTag = 0x35;
+                    unsigned oldTag35 = tls_memContext;
+                    tls_memContext = 0x35;
 
                     Struct_1402edbb0_phantom* phantom = (Struct_1402edbb0_phantom*)HkAlloc(0x68);
                     phantom->refCount = 0x1ffff;
@@ -429,8 +429,8 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     ((Struct_1402edbb0_cinfo*)cinfo)->collisionFilter = 0x2000b;
                     ((Struct_1402edbb0_cinfo*)cinfo)->bodyFilterInfo = 0x2000b;
 
-                    unsigned oldTag33 = core1_tlsAllocTag;
-                    core1_tlsAllocTag = 0x33;
+                    unsigned oldTag33 = tls_memContext;
+                    tls_memContext = 0x33;
                     Struct_1402edbb0_bmem* bmem = (Struct_1402edbb0_bmem*)MemoryManager_Allocate_0b9f0(0x40);
                     if (bmem)
                         bmem = (Struct_1402edbb0_bmem*)bhkRigidBody_ctor_f7c40(bmem, cinfo);
@@ -440,7 +440,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
                         bodyRaw = (bhkRigidBody*)bmem;
                     }
                     phantom->bmem = bmem;
-                    core1_tlsAllocTag = oldTag33;
+                    tls_memContext = oldTag33;
 
                     hkReferencedObject_RemoveReference(bvShape);
                     NiNode* rmem = (NiNode*)MemoryManager_Allocate_0b9f0(0x128);
@@ -448,8 +448,8 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     NiObjectNET_SetName(rig, cWaterfallCollisionNodeName);
                     VC<SlotOf(NiNode, AttachChild), void, void*, char>(node, rig, 1);  // class: GUESS (confidence: medium) (read, not recorded)
 
-                    unsigned oldTag45 = core1_tlsAllocTag;
-                    core1_tlsAllocTag = 0x45;
+                    unsigned oldTag45 = tls_memContext;
+                    tls_memContext = 0x45;
                     bhkCollisionObject* co = (bhkCollisionObject*)MemoryManager_Allocate_0b9f0(0x28);
                     if (co) {
                         co->Construct_14106ae10(rig);
@@ -459,16 +459,16 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     }
                     *(unsigned short*)&co->flags &= 0xff7f;
                     co->SetBody(bodyRef);
-                    core1_tlsAllocTag = oldTag45;
+                    tls_memContext = oldTag45;
 
                     Struct_1402edbb0_item* item = (Struct_1402edbb0_item*)node->GetExtraData((long long*)BSXFlags_TagS);
                     if (!item) {
-                        unsigned oldTag3e = core1_tlsAllocTag;
-                        core1_tlsAllocTag = 0x3e;
+                        unsigned oldTag3e = tls_memContext;
+                        tls_memContext = 0x3e;
                         BSXFlags* imem = (BSXFlags*)MemoryManager_Allocate_0b9f0(0x20);
                         item = (Struct_1402edbb0_item*)(imem ? (char*)imem->Construct_140fd2ec0() : 0);
                         NiObjectNET_AddExtraData_ead40(node, item);
-                        core1_tlsAllocTag = oldTag3e;
+                        tls_memContext = oldTag3e;
                     }
                     item->flags |= 2;
                     this->GetOrCreateHavokLink(bodyRef, rig);
@@ -561,7 +561,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
                         hkContainerHeapAllocator__Allocator* ar = (hkContainerHeapAllocator__Allocator*)hkContainerHeapAllocator_s_alloc;
                         ar->bufFree(((Struct_1402edbb0_cinfo*)cinfo)->entries, (unsigned)(cap & 0x3fffffff) * 8);
                     }
-                    core1_tlsAllocTag = oldTag35;
+                    tls_memContext = oldTag35;
                 }
             }
         }

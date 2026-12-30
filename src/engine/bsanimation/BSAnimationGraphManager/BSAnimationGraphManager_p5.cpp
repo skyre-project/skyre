@@ -2,7 +2,7 @@
 // Layout: types/BSAnimationGraphManager.h
 #include "types/BSAnimationGraphManager.h"
 #include <intrin.h>
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" int RagdollSystemUtils_HasRagdollFunctor_call(void* visitor, void* entry);  // 140555f30
@@ -15,8 +15,8 @@ extern "C" int RagdollSystemUtils_HasRagdollFunctor_call(void* visitor, void* en
 // and the release. Written by cellfix4 from the retail asm (was a trap stub; stepped over in 6 launches).
 void BSAnimationGraphManager::ForEachGraph(void* visitor) {
     SKD_FN(1405dac30);
-    unsigned saved = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x3a;
+    unsigned saved = tls_memContext;
+    tls_memContext = 0x3a;
     unsigned* lock = (unsigned*)&this->updateLock;
     BSRecursiveLock_Lock(lock, 0);
     unsigned r = 1;
@@ -34,5 +34,5 @@ void BSAnimationGraphManager::ForEachGraph(void* visitor) {
             _InterlockedDecrement((volatile long*)&lock[1]);
         }
     }
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
 }

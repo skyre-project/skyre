@@ -99,7 +99,7 @@ struct TagScope {
     __forceinline ~TagScope() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420bce08[];
 extern "C" char vtbl_141a8e658[];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
@@ -110,7 +110,7 @@ struct TagScope_1410b6990 {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope_1410b6990(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -241,8 +241,8 @@ namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1410b6b70 {
     unsigned int previous;
-    AllocTagScope1410b6b70(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410b6b70() { core1_tlsAllocTag = previous; }
+    AllocTagScope1410b6b70(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
+    ~AllocTagScope1410b6b70() { tls_memContext = previous; }
 };
 // the object that starts 8 bytes before the serializable: only its virtual destructor is used
 struct ScrapObject1410b6b70 {
@@ -297,8 +297,8 @@ namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1410b6d10 {
     unsigned int previous;
-    AllocTagScope1410b6d10(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410b6d10() { core1_tlsAllocTag = previous; }
+    AllocTagScope1410b6d10(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
+    ~AllocTagScope1410b6d10() { tls_memContext = previous; }
 };
 // the new-expression of the function: memory from the MemoryManager singleton, then the constructor
 struct NewObject1410b6d10 {

@@ -13,7 +13,7 @@ struct NiLight;
 extern "C" char DAT_141a4ca30[];
 extern "C" void NiLight_dtor_ed1f0(NiLight* a);  // 140eed1f0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 struct MemoryManager;
@@ -25,11 +25,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -126,7 +126,7 @@ NiLight* NiAmbientLight::CreateObject() {
 // static
 NiLight* NiAmbientLight::Create() {
     SKD_FN(140f0f730);
-    TagScope_140f0f730 ts(&core1_tlsAllocTag, 0x3D);
+    TagScope_140f0f730 ts(&tls_memContext, 0x3D);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiAmbientLight* light = (NiAmbientLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x140, 0, false);  // src: GUESS (medium)

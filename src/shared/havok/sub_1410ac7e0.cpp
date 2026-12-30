@@ -32,14 +32,14 @@ struct TagScope {
 };
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1410ac7e0 {
     unsigned int previous;
-    AllocTagScope1410ac7e0(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410ac7e0() { core1_tlsAllocTag = previous; }
+    AllocTagScope1410ac7e0(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
+    ~AllocTagScope1410ac7e0() { tls_memContext = previous; }
 };
 // the new-expression of the function: memory from the MemoryManager singleton, then the constructor
 struct NewObject1410ac7e0 {

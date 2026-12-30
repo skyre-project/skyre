@@ -67,7 +67,7 @@ extern char vtbl_14192f2d0[];
 
 extern char* DAT_1431e0b30;
 extern char DAT_143350a38[];
-extern __declspec(thread) unsigned core1_tlsAllocTag;
+extern __declspec(thread) unsigned tls_memContext;
 }
 namespace {
 
@@ -224,7 +224,7 @@ struct MovementControllerNPC_140794e70 : Base0, Base120, Base128, Base130, Base1
         Base140::vtbl = vtbl_14192f298;
         Base148::vtbl = vtbl_14192f2d0;
 
-        unsigned* tlsSlot = &core1_tlsAllocTag;
+        unsigned* tlsSlot = &tls_memContext;
         unsigned oldTag = *tlsSlot;
         *tlsSlot = 0x50;
 

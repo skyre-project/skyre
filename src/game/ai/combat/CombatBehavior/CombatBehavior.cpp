@@ -98,7 +98,7 @@ struct Struct_14086d770_child {
 };
 static_assert(sizeof(Struct_14086d770_child) == 0x160, "Struct_14086d770_child layout");
 }
-extern "C" __declspec(thread) char* boot_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" char* CombatBehaviorThread_ctor(char* self, long long a, char* rec);  // 140872ae0
 struct CombatBehaviorThread;
 struct MemoryManager;
@@ -185,7 +185,7 @@ bool CombatBehavior::CheckTargetChanged() {
 char* CombatBehavior::CreateChildThread(unsigned index /* src: GUESS (high) */, char registerChild /* src: GUESS (high) */) {
     SKD_FN(14086d770);
     CombatChildThreadSlot* owner /* src: GUESS (low) */ = (CombatChildThreadSlot*)this;
-    Struct_14086d770_slot* slot = (Struct_14086d770_slot*)&boot_tls6a0;  // src: GUESS (medium) TLS current-record slot
+    Struct_14086d770_slot* slot = (Struct_14086d770_slot*)&tls_currentThread;  // src: GUESS (medium) TLS current-record slot
     char* rec = (char*)slot->thread;  // src: GUESS (medium) current record
     Struct_14086d770_child* child = (Struct_14086d770_child*)new Obj(rec);  // src: GUESS (medium) newly constructed child thread
     Struct_14086d770_table* table = (slot->thread)->unk138;  // src: GUESS (medium) record's binding table

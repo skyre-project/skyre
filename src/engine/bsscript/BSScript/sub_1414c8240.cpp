@@ -52,7 +52,7 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" int BSStorage_Write_unsigned_int64(void* self, unsigned long long value);  // 141491d90
 extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* self, void* a2, void* source);  // 1414ab680
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -70,7 +70,7 @@ struct TagScope {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }

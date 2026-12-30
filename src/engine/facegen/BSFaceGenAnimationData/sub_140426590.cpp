@@ -28,7 +28,7 @@ extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" int DAT_14219e520;
 extern "C" const char* DAT_14219e158;
 extern "C" char DAT_14219df30[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct InitGuard {
@@ -43,7 +43,7 @@ extern "C" char* sub_140426590(Opaque_140426590_unusedCtx* unusedCtx /* src: GUE
     (void)unusedCtx;
     Struct_140426590_cur* cur = startNode;  // src: GUESS (medium)
     if (startNode) {
-        int* epoch = &boot_tls2a08;  // src: GUESS (low) (thread-local epoch compared against the guard)
+        int* epoch = &_Init_thread_epoch;  // src: GUESS (low) (thread-local epoch compared against the guard)
         do {
             if (StatsMenu_InitSkills_guard > *epoch) {
                 crt_Init_thread_header(&StatsMenu_InitSkills_guard);

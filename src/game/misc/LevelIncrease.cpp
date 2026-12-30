@@ -12,7 +12,7 @@ extern "C" char DAT_143244960[];
 extern "C" long long DAT_143244968;
 extern "C" unsigned char DAT_143244970;
 extern "C" int DAT_143244978;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* BSTArrayBase_ctor(char* a);
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
 extern "C" void sub_14179aa90();
@@ -36,7 +36,7 @@ extern "C" long long BSTEventSource_RemoveEventSink_3bda0(void* self, Opaque_140
 // static
 char* LevelIncrease::GetEventSource() {
     SKD_FN(14073b800);
-    if (LevelIncrease_GetEventSource_guard > boot_tls2a08) {
+    if (LevelIncrease_GetEventSource_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&LevelIncrease_GetEventSource_guard);
         if (LevelIncrease_GetEventSource_guard == -1) {
             try {

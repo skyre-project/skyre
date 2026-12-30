@@ -106,7 +106,7 @@ struct TagScope_1411d7440 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1411d7440(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -379,12 +379,12 @@ extern "C" void BSTSmallArray_PathFollowerRecord_Assign(void* dst, void* src);  
 extern "C" long long MovementAgentPathFollowerStandard_CopyRecArray(void* dst, void* src) throw(...);  // 1411da3c0
 // 1411da3c0
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope_1411d9f40 {
     unsigned old;
-    explicit TagScope_1411d9f40(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_1411d9f40() { core1_tlsAllocTag = old; }
+    explicit TagScope_1411d9f40(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1411d9f40() { tls_memContext = old; }
 };
 }
 

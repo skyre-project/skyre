@@ -276,8 +276,8 @@ const unsigned char kPhantomType = 2;  // src: GUESS (confidence: low)
 
 struct TagScope_1406cf490 {
     unsigned old;
-    __forceinline explicit TagScope_1406cf490(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1406cf490() { core1_tlsAllocTag = old; }
+    __forceinline explicit TagScope_1406cf490(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1406cf490() { tls_memContext = old; }
 };
 
 // Virtual slots whose declarations in the headers lack parameters retail passes.

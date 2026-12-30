@@ -137,17 +137,17 @@ static_assert(sizeof(Struct_140f1c390_cursor) == 0xC, "Struct_140f1c390_cursor l
 }
 namespace {
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141a4fc40[];
 // 140edcbc0
 namespace {
 struct TagScope {
     unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 

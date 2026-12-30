@@ -308,7 +308,7 @@ extern "C" unsigned DAT_1431fd0ac;
 extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(long long* self, long long context, long long param_3, long long param_4);  // 140ecd910
 extern "C" void* DAT_1431eeb80;
 extern "C" void* DAT_1431f4e38;
-extern "C" __declspec(thread) unsigned int boot_tls688;
+extern "C" __declspec(thread) unsigned int tls_taskQueueThreadBit;
 extern "C" volatile long DAT_1420b6ec0;
 extern "C" volatile long DAT_143244170;
 extern "C" float DAT_143230524;
@@ -318,10 +318,10 @@ namespace {
 struct ThreadBitScope {
     bool wasSet;  // src: GUESS (high) (previous state of this thread's bit, restored on exit)
     ThreadBitScope() {
-        unsigned int bit = boot_tls688;  // src: GUESS (medium) (this thread's bit mask)
+        unsigned int bit = tls_taskQueueThreadBit;  // src: GUESS (medium) (this thread's bit mask)
         if (!bit) {
             bit = 1u << _InterlockedIncrement(&g_JobListManager_data);
-            boot_tls688 = bit;
+            tls_taskQueueThreadBit = bit;
         }
         long old = g_JobListManager_index;  // src: GUESS (medium) (snapshot of the global mask before the OR)
         wasSet = (old & bit) != 0;
@@ -358,7 +358,7 @@ struct TagScope_1401a01c0 {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope_1401a01c0(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }

@@ -33,15 +33,15 @@ struct Struct_140bcecb0_p {
 static_assert(sizeof(Struct_140bcecb0_p) == 0x18, "Struct_140bcecb0_p layout");
 }
 extern "C" void hkbContext_ctor(void*, void*, void*, void*, void*);  // 140acae30
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned saved;
     __forceinline TagScope(unsigned t) {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        saved = tls_memContext;
+        tls_memContext = t;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = saved; }
+    __forceinline ~TagScope() { tls_memContext = saved; }
 };
 // sub_140acae30 initialises a 0x50-byte record (stores up to +0x48: owner, 5 zero qwords, a byte at +0x30, a3/a4/a5
 // at +0x38/+0x40/+0x48); a 32-byte local let it overwrite the saved registers and return address.

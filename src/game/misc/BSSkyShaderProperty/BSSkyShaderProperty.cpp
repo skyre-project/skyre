@@ -61,12 +61,12 @@ struct Scope {
     ~Scope() { BSShaderMaterial_dtor_75600((void**)d); }
 };
 }
-extern "C" __declspec(thread) unsigned tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
-    explicit TagScope(unsigned v) : old(tls_tag_768) { tls_tag_768 = v; }
-    ~TagScope() { tls_tag_768 = old; }
+    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void NiObjectNET_PostLinkObject(NiObjectNET* self);  // 140eeb800

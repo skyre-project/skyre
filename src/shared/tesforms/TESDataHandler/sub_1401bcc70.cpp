@@ -29,7 +29,7 @@ extern "C" TESObjectCELL* sub_1401bcc70(undefined8 mgr /* src: GUESS (low) */, f
         TESObjectCELL* r = (TESObjectCELL*)TESForm_LookupFormByID(cell, ix, iy);  // src: GUESS (confidence: low) (read off the code: r -> TESObjectCELL)
         if (r != 0)
             return r;
-        if (h11_tlsFlag5d8 == 0) {
+        if (tls_saveLoad == 0) {
             r = TESDataHandler_NewCell_bab60((TESDataHandler*)mgr, str_Empty_19, ix, iy, (TESWorldSpace*)cell);
             if (r != 0)
                 return r;

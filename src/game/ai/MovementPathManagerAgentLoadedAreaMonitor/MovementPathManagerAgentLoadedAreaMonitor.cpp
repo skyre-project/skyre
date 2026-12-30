@@ -110,7 +110,7 @@ __forceinline bool vc40(void* self) {
 }
 extern "C" char DAT_143351040[];
 extern "C" int DAT_143351048;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void dtor_1417b74b0(void);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" int crt_atexit(void (*func)(void));
@@ -305,7 +305,7 @@ void* MovementPathManagerAgentLoadedAreaMonitor::GetLoadedAreaName() {
     SKD_FN(141227650);
     try {
         // Fast path: this thread's epoch has already seen the initialized static.
-        if (MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName_guard <= boot_tls2a08)
+        if (MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName_guard <= _Init_thread_epoch)
             return MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName_static_data;
         crt_Init_thread_header(&MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName_guard);
         if (MovementPathManagerAgentLoadedAreaMonitor_GetLoadedAreaName_guard != -1)

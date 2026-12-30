@@ -38,15 +38,15 @@ struct Struct_1401edf80_group {
 static_assert(sizeof(Struct_1401edf80_group) == 0x128, "Struct_1401edf80_group layout");
 }
 
-extern "C" __declspec(thread) unsigned tls_depth_tls5e0;
-extern "C" __declspec(thread) unsigned tls_index_tls5e4;
+extern "C" __declspec(thread) unsigned tls_leafSearchDepth;
+extern "C" __declspec(thread) unsigned tls_leafSearchIndex;
 
 // Returns the traversal index of the matching leaf, or 0xFFFFFFFF if not found.
 extern "C" unsigned sub_1401edf80(Struct_1401edf80_node* node /* src: GUESS (medium) */,
                                   u64* key /* src: GUESS (medium) */) {
     // Reset the running index at the top-level call only.
-    if (tls_depth_tls5e0 == 0)
-        tls_index_tls5e4 = 0;
+    if (tls_leafSearchDepth == 0)
+        tls_leafSearchIndex = 0;
 
     if (node) {
         Struct_1401edf80_group* group = (Struct_1401edf80_group*)(*(char* (**)(char*))(node->vtbl)->unk18)((char*)node);  // src: GUESS (medium)
@@ -55,9 +55,9 @@ extern "C" unsigned sub_1401edf80(Struct_1401edf80_node* node /* src: GUESS (med
             for (unsigned i = 0; i < childCount; ++i) {  // src: GUESS (high)
                 Opaque_1401edf80_child* child = (Opaque_1401edf80_child*)((char**)group->children)[i];  // src: GUESS (medium)
                 if (child) {
-                    ++tls_depth_tls5e0;
+                    ++tls_leafSearchDepth;
                     unsigned childResult = sub_1401edf80((Struct_1401edf80_node*)child, key);  // src: GUESS (medium)
-                    --tls_depth_tls5e0;
+                    --tls_leafSearchDepth;
                     // Stop at the first child that reports a hit.
                     if (childResult != 0xFFFFFFFFu)
                         return childResult;  // src: GUESS (low)
@@ -65,18 +65,18 @@ extern "C" unsigned sub_1401edf80(Struct_1401edf80_node* node /* src: GUESS (med
             }
         } else {
             if ((*(char* (**)(char*))(node->vtbl)->unk38)((char*)node)) {  // src: GUESS (medium)
-                unsigned leafIndex = tls_index_tls5e4;  // src: GUESS (medium)
+                unsigned leafIndex = tls_leafSearchIndex;  // src: GUESS (medium)
                 if (node->leafKey == *key) {
-                    tls_index_tls5e4 = 0;
+                    tls_leafSearchIndex = 0;
                     return leafIndex;  // src: GUESS (low)
                 }
-                tls_index_tls5e4 = leafIndex + 1;
+                tls_leafSearchIndex = leafIndex + 1;
             }
         }
     }
 
     // Reset the running index when unwinding to the top-level call.
-    if (tls_depth_tls5e0 == 0)
-        tls_index_tls5e4 = 0;
+    if (tls_leafSearchDepth == 0)
+        tls_leafSearchIndex = 0;
     return 0xFFFFFFFFu;
 }

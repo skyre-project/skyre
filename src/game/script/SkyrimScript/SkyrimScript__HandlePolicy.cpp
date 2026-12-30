@@ -197,7 +197,7 @@ extern "C" unsigned char BSTHashMap_Erase_bbb20(void* table, u64* keyPtr);  // 1
 extern "C" void ScatterTable_Insert_bb160(void* self, unsigned long long* key, bool* flag, void* out);  // 1409bb160
 extern "C" void sub_1409bafd0(void* self, unsigned long long* key, int* val, void* out);
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" SkyrimVM* DAT_1421a36e0;
@@ -209,7 +209,7 @@ struct TagScope {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }
@@ -241,11 +241,11 @@ namespace {
 
 struct TagScope_1409ba710 {
     unsigned old;
-    __forceinline TagScope_1409ba710(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409ba710(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409ba710() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

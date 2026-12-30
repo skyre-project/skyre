@@ -10,7 +10,7 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include <windows.h>
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 #include <stdint.h>
@@ -74,8 +74,8 @@ bhkSPCollisionObject* bhkSPCollisionObject::DeletingDtor(unsigned int deleteFlag
 bhkSPCollisionObject* bhkSPCollisionObject::CreateClone(void* cloning__p /* src: GUESS (medium) */) {
     SKD_FN(14109ec50);
     unsigned long long cloning = (unsigned long long)cloning__p;
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high)
-    core1_tlsAllocTag = 0x45;
+    unsigned oldTag = tls_memContext;  // src: GUESS (high)
+    tls_memContext = 0x45;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     bhkSPCollisionObject* clone = (bhkSPCollisionObject*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, false);  // src: GUESS (medium)
@@ -84,7 +84,7 @@ bhkSPCollisionObject* bhkSPCollisionObject::CreateClone(void* cloning__p /* src:
         (*(void**)(clone)) = bhkSPCollisionObject_vftable;
     }
     bhkNiCollisionObject_CloneBodyReference_Thunk_85250(this, clone, (void*)cloning);  // src: GUESS (low)
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return clone;  // src: GUESS (low)
 }
 

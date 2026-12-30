@@ -192,7 +192,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
     BSGeometry* geom = renderPass->geometry;
     Struct_1415525b0_prop* prop = (Struct_1415525b0_prop*)renderPass->shaderProperty;
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    uint32_t passMode = tlsBase->unk9F0;
+    uint32_t passMode = tlsBase->skyShaderTechnique;
 
     NiTransform localXf;
     _mm_storeu_ps((float*)&localXf.rot0, _mm_loadu_ps((const float*)&geom->world));

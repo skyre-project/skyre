@@ -101,8 +101,8 @@ struct Struct_1401d5130_ref {
 static_assert(sizeof(Struct_1401d5130_ref) == 0x30, "Struct_1401d5130_ref layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1421a37a0[];
 extern "C" int DAT_1421a37c0;
 extern "C" char vtbl_1417f7c78[];
@@ -131,14 +131,14 @@ inline int& nitems() { return ((Struct_1401d5130_nitems_DAT_1421a37a0*)g_NiTMapB
 
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 // inlined sub_1401d6d50 body
 inline void ensureMap() {
     TagScope tag(0x59);
-    if (Destructible_QDestructibleObjects_guard > boot_tls2a08) {
+    if (Destructible_QDestructibleObjects_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Destructible_QDestructibleObjects_guard);
         if (Destructible_QDestructibleObjects_guard == -1) {
             *(void**)g_NiTMapBase_20_6_int = vtbl_1417f7c78;

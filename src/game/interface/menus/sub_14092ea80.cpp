@@ -14,11 +14,11 @@ struct TagScope {
 };
 }
 
-extern "C" __declspec(thread) unsigned tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" long long sub_14092ea80() {
     // RAII: restores the previous TLS tag on every return path
-    TagScope tagScope(&tls_tag_768, 0x46);  // src: GUESS (low)
+    TagScope tagScope(&tls_memContext, 0x46);  // src: GUESS (low)
     GMemoryHeap* allocator = GMemory_pGlobalHeap;  // src: GUESS (low) global object whose vtable+0x50 allocates
     FavoritesMenu* result = (FavoritesMenu*)((long long (*)(void*, unsigned, int))allocator->vtbl->Alloc_A)(allocator, 0x78, 0);  // src: GUESS (low) 0x78-byte allocation [retyped result -> FavoritesMenu: GUESS (confidence: low), read off the code]
     if (result)

@@ -38,7 +38,7 @@ struct Struct_1411f2db0_holder {
 };
 static_assert(sizeof(Struct_1411f2db0_holder) == 0x8, "Struct_1411f2db0_holder layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141ac1130[];
 extern "C" void ReleaseRefCountedArrayEntries_f7590(void* p);  // 1411f7590
 extern "C" void ClearRefEntryArray(void* p);  // 1411f7740
@@ -46,7 +46,7 @@ extern "C" void BSTArray_dtor_f7630(void* p);  // 1411f7630
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_1411f2db0(Struct_1411f2db0_holder* holder /* src: GUESS (high) (pointer slot holding the owner) */) {
-    unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (high) (TLS allocation tag slot)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (high) (TLS allocation tag slot)
     unsigned savedTag = *tlsTag;  // src: GUESS (high) (value restored on exit)
     *tlsTag = 0x4e;
     Struct_1411f2db0_owner_2* owner = (Struct_1411f2db0_owner_2*)holder->owner;  // src: GUESS (medium) (object being destroyed)

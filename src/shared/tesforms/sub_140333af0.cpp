@@ -32,7 +32,7 @@ struct Opaque_140333af0_unusedArg3;
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char h1_tls600;  // "executing console script" flag
+extern "C" __declspec(thread) char tls_systemOutput;  // "executing console script" flag
 
 extern "C" char sub_140333af0(TESObjectREFR* self /* src: GUESS (low) */, TESClass* compareForm /* src: GUESS (medium) */, Opaque_140333af0_unusedArg3* unusedArg3 /* src: GUESS (low) */, double* outValue /* src: GUESS (high) */) {
     PlayerCharacter* sourceRef = g_pPlayer;  // src: GUESS (medium)
@@ -54,7 +54,7 @@ extern "C" char sub_140333af0(TESObjectREFR* self /* src: GUESS (low) */, TESCla
     // retail +0x62 mov rax,gs:[0x58]; +0x6b mov edx,0x600; +0x74 cmp byte [rdx+rax],0; +0x78 jz; +0x7a mov rcx,[0x1431dfb70];
     // +0x81 lea rdx,"GetIsClass >> %0.2f"; +0x88 movq r8,xmm2; +0x8d call sub_14090f1b0: the console echo of a condition
     // run from the console. The test was an empty block here.
-    if (h1_tls600)
+    if (tls_systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, "GetIsClass >> %0.2f", resultValue);
     return 1;
 }

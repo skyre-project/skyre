@@ -113,13 +113,13 @@ uint64_t bhkHingeLimitsConstraint::GetOrCreateCInfo(bool* outIsNull /* src: GUES
     return (uint64_t)this->serializable;
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1410b7d40 {
     unsigned int previous;
-    explicit AllocTagScope1410b7d40(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410b7d40() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1410b7d40(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1410b7d40() { tls_memContext = previous; }
 };
 // the polymorphic block that starts 8 bytes before the stored pointer
 struct ScrapElemTail1410b7d40 {
@@ -202,14 +202,13 @@ bhkHingeLimitsConstraint* bhkHingeLimitsConstraint::Create_1410b7a80() {
     return (bhkHingeLimitsConstraint*)obj;  // src: GUESS (low)
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 #include "game_heap_new.h"
 namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1410b7e10 {
     unsigned int previous;
-    explicit AllocTagScope1410b7e10(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410b7e10() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1410b7e10(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1410b7e10() { tls_memContext = previous; }
 };
 struct New1410b7e10 : GameHeapObject {
     char bytes[0x20];

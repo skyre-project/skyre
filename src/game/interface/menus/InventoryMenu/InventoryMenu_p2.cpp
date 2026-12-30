@@ -108,7 +108,7 @@ struct AIProcess;
 struct VObj;
 struct Provider;
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e16e8[];
 extern "C" double DAT_141839ea8;
 extern "C" char vtbl_14196f560[];
@@ -172,7 +172,7 @@ struct TagScope {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         ptr = p;
         old = *p;
         *p = tag;

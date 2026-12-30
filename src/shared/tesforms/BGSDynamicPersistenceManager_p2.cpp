@@ -48,7 +48,7 @@ struct Struct_1402044e0_node {
 };
 static_assert(sizeof(Struct_1402044e0_node) == 0x10, "Struct_1402044e0_node layout");
 }
-extern "C" __declspec(thread) unsigned char boot_tls5dc;
+extern "C" __declspec(thread) unsigned char tls_promoteReferences;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char DAT_142079388[];
 extern "C" BGSSaveLoadGame* DAT_143223e18;
@@ -140,8 +140,8 @@ static_assert(sizeof(Struct_140204360_self) == 0x28, "Struct_140204360_self layo
 // sub_140615af0(DAT_143223e18, 0) unless bit 1 of its +0x340 is set, and tears the locals down.
 unsigned BGSDynamicPersistenceManager::PromoteReferences(clib::BSTArray<void>* apRefDataArray /* name src: FO4_PDB */, TESForm* apOwner /* name src: FO4_PDB */, clib::BSTArray<void>* apPromotedReferences /* name src: FO4_PDB */) {
     SKD_FN(1402044e0);
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
-    core1_tlsAllocTag = 0x67;
+    unsigned savedTag = tls_memContext;  // src: GUESS (high)
+    tls_memContext = 0x67;
     if (apPromotedReferences->data)
         apPromotedReferences->size = 0;
     ScrapArr scrap;
@@ -204,7 +204,7 @@ unsigned BGSDynamicPersistenceManager::PromoteReferences(clib::BSTArray<void>* a
         }
     }
 
-    boot_tls5dc = 1;
+    tls_promoteReferences = 1;
     TESObjectREFR* lastRef = 0;  // src: GUESS (low)
     unsigned j = 0;
     if (scrap.size) {
@@ -218,12 +218,12 @@ unsigned BGSDynamicPersistenceManager::PromoteReferences(clib::BSTArray<void>* a
             ++j;
         } while (j < scrap.size);
     }
-    boot_tls5dc = 0;
+    tls_promoteReferences = 0;
     if ((pSaveLoadGame->globalFlags & 2) == 0)
         BGSSaveLoadGame_InitForms((char*)pSaveLoadGame, 0);
     ReleaseRef((char*)lastRef);
     BSScrapArray_Clear_05d10((char*)&hashSet);
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return savedTag;  // src: GUESS (low)
 }
 
@@ -235,8 +235,8 @@ namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1402043d0 {
     unsigned int previous;
-    explicit AllocTagScope1402043d0(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1402043d0() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1402043d0(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1402043d0() { tls_memContext = previous; }
 };
 // the 0x28-byte record: a singleton base, the array's two halves and a text pointer with its lengths
 struct StoreSingleton1402043d0 {

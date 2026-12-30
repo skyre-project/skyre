@@ -356,10 +356,10 @@ namespace {
 struct TagScope_1402bcbf0 {
     unsigned old;
     TagScope_1402bcbf0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402bcbf0() { core1_tlsAllocTag = old; }
+    ~TagScope_1402bcbf0() { tls_memContext = old; }
 };
 }
 extern "C" unsigned DAT_14219e55c;
@@ -385,7 +385,7 @@ struct TagScope_1402da3d0 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1402da3d0(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -462,16 +462,15 @@ extern "C" unsigned BSRecursiveLock_Unlock_cbef0(char* self);  // 1402cbef0
 extern "C" void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(long long* self, TESObjectREFR* val);  // 1402db7c0
 extern "C" char BSTScatterTable_Insert_dc2d0(Set* s, char** pk);  // 1402dc2d0
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
-extern "C" __declspec(thread) char core1_tls5d8;
 namespace {
 
 struct TagScope_1402dafa0 {
     unsigned old;
-    __forceinline TagScope_1402dafa0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1402dafa0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1402dafa0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1135,7 +1134,7 @@ void TESObjectCELL::AddReferenceSimple(TESObjectREFR* ref /* src: GUESS (medium)
         outGuard.p = (char*)owner;
 
         ExtraDataList_SetPersistentCell((char*)&owner->extraList, (long long)container);
-        if (!core1_tls5d8) {
+        if (!tls_saveLoad) {
             this->SetAltered(true);
         }
     } else {
@@ -1159,7 +1158,7 @@ void TESObjectCELL::AddReferenceSimple(TESObjectREFR* ref /* src: GUESS (medium)
         ref->SetParentCell(container);
         BSRecursiveLock_Unlock_cbef0((char*)container);
 
-        if (((ref->formFlags >> 14) & 1) == 0 && !TESObjectREFR_GetRefPersists((char*)ref) && !core1_tls5d8) {
+        if (((ref->formFlags >> 14) & 1) == 0 && !TESObjectREFR_GetRefPersists((char*)ref) && !tls_saveLoad) {
             this->SetAltered(true);
         }
         ref->AddLight(0);

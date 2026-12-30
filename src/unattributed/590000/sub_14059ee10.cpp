@@ -23,7 +23,7 @@ struct Struct_14059ee10_node {
 };
 static_assert(sizeof(Struct_14059ee10_node) == 0x10, "Struct_14059ee10_node layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
@@ -38,7 +38,7 @@ struct Scrap {
 }
 
 extern "C" unsigned sub_14059ee10(Struct_14059e680* self) {
-    unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned prevTag = *tagSlot;  // src: GUESS (medium)
     *tagSlot = 4;
     unsigned count = 2 * *(unsigned int*)((Struct_14059ee10_unk00*)self->unk00)->threadCount;

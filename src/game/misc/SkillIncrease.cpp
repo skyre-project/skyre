@@ -12,7 +12,7 @@ extern "C" char DAT_143244900[];
 extern "C" long long DAT_143244908;
 extern "C" unsigned char DAT_143244910;
 extern "C" int DAT_143244918;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* BSTArrayBase_ctor(char* a);
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
 extern "C" void sub_14179ab50();
@@ -36,7 +36,7 @@ extern "C" long long BSTEventSource_RemoveListener_3bf30(void* a, Opaque_14073af
 // static
 char* SkillIncrease::GetEventSource() {
     SKD_FN(14073b8f0);
-    if (SkillIncrease_GetEventSource_guard > boot_tls2a08) {
+    if (SkillIncrease_GetEventSource_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkillIncrease_GetEventSource_guard);
         if (SkillIncrease_GetEventSource_guard == -1) {
             try {

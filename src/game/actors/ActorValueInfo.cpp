@@ -213,7 +213,7 @@ struct ArrCleanup {
 };
 }
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418c35c0[];
@@ -457,7 +457,7 @@ bool ActorValueInfo::Load(TESFile* mod) {
             this->LoadVMData(mod);
             break;
         case 0x44494445: {  // EDID
-            unsigned* p = &core1_tlsAllocTag;
+            unsigned* p = &tls_memContext;
             unsigned saved = *p;
             *p = 0x65;
             unsigned long long buf;

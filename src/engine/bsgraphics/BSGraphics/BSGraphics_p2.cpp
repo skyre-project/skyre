@@ -807,7 +807,7 @@ inline float tri(float x /* src: GUESS (high) */) {
 }
 }
 extern "C" char DAT_143436680[];
-extern "C" __declspec(thread) unsigned int bsgfx_tls9f4;
+extern "C" __declspec(thread) unsigned int tls_renderContextIndex;
 
 // sub_1402485d0  name: BSGraphics::RenderLocalMap  // src: GUESS (confidence: medium) (local map pass per header comment; sets up portal cull, submits accumulator, restores flags)
 // sub_1402485d0: renders the local map / UI render pass and restores render state flags
@@ -1839,5 +1839,5 @@ RenderViewState* BSGraphics::ComputeJitterConstants(Struct_14101e4e0* self /* sr
 // static
 BSSpinLockState* BSGraphics::GetThreadRenderContext() {
     SKD_FN(141555990);
-    return (BSSpinLockState*)&((Struct_141555990_DAT_143436680_el*)g_BSGraphics_GetThreadRenderContext_data)[bsgfx_tls9f4];
+    return (BSSpinLockState*)&((Struct_141555990_DAT_143436680_el*)g_BSGraphics_GetThreadRenderContext_data)[tls_renderContextIndex];
 }

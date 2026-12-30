@@ -16,7 +16,7 @@ extern "C" char DAT_141a4f990[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope {
     unsigned* slot;
@@ -74,7 +74,7 @@ int BSLODTriShape::GetStartIndex() {
 // static
 BSLODTriShape* BSLODTriShape::CreateObject() {
     SKD_FN(140f1b420);
-    TagScope tag(&core1_tlsAllocTag, 0x3d);
+    TagScope tag(&tls_memContext, 0x3d);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSLODTriShape* p = static_cast<BSLODTriShape*>(MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x148, 0, 0));  // src: GUESS (medium)

@@ -48,7 +48,7 @@ extern "C" float DAT_141b5bed4;
 extern "C" float DAT_141835a28;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct ScrapBuf {
@@ -64,11 +64,11 @@ struct ScrapBuf {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) noexcept {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() noexcept {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

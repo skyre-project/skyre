@@ -104,8 +104,8 @@ extern "C" char* DAT_1431eade0;
 extern "C" int DAT_1431eade8;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void TESCondition_Copy(char** self, char** srcList, char* a3);  // 1404a6ab0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
@@ -137,11 +137,11 @@ struct PushFunctor {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -290,7 +290,7 @@ unsigned char BGSProcedureTreeBranch::Copy(char* apCopy /* name src: FO4_PDB */,
     }
 
     if (count) {
-        int* epochPtr = &boot_tls2a08;
+        int* epochPtr = &_Init_thread_epoch;
         size_t offset = 0;
         u64 rem = count;
         do {

@@ -46,7 +46,7 @@ extern "C" void* DAT_143258ee8;
 extern "C" void* DAT_143259048;
 extern "C" void* DAT_1432590b0;
 extern "C" void* DAT_143259130;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -60,7 +60,7 @@ struct TagScope {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }

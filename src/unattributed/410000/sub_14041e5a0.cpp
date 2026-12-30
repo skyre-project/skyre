@@ -20,7 +20,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void dtor_14173c080();
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14219deb8;
 extern "C" char DAT_14219d180[];
 
@@ -39,7 +39,7 @@ extern "C" bool sub_14041e5a0(void* unused /* src: GUESS (high) */, BGSKeyword* 
     (void)unused;
     intptr_t entryIndex = index;  // src: GUESS (medium)
     TESForm* defaultObjects = (TESForm*)g_BGSDefaultObjectManager;  // src: GUESS (medium)
-    if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
             InitGuard guard;  // src: GUESS (medium)

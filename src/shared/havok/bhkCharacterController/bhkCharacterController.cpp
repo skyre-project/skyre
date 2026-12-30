@@ -425,7 +425,7 @@ static_assert(sizeof(Struct_141067e90_queryBytes) == 0x40, "Struct_141067e90_que
 }
 extern "C" float DAT_1417fde5c;
 extern "C" long long bhkWorldObject_SetCollisionGroup(bhkRefObject*, int);  // 141048300
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern "C" char DAT_14325a8e0[];
 extern "C" char DAT_141a7cd38[];
@@ -545,8 +545,8 @@ extern "C" void* bhkQuadOrientationController_ctor(void* p);  // 1410c9c50
 namespace {
 struct TagScope_141067390 {
     unsigned old;
-    __forceinline TagScope_141067390(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_141067390() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_141067390(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_141067390() { tls_memContext = old; }
 };
 
 struct SubObj {
@@ -967,8 +967,8 @@ char bhkCharacterController::SetBSReference(unsigned id /* src: GUESS (low) */, 
 int bhkCharacterController::Move(char* sd) {
     SKD_FN(141064d20);
     Struct_141064d20_self* self = (Struct_141064d20_self*)this;
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high) (restored before return)
-    core1_tlsAllocTag = 0x36;
+    unsigned savedTag = tls_memContext;  // src: GUESS (high) (restored before return)
+    tls_memContext = 0x36;
     int ret = 0;  // src: GUESS (high) (state code returned to caller)
     char* st = (char*)&self->context;  // src: GUESS (medium) (state sub-object)
     const float k = 0.014287499710917473f;  // src: GUESS (medium) (velocity-to-position scale)
@@ -1291,7 +1291,7 @@ int bhkCharacterController::Move(char* sd) {
     }
 
 done:
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return ret;
 }
 

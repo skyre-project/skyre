@@ -104,7 +104,7 @@ namespace {
 struct TagScope_1402b9a00 {
     unsigned* slot;
     unsigned saved;
-    __forceinline TagScope_1402b9a00(unsigned tag) : slot(&core1_tlsAllocTag), saved(core1_tlsAllocTag) { *slot = tag; }
+    __forceinline TagScope_1402b9a00(unsigned tag) : slot(&tls_memContext), saved(tls_memContext) { *slot = tag; }
     __forceinline ~TagScope_1402b9a00() { *slot = saved; }
 };
 // NiPointer<TESObjectREFR>: BSHandleRefObject sub-object at +0x20, count at +0x28 (low 10 bits)
@@ -208,10 +208,10 @@ namespace {
 struct TagScope_1402c73b0 {
     unsigned old;
     __forceinline TagScope_1402c73b0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_1402c73b0() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1402c73b0() { tls_memContext = old; }
 };
 struct SpinLock {
     unsigned owner;

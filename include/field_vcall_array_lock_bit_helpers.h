@@ -26,7 +26,7 @@ extern "C" void  MemoryManager_Deallocate_de6a0(void*, void*, int);  // 140cde6a
 extern "C" void  BSReadWriteLock_LockForWrite(void*);  // 140ce32d0: lock
 extern "C" void  BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520: unlock
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // TLS +0x768 (canonical shared name)
+extern "C" __declspec(thread) unsigned tls_memContext;  // TLS +0x768
 
 #define GUARD(x) try { x; } catch (...) { throw; }
 
@@ -51,8 +51,8 @@ static __forceinline void MMFree(void* p) {
 }
 struct TagScope {
   unsigned old;
-  explicit TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  ~TagScope() { core1_tlsAllocTag = old; }
+  explicit TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  ~TagScope() { tls_memContext = old; }
 };
 static __forceinline void SpinRelease(unsigned* l) {
   if (l) {

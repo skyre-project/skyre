@@ -85,7 +85,7 @@ __forceinline Edge& NewEdge(Job* job) {
 extern "C" char vtbl_141a98f98[];  // hkgpMesh::ExternShape
 extern "C" int DAT_14333ae40;  // guard of the static below
 extern "C" havok::GpEdge DAT_14333ae30;  // the null edge, a static of hkgpMesh::getNearestFeature's result
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c: _Init_thread_header
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac: _Init_thread_footer
 
@@ -130,7 +130,7 @@ extern "C" void sub_141158730(Job* job /* src: GUESS (high) */) {
             nearest.squaredDistance = kRealMax;
             nearest.inside = false;
             nearest.featureType = 0;
-            if (hkgpMeshBase_Edge_null_guard > boot_tls2a08) {  // static const Edge null = {}
+            if (hkgpMeshBase_Edge_null_guard > _Init_thread_epoch) {  // static const Edge null = {}
                 crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
                 if (hkgpMeshBase_Edge_null_guard == -1) {
                     hkgpMeshBase_Edge_null_e.triangle = nullptr;

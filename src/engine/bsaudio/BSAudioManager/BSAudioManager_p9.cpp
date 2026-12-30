@@ -70,10 +70,10 @@ namespace {
 struct TagScope_140cd0c40 {
     unsigned old;
     TagScope_140cd0c40(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140cd0c40() { core1_tlsAllocTag = old; }
+    ~TagScope_140cd0c40() { tls_memContext = old; }
 };
 struct Task {
     const void* vptr;

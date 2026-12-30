@@ -96,7 +96,7 @@ struct Opaque_1407dc2e0_guard;
 namespace {
 }
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420b8ba8;
 extern "C" unsigned DAT_14219e55c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
@@ -172,8 +172,8 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
                             char ok = 0;
                             obj = 0;
                             if (comp->GetAnimationGraphManagerImpl(&obj)) {
-                                unsigned oldTag = core1_tlsAllocTag;
-                                core1_tlsAllocTag = 0x3A;
+                                unsigned oldTag = tls_memContext;
+                                tls_memContext = 0x3A;
                                 Opaque_1407dc2e0_guard* guard;
                                 BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&obj->lock);
                                 int r = 1;
@@ -183,7 +183,7 @@ bool BSPhysicsHitHandler::Hit(unsigned* handle /* src: GUESS (medium) */, unsign
                                     r = RagdollSystemUtils_AddRagdollToWorldFunctor_operator(&ok, &((long long**)arr)[i]);
                                 }
                                 UnlockGuard(guard);
-                                core1_tlsAllocTag = oldTag;
+                                tls_memContext = oldTag;
                             }
                             if (obj) {
                                 if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)

@@ -57,7 +57,7 @@ extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
 extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* self, void* a2, void* const* source);  // 1414ab680
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size) noexcept;  // 1415a743c
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -90,7 +90,7 @@ struct TagScope {
     unsigned old;
 
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

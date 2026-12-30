@@ -34,13 +34,13 @@ struct Opaque_1401d77a0_newIdles;
 extern "C" char vtbl_1417f7ee8[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -86,8 +86,8 @@ extern "C" char desc_1420dfd60[];
 namespace {
 struct TagScope_1401d7900 {
     unsigned old;
-    __forceinline explicit TagScope_1401d7900(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1401d7900() { core1_tlsAllocTag = old; }
+    __forceinline explicit TagScope_1401d7900(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1401d7900() { tls_memContext = old; }
 };
 }
 extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
@@ -151,7 +151,7 @@ struct BGSIdleCollection_1401d84c0 : BaseFormComponent_1401d84c0 {
 
     ~BGSIdleCollection_1401d84c0() noexcept {
         vftable = vtbl_1417f7ee8;
-        unsigned* tagPtr = &core1_tlsAllocTag;
+        unsigned* tagPtr = &tls_memContext;
         unsigned oldTag = *tagPtr;
         *tagPtr = 0x65;
         void* p = idles;
@@ -313,7 +313,7 @@ void BGSIdleCollection::Load(TESFile* file /* src: GUESS (high) */) {
             *(unsigned int*)&form->timerCheckForIdle = _byteswap_ulong((*(unsigned*)&form->timerCheckForIdle));
         return;
     case 0x434C4449: {  // IDLC
-        unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium) TLS alloc tag slot
+        unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) TLS alloc tag slot
         unsigned savedTag = *tagSlot;  // src: GUESS (high) restored at end
         *tagSlot = 0x65;
         if (file->actualChunkSize == 1) {

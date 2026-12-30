@@ -28,7 +28,7 @@ extern "C" char desc_1420dba18[];
 extern "C" void* DAT_1431a42f8;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char tls_flag_600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 extern "C" bool sub_140359d10(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* argA4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* outValue /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     unsigned handSlot = 0;  // src: GUESS (medium) (0 = left, 1 = right)
@@ -45,7 +45,7 @@ extern "C" bool sub_140359d10(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
         if (spell)
             ActorEquipManager_EquipSpellForSlot(ActorEquipManager_pInstance, (Actor*)g_pPlayer, spell, handSlot);
 
-        if (tls_flag_600 != 0) {
+        if (tls_systemOutput != 0) {
             const char* spellName;  // src: GUESS (medium) (spell display name)
             if (spell) {
                 TESFullName* subObj = &static_cast<TESFullName&>(*spell);  // src: GUESS (low) (embedded sub-object)

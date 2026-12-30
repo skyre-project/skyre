@@ -28,7 +28,7 @@ struct Struct_141003440_particleBase {
 };
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a731c8[];
@@ -37,8 +37,8 @@ extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self);  // 140fa12b0
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct BSPSysSubTexModifier_141002dd0 {
@@ -68,7 +68,7 @@ struct StrGuard {
     ~StrGuard() { BSFixedString_Release((clib::BSFixedString*)&s); }
 };
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14219f1dc;
 extern "C" unsigned DAT_14219e810[];
 extern "C" float DAT_1417f7cf0;
@@ -261,7 +261,7 @@ unsigned int BSPSysSubTexModifier::Update(float time /* src: GUESS (medium) */, 
                 uint16_t newTick;  // src: GUESS (low)
                 if (ticks == -1) {
                     float spawnRange = this->frameCountFudge;  // src: GUESS (low)
-                    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+                    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
                         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
                         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                             InitGuard guard{&ImageSpaceEffectTemporalAA_Render_guard};

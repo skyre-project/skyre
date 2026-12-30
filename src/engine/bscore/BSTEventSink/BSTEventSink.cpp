@@ -313,7 +313,7 @@ extern "C" char DAT_1418277a8[];
 extern "C" char DAT_14185ec08[];
 extern "C" char DAT_1418d0280[];
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1418dbc28[];
 extern "C" char vtbl_1418dbc10[];
 extern "C" u64 DAT_1421a05a8;
@@ -873,8 +873,8 @@ BSTEventSink* BSTEventSink::DeletingDtor_TESSpellCastEvent(unsigned int deleteFl
 void** BSTEventSink::Destruct_1404c8fd0() {
     SKD_FN(1404c8fd0);
     *(void**)this = vtbl_1418dbc28;
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x4f;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x4f;
 
     Struct_1404c8fd0_entry* entry = 0;  // src: GUESS (low)
     char* entryLimit = 0;  // src: GUESS (low)
@@ -905,21 +905,21 @@ void** BSTEventSink::Destruct_1404c8fd0() {
     }
     NavMeshObstacleManager_ClearAllObstacles((char*)this);
 
-    unsigned prevTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x38;
+    unsigned prevTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x38;
     void** holder = (void**)((Struct_1404c8fd0_this*)this)->deactivationListener;  // src: GUESS (low)
     if (holder)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
     holder = (void**)((Struct_1404c8fd0_this*)this)->removalListener;
     if (holder)
         ((PolymorphicObject*)holder)->DeletingDtor(1);
-    core1_tlsAllocTag = prevTag;
+    tls_memContext = prevTag;
 
     BSWin32TaskletManager* obj = (BSWin32TaskletManager*)BSTaskletManager_QInstance();  // src: GUESS (low)
     BSTaskletManager_CloseTaskGroup((char*)obj, (char*)&((Struct_1404c8fd0_this*)this)->obstacleTaskletJobber);
     obj = (BSWin32TaskletManager*)BSTaskletManager_QInstance();
     BSTaskletManager_DestroyTaskGroup(obj, &((Struct_1404c8fd0_this*)this)->obstacleTaskletJobber, 0);
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
 
     arrDtor((char*)((Struct_1404c8fd0_this*)this)->pendingLinks);
     arrDtor((char*)((Struct_1404c8fd0_this*)this)->pendingEdgeUpdates);

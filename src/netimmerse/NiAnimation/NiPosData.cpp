@@ -28,7 +28,7 @@ extern "C" char DAT_141a54250[];
 extern "C" char DAT_1417fffb8[];
 extern "C" char DAT_14331e730[];
 extern "C" long DAT_14331c620;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
@@ -39,8 +39,8 @@ extern "C" NiObject* NiObject_ctor(NiObject* self);
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (high)
-    TagScope(unsigned v /* src: GUESS (high) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 // Opaque_140f718f0_buf: an object the code only passes on; src: SHAPE (class not known)
@@ -65,8 +65,8 @@ extern "C" void NiAnimationKey_CopySequence(int, int, void*, unsigned int, float
 namespace {
 struct TagScope_140f71af0 {
     unsigned old;
-    TagScope_140f71af0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f71af0() { core1_tlsAllocTag = old; }
+    TagScope_140f71af0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f71af0() { tls_memContext = old; }
 };
 }
 

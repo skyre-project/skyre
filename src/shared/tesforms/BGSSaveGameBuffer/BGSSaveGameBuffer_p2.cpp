@@ -44,10 +44,10 @@ namespace {
 struct TagScope_14063a070 {
     unsigned saved;
     TagScope_14063a070() {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x5b;
+        saved = tls_memContext;
+        tls_memContext = 0x5b;
     }
-    ~TagScope_14063a070() { core1_tlsAllocTag = saved; }
+    ~TagScope_14063a070() { tls_memContext = saved; }
 };
 }
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
@@ -305,12 +305,12 @@ void BGSSaveGameBuffer::ExpandBuffer(unsigned minCapacity /* src: GUESS (high) *
             this->size = capacity;
         }
         if (((BGSSaveLoadManager*)pSaveLoadManager)->simulatedMode == 0) {
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-            core1_tlsAllocTag = 0x5b;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x5b;
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* newBuffer = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, capacity, 0, 0);  // src: GUESS (medium)
             this->buffer = newBuffer;
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
             if (oldBuffer != 0) memcpy(this->buffer, oldBuffer, oldSize);
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(oldBuffer, 0);

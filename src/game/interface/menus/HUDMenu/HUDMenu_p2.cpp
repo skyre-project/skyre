@@ -225,7 +225,7 @@ extern char DAT_1421a4280[];  // handle table, 16-byte entries
 extern char DAT_143245338[];  // pointer holder
 extern char DAT_143257c6c[];  // dword
 extern char DAT_14331c458[];  // NiPoint3
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 }
 namespace {
 
@@ -654,8 +654,8 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
             arrDtor(a, 2);
         }
         {
-            unsigned saved = core1_tlsAllocTag;  // rbp+0x578
-            core1_tlsAllocTag = 0x46;
+            unsigned saved = tls_memContext;  // rbp+0x578
+            tls_memContext = 0x46;
             IUIMessageData* m = g_pUIMessageQueue->CreateUIMessageData((void**)(*(char**)g_pInterfaceStrings + 0x10));
             if (m) {
                 ((Struct_140933180_x_2*)m)->unk40 = 0;
@@ -663,7 +663,7 @@ unsigned HUDMenu::ProcessMessage_140933180(UIMessage* msg) {
                 ((Struct_140933180_x_2*)m)->messageType = 0x18;
                 g_pUIMessageQueue->AddMessage(*(char**)g_pInterfaceStrings + 0xa0, 0, m);
             }
-            core1_tlsAllocTag = saved;
+            tls_memContext = saved;
         }
         GFxValue sub[1];  // rbp+0x100
         arrCtor(sub, 1);
@@ -780,7 +780,7 @@ forward:
 // static
 long long HUDMenu::ShowAutoLoadDoorText(bool show /* src: GUESS (high) */, const char* name /* src: GUESS (high) */) {
     SKD_FN(1409350b0);
-    unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (medium) (TLS slot holding the current alloc tag)
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium) (TLS slot holding the current alloc tag)
     unsigned saved = *tag;  // src: GUESS (medium) (old tag, restored on exit)
     *tag = 0x46;
     long long result = (long long)(*(UIMessageQueue**)&g_pUIMessageQueue)->CreateUIMessageData((void**)(&(*(InterfaceStrings**)&g_pInterfaceStrings)->hudData));  // src: GUESS (medium) (queued result)

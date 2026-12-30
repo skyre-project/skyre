@@ -71,15 +71,15 @@ struct X_140180980 : BSExtraData {
 #pragma comment(linker, "/alternatename:??0X_140180980@@QEAA@AEBUSmartPtr2778@@@Z=sub_140180980")
 #pragma comment(linker, "/include:sub_140180980")
 extern "C" char* ExtraLight_ctor(void* mem, void* val);  // 1401809c0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_14015f7f0 {
     unsigned old;
     TagScope_14015f7f0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14015f7f0() { core1_tlsAllocTag = old; }
+    ~TagScope_14015f7f0() { tls_memContext = old; }
 };
 struct AutoLock {
     void* p;

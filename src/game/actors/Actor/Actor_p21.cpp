@@ -167,7 +167,7 @@ unsigned char Actor::Mount(Actor* second /* src: GUESS (medium) */, unsigned cha
         }
         handledEarly = handled;
         if (!handled) {
-            unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium) TLS tag slot
+            unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium) TLS tag slot
             unsigned savedTag = *tlsSlot;  // src: GUESS (medium) previous tag, restored below
             *tlsSlot = 0x68;
             if (immediate) {

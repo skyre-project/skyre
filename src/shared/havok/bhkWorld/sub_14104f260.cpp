@@ -53,7 +53,7 @@ struct Struct_14104f260_record {
 static_assert(sizeof(Struct_14104f260_record) == 0x30, "Struct_14104f260_record layout");
 }
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void bhkCharacterController_SetWorld(long long* self, bhkWorld* x);  // 141064570
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
@@ -78,8 +78,8 @@ extern "C" char DAT_143336690[];
 extern "C" char DAT_14325a844[];
 
 extern "C" void sub_14104f260(bhkWorld* world /* src: GUESS (medium) */, Struct_14104f260_penetrationUtils* penetrationUtils /* src: GUESS (medium) */, Struct_14104f260_penetrationUtils* ragdollControllers /* src: GUESS (medium) */) {
-    unsigned savedAllocTag = core1_tlsAllocTag;  // src: GUESS (high) restored at end
-    core1_tlsAllocTag = 0x2f;
+    unsigned savedAllocTag = tls_memContext;  // src: GUESS (high) restored at end
+    tls_memContext = 0x2f;
     hkpWorld* havokWorld = world->GetWorld1();  // src: GUESS (medium) hkpWorld from GetWorld1
     if (havokWorld) {
         for (unsigned controllerIdx = 0; controllerIdx < ragdollControllers->ragdollCount; ++controllerIdx)
@@ -143,5 +143,5 @@ extern "C" void sub_14104f260(bhkWorld* world /* src: GUESS (medium) */, Struct_
                 BSReadWriteLock_UnlockForWrite(ownerLock + 0xc598);
         }
     }
-    core1_tlsAllocTag = savedAllocTag;
+    tls_memContext = savedAllocTag;
 }

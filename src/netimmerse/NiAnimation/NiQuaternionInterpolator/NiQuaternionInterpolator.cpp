@@ -113,7 +113,7 @@ extern "C" void NiKeyBasedInterpolator_dtor_6e600(void** a);  // 140f6e600
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope_140f856a0 {
     unsigned* slot;
@@ -447,7 +447,7 @@ NiQuaternionInterpolator* NiQuaternionInterpolator::DeletingDtor(unsigned int fr
 // static
 NiQuaternionInterpolator* NiQuaternionInterpolator::CreateObject() {
     SKD_FN(140f856a0);
-    TagScope_140f856a0 tag(&g_tlsTag, 0x3f);
+    TagScope_140f856a0 tag(&tls_memContext, 0x3f);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiQuaternionInterpolator* obj = (NiQuaternionInterpolator*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (high)

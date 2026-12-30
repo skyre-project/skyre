@@ -68,8 +68,8 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_141741290(void);
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" char* DAT_1421a3cb0;
 extern "C" int DAT_1421a3cb8;
@@ -82,7 +82,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -205,7 +205,7 @@ extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */,
                 arbDataValid->isDataValid = 0;
             }
 
-            if (BSFixedString_QEmptyString_guard > boot_tls2a08) {
+            if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
                 if (BSFixedString_QEmptyString_guard == -1) {
                     BSFixedString_ctor_b1040((void**)&BSFixedString_QEmptyString_empty, (void* const*)InputEvent_QUserEvent_7eed0());

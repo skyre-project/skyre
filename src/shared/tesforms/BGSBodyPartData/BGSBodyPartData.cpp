@@ -58,7 +58,7 @@ struct BaseInitGuard {
 }
 extern "C" void BGSBodyPartData_dtor_89de0(void* p);  // 140389de0
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -188,7 +188,7 @@ bool BGSBodyPartData::Load(TESFile* mod) {
                 break;
             case 0x44494445: {
                 // DIDE: editor ID, read with the TLS tag temporarily set
-                unsigned* tagPtr = &core1_tlsAllocTag;  // src: GUESS (medium)
+                unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium)
                 volatile unsigned oldTag = *tagPtr;  // src: GUESS (medium)
                 unsigned savedTag = oldTag;  // src: GUESS (medium)
                 *tagPtr = 0x65;

@@ -122,10 +122,10 @@ struct MemoryStatusEx {  // MEMORYSTATUSEX
 struct TagScope_140cde810 {  // restores the alloc tag on exit
     unsigned saved;
     explicit TagScope_140cde810(unsigned v) {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        saved = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140cde810() { core1_tlsAllocTag = saved; }
+    ~TagScope_140cde810() { tls_memContext = saved; }
 };
 }
 namespace {
@@ -374,10 +374,10 @@ void MemoryManager::Deallocate(void* p /* src: GUESS (high) freed pointer */, bo
 // A thread that is already inside the initialiser (TLS depth +0x6B0 != 0) returns immediately.
 void MemoryManager::OneTimeInit(volatile int* once /* src: GUESS (high) */) {
     SKD_FN(140cde810);
-    if (core1_tlsMMInitDepth != 0)
+    if (tls_isInitingThread != 0)
         return;
     if (_InterlockedCompareExchange((volatile long*)once, 1, 0) == 0) {
-        core1_tlsMMInitDepth = 1;
+        tls_isInitingThread = 1;
         this->initialized = 0;
         *(int*)&this->numHeaps = 0;
         this->heaps = nullptr;

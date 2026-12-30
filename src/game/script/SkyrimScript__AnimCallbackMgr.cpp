@@ -17,7 +17,7 @@ namespace {
 }
 // Opaque_1409af5e0_guard: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409af5e0_guard;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" bool sub_1409b1600(void* self, void* key, void* slot);
@@ -81,22 +81,22 @@ void SkyrimScript__AnimCallbackMgr::RemoveEvent(char* key /* src: GUESS (medium)
         SkyrimScript__Internal__CallbackList* subEntry = 0;  // src: GUESS (medium) sub-entry for key+8
         char subFound = BSTHashMap_FindAndAssignRef(slot + 0x20, key + 8, &subEntry);  // src: GUESS (low)
         if (subFound && subEntry) {
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium) previous alloc tag
-            core1_tlsAllocTag = 0x14;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium) previous alloc tag
+            tls_memContext = 0x14;
             SkyrimScript_Internal_CallbackList_RemoveEvent(subEntry, value);
             if ((int)subEntry->pendingLatentReturns.size == 0 && (int)subEntry->registeredHandles.capacity == (int)subEntry->registeredHandles.free)
                 BSTHashMap_erase(slot + 0x20, (BSAnimationGraphEvent*)(key + 8));
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         }
         if (subEntry) {
             if (_InterlockedExchangeAdd((volatile long*)&subEntry->_refCount, minusOne) == 1)
                 ((PolymorphicObject*)subEntry)->DeletingDtor(1);
         }
         if ((int)((SkyrimScript__Internal__AnimationCallbacks*)slot)->eventCallbacks.capacity == (int)((SkyrimScript__Internal__AnimationCallbacks*)slot)->eventCallbacks.free) {  // src: GUESS (confidence: medium) (read off the code: member SkyrimScript__Internal__AnimationCallbacks)
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium) previous alloc tag
-            core1_tlsAllocTag = 0x14;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium) previous alloc tag
+            tls_memContext = 0x14;
             BSTHashMap_Erase_b1ff0(table, key);
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         }
     }
     if (slot) {

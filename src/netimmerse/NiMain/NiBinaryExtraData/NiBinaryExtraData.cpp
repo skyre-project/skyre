@@ -19,7 +19,7 @@ struct Opaque_140f0f830_buf;
 
 // Opaque_140f0f950_buffer: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f0f950_buffer;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4cc80[];
@@ -30,11 +30,11 @@ extern "C" void* NiExtraData_ctor_f9a70(void** self) throw(...);  // 140ef9a70
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -68,12 +68,11 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 struct NiExtraData;
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
 
 struct TagScope_140f0fb70 {
     unsigned old;
-    TagScope_140f0fb70(unsigned v) : old(g_tlsTag) { g_tlsTag = v; }
-    ~TagScope_140f0fb70() { g_tlsTag = old; }
+    TagScope_140f0fb70(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f0fb70() { tls_memContext = old; }
 };
 }
 extern "C" unsigned DAT_14369a278;
@@ -185,8 +184,8 @@ namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope140f0fb70 {
     unsigned int previous;
-    explicit AllocTagScope140f0fb70(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope140f0fb70() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope140f0fb70(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope140f0fb70() { tls_memContext = previous; }
 };
 struct New140f0fb70 : GameHeapObject {
     char bytes[0x28];

@@ -1,7 +1,7 @@
 // name: RaceSexMenuEvent::GetNameChangedEventSource  // src: GUESS (confidence: medium) (static event source; ChangeName sends to it and BGSSaveLoadManager's NameChangedEvent sink registers there)
 // Magic-static accessor: constructs a table of three (vector-ctor, array) pairs plus counters at 0x143258590; registers atexit dtor.
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" int DAT_1432585e8;
 extern "C" char DAT_143258590[];
@@ -22,7 +22,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
 extern "C" void* sub_1409676e0() {
     // Fast path: guard already initialised.
-    if (GetStaticVectorTable_guard <= boot_tls2a08)
+    if (GetStaticVectorTable_guard <= _Init_thread_epoch)
         return GetStaticVectorTable_static_data;
     crt_Init_thread_header(&GetStaticVectorTable_guard);
     if (GetStaticVectorTable_guard != -1)

@@ -1,7 +1,7 @@
 // name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindWeapon>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindWeapon@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFindWeapon@@ +1 more)
 // sub_140879920: lazy thread-safe static init for BSFixedString "CombatBehaviorTreeNodeObject"
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_143254cf8;
 extern "C" int DAT_143254d00;
 

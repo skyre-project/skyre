@@ -220,7 +220,7 @@ struct PathingTaskData_1411f4070 : Base_1411f4070 {
     }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void PathingRequestClosestGoal_dtor(void** self);  // 1404f3660
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
@@ -233,7 +233,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -477,10 +477,10 @@ namespace {
 struct TagScope_1411f49c0 {
     unsigned old;
     __forceinline TagScope_1411f49c0(unsigned t) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }
-    __forceinline ~TagScope_1411f49c0() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1411f49c0() { tls_memContext = old; }
 };
 
 struct LockGuard {
@@ -605,10 +605,10 @@ struct Functor {
 struct TagScope_1411f4b40 {
     unsigned old;
     __forceinline TagScope_1411f4b40() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x4e;
+        old = tls_memContext;
+        tls_memContext = 0x4e;
     }
-    __forceinline ~TagScope_1411f4b40() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1411f4b40() { tls_memContext = old; }
 };
 __forceinline void Unlock(char* lock) {
     _mm_lfence();
@@ -759,8 +759,8 @@ void PathingTaskData::Destruct() {
 // sub_1411f44d0  name: PathingTaskData::Process  // src: FNV_XBOX_PDB (vtable slot 0x2 of PathingTaskData, by order between named slots)
 unsigned PathingTaskData::Process_1411f44d0() {
     SKD_FN(1411f44d0);
-    unsigned savedTag /* src: GUESS (medium) */ = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x4E;
+    unsigned savedTag /* src: GUESS (medium) */ = tls_memContext;
+    tls_memContext = 0x4E;
     BSPathManager_GetSingleton();
     Struct_1411f44d0_holder* holder /* src: GUESS (medium) */ = (Struct_1411f44d0_holder*)*BSPathManager_GetSingleton();
     BSRecursiveLock_Lock((unsigned*)&holder->lock, 0);
@@ -806,7 +806,7 @@ unsigned PathingTaskData::Process_1411f44d0() {
         UnlockRecursive((char*)&((Struct_1411f44d0_h_2*)h)->lock);
     }
     BSPathManager_GetSingleton();
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return savedTag;
 }
 
@@ -965,8 +965,8 @@ not_found:
 // BSTArrays (+0x50 / +0x68), with the TLS alloc tag set to 0x4e for the duration.
 unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (low) */, Struct_141207fd0* srcRec /* src: GUESS (medium) */, Struct_1411f6c20* payload /* src: GUESS (low) */, unsigned char flag /* src: GUESS (medium) */) {
     SKD_FN(1411f4e90);
-    unsigned prevTag = core1_tlsAllocTag;  // save TLS tag, restored on exit (src: GUESS (low))
-    core1_tlsAllocTag = 0x4E;
+    unsigned prevTag = tls_memContext;  // save TLS tag, restored on exit (src: GUESS (low))
+    tls_memContext = 0x4E;
 
     BSRecursiveLock_Lock((unsigned*)&this->rayCastLock, 0);
     unsigned idx = 0;  // src: GUESS (medium)
@@ -1049,7 +1049,7 @@ unsigned PathingTaskData::GetRayCastPathToNavmesh(void* outFirst /* src: GUESS (
         this->waitingForRayCasts = 1;
         ret = 0;
     }
-    core1_tlsAllocTag = prevTag;
+    tls_memContext = prevTag;
     return ret;  // src: GUESS (low)
 }
 

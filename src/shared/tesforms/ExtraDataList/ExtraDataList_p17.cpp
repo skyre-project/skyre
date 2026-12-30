@@ -80,10 +80,10 @@ namespace {
 struct TagScope_1401700f0 {
     unsigned old;
     TagScope_1401700f0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1401700f0() { core1_tlsAllocTag = old; }
+    ~TagScope_1401700f0() { tls_memContext = old; }
 };
 }
 namespace {

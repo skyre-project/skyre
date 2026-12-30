@@ -14,7 +14,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void DestroyActivationEventSource();  // 141749400
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" char DAT_1431df370[];
 extern "C" char DAT_1431df380[];
@@ -50,7 +50,7 @@ struct FooterGuard {
 
 extern "C" void* sub_1402fb8f0(void) {
     // Fast path: guard already reports the array as initialised for this thread.
-    if (GetStaticPairArray_guard <= boot_tls2a08)
+    if (GetStaticPairArray_guard <= _Init_thread_epoch)
         return GetStaticPairArray_static_data;
     crt_Init_thread_header(&GetStaticPairArray_guard);
     if (GetStaticPairArray_guard != -1)

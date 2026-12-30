@@ -292,7 +292,7 @@ extern "C" __int64 bhkShape_SaveBinary(bhkShape* base /* src: GUESS (medium) */,
 extern "C" void** bhkShape_dtor_82e30(bhkShape* self) throw(...);  // 141082e30
 extern "C" char DAT_141a8dd58[];
 extern "C" int DAT_143338920;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141826ec8[];
 extern "C" char vtbl_141a8dd58[];
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
@@ -300,8 +300,8 @@ extern "C" void SpinLock_Release(void);  // 141082ca0
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct BhkTransformShape {
@@ -350,8 +350,8 @@ namespace {
 // sets the thread's allocation tag for a scope and restores the previous one on exit
 struct TagScope_1410b3d70 {
     unsigned int old;
-    explicit TagScope_1410b3d70(unsigned int tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~TagScope_1410b3d70() { core1_tlsAllocTag = old; }
+    explicit TagScope_1410b3d70(unsigned int tag) : old(tls_memContext) { tls_memContext = tag; }
+    ~TagScope_1410b3d70() { tls_memContext = old; }
 };
 }
 extern "C" unsigned int DAT_14325a844;
@@ -362,8 +362,8 @@ struct RefObj {
 
 struct TagScope_1410b3e20 {
     unsigned old;
-    __forceinline TagScope_1410b3e20(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1410b3e20() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1410b3e20(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1410b3e20() { tls_memContext = old; }
 };
 }
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770

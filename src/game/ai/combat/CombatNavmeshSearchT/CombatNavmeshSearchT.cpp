@@ -1416,7 +1416,7 @@ struct BaseInitGuard {
 }
 extern "C" float CombatPathingGoalPolicyRetreat_GetHeuristic(const float* sphere, const char* candidate);  // 1408ee680
 extern "C" int CombatPathingGoalPolicyRetreat_GetClassType();  // 140889a80
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" unsigned int DAT_143254ecc;
 extern "C" int DAT_143254ed0;
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
@@ -2234,7 +2234,7 @@ long long CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyRetreat(int
 // sub_140889bb0: CombatPathingGoalPolicyLocation RTTI interface cast (+0x1E8)
 void* CombatNavmeshSearchT::GetGoalPolicy_CombatPathingGoalPolicyStandard(unsigned int typeId /* src: GUESS (medium) */) {
     SKD_FN(140889bb0);
-    if (GetCombatPathingGoalPolicyLocation_guard > boot_tls2a08) {
+    if (GetCombatPathingGoalPolicyLocation_guard > _Init_thread_epoch) {
         try {
             crt_Init_thread_header(&GetCombatPathingGoalPolicyLocation_guard);
             if (GetCombatPathingGoalPolicyLocation_guard == -1) {

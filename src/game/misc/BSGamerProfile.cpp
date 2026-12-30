@@ -99,7 +99,7 @@ struct Opaque_140d02b90_buf;
 // Opaque_140d02b90_s: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d02b90_s;
 struct ControlMap;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" INISettingCollection* SettingT_INIPrefSettingCollection_InitCollection();  // 1401b5310
 extern "C" void EmptyFunction_ef3a0(void*, void*, unsigned int);  // 140cef3a0
@@ -132,11 +132,11 @@ struct StreamHolder {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

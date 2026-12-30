@@ -500,7 +500,7 @@ struct CountActorValueEffects : ForEachActiveEffectVisitor {
     }
 };
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14219e520;
 extern "C" char DAT_14219df30[];
 extern "C" char DAT_14219df60[];
@@ -1271,7 +1271,7 @@ NiNode* Actor::GetNamedNodeOr3D() {
     // vf+0x380 virtual call returns the reference's 3D root
     NiAVObject* root = (NiAVObject*)((char*)this->Get3D2());  // src: GUESS (medium)
     // one-time init of the static BSFixedString holder (guarded)
-    if (StatsMenu_InitSkills_guard > boot_tls2a08) {
+    if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&StatsMenu_InitSkills_guard);
         if (StatsMenu_InitSkills_guard == -1) {
             FixedStrings_ctor(g_FixedStrings);

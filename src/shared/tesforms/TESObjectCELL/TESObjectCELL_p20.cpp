@@ -164,11 +164,11 @@ extern "C" int sub_1402ce1f0(void* a1, void* a2);
 namespace {
 struct TagScope {
     unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 
@@ -348,7 +348,7 @@ struct TagScope_1402d9f10 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1402d9f10(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

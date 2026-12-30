@@ -25,7 +25,7 @@ struct Struct_1409ef3d0_unk08 {
 static_assert(sizeof(Struct_1409ef3d0_unk08) == 0x50, "Struct_1409ef3d0_unk08 layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Variant;
@@ -43,11 +43,11 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

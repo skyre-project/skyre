@@ -157,8 +157,8 @@ struct WindowProperties {
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 
 __forceinline void TakeSettings(const InitializationParameters& parameters, const WindowProperties& wanted) {
@@ -559,7 +559,7 @@ struct TagScope_14100de60 {
     unsigned* p;
     unsigned old;
     TagScope_14100de60(unsigned v) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = v;
     }

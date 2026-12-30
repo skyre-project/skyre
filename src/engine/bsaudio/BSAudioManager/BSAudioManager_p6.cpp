@@ -303,7 +303,7 @@ struct GL {
 struct Opaque_140cca650_lookupKey;
 // Opaque_140cca650_registry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140cca650_registry;
-extern "C" __declspec(thread) unsigned tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* GetGlobal_d62a0();  // 140cd62a0
 struct MemoryManager;
 extern "C" void BSXAudio2Audio_AutoRegisterCreator_Init_Thunk();  // 140cd6830
@@ -316,7 +316,7 @@ namespace {
 struct TagScope_140cca650 {
     unsigned* slot;
     unsigned old;
-    TagScope_140cca650(unsigned v) : slot(&tls_tag_768), old(*slot) { *slot = v; }
+    TagScope_140cca650(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_140cca650() { *slot = old; }  // restores the previous TLS tag on scope exit
 };
 }
@@ -351,7 +351,7 @@ struct TagScopePtr {
     unsigned* slot;
     unsigned old;
     __forceinline TagScopePtr(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -469,8 +469,8 @@ void BSAudioManager::ComposeMessage(int kind, int a, int b, void* payload /* src
 // Type 1 is the backend init handshake: vfunc 1 of the audio backend singleton, then release the caller's semaphore.
 unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
     SKD_FN(140ccdc90);
-    unsigned oldTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x2B;
+    unsigned oldTag = tls_memContext;
+    tls_memContext = 0x2B;
     unsigned rc = 0;
     char* cur = 0;  // [rsp+0x30]: the sound being started / looked up
     DWORD tick = GetTickCount();
@@ -1081,7 +1081,7 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
         break;
     }
 
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return rc;
 }
 

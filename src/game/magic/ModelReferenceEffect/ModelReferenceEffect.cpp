@@ -220,7 +220,7 @@ struct RefRel {
 };
 }
 struct IAllocatorFunctor;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141802f70[];
 extern "C" char vtbl_1418f6330[];
 extern "C" char vtbl_1417efb40[];
@@ -230,8 +230,8 @@ extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 14
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x5F; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope() : old(tls_memContext) { tls_memContext = 0x5F; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 #pragma optimize("t", on)

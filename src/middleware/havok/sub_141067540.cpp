@@ -112,7 +112,7 @@ struct Struct_141067540_e2 {
 static_assert(sizeof(Struct_141067540_e2) == 0x28, "Struct_141067540_e2 layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_14325a850[];
@@ -171,8 +171,8 @@ typedef void (*Free20)(void*, void*, unsigned);
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUESS (medium) */, bhkCharacterControllerCinfo* cinfo /* src: GUESS (low) */) {
-    unsigned savedTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x36;
+    unsigned savedTag = tls_memContext;
+    tls_memContext = 0x36;
     alignas(16) char tmp0[16];
     for (unsigned i = 0; i < 2; ++i)
         setRef(ARRAY_ELEMENT(char*, (&controller->shapes[0]), i), ((char**)(&cinfo->shapes[0]))[(int64_t)(int)i]);
@@ -298,6 +298,6 @@ extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUE
     c2 = _mm_add_ps(_mm_mul_ps(c2, H), *(__m128*)&controller->direction);
     storeK((char*)&controller->bumperCollisionBound.center.x, c2);
     storeK((char*)&controller->bumperCollisionBound.extents.x, e2v);
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return savedTag;
 }

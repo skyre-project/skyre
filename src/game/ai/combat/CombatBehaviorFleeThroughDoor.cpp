@@ -33,12 +33,12 @@ struct Struct_14089fa20_obj {
 static_assert(sizeof(Struct_14089fa20_obj) == 0xC, "Struct_14089fa20_obj layout");
 }
 namespace {
-// Struct_14089fa20_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089fa20_ptr_tls6a0 {
+// Struct_14089fa20_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14089fa20_currentThread {
     unsigned char _pad_0[0x158];
     char* behaviorController;  // 158  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_14089fa20_ptr_tls6a0) == 0x160, "Struct_14089fa20_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_14089fa20_currentThread) == 0x160, "Struct_14089fa20_currentThread layout");
 }
 // TESObjectREFR in sub_14089fa20: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 namespace {
@@ -82,8 +82,8 @@ struct Struct_14089fa20_map {
 };
 static_assert(sizeof(Struct_14089fa20_map) == 0x38, "Struct_14089fa20_map layout");
 }
-extern "C" __declspec(thread) char* ptr_tls6a0;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) char* tls_currentThread;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14219f1dc;
 extern "C" char DAT_14219e810[];
 extern "C" char DAT_1420b9ea8[];
@@ -169,7 +169,7 @@ __forceinline void DefaultPos(Pos& p) {
 void CombatBehaviorFleeThroughDoor::Enter() {
     SKD_FN(14089fa20);
     s64* nodeData = (s64*)this;
-    CombatThreadContext* ctl = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_ptr_tls6a0*)ptr_tls6a0)->behaviorController))->combatController;  // src: GUESS (medium) combat controller
+    CombatThreadContext* ctl = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_currentThread*)tls_currentThread)->behaviorController))->combatController;  // src: GUESS (medium) combat controller
     Actor* attacker;  // src: GUESS (high) attacker reference
     unsigned h;
     if (ctl->useActorPointers) {
@@ -184,7 +184,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h, (char**)&attackerRef);
         attacker = attackerRef;
     }
-    ctl = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_ptr_tls6a0*)ptr_tls6a0)->behaviorController))->combatController;
+    ctl = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_currentThread*)tls_currentThread)->behaviorController))->combatController;
     TESObjectREFR* target;  // src: GUESS (high) target reference
     unsigned targetId;
     if (ctl->useActorPointers) {
@@ -202,7 +202,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
 
     if (!((attacker->race->data.flags >> 20) & 1)) {
         float chance = *(float*)fCombatFleeUseDoorChance;
-        if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                 MersenneTwister_ctor(g_MersenneTwister);
@@ -215,7 +215,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
         if (!((float)(unsigned long long)r * *(float*)&kb > chance)) {
             TESWorldSpace* cellT = target->GetSpace();  // src: GUESS (confidence: medium) (read off the code: cellT -> TESWorldSpace)
             if ((char*)cellT == (char*)attacker->GetSpace()) {
-                CombatThreadContext* ctl2 = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_ptr_tls6a0*)ptr_tls6a0)->behaviorController))->combatController;  // src: GUESS (medium) combat controller
+                CombatThreadContext* ctl2 = (CombatThreadContext*)((Struct_14089fa20_unk158*)(((Struct_14089fa20_currentThread*)tls_currentThread)->behaviorController))->combatController;  // src: GUESS (medium) combat controller
                 Struct_14089fa20_map* map = (Struct_14089fa20_map*)ctl2->blackboard;  // src: GUESS (medium) last-used reference map
                 struct {
                     uint64_t ref;
@@ -328,7 +328,7 @@ void CombatBehaviorFleeThroughDoor::Enter() {
         }
     }
     if (!*nodeData) {
-        Struct_140882580* ctx = (Struct_140882580*)ptr_tls6a0;  // src: GUESS (medium) combat thread context
+        Struct_140882580* ctx = (Struct_140882580*)tls_currentThread;  // src: GUESS (medium) combat thread context
         CombatBehaviorThread_SetStatus((char*)ctx, true);
         CombatBehaviorThread_Ascend((char*)ctx);
     }

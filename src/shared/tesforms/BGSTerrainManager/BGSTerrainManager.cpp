@@ -172,7 +172,7 @@ extern "C" const char DAT_1418e2950[];
 extern "C" const char str_1418e2954[];
 extern "C" const char DAT_1418e2958[];
 extern "C" const char str_1418e295c[];
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 
 __forceinline void* MMAlloc(size_t sz) {
@@ -225,7 +225,7 @@ struct TagScope {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -493,7 +493,7 @@ struct TargetObj {
 
     ~TargetObj() {
         // Save the TLS tag and set it to 0x55 for the duration of teardown.
-        unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x55;
 

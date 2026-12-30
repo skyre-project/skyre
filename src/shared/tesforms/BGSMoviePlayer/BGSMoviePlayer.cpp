@@ -162,7 +162,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" BGSMoviePlayer* DAT_1433508d0;
 extern "C" Main* DAT_143230530;
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -321,7 +321,7 @@ unsigned long long BGSMoviePlayer::GetMainThreadID() {
 // static
 long long BGSMoviePlayer::CreateInstance() {
     SKD_FN(1406444f0);
-    TagScope tag(&core1_tlsAllocTag, 0x49);  // src: GUESS (medium) TLS tag held for the allocation
+    TagScope tag(&tls_memContext, 0x49);  // src: GUESS (medium) TLS tag held for the allocation
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BGSMoviePlayer* moviePlayer = (BGSMoviePlayer*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xC0, 0, 0);  // src: GUESS (medium) 0xC0-byte object

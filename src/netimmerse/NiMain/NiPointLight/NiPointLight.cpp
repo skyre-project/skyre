@@ -56,7 +56,7 @@ extern "C" unsigned DAT_14207adc8;
 extern "C" unsigned DAT_14207ad68;
 extern "C" unsigned DAT_141b5bdd0;
 extern "C" TES* DAT_1432303b8;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4a658[];
@@ -66,11 +66,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -277,7 +277,7 @@ unsigned int NiPointLight::CopyMembers_140efe1a0(NiPointLight* pDest /* name src
 // static
 NiPointLight* NiPointLight::CreateObject() {
     SKD_FN(140efe420);
-    TagScope_140efe420 g(&core1_tlsAllocTag, 0x3d);
+    TagScope_140efe420 g(&tls_memContext, 0x3d);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiPointLight* obj = (NiPointLight*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x150, 0, 0);  // src: GUESS (medium)

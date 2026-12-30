@@ -49,7 +49,7 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned tls_5d4;
+extern "C" __declspec(thread) unsigned tls_textureReadLevel;
 namespace {
 struct Node {
     void* val;
@@ -225,7 +225,7 @@ void TESObjectLAND::PreloadGrassData(QueuedReference* ref /* src: GUESS (medium)
     } while (--outer);
 
     if (n) {
-        unsigned tlsVal = tls_5d4;
+        unsigned tlsVal = tls_textureReadLevel;
         unsigned ctx[3];
         ctx[0] = 1;
         ctx[1] = tlsVal;

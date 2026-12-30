@@ -19,7 +19,7 @@ struct TESWaterSystem;
 // Opaque_14065d250_r1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14065d250_r1;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" TESWaterSystem* DAT_1421a05e8;
 extern "C" void* DAT_1421a36f0;
@@ -44,7 +44,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

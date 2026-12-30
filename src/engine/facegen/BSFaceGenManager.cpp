@@ -103,15 +103,15 @@ void* BSFaceGenModel_ctor_35020(void*, void*);
 void NiPointer_BSFaceGenModel_assign(void*, void*);
 void BSFaceGenModelMap_SetAt_35ea0(void*, void*, void*);
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 // Destructor calls sub_140434fc0 (BSFaceGenModel::~BSFaceGenModel)
 struct Entry {

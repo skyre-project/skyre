@@ -7,7 +7,7 @@
 struct MemoryManager;
 
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char vtbl_141b2e028[];
 extern "C" MemoryManager DAT_14369a810;
@@ -21,11 +21,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) noexcept : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) noexcept : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() noexcept {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

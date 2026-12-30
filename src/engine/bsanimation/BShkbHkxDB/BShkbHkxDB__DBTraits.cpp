@@ -63,15 +63,15 @@ extern "C" void hkReferencedObject_RemoveReference(void*);
 extern "C" void hkReferencedObject_AddReference(void*);
 extern "C" void* hkRootLevelContainer_findObjectByType(void*, void*, long long);
 extern "C" unsigned long long hkClass_getName(void*);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

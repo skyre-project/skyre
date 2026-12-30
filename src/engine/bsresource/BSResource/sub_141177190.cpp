@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14333bce8;
 extern "C" int DAT_14219e548;
 extern "C" int DAT_14333bcd8;
@@ -31,7 +31,7 @@ struct ThreadInitGuard {
 
 extern "C" int* sub_141177190() {
     // per-thread slot used as the "already initialised" epoch for each guard
-    int* tlsSlot = &boot_tls2a08;  // src: GUESS (medium)
+    int* tlsSlot = &_Init_thread_epoch;  // src: GUESS (medium)
     if (BSResource_InitDefaultPathStatics_guard > *tlsSlot) {
         crt_Init_thread_header(&BSResource_InitDefaultPathStatics_guard);
         if (BSResource_InitDefaultPathStatics_guard == -1) {

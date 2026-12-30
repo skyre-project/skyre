@@ -12,7 +12,7 @@
 #include "types/TESWorldSpace.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1418e4030[];
 extern "C" char DAT_1420b3638[];  // the sound from where the water is (BSSoundHandle)
 extern "C" char DAT_1420b3648[];  // the sound from everywhere
@@ -56,8 +56,8 @@ typedef clib::NiPoint3 Point3;
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 
 struct WaterPoints {

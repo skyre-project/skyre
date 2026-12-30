@@ -20,14 +20,14 @@ extern "C" void* DAT_1431dfb70;
 extern "C" char DAT_14183e7e8[];
 extern "C" unsigned DAT_14369a278;
 
-extern "C" __declspec(thread) char console_tls600;  // "executing console script" flag
+extern "C" __declspec(thread) char tls_systemOutput;  // "executing console script" flag
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_14035f400(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* arg2 /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* lastRiddenHorse /* src: GUESS (low) */) {
     unsigned char firstResult = IsPlayersLastRiddenMount_Condition(ref, 0, 0, lastRiddenHorse);  // src: GUESS (medium)
     // per-thread storage block; the flag at +0x600 gates the debug log
-    if (console_tls600)
+    if (tls_systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_ActorPlayersLastRiddenHorseF, *lastRiddenHorse);
     return (unsigned int)(unsigned char)(firstResult);
 }

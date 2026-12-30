@@ -61,7 +61,7 @@ struct Struct_14087e6b0_node {
 };
 static_assert(sizeof(Struct_14087e6b0_node) == 0x68, "Struct_14087e6b0_node layout");
 }
-extern "C" __declspec(thread) char* state_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" float DAT_14324430c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool CombatUtilities_IsStaggeredOrRecoiling(const Actor* target /* src: GUESS (low) */);  // 14086aa30
@@ -246,7 +246,7 @@ struct RefGuard_14087e8b0 {
 void CombatBehaviorDodgeThreat::Update() {
     SKD_FN(14087e6b0);
     CombatBehaviorDodgeThreat* detectState /* src: GUESS (low) */ = this;
-    Struct_14087e6b0_mgr* tls = (Struct_14087e6b0_mgr*)state_tls6a0;  // src: GUESS (medium)
+    Struct_14087e6b0_mgr* tls = (Struct_14087e6b0_mgr*)tls_currentThread;  // src: GUESS (medium)
     Struct_14087e6b0_ctx* ctx = (tls->behaviorController)->unk20;  // src: GUESS (medium)
 
     Actor* target;  // src: GUESS (medium)
@@ -264,7 +264,7 @@ void CombatBehaviorDodgeThreat::Update() {
     target = (Actor*)hp.ptr;
 
     if (CombatUtilities_IsStaggeredOrRecoiling(target)) {
-        Struct_14087e6b0_mgr* mgr = (Struct_14087e6b0_mgr*)state_tls6a0;  // src: GUESS (medium)
+        Struct_14087e6b0_mgr* mgr = (Struct_14087e6b0_mgr*)tls_currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)mgr, (char*)1);
         CombatBehaviorThread_Ascend((char*)mgr);
         return;
@@ -288,10 +288,10 @@ void CombatBehaviorDodgeThreat::Update() {
         Struct_14087e6b0_node* node;  // src: GUESS (medium)
         if (now - detectState->waitTimer.startTime > detectState->waitTimer.targetTime ||
             (node = (Struct_14087e6b0_node*)detectState->threat) == nullptr) {
-            CombatBehaviorThread_Ascend(state_tls6a0);
+            CombatBehaviorThread_Ascend(tls_currentThread);
         } else if (now - detectState->checkThreatTimer.startTime > detectState->checkThreatTimer.targetTime) {
             if (node->unk10 == 0) {
-                CombatBehaviorThread_Ascend(state_tls6a0);
+                CombatBehaviorThread_Ascend(tls_currentThread);
                 now = AITimer_fTimer;
             } else {
                 float dz = target->data.location.z - node->positionZ;  // src: GUESS (low)
@@ -299,7 +299,7 @@ void CombatBehaviorDodgeThreat::Update() {
                 float dx = target->data.location.x - node->positionX;  // src: GUESS (low)
                 float dot = dx * node->directionX + dy * node->directionY + dz * node->directionZ;  // src: GUESS (low)
                 if (dot < 0.0f) {
-                    CombatBehaviorThread_Ascend(state_tls6a0);
+                    CombatBehaviorThread_Ascend(tls_currentThread);
                     now = AITimer_fTimer;
                 }
             }

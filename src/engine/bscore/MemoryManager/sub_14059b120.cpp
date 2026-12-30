@@ -21,7 +21,7 @@ extern "C" void BSFixedString_Release_On_91760();  // 141791760
 extern "C" char* DAT_143210fd0;
 extern "C" int DAT_143210fd8;
 extern "C" char* DAT_14369b060;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct WStrHolder {
@@ -34,7 +34,7 @@ struct WStrHolder {
 }
 
 extern "C" char* sub_14059b120() {
-    if (GetLocalizedDownloadingString_guard > boot_tls2a08) {
+    if (GetLocalizedDownloadingString_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&GetLocalizedDownloadingString_guard);
         if (GetLocalizedDownloadingString_guard == -1) {
             crt_atexit(BSFixedString_Release_On_91760);

@@ -90,13 +90,13 @@ extern "C" void bhkCartTether_Init(bhkCartTether* self, void* mountNode, void* c
 extern "C" float DAT_14209e1c8;
 extern "C" char bhkWorld_RemoveObjects(NiAVObject* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" long long bhkNiCollisionObject_dtor_6ae50(bhkNiCollisionObject* self);  // 14106ae50
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_1403f7ee0 {
     unsigned old;  // src: GUESS (medium) saved previous TLS tag
-    explicit TagScope_1403f7ee0(unsigned v /* src: GUESS (medium) new TLS tag value */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_1403f7ee0() { core1_tlsAllocTag = old; }
+    explicit TagScope_1403f7ee0(unsigned v /* src: GUESS (medium) new TLS tag value */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1403f7ee0() { tls_memContext = old; }
 };
 }
 extern "C" void NiQuaternion_ToRotation(float* q /* src: GUESS (low) */, float* m /* src: GUESS (low) */);  // 1402fbdf0
@@ -152,7 +152,7 @@ struct CartTether : Base {
     __forceinline ~CartTether() {
         vt = vtbl_141864db8;
         // Temporarily set the TLS tag while the held object is released.
-        unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tlsSlot;  // src: GUESS (medium)
         *tlsSlot = 0x32;
         if (obj10) {
@@ -257,8 +257,8 @@ namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1403f7bf0 {
     unsigned int previous;
-    explicit AllocTagScope1403f7bf0(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1403f7bf0() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1403f7bf0(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1403f7bf0() { tls_memContext = previous; }
 };
 struct New1403f7bf0 : GameHeapObject {
     char bytes[0x38];

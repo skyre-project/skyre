@@ -76,7 +76,7 @@ struct Opaque_1409bd620_oldF28;
 typedef uint64_t u64;
 struct Variant;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_1420bca20[];
 extern "C" MemoryManager DAT_14369a810;
@@ -103,7 +103,7 @@ struct TagScope {
     unsigned int* ptr;
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }

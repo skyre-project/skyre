@@ -1258,7 +1258,7 @@ struct ScrapArray {  // retail [rbp-0x39 .. rbp-0x19)
 };
 static_assert(offsetof(ScrapArray, size) == 0x18, "scrap array");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417efb40[];
@@ -1340,8 +1340,8 @@ struct Blk {
 
 struct TagScope_14074bf70 {
     unsigned old;
-    TagScope_14074bf70(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_14074bf70() { core1_tlsAllocTag = old; }
+    TagScope_14074bf70(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_14074bf70() { tls_memContext = old; }
 };
 }
 extern "C" float DAT_1417ed6a0;
@@ -1759,7 +1759,7 @@ inline void storeMat(char* node, const Mat3& m) {
 }
 extern "C" long long Actor_SetWeaponMagicDrawn(char* self, unsigned char b);  // 1406d9a20
 extern "C" void* BShkbAnimationGraph_ctor(void* obj, void* arg, int flag);  // 140bc9aa0
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void Actor_InitializeAnimationGraphVariables(void* self, char** graphHandle);  // 1406b0340
 extern "C" bool BShkbAnimationGraph_SetGraphVariableBool_d3040(char* self, long long* key, unsigned char val);  // 140bd3040
@@ -3098,7 +3098,7 @@ char PlayerCharacter::IsInvulnerable_14074a500() {
 //   +0x346 sub_140766310(a1+0x5B0, &quest, &holder, r9 = &alloc slot (the callee overwrites r9 before reading it))
 void PlayerCharacter::UpdateInstancedQuestObjective(char* objective /* src: GUESS (medium) */, unsigned int state /* src: GUESS (medium) */) {
     SKD_FN(14074a8a0);
-    unsigned* tagSlot = &core1_tlsAllocTag;
+    unsigned* tagSlot = &tls_memContext;
     unsigned oldTag = *tagSlot;
     *tagSlot = 0x69;
 
@@ -3582,7 +3582,7 @@ void PlayerCharacter::StartGrabObject() {
 // sub_1401da8f0()+0x580 if its owner accepts it, then reset the handle and run the finish hooks.
 unsigned PlayerCharacter::DestroyMouseSprings() {
     SKD_FN(140754110);
-    TagScope_140754110 allocScope(&core1_tlsAllocTag, 0x31);  // src: GUESS (medium)
+    TagScope_140754110 allocScope(&tls_memContext, 0x31);  // src: GUESS (medium)
     Struct_140754110_lastOwner* lastOwner = 0;  // src: GUESS (low)
     unsigned i = 0;  // src: GUESS (medium)
     if (this->grabSpringsSize) {
@@ -3926,8 +3926,8 @@ bool PlayerCharacter::PlayPickUpSound_140756b10(TESBoundObject* object /* src: G
 // (kind 2 + isFallback); otherwise show the empty default text. Runs under alloc tag 0x46; returns the previous tag.
 unsigned PlayerCharacter::UpdateCrosshairs() {
     SKD_FN(140757a70);
-    unsigned prevTag = core1_tlsAllocTag;  // src: GUESS (high)
-    core1_tlsAllocTag = 0x46;
+    unsigned prevTag = tls_memContext;  // src: GUESS (high)
+    tls_memContext = 0x46;
 
     unsigned crosshairHandle = ((Struct_ViewCaster_pInstance*)ViewCaster_pInstance)->unk04;  // src: GUESS (high)
     unsigned char isFallback = 0;  // src: GUESS (high)
@@ -3942,8 +3942,8 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
         int zeroArg = 0;  // src: GUESS (low)
         SetCrosshairTextMessage(0, str_Empty_19, &zeroArg, 0);
     } else {
-        unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
-        core1_tlsAllocTag = 0x46;
+        unsigned savedTag = tls_memContext;  // src: GUESS (high)
+        tls_memContext = 0x46;
         HUDData* hud = g_pUIMessageQueue->CreateUIMessageData((void**)(&g_pInterfaceStrings->hudData));  // src: GUESS (medium)
         if (hud) {
             BSStrLocal promptBuf;  // src: GUESS (medium)
@@ -4016,12 +4016,12 @@ unsigned PlayerCharacter::UpdateCrosshairs() {
                 MemoryManager_Instance_cbuffer.Deallocate(promptData, false);
             }
         }
-        core1_tlsAllocTag = savedTag;
+        tls_memContext = savedTag;
     }
 
     if (target && (_InterlockedDecrement((volatile long*)&target->_refCount) & 0x3ff) == 0)
         static_cast<BSHandleRefObject&>(*target).DeleteThis();
-    core1_tlsAllocTag = prevTag;
+    tls_memContext = prevTag;
     return prevTag;  // src: GUESS (low)
 }
 
@@ -5211,7 +5211,7 @@ bool PlayerCharacter::ConstructAnimationGraph(void** outGraph /* src: GUESS (hig
 // sub_140761170: initializes animation graph variables for FirstPerson and attack parameters
 bool PlayerCharacter::InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (medium) */) {
     SKD_FN(140761170);
-    if (PlayerCharacter_InitializeAnimationGraphVariables_guard > boot_tls2a08) {
+    if (PlayerCharacter_InitializeAnimationGraphVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&PlayerCharacter_InitializeAnimationGraphVariables_guard);
         if (PlayerCharacter_InitializeAnimationGraphVariables_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strFirstPerson, "FirstPerson");
@@ -5246,7 +5246,7 @@ bool PlayerCharacter::InitializeAnimationGraphVariables(char** graphHandle /* sr
         BShkbAnimationGraph_SetGraphVariableFloat_d3100(*graphHandle, (long long*)&animVars6->fIsFirstPerson, (*(float*)&kFloat_1_copy10));
     }
 
-    if (PlayerCharacter_InitializeAnimationGraphVariables_guard_2 > boot_tls2a08) {
+    if (PlayerCharacter_InitializeAnimationGraphVariables_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&PlayerCharacter_InitializeAnimationGraphVariables_guard_2);
         if (PlayerCharacter_InitializeAnimationGraphVariables_guard_2 == -1) {
             try {
@@ -5259,7 +5259,7 @@ bool PlayerCharacter::InitializeAnimationGraphVariables(char** graphHandle /* sr
         }
     }
 
-    if (PlayerCharacter_InitializeAnimationGraphVariables_guard_3 > boot_tls2a08) {
+    if (PlayerCharacter_InitializeAnimationGraphVariables_guard_3 > _Init_thread_epoch) {
         crt_Init_thread_header(&PlayerCharacter_InitializeAnimationGraphVariables_guard_3);
         if (PlayerCharacter_InitializeAnimationGraphVariables_guard_3 == -1) {
             BSFixedString_ctor_b0f90((char**)&g_strattackIntroLength, "attackIntroLength");
@@ -5268,7 +5268,7 @@ bool PlayerCharacter::InitializeAnimationGraphVariables(char** graphHandle /* sr
         }
     }
 
-    if (PlayerCharacter_InitializeAnimationGraphVariables_guard_4 > boot_tls2a08) {
+    if (PlayerCharacter_InitializeAnimationGraphVariables_guard_4 > _Init_thread_epoch) {
         crt_Init_thread_header(&PlayerCharacter_InitializeAnimationGraphVariables_guard_4);
         if (PlayerCharacter_InitializeAnimationGraphVariables_guard_4 == -1) {
             BSFixedString_ctor_b0f90((char**)&g_strattackComboStartFraction, "attackComboStartFraction");

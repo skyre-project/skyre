@@ -38,7 +38,7 @@ extern "C" int DAT_143337930;
 extern "C" int DAT_143337978;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -198,7 +198,7 @@ extern "C" void sub_140557e40(SimpleShapePhantomAlloc** phantoms /* src: GUESS (
     cinfo2.m14 = 0x3F800000U;
     cinfo2.m30 = _mm_setzero_ps();
 
-    unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned oldTag = *tlsSlot;  // src: GUESS (medium)
     *tlsSlot = 0x35;
 

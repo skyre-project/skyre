@@ -237,7 +237,7 @@ struct Struct_1403d5ef0_dst {
 };
 static_assert(sizeof(Struct_1403d5ef0_dst) == 0x18, "Struct_1403d5ef0_dst layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_14219e55c[];
 extern "C" char DAT_1421a05d0[];
 extern "C" PlayerCharacter* DAT_143230778;
@@ -1171,12 +1171,11 @@ static_assert(sizeof(Struct_1403d8790_outRef) == 0x8, "Struct_1403d8790_outRef l
 struct TESObjectREFR;
 // 140cde250
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag768;
 
 struct TagScope_1403d8790 {
     unsigned old;
     unsigned* p;
-    TagScope_1403d8790() : p(&g_tlsTag768) {
+    TagScope_1403d8790() : p(&tls_memContext) {
         old = *p;
         *p = 0x5A;
     }
@@ -1417,8 +1416,8 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 --arr.size;
                 --n;
             } else {
-                unsigned saved = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x67;
+                unsigned saved = tls_memContext;
+                tls_memContext = 0x67;
                 void* mem = MemoryManager_Allocate_0b9f0(0xa0);
                 char* r = mem ? TESObjectREFR_ctor(mem) : 0;
                 if (r)
@@ -1433,7 +1432,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 char* cell;
                 unsigned out;
                 FinishTempRef(r, (char*)loc, outHandle, &h, &cell, &out);
-                core1_tlsAllocTag = saved;
+                tls_memContext = saved;
             }
         }
         if (arr.data) {
@@ -1624,8 +1623,8 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 BSTArrayBase_dtor_e0ca0(&sa.size);
             }
             if (base) {
-                unsigned saved = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x67;
+                unsigned saved = tls_memContext;
+                tls_memContext = 0x67;
                 void* mem = MemoryManager_Allocate_0b9f0(0xa0);
                 char* r = 0;
                 if (mem)
@@ -1638,7 +1637,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 unsigned out;
                 *outHandle = *TESObjectREFR_GetHandle_f60c0(r, &out);
                 ReleaseRefNN(r);
-                core1_tlsAllocTag = saved;
+                tls_memContext = saved;
             }
         }
         ReleaseRef(ref);
@@ -1682,8 +1681,8 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             sub_1403dc700((char*)g_pTESDataHandler, 0x68, (char**)&outer);
             uf.loc = outer.out;
             if (ctx.found && uf.id) {
-                unsigned saved = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x67;
+                unsigned saved = tls_memContext;
+                tls_memContext = 0x67;
                 void* mem = MemoryManager_Allocate_0b9f0(0x2b8);
                 char* r = mem ? Character_ctor_39280(mem, 0) : 0;
                 if (r)
@@ -1697,7 +1696,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 char* cell;
                 unsigned out;
                 FinishTempRef(r, uf.loc, outHandle, &h, &cell, &out);
-                core1_tlsAllocTag = saved;
+                tls_memContext = saved;
             }
         }
         ReleaseRef(actor);
@@ -1910,8 +1909,8 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
             unsigned j = idx - hc;
             Struct_1403d5ef0_e* e = (Struct_1403d5ef0_e*)&((TESForm*)(((ConditionCheckParams*)f)->unloadedRefs))[(unsigned long long)j];
             if ((aliasDef->flags & 8) || !this->HasAliasWithFormID(*(int*)e)) {
-                unsigned saved = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x67;
+                unsigned saved = tls_memContext;
+                tls_memContext = 0x67;
                 void* mem = MemoryManager_Allocate_0b9f0(0x2b8);
                 char* r = mem ? Character_ctor_39280(mem, 0) : 0;
                 if (r)
@@ -1925,7 +1924,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, 
                 char* cell;
                 unsigned out;
                 FinishTempRef(r, e->next, outHandle, &h, &cell, &out);
-                core1_tlsAllocTag = saved;
+                tls_memContext = saved;
             } else {
                 unsigned size = ((ConditionCheckParams*)f)->unloadedRefCount;
                 unsigned rem = size - j - 1;

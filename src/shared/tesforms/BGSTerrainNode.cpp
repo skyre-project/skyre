@@ -140,7 +140,7 @@ struct Struct_140517aa0_unk00 {
 };
 static_assert(sizeof(Struct_140517aa0_unk00) == 0xA8, "Struct_140517aa0_unk00 layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" TES* DAT_1432303b8;
 extern "C" unsigned int DAT_14320358c;
 extern "C" unsigned int DAT_143203590;
@@ -155,11 +155,11 @@ extern "C" void QueuedHandleSmartPtr_Assign_1a180(void* dstSlot, void* srcSlot);
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -201,7 +201,7 @@ struct TagScope_140517da0 {
     unsigned* p;
     unsigned old;
     __forceinline TagScope_140517da0(unsigned tag) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = tag;
     }
@@ -230,7 +230,7 @@ namespace {
 struct TagScope_140518070 {
     unsigned* p;
     unsigned old;
-    __forceinline TagScope_140518070(unsigned tag) : p(&core1_tlsAllocTag), old(*p) { *p = tag; }
+    __forceinline TagScope_140518070(unsigned tag) : p(&tls_memContext), old(*p) { *p = tag; }
     __forceinline ~TagScope_140518070() { *p = old; }
 };
 }
@@ -245,8 +245,8 @@ extern "C" char* DAT_1431f4e38;
 namespace {
 struct TagScope_1405183c0 {
     unsigned old;
-    __forceinline TagScope_1405183c0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1405183c0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1405183c0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1405183c0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -273,7 +273,7 @@ struct TagScope_1405186a0 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1405186a0(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -367,7 +367,7 @@ extern "C" void sub_140ff6830(char* a, char* b);
 extern "C" void sub_140ff6850(char* a);
 extern "C" BSDistantObjectLargeRefExtraData* BSSubIndexTriShape_GetDistantObjectLargeRefExtraData(char* self);  // 140ff6da0
 extern "C" unsigned int DAT_1431df4d0[];
-extern "C" __declspec(thread) unsigned char tls_flag_5d8;
+extern "C" __declspec(thread) unsigned char tls_saveLoad;
 namespace {
 struct ReadLockGuard {
     unsigned int* lock;
@@ -561,8 +561,8 @@ extern "C" char vtbl_1417e16e8[];
 namespace {
 struct TagScope_1405175a0 {
     unsigned old;
-    __forceinline TagScope_1405175a0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1405175a0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1405175a0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1405175a0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -1522,7 +1522,7 @@ void BGSTerrainNode::UpdateBlockVisibility() {
                                 }
                             }
                             if (found && ((found->formFlags >> 3) & 1) == 0) {
-                                if (tls_flag_5d8 == 0)
+                                if (tls_saveLoad == 0)
                                     found = nullptr;
                             }
                             if (flag14 && found &&
@@ -1871,10 +1871,10 @@ SpatialQuadNode* BGSTerrainNode::Construct(Struct_1405175a0* owner, SpatialQuadN
 char BGSTerrainNode::Destruct_140517800() {
     SKD_FN(140517800);
     Struct_140517800* handles /* src: GUESS (medium) */ = (Struct_140517800*)this;
-    unsigned saved = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x55;
+    unsigned saved = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x55;
     char result = ((char (*)(Struct_140517800* self, unsigned flags))BGSTerrainNode_UnloadData)(handles, 0x3F);  // src: GUESS (low)
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
     Struct_140518070* handle;  // src: GUESS (medium)
     if ((handle = (Struct_140518070*)handles->mapBlockHandle) != 0)
         result = ReleaseHandle(handle, (Struct_140517800_ReleaseHandle_mgr*)BSResource_EntryDB_BGSBtoDB_DB_pInstance, BSResource_EntryQueue_Push, result);

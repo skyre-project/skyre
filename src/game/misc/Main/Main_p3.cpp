@@ -403,7 +403,7 @@ namespace {
 struct FullObj;
 struct Obj;
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void EffectSettingCollection_DestroyEffectSettings();  // 14014d460
 extern "C" void ModelLoader_CancelAllFiles(long long self);  // 140197440
@@ -635,11 +635,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -874,7 +874,7 @@ struct Struct_140659620_headPtr {
 static_assert(sizeof(Struct_140659620_headPtr) == 0x8, "Struct_140659620_headPtr layout");
 }
 typedef uint32_t u32;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_14219e5a0[];
 extern "C" int DAT_14219e5b4;
 extern "C" char* DAT_14219dee8;
@@ -940,11 +940,10 @@ struct NiCamera;
 struct ShadowSceneNode;
 struct TES;
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 struct TagScope_140659ad0 {
     unsigned old;
-    explicit TagScope_140659ad0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140659ad0() { core1_tlsAllocTag = old; }
+    explicit TagScope_140659ad0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140659ad0() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_14332e470;
@@ -1015,11 +1014,11 @@ extern "C" float DAT_1417ed6a8;
 namespace {
 struct TagScope_14065a5d0 {
     unsigned old;
-    __forceinline TagScope_14065a5d0(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14065a5d0(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14065a5d0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -1171,11 +1170,11 @@ struct DetectSignOut {
 struct TagScope_14065b6c0 {
     unsigned old;
     __forceinline TagScope_14065b6c0(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14065b6c0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1332,8 +1331,8 @@ extern "C" void Warning_4c670(const char* fmt, ...);  // 14034c670
 namespace {
 struct TagScope_14065d510 {
     unsigned old;
-    TagScope_14065d510(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~TagScope_14065d510() { core1_tlsAllocTag = old; }
+    TagScope_14065d510(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    ~TagScope_14065d510() { tls_memContext = old; }
 };
 
 inline auto PlayerSkillsOf(PlayerCharacter* player) -> decltype(player->skills) { return player->skills; }
@@ -2108,7 +2107,7 @@ long long Main::OnIdle_GeneralUpdate() {
 // Periodic 7-step maintenance / garbage-collection tick dispatcher (sub_140659620).
 void Main::OnIdle_MemoryCleanup() {
     SKD_FN(140659620);
-    if (PlayerCharacter_PositionPlayerExterior_guard > boot_tls2a08) {
+    if (PlayerCharacter_PositionPlayerExterior_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&PlayerCharacter_PositionPlayerExterior_guard);
         if (PlayerCharacter_PositionPlayerExterior_guard == -1) {
             structStaticInitGuard initGuard{&PlayerCharacter_PositionPlayerExterior_guard};  // src: GUESS (medium) (one-time init guard)

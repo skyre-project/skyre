@@ -12,7 +12,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a587f0[];
@@ -22,8 +22,8 @@ extern "C" void* NiBSplineInterpolator_ctor(void* self, void* a2, void* a3);  //
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 // local mirror of the class; the shared types/NiBSplinePoint3Interpolator_140f7aa50.h is not included to avoid a name clash
@@ -62,8 +62,8 @@ struct MemoryManager;
 namespace {
 struct TagScope_140f7ad10 {
     unsigned old;  // src: GUESS (low)
-    TagScope_140f7ad10(unsigned v /* src: GUESS (low) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f7ad10() { core1_tlsAllocTag = old; }
+    TagScope_140f7ad10(unsigned v /* src: GUESS (low) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f7ad10() { tls_memContext = old; }
 };
 }
 // sub_140f7afc0: the number of values per control point of a channel: 3 (a point) for channel 0, which is the only one.

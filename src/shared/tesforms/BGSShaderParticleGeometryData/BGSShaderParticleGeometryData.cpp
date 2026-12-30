@@ -168,7 +168,7 @@ extern "C" char DAT_1420cee1e[];
 extern "C" float DAT_14331c460;
 extern "C" NiSourceTexture* DAT_143336448;
 extern "C" char vtbl_14181def8[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -198,7 +198,7 @@ inline float F(unsigned bits) {
 inline float U2F(unsigned v) { return (float)(long long)v; }
 
 inline unsigned Rand(unsigned n) {
-    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
             MersenneTwister_ctor(g_MersenneTwister);

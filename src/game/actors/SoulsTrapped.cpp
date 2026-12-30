@@ -43,7 +43,7 @@ extern "C" char DAT_143243e20[];
 extern "C" long long DAT_143243e28;
 extern "C" char DAT_143243e30;
 extern "C" volatile int DAT_143243e38;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -96,7 +96,7 @@ void SoulsTrapped::NotifyOfSoulTrapped(void* soulsTrapped__p, void* target__p) {
 void* SoulsTrapped::GetEventSource() {
     SKD_FN(1406db5e0);
     try {
-        if (SoulsTrapped_GetEventSource_guard > boot_tls2a08) {
+        if (SoulsTrapped_GetEventSource_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&SoulsTrapped_GetEventSource_guard);
             if (SoulsTrapped_GetEventSource_guard == -1) {
                 BSTArrayHeapAllocator_ctor(SoulsTrapped_GetEventSource_static_data);

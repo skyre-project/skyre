@@ -324,13 +324,12 @@ struct LockGuard {
     ~LockGuard() { BSReadWriteLock_UnlockForRead(l); }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // module TLS +0x768
 namespace {
 struct TagScope_1401bdca0 {
     unsigned old;
-    TagScope_1401bdca0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_1401bdca0() { core1_tlsAllocTag = old; }
+    TagScope_1401bdca0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1401bdca0() { tls_memContext = old; }
 };
 }
 // sub_1401be710 (SkyrimSE.exe 1.7.104.0): walk intrusive list at self+0xd60 (node: [0]=value, [1]=next); f(value, head, false)

@@ -69,16 +69,16 @@ extern "C" NiTimeController* NiTimeController_ctor(NiTimeController*);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a60c80[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 // RAII: sets the thread-local allocation tag and restores it on exit
 struct TagScope {
     unsigned old;  // src: GUESS (high)
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 // raw 0x48-byte NiPSysUpdateCtlr-sized block; the base ctor and vtable are written in place
 struct Obj {

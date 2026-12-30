@@ -165,15 +165,15 @@ struct TagScope {
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_141087720(bhkRefObject* self, char* obj);
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope_141087ba0 {
     unsigned old;
     explicit TagScope_141087ba0(unsigned v) {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_141087ba0() { cellaudit_tls768 = old; }
+    ~TagScope_141087ba0() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_1420bce08[];

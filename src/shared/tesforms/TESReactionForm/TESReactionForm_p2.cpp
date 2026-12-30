@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1401f0510_record) == 0x10, "Struct_1401f0510_record 
 }
 // Opaque_1401f0920_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f0920_ctx;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 typedef void (*NodeCallback)(void*, void*);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
@@ -49,8 +49,8 @@ extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct ListNode {
@@ -138,11 +138,11 @@ namespace {
 
 struct TagScope_1401f0130 {
     unsigned old;
-    __forceinline TagScope_1401f0130(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1401f0130(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401f0130() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

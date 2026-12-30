@@ -27,13 +27,13 @@ struct Struct_1414e78e0_tail {
 };
 static_assert(sizeof(Struct_1414e78e0_tail) == 0x30, "Struct_1414e78e0_tail layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // 141555420
 namespace {
 struct TagScope {
     unsigned saved;
-    TagScope() : saved(core1_tlsAllocTag) { core1_tlsAllocTag = 0x1e; }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    TagScope() : saved(tls_memContext) { tls_memContext = 0x1e; }
+    ~TagScope() { tls_memContext = saved; }
 };
 }
 struct BSGeometry;

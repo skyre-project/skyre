@@ -57,7 +57,7 @@ extern "C" char DAT_1418f4df0[];
 extern "C" char DAT_1418f4e40[];
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" char* DAT_14219e5c0;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420b47d0;
@@ -73,8 +73,8 @@ extern "C" void KinectMenu_ProcessVoiceRecognitionEvent(IMenu* self, void* a2); 
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x46; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope() : old(tls_memContext) { tls_memContext = 0x46; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void BSTEventSource_UnregisterSink(char* self, void* a2);  // 1403cd9e0
@@ -180,10 +180,10 @@ namespace {
 struct TagScope_1405b8b10 {
     unsigned old;  // src: GUESS (medium) saved previous TLS tag
     explicit TagScope_1405b8b10(unsigned v /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1405b8b10() { core1_tlsAllocTag = old; }
+    ~TagScope_1405b8b10() { tls_memContext = old; }
 };
 }
 

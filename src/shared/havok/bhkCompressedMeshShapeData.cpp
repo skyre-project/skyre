@@ -324,7 +324,7 @@ extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
 extern "C" unsigned int ReadVector4ArrayEndianAware(NiStream* self, char* arr);  // 141094580
 extern "C" void ReadHkArrayInt16(NiStream* self, char* arr);  // 1410aaa40
 extern "C" void ReadCountedByteArray(NiStream* self, char* arr);  // 1410aa910
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_14181fe60[];
 namespace {
@@ -446,8 +446,8 @@ __forceinline void reserveFor_1410a8810(char* arr, int n, unsigned elem) {
 namespace {
 struct AllocTagScope {
     unsigned saved;
-    __forceinline explicit AllocTagScope(unsigned tag) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~AllocTagScope() { core1_tlsAllocTag = saved; }
+    __forceinline explicit AllocTagScope(unsigned tag) : saved(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~AllocTagScope() { tls_memContext = saved; }
 };
 
 using Chunk = hkpCompressedMeshShape__Chunk;
@@ -596,8 +596,8 @@ __forceinline void FreeArr(char* obj /* src: GUESS (medium) */, int dataOff /* s
 // 3x3 matrix that is converted to a quaternion), the chunk-info array, the 0x60- and 0x50-byte element arrays).
 void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
     SKD_FN(1410a6150);
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium) restored on exit
-    core1_tlsAllocTag = 0x35;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium) restored on exit
+    tls_memContext = 0x35;
 
     rd((char*)stream, &this->bitsPerIndex, 4);
     rd((char*)stream, &this->bitsPerWIndex, 4);
@@ -610,8 +610,8 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
     rd((char*)stream, &this->materialType, 1);
 
     // ---- dword array at +0x50 ----
-    unsigned outerTag = core1_tlsAllocTag;  // src: GUESS (medium) tag to restore after the array
-    core1_tlsAllocTag = 0x2f;
+    unsigned outerTag = tls_memContext;  // src: GUESS (medium) tag to restore after the array
+    tls_memContext = 0x2f;
     hkArrFree<4>((char*)&this->materials);
     int materialCount = 0;  // src: GUESS (medium) element count of materials
     rd((char*)stream, &materialCount, 4);
@@ -620,7 +620,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
         this->materials.size = materialCount;
         rd((char*)stream, this->materials.data, materialCount * 4, 4);
     }
-    core1_tlsAllocTag = outerTag;
+    tls_memContext = outerTag;
 
     ReadHkArrayInt16(stream, (char*)&this->materials16);
     ReadCountedByteArray(stream, (char*)&this->materials8);
@@ -829,7 +829,7 @@ void bhkCompressedMeshShapeData::LoadBinary(NiStream* stream /* src: GUESS (high
         ReadHkArrayInt16(stream, (char*)((Struct_1410a6150_data_5*)this->convexPieces.data)->unk30 + off);
     }
 
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
 }
 
 // sub_1410a7210  name: bhkCompressedMeshShapeData::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
@@ -1090,7 +1090,7 @@ bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Create() {
 // static
 bhkCompressedMeshShapeData* bhkCompressedMeshShapeData::Create_1410aa2a0() {
     SKD_FN(1410aa2a0);
-    TagScope_1410aa2a0 tag(&core1_tlsAllocTag, 0x35);  // src: GUESS (medium)
+    TagScope_1410aa2a0 tag(&tls_memContext, 0x35);  // src: GUESS (medium)
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // Allocation is post-processed only when it succeeds; the tag scope restores on every return.

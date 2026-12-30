@@ -177,16 +177,16 @@ extern "C" char DAT_141a90450[];
 extern "C" int DAT_14333ace0;
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" long long bhkSerializable_CopyMembers(bhkSerializable* serializable /* src: GUESS (medium) */, bhkSerializable* ctx /* src: GUESS (low) */, void* map /* src: GUESS (low) */);  // 141082860
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool bhkAction_MoveToWorld(bhkSerializable* actionObj /* src: GUESS (low) */, bhkWorld* target /* src: GUESS (low) */);  // 1410931e0
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -196,11 +196,11 @@ extern "C" void hkpBinaryAction_setEntityB(char* self, char* entity);  // 140c2e
 namespace {
 struct TagScope_1410edd40 {
     unsigned old;
-    __forceinline TagScope_1410edd40(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1410edd40(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410edd40() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

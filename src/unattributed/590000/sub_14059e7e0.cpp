@@ -28,7 +28,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Node {
@@ -94,7 +94,7 @@ extern "C" void sub_14059e7e0(SynchronizedQueue* self /* src: GUESS (medium) */,
     ThreadRecord* rec = (ThreadRecord*)SynchronizedQueue_GetThreadInterface_9e280(self);  // src: GUESS (medium)
 
     // Tag the TLS slot while pushing so the allocator can see this path.
-    unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned oldTag = *tagSlot;  // src: GUESS (medium)
     *tagSlot = 4;
 

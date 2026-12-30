@@ -1,5 +1,5 @@
 // name: HasFamilyRelationship_Condition  // src: EXE (script command table entry 142083b80 "HasFamilyRelationship": its condition function)
-// verified against the retail asm 11-10 (TLS +0x600 is console_tls600, as in the sibling sub_14033bfc0); reached in the
+// verified against the retail asm 11-10 (TLS +0x600 is tls_systemOutput, as in the sibling sub_14033bfc0); reached in the
 // pure build's pov run as a skipped trap stub.
 // Condition function: checks whether an actor is a family member of the target actor.
 #include "types/BGSRelationship.h"
@@ -15,7 +15,7 @@ struct BGSRelationship;
 struct TESBoundObject;
 
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char console_tls600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 extern "C" void* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
 extern "C" bool BGSRelationship_GetFamilyRelationship(BGSRelationship* rel);  // 1403a4b80
@@ -42,7 +42,7 @@ extern "C" bool sub_14033c740(TESObjectREFR* self /* src: GUESS (medium) */, Act
         if (rel && BGSRelationship_GetFamilyRelationship(rel))
             *result = 1.0;
 
-        if (console_tls600) {
+        if (tls_systemOutput) {
             ConsoleLog* log = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) console log object
             if (fabs(*result) > 0.0001) {
                 const char* targetName = GetRefName((char*)targetRef);  // src: GUESS (medium) display name of target

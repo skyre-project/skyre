@@ -18,7 +18,7 @@ struct Struct_14095fb80_request {
 static_assert(sizeof(Struct_14095fb80_request) == 0x20, "Struct_14095fb80_request layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" ControlMap* DAT_1431a5690;  // class: ControlMap (te: singleton (methods retail calls on it))
 extern "C" char* DAT_143210e30;
@@ -37,11 +37,11 @@ extern "C" void UIMessageQueue_AddScaleformEvent(void* src, void* a2);  // 14116
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

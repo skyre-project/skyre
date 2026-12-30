@@ -144,7 +144,7 @@ extern "C" int DAT_143337898;
 extern "C" int DAT_143337918;
 extern "C" int DAT_143337930;
 extern "C" char DAT_1420bce08[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 #pragma pack(push, 1)
 namespace {
 struct SphereInit {
@@ -305,8 +305,8 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
     ((Struct_14105e320_ci*)ci)->unk60 = 0;
     ((Struct_14105e320_ci*)ci)->unk68 = 0;
 
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high) -- restored at the end
-    core1_tlsAllocTag = 0x35;
+    unsigned savedTag = tls_memContext;  // src: GUESS (high) -- restored at the end
+    tls_memContext = 0x35;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     bhkSphereShape* shape = (bhkSphereShape*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium) -- bhkSphereShape
     if (shape) {
@@ -327,7 +327,7 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
         shape->Init((char*)&init);
     }
     ((Struct_14105e320_ci*)ci)->shape = (unsigned long long)shape->referencedObject;
-    core1_tlsAllocTag = 0x34;
+    tls_memContext = 0x34;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     bhkSimpleShapePhantom* ph = (bhkSimpleShapePhantom*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium) -- phantom object
     if (ph) {
@@ -351,7 +351,7 @@ void DecalCaster::Init(float radius /* src: GUESS (high) */, int layer /* src: G
     }
     Struct_14105e320_hk* hk = ((Struct_14105e320_unk220*)self->phantom)->havokObject;  // src: GUESS (medium) -- Havok object of the phantom
     if (hk) hkStringPtr_ctor_a77f0(&hk->name, (unsigned long long)"DecalCaster", 0);
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, 0x2b, 0xFFFFD478BFE3F637ull);
     ((Struct_14105e320_ci*)ci)->propertyCount = 0;
     int cap = ((Struct_14105e320_ci*)ci)->propertyCapacity;  // src: GUESS (medium) -- capacity field of the cinfo block

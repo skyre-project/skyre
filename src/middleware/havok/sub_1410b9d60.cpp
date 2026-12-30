@@ -49,7 +49,7 @@ struct Struct_1410b9d60_src {
 static_assert(sizeof(Struct_1410b9d60_src) == 0xC8, "Struct_1410b9d60_src layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned DAT_14325a844;
 extern "C" void* hkpRagdollLimitsData_ctor_775b0(void* self, bool a2);  // 140b775b0
 extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 1410910a0
@@ -57,8 +57,8 @@ extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 14109
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct HkObjD0 {

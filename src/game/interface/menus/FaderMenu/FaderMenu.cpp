@@ -83,15 +83,15 @@ extern "C" char DAT_141974a38[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
 extern "C" void crt_global_delete(void*, unsigned long long size);  // 141177a80
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     explicit TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

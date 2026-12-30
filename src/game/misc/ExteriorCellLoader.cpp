@@ -83,8 +83,8 @@ static_assert(sizeof(Struct_1402a1d90_node) == 0x18, "Struct_1402a1d90_node layo
 }
 typedef unsigned int u32;
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) char boot_tls5d8;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) char tls_saveLoad;
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, u32 key);  // 140ce2570
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
@@ -105,7 +105,7 @@ namespace {
 struct TagScope {
     unsigned* p;
     unsigned old;
-    TagScope() : p(&core1_tlsAllocTag), old(*p) { *p = 0x6A; }
+    TagScope() : p(&tls_memContext), old(*p) { *p = 0x6A; }
     ~TagScope() { *p = old; }
 };
 }
@@ -301,7 +301,7 @@ struct Struct_1402a1b90_node {
 };
 static_assert(sizeof(Struct_1402a1b90_node) == 0x18, "Struct_1402a1b90_node layout");
 }
-extern "C" __declspec(thread) char flag_tls5e8;
+extern "C" __declspec(thread) char tls_exteriorCellIteration;
 // 140ce3520
 namespace {
 struct LockGuard_1402a25e0 {
@@ -341,7 +341,7 @@ void ExteriorCellLoader::QueueCellLoad(TESWorldSpace* worldSpace /* src: GUESS (
     }
     BSReadWriteLock_UnlockForRead(CellMapLock);
     char resolved = 0;  // src: GUESS (medium) -- whether the form was handled directly
-    if (cellForm && (((u32)cellForm->formFlags & 8) || boot_tls5d8)) {
+    if (cellForm && (((u32)cellForm->formFlags & 8) || tls_saveLoad)) {
         if (!(cellForm->cellFlags & 1))
             resolved = TES_IsCellQueued(g_tes, (long long)cellForm);  // src: GUESS (low)
         else
@@ -758,7 +758,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
 void ExteriorCellLoader::UpdateRequestKey(int16_t hiPart /* src: GUESS (low) */, uint16_t loPart /* src: GUESS (low) */) {
     SKD_FN(1402a25e0);
     ExteriorCellLoader* owner /* src: GUESS (medium) */ = this;
-    if (!flag_tls5e8) {
+    if (!tls_exteriorCellIteration) {
         LockGuard_1402a25e0 guard(((char*)owner));  // src: GUESS (low) RAII lock holder for owner
         int key = ((int)hiPart << 16) | (int)loPart;  // src: GUESS (medium) packed 32-bit key
         ((bool (*)(void* table /* src: GUESS (medium) map at owner+8 */, void* key /* src: GUESS (medium) packed key */))BSTScatterTable_Remove_a3140)(&owner->queuedCellMap, &key);

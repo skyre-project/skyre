@@ -34,7 +34,7 @@ extern "C" unsigned DAT_14331c630;
 extern "C" volatile long DAT_14331c634;
 extern "C" void* DAT_14331c648;
 extern "C" int DAT_14331c650;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct RefObj {
@@ -53,7 +53,7 @@ extern "C" unsigned long sub_140eec430(RefObj** slotRef /* src: GUESS (medium) *
             if (freeIdx >= g_RefHandleTable_BindSlotRef_short) {
                 BSTSmartPointerArray_Resize_ecbb0(g_NiTObjectArray_NiPointer_NiRefObject, g_RefHandleTable_BindSlotRef_short_2 + freeIdx);
             }
-            if (RefHandleTable_BindSlotRef_guard > boot_tls2a08) {
+            if (RefHandleTable_BindSlotRef_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&RefHandleTable_BindSlotRef_guard);
                 if (RefHandleTable_BindSlotRef_guard == -1) {
                     RefHandleTable_BindSlotRef_static_pRefObj = 0;

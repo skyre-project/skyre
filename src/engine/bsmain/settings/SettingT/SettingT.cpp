@@ -84,7 +84,7 @@ struct TagScope {
 };
 }
 struct RefObj;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_14326fb78;
 extern "C" char vtbl_1417ee3f8[];
@@ -196,7 +196,7 @@ void SettingT::Shutdown() {
     SettingBase* base = (SettingBase*)this;  // src: GUESS (medium)
     (void)base;
 
-    unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (high)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (high)
     unsigned prevTag = *tlsSlot;  // src: GUESS (medium)
     *tlsSlot = 0x2F;
 

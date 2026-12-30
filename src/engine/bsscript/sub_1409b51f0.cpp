@@ -47,7 +47,7 @@ struct Struct_1409b51f0_p {
 static_assert(sizeof(Struct_1409b51f0_p) == 0x18, "Struct_1409b51f0_p layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bc9fc[];
@@ -180,7 +180,7 @@ struct InnerPtr {
 }  // namespace
 
 extern "C" void sub_1409b51f0(Struct_1409b51f0_self* self, int tableKey /* src: GUESS (medium) */, unsigned subKey /* src: GUESS (medium) */, void* const* valueA /* src: GUESS (medium) */, void* const* valueB /* src: GUESS (medium) */) {
-    unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (high) thread-local tag slot
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (high) thread-local tag slot
     unsigned oldTag1 = *tlsSlot;  // src: GUESS (high) saved tag to restore on exit
     *tlsSlot = 0x18;
 

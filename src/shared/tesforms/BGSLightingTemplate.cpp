@@ -105,12 +105,12 @@ void BGSLightingTemplate::InitializeData() {
     (this->data).fogClamp = 1.0f;
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // TLS +0x768
 namespace {
 // sets the memory context of this thread and puts the old one back; src: SHAPE (AutoMemContext)
 struct AutoMemContext_140295990 {
-    explicit AutoMemContext_140295990(unsigned context) : old(core1_tlsAllocTag) { core1_tlsAllocTag = context; }
-    ~AutoMemContext_140295990() { core1_tlsAllocTag = old; }
+    explicit AutoMemContext_140295990(unsigned context) : old(tls_memContext) { tls_memContext = context; }
+    ~AutoMemContext_140295990() { tls_memContext = old; }
     unsigned old;
 };
 // a buffer from the scrap heap for the scope

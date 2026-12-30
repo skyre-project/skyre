@@ -140,12 +140,12 @@ extern "C" int MessageBox_CompareSortOrder(const void*, const void*);  // 140963
 extern "C" volatile long DAT_143258424;
 extern "C" long long DAT_143258410;
 extern "C" void* vtbl_1417e16e8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_140962a90 {
     unsigned old;
-    __forceinline TagScope_140962a90(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-    __forceinline ~TagScope_140962a90() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_140962a90(unsigned v) { old = tls_memContext; tls_memContext = v; }
+    __forceinline ~TagScope_140962a90() { tls_memContext = old; }
 };
 __forceinline bool trylock() { return _InterlockedCompareExchange(&g_MessageBoxMenu_QueueMessage_int_2, 1, 0) == 0; }
 }
@@ -195,8 +195,8 @@ namespace {
 struct TagScope_140964260 {
     unsigned old;
     // Swap the TLS allocation tag for the duration of the menu construction.
-    TagScope_140964260() { old = core1_tlsAllocTag; core1_tlsAllocTag = 0x46; }
-    ~TagScope_140964260() { core1_tlsAllocTag = old; }
+    TagScope_140964260() { old = tls_memContext; tls_memContext = 0x46; }
+    ~TagScope_140964260() { tls_memContext = old; }
 };
 }
 

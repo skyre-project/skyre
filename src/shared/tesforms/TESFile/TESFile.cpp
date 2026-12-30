@@ -238,8 +238,8 @@ namespace {
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 
 struct PathText {  // BSStringT<char, 260>
@@ -422,7 +422,7 @@ namespace {
 struct TagScope_1401cbfe0 {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope_1401cbfe0(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope_1401cbfe0(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope_1401cbfe0() {
@@ -471,11 +471,11 @@ namespace {
 
 struct TagScope_1401ce6f0 {
     unsigned old;
-    __forceinline explicit TagScope_1401ce6f0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline explicit TagScope_1401ce6f0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401ce6f0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -709,7 +709,7 @@ bool TESFile::ResolveChildGraph() {
 // sub_1401cc730: TLS-tagged (0x59) list-append of a1 into global list at DAT_14219ded8+0xd60, then optional callback if a1->0x438 & 4.
 void TESFile::AddToDataHandler() {
     SKD_FN(1401cc730);
-    TagScope_1401cc730 tg(&core1_tlsAllocTag, 0x59);  // src: GUESS (medium)
+    TagScope_1401cc730 tg(&tls_memContext, 0x59);  // src: GUESS (medium)
     Struct_1401cc730_list_head* list_head = (Struct_1401cc730_list_head*)((char*)(*(void**)&g_pTESDataHandler) + 0xd60);  // src: GUESS (medium)
     Struct_1401cc730_list_head* node = list_head;  // src: GUESS (medium)
     if (list_head == 0) goto L4;
@@ -745,13 +745,13 @@ tail:
         TESDataHandler_AddCompiledFile((char*)(*(void**)&g_pTESDataHandler), this);
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1401cc840 {
     unsigned int previous;
-    explicit AllocTagScope1401cc840(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1401cc840() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1401cc840(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1401cc840() { tls_memContext = previous; }
 };
 __forceinline bool FileListContains1401cc840(TESDataHandler* handler, const TESFile* file) {
     for (const Struct_1401cc840_cur* node = (const Struct_1401cc840_cur*)&handler->files; node; node = node->unk08) {

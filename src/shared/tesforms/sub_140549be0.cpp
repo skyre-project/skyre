@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // Releases global subsystem objects under TLS tag 0x3A scope and returns sub_140bc19d0(saved global).
 extern "C" unsigned DAT_14369a278;
 extern "C" void* DAT_1431e09f0;
@@ -26,7 +26,7 @@ struct TagScope {
     int* p;
     int old;
     TagScope() {
-        p = (int*)&core1_tlsAllocTag;
+        p = (int*)&tls_memContext;
         old = *p;
         *p = 0x3A;
     }

@@ -56,7 +56,7 @@ namespace {
 struct TagScopeP {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScopeP(unsigned v) : slot(&core1_tlsAllocTag) {
+    __forceinline TagScopeP(unsigned v) : slot(&tls_memContext) {
         old = *slot;
         *slot = v;
     }

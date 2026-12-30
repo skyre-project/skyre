@@ -22,7 +22,7 @@ extern "C" void* CombatBehaviorTreeManager_func(void);  // 140564db0
 extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (high) */);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetCurrentNode(void* a, void* b);  // 140873020
 extern "C" long long BSTHashMap_Find_745d0(char* self, long long* k);  // 1408745d0
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_143254c90;
 extern "C" int DAT_143254c98;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
@@ -75,7 +75,7 @@ unsigned int CombatBehaviorTreeLinkNode::Validate_1408758b0(CombatBehaviorTreeNo
 // static
 char** CombatBehaviorTreeLinkNode::GetType_140875900() {
     SKD_FN(140875900);
-    if (CombatBehaviorTreeLinkNode_GetType_guard > boot_tls2a08) {
+    if (CombatBehaviorTreeLinkNode_GetType_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&CombatBehaviorTreeLinkNode_GetType_guard);
         if (CombatBehaviorTreeLinkNode_GetType_guard == -1) {
             try {

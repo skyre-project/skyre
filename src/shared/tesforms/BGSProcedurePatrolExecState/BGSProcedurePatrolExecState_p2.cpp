@@ -15,7 +15,7 @@ struct MemoryManager;
 struct PathingStreamLoadGame;
 struct PatrolActorPackageData;
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" u64 DAT_1431ec9d0;
@@ -31,7 +31,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (low) */) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope(unsigned tag /* src: GUESS (low) */) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope() {

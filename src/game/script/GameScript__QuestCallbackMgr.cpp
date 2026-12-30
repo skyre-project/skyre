@@ -61,7 +61,7 @@ struct Struct_1409c6480_node {
 };
 static_assert(sizeof(Struct_1409c6480_node) == 0x38, "Struct_1409c6480_node layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -86,8 +86,8 @@ struct Guard {
 long long GameScript__QuestCallbackMgr::WaitForQuestStage(int key /* src: GUESS (medium) */, unsigned int stageIndex /* src: GUESS (low) */, unsigned int callbackFlags /* src: GUESS (low) */, unsigned long long callbackKey /* src: GUESS (low) */) {
     SKD_FN(1409c6480);
     SkyrimScript__QuestCallbackMgr* self /* src: GUESS (medium) */ = (SkyrimScript__QuestCallbackMgr*)this;
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high) saved and restored around the call
-    core1_tlsAllocTag = 0x14;  // tag the TLS slot for the duration of this lookup
+    unsigned savedTag = tls_memContext;  // src: GUESS (high) saved and restored around the call
+    tls_memContext = 0x14;  // tag the TLS slot for the duration of this lookup
 
     unsigned char result = 0;  // src: GUESS (medium) return value of sub_1409c88f0
     void* guardBuf[9];  // src: GUESS (medium) guard storage passed to sub_140199fa0
@@ -163,6 +163,6 @@ long long GameScript__QuestCallbackMgr::WaitForQuestStage(int key /* src: GUESS 
             }
         }
     }
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return result;
 }

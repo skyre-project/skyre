@@ -172,7 +172,7 @@ struct TagScope {
     ~TagScope() { *(unsigned int*)(base + 0x768) = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a85198;
@@ -183,11 +183,11 @@ extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6add0(char* self);  /
 namespace {
 struct TagScope_14108c8e0 {
     unsigned old;
-    __forceinline TagScope_14108c8e0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14108c8e0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14108c8e0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -226,7 +226,7 @@ extern "C" void bhkCollisionObject_LinkObject(char*, void*);  // 14105cd70
 extern "C" char DAT_1420d2260[];
 extern "C" void bhkCollisionObject_SaveBinary(char*, char*);  // 14105cd90
 extern "C" char DAT_141a85198[];
-extern "C" __declspec(thread) int boot_tls9e8;
+extern "C" __declspec(thread) int tls_syncMode;
 extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
 extern "C" void hkQuaternion_setSlerp(__m128* outQuat, __m128* from, __m128* toQuat, float fraction);  // 140aa4ee0
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
@@ -480,7 +480,7 @@ void bhkBlendCollisionObject::Update() {
     unsigned char hasFlag = ((Struct_14108cdd0_this*)this)->flags & 1;
     int newState = 1;
     float one = kFloat_1_copy10;
-    int* tls = &boot_tls9e8;
+    int* tls = &tls_syncMode;
 
     if (!(blend < 0.0f || blend > 0.0f)) {
         if (*tls == 1) {

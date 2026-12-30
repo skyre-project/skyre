@@ -82,17 +82,17 @@ void BSCRC32_CRC_4Bytes(unsigned*, int);
 void BSPathingLocation_ClearTriangleData(void*);
 bool BSPathingSolution_IsValid(void*);
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(thread) int _Init_thread_epoch;
 // CRT thread-static epoch (retail TLS +0x2a08)
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct Ent {
     int key;

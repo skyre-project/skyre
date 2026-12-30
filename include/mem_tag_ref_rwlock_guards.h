@@ -13,14 +13,14 @@ extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810: MM sing
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, bool);  // 140cde250: MM::Allocate(size, align, aligned)
 extern "C" void  MemoryManager_Deallocate_de6a0(void*, void*, int);  // 140cde6a0: MM::Free(p, aligned)
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;        // module TLS +0x768
-extern "C" __declspec(thread) unsigned char bsa2_tlsFlag5d8;      // module TLS +0x5d8
+extern "C" __declspec(thread) unsigned tls_memContext;        // module TLS +0x768
+extern "C" __declspec(thread) unsigned char tls_saveLoad;      // module TLS +0x5d8
 
 namespace {
 struct TagScope {
   unsigned old;
-  __forceinline TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  __forceinline ~TagScope() { tls_memContext = old; }
 };
 static __forceinline void* MMAlloc(unsigned long long size) {
   if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);

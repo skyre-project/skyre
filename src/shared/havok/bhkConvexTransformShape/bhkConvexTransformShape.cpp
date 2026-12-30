@@ -157,7 +157,7 @@ struct TagScope {
 };
 }
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1433378e4;
 extern "C" __m128 DAT_14325a850[4];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
@@ -165,8 +165,8 @@ extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* self, float
 namespace {
 struct TagScope_1410ace60 {
     unsigned old;
-    __forceinline TagScope_1410ace60(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1410ace60() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1410ace60(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1410ace60() { tls_memContext = old; }
 };
 
 struct StateObj {
@@ -206,10 +206,10 @@ namespace {
 struct TagScope_1410acfd0 {
     int old;
     TagScope_1410acfd0() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x35;
+        old = tls_memContext;
+        tls_memContext = 0x35;
     }
-    ~TagScope_1410acfd0() { core1_tlsAllocTag = old; }
+    ~TagScope_1410acfd0() { tls_memContext = old; }
 };
 }
 extern "C" long long bhkShape_CopyMembers(bhkShape* a, bhkShape* b, void* c);  // 141082e70
@@ -220,7 +220,7 @@ namespace {
 struct TagScope_1410ad3a0 {
     unsigned* slot;  // src: GUESS (medium)
     unsigned saved;  // src: GUESS (medium)
-    explicit TagScope_1410ad3a0(unsigned v /* src: GUESS (high) */) : slot(&core1_tlsAllocTag), saved(*slot) { *slot = v; }
+    explicit TagScope_1410ad3a0(unsigned v /* src: GUESS (high) */) : slot(&tls_memContext), saved(*slot) { *slot = v; }
     ~TagScope_1410ad3a0() { *slot = saved; }
 };
 }
@@ -231,10 +231,10 @@ namespace {
 struct TagScope_1410ad470 {
     unsigned old;
     __forceinline TagScope_1410ad470(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_1410ad470() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1410ad470() { tls_memContext = old; }
 };
 }
 

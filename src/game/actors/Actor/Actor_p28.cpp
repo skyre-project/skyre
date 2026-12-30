@@ -265,7 +265,7 @@ extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long self, unsig
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
-extern "C" extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" extern float DAT_1417e2820;
 extern "C" extern float DAT_1417f4248;
 extern "C" extern float DAT_1417fde5c;
@@ -458,14 +458,14 @@ unsigned int Actor::SnapToNavmeshAndUpdateController(float* startPos /* src: GUE
     BSFadeNode* ownerObj = (BSFadeNode*)((void* (*)(char*))(*(Actor_vtbl**)this)->Get3D2)((char*)this);  // src: GUESS (low) (vtbl slot 0x70 result)
     BSFadeNode* ownerRes = (BSFadeNode*)(ownerObj ? ((void* (*)(void*))(*(BSFadeNode_vtbl**)ownerObj)->AsFadeNode)(ownerObj) : nullptr);  // src: GUESS (low) (vtbl slot 5 result)
 
-    if (Actor_SnapToNavmeshAndUpdateController_guard > boot_tls2a08) {
+    if (Actor_SnapToNavmeshAndUpdateController_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Actor_SnapToNavmeshAndUpdateController_guard);
         if (Actor_SnapToNavmeshAndUpdateController_guard == -1) {
             Actor_SnapToNavmeshAndUpdateController_static_float = fVisibleNavmeshMoveDist_Actor * fVisibleNavmeshMoveDist_Actor;
             crt_Init_thread_footer(&Actor_SnapToNavmeshAndUpdateController_guard);
         }
     }
-    if (Actor_SnapToNavmeshAndUpdateController_guard_2 > boot_tls2a08) {
+    if (Actor_SnapToNavmeshAndUpdateController_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&Actor_SnapToNavmeshAndUpdateController_guard_2);
         if (Actor_SnapToNavmeshAndUpdateController_guard_2 == -1) {
             Actor_SnapToNavmeshAndUpdateController_static_float_2 = fNotVisibleNavmeshMoveDist_Actor * fNotVisibleNavmeshMoveDist_Actor;

@@ -22,7 +22,7 @@ extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
 extern "C" BSExtraData* BaseExtraList_GetExtraByType(void*, unsigned long long);  // 14017e840
 extern "C" void ExtraDataList_RemoveExtra(void*, void*, bool);  // 14017fa30
 extern "C" ExtraOwnership* ExtraOwnership_ctor(void*, TESForm*);  // 1401813e0
-extern "C" __declspec(thread) char bsa6_tlsFlag5d8;  // module-TLS +0x5d8
+extern "C" __declspec(thread) char tls_saveLoad;  // module-TLS +0x5d8
 namespace {
 struct Lk {
     void* p;
@@ -34,7 +34,7 @@ struct Lk {
 }
 extern "C" void sub_14015fda0(ExtraDataList* self, TESForm* extra /* src: GUESS (medium) */) {
     TagScope tag(0x61);  // src: GUESS (low) (alloc-tag scope guard)
-    if (bsa6_tlsFlag5d8 == 0 && extra != 0) {
+    if (tls_saveLoad == 0 && extra != 0) {
         if (TESForm_IsCreated(extra)) return;
     }
     Lk lk(&self->_lock);  // src: GUESS (low) (lock guard on the list's rw-lock)

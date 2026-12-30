@@ -78,12 +78,12 @@ struct BGSOutfit_1402646f0 : BaseForm {
 };
 }
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder) throw(...);  // 140ce0ed0
-extern "C" __declspec(thread) unsigned g_tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
-    explicit TagScope(unsigned v) : old(g_tls_tag_768) { g_tls_tag_768 = v; }
-    ~TagScope() { g_tls_tag_768 = old; }
+    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void TESForm_LoadForm(void* self, void* file);  // 1401e6900
@@ -101,8 +101,8 @@ extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int s
 namespace {
 struct TagScope_140264b90 {
     unsigned old;
-    __forceinline explicit TagScope_140264b90(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    __forceinline ~TagScope_140264b90() { core1_tlsAllocTag = old; }
+    __forceinline explicit TagScope_140264b90(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    __forceinline ~TagScope_140264b90() { tls_memContext = old; }
 };
 }
 // 1415a743c
@@ -111,7 +111,7 @@ namespace {
 struct TagScope_140264d80 {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope_140264d80(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope_140264d80(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope_140264d80() {

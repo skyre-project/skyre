@@ -26,15 +26,15 @@ static_assert(sizeof(Struct_140fd5c30_outRef) == 0x8, "Struct_140fd5c30_outRef l
 extern "C" NiSourceTexture* NiSourceTexture_Create_f3980(void**, long long, void*, int, char);  // 140ef3980
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" char DAT_1420cefa0[];
-extern "C" __declspec(thread) unsigned bsa25_tls9e0;
+extern "C" __declspec(thread) unsigned tls_textureLoadMethod;
 namespace {
 struct Tls2 {
     unsigned old;
     __forceinline Tls2(unsigned* v) {
-        old = bsa25_tls9e0;
-        bsa25_tls9e0 = *v;
+        old = tls_textureLoadMethod;
+        tls_textureLoadMethod = *v;
     }
-    __forceinline ~Tls2() { bsa25_tls9e0 = old; }
+    __forceinline ~Tls2() { tls_textureLoadMethod = old; }
 };
 }
 extern "C" void sub_140fd5c30(void** holder /* src: GUESS (low) */, long long handle /* src: GUESS (low) */, Struct_140fd5c30_ctx* ctx /* src: GUESS (low) */, Struct_140fd5c30_outRef* outRef /* src: GUESS (medium) */) {

@@ -5,7 +5,7 @@
 #include "types/TESBoundObject.h"
 #include <stdint.h>
 #include <stddef.h>
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long SendUIMessage_SendInventoryUpdateMessage(TESObjectREFR* a, TESBoundObject*);  // 14098dea0
 namespace {
 struct TagScope {
@@ -65,7 +65,7 @@ struct Holder {
 // sub_140956ef0: sets the TLS alloc tag to 0x46 around sub_14098dea0(a2, 0) and flags a1+0x50.
 long long MagicItemList::Update_Impl(TESObjectREFR* updateTarget /* src: GUESS (low) */) {
     SKD_FN(140956ef0);
-    TagScope t(&core1_tlsAllocTag, 0x46);
+    TagScope t(&tls_memContext, 0x46);
     this->isUpdatePending = true;
     return SendUIMessage_SendInventoryUpdateMessage(updateTarget, 0);
 }

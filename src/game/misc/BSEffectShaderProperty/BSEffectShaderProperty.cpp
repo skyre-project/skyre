@@ -196,8 +196,8 @@ extern "C" void BSRenderPass_SetNext(char* a, unsigned long long b);  // 1415554
 namespace {
 struct TagScope_141529cb0 {
     unsigned old;
-    TagScope_141529cb0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_141529cb0() { core1_tlsAllocTag = old; }
+    TagScope_141529cb0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_141529cb0() { tls_memContext = old; }
 };
 typedef float (*FloatVFn)(void*);
 typedef long long (*PtrVFn)(void*);
@@ -210,12 +210,12 @@ __forceinline bool test_bit16(uint16_t v, unsigned n) {
 }
 extern "C" short BSTHashMap_u32_u32_IncrementCount(void* p, int v);  // 1414e8390
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope_141529900 {
     unsigned* slot;
     unsigned old;
-    TagScope_141529900(unsigned v) : slot(&g_tlsTag) {
+    TagScope_141529900(unsigned v) : slot(&tls_memContext) {
         old = *slot;
         *slot = v;
     }

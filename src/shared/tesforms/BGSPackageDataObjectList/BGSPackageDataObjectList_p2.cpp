@@ -37,7 +37,7 @@ struct AllocFunctor {
 };
 }
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char vtbl_1418c5bf8[];
 extern "C" char vtbl_1418c5c68[];
 extern "C" unsigned DAT_14219e55c;
@@ -195,7 +195,7 @@ void BGSPackageDataObjectList::Randomize() {
     if (i <= first)
         return;
     do {
-        if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                 MersenneTwister_ctor(g_MersenneTwister);

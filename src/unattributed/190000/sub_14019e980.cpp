@@ -15,7 +15,7 @@ struct Struct_14019e980_unk00 {
 };
 static_assert(sizeof(Struct_14019e980_unk00) == 0x30, "Struct_14019e980_unk00 layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 // MemoryManager::Allocate
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -32,7 +32,7 @@ struct Scrap {
 }
 
 extern "C" unsigned sub_14019e980(Struct_14019c840* self) {
-    unsigned* slot = &core1_tlsAllocTag;  // src: GUESS (medium) (TLS alloc tag slot)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (TLS alloc tag slot)
     unsigned old = *slot;  // src: GUESS (medium) (saved tag to restore)
     *slot = 4;
     unsigned count = 2 * *(unsigned int*)((Struct_14019e980_unk00*)self->unk00)->threadCount;  // src: GUESS (medium) (scratch element count)

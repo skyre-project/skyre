@@ -5,8 +5,8 @@
 #include <stdint.h>
 
 namespace {
-// Struct_1408b4c00_tls6a0_tls6a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_1408b4c00_tls6a0_tls6a0 {
+// Struct_1408b4c00_currentThread: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_1408b4c00_currentThread {
     unsigned char _pad_0[0x158];
     char* unk158;  // 158
 };
@@ -30,12 +30,12 @@ struct Struct_1408b4c00_p {
 static_assert(sizeof(Struct_1408b4c00_p) == 0x28, "Struct_1408b4c00_p layout");
 }
 
-extern "C" __declspec(thread) char* tls6a0_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 
 extern "C" float sub_1408b4c00(Struct_1408b4c00_a1* holder /* src: GUESS (low) */)  // retail tail-jumps to the vfunc; its callers read xmm0 (float)
 {
     CombatMagicCaster* obj = (CombatMagicCaster*)holder->magicCaster;
-    Struct_1408b4c00_p* p = (Struct_1408b4c00_p*)((Struct_1408b4c00_tls6a0_tls6a0*)tls6a0_tls6a0)->unk158;
+    Struct_1408b4c00_p* p = (Struct_1408b4c00_p*)((Struct_1408b4c00_currentThread*)tls_currentThread)->unk158;
     Actor* arg = (Actor*)p->target;
     return obj->CalcCastMagicChance(arg);
 }

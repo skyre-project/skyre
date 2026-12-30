@@ -20,12 +20,12 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418fd0d8[];
 
 namespace {
-extern "C" __declspec(thread) int core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) int tls_memContext;  // module TLS +0x768
 
 struct TagScope {
     int* slot;
     int old;
-    explicit TagScope(int v) : slot(&core1_tlsAllocTag), old(*slot) { *slot = v; }
+    explicit TagScope(int v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope() { *slot = old; }
 };
 }

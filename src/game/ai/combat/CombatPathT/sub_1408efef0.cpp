@@ -1,7 +1,7 @@
 // name: CombatPathT<CombatPathRequestHover,CombatPathDestinationNone>::GetObjectType  // src: LE_MAP (?GetObjectType@?$CombatPathT@VCombatPathRequestHover@@VCombatPathDestinationNone@@@@UBEIXZ, matched by vtable slot 0x2 of ?$CombatPathT@VCombatPathRequestHover@@VCombatPathDestinationNone@@)
 // Magic-static accessor: type key = hash("CombatPathRequestHover") ^ sub_1408a7cc0() ^ hash("CombatPathT"), nested init guards.
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1432559bc;
 extern "C" unsigned DAT_1432559b8;
 extern "C" int DAT_143255994;

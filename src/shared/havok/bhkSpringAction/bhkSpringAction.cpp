@@ -105,19 +105,18 @@ struct TagScope {
     ~TagScope() { *(unsigned*)(tls + 0x768) = old; }
 };
 }
-extern "C" __declspec(thread) unsigned g_allocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_1410c0df0 {
     unsigned old;
     __forceinline TagScope_1410c0df0() {
-        old = g_allocTag;
-        g_allocTag = 0x31;
+        old = tls_memContext;
+        tls_memContext = 0x31;
     }
-    __forceinline ~TagScope_1410c0df0() { g_allocTag = old; }
+    __forceinline ~TagScope_1410c0df0() { tls_memContext = old; }
 };
 }
 struct RefObj;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" DWORD DAT_14325a844;
 extern "C" void* hkpSpringAction_ctor(void* self, __int64 aw2, __int64 aw3, __int64 aw4);  // 140ba3420
 extern "C" void hkpSpringAction_setPositionsInBodySpace(char* self, __m128* positionAinA, __m128* positionBinB);  // 140ba3510
@@ -125,11 +124,11 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj /* src: GUESS (me
 namespace {
 struct TagScope_1410c0ea0 {
     unsigned old;  // src: GUESS (high)
-    __forceinline TagScope_1410c0ea0(unsigned tag /* src: GUESS (high) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1410c0ea0(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410c0ea0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -442,10 +441,10 @@ namespace {
 struct AllocTag1410c1240 {
     unsigned old;
     AllocTag1410c1240(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~AllocTag1410c1240() { core1_tlsAllocTag = old; }
+    ~AllocTag1410c1240() { tls_memContext = old; }
 };
 }
 namespace {

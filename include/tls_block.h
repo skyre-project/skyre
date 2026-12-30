@@ -3,67 +3,101 @@
 // Members sit at their retail offsets, read off the accesses of the functions that use the block
 // (the per-function SHAPE structs this type replaces agree on each one). Names tagged LE_MAP or FO4_PDB are the original
 // variable names without their type prefix, found by the order of the variables and by the functions that use them; every unk<offset> is a slot of unknown purpose.
-// This header defines NO thread variables and no labels: the block's contents and the names of its slots
-// (core1_tlsAllocTag, boot_tls2a08, *_tls<hex>) belong to our tools and src/initdata/
-// tls_template.asm, which this view never touches. Name src: GUESS (confidence: medium) (the per-thread block of the
-// module's TLS; +0x768 is the variable our code also declares as core1_tlsAllocTag, +0x2A08 is the CRT _Init_thread_epoch).
+// A function that names a thread variable itself declares it as tls_<member name> (tls_memContext, tls_saveLoad);
+// units/tls_offsets.csv lists where each one lies. This header defines no thread variables: the block's contents come from
+// the original's .tls section when the game is built. The name ModuleTlsBlock: src: GUESS (confidence: medium).
 #pragma once
 #include <stddef.h>
 
 struct ModuleTlsBlock {
-    unsigned char _pad_0[0x5D4];
-    unsigned int textureReadLevel;                // 5D4  // src: LE_MAP (ModelLoader::eTextureReadLevel)
-    unsigned char saveLoad;               // 5D8  // src: FO4_PDB (TESDataHandler::bSaveLoad)
-    unsigned char _pad_5D9[0x17];
-    void* backgroundLoading3D;                       // 5F0  // src: LE_MAP (TESObjectREFR::pBackgroundLoading3D)
-    void* backgroundLoadingRef;                       // 5F8  // src: LE_MAP (TESObjectREFR::pBackgroundLoadingRef)
-    unsigned char systemOutput;               // 600  // src: LE_MAP (Script::m_bSystemOutput)
+    unsigned char _pad_0[0x5D1];
+    unsigned char  removeReferencesFromMap;         // 5D1  src: FO4_PDB (ModelLoader::bRemoveReferencesFromMap)
+    unsigned char _pad_5D2[0x2];
+    unsigned int   textureReadLevel;                // 5D4  src: LE_MAP (ModelLoader::eTextureReadLevel)
+    unsigned char  saveLoad;                        // 5D8  src: FO4_PDB (TESDataHandler::bSaveLoad) (set while a file is loaded: forms that are not initialized yet count too)
+    unsigned char  hotLoading;                      // 5D9  src: FO4_PDB (TESDataHandler::bHotLoading)
+    unsigned char  landscapeHotLoaded;              // 5DA  src: GUESS (confidence: low) (from its use)
+    unsigned char  constructingObject;              // 5DB  src: FO4_PDB (TESDataHandler::bConstructingObject)
+    unsigned char  promoteReferences;               // 5DC  src: FO4_PDB (TESDataHandler::bPromoteReferences)
+    unsigned char _pad_5DD[0x3];
+    unsigned int   leafSearchDepth;                 // 5E0  src: GUESS (confidence: medium) (from its use)
+    unsigned int   leafSearchIndex;                 // 5E4  src: GUESS (confidence: medium) (from its use)
+    unsigned char  exteriorCellIteration;           // 5E8  src: FO4_PDB (bExteriorCellIteration)
+    unsigned char  loadingTempData;                 // 5E9  src: FO4_PDB (TESObjectCELL::bLoadingTempData)
+    unsigned char _pad_5EA[0x6];
+    void*          backgroundLoading3D;             // 5F0  src: FO4_PDB (TESObjectREFR::pBackgroundLoading3D)
+    void*          backgroundLoadingRef;            // 5F8  src: FO4_PDB (TESObjectREFR::pBackgroundLoadingRef)
+    unsigned char  systemOutput;                    // 600  src: FO4_PDB (Script::m_bSystemOutput)
     unsigned char _pad_601[0x7];
-    void* lastRefSearchScript;                       // 608  // src: LE_MAP (Script::pLastRefSearchScript)
-    unsigned char _pad_610[0x4];
-    int lastVarSearchID;                         // 614  // src: FO4_PDB (ScriptLocals::iLastVarSearchID)
-    unsigned char _pad_618[0x8];
-    void* scopeQuest;                       // 620  // src: LE_MAP (Script::pScopeQuest)
-    unsigned char _pad_628[0x8];
-    void* lastVar;                       // 630  // src: FO4_PDB (ScriptLocals::pLastVar)
-    void* lastVarSearchScriptLocals;                       // 638  // src: FO4_PDB (ScriptLocals::pLastVarSearchScriptLocals)
-    void* scopePackageDataList;                       // 640  // src: LE_MAP (Script::pScopePackageDataList)
-    void* scopeActor;                       // 648  // src: LE_MAP (Script::pScopeActor)
-    unsigned char _pad_650[0x8];
-    long long crimeVictim;                   // 658  // src: FO4_PDB (Script::pCrimeVictim)
-    unsigned char _pad_660[0x10];
-    unsigned int threadSpecificFlags;                // 670  // src: LE_MAP (BGSSaveLoadGame::iThreadSpecificFlags)
-    unsigned char _pad_674[0x4];
-    unsigned char collectGarbage;               // 678  // src: LE_MAP (GarbageCollector::bCollectGarbageS)
+    void*          lastRefSearchScript;             // 608  src: FO4_PDB (Script::pLastRefSearchScript)
+    unsigned int   lastRefSearchIndex;              // 610  src: FO4_PDB (Script::iLastRefSearchIndex)
+    int            lastVarSearchID;                 // 614  src: FO4_PDB (ScriptLocals::iLastVarSearchID)
+    void*          lastRefObject;                   // 618  src: FO4_PDB (Script::pLastRefObject)
+    void*          scopeQuest;                      // 620  src: FO4_PDB (Script::pScopeQuest)
+    void*          lastScriptLocals;                // 628  src: FO4_PDB (Script::pLastScriptLocals)
+    void*          lastVar;                         // 630  src: FO4_PDB (ScriptLocals::pLastVar)
+    void*          lastVarSearchScriptLocals;       // 638  src: FO4_PDB (ScriptLocals::pLastVarSearchScriptLocals)
+    void*          scopePackageDataList;            // 640  src: FO4_PDB (Script::pScopePackageDataList)
+    void*          scopeActor;                      // 648  src: FO4_PDB (Script::pScopeActor)
+    void*          scopeEvent;                      // 650  src: FO4_PDB (Script::pScopeEvent)
+    long long      crimeVictim;                     // 658  src: FO4_PDB (Script::pCrimeVictim)
+    unsigned int   activateRecurseCount;            // 660  src: FO4_PDB (irecursecount in Script::ActivateFunction)
+    unsigned char _pad_664[0x4];
+    char*          npcAutoCalcStorage;              // 668  src: FO4_PDB (pthreadLocal, NPCAutoCalc::ThreadLocalStorage)
+    unsigned int   threadSpecificFlags;             // 670  src: FO4_PDB (BGSSaveLoadGame::iThreadSpecificFlags)
+    unsigned int   outOfMemPasses;                  // 674  src: FO4_PDB (ioutofmempasses)
+    unsigned char  collectGarbage;                  // 678  src: LE_MAP (GarbageCollector::bCollectGarbageS)
     unsigned char _pad_679[0x7];
-    void* slotCurrentlyBeingReplaced;                       // 680  // src: FO4_PDB (pSlotCurrentlyBeingReplaced)
-    unsigned int unk688;                // 688
+    void*          slotCurrentlyBeingReplaced;      // 680  src: FO4_PDB (pSlotCurrentlyBeingReplaced)
+    unsigned int   taskQueueThreadBit;              // 688  src: GUESS (confidence: medium) (from its use)
     unsigned char _pad_68C[0x4];
-    void* pathingStreamScrapMaps;                       // 690  // src: LE_MAP (PathingStreamScrapMaps::pInstance)
-    unsigned char _pad_698[0x8];
-    void* currentThread;                       // 6A0  // src: LE_MAP (CombatBehaviorController::pCurrentThread)
-    unsigned char _pad_6A8[0xC];
-    int inPMPCount;                         // 6B4  // src: FO4_PDB (uiinPMPCount)
-    unsigned int passNumber;                // 6B8  // src: FO4_PDB (uipassNumber)
+    void*          pathingStreamScrapMaps;          // 690  src: FO4_PDB (PathingStreamScrapMaps::pInstance)
+    void*          combatObjectSaveLoadManager;     // 698  src: FO4_PDB (CombatObjectSaveLoadManager::pInstance)
+    void*          currentThread;                   // 6A0  src: FO4_PDB (CombatBehaviorController::pCurrentThread)
+    unsigned char _pad_6A8[0x1];
+    unsigned char  allowSizeRestrictedHeapUse;      // 6A9  src: FO4_PDB (sbAllowSizeRestrictedHeapUse)
+    unsigned char _pad_6AA[0x6];
+    int            isInitingThread;                 // 6B0  src: FO4_PDB (uiisInitingThread)
+    int            inPMPCount;                      // 6B4  src: FO4_PDB (uiinPMPCount)
+    unsigned int   passNumber;                      // 6B8  src: FO4_PDB (uipassNumber)
     unsigned char _pad_6BC[0x4];
-    void* threadScrapHeap;                       // 6C0  // src: FO4_PDB (pthreadScrapHeap)
+    void*          threadScrapHeap;                 // 6C0  src: FO4_PDB (pthreadScrapHeap)
     unsigned char _pad_6C8[0xA0];
-    unsigned int memContext;              // 768  // src: LE_MAP (etMemContextS)
+    unsigned int   memContext;                      // 768  src: FO4_PDB (etMemContextS)
     unsigned char _pad_76C[0x8];
-    unsigned int currentWarningContext;                // 774  // src: LE_MAP (BSCoreMessage::sCurrentWarningContext)
-    unsigned char _pad_778[0x118];
-    void* unk890;                       // 890
-    unsigned int unk898;                // 898
-    unsigned char _pad_89C[0x14C];
-    unsigned int syncMode;                // 9E8  // src: LE_MAP (bhkNiCollisionObject::eSyncMode)
-    unsigned char _pad_9EC[0x4];
-    unsigned int unk9F0;                // 9F0
-    unsigned char _pad_9F4[0x4];
-    float unk9F8;                       // 9F8
-    float unk9FC;                       // 9FC
+    unsigned int   currentWarningContext;           // 774  src: FO4_PDB (BSCoreMessage::sCurrentWarningContext)
+    unsigned char _pad_778[0x108];
+    unsigned int   threadStageIndex;                // 880  src: FO4_PDB (uiThreadStageIndex)
+    unsigned char _pad_884[0x4];
+    void*          onWaitHandleCB;                  // 888  src: FO4_PDB (BSResource::IEntryDBThreadData::pOnWaitHandleCB)
+    void*          unk890;                          // 890
+    unsigned int   unk898;                          // 898
+    unsigned char _pad_89C[0x14];
+    unsigned char  exePath;                         // 8B0  src: FO4_PDB (pexePath)
+    unsigned char _pad_8B1[0x107];
+    char*          linkIDBlocks;                    // 9B8  src: FO4_PDB (pLinkIDBlocksAS)
+    char*          linkIDs;                         // 9C0  src: FO4_PDB (pLinkIDAS)
+    unsigned char  destroyAppData;                  // 9C8  src: LE_MAP (NiSourceTexture::ms_bDestroyAppData)
+    unsigned char _pad_9C9[0x3];
+    int            lastCycle;                       // 9CC  src: FO4_PDB (seLastCycle in NiTimeController::ComputeScaledTime)
+    float          lastHi;                          // 9D0  src: FO4_PDB (sfLastHi)
+    float          lastLo;                          // 9D4  src: FO4_PDB (sfLastLo)
+    float          lastTime;                        // 9D8  src: FO4_PDB (sfLastTime)
+    float          lastScaled;                      // 9DC  src: FO4_PDB (sfLastScaled)
+    unsigned int   textureLoadMethod;               // 9E0  src: LE_MAP (NiTexture::RendererData::iLoadMethod)
+    unsigned char _pad_9E4[0x1];
+    unsigned char  textureDBForceRelease;           // 9E5  src: FO4_PDB (BSTextureDB::bForceRelease)
+    unsigned char _pad_9E6[0x2];
+    unsigned int   syncMode;                        // 9E8  src: LE_MAP (bhkNiCollisionObject::eSyncMode)
+    unsigned char  queueShaderLoads;                // 9EC  src: LE_MAP (BSLightingShader::bQueueShaderLoads)
+    unsigned char _pad_9ED[0x3];
+    unsigned int   skyShaderTechnique;              // 9F0  src: GUESS (confidence: medium) (from its use)
+    unsigned int   renderContextIndex;              // 9F4  src: GUESS (confidence: medium) (from its use)
+    float          effectShaderFarPlane;            // 9F8  src: GUESS (confidence: medium) (from its use)
+    float          effectShaderNearPlane;           // 9FC  src: GUESS (confidence: low) (from its use)
     unsigned char _pad_A00[0x2000];
-    void* unk2A00;                      // 2A00
-    int initThreadEpoch;                // 2A08 CRT _Init_thread_epoch (boot_tls2a08) (src: CRT_LIB)
+    void*          lastSkinInstance;                // 2A00  src: GUESS (confidence: medium) (BSShader::SetupBoneMatrices compares its skin with it)
+    int            initThreadEpoch;                 // 2A08  src: CRT_LIB (_Init_thread_epoch)
 };
 static_assert(offsetof(ModuleTlsBlock, textureReadLevel) == 0x5D4, "ModuleTlsBlock layout");
 static_assert(offsetof(ModuleTlsBlock, systemOutput) == 0x600, "ModuleTlsBlock layout");
@@ -72,7 +106,7 @@ static_assert(offsetof(ModuleTlsBlock, currentThread) == 0x6A0, "ModuleTlsBlock 
 static_assert(offsetof(ModuleTlsBlock, threadScrapHeap) == 0x6C0, "ModuleTlsBlock layout");
 static_assert(offsetof(ModuleTlsBlock, memContext) == 0x768, "ModuleTlsBlock layout");
 static_assert(offsetof(ModuleTlsBlock, unk898) == 0x898, "ModuleTlsBlock layout");
-static_assert(offsetof(ModuleTlsBlock, unk9F8) == 0x9F8, "ModuleTlsBlock layout");
-static_assert(offsetof(ModuleTlsBlock, unk2A00) == 0x2A00, "ModuleTlsBlock layout");
+static_assert(offsetof(ModuleTlsBlock, effectShaderFarPlane) == 0x9F8, "ModuleTlsBlock layout");
+static_assert(offsetof(ModuleTlsBlock, lastSkinInstance) == 0x2A00, "ModuleTlsBlock layout");
 static_assert(offsetof(ModuleTlsBlock, initThreadEpoch) == 0x2A08, "ModuleTlsBlock layout");
 static_assert(sizeof(ModuleTlsBlock) == 0x2A10, "ModuleTlsBlock layout");

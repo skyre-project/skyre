@@ -5,12 +5,12 @@
 #include <stdlib.h>
 #include "global_names.h"
 
-extern "C" __declspec(thread) unsigned m49d_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope {
   unsigned saved;
-  explicit TagScope(unsigned v) { saved = m49d_tlsAllocTag; m49d_tlsAllocTag = v; }
-  ~TagScope() { m49d_tlsAllocTag = saved; }
+  explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
+  ~TagScope() { tls_memContext = saved; }
 };
 
 extern "C" void** SettingT_INISettingCollection_InitCollection(void);  // 14019d780

@@ -108,7 +108,7 @@ struct Struct_141512540_cam {
 static_assert(sizeof(Struct_141512540_cam) == 0x168, "Struct_141512540_cam layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -221,8 +221,8 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
     NiCamera* cam;
     if (!list) {
         // first use: create the light-list object and its light set and camera
-        const unsigned savedTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x20;
+        const unsigned savedTag = tls_memContext;
+        tls_memContext = 0x20;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void* p = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30230, 0, false);
@@ -242,7 +242,7 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
         sub_141586c90(list, (char*)cam, ((NiLight*)geom->light)->radius.x, 1);
         *(char**)&list->portalGraphEntry = set;
         geom->cullingProcess = list;
-        core1_tlsAllocTag = savedTag;
+        tls_memContext = savedTag;
     } else {
         cam = list->camera;
         Struct_141512540_w* w = (Struct_141512540_w*)*(char**)&geom->light;

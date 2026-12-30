@@ -77,7 +77,7 @@ extern "C" void BSTScatterTable_Insert_bf8f0(void* a1, void** a2, Variant* a3, v
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -149,7 +149,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope() {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = 0x16;
     }

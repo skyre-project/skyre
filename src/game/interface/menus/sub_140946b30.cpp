@@ -3,7 +3,7 @@
 // dword state, x3, then a qword and a byte, guard at DAT_143257ee8); registers the teardown thunk
 // sub_1417a7190 with atexit. Same shape as sub_140905840 for a sibling singleton.
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143257ee8;
 extern "C" char DAT_143257e90[];
 extern "C" char DAT_143257ea0[];
@@ -23,7 +23,7 @@ extern "C" void sub_1417a7190();
 
 extern "C" char* sub_140946b30() {
     try {
-        if (GetThreadSafeSingleton_guard <= boot_tls2a08) return GetThreadSafeSingleton_static_data;
+        if (GetThreadSafeSingleton_guard <= _Init_thread_epoch) return GetThreadSafeSingleton_static_data;
         crt_Init_thread_header(&GetThreadSafeSingleton_guard);
         if (GetThreadSafeSingleton_guard != -1) return GetThreadSafeSingleton_static_data;
         BSTArrayHeapAllocator_ctor(GetThreadSafeSingleton_static_data);

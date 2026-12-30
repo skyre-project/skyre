@@ -25,7 +25,7 @@ extern "C" void BSScript_Stack_ClearEntries(void* rec);  // 1414a1290
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void sub_1414a1f00(Struct_14149c7d0* self);
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Sub18 {
@@ -45,7 +45,7 @@ extern "C" void sub_1414a1f00(Struct_14149c7d0* self /* src: GUESS (high) */) {
         return;
     if (_InterlockedExchangeAdd((volatile long*)self, -1) == 1) {
         try {
-            unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium) saved TLS tag slot
+            unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) saved TLS tag slot
             unsigned oldTag = *tagSlot;  // src: GUESS (medium) previous TLS tag value
             *tagSlot = 0x14;
             // PendingNodeList::PopHead drains the pending list until empty

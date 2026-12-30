@@ -24,7 +24,7 @@ struct Struct_NF__descTable {
 // Opaque_140a3e0b0_unused2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a3e0b0_unused2;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419a68f0[];  // NativeFunction0<TESNPC,TESClass*>
 extern "C" char vtbl_1419a69b0[];  // NativeFunction0<TESNPC,int>
 extern "C" char vtbl_1419a6a70[];  // NativeFunction0<TESNPC,BGSListForm*>
@@ -60,7 +60,7 @@ extern "C" void sub_140a3cad0();
 namespace {
 struct TagScope {
     unsigned old;
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 __forceinline unsigned long long Var(unsigned ty) {
@@ -113,9 +113,9 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "ActorBase", 0, 0);
         *(const void**)d = vt;
         ((NativeFunction0*)d)->stub = fn;
-        unsigned old = core1_tlsAllocTag;
+        unsigned old = tls_memContext;
         *(unsigned long long*)((NativeFunction0*)d)->_retType = Var(ret);
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
     // zero params, object return type
     __forceinline NF(const char* name, const void* vt, void* fn, int typeId, unsigned long long* vm /* src: GUESS (medium) */) {
@@ -123,8 +123,8 @@ struct NF {
         *(const void**)d = vt;
         ((NativeFunction0*)d)->stub = fn;
         TagScope s;
-        s.old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x14;
+        s.old = tls_memContext;
+        tls_memContext = 0x14;
         unsigned long long t;
         {
             TypeRef r;
@@ -137,11 +137,11 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "ActorBase", 0, 1);
         *(const void**)d = vt;
         ((NativeFunction1*)d)->stub = fn;
-        unsigned old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x14;
+        unsigned old = tls_memContext;
+        tls_memContext = 0x14;
         *(unsigned long long*)((NativeFunction1*)d)->_retType = 0;
         ((Struct_NF__descTable*)(*(char**)((NativeFunction1*)d)->_descTable))->unk08 = Var(5);
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
     // SetOutfit(BGSOutfit*, bool)
     __forceinline NF(const char* name, const void* vt, void* fn, unsigned long long* vm /* src: GUESS (medium) */) {
@@ -149,8 +149,8 @@ struct NF {
         *(const void**)d = vt;
         ((NativeFunction2*)d)->stub = fn;
         TagScope s;
-        s.old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x14;
+        s.old = tls_memContext;
+        tls_memContext = 0x14;
         *(unsigned long long*)((NativeFunction2*)d)->_retType = 0;
         unsigned long long t;
         {
@@ -168,8 +168,8 @@ typedef void (*RegFn)(void*, void*);
 
 extern "C" unsigned sub_140a3cb40(unsigned long long* vm /* src: GUESS (medium) */) {
     TagScope outer;
-    outer.old = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x19;
+    outer.old = tls_memContext;
+    tls_memContext = 0x19;
     NF* f;
     f = new NF("GetClass", vtbl_1419a68f0, (void*)sub_140a3e030, 0x0A, vm);
     REG(f);

@@ -25,7 +25,7 @@ extern "C" void dtor_1417ad9c0(void);
 extern "C" unsigned long long DAT_143259160;
 extern "C" unsigned long long DAT_143259168;
 extern "C" int DAT_143259170;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct Variant {
@@ -61,7 +61,7 @@ extern "C" unsigned int sub_140a344c0(NativeFunction1* nativeFunction /* src: GU
         res = false;
     }
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;

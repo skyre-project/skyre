@@ -115,7 +115,7 @@ namespace {
 struct TagScope_14030d0e0 {
     unsigned* p;
     unsigned old;
-    TagScope_14030d0e0(unsigned v) : p(&core1_tlsAllocTag), old(*p) { *p = v; }
+    TagScope_14030d0e0(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
     ~TagScope_14030d0e0() { *p = old; }
 };
 }
@@ -312,7 +312,7 @@ struct WorldSpace : Base0, Base20, Base30 {
         *(void**)&static_cast<TESFullName&>(*self) = vtbl_14182c300;
         *(void**)&static_cast<TESModel&>(*self) = vtbl_14182c338;
 
-        unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium) (thread-local tag slot)
+        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium) (thread-local tag slot)
         unsigned oldTag = *tlsSlot;  // src: GUESS (medium) (saved tag, restored at end)
         *tlsSlot = 0x6B;
 

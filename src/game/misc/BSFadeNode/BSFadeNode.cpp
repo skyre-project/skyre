@@ -430,10 +430,10 @@ __forceinline void* AssignRef(void** g, void* n) {
 struct TagScope_1414e6c10 {
     unsigned old;
     TagScope_1414e6c10(unsigned t) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }
-    ~TagScope_1414e6c10() { core1_tlsAllocTag = old; }
+    ~TagScope_1414e6c10() { tls_memContext = old; }
 };
 struct AlphaProp {
     char d[0x38];

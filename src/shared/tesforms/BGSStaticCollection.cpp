@@ -39,17 +39,17 @@ struct TagScope {
     ~TagScope() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct TagScope_140266b20 {
     unsigned old;
     __forceinline TagScope_140266b20(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140266b20() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -61,11 +61,11 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 
 namespace {
 struct TagScope_140266b80 {
     unsigned old;
-    __forceinline TagScope_140266b80(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140266b80(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140266b80() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -84,11 +84,11 @@ extern "C" void TESModelTextureSwap_InitItem(char* self, void* file);  // 1401ed
 namespace {
 struct TagScope_140266d70 {
     unsigned old;
-    __forceinline TagScope_140266d70(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140266d70(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140266d70() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -98,7 +98,6 @@ __forceinline bool testBit3(unsigned v) {
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
 
 struct TagGuard {
     unsigned* p;
@@ -213,7 +212,7 @@ BGSStaticCollection* BGSStaticCollection::DeletingDtor(unsigned int flag) {
     ((void**)this)[0] = BGSStaticCollection_vftable;
     ((void**)this)[6] = BGSStaticCollection_vftable_TESModelTextureSwap;
     {
-        TagGuard g(&g_tlsTag, 0x65);
+        TagGuard g(&tls_memContext, 0x65);
         ((void (*)(void**))TESForm_ClearData)((void**)this);
     }
     // member at +0x30 is a TESModelTextureSwap; its dtor is sub_1401ecd30

@@ -40,7 +40,7 @@ extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void bhkSimpleShapePhantom_Init(long long* self, unsigned int* xform);  // 141087dc0
 extern "C" void bhkBoxShape_Init(void* self, void* desc);  // 1410895f0
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" __m128 xmmword_14181fe60;
 extern "C" void* vtbl_141826ec8[];
@@ -250,7 +250,7 @@ extern "C" void* sub_141210640(Struct_141210640_self* self /* src: GUESS (high) 
     PtrField* boxHolder = new ((char*)&self->boxShape) PtrField();  // src: GUESS (medium) (placement-new at +0x28)
     PtrField* phantomHolder = new ((char*)&self->shapePhantom) PtrField();  // src: GUESS (medium) (placement-new at +0x30)
 
-    unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium) (TLS allocation tag slot)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium) (TLS allocation tag slot)
     unsigned oldTag = *tlsSlot;  // src: GUESS (medium) (saved tag, restored below)
     *tlsSlot = 0x35;
 

@@ -14,13 +14,13 @@ extern "C" char Script_IsEssentialConditionFunction(TESForm* a, void* b, void* c
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
 
-extern "C" __declspec(thread) char api1_tls600;  // "executing console script" flag (TLS +0x600)
+extern "C" __declspec(thread) char tls_systemOutput;  // "executing console script" flag (TLS +0x600)
 
 // body: MUDCRAB (unmapped/support/FreeFunction_35fc10.cpp)
 extern "C" char sub_14035fc10(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* arg2 /* src: GUESS (low) */, TESObjectREFR* target /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* flags /* src: GUESS (low) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* value /* src: GUESS (medium) */) {
     Script_IsEssentialConditionFunction(target, 0, 0, value);
     // debug logging gated by a per-thread flag at TLS slot +0x600
-    if (api1_tls600) {
+    if (tls_systemOutput) {
         ConsoleLog_PrintLine(g_pConsoleLog, "IsEssential >> %0.2f", *value);
     }
     return 1;

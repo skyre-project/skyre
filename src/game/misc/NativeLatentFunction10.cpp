@@ -41,7 +41,7 @@ struct Struct_140a2a1b0_d {
 };
 static_assert(sizeof(Struct_140a2a1b0_d) == 0x30, "Struct_140a2a1b0_d layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_14199fa98[];
 extern "C" char vtbl_14199fb58[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
@@ -59,7 +59,7 @@ NativeLatentFunction10* NativeLatentFunction10::Construct(const char* name /* sr
     BSScript_NF_util_NativeFunctionBase_ctor(obj, name, cls, 1, 10);  // src: GUESS (low)
     *(char**)self = vtbl_14199fa98;
     self_->unk50 = owner;
-    unsigned int* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned int* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned int savedTag = *tlsTag;  // src: GUESS (medium) saved so it can be restored below
     *tlsTag = 0x14;
     u64* argRef = (u64*)arg;  // src: GUESS (low)

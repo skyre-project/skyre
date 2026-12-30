@@ -46,7 +46,7 @@ struct NiRefObject;
 extern "C" Struct_140510a10_database* DAT_1431fd0e8;
 extern "C" bool DAT_14331b50c;
 extern "C" void (*DAT_142079500)();
-extern "C" __declspec(thread) bool (*boot_tls888)();
+extern "C" __declspec(thread) bool (*tls_onWaitHandleCB)();
 extern "C" void ReleasePooledNodeRef(NiRefObject* texture);
 extern "C" void* BGSBtrDB_DBTraits_ArgsType_ctor(void* self, BGSTerrainNode* node, int level, short cellX, short cellY);
 extern "C" int BGSTerrainManager_LoadTerrainChunk(void* entries, const char* path, void* queue, Handle* handle, const void* arguments);
@@ -120,7 +120,7 @@ __forceinline int WaitFor(const Handle* handle) {
         } else if (!BSResource_IEntryDB_bPrimaryLoadingThreadActive) {
             BSQueuedResourceCollection_ProcessDeferredJobs(database, 0);
             --otherFiles;
-        } else if (!boot_tls888()) {
+        } else if (!tls_onWaitHandleCB()) {
             Sleep(sleeps < kShortSleeps ? 0 : 1);
             if (sleeps < kShortSleeps)
                 ++sleeps;

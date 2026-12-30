@@ -17,12 +17,12 @@ extern "C" Registry* GameSettingCollection_GetSingleton();  // 1401499e0: single
 extern "C" int atexit(void (*)(void));
 
 // Per-thread tag word living at module-TLS +0x768 (one for the whole program).
-extern "C" __declspec(thread) unsigned g_tlsTag768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope {
     unsigned saved;
-    explicit TagScope(unsigned t) : saved(g_tlsTag768) { g_tlsTag768 = t; }
-    ~TagScope() { g_tlsTag768 = saved; }
+    explicit TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    ~TagScope() { tls_memContext = saved; }
 };
 
 // One thunk: sub_<fn> registers descriptor g_desc_<d> and schedules sub_<dtor> at exit.

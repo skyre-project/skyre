@@ -18,7 +18,7 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a49908[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 namespace {
@@ -48,8 +48,8 @@ struct TagScope {
 // sub_140ef6fb0: NiStringExtraData clone factory: under alloc tag 0x3e allocate 0x20 bytes, construct, copy base state from src via its clone helper, copy the member.
 NiStringExtraData* NiStringExtraData::CreateClone(void* cloningProcess /* src: GUESS (high) */) {
     SKD_FN(140ef6fb0);
-    unsigned oldTag = core1_tlsAllocTag;  // this: GUESS (high) (saved and restored around the allocation)
-    core1_tlsAllocTag = 0x3e;
+    unsigned oldTag = tls_memContext;  // this: GUESS (high) (saved and restored around the allocation)
+    tls_memContext = 0x3e;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiStringExtraData* clone = (NiStringExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // this: GUESS (medium) (newly allocated clone)
@@ -62,7 +62,7 @@ NiStringExtraData* NiStringExtraData::CreateClone(void* cloningProcess /* src: G
     }
     NiExtraData_CopyMembers(this, clone, (NiCloningProcess*)cloningProcess);  // this: GUESS (low)
     BSFixedString_assign_b11e0(&clone->value, &this->value);  // this: GUESS (low)
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return clone;  // this: GUESS (low)
 }
 

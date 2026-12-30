@@ -175,7 +175,7 @@ static_assert(sizeof(Struct_1401be1b0_ext) == 0x8, "Struct_1401be1b0_ext layout"
 typedef uint64_t u64;
 struct PtrArray16;
 struct IAllocatorFunctor;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" TES* DAT_1432303b8;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -202,8 +202,8 @@ extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, 
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct HeapFunctor {
@@ -444,8 +444,8 @@ extern "C" void sub_1401cfed0(char* a);
 namespace {
 struct TagScope_1401c21e0 {
     int old;
-    TagScope_1401c21e0() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x64; }
-    ~TagScope_1401c21e0() { core1_tlsAllocTag = old; }
+    TagScope_1401c21e0() : old(tls_memContext) { tls_memContext = 0x64; }
+    ~TagScope_1401c21e0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -585,10 +585,10 @@ namespace {
 struct TagScope_1401beaf0 {
     unsigned old;
     TagScope_1401beaf0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1401beaf0() { core1_tlsAllocTag = old; }
+    ~TagScope_1401beaf0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -606,8 +606,8 @@ extern "C" void* InventoryChanges_ClearAllChangeItems(void* p);  // 14023dfb0
 namespace {
 struct TagScope_1401c2b70 {
     unsigned old;
-    TagScope_1401c2b70() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x62; }
-    ~TagScope_1401c2b70() { core1_tlsAllocTag = old; }
+    TagScope_1401c2b70() : old(tls_memContext) { tls_memContext = 0x62; }
+    ~TagScope_1401c2b70() { tls_memContext = old; }
 };
 }
 struct TESDataHandler;
@@ -2319,8 +2319,8 @@ void TESDataHandler::EnumReferencesCloseToRef(TESObjectREFR* self /* src: GUESS 
 void TESDataHandler::RemoveAddonNode(BGSAddonNode* node) {
     SKD_FN(1401baad0);
     if (!node) return;
-    unsigned savedAllocTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x65;
+    unsigned savedAllocTag = tls_memContext;
+    tls_memContext = 0x65;
     auto& nodes = this->addonNodes;
     unsigned index = node->index;
     if (index < nodes.freeIdx) {
@@ -2330,7 +2330,7 @@ void TESDataHandler::RemoveAddonNode(BGSAddonNode* node) {
         // removing the last used slot gives it back
         if (index == (unsigned short)(nodes.freeIdx - 1)) --nodes.freeIdx;
     }
-    core1_tlsAllocTag = savedAllocTag;
+    tls_memContext = savedAllocTag;
 }
 
 // sub_1401bb040  name: TESDataHandler::GetTotalFormCount  // src: GUESS (confidence: low) (TESDataHandler member, pre-release file path, sums per-entry callee results over formArrays[71])

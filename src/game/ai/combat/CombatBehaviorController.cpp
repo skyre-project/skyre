@@ -177,7 +177,7 @@ struct Struct_14086def0_curSlot {
 };
 static_assert(sizeof(Struct_14086def0_curSlot) == 0x8, "Struct_14086def0_curSlot layout");
 }
-extern "C" __declspec(thread) char* combat_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" bool BSTArrayBase_InsertUninitialized(void* size, void* functor, void* data, unsigned int cap, unsigned int index, int elemSize);  // 140ce0ab0
 extern "C" void CombatBehaviorController_QueueThread(void* self, void* node);  // 14086e1c0
 // 14086e1c0
@@ -227,7 +227,6 @@ struct Struct_14086e1c0_array {
 static_assert(sizeof(Struct_14086e1c0_array) == 0x14, "Struct_14086e1c0_array layout");
 }
 extern "C" void BSTArray_Remove(void*, int, int);  // 14086f7a0
-extern "C" __declspec(thread) long long core1_tls6a0;
 // Opaque_14086e2a0_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086e2a0_data;
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
@@ -393,7 +392,6 @@ struct ScatterEntry {
 };
 
 }
-extern "C" __declspec(thread) char* ptr_tls6a0;
 namespace {
 struct Struct_14086ebc0_q;
 struct Struct_14086ebc0_r;
@@ -421,14 +419,13 @@ struct Struct_14086ebc0_r {
 };
 static_assert(sizeof(Struct_14086ebc0_r) == 0x8, "Struct_14086ebc0_r layout");
 }
-extern "C" __declspec(thread) char* g_tls6a0;
 namespace {
-// Struct_14086ec00_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14086ec00_ptr_tls6a0 {
+// Struct_14086ec00_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14086ec00_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
-static_assert(sizeof(Struct_14086ec00_ptr_tls6a0) == 0x160, "Struct_14086ec00_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_14086ec00_currentThread) == 0x160, "Struct_14086ec00_currentThread layout");
 }
 namespace {
 // Struct_14086ec00_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -439,16 +436,15 @@ struct Struct_14086ec00_p {
 static_assert(sizeof(Struct_14086ec00_p) == 0x28, "Struct_14086ec00_p layout");
 }
 namespace {
-// Struct_14086ec30_boot_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14086ec30_boot_tls6a0 {
+// Struct_14086ec30_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14086ec30_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
-static_assert(sizeof(Struct_14086ec30_boot_tls6a0) == 0x160, "Struct_14086ec30_boot_tls6a0 layout");
+static_assert(sizeof(Struct_14086ec30_currentThread) == 0x160, "Struct_14086ec30_currentThread layout");
 }
 // Opaque_14086ec30_fallback: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086ec30_fallback;
-extern "C" __declspec(thread) char* boot_tls6a0;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 // 1402676c0
 namespace {
@@ -667,7 +663,7 @@ void CombatBehaviorController::Abort() {
 void CombatBehaviorController::AddThread(char* apThread /* name src: FO4_PDB */) {
     SKD_FN(14086def0);
     CombatBehaviorController* self /* src: GUESS (medium) */ = this;
-    Struct_14086def0_curSlot* curSlot = (Struct_14086def0_curSlot*)&combat_tls6a0;  // src: GUESS (medium)
+    Struct_14086def0_curSlot* curSlot = (Struct_14086def0_curSlot*)&tls_currentThread;  // src: GUESS (medium)
     unsigned foundIdx = 0xffffffffu;  // src: GUESS (medium)
     if (curSlot->currentThread) {
         unsigned count = self->threadArray.size;  // src: GUESS (medium)
@@ -699,7 +695,7 @@ void CombatBehaviorController::AddThreads(void* nodeList__p) {
     SKD_FN(14086e000);
     CombatBehaviorController* nodeArr /* src: GUESS (medium) */ = this;
     Struct_14086e000_nodeList* nodeList /* src: GUESS (medium) */ = (Struct_14086e000_nodeList*)nodeList__p;
-    Struct_14086e000_cur* cur = (Struct_14086e000_cur*)&combat_tls6a0;  // src: GUESS (medium)
+    Struct_14086e000_cur* cur = (Struct_14086e000_cur*)&tls_currentThread;  // src: GUESS (medium)
     unsigned currentIdx = 0xffffffffu;  // src: GUESS (medium)
     if (cur->currentThread) {
         unsigned n = nodeArr->threadArray.size;  // src: GUESS (medium)
@@ -739,7 +735,7 @@ void CombatBehaviorController::AddThreads(void* nodeList__p) {
 void CombatBehaviorController::QueueThread(long long item /* src: GUESS (medium) */) {
     SKD_FN(14086e1c0);
     char* self = (char*)this;
-    if (core1_tls6a0 != 0) {
+    if (tls_currentThread != 0) {
         Struct_14086e1c0_array* array = (Struct_14086e1c0_array*)(self + 0x58);  // src: GUESS (medium) pointer array at this+0x58
         unsigned count = array->count;  // src: GUESS (medium) element count
         unsigned foundIdx = 0xffffffff;  // src: GUESS (medium) index of existing occurrence
@@ -977,7 +973,7 @@ void CombatBehaviorController::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS 
 // static
 void* CombatBehaviorController::GetCurrentCombatState() {
     SKD_FN(14086eb40);
-    CombatThreadContext* p = (CombatThreadContext*)ptr_tls6a0;
+    CombatThreadContext* p = (CombatThreadContext*)tls_currentThread;
     p = p->nextContext;
     p = p->parentContext;
     return p->combatState;
@@ -988,7 +984,7 @@ void* CombatBehaviorController::GetCurrentCombatState() {
 // static
 void* CombatBehaviorController::GetCurrentCombatInventory() {
     SKD_FN(14086eb80);
-    CombatThreadContext* p = (CombatThreadContext*)ptr_tls6a0;
+    CombatThreadContext* p = (CombatThreadContext*)tls_currentThread;
     p = p->nextContext;
     p = p->parentContext;
     return p->combatInventory;
@@ -999,18 +995,18 @@ void* CombatBehaviorController::GetCurrentCombatInventory() {
 // static
 void* CombatBehaviorController::GetCurrentCombatGroup() {
     SKD_FN(14086ebc0);
-    Struct_14086ebc0_p* p = (Struct_14086ebc0_p*)g_tls6a0;
+    Struct_14086ebc0_p* p = (Struct_14086ebc0_p*)tls_currentThread;
     Struct_14086ebc0_q* q = p->controller;
     Struct_14086ebc0_r* r = q->combatController;
     return r->combatGroup;
 }
 
 // sub_14086ec00  name: CombatBehaviorController::GetCurrentCombatController  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_14086ec00: returns *(void**)(*(char**)(tls_6a0 + 0x158) + 0x20)
+// sub_14086ec00: returns *(void**)(*(char**)(tls_currentThread + 0x158) + 0x20)
 // static
 Struct_14055d960* CombatBehaviorController::GetCurrentCombatController() {
     SKD_FN(14086ec00);
-    Struct_14086ec00_p* p = (Struct_14086ec00_p*)((Struct_14086ec00_ptr_tls6a0*)ptr_tls6a0)->controller;
+    Struct_14086ec00_p* p = (Struct_14086ec00_p*)((Struct_14086ec00_currentThread*)tls_currentThread)->controller;
     return (Struct_14055d960*)(p->combatController);
 }
 
@@ -1020,7 +1016,7 @@ Character* CombatBehaviorController::GetCurrentAttacker() {
     SKD_FN(14086ec30);
     RefRelease guard;  // src: GUESS (low)
     guard.obj = 0;
-    Struct_1408742a0* owner = (Struct_1408742a0*)((Struct_14086ec30_unk158*)(((Struct_14086ec30_boot_tls6a0*)boot_tls6a0)->controller))->combatController;  // src: GUESS (low) TLS-chained owner object
+    Struct_1408742a0* owner = (Struct_1408742a0*)((Struct_14086ec30_unk158*)(((Struct_14086ec30_currentThread*)tls_currentThread)->controller))->combatController;  // src: GUESS (low) TLS-chained owner object
     char* resolved = 0;  // src: GUESS (medium) refcounted result held for release
     char* direct;  // src: GUESS (medium) inline pointer result from owner
     unsigned handleId;  // src: GUESS (medium) handle id read from owner when no direct pointer

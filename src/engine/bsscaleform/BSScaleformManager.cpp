@@ -56,7 +56,7 @@ extern "C" int DAT_14369a278;
 struct Opaque_141170450_q;
 typedef unsigned long long u64;
 typedef long long i64;
-extern "C" __declspec(thread) unsigned core9_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 extern "C" {
 void BSString_Format_c9390(void* str, const char* fmt, const char* arg);  // BSString::Format
@@ -84,10 +84,10 @@ namespace {
 struct TagScope {
     unsigned saved;
     explicit TagScope(unsigned v) {
-        saved = core9_tlsAllocTag;
-        core9_tlsAllocTag = v;
+        saved = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core9_tlsAllocTag = saved; }
+    ~TagScope() { tls_memContext = saved; }
 };
 
 struct FilePtr {  // ref-counted file object holder (release sub_140d07fb0)
@@ -274,7 +274,6 @@ extern "C" char DAT_143275ae0[];
 extern "C" char vtbl_141a9aaa8[];
 extern "C" char vtbl_141a9aae0[];
 extern "C" unsigned int _tls_index;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 __forceinline unsigned* DelimSet() {
     return (unsigned*)(((char**)__readgsqword(0x58))[_tls_index] + 0xA00);
@@ -471,11 +470,11 @@ static_assert(sizeof(Struct_141171cb0_newObj) == 0x18, "Struct_141171cb0_newObj 
 namespace {
 struct TagScope_141171cb0 {
     unsigned int old;
-    __forceinline TagScope_141171cb0(unsigned int tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_141171cb0(unsigned int tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_141171cb0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -958,8 +957,8 @@ void BSScaleformManager::ParseFontConfig() {
                     GFxResource_Release_07fb0(tmp);
                 if (loaded) {
                     GFxFontLib_AddFontsFrom((char*)fontLib.p, (char*)def.p, 1);
-                    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-                    core1_tlsAllocTag = 0x46;
+                    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+                    tls_memContext = 0x46;
                     if (!((Struct_14116f630*)this)->drawTextManager) {
                         void* heap = *(void**)GMemory_pGlobalHeap;  // src: GUESS (medium)
                         GFxDrawTextManager* mem = (GFxDrawTextManager*)((char* (*)(void*, unsigned long long, unsigned long long))(*(const GMemoryHeap_vtbl**)heap)->Alloc_A)(heap, 0x30, 0);  // src: GUESS (low)
@@ -979,7 +978,7 @@ void BSScaleformManager::ParseFontConfig() {
                         g.fi.color |= 0xFFFFFFu;
                         CopyFontConfigRecord(((Struct_14116f630*)this)->drawTextManager, &g.fi);
                     }
-                    core1_tlsAllocTag = savedTag;
+                    tls_memContext = savedTag;
                 }
             } else if (!_stricmp("map", tok.s.data)) {
                 StrGuard name;  // src: GUESS (medium)

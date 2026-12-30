@@ -61,7 +61,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTEventSource_RegisterSink_44f40(void* a, void* b);  // 140644f40
 extern "C" void BSTEventSource_RegisterSink(void* a, void* b);  // 1405eb480
 extern "C" void MenuControls_CreateInputHandlers(void* a);  // 140960440
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" UserEvents* DAT_1432048d0;
@@ -85,11 +85,11 @@ extern "C" void* BSInputEventPool_AddMouseEvent(void* self, unsigned int a2, uns
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

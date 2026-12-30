@@ -54,7 +54,7 @@ struct Struct_1409add90_entry {
 };
 static_assert(sizeof(Struct_1409add90_entry) == 0x18, "Struct_1409add90_entry layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void ReleaseRefCountedArrayEntries_b1540(void* p, char b);  // 1409b1540
@@ -73,7 +73,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 // Written 2026-11-12 from the retail binary (was a PHASE1 stub returning 0).
 void SkyrimScript__Internal__CallbackList::FlushPendingEvents() {
     SKD_FN(1409add90);
-    unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (medium) -- TLS alloc tag slot
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium) -- TLS alloc tag slot
     unsigned saved = *tag;  // src: GUESS (medium) -- tag to restore on exit
     *tag = 0x14;
     for (unsigned i = 0; i < this->pendingLatentReturns.size; ++i) {  // src: GUESS (high) -- loop index over queue count

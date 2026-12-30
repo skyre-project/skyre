@@ -9,7 +9,7 @@
 // virtual call: object's vtable slot at byte offset 'off', typed as function-pointer type T
 #define VF_(obj, off, ...) ((__VA_ARGS__)(*(void**)(*(char**)(obj) + (off))))
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // +0x768 (canonical shared name)
+extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 
 struct MemoryManager; extern "C" MemoryManager DAT_14369a810;   // MemoryManager singleton
 extern "C" int  DAT_14369ac98;     // MM once guard

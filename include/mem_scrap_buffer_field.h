@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stddef.h>
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
 extern "C" int  DAT_14369ac98;
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
@@ -16,7 +16,7 @@ namespace {
 struct TagScope {
   unsigned* p;
   unsigned old;
-  explicit TagScope(unsigned v) { p = &core1_tlsAllocTag; old = *p; *p = v; }
+  explicit TagScope(unsigned v) { p = &tls_memContext; old = *p; *p = v; }
   ~TagScope() { *p = old; }
 };
 // MemoryManager allocation (lazy singleton guard + Allocate(size, align=0, aligned=0)).

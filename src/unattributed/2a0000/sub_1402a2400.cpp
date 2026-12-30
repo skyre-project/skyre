@@ -48,7 +48,7 @@ struct Struct_1402a2400_cursor {
 static_assert(sizeof(Struct_1402a2400_cursor) == 0x18, "Struct_1402a2400_cursor layout");
 }
 
-extern "C" __declspec(thread) char boot_tls5e8;
+extern "C" __declspec(thread) char tls_exteriorCellIteration;
 
 extern "C" char** BSTHashMap_RemoveAndAdvance(char* T /* src: GUESS (low) hash map base */, char** out /* src: GUESS (low) out range */, char** it /* src: GUESS (low) iterator */);  // 1402a3290
 extern "C" void BSReadWriteLock_LockForWrite(void* lock /* src: GUESS (medium) lock to take */);  // 140ce32d0
@@ -88,7 +88,7 @@ extern "C" void sub_1402a2400(ExteriorCellLoader* self /* src: GUESS (medium) */
     char* end = table ? (char*)&((Struct_1402a1d90_unk10_el*)table)[self->queuedCellMap.capacity] : 0;  // src: GUESS (medium) one past last entry
     char* nextObj = 0;  // src: GUESS (medium) object pending for the next iteration
     char* outRange[2];  // src: GUESS (low) out-parameter of the handoff call
-    char* busyFlag = &boot_tls5e8;  // src: GUESS (medium) TLS busy flag
+    char* busyFlag = &tls_exteriorCellIteration;  // src: GUESS (medium) TLS busy flag
     *busyFlag = 1;
     while ((char*)cursor != end) {
         if (cursor) {

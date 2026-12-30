@@ -3,14 +3,14 @@
 // present, clear the flag word at +0x24.
 #include "types/Struct_14155dec0.h"
 #include "types/BSBatchRenderer.h"
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSBatchRenderer_ClearCache(BSBatchRenderer* self, int flag) throw(...);  // 14155ec70
 
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x20; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope() : old(tls_memContext) { tls_memContext = 0x20; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

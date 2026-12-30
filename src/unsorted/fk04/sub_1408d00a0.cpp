@@ -1,7 +1,7 @@
 // name: CombatBehaviorTreeNodeUpdateFunction<CombatBehaviorExpression<CombatBehaviorMemberFunc<CombatBehaviorContextSearch,bool (__cdecl CombatBehaviorContextSearch::*)(void) __ptr64> > >::GetType  // src: GUESS (confidence: high) (by vtable slot: slot 0x9 of CombatBehaviorTreeNode; 115 of 115 other sourced functions in this slot have the name)
 // sub_1408d00a0: thread-safe static BSFixedString getter for "CombatBehaviorTreeNodeUpdateFunction"
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_1432557a0;
 extern "C" int DAT_1432557a8;
 

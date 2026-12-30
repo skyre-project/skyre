@@ -199,7 +199,7 @@ extern "C" unsigned int DAT_1431df3e8;
 extern "C" void* DAT_1431df3f0;
 extern "C" unsigned int DAT_1431df3f8;
 extern "C" int DAT_1431df400;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct MapItem {
@@ -210,11 +210,11 @@ struct MapItem {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -234,7 +234,7 @@ struct RefGuard_1402f6d40 {
 
 __forceinline void EnsureMapInit() {
     TagScope tag(0x67);
-    if (GetStaticFormTable_guard > boot_tls2a08) {
+    if (GetStaticFormTable_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&GetStaticFormTable_guard);
         if (GetStaticFormTable_guard == -1) {
             g_NiTMap_BSUntypedPointerHandle_20_6 = vtbl_141829370;

@@ -54,12 +54,12 @@ struct Struct_140897130_CurrentController_behaviorController {
 static_assert(sizeof(Struct_140897130_CurrentController_behaviorController) == 0x28, "Struct_140897130_CurrentController_behaviorController layout");
 }
 namespace {
-// Struct_140897130_CurrentController_combat_tls6a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_140897130_CurrentController_combat_tls6a0 {
+// Struct_140897130_CurrentController_currentThread: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_140897130_CurrentController_currentThread {
     unsigned char _pad_0[0x158];
     char* unk158;  // 158
 };
-static_assert(sizeof(Struct_140897130_CurrentController_combat_tls6a0) == 0x160, "Struct_140897130_CurrentController_combat_tls6a0 layout");
+static_assert(sizeof(Struct_140897130_CurrentController_currentThread) == 0x160, "Struct_140897130_CurrentController_currentThread layout");
 }
 namespace {
 // Struct_140897130_request: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -69,7 +69,7 @@ struct Struct_140897130_request {
 };
 static_assert(sizeof(Struct_140897130_request) == 0x108, "Struct_140897130_request layout");
 }
-extern "C" __declspec(thread) void* combat_tls6a0;
+extern "C" __declspec(thread) void* tls_currentThread;
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_141943fa8[];
 extern "C" char vtbl_14195a878[];
@@ -116,7 +116,7 @@ struct Controller {  // CombatController; src: COMMONLIB
 static_assert(offsetof(Controller, cachedTarget) == 0xD8, "CombatController layout");
 
 __forceinline Controller* CurrentController() {
-    Struct_140897130_CurrentController_behaviorController* const behaviorController = (Struct_140897130_CurrentController_behaviorController*)((Struct_140897130_CurrentController_combat_tls6a0*)combat_tls6a0)->unk158;
+    Struct_140897130_CurrentController_behaviorController* const behaviorController = (Struct_140897130_CurrentController_behaviorController*)((Struct_140897130_CurrentController_currentThread*)tls_currentThread)->unk158;
     return (Controller*)behaviorController->unk20;
 }
 

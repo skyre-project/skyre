@@ -6,13 +6,13 @@
 
 // Per-thread "allocation tag" dword living in the module .tls block at secrel 0x768.
 // selectany so the whole-tree relink keeps one copy (never a bare per-TU thread var).
-extern "C" __declspec(thread) unsigned h6_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 // TLS scope guard: save tag, set a new value, restore on exit -> gives the -2 EH frame.
 struct TagScope {
     unsigned saved;
-    explicit TagScope(unsigned v) { saved = h6_tlsAllocTag; h6_tlsAllocTag = v; }
-    ~TagScope() { h6_tlsAllocTag = saved; }
+    explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
+    ~TagScope() { tls_memContext = saved; }
 };
 
 // MemoryManager singleton (lazy once-init) + 4-arg Allocate(this,size,align,aligned).

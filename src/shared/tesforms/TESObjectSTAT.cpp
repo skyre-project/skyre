@@ -149,7 +149,7 @@ bool TESObjectSTAT::Load(TESFile* mod) {
                 ((TESForm*)this)->LoadVMData(mod);
                 break;
             case 0x44494445: {  // EDID
-                unsigned* allocTagSlot = &core1_tlsAllocTag;  // src: GUESS (medium) (thread-local alloc tag slot)
+                unsigned* allocTagSlot = &tls_memContext;  // src: GUESS (medium) (thread-local alloc tag slot)
                 unsigned oldAllocTag = *allocTagSlot;  // src: GUESS (medium) (saved alloc tag, restored after)
                 *allocTagSlot = 0x65;
                 {

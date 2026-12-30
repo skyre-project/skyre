@@ -30,15 +30,15 @@ struct TagScope {
 };
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 __forceinline TagScope::TagScope(unsigned v) {
-    old = core1_tlsAllocTag;
-    core1_tlsAllocTag = v;
+    old = tls_memContext;
+    tls_memContext = v;
 }
 __forceinline TagScope::~TagScope() {
-    core1_tlsAllocTag = old;
+    tls_memContext = old;
 }
 }
 

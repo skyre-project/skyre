@@ -50,14 +50,14 @@ static_assert(sizeof(Struct_14019a6e0_table) == 0x8, "Struct_14019a6e0_table lay
 }
 // 140cde250
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 struct TagScope_14019a6e0 {
     unsigned old;
     TagScope_14019a6e0() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 4;
+        old = tls_memContext;
+        tls_memContext = 4;
     }
-    ~TagScope_14019a6e0() { core1_tlsAllocTag = old; }
+    ~TagScope_14019a6e0() { tls_memContext = old; }
 };
 }
 

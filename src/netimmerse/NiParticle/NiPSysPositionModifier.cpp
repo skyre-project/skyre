@@ -35,7 +35,7 @@ struct Struct_140fb74c0_position {
     float z;                        // 08  src: GUESS (medium)
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 #include <stdint.h>
@@ -69,8 +69,8 @@ struct TagScope {
 // installs the derived vtable and hands the new modifier to sub_140fa0f00((NiPSysModifier*)a1, modifier, a2). Returns the modifier. (src: GUESS (low))
 void* NiPSysPositionModifier::Create(void* arg /* src: GUESS (low) */) {
     SKD_FN(140fb7280);
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high) (saved and restored around the allocation)
-    core1_tlsAllocTag = 0x42;
+    unsigned oldTag = tls_memContext;  // src: GUESS (high) (saved and restored around the allocation)
+    tls_memContext = 0x42;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** mem = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, false);  // src: GUESS (medium) (raw allocation)
@@ -82,7 +82,7 @@ void* NiPSysPositionModifier::Create(void* arg /* src: GUESS (low) */) {
         modifier = nullptr;
     }
     this->CopyMembers(modifier, arg);  // src: GUESS (low)
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return modifier;  // src: GUESS (low)
 }
 

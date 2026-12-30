@@ -5,7 +5,7 @@
 extern "C" char DAT_141930b28[];
 extern "C" void IMovementInterface_dtor_15fa0(void* a);  // 141215fa0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14324f0d0;
 extern "C" char DAT_14324f0c8[];
 extern "C" void dtor_14179da70(void);
@@ -32,7 +32,7 @@ IMovementSetSprinting* IMovementSetSprinting::DeletingDtor(unsigned int flags /*
 void* IMovementSetSprinting::QClassType() {
     SKD_FN(14079ad20);
     // Fast path: guard already initialised for this thread.
-    if (IMovementSetSprinting_QClassType_guard <= boot_tls2a08)
+    if (IMovementSetSprinting_QClassType_guard <= _Init_thread_epoch)
         return IMovementSetSprinting_QClassType_static_data;
     crt_Init_thread_header(&IMovementSetSprinting_QClassType_guard);
     // Another thread finished the init while we waited on the guard.

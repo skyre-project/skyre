@@ -26,7 +26,7 @@ struct Struct_140206b80_node {
 static_assert(sizeof(Struct_140206b80_node) == 0x10, "Struct_140206b80_node layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
@@ -41,7 +41,7 @@ extern "C" long long BSTArray_dtor_0aaa0(void* p);  // 14020aaa0
 extern "C" long long ClearHandleEntries_0af60(char* p);  // 14020af60
 
 extern "C" long long sub_140206b80(Struct_140206b80* self /* src: GUESS (high) */) {
-    int* tlsTag = (int*)&core1_tlsAllocTag;  // src: GUESS (medium) TLS tag slot
+    int* tlsTag = (int*)&tls_memContext;  // src: GUESS (medium) TLS tag slot
     int savedTlsTag = *tlsTag;  // src: GUESS (medium) restored at the end
     *tlsTag = 0x22;
     self->grassNode->DetachAllChildren();

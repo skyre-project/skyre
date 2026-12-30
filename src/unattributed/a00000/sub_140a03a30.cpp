@@ -21,7 +21,7 @@ struct Obj {
 };
 }
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" long long DAT_1431df300;
 extern "C" long long DAT_1431a5698;
 extern "C" int DAT_14219deb8;
@@ -75,7 +75,7 @@ extern "C" long long sub_140a03a30(BSScript__Internal__VirtualMachine* self /* s
         return PlayerControls_DoAction((PlayerControls*)PlayerControls_pInstance, 0x3B, 2u);
     }
     // Deferred one-time init guarded by DAT_14219deb8 (-1 means done)
-    if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
             BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);

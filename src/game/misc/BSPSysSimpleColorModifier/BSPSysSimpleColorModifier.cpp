@@ -32,15 +32,15 @@ extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(void** self /* src: GUESS (
 extern "C" void* vtbl_141b4ddb8[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -106,11 +106,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 namespace {
 struct TagScope_14157d270 {
     unsigned old;
-    __forceinline TagScope_14157d270(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14157d270(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14157d270() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -540,7 +540,7 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials(u64 dummy_visitor) {
 // static
 BSPSysSimpleColorModifier* BSPSysSimpleColorModifier::Create() {
     SKD_FN(14157db30);
-    TagScope_14157db30 g(&core1_tlsAllocTag, 0x3d);
+    TagScope_14157db30 g(&tls_memContext, 0x3d);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSPSysSimpleColorModifier* modifier = (BSPSysSimpleColorModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x80, 0, 0);  // src: GUESS (medium)

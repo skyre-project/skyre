@@ -65,7 +65,7 @@ struct Struct_140291560_queue {
 static_assert(sizeof(Struct_140291560_queue) == 0xA8, "Struct_140291560_queue layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned int DAT_142079eb0;
 extern "C" unsigned int DAT_14207b628;
@@ -88,7 +88,7 @@ struct TagScope {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

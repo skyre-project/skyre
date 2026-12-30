@@ -146,7 +146,7 @@ struct Struct_1404c6ce0_hashWord {
 };
 static_assert(sizeof(Struct_1404c6ce0_hashWord) == 0x10, "Struct_1404c6ce0_hashWord layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool TESFile_GetMaster(char* a);  // 1401ce3e0
 extern "C" TESFile* TESForm_GetFile(char* form, int n);  // 1401e5ae0
 extern "C" void sub_1404c28a0(char* a);
@@ -159,11 +159,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -209,14 +209,14 @@ namespace {
 struct Guard {
     unsigned saved;
     char* lock;
-    explicit Guard(char* l) : saved(core1_tlsAllocTag), lock(l) {
-        core1_tlsAllocTag = 0x4d;
+    explicit Guard(char* l) : saved(tls_memContext), lock(l) {
+        tls_memContext = 0x4d;
         BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
     }
     ~Guard() {
         if (lock)
             BSReadWriteLock_UnlockForWrite(lock);
-        core1_tlsAllocTag = saved;
+        tls_memContext = saved;
     }
 };
 
@@ -314,10 +314,10 @@ struct HeapFunctor {
 struct TagScope_1404c6ce0 {
     unsigned old;
     TagScope_1404c6ce0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1404c6ce0() { core1_tlsAllocTag = old; }
+    ~TagScope_1404c6ce0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -336,8 +336,8 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 namespace {
 struct TagScope_1404c6f30 {
     unsigned old;
-    TagScope_1404c6f30(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_1404c6f30() { core1_tlsAllocTag = old; }
+    TagScope_1404c6f30(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1404c6f30() { tls_memContext = old; }
 };
 }
 

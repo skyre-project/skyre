@@ -18,13 +18,13 @@ static_assert(sizeof(Struct_141090160_v5) == 0xA, "Struct_141090160_v5 layout");
 extern "C" void* ahkpMalleableConstraintData_ctor(void* p);  // 141090810
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" __declspec(thread) unsigned g_tls_tag768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned old;
-    explicit TagScope(unsigned v) : old(g_tls_tag768) { g_tls_tag768 = v; }
-    ~TagScope() { g_tls_tag768 = old; }
+    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

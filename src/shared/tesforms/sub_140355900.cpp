@@ -30,7 +30,7 @@ extern "C" unsigned int TESFaction_GetFactionReaction(TESFaction*, TESFaction*);
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char console_tls600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 namespace {
 struct BaseFormComponent {
@@ -62,7 +62,7 @@ extern "C" bool sub_140355900(SCRIPT_PARAMETER* self /* src: GUESS (medium) scri
         *result = static_cast<double>(static_cast<float>(reaction));
     }
 
-    if (console_tls600) {
+    if (tls_systemOutput) {
         // debug console output: "<actor1> reaction to <actor2> is <value>"
         BaseFormComponent* comp2 = reinterpret_cast<BaseFormComponent*>((char*)&obj2->fullName);  // src: GUESS (medium) name source for second actor
         BaseFormComponent* comp1 = reinterpret_cast<BaseFormComponent*>((char*)&obj1->fullName);  // src: GUESS (medium) name source for first actor

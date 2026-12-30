@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140bc5630_resMgr) == 0x22C, "Struct_140bc5630_resMgr
 }
 // Opaque_140bc5630_req: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bc5630_req;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1432045f0;
 extern "C" void (*DAT_142079500)();
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -37,8 +37,8 @@ extern "C" void BSResource_DecRefAndRelease(void* a1);  // 140bc8780
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x3a; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope() : old(tls_memContext) { tls_memContext = 0x3a; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct Opts {
     long long q;

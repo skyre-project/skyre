@@ -245,7 +245,7 @@ static_assert(sizeof(Struct_140fd1a80_bucketNode) == 0x18, "Struct_140fd1a80_buc
 extern "C" __declspec(dllimport) int strcat_s(char* dst, size_t n, const char* src);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" int NiStream_RegisterLoader(const char* name, void* createFn) throw(...);
-extern "C" __declspec(thread) unsigned int tls_alloc_tag;  // which part of the game allocates memory on this thread
+extern "C" __declspec(thread) unsigned int tls_memContext;  // which part of the game allocates memory on this thread
 extern "C" void* DAT_14331c500;
 extern "C" char DAT_1418245e0[];
 extern "C" char str_141a6a540[];
@@ -703,8 +703,8 @@ long long BSStream::GetCreatorFunction(long long apObjectName /* name src: FO4_P
 namespace {
 struct LoaderTag {
     unsigned int saved;
-    LoaderTag(unsigned int tag) : saved(tls_alloc_tag) { tls_alloc_tag = tag; }
-    ~LoaderTag() { tls_alloc_tag = saved; }
+    LoaderTag(unsigned int tag) : saved(tls_memContext) { tls_memContext = tag; }
+    ~LoaderTag() { tls_memContext = saved; }
 };
 }
 

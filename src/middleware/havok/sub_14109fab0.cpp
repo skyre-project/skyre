@@ -75,13 +75,13 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void* hkpHingeConstraintData_ctor(char* self);  // 140b62cf0
 extern "C" void hkConstraintCinfo_CloneData(void*, void*, void*);  // 1410910a0
 extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned saved;
-    __forceinline TagScope(unsigned t) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = saved; }
+    __forceinline TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    __forceinline ~TagScope() { tls_memContext = saved; }
 };
 }  // namespace
 

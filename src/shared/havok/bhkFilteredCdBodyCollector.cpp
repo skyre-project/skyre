@@ -33,13 +33,13 @@ static_assert(sizeof(Struct_14109f090_p) == 0x20, "Struct_14109f090_p layout");
 extern "C" void bhkFilteredCdBodyCollector_dtor(void* a);  // 14109f070
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long long hkpAllCdBodyPairCollector_addCdBodyPair(void* self, void* bodyA, void* bodyB);  // 140b3b0d0
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 }
 

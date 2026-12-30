@@ -364,14 +364,14 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* DefaultAllocator_Allocate(Struct_14021fd70* self, unsigned long long size);  // 140ce3e60
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTScatterTable_uint64_t_bool_InsertOrAssign(void* table, const unsigned long long* key, const void* val, void* out);  // 140feeb30
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct ScatterEntry {
@@ -380,7 +380,7 @@ struct ScatterEntry {
     ScatterEntry* next;
 };
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" BSCullingProcess DAT_1433d57a0;
 extern "C" long long DAT_143405930;
 extern "C" int DAT_143405998;
@@ -401,11 +401,11 @@ extern "C" void BSParabolicCullingProcess_Destroy_BSParabolicCullingProcess_On()
 namespace {
 struct TagScope_14152b740 {
     unsigned old;
-    __forceinline TagScope_14152b740(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14152b740(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14152b740() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -947,7 +947,7 @@ void BSCullingProcess::Process(int mode /* src: GUESS (medium) */, unsigned int 
     SKD_FN(14152b740);
     TagScope_14152b740 scope(0x20);  // src: GUESS (medium) (RAII restore of TLS alloc tag)
 
-    if (BSCullingProcess_Process_2b740_guard > boot_tls2a08) {
+    if (BSCullingProcess_Process_2b740_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSCullingProcess_Process_2b740_guard);
         if (BSCullingProcess_Process_2b740_guard == -1) {
             g_BSCullingProcess.Construct(0);
@@ -957,7 +957,7 @@ void BSCullingProcess::Process(int mode /* src: GUESS (medium) */, unsigned int 
     }
 
     char* cullBuffer = (char*)&g_BSParabolicCullingProcess;  // src: GUESS (low) (buffer chosen by flag at +0x5C)
-    if (BSCullingProcess_Process_2b740_guard_2 > boot_tls2a08) {
+    if (BSCullingProcess_Process_2b740_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&BSCullingProcess_Process_2b740_guard_2);
         if (BSCullingProcess_Process_2b740_guard_2 == -1) {
             g_BSParabolicCullingProcess.Construct(0);
@@ -1013,7 +1013,7 @@ int64_t BSCullingProcess::TestBaseVisibility(BSMultiBoundOBB* bound /* src: GUES
 // static
 void BSCullingProcess::GatherRenderableRoots() {
     SKD_FN(14065e610);
-    unsigned* allocTag = &core1_tlsAllocTag;  // src: GUESS (high) TLS allocation tag slot
+    unsigned* allocTag = &tls_memContext;  // src: GUESS (high) TLS allocation tag slot
     unsigned savedTag = *allocTag;  // src: GUESS (high) restored on exit
     *allocTag = 0x1a;
 

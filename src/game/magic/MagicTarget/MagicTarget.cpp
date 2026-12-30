@@ -262,7 +262,7 @@ extern "C" void dtor_14173f650();
 extern "C" char DAT_14219f250[];
 extern "C" char DAT_14219f988[];
 extern "C" int DAT_1421a0590;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct RefPtr {
@@ -829,7 +829,7 @@ bool MagicTarget::AddTarget(void** arData /* name src: FO4_PDB */) {
         int v10 = innerData ? innerData->formID : 0;  // src: GUESS (low)
 
         // Lazily initialise the shared singleton guarded by DAT_1421a0590.
-        if (BookMenu_InitBook_guard > boot_tls2a08) {
+        if (BookMenu_InitBook_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&BookMenu_InitBook_guard);
             if (BookMenu_InitBook_guard == -1) {
                 ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);
@@ -939,7 +939,7 @@ void MagicTarget::UpdateTarget(float delta) {
                             }
 
                             if (!found && magicItem->unk140 != nullptr) {
-                                if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+                                if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
                                     crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
                                     if (Papyrus_ObjectReference_Say_guard == -1) {
                                         try {
@@ -1071,7 +1071,7 @@ bool MagicTarget::CheckAddiction(char* spell /* src: GUESS (medium) */) {
 
     BGSEntryPoint_HandleEntryPoint(0xB, (Obj_1405d2750*)actor, &chance);
 
-    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
             MersenneTwister_ctor((char*)g_MersenneTwister);

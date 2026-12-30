@@ -26,12 +26,12 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(void* arr);  // 1410616b0
 
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    explicit TagScope(unsigned v /* src: GUESS (medium) */) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) {
+    explicit TagScope(unsigned v /* src: GUESS (medium) */) : slot(&tls_memContext), old(tls_memContext) {
         *slot = v;
     }
     ~TagScope() { *slot = old; }

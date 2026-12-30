@@ -51,13 +51,13 @@ struct TagScope {
     ~TagScope() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct TagScope_141081b50 {
     unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_141081b50(unsigned tag /* src: GUESS (high) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_141081b50() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_141081b50(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_141081b50() { tls_memContext = old; }
 };
 
 struct Node {

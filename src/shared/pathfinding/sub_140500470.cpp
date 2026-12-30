@@ -78,7 +78,7 @@ static_assert(sizeof(Struct_140500470_f8) == 0x8, "Struct_140500470_f8 layout");
 // Opaque_140500470_outPoints: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140500470_outPoints;
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14219f1dc;  // guard of the static RNG
 extern "C" char DAT_14219e810[];  // static RNG
 extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640: RNG atexit destructor
@@ -403,7 +403,7 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
                 Struct_140500470_b* b = (Struct_140500470_b*)*builder;
                 float hi = b->maxHoverHeight;
                 float lo = b->minHoverHeight;
-                if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+                if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
                     if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                         MersenneTwister_ctor(g_MersenneTwister);

@@ -188,7 +188,7 @@ struct TagScope_14150e1f0 {
     unsigned* p;
     unsigned old;
     TagScope_14150e1f0(unsigned v) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = v;
     }
@@ -398,7 +398,7 @@ extern "C" char DAT_14331c458[];
 extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
 extern "C" char DAT_1433d4110[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 inline float Sqrt(float v) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(v))); }
 inline float Max(float a, float b) { return a > b ? a : b; }
@@ -1336,7 +1336,7 @@ bool ShadowSceneNode::ComputeAverageLightPos(float* samplePos /* src: GUESS (med
     float luminance = (((sunData->diffuse.green + sunData->diffuse.red) + sunData->diffuse.blue) * sunData->fade) * 0.33333334f;  // src: GUESS (medium)
 
     if ((double)luminance <= 0.4) {
-        if (*guard > boot_tls2a08) {
+        if (*guard > _Init_thread_epoch) {
             crt_Init_thread_header(guard);
             if (*guard == -1) {
                 for (int i = 0; i < 75; ++i)

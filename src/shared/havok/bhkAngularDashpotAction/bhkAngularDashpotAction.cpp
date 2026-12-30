@@ -103,27 +103,26 @@ extern "C" char DAT_141a90450[];
 extern "C" int DAT_143337a98;
 extern "C" int DAT_14333ace0;
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1419ba810[4];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkBinaryAction_CopyCinfo(bhkRefObject* ref /* src: GUESS (medium) */, void* extents /* src: GUESS (medium) */);  // 1410ede20
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 }
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned g_allocTag;
 namespace {
 struct TagScope_1410bcbf0 {
     unsigned old;
     __forceinline TagScope_1410bcbf0() {
-        old = g_allocTag;
-        g_allocTag = 0x31;
+        old = tls_memContext;
+        tls_memContext = 0x31;
     }
-    __forceinline ~TagScope_1410bcbf0() { g_allocTag = old; }
+    __forceinline ~TagScope_1410bcbf0() { tls_memContext = old; }
 };
 }
 struct RefObj;
@@ -134,8 +133,8 @@ extern "C" unsigned int DAT_14325a844;
 namespace {
 struct TagScope_1410bcca0 {
     unsigned saved;  // src: GUESS (medium)
-    __forceinline TagScope_1410bcca0(unsigned t) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    __forceinline ~TagScope_1410bcca0() { core1_tlsAllocTag = saved; }
+    __forceinline TagScope_1410bcca0(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    __forceinline ~TagScope_1410bcca0() { tls_memContext = saved; }
 };
 }
 extern "C" long long bhkBinaryAction_LoadBinary(bhkBinaryAction*, NiStream*);  // 1410ed830

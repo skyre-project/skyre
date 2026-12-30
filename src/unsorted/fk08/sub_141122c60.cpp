@@ -84,7 +84,7 @@ __forceinline void hkFreeArr(void*** alloc, ArrData* arr, int elemShift) {
 }
 }  // namespace
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14333ae28;
 extern "C" int DAT_14333ae20;
 extern "C" void* DAT_14333ae18;
@@ -119,7 +119,7 @@ extern "C" void sub_1417b5240();
 
 extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* sourceVerts /* src: GUESS (low) */, unsigned int pointTotal /* src: GUESS (low) */, Struct_141122c60_a3* pointSet /* src: GUESS (low) */, int maxIters /* src: GUESS (low) */, int seedValue /* src: GUESS (low) */, Opaque_141122c60_a6* weightFn /* src: GUESS (low) */) {
     float one = kFloat_1_copy10;
-    if (hkGeometryProcessing_generateUniformDistribution_guard > boot_tls2a08) {
+    if (hkGeometryProcessing_generateUniformDistribution_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&hkGeometryProcessing_generateUniformDistribution_guard);
         if (hkGeometryProcessing_generateUniformDistribution_guard == -1) {
             hkGeometryProcessing_generateUniformDistribution_static_int = 0x3F800000;

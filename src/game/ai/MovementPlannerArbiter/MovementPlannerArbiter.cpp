@@ -128,7 +128,7 @@ extern "C" char vtbl_141ac7290[];
 extern "C" char vtbl_141ac7380[];
 extern "C" void* DAT_143351028;
 extern "C" int DAT_143351030;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct BasePart {
     char pad[0x30];
@@ -167,7 +167,7 @@ struct ArbiterObj : BasePart {
 
     __forceinline ArbiterObj() : BasePart(), sub30() {
         // one-time init of the shared null-tracker object (guarded by a thread-local-compared flag)
-        if (MovementPlannerArbiter_ctor_247c0_guard > boot_tls2a08) {
+        if (MovementPlannerArbiter_ctor_247c0_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&MovementPlannerArbiter_ctor_247c0_guard);
             if (MovementPlannerArbiter_ctor_247c0_guard == -1) {
                 g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementPlannerAgent_MovementPlannerAgen = vtbl_141ac7380;
@@ -758,7 +758,7 @@ void* MovementPlannerArbiter::GetSingleton() {
     SKD_FN(141224a00);
     try {
         // Fast path: guard already initialised for this thread.
-        if (MovementPlannerArbiter_GetSingleton_guard <= boot_tls2a08)
+        if (MovementPlannerArbiter_GetSingleton_guard <= _Init_thread_epoch)
             return MovementPlannerArbiter_GetSingleton_static_data;
         crt_Init_thread_header(&MovementPlannerArbiter_GetSingleton_guard);
         // Another thread finished initialisation while we waited.

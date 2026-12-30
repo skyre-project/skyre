@@ -345,12 +345,12 @@ extern "C" char DAT_14207be20[];
 struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 namespace {
-extern "C" __declspec(thread) int core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) int tls_memContext;  // module TLS +0x768
 
 struct TagScope_14030b730 {
     int* slot;  // src: GUESS (medium)
     int old;  // src: GUESS (medium)
-    explicit TagScope_14030b730(int v /* src: GUESS (low) */) : slot(&core1_tlsAllocTag), old(*slot) { *slot = v; }
+    explicit TagScope_14030b730(int v /* src: GUESS (low) */) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_14030b730() { *slot = old; }
 };
 }
@@ -372,11 +372,11 @@ namespace {
 
 struct TagScope_14030ba10 {
     unsigned old;
-    __forceinline TagScope_14030ba10(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14030ba10(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14030ba10() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -436,10 +436,10 @@ namespace {
 struct TagScope_14030d360 {
     unsigned old;
     TagScope_14030d360(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14030d360() { core1_tlsAllocTag = old; }
+    ~TagScope_14030d360() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_14182c3a0[];
@@ -531,10 +531,10 @@ namespace {
 struct TagScope_14030feb0 {
     unsigned old;
     TagScope_14030feb0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14030feb0() { core1_tlsAllocTag = old; }
+    ~TagScope_14030feb0() { tls_memContext = old; }
 };
 struct Lock_14030feb0 {
     unsigned tid;
@@ -574,10 +574,10 @@ namespace {
 struct TagScope_140310060 {
     unsigned old;
     TagScope_140310060(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140310060() { core1_tlsAllocTag = old; }
+    ~TagScope_140310060() { tls_memContext = old; }
 };
 struct Lock_140310060 {
     unsigned tid;
@@ -761,7 +761,7 @@ extern "C" char* TESFile_GetThreadSafeParent(char*);  // 1401ce8b0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned*, long long);  // 140ce25f0
 extern "C" void TESWorldSpace_dtor_0afe0(void* p);  // 14030afe0
 extern "C" int CheckRefAgainstConditionsFunc_operator(void* queue /* src: GUESS (low) */, void* form /* src: GUESS (low) */);  // 1403deaf0
-extern "C" __declspec(thread) unsigned char game11_tls5d8;
+extern "C" __declspec(thread) unsigned char tls_saveLoad;
 namespace {
 struct LockG {
     void* l;  // src: GUESS (low) -- lock object held for the scope
@@ -931,13 +931,13 @@ struct Struct_14030c510_p {
 static_assert(sizeof(Struct_14030c510_p) == 0x18, "Struct_14030c510_p layout");
 }
 struct TESFile;
-extern "C" __declspec(thread) char flag_tls5d9;
+extern "C" __declspec(thread) char tls_hotLoading;
 // 1401ce3e0
 namespace {
 struct TagScope_14030c510 {
     unsigned prev;
-    __forceinline TagScope_14030c510(unsigned tag) : prev(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_14030c510() { core1_tlsAllocTag = prev; }
+    __forceinline TagScope_14030c510(unsigned tag) : prev(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_14030c510() { tls_memContext = prev; }
 };
 
 struct Vec2 {
@@ -1101,11 +1101,11 @@ namespace {
 
 struct TagScope_140313250 {
     unsigned old;
-    __forceinline TagScope_140313250(unsigned tag /* src: GUESS (high) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140313250(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140313250() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1160,7 +1160,7 @@ char* TESWorldSpace::LookupFormByID(int hi /* src: GUESS (medium) */, unsigned s
         }
     }
     // reject deleted results unless the TLS flag allows them
-    if (found && !((found->formFlags >> 3) & 1) && bsa2_tlsFlag5d8 == 0) found = 0;
+    if (found && !((found->formFlags >> 3) & 1) && tls_saveLoad == 0) found = 0;
     return (char*)found;  // src: GUESS (low)
 }
 
@@ -2338,7 +2338,7 @@ char* TESWorldSpace::LookupFormByID_e08c0(unsigned id /* src: GUESS (high) */) {
         }
     }
     // Non-"no-load" forms are hidden unless the thread is loading.
-    if (found && !((unsigned char)(found->formFlags >> 3) & 1) && !game11_tls5d8) found = 0;
+    if (found && !((unsigned char)(found->formFlags >> 3) & 1) && !tls_saveLoad) found = 0;
     return (char*)found;
 }
 
@@ -2574,7 +2574,7 @@ void TESWorldSpace::LoadAllSkyCellIDs(BGSLoadGameBuffer* self) {
 // sub_14030c510: loads NAM0/NAM9 world-space min/max bounds subrecords from a TESFile
 bool TESWorldSpace::LoadPartial(TESFile* file) {
     SKD_FN(14030c510);
-    if (flag_tls5d9) {
+    if (tls_hotLoading) {
         return ((bool (*)(char*, TESFile*))(*(TESWorldSpace_vtbl**)this)->Load)((char*)this, file);
     }
 

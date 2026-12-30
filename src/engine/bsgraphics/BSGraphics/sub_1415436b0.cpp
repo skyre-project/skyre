@@ -34,7 +34,7 @@ extern "C" float DAT_1434363a4;
 extern "C" float DAT_1434363a8;
 extern "C" unsigned char DAT_1434363ac;
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -102,7 +102,7 @@ extern "C" void sub_1415436b0(PassState* state /* src: GUESS (medium) */, const 
     BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 1u, nullptr);
     BSGraphics_Renderer_CSSetStructuredBufferUAV(BSGraphics_gRenderer, 2u, nullptr);
 
-    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
             try {

@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" int DAT_14369a278;
 extern "C" int DAT_143243268;
@@ -25,7 +25,7 @@ extern "C" void sub_141798c60(void);
 
 extern "C" char* sub_1406c0f90(void) {
     try {
-        if (Actor_GetStealStatics_guard <= boot_tls2a08)
+        if (Actor_GetStealStatics_guard <= _Init_thread_epoch)
             return Actor_GetStealStatics_static_data;
         crt_Init_thread_header(&Actor_GetStealStatics_guard);
         if (Actor_GetStealStatics_guard != -1)

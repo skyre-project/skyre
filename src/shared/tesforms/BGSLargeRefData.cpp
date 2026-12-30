@@ -118,7 +118,7 @@ struct TagScopeP {
     unsigned* p;
     unsigned old;
     TagScopeP(unsigned v) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = v;
     }
@@ -410,7 +410,7 @@ unsigned* BGSLargeRefData::LoadChunk(TESFile* file /* src: GUESS (high) */) {
             }
         }
     }
-    return &core1_tlsAllocTag;
+    return &tls_memContext;
 }
 
 // sub_14028feb0  name: BGSLargeRefData::InitScatterTables  // src: GUESS (confidence: medium) (zeroes five scatter-table headers with per-key sentinels, returns self, sole caller is TESWorldSpace)

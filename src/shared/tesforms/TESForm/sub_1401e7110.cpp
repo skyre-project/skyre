@@ -12,12 +12,12 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 namespace {
-extern "C" __declspec(thread) int core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) int tls_memContext;  // module TLS +0x768
 }
 
 extern "C" void sub_1401e7110() {
     try {
-        int* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+        int* tlsTag = &tls_memContext;  // src: GUESS (medium)
         int savedTag = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x65;
         Opaque_1401e7110_block* block = (Opaque_1401e7110_block*)g_FreeStaticMemoryBlock_ptr;  // src: GUESS (low)

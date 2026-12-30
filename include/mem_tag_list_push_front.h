@@ -7,13 +7,13 @@ void MemoryManager_OneTimeInit(void*, int*);
 void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);
 void MemoryManager_Deallocate_de6a0(void*, void*, int);
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;   // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;   // module TLS +0x768
 
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 __forceinline void* mmAlloc(unsigned long long n) {
     if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);

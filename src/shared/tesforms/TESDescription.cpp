@@ -22,26 +22,26 @@ struct Opaque_1401e1530_dataB;
 struct Opaque_1401e1530_owner;
 extern "C" char DAT_1417f93e8[];
 extern "C" char* BGSLocalizedStringDL_ctor(void* subobject /* src: GUESS (medium) */);  // 14020d6b0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420dca68[];
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" bool BGSLocalizedStringDL_LoadChunk(void* self, TESFile* other) throw(...);  // 14020d6c0
 namespace {
 struct TagScope_1401e12f0 {
     unsigned old;
-    __forceinline TagScope_1401e12f0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1401e12f0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401e12f0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -75,11 +75,11 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp /* src
 namespace {
 struct TagScope_1401e1590 {
     unsigned old;
-    __forceinline TagScope_1401e1590(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1401e1590(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401e1590() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

@@ -38,7 +38,7 @@ extern "C" void BSFixedString_Release_On_b0470();  // 1417b0470
 extern "C" void BSFixedString_Release_On_b04e0();  // 1417b04e0
 extern "C" void BSFixedString_Release_On_b0510();  // 1417b0510
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" char* DAT_1431a42f8;
 extern "C" ControlMap* DAT_1431a5690;
@@ -65,7 +65,7 @@ extern "C" void sub_140a67280(void* a1, Struct_140a670e0* userEvent /* src: GUES
     if (!str || !str->unk00)
         return;
 
-    int* epoch = &boot_tls2a08;
+    int* epoch = &_Init_thread_epoch;
     if ((*(int*)((char*)&g_strUseDefaultHotkey + 8)) > *epoch) {
         crt_Init_thread_header(((int*)((char*)&g_strUseDefaultHotkey + 8)));
         if ((*(int*)((char*)&g_strUseDefaultHotkey + 8)) == -1) {

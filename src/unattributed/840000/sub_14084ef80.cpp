@@ -3,7 +3,7 @@
 #include "global_names.h"  // global names
 extern "C" unsigned DAT_143254614;
 extern "C" int DAT_143254618;
-extern "C" __declspec(thread) int boot_tls2a08;  // _Init_thread_epoch
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_14194fc50[];
 extern "C" unsigned BSCRC32_Hash(const char* s) throw(...);  // 140854f50
 extern "C" unsigned CombatInventoryItemScroll_GetClassType(void) throw(...);  // 140850670

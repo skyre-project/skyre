@@ -40,14 +40,14 @@ struct IAllocatorFunctor {
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size /* src: GUESS (low) array size field */, void* alloc /* src: GUESS (low) allocator functor */, unsigned int cap /* src: GUESS (low) capacity */, unsigned int arg /* src: GUESS (low) element size shift */);  // 140ce0a20
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

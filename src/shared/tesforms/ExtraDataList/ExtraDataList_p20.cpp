@@ -354,12 +354,12 @@ static_assert(sizeof(Struct_140165ad0_found) == 0x20, "Struct_140165ad0_found la
 extern "C" void BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(char* self, unsigned* a, int b, Opaque_14017f180_callbackArg* c);
 // 140ce3520
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope_140165ad0 {
     unsigned old;
-    TagScope_140165ad0(unsigned v) : old(g_tlsTag) { g_tlsTag = v; }
-    ~TagScope_140165ad0() { g_tlsTag = old; }
+    TagScope_140165ad0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140165ad0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -456,15 +456,14 @@ static_assert(sizeof(Struct_14016ddf0_node) == 0x19, "Struct_14016ddf0_node layo
 extern "C" void ExtraDataList_RemoveExtraDataIfPresent(void* self);  // 14016df10
 extern "C" bool DialogueItem_FirstResponse(DialogueItem* v);  // 1405ec750
 extern "C" void sub_140186f70(void* node, void* v);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct TagScope_14016ddf0 {
     unsigned old;
     TagScope_14016ddf0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14016ddf0() { core1_tlsAllocTag = old; }
+    ~TagScope_14016ddf0() { tls_memContext = old; }
 };
 struct AutoLock {
     void* p;
@@ -529,7 +528,7 @@ namespace {
 struct TagScope_1401736d0 {
     unsigned* slot;
     unsigned old;
-    TagScope_1401736d0(unsigned v) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = v; }
+    TagScope_1401736d0(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
     ~TagScope_1401736d0() { *slot = old; }
 };
 }

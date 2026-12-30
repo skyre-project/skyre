@@ -36,7 +36,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char vtbl_1418bed20[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Word {
     unsigned v;
@@ -49,23 +49,22 @@ struct Word {
 struct TagScope {
     unsigned old;
     TagScope() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x54;
+        old = tls_memContext;
+        tls_memContext = 0x54;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_1418bed20[];
 struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];
-extern "C" __declspec(thread) unsigned sk_tls_tag_768;
 namespace {
 struct TagScope_140431520 {
     unsigned* slot;
     unsigned old;
     explicit TagScope_140431520(unsigned v) {
-        slot = &sk_tls_tag_768;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }
@@ -97,13 +96,12 @@ struct FloatArrayObj {
 };
 
 }
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
 // module TLS +0x768: the allocation-tag word
 namespace {
 struct TagScope_140431b20 {
     unsigned* slot;
     unsigned old;
-    explicit TagScope_140431b20(unsigned v) : slot(&cellaudit_tls768), old(*slot) { *slot = v; }
+    explicit TagScope_140431b20(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_140431b20() { *slot = old; }
 };
 }
@@ -116,7 +114,7 @@ namespace {
 struct TagScope_1404323a0 {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope_1404323a0(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope_1404323a0(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope_1404323a0() {

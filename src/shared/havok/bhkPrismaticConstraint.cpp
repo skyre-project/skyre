@@ -70,14 +70,14 @@ struct TagGuard {
     ~TagGuard() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_141092f20 {
     unsigned* slot;
     unsigned old;
     explicit TagScope_141092f20(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }

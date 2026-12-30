@@ -142,7 +142,7 @@ struct Struct_141060680_bodies {
 };
 static_assert(sizeof(Struct_141060680_bodies) == 0x10, "Struct_141060680_bodies layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_14325a844[];
 extern "C" char DAT_14325a898[];
 extern "C" char DAT_1420bce08[];
@@ -214,8 +214,8 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
     SKD_FN(141060680);
     Struct_141060680_bodies* bodies /* src: GUESS (medium) */ = (Struct_141060680_bodies*)bodies__p;
     (void)((void*)this);
-    const unsigned savedTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x36;
+    const unsigned savedTag = tls_memContext;
+    tls_memContext = 0x36;
 
     hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(*(DWORD*)hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* memAlloc = router->heap;
@@ -557,6 +557,6 @@ hkaSkeleton* bhkRagdollPenetrationUtil::CreateSkeletonForRagdoll(void* bodies__p
         alloc->bufFree(nubParents.arr.data, (nubParents.arr.capAndFlags & 0x3FFFFFFF) * 4);
     }
 
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return skel;
 }

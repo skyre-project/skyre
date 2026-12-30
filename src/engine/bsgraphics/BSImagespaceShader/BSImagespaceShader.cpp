@@ -273,7 +273,7 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" float crt_powf(float x, float y);  // 1415a98ca
 extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" __m128 DAT_141b44ea0;
 extern "C" unsigned int DAT_1420cfc00;
 extern "C" unsigned int DAT_1420cfc04;
@@ -613,7 +613,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         float frustumHeight = camera->viewFrustum.fTop - camera->viewFrustum.fBottom;
         float projScaleY = (1.0f / frustumHeight) + (1.0f / frustumHeight);
 
-        if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                 try {

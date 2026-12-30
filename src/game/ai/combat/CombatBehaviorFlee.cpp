@@ -67,7 +67,7 @@ extern "C" float DAT_1420a35b0;
 extern "C" float DAT_1420a35c8;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) char* tls_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
 struct RefCounted {
@@ -167,7 +167,7 @@ struct EffectObj : EffectBase {
 };
 
 __forceinline HandlePair GetFirstHandle() {
-    char* tls = tls_tls6a0;
+    char* tls = tls_currentThread;
     char* ctx = *(char**)(*(char**)(tls + 0x158) + 0x20);
     HandlePair hp;
     if (*(uint32_t*)(ctx + 0xC8)) {
@@ -181,7 +181,7 @@ __forceinline HandlePair GetFirstHandle() {
 }
 
 __forceinline HandlePair GetSecondHandle() {
-    char* tls = tls_tls6a0;
+    char* tls = tls_currentThread;
     char* ctx = *(char**)(*(char**)(tls + 0x158) + 0x20);
     HandlePair hp;
     if (*(uint32_t*)(ctx + 0xC8)) {
@@ -211,7 +211,7 @@ void CombatBehaviorFlee::Enter() {
     float distSq = CombatUtilities_CalculateDistanceSquared_6a730(ref1.ptr, ref2.ptr);
 
     if (distSq > (baseRadius * baseRadius) * kFloat_4) {
-        CombatBehaviorThread_Ascend(tls_tls6a0);
+        CombatBehaviorThread_Ascend(tls_currentThread);
     } else {
         float totalDist = baseRadius + _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
         float x = ((Struct_1408a08c0_ptr*)ref2.ptr)->posX;

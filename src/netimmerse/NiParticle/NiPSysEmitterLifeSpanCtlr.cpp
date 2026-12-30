@@ -66,7 +66,7 @@ struct Struct_140faea20_entry {
 };
 static_assert(sizeof(Struct_140faea20_entry) == 0x18, "Struct_140faea20_entry layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 #include <stdint.h>
@@ -111,7 +111,7 @@ struct NiPSysModifierFloatCtlr;
 // sub_140fae7e0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysEmitterLifeSpanCtlr::CreateClone(NiCloningProcess* data /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fae7e0);
-    TagScope g(&core1_tlsAllocTag, 0x42);
+    TagScope g(&tls_memContext, 0x42);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** obj = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0, false);  // src: GUESS (medium)
@@ -215,7 +215,7 @@ NiPSysModifierFloatCtlr* NiPSysEmitterLifeSpanCtlr::CreateObject() {
 // static
 void** NiPSysEmitterLifeSpanCtlr::Create() {
     SKD_FN(140faeae0);
-    TagScope_140faeae0 tg(&core1_tlsAllocTag);
+    TagScope_140faeae0 tg(&tls_memContext);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
     // allocate the 0x60-byte controller object from the memory manager (MemoryManager::GetThreadScrapHeap)

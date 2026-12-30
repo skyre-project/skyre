@@ -51,7 +51,7 @@ struct Struct_1410ba920_src {
 };
 static_assert(sizeof(Struct_1410ba920_src) == 0x58, "Struct_1410ba920_src layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned DAT_14325a844;
 extern "C" float DAT_141b5be28;  // 1.0f
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -60,8 +60,8 @@ extern "C" void hkConstraintCinfo_CloneData(void* self, char* data, char* info);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410ba920(hkStiffSpringConstraintCinfo* self, Struct_1410ba920_data* data, Struct_1410ba920_info* info) {
-    unsigned saved = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x32;
+    unsigned saved = tls_memContext;
+    tls_memContext = 0x32;
     Struct_1410ba920_src* src = (Struct_1410ba920_src*)self->unk08;
     if (!data) {
         hkMemoryRouter* router = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -81,5 +81,5 @@ extern "C" void sub_1410ba920(hkStiffSpringConstraintCinfo* self, Struct_1410ba9
         _mm_storeu_ps((float*)&data->pivotB, _mm_mul_ps(_mm_loadu_ps((const float*)&data->pivotB), k));
     }
     hkConstraintCinfo_CloneData(self, (char*)data, (char*)info);
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
 }

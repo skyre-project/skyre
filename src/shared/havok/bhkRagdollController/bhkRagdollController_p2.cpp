@@ -313,15 +313,15 @@ static_assert(offsetof(MapperInput, f64) == 0x64, "MapperInput layout");
 static_assert(offsetof(MapperInput, pad6C) == 0x6c, "MapperInput layout");
 
 }
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 struct TagScope {
     unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -387,7 +387,7 @@ namespace {
 struct TagScope_14106d6f0 {
     unsigned* p;
     unsigned old;
-    __forceinline TagScope_14106d6f0(unsigned tag) : p(&core1_tlsAllocTag), old(*p) {
+    __forceinline TagScope_14106d6f0(unsigned tag) : p(&tls_memContext), old(*p) {
         *p = tag;
     }
     __forceinline ~TagScope_14106d6f0() {
@@ -774,7 +774,7 @@ struct TagScope_1410723d0 {
     unsigned int* ptr;
     unsigned int oldVal;
     __forceinline TagScope_1410723d0(unsigned int newTag) {
-        unsigned int* p = &core1_tlsAllocTag;
+        unsigned int* p = &tls_memContext;
         ptr = p;
         unsigned int old = *p;
         oldVal = old;
@@ -1418,13 +1418,13 @@ not_found:
 
         {
             NiObject* subObj = (NiObject*)(*(char**)&obj->sceneObject);
-            unsigned int prevTag = core1_tlsAllocTag;
-            core1_tlsAllocTag = 0x36;
+            unsigned int prevTag = tls_memContext;
+            tls_memContext = 0x36;
             Visitor107a030 vis;
             vis.arrA = &arrA;
             vis.arrB = &arrB;
             BSVisit_TraverseScenegraphAVObjects_7a030(subObj, (char*)&vis);
-            core1_tlsAllocTag = prevTag;
+            tls_memContext = prevTag;
         }
 
         NiCollisionObject* obj2 = (NiCollisionObject*)ownerNode->FindCollisionObject();

@@ -85,7 +85,7 @@ static_assert(sizeof(Struct_14100c090_record) == 0x38, "Struct_14100c090_record 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 typedef int (*StreamReadFn)(void*, void*, unsigned, void*, int);
 typedef long (*CreateBufferFn)(void*, void*, void*, void*);
@@ -116,7 +116,7 @@ __forceinline void* Alloc(unsigned long long size) {
 extern "C" char* sub_14100c090(Struct_14100c090_resMgr* resMgr /* src: GUESS (medium) */, Struct_14100c090_stream* stream /* src: GUESS (medium) */,
                                u64 vertexDesc /* src: GUESS (medium) */,
                                int vertexCount /* src: GUESS (medium) */, unsigned indexCountIn /* src: GUESS (medium) */) {
-    TagScope g(&core1_tlsAllocTag, 0x1f);  // src: GUESS (medium) (alloc tag scope, restored on exit)
+    TagScope g(&tls_memContext, 0x1f);  // src: GUESS (medium) (alloc tag scope, restored on exit)
     unsigned vertexBytes = vertexCount * (((unsigned char)vertexDesc * 4) & 0x3c);  // src: GUESS (medium)
     unsigned long long indexCount = indexCountIn;  // src: GUESS (medium)
 

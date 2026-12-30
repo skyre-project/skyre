@@ -1225,10 +1225,10 @@ namespace {
 struct TagScope_140687080 {
     unsigned old;
     TagScope_140687080(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140687080() { core1_tlsAllocTag = old; }
+    ~TagScope_140687080() { tls_memContext = old; }
 };
 }
 extern "C" char* DAT_1431a5720;
@@ -1583,11 +1583,11 @@ namespace {
 struct TagScope_1406959f0 {
     unsigned old;
     __forceinline TagScope_1406959f0(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1406959f0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1665,11 +1665,11 @@ namespace {
 
 struct TagScope_140696060 {
     unsigned old;
-    __forceinline TagScope_140696060(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140696060(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140696060() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1881,7 +1881,7 @@ struct InitGuard {
     }
 };
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_1432432c0;
 extern "C" int DAT_1432432c8;
 extern "C" unsigned char DAT_1420b6bc8;
@@ -2098,10 +2098,10 @@ namespace {
 struct TagScope_1406d7850 {
     unsigned s;
     TagScope_1406d7850() {
-        s = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x5f;
+        s = tls_memContext;
+        tls_memContext = 0x5f;
     }
-    ~TagScope_1406d7850() { core1_tlsAllocTag = s; }
+    ~TagScope_1406d7850() { tls_memContext = s; }
 };
 }
 extern "C" TESCombatStyle* Actor_GetCombatStyle(Actor* self);  // 1406c8000
@@ -2589,8 +2589,8 @@ L7a8:
                 }
             }
         }
-        saveTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x70;
+        saveTag = tls_memContext;
+        tls_memContext = 0x70;
         {
             TESPackage* a = (TESPackage*)TESPackage_CreatePackage(0x1d);
             char tmpObj[0x18];
@@ -2604,7 +2604,7 @@ L7a8:
             ((void (*)(char*, void*, bool, bool))(*(const Actor_vtbl**)this)->PutCreatedPackage)((char*)this, a, true, true);  // class: GUESS (confidence: medium) (read, not recorded)
             PackageLocation_dtor_a3460(tmpObj);
         }
-        core1_tlsAllocTag = saveTag;
+        tls_memContext = saveTag;
         fadj = v49;
         goto L810;
     }
@@ -3565,7 +3565,7 @@ unsigned char Actor::GetShouldAttackActor(Actor* other /* src: GUESS (high) */, 
 float Actor::SpeakSoundFunction(char* soundPath /* src: GUESS (low) */, int* soundHandle /* src: GUESS (medium) */, unsigned int animFlags /* src: GUESS (low) */, unsigned int stateValue /* src: GUESS (low) */, int durationFrames /* src: GUESS (low) */, TESForm* animArg /* src: GUESS (low) */, long long targetAnimArg /* src: GUESS (low) */, char* targetRef /* src: GUESS (medium) */, char resetFlag /* src: GUESS (low) */, char* soundOwner /* src: GUESS (low) */, char useAltLookup /* src: GUESS (low) */, char secondaryFlag /* src: GUESS (low) */, char hasAnimOverride /* src: GUESS (low) */) {
     SKD_FN(14068d490);
     Actor* self /* src: GUESS (high) */ = this;
-    unsigned* tlsSlot = &core1_tlsAllocTag;
+    unsigned* tlsSlot = &tls_memContext;
     unsigned oldTag = *tlsSlot;
     *tlsSlot = 0x75;
 
@@ -4141,7 +4141,7 @@ void Actor::UpdateSoundCallBack() {
 // sub_14068ed00: creates and attaches a dialogue/interaction package between two actors
 unsigned int Actor::InitiateDialogue(Actor* target, PackageLocation* loc1, PackageLocation* loc2) {
     SKD_FN(14068ed00);
-    unsigned* tlsPtr = &core1_tlsAllocTag;
+    unsigned* tlsPtr = &tls_memContext;
     unsigned oldTag = *tlsPtr;
     *tlsPtr = 0x70;
 
@@ -4264,8 +4264,8 @@ unsigned int Actor::InitiateDialogue(Actor* target, PackageLocation* loc1, Packa
 // sub_1406e9750). All temporary refs use the intrusive +0x28 counter (last ref -> vtable[1] @+0x20).
 void Actor::InitiateAlarm(long long sourceRef /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */, char allowRedirect /* src: GUESS (low) */, long long* targetActor /* src: GUESS (medium) */) {
     SKD_FN(14068fb70);
-    unsigned saved = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x70;
+    unsigned saved = tls_memContext;
+    tls_memContext = 0x70;
 
     Struct_14068fb70_lVar10* interruptPackage = 0;
     char handleBufA[4], local_a4[4], local_a0[4], actorHandleBuf[4];
@@ -4465,7 +4465,7 @@ void Actor::InitiateAlarm(long long sourceRef /* src: GUESS (low) */, unsigned f
     }
 
 done:
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
 }
 
 namespace middle_low {
@@ -5065,8 +5065,8 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
             unsigned char syncResult = 0;
             Struct_14069a5a0_v122* syncList = nullptr;
             if ((*(bool (**)(char*, char**))(actorRef->unk38 + 0x10))((char*)&actorRef->unk38, (char**)&syncList)) {
-                unsigned oldTag = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x3A;
+                unsigned oldTag = tls_memContext;
+                tls_memContext = 0x3A;
                 {
                     SpinLockGuard_14069a5a0 guard((volatile unsigned long*)&syncList->unkA0);
                     int res = 1;
@@ -5076,15 +5076,15 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                         res = AnimationSystemUtils_SyncFromTargetFunctor_call(&syncResult, (long long*)(arr + i * 8));
                     }
                 }
-                core1_tlsAllocTag = oldTag;
+                tls_memContext = oldTag;
             }
             ReleaseRef(syncList);
 
             unsigned char resetResult = 0;
             Struct_14069a5a0_v122* resetList = nullptr;
             if ((*(bool (**)(char*, char**))(actorRef->unk38 + 0x10))((char*)&actorRef->unk38, (char**)&resetList)) {
-                unsigned oldTag = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x3A;
+                unsigned oldTag = tls_memContext;
+                tls_memContext = 0x3A;
                 {
                     SpinLockGuard_14069a5a0 guard((volatile unsigned long*)&resetList->unkA0);
                     int res = 1;
@@ -5094,7 +5094,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                         res = RagdollSystemUtils_ResetRagdollFunctor_call(&resetResult, (long long*)(arr + i * 8));
                     }
                 }
-                core1_tlsAllocTag = oldTag;
+                tls_memContext = oldTag;
             }
             ReleaseRef(resetList);
 
@@ -5223,8 +5223,8 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                         char constraintFlag = 0;
                         Struct_14069a5a0_v122* constraintList = nullptr;
                         if ((*(bool (**)(char*, char**))(actorRef->unk38 + 0x10))((char*)&actorRef->unk38, (char**)&constraintList)) {
-                            unsigned oldTag = core1_tlsAllocTag;
-                            core1_tlsAllocTag = 0x3A;
+                            unsigned oldTag = tls_memContext;
+                            tls_memContext = 0x3A;
                             {
                                 SpinLockGuard_14069a5a0 guard((volatile unsigned long*)&constraintList->unkA0);
                                 int res = 1;
@@ -5234,7 +5234,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                                     res = sub_1405561d0(&constraintFlag, (void**)(arr + i * 8));
                                 }
                             }
-                            core1_tlsAllocTag = oldTag;
+                            tls_memContext = oldTag;
                         }
                         ReleaseRef(constraintList);
                     }
@@ -5448,7 +5448,7 @@ bool Actor::InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (
     BGSKeyword* raceForm = (BGSKeyword*)(mgr->isInitialized ? mgr->beastRaceKeyword : nullptr);  // src: GUESS (low) race from manager
 
     // one-time init of the IsBeastRace graph-variable key
-    if (Actor_InitializeAnimationGraphVariables_guard > boot_tls2a08) {
+    if (Actor_InitializeAnimationGraphVariables_guard > _Init_thread_epoch) {
         InitGuard g{nullptr};
         crt_Init_thread_header(&Actor_InitializeAnimationGraphVariables_guard);
         if (Actor_InitializeAnimationGraphVariables_guard == -1) {
@@ -5596,8 +5596,8 @@ long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
         xform[10] = 0.0f;
         xform[11] = 0.0f;
         Struct_1406b1ab0_node* node = (Struct_1406b1ab0_node*)refNode;
-        unsigned prevTag = core1_tlsAllocTag;  // src: GUESS (low)
-        core1_tlsAllocTag = 0x3a;
+        unsigned prevTag = tls_memContext;  // src: GUESS (low)
+        tls_memContext = 0x3a;
         {
             LockGuard_1406b1ab0 guard((volatile unsigned long*)&node->lock);
             unsigned idx = node->index;
@@ -5611,7 +5611,7 @@ long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
                 }
             }
         }
-        core1_tlsAllocTag = prevTag;
+        tls_memContext = prevTag;
         float angles[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
         NiMatrix3_ToEulerAnglesZXY(xform, &angles[2], &angles[0], &angles[1]);
         if (proxy) {
@@ -5988,7 +5988,7 @@ float Actor::GetActorValue(unsigned int actorValue /* src: GUESS (high) */) {
         result = 0.0f;
         cachedBits = 0;
     }
-    TagScope_1406c4cb0 scope((char*)&core1_tlsAllocTag, 0x68);  // gs:[0x58] is already the TLS array: no second +0x58
+    TagScope_1406c4cb0 scope((char*)&tls_memContext, 0x68);  // gs:[0x58] is already the TLS array: no second +0x58
     float baseValue = ((ActorValueOwner*)self)->GetBaseActorValue(actorValue);  // src: GUESS (medium)
     char* valueSlot;  // src: GUESS (medium)
     switch (actorValue) {
@@ -6277,8 +6277,8 @@ void Actor::UpdateMagic(float deltaTime /* src: GUESS (medium) */, Opaque_1406d7
 
     {
         // timed-callback drain runs under the same TLS tag, restored after
-        unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-        core1_tlsAllocTag = 0x5f;
+        unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = 0x5f;
         Struct_1406d7850* timer = (Struct_1406d7850*)*(long long*)&this->castPowerItems;  // src: GUESS (medium)
         Struct_1406d7850* prevTimer = 0;  // src: GUESS (medium)
         while (timer != 0) {
@@ -6296,7 +6296,7 @@ void Actor::UpdateMagic(float deltaTime /* src: GUESS (medium) */, Opaque_1406d7
                 timer = nextTimer;
             }
         }
-        core1_tlsAllocTag = savedTag;
+        tls_memContext = savedTag;
     }
 
     ((Struct_1406d7850_this*)((long long*)this))->lastUpdate = nowTime;

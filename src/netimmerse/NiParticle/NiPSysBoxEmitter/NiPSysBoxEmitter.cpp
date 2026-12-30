@@ -13,7 +13,7 @@
 
 struct MemoryManager;
 struct NiPSysVolumeEmitter;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a621d8[];
@@ -23,11 +23,11 @@ extern "C" NiPSysVolumeEmitter* NiPSysVolumeEmitter_ctor_c05f0(void* self);  // 
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -58,8 +58,8 @@ extern "C" char DAT_141a621d8[];
 namespace {
 struct TagScope_140fa94c0 {
     unsigned old;
-    TagScope_140fa94c0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140fa94c0() { core1_tlsAllocTag = old; }
+    TagScope_140fa94c0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140fa94c0() { tls_memContext = old; }
 };
 }
 extern "C" __declspec(dllimport) int rand(void);
@@ -70,8 +70,8 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 namespace {
 struct TagScope_140fa98b0 {
     unsigned old;
-    TagScope_140fa98b0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140fa98b0() { core1_tlsAllocTag = old; }
+    TagScope_140fa98b0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140fa98b0() { tls_memContext = old; }
 };
 }
 

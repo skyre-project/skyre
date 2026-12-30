@@ -44,7 +44,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void dtor_1417c0650(void);
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1433d38f8;
 extern "C" void* DAT_1433d38e8;
 extern "C" void* DAT_1433d38f0;
@@ -61,7 +61,7 @@ extern "C" bool sub_1414dd4f0(clib::BSTArray<void>* table /* src: GUESS (medium)
         unsigned probeSlot = homeSlot;  // src: GUESS (medium)
         unsigned id = ((unsigned*)table->data)[homeSlot];  // src: GUESS (medium)
         if (id == 0x1FFFF) return false;
-        int* epoch = &boot_tls2a08;
+        int* epoch = &_Init_thread_epoch;
         bool found;  // src: GUESS (high)
         do {
             void** entryPtr;  // src: GUESS (medium)

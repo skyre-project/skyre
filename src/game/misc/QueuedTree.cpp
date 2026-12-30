@@ -41,7 +41,7 @@ struct Opaque_1401982d0_param_3;
 struct Opaque_1401982d0_param_4;
 extern "C" char DAT_1417ef658[];
 extern "C" char DAT_1417ef730[];
-extern "C" __declspec(thread) unsigned boot_tls5d4;
+extern "C" __declspec(thread) unsigned tls_textureReadLevel;
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void*, void*, unsigned, void*);  // 14017ed00
 extern "C" void TESModel_QueueChildData(long long, QueuedReference*, unsigned);  // 1401eb580
 extern "C" unsigned TES_GetLODMult(long long);  // 1401aa120
@@ -100,7 +100,7 @@ void QueuedTree::QueueModels(Opaque_1401982d0_param_2* param_2, Opaque_1401982d0
 
     if (ref != 0) {
         long long m = ref->baseObject;  // src: GUESS (medium) (model node)
-        TESModel_QueueChildData(m + 0x30, this, boot_tls5d4);
+        TESModel_QueueChildData(m + 0x30, this, tls_textureReadLevel);
         unsigned pri = TES_GetLODMult(m);  // src: GUESS (medium) (load priority)
         if (TESObjectREFR_GetVisibleDistant((long long)ref) != 0)
             pri = 6;

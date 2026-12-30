@@ -28,13 +28,13 @@ struct Struct_1404493e0_this {
 };
 static_assert(sizeof(Struct_1404493e0_this) == 0x18, "Struct_1404493e0_this layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431e7780;
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium) saved tag to restore on scope exit
-    TagScope(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00

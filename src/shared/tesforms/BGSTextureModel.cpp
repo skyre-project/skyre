@@ -9,16 +9,16 @@
 #include "types/BGSTextureModel.h"
 #include "global_names.h"  // global names
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str) throw(...);  // 140eb1120
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope {
     unsigned saved;  // src: GUESS (medium)
     explicit TagScope(unsigned v /* src: GUESS (low) */) {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        saved = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    ~TagScope() { tls_memContext = saved; }
 };
 }
 extern "C" char DAT_141861cd0[];

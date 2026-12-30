@@ -34,7 +34,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* hand
 extern "C" bool Actor_IsPointInViewCone(Actor* self, void* p, float a3);  // 1406a3290
 extern "C" bool CombatCoverUtilities_CheckCoverSafe(void* a1, void* a2);  // 140815060
 extern "C" void sub_1408f2180(void* self, void* outMin, void* outMax);
-extern "C" __declspec(thread) char* tls_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
 struct HandleOrPtr {
@@ -100,7 +100,7 @@ unsigned int CombatBehaviorContextCover::CheckCoverLocation() {
     void** coverBase = (void**)this;
     bool result = true;
     if ((*coverBase)) {
-        Struct_1408d3180_tlsObj* tlsObj = (Struct_1408d3180_tlsObj*)tls_6a0;
+        Struct_1408d3180_tlsObj* tlsObj = (Struct_1408d3180_tlsObj*)tls_currentThread;
         Opaque_140875d90_mgr3* proc0 = (Opaque_140875d90_mgr3*)(tlsObj->controller)->unk20;
         HandleOrPtr firstSlotPair = GetSlot0((CombatController*)proc0);
 
@@ -110,7 +110,7 @@ unsigned int CombatBehaviorContextCover::CheckCoverLocation() {
         ref0 = (Opaque_1408d3180_ref0*)firstSlotGuard.ref;
         ptr0 = (Opaque_1408d3180_ptr0*)firstSlotGuard.ptr;
 
-        tlsObj = (Struct_1408d3180_tlsObj*)tls_6a0;
+        tlsObj = (Struct_1408d3180_tlsObj*)tls_currentThread;
         Opaque_140875d90_mgr3* proc1 = (Opaque_140875d90_mgr3*)(tlsObj->controller)->unk20;
         HandleOrPtr secondSlotPair = GetSlot1((CombatController*)proc1);
 

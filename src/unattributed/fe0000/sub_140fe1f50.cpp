@@ -27,7 +27,7 @@ struct Struct_140fe1f50_slot {
 static_assert(sizeof(Struct_140fe1f50_slot) == 0x8, "Struct_140fe1f50_slot layout");
 }
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14332e1e0;  // guard
 extern "C" char DAT_14332e1d8[];  // static empty NiPointer
 extern "C" void ReleaseGlobalRefObject_b2430(void);  // 1417b2430: its atexit destructor
@@ -42,7 +42,7 @@ typedef void (*ReleaseFn)(char*);
 
 extern "C" void sub_140fe1f50(clib::NiTArray<void>* self, unsigned int idx /* src: GUESS (medium) */, Struct_140fe1f50_slot* value /* src: GUESS (medium) */) {
     // one-time init guard for the static empty pointer
-    if (NiTObjectArray_SetAtGrow_guard > boot_tls2a08) {
+    if (NiTObjectArray_SetAtGrow_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&NiTObjectArray_SetAtGrow_guard);
         if (NiTObjectArray_SetAtGrow_guard == -1) {
             *(char**)NiTObjectArray_SetAtGrow_static_pNiRefObject = nullptr;

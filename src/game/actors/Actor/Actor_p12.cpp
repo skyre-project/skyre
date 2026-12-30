@@ -332,10 +332,10 @@ namespace {
 struct TagScope_1406a56b0 {
     unsigned saved;
     explicit TagScope_1406a56b0(unsigned v) {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        saved = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1406a56b0() { core1_tlsAllocTag = saved; }
+    ~TagScope_1406a56b0() { tls_memContext = saved; }
 };
 struct RC {
     char pad[0x18];
@@ -395,8 +395,8 @@ extern "C" void ActorMover_ClearPath(ActorMover* self);  // 140790790
 namespace {
 struct TagScope_1406a61f0 {
     unsigned prev;
-    __forceinline TagScope_1406a61f0(unsigned tag) : prev(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1406a61f0() { core1_tlsAllocTag = prev; }
+    __forceinline TagScope_1406a61f0(unsigned tag) : prev(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1406a61f0() { tls_memContext = prev; }
 };
 }
 extern "C" bool ActorMover_IsPathValid(ActorMover*);  // 140791db0
@@ -450,8 +450,8 @@ extern "C" __int64 ActorMover_ComputeDistanceFromPathAndGoal(char* self, Struct_
 namespace {
 struct TagScope_1406a6ea0 {
     unsigned old;
-    __forceinline TagScope_1406a6ea0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1406a6ea0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1406a6ea0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1406a6ea0() { tls_memContext = old; }
 };
 }
 // Opaque_1406a6f20_arg3: an object the code only passes on; src: SHAPE (class not known)
@@ -461,8 +461,8 @@ struct Opaque_1406a6f20_arg4;
 namespace {
 struct TagScope_1406a6f20 {
     unsigned old;
-    __forceinline TagScope_1406a6f20(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1406a6f20() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1406a6f20(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1406a6f20() { tls_memContext = old; }
 };
 struct TempObj {
     char buf[0x30];

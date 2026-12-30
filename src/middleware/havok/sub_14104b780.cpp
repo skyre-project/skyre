@@ -9,7 +9,7 @@
 #include "types/bhkMemorySystem.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned char DAT_14325ba68;  // "already initialised / disabled" flag
 extern "C" unsigned int DAT_1420d1774;  // memory-system config value
@@ -97,10 +97,10 @@ namespace {
 struct TagScope {
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct Cfg {
     unsigned int v;

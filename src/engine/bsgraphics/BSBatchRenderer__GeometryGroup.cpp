@@ -32,7 +32,7 @@ struct Struct_14155dd70_self {
 };
 static_assert(sizeof(Struct_14155dd70_self) == 0x28, "Struct_14155dd70_self layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
@@ -42,7 +42,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope() {
@@ -247,7 +247,7 @@ void BSBatchRenderer__GeometryGroup::Render(unsigned mask /* src: GUESS (medium)
             if (!owner->ownsPasses) return;
             Struct_14155df50_pooled* pooled = (Struct_14155df50_pooled*)owner->pooled;  // src: GUESS (medium) (pooled node chain)
             if (pooled) {
-                unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (low)
+                unsigned* tlsTag = &tls_memContext;  // src: GUESS (low)
                 do {
                     char* nextPtr = (char*)&pooled->next;  // src: GUESS (low)
                     pooled = (Struct_14155df50_pooled*)*(char**)nextPtr;

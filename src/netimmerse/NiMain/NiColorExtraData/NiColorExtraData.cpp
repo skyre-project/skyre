@@ -24,7 +24,7 @@ struct Struct_140f10bf0_this {
 };
 static_assert(sizeof(Struct_140f10bf0_this) == 0x28, "Struct_140f10bf0_this layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4d288[];
@@ -35,11 +35,11 @@ extern "C" NiExtraData* NiExtraData_ctor_f9a70(NiExtraData* self);  // 140ef9a70
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -172,7 +172,7 @@ bool NiColorExtraData::IsEqual_140f10ab0(const float* other /* src: GUESS (mediu
 // static
 NiColorExtraData* NiColorExtraData::CreateObject_140f10af0() {
     SKD_FN(140f10af0);
-    TagScope_140f10af0 g(&core1_tlsAllocTag, 0x3e);  // src: GUESS (low) (RAII restore of the alloc tag)
+    TagScope_140f10af0 g(&tls_memContext, 0x3e);  // src: GUESS (low) (RAII restore of the alloc tag)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiColorExtraData* extra = (NiColorExtraData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);  // src: GUESS (medium)

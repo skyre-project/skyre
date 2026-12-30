@@ -229,11 +229,11 @@ static_assert(offsetof(CloneProcess, scaleX) == 0x68, "CloneProcess layout");
 struct TagScope_1404aee40 {
     unsigned int oldTag;
     __forceinline TagScope_1404aee40(unsigned int newTag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = newTag;
+        oldTag = tls_memContext;
+        tls_memContext = newTag;
     }
     __forceinline ~TagScope_1404aee40() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 

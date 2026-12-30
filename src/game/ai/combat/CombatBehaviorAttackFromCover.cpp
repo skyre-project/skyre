@@ -197,7 +197,7 @@ extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" __m128 sub_1408f2280(Actor* self);
 extern "C" const float DAT_14191c7b8;
 extern "C" const float DAT_141b5be14;
-extern "C" __declspec(thread) char* tls_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
 struct HandlePair {
@@ -303,7 +303,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
         Struct_1408d3e80_s2* pathRef = (Struct_1408d3e80_s2*)coverNode->path;
         int state = pathRef->state;
         if (state == 5) {
-            char* mgr = tls_tls6a0;
+            char* mgr = tls_currentThread;
             CombatBehaviorThread_SetStatus(mgr, (char*)1);
             CombatBehaviorThread_Ascend(mgr);
             return;
@@ -328,7 +328,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
         coverNode->attackTimer.startTime = now;
         *(uint32_t*)&coverNode->attackTimer.targetTime = 0x3E800000u;
 
-        Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_tls6a0;
+        Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_currentThread;
         Struct_1408d3e80_ctx* ctx = (Struct_1408d3e80_ctx*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
         Struct_1408d3e80_sub* sub = (Struct_1408d3e80_sub*)ctx->combatState;
         float now2 = AITimer_fTimer;
@@ -353,7 +353,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&speakerPair.handle, &speakerGuard.ref);
             speakerRef = (TESObjectREFR*)speakerGuard.ref;
             speakerGuard.ptr = (char*)speakerRef;
-            mgr = (Struct_1408d3e80_mgr*)tls_tls6a0;
+            mgr = (Struct_1408d3e80_mgr*)tls_currentThread;
         } else {
             speakerGuard.ptr = (char*)speakerRef;
         }
@@ -380,7 +380,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
 
         if (targetActor->IsPointInViewCone(&speakerRef->data.location.x, kFloat_2p094395) &&
             CombatUtilities_IsInAttackRange(targetActor, (char*)speakerRef, 0.0f)) {
-            CombatBehaviorThread_Ascend(tls_tls6a0);
+            CombatBehaviorThread_Ascend(tls_currentThread);
         }
     } else {
         float elapsed = now - coverNode->waitTimer.startTime;
@@ -388,7 +388,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
             CombatBehaviorAccessors_Fail((char*)coverNode, (char*)behaviorThread);
             return;
         }
-        Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_tls6a0;
+        Struct_1408d3e80_mgr* mgr = (Struct_1408d3e80_mgr*)tls_currentThread;
         Struct_1408d3e80_ctx* ctx = (Struct_1408d3e80_ctx*)((Struct_1408d3e80_unk158*)mgr->behaviorController)->combatController;
         Struct_1408d3e80_sub* sub = (Struct_1408d3e80_sub*)ctx->combatState;
         if (now - sub->coverStartTime > elapsed) {

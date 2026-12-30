@@ -12,7 +12,7 @@ extern "C" char DAT_1431df150[];
 extern "C" char DAT_1431df160[];
 extern "C" unsigned DAT_1431df158;
 namespace {
-extern "C" __declspec(thread) unsigned g_allocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct AllocFunctor {
     void** vt;
@@ -21,8 +21,8 @@ struct AllocFunctor {
 
 struct TagScope {
     unsigned old;
-    TagScope() : old(g_allocTag) { g_allocTag = 0x6a; }
-    ~TagScope() { g_allocTag = old; }
+    TagScope() : old(tls_memContext) { tls_memContext = 0x6a; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 // Opaque_1402cd820_self: an object the code only passes on; src: SHAPE (class not known)

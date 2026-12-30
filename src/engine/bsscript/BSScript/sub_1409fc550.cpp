@@ -63,7 +63,7 @@ struct Opaque_1409fbed0_unusedArg;
 // Opaque_1409fbb50_unused2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409fbb50_unused2;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141993000[];  // NativeFunction0<ActiveEffect,void>
 extern "C" char vtbl_1419930c0[];  // NativeFunction0<ActiveEffect,EffectSetting*>
 extern "C" char vtbl_141993180[];  // NativeFunction0<ActiveEffect,Actor*>
@@ -118,7 +118,7 @@ struct TAnim {};
 struct TFloat {};
 struct TagScope {
     unsigned old;
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 __forceinline unsigned long long Var(unsigned ty) {
@@ -160,9 +160,9 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "ActiveMagicEffect", 0, 0);
         *(const void**)d = vt;
         ((NativeFunction0*)d)->stub = fn;
-        unsigned old = core1_tlsAllocTag;
+        unsigned old = tls_memContext;
         *(unsigned long long*)((NativeFunction0*)d)->_retType = 0;
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
     // GetBaseObject: EffectSetting* return (type id 0x12)
     __forceinline NF(TBase, unsigned long long* a1) {
@@ -170,8 +170,8 @@ struct NF {
         *(const void**)d = vtbl_1419930c0;
         ((NativeFunction0*)d)->stub = (void*)sub_1409fdee0;
         TagScope s;
-        s.old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x14;
+        s.old = tls_memContext;
+        tls_memContext = 0x14;
         unsigned long long t;
         {
             TypeRef r;
@@ -195,8 +195,8 @@ struct NF {
         *(const void**)d = vtbl_141993180;
         ((NativeFunction0*)d)->stub = fn;
         TagScope s;
-        s.old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x14;
+        s.old = tls_memContext;
+        tls_memContext = 0x14;
         *(long long*)((NativeFunction0*)d)->_retType = *BSScript_TypeTraits_Actor_QTypeInfo(out, *a1);
     }
     // (void|bool)(ObjectReference, string) animation-event natives
@@ -204,10 +204,10 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "ActiveMagicEffect", 0, 2);
         *(const void**)d = vt;
         ((NativeFunction2*)d)->stub = fn;
-        unsigned old = core1_tlsAllocTag;
+        unsigned old = tls_memContext;
         TagScope s;
         s.old = old;
-        core1_tlsAllocTag = 0x14;
+        tls_memContext = 0x14;
         *(unsigned long long*)((NativeFunction2*)d)->_retType = Var(ret);
         Struct_1409fc550_NF_v24* v24 = (Struct_1409fc550_NF_v24*)*(char**)((NativeFunction2*)d)->_descTable;
         v24->unk08 = *BSScript_TypeTraits_TESObjectREFR_QTypeInfo(out, *a1);
@@ -218,11 +218,11 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "ActiveMagicEffect", 0, 1);
         *(const void**)d = vtbl_1419933c0;
         ((NativeFunction1*)d)->stub = fn;
-        unsigned old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x14;
+        unsigned old = tls_memContext;
+        tls_memContext = 0x14;
         *(unsigned long long*)((NativeFunction1*)d)->_retType = 0;
         ((Struct_NF__descTable*)(*(char**)((NativeFunction1*)d)->_descTable))->unk08 = Var(4);
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -238,8 +238,8 @@ extern "C" unsigned sub_1409fc550(unsigned long long* vmHandle /* src: GUESS (me
     s64 animOut;  // src: GUESS (low)
     long long unregAnimOut[10];  // src: GUESS (low)
     TagScope outer;
-    outer.old = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x19;
+    outer.old = tls_memContext;
+    tls_memContext = 0x19;
     NF* f;
     f = new NF(THelper(), "AddInventoryEventFilter", (void*)Papyrus_ActiveMagicEffect_AddInventoryEventFilter, vmHandle, 0);
     REG(f);

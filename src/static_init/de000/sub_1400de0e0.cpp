@@ -3,7 +3,7 @@
 // a registry object whose vtable slot 1 (+0x8) is called with the descriptor desc_1420c5a80; then atexit(dtor_1417b0910).
 #include <stdlib.h>
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void** SettingT_INISettingCollection_InitCollection(void);  // 14019d780
 extern "C" char desc_1420c5a80[];
 extern "C" void dtor_1417b0910(void);
@@ -11,8 +11,8 @@ extern "C" void dtor_1417b0910(void);
 namespace {
 struct TagScope {
   unsigned old;
-  TagScope() { old = core1_tlsAllocTag; core1_tlsAllocTag = 0x66; }
-  ~TagScope() { core1_tlsAllocTag = old; }
+  TagScope() { old = tls_memContext; tls_memContext = 0x66; }
+  ~TagScope() { tls_memContext = old; }
 };
 }
 

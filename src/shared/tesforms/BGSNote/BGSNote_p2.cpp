@@ -36,7 +36,7 @@ extern "C" char vtbl_141856b38[];
 extern "C" char vtbl_141856b78[];
 extern "C" char vtbl_141856bb0[];
 extern "C" char vtbl_141856bf0[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct DummyGuard {
     __forceinline ~DummyGuard() {}
@@ -62,7 +62,7 @@ void BGSNote::Destruct() {
     void** memberSlot78 = (void**)&static_cast<BGSPickupPutdownSounds&>(*this);  // src: GUESS (low) member slot at +0x78
     *memberSlot78 = vtbl_141856bf0;
 
-    unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium) TLS tag pointer
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium) TLS tag pointer
     unsigned oldTag = *tlsSlot;  // src: GUESS (medium) saved TLS tag
     *tlsSlot = 0x65;
 
@@ -116,7 +116,7 @@ BGSNote* BGSNote::DeletingDtor(unsigned int flags /* src: GUESS (high) bit 0 = f
         BGSPickupPutdownSounds* pickupVftbl /* src: GUESS (medium) address of pickup/putdown vtable slot */ = &static_cast<BGSPickupPutdownSounds&>(*this);
         *(void**)pickupVftbl = BGSNote_vftable_BGSPickupPutdownSounds;
         // Drain the node list with the TLS alloc tag set to 0x65, restoring it afterwards.
-        unsigned* tlsTagSlot /* src: GUESS (medium) */ = &core1_tlsAllocTag;
+        unsigned* tlsTagSlot /* src: GUESS (medium) */ = &tls_memContext;
         unsigned savedTlsTag /* src: GUESS (medium) */ = *tlsTagSlot;
         *tlsTagSlot = 0x65;
         Struct_140395410_node* node /* src: GUESS (medium) */ = (Struct_140395410_node*)this->quests.next;

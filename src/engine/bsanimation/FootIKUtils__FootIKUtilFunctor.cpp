@@ -36,7 +36,7 @@ struct Struct_1407dda40_charRoot {
 };
 static_assert(sizeof(Struct_1407dda40_charRoot) == 0x90, "Struct_1407dda40_charRoot layout");
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" float DAT_14193c170;
 extern "C" __m128 DAT_1419ba670;
 extern "C" float DAT_141b5be0c;
@@ -90,7 +90,7 @@ __int64 FootIKUtils__FootIKUtilFunctor::sub_1407dda40(BShkbAnimationGraph* graph
                 float speed = 0.0f;  // src: GUESS (medium)
                 char enable;  // src: GUESS (low)
                 if (!skipBlend) {
-                    if (StatsMenu_InitSkills_guard > boot_tls2a08) {
+                    if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
                         InitGuard g{&StatsMenu_InitSkills_guard};
                         crt_Init_thread_header(&StatsMenu_InitSkills_guard);
                         if (StatsMenu_InitSkills_guard == -1) {

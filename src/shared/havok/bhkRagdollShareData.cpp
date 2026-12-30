@@ -26,14 +26,14 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" long DAT_14331c620;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 // Saves the TLS alloc tag on entry and restores it on scope exit.
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    TagScope() : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x36; }
+    TagScope() : slot(&tls_memContext), old(tls_memContext) { tls_memContext = 0x36; }
     ~TagScope() { *slot = old; }
 };
 }
@@ -42,8 +42,8 @@ extern "C" void operator_delete_sized(void**, unsigned long long) throw(...);  /
 namespace {
 struct TagScope_14107b1a0 {
     unsigned old;
-    TagScope_14107b1a0() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x36; }
-    ~TagScope_14107b1a0() { core1_tlsAllocTag = old; }
+    TagScope_14107b1a0() : old(tls_memContext) { tls_memContext = 0x36; }
+    ~TagScope_14107b1a0() { tls_memContext = old; }
 };
 
 // one reference slot of the ragdoll data: released when its scope ends, the slot is read only then
@@ -117,11 +117,11 @@ void** bhkRagdollShareData::Destruct() {
             hkReferencedObject_RemoveReference((RefObj*)refSlot5);
         void** heapEntry = (void**)((void**)this)[7];  // src: GUESS (medium)
         if (heapEntry) {
-            unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-            core1_tlsAllocTag = 0x36;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x36;
             if (*heapEntry)
                 ((PolymorphicObject*)(*heapEntry))->DeletingDtor(1);
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(heapEntry, true);

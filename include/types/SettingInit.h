@@ -14,12 +14,12 @@ extern "C" INIPrefSettingCollection* SettingT_INIPrefSettingCollection_InitColle
 extern "C" char SettingT_GameSettingCollection_vftable[];
 extern "C" char SettingT_INIPrefSettingCollection_vftable[];
 extern "C" char SettingT_INISettingCollection_vftable[];
-extern "C" __declspec(thread) unsigned int tls_alloc_tag;  // which part of the game allocates memory on this thread
+extern "C" __declspec(thread) unsigned int tls_memContext;  // which part of the game allocates memory on this thread
 
 struct AllocTagScope {
     unsigned int old;
-    AllocTagScope(unsigned int tag) { old = tls_alloc_tag; tls_alloc_tag = tag; }
-    ~AllocTagScope() { tls_alloc_tag = old; }
+    AllocTagScope(unsigned int tag) { old = tls_memContext; tls_memContext = tag; }
+    ~AllocTagScope() { tls_memContext = old; }
 };
 
 struct GameSettings {

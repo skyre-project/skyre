@@ -116,7 +116,7 @@ extern "C" int DAT_143204840;
 extern "C" char* DAT_143204848;
 extern "C" int DAT_143204850;
 extern "C" void* DAT_143242650;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void crt_global_delete(__int64 aw1, unsigned int sz);  // 141177a80
 extern "C" void* vtbl_1418ea810;
@@ -457,7 +457,7 @@ __forceinline bool TakeCharacters(BGSSynchronizedAnimationInstance* instance, Ch
 
 // Two static BSFixedStrings
 __forceinline char** PairEndName() {
-    if (BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard > boot_tls2a08) {
+    if (BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard);
         if (BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strPairEnd, "PairEnd");
@@ -468,7 +468,7 @@ __forceinline char** PairEndName() {
     return &g_strPairEnd;
 }
 __forceinline char** PairedStopName() {
-    if (BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard_2 > boot_tls2a08) {
+    if (BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard_2);
         if (BGSSynchronizedAnimationInstance_removeCharacterFromSceneImpl_guard_2 == -1) {
             BSFixedString_ctor_b0f90(&g_strPairedStop, "PairedStop");

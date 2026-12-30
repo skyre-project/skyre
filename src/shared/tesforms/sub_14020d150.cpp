@@ -14,19 +14,19 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" void BSFixedStringCS_Set(void* param_1, void* param_2, int param_3);  // 140eb1430: BSFixedStringCS::Set
 
 extern "C" char DAT_141b58020[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned oldTag;
     unsigned newTag;
     __forceinline TagScope(unsigned tag) {
-        oldTag = core1_tlsAllocTag;
+        oldTag = tls_memContext;
         newTag = tag;
-        core1_tlsAllocTag = tag;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 

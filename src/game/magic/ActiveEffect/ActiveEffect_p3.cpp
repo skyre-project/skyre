@@ -44,7 +44,7 @@ namespace {
 struct TagScope_1405bbc00 {
     unsigned* slot;
     unsigned old;
-    explicit TagScope_1405bbc00(unsigned tag) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = tag; }
+    explicit TagScope_1405bbc00(unsigned tag) : slot(&tls_memContext), old(tls_memContext) { *slot = tag; }
     ~TagScope_1405bbc00() { *slot = old; }
 };
 

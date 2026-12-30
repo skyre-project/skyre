@@ -51,8 +51,8 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" u64 DAT_1421a37c8;
 extern "C" u64 DAT_1421a37d0;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
-extern "C" __declspec(thread) void* bsa16_tls5f0;
-extern "C" __declspec(thread) void* bsa16_tls5f8;
+extern "C" __declspec(thread) void* tls_backgroundLoading3D;
+extern "C" __declspec(thread) void* tls_backgroundLoadingRef;
 namespace {
 struct FixedStr {
     u64 v;
@@ -194,8 +194,8 @@ void TESObjectREFR::LoadControllerManager(NiControllerManager* self, BGSLoadGame
     bool door;  // src: GUESS (medium) -- door-like reference
     if (!ref) {
         door = false;
-    } else if (((char*)ref) == bsa16_tls5f8) {
-        ctrl = (BSFadeNode*)bsa16_tls5f0;
+    } else if (((char*)ref) == tls_backgroundLoadingRef) {
+        ctrl = (BSFadeNode*)tls_backgroundLoading3D;
         door = BGSOpenCloseForm_IsOpenCloseForm(ref->data.objectReference);
     } else {
         if (ref->loadedData) ctrl = (BSFadeNode*)F_(char*, (*(char**)&ref->loadedData), 0x68);

@@ -38,15 +38,15 @@ struct Struct_140532820_argTable {
 };
 static_assert(sizeof(Struct_140532820_argTable) == 0x18, "Struct_140532820_argTable layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BGSStoryEventManager_func();
 extern "C" char* BGSStoryEventManager_GetEventMemberArray(void* mgr, unsigned int key);
 // 1405332f0
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x6F; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope() : old(tls_memContext) { tls_memContext = 0x6F; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 }
 struct BGSStoryEventManager;

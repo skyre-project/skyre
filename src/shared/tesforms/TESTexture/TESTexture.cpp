@@ -83,7 +83,7 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 extern "C" char DAT_1421a3cb0[];
 extern "C" int DAT_1421a3cb8;
 extern "C" void AtExit_BSFixedString_41290();  // 141741290
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)());  // 1415a7930
@@ -112,12 +112,11 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 typedef unsigned long long u64;
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str) throw(...);  // 140eb1120
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope_1401f3420 {
     unsigned* slot;
     unsigned old;
-    TagScope_1401f3420(unsigned v) : slot(&cellaudit_tls768), old(*slot) { *slot = v; }
+    TagScope_1401f3420(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_1401f3420() { *slot = old; }
 };
 }
@@ -161,7 +160,7 @@ TESTexture* TESTexture::Construct() {
     T_(BSFixedString_ctor_f3330(&this->textureName));
     TagScope tag(0x65);  // src: GUESS (low) -- alloc-tag scope, value 0x65 from code
     // thread-safe one-time init of the shared static string (CRT guard pattern)
-    if (BSFixedString_QEmptyString_guard > boot_tls2a08) {
+    if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
         if (BSFixedString_QEmptyString_guard == -1) {
             BSFixedString_ctor_f3330(BSFixedString_QEmptyString_empty);
@@ -177,7 +176,7 @@ TESTexture* TESTexture::Construct() {
 // Dynamic-cast rhs to TESTexture; if it succeeds, forward (self+8, texture+8) to sub_140eb11e0 under TLS tag 0x65.
 void TESTexture::CopyComponent(BaseFormComponent* rhs /* src: COMMONLIB (vtable slot 0x3 param a_rhs) */) {
     SKD_FN(1401f2b30);
-    TagScope_1401f2b30 tag(&core1_tlsAllocTag, 0x65);
+    TagScope_1401f2b30 tag(&tls_memContext, 0x65);
     // Cast rhs to TESTexture via RTTI-style lookup; null means the type did not match.
     char** texture = (char**)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, TESTexture_TypeDescriptor, 0);  // src: GUESS (medium)
     if (texture)
@@ -219,13 +218,12 @@ TESTexture* TESTexture::DeletingDtor(unsigned int flags /* src: GUESS (high) */)
     return this;
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1401f3420 {
     unsigned int previous;
-    explicit AllocTagScope1401f3420(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1401f3420() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1401f3420(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1401f3420() { tls_memContext = previous; }
 };
 }
 

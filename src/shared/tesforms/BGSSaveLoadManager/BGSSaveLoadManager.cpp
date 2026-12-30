@@ -363,9 +363,9 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
 extern "C" char DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned want);  // 14019ebc0
-extern "C" __declspec(thread) int core1_tlsAllocTag;
+extern "C" __declspec(thread) int tls_memContext;
 extern "C" unsigned char sub_14062ea10(char* self, unsigned long long* key, char* out);
 extern "C" void BGSSaveLoadManager_GenerateCharacterID(void* p);  // 140624840
 namespace {
@@ -1270,7 +1270,7 @@ char* BGSSaveLoadManager::GenerateCharacterID() {
                 } while ((char*)entry != sentinel);
 
                 if (collision && characterID == 0xFFFFFFFFu) {
-                    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+                    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
                         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
                         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                             try {
@@ -1328,7 +1328,7 @@ bool BGSSaveLoadManager::PopulateSaveList() {
         saveFileName = (char*)lastEntry->saveFileName;
     }
     // Tag the TLS slot for the duration of the call, then restore it.
-    int* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    int* tagSlot = &tls_memContext;  // src: GUESS (medium)
     int savedTag = *tagSlot;  // src: GUESS (medium)
     *tagSlot = 0x5b;
     // lastFileFullName is the buffer the callee (BSString::Assign) writes into.
@@ -1725,7 +1725,7 @@ long long BGSSaveLoadManager::EndLoadGame() {
     SkyrimVM_EndSaveLoad(GameVM_pInstance);
     LoadGameCleanUp();
 
-    if (BookMenu_InitBook_guard > boot_tls2a08) {
+    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
         InitGuard guard;
         crt_Init_thread_header(&BookMenu_InitBook_guard);
         if (BookMenu_InitBook_guard == -1) {

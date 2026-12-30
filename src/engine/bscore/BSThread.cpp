@@ -8,7 +8,7 @@ extern "C" char DAT_141a22168[];
 extern "C" char vtbl_141a22168[];
 extern "C" unsigned long __stdcall BSThread_ThreadStart(void*);  // 140ce4290
 extern "C" unsigned _tls_index;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 namespace {
 struct Lock {
@@ -86,7 +86,7 @@ void BSThread::Destruct_140ce3fe0() noexcept {
 // then lowered to below-normal and resumed under the lock). Returns true if a thread was created.
 bool BSThread::Initialize(int stackSize) {
     SKD_FN(140ce40a0);
-    unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTlsTag = *tlsSlot;  // src: GUESS (medium)
     // Tag this thread's TLS slot for the duration of the start; restored at exit.
     *tlsSlot = 0x10;

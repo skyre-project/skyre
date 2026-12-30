@@ -147,12 +147,12 @@ struct Struct_140875d90_unk158 {
 static_assert(sizeof(Struct_140875d90_unk158) == 0x28, "Struct_140875d90_unk158 layout");
 }
 namespace {
-// Struct_140875d90_tls_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140875d90_tls_6a0 {
+// Struct_140875d90_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140875d90_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_140875d90_tls_6a0) == 0x160, "Struct_140875d90_tls_6a0 layout");
+static_assert(sizeof(Struct_140875d90_currentThread) == 0x160, "Struct_140875d90_currentThread layout");
 }
 // Opaque_140875d90_mgr3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140875d90_mgr3;
@@ -170,7 +170,7 @@ extern "C" float DAT_1420a40a8;
 extern "C" char DAT_1420b9d48[];
 extern "C" char DAT_1420b9e80[];
 extern "C" float DAT_14324430c;
-extern "C" __declspec(thread) char* tls_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
 struct HandlePair {
@@ -358,7 +358,6 @@ struct Struct_14088d270_combatCtx {
 };
 static_assert(sizeof(Struct_14088d270_combatCtx) == 0xD8, "Struct_14088d270_combatCtx layout");
 }
-extern "C" __declspec(thread) char* combat_tls6a0;
 extern "C" unsigned char AIProcess_IsItemQueued(char* a /* src: GUESS (low) forwarded ref pointer */);  // 140720f60
 namespace {
 struct HandlePair_14088d270 {
@@ -564,13 +563,13 @@ struct RefGuard_1408a9470 {
 };
 }
 namespace {
-// Struct_1408b5a10_ctx_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b5a10_ctx_tls6a0 {
+// Struct_1408b5a10_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408b5a10_currentThread {
     unsigned char _pad_0[0x128];
     unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
     char* unk158;                       // 158
 };
-static_assert(sizeof(Struct_1408b5a10_ctx_tls6a0) == 0x160, "Struct_1408b5a10_ctx_tls6a0 layout");
+static_assert(sizeof(Struct_1408b5a10_currentThread) == 0x160, "Struct_1408b5a10_currentThread layout");
 }
 // Opaque_1408b5a10_combatCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408b5a10_combatCtx;
@@ -591,7 +590,6 @@ extern "C" void CombatBehaviorThread_Descend(char* a, char* b);  // 140872ff0
 extern "C" unsigned char CombatBehaviorThread_GetAscendingUpdate(char* a);  // 140873070
 extern "C" bool CombatBehaviorContextMagic_CheckDualCastSpells(char* a);  // 1408b4d00
 extern "C" float DAT_1420a2ab8;
-extern "C" __declspec(thread) char* ctx_tls6a0;
 
 namespace {
 // Struct_1408d1150_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -619,7 +617,6 @@ struct Struct_1408d1150_tlsSlot {
 };
 static_assert(sizeof(Struct_1408d1150_tlsSlot) == 0x6A8, "Struct_1408d1150_tlsSlot layout");
 }
-extern "C" __declspec(thread) char* tls_block_6a0;
 extern "C" float DAT_1420a2a70;
 extern "C" float DAT_1420a2ff8;
 extern "C" float DAT_1420a3010;
@@ -1052,7 +1049,7 @@ void CombatBehaviorThread::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (hig
 // static
 void CombatBehaviorThread::ValidateCombatTarget() {
     SKD_FN(140875d90);
-    Struct_140882010* tlsSys = (Struct_140882010*)tls_6a0;  // src: GUESS (medium)
+    Struct_140882010* tlsSys = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium)
     char* mgr1 = ((Struct_140875d90_unk158*)tlsSys->unk158)->context;  // src: GUESS (medium)
 
     HandlePair targetHandle = GetHandle1((CombatController*)mgr1);
@@ -1063,13 +1060,13 @@ void CombatBehaviorThread::ValidateCombatTarget() {
     if (!TESRace_QCanUseWeapons(raceForm) ||
         (((raceForm->data.flags) >> 28) & 1) == 0 ||
         !Actor_GetActorConfidence(target)) {
-        char* s = tls_6a0;
+        char* s = tls_currentThread;
         CombatBehaviorThread_SetStatus(s, (char*)1);
         CombatBehaviorThread_Ascend(s);
         return;
     }
 
-    Struct_140877130* mgr2 = (Struct_140877130*)((Struct_140875d90_unk158_b*)(((Struct_140875d90_tls_6a0*)tls_6a0)->controller))->context;  // src: GUESS (medium)
+    Struct_140877130* mgr2 = (Struct_140877130*)((Struct_140875d90_unk158_b*)(((Struct_140875d90_currentThread*)tls_currentThread)->controller))->context;  // src: GUESS (medium)
     Struct_1408d3930* tbl1 = mgr2->unk18;  // src: GUESS (medium)
     u64 defPair = 0;  // src: GUESS (low)
     unsigned hash1;  // src: GUESS (low)
@@ -1095,7 +1092,7 @@ not_found_1:
     timerVal1 = (float*)&defPair;
 found_1:
     if (AITimer_fTimer - timerVal1[0] <= timerVal1[1]) {
-        char* s = tls_6a0;
+        char* s = tls_currentThread;
         CombatBehaviorThread_SetStatus(s, (char*)1);
         CombatBehaviorThread_Ascend(s);
         return;
@@ -1127,13 +1124,13 @@ not_found_2:
 found_2:
     if (AITimer_fTimer - *timerVal2 >= fCombatAcquireWeaponDisarmedTime) {
         if (target->HasActivePath() || target->IsFleeing()) {
-            char* s = tls_6a0;
+            char* s = tls_currentThread;
             CombatBehaviorThread_SetStatus(s, (char*)1);
             CombatBehaviorThread_Ascend(s);
             return;
         }
 
-        Opaque_140875d90_mgr3* mgr3 = (Opaque_140875d90_mgr3*)((Struct_140875d90_unk158_b*)(((Struct_140875d90_tls_6a0*)tls_6a0)->controller))->context;  // src: GUESS (medium)
+        Opaque_140875d90_mgr3* mgr3 = (Opaque_140875d90_mgr3*)((Struct_140875d90_unk158_b*)(((Struct_140875d90_currentThread*)tls_currentThread)->controller))->context;  // src: GUESS (medium)
         bool outOfRange;  // src: GUESS (medium)
         {
             HandlePair otherHandle = GetHandle2((CombatController*)mgr3);
@@ -1153,7 +1150,7 @@ found_2:
             }
         }
         if (!outOfRange) {
-            char* s = tls_6a0;
+            char* s = tls_currentThread;
             CombatBehaviorThread_SetStatus(s, (char*)1);
             CombatBehaviorThread_Ascend(s);
         }
@@ -1165,7 +1162,7 @@ found_2:
 // static
 void CombatBehaviorThread::ProcessAscendCheck() {
     SKD_FN(14088d270);
-    Struct_14088d270_actorSlot* actorSlot = (Struct_14088d270_actorSlot*)&combat_tls6a0;  // src: GUESS (medium) TLS slot holding the combat actor
+    Struct_14088d270_actorSlot* actorSlot = (Struct_14088d270_actorSlot*)&tls_currentThread;  // src: GUESS (medium) TLS slot holding the combat actor
     Struct_14088d270_combatCtx* combatCtx = (Struct_14088d270_combatCtx*)((Struct_14088d270_unk158*)actorSlot->thread->unk158)->context;  // src: GUESS (medium) actor's combat context
     Struct_14088d270_targetRef* targetRef;  // src: GUESS (low) reference being checked
     unsigned handleId;  // src: GUESS (medium) handle id, zero when no handle
@@ -1298,7 +1295,7 @@ found:
 // static
 void CombatBehaviorThread::UpdateCurrentTargetState() {
     SKD_FN(1408a9470);
-    Struct_1408a9470_tlsSlot* tlsSlot = (Struct_1408a9470_tlsSlot*)&tls_6a0;  // src: GUESS (medium)
+    Struct_1408a9470_tlsSlot* tlsSlot = (Struct_1408a9470_tlsSlot*)&tls_currentThread;  // src: GUESS (medium)
     Struct_1408a9470_cur* cur = (Struct_1408a9470_cur*)((Struct_1408a9470_unk158*)tlsSlot->thread->unk158)->context;  // src: GUESS (low)
     RefGuard_1408a9470 refGuard;  // src: GUESS (medium)
     char* refPtr;  // src: GUESS (medium)

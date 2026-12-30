@@ -62,12 +62,12 @@ static_assert(sizeof(Struct_140873f20_DAT_143204950) == 0x30, "Struct_140873f20_
 }
 
 namespace {
-// Struct_1408742a0_boot_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408742a0_boot_tls6a0 {
+// Struct_1408742a0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408742a0_currentThread {
     unsigned char _pad_0[0x158];
     char* unk158;  // 158
 };
-static_assert(sizeof(Struct_1408742a0_boot_tls6a0) == 0x160, "Struct_1408742a0_boot_tls6a0 layout");
+static_assert(sizeof(Struct_1408742a0_currentThread) == 0x160, "Struct_1408742a0_currentThread layout");
 }
 
 namespace {
@@ -168,7 +168,7 @@ struct Handle {
     char* p;
 };
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" __declspec(thread) char* boot_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 struct RelGuard {
     char* p;
@@ -180,7 +180,6 @@ struct RelGuard {
     }
 };
 }
-extern "C" __declspec(thread) char* ptr_tls6a0;
 namespace {
 
 struct RefGuard {
@@ -267,15 +266,15 @@ struct Tmp {
 };
 }
 namespace {
-// Struct_1408742a0_boot_tls6a0_1408742a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408742a0_boot_tls6a0_1408742a0 {
+// Struct_1408742a0_currentThread_1408742a0: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408742a0_currentThread_1408742a0 {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
 }
 namespace {
-// Struct_1408742a0_boot_tls6a0_140874360: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408742a0_boot_tls6a0_140874360 {
+// Struct_1408742a0_currentThread_140874360: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408742a0_currentThread_140874360 {
     unsigned char _pad_0[0x158];
     char* unk158;  // 158
 };
@@ -509,7 +508,7 @@ CombatBehaviorTreeLinkNode* CombatBehaviorTree::CreateLink(const char* apLinkNam
 char* CombatBehaviorTree::GetAttacker() {
     SKD_FN(1408742a0);
     RelGuard guard;  // src: GUESS (medium) (releases the temporary strong ref on exit)
-    Struct_1408742a0* ctx = (Struct_1408742a0*)((Struct_1408742a0_unk158*)(((Struct_1408742a0_boot_tls6a0_1408742a0*)boot_tls6a0)->controller))->combatController;  // src: GUESS (low) (per-thread context sub-object)
+    Struct_1408742a0* ctx = (Struct_1408742a0*)((Struct_1408742a0_unk158*)(((Struct_1408742a0_currentThread_1408742a0*)tls_currentThread)->controller))->combatController;  // src: GUESS (low) (per-thread context sub-object)
     Handle handle;  // src: GUESS (medium) (handle entry looked up from ctx)
     if (ctx->isAttackerCached) {
         handle.n = 0;
@@ -534,7 +533,7 @@ char* CombatBehaviorTree::GetAttacker() {
 // static
 char* CombatBehaviorTree::GetTarget() {
     SKD_FN(140874360);
-    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140874360_unk158*)(((Struct_1408742a0_boot_tls6a0_140874360*)ptr_tls6a0)->unk158))->combatController;  // src: GUESS (medium)
+    CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140874360_unk158*)(((Struct_1408742a0_currentThread_140874360*)tls_currentThread)->unk158))->combatController;  // src: GUESS (medium)
     HandlePair_140874360 hp;  // src: GUESS (medium)
     if (ctx->useActorPointers != 0) {
         hp.ptr = (char*)ctx->target;

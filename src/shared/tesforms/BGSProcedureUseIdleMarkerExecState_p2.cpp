@@ -28,7 +28,7 @@ extern "C" char DAT_1431e7768[];
 extern "C" char DAT_14209f9e0[];
 extern "C" char DAT_1420a0e68[];
 extern "C" char DAT_1418121c8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 // sub_14048e260  name: BGSProcedureUseIdleMarkerExecState::StartMoving  // src: LE_MAP (?StartMoving@BGSProcedureUseIdleMarkerExecState@@IAEXAAVBGSProcessContext@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14048e260: with the module alloc tag set to 0x4e: takes the actor (**a2); if sub_140679460(actor, 0) is set
@@ -43,8 +43,8 @@ unsigned BGSProcedureUseIdleMarkerExecState::StartMoving(char*** actorHandle /* 
     bool precondition = BGSAIOperationsMeter_CheckAndLogPermissionForPathing(*(unsigned**)BGSAIOperationsMeter_pInstance);  // src: GUESS (low)
     if (!precondition)
         return 0;
-    unsigned prevAllocTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x4e;
+    unsigned prevAllocTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x4e;
     Actor* actor = (Actor*)(**actorHandle);  // src: GUESS (medium)
     if (Actor_IsInSittingSleepingState(actor, 0)) {
         actor->InitiateGetUpPackage();
@@ -100,6 +100,6 @@ unsigned BGSProcedureUseIdleMarkerExecState::StartMoving(char*** actorHandle /* 
                 static_cast<BSHandleRefObject&>(*target).DeleteThis();
         }
     }
-    core1_tlsAllocTag = prevAllocTag;
+    tls_memContext = prevAllocTag;
     return prevAllocTag;  // src: GUESS (low)
 }

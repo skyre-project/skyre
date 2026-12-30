@@ -3,7 +3,7 @@
 // sub_140905840: thread-safe magic-static accessor for the three-pair global at DAT_143255bd0 (qword handle +
 // dword state, x3, then a qword and a byte, guard at DAT_143255c28); registers the teardown thunk
 // sub_1417a4770 with atexit. The init epoch is compared against the per-thread +0x2a08 slot.
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143255c28;
 extern "C" char DAT_143255bd0[];
 extern "C" char DAT_143255be0[];
@@ -23,7 +23,7 @@ extern "C" void sub_1417a4770();
 
 extern "C" char* sub_140905840() {
     try {
-        if (TimesBartered_QEventSource_guard <= boot_tls2a08) return TimesBartered_QEventSource_evtSource;
+        if (TimesBartered_QEventSource_guard <= _Init_thread_epoch) return TimesBartered_QEventSource_evtSource;
         crt_Init_thread_header(&TimesBartered_QEventSource_guard);
         if (TimesBartered_QEventSource_guard != -1) return TimesBartered_QEventSource_evtSource;
         BSTArrayHeapAllocator_ctor(TimesBartered_QEventSource_evtSource);

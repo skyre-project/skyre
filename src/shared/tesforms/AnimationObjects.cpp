@@ -99,7 +99,7 @@ struct Struct_1407d7dc0_list {
 static_assert(sizeof(Struct_1407d7dc0_list) == 0x28, "Struct_1407d7dc0_list layout");
 }
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -118,11 +118,11 @@ namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -215,7 +215,7 @@ struct TagScope_1407d88f0 {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope_1407d88f0(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -284,11 +284,11 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 namespace {
 struct TagScope_1407d8420 {
     unsigned old;
-    __forceinline TagScope_1407d8420(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1407d8420(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1407d8420() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -415,8 +415,8 @@ static_assert(sizeof(Struct_1407d84f0_self) == 0x28, "Struct_1407d84f0_self layo
 // The alloc tag is set to 0x68 for the duration; returns the saved tag value.
 unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (high) */, TESObjectANIO* target /* src: GUESS (medium) */) {
     SKD_FN(1407d7dc0);
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) -- saved TLS alloc tag, restored on exit
-    core1_tlsAllocTag = 0x68;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium) -- saved TLS alloc tag, restored on exit
+    tls_memContext = 0x68;
     Struct_1407d7dc0_entryObj* entryObj = 0;  // src: GUESS (medium) -- object returned by the allocator, later stored
     Struct_1407d7dc0_held* held = 0;  // ref-counted object we created
     Struct_1407d7dc0_actor* actor = 0;  // src: GUESS (medium) -- actor resolved from the handle
@@ -503,7 +503,7 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
         if (_InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
             ((PolymorphicObject*)held)->DeletingDtor(1);
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return oldTag;
 }
 

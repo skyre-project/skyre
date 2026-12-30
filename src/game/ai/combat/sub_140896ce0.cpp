@@ -16,12 +16,12 @@ struct Struct_140896ce0_unk158 {
 struct TESObjectREFR;
 
 namespace {
-// Struct_140896ce0_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140896ce0_ptr_tls6a0 {
+// Struct_140896ce0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140896ce0_currentThread {
     unsigned char _pad_0[0x158];
     char* threadContext;  // 158  src: GUESS (low)
 };
-static_assert(sizeof(Struct_140896ce0_ptr_tls6a0) == 0x160, "Struct_140896ce0_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_140896ce0_currentThread) == 0x160, "Struct_140896ce0_currentThread layout");
 }
 
 namespace {
@@ -33,7 +33,7 @@ struct Struct_140896ce0_unk10 {
 static_assert(sizeof(Struct_140896ce0_unk10) == 0x1A0, "Struct_140896ce0_unk10 layout");
 }
 
-extern "C" __declspec(thread) void* ptr_tls6a0;
+extern "C" __declspec(thread) void* tls_currentThread;
 extern "C" float DAT_1420a2338;
 
 // BSPointerHandle::get
@@ -73,7 +73,7 @@ struct RefPair {
 };
 
 __forceinline HandleEntry GetEntryA() {
-    CombatController* ctx = (CombatController*)((Struct_140896ce0_unk158*)(((Struct_140896ce0_ptr_tls6a0*)ptr_tls6a0)->threadContext))->combatController;  // src: GUESS (medium) per-thread context
+    CombatController* ctx = (CombatController*)((Struct_140896ce0_unk158*)(((Struct_140896ce0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) per-thread context
     HandleEntry e;
     if (ctx->cacheCount) {
         e.ptr = (char*)ctx->cachedAttacker;
@@ -86,7 +86,7 @@ __forceinline HandleEntry GetEntryA() {
 }
 
 __forceinline HandleEntry GetEntryB() {
-    CombatController* ctx = (CombatController*)((Struct_140896ce0_unk158*)(((Struct_140896ce0_ptr_tls6a0*)ptr_tls6a0)->threadContext))->combatController;  // src: GUESS (medium) per-thread context
+    CombatController* ctx = (CombatController*)((Struct_140896ce0_unk158*)(((Struct_140896ce0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) per-thread context
     HandleEntry e;
     if (ctx->cacheCount) {
         e.ptr = (char*)ctx->cachedTarget;
@@ -102,7 +102,7 @@ __forceinline HandleEntry GetEntryB() {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140896ce0() {
-    Struct_14088d9d0* ctx = (Struct_14088d9d0*)((Struct_140896ce0_unk158*)(((Struct_140896ce0_ptr_tls6a0*)ptr_tls6a0)->threadContext))->combatController;  // src: GUESS (medium) per-thread context
+    Struct_14088d9d0* ctx = (Struct_14088d9d0*)((Struct_140896ce0_unk158*)(((Struct_140896ce0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) per-thread context
     float thresh = fCombatFlankingStalkRange + ((Struct_140896ce0_unk10*)ctx->unk10)->attackRange;  // src: GUESS (medium) base threshold plus offset
 
     HandleEntry handleEntryA = GetEntryA();  // src: GUESS (medium) first handle entry

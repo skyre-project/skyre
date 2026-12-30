@@ -70,16 +70,16 @@ struct Struct_141490830_self {
 static_assert(sizeof(Struct_141490830_self) == 0x10, "Struct_141490830_self layout");
 }
 extern "C" void BSScript_Object_IncRef(void*) throw(...);  // 14148eeb0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // retail module TLS +0x768 (same name as module_tls_alloc_fields.h)
 namespace {
 struct TagScope_141490830 {
     unsigned saved;
     explicit TagScope_141490830(unsigned v) {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        saved = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_141490830() { core1_tlsAllocTag = saved; }
+    ~TagScope_141490830() { tls_memContext = saved; }
 };
 }
 namespace {
@@ -98,8 +98,8 @@ struct BSScript__Object;
 namespace {
 struct TagScope_1414908f0 {
     unsigned old;
-    explicit TagScope_1414908f0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_1414908f0() { core1_tlsAllocTag = old; }
+    explicit TagScope_1414908f0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1414908f0() { tls_memContext = old; }
 };
 }
 extern "C" int DAT_1433d37b0;
@@ -119,7 +119,6 @@ static_assert(sizeof(Struct_141490a30_dst) == 0x10, "Struct_141490a30_dst layout
 }
 // 141491a00
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag768;
 }
 // Opaque_141490ac0_valueObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141490ac0_valueObj;
@@ -149,7 +148,7 @@ struct TagScope_141491000 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_141491000(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -220,7 +219,7 @@ static_assert(sizeof(Struct_1414915c0_fmtVtbl) == 0x60, "Struct_1414915c0_fmtVtb
 }
 namespace {
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" __declspec(dllimport) int __cdecl strncpy_s(char* dst, unsigned long long size, const char* src,
                                                        unsigned long long count);
 extern "C" void* BSScript_Object_GetHandle(BSScript__Object* obj);  // 14148e250
@@ -255,7 +254,6 @@ __forceinline bool var_is_array(const unsigned* v) {
 // sub_140340550 -- tiny EH-framed wrapper (atexit-dtor style): calls sub_141491a00 (args pass-through, none in Ghidra view)
 // Opaque_140340550_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140340550_arg;
-extern "C" extern __declspec(thread) int _Init_thread_epoch;
 extern "C" void __cdecl _Init_thread_header(int* guard);
 extern "C" void __cdecl _Init_thread_footer(int* guard);
 extern "C" void __cdecl _Init_thread_abort(int* guard);
@@ -399,7 +397,7 @@ void* BSScript__Variable::FromArray(ScriptBoundObjectRef** src /* src: GUESS (me
     void* copied = (void*)(uintptr_t)(unsigned)(typeTag - 0xB);  // src: GUESS (low)
     // Only tag ranges 0xB..0xF and odd tags >= 0x10 take the guarded assign path.
     if ((unsigned)(typeTag - 0xB) <= 4 || (typeTag >= 0x10 && (typeTag & 1) != 0)) {
-        int* tlsTagPtr = (int*)&g_tlsTag768;  // src: GUESS (medium)
+        int* tlsTagPtr = (int*)&tls_memContext;  // src: GUESS (medium)
         int savedTag = *tlsTagPtr;  // src: GUESS (medium)
         *tlsTagPtr = 0x14;
         BSScript_Variable_Cleanup(dst);  // Variant::Clear on the destination before overwrite
@@ -683,7 +681,7 @@ void BSScript__Variable::CastToString(char* buf /* src: GUESS (high) */, unsigne
     u64 bufSizeU64 = bufSize;  // src: GUESS (medium)
     const char* text;  // src: GUESS (medium)
     if (var_is_array((unsigned*)this)) {
-        if ((*(volatile int*)&BSScript_Variable_Assign_guard) > boot_tls2a08) {
+        if ((*(volatile int*)&BSScript_Variable_Assign_guard) > _Init_thread_epoch) {
             crt_Init_thread_header((void*)&(*(volatile int*)&BSScript_Variable_Assign_guard));
             if ((*(volatile int*)&BSScript_Variable_Assign_guard) == -1) {
                 BSScript_Variable_Assign_static_data = 0;

@@ -54,7 +54,7 @@ extern "C" void BSResource_EntryDB_QueueReleasedEntry(long long, long long, int)
 extern "C" long long DAT_14219dee8;
 extern "C" char vtbl_1417efb18[];
 extern "C" char vtbl_1417e1408[];
-extern "C" __declspec(thread) unsigned boot_tls5d4;
+extern "C" __declspec(thread) unsigned tls_textureReadLevel;
 // module TLS +0x5d4
 static __forceinline void releaseHandle(long long obj, long long g) {
     int v = *(int*)(obj + 0xc);
@@ -163,7 +163,7 @@ void QueuedHelmet::DoRequestHandles() {
         if (c != 0) {
             TESModel* slot = (TESModel*)*(long long*)(off + 0x20 + (long long)this->bipedAnim);  // src: GUESS (medium) slot entry
             if (slot != nullptr)
-                TESModel_QueueChildData((long long)slot, (long long)this, boot_tls5d4);
+                TESModel_QueueChildData((long long)slot, (long long)this, tls_textureReadLevel);
             TESModelDB_Request(slot, res10, (long long)this, &requestRecord);
             res10[1] = 0;
             if (res10[0] != 0) {

@@ -15,16 +15,16 @@ extern "C" void NiPSysVolumeEmitter_CopyMembers(char* a, char* b, void* c);  // 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a66df8[];
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium)
     TagScope() {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = 0x42;
+        old = tls_memContext;
+        tls_memContext = 0x42;
     }
-    ~TagScope() { cellaudit_tls768 = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" __declspec(dllimport) int rand(void);
@@ -33,22 +33,21 @@ extern "C" float DAT_14331cef0[];
 extern "C" char DAT_141a24258[];
 extern "C" char DAT_141a600d8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 struct MemoryManager;
 // 140cde250
 namespace {
 struct TagScope_140fb9c40 {
     unsigned old;  // src: GUESS (medium)
-    TagScope_140fb9c40(unsigned v /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140fb9c40() { core1_tlsAllocTag = old; }
+    TagScope_140fb9c40(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140fb9c40() { tls_memContext = old; }
 };
 }
 // 140cde250
 namespace {
 struct TagScope_140fba040 {
     unsigned old;
-    TagScope_140fba040(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140fba040() { core1_tlsAllocTag = old; }
+    TagScope_140fba040(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140fba040() { tls_memContext = old; }
 };
 }
 

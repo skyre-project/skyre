@@ -15,7 +15,7 @@ struct Struct_14055dc90_unk158 {
     char* threadContext;  // 20  src: GUESS (medium)
 };
 }
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle /* src: GUESS (medium) */, void* outRef /* src: GUESS (medium) */);  // 1402676c0
 extern "C" unsigned int CombatAnimation_ConstructAndExecute_0e4c0(void* anim /* src: GUESS (low) */, int state /* src: GUESS (medium) */);  // 14080e4c0
 // 14080e4c0: CombatAnimation::ConstructAndExecute
@@ -54,12 +54,12 @@ struct Struct_14055dc90_guard_ptr {
     unsigned int stateFlags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055dc90_guard_ptr) == 0xCC, "Struct_14055dc90_guard_ptr layout");
-// Struct_14055dc90_ptr_tls6a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
-struct Struct_14055dc90_ptr_tls6a0 {
+// Struct_14055dc90_currentThread: the fields this code uses; src: SHAPE (1 accesses, class not known)
+struct Struct_14055dc90_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (low)
 };
-static_assert(sizeof(Struct_14055dc90_ptr_tls6a0) == 0x160, "Struct_14055dc90_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_14055dc90_currentThread) == 0x160, "Struct_14055dc90_currentThread layout");
 }
 
 // sub_14055dc90  name: CombatBehaviorRangedAttack::Exit  // src: LE_MAP (?Exit@CombatBehaviorRangedAttack@@QAEXXZ, matched by call graph: the one unmatched callee of a matched caller)
@@ -73,7 +73,7 @@ void CombatBehaviorRangedAttack::Exit() {
         target->unk3C &= 0xFFFFFEBF;
     }
 
-    CombatThreadContext* tlsObj = (CombatThreadContext*)((Struct_14055dc90_unk158*)(((Struct_14055dc90_ptr_tls6a0*)ptr_tls6a0)->controller))->threadContext;  // src: GUESS (medium)
+    CombatThreadContext* tlsObj = (CombatThreadContext*)((Struct_14055dc90_unk158*)(((Struct_14055dc90_currentThread*)tls_currentThread)->controller))->threadContext;  // src: GUESS (medium)
     HandleEntry entry;  // src: GUESS (medium)
     if (tlsObj->useActorPointers != 0) {
         entry.ptr = (char*)tlsObj->actor;

@@ -18,7 +18,7 @@ extern "C" unsigned char Actor_IsInDialoguewithPlayer(char* self);  // 140672e00
 
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char console_tls600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 // sub_14033bfc0: condition function GetIsUsedItem / IsInDialogueWithPlayer
 extern "C" bool sub_14033bfc0(TESObjectREFR* self, Opaque_14033bfc0_arg2* arg2 /* src: GUESS (low) unused condition argument */, Opaque_14033bfc0_arg3* arg3 /* src: GUESS (low) unused condition argument */, double* outValue /* src: GUESS (medium) */) {
@@ -31,12 +31,12 @@ extern "C" bool sub_14033bfc0(TESObjectREFR* self, Opaque_14033bfc0_arg2* arg2 /
         // Actor branch: report whether the actor is in dialogue with the player.
         if (Actor_IsInDialoguewithPlayer((char*)actor)) {
             *outValue = 1.0;
-            if (console_tls600) {
+            if (tls_systemOutput) {
                 ConsoleLog* logObj = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) log sink
                 const char* name = actor->GetFormEditorID();  // src: GUESS (medium) actor name
                 logObj->PrintLine("Actor %s is in dialogue state with player.", name);
             }
-        } else if (console_tls600) {
+        } else if (tls_systemOutput) {
             ConsoleLog* logObj = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) log sink
             const char* name = actor->GetFormEditorID();  // src: GUESS (medium) actor name
             logObj->PrintLine("Actor %s is not in dialogue state with player.", name);
@@ -49,12 +49,12 @@ extern "C" bool sub_14033bfc0(TESObjectREFR* self, Opaque_14033bfc0_arg2* arg2 /
             unsigned int refHandle;  // src: GUESS (medium) handle resolved from self
             if (speakerHandle == *self->GetHandle(&refHandle)) {
                 *outValue = 1.0;
-                if (console_tls600) {
+                if (tls_systemOutput) {
                     ConsoleLog* logObj = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) log sink
                     const char* name = self->GetFormEditorID();  // src: GUESS (medium) editor ID
                     logObj->PrintLine("Reference %s is in dialogue state with player.", name);
                 }
-            } else if (console_tls600) {
+            } else if (tls_systemOutput) {
                 ConsoleLog* logObj = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) log sink
                 const char* name = self->GetFormEditorID();  // src: GUESS (medium) editor ID
                 logObj->PrintLine("Reference %s is not in dialogue state with player.", name);

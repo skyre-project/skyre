@@ -321,7 +321,7 @@ struct Struct_1406a6cb0_refData {
 };
 static_assert(sizeof(Struct_1406a6cb0_refData) == 0xB8, "Struct_1406a6cb0_refData layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void AnimationSystemUtils_GetMotionStateFunctor_call(void* self, void* a2);  // 140549320
 // 140549320
@@ -337,8 +337,8 @@ struct RefGuard {
 };
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct LockGuard {
     volatile uint32_t* lock;
@@ -1459,7 +1459,7 @@ unsigned int* Actor::GetBleedoutAttacker(unsigned int* out /* src: GUESS (medium
 void Actor::RemoveCastPower(uint64_t key /* src: GUESS (high) */) {
     SKD_FN(1406d4d40);
     Struct_1406d4d40_self* self /* src: GUESS (medium) */ = (Struct_1406d4d40_self*)this;
-    unsigned* slot = &core1_tlsAllocTag;  // src: GUESS (medium) (address of the TLS tag)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (address of the TLS tag)
     unsigned old = *slot;  // src: GUESS (medium) (saved tag to restore on exit)
     *slot = 0x5F;
 

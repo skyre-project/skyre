@@ -2,7 +2,7 @@
 // Retail 0x140285e20 (229 B).
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1431a5688;  // guard
 extern "C" char DAT_1431a5630[];  // the static object
 extern "C" char DAT_1431a5640[];
@@ -21,7 +21,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 
 extern "C" char* sub_140285e20() {
-    if (GetStaticArrayTriple_guard > boot_tls2a08) {
+    if (GetStaticArrayTriple_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&GetStaticArrayTriple_guard);
         if (GetStaticArrayTriple_guard == -1) {
             BSTArrayHeapAllocator_ctor(GetStaticArrayTriple_static_data);

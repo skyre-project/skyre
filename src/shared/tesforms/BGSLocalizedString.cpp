@@ -81,7 +81,7 @@ bool BGSLocalizedString::QEmpty() {
 //  * non-localized: the subrecord body (file+0x2a0 bytes) is read into a scrap buffer and stored as the string.
 long long BGSLocalizedString::LoadChunk(TESFile* file /* src: GUESS (high) */) {
     SKD_FN(14020d450);
-    unsigned* slot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium)
     unsigned old = *slot;  // src: GUESS (medium)
     *slot = 0x64;
     long long result;  // src: GUESS (low)

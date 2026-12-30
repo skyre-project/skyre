@@ -161,7 +161,7 @@ struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" void bhkShape_LinkObject();  // 141082d50
 extern "C" void bhkShape_RegisterStreamables();  // 141082d60
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" int DAT_143337858;
@@ -179,7 +179,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -255,22 +255,21 @@ namespace {
 struct TagScope_1410a9e80 {
     unsigned int old;
     __forceinline TagScope_1410a9e80(unsigned int tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410a9e80() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
 }
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag768;
 
 struct TagScope_1410aa0a0 {
     unsigned* slot;
     unsigned old;
-    explicit TagScope_1410aa0a0(unsigned v) : slot(&g_tlsTag768), old(*slot) { *slot = v; }
+    explicit TagScope_1410aa0a0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_1410aa0a0() { *slot = old; }
 };
 }

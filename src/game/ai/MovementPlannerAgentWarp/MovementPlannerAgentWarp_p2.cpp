@@ -85,7 +85,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_14178dd40();
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" float DAT_1420b8218;
 extern "C" char DAT_1420b32b8[];
 extern "C" char DAT_1431edf88[];
@@ -116,7 +116,7 @@ bool MovementPlannerAgentWarp::BuildForwardRequest(void** outRef /* src: GUESS (
     unsigned int key = source->GetType();  // src: GUESS (medium)
     Struct_1407aa3f0_created* created = nullptr;  // src: GUESS (medium)
 
-    if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard > boot_tls2a08) {
+    if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
         if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard == -1) {
             memset(AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2, 0, 0x620);

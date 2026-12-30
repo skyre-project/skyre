@@ -9,7 +9,7 @@
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) char h1_tls600;  // "executing console script" flag
+extern "C" __declspec(thread) char tls_systemOutput;  // "executing console script" flag
 extern "C" void* DAT_1431dfb70;
 extern "C" int Actor_GetFlightLandingRequestType(Actor* actor);  // 1406a5040
 extern "C" void* TESObjectREFR_GetBaseFullName(void* form);  // 1402f0b30
@@ -27,7 +27,7 @@ extern "C" bool sub_14033c570(TESObjectREFR* self /* src: GUESS (high) */, void*
         return true;
     if (Actor_GetFlightLandingRequestType(actor) == 1)
         *result = 1.0;
-    if (h1_tls600) {
+    if (tls_systemOutput) {
         double absResult = *result;  // src: GUESS (high) (magnitude of verdict)
         ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) (console output target)
         if (absResult < 0.0) absResult = -absResult;

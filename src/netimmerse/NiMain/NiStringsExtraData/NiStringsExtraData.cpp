@@ -21,13 +21,13 @@ extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
 extern "C" void* vtbl_141a483a0[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 struct TagScope {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -67,12 +67,11 @@ extern "C" char DAT_14331d7a0[];
 struct MemoryManager;
 // 140cde250
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
 
 struct TagScope_140eeed70 {
     unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_140eeed70(unsigned v /* src: GUESS (medium) */) : old(g_tlsTag) { g_tlsTag = v; }
-    __forceinline ~TagScope_140eeed70() { g_tlsTag = old; }
+    __forceinline TagScope_140eeed70(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
+    __forceinline ~TagScope_140eeed70() { tls_memContext = old; }
 };
 }
 

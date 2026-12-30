@@ -122,11 +122,11 @@ extern "C" BSTempEffectSimpleDecal* BSTempEffectSimpleDecal_ctor_b0900(void* sel
 extern "C" void BSTArray_InsertAddRef(void* self, BSTempEffectSimpleDecal* rec);  // 140201ba0
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct TagScope_1401ff100 {
     unsigned old;
-    TagScope_1401ff100(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_1401ff100() { core1_tlsAllocTag = old; }
+    TagScope_1401ff100(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1401ff100() { tls_memContext = old; }
 };
 struct MMAlloc {
     static void* operator new(size_t n) {

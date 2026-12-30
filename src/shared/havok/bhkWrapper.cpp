@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "types/bhkBoxShape.h"
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" int DAT_14369ac98;
@@ -16,10 +16,10 @@ namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (low)
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 }
 // 140cde250
@@ -27,10 +27,10 @@ namespace {
 struct TagScope_141089220 {
     unsigned old;
     __forceinline TagScope_141089220(unsigned tagId /* src: GUESS (high) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tagId;
+        old = tls_memContext;
+        tls_memContext = tagId;
     }
-    __forceinline ~TagScope_141089220() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_141089220() { tls_memContext = old; }
 };
 }
 

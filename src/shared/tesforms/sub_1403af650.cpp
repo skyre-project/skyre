@@ -22,7 +22,7 @@ extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
 
 extern "C" unsigned DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct Bucket {
@@ -47,7 +47,7 @@ extern "C" uint64_t sub_1403af650(Bucket** buckets /* src: GUESS (medium) */, ui
         return 0;
 
     // per-thread epoch; compared against the shared guard below
-    int* tlsEpoch = &boot_tls2a08;  // src: GUESS (medium)
+    int* tlsEpoch = &_Init_thread_epoch;  // src: GUESS (medium)
     try {
         do {
             Struct_1403af650_item* item = (Struct_1403af650_item*)*cur;  // src: GUESS (medium)

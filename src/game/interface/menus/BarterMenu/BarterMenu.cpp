@@ -98,7 +98,7 @@ struct Obj;
 struct VObj;
 struct Provider;
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e16e8[];
 extern "C" double DAT_141839ea8;
 extern "C" char vtbl_14196f398[];
@@ -151,11 +151,11 @@ namespace {
 struct TagScope {
     unsigned oldTag;
     __forceinline TagScope(unsigned newTag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = newTag;
+        oldTag = tls_memContext;
+        tls_memContext = newTag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 
@@ -469,10 +469,10 @@ namespace {
 struct TagScope_140905050 {
     unsigned old;
     TagScope_140905050(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140905050() { core1_tlsAllocTag = old; }
+    ~TagScope_140905050() { tls_memContext = old; }
 };
 }
 namespace {

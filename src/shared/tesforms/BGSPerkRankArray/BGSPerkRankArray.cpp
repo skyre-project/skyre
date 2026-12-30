@@ -94,7 +94,7 @@ extern "C" char desc_1420dfde0[];
 extern "C" void* RTDynamicCast_a97da(void* obj, long off, void* from, void* to, int flags);  // 1415a97da
 extern "C" void* TESFileChunkBuffer_ctor(void* self, TESFile* rec);  // 1401ceac0
 extern "C" void TESFileChunkBuffer_dtor(void* p);  // 1401cec10
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Rec {
     long long v15;
@@ -169,8 +169,8 @@ BGSPerkRankArray* BGSPerkRankArray::CopyComponent_1401db120(BaseFormComponent* r
 // Sets TLS tag 0x65 around a byte-swapped record-table parse from file into self->data; returns char.
 char BGSPerkRankArray::Load(TESFile* file /* src: GUESS (medium) */) {
     SKD_FN(1401db1d0);
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium) previous TLS tag, restored on exit
-    core1_tlsAllocTag = 0x65;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium) previous TLS tag, restored on exit
+    tls_memContext = 0x65;
     char ret = 0;  // src: GUESS (medium) return value, set once the table is loaded
     if (file) {
         unsigned count = 0;  // src: GUESS (medium) record count
@@ -224,7 +224,7 @@ char BGSPerkRankArray::Load(TESFile* file /* src: GUESS (medium) */) {
             }
         }
     }
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return ret;
 }
 
@@ -274,8 +274,8 @@ void BGSPerkRankArray::ForEachPerk(void** arVisitor /* name src: FO4_PDB */) {
 // and clears a1->+8 and the count at a1->+0x10. Returns 0.
 void* BGSPerkRankArray::ClearPerks() {
     SKD_FN(1401db450);
-    unsigned prevAllocTag = core1_tlsAllocTag;  // src: GUESS (high) (previous tag, restored on exit)
-    core1_tlsAllocTag = 0x65;
+    unsigned prevAllocTag = tls_memContext;  // src: GUESS (high) (previous tag, restored on exit)
+    tls_memContext = 0x65;
     Struct_1401db1d0_dstBase* block = (Struct_1401db1d0_dstBase*)this->perks;  // src: GUESS (medium) (pointer freed below)
     if (block) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -284,7 +284,7 @@ void* BGSPerkRankArray::ClearPerks() {
         this->perks = nullptr;
         this->perkCount = 0;
     }
-    core1_tlsAllocTag = prevAllocTag;
+    tls_memContext = prevAllocTag;
     return nullptr;
 }
 

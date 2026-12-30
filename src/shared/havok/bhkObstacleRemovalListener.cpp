@@ -49,7 +49,7 @@ struct Struct_1404d1360_inner {
 };
 static_assert(sizeof(Struct_1404d1360_inner) == 0x18, "Struct_1404d1360_inner layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1421a05a8;
 extern "C" char* DAT_1431df208;
 extern "C" char DAT_1431ecc80[];
@@ -63,11 +63,11 @@ namespace {
 
 struct TagScope {
     unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

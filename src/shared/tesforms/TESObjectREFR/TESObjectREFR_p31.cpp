@@ -279,8 +279,8 @@ __forceinline char* GetParentCell(TESObjectREFR* self) {
     return (char*)x->data3D;
 }
 }
-extern "C" __declspec(thread) char* game8_tls5f0;
-extern "C" __declspec(thread) char* game8_tls5f8;
+extern "C" __declspec(thread) char* tls_backgroundLoading3D;
+extern "C" __declspec(thread) char* tls_backgroundLoadingRef;
 extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
@@ -307,7 +307,7 @@ extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" void BGSOpenCloseForm_HandleAnimEnd(TESObjectREFR* self, NiControllerSequence* item);  // 1401d99b0
 extern "C" char BSAnimGroupSequence_PlaySounds(NiControllerSequence* item, char* self);  // 1402205f0
 extern "C" void TESObjectREFR_EndSequence(TESObjectREFR* self, NiControllerSequence* item);  // 1402ef4f0
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" char* UpdateAnimationBIPObjectVisitor_ctor(char* a, char* b);  // 140217bd0
 extern "C" bool UpdateAnimationBIPObjectVisitor_call(void** a, char* b);  // 140217be0
 extern "C" unsigned char IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53fc0(void* anim /* src: GUESS (low) */, void* ctxPtr /* src: GUESS (low) */);  // 140553fc0
@@ -315,11 +315,11 @@ namespace {
 struct TagScope {
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -416,7 +416,7 @@ extern "C" char DAT_141838d80[];
 typedef char* (*StrFn)(char*);
 struct BGSRelationship;
 struct TESBoundObject;
-extern "C" __declspec(thread) char console_tls600;
+extern "C" __declspec(thread) char tls_systemOutput;
 extern "C" bool BGSRelationship_GetFamilyRelationship(BGSRelationship* rel);  // 1403a4b80
 namespace {
 __forceinline const char* GetRefName(char* ref) {
@@ -613,8 +613,8 @@ bool TESObjectREFR::ShouldLoad3D_1402f51b0() {
 void TESObjectREFR::UpdateAddonNodeSounds(unsigned char flag /* src: GUESS (medium) (nonzero test on forward) */) {
     SKD_FN(1402f5240);
     BSFadeNode* owner;  // src: GUESS (medium) (3D owner node)
-    if (((char*)this) == game8_tls5f8) {
-        owner = (BSFadeNode*)game8_tls5f0;
+    if (((char*)this) == tls_backgroundLoadingRef) {
+        owner = (BSFadeNode*)tls_backgroundLoading3D;
     } else {
         LOADED_REF_DATA* loaded = this->loadedData;  // src: GUESS (medium) (loadedData as char*)
         if (!loaded) return;
@@ -801,7 +801,7 @@ unsigned char TESObjectREFR::IsLightActive() {
 uint8_t TESObjectREFR::CheckEnableParentLoop() {
     SKD_FN(140303010);
     uint8_t noCycle = 1;  // src: GUESS (low) - 1 = no cycle found so far
-    unsigned* tagPtr = &core1_tlsAllocTag;
+    unsigned* tagPtr = &tls_memContext;
     unsigned oldTag = *tagPtr;
     *tagPtr = 0x67;
 
